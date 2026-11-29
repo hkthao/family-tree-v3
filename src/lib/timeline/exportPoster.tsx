@@ -36,6 +36,8 @@ async function capture(root: HTMLElement): Promise<{ dataUrl: string; w: number;
       width: w,
       height: h,
       imagePlaceholder: BLANK,
+      // Nút "Xem thêm" chỉ để xem trên màn hình, không đưa vào file xuất (chữ đã cắt gọn 4 dòng để bố cục ổn định).
+      filter: (node) => !(node instanceof HTMLElement && node.dataset.posterUi !== undefined),
     });
     return { dataUrl, w, h };
   } finally {

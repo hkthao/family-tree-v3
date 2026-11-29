@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import { AppLogo } from "@/components/AppLogo";
 import { TimelineIcon } from "@/components/timeline/TimelineIcon";
@@ -293,14 +294,133 @@ export function PhotoContent({
   );
 }
 
+// ─── Chữ cắt gọn + "Xem thêm" ───────────────────────────────────────
+// Mô tả mốc / ý bối cảnh dài ngắn rất khác nhau làm bố cục lệch. Mỗi khối chữ chỉ hiện tối đa 4 dòng (style nội tuyến để xuất
+// PNG/PDF cũng cắt đúng); nếu bị cắt thì có nút "Xem thêm" mở khung đọc đủ (nút không đưa vào file xuất) và rê chuột xem đầy đủ.
+
+const CLAMP_LINES = 4;
+
+function useIsClamped<T extends HTMLElement>(dep: unknown) {
+  const ref = useRef<T>(null);
+  const [clamped, setClamped] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (el) setClamped(el.scrollHeight - el.clientHeight > 1);
+  }, [dep]);
+  return { ref, clamped };
+}
+
+function FullTextDialog({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return createPortal(
+    <div
+      data-poster-ui
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border bg-card p-5 text-card-foreground shadow-xl sm:rounded-2xl"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-serif text-lg font-bold leading-snug">{title}</h3>
+          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-muted">
+            ✕
+          </button>
+        </div>
+        <div className="mt-3 text-sm leading-relaxed">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** Khối chữ cắt còn 4 dòng; bị cắt thì có nút "Xem thêm" mở khung đọc đủ. `tag` p / ul tuỳ nội dung. */
+function ClampedBlock({
+  title,
+  full,
+  tooltip,
+  className,
+  children,
+  as: Tag = "div",
+}: {
+  title: string;
+  /** Nội dung đầy đủ trong khung đọc. */
+  full: ReactNode;
+  /** Chuỗi thuần cho tooltip khi rê chuột. */
+  tooltip: string;
+  className?: string;
+  children: ReactNode;
+  as?: "div" | "ul";
+}) {
+  const { ref, clamped } = useIsClamped<HTMLElement>(tooltip);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Tag
+        ref={ref as never}
+        title={clamped ? tooltip : undefined}
+        className={className}
+        style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: CLAMP_LINES, overflow: "hidden" }}
+      >
+        {children}
+      </Tag>
+      {clamped && (
+        <span
+          data-poster-ui
+          role="button"
+          tabIndex={0}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              setOpen(true);
+            }
+          }}
+          className="mt-0.5 inline-block cursor-pointer text-[11px] font-semibold underline underline-offset-2 opacity-80 hover:opacity-100"
+        >
+          {t`Xem thêm`}
+        </span>
+      )}
+      {open && (
+        <FullTextDialog title={title} onClose={() => setOpen(false)}>
+          {full}
+        </FullTextDialog>
+      )}
+    </>
+  );
+}
+
 function Text({ c, align, tight }: { c: PosterEntry; align: Align; tight?: boolean }) {
   const th = useTheme();
   return (
     <div className={ALIGN_CLASS[align]}>
-      <p className={`${tight ? "" : "mt-3 "}text-sm font-semibold leading-snug`} style={{ color: th.ink }}>
+      <p
+        className={`${tight ? "" : "mt-3 "}break-words text-sm font-semibold leading-snug`}
+        style={{ color: th.ink, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}
+        title={c.title}
+      >
         {c.title}
       </p>
-      <p className="mt-1 text-xs leading-relaxed">{c.body}</p>
+      {c.body ? (
+        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-xs leading-relaxed">
+          {c.body}
+        </ClampedBlock>
+      ) : null}
     </div>
   );
 }
@@ -320,11 +440,23 @@ function EraNote({ era, i }: { era?: MilestoneContext | null; i: number }) {
           {era.title}
         </p>
       </div>
-      <ul className="list-disc space-y-0.5 pl-4">
+      <ClampedBlock
+        as="ul"
+        title={era.title}
+        tooltip={era.bullets.join("\n")}
+        full={
+          <ul className="list-disc space-y-1 pl-5">
+            {era.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        }
+        className="list-disc space-y-0.5 pl-4"
+      >
         {era.bullets.slice(0, 3).map((b) => (
           <li key={b}>{b}</li>
         ))}
-      </ul>
+      </ClampedBlock>
     </div>
   );
 }
