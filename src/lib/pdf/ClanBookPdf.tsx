@@ -14,7 +14,7 @@ import {
 
 import { createContext, useContext } from "react";
 
-import { bioToPlainText } from "@/lib/bio";
+import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { ClanBookData } from "@/lib/queries/clan-book";
 import type { HonorCategory } from "@/lib/queries/honor";
@@ -1586,7 +1586,7 @@ function inLawCardModel(
   add("Nơi sinh", p.birth_place);
   add("Nơi an táng", p.burial_place);
   // Tiểu sử dài làm cả trang thẻ cao theo (mọi thẻ cùng chiều cao), nên cắt gọn.
-  const bio = bioToPlainText(p.bio);
+  const bio = softWrapLongTokens(bioToPlainText(p.bio));
   add("Tiểu sử", bio.length > 200 ? `${bio.slice(0, 200).trimEnd()}…` : bio);
 
   return {

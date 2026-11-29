@@ -37,3 +37,22 @@ describe("tiểu sử Markdown mở rộng", () => {
     expect(out).toContain("1. Sinh năm 1900");
   });
 });
+
+describe("tiểu sử cho PDF: liên kết và URL dài", () => {
+  it("[Nguồn](url) thành 'Nguồn (tên miền)' dù cả tiểu sử không có ký hiệu Markdown khác", async () => {
+    const { bioToPlainText, hasBioMarkdown } = await import("@/lib/bio");
+    const src = "Được nêu là hoàng tử.\n[- Nguồn](https://scov.gov.vn/dong-bao-vnon/doi-song/di-tim-dong-ho-ly-o-han-quoc-ky-1-hoang-tu-ly-long-tuong)";
+    expect(hasBioMarkdown(src)).toBe(true);
+    const out = bioToPlainText(src);
+    expect(out).not.toContain("](");
+    expect(out).not.toContain("https://");
+    expect(out).toContain("- Nguồn (scov.gov.vn)");
+  });
+  it("softWrapLongTokens: chèn điểm ngắt trong chuỗi dài, chuỗi ngắn giữ nguyên", async () => {
+    const { softWrapLongTokens } = await import("@/lib/bio");
+    expect(softWrapLongTokens("ngắn gọn thôi")).toBe("ngắn gọn thôi");
+    const w = softWrapLongTokens("https://vi.wikisource.org/wiki/Biên_dịch:Việt_sử_lược/Quyển_hạ");
+    expect(w).toContain("/​");
+    expect(w.replace(/​/g, "")).toBe("https://vi.wikisource.org/wiki/Biên_dịch:Việt_sử_lược/Quyển_hạ");
+  });
+});

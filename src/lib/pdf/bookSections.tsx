@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
-import { bioToPlainText } from "@/lib/bio";
+import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import type { ClanBookData, ClanBookTexts } from "@/lib/queries/clan-book";
 import type { PersonDetail } from "@/lib/queries/persons";
 import { formatLunarAnniversary } from "@/lib/lunarDate";
@@ -250,7 +250,8 @@ export function parseBookBlocks(text: string): BookBlock[] {
 
 /** Tách "a **b** c" thành các đoạn chữ, đoạn đậm bật bold. */
 function InlineRuns({ text }: { text: string }) {
-  const parts = text.split(/\*\*(.+?)\*\*/g);
+  // URL / chuỗi dài không dấu cách: cho phép ngắt dòng để không tràn khỏi trang.
+  const parts = softWrapLongTokens(text).split(/\*\*(.+?)\*\*/g);
   return (
     <>
       {parts.map((p, i) =>
@@ -848,7 +849,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                       .map((id) => personById.get(id))
                       .filter((x): x is PersonDetail => !!x);
                     const kids = (childrenOf.get(k.id) ?? []);
-                    const kySu = k.bio ? bioToPlainText(k.bio).trim() : "";
+                    const kySu = k.bio ? softWrapLongTokens(bioToPlainText(k.bio)).trim() : "";
                     // Người quá nhiều vợ/con (cả khối cao hơn một trang) thì không được cấm
                     // ngắt trang — khối không vừa trang sẽ bị vẽ chồng lên nhau.
                     const kidsChars = kids.reduce((n, c) => n + c.full_name.length + 12, 0);

@@ -3,7 +3,8 @@ import type { ClanBookDocProps } from "@/lib/pdf/clanBook.worker";
 import type { BookWatermarkId } from "@/lib/pdf/bookWatermarks";
 import { bookFilename } from "@/lib/pdf/bookFilename";
 import { makeCoverQr } from "@/lib/pdf/coverQr";
-import { getSignedPhotoUrlMap } from "@/lib/photoUpload";
+import { fetchImageBlob } from "@/lib/pdf/fetchImageBlob";
+import { getSignedPhotoUrlMap, isExternalPhoto } from "@/lib/photoUpload";
 import { HONOR_CATEGORY_LABEL } from "@/lib/queries/honor";
 import { withExportSlot } from "@/lib/pdf/exportSlot";
 import { getClanBookData } from "@/lib/queries/clan-book";
@@ -158,9 +159,8 @@ async function fetchPhotoDataUris(
       const url = urlMap.get(p.photo_path);
       if (!url) return;
       try {
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const blob = await res.blob();
+        const blob = await fetchImageBlob(url, isExternalPhoto(p.photo_path));
+        if (!blob) return;
         const dataUri = await blobToDataUri(blob);
         out.set(p.id, dataUri);
       } catch {
@@ -193,9 +193,8 @@ async function fetchCoverDataUris(
       const src = i.path ? urlMap.get(i.path) : i.url ?? undefined;
       if (!src) return;
       try {
-        const res = await fetch(src);
-        if (!res.ok) return;
-        const blob = await res.blob();
+        const blob = await fetchImageBlob(src, !i.path);
+        if (!blob) return;
         out.set(i.id, await blobToDataUri(blob));
       } catch {
         /* bỏ qua ảnh lỗi */

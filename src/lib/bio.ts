@@ -16,13 +16,18 @@ export type BioBlock =
 
 /** Tiểu sử có định dạng Markdown (tiêu đề #, danh sách - hoặc 1., trích dẫn >, **đậm**) — khác văn bản thường. */
 export function hasBioMarkdown(src: string): boolean {
-  return /^(#{1,6}\s|[-*+•]\s|>\s?|\d+[.)]\s)|\*\*\S/m.test(src);
+  return /^(#{1,6}\s|[-*+•]\s|>\s?|\d+[.)]\s)|\*\*\S|!?\[[^\]]*\]\([^)]*\)/m.test(src);
 }
 
 /** Gỡ ký hiệu inline (đậm, nghiêng, liên kết, ảnh) để ra chữ thuần. */
 export function stripBioInline(t: string): string {
   return t
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    // Liên kết: giữ chữ, kèm tên miền để biết nguồn nào (URL đầy đủ quá dài cho bản in): [Nguồn](https://a.vn/x) → "Nguồn (a.vn)".
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_m, text: string, url: string) => {
+      const host = url.replace(/^https?:\/\//, "").split(/[/?#]/)[0].replace(/^www\./, "");
+      return text.includes(host) ? text : `${text} (${host})`;
+    })
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/(\*\*|__)(.+?)\1/g, "$2")
     .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, "$1$2");
@@ -80,4 +85,12 @@ export function bioToPlainText(src: string | null | undefined): string {
     heading = "";
   }
   return lines.join("\n");
+}
+
+/**
+ * Cho phép xuống dòng trong chuỗi dài không dấu cách (URL, mã dài) bằng ký tự rộng-bằng-không sau / - . _ ? & = —
+ * bộ dàn trang PDF không ngắt được chữ liền nên URL dài tràn khỏi thẻ. CHỈ dùng khi in PDF (không đưa vào CSV / GEDCOM).
+ */
+export function softWrapLongTokens(text: string, min = 24): string {
+  return text.replace(new RegExp(`\\S{${min},}`, "g"), (tok) => tok.replace(/([/\-._?&=])/g, "$1\u200B"));
 }
