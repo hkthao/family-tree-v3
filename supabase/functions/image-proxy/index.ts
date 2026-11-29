@@ -15,10 +15,28 @@ async function resolve(host: string): Promise<string[]> {
   return out;
 }
 
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+
+/** Chỉ người ĐÃ ĐĂNG NHẬP (phiên người dùng thật). Khoá anon công khai cũng là JWT hợp lệ với gateway nên phải kiểm thêm ở đây. */
+async function isSignedInUser(req: Request): Promise<boolean> {
+  const auth = req.headers.get("authorization");
+  if (!auth) return false;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { Authorization: auth, apikey: ANON_KEY } });
+    if (!r.ok) return false;
+    const u = await r.json();
+    return typeof u?.id === "string";
+  } catch {
+    return false;
+  }
+}
+
 Deno.serve(async (req) => {
   const pre = preflight(req);
   if (pre) return pre;
   if (req.method !== "POST") return err("Method not allowed", 405);
+  if (!(await isSignedInUser(req))) return err("Cần đăng nhập.", 401);
   let url = "";
   try {
     const body = await req.json();
