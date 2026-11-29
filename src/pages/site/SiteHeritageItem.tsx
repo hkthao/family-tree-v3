@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { IconArrowLeft, IconMapPin } from "@/components/icons";
@@ -7,9 +8,12 @@ import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { HERITAGE_CATEGORY_LABEL, videoEmbedUrl } from "@/lib/queries/heritage";
 import { fetchSiteHeritageItem, SitePartError } from "@/lib/queries/site-parts";
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { sitePagePath } from "@/lib/siteSections";
 
 import { useSite } from "./siteContext";
+
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 /** Một mục di sản: nội dung (chữ thường, tự tách đoạn), ảnh, ghi âm, video, người liên quan. Không toạ độ / địa chỉ. */
 export default function SiteHeritageItem() {
@@ -88,8 +92,10 @@ export default function SiteHeritageItem() {
         />
       )}
       {h.body && (
-        <div className="whitespace-pre-line break-words text-left text-[17px] leading-8 sm:text-justify">
-          {h.body}
+        <div className="site-prose break-words">
+          <Suspense fallback={<p className="text-muted-foreground">{t`Đang tải…`}</p>}>
+            <MarkdownView source={normalizePostMarkdown(h.body)} />
+          </Suspense>
         </div>
       )}
 

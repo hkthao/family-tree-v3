@@ -75,6 +75,7 @@ export default function Signup() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="ban@example.com"
           />
         </div>
 
@@ -91,6 +92,7 @@ export default function Signup() {
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder={t`Tạo mật khẩu`}
           />
           <p className="text-sm text-muted-foreground">{t`Tối thiểu 8 ký tự.`}</p>
         </div>

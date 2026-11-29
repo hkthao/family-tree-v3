@@ -1,8 +1,12 @@
 import { t } from "@lingui/core/macro";
+import { lazy, Suspense } from "react";
 
 import { Article, ArticleFactBox, ArticleFigure, ArticleHeader, ArticleList, ArticleProse, ArticleSection } from "@/components/Article";
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { HERITAGE_CATEGORY_LABEL, videoEmbedUrl } from "@/lib/queries/heritage";
 import type { ShareViewPayload } from "@/lib/queries/share-view";
+
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 /** Trang một mục di sản dạng bài báo — dùng cho link QR di sản (màn Share cũ và trang dòng họ). */
 export function SharedHeritageCard({ h }: { h: NonNullable<ShareViewPayload["heritage_item"]> }) {
@@ -22,7 +26,11 @@ export function SharedHeritageCard({ h }: { h: NonNullable<ShareViewPayload["her
   
                 {h.body && (
                   <ArticleSection>
-                    <ArticleProse>{h.body}</ArticleProse>
+                    <div className="site-prose break-words">
+                      <Suspense fallback={<ArticleProse>{t`Đang tải…`}</ArticleProse>}>
+                        <MarkdownView source={normalizePostMarkdown(h.body)} />
+                      </Suspense>
+                    </div>
                   </ArticleSection>
                 )}
   

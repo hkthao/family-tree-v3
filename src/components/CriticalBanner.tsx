@@ -7,6 +7,7 @@ import {
 } from "@/lib/queries/announcements";
 import { queryKeys } from "@/lib/queries/keys";
 import { supabase } from "@/lib/supabase";
+import { postExcerpt } from "@/lib/postMarkdown";
 import { useAuth } from "@/hooks/useAuth";
 
 import { t } from "@lingui/core/macro";
@@ -76,8 +77,8 @@ export function CriticalBanner() {
         </span>
         <div className="flex-1 min-w-0 text-foreground">
           <p className="font-semibold">{banner.title}</p>
-          <p className="text-sm whitespace-pre-line opacity-90 line-clamp-3">
-            {banner.body}
+          <p className="text-sm opacity-90 line-clamp-3">
+            {postExcerpt(banner.body, 300)}
           </p>
           <div className="mt-2 flex items-center gap-3 text-sm">
             <Link

@@ -24,3 +24,16 @@ describe("bioToPlainText", () => {
     expect(bioToPlainText("Tiểu sử thường")).toBe("Tiểu sử thường");
   });
 });
+
+describe("tiểu sử Markdown mở rộng", () => {
+  it("nhận danh sách số, trích dẫn, bỏ **đậm** khi ra chữ thường", async () => {
+    const { parseBio, bioToPlainText, hasBioMarkdown } = await import("@/lib/bio");
+    const src = "Ông là **Trần Văn A**.\n\n1. Sinh năm 1900\n2. Mất năm 1980\n\n> Sống có nghĩa";
+    expect(hasBioMarkdown(src)).toBe(true);
+    expect(hasBioMarkdown("Tiểu sử thường, không ký hiệu")).toBe(false);
+    expect(parseBio(src).map((b) => b.kind)).toEqual(["p", "ol", "q"]);
+    const out = bioToPlainText(src);
+    expect(out).not.toContain("**");
+    expect(out).toContain("1. Sinh năm 1900");
+  });
+});

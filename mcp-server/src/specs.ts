@@ -198,7 +198,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
         death_date: { type: "string", description: "YYYY-MM-DD" },
         birth_place: { type: "string" },
         burial_place: { type: "string" },
-        bio: { type: "string" },
+        bio: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs" },
         relation_as: { type: "string", enum: ["child", "spouse"] },
         relation_of_person_id: personId,
         reason: { type: "string", description: "Source / why, shown to the reviewer" },
@@ -226,7 +226,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
     name: "propose_add_note",
     needs: "propose",
     description:
-      "PROPOSE appending a note to a person's biography. Goes to the review queue.",
+      "PROPOSE appending a note to a person's biography (Markdown: ## headings, - / 1. lists, > quotes, **bold**). Goes to the review queue.",
     inputSchema: obj(
       {
         person_id: personId,
@@ -339,7 +339,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "append_person_note",
     needs: "write",
-    description: "Append a paragraph to a person's biography DIRECTLY.",
+    description: "Append a paragraph to a person's biography DIRECTLY. The biography is Markdown (## headings, - / 1. lists, > quotes, **bold**); the note is added after a blank line.",
     inputSchema: obj({ person_id: personId, note: { type: "string" } }, ["person_id", "note"]),
   },
   {
@@ -481,7 +481,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
     name: "update_book_texts",
     needs: "write",
     description:
-      "Update the clan book (Sổ gia phả): the info block printed on the cover/first page (Thông tin cho sổ gia phả) and the four written parts. Only passed fields change; null clears. Editors and admins can write. Clan name/description: update_clan_info. Branches: create/update_branch.",
+      "Update the clan book (Sổ gia phả): the info block printed on the cover/first page (Thông tin cho sổ gia phả) and the four written parts. The four written parts accept Markdown (## headings, - lists, > quotes, **bold**), rendered in the app and the exported book. Only passed fields change; null clears. Editors and admins can write. Clan name/description: update_clan_info. Branches: create/update_branch.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -669,7 +669,7 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     inputSchema: obj(
       {
         title: { type: "string" },
-        body: { type: "string" },
+        body: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML" },
         level: { type: "string", enum: ["info", "update", "warning", "critical"] },
         is_public: { type: "boolean" },
         published_at: { type: ["string", "null"], description: "ISO datetime; null = draft" },
@@ -687,7 +687,7 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
       {
         announcement_id: uuidProp("Announcement id"),
         title: { type: "string" },
-        body: { type: "string" },
+        body: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML" },
         level: { type: "string", enum: ["info", "update", "warning", "critical"] },
         is_public: { type: "boolean" },
         published_at: { type: ["string", "null"] },

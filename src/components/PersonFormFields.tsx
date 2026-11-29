@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BirthOrderPicker } from "@/components/BirthOrderPicker";
 import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { FormGroup } from "@/components/FormGroup";
@@ -12,7 +13,6 @@ import { PersonAddressCard } from "@/components/PersonAddressCard";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   buildDeathAnniversary,
   buildPersonDateColumns,
@@ -31,6 +31,9 @@ import { Trans } from "@lingui/react/macro";
  * form Sửa/Xem (EditPerson). Thêm ô mới, đổi chữ, đổi nhóm card: sửa MỘT chỗ ở đây.
  * Trang chủ form chỉ lo nạp dữ liệu, nút Lưu và những gì riêng của nó (ảnh, dòng thời gian…).
  */
+// Trình soạn Markdown nặng → chỉ nạp khi mở form.
+const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
+
 export interface PersonFormValues {
   fullName: string;
   gender: "M" | "F";
@@ -468,16 +471,22 @@ export function PersonFormFields({
           </>
         )}
 
-        <Textarea
-          id="bio"
-          label={t`Tiểu sử`}
-          icon={<IconScroll />}
-          rows={4}
-          maxLength={5000}
-          value={v.bio}
-          onChange={(e) => onChange({ bio: e.target.value })}
-          placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp…`}
-        />
+        <div className="space-y-1.5">
+          <Label htmlFor="bio" className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
+            <IconScroll />
+            {t`Tiểu sử`}
+          </Label>
+          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+            <MarkdownEditor
+              value={v.bio}
+              onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
+              height={380}
+              preview="edit"
+              placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
+            />
+          </Suspense>
+          <p className="text-xs text-muted-foreground">{v.bio.length}/5000</p>
+        </div>
 
         {timelineSlot}
       </FormGroup>

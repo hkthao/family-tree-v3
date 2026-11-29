@@ -1,3 +1,4 @@
+import { stripMarkdown } from "@/lib/postMarkdown";
 import { currentIntlTag } from "@/lib/i18n";
 import type { AnnouncementLevel } from "@/lib/queries/announcements";
 import { msg } from "@lingui/core/macro";
@@ -57,7 +58,7 @@ export function formatRelative(iso: string): string {
 export function previewLines(body: string | null, max: number): string[] {
   return (body ?? "")
     .split("\n")
-    .map((l) => l.trim())
+    .map((l) => stripMarkdown(l.trim()))
     .filter(Boolean)
     .slice(0, max);
 }

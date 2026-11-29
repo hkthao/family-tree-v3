@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -59,6 +59,9 @@ interface StagedPerson {
   gender: "M" | "F";
   linkId: string | null; // set if already saved (edit mode)
 }
+
+// Trình soạn Markdown nặng → chỉ nạp khi mở form.
+const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export default function HeritageForm({
   embedded,
@@ -406,14 +409,15 @@ export default function HeritageForm({
                 ))}
               </ul>
             </div>
-            <Textarea
-              id="body"
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              rows={10}
-              placeholder={t`Kể lại bằng lời của bạn… (có thể dùng nút micro trên bàn phím điện thoại để đọc cho máy ghi)`}
-              className="leading-relaxed"
-            />
+            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+              <MarkdownEditor
+                value={body}
+                onChange={setBody}
+                height={440}
+                preview="edit"
+                placeholder={t`Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)`}
+              />
+            </Suspense>
             <p className="text-sm text-muted-foreground">
               <Trans>
               Sau khi lưu, bạn có thể <strong>thêm ảnh</strong> và{" "}
@@ -504,19 +508,19 @@ export default function HeritageForm({
                     <IconX className="h-4 w-4" />
                   </button>
                 </div>
-                <Textarea
-                  value={sec.body}
-                  onChange={(e) =>
-                    setSections((prev) =>
-                      prev.map((s, j) =>
-                        j === i ? { ...s, body: e.target.value } : s,
-                      ),
-                    )
-                  }
-                  rows={6}
-                  placeholder={t`Nội dung đoạn này…`}
-                  className="leading-relaxed"
-                />
+                <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+                  <MarkdownEditor
+                    value={sec.body}
+                    onChange={(v) =>
+                      setSections((prev) =>
+                        prev.map((s, j) => (j === i ? { ...s, body: v } : s)),
+                      )
+                    }
+                    height={320}
+                    preview="edit"
+                    placeholder={t`Nội dung đoạn này…`}
+                  />
+                </Suspense>
               </div>
             ))}
             <Button

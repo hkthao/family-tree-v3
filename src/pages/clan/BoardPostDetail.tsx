@@ -150,7 +150,9 @@ export default function BoardPostDetail({
 
             <ArticleSection>
               <Suspense fallback={<ArticleProse>{t`Đang tải…`}</ArticleProse>}>
-                <MarkdownView source={normalizePostMarkdown(post.body)} />
+                <div className="site-prose break-words">
+                  <MarkdownView source={normalizePostMarkdown(post.body)} />
+                </div>
               </Suspense>
             </ArticleSection>
 

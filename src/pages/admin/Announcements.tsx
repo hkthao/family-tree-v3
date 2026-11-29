@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DateTimePicker } from "@/components/ui/date-picker";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -27,7 +27,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+import { postExcerpt } from "@/lib/postMarkdown";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging } from "@/hooks/useClientPaging";
 import {
@@ -91,6 +91,9 @@ type PanelState =
   | null;
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("vi-VN");
+
+// Trình soạn / xem Markdown nặng → chỉ nạp khi cần.
+const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export function AnnouncementsAdminTab() {
   const qc = useQueryClient();
@@ -282,8 +285,8 @@ function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => voi
       >
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{row.title}</p>
-          <p className="mt-0.5 line-clamp-2 whitespace-pre-line text-sm text-muted-foreground">
-            {row.body}
+          <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+            {postExcerpt(row.body, 200)}
           </p>
           {(row.published_at || row.expires_at) && (
             <p className="mt-0.5 text-xs text-muted-foreground/80">
@@ -406,15 +409,15 @@ function AnnouncementForm({
           <Label htmlFor="ann-body" required>
             {t`Nội dung`}
           </Label>
-          <Textarea
-            id="ann-body"
-            required
-            maxLength={20000}
-            rows={6}
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            className="text-sm"
-          />
+          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+            <MarkdownEditor
+              value={body}
+              onChange={(v) => setBody(v.slice(0, 20000))}
+              height={420}
+              preview="edit"
+              placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`}
+            />
+          </Suspense>
         </div>
 
         <div className="space-y-2">

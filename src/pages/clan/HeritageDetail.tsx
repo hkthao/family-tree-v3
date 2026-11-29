@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { shareLinkUrl } from "@/lib/shareUrls";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -10,11 +10,11 @@ import {
   ArticleFigure,
   ArticleHeader,
   ArticleList,
-  ArticleProse,
   ArticleSection,
   ArticleToc,
 } from "@/components/Article";
 import { PanelLink } from "@/components/panel/PanelLink";
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PersonViewLink } from "@/components/panel/PersonViewLink";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -93,6 +93,19 @@ function fmtDuration(sec: number | null): string {
 }
 
 /** Hiện trong ngăn kéo XEM (thay cho form khoá ô): lấy id từ đây, bỏ breadcrumb, xoá xong thì đóng ngăn kéo. */
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
+
+/** Nội dung di sản là Markdown (AI/MCP và trang dòng họ đều ghi ## tiêu đề, danh sách). */
+function HeritageMarkdown({ source }: { source: string }) {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">…</p>}>
+      <div className="site-prose break-words">
+        <MarkdownView source={normalizePostMarkdown(source)} />
+      </div>
+    </Suspense>
+  );
+}
+
 export interface EmbeddedHeritage {
   id: string;
   onClose: () => void;
@@ -791,7 +804,7 @@ export default function HeritageDetail({
         {/* Kiểu cũ: 1 ô body (khi chưa chia đoạn). Kiểu mới: nhiều đoạn, hiện đầy đủ — không bắt bấm mở. */}
         {sections.length === 0 && item.body && (
           <ArticleSection>
-            <ArticleProse>{item.body}</ArticleProse>
+            <HeritageMarkdown source={item.body} />
           </ArticleSection>
         )}
         {sections.map((s, i) => (
@@ -802,7 +815,7 @@ export default function HeritageDetail({
               s.heading || (sections.length > 1 ? t`Đoạn ${i + 1}` : undefined)
             }
           >
-            <ArticleProse>{s.body}</ArticleProse>
+            <HeritageMarkdown source={s.body} />
           </ArticleSection>
         ))}
 

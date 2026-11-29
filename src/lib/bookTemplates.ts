@@ -43,21 +43,21 @@ Về thể lệ ghi chép, cuốn phả này thống nhất như sau: số đờ
 Thừa mệnh Hội đồng gia tộc họ {họ}
 Trưởng họ: […]
 Người biên soạn: […]`,
-    phaky: `1. Ý nghĩa của gia phả
+    phaky: `## 1. Ý nghĩa của gia phả
 
 Gia phả là cuốn sử của một dòng họ. Có phả, con cháu biết rõ tổ tiên, nhớ đúng ngày giỗ, giữ đúng thứ bậc trong xưng hô, tránh việc kết hôn trong phạm vi họ hàng gần và có chỗ để tự hào, noi theo truyền thống cha ông. Với họ {họ}, bộ phả này là sợi dây nối các chi, các phái, nối người ở quê với người đi xa.
 
-2. Tổ phụ và tổ quán
+## 2. Tổ phụ và tổ quán
 
 Theo lời truyền lại và các ghi chép còn giữ được, thuỷ tổ họ {họ} là cụ […] (thuỷ tổ khảo), sinh khoảng năm […], vốn người […]. Vào khoảng năm […], vì [loạn lạc / thiếu đất canh tác / theo việc quan], cụ cùng gia quyến đến vùng đất […] khai khẩn, lập ấp, dựng nhà, từ đó sinh con đẻ cháu nối dõi. Cụ bà (thuỷ tổ tỷ) là […], người […], tính tình hiền hậu, tảo tần, được con cháu đời đời kính nhớ. Về các đời trước thuỷ tổ, vì không có tài liệu xác thực nên phả không ghi, để tránh nhận nhầm tổ tiên và tránh kéo dài những chuyện xa xôi không liên quan đến quê hương hiện tại.
 
 Vùng đất tổ tiên chọn làm nơi lập nghiệp nằm ở […], phía đông giáp […], phía tây giáp […], phía nam giáp […], phía bắc giáp […]. Nơi đây có sông […] chảy qua, đồng ruộng phì nhiêu, đường đi lại thuận tiện; có chợ […], đình […], chùa […]. Cùng sinh sống trên mảnh đất này còn có các dòng họ […], hai bên gắn bó, thông gia, giúp đỡ nhau qua nhiều thế hệ. Nhà thờ họ và khu mộ tổ nằm ở […]. (Có thể kèm bản đồ xóm ấp vẽ tay hoặc lấy từ bản đồ trực tuyến.)
 
-3. Sự phát triển của dòng họ
+## 3. Sự phát triển của dòng họ
 
 Từ cụ thuỷ tổ, họ {họ} sinh ra các chi, các phái. Đến nay dòng họ đã trải qua […] đời, gồm […] chi: […]. Tổng số con cháu được ghi trong phả là […] người, trong đó nam […], nữ […]. Con cháu đã kết thông gia với nhiều dòng họ trong vùng và ngoài vùng, làm cho tình nghĩa xóm làng ngày thêm rộng.
 
-4. Truyền thống của dòng họ
+## 4. Truyền thống của dòng họ
 
 Về lao động, sản xuất: các đời trong họ chủ yếu làm nông, cần cù bám đất, giữ làng; một số người làm nghề thủ công, buôn bán nhỏ, rồi dần có người làm thầy giáo, thầy thuốc, cán bộ, công nhân, doanh nhân. Cuộc sống nhiều thời kỳ còn khó khăn nhưng anh em trong họ luôn đùm bọc, chia nhau từng bát gạo, từng mảnh ruộng.
 
@@ -67,59 +67,59 @@ Về học tập: nhiều thế hệ coi trọng việc học, trong họ có [�
 
 Về truyền thống yêu nước: trong các cuộc kháng chiến, nhiều con cháu họ {họ} đã lên đường nhập ngũ, tham gia cách mạng; có […] người đã hy sinh, […] người được tặng thưởng huân, huy chương và danh hiệu cao quý; nhiều gia đình có mẹ được phong tặng danh hiệu Bà mẹ Việt Nam anh hùng […].
 
-5. Gia đình và dòng họ trong đời sống
+## 5. Gia đình và dòng họ trong đời sống
 
 Gia đình, dòng họ là nơi sinh ra và nuôi dưỡng các thế hệ nối tiếp nhau. Về kinh tế, mỗi gia đình tự lo cuộc sống, anh em trong họ giúp nhau khi hoạn nạn. Về giáo dục, ông bà, cha mẹ dạy con cháu chủ yếu bằng chính tấm gương của mình: cách ăn ở, cách làm ăn, cách đối xử với người trên kẻ dưới. Về tinh thần, dòng họ là chỗ dựa tình cảm, nơi con cháu tìm thấy sự sẻ chia sau những nhọc nhằn lao động và mất mát chiến tranh, trong đó vai trò của người mẹ, người bà rất lớn.
 
-6. Đặc điểm và phương hướng
+## 6. Đặc điểm và phương hướng
 
 Họ {họ} có đặc điểm là cần cù, thật thà, trọng nghĩa, biết đoàn kết trong khó khăn. Bên cạnh những mặt tốt đẹp ấy, dòng họ cũng còn những hạn chế như con cháu đi làm ăn xa chưa thường xuyên về thăm quê, việc liên lạc giữa các chi còn lỏng lẻo; chúng ta thẳng thắn nhìn nhận để cùng khắc phục.
 
 Phương hướng sắp tới: tiếp tục xây dựng dòng họ văn hoá, gia đình hạnh phúc; giữ gìn và tu bổ nhà thờ, khu mộ tổ; duy trì quỹ khuyến học, khuyến tài; mỗi năm tổ chức họp họ, giỗ tổ để con cháu có dịp gặp gỡ; cập nhật gia phả thường xuyên để không ai bị bỏ sót.`,
-    ngoai_pha: `1. Nhà thờ họ
+    ngoai_pha: `## 1. Nhà thờ họ
 
 Nhà thờ họ {họ} toạ lạc tại […], xây dựng năm […], được trùng tu vào các năm […]. Nhà thờ gồm […] gian, bên trong đặt bàn thờ thuỷ tổ, bài vị các cụ và các đồ thờ truyền lại. Việc hương khói do ông […] (trưởng họ) cùng ông […] (thủ từ) đảm nhiệm. Mọi người con trong họ khi về quê đều có bổn phận thắp hương nhà thờ trước khi về nhà.
 
-2. Hội đồng gia tộc
+## 2. Hội đồng gia tộc
 
 Hội đồng gia tộc gồm trưởng họ, các trưởng chi, trưởng phái, đại diện thanh niên và phụ nữ, do toàn họ bầu theo nhiệm kỳ […] năm. Hội đồng chịu trách nhiệm điều hành việc họ, giữ quỹ, tổ chức giỗ tổ, giải quyết các việc chung và giữ gìn tài liệu gia phả. Danh sách Hội đồng hiện nay: […].
 
-3. Các lễ cúng chính và văn khấn
+## 3. Các lễ cúng chính và văn khấn
 
 Trong năm, họ có các kỳ lễ lớn: giỗ tổ vào ngày […] âm lịch; lễ Tết Nguyên đán; rằm tháng Giêng; tiết Thanh minh (tảo mộ); rằm tháng Bảy; Tết Trùng cửu. Các kỳ lễ đều do trưởng họ làm chủ lễ, con cháu các chi về dâng hương, đóng góp theo khả năng. Trước khi cúng, trưởng họ đọc văn khấn báo cáo với tổ tiên về việc họ trong năm, cầu mong tổ tiên phù hộ con cháu bình yên, làm ăn thuận lợi, học hành tiến bộ.
 
-4. Ruộng hương hỏa và quỹ họ
+## 4. Ruộng hương hỏa và quỹ họ
 
 Xưa, họ có […] sào ruộng hương hỏa giao cho […] canh tác, hoa lợi dùng vào việc cúng giỗ. Nay quỹ họ do con cháu đóng góp tự nguyện, giao thủ quỹ quản lý, công khai thu chi mỗi kỳ họp họ.
 
-5. Mộ phần
+## 5. Mộ phần
 
 Mộ thuỷ tổ và các cụ đời đầu đặt tại […]. Các chi có khu mộ riêng, ghi trong mục Mộ phần của sổ này. Mỗi dịp Thanh minh, con cháu cùng nhau phát quang, sửa sang mồ mả.
 
-6. Người học vị và các quan hệ cưới gả
+## 6. Người học vị và các quan hệ cưới gả
 
 Danh sách người có học vị, người có công với quê hương đất nước và bảng quan hệ cưới gả với các dòng họ khác được tổng hợp ở các mục tiếp theo của sổ.
 
-7. Tiểu sử nhân vật tiêu biểu
+## 7. Tiểu sử nhân vật tiêu biểu
 
 Những người có đóng góp nổi bật cho dòng họ và quê hương: cụ […] (đời […]), […, hành trạng tóm tắt]; ông […] (đời […]), […]; bà […] (đời […]), […]. Mỗi người ghi ngắn gọn họ tên, năm sinh – mất, quê quán, quá trình học tập, công tác và những việc đáng nhớ.`,
-    phu_khao: `1. Địa chí quê hương
+    phu_khao: `## 1. Địa chí quê hương
 
 Quê hương họ {họ} là vùng […], thuộc […]. Xưa gọi là […], đến thời […] đổi thành […], nay thuộc xã […]. Đây là vùng đất bằng phẳng, có sông […] bồi đắp phù sa, khí hậu [nóng ẩm, bốn mùa rõ rệt], cư dân sống chủ yếu bằng nghề nông, cấy lúa nước, trồng màu, kết hợp chăn nuôi và nghề phụ.
 
-2. Đình, chùa, miếu mạo
+## 2. Đình, chùa, miếu mạo
 
 Đình làng thờ thành hoàng […], xây dựng từ thời […], hằng năm mở hội vào ngày […]. Chùa […] là nơi sinh hoạt tín ngưỡng của bà con, được trùng tu năm […]. Ngoài ra còn có miếu […] thờ […]. Con cháu trong họ từ xưa đã tham gia đóng góp, giữ gìn các công trình này.
 
-3. Chợ, bến, đường làng
+## 3. Chợ, bến, đường làng
 
 Chợ […] họp vào các ngày […]; bến đò […] nối làng với bên kia sông; con đường liên thôn […] là lối đi quen thuộc của nhiều thế hệ.
 
-4. Nghề truyền thống và đặc sản
+## 4. Nghề truyền thống và đặc sản
 
 Ngoài nghề nông, làng còn có nghề […], sản vật nổi tiếng là […], được nhiều nơi biết đến. Các nghề này góp phần nuôi sống nhiều gia đình trong họ.
 
-5. Bản đồ và tư liệu
+## 5. Bản đồ và tư liệu
 
 Bản đồ xóm ấp (vẽ tay hoặc lấy từ bản đồ trực tuyến), bản đồ khu mộ tổ, ảnh nhà thờ họ, câu đối, bia ký và các tài liệu khác được lưu kèm để con cháu tra cứu.`,
   },
@@ -174,42 +174,42 @@ Tư liệu được tập hợp từ sắc phong, bằng cấp, bia ký, văn t�
 […], ngày […] tháng […] năm […]
 Thừa mệnh Hội đồng gia tộc họ {họ}
 Ban biên soạn`,
-    phaky: `1. Phát tích và tổ quán
+    phaky: `## 1. Phát tích và tổ quán
 
 Họ {họ} định cư tại […] từ khoảng năm […]. Vị tổ khai khoa là cụ […], sinh năm […], thuở nhỏ nổi tiếng thông minh, chăm học. Năm […], cụ đỗ […] khoa […], sau được bổ làm […], nổi tiếng thanh liêm, gần dân. Lúc cáo quan về quê, cụ mở lớp dạy học, nhiều học trò trong vùng thành đạt. Cụ bà là […], nổi tiếng đảm đang, giữ vững nếp nhà để cụ yên tâm theo đuổi việc học và việc nước.
 
-2. Truyền thống khoa bảng
+## 2. Truyền thống khoa bảng
 
 Từ cụ tổ khai khoa, qua các đời, họ {họ} có […] vị đỗ đại khoa, […] vị đỗ cử nhân, […] vị đỗ tú tài; thời hiện đại có […] người đạt học vị tiến sĩ, […] thạc sĩ, […] nhà giáo, nhà nghiên cứu, bác sĩ, kỹ sư. Nhiều người giữ trọng trách trong bộ máy nhà nước và các cơ quan khoa học, giáo dục. Danh sách chi tiết ghi ở phần ngoại phả và Bảng vàng.
 
-3. Gia phong
+## 3. Gia phong
 
 Gia phong họ {họ} có mấy điều cốt lõi: trọng chữ nghĩa, trọng đạo làm người; học để làm người trước, làm quan sau; làm quan phải thanh liêm, làm dân phải thật thà; con cháu hơn người thì không kiêu, kém người thì không nản. Mỗi gia đình trong họ đều cố gắng cho con em học hành đến nơi đến chốn, dù hoàn cảnh khó khăn đến đâu.
 
-4. Quỹ khuyến học
+## 4. Quỹ khuyến học
 
 Để nối tiếp truyền thống, họ lập quỹ khuyến học từ năm […], do con cháu thành đạt đóng góp, dùng để thưởng các cháu đạt thành tích học tập giỏi, hỗ trợ các cháu có hoàn cảnh khó khăn. Mỗi dịp giỗ tổ, họ tổ chức tuyên dương và trao thưởng cho các cháu.
 
-5. Đặc điểm và phương hướng
+## 5. Đặc điểm và phương hướng
 
 Dòng họ có đặc điểm nổi bật là hiếu học và biết đùm bọc nhau để cùng đi lên; đồng thời cũng cần tránh tâm lý chỉ coi trọng bằng cấp mà xem nhẹ việc rèn đức. Phương hướng sắp tới: duy trì và mở rộng quỹ khuyến học, lưu giữ sắc phong, hiện vật của tiền nhân, tuyên dương con cháu đỗ đạt hằng năm, xây dựng dòng họ văn hoá, hiếu học.`,
-    ngoai_pha: `1. Nhà thờ họ
+    ngoai_pha: `## 1. Nhà thờ họ
 
 Nhà thờ họ {họ} toạ lạc tại […], nơi lưu giữ các sắc phong, bằng khen, câu đối và bài vị các bậc tiền nhân đỗ đạt. Các hiện vật quan trọng gồm: […]. Việc trông coi, hương khói do ông […] đảm nhiệm.
 
-2. Các lễ cúng chính và văn khấn
+## 2. Các lễ cúng chính và văn khấn
 
 Hằng năm, họ tổ chức giỗ tổ vào ngày […] âm lịch, kết hợp tuyên dương con cháu đỗ đạt và khen thưởng học sinh giỏi. Lễ cúng gồm dâng hương, đọc văn khấn do trưởng họ đảm nhiệm, báo cáo với tổ tiên các việc trong năm và cầu mong con cháu học hành tấn tới. Ngoài ra còn các dịp Tết, Thanh minh, rằm tháng Bảy.
 
-3. Danh sách người có học vị
+## 3. Danh sách người có học vị
 
 Người đỗ đạt, có học vị và thành tích học tập nổi bật của dòng họ được ghi trong Bảng vàng của sổ này, gồm họ tên, học vị, năm đạt được và nơi công tác. Con cháu đạt học vị mới xin báo cho trưởng họ để được ghi bổ sung.
 
-4. Mộ phần
+## 4. Mộ phần
 
 Mộ các bậc đỗ đạt đặt tại […], đã được tu bổ năm […]; nhiều bia còn khắc rõ chức tước và hành trạng. Mộ các chi khác ghi trong mục Mộ phần.
 
-5. Quan hệ cưới gả
+## 5. Quan hệ cưới gả
 
 Dòng họ có nhiều đời kết thông gia với các gia đình hiếu học trong vùng như […]. Các quan hệ này được tổng hợp trong bảng cưới gả.`,
     phu_khao: `Quê hương họ {họ} từ lâu được biết đến là vùng đất hiếu học. Ở đây có văn chỉ thờ […], xây dựng năm […], nơi các bậc khoa bảng trong làng, trong tổng làm lễ vào các dịp xuân thu nhị kỳ. Trường học xưa của làng do cụ […] mở, nhiều học trò sau này đỗ đạt, làm quan.
@@ -233,53 +233,53 @@ Ban biên soạn đã đến thăm các cơ sở làm nghề, ghi chép lời k�
 
 […], ngày […] tháng […] năm […]
 Ban biên soạn gia phả họ {họ}`,
-    phaky: `1. Tổ họ và nguồn gốc nghề
+    phaky: `## 1. Tổ họ và nguồn gốc nghề
 
 Tổ họ {họ} là cụ […], đến làng […] vào khoảng năm […]. Theo truyền khẩu, cụ vốn là thợ giỏi nghề […], được học từ […], về sau mang nghề về quê hương và truyền dạy cho con cháu. Từ đó nghề trở thành nghề gia truyền của dòng họ, rồi lan ra cả làng. Cụ được con cháu và dân làng suy tôn là [tổ nghề / thành hoàng làng].
 
-2. Quá trình phát triển của nghề
+## 2. Quá trình phát triển của nghề
 
 Thuở đầu, nghề chỉ làm theo hộ gia đình, sản phẩm dùng trong làng và bán ở chợ […]. Qua các thời kỳ, nghề lúc thịnh lúc suy: thời […] sản phẩm được nhiều nơi tìm mua; thời kỳ chiến tranh, nghề bị gián đoạn, nhiều gia đình phải đổi nghề; từ khi đổi mới, nghề dần hồi sinh, có thêm máy móc và thị trường. Hiện nay họ có […] hộ còn làm nghề, trong đó […] cơ sở sản xuất lớn.
 
-3. Những người thợ giỏi
+## 3. Những người thợ giỏi
 
 Các đời trong họ có nhiều người thợ nổi tiếng: cụ […] (đời […]) nổi danh với […]; ông […] (đời […]) cải tiến […] giúp sản phẩm bền đẹp hơn; bà […] giữ bí quyết […] và truyền cho con dâu, con gái. Một số người được công nhận là nghệ nhân, thợ giỏi: […].
 
-4. Gia phong của người làm nghề
+## 4. Gia phong của người làm nghề
 
 Thợ họ {họ} giữ mấy điều răn: làm nghề phải chính trực, không gian dối chất lượng; giữ chữ tín với khách hàng; học nghề phải chịu khó, không giấu nghề với con cháu nhưng không truyền cho kẻ bất nhân; sản phẩm đã làm ra phải có tên, có dấu của người làm ra nó.
 
-5. Phương hướng
+## 5. Phương hướng
 
 Dòng họ mong muốn giữ gìn nghề cha ông, đào tạo lớp trẻ kế tục, lưu giữ dụng cụ và sản phẩm tiêu biểu, ghi lại bí quyết nghề thành tài liệu, đồng thời mở rộng thị trường, xây dựng thương hiệu chung của làng nghề, vừa giữ cốt cách truyền thống vừa phù hợp thời đại.`,
-    ngoai_pha: `1. Nhà thờ họ và đền thờ tổ nghề
+    ngoai_pha: `## 1. Nhà thờ họ và đền thờ tổ nghề
 
 Nhà thờ họ {họ} toạ lạc tại […]. Ngoài việc thờ tổ tiên, dòng họ còn thờ tổ nghề tại […], nơi lưu giữ những dụng cụ cổ, mẫu sản phẩm đầu tiên và bài vị các bậc thợ giỏi.
 
-2. Lễ cúng tổ nghề
+## 2. Lễ cúng tổ nghề
 
 Hằng năm vào ngày […] âm lịch, họ tổ chức lễ cúng tổ nghề. Trước lễ, các hộ làm nghề dọn dẹp lò, xưởng, gác tạm việc sản xuất; ngày lễ có dâng hương, đọc văn khấn cầu mong nghề nghiệp phát đạt, thợ thầy bình an, sản phẩm tốt đẹp. Sau lễ, mọi người cùng ăn cỗ, chia sẻ kinh nghiệm, trao đổi về việc làm ăn.
 
-3. Hội đồng gia tộc
+## 3. Hội đồng gia tộc
 
 Hội đồng gia tộc gồm trưởng họ và đại diện các chi, có thêm tổ trưởng nghề chịu trách nhiệm giữ gìn bí quyết, hướng dẫn thợ mới và giải quyết việc chung về nghề. Danh sách: […].
 
-4. Mộ phần và ngày giỗ
+## 4. Mộ phần và ngày giỗ
 
 Mộ tổ và các cụ thợ cả đặt tại […]. Ngày giỗ các cụ được ghi trong danh sách ngày giỗ ở các trang sau.
 
-5. Quan hệ cưới gả
+## 5. Quan hệ cưới gả
 
 Dòng họ có nhiều đời thông gia với các gia đình làm nghề cùng làng, tạo nên mối liên kết bền chặt về cả nghề lẫn tình. Chi tiết xem bảng cưới gả.`,
-    phu_khao: `1. Nghề truyền thống
+    phu_khao: `## 1. Nghề truyền thống
 
 Nghề […] của làng gồm các công đoạn chính: […]. Dụng cụ chủ yếu: […]. Nguyên liệu lấy từ […]. Sản phẩm tiêu biểu: […], có đặc điểm […] khiến người mua dễ nhận ra. Một số bí quyết được giữ trong dòng họ: […].
 
-2. Địa chí làng nghề
+## 2. Địa chí làng nghề
 
 Làng […] nằm ở […], xưa thuộc […], có sông […] chảy qua thuận lợi cho việc chuyên chở. Dân cư chủ yếu làm nghề, ngoài ra còn trồng trọt, chăn nuôi nhỏ.
 
-3. Đình, miếu và chợ
+## 3. Đình, miếu và chợ
 
 Đình làng thờ […], miếu thờ tổ nghề […]. Chợ […] họp vào ngày […], là nơi tiêu thụ sản phẩm của làng từ xưa. Hội làng vào ngày […] có trình diễn nghề, thi tay nghề và rước tổ nghề.`,
   },
@@ -299,7 +299,7 @@ Bản dịch này không thay thế bản gốc. Bản gốc xin được giữ 
 […], ngày […] tháng […] năm […]
 Thừa mệnh Hội đồng gia tộc họ {họ}
 Ban biên soạn`,
-    phaky: `PHẦN MỘT – GIA PHẢ CỔ (BẢN DỊCH)
+    phaky: `## PHẦN MỘT – GIA PHẢ CỔ (BẢN DỊCH)
 
 Gia phả cổ do cụ […] soạn năm […], gồm […] tờ, viết bằng chữ Hán trên giấy dó, hiện lưu tại […]. Nội dung bản gốc có thể tóm lược như sau: mở đầu là lời tựa của người soạn, nói về ý nghĩa của việc lập phả, sau đó ghi lai lịch của thuỷ tổ, nơi định cư ban đầu, rồi thế thứ các đời, chức tước, ngày sinh, ngày mất, nơi chôn cất của từng người, cuối cùng là lời dặn dò con cháu.
 
@@ -307,41 +307,41 @@ Gia phả cổ do cụ […] soạn năm […], gồm […] tờ, viết bằng 
 
 Khi đối chiếu bản gốc với thực tế, ban biên soạn nhận thấy một số điểm cần lưu ý: tên một số địa danh trong phả đã thay đổi so với hiện nay (ví dụ làng […] nay là […]); một số năm tháng ghi theo niên hiệu cũ, đã được quy đổi sang dương lịch và ghi chú trong ngoặc; có vài trang bị mối mọt, đã được bổ sung theo lời kể của các cụ.
 
-PHẦN HAI – NỐI TIẾP CÁC ĐỜI SAU
+## PHẦN HAI – NỐI TIẾP CÁC ĐỜI SAU
 
 Từ đời […] trở đi, thế thứ được ghi theo lời kể của các bậc cao niên, hệ thống mồ mả, bài vị và giấy tờ còn lại. Dòng họ hiện có […] đời, chia thành các chi […]. Các chi ngày càng mở rộng, con cháu sinh sống ở nhiều nơi.
 
 Truyền thống của dòng họ vẫn được giữ gìn: kính trọng tổ tiên, lo việc thờ cúng, chăm lo mồ mả, chú trọng học hành, sống hoà thuận với xóm giềng. Nhiều người trong họ đã trưởng thành trong lao động, học tập, chiến đấu, đóng góp cho quê hương đất nước.
 
 Phương hướng: bảo quản bản gốc bằng cách số hoá, bổ sung đầy đủ các đời sau, đưa lên sổ gia phả điện tử để con cháu ở xa cũng xem được.`,
-    ngoai_pha: `1. Bản gia phả gốc và các tài liệu cổ
+    ngoai_pha: `## 1. Bản gia phả gốc và các tài liệu cổ
 
 Bản gia phả cổ viết chữ Hán hiện được cất giữ tại […], do ông […] chịu trách nhiệm bảo quản. Ngoài ra, dòng họ còn giữ: sắc phong […], văn bia […], địa bạ […]. Các tài liệu này đã được chụp ảnh, số hoá và lưu bản sao tại […].
 
-2. Nhà thờ họ
+## 2. Nhà thờ họ
 
 Nhà thờ họ toạ lạc tại […], xây dựng từ […] và được trùng tu năm […]. Bên trong có bàn thờ thuỷ tổ, hoành phi, câu đối ghi công đức tổ tiên. Nội dung các hoành phi, câu đối đã được dịch nghĩa: […].
 
-3. Lễ cúng và văn khấn
+## 3. Lễ cúng và văn khấn
 
 Hằng năm, họ giỗ tổ vào ngày […] âm lịch và cúng các dịp Tết, Thanh minh, rằm tháng Bảy. Văn khấn do trưởng họ đọc, theo bản truyền lại từ đời trước và đã được chuyển sang tiếng Việt để con cháu hiểu: […].
 
-4. Mộ phần
+## 4. Mộ phần
 
 Mộ thuỷ tổ và các cụ đời đầu đặt tại […]; một số ngôi mộ đã di dời hoặc thất lạc, ban biên soạn đã cố gắng tìm lại, kết quả ghi trong mục Mộ phần.
 
-5. Quan hệ cưới gả và người học vị
+## 5. Quan hệ cưới gả và người học vị
 
 Các quan hệ thông gia với các dòng họ trong vùng và danh sách người có học vị, chức tước từ gia phả cổ đến nay được tổng hợp ở các bảng tiếp theo.`,
-    phu_khao: `Địa chí và địa danh
+    phu_khao: `## Địa chí và địa danh
 
 Gia phả cổ ghi nơi định cư của tổ tiên là […]. Đối chiếu với địa danh hiện nay: […] nay thuộc […]. Qua các thời kỳ, đơn vị hành chính đã đổi tên nhiều lần: thời […] gọi là […], thời […] gọi là […], từ năm […] là […].
 
-Đình, chùa, miếu mạo
+## Đình, chùa, miếu mạo
 
 Làng có đình thờ […], chùa […], miếu […]. Theo gia phả cổ, các cụ trong họ đã có công tạo dựng và đóng góp tu bổ, được ghi trên bia: […].
 
-Nghề truyền thống và đời sống
+## Nghề truyền thống và đời sống
 
 Dân làng chủ yếu làm nông, kết hợp nghề phụ […]. Phong tục của làng: […].`,
   },
@@ -365,55 +365,55 @@ Cuốn phả ghi số đời tính từ thuỷ tổ, năm sinh – mất trong n
 […], ngày […] tháng […] năm […]
 Thừa mệnh bà con trong họ
 Người chủ trì: […]`,
-    phaky: `1. Nguồn tư liệu
+    phaky: `## 1. Nguồn tư liệu
 
 Do dòng họ chưa có gia phả gốc nên bộ phả này được dựng từ các nguồn: lời kể của các cụ […] (sinh năm […]), […] và […]; hệ thống mồ mả tại […]; bài vị trên bàn thờ các gia đình; văn tự mua bán, chia ruộng đất; sổ hộ tịch và giấy tờ tuỳ thân; các tấm ảnh cũ và giấy khen, bằng khen còn giữ được.
 
-2. Gốc gác của dòng họ
+## 2. Gốc gác của dòng họ
 
 Theo lời kể truyền miệng, tổ tiên họ {họ} xưa ở […], vào khoảng năm […] thì dời đến […] sinh sống. Người xa nhất mà con cháu còn nhớ được là cụ […] và cụ bà […]. Do thiếu tài liệu, chưa thể biết rõ hơn về các đời trước đó; nếu sau này tìm thấy thêm thông tin, xin bổ sung vào bản phả.
 
 Những chỗ lời kể chưa thống nhất: về nơi sinh của cụ […] có người nói ở […], người nói ở […]; chúng tôi ghi theo […] vì […]. Về năm mất của cụ […], ghi theo bia mộ là […], còn lời kể là […].
 
-3. Cuộc sống qua các đời
+## 3. Cuộc sống qua các đời
 
 Các đời đầu chủ yếu làm nông, sống nhờ ruộng vườn, nhiều khi thiếu đói vì thiên tai, chiến tranh. Sang đời […], một số người làm nghề […], một số đi bộ đội, đi làm xa. Từ đời […], con cháu học hành nhiều hơn, có người làm giáo viên, bác sĩ, kỹ sư, cán bộ, có người đi làm ăn xa ở […].
 
-4. Truyền thống
+## 4. Truyền thống
 
 Dòng họ giữ nếp thờ cúng tổ tiên, giỗ chạp đầy đủ, anh em hoà thuận, xóm giềng hoà mục. Trong các cuộc kháng chiến, có […] người con của họ tham gia, […] người đã hy sinh. Con cháu luôn nhắc nhau sống tử tế, chăm chỉ làm ăn, thương yêu đùm bọc.
 
-5. Phương hướng
+## 5. Phương hướng
 
 Bộ phả mới chỉ là bước đầu. Chúng tôi mong tiếp tục tìm kiếm và kết nối các nhánh còn thất lạc, bổ sung thông tin cho các đời, ghi lại ảnh và câu chuyện của từng người, và duy trì việc cập nhật gia phả hằng năm vào dịp giỗ tổ.`,
-    ngoai_pha: `1. Việc thờ cúng
+    ngoai_pha: `## 1. Việc thờ cúng
 
 Dòng họ chưa có nhà thờ chung nên việc thờ cúng đặt tại nhà ông […] (trưởng chi). Ngày giỗ tổ chung do bà con thống nhất là […] âm lịch, tổ chức luân phiên tại nhà các chi. Mỗi năm có các dịp lễ chính: Tết Nguyên đán, Thanh minh, rằm tháng Bảy và giỗ tổ. Dự định của dòng họ là góp quỹ xây nhà thờ họ khi điều kiện cho phép.
 
-2. Quỹ họ
+## 2. Quỹ họ
 
 Quỹ họ do con cháu đóng góp tự nguyện, giao ông/bà […] giữ, thu chi công khai và báo cáo trong mỗi kỳ giỗ tổ.
 
-3. Mộ phần
+## 3. Mộ phần
 
 Các khu mộ đã tìm thấy: […] (ghi rõ vị trí và tên người trên bia). Những ngôi mộ chưa tìm được: […]. Các ngôi mộ đã di dời hoặc cải táng: […]. Dòng họ mong bà con ai biết nơi chôn cất của các cụ thì báo lại để ghi vào sổ.
 
-4. Danh sách ngày giỗ
+## 4. Danh sách ngày giỗ
 
 Ngày giỗ của các cụ và những người đã khuất được lập thành danh sách ở các trang sau, để con cháu biết mà thắp hương, về dự đầy đủ.
 
-5. Quan hệ cưới gả
+## 5. Quan hệ cưới gả
 
 Các mối quan hệ thông gia của dòng họ được ghi trong bảng cưới gả. Nhờ đó, con cháu biết mình có họ hàng bên ngoại với những dòng họ nào, để giữ tình thân và tránh kết hôn trong phạm vi ba đời.`,
-    phu_khao: `Địa chí xóm ấp
+    phu_khao: `## Địa chí xóm ấp
 
 Nơi dòng họ sinh sống hiện nay là […], thuộc xã […], huyện […]. Theo lời các cụ, vùng này xưa gọi là […], có […] hộ dân, phần lớn làm nông. Phía đông giáp […], phía tây giáp […]; có con sông/ngòi […] chảy qua, là nguồn nước tưới tiêu và đường đi lại.
 
-Đình, miếu, chợ, bến đò
+## Đình, miếu, chợ, bến đò
 
 Làng có đình thờ […], miếu thờ […]. Chợ […] họp vào các buổi sáng, bến đò […] là nơi qua lại của bà con. Ngày hội làng vào […], con cháu họ {họ} thường tham gia rước kiệu và đóng góp công sức.
 
-Các dòng họ cùng cư trú và nghề truyền thống
+## Các dòng họ cùng cư trú và nghề truyền thống
 
 Cùng sinh sống ở đây còn có các họ […]. Dân làng có nghề […], là nguồn thu nhập thêm của nhiều gia đình trong họ.`,
   },

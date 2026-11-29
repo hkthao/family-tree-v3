@@ -49,6 +49,7 @@ import "family-chart/styles/family-chart.css";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
+import { postExcerpt } from "@/lib/postMarkdown";
 /**
  * /share/:token — read-only family tree for anonymous viewers. Calls the
  * Edge Function, which has already masked living persons' sensitive data.
@@ -650,8 +651,8 @@ function HeritagePanel({ data }: { data: ShareViewPayload }) {
             </p>
             {h.summary && <p className="text-sm font-medium">{h.summary}</p>}
             {h.body && (
-              <p className="whitespace-pre-line text-sm text-muted-foreground">
-                {h.body}
+              <p className="text-sm text-muted-foreground">
+                {postExcerpt(h.body, 400)}
               </p>
             )}
           </div>

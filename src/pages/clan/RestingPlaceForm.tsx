@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -30,7 +30,6 @@ import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { queryKeys } from "@/lib/queries/keys";
@@ -62,6 +61,9 @@ interface StagedOccupant {
   gender: "M" | "F";
   occupantId: string | null; // set if already saved (edit mode)
 }
+
+// Trình soạn / xem Markdown nặng → chỉ nạp khi cần.
+const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export default function RestingPlaceForm({
   embedded,
@@ -460,15 +462,21 @@ export default function RestingPlaceForm({
             </div>
           </div>
 
-          <Textarea
-            id="notes"
-            label={t`Ghi chú`}
-            icon={<IconScroll />}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            rows={3}
-            placeholder={t`vd: năm cải táng, người trông coi, lối vào, ghi chú dòng tộc…`}
-          />
+          <div className="space-y-1.5">
+            <Label htmlFor="notes" className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
+              <IconScroll />
+              {t`Ghi chú`}
+            </Label>
+            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+              <MarkdownEditor
+                value={notes}
+                onChange={(v) => setNotes(v.slice(0, 5000))}
+                height={340}
+                preview="edit"
+                placeholder={t`vd: năm cải táng, người trông coi, lối vào, ghi chú dòng tộc… (hỗ trợ Markdown)`}
+              />
+            </Suspense>
+          </div>
 
           {/* Người an nghỉ */}
           <div className="space-y-2">

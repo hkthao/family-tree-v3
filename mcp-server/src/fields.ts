@@ -64,7 +64,7 @@ export const PERSON_FIELDS: Record<string, FieldDef> = {
   death_anniv_lunar_is_leap: bool("Giỗ rơi vào tháng nhuận"),
   birth_place: text("Nơi sinh"),
   burial_place: text("Nơi an táng"),
-  bio: text("Tiểu sử / ghi chú dài", 20000),
+  bio: text("Tiểu sử / ghi chú dài. Viết bằng Markdown: \"## Mục\" cho tiêu đề, \"- ý\" hoặc \"1. ý\" cho danh sách, \"> lời\" trích dẫn, **đậm**; đoạn cách nhau một dòng trống. Chữ thường không ký hiệu vẫn hiển thị bình thường", 20000),
   birth_order: int("Con thứ mấy trong gia đình (1 = con cả)", 1, 99),
   lifespan_years: int("Hưởng thọ (tuổi), chỉ cho người đã mất", 0, 150),
   branch_id: { kind: "uuid", nullable: true, description: "Id chi/nhánh (từ list_branches); null = bỏ khỏi chi" },

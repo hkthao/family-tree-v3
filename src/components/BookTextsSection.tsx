@@ -7,14 +7,14 @@ import {
   IconScroll,
 } from "@/components/icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { BOOK_TEMPLATES, fillTemplate } from "@/lib/bookTemplates";
 import { useConfirm } from "@/components/ConfirmDialog";
 import {
@@ -27,6 +27,9 @@ import {
 
 import { t, msg } from "@lingui/core/macro";
 const EMPTY = EMPTY_BOOK_TEXTS;
+// Trình soạn / xem Markdown nặng → chỉ nạp khi mở form.
+const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 type TextKey = "preface" | "phaky" | "ngoai_pha" | "phu_khao";
 
@@ -56,7 +59,7 @@ const FIELDS: {
     key: "phaky",
     placeholder: msg`Thuỷ tổ và tổ quán; các chi, các đời; truyền thống lao động, văn hoá, học tập, yêu nước; đặc điểm và phương hướng của dòng họ…`,
     label: msg`Phả ký`,
-    hint: msg`Lịch sử dòng họ: phát tích, vị tổ khai cơ và tiểu sử; tổ quán (địa lý, lịch sử xóm ấp, đình miếu); truyền thống lao động, văn hoá, yêu nước; đặc điểm dòng họ và phương hướng xây dựng dòng họ văn hoá. Số liệu nam/nữ, số đời, từng chi được sổ tự thêm từ dữ liệu. Xuống dòng để tách đoạn.`,
+    hint: msg`Lịch sử dòng họ: phát tích, vị tổ khai cơ và tiểu sử; tổ quán (địa lý, lịch sử xóm ấp, đình miếu); truyền thống lao động, văn hoá, yêu nước; đặc điểm dòng họ và phương hướng xây dựng dòng họ văn hoá. Số liệu nam/nữ, số đời, từng chi được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown (## tiêu đề, - danh sách, > trích dẫn, **đậm**); xuống dòng để tách đoạn.`,
     rows: 14,
   },
   {
@@ -207,17 +210,24 @@ export function BookTextsSection({
     >
       {FIELDS.map((f) => (
         <div key={f.key} className="space-y-1.5">
-          <Label htmlFor={`book-${f.key}`}>{f.label}</Label>
+          <Label htmlFor={`book-${f.key}`} className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
+            {FIELD_ICON[f.key]}
+            {f.label}
+          </Label>
           <p className="text-xs text-muted-foreground">{f.hint}</p>
-          <Textarea
-            id={`book-${f.key}`}
-            icon={FIELD_ICON[f.key]}
-            rows={f.rows}
-            placeholder={f.placeholder}
-            value={form[f.key] ?? ""}
-            disabled={!canEdit}
-            onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-          />
+          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+            {canEdit ? (
+              <MarkdownEditor
+                value={form[f.key] ?? ""}
+                onChange={(v) => setForm({ ...form, [f.key]: v })}
+                height={Math.max(380, f.rows * 36)}
+                preview="edit"
+                placeholder={f.placeholder}
+              />
+            ) : (
+              <MarkdownView source={normalizePostMarkdown(form[f.key] ?? "")} />
+            )}
+          </Suspense>
           {templatePicker(f.key)}
         </div>
       ))}

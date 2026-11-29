@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Article, ArticleHeader, ArticleProse } from "@/components/Article";
 import type { ChipTone } from "@/components/Chip";
 import { IconGlobe } from "@/components/icons";
@@ -9,6 +10,9 @@ import type {
 } from "@/lib/queries/announcements";
 
 import { t } from "@lingui/core/macro";
+
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 export const ANNOUNCEMENT_TONE: Record<AnnouncementLevel, ChipTone> = {
   info: "info",
@@ -64,7 +68,11 @@ export function AnnouncementPanel({
             ]}
           />
           <div className="mt-5">
-            <ArticleProse>{row.body}</ArticleProse>
+            <div className="site-prose break-words">
+              <Suspense fallback={<ArticleProse>…</ArticleProse>}>
+                <MarkdownView source={normalizePostMarkdown(row.body)} />
+              </Suspense>
+            </div>
           </div>
         </Article>
       </div>

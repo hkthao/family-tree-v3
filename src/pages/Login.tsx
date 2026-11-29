@@ -220,6 +220,7 @@ export default function Login() {
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder={t`Mật khẩu (tối thiểu 8 ký tự)`}
                 />
                 <div className="text-right">
                   <Link

@@ -770,6 +770,7 @@ async function biographySources(c: Ctx, a: Args): Promise<string> {
     "",
     "HƯỚNG DẪN SOẠN:",
     "- Viết tiếng Việt, giọng trang trọng, ấm áp như tiểu sử trong sổ gia phả; 3–6 đoạn, theo trình tự thời gian (gốc gác → tuổi trẻ → lập gia đình, nghề nghiệp → về già → lời nhắc con cháu). Tối đa 4000 ký tự.",
+    "- ĐỊNH DẠNG: viết bằng Markdown như app hiển thị — mục lớn dùng \"## Tiêu đề\" (vd ## Tóm lược, ## Gia quyến), danh sách \"- ý\" hoặc \"1. ý\", trích dẫn \"> lời\", **đậm** cho tên/mốc quan trọng; các đoạn cách nhau MỘT DÒNG TRỐNG. Không dùng HTML, không chèn ảnh. Tiểu sử ngắn có thể chỉ là các đoạn chữ thường.",
     "- Mỗi chi tiết lấy từ đóng góp ghi nguồn [n] ngay sau câu. Dữ kiện đã ghi trong gia phả không cần nguồn.",
     "- Không bịa. Chi tiết chỉ một người kể hoặc nghe kể lại thì viết 'theo lời kể của …'. Hai nguồn mâu thuẫn thì nêu cả hai, KHÔNG tự chọn — để người quản lý quyết.",
     "- Không đưa chi tiết riêng tư của người còn sống (địa chỉ, số điện thoại, bệnh tật, chuyện nhạy cảm).",

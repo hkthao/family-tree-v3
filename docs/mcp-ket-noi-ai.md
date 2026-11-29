@@ -60,6 +60,18 @@ Mỗi mục có `list_*` (đọc, mọi gói; truyền `id` để đọc một m
 | Liên kết dòng họ | `list_clan_links` (lọc `status`), `get_clan_link` (liên kết đã xác nhận kèm người ở bên kia; đề nghị do họ này gửi kèm mã mời), `create_clan_link` (quản trị đề nghị liên kết một người của họ này với dòng họ khác — trả **mã mời** để đưa cho quản trị bên kia; chưa xác nhận thì chưa có hiệu lực), `create_clan_link_from_token` (bên nhận xác nhận bằng mã, gắn một người của họ mình), `set_clan_link_status` (đồng ý đề nghị gửi thẳng tới họ này), `delete_clan_link` (huỷ đề nghị còn chờ / gỡ liên kết đã xác nhận — giữ lịch sử, cần `confirm`). Loại liên kết: `same_person` (thông gia), `ancestor_of`, `descendant_of`, `related`. Chỉ quản trị dòng họ mới ghi được (RLS); tool KHÔNG gửi email thông báo như app |
 | Bản đồ | `map_stats` (chỉ đọc: số người/mộ/di sản theo tỉnh, không có tên hay địa chỉ) |
 
+**Cách nhập nội dung dài (Markdown).** Các trường văn bản dài hiển thị bằng Markdown, AI nên viết đúng cú pháp sau (không HTML):
+
+| Trường | Cú pháp |
+|---|---|
+| Bảng tin `body` · Di sản `body` · Tiểu sử `bio` · Sổ gia phả (`update_book_texts`: lời nói đầu, phả ký, ngoại phả, phụ khảo) | `## Tiêu đề mục`, `- ý` hoặc `1. ý`, `> trích dẫn`, `**đậm**`; các đoạn cách nhau **một dòng trống** |
+| Ảnh trong bài Bảng tin | `![mô tả](https://…)` — chỉ link https; ảnh đầu tiên làm ảnh bìa |
+| Ảnh Di sản / Mộ phần / Phòng ký ức | chỉ qua tool `add_*_photo` / `add_memory_room_item` với `image_url` https — **không upload** file |
+| Thông báo hệ thống `body` (`admin_create/update_announcement`) · Ghi chú Mộ phần `notes` | cùng cú pháp trên |
+| Mô tả ngắn, tiêu đề, ghi chú chi họ, ghi chú quỹ… | chữ thường, không Markdown |
+
+Chữ thường không ký hiệu vẫn hiển thị bình thường. Trong sổ PDF, `##` thành tiêu đề, `- ` thành gạch đầu dòng, `> ` thành trích dẫn, `**đậm**` in đậm; ảnh và liên kết trong nội dung sổ bị bỏ.
+
 **Phân quyền (hai lớp, kiểm bằng `src/test/queries/mcp-resources-perm.test.ts` với phiên đăng nhập thật):**
 - Gói token: tool ghi chỉ gói `write`/`admin` thấy và gọi được; `read`/`propose` chỉ thấy tool đọc.
 - RLS của app theo VAI TRÒ THẬT của chủ token: Bảng vàng, Quỹ họ, Di sản, Mộ phần, Phòng ký ức, Ảnh ghép, Dòng thời gian cần quyền biên tập

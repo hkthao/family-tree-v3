@@ -1,9 +1,30 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-import { parseBio } from "@/lib/bio";
+import { hasBioMarkdown, parseBio } from "@/lib/bio";
 
 import { t } from "@lingui/core/macro";
 export { bioToPlainText, parseBio } from "@/lib/bio";
+
+/** **đậm**, *nghiêng*, [chữ](https://…) trong một dòng tiểu sử. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\*\*.+?\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\(https:\/\/[^\s)]+\))/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        let m: RegExpExecArray | null;
+        if ((m = /^\*\*(.+)\*\*$/.exec(p))) return <strong key={i}>{m[1]}</strong>;
+        if ((m = /^\*(.+)\*$/.exec(p))) return <em key={i}>{m[1]}</em>;
+        if ((m = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/.exec(p)))
+          return (
+            <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer nofollow" className="text-primary underline">
+              {m[1]}
+            </a>
+          );
+        return p;
+      })}
+    </>
+  );
+}
 
 export function BioText({
   text,
@@ -12,7 +33,7 @@ export function BioText({
   text: string;
   className?: string;
 }) {
-  if (!/^##\s/m.test(text)) {
+  if (!hasBioMarkdown(text)) {
     return <p className={`whitespace-pre-wrap ${className ?? ""}`}>{text}</p>;
   }
   const blocks = parseBio(text);
@@ -23,20 +44,34 @@ export function BioText({
           key={i}
           className="mt-4 first:mt-0 text-sm font-semibold text-foreground"
         >
-          {b.text}
+          <Inline text={b.text} />
         </h4>
       );
     if (b.kind === "ul")
       return (
         <ul key={i} className="mt-1 list-disc space-y-1.5 pl-5">
           {b.items.map((x, j) => (
-            <li key={j}>{x}</li>
+            <li key={j}><Inline text={x} /></li>
           ))}
         </ul>
       );
+    if (b.kind === "ol")
+      return (
+        <ol key={i} className="mt-1 list-decimal space-y-1.5 pl-5">
+          {b.items.map((x, j) => (
+            <li key={j}><Inline text={x} /></li>
+          ))}
+        </ol>
+      );
+    if (b.kind === "q")
+      return (
+        <blockquote key={i} className="mt-1 whitespace-pre-wrap border-l-4 border-primary/40 pl-3 text-muted-foreground">
+          <Inline text={b.text} />
+        </blockquote>
+      );
     return (
       <p key={i} className="mt-1 whitespace-pre-wrap">
-        {b.text}
+        <Inline text={b.text} />
       </p>
     );
   });

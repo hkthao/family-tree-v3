@@ -70,3 +70,9 @@ describe("readMinutes", () => {
     expect(readMinutes(Array(600).fill("từ").join(" "))).toBe(3);
   });
 });
+
+describe("stripMarkdown: bảng", () => {
+  it("bỏ dòng |---| và gộp ô bằng dấu chấm giữa", () => {
+    expect(stripMarkdown("Mức đóng\n| Đối tượng | Mức |\n|---|---|\n| Nam đinh | 200đ |\nHết")).toBe("Mức đóng Đối tượng · Mức Nam đinh · 200đ Hết");
+  });
+});

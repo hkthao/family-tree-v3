@@ -10,20 +10,44 @@
 export type BioBlock =
   | { kind: "h"; text: string }
   | { kind: "ul"; items: string[] }
+  | { kind: "ol"; items: string[] }
+  | { kind: "q"; text: string }
   | { kind: "p"; text: string };
+
+/** Tiểu sử có định dạng Markdown (tiêu đề #, danh sách - hoặc 1., trích dẫn >, **đậm**) — khác văn bản thường. */
+export function hasBioMarkdown(src: string): boolean {
+  return /^(#{1,6}\s|[-*+•]\s|>\s?|\d+[.)]\s)|\*\*\S/m.test(src);
+}
+
+/** Gỡ ký hiệu inline (đậm, nghiêng, liên kết, ảnh) để ra chữ thuần. */
+export function stripBioInline(t: string): string {
+  return t
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, "$1$2");
+}
 
 export function parseBio(src: string): BioBlock[] {
   const out: BioBlock[] = [];
   for (const line of src.split("\n")) {
     const t = line.trim();
-    if (!t) continue;
-    const h = /^##\s+(.+)$/.exec(t);
-    const li = /^[-•]\s+(.+)$/.exec(t);
+    if (!t || /^(-{3,}|\*{3,}|_{3,})$/.test(t)) continue;
+    const h = /^#{1,6}\s+(.+)$/.exec(t);
+    const li = /^[-*+•]\s+(.+)$/.exec(t);
+    const ol = /^\d+[.)]\s+(.+)$/.exec(t);
+    const q = /^>\s?(.+)$/.exec(t);
     const last = out[out.length - 1];
     if (h) out.push({ kind: "h", text: h[1] });
     else if (li) {
       if (last?.kind === "ul") last.items.push(li[1]);
       else out.push({ kind: "ul", items: [li[1]] });
+    } else if (ol) {
+      if (last?.kind === "ol") last.items.push(ol[1]);
+      else out.push({ kind: "ol", items: [ol[1]] });
+    } else if (q) {
+      if (last?.kind === "q") last.text += "\n" + q[1];
+      else out.push({ kind: "q", text: q[1] });
     } else if (last?.kind === "p") last.text += "\n" + t;
     else out.push({ kind: "p", text: t });
   }
@@ -37,18 +61,23 @@ export function parseBio(src: string): BioBlock[] {
  */
 export function bioToPlainText(src: string | null | undefined): string {
   if (!src) return "";
-  if (!/^##\s/m.test(src)) return src;
+  if (!hasBioMarkdown(src)) return src;
   const lines: string[] = [];
   let heading = "";
   for (const b of parseBio(src)) {
     if (b.kind === "h") {
-      heading = b.text;
+      heading = stripBioInline(b.text);
       continue;
     }
-    const body = b.kind === "ul" ? b.items.map((x) => `• ${x}`).join("\n") : b.text;
+    const body = stripBioInline(
+      b.kind === "ul"
+        ? b.items.map((x) => `• ${x}`).join("\n")
+        : b.kind === "ol"
+          ? b.items.map((x, i) => `${i + 1}. ${x}`).join("\n")
+          : b.text,
+    );
     lines.push(heading && heading !== "Tóm lược" ? `${heading}: ${body}` : body);
     heading = "";
   }
   return lines.join("\n");
 }
-

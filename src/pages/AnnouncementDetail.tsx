@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
@@ -33,6 +33,9 @@ const LEVEL_LABEL: Record<AnnouncementLevel, string> = lazyMessages({
   warning: msg`Cảnh báo`,
   critical: msg`Quan trọng`,
 }) as Record<AnnouncementLevel, string>;
+
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 export default function AnnouncementDetail() {
   const { id } = useParams<{ id: string }>();
@@ -130,7 +133,11 @@ export default function AnnouncementDetail() {
                 ]}
               />
               <div className="mt-5">
-                <ArticleProse>{row.body}</ArticleProse>
+                <div className="site-prose break-words">
+              <Suspense fallback={<ArticleProse>…</ArticleProse>}>
+                <MarkdownView source={normalizePostMarkdown(row.body)} />
+              </Suspense>
+            </div>
               </div>
               {row.expires_at && (
                 <ArticleFooter>

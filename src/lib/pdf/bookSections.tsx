@@ -187,11 +187,6 @@ function makeStyles() {
   });
 }
 
-/** Bỏ ký hiệu markdown AI hay chèn (#, **) để không in ra dấu thừa. */
-function stripMarkdown(t: string): string {
-  return t.replace(/^#{1,6}\s+/, "").replace(/\*\*(.+?)\*\*/g, "$1").trim();
-}
-
 const NUMBERED = /^((?:\d+|[IVXLC]+)[.)])\s+(\S.*)$/;
 
 /**
@@ -211,11 +206,64 @@ export function isHeadingLine(t: string): boolean {
   return parseNumbered(t)?.heading ?? false;
 }
 
-function paragraphs(text: string): string[] {
-  return text
-    .split(/\n+/)
-    .map((t) => stripMarkdown(t))
-    .filter(Boolean);
+export type BookBlock =
+  | { kind: "h"; level: 1 | 2; text: string }
+  | { kind: "li"; text: string }
+  | { kind: "quote"; text: string }
+  | { kind: "p"; text: string };
+
+/** Gỡ ký hiệu inline thừa (liên kết, ảnh, nghiêng, mã) — GIỮ **đậm** để tách thành đoạn chữ đậm. */
+function cleanInline(t: string): string {
+  return t
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, "$1$2")
+    .replace(/__(.+?)__/g, "**$1**")
+    .replace(/[`~]/g, "")
+    .trim();
+}
+
+/** Chia nội dung Markdown của sổ thành khối: tiêu đề (# ##), gạch đầu dòng, trích dẫn, đoạn văn. */
+export function parseBookBlocks(text: string): BookBlock[] {
+  const out: BookBlock[] = [];
+  for (const raw of text.split(/\n+/)) {
+    const line = raw.trim();
+    if (!line || /^(-{3,}|\*{3,}|_{3,})$/.test(line)) continue;
+    let m: RegExpExecArray | null;
+    if ((m = /^(#{1,6})\s+(.+)$/.exec(line))) {
+      const t = cleanInline(m[2]).replace(/\*\*/g, "");
+      if (t) out.push({ kind: "h", level: m[1].length === 1 ? 1 : 2, text: t });
+    } else if ((m = /^[-*+•]\s+(.+)$/.exec(line))) {
+      const t = cleanInline(m[1]);
+      if (t) out.push({ kind: "li", text: t });
+    } else if ((m = /^>\s?(.*)$/.exec(line))) {
+      const t = cleanInline(m[1]);
+      if (t) out.push({ kind: "quote", text: t });
+    } else {
+      const t = cleanInline(line);
+      if (t) out.push({ kind: "p", text: t });
+    }
+  }
+  return out;
+}
+
+/** Tách "a **b** c" thành các đoạn chữ, đoạn đậm bật bold. */
+function InlineRuns({ text }: { text: string }) {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 === 1 ? (
+          <Text key={i} style={{ fontWeight: 700 }}>
+            {p}
+          </Text>
+        ) : (
+          p
+        ),
+      )}
+    </>
+  );
 }
 
 function TextPage({
@@ -241,7 +289,33 @@ function TextPage({
       <View style={s.underline} />
       {intro ? <Text style={s.intro}>{intro}</Text> : null}
       {text
-        ? paragraphs(text).map((t, i) => {
+        ? parseBookBlocks(text).map((b, i) => {
+            if (b.kind === "h") {
+              return (
+                <Text key={i} style={[b.level === 1 ? s.sub : s.heading, serifStyle()]} minPresenceAhead={60}>
+                  {b.text}
+                </Text>
+              );
+            }
+            if (b.kind === "li") {
+              return (
+                <Text key={i} style={[s.para, { paddingLeft: 14 }]}>
+                  <Text style={{ color: COLORS.primary }}>{"•  "}</Text>
+                  <InlineRuns text={b.text} />
+                </Text>
+              );
+            }
+            if (b.kind === "quote") {
+              return (
+                <Text
+                  key={i}
+                  style={[s.para, { paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: COLORS.accent, color: COLORS.muted }]}
+                >
+                  <InlineRuns text={b.text} />
+                </Text>
+              );
+            }
+            const t = b.text.replace(/\*\*/g, "");
             const n = parseNumbered(t);
             if (n?.heading) {
               return (
@@ -260,7 +334,7 @@ function TextPage({
             }
             return (
               <Text key={i} style={s.para}>
-                {t}
+                <InlineRuns text={b.text} />
               </Text>
             );
           })

@@ -55,6 +55,8 @@ export function stripMarkdown(md: string): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(\|[ \t]*:?-{2,}:?[ \t]*)*\|?[ \t]*$/gm, "") // dòng ngăn cách bảng |---|---|
+    .replace(/^[ \t]*\|(.*?)\|?[ \t]*$/gm, (_m, row: string) => row.split("|").map((c) => c.trim()).filter(Boolean).join(" · ")) // hàng bảng
     .replace(/^\s*>\s?/gm, "")
     .replace(/^\s*([-*+]|\d+[.)])\s+/gm, "")
     .replace(/(\*\*|__|\*|_|~~|`)/g, "")

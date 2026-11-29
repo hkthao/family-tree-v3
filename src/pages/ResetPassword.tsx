@@ -88,6 +88,7 @@ export default function ResetPassword() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              placeholder={t`Mật khẩu mới (tối thiểu 8 ký tự)`}
             />
           </div>
           <div className="space-y-2">
@@ -103,6 +104,7 @@ export default function ResetPassword() {
               minLength={8}
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
+              placeholder={t`Nhập lại mật khẩu mới`}
             />
           </div>
 

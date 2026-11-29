@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { shareLinkUrl } from "@/lib/shareUrls";
 import { DatePicker } from "@/components/ui/date-picker";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -71,6 +71,9 @@ import { t } from "@lingui/core/macro";
 const MAX_GRAVE_PHOTOS = 12;
 
 /** Hiện trong ngăn kéo XEM (thay cho form khoá ô): lấy id từ đây, bỏ breadcrumb, xoá xong thì đóng ngăn kéo. */
+import { normalizePostMarkdown } from "@/lib/postMarkdown";
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
+
 export interface EmbeddedRestingPlace {
   id: string;
   onClose: () => void;
@@ -431,7 +434,11 @@ export default function RestingPlaceDetail({
 
         {place.notes && (
           <ArticleSection>
-            <ArticleProse>{place.notes}</ArticleProse>
+            <div className="site-prose break-words">
+              <Suspense fallback={<ArticleProse>…</ArticleProse>}>
+                <MarkdownView source={normalizePostMarkdown(place.notes)} />
+              </Suspense>
+            </div>
           </ArticleSection>
         )}
 
