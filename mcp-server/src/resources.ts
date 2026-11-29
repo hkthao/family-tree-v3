@@ -18,6 +18,7 @@
 import { EXTRA_SPECS, RESOURCES, TIMELINE_ICONS, type FieldDef, type ResourceDef } from "./resourceDefs.ts";
 import { UserError, UUID_RE } from "./fields.ts";
 import { LINK_OPS } from "./links.ts";
+import { checkImageUrl } from "./photo.ts";
 import { eraOfYear, SCENE_IDS, TIMELINE_ERAS, TIMELINE_SCENES, TIMELINE_TEMPLATES } from "./timelineData.ts";
 import type { Ctx } from "./ops.ts";
 
@@ -414,7 +415,10 @@ async function addRoomItem(c: Ctx, a: Args): Promise<string> {
     const hasU = a.image_url !== undefined && a.image_url !== null;
     if (hasP === hasU) throw new UserError("Khung ảnh cần ĐÚNG MỘT trong person_id (ảnh của thành viên) hoặc image_url (link https).");
     if (hasP) row.person_id = await personInClan(c, a.person_id);
-    else row.image_url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
+    else {
+      row.image_url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
+      await checkImageUrl(row.image_url as string);
+    }
   } else {
     if (a.person_id !== undefined || a.image_url !== undefined) throw new UserError("Hiện vật 3D chỉ dùng model_url.");
     if (a.model_url === undefined || a.model_url === null) throw new UserError("kind=model cần model_url (link https tới GLB/GLTF).");
@@ -465,6 +469,7 @@ async function addHeritagePhoto(c: Ctx, a: Args): Promise<string> {
   const item = await parentInClan(c, "heritage_items", a.heritage_item_id, "heritage_item_id", true);
   const url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
   if (!url) throw new UserError("image_url không được để trống.");
+  await checkImageUrl(url as string);
   const caption = a.caption === undefined ? null : await shortText(c, "caption", a.caption, 300);
   const { count } = await c.db.from("heritage_media").select("id", { count: "exact", head: true }).eq("clan_id", c.clanId).eq("item_id", item);
   const { data, error } = await c.db.from("heritage_media").insert({ item_id: item, clan_id: c.clanId, kind: "photo", path: null, external_url: url, caption, sort: count ?? 0 }).select("id").single();
@@ -499,6 +504,7 @@ async function addRestingPhoto(c: Ctx, a: Args): Promise<string> {
   const place = await parentInClan(c, "resting_places", a.resting_place_id, "resting_place_id", true);
   const url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
   if (!url) throw new UserError("image_url không được để trống.");
+  await checkImageUrl(url as string);
   const caption = a.caption === undefined ? null : await shortText(c, "caption", a.caption, 300);
   const { count } = await c.db.from("resting_place_photos").select("id", { count: "exact", head: true }).eq("clan_id", c.clanId).eq("resting_place_id", place);
   // App coi path bắt đầu bằng https:// là link ngoài (isExternalPhoto) — không ký, không xoá bucket.

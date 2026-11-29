@@ -122,6 +122,28 @@ async function downloadImage(rawUrl: string): Promise<Buffer> {
   throw new UserError("Quá nhiều lần chuyển hướng.");
 }
 
+/**
+ * Kiểm tra một link ảnh THẬT SỰ mở được và là ảnh (không lưu gì). Dùng cho mọi tool nhận `image_url`: AI hay đoán/bịa link ảnh
+ * (404, trang HTML, bị chặn) rồi lưu vào dữ liệu → trang hiển thị ảnh vỡ. Từ chối ngay với thông báo nói rõ để AI tự sửa.
+ */
+export async function checkImageUrl(rawUrl: string): Promise<void> {
+  let buf: Buffer;
+  try {
+    buf = await downloadImage(rawUrl);
+  } catch (e) {
+    const msg = e instanceof UserError ? e.message : (e as Error).message;
+    throw new UserError(
+      `Link ảnh không dùng được (${msg}). Chỉ dùng link ảnh có thật mà bạn đã mở và thấy ảnh (kết thúc .jpg/.png/.webp hoặc trả về ảnh); KHÔNG tự đoán hay ghép link. Nếu không có link ảnh thật thì bỏ qua ảnh.`,
+    );
+  }
+  try {
+    const meta = await sharp(buf, { failOn: "error", limitInputPixels: 80_000_000 }).metadata();
+    if (!meta.format || !["jpeg", "png", "webp", "gif", "avif"].includes(meta.format)) throw new Error("định dạng không hỗ trợ");
+  } catch {
+    throw new UserError("Link này không trả về ảnh hợp lệ (có thể là trang web). Hãy dùng link trực tiếp tới file ảnh JPEG/PNG/WebP.");
+  }
+}
+
 /** Nén về chuẩn ảnh đại diện của app. Trả JPEG buffer. */
 export async function toAvatarJpeg(input: Buffer): Promise<Buffer> {
   let img: Sharp;

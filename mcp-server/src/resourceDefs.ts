@@ -443,7 +443,7 @@ export const EXTRA_SPECS: McpToolSpec[] = [
   {
     name: "add_heritage_photo",
     needs: "write",
-    description: "Add a photo to a heritage item from an https image link. Files cannot be uploaded through MCP — only links.",
+    description: "Add a photo to a heritage item from an https image link. Files cannot be uploaded through MCP — only links. The link is CHECKED (it must really load as an image; dead, guessed or web-page links are refused) — only pass a direct image URL you have actually seen, never invent one.",
     inputSchema: obj(
       { heritage_item_id: id("Id from list_heritage_items"), image_url: { type: "string", maxLength: 1000, description: "https link to the image" }, caption: { type: "string", maxLength: 300 }, as_cover: { type: "boolean", description: "Make it the cover photo" } },
       ["heritage_item_id", "image_url"],
@@ -464,7 +464,7 @@ export const EXTRA_SPECS: McpToolSpec[] = [
   {
     name: "add_resting_place_photo",
     needs: "write",
-    description: "Add a photo to a resting place from an https image link. Files cannot be uploaded through MCP — only links.",
+    description: "Add a photo to a resting place from an https image link. Files cannot be uploaded through MCP — only links. The link is CHECKED (it must really load as an image; dead, guessed or web-page links are refused) — only pass a direct image URL you have actually seen, never invent one.",
     inputSchema: obj(
       { resting_place_id: id("Id from list_resting_places"), image_url: { type: "string", maxLength: 1000, description: "https link to the image" }, caption: { type: "string", maxLength: 300 } },
       ["resting_place_id", "image_url"],
@@ -486,7 +486,7 @@ export const EXTRA_SPECS: McpToolSpec[] = [
     name: "add_memory_room_item",
     needs: "write",
     description:
-      "Add a frame to a memory room. kind=photo needs person_id (uses that member's photo) or image_url (https link); kind=model needs model_url (https link to a GLB/GLTF).",
+      "Add a frame to a memory room. kind=photo needs person_id (uses that member's photo) or image_url (https link that must really load as an image — checked, never invent one); kind=model needs model_url (https link to a GLB/GLTF).",
     inputSchema: obj(
       {
         memory_room_id: id("Id from list_memory_rooms"),

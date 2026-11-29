@@ -66,7 +66,7 @@ Mỗi mục có `list_*` (đọc, mọi gói; truyền `id` để đọc một m
 |---|---|
 | Bảng tin `body` · Di sản `body` · Tiểu sử `bio` · Sổ gia phả (`update_book_texts`: lời nói đầu, phả ký, ngoại phả, phụ khảo) | `## Tiêu đề mục`, `- ý` hoặc `1. ý`, `> trích dẫn`, `**đậm**`; các đoạn cách nhau **một dòng trống** |
 | Ảnh trong bài Bảng tin | `![mô tả](https://…)` — chỉ link https; ảnh đầu tiên làm ảnh bìa |
-| Ảnh Di sản / Mộ phần / Phòng ký ức | chỉ qua tool `add_*_photo` / `add_memory_room_item` với `image_url` https — **không upload** file |
+| Ảnh Di sản / Mộ phần / Phòng ký ức | chỉ qua tool `add_*_photo` / `add_memory_room_item` với `image_url` https — **không upload** file. Máy chủ **tải thử** link: phải mở được và đúng là ảnh (JPEG/PNG/WebP/GIF/AVIF), link 404 / trang web / bịa ra bị từ chối kèm lý do |
 | Thông báo hệ thống `body` (`admin_create/update_announcement`) · Ghi chú Mộ phần `notes` | cùng cú pháp trên |
 | Mô tả ngắn, tiêu đề, ghi chú chi họ, ghi chú quỹ… | chữ thường, không Markdown |
 
