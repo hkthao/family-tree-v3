@@ -433,6 +433,49 @@ export const EXTRA_SPECS: McpToolSpec[] = [
     inputSchema: obj({ resting_place_id: id("Id from list_resting_places") }, ["resting_place_id"]),
   },
   // Phòng ký ức
+  // Ảnh Di sản / Mộ phần — CHỈ link https, không upload
+  {
+    name: "list_heritage_photos",
+    needs: "read",
+    description: "Photos of a heritage item (external https links only) and which one is the cover.",
+    inputSchema: obj({ heritage_item_id: id("Id from list_heritage_items") }, ["heritage_item_id"]),
+  },
+  {
+    name: "add_heritage_photo",
+    needs: "write",
+    description: "Add a photo to a heritage item from an https image link. Files cannot be uploaded through MCP — only links.",
+    inputSchema: obj(
+      { heritage_item_id: id("Id from list_heritage_items"), image_url: { type: "string", maxLength: 1000, description: "https link to the image" }, caption: { type: "string", maxLength: 300 }, as_cover: { type: "boolean", description: "Make it the cover photo" } },
+      ["heritage_item_id", "image_url"],
+    ),
+  },
+  {
+    name: "remove_heritage_photo",
+    needs: "write",
+    description: "Remove a photo from a heritage item. confirm=true only after the user explicitly asked.",
+    inputSchema: obj({ media_id: id("Id from list_heritage_photos"), confirm: { type: "boolean" } }, ["media_id", "confirm"]),
+  },
+  {
+    name: "list_resting_place_photos",
+    needs: "read",
+    description: "Photos of a resting place (https links).",
+    inputSchema: obj({ resting_place_id: id("Id from list_resting_places") }, ["resting_place_id"]),
+  },
+  {
+    name: "add_resting_place_photo",
+    needs: "write",
+    description: "Add a photo to a resting place from an https image link. Files cannot be uploaded through MCP — only links.",
+    inputSchema: obj(
+      { resting_place_id: id("Id from list_resting_places"), image_url: { type: "string", maxLength: 1000, description: "https link to the image" }, caption: { type: "string", maxLength: 300 } },
+      ["resting_place_id", "image_url"],
+    ),
+  },
+  {
+    name: "remove_resting_place_photo",
+    needs: "write",
+    description: "Remove a photo from a resting place. confirm=true only after the user explicitly asked.",
+    inputSchema: obj({ photo_id: id("Id from list_resting_place_photos"), confirm: { type: "boolean" } }, ["photo_id", "confirm"]),
+  },
   {
     name: "list_memory_room_items",
     needs: "read",

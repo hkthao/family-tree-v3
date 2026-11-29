@@ -448,6 +448,74 @@ async function removeRoomItem(c: Ctx, a: Args): Promise<string> {
   return data?.length ? "Đã gỡ khung khỏi phòng." : DENIED;
 }
 
+// ─── Ảnh Di sản / Mộ phần (chỉ link https, không upload) ─────────────
+
+async function listHeritagePhotos(c: Ctx, a: Args): Promise<string> {
+  only(a, ["heritage_item_id"]);
+  const item = await parentInClan(c, "heritage_items", a.heritage_item_id, "heritage_item_id", true);
+  const { data, error } = await c.db.from("heritage_media").select("id, external_url, caption, sort").eq("clan_id", c.clanId).eq("item_id", item).eq("kind", "photo").not("external_url", "is", null).order("sort", { ascending: true });
+  if (error) throw new Error(error.message);
+  const { data: it } = await c.db.from("heritage_items").select("cover_media_id").eq("id", item).maybeSingle();
+  const rows = (data ?? []).map((r) => ({ ...r, is_cover: r.id === it?.cover_media_id }));
+  return rows.length ? JSON.stringify(rows, null, 1) : "Di sản chưa có ảnh link ngoài nào.";
+}
+
+async function addHeritagePhoto(c: Ctx, a: Args): Promise<string> {
+  only(a, ["heritage_item_id", "image_url", "caption", "as_cover"]);
+  const item = await parentInClan(c, "heritage_items", a.heritage_item_id, "heritage_item_id", true);
+  const url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
+  if (!url) throw new UserError("image_url không được để trống.");
+  const caption = a.caption === undefined ? null : await shortText(c, "caption", a.caption, 300);
+  const { count } = await c.db.from("heritage_media").select("id", { count: "exact", head: true }).eq("clan_id", c.clanId).eq("item_id", item);
+  const { data, error } = await c.db.from("heritage_media").insert({ item_id: item, clan_id: c.clanId, kind: "photo", path: null, external_url: url, caption, sort: count ?? 0 }).select("id").single();
+  if (error) throw new UserError(error.message);
+  if (a.as_cover === true) {
+    const { error: e2 } = await c.db.from("heritage_items").update({ cover_media_id: data.id }).eq("clan_id", c.clanId).eq("id", item);
+    if (e2) throw new UserError(e2.message);
+  }
+  return `Đã thêm ảnh (id ${data.id})${a.as_cover === true ? " và đặt làm ảnh bìa" : ""}.`;
+}
+
+async function removeHeritagePhoto(c: Ctx, a: Args): Promise<string> {
+  only(a, ["media_id", "confirm"]);
+  const id = uuid(a.media_id, "media_id");
+  needConfirm(a);
+  // Chỉ xoá ảnh link ngoài: file đã upload trong app do app quản lý (dọn cả bucket).
+  const { data, error } = await c.db.from("heritage_media").delete().eq("clan_id", c.clanId).eq("id", id).eq("kind", "photo").not("external_url", "is", null).select("id");
+  if (error) throw new UserError(error.message);
+  return data?.length ? "Đã gỡ ảnh khỏi di sản." : DENIED;
+}
+
+async function listRestingPhotos(c: Ctx, a: Args): Promise<string> {
+  only(a, ["resting_place_id"]);
+  const place = await parentInClan(c, "resting_places", a.resting_place_id, "resting_place_id", true);
+  const { data, error } = await c.db.from("resting_place_photos").select("id, path, caption, sort").eq("clan_id", c.clanId).eq("resting_place_id", place).like("path", "https://%").order("sort", { ascending: true });
+  if (error) throw new Error(error.message);
+  return data?.length ? JSON.stringify(data.map((r) => ({ id: r.id, image_url: r.path, caption: r.caption, sort: r.sort })), null, 1) : "Nơi an nghỉ chưa có ảnh link ngoài nào.";
+}
+
+async function addRestingPhoto(c: Ctx, a: Args): Promise<string> {
+  only(a, ["resting_place_id", "image_url", "caption"]);
+  const place = await parentInClan(c, "resting_places", a.resting_place_id, "resting_place_id", true);
+  const url = await check(c, "image_url", { k: "url", max: 1000 }, a.image_url);
+  if (!url) throw new UserError("image_url không được để trống.");
+  const caption = a.caption === undefined ? null : await shortText(c, "caption", a.caption, 300);
+  const { count } = await c.db.from("resting_place_photos").select("id", { count: "exact", head: true }).eq("clan_id", c.clanId).eq("resting_place_id", place);
+  // App coi path bắt đầu bằng https:// là link ngoài (isExternalPhoto) — không ký, không xoá bucket.
+  const { data, error } = await c.db.from("resting_place_photos").insert({ resting_place_id: place, clan_id: c.clanId, path: url, caption, sort: count ?? 0 }).select("id").single();
+  if (error) throw new UserError(error.message);
+  return `Đã thêm ảnh (id ${data.id}).`;
+}
+
+async function removeRestingPhoto(c: Ctx, a: Args): Promise<string> {
+  only(a, ["photo_id", "confirm"]);
+  const id = uuid(a.photo_id, "photo_id");
+  needConfirm(a);
+  const { data, error } = await c.db.from("resting_place_photos").delete().eq("clan_id", c.clanId).eq("id", id).like("path", "https://%").select("id");
+  if (error) throw new UserError(error.message);
+  return data?.length ? "Đã gỡ ảnh khỏi nơi an nghỉ." : DENIED;
+}
+
 // ─── Ảnh ghép ──────────────────────────────────────────────────────────
 
 async function setMosaicDashboard(c: Ctx, a: Args): Promise<string> {
@@ -630,6 +698,12 @@ export const RESOURCE_OPS: Record<string, (c: Ctx, a: Args) => Promise<string>> 
   remove_resting_place_occupant: removeOccupant,
   list_resting_place_occupants: listOccupants,
   add_resting_place_relocation: addRelocation,
+  list_heritage_photos: listHeritagePhotos,
+  add_heritage_photo: addHeritagePhoto,
+  remove_heritage_photo: removeHeritagePhoto,
+  list_resting_place_photos: listRestingPhotos,
+  add_resting_place_photo: addRestingPhoto,
+  remove_resting_place_photo: removeRestingPhoto,
   list_memory_room_items: listRoomItems,
   add_memory_room_item: addRoomItem,
   update_memory_room_item: updateRoomItem,
