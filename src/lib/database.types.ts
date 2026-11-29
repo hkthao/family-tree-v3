@@ -1057,7 +1057,6 @@ export type Database = {
           disabled_features: string[]
           display_death_details: boolean
           display_living_full_dob: boolean
-          tree_default_depth: number
           external_key: string | null
           generation_offset: number
           hide_living_for_nonmembers: boolean
@@ -1081,6 +1080,7 @@ export type Database = {
           share_og_style: string | null
           share_og_updated_at: string | null
           share_sections: string[]
+          tree_default_depth: number
           updated_at: string
           visibility: string
         }
@@ -1092,7 +1092,6 @@ export type Database = {
           disabled_features?: string[]
           display_death_details?: boolean
           display_living_full_dob?: boolean
-          tree_default_depth?: number
           external_key?: string | null
           generation_offset?: number
           hide_living_for_nonmembers?: boolean
@@ -1116,6 +1115,7 @@ export type Database = {
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
+          tree_default_depth?: number
           updated_at?: string
           visibility?: string
         }
@@ -1127,7 +1127,6 @@ export type Database = {
           disabled_features?: string[]
           display_death_details?: boolean
           display_living_full_dob?: boolean
-          tree_default_depth?: number
           external_key?: string | null
           generation_offset?: number
           hide_living_for_nonmembers?: boolean
@@ -1151,6 +1150,7 @@ export type Database = {
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
+          tree_default_depth?: number
           updated_at?: string
           visibility?: string
         }

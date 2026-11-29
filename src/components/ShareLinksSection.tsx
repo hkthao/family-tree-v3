@@ -31,6 +31,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queries/keys";
 import {
   createShareLink,
+  shareLinkInput,
   deleteShareLink,
   listShareLinksPage,
   revokeShareLink,
@@ -113,10 +114,7 @@ export function ShareLinksSection({ clanId }: Props) {
 
   const createM = useMutation({
     mutationFn: () =>
-      createShareLink({
-        clan_id: clanId,
-        ttlDays: Math.max(1, Math.min(365, Number(ttl) || DEFAULT_TTL)),
-      }),
+      createShareLink(shareLinkInput(clanId, { kind: "tree" }, Math.max(1, Math.min(365, Number(ttl) || DEFAULT_TTL)))),
     onSuccess: () => {
       setPage(1);
       invalidateAllPages();

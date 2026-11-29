@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { IconArrowRight, IconCalendar } from "@/components/icons";
 import { SectionCard } from "@/components/SectionCard";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
+import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 
 import { t } from "@lingui/core/macro";
@@ -15,6 +16,8 @@ import { t } from "@lingui/core/macro";
 export function TimelineOverviewCard({ clanId }: { clanId: string }) {
   const { clan, milestones, isLoading, canEdit } = useClanTimeline();
   const full = `/clans/${clanId}/timeline/clan`;
+  // QR trên poster dẫn về TRANG CHIA SẺ của dòng họ (người xem ngoài không cần đăng nhập); không tạo được link thì dùng đường dẫn trong app.
+  const shareUrl = useClanShareUrl(clan);
 
   return (
     <SectionCard
@@ -47,7 +50,7 @@ export function TimelineOverviewCard({ clanId }: { clanId: string }) {
           <TimelinePoster
             clanName={clan.name}
             layout="horizontal"
-            qrUrl={`${window.location.origin}${full}`}
+            qrUrl={shareUrl ?? `${window.location.origin}${full}`}
             items={milestones.map((m) => ({ c: m }))}
           />
         </div>

@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { shareLinkUrl } from "@/lib/shareUrls";
 import { DatePicker } from "@/components/ui/date-picker";
 import { lazy, Suspense, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -47,7 +46,7 @@ import {
 } from "@/hooks/useClanContext";
 import { formatDate } from "@/lib/formatDate";
 import { createEvent } from "@/lib/queries/events";
-import { getOrCreateRestingPlaceShareLink } from "@/lib/queries/share-links";
+import { useShareQr } from "@/hooks/useShareQr";
 import {
   getSignedPhotoUrlMap,
   PHOTO_URL_STALE_MS,
@@ -221,16 +220,8 @@ export default function RestingPlaceDetail({
 
   // QR tại mộ (clan admin) — public share link of this resting place.
   const canAdmin = isClanAdmin(clan);
-  const [qrOpen, setQrOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const qrM = useMutation({
-    mutationFn: () => getOrCreateRestingPlaceShareLink(clan.id, graveId!),
-    onError: (e) =>
-      toast.error(t`Không tạo được QR`, { description: (e as Error).message }),
-  });
-  const qrUrl = qrM.data
-    ? shareLinkUrl(window.location.origin, qrM.data)
-    : "";
+  const qr = useShareQr(clan.id, graveId ? { kind: "grave", id: graveId } : null);
 
   if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
   if (!place)
@@ -354,8 +345,7 @@ export default function RestingPlaceDetail({
           size="sm"
           variant="outline"
           onClick={() => {
-            setQrOpen(true);
-            if (!qrM.data) qrM.mutate();
+            qr.show();
           }}
         >
           <IconQrCode className="h-4 w-4 mr-1" /> QR
@@ -727,10 +717,10 @@ export default function RestingPlaceDetail({
       </Article>
 
       <QrCodeModal
-        open={qrOpen}
-        onClose={() => setQrOpen(false)}
-        url={qrUrl}
-        loading={qrM.isPending}
+        open={qr.open}
+        onClose={qr.close}
+        url={qr.url}
+        loading={qr.loading}
         title={title}
         description={t`Dán hoặc khắc QR này tại mộ / tháp — quét để xem thông tin nơi an nghỉ.`}
       />

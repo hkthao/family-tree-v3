@@ -6,7 +6,7 @@ import {
   type QrCardItem,
 } from "@/lib/pdf/QrCardPdf";
 import { shareLinkUrl } from "@/lib/shareUrls";
-import { getOrCreatePersonShareLink } from "@/lib/queries/share-links";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
 
 /**
  * Input for building a single QR card. Caller supplies the person
@@ -51,7 +51,7 @@ async function buildQrCardItem(
   input: PersonQrInput,
   origin: string,
 ): Promise<QrCardItem> {
-  const link = await getOrCreatePersonShareLink(input.clanId, input.personId);
+  const link = await getOrCreateShareLink(input.clanId, { kind: "person", id: input.personId });
   const url = shareLinkUrl(origin, link);
   // Lazy import so the qrcode dependency only loads when exporting.
   const QR = (await import("qrcode")).default;

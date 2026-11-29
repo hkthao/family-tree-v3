@@ -4,7 +4,7 @@ import { makeQrDataUrl } from "@/lib/cards/exportCard";
 import { RelationsPdf } from "@/lib/pdf/RelationsPdf";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { shareLinkUrl } from "@/lib/shareUrls";
-import { getOrCreateTreeShareLink } from "@/lib/queries/share-links";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
 import type { RelationsReport } from "@/lib/relations";
 
 const slug = (s: string): string =>
@@ -24,7 +24,7 @@ export async function buildRelationsPdf(
   // QR trang bìa → link gia phả công khai, như bìa Sổ. Lỗi (không tạo được link) thì bỏ QR.
   let coverQrDataUri: string | undefined;
   try {
-    const link = await getOrCreateTreeShareLink(clan.id);
+    const link = await getOrCreateShareLink(clan.id, { kind: "tree" });
     const url = shareLinkUrl(window.location.origin, link);
     coverQrDataUri = (await makeQrDataUrl(url, "#00000000")) ?? undefined;
   } catch {

@@ -41,6 +41,7 @@ import {
 } from "@/lib/queries/share-hub";
 import {
   createShareLink,
+  shareLinkInput,
   deleteShareLink,
   revokeShareLink,
 } from "@/lib/queries/share-links";
@@ -722,27 +723,9 @@ function CreateForm({
     mutationFn: async (): Promise<string> => {
       if (kind === "contribute")
         return `link:${(await createContributeLink({ clan_id: clanId, recipient_label: label, ttlDays: ttl })).id}`;
-      const base = { clan_id: clanId, ttlDays: ttl };
-      const link =
-        kind === "tree"
-          ? await createShareLink({ ...base, scope: "tree_view" })
-          : kind === "person"
-            ? await createShareLink({
-                ...base,
-                scope: "single_person",
-                root_person_id: target!.id,
-              })
-            : kind === "grave"
-              ? await createShareLink({
-                  ...base,
-                  scope: "resting_place",
-                  root_resting_place_id: target!.id,
-                })
-              : await createShareLink({
-                  ...base,
-                  scope: "heritage_item",
-                  root_heritage_item_id: target!.id,
-                });
+      const link = await createShareLink(
+        shareLinkInput(clanId, kind === "tree" ? { kind: "tree" } : { kind, id: target!.id }, ttl),
+      );
       return `link:${link.id}`;
     },
     onSuccess: (key) => {

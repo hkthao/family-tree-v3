@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { shareLinkUrl } from "@/lib/shareUrls";
 import { lazy, Suspense, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -55,7 +54,7 @@ import {
   HERITAGE_AUDIO_MAX_SEC,
   isAudioRecordingSupported,
 } from "@/lib/audioRecord";
-import { getOrCreateHeritageShareLink } from "@/lib/queries/share-links";
+import { useShareQr } from "@/hooks/useShareQr";
 import {
   getSignedPhotoUrlMap,
   PHOTO_URL_STALE_MS,
@@ -315,16 +314,8 @@ export default function HeritageDetail({
   });
 
   // QR chia sẻ công khai + thiệp chia sẻ
-  const [qrOpen, setQrOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const qrM = useMutation({
-    mutationFn: () => getOrCreateHeritageShareLink(clan.id, itemId!),
-    onError: (e) =>
-      toast.error(t`Không tạo được QR`, { description: (e as Error).message }),
-  });
-  const qrUrl = qrM.data
-    ? shareLinkUrl(window.location.origin, qrM.data)
-    : "";
+  const qr = useShareQr(clan.id, itemId ? { kind: "heritage", id: itemId } : null);
 
   if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
   if (!item)
@@ -698,7 +689,7 @@ export default function HeritageDetail({
             variant="outline"
             onClick={() => {
               setCardOpen(true);
-              if (!qrM.data) qrM.mutate();
+              qr.prepare();
             }}
           >
             <IconSparkles className={iconCls} />
@@ -708,8 +699,7 @@ export default function HeritageDetail({
             size="sm"
             variant="outline"
             onClick={() => {
-              setQrOpen(true);
-              if (!qrM.data) qrM.mutate();
+              qr.show();
             }}
           >
             <IconQrCode className={iconCls} />
@@ -878,10 +868,10 @@ export default function HeritageDetail({
       </Article>
 
       <QrCodeModal
-        open={qrOpen}
-        onClose={() => setQrOpen(false)}
-        url={qrUrl}
-        loading={qrM.isPending}
+        open={qr.open}
+        onClose={qr.close}
+        url={qr.url}
+        loading={qr.loading}
         title={item.title}
         description={t`Quét QR để xem mục di sản này — chia sẻ với con cháu trong họ.`}
       />
@@ -890,7 +880,7 @@ export default function HeritageDetail({
         open={cardOpen}
         onClose={() => setCardOpen(false)}
         clanName={clan.name}
-        shareUrl={qrUrl}
+        shareUrl={qr.url}
         clanId={clan.id}
         initialTitle={item.title}
         initialExcerpt={cardExcerpt}

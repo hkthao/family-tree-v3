@@ -5,7 +5,7 @@ import { createPerson } from "@/lib/queries/persons";
 import {
   createShareLink,
   deleteShareLink,
-  getOrCreatePersonShareLink,
+  getOrCreateShareLink,
   listShareLinks,
   revokeShareLink,
 } from "@/lib/queries/share-links";
@@ -110,18 +110,18 @@ describe("share-links + share-view edge function", () => {
     ).rejects.toThrow();
   });
 
-  it("getOrCreatePersonShareLink reuses the same active token", async () => {
-    const first = await getOrCreatePersonShareLink(
+  it("getOrCreateShareLink (người) reuses the same active token", async () => {
+    const first = await getOrCreateShareLink(
       clanId,
-      deceasedId,
+      { kind: "person", id: deceasedId },
       admin.client,
     );
     expect(first.scope).toBe("single_person");
     expect(first.root_person_id).toBe(deceasedId);
 
-    const second = await getOrCreatePersonShareLink(
+    const second = await getOrCreateShareLink(
       clanId,
-      deceasedId,
+      { kind: "person", id: deceasedId },
       admin.client,
     );
     // Same row — so the same QR engraved on a tombstone keeps resolving.
@@ -130,9 +130,9 @@ describe("share-links + share-view edge function", () => {
 
     // After revoke, a fresh one is minted.
     await revokeShareLink(first.id, admin.client);
-    const third = await getOrCreatePersonShareLink(
+    const third = await getOrCreateShareLink(
       clanId,
-      deceasedId,
+      { kind: "person", id: deceasedId },
       admin.client,
     );
     expect(third.id).not.toBe(first.id);

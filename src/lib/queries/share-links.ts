@@ -104,161 +104,61 @@ export async function createShareLink(
   return data as ShareLink;
 }
 
-const PERSON_SCOPE = "single_person";
-const PERSON_SHARE_TTL_DAYS = 365;
-
 /**
- * Return an active (non-revoked, non-expired) personal share link for
- * the person, or create one if none exists. Used by "QR cá nhân" — we
- * reuse the existing token across reprints so the same physical QR
- * (engraved on a headstone, printed in a book) keeps resolving.
+ * MỘT chỗ duy nhất quyết định "chia sẻ cái gì → link nào" cho mọi nơi tạo link / QR trong app (QR người, mộ, di sản, Chia sẻ cây,
+ * bìa sổ, PDF danh thiếp, Trung tâm chia sẻ). Địa chỉ mở ra do `lib/shareUrls.ts` dựng; máy chủ coi mọi loại link là link xem
+ * dòng họ có "trang đích", nên đối tượng chỉ khác nhau ở cột `root_*` và trang đích.
  */
-export async function getOrCreatePersonShareLink(
-  clanId: string,
-  personId: string,
-  client: Client = defaultClient,
-): Promise<ShareLink> {
-  const nowIso = new Date().toISOString();
-  const { data: existing, error: selErr } = await client
-    .from("share_links")
-    .select("id, clan_id, token, root_person_id, root_resting_place_id, root_heritage_item_id, scope, expires_at, is_revoked, created_at")
-    .eq("clan_id", clanId)
-    .eq("root_person_id", personId)
-    .eq("scope", PERSON_SCOPE)
-    .eq("is_revoked", false)
-    .gt("expires_at", nowIso)
-    .order("created_at", { ascending: false })
-    .limit(1);
-  if (selErr) throw new Error(selErr.message);
-  if (existing && existing.length > 0) return existing[0] as ShareLink;
+export type ShareTarget =
+  | { kind: "tree" }
+  | { kind: "person" | "grave" | "heritage"; id: string };
 
-  return createShareLink(
-    {
-      clan_id: clanId,
-      ttlDays: PERSON_SHARE_TTL_DAYS,
-      root_person_id: personId,
-      scope: PERSON_SCOPE,
-    },
-    client,
-  );
+/** Thời hạn mặc định (ngày): link cây ngắn hơn; QR người/mộ/di sản dán, khắc, in nên sống lâu. */
+export const SHARE_TTL_DAYS = { tree: 90, entity: 365 } as const;
+
+const TARGET_SCOPE = {
+  tree: { scope: "tree_view", col: null },
+  person: { scope: "single_person", col: "root_person_id" },
+  grave: { scope: "resting_place", col: "root_resting_place_id" },
+  heritage: { scope: "heritage_item", col: "root_heritage_item_id" },
+} as const;
+
+/** Dữ liệu tạo link cho một đối tượng chia sẻ (dùng chung cho tạo nhanh và Trung tâm chia sẻ). */
+export function shareLinkInput(clanId: string, target: ShareTarget, ttlDays?: number): CreateShareLinkInput {
+  const m = TARGET_SCOPE[target.kind];
+  return {
+    clan_id: clanId,
+    ttlDays: ttlDays ?? (target.kind === "tree" ? SHARE_TTL_DAYS.tree : SHARE_TTL_DAYS.entity),
+    scope: m.scope,
+    ...(m.col && target.kind !== "tree" ? { [m.col]: target.id } : {}),
+  };
 }
 
-const RESTING_PLACE_SCOPE = "resting_place";
+const LINK_COLS = "id, clan_id, token, root_person_id, root_resting_place_id, root_heritage_item_id, scope, expires_at, is_revoked, created_at";
 
 /**
- * Active share link for a resting place (mộ / tháp họ), or create one.
- * Reuses the same token across reprints so a QR dán/khắc tại mộ keeps
- * resolving. Scope='resting_place' → /share/:token renders the grave's
- * public card.
+ * Link đang còn hiệu lực cho một đối tượng, hoặc tạo mới. Dùng lại cùng token để QR đã in/khắc vẫn quét được.
+ * Chia sẻ cây: link cả dòng họ (không root).
  */
-export async function getOrCreateRestingPlaceShareLink(
+export async function getOrCreateShareLink(
   clanId: string,
-  restingPlaceId: string,
+  target: ShareTarget,
   client: Client = defaultClient,
 ): Promise<ShareLink> {
-  const nowIso = new Date().toISOString();
-  const { data: existing, error: selErr } = await client
+  const input = shareLinkInput(clanId, target);
+  const m = TARGET_SCOPE[target.kind];
+  let q = client
     .from("share_links")
-    .select(
-      "id, clan_id, token, root_person_id, root_resting_place_id, root_heritage_item_id, scope, expires_at, is_revoked, created_at",
-    )
+    .select(LINK_COLS)
     .eq("clan_id", clanId)
-    .eq("root_resting_place_id", restingPlaceId)
-    .eq("scope", RESTING_PLACE_SCOPE)
+    .eq("scope", m.scope)
     .eq("is_revoked", false)
-    .gt("expires_at", nowIso)
-    .order("created_at", { ascending: false })
-    .limit(1);
-  if (selErr) throw new Error(selErr.message);
+    .gt("expires_at", new Date().toISOString());
+  q = target.kind === "tree" ? q.is("root_person_id", null) : q.eq(m.col!, target.id);
+  const { data: existing, error } = await q.order("created_at", { ascending: false }).limit(1);
+  if (error) throw new Error(error.message);
   if (existing && existing.length > 0) return existing[0] as ShareLink;
-
-  return createShareLink(
-    {
-      clan_id: clanId,
-      ttlDays: PERSON_SHARE_TTL_DAYS,
-      root_resting_place_id: restingPlaceId,
-      scope: RESTING_PLACE_SCOPE,
-    },
-    client,
-  );
-}
-
-const HERITAGE_SCOPE = "heritage_item";
-
-/**
- * Active share link for a heritage item (di sản: từ đường, tục lệ…), or
- * create one. Reuses the same token across reprints so a QR keeps
- * resolving. Scope='heritage_item' → /share/:token renders the item's
- * public page.
- */
-export async function getOrCreateHeritageShareLink(
-  clanId: string,
-  heritageItemId: string,
-  client: Client = defaultClient,
-): Promise<ShareLink> {
-  const nowIso = new Date().toISOString();
-  const { data: existing, error: selErr } = await client
-    .from("share_links")
-    .select(
-      "id, clan_id, token, root_person_id, root_resting_place_id, root_heritage_item_id, scope, expires_at, is_revoked, created_at",
-    )
-    .eq("clan_id", clanId)
-    .eq("root_heritage_item_id", heritageItemId)
-    .eq("scope", HERITAGE_SCOPE)
-    .eq("is_revoked", false)
-    .gt("expires_at", nowIso)
-    .order("created_at", { ascending: false })
-    .limit(1);
-  if (selErr) throw new Error(selErr.message);
-  if (existing && existing.length > 0) return existing[0] as ShareLink;
-
-  return createShareLink(
-    {
-      clan_id: clanId,
-      ttlDays: PERSON_SHARE_TTL_DAYS,
-      root_heritage_item_id: heritageItemId,
-      scope: HERITAGE_SCOPE,
-    },
-    client,
-  );
-}
-
-const TREE_SCOPE = "tree_view";
-const TREE_SHARE_TTL_DAYS = 90;
-
-/**
- * Return an active (non-revoked, non-expired) clan-wide tree share
- * link — root_person_id IS NULL means "share the whole tree, viewer
- * picks the focal". Used by the "Chia sẻ cây" button on /tree so
- * repeated taps reuse the same URL instead of creating duplicates.
- *
- * Different from getOrCreatePersonShareLink which is scoped to a
- * single person (used for QR engraved on tombstones).
- */
-export async function getOrCreateTreeShareLink(
-  clanId: string,
-  client: Client = defaultClient,
-): Promise<ShareLink> {
-  const nowIso = new Date().toISOString();
-  const { data: existing, error: selErr } = await client
-    .from("share_links")
-    .select(
-      "id, clan_id, token, root_person_id, root_resting_place_id, root_heritage_item_id, scope, expires_at, is_revoked, created_at",
-    )
-    .eq("clan_id", clanId)
-    .is("root_person_id", null)
-    .eq("scope", TREE_SCOPE)
-    .eq("is_revoked", false)
-    .gt("expires_at", nowIso)
-    .order("created_at", { ascending: false })
-    .limit(1);
-  if (selErr) throw new Error(selErr.message);
-  if (existing && existing.length > 0) return existing[0] as ShareLink;
-
-  return createShareLink(
-    { clan_id: clanId, ttlDays: TREE_SHARE_TTL_DAYS, scope: TREE_SCOPE },
-    client,
-  );
+  return createShareLink(input, client);
 }
 
 export async function revokeShareLink(

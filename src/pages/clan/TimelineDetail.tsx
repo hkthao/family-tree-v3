@@ -25,6 +25,7 @@ import { useToast } from "@/components/Toast";
 import { PageHeader } from "@/components/PageHeader";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
 import { ActionArea, Button } from "@/components/ui/button";
+import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
 import { getPosterThemes } from "@/lib/timeline/themes";
@@ -99,8 +100,10 @@ export default function TimelineDetail() {
   const [exporting, setExporting] = useState<"pdf" | "png" | null>(null);
 
   const chosen = milestones;
+  // QR trên poster dẫn về TRANG CHIA SẺ của dòng họ; không tạo được link (không phải admin) thì dùng đường dẫn trong app.
+  const shareUrl = useClanShareUrl(clan);
   const qrUrl = showQr
-    ? `${window.location.origin}/clans/${clan.id}/timeline/${personId ? `p/${personId}` : "clan"}`
+    ? (shareUrl ?? `${window.location.origin}/clans/${clan.id}/timeline/${personId ? `p/${personId}` : "clan"}`)
     : null;
   const toast = useToast();
 

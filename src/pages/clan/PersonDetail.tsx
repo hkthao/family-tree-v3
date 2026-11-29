@@ -1,5 +1,4 @@
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { shareLinkUrl } from "@/lib/shareUrls";
 import { CollapsibleBio } from "@/components/BioText";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -46,7 +45,7 @@ import { QrCodeModal } from "@/components/QrCodeModal";
 import { KhoeButton } from "@/components/KhoeButton";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
 import { useToast } from "@/components/Toast";
-import { getOrCreatePersonShareLink } from "@/lib/queries/share-links";
+import { useShareQr } from "@/hooks/useShareQr";
 import {
   getSignedPhotoUrl,
   getSignedPhotoUrlMap,
@@ -291,20 +290,12 @@ export default function PersonDetail({
     reorderSpousesMutation.mutate(ids);
   }
 
-  const [qrOpen, setQrOpen] = useState(false);
   const [contribOpen, setContribOpen] = useState(false);
   // Which inline relation sheet is open. null = none.
   const [addSheet, setAddSheet] = useState<
     "parent" | "spouse" | "child" | null
   >(null);
-  const qrM = useMutation({
-    mutationFn: () => getOrCreatePersonShareLink(clanId!, personId!),
-    onError: (e) =>
-      toast.error(t`Không tạo được QR`, { description: (e as Error).message }),
-  });
-  const qrUrl = qrM.data
-    ? shareLinkUrl(window.location.origin, qrM.data)
-    : "";
+  const qr = useShareQr(clanId, personId ? { kind: "person", id: personId } : null);
 
   if (!clanId || !personId) return null;
 
@@ -755,8 +746,7 @@ export default function PersonDetail({
                   className={embedded ? undefined : PAGE_BTN}
                   data-testid="person-qr-button"
                   onClick={() => {
-                    setQrOpen(true);
-                    if (!qrM.data) qrM.mutate();
+                    qr.show();
                   }}
                   aria-label={t`QR cá nhân`}
                   title={t`QR cá nhân`}
@@ -795,10 +785,10 @@ export default function PersonDetail({
             </ActionsRow>
 
             <QrCodeModal
-              open={qrOpen}
-              onClose={() => setQrOpen(false)}
-              url={qrUrl}
-              loading={qrM.isPending}
+              open={qr.open}
+              onClose={qr.close}
+              url={qr.url}
+              loading={qr.loading}
               title={`QR · ${person.full_name}`}
               description={t`Quét để mở trang cá nhân (chỉ-đọc). Có thể in lên bia, sổ gia phả, danh thiếp.`}
               onDownloadPdf={async () => {

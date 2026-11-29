@@ -38,7 +38,9 @@ vi.mock("@/lib/queries/share-hub", () => ({
 const createShareLink = vi.fn();
 const revokeShareLink = vi.fn();
 const deleteShareLink = vi.fn();
-vi.mock("@/lib/queries/share-links", () => ({
+vi.mock("@/lib/queries/share-links", async (orig) => ({
+  // Hàm thuần dựng dữ liệu link giữ nguyên bản thật; chỉ giả các hàm chạm DB.
+  ...(await orig<typeof import("@/lib/queries/share-links")>()),
   createShareLink: (...a: unknown[]) => createShareLink(...a),
   revokeShareLink: (...a: unknown[]) => revokeShareLink(...a),
   deleteShareLink: (...a: unknown[]) => deleteShareLink(...a),

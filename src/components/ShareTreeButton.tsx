@@ -16,7 +16,7 @@ import { ShareSectionsPicker } from "@/components/ShareSectionsCard";
 import { SidePanel } from "@/components/SidePanel";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { Button } from "@/components/ui/button";
-import { getOrCreateTreeShareLink } from "@/lib/queries/share-links";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
 
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -45,7 +45,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
   const [copied, setCopied] = useState(false);
 
   const linkM = useMutation({
-    mutationFn: () => getOrCreateTreeShareLink(clanId),
+    mutationFn: () => getOrCreateShareLink(clanId, { kind: "tree" }),
     onError: (e) =>
       toast.error(t`Không tạo được link chia sẻ`, {
         description: (e as Error).message,
