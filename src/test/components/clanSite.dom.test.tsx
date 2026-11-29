@@ -1075,6 +1075,33 @@ describe("hồ sơ người + đo lượt xem", () => {
     });
   });
 
+  it("bảng vàng công đức: bấm một mục mở chi tiết đủ ghi chú, số tiền; Esc đóng", async () => {
+    fetchShareView.mockResolvedValue(payload({ site_sections: ["honor"] }));
+    fetchSiteHonor.mockResolvedValue({
+      items: [
+        {
+          id: "o1",
+          honoree_name: "Nguyễn Văn A",
+          category: "donation_money",
+          amount: 5000000,
+          note: "Ủng hộ xây từ đường.\nCảm ơn cụ rất nhiều vì tấm lòng với dòng họ.",
+          occurred_on: "2026-03-01",
+        },
+      ],
+      page: 1,
+      per: 12,
+      total: 1,
+    });
+    renderAt("/share/tok/bang-vang");
+    fireEvent.click(await screen.findByRole("button", { name: /Xem chi tiết Nguyễn Văn A/ }));
+    const dlg = await screen.findByRole("dialog", { name: "Nguyễn Văn A" });
+    expect(dlg).toHaveTextContent("Ủng hộ xây từ đường.");
+    expect(dlg).toHaveTextContent("Cảm ơn cụ rất nhiều");
+    expect(dlg).toHaveTextContent(/5\.000\.000/);
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
   it("đo lượt xem: link chia sẻ → share_viewed (kèm scope); trang công khai → public_clan_viewed; bấm CTA → share_cta_click", async () => {
     renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
