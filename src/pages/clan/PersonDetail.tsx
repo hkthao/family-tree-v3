@@ -351,7 +351,7 @@ export default function PersonDetail({
                 size={56}
               />
               <div className="space-y-0.5 min-w-0 flex-1">
-                <h1 className="clan-name text-xl sm:text-3xl font-semibold truncate">
+                <h1 className="clan-name text-xl sm:text-3xl font-semibold break-words">
                   {person.full_name}
                 </h1>
                 <p className="text-sm text-muted-foreground">

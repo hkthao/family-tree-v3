@@ -1057,6 +1057,7 @@ export type Database = {
           disabled_features: string[]
           display_death_details: boolean
           display_living_full_dob: boolean
+          tree_default_depth: number
           external_key: string | null
           generation_offset: number
           hide_living_for_nonmembers: boolean
@@ -1091,6 +1092,7 @@ export type Database = {
           disabled_features?: string[]
           display_death_details?: boolean
           display_living_full_dob?: boolean
+          tree_default_depth?: number
           external_key?: string | null
           generation_offset?: number
           hide_living_for_nonmembers?: boolean
@@ -1125,6 +1127,7 @@ export type Database = {
           disabled_features?: string[]
           display_death_details?: boolean
           display_living_full_dob?: boolean
+          tree_default_depth?: number
           external_key?: string | null
           generation_offset?: number
           hide_living_for_nonmembers?: boolean

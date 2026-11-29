@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildSiteMenu, isPageVisible, isSiteScope, resolveSiteFlag, sitePageFromSub, sitePagePath } from "@/lib/siteSections";
+import { buildSiteMenu, isPageVisible, isSiteScope, sitePageFromSub, sitePagePath } from "@/lib/siteSections";
 
 /**
  * Ánh xạ trang ↔ khoá `share_sections` (docs/plan-trang-dong-ho.md, mục 2.2). Lệch ánh xạ thì menu hiện
@@ -84,23 +84,8 @@ describe("đường dẫn trang dòng họ", () => {
   });
 });
 
-describe("resolveSiteFlag", () => {
-  it("?site=1 / ?site=0 thắng mọi thứ; sau đó tới giá trị nhớ trong phiên, cuối cùng là biến môi trường", () => {
-    expect(resolveSiteFlag("?site=1", "0", undefined)).toBe(true);
-    expect(resolveSiteFlag("?site=0", "1", "1")).toBe(false);
-    expect(resolveSiteFlag("", "1", undefined)).toBe(true);
-    expect(resolveSiteFlag("", "0", "1")).toBe(false);
-    expect(resolveSiteFlag("", null, "1")).toBe(true);
-  });
-
-  it("mặc định TẮT (vẫn là màn Share cũ)", () => {
-    expect(resolveSiteFlag("", null, undefined)).toBe(false);
-    expect(resolveSiteFlag("?x=1", null, "0")).toBe(false);
-  });
-});
-
 describe("isSiteScope", () => {
-  it("link xem cây và link mời góp dùng được trang dòng họ; QR mộ / di sản / một người thì không", () => {
+  it("link xem cây và link mời góp dùng được trang dòng họ; QR mộ / di sản / một người được máy chủ chuẩn hoá về tree_view nên cũng không phải scope riêng", () => {
     expect(isSiteScope("tree_view")).toBe(true);
     expect(isSiteScope("contribute")).toBe(true);
     for (const s of ["single_person", "resting_place", "heritage_item", "", undefined]) expect(isSiteScope(s)).toBe(false);

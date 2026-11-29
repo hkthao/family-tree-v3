@@ -9,7 +9,14 @@ import {
   IconUser,
   IconUsers,
 } from "@/components/icons";
+import { RichSelect } from "@/components/ui/rich-select";
 import { Select } from "@/components/ui/select";
+import {
+  CARD_COLOR_PRESETS,
+  CARD_ROLES,
+  type CardRole,
+  type LinkMode,
+} from "@/lib/tree/cardColors";
 import { NAME_FONTS } from "@/lib/tree/nameFonts";
 import type {
   Backdrop,
@@ -152,6 +159,8 @@ export function TreeOptionsPanel({
             <option value="wide">{t`Thẻ: Ngang`}</option>
             <option value="tall">{t`Thẻ: Dọc (xem được nhiều người hơn)`}</option>
           </Select>
+          <LinkModeFields prefs={prefs} />
+          <CardColorFields prefs={prefs} />
           {prefs.cardLayout === "tall" && (
             <Select
               aria-label={t`Ảnh trên thẻ`}
@@ -193,5 +202,115 @@ export function TreeOptionsPanel({
         <option value="classic">{t`Avatar: Cổ điển`}</option>
       </Select>
     </div>
+  );
+}
+
+const ROLE_LABEL: Record<CardRole, () => { label: string; desc: string }> = {
+  son: () => ({ label: t`Con trai`, desc: t`Nam cùng huyết thống` }),
+  daughter: () => ({ label: t`Con gái`, desc: t`Nữ cùng huyết thống` }),
+  daughterInLaw: () => ({ label: t`Con dâu`, desc: t`Nữ về làm dâu` }),
+  sonInLaw: () => ({ label: t`Con rể`, desc: t`Nam về làm rể` }),
+};
+
+/** Chọn màu thẻ theo vai (con trai / con gái / con dâu / con rể). Bỏ chọn = màu mặc định của giao diện. */
+function CardColorFields({ prefs }: { prefs: TreeViewPrefs }) {
+  const set = (role: CardRole, hex: string | null) => {
+    const next = { ...prefs.cardColors };
+    if (hex) next[role] = hex;
+    else delete next[role];
+    prefs.setCardColors(next);
+  };
+  const any = Object.keys(prefs.cardColors).length > 0;
+  return (
+    <fieldset className="space-y-3 rounded-lg border p-3">
+      <legend className="px-1 text-sm font-medium">{t`Màu thẻ theo vai`}</legend>
+      {CARD_ROLES.map((role) => {
+        const { label, desc } = ROLE_LABEL[role]();
+        const cur = prefs.cardColors[role];
+        return (
+          <div key={role} className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-medium">{label}</p>
+                <p className="text-xs text-muted-foreground">{desc}</p>
+              </div>
+              <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="color"
+                  aria-label={t`Màu thẻ ${label}`}
+                  value={cur ?? "#f1e8d3"}
+                  onChange={(e) => set(role, e.target.value)}
+                  className="h-8 w-10 cursor-pointer rounded border bg-transparent p-0.5"
+                />
+                {cur ? (
+                  <button type="button" className="underline" onClick={() => set(role, null)}>
+                    {t`Mặc định`}
+                  </button>
+                ) : (
+                  <span>{t`Mặc định`}</span>
+                )}
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {CARD_COLOR_PRESETS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={c}
+                  onClick={() => set(role, c)}
+                  className={`h-6 w-6 rounded-full border ${cur === c ? "ring-2 ring-primary ring-offset-1" : ""}`}
+                  style={{ background: c }}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      {any && (
+        <button
+          type="button"
+          className="text-sm text-primary underline"
+          onClick={() => prefs.setCardColors({})}
+        >
+          {t`Đặt lại tất cả về mặc định`}
+        </button>
+      )}
+    </fieldset>
+  );
+}
+
+/** Cách tô màu các đường nối cha/mẹ → con: ô chọn có lọc, mỗi mục có dải màu minh hoạ + mô tả. */
+function LinkModeFields({ prefs }: { prefs: TreeViewPrefs }) {
+  // Dải chấm màu nhỏ nằm ngang: gọn trong ô đã chọn, vẫn đủ nhận ra kiểu màu trong danh sách.
+  const swatch = (colors: string[]) => () => (
+    <span className="flex shrink-0 items-center gap-0.5" aria-hidden="true">
+      {colors.map((c) => (
+        <span key={c} className="h-3 w-3 rounded-full border border-black/10" style={{ background: c }} />
+      ))}
+    </span>
+  );
+  return (
+    <RichSelect<LinkMode>
+      label={t`Màu đường nối trên cây`}
+      ariaLabel={t`Màu đường nối trên cây`}
+      searchable
+      searchPlaceholder={t`Tìm kiểu màu…`}
+      value={prefs.linkMode}
+      onChange={prefs.setLinkMode}
+      options={[
+        {
+          value: "branch",
+          label: t`Mỗi nhà một màu`,
+          description: t`Anh chị em cùng cha mẹ có đường nối cùng một màu; nhà khác thì màu khác. Nhờ vậy dễ biết ai là con của ai khi các đường nối chồng lên nhau.`,
+          leading: swatch(["#B8862A", "#2F6F8F", "#4F7F3A", "#7A4FA3"]),
+        },
+        {
+          value: "gender",
+          label: t`Màu theo con trai / con gái`,
+          description: t`Đường nối xuống con trai màu vàng kim, xuống con gái màu vàng hồng. Mọi nhà dùng chung hai màu này.`,
+          leading: swatch(["#B8862A", "#C27B6A"]),
+        },
+      ]}
+    />
   );
 }

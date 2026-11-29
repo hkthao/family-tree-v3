@@ -5,6 +5,14 @@ import {
   readAvatarStyle,
   type AvatarStyle,
 } from "@/lib/familyChartAdapter";
+import {
+  readCardColors,
+  readLinkMode,
+  writeCardColors,
+  writeLinkMode,
+  type CardColors,
+  type LinkMode,
+} from "@/lib/tree/cardColors";
 import { NAME_FONT_KEY, readNameFontId } from "@/lib/tree/nameFonts";
 
 /**
@@ -78,6 +86,10 @@ export interface TreeViewPrefs {
   setNameFont: (v: string) => void;
   avatarStyle: AvatarStyle;
   setAvatarStyle: (v: AvatarStyle) => void;
+  cardColors: CardColors;
+  setCardColors: (v: CardColors) => void;
+  linkMode: LinkMode;
+  setLinkMode: (v: LinkMode) => void;
 }
 
 /**
@@ -91,6 +103,8 @@ export function useTreeViewPrefs(): TreeViewPrefs {
   const [cardAvatar, setCardAvatarState] = useState<boolean>(readCardAvatar);
   const [nameFont, setNameFontState] = useState<string>(readNameFontId);
   const [avatarStyle, setAvatarStyleState] = useState<AvatarStyle>(readAvatarStyle);
+  const [cardColors, setCardColorsState] = useState<CardColors>(readCardColors);
+  const [linkMode, setLinkModeState] = useState<LinkMode>(readLinkMode);
 
   const setBackdrop = useCallback((v: Backdrop) => {
     write(BACKDROP_KEY, v);
@@ -117,6 +131,15 @@ export function useTreeViewPrefs(): TreeViewPrefs {
     setAvatarStyleState(v);
   }, []);
 
+  const setCardColors = useCallback((v: CardColors) => {
+    writeCardColors(v);
+    setCardColorsState(v);
+  }, []);
+  const setLinkMode = useCallback((v: LinkMode) => {
+    writeLinkMode(v);
+    setLinkModeState(v);
+  }, []);
+
   return {
     backdrop,
     setBackdrop,
@@ -130,5 +153,9 @@ export function useTreeViewPrefs(): TreeViewPrefs {
     setNameFont,
     avatarStyle,
     setAvatarStyle,
+    cardColors,
+    setCardColors,
+    linkMode,
+    setLinkMode,
   };
 }

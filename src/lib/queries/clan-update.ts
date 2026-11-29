@@ -15,6 +15,7 @@ export interface UpdateClanInput {
   hide_photos_in_share?: boolean;
   display_death_details?: boolean;
   display_living_full_dob?: boolean;
+  tree_default_depth?: number;
   /** 0 = Thủy tổ là Đời 1 (default); 1 = Thủy tổ là Đời 0. */
   generation_offset?: number;
   /** Người xem công khai được xem phần nào (chỉ hiệu lực khi public). */

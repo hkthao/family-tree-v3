@@ -74,15 +74,6 @@ export function buildSiteMenu(
 export const SITE_SCOPES = ["tree_view", "contribute"] as const;
 export const isSiteScope = (scope: string | undefined): boolean => !!scope && (SITE_SCOPES as readonly string[]).includes(scope);
 
-/**
- * Link "tập trung" (QR người / mộ / di sản): cũng mở trong khung trang dòng họ nhưng chỉ có MỘT mục — chính thứ được chia sẻ — để
- * mọi link chia sẻ đều vào đúng menu mà không lộ phần còn lại của dòng họ. Giá trị: mục menu tương ứng.
- */
-export const FOCUS_SCOPE_PAGE: Record<string, SitePageKey> = { single_person: "person", resting_place: "graves", heritage_item: "heritage" };
-export const focusPageOf = (scope: string | undefined): SitePageKey | null => (scope && FOCUS_SCOPE_PAGE[scope]) || null;
-/** Scope mở trong khung trang dòng họ (đầy đủ hoặc tập trung). */
-export const isShellScope = (scope: string | undefined): boolean => isSiteScope(scope) || focusPageOf(scope) !== null;
-
 /** Đoạn đường dẫn của từng trang, tính từ gốc (`/share/:token` hoặc `/xem/clans/:id`). Trang chủ = rỗng. */
 export const SITE_PAGE_PATH: Record<SitePageKey, string> = {
   home: "",
@@ -110,15 +101,3 @@ export function sitePageFromSub(sub: string): SitePageKey | null {
   return hit ?? null;
 }
 
-/**
- * Bật giao diện website: biến môi trường VITE_CLAN_SITE=1, hoặc `?site=1` (nhớ trong phiên); `?site=0` tắt.
- * Trong lúc làm dở, mặc định vẫn là trang Share cũ.
- */
-export function resolveSiteFlag(search: string, stored: string | null, env: string | undefined): boolean {
-  const q = new URLSearchParams(search).get("site");
-  if (q === "1") return true;
-  if (q === "0") return false;
-  if (stored === "1") return true;
-  if (stored === "0") return false;
-  return env === "1";
-}

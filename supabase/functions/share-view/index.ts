@@ -180,7 +180,13 @@ Deno.serve(async (req) => {
   // ---- 2. Resolve context: share TOKEN, hoặc CLAN công khai (không token) — access.ts ----
   const access = await resolveShareAccess(sb, token, clanParam);
   if (!access.ok) return err(access.error, access.status);
-  const link = access.link;
+  // Link QR một người / mộ / di sản = link chia sẻ DÒNG HỌ có "trang đích" (đã nằm sẵn trong địa chỉ /nguoi/<id>, /mo-phan/<id>,
+  // /di-san/<id>): người quét QR xem được cả trang dòng họ theo các khoá share_sections, cùng menu và cùng dữ liệu với link cây.
+  // Vì vậy từ đây coi chúng là tree_view, không giới hạn cây con và không còn payload riêng cho QR.
+  const LANDING_SCOPES = ["single_person", "resting_place", "heritage_item"];
+  const link = LANDING_SCOPES.includes(access.link.scope)
+    ? { ...access.link, scope: "tree_view", root_person_id: null, root_resting_place_id: null, root_heritage_item_id: null }
+    : access.link;
 
   // ---- 2b. Fetch clan-level toggles that affect masking + display ----
   const { data: clanRow } = await sb
@@ -192,8 +198,8 @@ Deno.serve(async (req) => {
   const generationOffset = clanRow?.generation_offset ?? 0;
   const clanName = (clanRow?.name as string | null) ?? null;
 
-  // ---- part=…: các lần gọi theo phần cho trang dòng họ (parts.ts). Chỉ scope tree_view (link token xem cây hoặc
-  // trang công khai); link QR mộ / di sản / một người giữ giao diện cũ.
+  // ---- part=…: các lần gọi theo phần cho trang dòng họ (parts.ts): link token (đã chuẩn hoá về tree_view / contribute) hoặc
+  // trang công khai.
   if (part) {
     if (!SITE_SCOPES.includes(link.scope))
       return err("Link này không hỗ trợ trang dòng họ.", 403);
@@ -223,102 +229,6 @@ Deno.serve(async (req) => {
       // Link có thể bị thu hồi: chỉ cache ngắn.
       headers:
         r.status === 200 ? { "Cache-Control": "public, max-age=60" } : {},
-    });
-  }
-
-  // ---- scope='resting_place': QR tại mộ → trả thẳng thông tin nơi an
-  // nghỉ + người an nghỉ (che tên người còn sống) + ảnh. Bỏ qua pipeline
-  // persons/families bên dưới.
-  if (link.scope === "resting_place" && link.root_resting_place_id) {
-    const { data: rp } = await sb
-      .from("resting_places")
-      .select(
-        "id, clan_id, kind, name, location_name, location_detail, address, latitude, longitude, status, deleted_at, resting_place_occupants(note, person:persons(full_name, gender, is_living)), resting_place_photos(path, sort)",
-      )
-      .eq("id", link.root_resting_place_id)
-      .maybeSingle();
-    if (!rp || rp.deleted_at) return err("Nơi an nghỉ không còn.", 404);
-
-    // deno-lint-ignore no-explicit-any
-    const photos = [...((rp as any).resting_place_photos ?? [])].sort(
-      (a: { sort: number }, b: { sort: number }) => a.sort - b.sort,
-    );
-    let photo_urls: string[] = [];
-    if (!hidePhotos && photos.length > 0) {
-      const inBucket = photos.filter(
-        (p: { path: string }) => !isExternalPhoto(p.path),
-      );
-      const signedByPath = new Map<string, string>();
-      if (inBucket.length > 0) {
-        const { data: signed } = await sb.storage
-          .from("person-photos")
-          .createSignedUrls(
-            inBucket.map((p: { path: string }) => p.path),
-            3600,
-          );
-        for (const s of signed ?? []) {
-          if (s.signedUrl && s.path)
-            signedByPath.set(s.path, stripOrigin(s.signedUrl));
-        }
-      }
-      photo_urls = photos
-        .map((p: { path: string }) =>
-          isExternalPhoto(p.path) ? p.path : signedByPath.get(p.path),
-        )
-        .filter((u: string | undefined): u is string => !!u);
-    }
-    // deno-lint-ignore no-explicit-any
-    const occupants = ((rp as any).resting_place_occupants ?? [])
-      .map(
-        (o: {
-          note: string | null;
-          person: {
-            full_name: string;
-            gender: string;
-            is_living: boolean;
-          } | null;
-        }) => {
-          if (!o.person) return null;
-          return {
-            full_name: o.person.is_living
-              ? "(Người đang sống)"
-              : o.person.full_name,
-            gender: o.person.gender,
-            is_living: o.person.is_living,
-            note: o.note,
-          };
-        },
-      )
-      .filter(Boolean);
-
-    // deno-lint-ignore no-explicit-any
-    const {
-      resting_place_occupants: _o,
-      resting_place_photos: _p,
-      deleted_at: _d,
-      ...rpFields
-    } = rp as any;
-    return json({
-      clan_id: link.clan_id,
-      scope: "resting_place",
-      resting_place: { ...rpFields, photo_urls, occupants },
-    });
-  }
-
-  // ---- scope='heritage_item': QR di sản → trả thẳng nội dung mục di sản
-  // + ảnh + ghi âm (signed url) + người liên quan (che tên người còn sống).
-  if (link.scope === "heritage_item" && link.root_heritage_item_id) {
-    const r = await loadHeritageItem(
-      sb,
-      link.root_heritage_item_id,
-      null,
-      hidePhotos,
-    );
-    if (r.status !== 200) return json(r.body, { status: r.status });
-    return json({
-      clan_id: link.clan_id,
-      scope: "heritage_item",
-      heritage_item: r.body,
     });
   }
 

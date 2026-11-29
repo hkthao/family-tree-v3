@@ -19,6 +19,7 @@ export interface ClanFormValues {
   root_is_gen_zero: boolean;
   display_death_details: boolean;
   display_living_full_dob: boolean;
+  tree_default_depth: number;
   hide_photos_in_share: boolean;
 }
 
@@ -31,6 +32,7 @@ export const DEFAULT_CLAN_FORM: ClanFormValues = {
   root_is_gen_zero: false,
   display_death_details: false,
   display_living_full_dob: false,
+  tree_default_depth: 8,
   hide_photos_in_share: false,
 };
 
@@ -44,6 +46,7 @@ export function clanFormFromClan(clan: ClanDetail): ClanFormValues {
     root_is_gen_zero: clan.generation_offset === 1,
     display_death_details: clan.display_death_details,
     display_living_full_dob: clan.display_living_full_dob,
+    tree_default_depth: clan.tree_default_depth ?? 8,
     hide_photos_in_share: clan.hide_photos_in_share,
   };
 }
@@ -61,6 +64,7 @@ export function clanFormToColumns(
     hide_photos_in_share: v.hide_photos_in_share,
     display_death_details: v.display_death_details,
     display_living_full_dob: v.display_living_full_dob,
+    tree_default_depth: v.tree_default_depth,
     public_show_tree: v.public_show_tree,
   };
 }
@@ -270,6 +274,26 @@ export function ClanDisplayFields({
                 </div>
               </label>
             ))}
+            <div className="space-y-1.5 pt-1">
+              <Label htmlFor="tree-default-depth" className="font-medium">
+                {t`Số đời hiển thị mặc định trên Cây gia phả`}
+              </Label>
+              <select
+                id="tree-default-depth"
+                value={value.tree_default_depth}
+                onChange={(e) => set({ tree_default_depth: Number(e.target.value) })}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {[3, 4, 5, 8, 0].map((d) => (
+                  <option key={d} value={d}>
+                    {d === 0 ? t`Tất cả các đời` : t`${d} đời quanh người làm tâm`}
+                  </option>
+                ))}
+              </select>
+              <p className="text-sm text-muted-foreground">
+                {t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô "Số đời" trên cây.`}
+              </p>
+            </div>
           </fieldset>
         </>
       )}

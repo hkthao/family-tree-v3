@@ -1,4 +1,5 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -7,6 +8,7 @@ import {
   IconMaximize,
   IconMinimize,
   IconSliders,
+  IconTree,
   IconUser,
 } from "@/components/icons";
 import { useToast } from "@/components/Toast";
@@ -23,6 +25,11 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import {
+  applyCardColor,
+  cardRole,
+  linkColor,
+} from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { pickDefaultFocal, toFamilyChart } from "@/lib/familyChartAdapter";
@@ -100,6 +107,12 @@ export interface ShareTreeProps {
   initialFocal?: string | null;
   /** Nút phụ đặt cạnh ô chọn người (vd. "Xem hồ sơ" của trang dòng họ). */
   toolbarExtra?: React.ReactNode;
+  /**
+   * Có thì bấm vào BẤT KỲ thẻ nào hiện hộp thoại chọn: "Xem hồ sơ" (gọi hàm này) hoặc "Xem nhánh người này" (đưa vào
+   * giữa cây) — thông tin từng người xem được cả khi đã kéo/phóng tới đời dưới (thanh công cụ phía trên khuất tầm mắt).
+   * Không có thì bấm thẻ chỉ đưa người đó vào giữa cây như cũ.
+   */
+  onOpenProfile?: (personId: string) => void;
 }
 
 /**
@@ -114,10 +127,16 @@ export function ShareTree({
   onFullscreenChange,
   initialFocal,
   toolbarExtra,
+  onOpenProfile,
 }: ShareTreeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shareWrapRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<F3Chart | null>(null);
+  // Cầu nối ref: closure d3 của thẻ luôn gọi bản mới nhất mà không buộc dựng lại cây.
+  const hasProfileMenu = !!onOpenProfile;
+  const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
+  const openMenuRef = useRef(setMenuPersonId);
+  openMenuRef.current = setMenuPersonId;
   // Toàn màn hình bằng OVERLAY CSS (fixed inset-0) — KHÔNG dùng Fullscreen
   // API vì iOS Safari không cho fullscreen phần tử thường. Chạy mọi nơi.
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -183,7 +202,7 @@ export function ShareTree({
   // Kiểu thẻ: dọc (hẹp, xem được nhiều người) hoặc ngang; ảnh mặc định ẩn.
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).
   const prefs = useTreeViewPrefs();
-  const { cardLayout, cardAvatar, cardFrame, nameFont, backdrop, avatarStyle } =
+  const { cardLayout, cardAvatar, cardFrame, nameFont, backdrop, avatarStyle, cardColors, linkMode } =
     prefs;
 
   // Pick a default focal synchronously the moment data lands — using
@@ -321,7 +340,12 @@ export function ShareTree({
 
         // Bấm thẻ: giữ hành vi mặc định (đổi người trung tâm) + ghi lại người
         // đang chọn để tab "Chi tiết" hiện đúng người.
+        // Có hồ sơ để xem (onOpenProfile) → hiện hộp thoại chọn việc; không thì giữ hành vi cũ.
         card?.setOnCardClick?.((e, d) => {
+          if (hasProfileMenu && d.data?.id) {
+            openMenuRef.current(d.data.id);
+            return;
+          }
           card.onCardClickDefault?.(e, d);
           if (d.data?.id) setFocal(d.data.id);
         });
@@ -367,6 +391,9 @@ export function ShareTree({
           .setOnCardUpdate(function (d) {
             const datum = d.data as DatumNode | undefined;
             const fields = datum?.data ?? {};
+            if (!(fields["is_ghost"] === true)) {
+              applyCardColor(this, cardColors, cardRole(fields["gender"] as string | undefined, !!datum?.id && !blood.has(datum.id)));
+            }
 
             const tspans = this.querySelectorAll<SVGTSpanElement>(
               ".card-text text tspan",
@@ -467,6 +494,7 @@ export function ShareTree({
                 <title>${t`Đời ${gen - (data?.generation_offset ?? 0)}`}</title>`;
               this.querySelector(".card-body")?.appendChild(badge);
             }
+
           });
 
         built.setTransitionTime(200);
@@ -501,8 +529,6 @@ export function ShareTree({
         // hôn nhân đỏ — đồng bộ với cây 3D. Gắn observer TRƯỚC updateTree.
         const colorLinks = () => {
           const dark = document.documentElement.classList.contains("dark");
-          const MALE = dark ? "#D4A94A" : "#B8862A"; // vàng kim
-          const FEMALE = dark ? "#D99A8C" : "#C27B6A"; // vàng hồng
           const MARRIAGE = dark ? "#D24545" : "#9B3535";
           node
             .querySelectorAll<SVGPathElement>(".links_view .link")
@@ -519,11 +545,16 @@ export function ShareTree({
               if (!d) return;
               let color = MARRIAGE;
               if (!d.spouse) {
+                const parents = Array.isArray(d.source) ? d.source : Array.isArray(d.target) ? d.target : [];
                 const child = Array.isArray(d.source) ? d.target : d.source;
                 const gender = (
                   child as { data?: { data?: { gender?: string } } } | undefined
                 )?.data?.data?.gender;
-                color = gender === "F" ? FEMALE : MALE;
+                const familyKey = (parents as { data?: { id?: string } }[])
+                  .map((x) => x?.data?.id ?? "")
+                  .sort()
+                  .join("+");
+                color = linkColor({ mode: linkMode, dark, childGender: gender, familyKey });
               }
               p.style.stroke = color;
             });
@@ -607,6 +638,8 @@ export function ShareTree({
     cardAvatar,
     cardFrame,
     nameFont,
+    cardColors,
+    linkMode,
   ]);
 
   // Toàn màn hình → portal khối cây ra <body> để phủ kín, không kẹt
@@ -698,6 +731,37 @@ export function ShareTree({
         {toolbarExtra}
       </div>
 
+      <PersonActionDialog
+        open={menuPersonId !== null}
+        name={data.persons.find((p) => p.id === menuPersonId)?.full_name ?? ""}
+        subtitle={data.clan_name ?? null}
+        onClose={() => setMenuPersonId(null)}
+        actions={
+          menuPersonId && onOpenProfile
+            ? [
+                {
+                  key: "profile",
+                  icon: <IconUser />,
+                  title: t`Xem hồ sơ`,
+                  desc: t`Đọc thông tin của người này: tiểu sử, quan hệ, ngày giỗ, nơi an nghỉ…`,
+                  onSelect: () => onOpenProfile(menuPersonId),
+                },
+                {
+                  key: "focus",
+                  icon: <IconTree />,
+                  title: t`Xem nhánh người này trên cây`,
+                  desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
+                  onSelect: () => {
+                    setFocal(menuPersonId);
+                    chartRef.current?.updateMainId?.(menuPersonId);
+                    chartRef.current?.updateTree({});
+                  },
+                },
+              ]
+            : []
+        }
+      />
+
       <FilterDrawer
         open={showOpts}
         onClose={() => setShowOpts(false)}
@@ -761,6 +825,9 @@ export function ShareTree({
               />
               {/* Cách xem: mở sẵn trên máy tính, thu gọn thành nút trên điện thoại để khỏi che cây. */}
               <TreeGuide
+                cardColors={cardColors}
+                linkMode={linkMode}
+                clickAction={hasProfileMenu ? "menu" : "center"}
                 defaultOpen={
                   typeof window === "undefined" ||
                   window.matchMedia("(min-width: 640px)").matches

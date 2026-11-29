@@ -76,6 +76,7 @@ export default function Settings() {
         generation_offset: values.root_is_gen_zero ? 1 : 0,
         display_death_details: values.display_death_details,
         display_living_full_dob: values.display_living_full_dob,
+        tree_default_depth: values.tree_default_depth,
         public_show_tree: values.public_show_tree,
       }),
     onSuccess: async () => {

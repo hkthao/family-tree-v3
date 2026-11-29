@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { IconUser } from "@/components/icons";
 import { ShareTree } from "@/components/share/ShareTree";
@@ -17,6 +17,7 @@ import { useSite } from "./siteContext";
 export default function SiteTree() {
   const { data, base } = useSite();
   const [sp] = useSearchParams();
+  const navigate = useNavigate();
   const [focal, setFocal] = useState<string | null>(null);
   return (
     <div className="flex h-[calc(100dvh-4rem)] min-h-[34rem] flex-col">
@@ -24,6 +25,7 @@ export default function SiteTree() {
         data={data}
         initialFocal={sp.get("p")}
         onFocalChange={setFocal}
+        onOpenProfile={(id) => navigate(sitePagePath(base, "person", id))}
         toolbarExtra={
           focal ? (
             <Button asChild size="sm" variant="outline" className="shrink-0 px-3 text-sm">

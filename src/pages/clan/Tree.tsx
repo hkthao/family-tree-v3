@@ -14,14 +14,18 @@ import {
   IconLayers,
   IconMaximize,
   IconMinimize,
+  IconPencil,
   IconPlus,
   IconTree,
   IconUpload,
   IconUser,
+  IconUserPlus,
   IconX,
 } from "@/components/icons";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { PanelLink } from "@/components/panel/PanelLink";
+import { usePanel } from "@/components/panel/usePanel";
+import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { SidePanel } from "@/components/SidePanel";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PanelActionBar } from "@/components/ui/form-actions";
@@ -30,6 +34,11 @@ import { PageHeader } from "@/components/PageHeader";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import {
+  applyCardColor,
+  cardRole,
+  linkColor,
+} from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
@@ -137,6 +146,9 @@ interface F3Card {
   }) => F3Card;
   setCardImageField?: (field: string) => F3Card;
   setOnCardUpdate: (fn: OnCardUpdateFn) => F3Card;
+  setOnCardClick: (
+    fn: (e: unknown, d: { data?: { id?: string; data?: Record<string, unknown> } }) => void,
+  ) => F3Card;
 }
 
 type OnCardUpdateFn = (this: SVGGElement, d: { data?: DatumNode }) => void;
@@ -197,7 +209,7 @@ function readOrientation(): Orientation {
  */
 const DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
 type TreeDepth = (typeof DEPTH_OPTIONS)[number];
-const DEFAULT_DEPTH: TreeDepth = 8;
+const FALLBACK_DEPTH: TreeDepth = 8;
 
 export default function Tree() {
   const { clan } = useClanContext();
@@ -308,11 +320,15 @@ export default function Tree() {
 
   // Tuỳ chọn hiển thị (nền, khung, kiểu thẻ, ảnh, font, avatar) dùng CHUNG với trang Chia sẻ.
   const prefs = useTreeViewPrefs();
-  const { backdrop, cardFrame, cardLayout, cardAvatar, nameFont, avatarStyle } =
+  const { backdrop, cardFrame, cardLayout, cardAvatar, nameFont, avatarStyle, cardColors, linkMode } =
     prefs;
   const nameFontFamily = fontFamilyOf(nameFont);
 
   // Số đời quanh người trung tâm: nằm trên URL (?depth=) để quay lại từ trang khác vẫn giữ nguyên.
+  // Mặc định lấy từ cài đặt dòng họ (clans.tree_default_depth); ?depth= ghi đè tạm thời.
+  const DEFAULT_DEPTH: TreeDepth = (DEPTH_OPTIONS as readonly number[]).includes(clan.tree_default_depth)
+    ? (clan.tree_default_depth as TreeDepth)
+    : FALLBACK_DEPTH;
   const depthParam = searchParams.get("depth");
   const depth: TreeDepth =
     depthParam !== null &&
@@ -480,6 +496,13 @@ export default function Tree() {
   useEffect(() => {
     setQuickAddRef.current = setQuickAddPersonId;
   }, [setQuickAddPersonId]);
+  // Bấm thẻ → hộp thoại chọn việc: xem chi tiết (ngăn kéo) / xem nhanh (đưa vào giữa cây) / thêm người / sửa.
+  const { open: openPanel } = usePanel();
+  const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
+  const openCardMenuRef = useRef(setMenuPersonId);
+  useEffect(() => {
+    openCardMenuRef.current = setMenuPersonId;
+  }, [setMenuPersonId]);
   const linkedIdsRef = useRef<Set<string>>(linkedPersonIds);
   // Viền avatar chung của dòng họ, vẽ đè lên avatar trong thẻ SVG.
   const frameSvgRef = useRef("");
@@ -696,7 +719,7 @@ export default function Tree() {
           : 1;
         // Người sửa được thấy hai nút +/sửa ở đáy thẻ dọc: dành hẳn một hàng cho chúng
         // (không đè lên dòng năm sinh – mất).
-        const tallActionRow = tall && canEdit ? 26 : 0;
+        const tallActionRow = 0;
         const tallContentH =
           nameTop +
           24 +
@@ -713,12 +736,6 @@ export default function Tree() {
         const imgX = tall ? (cardW - 50) / 2 : 8;
         const imgY = tall ? 8 : showDeceasedDetails ? 12 : 7;
         const textX = tall ? cardW / 2 : 64;
-        // 2 nút +/sửa neo sát góc phải-dưới thẻ (mép phải cardW-8, mép
-        // dưới cardH-4); mỗi nút tròn r=11 (22px), cách nhau 4px.
-        // Thẻ dọc: hai nút căn giữa ở hàng riêng dưới cùng; thẻ ngang: góc phải-dưới.
-        const actAddX = tall ? cardW / 2 - 24 : cardW - 56;
-        const actEditX = tall ? cardW / 2 + 2 : cardW - 30;
-        const actY = cardH - 26;
         card
           ?.setCardDisplay(
             displayLines as unknown as Parameters<F3Card["setCardDisplay"]>[0],
@@ -736,9 +753,17 @@ export default function Tree() {
             img_x: imgX,
             img_y: imgY,
           })
+          // Bấm thẻ → hộp thoại chọn việc (xem chi tiết / xem nhanh / thêm / sửa) thay cho các nút tròn nhỏ trên thẻ.
+          .setOnCardClick((_e, d) => {
+            if (d.data?.data?.["is_ghost"] === true) return;
+            if (d.data?.id) openCardMenuRef.current(d.data.id);
+          })
           .setOnCardUpdate(function (d) {
             const datum = d.data as DatumNode | undefined;
             const fields = datum?.data ?? {};
+            if (!(fields["is_ghost"] === true)) {
+              applyCardColor(this, cardColors, cardRole(fields["gender"] as string | undefined, !!datum?.id && !blood.has(datum.id)));
+            }
             const personId = datum?.id;
             const isGhost = fields["is_ghost"] === true;
 
@@ -1124,49 +1149,6 @@ export default function Tree() {
             // reuse our existing /people/:id/edit + detail pages so the
             // f3 library doesn't need its built-in editTree UI.
             this.querySelector(".card-actions")?.remove();
-            if (canEdit && personId) {
-              const actions = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "g",
-              );
-              actions.setAttribute("class", "card-actions");
-              actions.innerHTML = `
-                <g class="card-action card-action-add"
-                   transform="translate(${actAddX}, ${actY})">
-                  <circle cx="11" cy="11" r="11" fill="#FBF7F0"
-                          stroke="#7A2E2E" stroke-width="1.5" />
-                  <path d="M11 6 V16 M6 11 H16" stroke="#7A2E2E"
-                        stroke-width="2" stroke-linecap="round"
-                        fill="none" />
-                </g>
-                <g class="card-action card-action-edit"
-                   transform="translate(${actEditX}, ${actY})">
-                  <circle cx="11" cy="11" r="11" fill="#FBF7F0"
-                          stroke="#7A2E2E" stroke-width="1.5" />
-                  <path d="M7 15 L7 13 L13 7 L15 9 L9 15 Z"
-                        fill="#7A2E2E" />
-                </g>
-              `;
-
-              // Carry `?from=tree` so PersonDetail / EditPerson know
-              // to render the breadcrumb as "← Cây gia phả" and to
-              // navigate back to /tree on cancel/save. Edit still opens
-              // the full sheet; "+" opens the lightweight quick-add
-              // sheet (relation picker + name-only mini-form).
-              const editEl = actions.querySelector(".card-action-edit");
-              editEl?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                setEditPersonRef.current(personId);
-              });
-
-              const addEl = actions.querySelector(".card-action-add");
-              addEl?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                setQuickAddRef.current(personId);
-              });
-
-              this.querySelector(".card-body")?.appendChild(actions);
-            }
           });
 
         // Spacing tuned per orientation. family-chart swaps the X/Y
@@ -1218,8 +1200,6 @@ export default function Tree() {
         // [cha,mẹ] với link cha-con). Người con = đầu KHÔNG phải mảng.
         const colorLinks = () => {
           const dark = document.documentElement.classList.contains("dark");
-          const MALE = dark ? "#D4A94A" : "#B8862A"; // vàng kim
-          const FEMALE = dark ? "#D99A8C" : "#C27B6A"; // vàng hồng
           const MARRIAGE = dark ? "#D24545" : "#9B3535";
           node
             .querySelectorAll<SVGPathElement>(".links_view .link")
@@ -1236,11 +1216,16 @@ export default function Tree() {
               if (!d) return;
               let color = MARRIAGE;
               if (!d.spouse) {
+                const parents = Array.isArray(d.source) ? d.source : Array.isArray(d.target) ? d.target : [];
                 const child = Array.isArray(d.source) ? d.target : d.source;
                 const gender = (
                   child as { data?: { data?: { gender?: string } } } | undefined
                 )?.data?.data?.gender;
-                color = gender === "F" ? FEMALE : MALE;
+                const familyKey = (parents as { data?: { id?: string } }[])
+                  .map((x) => x?.data?.id ?? "")
+                  .sort()
+                  .join("+");
+                color = linkColor({ mode: linkMode, dark, childGender: gender, familyKey });
               }
               // style.stroke (inline) thắng cả presentation attr "#fff" lẫn CSS.
               p.style.stroke = color;
@@ -1358,6 +1343,8 @@ export default function Tree() {
     // Quyền sửa quyết định có hàng nút +/sửa ở đáy thẻ (đổi chiều cao thẻ).
     canEdit,
     nameFont,
+    cardColors,
+    linkMode,
     // Vẽ lại khi quay từ "Trực hệ" về "Cả cây" (container được mount lại).
     view,
     // Vào/ra toàn màn hình → container được portal sang body (node mới)
@@ -1934,7 +1921,7 @@ export default function Tree() {
                     </button>
                   )}
                   {/* Cách xem — hướng dẫn + chú thích: component dùng chung với trang Chia sẻ. */}
-                  <TreeGuide />
+                  <TreeGuide cardColors={cardColors} linkMode={linkMode} clickAction="menu" />
                 </div>,
               )}
               <p className="text-xs text-muted-foreground print-hide">
@@ -1966,6 +1953,54 @@ export default function Tree() {
               />
             )}
           </RelationSheet>
+
+          <PersonActionDialog
+            open={menuPersonId !== null}
+            name={data?.persons.find((p) => p.id === menuPersonId)?.full_name ?? ""}
+            subtitle={t`Cây gia phả ${clan.name}`}
+            onClose={() => setMenuPersonId(null)}
+            actions={
+              menuPersonId
+                ? [
+                    {
+                      key: "detail",
+                      icon: <IconUser />,
+                      title: t`Xem chi tiết`,
+                      desc: t`Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây.`,
+                      onSelect: () => openPanel("person-view", { pid: menuPersonId }),
+                    },
+                    {
+                      key: "focus",
+                      icon: <IconTree />,
+                      title: t`Xem nhánh người này trên cây`,
+                      desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
+                      onSelect: () => {
+                        chartRef.current?.updateMainId?.(menuPersonId);
+                        chartRef.current?.updateTree({});
+                      },
+                    },
+                    ...(canEdit
+                      ? [
+                          {
+                            key: "add",
+                            icon: <IconUserPlus />,
+                            title: t`Thêm người`,
+                            desc: t`Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin.`,
+                            onSelect: () => setQuickAddPersonId(menuPersonId),
+                          },
+                          {
+                            key: "edit",
+                            icon: <IconPencil />,
+                            title: t`Chỉnh sửa`,
+                            desc: t`Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này.`,
+                            onSelect: () => setEditPersonId(menuPersonId),
+                          },
+                        ]
+                      : []),
+                  ]
+                : []
+            }
+          />
 
           <QuickAddSheet
             open={quickAddPersonId !== null}

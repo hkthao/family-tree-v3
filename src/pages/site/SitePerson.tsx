@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { HistoricalPersonSections } from "@/components/HistoricalPersonSections";
@@ -15,6 +15,7 @@ import { RESTING_PLACE_KIND_LABEL } from "@/lib/queries/restingPlaces";
 import type { ShareViewPerson } from "@/lib/queries/share-view";
 import { fetchSitePerson } from "@/lib/queries/site-parts";
 import { formatLunarAnniversary, formatLunarDate } from "@/lib/lunarDate";
+import { normalizePostMarkdown, postExcerpt } from "@/lib/postMarkdown";
 import { formatPartialDate } from "@/lib/partialDate";
 import { shareUpcoming } from "@/lib/shareUpcoming";
 import { personRelations } from "@/lib/siteRelations";
@@ -23,6 +24,8 @@ import { cn } from "@/lib/utils";
 
 import { formatPostDate, postTypeLabel } from "./postUi";
 import { useSite } from "./siteContext";
+
+const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 const initials = (name: string) => {
   const w = name.trim().split(/\s+/);
@@ -75,7 +78,7 @@ export default function SitePerson() {
     enabled: publicClan && !!person,
     staleTime: 10 * 60 * 1000,
   });
-  usePageTitle(person ? `${person.full_name} — ${data.clan_name ?? ""}`.replace(/ — $/, "") : null, x?.bio ? x.bio.slice(0, 160) : null);
+  usePageTitle(person ? `${person.full_name} — ${data.clan_name ?? ""}`.replace(/ — $/, "") : null, x?.bio ? postExcerpt(x.bio, 160) : null);
 
   const rel = useMemo(() => personRelations(data.persons, data.families, personId), [data, personId]);
   const upcoming = useMemo(() => (person && !person.is_living ? shareUpcoming(data, 400).find((e) => e.personId === personId && e.kind === "anniversary") : undefined), [data, person, personId]);
@@ -227,7 +230,11 @@ export default function SitePerson() {
 
           {x?.bio && (
             <Section title={t`Tiểu sử`}>
-              <div className="whitespace-pre-line break-words text-justify font-serif text-lg leading-8">{x.bio}</div>
+              <div className="site-prose break-words">
+                <Suspense fallback={<p className="text-muted-foreground">…</p>}>
+                  <MarkdownView source={normalizePostMarkdown(x.bio)} />
+                </Suspense>
+              </div>
             </Section>
           )}
 
@@ -307,9 +314,9 @@ export default function SitePerson() {
             <Card title={t`Thông tin cơ bản`}>
               <dl className="flex flex-col gap-2.5 text-sm">
                 {shownFacts.map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 border-t pt-2.5 first:border-t-0 first:pt-0">
-                    <dt className="shrink-0 text-muted-foreground">{k}</dt>
-                    <dd className="min-w-0 break-words text-right">{v}</dd>
+                  <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 border-t pt-2.5 first:border-t-0 first:pt-0">
+                    <dt className="text-muted-foreground">{k}</dt>
+                    <dd className="min-w-0 break-words text-left">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -317,11 +324,11 @@ export default function SitePerson() {
           )}
 
           {upcoming && (
-            <div className="rounded-2xl bg-primary p-5 text-primary-foreground">
-              <div className="text-xs font-semibold uppercase tracking-wider opacity-90">{t`Ngày giỗ sắp tới`}</div>
+            <div className="rounded-2xl border bg-card p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t`Ngày giỗ sắp tới`}</div>
               <div className="clan-name my-1.5 text-2xl font-bold">{anniv || upcoming.date}</div>
-              <div className="text-sm">{upcoming.daysUntil === 0 ? t`Hôm nay` : t`Còn ${upcoming.daysUntil} ngày`} · {upcoming.date.split("-").reverse().join("/")}</div>
-              <Link to={sitePagePath(base, "events")} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-background px-3.5 text-sm font-semibold text-primary">
+              <div className="text-sm text-muted-foreground">{upcoming.daysUntil === 0 ? t`Hôm nay` : t`Còn ${upcoming.daysUntil} ngày`} · {upcoming.date.split("-").reverse().join("/")}</div>
+              <Link to={sitePagePath(base, "events")} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border bg-background px-3.5 text-sm font-semibold text-foreground hover:bg-muted">
                 <IconCalendar className="h-4 w-4" />
                 {t`Xem lịch giỗ`}
               </Link>

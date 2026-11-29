@@ -63,17 +63,6 @@ vi.mock("@/components/community/CommunitySharePanel", () => ({
   ),
   CommunityStatsLine: () => <span>STATS</span>,
 }));
-vi.mock("@/components/SharedRestingPlaceCard", () => ({
-  SharedRestingPlaceCard: ({ rp }: { rp: { name: string } }) => (
-    <div data-testid="rp-card">MO:{rp.name}</div>
-  ),
-}));
-vi.mock("@/components/SharedHeritageCard", () => ({
-  SharedHeritageCard: ({ h }: { h: { title: string } }) => (
-    <div data-testid="her-card">DISAN:{h.title}</div>
-  ),
-}));
-vi.mock("@/pages/Share", () => ({ default: () => <div>MAN-SHARE-CU</div> }));
 // Khối cây thật dựng family-chart (cần trình duyệt thật) — ở đây chỉ kiểm cách trang dòng họ nối dữ liệu vào.
 vi.mock("@/components/share/ShareTree", async () => {
   const { useEffect } = await import("react");
@@ -97,26 +86,6 @@ vi.mock("@/components/share/ShareTree", async () => {
     },
   };
 });
-// Phần hồ sơ người dùng khối dùng chung + truy vấn nguồn sử liệu riêng; ở đây chỉ kiểm cách trang dòng họ nối vào.
-vi.mock("@/components/SharedPersonCard", () => ({
-  SharedPersonCard: ({
-    focal,
-    onPersonClick,
-    extra,
-  }: {
-    focal: { full_name: string };
-    onPersonClick?: (id: string) => void;
-    extra?: React.ReactNode;
-  }) => (
-    <div data-testid="person-card">
-      CARD:{focal.full_name}
-      <button type="button" onClick={() => onPersonClick?.("a")}>
-        sang-nguoi-a
-      </button>
-      {extra}
-    </div>
-  ),
-}));
 vi.mock("@/components/HistoricalPersonSections", () => ({
   HistoricalPersonSections: () => <div data-testid="sources">NGUON</div>,
 }));
@@ -254,31 +223,28 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("ClanSiteRoot — cổng bật/tắt", () => {
-  it("mặc định TẮT: vẫn là màn Share cũ, không gọi tải dữ liệu của trang mới", async () => {
+describe("ClanSiteRoot — một giao diện duy nhất", () => {
+  it("không cần cờ ?site=1: link chia sẻ luôn vào khung trang dòng họ", async () => {
     renderAt("/share/tok");
-    expect(await screen.findByText("MAN-SHARE-CU")).toBeInTheDocument();
-    expect(fetchSitePosts).not.toHaveBeenCalled();
-  });
-
-  it("?site=1 bật giao diện website và nhớ trong phiên", async () => {
-    renderAt("/share/tok?site=1");
     expect(await screen.findAllByText("Nhà Trần")).not.toHaveLength(0);
-    expect(screen.queryByText("MAN-SHARE-CU")).toBeNull();
-    expect(sessionStorage.getItem("family-tree:clan-site")).toBe("1");
   });
 
-  it("link mời góp (scope contribute) cũng vào website", async () => {
+  it("link mời góp (scope contribute) cũng vào khung trang dòng họ", async () => {
     fetchShareView.mockResolvedValue(payload({ scope: "contribute" }));
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findAllByText("Nhà Trần")).not.toHaveLength(0);
-    expect(screen.queryByText("MAN-SHARE-CU")).toBeNull();
   });
 
-  it("scope lạ (không phải cây / mời góp / QR tập trung) dùng màn Share cũ", async () => {
+  it("scope lạ: báo liên kết không hợp lệ, không dựng khung dòng họ", async () => {
     fetchShareView.mockResolvedValue(payload({ scope: "khac_la" as never }));
-    renderAt("/share/tok?site=1");
-    expect(await screen.findByText("MAN-SHARE-CU")).toBeInTheDocument();
+    renderAt("/share/tok");
+    expect(await screen.findByText(/không hợp lệ hoặc đã hết hạn/)).toBeInTheDocument();
+  });
+
+  it("link lỗi / hết hạn: hiện thông báo lỗi của máy chủ", async () => {
+    fetchShareView.mockRejectedValue(new Error("Link đã hết hạn."));
+    renderAt("/share/tok");
+    expect(await screen.findByText("Link đã hết hạn.")).toBeInTheDocument();
   });
 });
 
@@ -292,7 +258,7 @@ describe("lưu ý quyền riêng tư + lời mời đăng nhập", () => {
   });
 
   it("hiện 'Thông tin nhạy cảm đã được ẩn'; đóng được và nhớ theo thiết bị (dùng chung khoá với màn Share cũ)", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(
       await screen.findByText("Thông tin nhạy cảm đã được ẩn"),
     ).toBeInTheDocument();
@@ -302,13 +268,13 @@ describe("lưu ý quyền riêng tư + lời mời đăng nhập", () => {
       "1",
     );
     cleanup();
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findAllByText("Nhà Trần");
     expect(screen.queryByText("Thông tin nhạy cảm đã được ẩn")).toBeNull();
   });
 
   it("dòng họ CÔNG KHAI có lời mời đăng nhập, đăng nhập xong vào thẳng dòng họ; link riêng (token) thì không", async () => {
-    renderAt("/xem/clans/c1?site=1");
+    renderAt("/xem/clans/c1");
     const login = await screen.findByRole("link", {
       name: /Đăng nhập để xem đầy đủ/,
     });
@@ -317,7 +283,7 @@ describe("lưu ý quyền riêng tư + lời mời đăng nhập", () => {
       `/login?next=${encodeURIComponent("/clans/c1")}`,
     );
     cleanup();
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findAllByText("Nhà Trần");
     expect(
       screen.queryByRole("link", { name: /Đăng nhập để xem đầy đủ/ }),
@@ -325,7 +291,7 @@ describe("lưu ý quyền riêng tư + lời mời đăng nhập", () => {
   });
 
   it("trang Cây không hiện hai khối này (khung cây chiếm trọn màn hình, không để trang phải cuộn)", async () => {
-    renderAt("/xem/clans/c1/cay?site=1");
+    renderAt("/xem/clans/c1/cay");
     await screen.findByTestId("tree");
     expect(screen.queryByText("Thông tin nhạy cảm đã được ẩn")).toBeNull();
     expect(
@@ -333,19 +299,11 @@ describe("lưu ý quyền riêng tư + lời mời đăng nhập", () => {
     ).toBeNull();
   });
 
-  it("link tập trung (QR người) không hiện hai khối này", async () => {
-    fetchShareView.mockResolvedValue(
-      payload({ scope: "single_person", root_person_id: "b" }),
-    );
-    renderAt("/share/tok?site=1");
-    await screen.findByTestId("person-card");
-    expect(screen.queryByText("Thông tin nhạy cảm đã được ẩn")).toBeNull();
-  });
 });
 
 describe("khung website", () => {
   it("menu dựng theo khoá bật: có Bảng tin + nhóm Di sản, không có Sự kiện", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findAllByText("Nhà Trần");
     const nav = screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0];
     expect(nav).toHaveTextContent("Trang chủ");
@@ -358,7 +316,7 @@ describe("khung website", () => {
 
   it("khoá board tắt: không có Bảng tin trong menu và vào thẳng /bang-tin bị đưa về trang chủ", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: [] }));
-    renderAt("/share/tok/bang-tin?site=1");
+    renderAt("/share/tok/bang-tin");
     await screen.findAllByText("Nhà Trần");
     const nav = screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0];
     expect(nav).not.toHaveTextContent("Bảng tin");
@@ -366,14 +324,14 @@ describe("khung website", () => {
   });
 
   it("link công khai (không token) không có Cùng góp", async () => {
-    renderAt("/xem/clans/c1?site=1");
+    renderAt("/xem/clans/c1");
     await screen.findAllByText("Nhà Trần");
     const nav = screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0];
     expect(nav).not.toHaveTextContent("Cùng góp");
   });
 
   it("trang chủ: số người, số đời, thuỷ tổ", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findByText("thuỷ tổ")).toBeInTheDocument();
     expect(screen.getByText("Trần Kinh")).toBeInTheDocument();
     expect(screen.getByText("người")).toBeInTheDocument();
@@ -382,7 +340,7 @@ describe("khung website", () => {
 
 describe("trang Cây", () => {
   it("dùng khối cây dùng chung với dữ liệu của link, trong khung trang dòng họ", async () => {
-    renderAt("/share/tok/cay?site=1");
+    renderAt("/share/tok/cay");
     expect(await screen.findByTestId("tree")).toHaveTextContent("TREE:2");
     expect(
       screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0],
@@ -400,7 +358,7 @@ describe("trang chủ có nội dung", () => {
       ancestor_anniversary: null,
       chief_name: null,
     });
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(
       await screen.findByText("Dòng họ lập nghiệp ở Tức Mặc."),
     ).toBeInTheDocument();
@@ -426,7 +384,7 @@ describe("trang chủ có nội dung", () => {
         ] as unknown as ShareViewPayload["persons"],
       }),
     );
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findByText("Sắp tới trong họ")).toBeInTheDocument();
     expect(fetchSiteInfo).not.toHaveBeenCalled();
     expect(fetchSiteHeritage).not.toHaveBeenCalled();
@@ -435,7 +393,7 @@ describe("trang chủ có nội dung", () => {
 
   it("bản đồ: top tỉnh theo số người; không có dữ liệu thì không hiện khối", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: ["map"] }));
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     expect(screen.queryByText("Bản đồ dòng họ")).toBeNull();
     cleanup();
@@ -444,7 +402,7 @@ describe("trang chủ có nội dung", () => {
       graves: { "33": 4 },
       province_names: { "37": "Ninh Bình", "01": "Hà Nội", "33": "Hưng Yên" },
     });
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findByText("Bản đồ dòng họ")).toBeInTheDocument();
     const items = screen.getAllByRole("listitem").map((li) => li.textContent);
     expect(items[0]).toContain("Ninh Bình");
@@ -504,7 +462,7 @@ describe("trang chủ có nội dung", () => {
       per: 4,
       total: 1,
     });
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findByText("Hịch tướng sĩ")).toBeInTheDocument();
     expect(await screen.findByText("Thọ Lăng")).toBeInTheDocument();
     expect(screen.getByText("Trần Thừa")).toBeInTheDocument();
@@ -515,7 +473,7 @@ describe("trang chủ có nội dung", () => {
 
 describe("Bảng tin và trang đọc bài", () => {
   it("liệt kê bài, bài đầu hiện lớn, mỗi bài trỏ tới /bang-tin/:id", async () => {
-    renderAt("/share/tok/bang-tin?site=1");
+    renderAt("/share/tok/bang-tin");
     const link = await screen.findByRole("link", { name: /Họp họ cuối năm/ });
     expect(link).toHaveAttribute("href", "/share/tok/bang-tin/p1");
     expect(screen.getByRole("link", { name: /Tin thứ hai/ })).toHaveAttribute(
@@ -550,7 +508,7 @@ describe("Bảng tin và trang đọc bài", () => {
       prev: { id: "p0", title: "Bài cũ hơn" },
       next: { id: "p2", title: "Tin thứ hai" },
     });
-    renderAt("/share/tok/bang-tin/p1?site=1");
+    renderAt("/share/tok/bang-tin/p1");
     expect(
       await screen.findByRole("heading", { level: 1, name: "Họp họ cuối năm" }),
     ).toBeInTheDocument();
@@ -578,14 +536,14 @@ describe("Bảng tin và trang đọc bài", () => {
       next: null,
     };
     fetchSitePost.mockResolvedValue(post);
-    renderAt("/share/tok/bang-tin/p1?site=1");
+    renderAt("/share/tok/bang-tin/p1");
     await screen.findByRole("heading", { level: 1, name: "Họp họ" });
     expect(screen.queryByRole("link", { name: "Facebook" })).toBeNull();
     expect(
       screen.getByRole("button", { name: /Sao chép liên kết/ }),
     ).toBeInTheDocument();
     cleanup();
-    renderAt("/xem/clans/c1/bang-tin/p1?site=1");
+    renderAt("/xem/clans/c1/bang-tin/p1");
     await screen.findByRole("heading", { level: 1, name: "Họp họ" });
     expect(screen.getByRole("link", { name: "Facebook" })).toBeInTheDocument();
   });
@@ -593,7 +551,7 @@ describe("Bảng tin và trang đọc bài", () => {
   it("bài không còn: báo rõ và có nút về Bảng tin", async () => {
     const { SitePartError } = await import("@/lib/queries/site-parts");
     fetchSitePost.mockRejectedValue(new SitePartError("x", 404));
-    renderAt("/share/tok/bang-tin/zz?site=1");
+    renderAt("/share/tok/bang-tin/zz");
     expect(
       await screen.findByText("Bài viết này không còn."),
     ).toBeInTheDocument();
@@ -645,7 +603,7 @@ describe("các trang danh sách", () => {
         },
       ],
     });
-    renderAt("/share/tok/su-kien?site=1");
+    renderAt("/share/tok/su-kien");
     fireEvent.click(await screen.findByRole("button", { name: /Danh sách/ }));
     expect(await screen.findByText("Họp họ cuối năm")).toBeInTheDocument();
     expect(screen.getByText(/Giỗ Trần Thừa|Trần Thừa/)).toBeInTheDocument();
@@ -666,7 +624,7 @@ describe("các trang danh sách", () => {
         },
       ]),
     );
-    renderAt("/share/tok/di-san?site=1");
+    renderAt("/share/tok/di-san");
     const card = await screen.findByRole("link", { name: /Đền Thiên Trường/ });
     expect(card).toHaveAttribute("href", "/share/tok/di-san/h1");
     fireEvent.click(screen.getByRole("tab", { name: "Tục lệ / gia phong" }));
@@ -711,7 +669,7 @@ describe("các trang danh sách", () => {
         },
       ],
     });
-    renderAt("/share/tok/di-san/h1?site=1");
+    renderAt("/share/tok/di-san/h1");
     expect(
       await screen.findByRole("heading", {
         level: 1,
@@ -737,7 +695,7 @@ describe("các trang danh sách", () => {
         },
       ]),
     );
-    renderAt("/share/tok/mo-phan?site=1");
+    renderAt("/share/tok/mo-phan");
     expect(await screen.findByText("Thọ Lăng")).toBeInTheDocument();
     expect(screen.getByText("Trần Thừa")).toBeInTheDocument();
     expect(screen.getByText(/toạ độ không công khai/)).toBeInTheDocument();
@@ -766,7 +724,7 @@ describe("các trang danh sách", () => {
         },
       ]),
     );
-    renderAt("/share/tok/bang-vang?site=1");
+    renderAt("/share/tok/bang-vang");
     expect(await screen.findByText("Trần Văn B")).toBeInTheDocument();
     expect(screen.getByText(/20\.000\.000/)).toBeInTheDocument();
     expect(screen.getAllByText(/đ$/)).toHaveLength(1);
@@ -789,7 +747,7 @@ describe("các trang danh sách", () => {
         30,
       ),
     );
-    renderAt("/share/tok/mo-phan?site=1");
+    renderAt("/share/tok/mo-phan");
     await screen.findByText("Lăng A");
     fireEvent.click(screen.getByRole("button", { name: "Trang sau" }));
     await waitFor(() =>
@@ -802,7 +760,7 @@ describe("các trang danh sách", () => {
 
   it("mục tắt trong share_sections: vào thẳng đường dẫn bị đưa về trang chủ, không gọi máy chủ", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: ["board"] }));
-    renderAt("/share/tok/mo-phan?site=1");
+    renderAt("/share/tok/mo-phan");
     expect(await screen.findByText("thuỷ tổ")).toBeInTheDocument();
     expect(fetchSiteGraves).not.toHaveBeenCalled();
   });
@@ -811,7 +769,7 @@ describe("các trang danh sách", () => {
 describe("ảnh ghép ở trang chủ", () => {
   it("hiện khi có mảnh ảnh; đếm số người góp; không hiện khi chưa có", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: ["mosaic"] }));
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     expect(screen.queryByText("Ảnh của họ")).toBeNull();
     cleanup();
@@ -822,7 +780,7 @@ describe("ảnh ghép ở trang chủ", () => {
       slots: 4,
       tiles: [{ position: 0, caption: "Ông", photo_url: "https://a.vn/1.jpg" }],
     });
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     expect(await screen.findByText("Ảnh của họ")).toBeInTheDocument();
     expect(screen.getByText("Mỗi người một mảnh")).toBeInTheDocument();
     expect(screen.getByText("1 người đã góp mảnh ảnh")).toBeInTheDocument();
@@ -847,7 +805,7 @@ describe("Cùng góp", () => {
 
   it("trang Cùng góp dùng khối đóng góp; có câu hỏi thì có tab Hỏi & trả lời", async () => {
     fetchShareView.mockResolvedValue(withQuestions());
-    renderAt("/share/tok/cung-gop?site=1");
+    renderAt("/share/tok/cung-gop");
     expect(await screen.findByTestId("gop")).toHaveTextContent("GOP:gop:-:-");
     fireEvent.click(screen.getByRole("tab", { name: "Hỏi & trả lời" }));
     await waitFor(() =>
@@ -875,7 +833,7 @@ describe("Cùng góp", () => {
         } as unknown as ShareViewPayload["community"],
       }),
     );
-    renderAt("/share/tok/cung-gop?site=1");
+    renderAt("/share/tok/cung-gop");
     expect(await screen.findByText("thuỷ tổ")).toBeInTheDocument();
     expect(screen.queryByTestId("gop")).toBeNull();
   });
@@ -890,7 +848,7 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
     });
 
   it("mở bằng nút kính lúp hoặc Ctrl/⌘ + K, đóng bằng Esc", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
@@ -915,7 +873,7 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
         { kind: "grave", id: "g1", title: "Thọ Lăng", sub: "Trần Thừa" },
       ],
     });
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     openPalette();
     typeQuery("t");
@@ -938,7 +896,7 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
   });
 
   it("↑ ↓ + Enter mở kết quả; chọn người đưa tới trang Cây với ?p=<id>", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     openPalette();
     typeQuery("tran");
@@ -952,7 +910,7 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
 
   it("không có kết quả thì báo rõ; không gọi chỉ mục khi không có mục nào cần tìm", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: [] }));
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     openPalette();
     typeQuery("zzzz");
@@ -965,7 +923,7 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
 
 describe("hồ sơ người + đo lượt xem", () => {
   it("cây có nút Xem hồ sơ của người đang chọn, dẫn tới /nguoi/:id", async () => {
-    renderAt("/share/tok/cay?site=1");
+    renderAt("/share/tok/cay");
     const link = await screen.findByRole("link", { name: /Xem hồ sơ|Hồ sơ/ });
     expect(link).toHaveAttribute("href", "/share/tok/nguoi/b");
   });
@@ -1013,7 +971,7 @@ describe("hồ sơ người + đo lượt xem", () => {
 
   it("hồ sơ đầy đủ: tiểu sử, dấu mốc, thông tin cơ bản, bài viết + di sản liên quan, nơi an nghỉ", async () => {
     fetchSitePersonMock.mockResolvedValue(extras());
-    renderAt("/xem/clans/c1/nguoi/b?site=1");
+    renderAt("/xem/clans/c1/nguoi/b");
     expect(
       await screen.findByRole("heading", { level: 1, name: "Trần Hấp" }),
     ).toBeInTheDocument();
@@ -1047,7 +1005,7 @@ describe("hồ sơ người + đo lượt xem", () => {
       heritage: [],
       graves: [],
     });
-    renderAt("/share/tok/nguoi/b?site=1");
+    renderAt("/share/tok/nguoi/b");
     expect(
       await screen.findByText(/chưa mở phần tiểu sử chi tiết/),
     ).toBeInTheDocument();
@@ -1071,7 +1029,7 @@ describe("hồ sơ người + đo lượt xem", () => {
         ] as unknown as ShareViewPayload["persons"],
       }),
     );
-    renderAt("/share/tok/nguoi/z?site=1");
+    renderAt("/share/tok/nguoi/z");
     expect(
       await screen.findByRole("heading", { level: 1, name: "Người Sống" }),
     ).toBeInTheDocument();
@@ -1082,65 +1040,43 @@ describe("hồ sơ người + đo lượt xem", () => {
   });
 
   it("id lạ báo không tìm thấy", async () => {
-    renderAt("/share/tok/nguoi/khong-co?site=1");
+    renderAt("/share/tok/nguoi/khong-co");
     expect(
       await screen.findByText("Không tìm thấy người này trong cây."),
     ).toBeInTheDocument();
   });
 
-  describe("link tập trung (QR người / mộ / di sản) trong khung trang dòng họ", () => {
-    const only = (name: string) => {
-      const nav = screen.getAllByRole("navigation", {
-        name: "Menu dòng họ",
-      })[0];
-      expect(nav.querySelectorAll("a")).toHaveLength(1);
-      expect(nav.querySelector("a")).toHaveTextContent(name);
-    };
+  describe("QR người / mộ / di sản = cùng trang với link chia sẻ", () => {
+    const menuLabels = () =>
+      Array.from(
+        screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0].querySelectorAll("a"),
+      ).map((a) => a.textContent);
 
-    it("QR người: chuyển về /nguoi/<id>, menu chỉ có một mục Hồ sơ, không tìm kiếm", async () => {
-      fetchShareView.mockResolvedValue(
-        payload({ scope: "single_person", root_person_id: "b" }),
-      );
-      renderAt("/share/tok?site=1");
-      expect(await screen.findByTestId("person-card")).toHaveTextContent(
-        "CARD:Trần Hấp",
-      );
-      only("Hồ sơ");
-      expect(screen.queryByRole("button", { name: /Tìm/ })).toBeNull();
+    it("QR người mở trang hồ sơ trong khung ĐẦY ĐỦ menu (máy chủ đã chuẩn hoá về tree_view)", async () => {
+      renderAt("/share/tok/nguoi/b");
+      expect(
+        await screen.findByRole("heading", { level: 1, name: "Trần Hấp" }),
+      ).toBeInTheDocument();
+      expect(fetchSitePersonMock).toHaveBeenCalledWith({ token: "tok" }, "b");
+      expect(menuLabels().length).toBeGreaterThan(1);
     });
 
-    it("QR mộ: thẻ mộ trong khung, menu chỉ có Mộ phần & tro cốt", async () => {
-      fetchShareView.mockResolvedValue(
-        payload({
-          scope: "resting_place",
-          resting_place: { id: "g1", name: "Thọ Lăng" },
-        } as unknown as Partial<ShareViewPayload>),
-      );
-      renderAt("/share/tok/mo-phan/g1?site=1");
-      expect(await screen.findByTestId("rp-card")).toHaveTextContent(
-        "MO:Thọ Lăng",
-      );
-      only("Mộ phần & tro cốt");
-    });
-
-    it("QR di sản: thẻ di sản trong khung; đường dẫn lạ được đưa về địa chỉ chuẩn; không có link Cùng góp ở chân trang", async () => {
-      fetchShareView.mockResolvedValue(
-        payload({
-          scope: "heritage_item",
-          heritage_item: { id: "h1", title: "Hịch" },
-        } as unknown as Partial<ShareViewPayload>),
-      );
-      renderAt("/share/tok/khac?site=1");
-      expect(await screen.findByTestId("her-card")).toHaveTextContent(
-        "DISAN:Hịch",
-      );
-      only("Di sản & tư liệu");
-      expect(screen.queryByRole("link", { name: "Cùng đóng góp" })).toBeNull();
+    it("QR mộ /mo-phan/<id> mở mục Mộ phần, không bị đưa về trang chủ", async () => {
+      fetchSiteGraves.mockResolvedValue({
+        items: [
+          { id: "g1", kind: "grave", name: "Thọ Lăng", location_name: null, status: "existing", built_year: null, occupants: [] },
+        ],
+        page: 1,
+        per: 4,
+        total: 1,
+      });
+      renderAt("/share/tok/mo-phan/g1");
+      expect(await screen.findByText("Thọ Lăng")).toBeInTheDocument();
     });
   });
 
   it("đo lượt xem: link chia sẻ → share_viewed (kèm scope); trang công khai → public_clan_viewed; bấm CTA → share_cta_click", async () => {
-    renderAt("/share/tok?site=1");
+    renderAt("/share/tok");
     await screen.findByText("thuỷ tổ");
     await waitFor(() =>
       expect(track).toHaveBeenCalledWith("share_viewed", {
@@ -1153,7 +1089,7 @@ describe("hồ sơ người + đo lượt xem", () => {
     expect(track).toHaveBeenCalledWith("share_cta_click", { mode: "token" });
     cleanup();
     track.mockReset();
-    renderAt("/xem/clans/c1?site=1");
+    renderAt("/xem/clans/c1");
     await screen.findByText("thuỷ tổ");
     await waitFor(() =>
       expect(track).toHaveBeenCalledWith("public_clan_viewed"),
@@ -1165,7 +1101,7 @@ describe("Lịch tháng: chi tiết ngày nằm trong ngăn kéo", () => {
   it("bấm một ngày mở ngăn kéo có tiêu đề ngày; chưa bấm thì không có ngăn kéo", async () => {
     fetchShareView.mockResolvedValue(payload({ site_sections: ["events"] }));
     fetchSiteEvents.mockResolvedValue({ items: [] });
-    renderAt("/share/tok/su-kien?site=1");
+    renderAt("/share/tok/su-kien");
     const day = await screen.findByRole("button", {
       name: new RegExp(
         `^${new Date().getDate()}/${new Date().getMonth() + 1}/${new Date().getFullYear()}$`,

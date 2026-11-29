@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { contributeUrl, questionUrl, shareLinkPath, shareLinkUrl, shareTokenPath } from "@/lib/shareUrls";
-import { focusPageOf, isShellScope, isSiteScope } from "@/lib/siteSections";
+import { isSiteScope } from "@/lib/siteSections";
 
 const O = "https://app.example";
 
@@ -30,15 +30,11 @@ describe("shareLinkPath: mỗi loại link dẫn vào đúng mục menu", () => 
   });
 });
 
-describe("scope tập trung", () => {
-  it("ba loại QR mở trong khung nhưng không phải trang đầy đủ", () => {
-    expect(focusPageOf("single_person")).toBe("person");
-    expect(focusPageOf("resting_place")).toBe("graves");
-    expect(focusPageOf("heritage_item")).toBe("heritage");
-    expect(focusPageOf("tree_view")).toBeNull();
-    for (const s of ["single_person", "resting_place", "heritage_item", "tree_view", "contribute"]) expect(isShellScope(s)).toBe(true);
-    expect(isSiteScope("single_person")).toBe(false);
-    expect(isShellScope("lạ")).toBe(false);
+describe("scope của link", () => {
+  it("chỉ link xem cây và link mời góp là scope trang dòng họ; QR người/mộ/di sản được máy chủ chuẩn hoá về tree_view", () => {
+    expect(isSiteScope("tree_view")).toBe(true);
+    expect(isSiteScope("contribute")).toBe(true);
+    for (const s of ["single_person", "resting_place", "heritage_item", "lạ", "", undefined]) expect(isSiteScope(s)).toBe(false);
   });
 });
 
