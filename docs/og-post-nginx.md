@@ -28,12 +28,14 @@ Thay các chỗ `<…>` theo môi trường thật. Đặt `map` ở cấp `http
 # Vì vậy: UA nào trông như trình duyệt thật (iPhone / Android / AppleWebKit) thì LUÔN là người thật, kể cả khi có chữ Zalo / FB.
 # map chọn dòng regex KHỚP ĐẦU TIÊN → thứ tự: (1) tên trình quét rõ ràng = bot, (2) UA trình duyệt thật có chữ Zalo/FB = người,
 # (3) còn chữ "zalo" trơn thì vẫn coi là bot (trình quét của Zalo).
+# BẮT BUỘC đặt mỗi regex trong dấu "…": để trần thì nginx báo "invalid number of the map parameters" (dính `.*(` / khoảng trắng).
+# Không dùng khoảng trắng trong regex (viết "windows", đừng viết "windows nt").
 map $http_user_agent $is_share_bot {
     default 0;
-    ~*(facebookexternalhit|facebot|zalobot|zalo-bot|twitterbot|telegrambot|slackbot|linkedinbot|whatsapp) 1;
-    ~*(iphone|ipad|android|applewebkit|windows nt|macintosh).*(zalo|fban|fbav|fb_iab) 0;
-    ~*(zalo|fban|fbav|fb_iab).*(iphone|ipad|android|applewebkit) 0;
-    ~*zalo 1;
+    "~*(facebookexternalhit|facebot|zalobot|zalo-bot|twitterbot|telegrambot|slackbot|linkedinbot|whatsapp|discordbot)" 1;
+    "~*(iphone|ipad|android|applewebkit|windows|macintosh).*(zalo|fban|fbav|fb_iab)" 0;
+    "~*(zalo|fban|fbav|fb_iab).*(iphone|ipad|android|applewebkit)" 0;
+    "~*zalo" 1;
 }
 
 # Link chia sẻ: /share/<token>/bang-tin/<postId>
@@ -52,6 +54,8 @@ location ~ "^/xem/clans/(?<cid>[0-9a-fA-F-]{36})/bang-tin/(?<pid>[0-9a-fA-F-]{36
     proxy_set_header Authorization "Bearer <SUPABASE_ANON_KEY>";
 }
 ```
+
+**Khi sửa file cấu hình bind-mount vào container nginx: KHÔNG dùng `sed -i`** (nó tạo file mới → container vẫn thấy file cũ, `nginx -t`/`reload` đọc nhầm nội dung cũ). Ghi tại chỗ (`cat > file`, `python open(f,"w")`, hoặc sửa bằng editor giữ inode) rồi `docker restart <container nginx>`. Trước khi restart, thử cú pháp bằng một container nginx tạm cùng mạng compose và cùng các mount (certs, thư mục landing) để chắc chắn khởi động được.
 
 Kiểm sau khi sửa (thay `<link>` bằng một link chia sẻ thật; người thật trong Zalo phải ra trang ứng dụng, trình quét phải ra thẻ OG):
 ```
