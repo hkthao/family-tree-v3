@@ -26,8 +26,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { PersonRelationsQuick } from "@/components/PersonRelationsQuick";
-import { FormGroup } from "@/components/FormGroup";
-import { PersonRelationsPanel, StaticPersonLink } from "@/components/PersonRelationsPanel";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
@@ -41,6 +39,10 @@ import { track } from "@/lib/analytics";
 import { invalidateClanData } from "@/lib/cache";
 import { queryKeys } from "@/lib/queries/keys";
 import { getPerson, updatePerson } from "@/lib/queries/persons";
+import { EMPTY_RELATION_DRAFT, type RelationDraft } from "@/lib/personRelationsDraft";
+import { getPersonRelationships } from "@/lib/queries/families";
+import { applyDraftForPerson, relationFailureText } from "@/lib/queries/personRelationsApply";
+import { PersonRelationsFields, SHOW_RELATIONS_IN_PERSON_FORM } from "@/components/PersonRelationsFields";
 import { EMPTY_PERSON_ADDRESS } from "@/components/PersonAddressCard";
 import {
   getPersonAddress,
@@ -116,6 +118,19 @@ export function EditPersonForm({
   const patch = (p: Partial<PersonFormValues>) =>
     setValues((v) => ({ ...v, ...p }));
   const [formError, setFormError] = useState<string | null>(null);
+  // Quan hệ chọn ngay trong form (cha / mẹ / vợ chồng / con): gắn sau khi lưu người.
+  const [relations, setRelations] = useState<RelationDraft>(EMPTY_RELATION_DRAFT);
+  // Cha mẹ HIỆN CÓ: ô Cha / Mẹ chọn sẵn họ; đổi sang người khác thì chuyển riêng người này sang gia đình mới.
+  const { data: relNow } = useQuery({
+    queryKey: ["person-relations-current", personId],
+    queryFn: () => getPersonRelationships(personId),
+    enabled: !readOnly && SHOW_RELATIONS_IN_PERSON_FORM,
+  });
+  const curFatherId = relNow?.parents.find((p) => p.gender === "M")?.id ?? null;
+  const curMotherId = relNow?.parents.find((p) => p.gender === "F")?.id ?? null;
+  useEffect(() => {
+    if (relNow) setRelations((r) => ({ ...r, fatherId: curFatherId, motherId: curMotherId }));
+  }, [relNow, curFatherId, curMotherId]);
   // Progressive disclosure for the optional fields. Auto-opens when
   // any of them is already filled so existing data isn't hidden after
   // the person loads.
@@ -172,6 +187,17 @@ export function EditPersonForm({
             queryKey: ["clan-map-stats", clanId],
           });
         }
+        return res;
+      }).then(async (res) => {
+        const failures = await applyDraftForPerson(queryClient, clanId, userId, { id: personId, gender: values.gender }, relations, { fatherId: curFatherId, motherId: curMotherId });
+        if (failures.length > 0) {
+          toast.error(t`Đã lưu nhưng chưa gắn được một số quan hệ`, {
+            description: await relationFailureText(queryClient, clanId, userId, failures),
+          });
+        }
+        // Làm mới quan hệ hiện có (ô Cha / Mẹ chọn lại theo dữ liệu mới); vợ/chồng, con đã gắn thì xoá khỏi bản nháp.
+        setRelations({ ...EMPTY_RELATION_DRAFT, fatherId: relations.fatherId, motherId: relations.motherId });
+        await queryClient.invalidateQueries({ queryKey: ["person-relations-current", personId] });
         return res;
       });
     },
@@ -271,22 +297,15 @@ export function EditPersonForm({
           }}
         />
 
-        {/* Quan hệ: CÙNG mục "Quan hệ" của trang chi tiết (bố cục, nút Thêm, gỡ liên kết, xếp thứ tự vợ cả). */}
-        {!readOnly && (
-          <FormGroup
+        {!readOnly && SHOW_RELATIONS_IN_PERSON_FORM && (
+          <PersonRelationsFields
+            clanId={clanId}
+            personId={personId}
             step={effectiveRole(clan) !== null && addressLoaded ? 4 : 3}
-            title={t`Quan hệ gia đình`}
-            desc={t`Cha mẹ, vợ/chồng, con — thêm hoặc gỡ ngay tại đây.`}
-            collapsible
-          >
-            <PersonRelationsPanel
-              clanId={clanId}
-              personId={personId}
-              personName={person.full_name}
-              canEdit
-              LinkComponent={StaticPersonLink}
-            />
-          </FormGroup>
+            gender={values.gender}
+            value={relations}
+            onChange={setRelations}
+          />
         )}
 
         {(formError || mutation.error) && (

@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState, type ComponentProps } from "react";
-import type { Link } from "react-router-dom";
+import { useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { IconPlus } from "@/components/icons";
@@ -31,18 +30,10 @@ import { t } from "@lingui/core/macro";
 
 export type RelationKind = "parent" | "spouse" | "child";
 
-/** Trong form (Thêm / Sửa): hàng người thân KHÔNG điều hướng đi đâu (bấm nhầm sẽ mất dữ liệu đang nhập). */
-export const StaticPersonLink: PersonLinkComponent = ({ personId: _id, to: _to, children, className }: ComponentProps<typeof Link> & { personId: string }) => (
-  <div className={className}>{children}</div>
-);
-
 /**
- * MỤC "QUAN HỆ" DÙNG CHUNG — một nơi duy nhất cho trang chi tiết người, form Sửa và form Thêm: ba nhóm Cha mẹ / Vợ-chồng / Con
+ * MỤC "QUAN HỆ" của trang chi tiết người (xem + thêm / gỡ / xếp thứ tự): ba nhóm Cha mẹ / Vợ-chồng / Con
  * (cùng bố cục: ảnh, tên, giới, năm), mỗi nhóm có nút Thêm mở đúng form của nhóm đó (chọn người có sẵn hoặc tạo mới, đủ kiểm tra
  * vòng lặp), nút gỡ liên kết ở từng dòng, và mũi tên xếp thứ tự vợ cả / hai / ba.
- *
- * `personId = null` (form Thêm, người CHƯA lưu): các nhóm hiện trống; bấm Thêm gọi `onRequestSave(kind)` — form cha lưu người trước rồi
- * mới mở form quan hệ (cần id người đã có).
  */
 export function PersonRelationsPanel({
   clanId,
@@ -50,18 +41,12 @@ export function PersonRelationsPanel({
   personName,
   canEdit,
   LinkComponent,
-  initialSheet,
-  onRequestSave,
 }: {
   clanId: string;
-  personId: string | null;
+  personId: string;
   personName: string;
   canEdit: boolean;
   LinkComponent?: PersonLinkComponent;
-  /** Mở sẵn một ngăn kéo thêm quan hệ ngay khi hiện (sau khi form Thêm vừa lưu người). */
-  initialSheet?: RelationKind | null;
-  /** Chỉ dùng khi personId = null. */
-  onRequestSave?: (kind: RelationKind) => void;
 }) {
   const { clan } = useClanContext();
   const { user } = useAuth();
@@ -70,14 +55,11 @@ export function PersonRelationsPanel({
   const toast = useToast();
   const askConfirm = useConfirm();
   const source = effectiveRole(clan) === null ? "persons_public_safe" : "persons";
-  const [sheet, setSheet] = useState<RelationKind | null>(initialSheet ?? null);
-  useEffect(() => {
-    if (initialSheet) setSheet(initialSheet);
-  }, [initialSheet]);
+  const [sheet, setSheet] = useState<RelationKind | null>(null);
 
   const { data: relationships } = useQuery({
     queryKey: [...queryKeys.personRelationships(personId ?? "", userId), source],
-    queryFn: () => getPersonRelationships(personId!, undefined, source),
+    queryFn: () => getPersonRelationships(personId, undefined, source),
     enabled: !!personId,
   });
 
@@ -106,8 +88,8 @@ export function PersonRelationsPanel({
   // Gỡ liên kết quan hệ nhập nhầm (người không bị xoá khỏi dòng họ).
   const removeRelationMutation = useMutation({
     mutationFn: async (args: { kind: RelationKind; rel: Relationship }) => {
-      if (args.kind === "parent") return removeParentLink(personId!, args.rel.id);
-      if (args.kind === "spouse") return removeSpouseLink((args.rel as SpouseRelationship).family_id, personId!);
+      if (args.kind === "parent") return removeParentLink(personId, args.rel.id);
+      if (args.kind === "spouse") return removeSpouseLink((args.rel as SpouseRelationship).family_id, personId);
       return removeChildLink(args.rel.id);
     },
     onSuccess: async () => {
@@ -155,7 +137,7 @@ export function PersonRelationsPanel({
         variant="outline"
         size="sm"
         data-testid={testId}
-        onClick={() => (personId ? setSheet(kind) : onRequestSave?.(kind))}
+        onClick={() => setSheet(kind)}
       >
         <IconPlus className="mr-1 h-4 w-4" />
         {t`Thêm`}
@@ -173,7 +155,7 @@ export function PersonRelationsPanel({
         clanId={clanId}
         photoUrls={photoUrls}
         emptyHint={t`Chưa nhập cha mẹ`}
-        onRemove={personId && canEdit ? (r) => removeRelation("parent", r) : undefined}
+        onRemove={canEdit ? (r) => removeRelation("parent", r) : undefined}
         action={rel.parents.length < 2 ? addBtn("parent", "add-parent-button") : null}
       />
       <RelationshipGroup
@@ -183,8 +165,8 @@ export function PersonRelationsPanel({
         clanId={clanId}
         photoUrls={photoUrls}
         emptyHint={t`Chưa có vợ / chồng.`}
-        onRemove={personId && canEdit ? (r) => removeRelation("spouse", r) : undefined}
-        reorder={personId && canEdit && rel.spouses.length > 1 ? { onMove: moveSpouse, busy: reorderSpouses.isPending } : undefined}
+        onRemove={canEdit ? (r) => removeRelation("spouse", r) : undefined}
+        reorder={canEdit && rel.spouses.length > 1 ? { onMove: moveSpouse, busy: reorderSpouses.isPending } : undefined}
         action={addBtn("spouse", "add-spouse-button")}
       />
       <RelationshipGroup
@@ -194,11 +176,11 @@ export function PersonRelationsPanel({
         clanId={clanId}
         photoUrls={photoUrls}
         emptyHint={t`Chưa có con cái.`}
-        onRemove={personId && canEdit ? (r) => removeRelation("child", r) : undefined}
+        onRemove={canEdit ? (r) => removeRelation("child", r) : undefined}
         action={addBtn("child", "add-child-button")}
       />
 
-      {personId && canEdit && (
+      {canEdit && (
         <>
           <RelationSheet open={sheet === "parent"} title={t`Thêm cha / mẹ`} subtitle={subtitle} onClose={close}>
             <AddParentForm clanId={clanId} personId={personId} onSaved={close} onCancel={close} />

@@ -48,6 +48,9 @@ export async function invalidateClanData(
         second === clanId
       )
         return true;
+      // Chỉ mục dòng họ (ô chọn cha / mẹ / vợ chồng / con trong form) + quan hệ hiện có của người đang sửa.
+      if (head === "kinship-index" && second === clanId) return true;
+      if (head === "person-relations-current") return true;
       if (head === "person-address") return true;
       // person + person-relationships are keyed by personId, not clanId,
       // so we invalidate broadly. Cheap — these queries are small.

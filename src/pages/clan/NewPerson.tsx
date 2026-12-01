@@ -24,9 +24,10 @@ import { invalidateClanData } from "@/lib/cache";
 import { queryKeys } from "@/lib/queries/keys";
 import { track } from "@/lib/analytics";
 import { createPerson, getPerson } from "@/lib/queries/persons";
+import { EMPTY_RELATION_DRAFT, type RelationDraft } from "@/lib/personRelationsDraft";
+import { applyDraftForPerson, relationFailureText } from "@/lib/queries/personRelationsApply";
+import { PersonRelationsFields, SHOW_RELATIONS_IN_PERSON_FORM } from "@/components/PersonRelationsFields";
 import { EMPTY_PERSON_ADDRESS } from "@/components/PersonAddressCard";
-import { FormGroup } from "@/components/FormGroup";
-import { PersonRelationsPanel, StaticPersonLink, type RelationKind } from "@/components/PersonRelationsPanel";
 import {
   savePersonAddress,
   type PersonAddressInput,
@@ -80,15 +81,14 @@ export function NewPersonForm({
   // away or reset the form for another entry. Ref instead of state so
   // a re-render between click and mutate doesn't race.
   const andContinueRef = useRef(false);
-  // Bấm "Thêm" ở mục Quan hệ khi người CHƯA lưu: lưu người trước (không đóng form), rồi mở đúng form quan hệ cho người vừa tạo.
-  const pendingRelationRef = useRef<RelationKind | null>(null);
-  const [created, setCreated] = useState<{ id: string; name: string; sheet: RelationKind | null } | null>(null);
   // Progressive disclosure — optional fields (tên tự/húy/thuỵ, ngày
   // mất, nơi sinh/an táng, tiểu sử) are hidden by default to keep the
   // form short for the common case of "just add a name + birth year".
   const [showOptional, setShowOptional] = useState(false);
   const [address, setAddress] =
     useState<PersonAddressInput>(EMPTY_PERSON_ADDRESS);
+  // Quan hệ chọn ngay trong form (cha / mẹ / vợ chồng / con): gắn sau khi lưu người.
+  const [relations, setRelations] = useState<RelationDraft>(EMPTY_RELATION_DRAFT);
 
   useEffect(() => {
     if (!source || prefilled) return;
@@ -119,19 +119,19 @@ export function NewPersonForm({
           description: (e as Error).message,
         });
       }
+      // Quan hệ (tuỳ chọn): lỗi ở đây cũng không được làm mất người vừa tạo.
+      const failures = await applyDraftForPerson(queryClient, clanId, userId, { id: created.id, gender: values.gender }, relations);
+      if (failures.length > 0) {
+        toast.error(t`Đã thêm người nhưng chưa gắn được một số quan hệ`, {
+          description: await relationFailureText(queryClient, clanId, userId, failures),
+        });
+      }
       return created;
     },
-    onSuccess: async (createdPerson) => {
+    onSuccess: async () => {
       await invalidateClanData(queryClient, clanId);
       track("person_added", { copy: isCopy });
       const savedName = values.fullName.trim();
-      if (pendingRelationRef.current) {
-        const sheet = pendingRelationRef.current;
-        pendingRelationRef.current = null;
-        toast.success(isCopy ? t`Đã tạo bản sao` : t`Đã thêm người`, { description: savedName });
-        setCreated({ id: createdPerson.id, name: savedName, sheet });
-        return;
-      }
       if (andContinueRef.current) {
         andContinueRef.current = false;
         // Reset the form for the next entry. Keep `isRoot` cleared and
@@ -140,6 +140,7 @@ export function NewPersonForm({
         // Giữ giới tính vừa chọn: nhập hàng loạt anh chị em thường cùng giới.
         setValues((v) => ({ ...EMPTY_PERSON_FORM, gender: v.gender }));
         setAddress(EMPTY_PERSON_ADDRESS);
+        setRelations(EMPTY_RELATION_DRAFT);
         setFormError(null);
         toast.success(t`Đã thêm. Tiếp tục…`, { description: savedName });
         // Refocus the name input so the user can type immediately.
@@ -172,65 +173,6 @@ export function NewPersonForm({
     mutation.mutate();
   }
 
-  // Bấm Thêm (cha mẹ / vợ chồng / con) trong mục Quan hệ khi chưa lưu người.
-  function saveThenRelation(kind: RelationKind) {
-    setFormError(null);
-    if (!values.fullName.trim()) {
-      setFormError(t`Nhập họ tên trước khi thêm quan hệ.`);
-      document.getElementById("full_name")?.focus();
-      return;
-    }
-    try {
-      validatePersonForm(values);
-    } catch (err) {
-      setFormError((err as Error).message);
-      return;
-    }
-    andContinueRef.current = false;
-    pendingRelationRef.current = kind;
-    mutation.mutate();
-  }
-
-  // Sau khi lưu từ nút Thêm quan hệ: người đã có trong dòng họ → hiện CÙNG mục Quan hệ của trang chi tiết (đầy đủ nút).
-  if (created) {
-    return (
-      <div className="space-y-4">
-        <Alert variant="success">
-          <AlertDescription>
-            {t`Đã thêm`} <strong>{created.name}</strong>. {t`Thêm quan hệ gia đình cho người này (tuỳ chọn):`}
-          </AlertDescription>
-        </Alert>
-        <PersonRelationsPanel
-          clanId={clanId}
-          personId={created.id}
-          personName={created.name}
-          canEdit
-          LinkComponent={StaticPersonLink}
-          initialSheet={created.sheet}
-        />
-        <FormActions>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => {
-              setCreated(null);
-              setValues((v) => ({ ...EMPTY_PERSON_FORM, gender: v.gender }));
-              setAddress(EMPTY_PERSON_ADDRESS);
-              setFormError(null);
-            }}
-          >
-            <IconPlus className="h-4 w-4 mr-1.5" />
-            {t`Thêm người khác`}
-          </Button>
-          <Button type="button" onClick={onDone}>
-            <IconCheck className="h-4 w-4 mr-1.5" />
-            {t`Xong`}
-          </Button>
-        </FormActions>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-3">
       {isCopy && source && (
@@ -252,22 +194,15 @@ export function NewPersonForm({
           onAddressChange={setAddress}
         />
 
-        {/* Quan hệ: CÙNG mục "Quan hệ" của trang chi tiết. Người chưa lưu → bấm Thêm sẽ lưu người rồi mở form quan hệ. */}
-        <FormGroup
-          step={4}
-          title={t`Quan hệ gia đình`}
-          desc={t`Cha mẹ, vợ/chồng, con — bấm Thêm để lưu người và thêm quan hệ.`}
-          collapsible
-        >
-          <PersonRelationsPanel
+        {SHOW_RELATIONS_IN_PERSON_FORM && (
+          <PersonRelationsFields
             clanId={clanId}
-            personId={null}
-            personName={values.fullName.trim()}
-            canEdit
-            LinkComponent={StaticPersonLink}
-            onRequestSave={saveThenRelation}
+            step={4}
+            gender={values.gender}
+            value={relations}
+            onChange={setRelations}
           />
-        </FormGroup>
+        )}
 
         {(formError || mutation.error) && (
           <Alert variant="destructive">
