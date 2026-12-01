@@ -15,19 +15,14 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import { AddSpouseForm } from "@/pages/clan/AddSpouse";
-import { AddChildForm } from "@/pages/clan/AddChild";
-import { AddParentForm } from "@/pages/clan/AddParent";
 import { PanelLink } from "@/components/panel/PanelLink";
-import { RelationSheet } from "@/components/RelationSheet";
-import { RelationshipGroup } from "@/components/RelationshipGroup";
+import { PersonRelationsPanel } from "@/components/PersonRelationsPanel";
 
 import {
   IconBell,
   IconChevronUp,
   IconLink,
   IconPencil,
-  IconPlus,
   IconQrCode,
   IconScroll,
   IconTrash,
@@ -48,7 +43,6 @@ import { useToast } from "@/components/Toast";
 import { useShareQr } from "@/hooks/useShareQr";
 import {
   getSignedPhotoUrl,
-  getSignedPhotoUrlMap,
   PHOTO_URL_STALE_MS,
 } from "@/lib/photoUpload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -80,12 +74,6 @@ import { postExcerpt } from "@/lib/postMarkdown";
 import { queryKeys } from "@/lib/queries/keys";
 import {
   getPersonRelationships,
-  reorderSpouseFamilies,
-  removeChildLink,
-  removeParentLink,
-  removeSpouseLink,
-  type Relationship,
-  type SpouseRelationship,
 } from "@/lib/queries/families";
 import {
   getRestingPlacesForPerson,
@@ -175,25 +163,6 @@ export default function PersonDetail({
     enabled: !!personId && !!person,
   });
 
-  // Ảnh của cha mẹ / vợ chồng / con trong mục Quan hệ. Ký MỘT lượt cho
-  // cả nhóm; trước đây mục này luôn vẽ hình minh hoạ dù người thân có ảnh.
-  const relationPhotoPaths = relationships
-    ? [
-        ...relationships.parents,
-        ...relationships.spouses,
-        ...relationships.children,
-      ]
-        .map((r) => r.photo_path)
-        .filter((p): p is string => !!p)
-        .sort()
-    : [];
-  const { data: relationPhotoUrls } = useQuery({
-    queryKey: ["signed-photos", relationPhotoPaths.join(",")],
-    queryFn: () => getSignedPhotoUrlMap(relationPhotoPaths),
-    enabled: relationPhotoPaths.length > 0,
-    staleTime: PHOTO_URL_STALE_MS,
-  });
-
   const { data: photoUrl } = useQuery({
     queryKey: ["signed-photo", personId, person?.photo_path ?? null],
     queryFn: () => getSignedPhotoUrl(person?.photo_path ?? null),
@@ -216,85 +185,7 @@ export default function PersonDetail({
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
-  const reorderSpousesMutation = useMutation({
-    mutationFn: (orderedFamilyIds: string[]) =>
-      reorderSpouseFamilies(orderedFamilyIds),
-    onSuccess: async () => {
-      await invalidateClanData(queryClient, clanId!);
-    },
-    onError: (e) =>
-      toast.error(t`Không đổi được thứ tự`, {
-        description: (e as Error).message,
-      }),
-  });
-
-  // Gỡ liên kết quan hệ nhập nhầm (người không bị xoá khỏi dòng họ).
-  const removeRelationMutation = useMutation({
-    mutationFn: async (args: {
-      kind: "parent" | "spouse" | "child";
-      rel: Relationship;
-    }) => {
-      if (args.kind === "parent")
-        return removeParentLink(personId!, args.rel.id);
-      if (args.kind === "spouse") {
-        return removeSpouseLink(
-          (args.rel as SpouseRelationship).family_id,
-          personId!,
-        );
-      }
-      return removeChildLink(args.rel.id);
-    },
-    onSuccess: async () => {
-      await invalidateClanData(queryClient, clanId!);
-      toast.success(t`Đã gỡ liên kết`);
-    },
-    onError: (e) =>
-      toast.error(t`Không gỡ được`, { description: (e as Error).message }),
-  });
-
-  async function removeRelation(
-    kind: "parent" | "spouse" | "child",
-    rel: Relationship,
-  ) {
-    const name = person?.full_name ?? t`người này`;
-    const text = {
-      parent: {
-        title: t`Gỡ ${rel.full_name} khỏi cha mẹ của ${name}?`,
-        description: t`${rel.full_name} vẫn còn trong dòng họ, chỉ không còn là cha/mẹ của ${name} (và anh chị em cùng cha mẹ). Có thể nhập lại sau.`,
-      },
-      spouse: {
-        title: t`Gỡ liên kết vợ/chồng với ${rel.full_name}?`,
-        description: t`${rel.full_name} vẫn còn trong dòng họ. Nếu hai người đã có con, các con vẫn giữ liên kết với ${name}.`,
-      },
-      child: {
-        title: t`Gỡ ${rel.full_name} khỏi con cái của ${name}?`,
-        description: t`${rel.full_name} vẫn còn trong dòng họ, chỉ không còn là con của ${name}. Có thể nhập lại sau.`,
-      },
-    }[kind];
-    const ok = await askConfirm({
-      ...text,
-      confirmLabel: t`Gỡ liên kết`,
-      destructive: true,
-    });
-    if (ok) removeRelationMutation.mutate({ kind, rel });
-  }
-
-  // Swap a spouse with its neighbour and persist the whole list's
-  // ranking. `relationships.spouses` is already in display order.
-  function moveSpouse(index: number, dir: -1 | 1) {
-    if (!relationships) return;
-    const ids = relationships.spouses.map((s) => s.family_id);
-    const j = index + dir;
-    if (j < 0 || j >= ids.length) return;
-    [ids[index], ids[j]] = [ids[j], ids[index]];
-    reorderSpousesMutation.mutate(ids);
-  }
-
   const [contribOpen, setContribOpen] = useState(false);
-  // Which inline relation sheet is open. null = none.
-  const [addSheet, setAddSheet] = useState<
-    "parent" | "spouse" | "child" | null
-  >(null);
   const qr = useShareQr(clanId, personId ? { kind: "person", id: personId } : null);
 
   if (!clanId || !personId) return null;
@@ -554,85 +445,12 @@ export default function PersonDetail({
                 titleClassName="inline-flex items-center gap-2"
                 contentClassName="space-y-5"
               >
-                <RelationshipGroup
+                <PersonRelationsPanel
+                  clanId={clanId!}
+                  personId={personId!}
+                  personName={person.full_name}
+                  canEdit={canEdit}
                   LinkComponent={PersonLink}
-                  label={t`Cha mẹ`}
-                  items={relationships.parents}
-                  clanId={clanId}
-                  photoUrls={relationPhotoUrls}
-                  emptyHint={t`Chưa nhập cha mẹ`}
-                  onRemove={
-                    canEdit ? (rel) => removeRelation("parent", rel) : undefined
-                  }
-                  action={
-                    canEdit && relationships.parents.length < 2 ? (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        data-testid="add-parent-button"
-                        onClick={() => setAddSheet("parent")}
-                      >
-                        <IconPlus className="h-4 w-4 mr-1" />
-                        {t`Thêm`}
-                      </Button>
-                    ) : null
-                  }
-                />
-                <RelationshipGroup
-                  LinkComponent={PersonLink}
-                  label={t`Vợ / chồng`}
-                  items={relationships.spouses}
-                  clanId={clanId}
-                  photoUrls={relationPhotoUrls}
-                  emptyHint={t`Chưa có vợ / chồng.`}
-                  onRemove={
-                    canEdit ? (rel) => removeRelation("spouse", rel) : undefined
-                  }
-                  reorder={
-                    canEdit && relationships.spouses.length > 1
-                      ? {
-                          onMove: moveSpouse,
-                          busy: reorderSpousesMutation.isPending,
-                        }
-                      : undefined
-                  }
-                  action={
-                    canEdit ? (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        data-testid="add-spouse-button"
-                        onClick={() => setAddSheet("spouse")}
-                      >
-                        <IconPlus className="h-4 w-4 mr-1" />
-                        {t`Thêm`}
-                      </Button>
-                    ) : null
-                  }
-                />
-                <RelationshipGroup
-                  LinkComponent={PersonLink}
-                  label={t`Con cái`}
-                  items={relationships.children}
-                  clanId={clanId}
-                  photoUrls={relationPhotoUrls}
-                  emptyHint={t`Chưa có con cái.`}
-                  onRemove={
-                    canEdit ? (rel) => removeRelation("child", rel) : undefined
-                  }
-                  action={
-                    canEdit ? (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        data-testid="add-child-button"
-                        onClick={() => setAddSheet("child")}
-                      >
-                        <IconPlus className="h-4 w-4 mr-1" />
-                        {t`Thêm`}
-                      </Button>
-                    ) : null
-                  }
                 />
               </CollapsibleCard>
             )}
@@ -850,49 +668,6 @@ export default function PersonDetail({
               </Alert>
             )}
 
-            {canEdit && (
-              <>
-                <RelationSheet
-                  open={addSheet === "parent"}
-                  title={t`Thêm cha / mẹ`}
-                  subtitle={`Cho ${person.full_name}`}
-                  onClose={() => setAddSheet(null)}
-                >
-                  <AddParentForm
-                    clanId={clanId!}
-                    personId={personId!}
-                    onSaved={() => setAddSheet(null)}
-                    onCancel={() => setAddSheet(null)}
-                  />
-                </RelationSheet>
-                <RelationSheet
-                  open={addSheet === "spouse"}
-                  title={t`Thêm vợ / chồng`}
-                  subtitle={`Cho ${person.full_name}`}
-                  onClose={() => setAddSheet(null)}
-                >
-                  <AddSpouseForm
-                    clanId={clanId!}
-                    personId={personId!}
-                    onSaved={() => setAddSheet(null)}
-                    onCancel={() => setAddSheet(null)}
-                  />
-                </RelationSheet>
-                <RelationSheet
-                  open={addSheet === "child"}
-                  title={t`Thêm con`}
-                  subtitle={`Cho ${person.full_name}`}
-                  onClose={() => setAddSheet(null)}
-                >
-                  <AddChildForm
-                    clanId={clanId!}
-                    personId={personId!}
-                    onSaved={() => setAddSheet(null)}
-                    onCancel={() => setAddSheet(null)}
-                  />
-                </RelationSheet>
-              </>
-            )}
           </>
         )}
       </div>

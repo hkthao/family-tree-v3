@@ -26,6 +26,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { PersonRelationsQuick } from "@/components/PersonRelationsQuick";
+import { FormGroup } from "@/components/FormGroup";
+import { PersonRelationsPanel, StaticPersonLink } from "@/components/PersonRelationsPanel";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
@@ -268,6 +270,24 @@ export function EditPersonForm({
             setAddressTouched(true);
           }}
         />
+
+        {/* Quan hệ: CÙNG mục "Quan hệ" của trang chi tiết (bố cục, nút Thêm, gỡ liên kết, xếp thứ tự vợ cả). */}
+        {!readOnly && (
+          <FormGroup
+            step={effectiveRole(clan) !== null && addressLoaded ? 4 : 3}
+            title={t`Quan hệ gia đình`}
+            desc={t`Cha mẹ, vợ/chồng, con — thêm hoặc gỡ ngay tại đây.`}
+            collapsible
+          >
+            <PersonRelationsPanel
+              clanId={clanId}
+              personId={personId}
+              personName={person.full_name}
+              canEdit
+              LinkComponent={StaticPersonLink}
+            />
+          </FormGroup>
+        )}
 
         {(formError || mutation.error) && (
           <Alert variant="destructive">

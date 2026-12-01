@@ -76,3 +76,11 @@ describe("stripMarkdown: bảng", () => {
     expect(stripMarkdown("Mức đóng\n| Đối tượng | Mức |\n|---|---|\n| Nam đinh | 200đ |\nHết")).toBe("Mức đóng Đối tượng · Mức Nam đinh · 200đ Hết");
   });
 });
+
+describe("stripMarkdown: nội dung di sản trên thẻ sổ PDF", () => {
+  it("bỏ ## và **đậm**, gộp xuống dòng — không còn ký hiệu thô", () => {
+    const out = stripMarkdown("**Khu lăng mộ hoàng tộc nhà Lý** tại vùng Cổ Pháp.\n\n## Bối cảnh lịch sử\n\nSơn lăng thuộc vùng Cổ Pháp.");
+    expect(out).toBe("Khu lăng mộ hoàng tộc nhà Lý tại vùng Cổ Pháp. Bối cảnh lịch sử Sơn lăng thuộc vùng Cổ Pháp.");
+    expect(out).not.toMatch(/##|\*\*/);
+  });
+});

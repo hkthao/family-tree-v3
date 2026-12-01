@@ -16,6 +16,7 @@ import { createContext, useContext } from "react";
 
 import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
+import { stripMarkdown } from "@/lib/postMarkdown";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { ClanBookData } from "@/lib/queries/clan-book";
 import type { HonorCategory } from "@/lib/queries/honor";
@@ -793,8 +794,9 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       [h.location_name || null, h.built_year ? `năm ${h.built_year}` : null].filter(Boolean).join(" · "),
       50,
     ),
-    summary: h.summary ? clip(h.summary, 90) : "",
-    body: h.body ? clip(h.body, 110) : "",
+    // Mô tả / nội dung di sản là Markdown: gỡ ký hiệu (##, **, danh sách…) rồi mới cắt gọn, kẻo thẻ in ra "## Bối cảnh lịch sử".
+    summary: h.summary ? clip(stripMarkdown(h.summary), 90) : "",
+    body: h.body ? clip(stripMarkdown(h.body), 110) : "",
     who: h.people_names.length > 0 ? clip(`Liên quan: ${h.people_names.join(", ")}`, 80) : "",
   });
   // Dòng cao = cỡ chữ × 1,45 (lineHeight của trang); số ký tự mỗi dòng tính dư để không bao giờ thiếu chỗ.
@@ -1011,6 +1013,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           budget: include?.treePerPage,
           singlePage: include?.treeSinglePage,
           showLivingFullDob: clan.display_living_full_dob,
+          photoByPersonId,
         })}
 
       {/* ─── Cây thư mục (khổ giấy tự tính theo cây) ─────────── */}
@@ -1650,6 +1653,7 @@ export function renderTreePages({
   budget: budgetOpt,
   singlePage = false,
   showLivingFullDob = false,
+  photoByPersonId,
 }: {
   roots: PersonDetail[];
   childrenByParent: Map<string, string[]>;
@@ -1660,6 +1664,8 @@ export function renderTreePages({
   /** true → một trang khổ tự tính chứa toàn bộ cây, không tách theo đời. */
   singlePage?: boolean;
   showLivingFullDob?: boolean;
+  /** personId → ảnh (data URI) để vẽ avatar trên ô; thiếu thì dùng ảnh mặc định theo giới tính. */
+  photoByPersonId?: Map<string, string>;
 }): React.ReactNode {
   // Tách trang cho vừa A4 thì dễ in, nhưng muốn nhìn toàn cảnh dòng họ
   // phải ghép nhiều trang trong đầu. Kiểu một trang đổi lại: khổ giấy
@@ -1674,6 +1680,7 @@ export function renderTreePages({
         personById={personById}
         spousesByPerson={spousesByPerson}
         showLivingFullDob={showLivingFullDob}
+        photoByPersonId={photoByPersonId}
       />
     );
   }
@@ -1725,6 +1732,7 @@ export function renderTreePages({
           spousesByPerson={spousesByPerson}
           memberFilter={mf}
           showLivingFullDob={showLivingFullDob}
+          photoByPersonId={photoByPersonId}
         />
       ),
     });
@@ -1871,6 +1879,7 @@ function TreeDiagramPage({
   memberFilter,
   showLivingFullDob = false,
   fitPage = false,
+  photoByPersonId,
 }: {
   /** Khổ giấy tự tính theo sơ đồ (không co sơ đồ cho vừa A4). */
   fitPage?: boolean;
@@ -1882,6 +1891,7 @@ function TreeDiagramPage({
   spousesByPerson: Map<string, string[]>;
   memberFilter?: Set<string>;
   showLivingFullDob?: boolean;
+  photoByPersonId?: Map<string, string>;
 }): React.ReactNode {
   const PAGE_W_LS = 842;
   const PAGE_H_LS = 595;
@@ -1952,10 +1962,15 @@ function TreeDiagramPage({
   const LINE_H = NAME_FS + 3.4;
   const PAD_T = 5;
   const PAD_B = 3;
+  // Rộng tối thiểu đủ cho dòng năm "1900-1970" (9 ký tự cỡ YEAR_FS) — trước đây ô hẹp làm năm bị cắt thành "900-1970".
+  const YEAR_MIN_W = Math.ceil(YEAR_FS * 0.6 * 9 + 4);
   const CARD_W = Math.round(
-    Math.min(34, Math.max(15, maxSylLen * NAME_FS * 0.62 + 5)),
+    Math.min(36, Math.max(YEAR_MIN_W, maxSylLen * NAME_FS * 0.62 + 5)),
   );
-  const CARD_H = Math.round(PAD_T + maxSyl * LINE_H + YEAR_FS + 2 + PAD_B);
+  // Avatar tròn ở ĐẦU ô (như thẻ trên cây trong app): ảnh thật nếu có, không thì ảnh mặc định theo giới tính.
+  const AVATAR = Math.max(10, Math.min(22, CARD_W - 6));
+  const AV_BLOCK = AVATAR + 3; // chỗ avatar chiếm trong ô (kể cả khe trước tên)
+  const CARD_H = Math.round(PAD_T + AV_BLOCK + maxSyl * LINE_H + YEAR_FS + 2 + PAD_B);
   const MARRIAGE_GAP = 6;
   const SIBLING_GAP = 12;
   const ROW_GAP = 26;
@@ -2169,6 +2184,8 @@ function TreeDiagramPage({
           "Mỗi ô là một thành viên; ô nhạt viền đứt là dâu/rể kết hôn vào họ. Tên đọc từ trên xuống. Thuỷ tổ ở đầu, các đời xuôi xuống dưới."}
       </Text>
       <View style={{ alignItems: "center" }}>
+      {/* react-pdf không có <Image> trong <Svg>: avatar vẽ bằng <Image> đặt chồng đúng toạ độ ô (nhân hệ số co `fit`). */}
+      <View style={{ width: drawW, height: drawH, position: "relative" }}>
       <Svg
         width={drawW}
         height={drawH}
@@ -2262,7 +2279,7 @@ function TreeDiagramPage({
                 <Text
                   key={li}
                   x={c.cx}
-                  y={c.y + PAD_T + (li + 1) * LINE_H - 1.8}
+                  y={c.y + PAD_T + AV_BLOCK + (li + 1) * LINE_H - 1.8}
                   style={{
                     fontFamily: pdfSerifFamily(),
                     fontSize: NAME_FS,
@@ -2292,6 +2309,22 @@ function TreeDiagramPage({
           );
         })}
       </Svg>
+      {cards.map((c, i) => (
+        <Image
+          key={`av-${c.person.id}-${i}`}
+          src={photoByPersonId?.get(c.person.id) ?? avatarSrc(c.person.gender)}
+          style={{
+            position: "absolute",
+            left: (c.cx - AVATAR / 2) * fit,
+            top: (c.y + PAD_T) * fit,
+            width: AVATAR * fit,
+            height: AVATAR * fit,
+            borderRadius: (AVATAR * fit) / 2,
+            objectFit: "cover",
+          }}
+        />
+      ))}
+      </View>
       </View>
     </Page>
   );
