@@ -1039,6 +1039,33 @@ describe("hồ sơ người + đo lượt xem", () => {
     expect(screen.queryByText("Tiểu sử")).toBeNull();
   });
 
+  it("người còn sống + dòng họ bật 'link chia sẻ xem thông tin người sống': hiện ngày sinh, bỏ ghi chú ẩn", async () => {
+    fetchShareView.mockResolvedValue(
+      payload({
+        share_show_living: true,
+        persons: [
+          {
+            id: "z",
+            full_name: "Người Sống",
+            is_root: false,
+            is_living: true,
+            generation: 3,
+            gender: "M",
+            birth_date: "1990-05-12",
+            birth_date_precision: "day",
+            photo_url: null,
+          },
+        ] as unknown as ShareViewPayload["persons"],
+      }),
+    );
+    renderAt("/share/tok/nguoi/z");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Người Sống" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Sinh .*1990/)).toBeInTheDocument();
+    expect(screen.queryByText(/được ẩn để bảo vệ quyền riêng tư/)).toBeNull();
+  });
+
   it("id lạ báo không tìm thấy", async () => {
     renderAt("/share/tok/nguoi/khong-co");
     expect(

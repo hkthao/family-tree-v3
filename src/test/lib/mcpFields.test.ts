@@ -87,9 +87,9 @@ describe("schema tool sinh từ cùng một nguồn", () => {
     expect(props.watermark.enum).toEqual(["phoenix", "dragon", "none"]);
     expect(props.tree_per_page).toMatchObject({ minimum: 4, maximum: 60 });
   });
-  it("update_clan_info chỉ có tên, mô tả, offset đời — không có quyền riêng tư/giới hạn", () => {
+  it("update_clan_info: tên, mô tả, offset đời, đánh dấu dòng họ lịch sử — không có quyền riêng tư/giới hạn", () => {
     const t = MCP_TOOLS.find((x) => x.name === "update_clan_info")!;
-    expect(Object.keys(t.inputSchema.properties as object).sort()).toEqual(["description", "generation_offset", "name"]);
+    expect(Object.keys(t.inputSchema.properties as object).sort()).toEqual(["description", "generation_offset", "historical_category", "kind", "name"]);
   });
 });
 

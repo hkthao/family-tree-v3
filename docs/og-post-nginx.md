@@ -23,9 +23,17 @@ Thay các chỗ `<…>` theo môi trường thật. Đặt `map` ở cấp `http
 
 ```nginx
 # Trình quét chia sẻ của các mạng xã hội.
+# QUAN TRỌNG: trình duyệt TRONG ỨNG DỤNG Zalo (người thật bấm link trong tin nhắn) cũng có chữ "Zalo" trong User-Agent. Nếu coi mọi UA
+# có "zalo" là bot thì người đó bị chuyển sang trang OG (chỉ có một liên kết, không vào ứng dụng) và phải bấm "…" → "Mở bằng trình duyệt".
+# Vì vậy: UA nào trông như trình duyệt thật (iPhone / Android / AppleWebKit) thì LUÔN là người thật, kể cả khi có chữ Zalo / FB.
+# map chọn dòng regex KHỚP ĐẦU TIÊN → thứ tự: (1) tên trình quét rõ ràng = bot, (2) UA trình duyệt thật có chữ Zalo/FB = người,
+# (3) còn chữ "zalo" trơn thì vẫn coi là bot (trình quét của Zalo).
 map $http_user_agent $is_share_bot {
     default 0;
-    ~*(facebookexternalhit|facebot|zalobot|zalo|twitterbot|telegrambot|slackbot|linkedinbot|whatsapp) 1;
+    ~*(facebookexternalhit|facebot|zalobot|zalo-bot|twitterbot|telegrambot|slackbot|linkedinbot|whatsapp) 1;
+    ~*(iphone|ipad|android|applewebkit|windows nt|macintosh).*(zalo|fban|fbav|fb_iab) 0;
+    ~*(zalo|fban|fbav|fb_iab).*(iphone|ipad|android|applewebkit) 0;
+    ~*zalo 1;
 }
 
 # Link chia sẻ: /share/<token>/bang-tin/<postId>
@@ -43,6 +51,12 @@ location ~ "^/xem/clans/(?<cid>[0-9a-fA-F-]{36})/bang-tin/(?<pid>[0-9a-fA-F-]{36
     proxy_set_header apikey <SUPABASE_ANON_KEY>;
     proxy_set_header Authorization "Bearer <SUPABASE_ANON_KEY>";
 }
+```
+
+Kiểm sau khi sửa (thay `<link>` bằng một link chia sẻ thật; người thật trong Zalo phải ra trang ứng dụng, trình quét phải ra thẻ OG):
+```
+curl -s -A "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Zalo/23.1" <link> | head -c 300   # → index.html của ứng dụng
+curl -s -A "Zalo-bot" <link> | grep -i "og:title"                                                                                         # → thẻ OG
 ```
 
 Ghi chú:

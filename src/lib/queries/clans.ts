@@ -291,6 +291,7 @@ export interface CreateClanInput {
   display_death_details?: boolean;
   display_living_full_dob?: boolean;
   tree_default_depth?: number;
+  share_show_living?: boolean;
   public_show_tree?: boolean;
 }
 
@@ -311,6 +312,7 @@ export async function createClan(
       ...(input.hide_photos_in_share !== undefined && { hide_photos_in_share: input.hide_photos_in_share }),
       ...(input.display_death_details !== undefined && { display_death_details: input.display_death_details }),
       ...(input.display_living_full_dob !== undefined && { display_living_full_dob: input.display_living_full_dob }),
+      ...(input.share_show_living !== undefined && { share_show_living: input.share_show_living }),
       ...(input.tree_default_depth !== undefined && { tree_default_depth: input.tree_default_depth }),
       ...(input.public_show_tree !== undefined && { public_show_tree: input.public_show_tree }),
     })

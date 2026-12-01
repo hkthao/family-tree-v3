@@ -15,6 +15,7 @@ import {
 import { createContext, useContext } from "react";
 
 import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
+import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { ClanBookData } from "@/lib/queries/clan-book";
 import type { HonorCategory } from "@/lib/queries/honor";
@@ -559,8 +560,12 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   const fatherOf = new Map<string, string>();
   const motherOf = new Map<string, string>();
   const familyById = new Map(families.map((f) => [f.id, f]));
+  // Thứ tự các gia đình (vợ cả → vợ hai → …): spouse_order rồi created_at — CÙNG cách cây trong app (familyChartAdapter) sắp.
+  // Dùng để (1) liệt kê vợ/chồng đúng thứ tự, (2) xếp con theo TỪNG BÀ VỢ rồi mới tới con thứ mấy; nếu chỉ xếp theo con thứ mấy thì
+  // con của vợ cả và vợ hai xen kẽ nhau và lệch với cây trong app.
+  const familyRank = familyRankMap(families);
 
-  for (const fam of families) {
+  for (const fam of [...families].sort((a, b) => (familyRank.get(a.id) ?? 0) - (familyRank.get(b.id) ?? 0))) {
     if (fam.husband_id && fam.wife_id) {
       pushTo(spousesByPerson, fam.husband_id, fam.wife_id);
       pushTo(spousesByPerson, fam.wife_id, fam.husband_id);
@@ -592,7 +597,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       const pa = personById.get(a);
       const pb = personById.get(b);
       if (!pa || !pb) return 0;
-      return birthOrder(pa, pb);
+      return compareChildren(pa, pb, familyRank, data.childToFamily, birthOrder);
     });
   }
 
@@ -616,8 +621,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     sttById.set(personId, prefix);
     const kids = (childrenByParent.get(personId) ?? [])
       .map((id) => personById.get(id))
-      .filter((p): p is PersonDetail => !!p && p.generation !== null)
-      .sort(birthOrder);
+      .filter((p): p is PersonDetail => !!p && p.generation !== null);
     kids.forEach((k, i) => {
       orderInSiblings.set(k.id, i);
       assignStt(k.id, `${prefix}.${i + 1}`);
@@ -1377,8 +1381,7 @@ function personCardModel(
     .filter((s): s is PersonDetail => !!s);
   const children = (childrenByParent.get(p.id) ?? [])
     .map((id) => personById.get(id))
-    .filter((c): c is PersonDetail => !!c && c.generation !== null)
-    .sort(birthOrder);
+    .filter((c): c is PersonDetail => !!c && c.generation !== null);
   const father = fatherOf.has(p.id) ? (personById.get(fatherOf.get(p.id)!) ?? null) : null;
   const mother = motherOf.has(p.id) ? (personById.get(motherOf.get(p.id)!) ?? null) : null;
 

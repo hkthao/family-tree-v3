@@ -114,14 +114,20 @@ export default function SitePerson() {
   const treeLink = `${sitePagePath(base, "tree")}?p=${personId}`;
   const openProfile = (id: string) => sitePagePath(base, "person", id);
 
-  // Người còn sống: chỉ tên + đời.
+  // Người còn sống: mặc định chỉ tên + đời. Quản trị dòng họ bật "link chia sẻ xem thông tin người sống" thì thêm ảnh (nếu không bị
+  // ẩn ảnh) và ngày sinh; tiểu sử, nơi chốn, ngày mất… vẫn không hiện.
   if (person.is_living) {
+    const showLiving = !!data.share_show_living;
+    const bornLiving = showLiving ? formatPartialDate({ date: person.birth_date, precision: person.birth_date_precision }) : "";
     return (
       <div className="container max-w-2xl py-12 text-center">
-        <PersonAvatar gender={person.gender} photoUrl={null} size={96} className="mx-auto" />
+        <PersonAvatar gender={person.gender} photoUrl={showLiving ? (person.photo_url ?? null) : null} size={96} className="mx-auto" />
         <h1 className="clan-name mt-4 break-words text-3xl font-bold">{person.full_name}</h1>
         {gen != null && <p className="mt-1 text-muted-foreground">{t`Đời ${gen}`}</p>}
-        <p className="mx-auto mt-5 max-w-md rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground">{t`Thông tin của người đang sống được ẩn để bảo vệ quyền riêng tư.`}</p>
+        {bornLiving && <p className="mt-1 text-muted-foreground">{t`Sinh ${bornLiving}`}</p>}
+        {!showLiving && (
+          <p className="mx-auto mt-5 max-w-md rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground">{t`Thông tin của người đang sống được ẩn để bảo vệ quyền riêng tư.`}</p>
+        )}
         <Button asChild size="sm" variant="outline" className="mt-5 px-3 text-sm">
           <Link to={treeLink}>
             <IconTree className="mr-1.5 h-4 w-4" />

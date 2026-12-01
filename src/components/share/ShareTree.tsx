@@ -195,9 +195,9 @@ export function ShareTree({
   // trang xem trước công khai.
   const [treeMode, setTreeMode] = useState<"2d" | "3d">("2d");
   const [orientation, setOrientation] = useState<Orientation>("vertical");
-  // Số đời hiển thị quanh người làm tâm — mặc định 3 để họ lớn không
-  // render toàn bộ gây lag trên điện thoại. 0 = tất cả.
-  const [depth, setDepth] = useState<number>(8);
+  // Số đời hiển thị quanh người làm tâm. Link chia sẻ: mặc định xem TẤT CẢ các đời (0); người xem thu hẹp được trong Tuỳ chọn cây
+  // nếu họ quá lớn làm máy yếu bị chậm.
+  const [depth, setDepth] = useState<number>(0);
   const [showOpts, setShowOpts] = useState(false);
   // Kiểu thẻ: dọc (hẹp, xem được nhiều người) hoặc ngang; ảnh mặc định ẩn.
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).

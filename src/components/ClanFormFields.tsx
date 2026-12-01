@@ -20,6 +20,7 @@ export interface ClanFormValues {
   display_death_details: boolean;
   display_living_full_dob: boolean;
   tree_default_depth: number;
+  share_show_living: boolean;
   hide_photos_in_share: boolean;
 }
 
@@ -33,6 +34,7 @@ export const DEFAULT_CLAN_FORM: ClanFormValues = {
   display_death_details: false,
   display_living_full_dob: false,
   tree_default_depth: 8,
+  share_show_living: false,
   hide_photos_in_share: false,
 };
 
@@ -47,6 +49,7 @@ export function clanFormFromClan(clan: ClanDetail): ClanFormValues {
     display_death_details: clan.display_death_details,
     display_living_full_dob: clan.display_living_full_dob,
     tree_default_depth: clan.tree_default_depth ?? 8,
+    share_show_living: clan.share_show_living ?? false,
     hide_photos_in_share: clan.hide_photos_in_share,
   };
 }
@@ -65,6 +68,7 @@ export function clanFormToColumns(
     display_death_details: v.display_death_details,
     display_living_full_dob: v.display_living_full_dob,
     tree_default_depth: v.tree_default_depth,
+    share_show_living: v.share_show_living,
     public_show_tree: v.public_show_tree,
   };
 }
@@ -159,6 +163,11 @@ const DISPLAY_OPTIONS = lazyMessages([
     key: "display_living_full_dob" as const,
     label: msg`Người sống: hiện đầy đủ ngày-tháng-năm sinh`,
     desc: msg`Mặc định chỉ hiện năm sinh. Bật để hiện đủ ngày/tháng/năm trên cây và trong sách PDF.`,
+  },
+  {
+    key: "share_show_living" as const,
+    label: msg`Link chia sẻ: cho xem thông tin người còn sống`,
+    desc: msg`Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý.`,
   },
   {
     key: "hide_photos_in_share" as const,

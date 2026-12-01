@@ -231,6 +231,8 @@ export interface ShareViewPayload {
    * 1 = Thủy tổ là Đời 0. FE trừ offset khi render.
    */
   generation_offset: number;
+  /** Dòng họ cho link chia sẻ xem thêm thông tin người còn sống (ngày sinh). */
+  share_show_living?: boolean;
   persons: ShareViewPerson[];
   families: ShareViewFamily[];
   resting_places?: ShareViewRestingPlace[];

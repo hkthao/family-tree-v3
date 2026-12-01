@@ -23,6 +23,8 @@ export interface ClanDetail {
   display_living_full_dob: boolean;
   /** Số đời mặc định khi mở Cây gia phả: 3 / 4 / 5 / 8; 0 = tất cả. */
   tree_default_depth: number;
+  /** Link chia sẻ được xem thêm thông tin người còn sống (ngày sinh). */
+  share_show_living: boolean;
   /**
    * Offset hiển thị "Đời N" — 0 (mặc định) = Thủy tổ là Đời 1;
    * 1 = Thủy tổ là Đời 0. DB vẫn lưu generation thực (1-based).
@@ -67,7 +69,7 @@ export async function getClanDetail(
     client
       .from("clans")
       .select(
-        "id, name, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
+        "id, name, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, share_show_living, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
       )
       .eq("id", clanId)
       .maybeSingle(),

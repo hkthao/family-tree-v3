@@ -191,10 +191,12 @@ Deno.serve(async (req) => {
   // ---- 2b. Fetch clan-level toggles that affect masking + display ----
   const { data: clanRow } = await sb
     .from("clans")
-    .select("name, description, hide_photos_in_share, generation_offset, share_sections, share_og_path, share_og_updated_at")
+    .select("name, description, hide_photos_in_share, share_show_living, generation_offset, share_sections, share_og_path, share_og_updated_at")
     .eq("id", link.clan_id)
     .maybeSingle();
   const hidePhotos = !!clanRow?.hide_photos_in_share;
+  // Quản trị dòng họ cho phép link chia sẻ xem thêm thông tin người còn sống (ngày sinh). Mặc định tắt: chỉ tên + đời.
+  const showLiving = !!clanRow?.share_show_living;
   const generationOffset = clanRow?.generation_offset ?? 0;
   const clanName = (clanRow?.name as string | null) ?? null;
 
@@ -376,8 +378,8 @@ Deno.serve(async (req) => {
         branch_id: p.branch_id,
         birth_family_id: p.birth_family_id,
         birth_order: p.birth_order,
-        birth_date: null,
-        birth_date_precision: null,
+        birth_date: showLiving ? p.birth_date : null,
+        birth_date_precision: showLiving ? p.birth_date_precision : null,
         death_date: null,
         death_date_precision: null,
         photo_url,
@@ -674,6 +676,7 @@ Deno.serve(async (req) => {
       ? ((clanRow?.share_sections as string[] | null) ?? [])
       : undefined,
     generation_offset: generationOffset,
+    share_show_living: showLiving,
     persons: masked,
     families: scopedFamilies,
     resting_places: restingPlaces,

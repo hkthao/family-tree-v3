@@ -38,7 +38,7 @@ của app áp dụng nguyên vẹn, không có bản luật thứ hai để lệ
 - Ảnh đại diện: `set_person_photo` (https URL hoặc base64; nén 512px JPEG như app; chống SSRF), `remove_person_photo`.
 - Chi: `create_branch`, `update_branch`, `delete_branch`. Sự kiện: `create_event`, `update_event`, `delete_event`.
 - Chia sẻ (CHỈ ĐỌC): `list_share_links` — tổng quan link cây / QR / mời góp / thiệp khoe (loại, đích, trạng thái, hạn, lượt xem thiệp), CỐ Ý không trả token hay đường dẫn và không có tool tạo / gia hạn / thu hồi (link là bí mật; làm trong app, mục Chia sẻ). Cần gói write; chỉ admin dòng họ thấy link chia sẻ (RLS).
-- Dòng họ & sổ: `update_clan_info` (chỉ tên, mô tả, offset đời — CỐ Ý không đổi được chế độ công khai/giới hạn/tính năng),
+- Dòng họ & sổ: `update_clan_info` (tên, mô tả, offset đời, và đánh dấu dòng họ lịch sử `kind` = historical|family + `historical_category` royal|noble|official|military — hai trường này CHỈ platform admin; CỐ Ý không đổi được chế độ công khai/giới hạn/tính năng),
   `update_book_texts`.
 
 ### Bảng tin, Phòng ký ức, Ảnh ghép, Di sản, Mộ phần, Quỹ họ, Bảng vàng, Bản đồ

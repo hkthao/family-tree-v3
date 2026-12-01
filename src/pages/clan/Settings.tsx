@@ -33,6 +33,7 @@ import {
   clanFormFromClan,
   type ClanFormValues,
 } from "@/components/ClanFormFields";
+import { HistoricalKindCard } from "@/components/HistoricalKindCard";
 import { updateClan } from "@/lib/queries/clan-update";
 import { queryKeys } from "@/lib/queries/keys";
 
@@ -77,6 +78,7 @@ export default function Settings() {
         display_death_details: values.display_death_details,
         display_living_full_dob: values.display_living_full_dob,
         tree_default_depth: values.tree_default_depth,
+        share_show_living: values.share_show_living,
         public_show_tree: values.public_show_tree,
       }),
     onSuccess: async () => {
@@ -120,6 +122,9 @@ export default function Settings() {
       <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
       <ShareSectionsCard clanId={clan.id} />
+
+      {/* Chỉ quản trị hệ thống: loại dòng họ (thường / lịch sử). Người khác không thấy và DB cũng chặn. */}
+      {clan.isPlatformAdmin && <HistoricalKindCard clan={clan} userId={userId} queryClient={queryClient} />}
 
       <form
         className="space-y-5"

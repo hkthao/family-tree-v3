@@ -463,7 +463,7 @@ export async function deleteEvent(c: Ctx, a: Args): Promise<string> {
 export async function getClanInfo(c: Ctx): Promise<string> {
   const { data, error } = await c.db
     .from("clans")
-    .select("id, name, description, visibility, public_show_tree, share_sections, person_count, generation_offset, created_at, updated_at, display_death_details, display_living_full_dob, hide_living_for_nonmembers")
+    .select("id, name, description, visibility, public_show_tree, share_sections, person_count, generation_offset, created_at, updated_at, display_death_details, display_living_full_dob, hide_living_for_nonmembers, kind, historical_category")
     .eq("id", c.clanId)
     .maybeSingle();
   if (error) throw new Error(error.message);
@@ -524,7 +524,7 @@ export async function listShareLinks(c: Ctx, a: Args): Promise<string> {
  */
 export async function updateClanInfo(c: Ctx, a: Args): Promise<string> {
   const out: Record<string, unknown> = {};
-  const allowed = ["name", "description", "generation_offset"];
+  const allowed = ["name", "description", "generation_offset", "kind", "historical_category"];
   for (const k of Object.keys(a)) if (!allowed.includes(k)) throw new UserError(`Trường "${k}" không được phép. Cho phép: ${allowed.join(", ")}.`);
   if (a.name !== undefined) out.name = str(a.name, "name", 200, false);
   if (a.description !== undefined) out.description = str(a.description, "description", 5000);
@@ -532,9 +532,27 @@ export async function updateClanInfo(c: Ctx, a: Args): Promise<string> {
     if (!Number.isInteger(a.generation_offset) || (a.generation_offset as number) < 0 || (a.generation_offset as number) > 3) throw new UserError("generation_offset phải là số nguyên 0–3.");
     out.generation_offset = a.generation_offset;
   }
+  // Đánh dấu dòng họ lịch sử: chỉ platform admin đổi được (trigger protect_clan_kind chặn ở DB; kiểm sớm ở đây cho thông báo rõ).
+  const CATEGORIES = ["royal", "noble", "official", "military"];
+  if (a.kind !== undefined) {
+    if (a.kind !== "family" && a.kind !== "historical") throw new UserError('kind phải là "family" hoặc "historical".');
+    out.kind = a.kind;
+    // Về dòng họ thường thì phân loại lịch sử không còn nghĩa (ràng buộc DB), nên xoá cùng lúc.
+    if (a.kind === "family") out.historical_category = null;
+  }
+  if (a.historical_category !== undefined) {
+    if (a.historical_category !== null && !CATEGORIES.includes(a.historical_category as string))
+      throw new UserError(`historical_category phải là một trong: ${CATEGORIES.join(", ")} (hoặc null).`);
+    if (a.historical_category !== null && a.kind === "family") throw new UserError("Dòng họ thường (kind=family) không có historical_category.");
+    out.historical_category = a.historical_category;
+  }
   if (Object.keys(out).length === 0) throw new UserError("Không có trường nào để ghi.");
   const { data, error } = await c.db.from("clans").update(out).eq("id", c.clanId).select("id");
-  if (error) throw new UserError(error.message);
+  if (error) {
+    if (/platform admin/i.test(error.message)) throw new UserError("Chỉ quản trị nền tảng (platform admin) mới đánh dấu / đổi loại dòng họ lịch sử được. Token này chỉ có quyền admin dòng họ.");
+    if (/clans_historical_category_kind/.test(error.message)) throw new UserError("historical_category chỉ dùng được khi dòng họ là lịch sử: gửi kind=historical cùng lúc.");
+    throw new UserError(error.message);
+  }
   return data?.length ? `Đã cập nhật thông tin dòng họ: ${Object.keys(out).join(", ")}.` : "Không ghi được: chỉ admin dòng họ mới sửa được thông tin dòng họ.";
 }
 

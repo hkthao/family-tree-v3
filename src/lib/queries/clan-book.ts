@@ -11,6 +11,9 @@ export interface ClanBookFamily {
   id: string;
   husband_id: string | null;
   wife_id: string | null;
+  /** Vợ cả / hai / ba (1, 2, 3…); null = chưa ghi. Dùng để xếp con theo từng bà vợ, khớp cây trong app. */
+  spouse_order?: number | null;
+  created_at?: string | null;
 }
 
 export interface ClanBookBranch {
@@ -156,7 +159,7 @@ export async function getClanBookData(
       .range(0, MAX_ROWS),
     client
       .from("families")
-      .select("id, husband_id, wife_id")
+      .select("id, husband_id, wife_id, spouse_order, created_at")
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .range(0, MAX_ROWS),
