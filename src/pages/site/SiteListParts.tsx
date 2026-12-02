@@ -1,9 +1,12 @@
 import { t } from "@lingui/core/macro";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 import { IconArrowLeft, IconArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+import { useSite } from "./siteContext";
 
 /** Tiêu đề + mô tả đầu trang danh sách. */
 export function SitePageHead({ title, intro }: { title: string; intro?: string }) {
@@ -56,6 +59,33 @@ export function SitePager({ page, pages, onPage }: { page: number; pages: number
 export function ListState({ loading, error, empty, emptyText, children }: { loading: boolean; error: Error | null; empty: boolean; emptyText: string; children: ReactNode }) {
   if (loading) return <p className="py-12 text-center text-muted-foreground">{t`Đang tải…`}</p>;
   if (error) return <p className="py-12 text-center text-destructive">{error.message}</p>;
-  if (empty) return <p className="py-12 text-center text-muted-foreground">{emptyText}</p>;
+  if (empty) return <p className="rounded-2xl border bg-card py-12 text-center text-muted-foreground">{emptyText}</p>;
   return <>{children}</>;
+}
+
+/**
+ * Đường dẫn của trang dòng họ công khai: "Trang chủ › … › trang hiện tại". Hiện ở MỌI trang con (trừ Trang chủ và Cây,
+ * vốn là khung toàn màn) với cùng vị trí/cỡ chữ. Độc lập với `Breadcrumb` của app (đang tạm ẩn).
+ */
+export function SiteCrumbs({ items }: { items: { label: string; to?: string }[] }) {
+  const { base } = useSite();
+  const all = [{ label: t`Trang chủ`, to: base }, ...items];
+  return (
+    <nav aria-label={t`Đường dẫn`} className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground print-hide">
+      {all.map((it, i) => (
+        <span key={`${it.label}-${i}`} className="inline-flex min-w-0 items-center gap-1.5">
+          {i > 0 && <span aria-hidden="true">›</span>}
+          {it.to && i < all.length - 1 ? (
+            <Link to={it.to} className="hover:text-foreground">
+              {it.label}
+            </Link>
+          ) : (
+            <span className="max-w-[16rem] truncate text-foreground" aria-current={i === all.length - 1 ? "page" : undefined}>
+              {it.label}
+            </span>
+          )}
+        </span>
+      ))}
+    </nav>
+  );
 }

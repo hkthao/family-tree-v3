@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { IconScroll } from "@/components/icons";
+import { IconLock } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import { RouteTabs } from "@/components/RouteTabs";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 /**
@@ -28,10 +29,18 @@ export default function TermsOfUse() {
       <AppHeader />
       <main className="container max-w-3xl space-y-6 px-4 py-6">
         <PageHeader
-          icon={<IconScroll className="h-7 w-7" />}
-          title="Điều khoản sử dụng"
-          description={`Cập nhật ${UPDATED}. Áp dụng cho Dòng Họ Việt trên web và trong Zalo.`}
+          icon={<IconLock className="h-7 w-7" />}
+          title="Chính sách & điều khoản"
+          description="Dữ liệu của bạn được dùng ra sao và quy định khi dùng Dòng Họ Việt."
         />
+        <RouteTabs
+          ariaLabel="Chính sách và điều khoản"
+          tabs={[
+            { to: "/chinh-sach-rieng-tu", label: "Chính sách riêng tư" },
+            { to: "/dieu-khoan-su-dung", label: "Điều khoản sử dụng" },
+          ]}
+        >
+          <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Áp dụng cho Dòng Họ Việt trên web và trong Zalo.`}</p>
 
         <Section title="Dịch vụ">
           <p>
@@ -165,6 +174,7 @@ export default function TermsOfUse() {
             trong ứng dụng trước khi áp dụng.
           </p>
         </Section>
+</RouteTabs>
       </main>
     </div>
   );

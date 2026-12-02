@@ -13,6 +13,7 @@ import {
   guideEntries,
   type StaticEntry,
 } from "@/lib/globalSearchStatic";
+import { menuSearchEntries } from "@/lib/globalSearchStatic";
 import { buildSections, menuHubPath } from "@/lib/navModel";
 import { getClanDetail } from "@/lib/queries/clan-detail";
 import {
@@ -143,22 +144,8 @@ export function GlobalSearch({
 
   const menuEntries = useMemo<StaticEntry[]>(() => {
     if (!open) return [];
-    const out = buildSections(
-      clanId,
-      clan ?? null,
-      profile ?? null,
-      0,
-      0,
-      0,
-    ).flatMap((s) =>
-      s.items.map<StaticEntry>((i) => ({
-        group: "menu",
-        title: i.label,
-        // Mô tả của mục cũng tìm được ("mộ phần" → Mộ phần & tro cốt, "thu chi" → Quỹ họ…).
-        subtitle: i.hint ?? s.label,
-        to: i.to,
-        keywords: `${s.label} ${i.hint ?? ""}`,
-      })),
+    const out = menuSearchEntries(
+      buildSections(clanId, clan ?? null, profile ?? null, 0, 0, 0),
     );
     // Lối vào trang hub + các mục hệ thống không nằm trong buildSections.
     if (clanId)

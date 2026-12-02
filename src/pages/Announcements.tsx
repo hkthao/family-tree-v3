@@ -17,6 +17,7 @@ import {
   IconTag,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import { RouteTabs } from "@/components/RouteTabs";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -114,15 +115,24 @@ export default function Announcements() {
         <Breadcrumb
           items={[
             { label: t`Dòng họ`, to: "/clans" },
-            { label: t`Thông báo hệ thống` },
+            { label: t`Thông báo & cập nhật` },
           ]}
         />
 
         <PageHeader
           icon={<IconBell className="h-7 w-7" />}
-          title={t`Thông báo hệ thống`}
-          description={t`Tính năng mới, bảo trì, sửa lỗi quan trọng.`}
+          title={t`Thông báo & cập nhật`}
+          description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
         />
+
+        <RouteTabs
+          ariaLabel={t`Thông báo và cập nhật`}
+          tabs={[
+            { to: "/announcements", label: t`Thông báo` },
+            { to: "/changelog", label: t`Có gì mới` },
+          ]}
+        >
+          <p className="text-sm text-muted-foreground">{t`Tính năng mới, bảo trì, sửa lỗi quan trọng.`}</p>
 
         {/* Mức độ, "chỉ chưa đọc" và Đánh dấu tất cả nằm trong ngăn kéo Tuỳ chọn — đầu trang chỉ còn tiêu đề (hết rớt dòng). */}
         <CollapsibleFilters
@@ -258,6 +268,7 @@ export default function Announcements() {
             onPageSizeChange={paging.setPageSize}
           />
         )}
+</RouteTabs>
       </main>
     </div>
   );

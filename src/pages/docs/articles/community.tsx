@@ -103,7 +103,7 @@ export function PersonalQr() {
 
       <H2>Xuất hàng loạt</H2>
       <P>
-        Để in QR cho cả họ một lúc, vào <Code>Xuất QR cá nhân</Code> trong
+        Để in QR cho cả họ một lúc, vào <Code>Chia sẻ &amp; xuất → QR cá nhân</Code> trong
         drawer. Lọc theo chi / đời / chỉ-người-đã-mất, chọn nhiều người, bấm{" "}
         <Strong>Xuất PDF</Strong>. App tạo file A4 với 2×3 thẻ A6 mỗi trang (6
         người/tờ) — cắt theo viền là dán được lên sổ.
@@ -119,7 +119,7 @@ export function PersonalQr() {
 
       <Callout>
         Link QR mặc định có hạn 365 ngày. Bạn có thể thu hồi từ trang{" "}
-        <Code>Cài đặt dòng họ</Code> → mục <Strong>Link chia sẻ</Strong> nếu cần.
+        <Code>Trung tâm chia sẻ</Code> (menu <Strong>Chia sẻ</Strong>) nếu cần.
       </Callout>
     </>
   );
@@ -256,7 +256,7 @@ export function Todo() {
       <Lead>
         Sổ gia phả nào cũng còn chỗ trống — thiếu năm sinh, thiếu bố
         mẹ, có ông cụ chắc còn con cháu chưa ghi vào. Trang{" "}
-        <Code>Việc cần làm</Code> tự dò các chỗ trống này và liệt kê
+        <Code>Dữ liệu → Cần bổ sung</Code> tự dò các chỗ trống này và liệt kê
         ra để cả họ cùng bổ sung dần.
       </Lead>
 

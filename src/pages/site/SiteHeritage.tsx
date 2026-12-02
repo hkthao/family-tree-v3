@@ -7,7 +7,7 @@ import { sitePagePath } from "@/lib/siteSections";
 import { cn } from "@/lib/utils";
 
 import { coverFallbackClass } from "./postUi";
-import { FilterChips, ListState, SitePageHead, SitePager } from "./SiteListParts";
+import { FilterChips, ListState, SitePageHead, SitePager, SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 import { useSiteList } from "./useSiteList";
 
@@ -20,6 +20,7 @@ export default function SiteHeritage() {
   const { data, isLoading, error } = list.query;
   return (
     <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Di sản dòng họ` }]} />
       <SitePageHead title={t`Di sản dòng họ`} intro={t`Từ đường, tục lệ, giai thoại và kỷ vật được lưu giữ qua các đời.`} />
       <FilterChips
         label={t`Lọc di sản`}

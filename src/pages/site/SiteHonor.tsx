@@ -8,7 +8,7 @@ import { fetchSiteHonor, type SiteHonor as HonorRow } from "@/lib/queries/site-p
 import { lockBodyScroll } from "@/lib/scrollLock";
 
 import { formatPostDate } from "./postUi";
-import { FilterChips, ListState, SitePageHead, SitePager } from "./SiteListParts";
+import { FilterChips, ListState, SitePageHead, SitePager, SiteCrumbs } from "./SiteListParts";
 import { useSiteList } from "./useSiteList";
 
 const CATEGORIES = ["donation_money", "donation_labor", "academic", "other"] as const;
@@ -85,6 +85,7 @@ export default function SiteHonor() {
   const { data, isLoading, error } = list.query;
   return (
     <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Bảng vàng công đức` }]} />
       <SitePageHead title={t`Bảng vàng công đức`} intro={t`Tri ân những người đã góp công, góp của và làm rạng danh dòng họ.`} />
       <FilterChips
         label={t`Lọc theo loại`}

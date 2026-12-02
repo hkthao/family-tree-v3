@@ -11,6 +11,7 @@ import { fetchSiteHeritageItem, SitePartError } from "@/lib/queries/site-parts";
 import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { sitePagePath } from "@/lib/siteSections";
 
+import { SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
 const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
@@ -54,14 +55,11 @@ export default function SiteHeritageItem() {
     );
   }
   return (
-    <article className="container max-w-3xl py-8 md:py-10">
-      <Link
-        to={sitePagePath(base, "heritage")}
-        className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        {t`Di sản`}
-      </Link>
+    <div className="container flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-10 py-8 md:py-10">
+    <div className="w-full">
+      <SiteCrumbs items={[{ label: t`Di sản`, to: sitePagePath(base, "heritage") }, { label: h.title }]} />
+    </div>
+    <article className="min-w-0 max-w-3xl flex-[1_1_36rem]">
       <div className="text-xs font-semibold uppercase tracking-wider text-accent">
         {HERITAGE_CATEGORY_LABEL[
           h.category as keyof typeof HERITAGE_CATEGORY_LABEL
@@ -99,22 +97,6 @@ export default function SiteHeritageItem() {
         </div>
       )}
 
-      {h.photo_urls.length > 1 && (
-        <section className="mt-8">
-          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Hình ảnh`}</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {h.photo_urls.slice(1).map((u, i) => (
-              <img
-                key={i}
-                src={u}
-                alt=""
-                loading="lazy"
-                className="aspect-square w-full rounded-lg bg-muted object-cover"
-              />
-            ))}
-          </div>
-        </section>
-      )}
       {h.audios.length > 0 && (
         <section className="mt-8">
           <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Ghi âm kể chuyện`}</h2>
@@ -159,8 +141,27 @@ export default function SiteHeritageItem() {
           </div>
         </section>
       )}
+    </article>
+    {(h.photo_urls.length > 1 || h.people.length > 0) && (
+      <aside className="w-full min-w-0 space-y-8 flex-[1_1_18rem] lg:max-w-xs">
+      {h.photo_urls.length > 1 && (
+        <section>
+          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Hình ảnh`}</h2>
+          <div className="grid grid-cols-2 gap-2">
+            {h.photo_urls.slice(1).map((u, i) => (
+              <img
+                key={i}
+                src={u}
+                alt=""
+                loading="lazy"
+                className="aspect-square w-full rounded-lg bg-muted object-cover"
+              />
+            ))}
+          </div>
+        </section>
+      )}
       {h.people.length > 0 && (
-        <section className="mt-8">
+        <section>
           <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Người liên quan`}</h2>
           <ul className="divide-y rounded-2xl border bg-card">
             {h.people.map((p, i) => (
@@ -176,6 +177,8 @@ export default function SiteHeritageItem() {
           </ul>
         </section>
       )}
-    </article>
+      </aside>
+    )}
+    </div>
   );
 }

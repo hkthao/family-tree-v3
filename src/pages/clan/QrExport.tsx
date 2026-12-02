@@ -289,6 +289,12 @@ export default function QrExport() {
         </div>
       )}
 
+      {shown && shown.length > 0 && selected.size === 0 && (
+        <p className="rounded-lg border border-dashed bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
+          {t`Bước 1: tick chọn những người cần in thẻ QR ở danh sách bên dưới. Bước 2: bấm “Xuất PDF” khi nút hiện ra.`}
+        </p>
+      )}
+
       {shown && shown.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {/* Hàng chọn gọn như Danh bạ: ô "Chọn tất cả (N)" + nút Xuất PDF ở cùng dòng đầu danh sách. */}
@@ -320,6 +326,19 @@ export default function QrExport() {
                   {t`Chọn cả ${shown.length}`}
                 </button>
               )}
+            {selected.size > 0 && (
+              <Button
+                size="sm"
+                className="h-8 shrink-0 gap-1 px-2.5 text-sm"
+                onClick={() => exportM.mutate()}
+                disabled={exportM.isPending}
+              >
+                <IconDownload className="h-3.5 w-3.5" />
+                {exportM.isPending
+                  ? t`Đang tạo PDF…`
+                  : t`Xuất PDF (${selected.size})`}
+              </Button>
+            )}
           </li>
           {paging.paged.map((p) => (
             <PersonRow

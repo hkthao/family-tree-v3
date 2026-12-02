@@ -23,10 +23,13 @@ import {
   IconUndo,
   IconUser,
 } from "@/components/icons";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { PageHeader } from "@/components/PageHeader";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
+import { Fab } from "@/components/Fab";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { makeQrDataUrl } from "@/lib/cards/exportCard";
@@ -125,6 +128,7 @@ export default function ShareHub() {
   const qc = useQueryClient();
   const toast = useToast();
   const confirm = useConfirm();
+  const embedded = useHubEmbedded();
   const admin = isClanAdmin(clan);
   const [kind, setKind] = useState<HubKind | "all">("all");
   const [status, setStatus] = useState<StatusFilter>("active");
@@ -208,14 +212,7 @@ export default function ShareHub() {
         title={t`Trung tâm chia sẻ`}
         description={t`Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quản trị viên thấy trang này.`}
         actions={
-          <Button
-            size="sm"
-            className="px-3 text-sm"
-            onClick={() => setCreating(true)}
-          >
-            <IconPlus className="mr-1.5 h-4 w-4" />
-            {t`Tạo liên kết mới`}
-          </Button>
+          <Fab onClick={() => setCreating(true)} label={t`Tạo liên kết mới`} />
         }
       />
 
@@ -239,31 +236,52 @@ export default function ShareHub() {
 
       <ClanOgPanel clan={clan} />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b">
-        <div
-          role="tablist"
-          aria-label={t`Loại liên kết`}
-          className="flex gap-4 overflow-x-auto"
-        >
-          {(["all", ...HUB_KINDS] as const).map((k) => (
-            <button
-              key={k}
-              role="tab"
-              type="button"
-              aria-selected={kind === k}
-              onClick={() => setKind(k)}
-              className={cn(
-                "min-h-11 whitespace-nowrap border-b-2 px-1 text-sm",
-                kind === k
-                  ? "border-primary font-semibold"
-                  : "border-transparent text-muted-foreground",
-              )}
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-2",
+          !embedded && "border-b",
+        )}
+      >
+        {!embedded && (
+          <div
+            role="tablist"
+            aria-label={t`Loại liên kết`}
+            className="flex gap-4 overflow-x-auto"
+          >
+            {(["all", ...HUB_KINDS] as const).map((k) => (
+              <button
+                key={k}
+                role="tab"
+                type="button"
+                aria-selected={kind === k}
+                onClick={() => setKind(k)}
+                className={cn(
+                  "min-h-11 whitespace-nowrap border-b-2 px-1 text-sm",
+                  kind === k
+                    ? "border-primary font-semibold"
+                    : "border-transparent text-muted-foreground",
+                )}
+              >
+                {k === "all" ? t`Tất cả` : KIND_LABEL(k)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className={cn("flex items-center gap-2", !embedded && "pb-1.5")}>
+          {embedded && (
+            <Select
+              aria-label={t`Loại liên kết`}
+              value={kind}
+              onChange={(e) => setKind(e.target.value as HubKind | "all")}
+              className="h-9 w-auto min-w-36 text-sm"
             >
-              {k === "all" ? t`Tất cả` : KIND_LABEL(k)}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 pb-1.5">
+              {(["all", ...HUB_KINDS] as const).map((k) => (
+                <option key={k} value={k}>
+                  {k === "all" ? t`Tất cả` : KIND_LABEL(k)}
+                </option>
+              ))}
+            </Select>
+          )}
           <Input
             icon={<IconSearch />}
             value={search}
@@ -272,16 +290,16 @@ export default function ShareHub() {
             aria-label={t`Tìm theo tên`}
             className="h-9 w-48 text-sm"
           />
-          <select
+          <Select
             aria-label={t`Trạng thái`}
             value={status}
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+            className="h-9 w-auto min-w-36 text-sm"
           >
             <option value="active">{t`Đang hoạt động`}</option>
             <option value="ended">{t`Hết hạn / thu hồi`}</option>
             <option value="all">{t`Tất cả trạng thái`}</option>
-          </select>
+          </Select>
         </div>
       </div>
 
@@ -724,7 +742,11 @@ function CreateForm({
       if (kind === "contribute")
         return `link:${(await createContributeLink({ clan_id: clanId, recipient_label: label, ttlDays: ttl })).id}`;
       const link = await createShareLink(
-        shareLinkInput(clanId, kind === "tree" ? { kind: "tree" } : { kind, id: target!.id }, ttl),
+        shareLinkInput(
+          clanId,
+          kind === "tree" ? { kind: "tree" } : { kind, id: target!.id },
+          ttl,
+        ),
       );
       return `link:${link.id}`;
     },

@@ -288,7 +288,7 @@ export function Merge() {
 
       <H2>Tự tìm cặp trùng</H2>
       <P>
-        Vào <Code>Gộp người trùng</Code> (Drawer trái). App quét dòng họ, đưa
+        Vào <Code>Dữ liệu → Gộp trùng</Code> (Drawer trái). App quét dòng họ, đưa
         ra danh sách cặp có khả năng trùng theo:
       </P>
       <UL>
@@ -381,7 +381,7 @@ export function Kinship() {
       <P>
         App đọc bố/mẹ của mỗi người (từ trường <Code>birth_family</Code>)
         và năm sinh. Người chưa có cha/mẹ trong cây sẽ không tính
-        được — vào trang <Code>Việc cần làm</Code> nhóm "Thiếu cha/mẹ"
+        được — vào trang <Code>Dữ liệu → Cần bổ sung</Code> nhóm "Thiếu cha/mẹ"
         để bổ sung trước.
       </P>
 

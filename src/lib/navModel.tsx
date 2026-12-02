@@ -1,37 +1,37 @@
 import { useCallback, useState, type ReactNode } from "react";
 
 import {
-  IconAward,
   IconBell,
   IconBook,
   IconBuildings,
   IconCalendar,
-  IconCopy,
   IconCube,
-  IconDownload,
   IconGlobe,
   IconGrid,
   IconMicrophone,
-  IconGrave,
   IconHome,
   IconLink,
   IconList,
   IconLock,
   IconMail,
   IconMapPin,
-  IconPuzzle,
-  IconQrCode,
   IconScroll,
   IconSettings,
   IconShare2,
   IconShield,
   IconSparkles,
   IconTree,
-  IconUpload,
   IconUserPlus,
   IconUsers,
   IconWallet,
 } from "@/components/icons";
+import {
+  clanAccess,
+  clanHubs,
+  hubPath,
+  visibleHubTabs,
+  type ClanHubKey,
+} from "@/lib/clanHubs";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { MyProfile } from "@/lib/queries/profile";
@@ -179,7 +179,13 @@ export function sectionHasPath(
     const path = item.to.split("?")[0];
     if (!path.startsWith("/")) return false;
     if (item.end) return pathname === path;
-    return pathname === path || pathname.startsWith(`${path}/`);
+    if (pathname === path || pathname.startsWith(`${path}/`)) return true;
+    // Mục gộp: các địa chỉ con cũ (trang chi tiết…) cũng thuộc mục này.
+    return (
+      item.alsoActive?.some(
+        (p) => pathname === p || pathname.startsWith(`${p}/`),
+      ) ?? false
+    );
   });
 }
 
@@ -237,6 +243,19 @@ export function isItemActive(
 
 // ---------------------------------------------------------------------------
 
+export interface DrawerTab {
+  id: string;
+  label: string;
+  /** Địa chỉ con cũ của tab (tương đối theo dòng họ) — khoá bền cho ô "Thao tác nhanh" đã ghim. */
+  legacyPath: string;
+  /** Tên cũ / từ khoá phụ cho tìm kiếm. */
+  aliases: string[];
+  /** Địa chỉ đầy đủ tới tab (`<mục>?muc=<tab>`). */
+  to: string;
+  /** Không đưa ra "Thao tác nhanh". */
+  noQuick?: boolean;
+}
+
 export interface DrawerItem {
   to: string;
   label: string;
@@ -248,6 +267,8 @@ export interface DrawerItem {
   isNew?: boolean;
   /** Một câu mô tả ngắn — hiện ở trang "Tất cả tính năng" (menu trái không dùng). */
   hint?: string;
+  /** Mục gộp: các tab xem được (menu hiển thị một mục; tìm kiếm và "Thao tác nhanh" trải ra từng tab). */
+  tabs?: DrawerTab[];
   /** Đường dẫn khác cũng làm mục này sáng (vd mục "Tất cả tính năng" sáng khi đang ở một trang con của nó). */
   alsoActive?: string[];
 }
@@ -268,6 +289,30 @@ export interface DrawerSection {
   collapsible?: boolean;
   /** Mặc định mở khi người dùng chưa từng đụng vào. */
   defaultOpen?: boolean;
+}
+
+/** Icon của các mục gộp (xem lib/clanHubs.ts). */
+export function hubIcon(key: ClanHubKey, className: string): ReactNode {
+  switch (key) {
+    case "lich":
+      return <IconCalendar className={className} />;
+    case "dong-gop":
+      return <IconBook className={className} />;
+    case "ky-uc":
+      return <IconCube className={className} />;
+    case "di-san":
+      return <IconScroll className={className} />;
+    case "quy":
+      return <IconWallet className={className} />;
+    case "du-lieu":
+      return <IconList className={className} />;
+    case "chia-se":
+      return <IconShare2 className={className} />;
+    case "ban-do":
+      return <IconMapPin className={className} />;
+    case "cai-dat":
+      return <IconSettings className={className} />;
+  }
 }
 
 /**
@@ -305,13 +350,29 @@ export function buildSections(
       icon: <IconBuildings className={ic} />,
       end: true,
     },
-    // Thông báo: 88 lượt xem — dùng nhiều hơn Trợ giúp và Sổ tay cộng
-    // lại, mà trước nay chỉ vào được qua cái chuông ở header.
+    // Thông báo + Có gì mới: MỘT mục, hai tab (hai trang rời nhau, tab theo địa chỉ — xem RouteTabs).
     {
       to: "/announcements",
-      label: t`Thông báo`,
-      hint: t`Tin từ hệ thống và dòng họ.`,
+      label: t`Thông báo & cập nhật`,
+      hint: t`Tin từ hệ thống và dòng họ; tính năng mới.`,
       icon: <IconBell className={ic} />,
+      alsoActive: ["/announcements", "/changelog"],
+      tabs: [
+        {
+          id: "thong-bao",
+          label: t`Thông báo`,
+          legacyPath: "announcements",
+          aliases: ["tin hệ thống", "bảo trì"],
+          to: "/announcements",
+        },
+        {
+          id: "co-gi-moi",
+          label: t`Có gì mới`,
+          legacyPath: "changelog",
+          aliases: ["cập nhật mới", "tính năng mới", "changelog"],
+          to: "/changelog",
+        },
+      ],
     },
     {
       to: "/docs",
@@ -331,12 +392,6 @@ export function buildSections(
       hint: t`Nghe những câu chuyện ngắn về gia phả.`,
       icon: <IconMicrophone className={ic} />,
     },
-    {
-      to: "/changelog",
-      label: t`Có gì mới`,
-      hint: t`Những cập nhật và tính năng mới nhất.`,
-      icon: <IconSparkles className={ic} />,
-    },
     // Góp ý về hẳn menu: trước đây nó là một nút nhỏ lẫn trong hàng
     // tiện ích ở chân drawer, cạnh QR và Cập nhật — chỗ người dùng chỉ
     // nhìn khi đã đi tìm. Muốn nghe góp ý thì phải để chỗ dễ thấy.
@@ -346,18 +401,29 @@ export function buildSections(
       hint: t`Gửi ý kiến hoặc báo lỗi cho chúng tôi.`,
       icon: <IconMail className={ic} />,
     },
-    // Chính sách + điều khoản: trước ở dòng chữ nhỏ cuối menu, ít ai đọc; để cuối nhóm Chung cho gọn chân menu.
+    // Chính sách + điều khoản: MỘT mục, hai tab (hai trang công khai riêng).
     {
       to: "/chinh-sach-rieng-tu",
-      label: t`Chính sách riêng tư`,
-      hint: t`Chúng tôi dùng và bảo vệ dữ liệu thế nào.`,
+      label: t`Chính sách & điều khoản`,
+      hint: t`Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng.`,
       icon: <IconLock className={ic} />,
-    },
-    {
-      to: "/dieu-khoan-su-dung",
-      label: t`Điều khoản sử dụng`,
-      hint: t`Quy định khi dùng Dòng Họ Việt.`,
-      icon: <IconScroll className={ic} />,
+      alsoActive: ["/chinh-sach-rieng-tu", "/dieu-khoan-su-dung"],
+      tabs: [
+        {
+          id: "chinh-sach",
+          label: t`Chính sách riêng tư`,
+          legacyPath: "chinh-sach-rieng-tu",
+          aliases: ["quyền riêng tư", "dữ liệu cá nhân"],
+          to: "/chinh-sach-rieng-tu",
+        },
+        {
+          id: "dieu-khoan",
+          label: t`Điều khoản sử dụng`,
+          legacyPath: "dieu-khoan-su-dung",
+          aliases: ["quy định", "điều khoản"],
+          to: "/dieu-khoan-su-dung",
+        },
+      ],
     },
   ];
   sections.push({
@@ -374,11 +440,34 @@ export function buildSections(
     const isAdmin = clan.isPlatformAdmin || clan.myRole === "admin";
     const isMember = clan.myRole !== null || clan.isPlatformAdmin;
     const canTree = isMember || clan.public_show_tree;
-    const canEvents = isMember || clan.share_sections.includes("events");
-    const canGraves = isMember || clan.share_sections.includes("graves");
-    const canHeritage = isMember || clan.share_sections.includes("heritage");
     const feat = (k: ClanFeatureKey) =>
       isFeatureEnabled(clan.disabled_features, k);
+    // Mục gộp: hiện khi còn ít nhất một tab xem được; mô tả/nhãn/địa chỉ lấy từ lib/clanHubs.ts.
+    const access = clanAccess(clan);
+    const hubItem = (
+      key: ClanHubKey,
+      extra?: Partial<DrawerItem>,
+    ): DrawerItem | null => {
+      const def = clanHubs().find((h) => h.key === key);
+      const visible = def ? visibleHubTabs(def, access) : [];
+      if (!def || visible.length === 0) return null;
+      return {
+        tabs: visible.map((tab) => ({
+          id: tab.id,
+          label: tab.label,
+          legacyPath: tab.legacyPath,
+          aliases: tab.aliases,
+          to: hubPath(clanId, def, tab.id),
+          noQuick: tab.noQuick,
+        })),
+        to: `/clans/${clanId}/${def.path}`,
+        label: def.label,
+        hint: def.hint,
+        icon: hubIcon(key, ic),
+        alsoActive: def.alsoActive.map((p) => `/clans/${clanId}/${p}`),
+        ...extra,
+      };
+    };
 
     // ─── Nhóm lõi: đúng những mục vào hằng ngày ────────────────────
     // Cùng bộ với thanh tab dưới trên điện thoại, và cùng THỨ TỰ — hai
@@ -417,14 +506,9 @@ export function buildSections(
         });
       }
     }
-    if (canEvents) {
-      topItems.push({
-        to: `/clans/${clanId}/events`,
-        label: t`Sự kiện`,
-        hint: t`Giỗ, sinh nhật, lễ tết, họp họ.`,
-        icon: <IconCalendar className={ic} />,
-      });
-    }
+    // "Lịch": Sự kiện + Lịch âm dương (hai tab), về sau thêm tab "Dịp lễ".
+    const lichItem = hubItem("lich");
+    if (lichItem) topItems.push(lichItem);
     // "Hôm nay" đã gộp thành một thẻ ở ĐẦU trang Tổng quan; `/today` (link trong email, push) chuyển hướng về đó.
     sections.push({
       id: "clan-core",
@@ -450,78 +534,13 @@ export function buildSections(
         icon: <IconSparkles className={ic} />,
       });
     }
-    if (isMember && clan?.kind !== "historical") {
-      communityItems.push({
-        to: `/clans/${clanId}/dong-gop`,
-        label: t`Đóng góp nội dung`,
-        hint: t`Câu chuyện, ảnh cũ, ghi âm về người thân; mời người thân góp qua link.`,
-        icon: <IconBook className={ic} />,
-      });
-    }
-    if (isMember) {
-      communityItems.push({
-        to: `/clans/${clanId}/map`,
-        label: t`Bản đồ`,
-        hint: t`Con cháu, mộ phần theo tỉnh/thành.`,
-        icon: <IconMapPin className={ic} />,
-      });
-    }
-    if (isMember) {
-      communityItems.push({
-        to: `/clans/${clanId}/timeline`,
-        label: t`Dòng thời gian`,
-        hint: t`Câu chuyện dòng họ qua các thế hệ, xuất thành poster.`,
-        icon: <IconCalendar className={ic} />,
-        end: true,
-      });
-    }
-    if (isMember && feat("memory_room")) {
-      communityItems.push({
-        to: `/clans/${clanId}/memory-room`,
-        label: t`Phòng ký ức`,
-        hint: t`Phòng trưng bày ảnh 3D.`,
-        icon: <IconCube className={ic} />,
-      });
-    }
-    if (isMember && feat("mosaic")) {
-      communityItems.push({
-        to: `/clans/${clanId}/mosaics`,
-        label: t`Ảnh ghép`,
-        hint: t`Mỗi người góp một mảnh ảnh.`,
-        icon: <IconPuzzle className={ic} />,
-      });
-    }
-    if (canHeritage && feat("heritage")) {
-      communityItems.push({
-        to: `/clans/${clanId}/heritage`,
-        label: t`Di sản dòng họ`,
-        hint: t`Từ đường, tục lệ, giai thoại, kỷ vật.`,
-        icon: <IconScroll className={ic} />,
-      });
-    }
-    if (canGraves && feat("graves")) {
-      communityItems.push({
-        to: `/clans/${clanId}/graves`,
-        label: t`Mộ phần & tro cốt`,
-        hint: t`Nơi an nghỉ của các cụ, chỉ đường.`,
-        icon: <IconGrave className={ic} />,
-      });
-    }
-    if (isMember && feat("fund")) {
-      communityItems.push({
-        to: `/clans/${clanId}/fund`,
-        label: t`Quỹ họ`,
-        hint: t`Sổ thu chi minh bạch.`,
-        icon: <IconWallet className={ic} />,
-      });
-    }
-    if (isMember && feat("honor")) {
-      communityItems.push({
-        to: `/clans/${clanId}/honor`,
-        label: t`Bảng vàng công đức`,
-        hint: t`Ghi nhận đóng góp và thành tích.`,
-        icon: <IconAward className={ic} />,
-      });
+    const dongGopItem = hubItem("dong-gop");
+    if (dongGopItem) communityItems.push(dongGopItem);
+    const banDo = hubItem("ban-do");
+    if (banDo) communityItems.push(banDo);
+    for (const key of ["ky-uc", "di-san", "quy"] as const) {
+      const it = hubItem(key);
+      if (it) communityItems.push(it);
     }
     if (communityItems.length) {
       sections.push({
@@ -553,39 +572,12 @@ export function buildSections(
           badge: pendingInlawCount > 0 ? pendingInlawCount : undefined,
         });
       }
-      // Công cụ trước đây nằm trong thẻ "Quản lý & công cụ" ở Cài đặt — đưa ra hub (và tìm kiếm toàn cục, cùng nguồn).
-      workItems.push(
-        {
-          to: `/clans/${clanId}/so-gia-pha`,
-          label: t`Thông tin & Sổ gia phả`,
-          hint: t`Sửa tên, mô tả, chi; soạn lời nói đầu, phả ký, ngoại phả.`,
-          icon: <IconBook className={ic} />,
-        },
-        {
-          to: `/clans/${clanId}/qr-export`,
-          label: t`Xuất QR cá nhân`,
-          hint: t`Mã QR từng người để in/khắc — quét ra trang cá nhân.`,
-          icon: <IconQrCode className={ic} />,
-        },
-        {
-          to: `/clans/${clanId}/settings#xuat-du-lieu`,
-          label: t`Xuất / nhập dữ liệu`,
-          hint: t`GEDCOM, CSV — đem dữ liệu đi hoặc nạp từ phần mềm khác.`,
-          icon: <IconDownload className={ic} />,
-        },
-      );
-      workItems.push({
-        to: `/clans/${clanId}/chia-se`,
-        label: t`Chia sẻ`,
-        hint: t`Mọi liên kết và mã QR của dòng họ: tạo, gia hạn, thu hồi.`,
-        icon: <IconShare2 className={ic} />,
-      });
-      workItems.push({
-        to: `/clans/${clanId}/settings`,
-        label: t`Cài đặt dòng họ`,
-        hint: t`Thông tin, hiển thị, chia sẻ, xuất sổ.`,
-        icon: <IconSettings className={ic} />,
-      });
+      // Chia sẻ & xuất: Liên kết & QR · QR cá nhân. (GEDCOM/CSV nằm trong Cài đặt dòng họ › Chung.)
+      const chiaSe = hubItem("chia-se");
+      if (chiaSe) workItems.push(chiaSe);
+      // Cài đặt dòng họ: Chung (hiển thị, quyền xem, xuất nhập) + Sổ gia phả (thông tin, lời nói đầu…).
+      const caiDat = hubItem("cai-dat");
+      if (caiDat) workItems.push(caiDat);
       workItems.push({
         to: `/clans/${clanId}/ket-noi-ai`,
         label: t`Kết nối AI`,
@@ -593,52 +585,11 @@ export function buildSections(
         icon: <IconSparkles className={ic} />,
       });
     }
-    const canEditData = isAdmin || clan.myRole === "editor";
-    if (isMember) {
-      workItems.push(
-        {
-          to: `/clans/${clanId}/branches`,
-          label: t`Chi (nhánh)`,
-          hint: t`Các chi của dòng họ, trưởng chi, nhà thờ chi.`,
-          icon: <IconTree className={ic} />,
-        },
-        {
-          to: `/clans/${clanId}/todo`,
-          label: t`Việc cần làm`,
-          hint: t`App dò chỗ còn thiếu trong gia phả.`,
-          icon: <IconList className={ic} />,
-          badge: todoCount > 0 ? formatBadge(todoCount) : undefined,
-        },
-        {
-          to: `/clans/${clanId}/xem-ngay`,
-          label: t`Lịch âm dương`,
-          hint: t`Lịch tháng, ngày tốt xấu, lễ tết.`,
-          icon: <IconCalendar className={ic} />,
-        },
-        {
-          to: `/clans/${clanId}/audit`,
-          label: t`Nhật ký`,
-          hint: t`Lịch sử thay đổi dữ liệu của dòng họ.`,
-          icon: <IconScroll className={ic} />,
-        },
-      );
-    }
-    if (canEditData) {
-      workItems.push(
-        {
-          to: `/clans/${clanId}/import`,
-          label: t`Nhập từ Excel`,
-          hint: t`Thêm nhiều người cùng lúc từ file Excel.`,
-          icon: <IconUpload className={ic} />,
-        },
-        {
-          to: `/clans/${clanId}/merge`,
-          label: t`Gộp người trùng`,
-          hint: t`Tìm và gộp các bản ghi trùng một người.`,
-          icon: <IconCopy className={ic} />,
-        },
-      );
-    }
+    // Dữ liệu: Cần bổ sung (app dò chỗ thiếu) · Nhập Excel · Gộp trùng · Nhật ký. Badge = số việc cần bổ sung.
+    const duLieu = hubItem("du-lieu", {
+      badge: todoCount > 0 ? formatBadge(todoCount) : undefined,
+    });
+    if (duLieu) workItems.push(duLieu);
     if (workItems.length) {
       sections.push({
         id: "clan-work",
@@ -734,7 +685,12 @@ export function toDrawerSections(
           badge: badge > 0 ? formatBadge(badge) : undefined,
           // `/clans` (danh sách dòng họ) là tiền tố của mọi trang dòng họ, nên KHÔNG đưa vào: nếu không thì mọi trang đều làm mục hub sáng.
           alsoActive: rest
-            .flatMap((sec) => sec.items.map((i) => i.to.split("?")[0]))
+            .flatMap((sec) =>
+              sec.items.flatMap((i) => [
+                i.to.split("?")[0],
+                ...(i.alsoActive ?? []),
+              ]),
+            )
             .filter((p) => p !== "/clans"),
         },
       ],

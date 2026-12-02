@@ -15,8 +15,6 @@ import {
   type ClanFeatureKey,
 } from "@/lib/clanFeatures";
 import { IconCheck, IconSettings } from "@/components/icons";
-import { ShareLinksSection } from "@/components/ShareLinksSection";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -28,7 +26,6 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { ClanDisplayGroup } from "@/components/ClanFormGroups";
-import { FormActions } from "@/components/ui/form-actions";
 import {
   clanFormFromClan,
   type ClanFormValues,
@@ -124,7 +121,13 @@ export default function Settings() {
       <ShareSectionsCard clanId={clan.id} />
 
       {/* Chỉ quản trị hệ thống: loại dòng họ (thường / lịch sử). Người khác không thấy và DB cũng chặn. */}
-      {clan.isPlatformAdmin && <HistoricalKindCard clan={clan} userId={userId} queryClient={queryClient} />}
+      {clan.isPlatformAdmin && (
+        <HistoricalKindCard
+          clan={clan}
+          userId={userId}
+          queryClient={queryClient}
+        />
+      )}
 
       <form
         className="space-y-5"
@@ -139,32 +142,34 @@ export default function Settings() {
           withVisibility
           defaultOpen
           desc={t`Riêng tư / công khai, phần người ngoài được xem, viền avatar. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+          footer={
+            <>
+              {mutation.error && (
+                <p role="alert" className="text-sm text-destructive sm:mr-auto">
+                  {(mutation.error as Error).message}
+                </p>
+              )}
+              {mutation.isSuccess && !mutation.error && (
+                <p
+                  role="status"
+                  className="text-sm text-muted-foreground sm:mr-auto"
+                >
+                  {t`Đã lưu.`}
+                </p>
+              )}
+              <Button type="submit" disabled={mutation.isPending}>
+                {mutation.isPending ? (
+                  t`Đang lưu…`
+                ) : (
+                  <>
+                    <IconCheck className="h-4 w-4 mr-1.5" />
+                    {t`Lưu thay đổi`}
+                  </>
+                )}
+              </Button>
+            </>
+          }
         />
-
-        {mutation.error && (
-          <Alert variant="destructive">
-            <AlertDescription>
-              {(mutation.error as Error).message}
-            </AlertDescription>
-          </Alert>
-        )}
-        {mutation.isSuccess && (
-          <Alert variant="success">
-            <AlertDescription>{t`Đã lưu.`}</AlertDescription>
-          </Alert>
-        )}
-        <FormActions>
-          <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? (
-              t`Đang lưu…`
-            ) : (
-              <>
-                <IconCheck className="h-4 w-4 mr-1.5" />
-                {t`Lưu thay đổi`}
-              </>
-            )}
-          </Button>
-        </FormActions>
       </form>
 
       {/* Lối tắt Sổ gia phả / Thành viên / Nhật ký / Xuất QR đã ra trang hub "Tính năng" và tìm kiếm toàn cục;
@@ -176,8 +181,8 @@ export default function Settings() {
             {t`Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác.`}
           </CardDescription>
         </CardHeader>
-        <CardContent className="divide-y p-0">
-          <div className="flex flex-col gap-2 px-4 py-3 sm:px-5">
+        <CardContent className="divide-y">
+          <div className="flex flex-col gap-2 pb-3">
             <div className="min-w-0">
               <p className="font-medium">{t`Xuất / nhập GEDCOM`}</p>
               <p className="text-sm text-muted-foreground">
@@ -188,7 +193,7 @@ export default function Settings() {
             </div>
             <GedcomButtons clan={clan} />
           </div>
-          <div className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="font-medium">{t`Xuất CSV`}</p>
               <p className="text-sm text-muted-foreground">
@@ -207,18 +212,6 @@ export default function Settings() {
               <CsvExportButton clan={clan} />
             </div>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t`Link chia sẻ`}</CardTitle>
-          <CardDescription>
-            {t`Link công khai cho khách xem cây (đã ẩn người sống), có hạn và thu hồi được.`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ShareLinksSection clanId={clan.id} />
         </CardContent>
       </Card>
 

@@ -626,7 +626,30 @@ trên.
 - Khi xem (`read-view`) ô chọn có lọc hiện như chữ thường (quy tắc
   `.read-view button[role="combobox"]`).
 
-## Tab: một hàng, cuộn ngang
+## Tab trang: hàng tab gạch chân + nội dung trong CÙNG một khung
+
+Mọi mục có nhiều tab (Lịch, Đóng góp, Ảnh & ký ức, Di sản & mộ phần, Quỹ & công đức, Dữ liệu,
+Chia sẻ & xuất, Bản đồ & dòng thời gian, Cài đặt dòng họ; Thông báo ↔ Có gì mới; Chính sách ↔
+Điều khoản) dùng MỘT kiểu, không tự vẽ:
+
+- **Khung (`TabFrame`, `ui/underline-tabs.tsx`)**: viền + bo góc, nền `bg-card/40`. Hàng tab nằm ở
+  ĐẦU khung, nội dung của tab nằm ngay dưới trong cùng khung (`role="tabpanel"`, đệm `p-3 sm:p-4`).
+  Hàng tab không được trôi riêng ngoài khung.
+- **Hàng tab (`UnderlineTabs`)**: chữ `text-sm font-medium`, cao `min-h-12`; tab đang chọn chữ màu
+  chủ đạo + đậm + gạch chân 3px; tab còn lại `text-foreground/70` (không mờ quá). Trong khung thì
+  thêm `className={TAB_BAR_IN_FRAME}` (nền `bg-muted/40`, chỉ còn đường kẻ dưới). Cuộn ngang khi hẹp,
+  ẩn thanh cuộn, `overflow-y-hidden` (không lệch 1px gây thanh cuộn dọc). Bàn phím: ← → Home End.
+- **Tab theo gì**: mục gộp trong dòng họ → `?muc=<tab>` (`ClanHub`, khai báo ở `lib/clanHubs.ts`;
+  KHÔNG dùng `?tab=` vì Di sản đã dùng). Các trang rời nhau nhưng chung một mục menu → tab theo
+  địa chỉ (`RouteTabs`, `components/RouteTabs.tsx`).
+- **Trang nhúng trong tab** tự bỏ tiêu đề + breadcrumb (`useHubEmbedded`), vẫn giữ mô tả và hàng nút.
+  Bộ lọc dạng hàng tab của trang nhúng (vd loại liên kết ở Trung tâm chia sẻ) đổi thành ô chọn, để
+  không có hai hàng tab chồng nhau.
+- **Một tab = một kết quả tìm kiếm** ("Mục › Tab"); tên cũ của tab (`aliases`) vẫn tìm ra; trang
+  "Tất cả tính năng" lọc theo cả tên tab.
+- **Không dùng** `SegmentedControl` để chia tab trang (chỉ để đổi cách xem).
+
+## Tab nhanh / nút lọc: một hàng, cuộn ngang
 
 Nhóm tab/nút lọc nhanh (Việc cần làm…) **không xuống dòng**: `flex overflow-x-auto`, nút
 `shrink-0 whitespace-nowrap`, ẩn thanh cuộn, tràn sát mép màn (`-mx-4 px-4`) để thấy còn tab phía

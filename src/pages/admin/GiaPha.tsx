@@ -17,6 +17,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import {
   giaPhaImportFinalize,
   giaPhaImportStart,
@@ -158,7 +159,7 @@ export function GiaPhaImportTab() {
   return (
     <section className="space-y-4">
       {/* ── Import ── */}
-      <div className="space-y-3 rounded-lg border p-4">
+      <div className="space-y-4 rounded-lg border bg-card p-4 sm:p-5">
         <h2 className="text-lg font-semibold">{t`Nhập từ vietnamgiapha.com`}</h2>
         <p className="text-sm text-muted-foreground">
           <Trans>
@@ -169,18 +170,15 @@ export function GiaPhaImportTab() {
           </Trans>
         </p>
 
-        <div className="flex flex-wrap gap-1.5">
-          {(["new", "existing"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={`px-3 h-9 rounded-md border text-sm ${mode === m ? "bg-primary text-primary-foreground border-primary" : "hover:bg-muted/40"}`}
-            >
-              {m === "new" ? t`Tạo dòng họ mới` : t`Nhập vào dòng họ có sẵn`}
-            </button>
-          ))}
-        </div>
+        <UnderlineTabs
+          ariaLabel={t`Cách nhập`}
+          value={mode}
+          onChange={setMode}
+          tabs={[
+            { id: "new", label: t`Tạo dòng họ mới` },
+            { id: "existing", label: t`Nhập vào dòng họ có sẵn` },
+          ]}
+        />
 
         <div className="space-y-1.5">
           <Label htmlFor="src-url">{t`Link gia phả`}</Label>
@@ -195,14 +193,18 @@ export function GiaPhaImportTab() {
 
         {mode === "new" ? (
           <div className="space-y-1.5">
-            <Label htmlFor="new-name">{t`Tên dòng họ (bỏ trống = tự lấy từ nguồn)`}</Label>
+            <Label htmlFor="new-name">{t`Tên dòng họ`}</Label>
             <Input
               id="new-name"
               icon={<IconBuildings />}
               value={newClanName}
               onChange={(e) => setNewClanName(e.target.value)}
               placeholder={t`vd: Chi họ Cao Minh Triết`}
+              aria-describedby="new-name-hint"
             />
+            <p id="new-name-hint" className="text-xs text-muted-foreground">
+              {t`Bỏ trống để tự lấy tên từ nguồn.`}
+            </p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -264,8 +266,6 @@ export function GiaPhaImportTab() {
 
         {!running ? (
           <Button
-            size="sm"
-            variant="outline"
             disabled={
               !sourceUrl.trim() || (mode === "existing" && !targetClanId)
             }

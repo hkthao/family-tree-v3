@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { PageHelpVideo } from "@/components/PageHelpVideo";
 import { ActionArea } from "@/components/ui/button";
 
@@ -33,6 +34,29 @@ export function PageHeader({
    */
   actionsBelow?: boolean | "mobile";
 }) {
+  const embedded = useHubEmbedded();
+  // Trong tab của mục gộp: tiêu đề do mục gộp lo; chỉ giữ mô tả (nếu có) và hàng nút hành động.
+  if (embedded) {
+    if (!description && !actions) return null;
+    return (
+      <div className="flex flex-wrap items-start justify-between gap-2 [&:not(:first-child)]:!mt-2">
+        {description ? (
+          <p className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
+            {description}
+          </p>
+        ) : (
+          <span className="flex-1" />
+        )}
+        {actions && (
+          <ActionArea>
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+              {actions}
+            </div>
+          </ActionArea>
+        )}
+      </div>
+    );
+  }
   const header = (
     <header className="flex items-start gap-2 flex-1 min-w-0">
       <span

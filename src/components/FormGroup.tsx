@@ -1,4 +1,5 @@
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
+import { ActionArea } from "@/components/ui/button";
 
 import { t } from "@lingui/core/macro";
 /**
@@ -13,6 +14,7 @@ export function FormGroup({
   collapsible,
   defaultOpen,
   badge,
+  footer,
   children,
 }: {
   /** Số thứ tự; bỏ trống khi card đứng một mình (vd. trang Cài đặt). */
@@ -23,6 +25,8 @@ export function FormGroup({
   defaultOpen?: boolean;
   /** Nhãn cạnh tên nhóm. Mặc định: nhóm thu gọn được là Tuỳ chọn, còn lại là Bắt buộc. */
   badge?: "required" | "optional" | "none";
+  /** Hàng hành động cuối card (vd. nút Lưu thay đổi): kẻ ngang phía trên, nút dồn phải; điện thoại xếp dọc, nút chính ở dưới cùng. */
+  footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const kind = badge ?? (collapsible ? "optional" : "required");
@@ -54,6 +58,13 @@ export function FormGroup({
       </span>
     </>
   );
+  const footerEl = footer ? (
+    <ActionArea>
+      <div className="flex flex-col-reverse gap-2 border-t bg-muted/20 px-4 py-3 sm:flex-row sm:items-center sm:justify-end sm:gap-3 [&>button]:w-full sm:[&>button]:w-auto">
+        {footer}
+      </div>
+    </ActionArea>
+  ) : null;
   const card =
     "overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm";
   const headCls = "flex items-start gap-3 bg-muted/30 px-4 py-3";
@@ -62,6 +73,7 @@ export function FormGroup({
       <section className={card}>
         <div className={`${headCls} border-b`}>{head}</div>
         <div className="space-y-5 p-4">{children}</div>
+        {footerEl}
       </section>
     );
   }
@@ -86,6 +98,7 @@ export function FormGroup({
         </span>
       </summary>
       <div className="space-y-5 p-4">{children}</div>
+      {footerEl}
     </details>
   );
 }

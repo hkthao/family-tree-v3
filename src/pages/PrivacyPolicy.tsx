@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AppHeader } from "@/components/AppHeader";
 import { IconLock } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import { RouteTabs } from "@/components/RouteTabs";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 /**
@@ -24,9 +25,17 @@ export default function PrivacyPolicy() {
       <main className="container max-w-3xl space-y-6 px-4 py-6">
         <PageHeader
           icon={<IconLock className="h-7 w-7" />}
-          title="Chính sách riêng tư"
-          description={`Cập nhật ${UPDATED}. Nói rõ chúng tôi giữ gì, gửi đi đâu, và giữ trong bao lâu.`}
+          title="Chính sách & điều khoản"
+          description="Dữ liệu của bạn được dùng ra sao và quy định khi dùng Dòng Họ Việt."
         />
+        <RouteTabs
+          ariaLabel="Chính sách và điều khoản"
+          tabs={[
+            { to: "/chinh-sach-rieng-tu", label: "Chính sách riêng tư" },
+            { to: "/dieu-khoan-su-dung", label: "Điều khoản sử dụng" },
+          ]}
+        >
+          <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Nói rõ chúng tôi giữ gì, gửi đi đâu, và giữ trong bao lâu.`}</p>
 
         <Section title="Gia phả là của dòng họ bạn">
           <p>
@@ -163,6 +172,7 @@ export default function PrivacyPolicy() {
             rồi đổi ngày cập nhật.
           </p>
         </Section>
+</RouteTabs>
       </main>
     </div>
   );

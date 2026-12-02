@@ -6,6 +6,7 @@ import {
   AnnouncementPanel,
 } from "@/components/AnnouncementPanel";
 import { Chip } from "@/components/Chip";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { FeedRow, TONE_TEXT } from "@/components/FeedRow";
@@ -13,11 +14,14 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconClock,
   IconSearch,
+  IconBell,
   IconSparkles,
   IconTag,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import { RouteTabs } from "@/components/RouteTabs";
 import { PlatformShell } from "@/components/PlatformShell";
+import { useAuth } from "@/hooks/useAuth";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { LEVEL_LABEL } from "@/lib/announcementFormat";
@@ -42,6 +46,7 @@ import { t } from "@lingui/core/macro";
 const LEVELS = Object.keys(LEVEL_LABEL) as AnnouncementLevel[];
 
 export default function Changelog() {
+  const { user } = useAuth();
   const { data, isLoading, error } = useQuery({
     queryKey: queryKeys.publicAnnouncements(),
     queryFn: () => listPublicAnnouncements(),
@@ -69,11 +74,27 @@ export default function Changelog() {
 
   return (
     <PlatformShell>
+      {user && (
+        <Breadcrumb
+          items={[
+            { label: t`Dòng họ`, to: "/clans" },
+            { label: t`Thông báo & cập nhật` },
+          ]}
+        />
+      )}
       <PageHeader
-        icon={<IconSparkles className="h-7 w-7" />}
-        title={t`Cập nhật mới`}
-        description={t`Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app.`}
+        icon={<IconBell className="h-7 w-7" />}
+        title={t`Thông báo & cập nhật`}
+        description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
       />
+      <RouteTabs
+          ariaLabel={t`Thông báo và cập nhật`}
+          tabs={[
+            { to: "/announcements", label: t`Thông báo` },
+            { to: "/changelog", label: t`Có gì mới` },
+          ]}
+         hidden={!user}>
+        <p className="text-sm text-muted-foreground">{t`Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app.`}</p>
 
       <CollapsibleFilters
         activeCount={level ? 1 : 0}
@@ -167,6 +188,7 @@ export default function Changelog() {
         onClose={() => setViewing(null)}
         heading={t`Cập nhật mới`}
       />
+</RouteTabs>
     </PlatformShell>
   );
 }

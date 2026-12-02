@@ -61,6 +61,6 @@ describe("buildQuickCatalog", () => {
     const short = (key: string) => cat.find((e) => e.key === key)!.short;
     expect(short("graves")).toBe("Mộ phần");
     expect(short("honor")).toBe("Bảng vàng");
-    expect(short("todo")).toBe("Việc làm");
+    expect(short("todo")).toBe("Cần bổ sung");
   });
 });

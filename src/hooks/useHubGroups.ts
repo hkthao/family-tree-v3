@@ -11,6 +11,8 @@ export interface HubTile {
   icon: ReactNode;
   badge?: string | number;
   isNew?: boolean;
+  /** Từ khoá phụ để lọc (tên các tab của mục gộp + tên cũ) — gõ tên tab vẫn ra mục. */
+  keywords?: string[];
   to?: string;
   onClick?: () => void;
 }
@@ -29,7 +31,11 @@ export function filterHubGroups(groups: HubGroup[], q: string): HubGroup[] {
   return groups
     .map((g) => ({
       ...g,
-      tiles: g.tiles.filter((x) => unaccent(x.label).includes(needle)),
+      tiles: g.tiles.filter(
+        (x) =>
+          unaccent(x.label).includes(needle) ||
+          (x.keywords ?? []).some((k) => unaccent(k).includes(needle)),
+      ),
     }))
     .filter((g) => g.tiles.length > 0);
 }
@@ -54,6 +60,7 @@ export function useHubGroups(): HubGroup[] {
         hint: i.hint,
         icon: i.icon,
         badge: i.badge,
+        keywords: i.tabs?.flatMap((tb) => [tb.label, ...tb.aliases]),
         isNew: i.isNew,
         to: i.to,
       })),

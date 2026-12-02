@@ -76,6 +76,26 @@ describe("filterHubGroups", () => {
     expect(out[0].tiles.map((x) => x.label)).toEqual(["Cây gia phả"]);
     expect(filterHubGroups(GROUPS, "")).toBe(GROUPS);
   });
+
+  it("gõ tên tab hoặc tên cũ của mục gộp vẫn ra mục đó", () => {
+    const merged: HubGroup[] = [
+      {
+        id: "g",
+        label: "G",
+        tiles: [
+          {
+            key: "/du-lieu",
+            label: "Dữ liệu",
+            icon: null,
+            keywords: ["Nhật ký", "Gộp trùng", "gộp người trùng"],
+          },
+          { key: "/x", label: "Khác", icon: null },
+        ],
+      },
+    ];
+    expect(filterHubGroups(merged, "nhat ky")[0].tiles.map((x) => x.label)).toEqual(["Dữ liệu"]);
+    expect(filterHubGroups(merged, "nguoi trung")[0].tiles).toHaveLength(1);
+  });
 });
 
 describe("FeaturesButton", () => {

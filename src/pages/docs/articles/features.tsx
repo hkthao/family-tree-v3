@@ -178,7 +178,7 @@ export function MapPage() {
         <LI>Bấm vào một tỉnh/thành để xem những ai ở đó.</LI>
       </UL>
       <Callout kind="tip" title="Muốn bản đồ đầy hơn?">
-        Mở <Strong>Việc cần làm</Strong> để app liệt kê những người còn thiếu
+        Mở <Strong>Dữ liệu → Cần bổ sung</Strong> để app liệt kê những người còn thiếu
         nơi ở, rồi bổ sung dần.
       </Callout>
     </>
@@ -331,7 +331,7 @@ export function BulkImport() {
       <H2>Nhập từ Excel</H2>
       <Steps>
         <LI>
-          Vào <Strong>Công cụ &amp; Quản trị → Nhập từ Excel</Strong>, tải file
+          Vào <Strong>Dữ liệu → Nhập Excel</Strong>, tải file
           mẫu.
         </LI>
         <LI>Điền dữ liệu vào đúng cột, rồi tải file lên.</LI>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { IconChevronUp } from "@/components/icons";
 
 /**
@@ -29,8 +30,15 @@ export interface BreadcrumbItem {
   to?: string;
 }
 
+/**
+ * Tạm ẩn breadcrumb ở MỌI trang để layout đồng nhất (trang có tab đổi qua lại không bị nhảy khung).
+ * Bật lại bằng `true`; các trang vẫn truyền `items` như cũ.
+ */
+const SHOW_BREADCRUMB = false;
+
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
-  if (items.length === 0) return null;
+  const embedded = useHubEmbedded();
+  if (!SHOW_BREADCRUMB || embedded || items.length === 0) return null;
 
   const current = items[items.length - 1];
   // Mobile: show only the parent (item just before current) as "back".

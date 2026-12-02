@@ -15,6 +15,7 @@ import {
   POST_TYPES,
   postTypeLabel,
 } from "./postUi";
+import { SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
 const PER = 9;
@@ -147,6 +148,7 @@ export default function SiteBoard() {
 
   return (
     <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Bảng tin` }]} />
       <h1 className="clan-name site-heading text-3xl font-bold md:text-4xl">{t`Bảng tin`}</h1>
       <p className="mb-6 mt-2 max-w-2xl text-muted-foreground">{t`Chuyện của dòng họ: tin vui, thông báo và những ghi chép do người quản lý họ soạn.`}</p>
 
@@ -183,7 +185,7 @@ export default function SiteBoard() {
         </p>
       )}
       {data && data.items.length === 0 && (
-        <p className="py-12 text-center text-muted-foreground">{t`Chưa có bài viết nào.`}</p>
+        <p className="rounded-2xl border bg-card py-12 text-center text-muted-foreground">{t`Chưa có bài viết nào.`}</p>
       )}
 
       {showFeatured && first && (

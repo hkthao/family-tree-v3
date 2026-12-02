@@ -52,7 +52,7 @@ export function Overview() {
           Đăng ký email báo trước 7 ngày.
         </LI>
         <LI>
-          <Strong>Nhập từ Excel</Strong> — đổ một lúc cả trăm người, hoặc nhờ
+          <Strong>Dữ liệu → Nhập Excel</Strong> — đổ một lúc cả trăm người, hoặc nhờ
           AI sinh file từ mô tả tự do của bạn.
         </LI>
         <LI>
@@ -237,7 +237,7 @@ export function FirstClan() {
 
       <H2>Có sẵn dữ liệu Excel?</H2>
       <P>
-        Vào <Code>Nhập từ Excel</Code> (Drawer trái). Tải file mẫu, điền
+        Vào <Code>Dữ liệu → Nhập Excel</Code> (Drawer trái). Tải file mẫu, điền
         theo cấu trúc, đẩy lên. App kiểm tra lỗi từng dòng và cho xem trước
         trước khi import — không có ai bị thêm nhầm.
       </P>

@@ -442,9 +442,7 @@ export default function Events() {
               </Trans>
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <SubscriptionSettings clanId={clan.id} />
-          </CardContent>
+          <SubscriptionSettings clanId={clan.id} />
         </Card>
       )}
 

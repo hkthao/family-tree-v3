@@ -12,18 +12,18 @@ import {
   IconUsers,
 } from "@/components/icons";
 import { usePanel } from "@/components/panel/usePanel";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/PageHeader";
 import { ProvinceMap, type MapMarker } from "@/components/ProvinceMap";
+import { SearchInput } from "@/components/SearchInput";
 import { SectionCard } from "@/components/SectionCard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
 import { useClanContext } from "@/hooks/useClanContext";
 import { isFeatureEnabled } from "@/lib/clanFeatures";
+import { unaccent } from "@/lib/unaccent";
 import { lonLatToXY } from "@/lib/vnMapProject";
 import { VN_MAP_PROVINCES } from "@/lib/vnMapPaths";
 import {
@@ -64,13 +64,13 @@ const LAYER_ICON: Record<
   graves: IconGrave,
   heritage: IconScroll,
 };
-const MISSING_HINT: Record<MapLayer, string> = lazyAs<Record<MapLayer, string>>({
-  people: msg`Mở Danh bạ → chọn người → "Sửa" và nhập thẻ "Nơi ở hiện tại".`,
-  graves:
-    msg`Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / Xã ở mục Khu vực.`,
-  heritage:
-    msg`Mở Di sản dòng họ → sửa mục kiểu nơi chốn và chọn Tỉnh / Xã ở mục Khu vực.`,
-});
+const MISSING_HINT: Record<MapLayer, string> = lazyAs<Record<MapLayer, string>>(
+  {
+    people: msg`Mở Danh bạ → chọn người → "Sửa" và nhập thẻ "Nơi ở hiện tại".`,
+    graves: msg`Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / Xã ở mục Khu vực.`,
+    heritage: msg`Mở Di sản dòng họ → sửa mục kiểu nơi chốn và chọn Tỉnh / Xã ở mục Khu vực.`,
+  },
+);
 
 /**
  * Bản đồ dòng họ: số người / mộ phần / di sản theo tỉnh. Chỉ thành viên dòng họ xem được (hàm
@@ -129,14 +129,19 @@ export default function MapStats() {
   const nameOf = (code: string) =>
     provinces.find((p) => p.code === code)?.name ?? code;
 
-  const top = useMemo(
-    () =>
-      Object.entries(counts)
-        .map(([code, n]) => ({ code, n }))
-        .sort((a, b) => b.n - a.n)
-        .slice(0, 8),
-    [counts],
-  );
+  const [q, setQ] = useState("");
+  const top = useMemo(() => {
+    const needle = unaccent(q.trim());
+    const all = Object.entries(counts)
+      .map(([code, n]) => ({ code, n }))
+      .sort((a, b) => b.n - a.n);
+    if (!needle) return all.slice(0, 8);
+    return all.filter((r) =>
+      unaccent(
+        provinces.find((p) => p.code === r.code)?.name ?? r.code,
+      ).includes(needle),
+    );
+  }, [counts, q, provinces]);
   const byRegion = useMemo(() => {
     const acc: Record<VnRegion, number> = { bac: 0, trung: 0, nam: 0 };
     for (const [code, n] of Object.entries(counts)) {
@@ -301,37 +306,56 @@ export default function MapStats() {
         description={t`Con cháu, mộ phần và di sản phân bố theo tỉnh/thành. Chỉ thành viên dòng họ xem được.`}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <SegmentedControl ariaLabel={t`Lớp bản đồ`}>
-          {layers.map((l) => {
-            const Ic = LAYER_ICON[l];
-            return (
-              <SegmentedButton
-                key={l}
-                active={layer === l}
-                onClick={() => {
-                  setLayer(l);
+      <div>
+        <CollapsibleFilters
+          title={t`Tuỳ chọn bản đồ`}
+          search={(toggle) => (
+            <SearchInput
+              label={t`Tìm tỉnh/thành`}
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={t`Tìm tỉnh/thành…`}
+              rightSlot={toggle}
+            />
+          )}
+          activeCount={(layer !== "people" ? 1 : 0) + (includeDeceased ? 0 : 1)}
+          onReset={() => {
+            setLayer("people");
+            setSelected(null);
+            setIncludeDeceased(true);
+          }}
+        >
+          <div className="flex flex-col gap-5">
+            <label className="flex flex-col gap-1.5 text-sm font-medium">
+              {t`Lớp bản đồ`}
+              <Select
+                value={layer}
+                onChange={(e) => {
+                  setLayer(e.target.value as MapLayer);
                   setSelected(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-3"
+                className="h-10 text-sm font-normal"
               >
-                <Ic className="h-4 w-4" />
-                {MAP_LAYER_LABEL[l]}
-              </SegmentedButton>
-            );
-          })}
-        </SegmentedControl>
-        {layer === "people" && (
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={!includeDeceased}
-              onChange={(e) => setIncludeDeceased(!e.target.checked)}
-              className="h-4 w-4 accent-primary"
-            />
-            {t`Loại trừ người đã mất`}
-          </label>
-        )}
+                {layers.map((l) => (
+                  <option key={l} value={l}>
+                    {MAP_LAYER_LABEL[l]}
+                  </option>
+                ))}
+              </Select>
+            </label>
+            {layer === "people" && (
+              <label className="flex min-h-11 items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={!includeDeceased}
+                  onChange={(e) => setIncludeDeceased(!e.target.checked)}
+                  className="h-4 w-4 accent-primary"
+                />
+                {t`Loại trừ người đã mất`}
+              </label>
+            )}
+          </div>
+        </CollapsibleFilters>
       </div>
 
       {statsQ.error && (
@@ -383,14 +407,14 @@ export default function MapStats() {
             {layer !== "people" && (
               <p className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                 <Trans>
-                <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />{" "}
-                  Ghim đỏ: vị trí GPS
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-muted-foreground" />{" "}
-                  Ghim xám: chỉ biết tỉnh
-                </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />{" "}
+                    Ghim đỏ: vị trí GPS
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-muted-foreground" />{" "}
+                    Ghim xám: chỉ biết tỉnh
+                  </span>
                 </Trans>
               </p>
             )}
@@ -508,9 +532,7 @@ export default function MapStats() {
           <p className="py-4 text-sm text-muted-foreground">{t`Đang tải…`}</p>
         ) : listItems.length === 0 ? (
           <p className="py-4 text-sm text-muted-foreground">
-            <Trans>
-            Chưa có {unit} nào ở tỉnh này.
-            </Trans>
+            <Trans>Chưa có {unit} nào ở tỉnh này.</Trans>
           </p>
         ) : (
           <div className="space-y-3 pb-4">

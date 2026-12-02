@@ -4,7 +4,7 @@ import { IconGrave, IconMapPin } from "@/components/icons";
 import { RESTING_PLACE_KIND_LABEL, RESTING_PLACE_STATUS_LABEL } from "@/lib/queries/restingPlaces";
 import { fetchSiteGraves } from "@/lib/queries/site-parts";
 
-import { FilterChips, ListState, SitePageHead, SitePager } from "./SiteListParts";
+import { FilterChips, ListState, SitePageHead, SitePager, SiteCrumbs } from "./SiteListParts";
 import { useSiteList } from "./useSiteList";
 
 const KINDS = ["grave", "ashes_temple", "columbarium", "scattered", "other"] as const;
@@ -15,6 +15,7 @@ export default function SiteGraves() {
   const { data, isLoading, error } = list.query;
   return (
     <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Mộ phần & tro cốt` }]} />
       <SitePageHead title={t`Mộ phần & tro cốt`} intro={t`Nơi an nghỉ của các bậc tiền nhân trong dòng họ, để con cháu biết đường về thăm viếng.`} />
       <FilterChips
         label={t`Lọc theo loại`}

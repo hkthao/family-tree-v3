@@ -22,6 +22,7 @@ import { normalizePostMarkdown, postExcerpt } from "@/lib/postMarkdown";
 import { sitePagePath } from "@/lib/siteSections";
 
 import { formatPostDate, postTypeLabel } from "./postUi";
+import { SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
 // Trình hiển thị Markdown kéo theo thư viện lớn → tải khi cần.
@@ -87,7 +88,10 @@ export default function SitePost() {
     .slice(0, 3);
 
   return (
-    <div className="container flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-10 py-8">
+    <div className="container flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-10 py-8 md:py-10">
+      <div className="w-full">
+        <SiteCrumbs items={[{ label: t`Bảng tin`, to: sitePagePath(base, "board") }, { label: post.title }]} />
+      </div>
       <article className="min-w-0 max-w-3xl flex-[1_1_36rem]">
         <Link
           to={sitePagePath(base, "board")}

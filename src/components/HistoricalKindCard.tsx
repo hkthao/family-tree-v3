@@ -4,10 +4,20 @@ import { useEffect, useState } from "react";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { OptionSelect } from "@/components/ui/select";
 import { updateClan } from "@/lib/queries/clan-update";
-import { HISTORICAL_CATEGORY_LABEL, type HistoricalCategory } from "@/lib/queries/historical";
+import {
+  HISTORICAL_CATEGORY_LABEL,
+  type HistoricalCategory,
+} from "@/lib/queries/historical";
 import { queryKeys } from "@/lib/queries/keys";
 
 import { t } from "@lingui/core/macro";
@@ -18,30 +28,42 @@ export function HistoricalKindCard({
   userId,
   queryClient,
 }: {
-  clan: { id: string; kind: "family" | "historical"; historical_category: HistoricalCategory | null };
+  clan: {
+    id: string;
+    kind: "family" | "historical";
+    historical_category: HistoricalCategory | null;
+  };
   userId: string;
   queryClient: ReturnType<typeof useQueryClient>;
 }) {
   const toast = useToast();
   const [kind, setKind] = useState<"family" | "historical">(clan.kind);
-  const [category, setCategory] = useState<HistoricalCategory | "">(clan.historical_category ?? "");
+  const [category, setCategory] = useState<HistoricalCategory | "">(
+    clan.historical_category ?? "",
+  );
   useEffect(() => {
     setKind(clan.kind);
     setCategory(clan.historical_category ?? "");
   }, [clan.id, clan.kind, clan.historical_category]);
-  const dirty = kind !== clan.kind || (kind === "historical" ? (category || null) : null) !== clan.historical_category;
+  const dirty =
+    kind !== clan.kind ||
+    (kind === "historical" ? category || null : null) !==
+      clan.historical_category;
   const m = useMutation({
     mutationFn: () =>
       updateClan(clan.id, {
         kind,
         // Về dòng họ thường thì phải xoá phân loại (ràng buộc DB).
-        historical_category: kind === "historical" ? (category || null) : null,
+        historical_category: kind === "historical" ? category || null : null,
       }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.clan(clan.id, userId) });
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.clan(clan.id, userId),
+      });
       toast.success(t`Đã lưu loại dòng họ`);
     },
-    onError: (e) => toast.error(t`Không lưu được`, { description: friendlyError(e) }),
+    onError: (e) =>
+      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
   });
   return (
     <Card>
@@ -70,14 +92,22 @@ export function HistoricalKindCard({
             onChange={setCategory}
             options={[
               { value: "", label: t`Chưa phân loại` },
-              ...(Object.keys(HISTORICAL_CATEGORY_LABEL) as HistoricalCategory[]).map((k) => ({ value: k, label: HISTORICAL_CATEGORY_LABEL[k] })),
+              ...(
+                Object.keys(HISTORICAL_CATEGORY_LABEL) as HistoricalCategory[]
+              ).map((k) => ({ value: k, label: HISTORICAL_CATEGORY_LABEL[k] })),
             ]}
           />
         )}
-        <Button type="button" disabled={!dirty || m.isPending} onClick={() => m.mutate()}>
+      </CardContent>
+      <CardFooter className="justify-end">
+        <Button
+          type="button"
+          disabled={!dirty || m.isPending}
+          onClick={() => m.mutate()}
+        >
           {m.isPending ? t`Đang lưu…` : t`Lưu loại dòng họ`}
         </Button>
-      </CardContent>
+      </CardFooter>
     </Card>
   );
 }

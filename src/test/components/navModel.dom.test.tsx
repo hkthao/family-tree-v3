@@ -117,7 +117,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Cây gia phả",
       "Danh bạ",
       "Tra cứu quan hệ",
-      "Sự kiện",
+      "Lịch",
     ]); // "Hôm nay" đã gộp thành thẻ ở đầu Tổng quan
   });
 
@@ -132,32 +132,20 @@ describe("buildSections — nhóm của dòng họ", () => {
     const community = s.find((x) => x.id === "clan-community")!;
     expect(community.items.map((i) => i.label)).toEqual([
       "Bảng tin",
-      "Đóng góp nội dung",
-      "Bản đồ",
-      "Dòng thời gian",
-      "Phòng ký ức",
-      "Ảnh ghép",
-      "Di sản dòng họ",
-      "Mộ phần & tro cốt",
-      "Quỹ họ",
-      "Bảng vàng công đức",
+      "Đóng góp",
+      "Bản đồ & dòng thời gian",
+      "Ảnh & ký ức",
+      "Di sản & mộ phần",
+      "Quỹ & công đức",
     ]);
     const work = s.find((x) => x.id === "clan-work")!;
     expect(work.items.map((i) => i.label)).toEqual([
       "Thành viên",
       "Liên kết dòng họ",
-      "Thông tin & Sổ gia phả",
-      "Xuất QR cá nhân",
-      "Xuất / nhập dữ liệu",
-      "Chia sẻ",
+      "Chia sẻ & xuất",
       "Cài đặt dòng họ",
       "Kết nối AI",
-      "Chi (nhánh)",
-      "Việc cần làm",
-      "Lịch âm dương",
-      "Nhật ký",
-      "Nhập từ Excel",
-      "Gộp người trùng",
+      "Dữ liệu",
     ]);
   });
 
@@ -172,26 +160,19 @@ describe("buildSections — nhóm của dòng họ", () => {
     expect(work.items.map((i) => i.label)).toEqual([
       "Thành viên",
       "Liên kết dòng họ",
-      "Thông tin & Sổ gia phả",
-      "Xuất QR cá nhân",
-      "Xuất / nhập dữ liệu",
-      "Chia sẻ",
+      "Chia sẻ & xuất",
       "Cài đặt dòng họ",
       "Kết nối AI",
-      "Chi (nhánh)",
-      "Việc cần làm",
-      "Lịch âm dương",
-      "Nhật ký",
-      "Nhập từ Excel",
-      "Gộp người trùng",
+      "Dữ liệu",
     ]);
     for (const it of work.items) expect(it.hint).toBeTruthy(); // mô tả cho trang hub
   });
 
-  it("người chỉ xem thấy Việc cần làm / Lịch / Nhật ký nhưng KHÔNG thấy nhập & dọn dữ liệu", () => {
+  it("người chỉ xem thấy mục Dữ liệu với tab Cần bổ sung / Nhật ký nhưng KHÔNG thấy nhập & gộp trùng", () => {
     const viewer = { ...clan, myRole: "viewer" } as unknown as ClanDetail;
-    const labels = build({ clan: viewer }).find((x) => x.id === "clan-work")!.items.map((i) => i.label);
-    expect(labels).toEqual(["Chi (nhánh)", "Việc cần làm", "Lịch âm dương", "Nhật ký"]);
+    const items = build({ clan: viewer }).find((x) => x.id === "clan-work")!.items;
+    expect(items.map((i) => i.label)).toEqual(["Dữ liệu"]);
+    expect(items[0].tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhat-ky"]);
     // Người ngoài (không phải thành viên) không có công cụ nào.
     const outsider = { ...clan, myRole: null } as unknown as ClanDetail;
     expect(ids(build({ clan: outsider }))).not.toContain("clan-work");
@@ -199,20 +180,24 @@ describe("buildSections — nhóm của dòng họ", () => {
 
   it("người biên tập (không phải admin) thấy nhập & dọn dữ liệu nhưng không thấy mục quản trị", () => {
     const editor = { ...clan, myRole: "editor" } as unknown as ClanDetail;
-    const labels = build({ clan: editor }).find((x) => x.id === "clan-work")!.items.map((i) => i.label);
-    expect(labels).toContain("Nhập từ Excel");
-    expect(labels).not.toContain("Cài đặt dòng họ");
+    const items = build({ clan: editor }).find((x) => x.id === "clan-work")!.items;
+    const du = items.find((i) => i.label === "Dữ liệu")!;
+    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhap-excel", "gop-trung", "nhat-ky"]);
+    expect(items.map((i) => i.label)).not.toContain("Cài đặt dòng họ");
   });
 
-  it("không còn mục Đóng góp trong menu", () => {
-    const all = build({ contrib: 3 }).flatMap((x) => x.items.map((i) => i.label));
-    expect(all).not.toContain("Đóng góp");
+  it("Đóng góp là MỘT mục gộp hai tab (câu chuyện và ảnh, đề xuất sửa), không còn hai mục rời", () => {
+    const community = build().find((x) => x.id === "clan-community")!;
+    const dg = community.items.filter((i) => /Đóng góp/.test(i.label));
+    expect(dg).toHaveLength(1);
+    expect(dg[0].tabs!.map((tab) => tab.id)).toEqual(["cau-chuyen", "de-xuat"]);
+    expect(dg[0].to).toBe("/clans/c1/dong-gop");
   });
 
   it("badge việc cần làm và liên kết chờ nằm trong nhóm Công cụ & Quản trị", () => {
     const work = build({ todo: 3, inlaw: 2 }).find((s) => s.id === "clan-work")!;
     const byLabel = (l: string) => work.items.find((i) => i.label === l)!;
-    expect(byLabel("Việc cần làm").badge).toBeTruthy();
+    expect(byLabel("Dữ liệu").badge).toBeTruthy();
     expect(byLabel("Liên kết dòng họ").badge).toBe(2);
   });
 
@@ -221,7 +206,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const global = build().find((s) => s.id === "global")!;
     expect(global.items.slice(0, 4).map((i) => i.label)).toEqual([
       "Dòng họ của tôi",
-      "Thông báo",
+      "Thông báo & cập nhật",
       "Trợ giúp",
       "Sổ tay Văn hoá",
     ]);
@@ -246,7 +231,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const viewer = { ...clan, myRole: "viewer" } as unknown as ClanDetail;
     const work = build({ clan: viewer }).find((x) => x.id === "clan-work")!;
     const labels = work.items.map((i) => i.label);
-    for (const adminOnly of ["Thành viên", "Liên kết dòng họ", "Thông tin & Sổ gia phả", "Xuất QR cá nhân", "Xuất / nhập dữ liệu", "Chia sẻ", "Cài đặt dòng họ", "Kết nối AI"]) {
+    for (const adminOnly of ["Thành viên", "Liên kết dòng họ", "Xuất QR cá nhân", "Xuất / nhập dữ liệu", "Chia sẻ", "Cài đặt dòng họ", "Kết nối AI"]) {
       expect(labels).not.toContain(adminOnly);
     }
   });

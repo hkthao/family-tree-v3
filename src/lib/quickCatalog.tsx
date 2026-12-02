@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
-import { IconCamera, IconDownload, IconPlus, IconShare2 } from "@/components/icons";
+import {
+  IconCamera,
+  IconDownload,
+  IconPlus,
+  IconShare2,
+} from "@/components/icons";
 import type { DrawerSection } from "@/lib/navModel";
 
 import { t } from "@lingui/core/macro";
@@ -28,7 +33,12 @@ export interface QuickEntry {
 }
 
 /** Nhóm lõi (Tổng quan là chính trang chủ nên không có ô). */
-export const CORE_QUICK_KEYS = ["tree", "people", "relations", "events"] as const;
+export const CORE_QUICK_KEYS = [
+  "tree",
+  "people",
+  "relations",
+  "events",
+] as const;
 
 /**
  * Thứ tự ưu tiên MẶC ĐỊNH của phần không phải lõi: mức dùng thật (Umami) + giá trị hành động. Mục nằm ngoài danh
@@ -56,7 +66,7 @@ const DEFAULT_ORDER = [
 function shortLabel(key: string, label: string): string {
   switch (key) {
     case "todo":
-      return t`Việc làm`;
+      return t`Cần bổ sung`;
     case "graves":
       return t`Mộ phần`;
     case "heritage":
@@ -86,6 +96,25 @@ export function buildQuickCatalog(
     // Chỉ các nhóm của DÒNG HỌ này; nhóm Chung / Quản trị hệ thống không ghim ra trang chủ của dòng họ.
     if (!sec.id.startsWith("clan-")) continue;
     for (const it of sec.items) {
+      // Mục gộp: mỗi tab một ô, khoá = địa chỉ con cũ của tab (`graves`, `todo`…) nên ô đã ghim trước khi gộp vẫn đúng.
+      if (it.tabs?.length) {
+        for (const tab of it.tabs) {
+          if (tab.noQuick || seen.has(tab.legacyPath)) continue;
+          seen.add(tab.legacyPath);
+          entries.push({
+            key: tab.legacyPath,
+            label: tab.label,
+            short: shortLabel(tab.legacyPath, tab.label),
+            icon: it.icon,
+            to: tab.to,
+            badge: tab.id === it.tabs[0].id ? it.badge : undefined,
+            core: (CORE_QUICK_KEYS as readonly string[]).includes(
+              tab.legacyPath,
+            ),
+          });
+        }
+        continue;
+      }
       const path = it.to.split("?")[0];
       if (!path.startsWith(base)) continue;
       const key = path.slice(base.length);
@@ -140,7 +169,11 @@ export function buildQuickCatalog(
 
   // Lõi theo thứ tự khai báo; phần còn lại theo DEFAULT_ORDER rồi tới thứ tự menu.
   const rank = (e: QuickEntry) => {
-    if (e.core) return -1000 + CORE_QUICK_KEYS.indexOf(e.key as (typeof CORE_QUICK_KEYS)[number]);
+    if (e.core)
+      return (
+        -1000 +
+        CORE_QUICK_KEYS.indexOf(e.key as (typeof CORE_QUICK_KEYS)[number])
+      );
     const i = (DEFAULT_ORDER as readonly string[]).indexOf(e.key);
     return i === -1 ? 1000 : i;
   };

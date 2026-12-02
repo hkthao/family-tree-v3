@@ -23,6 +23,7 @@ import { sitePagePath } from "@/lib/siteSections";
 import { cn } from "@/lib/utils";
 
 import { formatPostDate, postTypeLabel } from "./postUi";
+import { SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
 const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
@@ -169,14 +170,8 @@ export default function SitePerson() {
   const hasRelated = !!x && (x.posts.length > 0 || x.heritage.length > 0);
 
   return (
-    <div className="container max-w-6xl py-6 md:py-8">
-      <nav aria-label={t`Đường dẫn`} className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-        <Link to={base} className="hover:text-foreground">{t`Trang chủ`}</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={sitePagePath(base, "tree")} className="hover:text-foreground">{t`Cây gia phả`}</Link>
-        <span aria-hidden="true">›</span>
-        <span className="text-foreground">{person.full_name}</span>
-      </nav>
+    <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Cây gia phả`, to: sitePagePath(base, "tree") }, { label: person.full_name }]} />
 
       {/* Đầu hồ sơ */}
       <section className="flex flex-wrap items-center gap-7 rounded-3xl border bg-card p-6 md:p-7">

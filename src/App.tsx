@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { ClanLayout } from "@/components/ClanLayout";
+import ClanHub, { LegacyHubRedirect } from "@/pages/clan/ClanHub";
 import { TodayRedirect } from "@/pages/clan/TodayRedirect";
 import { ToolsRedirect } from "@/pages/clan/ToolsRedirect";
 import { FeatureGuard } from "@/components/FeatureGuard";
@@ -50,7 +51,6 @@ const Docs = lazy(() => import("@/pages/Docs"));
 const AddChild = lazy(() => import("@/pages/clan/AddChild"));
 const AddParent = lazy(() => import("@/pages/clan/AddParent"));
 const AddSpouse = lazy(() => import("@/pages/clan/AddSpouse"));
-const Audit = lazy(() => import("@/pages/clan/Audit"));
 const Board = lazy(() => import("@/pages/clan/Board"));
 const BoardModeration = lazy(() => import("@/pages/clan/BoardModeration"));
 const BoardPostDetail = lazy(() => import("@/pages/clan/BoardPostDetail"));
@@ -59,18 +59,10 @@ const BoardPostNew = lazy(() => import("@/pages/clan/BoardPostNew"));
 const ContributionDetail = lazy(
   () => import("@/pages/clan/ContributionDetail"),
 );
-const Contributions = lazy(() => import("@/pages/clan/Contributions"));
-const Memories = lazy(() => import("@/pages/clan/Memories"));
 const Dashboard = lazy(() => import("@/pages/clan/Dashboard"));
 const EditPerson = lazy(() => import("@/pages/clan/EditPerson"));
-const Events = lazy(() => import("@/pages/clan/Events"));
-const GoodDays = lazy(() => import("@/pages/clan/GoodDays"));
-const Heritage = lazy(() => import("@/pages/clan/Heritage"));
-const ClanFund = lazy(() => import("@/pages/clan/ClanFund"));
-const HonorBook = lazy(() => import("@/pages/clan/HonorBook"));
 const HeritageDetail = lazy(() => import("@/pages/clan/HeritageDetail"));
 const HeritageForm = lazy(() => import("@/pages/clan/HeritageForm"));
-const Import = lazy(() => import("@/pages/clan/Import"));
 const Inlaws = lazy(() => import("@/pages/clan/Inlaws"));
 const InlawsNew = lazy(() => import("@/pages/clan/InlawsNew"));
 const Kinship = lazy(() => import("@/pages/clan/Kinship"));
@@ -78,14 +70,8 @@ const Relations = lazy(() => import("@/pages/clan/Relations"));
 const ClanMenu = lazy(() => import("@/pages/clan/ClanMenu"));
 const Members = lazy(() => import("@/pages/clan/Members"));
 const MemoryRoom = lazy(() => import("@/pages/clan/MemoryRoom"));
-const MemoryRooms = lazy(() => import("@/pages/clan/MemoryRooms"));
-const Mosaics = lazy(() => import("@/pages/clan/Mosaics"));
 const MosaicDetail = lazy(() => import("@/pages/clan/MosaicDetail"));
-const MapStats = lazy(() => import("@/pages/clan/MapStats"));
-const Timeline = lazy(() => import("@/pages/clan/TimelineList"));
 const TimelineDetail = lazy(() => import("@/pages/clan/TimelineDetail"));
-const Merge = lazy(() => import("@/pages/clan/Merge"));
-const RestingPlaces = lazy(() => import("@/pages/clan/RestingPlaces"));
 const RestingPlaceDetail = lazy(
   () => import("@/pages/clan/RestingPlaceDetail"),
 );
@@ -95,13 +81,7 @@ const MyLineage = lazy(() => import("@/pages/clan/MyLineage"));
 const NewPerson = lazy(() => import("@/pages/clan/NewPerson"));
 const People = lazy(() => import("@/pages/clan/People"));
 const PersonDetail = lazy(() => import("@/pages/clan/PersonDetail"));
-const QrExport = lazy(() => import("@/pages/clan/QrExport"));
-const ShareHub = lazy(() => import("@/pages/clan/ShareHub"));
-const Settings = lazy(() => import("@/pages/clan/Settings"));
 const AiConnect = lazy(() => import("@/pages/clan/AiConnect"));
-const BookInfo = lazy(() => import("@/pages/clan/BookInfo"));
-const Branches = lazy(() => import("@/pages/clan/Branches"));
-const Todo = lazy(() => import("@/pages/clan/Todo"));
 const Tree = lazy(() => import("@/pages/clan/Tree"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("@/pages/TermsOfUse"));
@@ -275,18 +255,17 @@ export default function App() {
                 />
                 <Route path="members" element={<Members />} />
                 <Route path="tree" element={<Tree />} />
-                <Route path="map" element={<MapStats />} />
-                <Route path="timeline" element={<Timeline />} />
-                <Route path="timeline/clan" element={<TimelineDetail />} />
-                <Route path="timeline/p/:personId" element={<TimelineDetail />} />
+                <Route path="map" element={<ClanHub hub="ban-do" />} />
                 <Route
-                  path="memory-room"
-                  element={
-                    <FeatureGuard feature="memory_room">
-                      <MemoryRooms />
-                    </FeatureGuard>
-                  }
+                  path="timeline"
+                  element={<LegacyHubRedirect legacyPath="timeline" />}
                 />
+                <Route path="timeline/clan" element={<TimelineDetail />} />
+                <Route
+                  path="timeline/p/:personId"
+                  element={<TimelineDetail />}
+                />
+                <Route path="memory-room" element={<ClanHub hub="ky-uc" />} />
                 <Route
                   path="memory-room/:roomId"
                   element={
@@ -297,11 +276,7 @@ export default function App() {
                 />
                 <Route
                   path="mosaics"
-                  element={
-                    <FeatureGuard feature="mosaic">
-                      <Mosaics />
-                    </FeatureGuard>
-                  }
+                  element={<LegacyHubRedirect legacyPath="mosaics" />}
                 />
                 <Route
                   path="mosaics/:mosaicId"
@@ -313,11 +288,7 @@ export default function App() {
                 />
                 <Route
                   path="graves"
-                  element={
-                    <FeatureGuard feature="graves">
-                      <RestingPlaces />
-                    </FeatureGuard>
-                  }
+                  element={<LegacyHubRedirect legacyPath="graves" />}
                 />
                 <Route
                   path="graves/cemeteries"
@@ -351,31 +322,13 @@ export default function App() {
                     </FeatureGuard>
                   }
                 />
-                <Route path="events" element={<Events />} />
+                <Route path="events" element={<ClanHub hub="lich" />} />
                 <Route
                   path="honor"
-                  element={
-                    <FeatureGuard feature="honor">
-                      <HonorBook />
-                    </FeatureGuard>
-                  }
+                  element={<LegacyHubRedirect legacyPath="honor" />}
                 />
-                <Route
-                  path="fund"
-                  element={
-                    <FeatureGuard feature="fund">
-                      <ClanFund />
-                    </FeatureGuard>
-                  }
-                />
-                <Route
-                  path="heritage"
-                  element={
-                    <FeatureGuard feature="heritage">
-                      <Heritage />
-                    </FeatureGuard>
-                  }
-                />
+                <Route path="fund" element={<ClanHub hub="quy" />} />
+                <Route path="heritage" element={<ClanHub hub="di-san" />} />
                 <Route
                   path="heritage/new"
                   element={
@@ -400,25 +353,53 @@ export default function App() {
                     </FeatureGuard>
                   }
                 />
-                <Route path="settings" element={<Settings />} />
+                <Route path="settings" element={<ClanHub hub="cai-dat" />} />
+                <Route path="du-lieu" element={<ClanHub hub="du-lieu" />} />
                 <Route path="ket-noi-ai" element={<AiConnect />} />
-                <Route path="so-gia-pha" element={<BookInfo />} />
-                <Route path="branches" element={<Branches />} />
-                <Route path="import" element={<Import />} />
-                <Route path="merge" element={<Merge />} />
-                <Route path="audit" element={<Audit />} />
-                <Route path="qr-export" element={<QrExport />} />
-                <Route path="chia-se" element={<ShareHub />} />
+                <Route
+                  path="so-gia-pha"
+                  element={<LegacyHubRedirect legacyPath="so-gia-pha" />}
+                />
+                <Route
+                  path="branches"
+                  element={<LegacyHubRedirect legacyPath="branches" />}
+                />
+                <Route
+                  path="import"
+                  element={<LegacyHubRedirect legacyPath="import" />}
+                />
+                <Route
+                  path="merge"
+                  element={<LegacyHubRedirect legacyPath="merge" />}
+                />
+                <Route
+                  path="audit"
+                  element={<LegacyHubRedirect legacyPath="audit" />}
+                />
+                <Route
+                  path="qr-export"
+                  element={<LegacyHubRedirect legacyPath="qr-export" />}
+                />
+                <Route path="chia-se" element={<ClanHub hub="chia-se" />} />
                 <Route path="my-lineage" element={<MyLineage />} />
                 <Route path="today" element={<TodayRedirect />} />
-                <Route path="xem-ngay" element={<GoodDays />} />
-                <Route path="todo" element={<Todo />} />
+                <Route
+                  path="xem-ngay"
+                  element={<LegacyHubRedirect legacyPath="xem-ngay" />}
+                />
+                <Route
+                  path="todo"
+                  element={<LegacyHubRedirect legacyPath="todo" />}
+                />
                 <Route path="tools" element={<ToolsRedirect />} />
                 <Route path="kinship" element={<Kinship />} />
                 <Route path="relations" element={<Relations />} />
                 <Route path="menu" element={<ClanMenu />} />
-                <Route path="contributions" element={<Contributions />} />
-                <Route path="dong-gop" element={<Memories />} />
+                <Route
+                  path="contributions"
+                  element={<LegacyHubRedirect legacyPath="contributions" />}
+                />
+                <Route path="dong-gop" element={<ClanHub hub="dong-gop" />} />
                 <Route
                   path="contributions/:contribId"
                   element={<ContributionDetail />}

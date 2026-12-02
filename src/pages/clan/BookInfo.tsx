@@ -14,7 +14,6 @@ import { IconBook, IconCheck } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { FormActions } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -154,8 +153,8 @@ export default function BookInfo() {
           clanName={clan.name}
           idPrefix="edit"
           defaultOpen
+          footer={saveButton}
         />
-        <FormActions>{saveButton}</FormActions>
       </form>
     </div>
   );

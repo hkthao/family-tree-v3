@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { fetchSiteEvents } from "@/lib/queries/site-parts";
 import { shareUpcoming } from "@/lib/shareUpcoming";
 
-import { SitePageHead } from "./SiteListParts";
+import { SitePageHead, SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
 /** Sự kiện & giỗ: lịch tháng (chấm màu) hoặc danh sách — cùng bộ tính và bộ vẽ với màn Sự kiện trong app. */
@@ -29,6 +29,7 @@ export default function SiteEvents() {
 
   return (
     <div className="container max-w-6xl py-8 md:py-10">
+      <SiteCrumbs items={[{ label: t`Sự kiện & giỗ` }]} />
       <SitePageHead
         title={t`Sự kiện & giỗ`}
         intro={t`Ngày giỗ và các dịp chung của dòng họ, tính theo âm lịch.`}

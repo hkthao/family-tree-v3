@@ -99,7 +99,7 @@ export function useNavSections() {
     ...sec,
     items: sec.items.map((i) =>
       isNewFeaturePath(featurePathOf(i.to)) ||
-      (i.to === "/changelog" && unreadNews)
+      (i.tabs?.some((tb) => tb.to === "/changelog") && unreadNews)
         ? { ...i, isNew: true }
         : i,
     ),
