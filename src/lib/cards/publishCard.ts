@@ -23,6 +23,13 @@ export interface PublishKhoeInput {
   subtitle?: string | null;
   /** Số ngày sống của link (tối đa 90 = 3 tháng). */
   ttlDays: number;
+  /** Thiệp chúc gửi một người: ghi người nhận / người gửi / lời chúc để trang nhận thiệp hiển thị. */
+  greeting?: {
+    toPersonId?: string | null;
+    toName: string;
+    fromName: string;
+    message: string;
+  };
 }
 
 /**
@@ -63,6 +70,15 @@ export async function publishKhoeCard(input: PublishKhoeInput): Promise<void> {
       title: input.title,
       subtitle: input.subtitle ?? null,
       expires_at: expiresAt,
+      ...(input.greeting
+        ? {
+            kind: "greeting",
+            to_person_id: input.greeting.toPersonId ?? null,
+            to_name: input.greeting.toName,
+            from_name: input.greeting.fromName,
+            message: input.greeting.message,
+          }
+        : {}),
     },
     { onConflict: "token" },
   );

@@ -26,7 +26,6 @@ const STATIC = [
   ["/podcast", 0.5, "weekly"],
   ["/changelog", 0.5, "weekly"],
   ["/lien-he", 0.4, "yearly"],
-  ["/cau-hoi-ho-hang", 0.6, "monthly"],
   ["/chinh-sach-rieng-tu", 0.3, "yearly"],
   ["/dieu-khoan-su-dung", 0.3, "yearly"],
   ["/signup", 0.6, "monthly"],

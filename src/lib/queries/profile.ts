@@ -13,6 +13,7 @@ export interface MyProfile {
   notify_monthly_lunar: boolean;
   notify_via_push: boolean;
   notify_weekly_digest: boolean;
+  notify_occasions: boolean;
 }
 
 export async function getMyProfile(
@@ -22,7 +23,7 @@ export async function getMyProfile(
   const { data, error } = await client
     .from("profiles")
     .select(
-      "id, display_name, is_platform_admin, is_suspended, notify_monthly_lunar, notify_via_push, notify_weekly_digest",
+      "id, display_name, is_platform_admin, is_suspended, notify_monthly_lunar, notify_via_push, notify_weekly_digest, notify_occasions",
     )
     .eq("id", userId)
     .maybeSingle();
@@ -50,6 +51,18 @@ export async function updateMyWeeklyDigestPref(
   const { error } = await client
     .from("profiles")
     .update({ notify_weekly_digest: enabled })
+    .eq("id", userId);
+  if (error) throw new Error(error.message);
+}
+
+export async function updateMyOccasionsPref(
+  userId: string,
+  enabled: boolean,
+  client: Client = defaultClient,
+): Promise<void> {
+  const { error } = await client
+    .from("profiles")
+    .update({ notify_occasions: enabled })
     .eq("id", userId);
   if (error) throw new Error(error.message);
 }

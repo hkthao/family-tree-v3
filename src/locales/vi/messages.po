@@ -275,6 +275,12 @@ msgstr "\"Xuất sổ gia phả PDF.\""
 msgid "({0} người)"
 msgstr "({0} người)"
 
+#. placeholder {0}: chosen.length
+#. placeholder {1}: items.length
+#: src/components/occasions/OccasionCreate.tsx
+msgid "({0}/{1} việc, bỏ tick việc không cần)"
+msgstr "({0}/{1} việc, bỏ tick việc không cần)"
+
 #: src/components/HistoricalPersonSections.tsx
 #: src/components/HistoricalPersonSections.tsx
 msgid "(ẩn)"
@@ -473,6 +479,11 @@ msgstr "{0} lượt ghé thăm"
 msgid "{0} lượt góp"
 msgstr "{0} lượt góp"
 
+#. placeholder {0}: r.view_count
+#: src/pages/clan/TetSentCards.tsx
+msgid "{0} lượt mở"
+msgstr "{0} lượt mở"
+
 #. placeholder {0}: item.views
 #: src/pages/clan/ShareHub.tsx
 msgid "{0} lượt xem"
@@ -613,6 +624,18 @@ msgstr "{0} vẫn còn trong dòng họ. Nếu hai người đã có con, các c
 #: src/pages/Videos.tsx
 msgid "{0} video ngắn (~30-70 giây). Bấm card để xem."
 msgstr "{0} video ngắn (~30-70 giây). Bấm card để xem."
+
+#. placeholder {0}: dayItems.length
+#. placeholder {0}: items.length
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "{0} việc"
+msgstr "{0} việc"
+
+#. placeholder {0}: mine.length - mineDone
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "{0} việc chưa xong · {mineDone} đã xong"
+msgstr "{0} việc chưa xong · {mineDone} đã xong"
 
 #. placeholder {0}: nameOf(code)
 #. placeholder {1}: LAYER_UNIT[layer]
@@ -995,6 +1018,10 @@ msgstr "1 tuần"
 msgid "1. Bạn muốn xem ngày cho việc gì?"
 msgstr "1. Bạn muốn xem ngày cho việc gì?"
 
+#: src/components/occasions/OccasionCreate.tsx
+msgid "1. Chọn dịp"
+msgstr "1. Chọn dịp"
+
 #: src/pages/clan/Import.tsx
 msgid "1. Chọn file"
 msgstr "1. Chọn file"
@@ -1012,9 +1039,17 @@ msgstr "10 lần gần nhất trong tổng {0} lượt"
 msgid "14 ngày trước"
 msgstr "14 ngày trước"
 
+#: src/components/occasions/OccasionCreate.tsx
+msgid "2. Chọn miền"
+msgstr "2. Chọn miền"
+
 #: src/pages/clan/Import.tsx
 msgid "2. Kiểm tra dữ liệu"
 msgstr "2. Kiểm tra dữ liệu"
+
+#: src/components/occasions/OccasionCreate.tsx
+msgid "2. Ngày & tên lịch"
+msgstr "2. Ngày & tên lịch"
 
 #: src/pages/clan/GoodDays.tsx
 msgid "2. Trong khoảng thời gian nào?"
@@ -1037,6 +1072,10 @@ msgstr "3 ngày trước"
 #: src/pages/clan/ShareHub.tsx
 msgid "3 tháng"
 msgstr "3 tháng"
+
+#: src/components/occasions/OccasionCreate.tsx
+msgid "3. Ngày & tên lịch"
+msgstr "3. Ngày & tên lịch"
 
 #: src/pages/clan/Import.tsx
 msgid "3. Xem trước (10 dòng đầu)"
@@ -1235,7 +1274,7 @@ msgstr "Ảnh & ký ức"
 msgid "Ảnh + tin nhắn mời người thân góp"
 msgstr "Ảnh + tin nhắn mời người thân góp"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Anh chị em"
 msgstr "Anh chị em"
@@ -1693,7 +1732,7 @@ msgstr "bạn"
 msgid "Bạn"
 msgstr "Bạn"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Bạn bè"
 msgstr "Bạn bè"
 
@@ -1713,13 +1752,9 @@ msgstr "Bạn biết thông tin này từ đâu? (bắt buộc)"
 msgid "Bạn cần đăng nhập (với tài khoản admin của dòng họ bên này) để xác nhận liên kết."
 msgstr "Bạn cần đăng nhập (với tài khoản admin của dòng họ bên này) để xác nhận liên kết."
 
-#: src/pages/clan/TetGreetings.tsx
-msgid "Bạn cần là thành viên dòng họ để dùng phần này."
-msgstr "Bạn cần là thành viên dòng họ để dùng phần này."
-
-#: src/pages/clan/TetCards.tsx
-msgid "Bạn cần là thành viên dòng họ để làm thiệp."
-msgstr "Bạn cần là thành viên dòng họ để làm thiệp."
+#: src/pages/clan/TetSendCard.tsx
+msgid "Bạn cần là thành viên dòng họ để gửi thiệp."
+msgstr "Bạn cần là thành viên dòng họ để gửi thiệp."
 
 #: src/pages/clan/Kinship.tsx
 msgid "Bạn cần là thành viên dòng họ để tra cứu xưng hô."
@@ -1728,6 +1763,14 @@ msgstr "Bạn cần là thành viên dòng họ để tra cứu xưng hô."
 #: src/pages/clan/MyLineage.tsx
 msgid "Bạn cần là thành viên dòng họ để xem đường trực hệ."
 msgstr "Bạn cần là thành viên dòng họ để xem đường trực hệ."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Bạn cần là thành viên dòng họ để xem lịch dịp lễ."
+msgstr "Bạn cần là thành viên dòng họ để xem lịch dịp lễ."
+
+#: src/pages/clan/TetSentCards.tsx
+msgid "Bạn cần là thành viên dòng họ để xem thiệp đã gửi."
+msgstr "Bạn cần là thành viên dòng họ để xem thiệp đã gửi."
 
 #: src/components/community/MemoryForm.tsx
 msgid "Bạn chưa chọn ảnh"
@@ -1744,6 +1787,10 @@ msgstr "Bạn chưa gửi góp ý nào"
 #: src/components/community/MemoryForm.tsx
 msgid "Bạn chưa sửa ô nào"
 msgstr "Bạn chưa sửa ô nào"
+
+#: src/pages/clan/TetSentCards.tsx
+msgid "Bạn chưa tạo thiệp nào. Vào tab “Gửi thiệp”, chọn người nhận rồi bấm “Sao chép link”."
+msgstr "Bạn chưa tạo thiệp nào. Vào tab “Gửi thiệp”, chọn người nhận rồi bấm “Sao chép link”."
 
 #: src/pages/Clans.tsx
 msgid "Bạn chưa tham gia dòng họ nào"
@@ -1836,6 +1883,10 @@ msgstr "Bạn là ai trong gia phả này?"
 msgid "Bạn là gì của {who}?"
 msgstr "Bạn là gì của {who}?"
 
+#: src/pages/site/SiteOccasions.tsx
+msgid "Bạn là người trong họ?"
+msgstr "Bạn là người trong họ?"
+
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Bạn muốn đóng góp về ai?"
 msgstr "Bạn muốn đóng góp về ai?"
@@ -1847,6 +1898,10 @@ msgstr "Bạn muốn khoe điều gì?"
 #: src/pages/Contact.tsx
 msgid "Bạn muốn nói gì?"
 msgstr "Bạn muốn nói gì?"
+
+#: src/pages/KhoeCard.tsx
+msgid "Bạn nhận được một tấm thiệp chúc Tết"
+msgstr "Bạn nhận được một tấm thiệp chúc Tết"
 
 #: src/pages/Account.tsx
 msgid "Bạn nhận email/thông báo nhắc sinh nhật, ngày giỗ và sự kiện của các dòng họ dưới đây. Huỷ theo dõi để ngừng nhận."
@@ -1923,6 +1978,10 @@ msgstr "Bảng vàng"
 #: src/pages/site/SiteHonor.tsx
 msgid "Bảng vàng công đức"
 msgstr "Bảng vàng công đức"
+
+#: src/components/BackgroundPicker.tsx
+msgid "Bánh chưng"
+msgstr "Bánh chưng"
 
 #: src/lib/festivals.ts
 msgid "Bánh trôi bánh chay, nhớ về tổ tiên."
@@ -2301,6 +2360,11 @@ msgstr "Cả hai bên sẽ thấy liên kết trên card người. Có thể thu
 msgid "Cả hiện và ẩn"
 msgstr "Cả hiện và ẩn"
 
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "Cả họ"
+msgstr "Cả họ"
+
 #: src/lib/nextSteps.ts
 msgid "Cả họ được nhắc trước"
 msgstr "Cả họ được nhắc trước"
@@ -2316,6 +2380,11 @@ msgstr "Cả họ tiễn đưa một người đã có công vun đắp cho gia 
 #: src/pages/clan/Events.tsx
 msgid "Cả năm"
 msgstr "Cả năm"
+
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "Cả ngày"
+msgstr "Cả ngày"
 
 #: src/pages/site/SiteContribute.tsx
 msgid "Cả nhà cùng đóng góp chuyện ông bà"
@@ -2395,6 +2464,10 @@ msgstr "Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi c
 #: src/components/BookTextsSection.tsx
 msgid "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
 msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
+
+#: src/components/ShareSectionsCard.tsx
+msgid "Các lịch dịp lễ (Tết, giỗ, Vu Lan…) mà bạn bật chia sẻ: việc cả họ cùng chuẩn bị, chỉ để xem."
+msgstr "Các lịch dịp lễ (Tết, giỗ, Vu Lan…) mà bạn bật chia sẻ: việc cả họ cùng chuẩn bị, chỉ để xem."
 
 #: src/pages/clan/Cemeteries.tsx
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
@@ -2710,6 +2783,10 @@ msgstr "Câu chuyện, ảnh cũ, ghi âm; duyệt đề xuất sửa gia phả 
 msgid "Câu của tuần: {s}"
 msgstr "Câu của tuần: {s}"
 
+#: src/components/BackgroundPicker.tsx
+msgid "Câu đối"
+msgstr "Câu đối"
+
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/CauHinhPage.tsx
 msgid "Cấu hình nền tảng"
@@ -2734,16 +2811,6 @@ msgstr "Câu hỏi cả nhà đang hỏi"
 #: src/pages/clan/Memories.tsx
 msgid "Câu hỏi đang hỏi"
 msgstr "Câu hỏi đang hỏi"
-
-#: src/lib/clanHubs.ts
-#: src/pages/clan/TetOverview.tsx
-msgid "Câu hỏi họ hàng"
-msgstr "Câu hỏi họ hàng"
-
-#: src/pages/RelativeQuestions.tsx
-#: src/pages/RelativeQuestions.tsx
-msgid "Câu hỏi họ hàng dịp Tết"
-msgstr "Câu hỏi họ hàng dịp Tết"
 
 #: src/components/community/QuestionPanel.tsx
 msgid "Câu hỏi quá ngắn"
@@ -2850,7 +2917,7 @@ msgstr "Cha mất"
 #: src/components/InlawFamilyCard.tsx
 #: src/components/PersonRelationsPanel.tsx
 #: src/components/PersonRelationsQuick.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Cha mẹ"
 msgstr "Cha mẹ"
@@ -3207,7 +3274,11 @@ msgstr "Chia cắt ở vĩ tuyến 17"
 #: src/components/ShareTreeButton.tsx
 #: src/lib/quickCatalog.tsx
 #: src/pages/clan/ShareHub.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 #: src/pages/CustomsDetail.tsx
+#: src/pages/KhoeCard.tsx
 #: src/pages/KhoeCard.tsx
 #: src/pages/site/SitePost.tsx
 msgid "Chia sẻ"
@@ -3253,6 +3324,11 @@ msgstr "Chia sẻ link"
 #: src/components/ShareTreeButton.tsx
 msgid "Chia sẻ qua ứng dụng…"
 msgstr "Chia sẻ qua ứng dụng…"
+
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chia sẻ trang công khai"
+msgstr "Chia sẻ trang công khai"
 
 #: src/lib/timeline/eras.ts
 msgid "Chiến thắng Bạch Đằng (1288)"
@@ -3485,6 +3561,7 @@ msgid "Chọn lại để đổi cha mẹ của riêng người này (anh chị 
 msgstr "Chọn lại để đổi cha mẹ của riêng người này (anh chị em không bị ảnh hưởng). Chọn cả cha và mẹ thì người này thuộc đúng gia đình của hai người."
 
 #: src/components/CalendarDateInput.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 msgid "Chọn lịch"
 msgstr "Chọn lịch"
 
@@ -3504,6 +3581,7 @@ msgstr "Chọn loại, đích và thời hạn"
 #: src/components/BookTextsSection.tsx
 #: src/components/BookTextsSection.tsx
 #: src/components/ShareCardDialog.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chọn mẫu"
 msgstr "Chọn mẫu"
 
@@ -3569,10 +3647,6 @@ msgstr "Chọn một mục để mở. Mỗi mục là một trang riêng."
 msgid "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu."
 msgstr "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu."
 
-#: src/pages/clan/TetCards.tsx
-msgid "Chọn một trong {count} mẫu thiệp Tết, sửa lời chúc, rồi tải ảnh hoặc lấy đường dẫn để gửi qua Zalo, Facebook. Muốn lời chúc theo vai vế của từng người thì dùng tab “Lời chúc” rồi bấm “Làm thiệp”."
-msgstr "Chọn một trong {count} mẫu thiệp Tết, sửa lời chúc, rồi tải ảnh hoặc lấy đường dẫn để gửi qua Zalo, Facebook. Muốn lời chúc theo vai vế của từng người thì dùng tab “Lời chúc” rồi bấm “Làm thiệp”."
-
 #: src/pages/clan/ClanHub.tsx
 msgid "Chọn mục"
 msgstr "Chọn mục"
@@ -3599,21 +3673,25 @@ msgstr "Chọn người cần xem"
 msgid "Chọn người đã có"
 msgstr "Chọn người đã có"
 
-#: src/pages/clan/TetGreetings.tsx
-msgid "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc phù hợp. App không tự gửi: bạn sao chép lời chúc hoặc làm thiệp rồi gửi qua Zalo, Facebook."
-msgstr "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc phù hợp. App không tự gửi: bạn sao chép lời chúc hoặc làm thiệp rồi gửi qua Zalo, Facebook."
+#: src/pages/clan/TetSendCard.tsx
+msgid "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế. App không tự gửi: bạn tải ảnh hoặc sao chép link rồi gửi qua Zalo, Facebook."
+msgstr "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế. App không tự gửi: bạn tải ảnh hoặc sao chép link rồi gửi qua Zalo, Facebook."
 
-#: src/pages/RelativeQuestions.tsx
-msgid "Chọn người hỏi, chọn giọng trả lời, bấm sao chép. Giọng nào cũng giữ lễ độ."
-msgstr "Chọn người hỏi, chọn giọng trả lời, bấm sao chép. Giọng nào cũng giữ lễ độ."
+#: src/pages/clan/TetSendCard.tsx
+msgid "Chọn người nhận để tạo link thiệp (tải ảnh thì không cần)."
+msgstr "Chọn người nhận để tạo link thiệp (tải ảnh thì không cần)."
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
+msgid "Chọn người nhận để tạo link thiệp."
+msgstr "Chọn người nhận để tạo link thiệp."
+
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chọn người nhận hoặc nhóm người nhận để có gợi ý lời chúc."
 msgstr "Chọn người nhận hoặc nhóm người nhận để có gợi ý lời chúc."
 
 #: src/pages/clan/TetOverview.tsx
-msgid "Chọn người nhận, app gợi ý lời chúc đúng vai vế."
-msgstr "Chọn người nhận, app gợi ý lời chúc đúng vai vế."
+msgid "Chọn người nhận, app gợi ý lời chúc đúng vai vế và làm thiệp để gửi Zalo, Facebook."
+msgstr "Chọn người nhận, app gợi ý lời chúc đúng vai vế và làm thiệp để gửi Zalo, Facebook."
 
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -3629,7 +3707,7 @@ msgstr "Chọn người trong danh sách để gắn làm con"
 msgid "Chọn người trong dòng họ này"
 msgstr "Chọn người trong dòng họ này"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chọn người…"
 msgstr "Chọn người…"
 
@@ -3913,6 +3991,10 @@ msgstr "Chưa có giao dịch"
 msgid "Chưa có góp ý nào"
 msgstr "Chưa có góp ý nào"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chưa có lịch dịp lễ nào."
+msgstr "Chưa có lịch dịp lễ nào."
+
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Chưa có liên kết nào"
@@ -3922,7 +4004,7 @@ msgstr "Chưa có liên kết nào"
 msgid "Chưa có link mời góp"
 msgstr "Chưa có link mời góp"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chưa có lời chúc cho giọng này, thử giọng khác."
 msgstr "Chưa có lời chúc cho giọng này, thử giọng khác."
 
@@ -4028,6 +4110,10 @@ msgstr "Chưa có tỉnh/thành nào"
 msgid "Chưa có token nào"
 msgstr "Chưa có token nào"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chưa có việc nào giao cho bạn."
+msgstr "Chưa có việc nào giao cho bạn."
+
 #: src/components/PersonRelationsPanel.tsx
 #: src/components/PersonRelationsQuick.tsx
 msgid "Chưa có vợ / chồng."
@@ -4111,6 +4197,11 @@ msgstr "Chưa ghi nhận con cháu."
 msgid "Chưa ghi nhận vợ/chồng."
 msgstr "Chưa ghi nhận vợ/chồng."
 
+#: src/components/occasions/OccasionItemForm.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chưa giao"
+msgstr "Chưa giao"
+
 #: src/components/community/CommunitySharePanel.tsx
 #: src/components/community/MemoryForm.tsx
 msgid "Chưa gửi được"
@@ -4158,6 +4249,7 @@ msgid "Chưa tạo được"
 msgstr "Chưa tạo được"
 
 #: src/components/ShareCardDialog.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chưa tạo được ảnh."
 msgstr "Chưa tạo được ảnh."
 
@@ -4165,20 +4257,15 @@ msgstr "Chưa tạo được ảnh."
 msgid "Chưa tạo được link"
 msgstr "Chưa tạo được link"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
 msgstr "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
 
-#: src/pages/clan/TetCards.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 #: src/pages/site/TetSections.tsx
 #: src/pages/site/TetSections.tsx
 msgid "Chúc mừng năm mới"
 msgstr "Chúc mừng năm mới"
-
-#: src/pages/clan/TetGreetings.tsx
-msgid "Chúc mừng năm mới, {call}"
-msgstr "Chúc mừng năm mới, {call}"
 
 #: src/lib/clanHubs.ts
 #: src/lib/navModel.tsx
@@ -4300,7 +4387,7 @@ msgstr "Có chiếc radio, ti vi đầu tiên"
 msgid "Cỡ chữ ({0})"
 msgstr "Cỡ chữ ({0})"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Cô dì chú bác"
 msgstr "Cô dì chú bác"
 
@@ -4424,6 +4511,14 @@ msgstr "Con"
 #: src/pages/site/SitePerson.tsx
 msgid "Còn {0} ngày"
 msgstr "Còn {0} ngày"
+
+#: src/pages/clan/TetSentCards.tsx
+msgid "Còn {left} ngày"
+msgstr "Còn {left} ngày"
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Còn {n} ngày"
+msgstr "Còn {n} ngày"
 
 #. placeholder {0}: top.count
 #. placeholder {1}: CATEGORY_CTA[top.category]
@@ -4997,6 +5092,11 @@ msgstr "Đã gỡ thiệp"
 msgid "Đã gộp xong"
 msgstr "Đã gộp xong"
 
+#: src/lib/clanHubs.ts
+#: src/pages/clan/TetOverview.tsx
+msgid "Đã gửi"
+msgstr "Đã gửi"
+
 #: src/components/BoardPostForm.tsx
 msgid "Đã gửi — chờ admin duyệt"
 msgstr "Đã gửi — chờ admin duyệt"
@@ -5054,6 +5154,7 @@ msgid "Đã gửi, chờ người quản lý xác nhận"
 msgstr "Đã gửi, chờ người quản lý xác nhận"
 
 #: src/pages/clan/ShareHub.tsx
+#: src/pages/clan/TetSentCards.tsx
 msgid "Đã hết hạn"
 msgstr "Đã hết hạn"
 
@@ -5270,8 +5371,6 @@ msgstr "Đã quay về ảnh chung của ứng dụng"
 
 #: src/components/community/ContributeLinkPanel.tsx
 #: src/components/community/QuestionPanel.tsx
-#: src/pages/clan/TetGreetings.tsx
-#: src/pages/RelativeQuestions.tsx
 msgid "Đã sao chép"
 msgstr "Đã sao chép"
 
@@ -5285,6 +5384,15 @@ msgstr "Đã sao chép liên kết."
 #: src/pages/clan/Memories.tsx
 msgid "Đã sao chép link"
 msgstr "Đã sao chép link"
+
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSentCards.tsx
+msgid "Đã sao chép link thiệp."
+msgstr "Đã sao chép link thiệp."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Đã sao chép link."
+msgstr "Đã sao chép link."
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Đã sao chép tin nhắn"
@@ -5309,6 +5417,10 @@ msgstr "Đã tải ảnh lên"
 #: src/components/ShareCardDialog.tsx
 msgid "Đã tải ảnh thiệp"
 msgstr "Đã tải ảnh thiệp"
+
+#: src/pages/clan/TetSendCard.tsx
+msgid "Đã tải ảnh thiệp."
+msgstr "Đã tải ảnh thiệp."
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Đã tải ảnh và sao chép tin nhắn — dán vào bài đăng nhé"
@@ -5351,6 +5463,10 @@ msgstr "Đã tạo cây mới"
 #: src/pages/NewClan.tsx
 msgid "Đã tạo dòng họ"
 msgstr "Đã tạo dòng họ"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Đã tạo lịch."
+msgstr "Đã tạo lịch."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Đã tạo liên kết"
@@ -5764,6 +5880,10 @@ msgstr "Dán URL ảnh hợp lệ (https://…)"
 msgid "Dán URL file .glb / .gltf (https://…)"
 msgstr "Dán URL file .glb / .gltf (https://…)"
 
+#: src/pages/clan/TetSendCard.tsx
+msgid "Dán vào Zalo hoặc Facebook để gửi. Link có hiệu lực {TTL_DAYS} ngày."
+msgstr "Dán vào Zalo hoặc Facebook để gửi. Link có hiệu lực {TTL_DAYS} ngày."
+
 #: src/components/BoardPostForm.tsx
 msgid "Đăng"
 msgstr "Đăng"
@@ -5791,6 +5911,10 @@ msgstr "Đăng bài mới"
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "Đang bật"
+
+#: src/pages/Account.tsx
+msgid "Đang bật — nhắc việc của tôi"
+msgstr "Đang bật — nhắc việc của tôi"
 
 #: src/pages/Account.tsx
 msgid "Đang bật — nhận bản tin mỗi tuần"
@@ -6005,6 +6129,7 @@ msgstr "Đang loại…"
 #: src/components/CriticalBanner.tsx
 #: src/components/HistoricalKindCard.tsx
 #: src/components/NotificationBell.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
@@ -6028,6 +6153,7 @@ msgstr "Đang loại…"
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/NewPerson.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -6081,6 +6207,7 @@ msgstr "Đang nhận mảnh"
 #: src/pages/Login.tsx
 #: src/pages/Signup.tsx
 #: src/pages/site/ClanSiteLayout.tsx
+#: src/pages/site/SiteOccasions.tsx
 msgid "Đăng nhập"
 msgstr "Đăng nhập"
 
@@ -6111,6 +6238,10 @@ msgstr "Đăng nhập để xem dòng họ này"
 #: src/pages/CustomsDetail.tsx
 msgid "Đăng nhập để xem thêm →"
 msgstr "Đăng nhập để xem thêm →"
+
+#: src/pages/site/SiteOccasions.tsx
+msgid "Đăng nhập để xem việc của bạn, đánh dấu đã xong và nhận nhắc việc."
+msgstr "Đăng nhập để xem việc của bạn, đánh dấu đã xong và nhận nhắc việc."
 
 #: src/lib/pageTitle.ts
 msgid "Đăng nhập Dòng Họ Việt để quản lý gia phả dòng họ của bạn."
@@ -6163,7 +6294,7 @@ msgid "Đang tải cây…"
 msgstr "Đang tải cây…"
 
 #: src/pages/clan/Kinship.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Đang tải danh bạ…"
 msgstr "Đang tải danh bạ…"
 
@@ -6211,6 +6342,10 @@ msgstr "Đang tải lên server…"
 #: src/components/PhotoUploadField.tsx
 msgid "Đang tải lên…"
 msgstr "Đang tải lên…"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Đang tải việc…"
+msgstr "Đang tải việc…"
 
 #: src/components/Pagination.tsx
 msgid "đang tải…"
@@ -6283,6 +6418,7 @@ msgstr "đang tải…"
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -6293,6 +6429,7 @@ msgstr "đang tải…"
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaces.tsx
 #: src/pages/clan/ShareHub.tsx
+#: src/pages/clan/TetSentCards.tsx
 #: src/pages/clan/TimelineDetail.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Todo.tsx
@@ -6308,6 +6445,7 @@ msgstr "đang tải…"
 #: src/pages/site/SiteHeritageItem.tsx
 #: src/pages/site/SiteHeritageItem.tsx
 #: src/pages/site/SiteListParts.tsx
+#: src/pages/site/SiteOccasions.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePost.tsx
 #: src/pages/site/SitePost.tsx
@@ -6340,10 +6478,12 @@ msgstr "Đang tạo PDF…"
 #: src/components/community/InviteCardDialog.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/InviteLinkCard.tsx
+#: src/components/occasions/OccasionCreate.tsx
 #: src/components/ShareCardDialog.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/ShareHub.tsx
+#: src/pages/clan/TetSendCard.tsx
 #: src/pages/NewClan.tsx
 #: src/pages/Signup.tsx
 msgid "Đang tạo…"
@@ -6480,6 +6620,11 @@ msgstr "Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF."
 #: src/pages/Announcements.tsx
 msgid "Đánh dấu tất cả đã đọc ({unreadCount})"
 msgstr "Đánh dấu tất cả đã đọc ({unreadCount})"
+
+#. placeholder {0}: item.title
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Đánh dấu xong: {0}"
+msgstr "Đánh dấu xong: {0}"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Danh mục"
@@ -6727,8 +6872,8 @@ msgid "Đếm ngược đến Giao thừa"
 msgstr "Đếm ngược đến Giao thừa"
 
 #: src/lib/clanHubs.ts
-msgid "Đếm ngược, lời chúc, thiệp xuân và cách trả lời câu hỏi họ hàng dịp Tết Đinh Mùi 2027."
-msgstr "Đếm ngược, lời chúc, thiệp xuân và cách trả lời câu hỏi họ hàng dịp Tết Đinh Mùi 2027."
+msgid "Đếm ngược, gửi thiệp và lời chúc cho người thân dịp Tết, Vu Lan, Trung thu, Noel…"
+msgstr "Đếm ngược, gửi thiệp và lời chúc cho người thân dịp Tết, Vu Lan, Trung thu, Noel…"
 
 #. placeholder {0}: formatNumber(total)
 #: src/pages/admin/Health.tsx
@@ -6909,6 +7054,12 @@ msgstr "Điều khoản sử dụng"
 msgid "Định dạng .xlsx hoặc .csv. Các cột:"
 msgstr "Định dạng .xlsx hoặc .csv. Các cột:"
 
+#: src/lib/clanHubs.ts
+#: src/pages/site/ClanSiteLayout.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "Dịp lễ"
+msgstr "Dịp lễ"
+
 #: src/lib/timeline/themes.ts
 msgid "Đỏ – vàng"
 msgstr "Đỏ – vàng"
@@ -6977,6 +7128,10 @@ msgstr "Đoạn tiểu sử đang trống"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Dọc"
 msgstr "Dọc"
+
+#: src/pages/clan/TetSendCard.tsx
+msgid "Dọc (đăng story)"
+msgstr "Dọc (đăng story)"
 
 #: src/components/ShareCardDialog.tsx
 msgid "Dọc (story)"
@@ -7119,6 +7274,10 @@ msgstr "Đổi mật khẩu"
 #: src/lib/timeline/eras.ts
 msgid "Đổi Mới (1986), kinh tế khởi sắc"
 msgstr "Đổi Mới (1986), kinh tế khởi sắc"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Đổi ngày chính thì mọi việc dời theo (các việc tính lệch so với ngày này)."
+msgstr "Đổi ngày chính thì mọi việc dời theo (các việc tính lệch so với ngày này)."
 
 #: src/pages/clan/MyLineage.tsx
 msgid "Đổi người"
@@ -7377,6 +7536,10 @@ msgstr "Dòng họ chỉ cần tổng quan nên mốc chi tiết của một ng�
 msgid "Dòng họ cho phép AI làm việc"
 msgstr "Dòng họ cho phép AI làm việc"
 
+#: src/pages/site/SiteOccasions.tsx
+msgid "Dòng họ chưa chia sẻ lịch dịp lễ nào."
+msgstr "Dòng họ chưa chia sẻ lịch dịp lễ nào."
+
 #: src/components/TreeFolderView.tsx
 msgid "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
 msgstr "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
@@ -7409,6 +7572,10 @@ msgstr "Dòng họ đã dùng hết {0} — hãy xoá bớt ảnh/ghi âm cũ tr
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Dòng họ đã dùng hết {0}. Hãy xoá bớt ảnh/ghi âm cũ."
 msgstr "Dòng họ đã dùng hết {0}. Hãy xoá bớt ảnh/ghi âm cũ."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Dòng họ đang ở chế độ riêng tư: chỉ người có link chia sẻ của họ mới thấy lịch."
+msgstr "Dòng họ đang ở chế độ riêng tư: chỉ người có link chia sẻ của họ mới thấy lịch."
 
 #: src/pages/Account.tsx
 msgid "Dòng họ đang theo dõi"
@@ -7470,7 +7637,7 @@ msgstr "Dòng Họ Việt"
 msgid "Đóng menu"
 msgstr "Đóng menu"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Đồng nghiệp"
 msgstr "Đồng nghiệp"
 
@@ -7697,10 +7864,6 @@ msgstr "Đường xuống con gái"
 msgid "Đường xuống con trai"
 msgstr "Đường xuống con trai"
 
-#: src/pages/RelativeQuestions.tsx
-msgid "Dứt chủ đề"
-msgstr "Dứt chủ đề"
-
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Duyệt"
@@ -7834,6 +7997,7 @@ msgstr "Ghi âm kể chuyện"
 
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -8085,6 +8249,10 @@ msgstr "giờ"
 msgid "Giờ"
 msgstr "Giờ"
 
+#: src/components/occasions/OccasionItemForm.tsx
+msgid "Giờ (tuỳ chọn)"
+msgstr "Giờ (tuỳ chọn)"
+
 #: src/pages/clan/Tree.tsx
 msgid "Giỗ {anniv}"
 msgstr "Giỗ {anniv}"
@@ -8177,12 +8345,8 @@ msgstr "Giới thiệu"
 msgid "Giới tính"
 msgstr "Giới tính"
 
-#: src/pages/RelativeQuestions.tsx
-msgid "Giọng trả lời"
-msgstr "Giọng trả lời"
-
-#: src/pages/clan/TetGreetings.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Giọng văn"
 msgstr "Giọng văn"
 
@@ -8316,6 +8480,9 @@ msgid "Gõ tên đầy đủ hoặc một phần…"
 msgstr "Gõ tên đầy đủ hoặc một phần…"
 
 #: src/components/ExistingPersonPicker.tsx
+#: src/components/occasions/OccasionItemForm.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Gõ tên để lọc (không cần dấu)"
 msgstr "Gõ tên để lọc (không cần dấu)"
 
@@ -8472,9 +8639,17 @@ msgstr "GT"
 
 #: src/components/community/FaceTagger.tsx
 #: src/pages/clan/BoardPostDetail.tsx
+#: src/pages/KhoeCard.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Gửi"
 msgstr "Gửi"
+
+#. placeholder {0}: r.to_name
+#. placeholder {0}: to.full_name
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSentCards.tsx
+msgid "Gửi {0}"
+msgstr "Gửi {0}"
 
 #: src/pages/clan/BoardPostDetail.tsx
 msgid "Gửi bình luận"
@@ -8544,6 +8719,11 @@ msgstr "Gửi ngày {0}"
 msgid "Gửi phản hồi"
 msgstr "Gửi phản hồi"
 
+#: src/lib/clanHubs.ts
+#: src/pages/clan/TetOverview.tsx
+msgid "Gửi thiệp"
+msgstr "Gửi thiệp"
+
 #: src/pages/Account.tsx
 msgid "Gửi thông báo test"
 msgstr "Gửi thông báo test"
@@ -8572,10 +8752,6 @@ msgstr "Hai đầu"
 #: src/lib/queries/person-links.ts
 msgid "Hai dòng họ là họ hàng / cùng nguồn gốc — xem ghi chú của bên gửi."
 msgstr "Hai dòng họ là họ hàng / cùng nguồn gốc — xem ghi chú của bên gửi."
-
-#: src/pages/RelativeQuestions.tsx
-msgid "Hài hước"
-msgstr "Hài hước"
 
 #: src/lib/timeline/templates.ts
 msgid "Hai người nên duyên vợ chồng, bắt đầu một mái ấm mới."
@@ -8737,6 +8913,10 @@ msgstr "Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa
 msgid "Hiện lại"
 msgstr "Hiện lại"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Hiện lịch này trên trang chia sẻ của họ. Người xem chỉ xem, không sửa được; số điện thoại và ghi chú riêng không hiện."
+msgstr "Hiện lịch này trên trang chia sẻ của họ. Người xem chỉ xem, không sửa được; số điện thoại và ghi chú riêng không hiện."
+
 #: src/pages/Account.tsx
 msgid "Hiện mã QR — mở camera điện thoại, quét để đăng nhập cùng tài khoản, không phải gõ mật khẩu. Mã hiệu lực ~5 phút và chỉ dùng được một lần."
 msgstr "Hiện mã QR — mở camera điện thoại, quét để đăng nhập cùng tài khoản, không phải gõ mật khẩu. Mã hiệu lực ~5 phút và chỉ dùng được một lần."
@@ -8827,6 +9007,10 @@ msgstr "Hình nền mờ"
 #: src/pages/clan/Tree.tsx
 msgid "Hình nền mờ của sổ"
 msgstr "Hình nền mờ của sổ"
+
+#: src/components/BackgroundPicker.tsx
+msgid "Hình Tết"
+msgstr "Hình Tết"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -8955,6 +9139,14 @@ msgstr "Họ tổ"
 msgid "Họ và tên"
 msgstr "Họ và tên"
 
+#: src/components/BackgroundPicker.tsx
+msgid "Hoa đào"
+msgstr "Hoa đào"
+
+#: src/components/BackgroundPicker.tsx
+msgid "Hoa mai"
+msgstr "Hoa mai"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hoa văn trám"
 msgstr "Hoa văn trám"
@@ -9064,6 +9256,7 @@ msgstr "Hỏi về ai? (không bắt buộc)"
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
 #: src/lib/pageTitle.ts
+#: src/pages/clan/TetOverview.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Hôm nay"
 msgstr "Hôm nay"
@@ -9224,12 +9417,15 @@ msgstr "Hưởng thọ"
 #: src/components/ConfirmDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/occasions/OccasionCreate.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -9471,6 +9667,10 @@ msgstr "Khi có người gửi đề xuất, danh sách sẽ xuất hiện ở �
 msgid "Khi nhập ngày sinh / mất, có thể bấm 'Nhập theo can-chi' để gõ 'Bính Thìn' — app sẽ tự đổi sang năm dương."
 msgstr "Khi nhập ngày sinh / mất, có thể bấm 'Nhập theo can-chi' để gõ 'Bính Thìn' — app sẽ tự đổi sang năm dương."
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Khi quản trị dòng họ tạo lịch, các việc của cả họ sẽ hiện ở đây."
+msgstr "Khi quản trị dòng họ tạo lịch, các việc của cả họ sẽ hiện ở đây."
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Khổ ảnh"
 msgstr "Khổ ảnh"
@@ -9487,6 +9687,8 @@ msgid "Khổ giấy: {0} × {1} cm (tối đa 500 cm mỗi cạnh)."
 msgstr "Khổ giấy: {0} × {1} cm (tối đa 500 cm mỗi cạnh)."
 
 #: src/components/ShareCardDialog.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Khổ thiệp"
 msgstr "Khổ thiệp"
 
@@ -10030,6 +10232,7 @@ msgstr "Không lấy được vị trí (cần cấp quyền)"
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Config.tsx
@@ -10051,6 +10254,7 @@ msgstr "Không lấy được vị trí (cần cấp quyền)"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
@@ -10114,8 +10318,8 @@ msgstr "Không nhớ năm dương?"
 msgid "Không nối được"
 msgstr "Không nối được"
 
-#: src/pages/clan/TetGreetings.tsx
-#: src/pages/RelativeQuestions.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/TetSentCards.tsx
 msgid "Không sao chép được"
 msgstr "Không sao chép được"
 
@@ -10202,6 +10406,7 @@ msgid "Không tạo được QR"
 msgstr "Không tạo được QR"
 
 #: src/components/ShareCardDialog.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Không tạo được thiệp"
 msgstr "Không tạo được thiệp"
 
@@ -10552,6 +10757,10 @@ msgstr "kinship-picker-{0}-input"
 msgid "Kỵ"
 msgstr "Kỵ"
 
+#: src/pages/clan/TetSendCard.tsx
+msgid "Ký tên"
+msgstr "Ký tên"
+
 #: src/pages/site/SitePerson.tsx
 msgid "Ký ức gia đình"
 msgstr "Ký ức gia đình"
@@ -10587,18 +10796,6 @@ msgstr "Làm mới"
 #: src/components/community/FaceTagger.tsx
 msgid "Làm nghề gì / ghi chú (nếu biết)"
 msgstr "Làm nghề gì / ghi chú (nếu biết)"
-
-#: src/pages/clan/TetGreetings.tsx
-msgid "Làm thiệp"
-msgstr "Làm thiệp"
-
-#: src/pages/clan/TetOverview.tsx
-msgid "Làm thiệp chúc Tết để gửi Zalo, Facebook."
-msgstr "Làm thiệp chúc Tết để gửi Zalo, Facebook."
-
-#: src/pages/clan/TetCards.tsx
-msgid "Làm thiệp Tết"
-msgstr "Làm thiệp Tết"
 
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
@@ -10734,7 +10931,9 @@ msgid "Lên lịch"
 msgstr "Lên lịch"
 
 #: src/lib/clanHubs.ts
+#: src/lib/clanHubs.ts
 #: src/pages/clan/Events.tsx
+#: src/pages/clan/TetOverview.tsx
 #: src/pages/site/SiteEvents.tsx
 msgid "Lịch"
 msgstr "Lịch"
@@ -10759,6 +10958,11 @@ msgstr "Lịch đã đăng ký sẽ ngừng cập nhật."
 msgid "Lịch đăng"
 msgstr "Lịch đăng"
 
+#: src/components/ShareSectionsCard.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "Lịch dịp lễ"
+msgstr "Lịch dịp lễ"
+
 #: src/lib/nextSteps.ts
 msgid "Lịch giỗ trên điện thoại"
 msgstr "Lịch giỗ trên điện thoại"
@@ -10771,14 +10975,18 @@ msgstr "Lịch giỗ và các dịp chung của dòng họ (họp họ, lễ ti�
 msgid "Lịch hôm nay"
 msgstr "Lịch hôm nay"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Lịch này chưa có việc nào."
+msgstr "Lịch này chưa có việc nào."
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Lịch sắp tới"
+msgstr "Lịch sắp tới"
+
 #: src/components/HistoricalClansSection.tsx
 #: src/components/HistoricalClansSection.tsx
 msgid "Lịch sử"
 msgstr "Lịch sử"
-
-#: src/pages/RelativeQuestions.tsx
-msgid "Lịch sự"
-msgstr "Lịch sự"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Lịch sử cải táng"
@@ -10875,6 +11083,10 @@ msgstr "Liên kết này không hợp lệ hoặc đã hết hạn."
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Liên kết ngoài"
 msgstr "Liên kết ngoài"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Liên kết tài khoản của bạn với hồ sơ trong gia phả (mục Thông tin của tôi) để nhận việc và đánh dấu xong."
+msgstr "Liên kết tài khoản của bạn với hồ sơ trong gia phả (mục Thông tin của tôi) để nhận việc và đánh dấu xong."
 
 #: src/pages/clan/PersonDetail.tsx
 msgid "Liên kết thông gia"
@@ -11020,6 +11232,8 @@ msgid "Lô – hàng – số"
 msgstr "Lô – hàng – số"
 
 #: src/components/HistoricalKindCard.tsx
+#: src/components/occasions/OccasionItemForm.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HonorBook.tsx
@@ -11292,17 +11506,12 @@ msgstr "Lỗi"
 msgid "Lỗi / sự cố"
 msgstr "Lỗi / sự cố"
 
-#: src/lib/clanHubs.ts
-#: src/pages/clan/TetOverview.tsx
-msgid "Lời chúc"
-msgstr "Lời chúc"
-
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Lời chúc (sửa được)"
 msgstr "Lời chúc (sửa được)"
 
-#: src/pages/clan/TetGreetings.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Lời chúc gợi ý"
 msgstr "Lời chúc gợi ý"
 
@@ -11378,6 +11587,7 @@ msgstr "Lượt xem thiệp khoe"
 
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -11398,6 +11608,7 @@ msgstr "Lượt xem thiệp khoe"
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/NewPerson.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -11421,6 +11632,10 @@ msgstr "Lưu & thêm người nữa"
 msgid "Lưu & thêm nữa"
 msgstr "Lưu & thêm nữa"
 
+#: src/pages/clan/TetSendCard.tsx
+msgid "Lưu ảnh"
+msgstr "Lưu ảnh"
+
 #: src/components/ClanOgPanel.tsx
 msgid "Lưu ảnh chia sẻ"
 msgstr "Lưu ảnh chia sẻ"
@@ -11441,6 +11656,10 @@ msgstr "Lưu bố cục"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Lưu bố cục (có thay đổi chưa lưu)"
 msgstr "Lưu bố cục (có thay đổi chưa lưu)"
+
+#: src/pages/KhoeCard.tsx
+msgid "Lưu cây họ, nhắc ngày giỗ, gửi thiệp chúc Tết cho cả nhà — miễn phí."
+msgstr "Lưu cây họ, nhắc ngày giỗ, gửi thiệp chúc Tết cho cả nhà — miễn phí."
 
 #. placeholder {0}: selected.size
 #: src/pages/clan/People.tsx
@@ -11587,6 +11806,14 @@ msgstr "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… 
 msgid "Mai dưới trăng"
 msgstr "Mai dưới trăng"
 
+#: src/components/BackgroundPicker.tsx
+msgid "Mâm cơm sum họp"
+msgstr "Mâm cơm sum họp"
+
+#: src/components/BackgroundPicker.tsx
+msgid "Mâm ngũ quả"
+msgstr "Mâm ngũ quả"
+
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh ghép"
 msgstr "Mảnh ghép"
@@ -11687,6 +11914,10 @@ msgstr "Màu thẻ theo vai"
 msgid "Màu theo con trai / con gái"
 msgstr "Màu theo con trai / con gái"
 
+#: src/pages/clan/TetSendCard.tsx
+msgid "Mẫu thiệp"
+msgstr "Mẫu thiệp"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Màu trơn"
 msgstr "Màu trơn"
@@ -11752,10 +11983,6 @@ msgstr "Miền Nam"
 #: src/lib/queries/vnDivisions.ts
 msgid "Miền Trung"
 msgstr "Miền Trung"
-
-#: src/pages/RelativeQuestions.tsx
-msgid "Mình xưng (cháu, con, em…)"
-msgstr "Mình xưng (cháu, con, em…)"
 
 #. placeholder {0}: data.peer.full_name ?? t`người này`
 #: src/components/InlawMiniTree.tsx
@@ -12389,9 +12616,9 @@ msgstr "Mùng 9 tháng Chín — lên cao, mừng thọ người già."
 msgid "Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì."
 msgstr "Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì."
 
-#: src/pages/RelativeQuestions.tsx
-msgid "Muốn lưu gia phả, nhắc ngày giỗ và lên lịch Tết cho cả họ?"
-msgstr "Muốn lưu gia phả, nhắc ngày giỗ và lên lịch Tết cho cả họ?"
+#: src/pages/KhoeCard.tsx
+msgid "Muốn lập gia phả cho họ nhà bạn?"
+msgstr "Muốn lập gia phả cho họ nhà bạn?"
 
 #: src/pages/clan/Tree.tsx
 msgid "Muốn xem thêm, mở"
@@ -12495,10 +12722,6 @@ msgstr "Năm mất không hợp lệ"
 #: src/pages/clan/PersonDetail.tsx
 msgid "năm mất/giỗ"
 msgstr "năm mất/giỗ"
-
-#: src/pages/clan/TetCards.tsx
-msgid "Năm Mùi dê hiền, mong gia đình ta êm ấm, sum vầy, được mùa niềm vui."
-msgstr "Năm Mùi dê hiền, mong gia đình ta êm ấm, sum vầy, được mùa niềm vui."
 
 #: src/components/QuickDateFixSheet.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -12628,6 +12851,7 @@ msgid "ngày"
 msgstr "ngày"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/occasions/OccasionItemForm.tsx
 #: src/components/TetCountdown.tsx
 #: src/pages/site/SiteHonor.tsx
 msgid "Ngày"
@@ -12673,6 +12897,11 @@ msgstr "Ngày âm"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Ngày cải táng (tuỳ chọn)"
 msgstr "Ngày cải táng (tuỳ chọn)"
+
+#: src/components/occasions/OccasionCreate.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Ngày chính"
+msgstr "Ngày chính"
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Ngày đăng"
@@ -12771,6 +13000,10 @@ msgstr "Ngày mất (âm)"
 #: src/components/QuickAddSheet.tsx
 msgid "Ngày mất (nếu đã mất)"
 msgstr "Ngày mất (nếu đã mất)"
+
+#: src/components/occasions/OccasionCreate.tsx
+msgid "Ngày mùng 1 (dương lịch)"
+msgstr "Ngày mùng 1 (dương lịch)"
 
 #: src/lib/festivals.ts
 msgid "Ngày nghỉ lễ."
@@ -13070,18 +13303,15 @@ msgid "Người góp tuần này"
 msgstr "Người góp tuần này"
 
 #: src/pages/admin/Feedback.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Người gửi"
 msgstr "Người gửi"
 
 #. placeholder {0}: kin.aCallsB
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Người gửi gọi người nhận là “{0}”."
 msgstr "Người gửi gọi người nhận là “{0}”."
-
-#: src/pages/RelativeQuestions.tsx
-msgid "Người hỏi (cô, chú, bác…)"
-msgstr "Người hỏi (cô, chú, bác…)"
 
 #: src/components/EventDetailDialog.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -13093,6 +13323,11 @@ msgstr "Người liên quan"
 #: src/pages/clan/HeritageForm.tsx
 msgid "Người liên quan trong họ (tuỳ chọn)"
 msgstr "Người liên quan trong họ (tuỳ chọn)"
+
+#: src/components/occasions/OccasionItemForm.tsx
+#: src/components/occasions/OccasionItemForm.tsx
+msgid "Người lo"
+msgstr "Người lo"
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Người lớn tuổi"
@@ -13170,7 +13405,8 @@ msgstr "Người này còn sống: đóng góp chỉ người trong họ xem đ�
 msgid "Người này là ai trong gia phả?"
 msgstr "Người này là ai trong gia phả?"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Người nhận"
 msgstr "Người nhận"
 
@@ -13186,7 +13422,7 @@ msgstr "Người nhận xem được cây chỉ-đọc, không cần đăng nh�
 msgid "Người nhận xem được thêm (tick là lưu ngay):"
 msgstr "Người nhận xem được thêm (tick là lưu ngay):"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Người nhỏ tuổi"
 msgstr "Người nhỏ tuổi"
 
@@ -13240,7 +13476,7 @@ msgstr "Người xem công khai được xem"
 msgid "Người xem đề xuất sửa hoặc thêm thông tin — admin duyệt trước khi áp dụng vào gia phả."
 msgstr "Người xem đề xuất sửa hoặc thêm thông tin — admin duyệt trước khi áp dụng vào gia phả."
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Người yêu"
 msgstr "Người yêu"
 
@@ -13345,6 +13581,10 @@ msgstr "Nhắc mùng 1 / rằm âm lịch"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nhắc tảo mộ / chạp họ"
 msgstr "Nhắc tảo mộ / chạp họ"
+
+#: src/pages/Account.tsx
+msgid "Nhắc việc dịp lễ"
+msgstr "Nhắc việc dịp lễ"
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Nhân bản"
@@ -13549,7 +13789,7 @@ msgstr "Nhờ quản trị viên hoặc người biên tập của dòng họ b�
 msgid "Nhớ ra rồi?"
 msgstr "Nhớ ra rồi?"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Nhóm người nhận"
 msgstr "Nhóm người nhận"
 
@@ -13584,6 +13824,10 @@ msgstr "Những người chưa nối được tới Thuỷ tổ (chưa có cha m
 #: src/components/TreeFolderView.tsx
 msgid "Những người này chưa có cha/mẹ trong gia phả nên chưa nối được vào nhánh nào."
 msgstr "Những người này chưa có cha/mẹ trong gia phả nên chưa nối được vào nhánh nào."
+
+#: src/pages/site/SiteOccasions.tsx
+msgid "Những việc cả họ cùng chuẩn bị cho các dịp lễ. Lịch do quản trị dòng họ lập; đây là bản chia sẻ, chỉ để xem."
+msgstr "Những việc cả họ cùng chuẩn bị cho các dịp lễ. Lịch do quản trị dòng họ lập; đây là bản chia sẻ, chỉ để xem."
 
 #: src/components/HistoricalPersonSections.tsx
 msgid "Niên hiệu"
@@ -13842,7 +14086,7 @@ msgstr "Ở ngôi {0}"
 msgid "Ông"
 msgstr "Ông"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Ông bà"
 msgstr "Ông bà"
 
@@ -14330,6 +14574,10 @@ msgstr "Quyền cho AI"
 msgid "Quyền khi tham gia"
 msgstr "Quyền khi tham gia"
 
+#: src/components/occasions/OccasionCreate.tsx
+msgid "Quyết định món cúng, hoa, tục lệ trong mẫu. Sửa tuỳ ý sau."
+msgstr "Quyết định món cúng, hoa, tục lệ trong mẫu. Sửa tuỳ ý sau."
+
 #: src/components/timeline/TimelineIcon.tsx
 msgid "Radio"
 msgstr "Radio"
@@ -14396,12 +14644,6 @@ msgstr "Sáng"
 msgid "Sao {0} · Trực {1}"
 msgstr "Sao {0} · Trực {1}"
 
-#: src/pages/clan/TetGreetings.tsx
-#: src/pages/RelativeQuestions.tsx
-#: src/pages/RelativeQuestions.tsx
-msgid "Sao chép"
-msgstr "Sao chép"
-
 #. placeholder {0}: person.full_name
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
@@ -14412,6 +14654,8 @@ msgstr "Sao chép {0}"
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/KhoeCard.tsx
+#: src/pages/KhoeCard.tsx
+#: src/pages/KhoeCard.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePost.tsx
 msgid "Sao chép liên kết"
@@ -14420,8 +14664,17 @@ msgstr "Sao chép liên kết"
 #: src/components/ShareCardDialog.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSentCards.tsx
+#: src/pages/clan/TetSentCards.tsx
 msgid "Sao chép link"
 msgstr "Sao chép link"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Sao chép link chia sẻ"
+msgstr "Sao chép link chia sẻ"
 
 #: src/components/panel/PanelHost.tsx
 #: src/pages/clan/NewPerson.tsx
@@ -14506,7 +14759,7 @@ msgstr "Sen"
 msgid "Sen hồng"
 msgstr "Sen hồng"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Sếp"
 msgstr "Sếp"
 
@@ -14818,6 +15071,7 @@ msgstr "Sự kiện tuỳ chỉnh"
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -14935,6 +15189,10 @@ msgstr "Sửa thông tin dòng họ và soạn nội dung cho sổ gia phả PDF
 msgid "Sửa thông tin họ"
 msgstr "Sửa thông tin họ"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Sửa thông tin lịch"
+msgstr "Sửa thông tin lịch"
+
 #: src/pages/admin/Announcements.tsx
 msgid "Sửa tin"
 msgstr "Sửa tin"
@@ -15002,6 +15260,7 @@ msgstr "Tách nhiều trang A4 theo đời"
 #: src/components/ShareCardDialog.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/KhoeCard.tsx
+#: src/pages/KhoeCard.tsx
 msgid "Tải ảnh"
 msgstr "Tải ảnh"
 
@@ -15021,6 +15280,12 @@ msgstr "Tải ảnh PNG"
 #: src/components/PhotoUploadField.tsx
 msgid "Tải ảnh thất bại"
 msgstr "Tải ảnh thất bại"
+
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
+#: src/pages/clan/TetSendCard.tsx
+msgid "Tải ảnh thiệp"
+msgstr "Tải ảnh thiệp"
 
 #: src/pages/clan/Events.tsx
 msgid "Tải file .ics để nhập vào lịch"
@@ -15219,13 +15484,30 @@ msgid "Tạo dòng thời gian riêng cho một thành viên. Sau đó thêm cá
 msgstr "Tạo dòng thời gian riêng cho một thành viên. Sau đó thêm các mốc trong đời người đó."
 
 #: src/pages/KhoeCard.tsx
+#: src/pages/KhoeCard.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Tạo gia phả cho họ bạn"
 msgstr "Tạo gia phả cho họ bạn"
 
-#: src/pages/RelativeQuestions.tsx
-msgid "Tạo gia phả miễn phí"
-msgstr "Tạo gia phả miễn phí"
+#: src/components/occasions/OccasionCreate.tsx
+msgid "Tạo lịch"
+msgstr "Tạo lịch"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Tạo lịch mới"
+msgstr "Tạo lịch mới"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Tạo lịch từ mẫu"
+msgstr "Tạo lịch từ mẫu"
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Tạo lịch từ mẫu (Tết, giỗ, Vu Lan, Trung thu, Noel…), chia việc và theo dõi tiến độ cả họ."
+msgstr "Tạo lịch từ mẫu (Tết, giỗ, Vu Lan, Trung thu, Noel…), chia việc và theo dõi tiến độ cả họ."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Tạo lịch từ mẫu có sẵn (Tết, giỗ, Vu Lan, Trung thu, Noel…): chọn dịp, chọn miền, bỏ tick việc không cần, rồi giao người lo."
+msgstr "Tạo lịch từ mẫu có sẵn (Tết, giỗ, Vu Lan, Trung thu, Noel…): chọn dịp, chọn miền, bỏ tick việc không cần, rồi giao người lo."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Tạo liên kết"
@@ -15373,6 +15655,7 @@ msgid "Tập trước"
 msgstr "Tập trước"
 
 #: src/components/SeasonToggle.tsx
+#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -15621,6 +15904,11 @@ msgstr "Tên húy / biệt hiệu"
 msgid "Tên khai sinh, kiêng gọi sau khi mất"
 msgstr "Tên khai sinh, kiêng gọi sau khi mất"
 
+#: src/components/occasions/OccasionCreate.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Tên lịch"
+msgstr "Tên lịch"
+
 #: src/pages/clan/Members.tsx
 msgid "Tên này là tên tài khoản của người ấy, hiện ở mọi dòng họ họ tham gia."
 msgstr "Tên này là tên tài khoản của người ấy, hiện ở mọi dòng họ họ tham gia."
@@ -15676,6 +15964,10 @@ msgstr "Tên và địa chỉ nhà thờ họ (từ đường)"
 msgid "Tên và mô tả dòng họ."
 msgstr "Tên và mô tả dòng họ."
 
+#: src/components/occasions/OccasionItemForm.tsx
+msgid "Tên việc"
+msgstr "Tên việc"
+
 #: src/components/QuickAddSheet.tsx
 msgid "Tên vợ / chồng"
 msgstr "Tên vợ / chồng"
@@ -15687,10 +15979,6 @@ msgstr "Tên Z → A"
 #: src/components/ShareSectionsCard.tsx
 msgid "Tên, khu vực, người an nghỉ đã mất — không có toạ độ."
 msgstr "Tên, khu vực, người an nghỉ đã mất — không có toạ độ."
-
-#: src/lib/clanHubs.ts
-msgid "Tết"
-msgstr "Tết"
 
 #: src/lib/festivals.ts
 msgid "Tết Đoan Ngọ"
@@ -15749,7 +16037,7 @@ msgstr "Tham gia"
 msgid "Tham gia dòng họ"
 msgstr "Tham gia dòng họ"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Thân mật"
 msgstr "Thân mật"
 
@@ -15876,7 +16164,7 @@ msgstr "Thất lạc"
 msgid "Thay ảnh / video cho khung này"
 msgstr "Thay ảnh / video cho khung này"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Thầy cô"
 msgstr "Thầy cô"
 
@@ -16196,6 +16484,10 @@ msgstr "Thêm vào Apple / Outlook"
 msgid "Thêm vào Google Calendar"
 msgstr "Thêm vào Google Calendar"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Thêm việc"
+msgstr "Thêm việc"
+
 #: src/components/PersonRelationsPanel.tsx
 #: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -16262,10 +16554,8 @@ msgid "Thích bài gốc"
 msgstr "Thích bài gốc"
 
 #: src/components/UpcomingEventRow.tsx
-#: src/lib/clanHubs.ts
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
-#: src/pages/clan/TetOverview.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Thiệp"
 msgstr "Thiệp"
@@ -16273,6 +16563,11 @@ msgstr "Thiệp"
 #: src/pages/KhoeCard.tsx
 msgid "Thiệp chia sẻ từ {clanName}"
 msgstr "Thiệp chia sẻ từ {clanName}"
+
+#: src/pages/clan/TetSentCards.tsx
+#: src/pages/KhoeCard.tsx
+msgid "Thiệp chúc Tết"
+msgstr "Thiệp chúc Tết"
 
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
@@ -16811,6 +17106,11 @@ msgstr "Tick <0>{0}</0> dòng họ <1>{1}</1> để dùng cho nút <2>{2}</2> �
 #: src/lib/timeline/templates.ts
 msgid "Tiễn biệt người đáng kính"
 msgstr "Tiễn biệt người đáng kính"
+
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "Tiến độ cả họ"
+msgstr "Tiến độ cả họ"
 
 #: src/components/HomeCustomizeDrawer.tsx
 #: src/pages/clan/Dashboard.tsx
@@ -17510,6 +17810,10 @@ msgstr "Toàn bộ mảnh trong bức sẽ bị xoá."
 msgid "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 msgstr "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Toàn bộ việc trong lịch này sẽ bị xoá và không khôi phục được."
+msgstr "Toàn bộ việc trong lịch này sẽ bị xoá và không khôi phục được."
+
 #: src/components/Tree3DView.tsx
 msgid "toàn cảnh"
 msgstr "toàn cảnh"
@@ -17591,6 +17895,10 @@ msgstr "Tôi đã có tài khoản"
 #: src/lib/tree/canvasModel.ts
 msgid "Tối giản"
 msgstr "Tối giản"
+
+#: src/pages/Account.tsx
+msgid "Tối hôm trước (20:00), nhắc các việc trong Lịch dịp lễ được giao cho bạn. Cần bật thông báo đẩy bên dưới và liên kết tài khoản với hồ sơ của bạn trong gia phả."
+msgstr "Tối hôm trước (20:00), nhắc các việc trong Lịch dịp lễ được giao cho bạn. Cần bật thông báo đẩy bên dưới và liên kết tài khoản với hồ sơ của bạn trong gia phả."
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Tôi là ai trong cây?"
@@ -17756,14 +18064,6 @@ msgstr "Trả lời câu hỏi: “{0}”"
 msgid "Trả lời câu khác"
 msgstr "Trả lời câu khác"
 
-#: src/pages/clan/TetOverview.tsx
-msgid "Trả lời khéo những câu hỏi hay gặp ngày Tết."
-msgstr "Trả lời khéo những câu hỏi hay gặp ngày Tết."
-
-#: src/pages/RelativeQuestions.tsx
-msgid "Trả lời khéo những câu hỏi họ hàng hay hỏi dịp Tết: lịch sự, hài hước hoặc nhẹ nhàng chuyển chủ đề."
-msgstr "Trả lời khéo những câu hỏi họ hàng hay hỏi dịp Tết: lịch sự, hài hước hoặc nhẹ nhàng chuyển chủ đề."
-
 #: src/components/gallery/GalleryScene.tsx
 msgid "Trần"
 msgstr "Trần"
@@ -17834,7 +18134,7 @@ msgid "Trạng thái:"
 msgstr "Trạng thái:"
 
 #: src/components/community/InviteCardDialog.tsx
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Trang trọng"
 msgstr "Trang trọng"
 
@@ -17853,8 +18153,8 @@ msgid "Trắng xám, nét mực đen — trang nhã"
 msgstr "Trắng xám, nét mực đen — trang nhã"
 
 #: src/pages/Account.tsx
-msgid "Tranh thuỷ mặc làm nền cho app, riêng trên thiết bị này."
-msgstr "Tranh thuỷ mặc làm nền cho app, riêng trên thiết bị này."
+msgid "Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này."
+msgstr "Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này."
 
 #: src/lib/timeline/themes.ts
 msgid "Tre xanh"
@@ -17958,6 +18258,10 @@ msgid "Trống đồng"
 msgstr "Trống đồng"
 
 #: src/components/BackgroundPicker.tsx
+msgid "Trong mùa Tết (20 tháng Chạp đến mùng 10 tháng Giêng) tự dùng hình hoa đào; hết mùa tự về như cũ. Hình bạn đã chọn ở trên luôn được ưu tiên."
+msgstr "Trong mùa Tết (20 tháng Chạp đến mùng 10 tháng Giêng) tự dùng hình hoa đào; hết mùa tự về như cũ. Hình bạn đã chọn ở trên luôn được ưu tiên."
+
+#: src/components/BackgroundPicker.tsx
 msgid "Trúc"
 msgstr "Trúc"
 
@@ -18045,6 +18349,10 @@ msgstr "Từ 20/12 đến 10/01 (âm lịch), tự tính theo lịch âm mỗi n
 #: src/lib/nextSteps.ts
 msgid "Từ bạn ngược lên các đời"
 msgstr "Từ bạn ngược lên các đời"
+
+#: src/components/BackgroundPicker.tsx
+msgid "Tự bật hình nền theo dịp"
+msgstr "Tự bật hình nền theo dịp"
 
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
@@ -18667,6 +18975,10 @@ msgstr "Về trang chủ"
 msgid "vĩ độ"
 msgstr "vĩ độ"
 
+#: src/pages/clan/TetSendCard.tsx
+msgid "Ví dụ: Cháu Minh"
+msgstr "Ví dụ: Cháu Minh"
+
 #: src/components/ApiTokenPanels.tsx
 msgid "Ví dụ: Claude trên laptop"
 msgstr "Ví dụ: Claude trên laptop"
@@ -18742,6 +19054,23 @@ msgstr "Việc cần làm"
 #: src/lib/navModel.tsx
 msgid "Việc cần làm, tra cứu, nhập & dọn dữ liệu, quản lý dòng họ."
 msgstr "Việc cần làm, tra cứu, nhập & dọn dữ liệu, quản lý dòng họ."
+
+#: src/components/occasions/OccasionItemForm.tsx
+msgid "Việc của cả họ (không giao cho một người)"
+msgstr "Việc của cả họ (không giao cho một người)"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Việc của tôi"
+msgstr "Việc của tôi"
+
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/site/SiteOccasions.tsx
+msgid "việc đã xong"
+msgstr "việc đã xong"
+
+#: src/components/occasions/OccasionCreate.tsx
+msgid "Việc trong mẫu"
+msgstr "Việc trong mẫu"
 
 #: src/components/AvatarFramePicker.tsx
 #: src/components/AvatarFramePicker.tsx
@@ -18870,7 +19199,7 @@ msgstr "Vừa khung"
 msgid "vừa xong"
 msgstr "vừa xong"
 
-#: src/pages/clan/TetGreetings.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Vui"
 msgstr "Vui"
 
@@ -18880,6 +19209,7 @@ msgid "Vùng miền"
 msgstr "Vùng miền"
 
 #: src/components/ShareCardDialog.tsx
+#: src/pages/clan/TetSendCard.tsx
 msgid "Vuông (đăng tường)"
 msgstr "Vuông (đăng tường)"
 
@@ -19046,6 +19376,7 @@ msgstr "Xem cây + đề xuất bổ sung (bạn duyệt mới vào cây). An to
 
 #: src/lib/nextSteps.ts
 #: src/pages/KhoeCard.tsx
+#: src/pages/KhoeCard.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/TetSections.tsx
 msgid "Xem cây gia phả"
@@ -19106,6 +19437,10 @@ msgstr "Xem hướng dẫn {0}"
 #: src/pages/clan/Audit.tsx
 msgid "Xem JSON diff trước/sau"
 msgstr "Xem JSON diff trước/sau"
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Xem lại các thiệp đã tạo, gửi cho ai và sao chép lại link."
+msgstr "Xem lại các thiệp đã tạo, gửi cho ai và sao chép lại link."
 
 #: src/pages/site/SiteHome.tsx
 msgid "Xem lịch"
@@ -19306,6 +19641,8 @@ msgstr "Xem việc"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
@@ -19475,6 +19812,16 @@ msgstr "Xoá khỏi canvas"
 msgid "Xoá khung"
 msgstr "Xoá khung"
 
+#: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Xoá lịch"
+msgstr "Xoá lịch"
+
+#. placeholder {0}: plan.title
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Xoá lịch “{0}”?"
+msgstr "Xoá lịch “{0}”?"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Xoá link này vĩnh viễn?"
 msgstr "Xoá link này vĩnh viễn?"
@@ -19556,6 +19903,11 @@ msgstr "Xoá từ khoá"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá video"
 msgstr "Xoá video"
+
+#. placeholder {0}: it.title
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Xoá việc “{0}”?"
+msgstr "Xoá việc “{0}”?"
 
 #. placeholder {0}: panel.profile.display_name ?? panel.profile.email ?? t`user này`
 #: src/pages/admin/Users.tsx

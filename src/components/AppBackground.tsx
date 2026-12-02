@@ -5,8 +5,10 @@ import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   backgroundSuppressed,
   backgroundUrl,
+  effectiveBackgroundId,
   useBackground,
 } from "@/lib/background";
+import { useTetSeason } from "@/lib/season";
 import { getTheme, subscribeTheme, type Theme } from "@/lib/theme";
 
 /** Trang công khai / chia sẻ giữ nền trơn (ngoài phạm vi hình nền). */
@@ -32,7 +34,10 @@ function isDark(t: Theme): boolean {
  * Thẻ vẫn đặc nên nội dung không đổi; chỉ lề, khe giữa thẻ và header/menu (bán trong suốt) lộ tranh.
  */
 export function AppBackground() {
-  const { id, dim } = useBackground();
+  const bg = useBackground();
+  const season = useTetSeason();
+  const id = effectiveBackgroundId(bg, season.active);
+  const dim = bg.dim;
   const { pathname } = useLocation();
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [theme, setLocalTheme] = useState<Theme>(() => getTheme());

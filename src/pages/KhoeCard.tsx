@@ -106,6 +106,7 @@ export default function KhoeCard() {
     retry: false,
   });
   const card = q.data?.card;
+  const greeting = q.data?.greeting;
   const clanId = q.data?.clan_id;
   const found = !!q.data;
   // Đếm một lượt xem mỗi phiên trình duyệt cho mỗi thiệp (trình quét OG không chạy JS nên không bị tính).
@@ -137,17 +138,21 @@ export default function KhoeCard() {
     }
   };
 
+  // Dòng họ công khai: trang thiệp nằm trong khung ĐẦY ĐỦ của trang dòng họ (menu thường + mục "Thiệp" sáng). Họ riêng tư: khung
+  // tối giản, chỉ một mục "Thiệp", không lộ gì ngoài tấm thiệp.
+  const siteSections = q.data?.site_sections;
+  const fullSite = !!clanId && !!siteSections;
   const ctx: SiteCtx = {
-    base: `/khoe/${token}`,
+    base: fullSite ? `/xem/clans/${clanId}` : `/khoe/${token}`,
     access: { clanId: clanId ?? "" },
     // Khung trang dòng họ chỉ cần tên họ; thiệp không có cây / mục nào khác.
     data: {
       clan_id: clanId ?? "",
       clan_name: clanName || "Dòng Họ Việt",
     } as unknown as ShareViewPayload,
-    sections: [],
+    sections: fullSite ? siteSections : [],
     canContribute: false,
-    focus: "card",
+    ...(fullSite ? { cardPage: true } : { focus: "card" as const }),
   };
 
   return (
@@ -214,17 +219,108 @@ export default function KhoeCard() {
                   />
                 </div>
                 <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5">
-                  {clanName && (
-                    <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t`Thiệp chia sẻ từ ${clanName}`}</div>
+                  {greeting ? (
+                    <div className="text-xs font-semibold uppercase tracking-wider text-accent">
+                      {t`Thiệp chúc Tết`}
+                    </div>
+                  ) : (
+                    clanName && (
+                      <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t`Thiệp chia sẻ từ ${clanName}`}</div>
+                    )
                   )}
                   <h1 className="clan-name break-words text-3xl font-bold leading-tight [overflow-wrap:anywhere]">
-                    {card.title}
+                    {greeting ? t`Bạn nhận được một tấm thiệp chúc Tết` : card.title}
                   </h1>
-                  {card.subtitle && (
+                  {greeting?.to_name && (
+                    <p className="text-base text-muted-foreground">
+                      {t`Gửi`}{" "}
+                      <span className="font-semibold text-foreground">
+                        {greeting.to_name}
+                      </span>
+                    </p>
+                  )}
+                  {greeting?.message && (
+                    <blockquote className="whitespace-pre-line break-words rounded-r-xl border-l-4 border-accent bg-card px-4 py-3 text-base leading-relaxed">
+                      {greeting.message}
+                      {greeting.from_name && (
+                        <footer className="mt-2 text-sm font-semibold text-accent">
+                          — {greeting.from_name}
+                        </footer>
+                      )}
+                    </blockquote>
+                  )}
+                  {!greeting && card.subtitle && (
                     <p className="break-words text-muted-foreground">
                       {card.subtitle}
                     </p>
                   )}
+                  {greeting ? (
+                    <>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <Button asChild size="sm" className="w-full px-3 text-sm">
+                          <a
+                            href={imageUrl}
+                            download={`thiep-${token}.png`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
+                            {t`Tải ảnh`}
+                          </a>
+                        </Button>
+                        {canNativeShare ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="w-full px-3 text-sm"
+                            onClick={() =>
+                              void navigator
+                                .share({
+                                  title: card!.title,
+                                  url: window.location.href,
+                                })
+                                .catch(() => {})
+                            }
+                          >
+                            <IconShare2 className="mr-1.5 h-4 w-4 shrink-0" />
+                            {t`Chia sẻ`}
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="w-full px-3 text-sm"
+                            onClick={() => void copy()}
+                          >
+                            <IconCopy className="mr-1.5 h-4 w-4 shrink-0" />
+                            {t`Sao chép liên kết`}
+                          </Button>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                        {canNativeShare && (
+                          <button
+                            type="button"
+                            onClick={() => void copy()}
+                            className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+                          >
+                            <IconCopy className="h-4 w-4 shrink-0" />
+                            {t`Sao chép liên kết`}
+                          </button>
+                        )}
+                        {publicTree && clanId && (
+                          <Link
+                            to={`/xem/clans/${clanId}`}
+                            className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+                          >
+                            <IconTree className="h-4 w-4 shrink-0" />
+                            {t`Xem cây gia phả`}
+                          </Link>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <>
                   <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
                     <Button asChild size="sm" className="px-3 text-sm">
                       <a
@@ -278,12 +374,30 @@ export default function KhoeCard() {
                       </Button>
                     )}
                   </div>
+                    </>
+                  )}
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
                     <IconClock className="h-4 w-4 shrink-0" />
                     {left <= 1
                       ? t`Liên kết hết hạn trong hôm nay`
                       : t`Liên kết còn ${left} ngày`}
                   </p>
+                  {greeting && (
+                    <div className="mt-1 rounded-xl border bg-card p-4">
+                      <p className="text-sm font-medium">
+                        {t`Muốn lập gia phả cho họ nhà bạn?`}
+                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {t`Lưu cây họ, nhắc ngày giỗ, gửi thiệp chúc Tết cho cả nhà — miễn phí.`}
+                      </p>
+                      <Button asChild size="sm" className="mt-3 w-full px-3 text-sm sm:w-auto">
+                        <Link to="/signup">
+                          <IconPlus className="mr-1.5 h-4 w-4 shrink-0" />
+                          {t`Tạo gia phả cho họ bạn`}
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

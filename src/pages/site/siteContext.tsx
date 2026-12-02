@@ -16,6 +16,8 @@ export interface SiteCtx {
   canContribute: boolean;
   /** Link tập trung (QR người / mộ / di sản): chỉ một mục menu, không tìm kiếm, không chuyển sang phần khác. */
   focus?: SitePageKey;
+  /** Trang thiệp trong khung đầy đủ của dòng họ công khai: menu như bình thường + mục "Thiệp" đang sáng (trỏ về chính trang này). */
+  cardPage?: boolean;
 }
 
 const Ctx = createContext<SiteCtx | null>(null);

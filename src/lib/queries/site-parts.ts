@@ -47,7 +47,11 @@ export interface KhoePayload {
   clan_id: string;
   clan_name: string | null;
   public_tree: boolean;
+  /** Dòng họ công khai: khoá share_sections đang bật (để hiện đủ menu trang dòng họ). */
+  site_sections?: string[];
   card: { title: string; subtitle: string | null; image_path: string; expires_at: string };
+  /** Thiệp chúc gửi một người (kind = greeting). */
+  greeting?: { to_name: string | null; from_name: string | null; message: string | null };
 }
 
 /** Thiệp khoe /khoe/:token — đọc qua share-view?khoe= (chỉ thiệp còn hạn; lỗi → SitePartError 404). */
@@ -172,6 +176,30 @@ export const fetchSiteHonor = (a: SiteAccess, p: { page?: number; per?: number; 
 
 export const fetchSiteEvents = (a: SiteAccess) =>
   fetchSitePart<{ items: NonNullable<import("./share-view").ShareViewPayload["events"]> }>(a, "events");
+
+export interface SiteOccasionItem {
+  id: string;
+  offset_days: number;
+  time_of_day: string | null;
+  category: string;
+  title: string;
+  note: string | null;
+  whole_clan: boolean;
+  done: boolean;
+  assignee_name: string | null;
+}
+export interface SiteOccasionPlan {
+  id: string;
+  kind: string;
+  year: number;
+  region: string | null;
+  anchor_date: string;
+  title: string;
+  items: SiteOccasionItem[];
+}
+/** Lịch dịp lễ công khai (chỉ xem): các lịch admin đã bật chia sẻ. */
+export const fetchSiteOccasions = (a: SiteAccess) =>
+  fetchSitePart<{ plans: SiteOccasionPlan[] }>(a, "occasions");
 
 export interface SiteHeritageDetail {
   id: string;

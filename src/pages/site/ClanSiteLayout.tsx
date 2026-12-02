@@ -34,6 +34,8 @@ function pageLabel(p: SitePageKey): string {
       return t`Cây gia phả`;
     case "events":
       return t`Sự kiện & giỗ`;
+    case "occasions":
+      return t`Dịp lễ`;
     case "heritage":
       return t`Di sản & tư liệu`;
     case "graves":
@@ -146,15 +148,27 @@ function GroupMenu({
 
 /** Khung chung: header + menu (máy tính: tab gạch chân; điện thoại: nút ba gạch) + footer + nút lên đầu trang. */
 export function ClanSiteLayout({ children }: { children: ReactNode }) {
-  const { base, data, sections, canContribute, focus } = useSite();
+  const { base, data, sections, canContribute, focus, cardPage } = useSite();
   const tet = useTetSeason();
   const menu: SiteMenuEntry[] = focus
     ? [{ kind: "page", page: focus }]
-    : buildSiteMenu(sections, { canContribute });
+    : cardPage
+      ? [
+          ...buildSiteMenu(sections, { canContribute }),
+          { kind: "page", page: "card" },
+        ]
+      : buildSiteMenu(sections, { canContribute });
   const routeActive = useIsActive();
   // Link tập trung chỉ có một mục nên luôn là mục đang xem (địa chỉ có thể là gốc /khoe/:token, không có đoạn con).
-  const isActive = focus ? (p: SitePageKey) => p === focus : routeActive;
+  const isActive = focus
+    ? (p: SitePageKey) => p === focus
+    : cardPage
+      ? (p: SitePageKey) => p === "card"
+      : routeActive;
   const { pathname } = useLocation();
+  // Mục "Thiệp" không có đường dẫn con dưới trang dòng họ: trỏ về chính trang thiệp đang xem.
+  const pageHref = (p: SitePageKey) =>
+    p === "card" && cardPage ? pathname : sitePagePath(base, p);
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => setMobileOpen(false), [pathname]);
   const name = data.clan_name ?? t`Dòng họ`;
@@ -190,7 +204,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
                 ) : (
                   <Link
                     key={e.page}
-                    to={sitePagePath(base, e.page)}
+                    to={pageHref(e.page)}
                     className="group inline-flex min-h-12 items-center px-3.5 text-base font-medium"
                     aria-current={isActive(e.page) ? "page" : undefined}
                   >
@@ -260,7 +274,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
                   : [
                       <MobileLink
                         key={e.page}
-                        to={sitePagePath(base, e.page)}
+                        to={pageHref(e.page)}
                         active={isActive(e.page)}
                       >
                         {pageLabel(e.page)}

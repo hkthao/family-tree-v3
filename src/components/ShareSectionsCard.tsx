@@ -26,6 +26,7 @@ export const SHARE_SECTIONS = [
   "honor",
   "mosaic",
   "profiles",
+  "occasions",
 ] as const;
 export type ShareSection = (typeof SHARE_SECTIONS)[number];
 
@@ -45,6 +46,11 @@ function sectionLabel(k: ShareSection): { title: string; hint: string } {
       return {
         title: t`Sự kiện & giỗ`,
         hint: t`Lịch giỗ và các dịp chung của dòng họ (họp họ, lễ tiết).`,
+      };
+    case "occasions":
+      return {
+        title: t`Lịch dịp lễ`,
+        hint: t`Các lịch dịp lễ (Tết, giỗ, Vu Lan…) mà bạn bật chia sẻ: việc cả họ cùng chuẩn bị, chỉ để xem.`,
       };
     case "profiles":
       return {

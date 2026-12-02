@@ -69,7 +69,7 @@ export interface ClanHubDef {
 
 export type ClanHubKey =
   | "lich"
-  | "tet"
+  | "dip-le"
   | "dong-gop"
   | "ky-uc"
   | "di-san"
@@ -108,39 +108,57 @@ export function clanHubs(): ClanHubDef[] {
       ],
     },
     {
-      key: "tet",
-      path: "tet",
-      label: t`Tết`,
-      hint: t`Đếm ngược, lời chúc, thiệp xuân và cách trả lời câu hỏi họ hàng dịp Tết Đinh Mùi 2027.`,
-      alsoActive: ["tet"],
+      key: "dip-le",
+      path: "dip-le",
+      label: t`Dịp lễ`,
+      hint: t`Đếm ngược, gửi thiệp và lời chúc cho người thân dịp Tết, Vu Lan, Trung thu, Noel…`,
+      alsoActive: ["dip-le"],
       tabs: [
         {
           id: "tong-quan",
           label: t`Tổng quan`,
-          legacyPath: "tet",
-          aliases: ["đếm ngược", "tết đinh mùi", "giao diện tết"],
+          legacyPath: "dip-le",
+          aliases: ["đếm ngược", "tết", "tết đinh mùi", "giao diện tết", "noel", "vu lan", "trung thu", "ngày lễ"],
           visible: (a) => a.isMember,
         },
         {
-          id: "chuc-tet",
-          label: t`Lời chúc`,
-          legacyPath: "tet-loi-chuc",
-          aliases: ["chúc tết", "chúc mừng năm mới", "xưng hô", "lời chúc"],
+          id: "lich",
+          label: t`Lịch`,
+          legacyPath: "dip-le-lich",
+          aliases: [
+            "lịch tết",
+            "lịch dịp lễ",
+            "việc của tôi",
+            "giỗ",
+            "thanh minh",
+            "vu lan",
+            "trung thu",
+            "noel",
+            "giáng sinh",
+            "chia việc",
+          ],
           visible: (a) => a.isMember,
         },
         {
-          id: "thiep",
-          label: t`Thiệp`,
-          legacyPath: "tet-thiep",
-          aliases: ["thiệp tết", "thiệp xuân", "thiệp chúc tết"],
+          id: "gui-thiep",
+          label: t`Gửi thiệp`,
+          legacyPath: "dip-le-gui-thiep",
+          aliases: [
+            "chúc tết",
+            "lời chúc",
+            "thiệp tết",
+            "thiệp xuân",
+            "chúc mừng năm mới",
+            "xưng hô",
+          ],
           visible: (a) => a.isMember,
         },
         {
-          id: "cau-hoi",
-          label: t`Câu hỏi họ hàng`,
-          legacyPath: "tet-cau-hoi",
-          aliases: ["bao giờ lấy chồng", "họ hàng hỏi", "trả lời khéo"],
-          visible: () => true,
+          id: "da-gui",
+          label: t`Đã gửi`,
+          legacyPath: "dip-le-da-gui",
+          aliases: ["thiệp đã gửi", "link thiệp", "thiệp đã tạo"],
+          visible: (a) => a.isMember,
         },
       ],
     },

@@ -113,8 +113,9 @@ export function TabFrame({
   children: ReactNode;
   contentClassName?: string;
 }) {
+  // overflow-clip (không phải hidden): vẫn bo góc nhưng không tạo vùng cuộn, nên phần tử `sticky` bên trong vẫn dính theo màn hình.
   return (
-    <div className="overflow-hidden rounded-lg border bg-card/40">
+    <div className="overflow-clip rounded-lg border bg-card/40">
       {bar}
       <div
         role={bar ? "tabpanel" : undefined}

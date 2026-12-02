@@ -5,13 +5,15 @@
  * phụ thuộc quyền đóng góp của link chứ không phải một khoá. `events` là khoá mới sẽ thêm ở bước migration.
  */
 
-export type SiteSectionKey = "info" | "board" | "map" | "heritage" | "graves" | "honor" | "mosaic" | "events" | "profiles";
+export type SiteSectionKey = "info" | "board" | "map" | "heritage" | "graves" | "honor" | "mosaic" | "events" | "profiles" | "occasions";
 
 export type SitePageKey =
   | "home"
   | "board"
   | "tree"
   | "events"
+  /** Lịch dịp lễ công khai (chỉ xem). */
+  | "occasions"
   | "heritage"
   | "graves"
   | "honor"
@@ -30,6 +32,7 @@ const PAGE_SECTION: Record<SitePageKey, SiteSectionKey | null> = {
   board: "board",
   tree: null,
   events: "events",
+  occasions: "occasions",
   heritage: "heritage",
   graves: "graves",
   honor: "honor",
@@ -62,7 +65,7 @@ export function buildSiteMenu(
 ): SiteMenuEntry[] {
   const vis = (p: SitePageKey) => isPageVisible(p, sections, opts);
   const out: SiteMenuEntry[] = [];
-  for (const p of ["home", "board", "tree", "events"] as const) if (vis(p)) out.push({ kind: "page", page: p });
+  for (const p of ["home", "board", "tree", "events", "occasions"] as const) if (vis(p)) out.push({ kind: "page", page: p });
   const group = SITE_GROUP_PAGES.filter(vis);
   if (group.length === 1) out.push({ kind: "page", page: group[0] });
   else if (group.length > 1) out.push({ kind: "group", pages: group });
@@ -80,6 +83,7 @@ export const SITE_PAGE_PATH: Record<SitePageKey, string> = {
   board: "bang-tin",
   tree: "cay",
   events: "su-kien",
+  occasions: "lich-dip-le",
   heritage: "di-san",
   graves: "mo-phan",
   honor: "bang-vang",

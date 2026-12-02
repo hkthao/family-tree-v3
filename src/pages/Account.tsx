@@ -45,6 +45,7 @@ import {
   getMyProfile,
   updateMyDisplayName,
   updateMyMonthlyLunarPref,
+  updateMyOccasionsPref,
   updateMyWeeklyDigestPref,
 } from "@/lib/queries/profile";
 import { sendTestPush, updateMyNotifyViaPush } from "@/lib/queries/push";
@@ -118,6 +119,12 @@ export default function Account() {
           queryClient={queryClient}
         />
 
+        <OccasionsReminderCard
+          userId={userId}
+          enabled={profile?.notify_occasions ?? true}
+          queryClient={queryClient}
+        />
+
         <MonthlyLunarCard
           userId={userId}
           enabled={profile?.notify_monthly_lunar ?? false}
@@ -167,7 +174,7 @@ export default function Account() {
           <CardHeader>
             <CardTitle>{t`Hình nền`}</CardTitle>
             <CardDescription>
-              {t`Tranh thuỷ mặc làm nền cho app, riêng trên thiết bị này.`}
+              {t`Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này.`}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -1009,6 +1016,54 @@ function WeeklyDigestCard({
               {t`Chỉ gửi khi tuần đó có nội dung. Bỏ tích để dừng.`}
             </p>
           </div>
+        </label>
+      </CardContent>
+    </Card>
+  );
+}
+
+// ─── Nhắc việc Lịch dịp lễ ────────────────────────────────────────
+
+function OccasionsReminderCard({
+  userId,
+  enabled,
+  queryClient,
+}: {
+  userId: string;
+  enabled: boolean;
+  queryClient: ReturnType<typeof useQueryClient>;
+}) {
+  const toast = useToast();
+  const m = useMutation({
+    mutationFn: (next: boolean) => updateMyOccasionsPref(userId, next),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.myProfile(userId),
+      });
+    },
+    onError: (e) =>
+      toast.error(t`Không lưu được`, { description: (e as Error).message }),
+  });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t`Nhắc việc dịp lễ`}</CardTitle>
+        <CardDescription>
+          {t`Tối hôm trước (20:00), nhắc các việc trong Lịch dịp lễ được giao cho bạn. Cần bật thông báo đẩy bên dưới và liên kết tài khoản với hồ sơ của bạn trong gia phả.`}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={enabled}
+            onChange={(e) => m.mutate(e.target.checked)}
+            disabled={m.isPending}
+            className="mt-1 h-5 w-5 accent-primary shrink-0"
+          />
+          <p className="font-medium">
+            {enabled ? t`Đang bật — nhắc việc của tôi` : t`Tắt`}
+          </p>
         </label>
       </CardContent>
     </Card>

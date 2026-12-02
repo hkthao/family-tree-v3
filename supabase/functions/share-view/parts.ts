@@ -84,6 +84,8 @@ export async function handlePart(
       return on("board") ? post(ctx, q) : off();
     case "events":
       return on("events") ? events(ctx) : off();
+    case "occasions":
+      return on("occasions") ? occasions(ctx) : off();
     case "heritage":
       return on("heritage") ? heritageList(ctx, q) : off();
     case "heritage_item":
@@ -523,6 +525,75 @@ async function events(ctx: PartCtx): Promise<PartResult> {
     .limit(500);
   if (error) return fail(500, error.message);
   return ok({ items: data ?? [] });
+}
+
+// ─── Lịch dịp lễ ───────────────────────────────────────────────────
+
+/**
+ * Chỉ các lịch admin đã bật "chia sẻ" (`public`). Chỉ ĐỌC. Mỗi việc trả: ngày lệch, giờ, loại, tên việc, ghi chú, cờ cả họ, đã xong,
+ * và tên người lo (chỉ tên — không số điện thoại, không quan hệ). Không có trường ghi chú riêng nào ngoài `note` do admin nhập cho cả họ.
+ */
+async function occasions(ctx: PartCtx): Promise<PartResult> {
+  const { data: plans, error } = await ctx.sb
+    .from("occasion_plans")
+    .select("id, kind, year, region, anchor_date, title")
+    .eq("clan_id", ctx.clanId)
+    .eq("public", true)
+    .order("anchor_date", { ascending: false })
+    .limit(12);
+  if (error) return fail(500, error.message);
+  // deno-lint-ignore no-explicit-any
+  const planRows = (plans ?? []) as any[];
+  if (planRows.length === 0) return ok({ plans: [] });
+  const { data: items, error: e2 } = await ctx.sb
+    .from("occasion_items")
+    .select(
+      "id, plan_id, offset_days, time_of_day, category, title, note, whole_clan, assignee_person_id, done",
+    )
+    .in("plan_id", planRows.map((p) => p.id))
+    .order("offset_days", { ascending: true })
+    .order("sort", { ascending: true })
+    .limit(2000);
+  if (e2) return fail(500, e2.message);
+  // deno-lint-ignore no-explicit-any
+  const itemRows = (items ?? []) as any[];
+  const ids = [
+    ...new Set(
+      itemRows
+        .map((r) => r.assignee_person_id)
+        .filter((x: string | null) => !!x),
+    ),
+  ] as string[];
+  const names = new Map<string, string>();
+  if (ids.length) {
+    const { data: ps } = await ctx.sb
+      .from("persons")
+      .select("id, full_name")
+      .eq("clan_id", ctx.clanId)
+      .in("id", ids);
+    // deno-lint-ignore no-explicit-any
+    for (const p of (ps ?? []) as any[]) names.set(p.id, p.full_name);
+  }
+  return ok({
+    plans: planRows.map((p) => ({
+      ...p,
+      items: itemRows
+        .filter((r) => r.plan_id === p.id)
+        .map((r) => ({
+          id: r.id,
+          offset_days: r.offset_days,
+          time_of_day: r.time_of_day,
+          category: r.category,
+          title: r.title,
+          note: r.note,
+          whole_clan: r.whole_clan,
+          done: r.done,
+          assignee_name: r.assignee_person_id
+            ? (names.get(r.assignee_person_id) ?? null)
+            : null,
+        })),
+    })),
+  });
 }
 
 // ─── Di sản ────────────────────────────────────────────────────────
