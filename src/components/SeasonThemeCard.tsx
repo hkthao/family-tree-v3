@@ -94,7 +94,7 @@ export function SeasonThemeCard({
         <div
           className={cn(
             "flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-3",
-            !on && "pointer-events-none opacity-40",
+            !on && "opacity-40",
           )}
         >
           <div className="flex shrink-0 pl-1.5" aria-hidden="true">
@@ -117,7 +117,18 @@ export function SeasonThemeCard({
             variant="outline"
             size="sm"
             className="px-3 text-sm"
-            onClick={() => setSeasonMode("tet")}
+            onClick={() => {
+              if (!on) {
+                toast.info(t`Giao diện theo dịp của dòng họ đang tắt`, {
+                  description: t`Bật công tắc ở trên rồi bấm Xem thử.`,
+                });
+                return;
+              }
+              setSeasonMode("tet");
+              toast.success(t`Đang xem thử giao diện Tết trên thiết bị này`, {
+                description: t`Đổi lại ở Tài khoản › Giao diện Tết.`,
+              });
+            }}
           >
             {t`Xem thử trên thiết bị này`}
           </Button>

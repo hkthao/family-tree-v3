@@ -2021,6 +2021,10 @@ msgstr "Required"
 msgid "Bật chế độ nối: nhấp lần lượt hai thẻ"
 msgstr "Turn on connect mode: click two cards in turn"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Bật công tắc ở trên rồi bấm Xem thử."
+msgstr "Turn on the switch above, then press Preview."
+
 #: src/lib/tipCatalogue.ts
 msgid "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
 msgstr "Start by creating your family tree — it takes only a few steps."
@@ -6560,6 +6564,10 @@ msgstr "Confirming…"
 msgid "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
 msgstr "Verifying the link… If you opened this page directly, please click the link in the \"Reset your Dòng Họ Việt password\" email."
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Đang xem thử giao diện Tết trên thiết bị này"
+msgstr "Previewing the Tết theme on this device"
+
 #: src/components/BranchesSection.tsx
 #: src/components/PhotoUploadField.tsx
 #: src/pages/Account.tsx
@@ -7277,6 +7285,10 @@ msgstr "Largest generation"
 #: src/pages/Account.tsx
 msgid "Đổi email"
 msgstr "Change email"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Đổi lại ở Tài khoản › Giao diện Tết."
+msgstr "Change it back in Account › Tết theme."
 
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
@@ -8225,6 +8237,10 @@ msgstr "Occasion themes"
 #: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp của dòng họ"
 msgstr "Clan occasion themes"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Giao diện theo dịp của dòng họ đang tắt"
+msgstr "The clan’s occasion themes are turned off"
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx

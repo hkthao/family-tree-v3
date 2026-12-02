@@ -2021,6 +2021,10 @@ msgstr "Bắt buộc"
 msgid "Bật chế độ nối: nhấp lần lượt hai thẻ"
 msgstr "Bật chế độ nối: nhấp lần lượt hai thẻ"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Bật công tắc ở trên rồi bấm Xem thử."
+msgstr "Bật công tắc ở trên rồi bấm Xem thử."
+
 #: src/lib/tipCatalogue.ts
 msgid "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
 msgstr "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
@@ -6560,6 +6564,10 @@ msgstr "Đang xác nhận…"
 msgid "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
 msgstr "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Đang xem thử giao diện Tết trên thiết bị này"
+msgstr "Đang xem thử giao diện Tết trên thiết bị này"
+
 #: src/components/BranchesSection.tsx
 #: src/components/PhotoUploadField.tsx
 #: src/pages/Account.tsx
@@ -7277,6 +7285,10 @@ msgstr "Đời đông nhất"
 #: src/pages/Account.tsx
 msgid "Đổi email"
 msgstr "Đổi email"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Đổi lại ở Tài khoản › Giao diện Tết."
+msgstr "Đổi lại ở Tài khoản › Giao diện Tết."
 
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
@@ -8225,6 +8237,10 @@ msgstr "Giao diện theo dịp"
 #: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp của dòng họ"
 msgstr "Giao diện theo dịp của dòng họ"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Giao diện theo dịp của dòng họ đang tắt"
+msgstr "Giao diện theo dịp của dòng họ đang tắt"
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
