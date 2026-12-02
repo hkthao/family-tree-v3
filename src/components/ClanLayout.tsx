@@ -12,7 +12,6 @@ import {
 import { HeaderActions } from "@/components/HeaderActions";
 import { AppDrawer } from "@/components/AppDrawer";
 import { BottomTabBar } from "@/components/BottomTabBar";
-import { TetBanner } from "@/components/TetBanner";
 import { PanelHost } from "@/components/panel/PanelHost";
 import {
   IconArrowLeft,
@@ -195,8 +194,6 @@ export function ClanLayout() {
           </div>
         </div>
       </header>
-
-      <TetBanner />
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       <main className="container max-w-4xl py-6 px-4 overflow-x-clip">

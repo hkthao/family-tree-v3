@@ -1,13 +1,60 @@
 import { useEffect, useState } from "react";
 
-import "@fontsource/orbitron/700.css";
-
 import { nextTetStart, splitCountdown } from "@/lib/season";
 import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// Chữ số kiểu đồng hồ điện tử (LED 7 đoạn) vẽ bằng SVG: không phụ thuộc font, ô cố định kích thước.
+// Hệ toạ độ 10 × 18, mỗi đoạn là một hình lục giác dẹt.
+const SEG_POINTS: Record<string, string> = {
+  a: "1.4,1 2.4,0 7.6,0 8.6,1 7.6,2 2.4,2",
+  b: "9,0.9 10,1.9 10,8.1 9,9.1 8,8.1 8,1.9",
+  c: "9,8.9 10,9.9 10,16.1 9,17.1 8,16.1 8,9.9",
+  d: "1.4,17 2.4,16 7.6,16 8.6,17 7.6,18 2.4,18",
+  e: "1,8.9 2,9.9 2,16.1 1,17.1 0,16.1 0,9.9",
+  f: "1,0.9 2,1.9 2,8.1 1,9.1 0,8.1 0,1.9",
+  g: "1.4,9 2.4,8 7.6,8 8.6,9 7.6,10 2.4,10",
+};
+const DIGIT_SEGMENTS: Record<string, string> = {
+  "0": "abcdef",
+  "1": "bc",
+  "2": "abdeg",
+  "3": "abcdg",
+  "4": "bcfg",
+  "5": "acdfg",
+  "6": "acdefg",
+  "7": "abc",
+  "8": "abcdefg",
+  "9": "abcdfg",
+};
+
+function LedDigit({ ch, height }: { ch: string; height: number }) {
+  const on = DIGIT_SEGMENTS[ch] ?? "";
+  return (
+    <svg
+      viewBox="0 0 10 18"
+      height={height}
+      width={(height * 10) / 18}
+      aria-hidden="true"
+      style={{ overflow: "visible" }}
+    >
+      {/* Chỉ vẽ đoạn đang sáng: bỏ các nét mờ của đoạn tắt cho số dễ đọc. */}
+      {Object.entries(SEG_POINTS)
+        .filter(([k]) => on.includes(k))
+        .map(([k, pts]) => (
+          <polygon
+            key={k}
+            points={pts}
+            fill="#ffd978"
+            style={{ filter: "drop-shadow(0 0 2px rgba(255,217,120,.85))" }}
+          />
+        ))}
+    </svg>
+  );
+}
 
 /**
  * Đồng hồ đếm ngược tới Giao thừa (0 giờ mùng 1 Tết): bốn ô NGÀY : GIỜ : PHÚT : GIÂY, số vàng trên nền đỏ sẫm,
@@ -47,6 +94,7 @@ export function TetCountdown({
     { v: p.seconds, l: t`Giây` },
   ];
   const sm = size === "sm";
+  const dh = sm ? 28 : 44; // chiều cao một chữ số (px)
   const heading = label ?? t`Đếm ngược đến Giao thừa`;
   return (
     <div
@@ -78,37 +126,43 @@ export function TetCountdown({
           >
             {i > 0 && (
               <span
-                className={cn(
-                  "font-[Orbitron,monospace] font-bold leading-none text-[#c8962e] opacity-80",
-                  sm ? "pt-2 text-[22px]" : "pt-2.5 text-[34px]",
-                )}
+                className="flex flex-col justify-center"
+                style={{ height: dh + (sm ? 16 : 22), gap: sm ? 7 : 11 }}
               >
-                :
+                <i
+                  className="block rounded-full bg-[#ffd978]"
+                  style={{
+                    width: sm ? 3 : 5,
+                    height: sm ? 3 : 5,
+                    boxShadow: "0 0 6px rgba(255,217,120,.8)",
+                  }}
+                />
+                <i
+                  className="block rounded-full bg-[#ffd978]"
+                  style={{
+                    width: sm ? 3 : 5,
+                    height: sm ? 3 : 5,
+                    boxShadow: "0 0 6px rgba(255,217,120,.8)",
+                  }}
+                />
               </span>
             )}
             <div className="text-center">
               <div
-                className={cn(
-                  "box-border flex items-center justify-center rounded-[10px] border border-[#c8962e] text-center font-[Orbitron,monospace] font-bold leading-none tracking-[0.04em] tabular-nums text-[#ffd978]",
-                  // Ô vuông cỡ CỐ ĐỊNH: số đổi mỗi giây (1 ↔ 0) không làm ô co giãn. Ngày ≥ 100 thì ô đầu rộng ra một lần.
-                  sm
-                    ? "h-10 text-[22px] " +
-                        (String(c.v).length > 2
-                          ? "min-w-[64px] px-2"
-                          : "w-[50px]")
-                    : "h-[58px] text-[34px] " +
-                        (String(c.v).length > 2
-                          ? "min-w-[96px] px-3"
-                          : "w-[76px]"),
-                )}
+                className="box-border flex items-center justify-center rounded-[10px] border border-[#c8962e]"
                 style={{
+                  gap: sm ? 4 : 6,
+                  padding: sm ? "8px 8px" : "11px 12px",
                   background: "linear-gradient(180deg,#1a0a0b,#2a0f12)",
                   boxShadow:
                     "inset 0 0 14px rgba(200,150,46,.25),0 0 18px rgba(231,200,115,.18)",
-                  textShadow: "0 0 10px rgba(255,217,120,.7)",
                 }}
               >
-                {pad(c.v)}
+                {pad(c.v)
+                  .split("")
+                  .map((ch, k) => (
+                    <LedDigit key={k} ch={ch} height={dh} />
+                  ))}
               </div>
               <div
                 className={cn(

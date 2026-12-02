@@ -7,7 +7,6 @@ import { IconChevronDown, IconPlus, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { ScrollTopButton } from "@/components/site/ScrollTopButton";
-import { TetBanner } from "@/components/TetBanner";
 import { ThemeQuickToggle } from "@/components/ThemeQuickToggle";
 import { cn } from "@/lib/utils";
 import {
@@ -164,7 +163,6 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <TetBanner className="print-hide" />
       <header className="sticky top-0 z-30 border-b bg-background print-hide">
         <div className="container max-w-6xl">
           <div className="flex min-h-16 items-center gap-x-6">

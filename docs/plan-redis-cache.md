@@ -42,7 +42,7 @@ Không dựng gì trước khi có số:
 
 ## 4. Kiến trúc đề xuất
 
-- **Một container Redis** trong stack Supabase self-host (`/root/supabase/docker-compose.override.yml`, cùng chỗ đã chứa cấu hình SMTP), nối network nội bộ `root_default` — **không publish port ra host**, không mở firewall. Edge function gọi qua tên service.
+- **Một container Redis** trong stack Supabase self-host (`<supabase-dir>/docker-compose.override.yml`, cùng chỗ đã chứa cấu hình SMTP), nối network nội bộ `root_default` — **không publish port ra host**, không mở firewall. Edge function gọi qua tên service.
 - Cấu hình: `maxmemory 128mb` (nâng lên khi có thêm việc khác), `maxmemory-policy volatile-lru` (chỉ đuổi khoá **có TTL**, nên khoá không TTL như hàng đợi/khoá cron không bị đuổi), **bật persistence** `appendonly yes` + `appendfsync everysec` với volume riêng, vì sau này Redis còn dùng cho việc khác (hàng đợi, khoá chống chạy trùng). Mọi khoá cache **bắt buộc có TTL**; khoá không TTL chỉ dành cho hàng đợi/khoá, tên theo mục đích (`ft:v1:q:*`, `ft:v1:lock:*`). Cache vẫn coi là mất được: code không được phụ thuộc vào việc khoá cache còn tồn tại. Có `requirepass` (secret qua env của edge-functions, **không** commit; theo `feedback_no_infra_in_repo`: placeholder trong repo).
 - **Client trong edge function:** thêm module `supabase/functions/_shared/cache.ts` bọc Redis (`npm:ioredis` hoặc `jsr`/`npm:redis` — chọn bản chạy được trong Edge Runtime self-host, thử trước). Giao diện nhỏ:
   - `cacheGet<T>(key)`, `cacheSet(key, value, ttlSec)`, `cacheIncr(key, ttlSec)`.

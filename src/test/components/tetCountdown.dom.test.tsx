@@ -35,8 +35,9 @@ describe("TetCountdown", () => {
       <TetCountdown now={new Date(2027, 0, 28, 9, 22, 8)} />,
     );
     expect(screen.getByRole("timer")).toBeTruthy();
-    expect(container.textContent).toContain("08"); // 8 ngày (28/1 → 6/2 là 9 ngày trừ 9h22 → 8 ngày 14h)
-    expect(container.textContent).toContain("14");
+    const label = screen.getByRole("timer").getAttribute("aria-label") ?? "";
+    expect(label).toContain("8 ngày 14 giờ");
+    expect(container.querySelectorAll("svg").length).toBe(8); // 4 ô × 2 chữ số
     rerender(<TetCountdown now={new Date(2027, 1, 6, 0, 0, 1)} />);
     expect(screen.queryByRole("timer")).toBeNull();
   });

@@ -666,10 +666,6 @@ msgstr "{d} đời quanh người làm tâm"
 msgid "{d} ngày"
 msgstr "{d} ngày"
 
-#: src/components/TetBanner.tsx
-msgid "{days, plural, other {Còn # ngày nữa đến Tết Đinh Mùi}}"
-msgstr "{days, plural, other {Còn # ngày nữa đến Tết Đinh Mùi}}"
-
 #: src/pages/clan/EditPerson.tsx
 msgid "{days} ngày trước"
 msgstr "{days} ngày trước"
@@ -4174,11 +4170,6 @@ msgstr "Chưa xác định được quan hệ — chọn nhóm người nhận b
 msgid "Chúc mừng năm mới"
 msgstr "Chúc mừng năm mới"
 
-#: src/components/TetBanner.tsx
-#: src/components/TetBanner.tsx
-msgid "Chúc mừng năm mới Đinh Mùi 2027"
-msgstr "Chúc mừng năm mới Đinh Mùi 2027"
-
 #: src/pages/clan/TetGreetings.tsx
 msgid "Chúc mừng năm mới, {call}"
 msgstr "Chúc mừng năm mới, {call}"
@@ -6715,10 +6706,6 @@ msgstr "Đề xuất sửa thông tin"
 #: src/pages/clan/Settings.tsx
 msgid "Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác."
 msgstr "Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác."
-
-#: src/components/TetBanner.tsx
-msgid "Đêm nay giao thừa — mai là mùng 1 Tết"
-msgstr "Đêm nay giao thừa — mai là mùng 1 Tết"
 
 #: src/components/TetCountdown.tsx
 msgid "Đếm ngược đến Giao thừa"
@@ -12346,10 +12333,6 @@ msgstr "Mũi tên"
 #: src/lib/festivals.ts
 msgid "Mùng 1 Tết"
 msgstr "Mùng 1 Tết"
-
-#: src/components/TetBanner.tsx
-msgid "Mùng 1 Tết — chúc mừng năm mới Đinh Mùi"
-msgstr "Mùng 1 Tết — chúc mừng năm mới Đinh Mùi"
 
 #: src/lib/festivals.ts
 msgid "Mùng 10 tháng Mười — mừng mùa màng."

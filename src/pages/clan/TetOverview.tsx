@@ -40,7 +40,7 @@ export default function TetOverview() {
         ) : (
           <>
             <TetCountdown className="rounded-xl bg-gradient-to-b from-[#1a1612] to-[#2a0f12] p-4" />
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p className="mt-3 text-sm font-medium uppercase tracking-wide text-muted-foreground">
               {t`đến mùng 1 Tết Đinh Mùi (6/2/2027)`}
             </p>
           </>
