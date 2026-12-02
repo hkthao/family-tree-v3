@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/ui/form-actions";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -61,7 +62,7 @@ export function OccasionItemForm({
 
   return (
     <form
-      className="space-y-3 rounded-xl border border-primary/40 bg-card p-3 sm:p-4"
+      className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (!valid) return;
@@ -156,25 +157,14 @@ export function OccasionItemForm({
           ]}
         />
       )}
-      <div className="flex justify-end gap-2 border-t pt-3">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="px-3 text-sm"
-          onClick={onCancel}
-        >
+      <FormActions>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {t`Huỷ`}
         </Button>
-        <Button
-          type="submit"
-          size="sm"
-          className="px-3 text-sm"
-          disabled={!valid || saving}
-        >
+        <Button type="submit" disabled={!valid || saving}>
           {saving ? t`Đang lưu…` : t`Lưu`}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

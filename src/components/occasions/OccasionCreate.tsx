@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/ui/form-actions";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -96,7 +97,7 @@ export function OccasionCreate({
     );
 
   return (
-    <div className="space-y-5 rounded-lg border bg-card p-4">
+    <div className="space-y-5">
       <div className="space-y-2">
         <h2 className="text-lg font-semibold">{t`1. Chọn dịp`}</h2>
         <div className="flex flex-wrap gap-2">
@@ -174,7 +175,7 @@ export function OccasionCreate({
               {t`(${chosen.length}/${items.length} việc, bỏ tick việc không cần)`}
             </span>
           </h2>
-          <div className="space-y-3 rounded-lg border p-3 sm:max-h-[28rem] sm:overflow-y-auto">
+          <div className="space-y-3 rounded-lg border p-3">
             {groups.map(([offset, idxs]) => (
               <div key={offset}>
                 <div className="mb-1 text-sm font-semibold text-primary">
@@ -219,20 +220,12 @@ export function OccasionCreate({
         </div>
       )}
 
-      <div className="flex justify-end gap-2 border-t pt-4">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="px-3 text-sm"
-          onClick={onCancel}
-        >
+      <FormActions>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {t`Huỷ`}
         </Button>
         <Button
           type="button"
-          size="sm"
-          className="px-3 text-sm"
           disabled={!valid || busy}
           onClick={() =>
             onCreate({
@@ -246,7 +239,7 @@ export function OccasionCreate({
         >
           {busy ? t`Đang tạo…` : t`Tạo lịch`}
         </Button>
-      </div>
+      </FormActions>
     </div>
   );
 }

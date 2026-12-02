@@ -3516,6 +3516,10 @@ msgstr "Pick father, mother, spouse and children from existing people."
 msgid "Chọn để xử lý hàng loạt"
 msgstr "Select for bulk actions"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chọn dịp, chọn miền, bỏ tick việc không cần."
+msgstr "Choose the occasion and region, untick tasks you do not need."
+
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn đủ hai người để xem kết quả."
 msgstr "Choose both people to see the result."
@@ -15190,6 +15194,7 @@ msgid "Sửa thông tin họ"
 msgstr "Edit clan info"
 
 #: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 msgid "Sửa thông tin lịch"
 msgstr "Edit calendar info"
 
@@ -15204,6 +15209,10 @@ msgstr "Edit province / city"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Sửa trực tiếp, ảnh đổi ngay. Chữ đã sửa chỉ áp cho mẫu đang chọn. Đổi người đọc, xưng hô hay chỗ đặt link sẽ không ghi đè chỗ bạn đã sửa."
 msgstr "Edit directly and the image updates right away. Edited text applies only to the selected template. Changing audience, form of address or link placement will not overwrite what you edited."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Sửa việc"
+msgstr "Edit task"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Sửa xã/phường"
@@ -15497,6 +15506,7 @@ msgstr "Create calendar"
 msgid "Tạo lịch mới"
 msgstr "New calendar"
 
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/OccasionCalendar.tsx
 msgid "Tạo lịch từ mẫu"
 msgstr "Create calendar from a template"
@@ -16250,6 +16260,7 @@ msgstr "Cards: Horizontal"
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaces.tsx
@@ -16484,6 +16495,7 @@ msgstr "Add to Apple / Outlook"
 msgid "Thêm vào Google Calendar"
 msgstr "Add to Google Calendar"
 
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/OccasionCalendar.tsx
 msgid "Thêm việc"
 msgstr "Add task"

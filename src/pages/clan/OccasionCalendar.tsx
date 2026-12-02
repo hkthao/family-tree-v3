@@ -3,12 +3,21 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { friendlyError } from "@/components/ErrorState";
-import { IconCheck, IconCopy, IconPlus } from "@/components/icons";
+import {
+  IconCalendar,
+  IconCheck,
+  IconCopy,
+  IconPencil,
+  IconPlus,
+} from "@/components/icons";
+import { FabGroup } from "@/components/FabGroup";
+import { SidePanel } from "@/components/SidePanel";
 import { OccasionCreate } from "@/components/occasions/OccasionCreate";
 import { OccasionItemForm } from "@/components/occasions/OccasionItemForm";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -81,10 +90,11 @@ export default function OccasionCalendar() {
   const confirm = useConfirm();
 
   const [planId, setPlanId] = useState<string>("");
-  const [creating, setCreating] = useState(false);
+  // Ngăn kéo đang mở: tạo lịch từ mẫu · sửa thông tin lịch · thêm / sửa một việc (id; "new" = việc mới).
+  type Panel =
+    { k: "create" } | { k: "info" } | { k: "item"; id: string | "new" } | null;
+  const [panel, setPanel] = useState<Panel>(null);
   const [offset, setOffset] = useState<number | null>(null);
-  const [editing, setEditing] = useState<string | "new" | null>(null);
-  const [editingInfo, setEditingInfo] = useState(false);
 
   const plansQ = useQuery({
     queryKey: occasionKeys.plans(clan.id),
@@ -138,8 +148,7 @@ export default function OccasionCalendar() {
   // Đổi lịch → chọn lại ngày mặc định.
   useEffect(() => {
     setOffset(null);
-    setEditing(null);
-    setEditingInfo(false);
+    setPanel(null);
   }, [plan?.id]);
 
   const offsets = useMemo(
@@ -167,7 +176,7 @@ export default function OccasionCalendar() {
     mutationFn: (v: Parameters<typeof createOccasionPlan>[0]) =>
       createOccasionPlan(v),
     onSuccess: (id) => {
-      setCreating(false);
+      setPanel(null);
       setPlanId(id);
       void qc.invalidateQueries({ queryKey: occasionKeys.plans(clan.id) });
       toast.success(t`Đã tạo lịch.`);
@@ -199,7 +208,7 @@ export default function OccasionCalendar() {
         ? addOccasionItem(plan!, v.input)
         : updateOccasionItem(v.id, v.input),
     onSuccess: () => {
-      setEditing(null);
+      setPanel(null);
       refresh();
     },
     onError: onErr,
@@ -213,7 +222,7 @@ export default function OccasionCalendar() {
     mutationFn: (patch: Parameters<typeof updateOccasionPlan>[1]) =>
       updateOccasionPlan(plan!.id, patch),
     onSuccess: () => {
-      setEditingInfo(false);
+      setPanel(null);
       refresh();
     },
     onError: onErr,
@@ -249,45 +258,136 @@ export default function OccasionCalendar() {
       </p>
     );
 
-  if (creating)
-    return (
-      <OccasionCreate
-        busy={createM.isPending}
-        onCancel={() => setCreating(false)}
-        onCreate={(v) =>
-          createM.mutate({
-            clanId: clan.id,
-            userId,
-            kind: v.kind,
-            region: v.region,
-            anchorDate: v.anchorDate,
-            title: v.title,
-            includeIdx: v.includeIdx,
-          })
-        }
-      />
-    );
+  const closePanel = () => setPanel(null);
+  const itemPanel = panel?.k === "item" ? panel : null;
+  const editingItem =
+    itemPanel && itemPanel.id !== "new"
+      ? items.find((i) => i.id === itemPanel.id)
+      : undefined;
+  const panelsEl = (
+    <>
+      <SidePanel
+        open={panel?.k === "create"}
+        title={t`Tạo lịch từ mẫu`}
+        subtitle={t`Chọn dịp, chọn miền, bỏ tick việc không cần.`}
+        onClose={closePanel}
+        size="lg"
+      >
+        <OccasionCreate
+          busy={createM.isPending}
+          onCancel={closePanel}
+          onCreate={(v) =>
+            createM.mutate({
+              clanId: clan.id,
+              userId,
+              kind: v.kind,
+              region: v.region,
+              anchorDate: v.anchorDate,
+              title: v.title,
+              includeIdx: v.includeIdx,
+            })
+          }
+        />
+      </SidePanel>
+      {plan && (
+        <>
+          <SidePanel
+            open={panel?.k === "info"}
+            title={t`Sửa thông tin lịch`}
+            subtitle={plan.title}
+            onClose={closePanel}
+          >
+            <PlanInfoForm
+              plan={plan}
+              busy={planM.isPending}
+              onSave={(patch) => planM.mutate(patch)}
+              onDelete={async () => {
+                const ok = await confirm({
+                  title: t`Xoá lịch “${plan.title}”?`,
+                  description: t`Toàn bộ việc trong lịch này sẽ bị xoá và không khôi phục được.`,
+                  destructive: true,
+                  confirmLabel: t`Xoá lịch`,
+                });
+                if (!ok) return;
+                await deleteOccasionPlan(plan.id).catch(onErr);
+                setPanel(null);
+                setPlanId("");
+                refresh();
+              }}
+              onCancel={closePanel}
+            />
+          </SidePanel>
+          <SidePanel
+            open={!!itemPanel}
+            title={editingItem ? t`Sửa việc` : t`Thêm việc`}
+            subtitle={plan.title}
+            onClose={closePanel}
+          >
+            {itemPanel && (
+              <OccasionItemForm
+                key={itemPanel.id}
+                anchor={plan.anchor_date}
+                initial={editingItem}
+                defaultOffset={editingItem?.offset_days ?? activeOffset}
+                persons={persons}
+                saving={saveItemM.isPending}
+                onCancel={closePanel}
+                onSave={(input) =>
+                  saveItemM.mutate({ id: itemPanel.id, input })
+                }
+              />
+            )}
+          </SidePanel>
+        </>
+      )}
+    </>
+  );
+  // Nút nổi (góc dưới phải): từ 2 hành động trở lên dùng nhóm nút nổi; hành động đầu là hành động chính.
+  const fabEl = canEdit ? (
+    <FabGroup
+      label={t`Thêm`}
+      actions={[
+        ...(plan
+          ? [
+              {
+                label: t`Thêm việc`,
+                icon: <IconPlus />,
+                onClick: () => setPanel({ k: "item", id: "new" }),
+              },
+            ]
+          : []),
+        {
+          label: plan ? t`Tạo lịch mới` : t`Tạo lịch từ mẫu`,
+          icon: <IconCalendar />,
+          onClick: () => setPanel({ k: "create" }),
+        },
+        ...(plan
+          ? [
+              {
+                label: t`Sửa thông tin lịch`,
+                icon: <IconPencil />,
+                onClick: () => setPanel({ k: "info" }),
+              },
+            ]
+          : []),
+      ]}
+    />
+  ) : null;
 
   if (!plan)
     return (
-      <div className="space-y-3 rounded-lg border bg-card p-6 text-center">
-        <p className="font-medium">{t`Chưa có lịch dịp lễ nào.`}</p>
-        <p className="text-sm text-muted-foreground">
-          {canEdit
-            ? t`Tạo lịch từ mẫu có sẵn (Tết, giỗ, Vu Lan, Trung thu, Noel…): chọn dịp, chọn miền, bỏ tick việc không cần, rồi giao người lo.`
-            : t`Khi quản trị dòng họ tạo lịch, các việc của cả họ sẽ hiện ở đây.`}
-        </p>
-        {canEdit && (
-          <Button
-            size="sm"
-            className="px-3 text-sm"
-            onClick={() => setCreating(true)}
-          >
-            <IconPlus className="mr-1.5 h-4 w-4" />
-            {t`Tạo lịch từ mẫu`}
-          </Button>
-        )}
-      </div>
+      <>
+        <div className="space-y-3 rounded-lg border bg-card p-6 text-center">
+          <p className="font-medium">{t`Chưa có lịch dịp lễ nào.`}</p>
+          <p className="text-sm text-muted-foreground">
+            {canEdit
+              ? t`Tạo lịch từ mẫu có sẵn (Tết, giỗ, Vu Lan, Trung thu, Noel…): chọn dịp, chọn miền, bỏ tick việc không cần, rồi giao người lo.`
+              : t`Khi quản trị dòng họ tạo lịch, các việc của cả họ sẽ hiện ở đây.`}
+          </p>
+        </div>
+        {panelsEl}
+        {fabEl}
+      </>
     );
 
   const done = items.filter((i) => i.done).length;
@@ -310,80 +410,22 @@ export default function OccasionCalendar() {
             {plan.title}
           </h2>
         </div>
-        {canEdit && (
-          <div className="flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              className="px-3 text-sm"
-              onClick={() => setEditingInfo((v) => !v)}
-            >
-              {t`Sửa thông tin lịch`}
-            </Button>
-            <Button
-              size="sm"
-              className="px-3 text-sm"
-              onClick={() => {
-                setEditing("new");
-              }}
-            >
-              <IconPlus className="mr-1.5 h-4 w-4" />
-              {t`Thêm việc`}
-            </Button>
-          </div>
-        )}
       </div>
 
-      {(plans.length > 1 || canEdit) && (
-        <div className="flex flex-wrap items-center gap-2">
-          {plans.length > 1 && (
-            <div className="w-full max-w-xs">
-              <Select
-                value={plan.id}
-                aria-label={t`Chọn lịch`}
-                onChange={(e) => setPlanId(e.target.value)}
-              >
-                {plans.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.title}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
-          {canEdit && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="px-3 text-sm"
-              onClick={() => setCreating(true)}
-            >
-              <IconPlus className="mr-1.5 h-4 w-4" />
-              {t`Tạo lịch mới`}
-            </Button>
-          )}
+      {plans.length > 1 && (
+        <div className="w-full max-w-xs">
+          <Select
+            value={plan.id}
+            aria-label={t`Chọn lịch`}
+            onChange={(e) => setPlanId(e.target.value)}
+          >
+            {plans.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title}
+              </option>
+            ))}
+          </Select>
         </div>
-      )}
-
-      {editingInfo && canEdit && (
-        <PlanInfoForm
-          plan={plan}
-          busy={planM.isPending}
-          onSave={(patch) => planM.mutate(patch)}
-          onDelete={async () => {
-            const ok = await confirm({
-              title: t`Xoá lịch “${plan.title}”?`,
-              description: t`Toàn bộ việc trong lịch này sẽ bị xoá và không khôi phục được.`,
-              destructive: true,
-              confirmLabel: t`Xoá lịch`,
-            });
-            if (!ok) return;
-            await deleteOccasionPlan(plan.id).catch(onErr);
-            setPlanId("");
-            refresh();
-          }}
-          onCancel={() => setEditingInfo(false)}
-        />
       )}
 
       {offsets.length > 0 && (
@@ -432,51 +474,28 @@ export default function OccasionCalendar() {
               {t`Lịch này chưa có việc nào.`}
             </p>
           )}
-          {dayItems.map((it) =>
-            editing === it.id ? (
-              <OccasionItemForm
-                key={it.id}
-                anchor={plan.anchor_date}
-                initial={it}
-                defaultOffset={it.offset_days}
-                persons={persons}
-                saving={saveItemM.isPending}
-                onCancel={() => setEditing(null)}
-                onSave={(input) => saveItemM.mutate({ id: it.id, input })}
-              />
-            ) : (
-              <ItemCard
-                key={it.id}
-                item={it}
-                assignee={nameOf(it.assignee_person_id)}
-                canToggle={
-                  canEdit ||
-                  (!!selfPerson && it.assignee_person_id === selfPerson)
-                }
-                canEdit={canEdit}
-                onToggle={() => toggleM.mutate({ id: it.id, done: !it.done })}
-                onEdit={() => setEditing(it.id)}
-                onDelete={async () => {
-                  const ok = await confirm({
-                    title: t`Xoá việc “${it.title}”?`,
-                    destructive: true,
-                    confirmLabel: t`Xoá`,
-                  });
-                  if (ok) delItemM.mutate(it.id);
-                }}
-              />
-            ),
-          )}
-          {editing === "new" && (
-            <OccasionItemForm
-              anchor={plan.anchor_date}
-              defaultOffset={activeOffset}
-              persons={persons}
-              saving={saveItemM.isPending}
-              onCancel={() => setEditing(null)}
-              onSave={(input) => saveItemM.mutate({ id: "new", input })}
+          {dayItems.map((it) => (
+            <ItemCard
+              key={it.id}
+              item={it}
+              assignee={nameOf(it.assignee_person_id)}
+              canToggle={
+                canEdit ||
+                (!!selfPerson && it.assignee_person_id === selfPerson)
+              }
+              canEdit={canEdit}
+              onToggle={() => toggleM.mutate({ id: it.id, done: !it.done })}
+              onEdit={() => setPanel({ k: "item", id: it.id })}
+              onDelete={async () => {
+                const ok = await confirm({
+                  title: t`Xoá việc “${it.title}”?`,
+                  destructive: true,
+                  confirmLabel: t`Xoá`,
+                });
+                if (ok) delItemM.mutate(it.id);
+              }}
             />
-          )}
+          ))}
         </div>
 
         <aside className="space-y-3">
@@ -575,6 +594,8 @@ export default function OccasionCalendar() {
           )}
         </aside>
       </div>
+      {panelsEl}
+      {fabEl}
     </div>
   );
 }
@@ -704,60 +725,42 @@ function PlanInfoForm({
   const [title, setTitle] = useState(plan.title);
   const [anchor, setAnchor] = useState(plan.anchor_date);
   return (
-    <div className="space-y-3 rounded-xl border border-primary/40 bg-card p-3 sm:p-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor="pi-title">{t`Tên lịch`}</Label>
-          <Input
-            id="pi-title"
-            value={title}
-            maxLength={120}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="pi-anchor">{t`Ngày chính`}</Label>
-          <DatePicker
-            id="pi-anchor"
-            value={anchor}
-            onChange={(iso) => iso && setAnchor(iso)}
-          />
-        </div>
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <Label htmlFor="pi-title">{t`Tên lịch`}</Label>
+        <Input
+          id="pi-title"
+          value={title}
+          maxLength={120}
+          onChange={(e) => setTitle(e.target.value)}
+        />
       </div>
-      <p className="text-xs text-muted-foreground">
-        {t`Đổi ngày chính thì mọi việc dời theo (các việc tính lệch so với ngày này).`}
-      </p>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="border-destructive/40 px-3 text-sm text-destructive"
-          onClick={onDelete}
-        >
+      <div className="space-y-1.5">
+        <Label htmlFor="pi-anchor">{t`Ngày chính`}</Label>
+        <DatePicker
+          id="pi-anchor"
+          value={anchor}
+          onChange={(iso) => iso && setAnchor(iso)}
+        />
+        <p className="text-xs text-muted-foreground">
+          {t`Đổi ngày chính thì mọi việc dời theo (các việc tính lệch so với ngày này).`}
+        </p>
+      </div>
+      <FormActions>
+        <Button type="button" variant="destructive" onClick={onDelete}>
           {t`Xoá lịch`}
         </Button>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="px-3 text-sm"
-            onClick={onCancel}
-          >
-            {t`Huỷ`}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            className="px-3 text-sm"
-            disabled={busy || !title.trim()}
-            onClick={() => onSave({ title: title.trim(), anchor_date: anchor })}
-          >
-            {busy ? t`Đang lưu…` : t`Lưu`}
-          </Button>
-        </div>
-      </div>
+        <Button type="button" variant="outline" onClick={onCancel}>
+          {t`Huỷ`}
+        </Button>
+        <Button
+          type="button"
+          disabled={busy || !title.trim()}
+          onClick={() => onSave({ title: title.trim(), anchor_date: anchor })}
+        >
+          {busy ? t`Đang lưu…` : t`Lưu`}
+        </Button>
+      </FormActions>
     </div>
   );
 }

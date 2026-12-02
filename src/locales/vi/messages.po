@@ -3516,6 +3516,10 @@ msgstr "Chọn cha, mẹ, vợ/chồng, con từ danh sách người đã có."
 msgid "Chọn để xử lý hàng loạt"
 msgstr "Chọn để xử lý hàng loạt"
 
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Chọn dịp, chọn miền, bỏ tick việc không cần."
+msgstr "Chọn dịp, chọn miền, bỏ tick việc không cần."
+
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn đủ hai người để xem kết quả."
 msgstr "Chọn đủ hai người để xem kết quả."
@@ -15190,6 +15194,7 @@ msgid "Sửa thông tin họ"
 msgstr "Sửa thông tin họ"
 
 #: src/pages/clan/OccasionCalendar.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 msgid "Sửa thông tin lịch"
 msgstr "Sửa thông tin lịch"
 
@@ -15204,6 +15209,10 @@ msgstr "Sửa tỉnh/thành"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Sửa trực tiếp, ảnh đổi ngay. Chữ đã sửa chỉ áp cho mẫu đang chọn. Đổi người đọc, xưng hô hay chỗ đặt link sẽ không ghi đè chỗ bạn đã sửa."
 msgstr "Sửa trực tiếp, ảnh đổi ngay. Chữ đã sửa chỉ áp cho mẫu đang chọn. Đổi người đọc, xưng hô hay chỗ đặt link sẽ không ghi đè chỗ bạn đã sửa."
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Sửa việc"
+msgstr "Sửa việc"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Sửa xã/phường"
@@ -15497,6 +15506,7 @@ msgstr "Tạo lịch"
 msgid "Tạo lịch mới"
 msgstr "Tạo lịch mới"
 
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/OccasionCalendar.tsx
 msgid "Tạo lịch từ mẫu"
 msgstr "Tạo lịch từ mẫu"
@@ -16250,6 +16260,7 @@ msgstr "Thẻ: Ngang"
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaces.tsx
@@ -16484,6 +16495,7 @@ msgstr "Thêm vào Apple / Outlook"
 msgid "Thêm vào Google Calendar"
 msgstr "Thêm vào Google Calendar"
 
+#: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/OccasionCalendar.tsx
 msgid "Thêm việc"
 msgstr "Thêm việc"
