@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 import { track } from "@/lib/analytics";
+import { setClanSeasonPolicy } from "@/lib/season";
 import { fetchPublicClanView, fetchShareView } from "@/lib/queries/share-view";
 import { isPageVisible, isSiteScope, SITE_PAGE_PATH, type SitePageKey } from "@/lib/siteSections";
 
@@ -49,6 +50,13 @@ export default function ClanSiteRoot() {
     if (!token) track("public_clan_viewed");
     else track("share_viewed", { scope });
   }, [scope, token]);
+
+  // Admin tắt "Giao diện theo dịp" thì trang chia sẻ dùng giao diện mặc định.
+  const seasonTheme = data?.season_theme;
+  useEffect(() => {
+    setClanSeasonPolicy(seasonTheme);
+    return () => setClanSeasonPolicy("auto");
+  }, [seasonTheme]);
 
   if (isLoading) return <p className="p-8 text-center text-muted-foreground">{t`Đang tải…`}</p>;
   if (error || !data || !isSiteScope(data.scope)) {

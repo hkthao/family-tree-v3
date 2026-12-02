@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { daysToTet, daysUntilNextTet, isTetSeasonDate, seasonActive } from "@/lib/season";
+import {
+  setClanSeasonPolicy,
+  daysToTet,
+  daysUntilNextTet,
+  isTetSeasonDate,
+  seasonActive,
+} from "@/lib/season";
 
 // Mùng 1 Tết Đinh Mùi = 6/2/2027 (thứ Bảy).
 describe("season Tết", () => {
@@ -27,5 +33,15 @@ describe("season Tết", () => {
     expect(daysUntilNextTet(new Date(2026, 11, 2))).toBe(66); // 2/12/2026 → 6/2/2027
     expect(daysUntilNextTet(new Date(2027, 1, 6))).toBe(0);
     expect(daysUntilNextTet(new Date(2027, 1, 20))).toBeGreaterThan(300); // sau Tết → Tết năm sau
+  });
+  it("admin dòng họ tắt giao diện theo dịp thì thắng cả chế độ ép bật", () => {
+    const inSeason = new Date(2027, 1, 6);
+    setClanSeasonPolicy("off");
+    expect(seasonActive("auto", inSeason)).toBe(false);
+    expect(seasonActive("tet", inSeason)).toBe(false);
+    setClanSeasonPolicy("auto");
+    expect(seasonActive("auto", inSeason)).toBe(true);
+    setClanSeasonPolicy(undefined);
+    expect(seasonActive("tet", new Date(2026, 11, 2))).toBe(true);
   });
 });

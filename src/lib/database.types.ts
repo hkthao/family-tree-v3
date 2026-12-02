@@ -1080,6 +1080,7 @@ export type Database = {
           share_og_style: string | null
           share_og_updated_at: string | null
           share_sections: string[]
+          season_theme: string
           share_show_living: boolean
           tree_default_depth: number
           updated_at: string
@@ -1116,6 +1117,7 @@ export type Database = {
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
+          season_theme?: string
           share_show_living?: boolean
           tree_default_depth?: number
           updated_at?: string
@@ -1152,6 +1154,7 @@ export type Database = {
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
+          season_theme?: string
           share_show_living?: boolean
           tree_default_depth?: number
           updated_at?: string

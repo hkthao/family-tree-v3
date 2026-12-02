@@ -191,7 +191,7 @@ Deno.serve(async (req) => {
   // ---- 2b. Fetch clan-level toggles that affect masking + display ----
   const { data: clanRow } = await sb
     .from("clans")
-    .select("name, description, hide_photos_in_share, share_show_living, generation_offset, share_sections, share_og_path, share_og_updated_at")
+    .select("name, description, hide_photos_in_share, share_show_living, season_theme, generation_offset, share_sections, share_og_path, share_og_updated_at")
     .eq("id", link.clan_id)
     .maybeSingle();
   const hidePhotos = !!clanRow?.hide_photos_in_share;
@@ -677,6 +677,7 @@ Deno.serve(async (req) => {
       : undefined,
     generation_offset: generationOffset,
     share_show_living: showLiving,
+    season_theme: clanRow?.season_theme === "off" ? "off" : "auto",
     persons: masked,
     families: scopedFamilies,
     resting_places: restingPlaces,

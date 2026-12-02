@@ -85,8 +85,24 @@ export function splitCountdown(ms: number): CountdownParts {
   };
 }
 
+/**
+ * Quản trị dòng họ có thể TẮT giao diện theo dịp (clans.season_theme = "off"): khi đó app và trang chia sẻ của họ
+ * dùng giao diện mặc định, thắng cả lựa chọn "Luôn bật" của từng người. Đặt bởi ClanLayout / ClanSiteRoot theo dòng họ đang xem.
+ */
+export type ClanSeasonPolicy = "auto" | "off";
+let clanPolicy: ClanSeasonPolicy = "auto";
+
+export function setClanSeasonPolicy(p: ClanSeasonPolicy | null | undefined) {
+  const next: ClanSeasonPolicy = p === "off" ? "off" : "auto";
+  if (next === clanPolicy) return;
+  clanPolicy = next;
+  apply();
+  for (const l of listeners) l();
+}
+
 /** Áp dụng chế độ cho một ngày: có bật giao diện Tết hay không. */
 export function seasonActive(mode: SeasonMode, date: Date): boolean {
+  if (clanPolicy === "off") return false;
   if (mode === "tet") return true;
   if (mode === "off") return false;
   return isTetSeasonDate(date);
@@ -139,9 +155,15 @@ export function useSeasonMode(): SeasonMode {
   return useSyncExternalStore(subscribe, getSeasonMode, () => "auto");
 }
 
+function getClanPolicy(): ClanSeasonPolicy {
+  return clanPolicy;
+}
+
 /** Trạng thái mùa Tết cho giao diện: có đang bật không + còn mấy ngày (null khi ép bật ngoài mùa). */
 export function useTetSeason(): { active: boolean; days: number | null } {
   const m = useSeasonMode();
+  // Đăng ký theo chính sách của dòng họ để đổi (admin tắt/bật) là giao diện cập nhật ngay.
+  useSyncExternalStore(subscribe, getClanPolicy, () => "auto");
   const now = new Date();
   return { active: seasonActive(m, now), days: daysToTet(now) };
 }

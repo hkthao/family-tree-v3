@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ClanAvatarFrameProvider } from "@/components/PersonAvatar";
 import {
   Link,
@@ -26,6 +26,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { setClanSeasonPolicy } from "@/lib/season";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
 import { useClanRealtime } from "@/hooks/useClanRealtime";
 import { useCompletionMilestone } from "@/hooks/useCompletionMilestone";
@@ -70,6 +71,13 @@ export function ClanLayout() {
   // without manual refresh. Idempotent — running parallel to the
   // RefreshButton, not in place of it.
   useClanRealtime(clanId, clan?.data_version);
+
+  // Admin tắt "Giao diện theo dịp" thì cả app của dòng họ này dùng giao diện mặc định (thôi áp khi rời dòng họ).
+  const seasonTheme = clan?.season_theme;
+  useEffect(() => {
+    setClanSeasonPolicy(seasonTheme);
+    return () => setClanSeasonPolicy("auto");
+  }, [seasonTheme]);
 
   if (!clanId) return <Navigate to="/clans" replace />;
 

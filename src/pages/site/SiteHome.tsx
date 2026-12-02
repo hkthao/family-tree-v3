@@ -12,7 +12,6 @@ import {
   IconTree,
 } from "@/components/icons";
 import { ProvinceMap } from "@/components/ProvinceMap";
-import { TetCountdown } from "@/components/TetCountdown";
 import { UpcomingEventList } from "@/components/UpcomingEventList";
 import { Button } from "@/components/ui/button";
 import { HERITAGE_CATEGORY_LABEL } from "@/lib/queries/heritage";
@@ -37,6 +36,7 @@ import { cn } from "@/lib/utils";
 import { coverFallbackClass, formatPostDate, postTypeLabel } from "./postUi";
 import { PostCover } from "./SiteBoard";
 import { useSite } from "./siteContext";
+import { TetHero } from "./TetSections";
 
 const vnd = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)} đ`;
 
@@ -152,6 +152,30 @@ export default function SiteHome() {
 
   return (
     <>
+      {tet.active ? (
+        <>
+          <TetHero
+            base={base}
+            clanName={data.clan_name ?? t`Dòng họ`}
+            total={total}
+            generations={generations}
+            rootName={root?.full_name ?? null}
+            eventsOn={on("events")}
+          />
+          {facts.length > 0 && (
+            <div className="container max-w-6xl pt-8">
+              <dl className="grid w-full grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+                {facts.map(([k, v]) => (
+                  <div key={k} className="flex min-w-0 gap-2">
+                    <dt className="shrink-0 text-muted-foreground">{k}:</dt>
+                    <dd className="min-w-0 break-words">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </>
+      ) : (
       <section className="max-sm:px-4 max-sm:pt-4 sm:border-b sm:bg-card">
         <div className="container flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-8 py-12 max-sm:max-w-none max-sm:gap-y-6 max-sm:rounded-2xl max-sm:border max-sm:bg-card max-sm:p-5">
           <div className="min-w-0 flex-[1_1_30rem]">
@@ -163,9 +187,6 @@ export default function SiteHome() {
               <p className="mb-5 max-w-2xl whitespace-pre-line break-words text-left text-muted-foreground sm:text-justify">
                 {info.data.description}
               </p>
-            )}
-            {tet.active && (
-              <TetCountdown className="mb-5 rounded-xl border border-[#c8962e]/50 bg-gradient-to-b from-[#1a1612] to-[#2a0f12] p-4 max-sm:p-3" />
             )}
             <Button asChild size="sm" className="px-3 text-sm">
               <Link to={sitePagePath(base, "tree")}>
@@ -194,6 +215,7 @@ export default function SiteHome() {
           )}
         </div>
       </section>
+      )}
 
       <div className="container flex max-w-6xl flex-col gap-12 py-10">
         {upcoming.length > 0 && (

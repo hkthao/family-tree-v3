@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { SeasonThemeCard } from "@/components/SeasonThemeCard";
 import { ShareSectionsCard } from "@/components/ShareSectionsCard";
 import { PageHeader } from "@/components/PageHeader";
 import { CsvExportButton } from "@/components/CsvExportButton";
@@ -128,6 +129,12 @@ export default function Settings({
           <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
           <ShareSectionsCard clanId={clan.id} />
+
+          <SeasonThemeCard
+            clanId={clan.id}
+            userId={userId}
+            value={clan.season_theme}
+          />
         </>
       )}
 

@@ -7,6 +7,7 @@ import { IconChevronDown, IconPlus, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { ScrollTopButton } from "@/components/site/ScrollTopButton";
+import { useTetSeason } from "@/lib/season";
 import { ThemeQuickToggle } from "@/components/ThemeQuickToggle";
 import { cn } from "@/lib/utils";
 import {
@@ -20,6 +21,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { SiteSearch } from "./SiteSearch";
 
 import { SiteNotices } from "./SiteNotices";
+import { TetFooterBackdrop, TetGoldLine, TetGreeting } from "./TetSections";
 import { useSite } from "./siteContext";
 
 function pageLabel(p: SitePageKey): string {
@@ -145,6 +147,7 @@ function GroupMenu({
 /** Khung chung: header + menu (máy tính: tab gạch chân; điện thoại: nút ba gạch) + footer + nút lên đầu trang. */
 export function ClanSiteLayout({ children }: { children: ReactNode }) {
   const { base, data, sections, canContribute, focus } = useSite();
+  const tet = useTetSeason();
   const menu: SiteMenuEntry[] = focus
     ? [{ kind: "page", page: focus }]
     : buildSiteMenu(sections, { canContribute });
@@ -268,6 +271,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
           )}
         </div>
       </header>
+      {tet.active && <TetGoldLine />}
 
       <SiteNotices />
 
@@ -314,74 +318,86 @@ function SiteFooter({ name }: { name: string }) {
     .flatMap((e) => (e.kind === "group" ? e.pages : [e.page]))
     .filter((p) => p !== "home");
   const explore = pages.filter((p) => p !== "contribute");
+  const tet = useTetSeason();
   return (
-    <footer className="border-t bg-background print-hide">
-      <div className="container grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div className="min-w-0">
-          <Link
-            to={base}
-            className="clan-name inline-flex max-w-full items-center gap-2.5 text-lg font-bold"
-          >
-            <AppLogo size={28} className="shrink-0 rounded" />
-            <span className="break-words">{name}</span>
-          </Link>
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t`Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về.`}</p>
-          <Button
-            asChild
-            size="sm"
-            variant="outline"
-            className="mt-4 px-3 text-sm"
-          >
+    <footer
+      className={cn(
+        "print-hide",
+        tet.active
+          ? "dark relative overflow-hidden bg-background text-foreground"
+          : "border-t bg-background",
+      )}
+    >
+      {tet.active && <TetFooterBackdrop />}
+      <div className="relative">
+        {tet.active && <TetGreeting />}
+        <div className="container grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
             <Link
-              to="/signup"
-              onClick={() =>
-                track("share_cta_click", {
-                  mode: access.token ? "token" : "public_clan",
-                })
-              }
+              to={base}
+              className="clan-name inline-flex max-w-full items-center gap-2.5 text-lg font-bold"
             >
-              <IconPlus className="mr-1.5 h-4 w-4" />
-              {t`Tạo gia phả cho họ bạn`}
+              <AppLogo size={28} className="shrink-0 rounded" />
+              <span className="break-words">{name}</span>
             </Link>
-          </Button>
-        </div>
-        <nav aria-label={t`Khám phá`} className="min-w-0">
-          <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{t`Khám phá`}</div>
-          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-            {explore.map((p) => (
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t`Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về.`}</p>
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="mt-4 px-3 text-sm"
+            >
               <Link
-                key={p}
-                to={sitePagePath(base, p)}
+                to="/signup"
+                onClick={() =>
+                  track("share_cta_click", {
+                    mode: access.token ? "token" : "public_clan",
+                  })
+                }
+              >
+                <IconPlus className="mr-1.5 h-4 w-4" />
+                {t`Tạo gia phả cho họ bạn`}
+              </Link>
+            </Button>
+          </div>
+          <nav aria-label={t`Khám phá`} className="min-w-0">
+            <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{t`Khám phá`}</div>
+            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+              {explore.map((p) => (
+                <Link
+                  key={p}
+                  to={sitePagePath(base, p)}
+                  className="flex min-h-9 items-center text-sm text-muted-foreground hover:text-foreground"
+                >
+                  {pageLabel(p)}
+                </Link>
+              ))}
+            </div>
+          </nav>
+          <nav aria-label={t`Tham gia`} className="flex min-w-0 flex-col">
+            <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{t`Tham gia`}</div>
+            {canContribute && !focus && (
+              <Link
+                to={sitePagePath(base, "contribute")}
                 className="flex min-h-9 items-center text-sm text-muted-foreground hover:text-foreground"
               >
-                {pageLabel(p)}
+                {t`Cùng đóng góp`}
               </Link>
-            ))}
-          </div>
-        </nav>
-        <nav aria-label={t`Tham gia`} className="flex min-w-0 flex-col">
-          <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{t`Tham gia`}</div>
-          {canContribute && !focus && (
+            )}
             <Link
-              to={sitePagePath(base, "contribute")}
+              to="/login"
               className="flex min-h-9 items-center text-sm text-muted-foreground hover:text-foreground"
             >
-              {t`Cùng đóng góp`}
+              {t`Đăng nhập`}
             </Link>
-          )}
-          <Link
-            to="/login"
-            className="flex min-h-9 items-center text-sm text-muted-foreground hover:text-foreground"
-          >
-            {t`Đăng nhập`}
-          </Link>
-        </nav>
-      </div>
-      <div className="container flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t py-4 pb-7 text-xs text-muted-foreground">
-        <span className="min-w-0 break-words">
-          © {new Date().getFullYear()} {name}
-        </span>
-        <span>{t`Làm bằng Dòng Họ Việt`}</span>
+          </nav>
+        </div>
+        <div className="container flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t py-4 pb-7 text-xs text-muted-foreground">
+          <span className="min-w-0 break-words">
+            © {new Date().getFullYear()} {name}
+          </span>
+          <span>{t`Làm bằng Dòng Họ Việt`}</span>
+        </div>
       </div>
     </footer>
   );
