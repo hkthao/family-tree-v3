@@ -30,7 +30,7 @@ export const SHARE_SECTIONS = [
 ] as const;
 export type ShareSection = (typeof SHARE_SECTIONS)[number];
 
-function sectionLabel(k: ShareSection): { title: string; hint: string } {
+export function sectionLabel(k: ShareSection): { title: string; hint: string } {
   switch (k) {
     case "info":
       return {

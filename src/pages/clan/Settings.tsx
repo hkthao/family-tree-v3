@@ -4,7 +4,7 @@ import { Navigate, useLocation } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SeasonThemeCard } from "@/components/SeasonThemeCard";
-import { ShareSectionsCard } from "@/components/ShareSectionsCard";
+import { PublicSharingCard } from "@/components/PublicSharingCard";
 import { PageHeader } from "@/components/PageHeader";
 import { CsvExportButton } from "@/components/CsvExportButton";
 import { GedcomButtons } from "@/components/GedcomButtons";
@@ -76,15 +76,12 @@ export default function Settings({
   const mutation = useMutation({
     mutationFn: () =>
       updateClan(clan.id, {
-        visibility: values.visibility,
+        // Riêng tư/Công khai, phần người ngoài xem, người còn sống, ảnh: lưu ở thẻ "Trang chia sẻ & người xem công khai".
         avatar_frame: values.avatar_frame,
-        hide_photos_in_share: values.hide_photos_in_share,
         generation_offset: values.root_is_gen_zero ? 1 : 0,
         display_death_details: values.display_death_details,
         display_living_full_dob: values.display_living_full_dob,
         tree_default_depth: values.tree_default_depth,
-        share_show_living: values.share_show_living,
-        public_show_tree: values.public_show_tree,
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -128,7 +125,7 @@ export default function Settings({
         <>
           <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
-          <ShareSectionsCard clanId={clan.id} />
+          <PublicSharingCard clan={clan} userId={userId} />
 
           <SeasonThemeCard
             clanId={clan.id}
@@ -158,9 +155,9 @@ export default function Settings({
           <ClanDisplayGroup
             value={values}
             onChange={setValues}
-            withVisibility
+            internalOnly
             defaultOpen
-            desc={t`Riêng tư / công khai, phần người ngoài được xem, viền avatar. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+            desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
             footer={
               <>
                 {mutation.error && (

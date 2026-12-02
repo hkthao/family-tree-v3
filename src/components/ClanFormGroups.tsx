@@ -100,6 +100,7 @@ export function ClanDisplayGroup({
   value,
   onChange,
   withVisibility,
+  internalOnly,
   step,
   desc,
   defaultOpen,
@@ -108,6 +109,8 @@ export function ClanDisplayGroup({
   value: ClanFormValues;
   onChange: (next: ClanFormValues) => void;
   withVisibility?: boolean;
+  /** Trang Cài đặt: chỉ phần hiển thị NỘI BỘ (viền avatar, số đời, ngày giỗ…) — phần người ngoài xem nằm ở thẻ "Trang chia sẻ & người xem công khai". */
+  internalOnly?: boolean;
   step?: number;
   desc: string;
   defaultOpen?: boolean;
@@ -117,7 +120,7 @@ export function ClanDisplayGroup({
   return (
     <FormGroup
       step={step}
-      title={t`Hiển thị & quyền xem`}
+      title={internalOnly ? t`Cách hiển thị` : t`Hiển thị & quyền xem`}
       desc={desc}
       collapsible
       defaultOpen={defaultOpen}
@@ -134,7 +137,7 @@ export function ClanDisplayGroup({
       <ClanDisplayFields
         value={value}
         onChange={onChange}
-        part={withVisibility ? "all" : "rest"}
+        part={internalOnly ? "internal" : withVisibility ? "all" : "rest"}
       />
     </FormGroup>
   );

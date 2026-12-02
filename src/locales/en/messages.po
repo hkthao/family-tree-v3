@@ -1211,6 +1211,7 @@ msgid "Ẩn"
 msgstr "Hide"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Ẩn ảnh thật khi xem qua link công khai"
 msgstr "Hide real photos when viewed through a public link"
 
@@ -2534,6 +2535,7 @@ msgid "Cách góp"
 msgstr "How to contribute"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormGroups.tsx
 msgid "Cách hiển thị"
 msgstr "Display mode"
 
@@ -2879,6 +2881,7 @@ msgid "Cây gia phả {0}"
 msgstr "{0} family tree"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Cây gia phả & Danh bạ"
 msgstr "Family tree & People"
 
@@ -3027,6 +3030,7 @@ msgstr "grandchild, cousin, visitor…"
 
 #: src/components/ClanFormFields.tsx
 #: src/components/InlawFamilyCard.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Chế độ hiển thị"
 msgstr "Visibility"
 
@@ -3255,6 +3259,7 @@ msgid "Chỉ số người theo tỉnh — không lộ địa chỉ hay tên."
 msgstr "Only the number of people per province — no addresses or names."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Chỉ thành viên được mời xem được."
 msgstr "Only invited members can view it."
 
@@ -3494,6 +3499,10 @@ msgstr "Select {lower}…"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chọn {title}"
 msgstr "Select {title}"
+
+#: src/components/PublicSharingCard.tsx
+msgid "Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả."
+msgstr "Choose who can see the clan and which parts. Applies to the public share page and to share links (/share/…). By default nothing is shared beyond the family tree."
 
 #: src/components/community/MemoryForm.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -4710,6 +4719,7 @@ msgstr "public"
 
 #: src/components/AnnouncementPanel.tsx
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Config.tsx
@@ -5268,6 +5278,7 @@ msgstr "Mosaic saved"
 msgid "Đã lưu cách duyệt đóng góp"
 msgstr "Review mode saved"
 
+#: src/components/PublicSharingCard.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Đã lưu cài đặt"
 msgstr "Settings saved"
@@ -6149,6 +6160,7 @@ msgstr "Excluding…"
 #: src/components/HistoricalKindCard.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
@@ -10249,6 +10261,7 @@ msgstr "Could not get the location (permission needed)"
 #: src/components/BoardPostForm.tsx
 #: src/components/BookTextsSection.tsx
 #: src/components/HistoricalKindCard.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/SeasonThemeCard.tsx
 #: src/components/ShareSectionsCard.tsx
@@ -11172,6 +11185,7 @@ msgid "Link chỉ xem, không cần đăng nhập"
 msgstr "View-only link, no sign-in needed"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Link chia sẻ: cho xem thông tin người còn sống"
 msgstr "Share links: show details of living people"
 
@@ -11722,6 +11736,7 @@ msgstr "Save book text"
 msgid "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
 msgstr "Save, then keep adding other people (keeps the gender)"
 
+#: src/components/PublicSharingCard.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/SubscriptionSettings.tsx
 #: src/pages/clan/BookInfo.tsx
@@ -11831,6 +11846,7 @@ msgid "Mặc định có thành viên"
 msgstr "With members by default"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý."
 msgstr "By default living people show only name and generation. Turn on to let people viewing via a share link also see birth date and photo (photos still follow the “Hide real photos” option below). Only turn on when the whole clan agrees."
 
@@ -12473,6 +12489,7 @@ msgid "Mọi tài khoản"
 msgstr "All accounts"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm."
 msgstr "Any signed-in account can view it; sensitive information about living people is hidden."
 
@@ -13278,6 +13295,10 @@ msgstr "A son of the family sets out to serve his country."
 msgid "Người còn sống"
 msgstr "Living person"
 
+#: src/components/PublicSharingCard.tsx
+msgid "Người còn sống & ảnh"
+msgstr "Living people & photos"
+
 #: src/pages/clan/People.tsx
 msgid "người còn thiếu thông tin"
 msgstr "people missing info"
@@ -13445,6 +13466,10 @@ msgstr "This person is alive: contributions are visible to clan members only, no
 msgid "Người này là ai trong gia phả?"
 msgstr "Who is this in the family tree?"
 
+#: src/components/PublicSharingCard.tsx
+msgid "Người ngoài họ được xem"
+msgstr "What outsiders can see"
+
 #: src/pages/clan/TetSendCard.tsx
 #: src/pages/clan/TetSendCard.tsx
 msgid "Người nhận"
@@ -13501,6 +13526,7 @@ msgid "Người trẻ"
 msgstr "Young people"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
 msgstr "People who enter through the link see only the default avatar (male / female). Signed-in members still see the real photo."
 
@@ -14639,16 +14665,13 @@ msgid "Rằm tháng Tư — ngày Đức Phật đản sinh."
 msgstr "Full moon of the 4th lunar month — the Buddha's birthday."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Riêng tư"
 msgstr "Private"
-
-#: src/pages/clan/Settings.tsx
-msgid "Riêng tư / công khai, phần người ngoài được xem, viền avatar. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
-msgstr "Private / public, what outsiders can see, avatar frame. Name, description and the family book are edited on the “Details & Family book” page."
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Rộng (cm)"
@@ -18134,6 +18157,10 @@ msgstr "White"
 msgid "Trang 'Việc cần làm' tự dò chỗ thiếu năm sinh / cha mẹ — cả họ cùng bổ sung dần."
 msgstr "The 'To-do' page automatically finds missing birth years / parents — the whole clan fills them in gradually."
 
+#: src/components/PublicSharingCard.tsx
+msgid "Trang chia sẻ & người xem công khai"
+msgstr "Share page & public viewers"
+
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang chủ"
@@ -19144,6 +19171,10 @@ msgstr "Avatar frame"
 msgid "Viền avatar cả dòng họ"
 msgstr "Avatar frame for the whole clan"
 
+#: src/pages/clan/Settings.tsx
+msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+msgstr "Avatar frame, generation numbering, death anniversaries and the default number of generations on the tree. Who can see what is chosen in the “Share page & public viewers” card. The name, description and family book are edited on the “Info & Family book” page."
+
 #: src/lib/pageTitle.ts
 msgid "Viết bài"
 msgstr "Write a post"
@@ -19453,8 +19484,13 @@ msgid "Xem cây gia phả và cùng vun đắp dòng họ của bạn."
 msgstr "View the family tree and help build your clan together."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn)."
 msgstr "View the family tree and member list (sensitive information about living people is still hidden)."
+
+#: src/components/PublicSharingCard.tsx
+msgid "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn). Cần chọn chế độ Công khai ở trên."
+msgstr "See the family tree and member list (sensitive information of living people stays hidden). Needs Public mode above."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Xem cây tự xếp"

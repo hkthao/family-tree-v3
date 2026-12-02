@@ -1211,6 +1211,7 @@ msgid "Ẩn"
 msgstr "Ẩn"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Ẩn ảnh thật khi xem qua link công khai"
 msgstr "Ẩn ảnh thật khi xem qua link công khai"
 
@@ -2534,6 +2535,7 @@ msgid "Cách góp"
 msgstr "Cách góp"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormGroups.tsx
 msgid "Cách hiển thị"
 msgstr "Cách hiển thị"
 
@@ -2879,6 +2881,7 @@ msgid "Cây gia phả {0}"
 msgstr "Cây gia phả {0}"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Cây gia phả & Danh bạ"
 msgstr "Cây gia phả & Danh bạ"
 
@@ -3027,6 +3030,7 @@ msgstr "cháu nội, em họ, khách…"
 
 #: src/components/ClanFormFields.tsx
 #: src/components/InlawFamilyCard.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Chế độ hiển thị"
 msgstr "Chế độ hiển thị"
 
@@ -3255,6 +3259,7 @@ msgid "Chỉ số người theo tỉnh — không lộ địa chỉ hay tên."
 msgstr "Chỉ số người theo tỉnh — không lộ địa chỉ hay tên."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Chỉ thành viên được mời xem được."
 msgstr "Chỉ thành viên được mời xem được."
 
@@ -3494,6 +3499,10 @@ msgstr "Chọn {lower}…"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chọn {title}"
 msgstr "Chọn {title}"
+
+#: src/components/PublicSharingCard.tsx
+msgid "Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả."
+msgstr "Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả."
 
 #: src/components/community/MemoryForm.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -4710,6 +4719,7 @@ msgstr "công khai"
 
 #: src/components/AnnouncementPanel.tsx
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Config.tsx
@@ -5268,6 +5278,7 @@ msgstr "Đã lưu bức ảnh"
 msgid "Đã lưu cách duyệt đóng góp"
 msgstr "Đã lưu cách duyệt đóng góp"
 
+#: src/components/PublicSharingCard.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Đã lưu cài đặt"
 msgstr "Đã lưu cài đặt"
@@ -6149,6 +6160,7 @@ msgstr "Đang loại…"
 #: src/components/HistoricalKindCard.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
@@ -10249,6 +10261,7 @@ msgstr "Không lấy được vị trí (cần cấp quyền)"
 #: src/components/BoardPostForm.tsx
 #: src/components/BookTextsSection.tsx
 #: src/components/HistoricalKindCard.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/SeasonThemeCard.tsx
 #: src/components/ShareSectionsCard.tsx
@@ -11172,6 +11185,7 @@ msgid "Link chỉ xem, không cần đăng nhập"
 msgstr "Link chỉ xem, không cần đăng nhập"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Link chia sẻ: cho xem thông tin người còn sống"
 msgstr "Link chia sẻ: cho xem thông tin người còn sống"
 
@@ -11722,6 +11736,7 @@ msgstr "Lưu nội dung sổ"
 msgid "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
 msgstr "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
 
+#: src/components/PublicSharingCard.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/SubscriptionSettings.tsx
 #: src/pages/clan/BookInfo.tsx
@@ -11831,6 +11846,7 @@ msgid "Mặc định có thành viên"
 msgstr "Mặc định có thành viên"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý."
 msgstr "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý."
 
@@ -12473,6 +12489,7 @@ msgid "Mọi tài khoản"
 msgstr "Mọi tài khoản"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm."
 msgstr "Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm."
 
@@ -13278,6 +13295,10 @@ msgstr "Người con của gia đình lên đường làm nghĩa vụ với đ�
 msgid "Người còn sống"
 msgstr "Người còn sống"
 
+#: src/components/PublicSharingCard.tsx
+msgid "Người còn sống & ảnh"
+msgstr "Người còn sống & ảnh"
+
 #: src/pages/clan/People.tsx
 msgid "người còn thiếu thông tin"
 msgstr "người còn thiếu thông tin"
@@ -13445,6 +13466,10 @@ msgstr "Người này còn sống: đóng góp chỉ người trong họ xem đ�
 msgid "Người này là ai trong gia phả?"
 msgstr "Người này là ai trong gia phả?"
 
+#: src/components/PublicSharingCard.tsx
+msgid "Người ngoài họ được xem"
+msgstr "Người ngoài họ được xem"
+
 #: src/pages/clan/TetSendCard.tsx
 #: src/pages/clan/TetSendCard.tsx
 msgid "Người nhận"
@@ -13501,6 +13526,7 @@ msgid "Người trẻ"
 msgstr "Người trẻ"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
 msgstr "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
 
@@ -14639,16 +14665,13 @@ msgid "Rằm tháng Tư — ngày Đức Phật đản sinh."
 msgstr "Rằm tháng Tư — ngày Đức Phật đản sinh."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Riêng tư"
 msgstr "Riêng tư"
-
-#: src/pages/clan/Settings.tsx
-msgid "Riêng tư / công khai, phần người ngoài được xem, viền avatar. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
-msgstr "Riêng tư / công khai, phần người ngoài được xem, viền avatar. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Rộng (cm)"
@@ -18134,6 +18157,10 @@ msgstr "Trắng"
 msgid "Trang 'Việc cần làm' tự dò chỗ thiếu năm sinh / cha mẹ — cả họ cùng bổ sung dần."
 msgstr "Trang 'Việc cần làm' tự dò chỗ thiếu năm sinh / cha mẹ — cả họ cùng bổ sung dần."
 
+#: src/components/PublicSharingCard.tsx
+msgid "Trang chia sẻ & người xem công khai"
+msgstr "Trang chia sẻ & người xem công khai"
+
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang chủ"
@@ -19144,6 +19171,10 @@ msgstr "Viền avatar"
 msgid "Viền avatar cả dòng họ"
 msgstr "Viền avatar cả dòng họ"
 
+#: src/pages/clan/Settings.tsx
+msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+msgstr "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+
 #: src/lib/pageTitle.ts
 msgid "Viết bài"
 msgstr "Viết bài"
@@ -19453,8 +19484,13 @@ msgid "Xem cây gia phả và cùng vun đắp dòng họ của bạn."
 msgstr "Xem cây gia phả và cùng vun đắp dòng họ của bạn."
 
 #: src/components/ClanFormFields.tsx
+#: src/components/PublicSharingCard.tsx
 msgid "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn)."
 msgstr "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn)."
+
+#: src/components/PublicSharingCard.tsx
+msgid "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn). Cần chọn chế độ Công khai ở trên."
+msgstr "Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn). Cần chọn chế độ Công khai ở trên."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Xem cây tự xếp"

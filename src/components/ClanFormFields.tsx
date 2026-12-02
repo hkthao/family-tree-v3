@@ -184,14 +184,14 @@ export function ClanDisplayFields({
   part = "all",
 }: FieldsProps & {
   /** `visibility`: chỉ Riêng tư/Công khai (form tạo đặt lên nhóm chính); `rest`: phần còn lại. */
-  part?: "all" | "visibility" | "rest";
+  part?: "all" | "visibility" | "rest" | "internal";
 }) {
   const set = (patch: Partial<ClanFormValues>) =>
     onChange({ ...value, ...patch });
   const isPrivate = value.visibility === "private";
   return (
     <div className="space-y-5">
-      {part !== "rest" && (
+      {part !== "rest" && part !== "internal" && (
         <fieldset className="space-y-3" disabled={disabled}>
           <legend className="text-base font-medium mb-2">{t`Chế độ hiển thị`}</legend>
           {(
@@ -227,6 +227,7 @@ export function ClanDisplayFields({
 
       {part !== "visibility" && (
         <>
+          {part !== "internal" && (
           <fieldset className="space-y-3" disabled={disabled}>
             <legend className="text-base font-medium mb-1">{t`Người xem công khai được xem`}</legend>
             <p className="text-sm text-muted-foreground">
@@ -263,10 +264,16 @@ export function ClanDisplayFields({
               ))}
             </div>
           </fieldset>
+          )}
 
           <fieldset className="space-y-3" disabled={disabled}>
             <legend className="text-base font-medium mb-1">{t`Cách hiển thị`}</legend>
-            {DISPLAY_OPTIONS.map((o) => (
+            {DISPLAY_OPTIONS.filter(
+              (o) =>
+                part !== "internal" ||
+                (o.key !== "share_show_living" &&
+                  o.key !== "hide_photos_in_share"),
+            ).map((o) => (
               <label
                 key={o.key}
                 className="flex items-start gap-3 cursor-pointer"
