@@ -7,7 +7,7 @@
  * Không gửi thiết bị nào quá một lần mỗi ngày cho mỗi lịch. Body POST tuỳ chọn `{ "date": "yyyy-mm-dd" }` (ngày hiện tại theo giờ VN,
  * để chạy lại / thử) và `{ "dry": true }` (chỉ tính, không gửi, không ghi log).
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "jsr:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 import { addDaysIso, buildPushPlans, vnToday, type DueItem } from "./plan.ts";
