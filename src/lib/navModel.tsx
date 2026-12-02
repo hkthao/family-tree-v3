@@ -296,6 +296,8 @@ export function hubIcon(key: ClanHubKey, className: string): ReactNode {
   switch (key) {
     case "lich":
       return <IconCalendar className={className} />;
+    case "tet":
+      return <IconSparkles className={className} />;
     case "dong-gop":
       return <IconBook className={className} />;
     case "ky-uc":
@@ -509,6 +511,9 @@ export function buildSections(
     // "Lịch": Sự kiện + Lịch âm dương (hai tab), về sau thêm tab "Dịp lễ".
     const lichItem = hubItem("lich");
     if (lichItem) topItems.push(lichItem);
+    // "Tết": mục riêng cho dịp lớn nhất năm (lời chúc & thiệp, câu hỏi họ hàng; sau này Lịch Tết, thăm họ hàng).
+    const tetItem = hubItem("tet");
+    if (tetItem) topItems.push(tetItem);
     // "Hôm nay" đã gộp thành một thẻ ở ĐẦU trang Tổng quan; `/today` (link trong email, push) chuyển hướng về đó.
     sections.push({
       id: "clan-core",

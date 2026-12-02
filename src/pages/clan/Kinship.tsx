@@ -157,7 +157,7 @@ export default function Kinship() {
 
 // ─── Sub-components ──────────────────────────────────────────────
 
-function PersonPicker({
+export function PersonPicker({
   label,
   persons,
   value,

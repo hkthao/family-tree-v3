@@ -7,6 +7,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { QrSignInButton } from "@/components/QrSignInButton";
 import { BackgroundPicker } from "@/components/BackgroundPicker";
 import { LanguageSelect } from "@/components/LanguageSwitcher";
+import { SeasonToggle } from "@/components/SeasonToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useToast } from "@/components/Toast";
 import {
@@ -156,6 +157,9 @@ export default function Account() {
           </CardHeader>
           <CardContent>
             <ThemeToggle />
+            <div className="mt-5 border-t pt-5">
+              <SeasonToggle />
+            </div>
           </CardContent>
         </Card>
 

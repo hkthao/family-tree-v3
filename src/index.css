@@ -131,6 +131,23 @@
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
+  /* Mùa Tết (lib/season.ts): chỉ đổi token màu sang đỏ–vàng, không đổi bố cục. Sau :root/.dark nên thắng. */
+  html[data-season="tet"] {
+    --background: 38 28% 89%;
+    --primary: 0 68% 38%;              /* đỏ Tết */
+    --ring: 0 68% 38%;
+    --accent: 40 82% 30%;              /* vàng đồng đậm, đủ tương phản trên nền sáng */
+    --gold: 43 78% 50%;
+  }
+  html.dark[data-season="tet"] {
+    --background: 0 16% 8%;
+    --card: 0 12% 12%;
+    --primary: 2 72% 56%;
+    --ring: 2 72% 56%;
+    --accent: 44 85% 62%;
+    --gold: 44 85% 60%;
+  }
+
   /* Force every Tailwind `border` utility (without an explicit
    * border-color suffix) to use our --border CSS var instead of
    * Tailwind's hard-coded gray-200 default. Without this rule

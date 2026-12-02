@@ -12,6 +12,7 @@ import { hasSignedUrls, persister, queryClient } from "./lib/queryClient";
 import { isStaticCustomsQuery } from "./lib/queries/customs";
 import { initSentry } from "./lib/sentry";
 import { initBackground } from "./lib/background";
+import { initSeason } from "./lib/season";
 import { initTheme } from "./lib/theme";
 import "./index.css";
 
@@ -19,6 +20,7 @@ import { t } from "@lingui/core/macro";
 // Sentry first — captures any error in subsequent boot steps too.
 initSentry();
 initTheme();
+initSeason();
 initBackground();
 initPwa();
 initAnalytics();

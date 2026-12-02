@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import type { CardFormat, CardGenre, CardTemplateProps } from "./types";
+import { DEFAULT_CARD_FONT } from "./fonts";
 import { CARD_DIMENSIONS } from "./types";
 
 /**
@@ -93,6 +94,8 @@ interface Preset {
   id: string; name: string; genre: CardGenre;
   layout: keyof typeof LAYOUTS; theme: keyof typeof T;
   kicker: string; ornament?: string;
+  /** Ảnh nền dựng sẵn (public/tet/photos) cho layout thiệp Tết; người dùng chọn ảnh riêng thì ảnh đó thắng. */
+  photo?: string;
 }
 
 const LAYOUTS = {
@@ -188,6 +191,54 @@ const LAYOUTS = {
             <div style={{ fontFamily: SERIF, color: t.kicker, fontSize: 36, fontStyle: "italic" }}>{data.clanName}{data.dateText ? ` · ${data.dateText}` : ""}</div>
             {data.qrDataUrl && qrImg(data.qrDataUrl, 116)}
           </div>
+        </div>
+      </div>
+    );
+  },
+  // Thiệp Tết ảnh nền (theo artboard "Thiệp chúc Tết"): ảnh phủ đỏ sẫm + viền vàng mảnh + chữ Charm.
+  tetPhoto(_t: Theme, p: Preset, { data, format }: CardTemplateProps) {
+    const bg = data.photoDataUrl ?? (p.photo ? `/tet/photos/${p.photo}.webp` : null);
+    const charm = !data.titleFont || data.titleFont === DEFAULT_CARD_FONT ? '"Charm", cursive' : data.titleFont;
+    return (
+      <div style={frame(format, "#5a0a10")}>
+        {bg && <img src={bg} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(80,8,12,0.4), rgba(60,5,9,0.82))" }} />
+        <div style={{ position: "absolute", inset: 44, border: "3px solid #E7C873", borderRadius: 18 }} />
+        <div style={{ position: "absolute", inset: 0, padding: "140px 110px", boxSizing: "border-box", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 32, color: "#fff" }}>
+          <div style={{ fontFamily: SANS, fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase", fontSize: 34, color: "#E7C873" }}>{p.kicker}</div>
+          <div style={{ fontFamily: charm, fontWeight: 700, fontSize: 150, lineHeight: 1.02, textShadow: "0 4px 40px rgba(0,0,0,0.5)" }}>{data.title}</div>
+          {data.excerpt && <div style={{ fontFamily: SANS, fontSize: 44, lineHeight: 1.65, color: "#F6E9DD" }}>{data.excerpt}</div>}
+          <div style={{ fontFamily: charm, fontWeight: 700, fontSize: 72, color: "#E7C873", marginTop: 12 }}>{data.clanName}</div>
+        </div>
+      </div>
+    );
+  },
+  // Thiệp Tết "sum họp" (theo artboard "Thiệp hoa mai"): chữ lớn trên, ba huy hiệu tròn (bánh chưng, mâm cơm, Mùi), lời chúc, tên họ.
+  tetMedallion(_t: Theme, p: Preset, { data, format }: CardTemplateProps) {
+    const bg = data.photoDataUrl ?? (p.photo ? `/tet/photos/${p.photo}.webp` : null);
+    const charm = !data.titleFont || data.titleFont === DEFAULT_CARD_FONT ? '"Charm", cursive' : data.titleFont;
+    const tall = format === "vertical";
+    const d = tall ? 243 : 170;
+    const ring = { width: d, height: d, borderRadius: d / 2, overflow: "hidden", border: "5px solid #E7C873", flex: "none" } as const;
+    return (
+      <div style={frame(format, "#5a0a10")}>
+        {bg && <img src={bg} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%" }} />}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(70,8,12,0.35) 0%, rgba(60,6,10,0.55) 45%, rgba(40,4,8,0.92) 100%)" }} />
+        <div style={{ position: "absolute", inset: 44, border: "3px solid #E7C873", borderRadius: 20 }} />
+        <div style={{ position: "absolute", inset: 0, padding: tall ? "120px 90px 100px" : "100px 90px 84px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", color: "#fff" }}>
+          <div style={{ fontFamily: SANS, fontWeight: 600, letterSpacing: "0.32em", textTransform: "uppercase", fontSize: 28, color: "#E7C873" }}>{p.kicker}</div>
+          <div style={{ fontFamily: charm, fontWeight: 700, fontSize: tall ? 150 : 110, lineHeight: 1, marginTop: 30, textShadow: "0 4px 36px rgba(0,0,0,0.55)" }}>{data.title}</div>
+          <div style={{ flex: 1 }} />
+          <div style={{ display: "flex", gap: 30, marginBottom: 44 }}>
+            <div style={ring}><img src="/tet/photos/banh-chung.webp" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+            <div style={ring}><img src="/tet/photos/mam-com-1.webp" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+            <div style={{ ...ring, background: "linear-gradient(135deg,#7A1017,#A31F26)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ fontFamily: charm, fontWeight: 700, fontSize: tall ? 68 : 48, lineHeight: 1 }}>Mùi</div>
+              <div style={{ fontFamily: SANS, fontSize: tall ? 22 : 16, letterSpacing: "0.14em", color: "#F1E1B4", marginTop: 4 }}>NĂM DÊ</div>
+            </div>
+          </div>
+          {data.excerpt && <div style={{ fontFamily: SANS, fontSize: tall ? 34 : 30, lineHeight: 1.65, color: "#F6E9DD", maxWidth: 760 }}>{data.excerpt}</div>}
+          <div style={{ fontFamily: charm, fontWeight: 700, fontSize: tall ? 63 : 52, color: "#E7C873", marginTop: 30 }}>{data.clanName}</div>
         </div>
       </div>
     );
@@ -328,6 +379,18 @@ const PRESETS: Preset[] = [
   { id: "tet-date", name: "Mừng xuân", genre: "tet", layout: "dateHero", theme: "tet", kicker: "Mừng xuân", ornament: "🌸" },
   { id: "tet-quote", name: "Cung chúc tân xuân", genre: "tet", layout: "quote", theme: "tet", kicker: "Tân xuân" },
   { id: "tet-crimson", name: "Tân niên như ý", genre: "tet", layout: "centered", theme: "crimson", kicker: "Tân niên như ý", ornament: "🧧" },
+  { id: "tet-mui-2027", name: "Đinh Mùi 2027", genre: "tet", layout: "centered", theme: "tet", kicker: "Xuân Đinh Mùi 2027", ornament: "🐐" },
+  { id: "tet-mui-date", name: "Xuân Đinh Mùi · ngày", genre: "tet", layout: "dateHero", theme: "tet", kicker: "Xuân Đinh Mùi", ornament: "🐐" },
+  { id: "tet-photo-lixi", name: "Bao lì xì · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Xuân Đinh Mùi 2027", photo: "bao-li-xi" },
+  { id: "tet-photo-dao", name: "Hoa đào · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Xuân Đinh Mùi 2027", photo: "hoa-dao-1" },
+  { id: "tet-photo-dao2", name: "Đào xuân · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Mừng xuân Đinh Mùi", photo: "hoa-dao-2" },
+  { id: "tet-photo-mai", name: "Hoa mai · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Xuân Đinh Mùi 2027", photo: "hoa-mai-2" },
+  { id: "tet-photo-mamnguqua", name: "Mâm ngũ quả · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Tết sum vầy", photo: "mam-ngu-qua" },
+  { id: "tet-photo-caidoi", name: "Câu đối · ảnh nền", genre: "tet", layout: "tetPhoto", theme: "tet", kicker: "Xuân Đinh Mùi 2027", photo: "cau-doi-1" },
+  { id: "tet-sumhop-mai", name: "Sum họp · hoa mai", genre: "tet", layout: "tetMedallion", theme: "tet", kicker: "Xuân Đinh Mùi · 2027", photo: "hoa-mai-2" },
+  { id: "tet-sumhop-dao", name: "Sum họp · hoa đào", genre: "tet", layout: "tetMedallion", theme: "tet", kicker: "Xuân Đinh Mùi · 2027", photo: "hoa-dao-2" },
+  { id: "tet-lixi", name: "Lì xì đầu năm", genre: "tet", layout: "centered", theme: "gold", kicker: "Lì xì đầu năm", ornament: "🧧" },
+  { id: "tet-denlong", name: "Đèn lồng đoàn viên", genre: "tet", layout: "quote", theme: "tet", kicker: "Xuân đoàn viên", ornament: "🏮" },
   // Mừng thọ
   { id: "longevity-jade", name: "Mừng thọ · ngọc", genre: "longevity", layout: "centered", theme: "jade", kicker: "Kính mừng đại thọ", ornament: "🎂" },
   { id: "longevity-date", name: "Lễ mừng thọ", genre: "longevity", layout: "dateHero", theme: "jade", kicker: "Lễ mừng thọ", ornament: "🌺" },

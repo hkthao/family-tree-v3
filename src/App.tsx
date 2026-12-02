@@ -86,6 +86,7 @@ const Tree = lazy(() => import("@/pages/clan/Tree"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("@/pages/TermsOfUse"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const RelativeQuestions = lazy(() => import("@/pages/RelativeQuestions"));
 const InlawsConfirm = lazy(() => import("@/pages/InlawsConfirm"));
 const Login = lazy(() => import("@/pages/Login"));
 const NewClan = lazy(() => import("@/pages/NewClan"));
@@ -149,6 +150,10 @@ export default function App() {
                 }
               />
               <Route path="/lien-he" element={<Contact />} />
+              <Route
+                path="/cau-hoi-ho-hang"
+                element={<RelativeQuestions />}
+              />
               {/* Công khai, không cần đăng nhập: người ta phải đọc được TRƯỚC
             khi quyết định có đăng ký hay không. */}
               <Route path="/chinh-sach-rieng-tu" element={<PrivacyPolicy />} />
@@ -323,6 +328,7 @@ export default function App() {
                   }
                 />
                 <Route path="events" element={<ClanHub hub="lich" />} />
+                <Route path="tet" element={<ClanHub hub="tet" />} />
                 <Route
                   path="honor"
                   element={<LegacyHubRedirect legacyPath="honor" />}

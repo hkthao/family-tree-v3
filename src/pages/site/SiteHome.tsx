@@ -12,6 +12,7 @@ import {
   IconTree,
 } from "@/components/icons";
 import { ProvinceMap } from "@/components/ProvinceMap";
+import { TetCountdown } from "@/components/TetCountdown";
 import { UpcomingEventList } from "@/components/UpcomingEventList";
 import { Button } from "@/components/ui/button";
 import { HERITAGE_CATEGORY_LABEL } from "@/lib/queries/heritage";
@@ -28,6 +29,7 @@ import {
   fetchSiteMosaic,
   fetchSitePosts,
 } from "@/lib/queries/site-parts";
+import { useTetSeason } from "@/lib/season";
 import { shareUpcoming } from "@/lib/shareUpcoming";
 import { sitePagePath, type SitePageKey } from "@/lib/siteSections";
 import { cn } from "@/lib/utils";
@@ -42,6 +44,7 @@ const vnd = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)} đ`;
 export default function SiteHome() {
   const { base, access, data, sections } = useSite();
   const on = (k: string) => sections.includes(k);
+  const tet = useTetSeason();
   const key = access.token ?? access.clanId;
 
   const gens = data.persons
@@ -160,6 +163,9 @@ export default function SiteHome() {
               <p className="mb-5 max-w-2xl whitespace-pre-line break-words text-left text-muted-foreground sm:text-justify">
                 {info.data.description}
               </p>
+            )}
+            {tet.active && (
+              <TetCountdown className="mb-5 rounded-xl border border-[#c8962e]/50 bg-gradient-to-b from-[#1a1612] to-[#2a0f12] p-4 max-sm:p-3" />
             )}
             <Button asChild size="sm" className="px-3 text-sm">
               <Link to={sitePagePath(base, "tree")}>

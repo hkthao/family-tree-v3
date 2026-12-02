@@ -69,6 +69,7 @@ export interface ClanHubDef {
 
 export type ClanHubKey =
   | "lich"
+  | "tet"
   | "dong-gop"
   | "ky-uc"
   | "di-san"
@@ -103,6 +104,43 @@ export function clanHubs(): ClanHubDef[] {
           legacyPath: "xem-ngay",
           aliases: ["xem ngày", "ngày tốt xấu", "lịch tháng"],
           visible: (a) => a.isMember,
+        },
+      ],
+    },
+    {
+      key: "tet",
+      path: "tet",
+      label: t`Tết`,
+      hint: t`Đếm ngược, lời chúc, thiệp xuân và cách trả lời câu hỏi họ hàng dịp Tết Đinh Mùi 2027.`,
+      alsoActive: ["tet"],
+      tabs: [
+        {
+          id: "tong-quan",
+          label: t`Tổng quan`,
+          legacyPath: "tet",
+          aliases: ["đếm ngược", "tết đinh mùi", "giao diện tết"],
+          visible: (a) => a.isMember,
+        },
+        {
+          id: "chuc-tet",
+          label: t`Lời chúc`,
+          legacyPath: "tet-loi-chuc",
+          aliases: ["chúc tết", "chúc mừng năm mới", "xưng hô", "lời chúc"],
+          visible: (a) => a.isMember,
+        },
+        {
+          id: "thiep",
+          label: t`Thiệp`,
+          legacyPath: "tet-thiep",
+          aliases: ["thiệp tết", "thiệp xuân", "thiệp chúc tết"],
+          visible: (a) => a.isMember,
+        },
+        {
+          id: "cau-hoi",
+          label: t`Câu hỏi họ hàng`,
+          legacyPath: "tet-cau-hoi",
+          aliases: ["bao giờ lấy chồng", "họ hàng hỏi", "trả lời khéo"],
+          visible: () => true,
         },
       ],
     },

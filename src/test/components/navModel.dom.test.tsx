@@ -118,6 +118,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Danh bạ",
       "Tra cứu quan hệ",
       "Lịch",
+      "Tết",
     ]); // "Hôm nay" đã gộp thành thẻ ở đầu Tổng quan
   });
 
