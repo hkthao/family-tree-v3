@@ -116,7 +116,7 @@ export function SeasonThemeCard({
             type="button"
             variant="outline"
             size="sm"
-            className="px-3 text-sm"
+            className="w-full px-3 text-sm sm:w-auto"
             onClick={() => {
               if (!on) {
                 toast.info(t`Giao diện theo dịp của dòng họ đang tắt`, {
