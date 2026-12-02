@@ -534,7 +534,9 @@ function Stat({
       >
         {value}
       </div>
-      <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+      <div className="mt-1 text-xs text-muted-foreground first-letter:uppercase">
+        {label}
+      </div>
     </div>
   );
 }
