@@ -44,4 +44,14 @@ describe("season Tết", () => {
     setClanSeasonPolicy(undefined);
     expect(seasonActive("tet", new Date(2026, 11, 2))).toBe(true);
   });
+  it("admin ép bật 'tet' cho cả họ: khách (chế độ auto) thấy Tết ngoài mùa; ai tự chọn Tắt vẫn tắt được; 'off' của họ vẫn thắng", () => {
+    const out = new Date(2026, 11, 2);
+    setClanSeasonPolicy("tet");
+    expect(seasonActive("auto", out)).toBe(true);
+    expect(seasonActive("off", out)).toBe(false);
+    setClanSeasonPolicy("off");
+    expect(seasonActive("tet", out)).toBe(false);
+    setClanSeasonPolicy("auto");
+    expect(seasonActive("auto", out)).toBe(false);
+  });
 });

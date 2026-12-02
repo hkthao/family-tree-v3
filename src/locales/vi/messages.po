@@ -1472,6 +1472,10 @@ msgstr "Áp cho avatar của mọi thành viên trong họ."
 msgid "Áp dụng"
 msgstr "Áp dụng"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
+msgstr "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
+
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
 msgstr "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
@@ -2384,6 +2388,10 @@ msgstr "Cả họ theo dõi sẽ được nhắc trước (xem ở Sự kiện).
 #: src/lib/timeline/templates.ts
 msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 msgstr "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+msgstr "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
 
 #: src/pages/clan/Events.tsx
 msgid "Cả năm"
@@ -5923,7 +5931,6 @@ msgstr "Đang ẩn"
 msgid "Đăng bài mới"
 msgstr "Đăng bài mới"
 
-#: src/components/SeasonThemeCard.tsx
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "Đang bật"
@@ -6024,10 +6031,6 @@ msgstr "Đang dùng ảnh riêng"
 #: src/components/share/ShareTree.tsx
 msgid "Đang dựng cây 3D…"
 msgstr "Đang dựng cây 3D…"
-
-#: src/components/SeasonThemeCard.tsx
-msgid "Đang dùng giao diện mặc định ban đầu ở app và trang chia sẻ, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường. Bật lại để giao diện đổi theo từng dịp."
-msgstr "Đang dùng giao diện mặc định ban đầu ở app và trang chia sẻ, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường. Bật lại để giao diện đổi theo từng dịp."
 
 #: src/components/CheckUpdateButton.tsx
 msgid "Đang dùng phiên bản mới nhất"
@@ -8217,10 +8220,6 @@ msgstr "Giao dịch"
 msgid "Giao diện"
 msgstr "Giao diện"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
-msgstr "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
-
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện sáng"
@@ -8231,9 +8230,6 @@ msgid "Giao diện Tết"
 msgstr "Giao diện Tết"
 
 #: src/components/SeasonThemeCard.tsx
-msgid "Giao diện theo dịp"
-msgstr "Giao diện theo dịp"
-
 #: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp của dòng họ"
 msgstr "Giao diện theo dịp của dòng họ"
@@ -11596,9 +11592,18 @@ msgstr "Lúa"
 msgid "Lưới"
 msgstr "Lưới"
 
+#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeCard.tsx
+msgid "Luôn bật"
+msgstr "Luôn bật"
+
 #: src/components/SeasonToggle.tsx
 msgid "Luôn bật (xem thử)"
 msgstr "Luôn bật (xem thử)"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
+msgstr "Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
 
 #: src/components/SeasonToggle.tsx
 msgid "Luôn dùng màu thường."
@@ -15699,6 +15704,7 @@ msgstr "Tập sau"
 msgid "Tập trước"
 msgstr "Tập trước"
 
+#: src/components/SeasonThemeCard.tsx
 #: src/components/SeasonToggle.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -18401,6 +18407,10 @@ msgstr "Từ bạn ngược lên các đời"
 msgid "Tự bật hình nền theo dịp"
 msgstr "Tự bật hình nền theo dịp"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
+msgstr "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
+
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
@@ -18422,6 +18432,7 @@ msgstr "Từ chối đóng góp?"
 msgid "Tự chọn theo hình dạng cây"
 msgstr "Tự chọn theo hình dạng cây"
 
+#: src/components/SeasonThemeCard.tsx
 #: src/components/SeasonToggle.tsx
 msgid "Tự động"
 msgstr "Tự động"
@@ -18429,6 +18440,10 @@ msgstr "Tự động"
 #: src/pages/InlawsConfirm.tsx
 msgid "Từ dòng họ:"
 msgstr "Từ dòng họ:"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Tự động theo dịp"
+msgstr "Tự động theo dịp"
 
 #: src/pages/site/SiteHome.tsx
 msgid "Từ đường"

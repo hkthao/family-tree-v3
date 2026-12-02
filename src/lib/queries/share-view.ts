@@ -234,7 +234,7 @@ export interface ShareViewPayload {
   /** Dòng họ cho link chia sẻ xem thêm thông tin người còn sống (ngày sinh). */
   share_show_living?: boolean;
   /** Giao diện theo dịp của dòng họ: "off" = admin tắt, trang dùng giao diện mặc định. */
-  season_theme?: "auto" | "off";
+  season_theme?: "auto" | "off" | "tet";
   persons: ShareViewPerson[];
   families: ShareViewFamily[];
   resting_places?: ShareViewRestingPlace[];

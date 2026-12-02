@@ -26,7 +26,7 @@ export interface ClanDetail {
   /** Link chia sẻ được xem thêm thông tin người còn sống (ngày sinh). */
   share_show_living: boolean;
   /** Giao diện theo dịp (Tết…): "auto" = đổi theo dịp, "off" = luôn mặc định (admin tắt). */
-  season_theme: "auto" | "off";
+  season_theme: "auto" | "off" | "tet";
   /**
    * Offset hiển thị "Đời N" — 0 (mặc định) = Thủy tổ là Đời 1;
    * 1 = Thủy tổ là Đời 0. DB vẫn lưu generation thực (1-based).
@@ -95,7 +95,7 @@ export async function getClanDetail(
     ...clan,
     visibility: clan.visibility as ClanDetail["visibility"],
     kind: clan.kind as ClanDetail["kind"],
-    season_theme: clan.season_theme === "off" ? "off" : "auto",
+    season_theme: clan.season_theme === "off" || clan.season_theme === "tet" ? clan.season_theme : "auto",
     historical_category: clan.historical_category as ClanDetail["historical_category"],
     myRole: (membership?.role as ClanDetail["myRole"]) ?? null,
     isPlatformAdmin: !!profile?.is_platform_admin,

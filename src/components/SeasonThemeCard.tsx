@@ -29,13 +29,13 @@ export function SeasonThemeCard({
 }: {
   clanId: string;
   userId: string;
-  value: "auto" | "off";
+  value: "auto" | "off" | "tet";
 }) {
   const toast = useToast();
   const queryClient = useQueryClient();
   const on = value !== "off";
   const m = useMutation({
-    mutationFn: (next: "auto" | "off") =>
+    mutationFn: (next: "auto" | "off" | "tet") =>
       updateClan(clanId, { season_theme: next }),
     onSuccess: () =>
       queryClient.invalidateQueries({
@@ -60,34 +60,55 @@ export function SeasonThemeCard({
                     : "bg-muted text-muted-foreground",
                 )}
               >
-                {on ? t`Đang bật` : t`Đang tắt`}
+                {value === "tet" ? t`Luôn bật` : on ? t`Tự động` : t`Đang tắt`}
               </span>
             </CardTitle>
             <CardDescription className="mt-1.5 max-w-2xl">
-              {on
-                ? t`Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản.`
-                : t`Đang dùng giao diện mặc định ban đầu ở app và trang chia sẻ, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường. Bật lại để giao diện đổi theo từng dịp.`}
+              {t`Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản.`}
             </CardDescription>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={on}
-            aria-label={t`Giao diện theo dịp`}
-            disabled={m.isPending}
-            onClick={() => m.mutate(on ? "off" : "auto")}
-            className={cn(
-              "relative h-[30px] w-[52px] shrink-0 rounded-full transition-colors disabled:opacity-60",
-              on ? "bg-primary" : "bg-muted",
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-[2px] h-[26px] w-[26px] rounded-full bg-white shadow transition-all",
-                on ? "left-[24px]" : "left-[2px] bg-muted-foreground",
-              )}
-            />
-          </button>
+        </div>
+        <div
+          className="mt-3 space-y-2"
+          role="radiogroup"
+          aria-label={t`Giao diện theo dịp của dòng họ`}
+        >
+          {(
+            [
+              [
+                "auto",
+                t`Tự động theo dịp`,
+                t`Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường.`,
+              ],
+              [
+                "tet",
+                t`Luôn bật`,
+                t`Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm).`,
+              ],
+              [
+                "off",
+                t`Tắt`,
+                t`Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường.`,
+              ],
+            ] as const
+          ).map(([v, title, desc]) => (
+            <label key={v} className="flex cursor-pointer items-start gap-3">
+              <input
+                type="radio"
+                name="clan-season"
+                checked={value === v}
+                disabled={m.isPending}
+                onChange={() => m.mutate(v)}
+                className="mt-1.5 h-4 w-4 shrink-0 accent-primary"
+              />
+              <span>
+                <span className="block font-medium">{title}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {desc}
+                </span>
+              </span>
+            </label>
+          ))}
         </div>
       </CardHeader>
       <CardContent>

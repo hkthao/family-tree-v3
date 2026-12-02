@@ -89,11 +89,11 @@ export function splitCountdown(ms: number): CountdownParts {
  * Quản trị dòng họ có thể TẮT giao diện theo dịp (clans.season_theme = "off"): khi đó app và trang chia sẻ của họ
  * dùng giao diện mặc định, thắng cả lựa chọn "Luôn bật" của từng người. Đặt bởi ClanLayout / ClanSiteRoot theo dòng họ đang xem.
  */
-export type ClanSeasonPolicy = "auto" | "off";
+export type ClanSeasonPolicy = "auto" | "off" | "tet";
 let clanPolicy: ClanSeasonPolicy = "auto";
 
 export function setClanSeasonPolicy(p: ClanSeasonPolicy | null | undefined) {
-  const next: ClanSeasonPolicy = p === "off" ? "off" : "auto";
+  const next: ClanSeasonPolicy = p === "off" || p === "tet" ? p : "auto";
   if (next === clanPolicy) return;
   clanPolicy = next;
   apply();
@@ -103,6 +103,8 @@ export function setClanSeasonPolicy(p: ClanSeasonPolicy | null | undefined) {
 /** Áp dụng chế độ cho một ngày: có bật giao diện Tết hay không. */
 export function seasonActive(mode: SeasonMode, date: Date): boolean {
   if (clanPolicy === "off") return false;
+  // Admin ép bật cho cả dòng họ: người xem (kể cả khách) đều thấy Tết; riêng ai tự chọn "Tắt" ở Tài khoản thì vẫn tắt được.
+  if (clanPolicy === "tet" && mode !== "off") return true;
   if (mode === "tet") return true;
   if (mode === "off") return false;
   return isTetSeasonDate(date);

@@ -1472,6 +1472,10 @@ msgstr "Applies to the avatars of all members of the clan."
 msgid "Áp dụng"
 msgstr "Applies to"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
+msgstr "Applies to everyone in the clan and to visitors of the share page. Each person can also choose for their own device in Account."
+
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
 msgstr "Applies whenever anyone opens the Family tree page. Anyone can temporarily change it with the \"Generations\" box on the tree."
@@ -2384,6 +2388,10 @@ msgstr "The whole clan that follows it will be reminded in advance (see Events).
 #: src/lib/timeline/templates.ts
 msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 msgstr "The whole clan bids farewell to someone who did much for the family."
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+msgstr "The whole clan and visitors of the share page see the Tết theme right away, without waiting for the season (to preview or start early)."
 
 #: src/pages/clan/Events.tsx
 msgid "Cả năm"
@@ -5923,7 +5931,6 @@ msgstr "Hidden"
 msgid "Đăng bài mới"
 msgstr "New post"
 
-#: src/components/SeasonThemeCard.tsx
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "On"
@@ -6024,10 +6031,6 @@ msgstr "Using a custom image"
 #: src/components/share/ShareTree.tsx
 msgid "Đang dựng cây 3D…"
 msgstr "Building the 3D tree…"
-
-#: src/components/SeasonThemeCard.tsx
-msgid "Đang dùng giao diện mặc định ban đầu ở app và trang chia sẻ, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường. Bật lại để giao diện đổi theo từng dịp."
-msgstr "Using the original default look in the app and the share page, even during Tết. Occasion calendars still work normally. Turn it back on to change the look for each occasion."
 
 #: src/components/CheckUpdateButton.tsx
 msgid "Đang dùng phiên bản mới nhất"
@@ -8217,10 +8220,6 @@ msgstr "Transactions"
 msgid "Giao diện"
 msgstr "Appearance"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
-msgstr "The app and share page change look for each occasion (for now: Tết, automatically from the 20th of the 12th lunar month to the 10th of the 1st). Turn it off to give the whole clan the original default look. Each person can also choose for their own device in Account."
-
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện sáng"
@@ -8231,9 +8230,6 @@ msgid "Giao diện Tết"
 msgstr "Tết theme"
 
 #: src/components/SeasonThemeCard.tsx
-msgid "Giao diện theo dịp"
-msgstr "Occasion themes"
-
 #: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp của dòng họ"
 msgstr "Clan occasion themes"
@@ -11596,9 +11592,18 @@ msgstr "Rice"
 msgid "Lưới"
 msgstr "Grid"
 
+#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeCard.tsx
+msgid "Luôn bật"
+msgstr "Always on"
+
 #: src/components/SeasonToggle.tsx
 msgid "Luôn bật (xem thử)"
 msgstr "Always on (preview)"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
+msgstr "Always use the original default look, even during Tết. Holiday calendars still work normally."
 
 #: src/components/SeasonToggle.tsx
 msgid "Luôn dùng màu thường."
@@ -15699,6 +15704,7 @@ msgstr "Next episode"
 msgid "Tập trước"
 msgstr "Previous episode"
 
+#: src/components/SeasonThemeCard.tsx
 #: src/components/SeasonToggle.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -18401,6 +18407,10 @@ msgstr "From you up through the generations"
 msgid "Tự bật hình nền theo dịp"
 msgstr "Turn on the seasonal background automatically"
 
+#: src/components/SeasonThemeCard.tsx
+msgid "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
+msgstr "Turns on from the 20th of the 12th lunar month to the 10th of the 1st, then goes back to the normal look."
+
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
@@ -18422,6 +18432,7 @@ msgstr "Reject the contribution?"
 msgid "Tự chọn theo hình dạng cây"
 msgstr "Chosen to fit the shape of the tree"
 
+#: src/components/SeasonThemeCard.tsx
 #: src/components/SeasonToggle.tsx
 msgid "Tự động"
 msgstr "Automatic"
@@ -18429,6 +18440,10 @@ msgstr "Automatic"
 #: src/pages/InlawsConfirm.tsx
 msgid "Từ dòng họ:"
 msgstr "From the clan:"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Tự động theo dịp"
+msgstr "Automatic by occasion"
 
 #: src/pages/site/SiteHome.tsx
 msgid "Từ đường"

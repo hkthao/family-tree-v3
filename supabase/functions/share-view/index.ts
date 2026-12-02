@@ -677,7 +677,7 @@ Deno.serve(async (req) => {
       : undefined,
     generation_offset: generationOffset,
     share_show_living: showLiving,
-    season_theme: clanRow?.season_theme === "off" ? "off" : "auto",
+    season_theme: clanRow?.season_theme === "off" || clanRow?.season_theme === "tet" ? clanRow.season_theme : "auto",
     persons: masked,
     families: scopedFamilies,
     resting_places: restingPlaces,
