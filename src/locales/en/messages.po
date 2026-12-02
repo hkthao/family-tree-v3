@@ -19,6 +19,10 @@ msgstr ""
 msgid " — {0}/{1} người"
 msgstr " — {0}/{1} people"
 
+#: src/pages/clan/TetOverview.tsx
+msgid " — chọn riêng cho thiết bị này."
+msgstr " — chosen per device."
+
 #: src/pages/clan/AddChild.tsx
 msgid " — đơn thân"
 msgstr " — single parent"
@@ -3114,6 +3118,10 @@ msgstr "Branch applies to the selection"
 #: src/pages/clan/InlawsNew.tsx
 msgid "Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó."
 msgstr "Only applies to clans on the other side that are public. The app emails that side's admin automatically."
+
+#: src/components/SeasonToggle.tsx
+msgid "Chỉ áp dụng cho thiết bị này. Dòng họ nào đã tắt “Giao diện theo dịp” trong Cài đặt dòng họ thì luôn dùng giao diện thường."
+msgstr "Applies to this device only. A clan whose admin turned off “Occasion themes” in the clan settings always uses the normal look."
 
 #: src/pages/Contact.tsx
 msgid "Chỉ ban quản trị xem; không hiện cho người khác."
@@ -8198,8 +8206,8 @@ msgid "Giao diện"
 msgstr "Appearance"
 
 #: src/components/SeasonThemeCard.tsx
-msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu."
-msgstr "The app and share page change look for each occasion (for now: Tết, automatically from the 20th of the 12th lunar month to the 10th of the 1st). Turn it off to give the whole clan the original default look."
+msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
+msgstr "The app and share page change look for each occasion (for now: Tết, automatically from the 20th of the 12th lunar month to the 10th of the 1st). Turn it off to give the whole clan the original default look. Each person can also choose for their own device in Account."
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
@@ -8211,9 +8219,12 @@ msgid "Giao diện Tết"
 msgstr "Tết theme"
 
 #: src/components/SeasonThemeCard.tsx
-#: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp"
 msgstr "Occasion themes"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Giao diện theo dịp của dòng họ"
+msgstr "Clan occasion themes"
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
@@ -12616,6 +12627,10 @@ msgstr "5th of the 5th lunar month — killing insects and pests."
 msgid "Mùng 9 tháng Chín — lên cao, mừng thọ người già."
 msgstr "9th of the 9th lunar month — climbing high and wishing the elderly long life."
 
+#: src/pages/clan/TetOverview.tsx
+msgid "Muốn đổi màu app theo dịp lễ (Tết đỏ–vàng)? Chỉnh ở"
+msgstr "Want the app to change colour for holidays (red and gold at Tết)? Set it in"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì."
 msgstr "Want to change what the clan shows publicly? Go to Clan settings › What the clan site shows."
@@ -15321,6 +15336,10 @@ msgstr "accounts"
 #: src/pages/Account.tsx
 msgid "Tài khoản"
 msgstr "Account"
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Tài khoản › Giao diện Tết"
+msgstr "Account › Tết theme"
 
 #. placeholder {0}: isSelf && " Không tự khoá chính mình."
 #: src/pages/admin/Users.tsx
@@ -19564,13 +19583,13 @@ msgstr "View {0} more pairs"
 msgid "Xem thêm {0} sự kiện →"
 msgstr "View {0} more events →"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Xem thử"
-msgstr "Preview"
-
 #: src/lib/pageTitle.ts
 msgid "Xem thử gia phả mẫu"
 msgstr "Try the sample family tree"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Xem thử trên thiết bị này"
+msgstr "Preview on this device"
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem toàn bộ lịch →"

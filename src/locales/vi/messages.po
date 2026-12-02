@@ -19,6 +19,10 @@ msgstr ""
 msgid " — {0}/{1} người"
 msgstr " — {0}/{1} người"
 
+#: src/pages/clan/TetOverview.tsx
+msgid " — chọn riêng cho thiết bị này."
+msgstr " — chọn riêng cho thiết bị này."
+
 #: src/pages/clan/AddChild.tsx
 msgid " — đơn thân"
 msgstr " — đơn thân"
@@ -3114,6 +3118,10 @@ msgstr "Chi áp cho lựa chọn"
 #: src/pages/clan/InlawsNew.tsx
 msgid "Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó."
 msgstr "Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó."
+
+#: src/components/SeasonToggle.tsx
+msgid "Chỉ áp dụng cho thiết bị này. Dòng họ nào đã tắt “Giao diện theo dịp” trong Cài đặt dòng họ thì luôn dùng giao diện thường."
+msgstr "Chỉ áp dụng cho thiết bị này. Dòng họ nào đã tắt “Giao diện theo dịp” trong Cài đặt dòng họ thì luôn dùng giao diện thường."
 
 #: src/pages/Contact.tsx
 msgid "Chỉ ban quản trị xem; không hiện cho người khác."
@@ -8198,8 +8206,8 @@ msgid "Giao diện"
 msgstr "Giao diện"
 
 #: src/components/SeasonThemeCard.tsx
-msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu."
-msgstr "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu."
+msgid "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
+msgstr "Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
@@ -8211,9 +8219,12 @@ msgid "Giao diện Tết"
 msgstr "Giao diện Tết"
 
 #: src/components/SeasonThemeCard.tsx
-#: src/components/SeasonThemeCard.tsx
 msgid "Giao diện theo dịp"
 msgstr "Giao diện theo dịp"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Giao diện theo dịp của dòng họ"
+msgstr "Giao diện theo dịp của dòng họ"
 
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
@@ -12616,6 +12627,10 @@ msgstr "Mùng 5 tháng Năm — giết sâu bọ."
 msgid "Mùng 9 tháng Chín — lên cao, mừng thọ người già."
 msgstr "Mùng 9 tháng Chín — lên cao, mừng thọ người già."
 
+#: src/pages/clan/TetOverview.tsx
+msgid "Muốn đổi màu app theo dịp lễ (Tết đỏ–vàng)? Chỉnh ở"
+msgstr "Muốn đổi màu app theo dịp lễ (Tết đỏ–vàng)? Chỉnh ở"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì."
 msgstr "Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì."
@@ -15321,6 +15336,10 @@ msgstr "tài khoản"
 #: src/pages/Account.tsx
 msgid "Tài khoản"
 msgstr "Tài khoản"
+
+#: src/pages/clan/TetOverview.tsx
+msgid "Tài khoản › Giao diện Tết"
+msgstr "Tài khoản › Giao diện Tết"
 
 #. placeholder {0}: isSelf && " Không tự khoá chính mình."
 #: src/pages/admin/Users.tsx
@@ -19564,13 +19583,13 @@ msgstr "Xem thêm {0} cặp"
 msgid "Xem thêm {0} sự kiện →"
 msgstr "Xem thêm {0} sự kiện →"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Xem thử"
-msgstr "Xem thử"
-
 #: src/lib/pageTitle.ts
 msgid "Xem thử gia phả mẫu"
 msgstr "Xem thử gia phả mẫu"
+
+#: src/components/SeasonThemeCard.tsx
+msgid "Xem thử trên thiết bị này"
+msgstr "Xem thử trên thiết bị này"
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem toàn bộ lịch →"

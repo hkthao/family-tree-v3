@@ -51,7 +51,7 @@ export function SeasonThemeCard({
         <div className="flex items-start justify-between gap-4">
           <div>
             <CardTitle className="flex flex-wrap items-center gap-2">
-              {t`Giao diện theo dịp`}
+              {t`Giao diện theo dịp của dòng họ`}
               <span
                 className={cn(
                   "rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase",
@@ -65,7 +65,7 @@ export function SeasonThemeCard({
             </CardTitle>
             <CardDescription className="mt-1.5 max-w-2xl">
               {on
-                ? t`Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu.`
+                ? t`Giao diện app và trang chia sẻ đổi theo từng dịp (hiện có: Tết, tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng). Tắt đi để cả họ dùng giao diện mặc định ban đầu. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản.`
                 : t`Đang dùng giao diện mặc định ban đầu ở app và trang chia sẻ, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường. Bật lại để giao diện đổi theo từng dịp.`}
             </CardDescription>
           </div>
@@ -119,7 +119,7 @@ export function SeasonThemeCard({
             className="px-3 text-sm"
             onClick={() => setSeasonMode("tet")}
           >
-            {t`Xem thử`}
+            {t`Xem thử trên thiết bị này`}
           </Button>
         </div>
       </CardContent>

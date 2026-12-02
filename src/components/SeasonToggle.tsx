@@ -22,7 +22,10 @@ export function SeasonToggle() {
   const mode = useSeasonMode();
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-2 text-base font-medium">{t`Giao diện Tết`}</legend>
+      <legend className="mb-1 text-base font-medium">{t`Giao diện Tết`}</legend>
+      <p className="mb-3 text-sm text-muted-foreground">
+        {t`Chỉ áp dụng cho thiết bị này. Dòng họ nào đã tắt “Giao diện theo dịp” trong Cài đặt dòng họ thì luôn dùng giao diện thường.`}
+      </p>
       <div className="space-y-2">
         {OPTIONS.map((opt) => (
           <label

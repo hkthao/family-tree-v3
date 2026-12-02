@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
-import { SeasonToggle } from "@/components/SeasonToggle";
 import { TetCountdown } from "@/components/TetCountdown";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { HUB_PARAM } from "@/lib/clanHubs";
@@ -121,9 +120,13 @@ export default function TetOverview() {
           </li>
         ))}
       </ul>
-      <div className="rounded-lg border bg-card p-4">
-        <SeasonToggle />
-      </div>
+      <p className="text-sm text-muted-foreground">
+        {t`Muốn đổi màu app theo dịp lễ (Tết đỏ–vàng)? Chỉnh ở`}{" "}
+        <Link to="/account" className="font-medium text-primary underline">
+          {t`Tài khoản › Giao diện Tết`}
+        </Link>
+        {t` — chọn riêng cho thiết bị này.`}
+      </p>
     </div>
   );
 }
