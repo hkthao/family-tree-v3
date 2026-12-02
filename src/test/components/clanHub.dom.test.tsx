@@ -98,7 +98,7 @@ describe("clanHubs: quyền xem theo tab", () => {
   });
 
   it("cài đặt chỉ admin", () => {
-    expect(tabsOf("cai-dat", mk())).toEqual(["chung", "so-gia-pha", "chi"]);
+    expect(tabsOf("cai-dat", mk())).toEqual(["hien-thi", "chung", "so-gia-pha", "chi"]);
     expect(tabsOf("cai-dat", mk({ myRole: "editor" }))).toEqual([]);
   });
 });

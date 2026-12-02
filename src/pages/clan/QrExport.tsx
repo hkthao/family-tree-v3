@@ -327,17 +327,17 @@ export default function QrExport() {
                 </button>
               )}
             {selected.size > 0 && (
-              <Button
-                size="sm"
-                className="h-8 shrink-0 gap-1 px-2.5 text-sm"
+              <button
+                type="button"
                 onClick={() => exportM.mutate()}
                 disabled={exportM.isPending}
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline disabled:opacity-50"
               >
                 <IconDownload className="h-3.5 w-3.5" />
                 {exportM.isPending
                   ? t`Đang tạo PDF…`
                   : t`Xuất PDF (${selected.size})`}
-              </Button>
+              </button>
             )}
           </li>
           {paging.paged.map((p) => (

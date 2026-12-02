@@ -123,14 +123,19 @@ function StatusChip({ status, days }: { status: HubStatus; days: number }) {
  * Trung tâm chia sẻ — `/clans/:id/chia-se` (nằm trong "Tất cả tính năng", chỉ quản trị viên). Gom mọi link / QR / thiệp khoe của
  * dòng họ; tạo, xem chi tiết, gia hạn, thu hồi, xoá đều trong ngăn kéo bên phải.
  */
-export default function ShareHub() {
+export default function ShareHub({
+  presetKind,
+}: {
+  /** Tab "Thiệp khoe" của mục Chia sẻ & xuất: khoá loại liên kết (không hiện ô chọn loại, không nút tạo link). */
+  presetKind?: HubKind;
+} = {}) {
   const { clan } = useClanContext();
   const qc = useQueryClient();
   const toast = useToast();
   const confirm = useConfirm();
   const embedded = useHubEmbedded();
   const admin = isClanAdmin(clan);
-  const [kind, setKind] = useState<HubKind | "all">("all");
+  const [kind, setKind] = useState<HubKind | "all">(presetKind ?? "all");
   const [status, setStatus] = useState<StatusFilter>("active");
   const [search, setSearch] = useState("");
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -212,7 +217,9 @@ export default function ShareHub() {
         title={t`Trung tâm chia sẻ`}
         description={t`Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quản trị viên thấy trang này.`}
         actions={
-          <Fab onClick={() => setCreating(true)} label={t`Tạo liên kết mới`} />
+          presetKind ? undefined : (
+            <Fab onClick={() => setCreating(true)} label={t`Tạo liên kết mới`} />
+          )
         }
       />
 
@@ -242,7 +249,7 @@ export default function ShareHub() {
           !embedded && "border-b",
         )}
       >
-        {!embedded && (
+        {!embedded && !presetKind && (
           <div
             role="tablist"
             aria-label={t`Loại liên kết`}
@@ -268,7 +275,7 @@ export default function ShareHub() {
           </div>
         )}
         <div className={cn("flex items-center gap-2", !embedded && "pb-1.5")}>
-          {embedded && (
+          {embedded && !presetKind && (
             <Select
               aria-label={t`Loại liên kết`}
               value={kind}
@@ -321,7 +328,7 @@ export default function ShareHub() {
               : t`Thử đổi loại hoặc trạng thái đang lọc.`
           }
           primary={
-            items.length === 0
+            items.length === 0 && !presetKind
               ? {
                   label: t`Tạo liên kết mới`,
                   onClick: () => setCreating(true),

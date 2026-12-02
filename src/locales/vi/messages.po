@@ -8616,6 +8616,10 @@ msgstr "Hiện tại"
 msgid "Hiện thêm ({0})"
 msgstr "Hiện thêm ({0})"
 
+#: src/lib/clanHubs.ts
+msgid "Hiển thị"
+msgstr "Hiển thị"
+
 #: src/components/ClanFormGroups.tsx
 msgid "Hiển thị & quyền xem"
 msgstr "Hiển thị & quyền xem"
@@ -8630,8 +8634,8 @@ msgid "Hiển thị trên trang chủ"
 msgstr "Hiển thị trên trang chủ"
 
 #: src/lib/clanHubs.ts
-msgid "Hiển thị, quyền xem, xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
-msgstr "Hiển thị, quyền xem, xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
+msgid "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
+msgstr "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Hiện trên dòng thời gian dòng họ"
@@ -11902,8 +11906,8 @@ msgid "Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quả
 msgstr "Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quản trị viên thấy trang này."
 
 #: src/lib/clanHubs.ts
-msgid "Mọi liên kết và mã QR của dòng họ; mã QR từng người để in, khắc."
-msgstr "Mọi liên kết và mã QR của dòng họ; mã QR từng người để in, khắc."
+msgid "Mọi liên kết và mã QR của dòng họ; thiệp khoe; mã QR từng người để in, khắc."
+msgstr "Mọi liên kết và mã QR của dòng họ; thiệp khoe; mã QR từng người để in, khắc."
 
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/Heritage.tsx
@@ -15985,6 +15989,7 @@ msgstr "Thiệp chia sẻ từ {clanName}"
 msgid "Thiệp gia phả"
 msgstr "Thiệp gia phả"
 
+#: src/lib/clanHubs.ts
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Thiệp khoe"

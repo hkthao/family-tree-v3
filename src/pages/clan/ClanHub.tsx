@@ -51,10 +51,21 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "du-lieu:gop-trung": lazy(() => import("@/pages/clan/Merge")),
   "du-lieu:nhat-ky": lazy(() => import("@/pages/clan/Audit")),
   "chia-se:lien-ket": lazy(() => import("@/pages/clan/ShareHub")),
+  "chia-se:thiep-khoe": lazy(async () => {
+    const { default: ShareHub } = await import("@/pages/clan/ShareHub");
+    return { default: () => <ShareHub presetKind="card" /> };
+  }),
   "chia-se:qr-ca-nhan": lazy(() => import("@/pages/clan/QrExport")),
   "ban-do:ban-do": lazy(() => import("@/pages/clan/MapStats")),
   "ban-do:dong-thoi-gian": lazy(() => import("@/pages/clan/TimelineList")),
-  "cai-dat:chung": lazy(() => import("@/pages/clan/Settings")),
+  "cai-dat:hien-thi": lazy(async () => {
+    const { default: Settings } = await import("@/pages/clan/Settings");
+    return { default: () => <Settings part="hien-thi" /> };
+  }),
+  "cai-dat:chung": lazy(async () => {
+    const { default: Settings } = await import("@/pages/clan/Settings");
+    return { default: () => <Settings part="chung" /> };
+  }),
   "cai-dat:so-gia-pha": lazy(() => import("@/pages/clan/BookInfo")),
   "cai-dat:chi": lazy(() => import("@/pages/clan/Branches")),
 };
@@ -63,6 +74,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const { clan } = useClanContext();
   const navigate = useNavigate();
   const [sp] = useSearchParams();
+  const { hash } = useLocation();
 
   const def = clanHubs().find((h) => h.key === key);
   if (!def) return <Navigate to={`/clans/${clan.id}`} replace />;
@@ -71,7 +83,8 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   // Không còn tab nào xem được (không đủ quyền / tính năng đã tắt): về Tổng quan như FeatureGuard cũ.
   if (tabs.length === 0) return <Navigate to={`/clans/${clan.id}`} replace />;
 
-  const want = sp.get(HUB_PARAM);
+  // Link cũ `settings#xuat-du-lieu` → tab Chung (nơi có thẻ xuất / nhập).
+  const want = sp.get(HUB_PARAM) ?? (hash === "#xuat-du-lieu" ? "chung" : null);
   const active = tabs.find((x) => x.id === want) ?? tabs[0];
   const Page = TAB_PAGES[`${key}:${active.id}`];
 

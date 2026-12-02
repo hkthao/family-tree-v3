@@ -1426,7 +1426,7 @@ msgstr "Applies to"
 
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
-msgstr ""
+msgstr "Applies whenever anyone opens the Family tree page. Anyone can temporarily change it with the \"Generations\" box on the tree."
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -8616,6 +8616,10 @@ msgstr "Current"
 msgid "Hiện thêm ({0})"
 msgstr "Show more ({0})"
 
+#: src/lib/clanHubs.ts
+msgid "Hiển thị"
+msgstr "Display"
+
 #: src/components/ClanFormGroups.tsx
 msgid "Hiển thị & quyền xem"
 msgstr "Display & viewing permissions"
@@ -8630,8 +8634,8 @@ msgid "Hiển thị trên trang chủ"
 msgstr "Shown on the home page"
 
 #: src/lib/clanHubs.ts
-msgid "Hiển thị, quyền xem, xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
-msgstr "Display, view permissions, GEDCOM export/import; info and family book; branches."
+msgid "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
+msgstr "Display and view permissions; GEDCOM export/import; info and family book; branches."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Hiện trên dòng thời gian dòng họ"
@@ -11902,8 +11906,8 @@ msgid "Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quả
 msgstr "All of the clan's links and QR codes in one place. Only administrators see this page."
 
 #: src/lib/clanHubs.ts
-msgid "Mọi liên kết và mã QR của dòng họ; mã QR từng người để in, khắc."
-msgstr "All of the clan's links and QR codes; per-person QR codes to print or engrave."
+msgid "Mọi liên kết và mã QR của dòng họ; thiệp khoe; mã QR từng người để in, khắc."
+msgstr "All of the clan's links and QR codes; showcase cards; per-person QR codes to print or engrave."
 
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/Heritage.tsx
@@ -15985,6 +15989,7 @@ msgstr "Card shared from {clanName}"
 msgid "Thiệp gia phả"
 msgstr "Family tree card"
 
+#: src/lib/clanHubs.ts
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Thiệp khoe"
