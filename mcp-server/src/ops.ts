@@ -111,6 +111,18 @@ export async function listPersons(c: Ctx, a: Args): Promise<string> {
   return `Tổng ${count ?? data.length} người, hiện ${offset + 1}–${offset + data.length}:\n${rows.join("\n")}${more}`;
 }
 
+/** Các gia đình (chưa xoá) mà cặp này là vợ/chồng — thường 1, nhưng dữ liệu cũ có thể trùng. */
+async function couplesFamilies(c: Ctx, pid: string, oid: string): Promise<{ id: string; husband_id: string | null; wife_id: string | null }[]> {
+  const { data, error } = await c.db
+    .from("families")
+    .select("id, husband_id, wife_id")
+    .eq("clan_id", c.clanId)
+    .is("deleted_at", null)
+    .or(`husband_id.eq.${pid},wife_id.eq.${pid}`);
+  if (error) throw new UserError(error.message);
+  return (data ?? []).filter((f) => f.husband_id === oid || f.wife_id === oid);
+}
+
 /** Nối `child` vào gia đình của `parent` (gia đình đầu tiên, hoặc gia đình với `otherParent`); chưa có thì tạo. */
 async function attachChild(c: Ctx, childId: string, parentId: string, otherParentId?: string): Promise<void> {
   const parent = await person(c, parentId);
@@ -225,6 +237,8 @@ export async function linkRelation(c: Ctx, a: Args): Promise<string> {
       await attachChild(c, oid, pid, a.other_parent_id === undefined ? undefined : uuid(a.other_parent_id, "other_parent_id"));
       return `Đã đặt ${o.full_name} là con của ${p.full_name}.`;
     case "spouse":
+      // Đã là vợ chồng thì thôi: gọi RPC lần nữa sẽ sinh thêm một gia đình trống trùng (vợ/chồng hiện hai lần).
+      if ((await couplesFamilies(c, pid, oid)).length) return `${p.full_name} và ${o.full_name} đã là vợ chồng từ trước, không đổi gì.`;
       await rpc(c, "assign_existing_spouse", { p_person_id: pid, p_spouse_id: oid });
       return `Đã ghép ${p.full_name} và ${o.full_name} thành vợ chồng.`;
     default:
@@ -261,25 +275,26 @@ export async function unlinkRelation(c: Ctx, a: Args): Promise<string> {
       await removeParent(oid, pid);
       return `Đã gỡ ${o.full_name} khỏi vai trò con của ${p.full_name} (cả hai vẫn còn trong dòng họ).`;
     case "spouse": {
-      const { data: fams } = await c.db
-        .from("families")
-        .select("id, husband_id, wife_id")
-        .eq("clan_id", c.clanId)
-        .is("deleted_at", null)
-        .or(`husband_id.eq.${pid},wife_id.eq.${pid}`);
-      const fam = (fams ?? []).find((f) => f.husband_id === oid || f.wife_id === oid);
-      if (!fam) throw new UserError("Hai người này không phải vợ chồng.");
-      const { count } = await c.db.from("persons").select("id", { count: "exact", head: true }).eq("birth_family_id", fam.id).is("deleted_at", null);
-      if ((count ?? 0) === 0) {
-        const { error } = await c.db.from("families").delete().eq("id", fam.id);
+      // Gỡ MỌI gia đình của cặp này (dữ liệu cũ có thể có bản trùng — chỉ gỡ bản đầu thì quan hệ vẫn còn).
+      const fams = await couplesFamilies(c, pid, oid);
+      if (!fams.length) throw new UserError("Hai người này không phải vợ chồng.");
+      let kept = 0;
+      for (const fam of fams) {
+        const { count } = await c.db.from("persons").select("id", { count: "exact", head: true }).eq("birth_family_id", fam.id).is("deleted_at", null);
+        if ((count ?? 0) === 0) {
+          const { error } = await c.db.from("families").delete().eq("id", fam.id);
+          if (error) throw new UserError(error.message);
+          continue;
+        }
+        // Đã có con: giữ gia đình để con vẫn thuộc về người còn lại (khớp hành vi trong app).
+        const patch = fam.husband_id === oid ? { husband_id: null } : { wife_id: null };
+        const { error } = await c.db.from("families").update(patch).eq("id", fam.id);
         if (error) throw new UserError(error.message);
-        return `Đã gỡ quan hệ vợ chồng giữa ${p.full_name} và ${o.full_name}.`;
+        kept++;
       }
-      // Đã có con: giữ gia đình để con vẫn thuộc về người còn lại (khớp hành vi trong app).
-      const patch = fam.husband_id === oid ? { husband_id: null } : { wife_id: null };
-      const { error } = await c.db.from("families").update(patch).eq("id", fam.id);
-      if (error) throw new UserError(error.message);
-      return `Đã gỡ ${o.full_name} khỏi cuộc hôn nhân (gia đình được giữ lại vì đã có con).`;
+      return kept
+        ? `Đã gỡ ${o.full_name} khỏi ${fams.length > 1 ? `${fams.length} bản ghi hôn nhân trùng` : "cuộc hôn nhân"} với ${p.full_name} (${kept} gia đình được giữ lại vì đã có con).`
+        : `Đã gỡ quan hệ vợ chồng giữa ${p.full_name} và ${o.full_name}${fams.length > 1 ? ` (${fams.length} bản ghi trùng)` : ""}.`;
     }
     default:
       throw new UserError("relation phải là parent, child hoặc spouse.");
