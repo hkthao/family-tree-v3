@@ -413,6 +413,20 @@ export type Database = {
             referencedRelation: "persons_public_safe"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "card_shares_to_person_id_fkey"
+            columns: ["to_person_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "card_shares_to_person_id_fkey"
+            columns: ["to_person_id"]
+            isOneToOne: false
+            referencedRelation: "persons_public_safe"
+            referencedColumns: ["id"]
+          },
         ]
       }
       cemeteries: {
@@ -1091,11 +1105,11 @@ export type Database = {
           public_show_graves: boolean
           public_show_heritage: boolean
           public_show_tree: boolean
+          season_theme: string
           share_og_path: string | null
           share_og_style: string | null
           share_og_updated_at: string | null
           share_sections: string[]
-          season_theme: string
           share_show_living: boolean
           tree_default_depth: number
           updated_at: string
@@ -1128,11 +1142,11 @@ export type Database = {
           public_show_graves?: boolean
           public_show_heritage?: boolean
           public_show_tree?: boolean
+          season_theme?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
-          season_theme?: string
           share_show_living?: boolean
           tree_default_depth?: number
           updated_at?: string
@@ -1165,11 +1179,11 @@ export type Database = {
           public_show_graves?: boolean
           public_show_heritage?: boolean
           public_show_tree?: boolean
+          season_theme?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
-          season_theme?: string
           share_show_living?: boolean
           tree_default_depth?: number
           updated_at?: string
@@ -2666,99 +2680,6 @@ export type Database = {
           },
         ]
       }
-      occasion_items: {
-        Row: {
-          assignee_person_id: string | null
-          category: string
-          clan_id: string
-          created_at: string
-          done: boolean
-          done_at: string | null
-          id: string
-          note: string | null
-          offset_days: number
-          plan_id: string
-          sort: number
-          time_of_day: string | null
-          title: string
-          whole_clan: boolean
-        }
-        Insert: {
-          assignee_person_id?: string | null
-          category?: string
-          clan_id: string
-          created_at?: string
-          done?: boolean
-          done_at?: string | null
-          id?: string
-          note?: string | null
-          offset_days: number
-          plan_id: string
-          sort?: number
-          time_of_day?: string | null
-          title: string
-          whole_clan?: boolean
-        }
-        Update: {
-          assignee_person_id?: string | null
-          category?: string
-          clan_id?: string
-          created_at?: string
-          done?: boolean
-          done_at?: string | null
-          id?: string
-          note?: string | null
-          offset_days?: number
-          plan_id?: string
-          sort?: number
-          time_of_day?: string | null
-          title?: string
-          whole_clan?: boolean
-        }
-        Relationships: []
-      }
-      occasion_plans: {
-        Row: {
-          anchor_date: string
-          clan_id: string
-          created_at: string
-          created_by: string | null
-          id: string
-          kind: string
-          public: boolean
-          region: string | null
-          title: string
-          updated_at: string
-          year: number
-        }
-        Insert: {
-          anchor_date: string
-          clan_id: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          kind: string
-          public?: boolean
-          region?: string | null
-          title: string
-          updated_at?: string
-          year: number
-        }
-        Update: {
-          anchor_date?: string
-          clan_id?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          kind?: string
-          public?: boolean
-          region?: string | null
-          title?: string
-          updated_at?: string
-          year?: number
-        }
-        Relationships: []
-      }
       notification_log: {
         Row: {
           body: string | null
@@ -2977,6 +2898,136 @@ export type Database = {
             columns: ["grant_id"]
             isOneToOne: false
             referencedRelation: "api_tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      occasion_items: {
+        Row: {
+          assignee_person_id: string | null
+          category: string
+          clan_id: string
+          created_at: string
+          done: boolean
+          done_at: string | null
+          id: string
+          note: string | null
+          offset_days: number
+          plan_id: string
+          sort: number
+          time_of_day: string | null
+          title: string
+          whole_clan: boolean
+        }
+        Insert: {
+          assignee_person_id?: string | null
+          category?: string
+          clan_id: string
+          created_at?: string
+          done?: boolean
+          done_at?: string | null
+          id?: string
+          note?: string | null
+          offset_days: number
+          plan_id: string
+          sort?: number
+          time_of_day?: string | null
+          title: string
+          whole_clan?: boolean
+        }
+        Update: {
+          assignee_person_id?: string | null
+          category?: string
+          clan_id?: string
+          created_at?: string
+          done?: boolean
+          done_at?: string | null
+          id?: string
+          note?: string | null
+          offset_days?: number
+          plan_id?: string
+          sort?: number
+          time_of_day?: string | null
+          title?: string
+          whole_clan?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "occasion_items_assignee_person_id_fkey"
+            columns: ["assignee_person_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "occasion_items_assignee_person_id_fkey"
+            columns: ["assignee_person_id"]
+            isOneToOne: false
+            referencedRelation: "persons_public_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "occasion_items_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "occasion_items_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "occasion_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      occasion_plans: {
+        Row: {
+          anchor_date: string
+          clan_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          public: boolean
+          region: string | null
+          title: string
+          updated_at: string
+          year: number
+        }
+        Insert: {
+          anchor_date: string
+          clan_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          public?: boolean
+          region?: string | null
+          title: string
+          updated_at?: string
+          year: number
+        }
+        Update: {
+          anchor_date?: string
+          clan_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          public?: boolean
+          region?: string | null
+          title?: string
+          updated_at?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "occasion_plans_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
             referencedColumns: ["id"]
           },
         ]
@@ -3957,8 +4008,8 @@ export type Database = {
           locale: string | null
           max_clans: number
           notify_monthly_lunar: boolean
-          notify_via_push: boolean
           notify_occasions: boolean
+          notify_via_push: boolean
           notify_weekly_digest: boolean
         }
         Insert: {
@@ -3970,8 +4021,8 @@ export type Database = {
           locale?: string | null
           max_clans?: number
           notify_monthly_lunar?: boolean
-          notify_via_push?: boolean
           notify_occasions?: boolean
+          notify_via_push?: boolean
           notify_weekly_digest?: boolean
         }
         Update: {
@@ -3983,8 +4034,8 @@ export type Database = {
           locale?: string | null
           max_clans?: number
           notify_monthly_lunar?: boolean
-          notify_via_push?: boolean
           notify_occasions?: boolean
+          notify_via_push?: boolean
           notify_weekly_digest?: boolean
         }
         Relationships: []
