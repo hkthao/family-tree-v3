@@ -46,7 +46,7 @@ export const PERSON_FIELDS: Record<string, FieldDef> = {
   full_name: { kind: "text", max: 200, nullable: false, description: "Họ và tên đầy đủ" },
   gender: { kind: "gender", nullable: false, description: "M = nam, F = nữ" },
   is_living: bool("Còn sống (true) hay đã mất (false)"),
-  is_root: bool("Là Thuỷ tổ (người gốc của dòng họ, đời 1): các đời sau tính từ đây. true = đặt làm thuỷ tổ, false = bỏ; đổi là tự tính lại số đời của cả họ"),
+  is_root: bool("Là Thuỷ tổ (người gốc của dòng họ, đời 1): các đời sau tính từ đây. true = đặt làm thuỷ tổ (mỗi gia phả chỉ MỘT: đang có người khác thì phải bỏ người đó trước bằng false), false = bỏ; đổi là tự tính lại số đời của cả họ"),
   courtesy_name: text("Tên tự", 200),
   posthumous_name: text("Tên thụy / tên huý", 200),
   nickname: text("Tên thường gọi / biệt danh", 200),

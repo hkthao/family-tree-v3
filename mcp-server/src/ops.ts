@@ -56,6 +56,18 @@ async function person(c: Ctx, id: string): Promise<{ id: string; full_name: stri
   return data as never;
 }
 
+/** Mỗi gia phả chỉ một Thuỷ tổ: đặt is_root=true khi đã có người khác là Thuỷ tổ thì từ chối và nói rõ ai. */
+async function assertSingleRoot(c: Ctx, isRoot: unknown, selfId: string | null): Promise<void> {
+  if (isRoot !== true) return;
+  let q = c.db.from("persons").select("id, full_name").eq("clan_id", c.clanId).eq("is_root", true).is("deleted_at", null);
+  if (selfId) q = q.neq("id", selfId);
+  const { data, error } = await q.limit(1);
+  if (error) throw new UserError(error.message);
+  if (data?.length) {
+    throw new UserError(`Gia phả chỉ có một Thuỷ tổ, hiện là "${data[0].full_name}" (id ${data[0].id}). Bỏ người đó trước bằng update_person { changes: { is_root: false } } rồi mới đặt người mới.`);
+  }
+}
+
 async function assertBranch(c: Ctx, id: unknown): Promise<void> {
   if (id === null || id === undefined) return;
   const { data } = await c.db.from("branches").select("id").eq("clan_id", c.clanId).eq("id", id as string).is("deleted_at", null).maybeSingle();
@@ -134,6 +146,7 @@ export async function createPerson(c: Ctx, a: Args): Promise<string> {
   const { relation_as, relation_of_person_id, other_parent_id, ...fields } = a;
   const payload = normalizePerson(fields, { requireNameAndGender: true });
   await assertBranch(c, payload.branch_id);
+  await assertSingleRoot(c, payload.is_root, null);
   let relOf: string | null = null;
   if (relation_as !== undefined || relation_of_person_id !== undefined) {
     if (relation_as !== "child" && relation_as !== "spouse" && relation_as !== "parent") throw new UserError("relation_as phải là child, spouse hoặc parent.");
@@ -161,6 +174,7 @@ export async function updatePerson(c: Ctx, a: Args): Promise<string> {
   const id = uuid(a.person_id, "person_id");
   const changes = normalizePerson(a.changes);
   await assertBranch(c, changes.branch_id);
+  await assertSingleRoot(c, changes.is_root, id);
   const { data, error } = await c.db.from("persons").update(changes).eq("clan_id", c.clanId).eq("id", id).is("deleted_at", null).select("id");
   if (error) throw new UserError(error.message);
   return data?.length ? `Đã cập nhật: ${Object.keys(changes).filter((k) => k in PERSON_FIELDS).join(", ")}.` : DENIED;
