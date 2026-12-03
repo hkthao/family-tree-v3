@@ -79,6 +79,16 @@ describe("schema tool sinh từ cùng một nguồn", () => {
       expect(scopeAllows("propose", MCP_TOOLS.find((t) => t.name === n)!.needs)).toBe(false);
     }
   });
+  it("is_root (Thuỷ tổ): nhận true/false, từ chối null và chuỗi; có trong schema create/update_person", () => {
+    expect(normalizePerson({ is_root: true })).toEqual({ is_root: true });
+    expect(() => normalizePerson({ is_root: null })).toThrow(UserError);
+    expect(() => normalizePerson({ is_root: "true" })).toThrow(UserError);
+    const upd = MCP_TOOLS.find((x) => x.name === "update_person")!;
+    const changes = (upd.inputSchema.properties as Record<string, any>).changes.properties;
+    expect(changes.is_root.type).toBe("boolean");
+    const cre = MCP_TOOLS.find((x) => x.name === "create_person")!;
+    expect((cre.inputSchema.properties as Record<string, any>).is_root.type).toBe("boolean");
+  });
   it("export_clan_book là tool đọc (không ghi dữ liệu dòng họ), tuỳ chọn có giới hạn", () => {
     const t = MCP_TOOLS.find((x) => x.name === "export_clan_book")!;
     expect(t.needs).toBe("read");
