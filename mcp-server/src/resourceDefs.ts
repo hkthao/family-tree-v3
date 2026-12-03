@@ -82,6 +82,50 @@ export const TIMELINE_ICONS = [
 
 export const RESOURCES: ResourceDef[] = [
   {
+    key: "occasion_plan",
+    plural: "occasion_plans",
+    table: "occasion_plans",
+    label:
+      "Occasion plan (Lịch dịp lễ): a clan's checklist for a holiday (Tết, giỗ, Thanh minh, Vu Lan, Trung thu, Noel, custom). Create the plan, then fill it with create_occasion_item. Each item is dated as an offset in days from anchor_date",
+    soft: false,
+    order: [["anchor_date", false]],
+    searchCol: "title",
+    filters: ["kind"],
+    extraCols: ["created_at"],
+    customCreate: true,
+    fields: {
+      kind: { k: "enum", v: ["tet", "gio", "thanh_minh", "vu_lan", "trung_thu", "noel", "tuy_chinh"], req: true, d: "Occasion type" },
+      year: { k: "int", min: 2000, max: 2100, req: true, d: "Solar year the occasion falls in" },
+      region: { k: "enum", v: ["bac", "trung", "nam"], d: "Region customs (Bắc / Trung / Nam); optional" },
+      anchor_date: { k: "date", req: true, d: "Main day, YYYY-MM-DD (solar). Item offsets count from it, e.g. mùng 1 Tết" },
+      title: { k: "str", max: 120, req: true, d: 'e.g. "Tết Đinh Mùi 2027"' },
+      public: { k: "bool", d: "Show read-only on the public clan page (also needs the clan's share section 'occasions' on)" },
+    },
+  },
+  {
+    key: "occasion_item",
+    plural: "occasion_items",
+    table: "occasion_items",
+    label: "Task of an occasion plan (Việc trong lịch dịp lễ): offered, cooked, bought, cleaned, visited… Day = plan.anchor_date + offset_days",
+    soft: false,
+    order: [["offset_days", true], ["sort", true]],
+    searchCol: "title",
+    filters: ["plan_id", "category"],
+    extraCols: ["done_at", "created_at"],
+    fields: {
+      plan_id: { k: "uuid", req: true, d: "Plan id from list_occasion_plans" },
+      offset_days: { k: "int", min: -120, max: 120, req: true, d: "Days from the plan's anchor_date (negative = before)" },
+      title: { k: "str", max: 200, req: true },
+      category: { k: "enum", v: ["cung", "nau", "mua", "don_dep", "tham", "kieng", "khac"], d: "cung offering, nau cooking, mua shopping, don_dep cleaning, tham visiting, kieng taboo, khac other" },
+      time_of_day: { k: "str", max: 5, d: "HH:MM, optional" },
+      note: { k: "str", max: 1000 },
+      whole_clan: { k: "bool", d: "Whole clan does it together" },
+      assignee_person_id: { k: "person", d: "Person in charge (optional)" },
+      done: { k: "bool", d: "Mark done / not done" },
+      sort: { k: "int", min: 0, max: 9999, d: "Order within the same day" },
+    },
+  },
+  {
     key: "honor_entry",
     plural: "honor_entries",
     table: "honor_entries",
@@ -358,6 +402,17 @@ const id = (d: string) => ({ type: "string", description: d });
 
 /** Tool riêng (không sinh chung được): bài đăng, mục con, thống kê, quỹ, bản đồ. */
 export const EXTRA_SPECS: McpToolSpec[] = [
+  // Lịch dịp lễ
+  {
+    name: "create_occasion_plan",
+    needs: "write",
+    description:
+      "Create an occasion plan (Lịch dịp lễ) for a holiday such as Tết, giỗ, Vu Lan. It starts empty: add tasks with create_occasion_item. Needs clan editor/admin rights.",
+    inputSchema: obj(
+      Object.fromEntries(Object.entries(RESOURCES.find((r) => r.key === "occasion_plan")!.fields).map(([k, f]) => [k, jsonType(f)])),
+      ["kind", "year", "anchor_date", "title"],
+    ),
+  },
   // Bảng tin
   {
     name: "create_post",

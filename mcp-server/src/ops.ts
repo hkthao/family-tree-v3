@@ -524,7 +524,7 @@ export async function listShareLinks(c: Ctx, a: Args): Promise<string> {
  */
 export async function updateClanInfo(c: Ctx, a: Args): Promise<string> {
   const out: Record<string, unknown> = {};
-  const allowed = ["name", "description", "generation_offset", "kind", "historical_category"];
+  const allowed = ["name", "description", "generation_offset", "kind", "historical_category", "season_theme"];
   for (const k of Object.keys(a)) if (!allowed.includes(k)) throw new UserError(`Trường "${k}" không được phép. Cho phép: ${allowed.join(", ")}.`);
   if (a.name !== undefined) out.name = str(a.name, "name", 200, false);
   if (a.description !== undefined) out.description = str(a.description, "description", 5000);
@@ -534,6 +534,10 @@ export async function updateClanInfo(c: Ctx, a: Args): Promise<string> {
   }
   // Đánh dấu dòng họ lịch sử: chỉ platform admin đổi được (trigger protect_clan_kind chặn ở DB; kiểm sớm ở đây cho thông báo rõ).
   const CATEGORIES = ["royal", "noble", "official", "military"];
+  if (a.season_theme !== undefined) {
+    if (!["auto", "tet", "off"].includes(a.season_theme as string)) throw new UserError('season_theme phải là "auto", "tet" hoặc "off".');
+    out.season_theme = a.season_theme;
+  }
   if (a.kind !== undefined) {
     if (a.kind !== "family" && a.kind !== "historical") throw new UserError('kind phải là "family" hoặc "historical".');
     out.kind = a.kind;

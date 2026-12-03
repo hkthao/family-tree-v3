@@ -115,6 +115,7 @@ async function check(c: Ctx, name: string, f: FieldDef, v: unknown): Promise<unk
       const id = uuid(v, name);
       // event_id của bài đăng: sự kiện phải thuộc dòng họ này.
       if (name === "event_id") await parentInClan(c, "events", id, name, false);
+      if (name === "plan_id") await parentInClan(c, "occasion_plans", id, name, false);
       return id;
     }
   }
@@ -214,6 +215,15 @@ async function createOf(r: ResourceDef, c: Ctx, a: Args): Promise<string> {
   const { data, error } = await c.db.from(r.table).insert({ ...patch, ...extra, clan_id: c.clanId }).select("id").single();
   if (error) throw new UserError(error.message);
   return `Đã tạo ${r.key.replace(/_/g, " ")} (id ${data.id}).`;
+}
+
+/** Lịch dịp lễ: RLS ép created_by = người dùng của token, nên gắn ở đây. */
+async function createOccasionPlan(c: Ctx, a: Args): Promise<string> {
+  const r = RESOURCES.find((x) => x.key === "occasion_plan")!;
+  const patch = await parseFields(c, r, a, true, []);
+  const { data, error } = await c.db.from("occasion_plans").insert({ ...patch, clan_id: c.clanId, created_by: c.userId }).select("id").single();
+  if (error) throw new UserError(error.message);
+  return `Đã tạo lịch dịp lễ (id ${data.id}). Thêm việc bằng create_occasion_item.`;
 }
 
 async function updateOf(r: ResourceDef, c: Ctx, a: Args): Promise<string> {
@@ -727,7 +737,8 @@ export const RESOURCE_OPS: Record<string, (c: Ctx, a: Args) => Promise<string>> 
 
 for (const r of RESOURCES) {
   RESOURCE_OPS[`list_${r.plural}`] = (c, a) => listOf(r, c, a);
-  if (!r.customCreate) RESOURCE_OPS[`create_${r.key}`] = (c, a) => createOf(r, c, a);
+  if (r.key === "occasion_plan") RESOURCE_OPS.create_occasion_plan = createOccasionPlan;
+  else if (!r.customCreate) RESOURCE_OPS[`create_${r.key}`] = (c, a) => createOf(r, c, a);
   RESOURCE_OPS[`update_${r.key}`] = (c, a) => updateOf(r, c, a);
   if (!r.customDelete) RESOURCE_OPS[`delete_${r.key}`] = (c, a) => deleteOf(r, c, a);
 }

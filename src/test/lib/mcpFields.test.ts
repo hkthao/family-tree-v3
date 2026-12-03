@@ -89,7 +89,7 @@ describe("schema tool sinh từ cùng một nguồn", () => {
   });
   it("update_clan_info: tên, mô tả, offset đời, đánh dấu dòng họ lịch sử — không có quyền riêng tư/giới hạn", () => {
     const t = MCP_TOOLS.find((x) => x.name === "update_clan_info")!;
-    expect(Object.keys(t.inputSchema.properties as object).sort()).toEqual(["description", "generation_offset", "historical_category", "kind", "name"]);
+    expect(Object.keys(t.inputSchema.properties as object).sort()).toEqual(["description", "generation_offset", "historical_category", "kind", "name", "season_theme"]);
   });
 });
 

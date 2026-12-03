@@ -474,11 +474,12 @@ export const MCP_TOOLS: McpToolSpec[] = [
     name: "update_clan_info",
     needs: "write",
     description:
-      "Change the clan's name, description or generation_offset (clan admin). Also mark the clan as a HISTORICAL clan (kind=historical: a royal / noble / official / military lineage with source citations, e.g. nhà Lý, nhà Trần) or back to an ordinary family (kind=family), and set its historical_category — these two are PLATFORM-ADMIN only (an ordinary clan-admin token is refused). Visibility, public flags, limits and feature toggles are deliberately NOT editable here.",
+      "Change the clan's name, description or generation_offset (clan admin). Also mark the clan as a HISTORICAL clan (kind=historical: a royal / noble / official / military lineage with source citations, e.g. nhà Lý, nhà Trần) or back to an ordinary family (kind=family), and set its historical_category — these two are PLATFORM-ADMIN only (an ordinary clan-admin token is refused). Also the seasonal look (season_theme: auto / tet / off). Visibility, public flags, limits and feature toggles are deliberately NOT editable here.",
     inputSchema: obj({
       name: { type: "string" },
       description: { type: ["string", "null"] },
       generation_offset: { type: "integer", minimum: 0, maximum: 3 },
+      season_theme: { type: "string", enum: ["auto", "tet", "off"], description: "Giao diện theo dịp (Tết) của cả dòng họ và trang chia sẻ: auto = tự bật từ 20/12 đến 10/01 âm lịch; tet = luôn bật; off = luôn dùng giao diện mặc định." },
       kind: { type: "string", enum: ["family", "historical"], description: "historical = dòng họ lịch sử (vua chúa, quý tộc, quan lại…, có trích dẫn nguồn); family = dòng họ thường. Platform admin only. Setting family clears historical_category." },
       historical_category: { type: ["string", "null"], enum: ["royal", "noble", "official", "military", null], description: "Loại dòng họ lịch sử: royal hoàng tộc / noble quý tộc / official quan lại / military võ tướng. Only valid when the clan is historical (set kind=historical in the same call). null = bỏ phân loại. Platform admin only." },
     }),
