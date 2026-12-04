@@ -5126,6 +5126,10 @@ export type Database = {
           title: string
         }[]
       }
+      import_gedcom_vn: {
+        Args: { payload: Json; target_clan: string }
+        Returns: Json
+      }
       invite_member_by_email: {
         Args: { member_role: string; target_clan: string; target_email: string }
         Returns: Json

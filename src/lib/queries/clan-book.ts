@@ -14,11 +14,29 @@ export interface ClanBookFamily {
   /** Vợ cả / hai / ba (1, 2, 3…); null = chưa ghi. Dùng để xếp con theo từng bà vợ, khớp cây trong app. */
   spouse_order?: number | null;
   created_at?: string | null;
+  /** Loại quan hệ (marriage | remarriage | other); dùng cho xuất GEDCOM-VN. */
+  union_type?: string | null;
+  notes?: string | null;
+  external_key?: string | null;
 }
 
 export interface ClanBookBranch {
   id: string;
   name: string;
+  ancestral_house?: string | null;
+  head_person_id?: string | null;
+  notes?: string | null;
+}
+
+/** Cột bổ sung chỉ cần cho xuất GEDCOM-VN (cờ tháng nhuận, mức chắc chắn của ngày, con nuôi). */
+export interface PersonVnExtras {
+  birth_lunar_is_leap?: boolean | null;
+  death_lunar_is_leap?: boolean | null;
+  death_anniv_lunar_is_leap?: boolean | null;
+  birth_date_qualifier?: string | null;
+  death_date_qualifier?: string | null;
+  adoptive_family_id?: string | null;
+  external_key?: string | null;
 }
 
 export interface ClanBookRestingPlace {
@@ -118,7 +136,7 @@ export async function saveClanBookTexts(
 export interface ClanBookData {
   /** Lời nói đầu, phả ký, ngoại phả, phụ khảo do dòng họ tự soạn. */
   texts?: ClanBookTexts | null;
-  persons: PersonDetail[];
+  persons: (PersonDetail & PersonVnExtras)[];
   families: ClanBookFamily[];
   branches: ClanBookBranch[];
   restingPlaces: ClanBookRestingPlace[];
@@ -151,7 +169,7 @@ export async function getClanBookData(
   const [pq, fq, bq, rq, hq, honq, texts] = await Promise.all([
     client
       .from("persons")
-      .select(`${DETAIL_COLS}, birth_family_id`)
+      .select(`${DETAIL_COLS}, birth_family_id, adoptive_family_id, birth_lunar_is_leap, death_lunar_is_leap, death_anniv_lunar_is_leap, birth_date_qualifier, death_date_qualifier, external_key`)
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .order("generation", { ascending: true, nullsFirst: false })
@@ -159,13 +177,13 @@ export async function getClanBookData(
       .range(0, MAX_ROWS),
     client
       .from("families")
-      .select("id, husband_id, wife_id, spouse_order, created_at")
+      .select("id, husband_id, wife_id, spouse_order, created_at, union_type, notes, external_key")
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .range(0, MAX_ROWS),
     client
       .from("branches")
-      .select("id, name")
+      .select("id, name, ancestral_house, head_person_id, notes")
       .eq("clan_id", clanId)
       .order("name")
       .range(0, MAX_ROWS),
@@ -208,9 +226,8 @@ export async function getClanBookData(
   if (hq.error) throw new Error(hq.error.message);
   if (honq.error) throw new Error(honq.error.message);
 
-  const persons = (pq.data ?? []) as (PersonDetail & {
-    birth_family_id: string | null;
-  })[];
+  const persons = (pq.data ?? []) as unknown as (PersonDetail &
+    PersonVnExtras & { birth_family_id: string | null })[];
   const childToFamily: Record<string, string> = {};
   for (const p of persons) {
     if (p.birth_family_id) childToFamily[p.id] = p.birth_family_id;
@@ -259,7 +276,7 @@ export async function getClanBookData(
 
   return {
     texts,
-    persons: persons.map(({ birth_family_id: _b, ...rest }) => rest as PersonDetail),
+    persons: persons.map(({ birth_family_id: _b, ...rest }) => rest as PersonDetail & PersonVnExtras),
     families: (fq.data ?? []) as ClanBookFamily[],
     branches: (bq.data ?? []) as ClanBookBranch[],
     restingPlaces,
