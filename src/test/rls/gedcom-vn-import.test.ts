@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { readGedcomVn } from "gedcom-vn";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -159,4 +161,22 @@ describe("RPC import_gedcom_vn (DB local)", () => {
     const { count } = await owner.client.from("persons").select("id", { count: "exact", head: true }).eq("clan_id", small);
     expect(count).toBe(0);
   });
+
+  it("cây lớn (3000 người) nhập trong vài giây, không hết thời gian chờ", async () => {
+    const big = await createTestClan(owner, { name: "Họ Lớn", maxPersons: 10000 });
+    const ids = Array.from({ length: 3000 }, () => randomUUID());
+    const fams = Array.from({ length: 1000 }, () => randomUUID());
+    const persons = ids.map((uid, i) => ({
+      uid, full_name: `Người ${i}`, gender: i % 2 ? "F" : "M", is_living: false,
+      birth_family_uid: i >= 2 ? fams[(i - 2) % fams.length] : null,
+    }));
+    const families = fams.map((uid, i) => ({ uid, husband_uid: ids[(i * 2) % 3000], wife_uid: ids[(i * 2 + 1) % 3000] }));
+    const t0 = Date.now();
+    const { data, error } = await owner.client.rpc("import_gedcom_vn", { target_clan: big, payload: { persons, families, branches: [] } });
+    expect(error).toBeNull();
+    expect(data).toMatchObject({ persons_created: 3000, families_created: 1000 });
+    expect(Date.now() - t0).toBeLessThan(5000);
+    const { data: clanRow } = await owner.client.from("clans").select("person_count").eq("id", big).single();
+    expect(clanRow!.person_count).toBe(3000);
+  }, 30000);
 });

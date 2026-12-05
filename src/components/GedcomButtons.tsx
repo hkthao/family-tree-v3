@@ -91,30 +91,6 @@ export function GedcomButtons({ clan }: Props) {
       toast.error(t`Không nhập được`, { description: (e as Error).message }),
   });
 
-  const importM = useMutation({
-    mutationFn: async (file: File) => {
-      const text = await file.text();
-      const { parseGedcom } = await import("@/lib/gedcom/parse");
-      const { importGedcomIntoClan } = await import("@/lib/gedcom/import");
-      const parsed = parseGedcom(text);
-      return importGedcomIntoClan(clan.id, parsed);
-    },
-    onSuccess: (res) => {
-      const summary =
-        t`Đã nhập ${res.personsCreated} người, ${res.familiesCreated} gia đình` +
-        (res.branchesCreated ? `, ${res.branchesCreated} chi` : "") +
-        (res.warnings.length
-          ? t`. Có ${res.warnings.length} cảnh báo (xem console).`
-          : ".");
-      setImportMsg(summary);
-      if (res.warnings.length) console.warn(res.warnings);
-      invalidateClanData(qc, clan.id);
-      toast.success(t`Đã nhập GEDCOM`, { description: summary });
-    },
-    onError: (e) =>
-      toast.error(t`Không nhập được`, { description: (e as Error).message }),
-  });
-
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap justify-end gap-2">
@@ -135,35 +111,6 @@ export function GedcomButtons({ clan }: Props) {
         >
           <IconDownload className="h-4 w-4 mr-1.5" />
           {exportVnM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM-VN`}
-        </Button>
-        {/* Cùng `Button` size sm với nút Xuất: label là phần tử gốc (asChild) để bấm vào mở hộp chọn file. */}
-        <Button
-          asChild
-          size="sm"
-          variant="outline"
-          className={
-            importM.isPending
-              ? "pointer-events-none opacity-50"
-              : "cursor-pointer"
-          }
-        >
-          <label aria-disabled={importM.isPending}>
-            <input
-              type="file"
-              accept=".ged,.gedcom,text/plain"
-              className="sr-only"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  setImportMsg(null);
-                  importM.mutate(file);
-                }
-                e.target.value = "";
-              }}
-            />
-            <IconUpload className="h-4 w-4 mr-1.5" />
-            {importM.isPending ? t`Đang nhập…` : t`Nhập GEDCOM`}
-          </label>
         </Button>
         <Button
           asChild
@@ -187,7 +134,7 @@ export function GedcomButtons({ clan }: Props) {
               }}
             />
             <IconUpload className="h-4 w-4 mr-1.5" />
-            {previewVnM.isPending ? t`Đang đọc…` : t`Nhập GEDCOM-VN`}
+            {previewVnM.isPending ? t`Đang đọc…` : t`Nhập GEDCOM`}
           </label>
         </Button>
       </div>
@@ -209,6 +156,11 @@ export function GedcomButtons({ clan }: Props) {
                   <li key={m}>{m}</li>
                 ))}
               </ul>
+            )}
+            {vnPreview.warnings.some((w) => w.code === "uid-generated") && (
+              <p className="text-xs text-muted-foreground">
+                <Trans>Tệp chưa có mã định danh (UID) nên mỗi lần nhập lại sẽ tạo bản mới. Tệp xuất từ app này hoặc theo chuẩn GEDCOM-VN thì nhập lại không bị trùng.</Trans>
+              </p>
             )}
             {vnPreview.warnings.length > 0 && (
               <p className="text-xs text-muted-foreground">
@@ -245,13 +197,6 @@ export function GedcomButtons({ clan }: Props) {
           </AlertDescription>
         </Alert>
       )}
-      {importM.error && (
-        <Alert variant="destructive">
-          <AlertDescription>
-            {(importM.error as Error).message}
-          </AlertDescription>
-        </Alert>
-      )}
       {importMsg && (
         <Alert>
           <AlertDescription>{importMsg}</AlertDescription>
@@ -261,8 +206,8 @@ export function GedcomButtons({ clan }: Props) {
         <Trans>
           <Trans>
             <Trans>
-              GEDCOM 5.5.1 là chuẩn trao đổi dữ liệu phả hệ. Nhập sẽ tạo người
-              mới — không hợp nhất với dữ liệu hiện có.
+              GEDCOM là chuẩn trao đổi dữ liệu phả hệ (đọc được cả 5.5.1 và 7.0). Người đã
+              có trong dòng họ (cùng mã định danh) được bỏ qua, không ghi đè.
             </Trans>
           </Trans>
         </Trans>

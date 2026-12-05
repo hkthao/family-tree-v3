@@ -40,40 +40,45 @@ create or replace function public.import_gedcom_vn(
       raise exception 'Not allowed to edit this clan' using errcode = '42501';
     end if;
 
+    -- Bỏ các trigger theo từng dòng (đếm, thế hệ, audit); tính lại một lần ở cuối (xem 20260701000000_bulk_import_fast).
+    perform set_config('app.bulk_import', 'on', true);
+
     perform pg_advisory_xact_lock(hashtext('max_persons:' || target_clan::text)::bigint);
 
     create temp table _bmap (uid text primary key, id uuid not null, is_new boolean not null) on commit drop;
     create temp table _fmap (uid text primary key, id uuid not null, is_new boolean not null) on commit drop;
     create temp table _pmap (uid text primary key, id uuid not null, is_new boolean not null) on commit drop;
 
+    -- Tập bản ghi đang có, đọc một lần; khớp bằng phép nối hash (tuyến tính, không quét bảng theo từng dòng).
+    create temp table _ep on commit drop as
+      select id, external_key from public.persons where clan_id = target_clan and deleted_at is null;
+    create index on _ep(external_key);
+    create index on _ep((id::text));
+    create temp table _ef on commit drop as
+      select id, external_key from public.families where clan_id = target_clan and deleted_at is null;
+    create index on _ef(external_key);
+    create index on _ef((id::text));
+    create temp table _eb on commit drop as
+      select id, lower(name) as lname from public.branches where clan_id = target_clan and deleted_at is null;
+    create index on _eb(lname);
+    create index on _eb((id::text));
+
     -- Chi: khớp id hoặc tên.
     insert into _bmap(uid, id, is_new)
-    select distinct on (b->>'uid')
-      b->>'uid',
-      coalesce(
-        (select x.id from public.branches x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.id::text = b->>'uid' or lower(x.name) = lower(b->>'name'))
-          order by (x.id::text = b->>'uid') desc limit 1),
-        gen_random_uuid()),
-      not exists (select 1 from public.branches x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.id::text = b->>'uid' or lower(x.name) = lower(b->>'name')))
-    from jsonb_array_elements(branches_arr) b;
+    select j.uid, coalesce(e1.id, e2.id, gen_random_uuid()), (e1.id is null and e2.id is null)
+    from (select distinct on (b->>'uid') b->>'uid' as uid, lower(b->>'name') as lname
+            from jsonb_array_elements(branches_arr) b) j
+    left join _eb e1 on e1.id::text = j.uid
+    left join _eb e2 on e2.lname = j.lname
+    on conflict (uid) do nothing;
 
     -- Người: khớp external_key hoặc id.
     insert into _pmap(uid, id, is_new)
-    select distinct on (p->>'uid')
-      p->>'uid',
-      coalesce(
-        (select x.id from public.persons x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.external_key = p->>'uid' or x.id::text = p->>'uid') limit 1),
-        gen_random_uuid()),
-      not exists (select 1 from public.persons x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.external_key = p->>'uid' or x.id::text = p->>'uid'))
-    from jsonb_array_elements(persons_arr) p;
+    select j.uid, coalesce(e1.id, e2.id, gen_random_uuid()), (e1.id is null and e2.id is null)
+    from (select distinct on (p->>'uid') p->>'uid' as uid from jsonb_array_elements(persons_arr) p) j
+    left join _ep e1 on e1.external_key = j.uid
+    left join _ep e2 on e2.id::text = j.uid
+    on conflict (uid) do nothing;
 
     select count(*) into new_persons from _pmap where is_new;
     select count(*) into current_count from public.persons
@@ -86,17 +91,11 @@ create or replace function public.import_gedcom_vn(
 
     -- Gia đình: khớp external_key hoặc id.
     insert into _fmap(uid, id, is_new)
-    select distinct on (f->>'uid')
-      f->>'uid',
-      coalesce(
-        (select x.id from public.families x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.external_key = f->>'uid' or x.id::text = f->>'uid') limit 1),
-        gen_random_uuid()),
-      not exists (select 1 from public.families x
-          where x.clan_id = target_clan and x.deleted_at is null
-            and (x.external_key = f->>'uid' or x.id::text = f->>'uid'))
-    from jsonb_array_elements(families_arr) f;
+    select j.uid, coalesce(e1.id, e2.id, gen_random_uuid()), (e1.id is null and e2.id is null)
+    from (select distinct on (f->>'uid') f->>'uid' as uid from jsonb_array_elements(families_arr) f) j
+    left join _ef e1 on e1.external_key = j.uid
+    left join _ef e2 on e2.id::text = j.uid
+    on conflict (uid) do nothing;
 
     set constraints all deferred;
 
@@ -158,6 +157,11 @@ create or replace function public.import_gedcom_vn(
       join _bmap bm on bm.uid = bj->>'uid' and bm.is_new
       join _pmap pm on pm.uid = bj->>'head_uid'
      where b.id = bm.id;
+
+    update public.clans
+       set person_count = (select count(*) from public.persons where clan_id = target_clan and deleted_at is null)
+     where id = target_clan;
+    perform public.recompute_generation_for_clan(target_clan);
 
     select count(*) filter (where is_new), count(*) filter (where not is_new) into r_persons_new, r_persons_skipped from _pmap;
     select count(*) filter (where is_new), count(*) filter (where not is_new) into r_families_new, r_families_skipped from _fmap;
