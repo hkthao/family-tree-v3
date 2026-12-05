@@ -175,5 +175,5 @@ create or replace function public.import_gedcom_vn(
   end;
   $$;
 
-revoke execute on function public.import_gedcom_vn(uuid, jsonb) from public;
+revoke execute on function public.import_gedcom_vn(uuid, jsonb) from public, anon;
 grant execute on function public.import_gedcom_vn(uuid, jsonb) to authenticated;
