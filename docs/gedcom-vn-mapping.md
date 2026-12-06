@@ -65,9 +65,17 @@ Trạng thái: ✅ đã xuất ở `src/lib/gedcom/serialize.ts` · ⚠️ xuấ
 - 12/02/1804 ↔ âm 2/1/1804; mùng 1 Tết Giáp Tý 1804 = 11/02/1804 ✅
 - 30/01/1789 ↔ âm 5/1/1789 (mùng 5 Tết Kỷ Dậu) ✅
 
-## Phát hiện 03/12/2026: ngày dương trước 1582 trong app
-`lunarToSolarString` (thư viện `@dqcai/vn-lunar`) trả ngày **Julian** cho năm < 1582, nhưng cột `date` của
-PostgreSQL là Gregorian thuần → lưu thẳng thì lệch 7–9 ngày. Dòng họ lịch sử đã né vì chỉ lưu âm lịch + năm;
-dòng họ thường nhập ngày âm đầy đủ trước 1582 (hiếm) vẫn có thể dính. Cần: (a) chặn/cảnh báo ở form nhập ngày
-âm trước 1582, hoặc (b) đổi Julian→Gregorian khi lưu. Kiểm tra bằng truy vấn đếm `birth_date`/`death_date` < 1582-10-15
-có `*_lunar_*` kèm theo ở dòng họ không phải `historical`.
+## Ngày dương trước 15/10/1582: quy ước lưu của app (chốt 06/12/2026)
+**Cột `date` trước 15/10/1582 chứa chữ số của lịch Julian** (như sử liệu ghi, và như `lunarToSolarString` trả về); từ 15/10/1582 là Gregorian.
+Đây là quy ước, KHÔNG phải lỗi cần sửa dữ liệu.
+
+Kiểm chứng trên prod (truy vấn chỉ đọc, 06/12/2026): chỉ có 12 ngày đủ ngày trước 1582, đều ở dòng họ lịch sử (triều Lý, 974–1210),
+đều kèm ngày âm. Quy đổi độc lập (`tools/calendar-check/lunar_indep.py` của repo gedcom-vn): đọc là **Julian** → 8/12 (GMT+7) hoặc 9/12 (GMT+8)
+khớp ngày âm đã lưu, 3–4 mốc còn lại lệch ±1 ngày (sai lệch sử liệu ↔ thiên văn); đọc là **Gregorian** → 0/12 (lệch 5–7 ngày).
+Dòng họ thường: 2 người, chỉ có năm (không phụ thuộc lịch). Không có sự kiện nào trước 1582.
+
+Hệ quả trong code (`src/lib/gedcomVn/calendar.ts`):
+- **Xuất:** năm < 1582, hoặc 1582 trước 15/10 → `DATE JULIAN …` (5.5.1: `@#DJULIAN@ …`), kể cả khi chỉ có năm.
+- **Nhập:** ngày đủ năm-tháng-ngày được quy về quy ước trên (Gregorian trước 1582 → chữ số Julian; Julian sau 15/10/1582 → Gregorian). Thiếu ngày thì giữ chữ số.
+- Không cần migrate dữ liệu prod.
+- Giới hạn: người dùng nhập tay ngày dương trước 1582 ở form (hiện chưa ai) sẽ được hiểu là Julian khi xuất.

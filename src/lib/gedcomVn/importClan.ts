@@ -1,17 +1,27 @@
 import { readGedcomVn, validateGedcom, type GedcomVnTree, type ReadIssue } from "gedcom-vn";
 
 import { supabase } from "@/lib/supabase";
+
+import { toStored } from "./calendar";
 import type { Json } from "@/lib/database.types";
 
-/** Dòng ngày → cột DB. Ngược của toTree.isoToDateValue. */
-function dateCols(prefix: "birth" | "death", d: { year?: number; month?: number; day?: number; qualifier?: string } | undefined) {
-  if (!d?.year) return {};
-  const m = d.month ? String(d.month).padStart(2, "0") : "01";
-  const dd = d.month && d.day ? String(d.day).padStart(2, "0") : "01";
-  const precision = d.month && d.day ? "day" : d.month ? "month" : "year";
-  const q = d.qualifier === "ABT" ? "circa" : d.qualifier === "BEF" ? "before" : d.qualifier === "AFT" ? "after" : null;
+/**
+ * Ngày trong tệp → cột DB. Ngày đủ năm-tháng-ngày được quy về quy ước lưu của app
+ * (trước 15/10/1582 là chữ số Julian, sau đó Gregorian — xem calendar.ts), nên tệp ghi Gregorian
+ * hay Julian đều vào đúng ngày.
+ */
+function dateCols(
+  prefix: "birth" | "death",
+  d: { year?: number; month?: number; day?: number; calendar?: "gregorian" | "julian"; qualifier?: string } | undefined,
+) {
+  const st = d ? toStored(d) : null;
+  if (!st) return {};
+  const m = st.month ? String(st.month).padStart(2, "0") : "01";
+  const dd = st.month && st.day ? String(st.day).padStart(2, "0") : "01";
+  const precision = st.month && st.day ? "day" : st.month ? "month" : "year";
+  const q = d!.qualifier === "ABT" ? "circa" : d!.qualifier === "BEF" ? "before" : d!.qualifier === "AFT" ? "after" : null;
   return {
-    [`${prefix}_date`]: `${String(d.year).padStart(4, "0")}-${m}-${dd}`,
+    [`${prefix}_date`]: `${String(st.year).padStart(4, "0")}-${m}-${dd}`,
     [`${prefix}_date_precision`]: precision,
     [`${prefix}_date_qualifier`]: q,
   };

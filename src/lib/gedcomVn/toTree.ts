@@ -15,6 +15,7 @@ import type {
 } from "gedcom-vn";
 
 import { bioToPlainText } from "@/lib/bio";
+import { storedCalendar } from "./calendar";
 import type { ClanBookData } from "@/lib/queries/clan-book";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 
@@ -39,7 +40,7 @@ const QUALIFIER: Record<string, DateValue["qualifier"]> = {
 };
 
 export interface ToTreeWarning {
-  code: "pre-1582-date" | "unknown-reference";
+  code: "unknown-reference";
   message: string;
   personId?: string;
 }
@@ -62,6 +63,8 @@ export function isoToDateValue(
   }
   const q = qualifier ? QUALIFIER[qualifier] : undefined;
   if (q) v.qualifier = q;
+  // Chữ số lưu trước 15/10/1582 là lịch Julian (xem calendar.ts); chuẩn bắt buộc đánh dấu (SPEC §6.4).
+  if (storedCalendar(v.year!, v.month, v.day) === "julian") v.calendar = "julian";
   return v;
 }
 
@@ -88,19 +91,9 @@ export function splitName(full: string): { surname?: string; given?: string } {
   return { surname: t[0], ...(t.length > 1 ? { given: t.slice(1).join(" ") } : {}) };
 }
 
-function toPerson(p: PersonRow, warnings: ToTreeWarning[]): Person {
+function toPerson(p: PersonRow): Person {
   const birthDate = isoToDateValue(p.birth_date, p.birth_date_precision, p.birth_date_qualifier);
   const deathDate = isoToDateValue(p.death_date, p.death_date_precision, p.death_date_qualifier);
-  for (const [label, dv] of [["sinh", birthDate], ["mất", deathDate]] as const) {
-    if (dv && dv.year! < 1582 && dv.month && dv.day) {
-      warnings.push({
-        code: "pre-1582-date",
-        personId: p.id,
-        message: `Ngày ${label} của "${p.full_name}" trước 1582 đủ ngày: chưa rõ lịch Julian hay Gregorian, xuất như đã lưu.`,
-      });
-    }
-  }
-
   const birthLunar = lunar(p.birth_lunar_year, p.birth_lunar_month, p.birth_lunar_day, p.birth_lunar_is_leap);
   const birth: EventData = {
     ...(birthDate ? { date: birthDate } : {}),
@@ -148,7 +141,7 @@ export function clanBookToTree(
   const branchIds = new Set(data.branches.map((b) => b.id));
 
   const persons = data.persons.map((p) => {
-    const person = toPerson(p, warnings);
+    const person = toPerson(p);
     if (person.branchUid && !branchIds.has(person.branchUid)) delete person.branchUid;
     return person;
   });

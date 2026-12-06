@@ -1,7 +1,9 @@
 import { readGedcomVn, validateGedcom } from "gedcom-vn";
 import { describe, expect, it } from "vitest";
 
+import { GREGORIAN_START_JDN, gregorianToJdn, jdnToGregorian, jdnToJulian, julianToJdn, storedCalendar } from "@/lib/gedcomVn/calendar";
 import { buildGedcomVn } from "@/lib/gedcomVn/exportClan";
+import { treeToPayload } from "@/lib/gedcomVn/importClan";
 import type { ClanBookData } from "@/lib/queries/clan-book";
 import type { PersonDetail } from "@/lib/queries/persons";
 
@@ -103,10 +105,70 @@ describe("ẩn người còn sống", () => {
   });
 });
 
-describe("cảnh báo", () => {
-  it("báo ngày đủ trước 1582 chưa rõ lịch", () => {
+describe("ngày trước 1582 (lịch Julian)", () => {
+  const withBirth = (iso: string, precision: "day" | "month" | "year") => {
     const d = sample();
-    d.persons[3] = person({ id: U(4), full_name: "Cổ Nhân", birth_date: "1400-02-03", birth_date_precision: "day" });
-    expect(buildGedcomVn(clan, d).warnings.map((w) => w.code)).toContain("pre-1582-date");
+    d.persons[3] = person({ id: U(4), full_name: "Cổ Nhân", is_living: false, birth_date: iso, birth_date_precision: precision });
+    return d;
+  };
+
+  it("đánh dấu Julian ở cả hai hồ sơ, đúng cú pháp từng hồ sơ", () => {
+    const d = withBirth("0974-03-08", "day");
+    expect(buildGedcomVn(clan, d, { profile: "7.0" }).text).toContain("DATE JULIAN 8 MAR 974");
+    expect(buildGedcomVn(clan, d, { profile: "5.5.1" }).text).toContain("@#DJULIAN@ 8 MAR 974");
+  });
+
+  it("đọc lại ra Julian và nhập về đúng chữ số đã lưu (vòng khép kín)", () => {
+    for (const profile of ["7.0", "5.5.1"] as const) {
+      const { text } = buildGedcomVn(clan, withBirth("1128-01-15", "day"), { profile });
+      const tree = readGedcomVn(text).tree;
+      expect(tree.persons.find((p) => p.uid === U(4))!.birth!.date).toMatchObject({ year: 1128, month: 1, day: 15, calendar: "julian" });
+      const row = (treeToPayload(tree) as unknown as { persons: Record<string, unknown>[] }).persons.find((p) => p.uid === U(4))!;
+      expect(row).toMatchObject({ birth_date: "1128-01-15", birth_date_precision: "day" });
+    }
+  });
+
+  it("chỉ có năm trước 1582 vẫn được đánh dấu; sau 1582 thì không", () => {
+    expect(buildGedcomVn(clan, withBirth("1400-01-01", "year")).text).toContain("DATE JULIAN 1400");
+    expect(buildGedcomVn(clan, withBirth("1990-05-05", "day")).text).not.toContain("JULIAN 5 MAY 1990");
+  });
+
+  it("tệp ghi Gregorian trước 1582 được quy về chữ số Julian khi nhập; Julian sau cắt ngày thành Gregorian", () => {
+    const stored = (date: string) => {
+      const ged = `0 HEAD\n1 GEDC\n2 VERS 7.0\n1 _GEDCOMVN 0.1\n0 @I1@ INDI\n1 UID ${U(1)}\n1 NAME /A/ B\n1 BIRT\n2 DATE ${date}\n0 TRLR\n`;
+      const p = (treeToPayload(readGedcomVn(ged).tree) as unknown as { persons: Record<string, unknown>[] }).persons[0];
+      return p.birth_date;
+    };
+    expect(stored("13 MAR 974")).toBe("0974-03-08"); // Gregorian tiên đoán → Julian
+    expect(stored("JULIAN 8 MAR 974")).toBe("0974-03-08");
+    expect(stored("JULIAN 1 FEB 1700")).toBe("1700-02-11"); // Julian sau 1582 → Gregorian
+    expect(stored("20 OCT 1582")).toBe("1582-10-20");
+    expect(stored("JULIAN 10 OCT 1582")).toBe("1582-10-20");
+  });
+});
+
+describe("calendar.ts", () => {
+  it("mốc JDN đã biết", () => {
+    expect(gregorianToJdn(2000, 1, 1)).toBe(2451545);
+    expect(gregorianToJdn(1582, 10, 15)).toBe(GREGORIAN_START_JDN);
+    expect(julianToJdn(1582, 10, 5)).toBe(GREGORIAN_START_JDN);
+    expect(jdnToGregorian(GREGORIAN_START_JDN)).toEqual([1582, 10, 15]);
+    expect(jdnToJulian(GREGORIAN_START_JDN - 1)).toEqual([1582, 10, 4]);
+  });
+  it("khứ hồi Julian/Gregorian trên nhiều năm", () => {
+    for (const y of [1, 500, 974, 1066, 1400, 1581, 1700, 2024]) {
+      for (const [m, d] of [[1, 1], [2, 28], [3, 1], [12, 31]] as const) {
+        expect(jdnToGregorian(gregorianToJdn(y, m, d))).toEqual([y, m, d]);
+        expect(jdnToJulian(julianToJdn(y, m, d))).toEqual([y, m, d]);
+      }
+    }
+  });
+  it("storedCalendar", () => {
+    expect(storedCalendar(974)).toBe("julian");
+    expect(storedCalendar(1582, 10, 4)).toBe("julian");
+    expect(storedCalendar(1582, 10, 15)).toBe("gregorian");
+    expect(storedCalendar(1582, 9)).toBe("julian");
+    expect(storedCalendar(1582)).toBe("gregorian");
+    expect(storedCalendar(1990, 5, 5)).toBe("gregorian");
   });
 });
