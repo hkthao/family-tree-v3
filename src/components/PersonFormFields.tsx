@@ -304,18 +304,46 @@ export function PersonFormFields({
           hideHelp={readOnly}
           value={v.birth}
           onChange={(birth) => onChange({ birth })}
-          helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Chọn Âm lịch nếu bia mộ ghi ngày âm.`}
+          allowLunar={false}
+          helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
         />
 
-        <label className="flex cursor-pointer items-center gap-3">
+        <label className="flex min-h-10 cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={!v.isLiving}
-            onChange={(e) => onChange({ isLiving: !e.target.checked })}
+            onChange={(e) =>
+              // Bỏ tích "Đã mất" thì xoá ngày mất đã gõ, để người còn sống không mang ngày mất.
+              onChange(e.target.checked ? { isLiving: false } : { isLiving: true, death: EMPTY_LUNAR_CALENDAR_DATE })
+            }
             className="h-5 w-5 shrink-0 accent-primary"
           />
           <span>{t`Đã mất`}</span>
         </label>
+
+        {/* Ngày mất ngay dưới ô "Đã mất" (chỉ hiện khi đã tích) — trước đây nằm ở card "Chi tiết bổ sung". */}
+        {!v.isLiving && (
+          <CalendarDateInput
+            label={t`Ngày mất`}
+            idPrefix="death"
+            hideHelp={readOnly}
+            value={v.death}
+            onChange={(death) =>
+              onChange({
+                death,
+                ...(death.parts.year || death.parts.month || death.parts.day
+                  ? { isLiving: false }
+                  : {}),
+              })
+            }
+            helperText={t`Chỉ cần nhớ ngày giỗ là đủ: chọn Âm lịch, điền tháng và ngày, bỏ trống năm cũng được.`}
+            referenceYear={
+              v.birth.parts.year && /^\d+$/.test(v.birth.parts.year)
+                ? Number(v.birth.parts.year) + 70
+                : undefined
+            }
+          />
+        )}
 
         <label className="flex cursor-pointer items-start gap-3">
           <input
@@ -338,7 +366,7 @@ export function PersonFormFields({
         key={`more-${detailsOpen}`}
         step={2}
         title={t`Chi tiết bổ sung`}
-        desc={t`Tên gọi khác, nơi sinh, ngày mất, an táng, tiểu sử.`}
+        desc={t`Tên gọi khác, nơi sinh, an táng, tiểu sử.`}
         collapsible
         defaultOpen={detailsOpen}
       >
@@ -387,27 +415,6 @@ export function PersonFormFields({
             placeholder={t`Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam`}
           />
         </div>
-
-        <CalendarDateInput
-          label={t`Ngày mất (nếu đã mất)`}
-          idPrefix="death"
-          hideHelp={readOnly}
-          value={v.death}
-          onChange={(death) =>
-            onChange({
-              death,
-              ...(death.parts.year || death.parts.month || death.parts.day
-                ? { isLiving: false }
-                : {}),
-            })
-          }
-          helperText={t`Để trống nếu còn sống. Ưu tiên ghi ngày âm — chỉ cần nhớ ngày giỗ là đủ: điền tháng/ngày âm, bỏ trống năm cũng được.`}
-          referenceYear={
-            v.birth.parts.year && /^\d+$/.test(v.birth.parts.year)
-              ? Number(v.birth.parts.year) + 70
-              : undefined
-          }
-        />
 
         {!v.isLiving && (
           <div className="space-y-2">
@@ -586,7 +593,8 @@ export function PersonCoreFields({
         idPrefix="birth"
         value={v.birth}
         onChange={(birth) => onChange({ birth })}
-        helperText={t`Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm.`}
+        allowLunar={false}
+        helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
       />
 
       <label className="flex cursor-pointer items-center gap-3">

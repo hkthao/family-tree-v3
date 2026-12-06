@@ -3210,6 +3210,10 @@ msgstr "Chỉ ban quản trị xem; không hiện cho người khác."
 msgid "Chỉ cần họ tên là lưu được; các nhóm bên dưới điền sau cũng được."
 msgstr "Chỉ cần họ tên là lưu được; các nhóm bên dưới điền sau cũng được."
 
+#: src/components/PersonFormFields.tsx
+msgid "Chỉ cần nhớ ngày giỗ là đủ: chọn Âm lịch, điền tháng và ngày, bỏ trống năm cũng được."
+msgstr "Chỉ cần nhớ ngày giỗ là đủ: chọn Âm lịch, điền tháng và ngày, bỏ trống năm cũng được."
+
 #: src/pages/NewClan.tsx
 msgid "Chỉ cần tên dòng họ là tạo được; các nhóm bên dưới điền sau cũng được."
 msgstr "Chỉ cần tên dòng họ là tạo được; các nhóm bên dưới điền sau cũng được."
@@ -3288,17 +3292,11 @@ msgid "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
 msgstr "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
 
 #: src/components/CalendarDateInput.tsx
-msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng."
-msgstr "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng."
-
 #: src/components/PersonFormFields.tsx
-msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Chọn Âm lịch nếu bia mộ ghi ngày âm."
-msgstr "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Chọn Âm lịch nếu bia mộ ghi ngày âm."
-
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
-msgid "Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm."
-msgstr "Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm."
+msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng."
+msgstr "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng."
 
 #: src/components/PersonFactsCard.tsx
 msgid "Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm."
@@ -6970,10 +6968,6 @@ msgstr "Để sau"
 #: src/components/ContributeDialog.tsx
 msgid "Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab "
 msgstr "Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab "
-
-#: src/components/PersonFormFields.tsx
-msgid "Để trống nếu còn sống. Ưu tiên ghi ngày âm — chỉ cần nhớ ngày giỗ là đủ: điền tháng/ngày âm, bỏ trống năm cũng được."
-msgstr "Để trống nếu còn sống. Ưu tiên ghi ngày âm — chỉ cần nhớ ngày giỗ là đủ: điền tháng/ngày âm, bỏ trống năm cũng được."
 
 #: src/components/PersonFormFields.tsx
 msgid "Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị \"hưởng thọ\", dưới 60 là \"hưởng dương\"."
@@ -13279,6 +13273,7 @@ msgstr "Ngày mai"
 
 #: src/components/ContributionDiffView.tsx
 #: src/components/ContributionDiffView.tsx
+#: src/components/PersonFormFields.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
@@ -13290,7 +13285,6 @@ msgstr "Ngày mất"
 msgid "Ngày mất (âm)"
 msgstr "Ngày mất (âm)"
 
-#: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
 msgid "Ngày mất (nếu đã mất)"
@@ -16232,8 +16226,8 @@ msgid "Tên gọi (tuỳ chọn)"
 msgstr "Tên gọi (tuỳ chọn)"
 
 #: src/components/PersonFormFields.tsx
-msgid "Tên gọi khác, nơi sinh, ngày mất, an táng, tiểu sử."
-msgstr "Tên gọi khác, nơi sinh, ngày mất, an táng, tiểu sử."
+msgid "Tên gọi khác, nơi sinh, an táng, tiểu sử."
+msgstr "Tên gọi khác, nơi sinh, an táng, tiểu sử."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/Account.tsx

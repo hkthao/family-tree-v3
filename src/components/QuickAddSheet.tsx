@@ -121,7 +121,8 @@ function DateFields({
       <CalendarDateInput
         label={t`Ngày sinh (tuỳ chọn)`}
         idPrefix={`${idPrefix}-birth`}
-        helperText={t`Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm.`}
+        helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
+        allowLunar={false}
         value={birth}
         onChange={onBirth}
       />

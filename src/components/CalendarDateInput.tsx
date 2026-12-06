@@ -29,6 +29,11 @@ interface Props {
   /** Chế độ xem (chỉ đọc): ẩn lời hướng dẫn và nút chuyển lịch Âm. */
   hideHelp?: boolean;
   /**
+   * false = ô này chỉ nhập dương lịch (vd. ngày sinh): ẩn lựa chọn Dương/Âm. Nếu giá trị đang có là âm lịch (bản ghi
+   * cũ nhập bằng âm lịch) thì vẫn hiện lựa chọn để xem và đổi lại được, không giấu dữ liệu.
+   */
+  allowLunar?: boolean;
+  /**
    * Year to bias can-chi disambiguation toward (Bính Thìn matches
    * 1856/1916/1976/2036 — we pick the candidate nearest to this).
    * Pass focal's birth year for edit, or focal ± ~25 when adding a
@@ -62,6 +67,7 @@ export function CalendarDateInput({
   onChange,
   helperText,
   hideHelp = false,
+  allowLunar = true,
   referenceYear,
 }: Props) {
   const isLunar = value.mode === "lunar";
@@ -142,7 +148,7 @@ export function CalendarDateInput({
       {/* Chọn lịch: hai nút tròn trên MỘT hàng (giống ô Giới tính). Chế độ xem chỉ ghi chú khi là âm lịch. */}
       {hideHelp ? (
         isLunar ? <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p> : null
-      ) : (
+      ) : !allowLunar && !isLunar ? null : (
         <div role="radiogroup" aria-label={t`Chọn lịch`} className="flex flex-wrap items-center gap-x-6 gap-y-1">
           {(
             [
