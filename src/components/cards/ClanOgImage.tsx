@@ -23,9 +23,13 @@ export function ClanOgImage({
   data: ClanOgData;
 }) {
   const s = clanOgStyle(styleId);
-  const stats: Array<[string, string]> = [[String(data.persons), "thành viên"]];
-  if (data.generations) stats.push([String(data.generations), "đời"]);
-  if (data.place) stats.push([data.place, "quê gốc"]);
+  // Số liệu ngắn (số) → một dòng cỡ lớn; quê gốc thường dài → cỡ nhỏ hơn, cho phép xuống tối đa 2 dòng.
+  const stats: Array<{ value: string; label: string; long?: boolean }> = [
+    { value: String(data.persons), label: "Thành viên" },
+  ];
+  if (data.generations)
+    stats.push({ value: String(data.generations), label: "Đời" });
+  if (data.place) stats.push({ value: data.place, label: "Quê gốc", long: true });
   return (
     <div
       style={{
@@ -94,32 +98,47 @@ export function ClanOgImage({
           {data.tagline}
         </div>
       )}
-      <div style={{ display: "flex", gap: 20, marginTop: 6 }}>
-        {stats.map(([v, l]) => (
+      <div
+        style={{ display: "flex", alignItems: "stretch", gap: 20, marginTop: 6 }}
+      >
+        {stats.map(({ value, label, long }) => (
           <div
-            key={l}
+            key={label}
             style={{
               background: s.statBg,
               borderRadius: 16,
               padding: "14px 28px",
-              maxWidth: 420,
+              maxWidth: long ? 460 : undefined,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
             }}
           >
             <div
               style={{
                 fontFamily: "'Noto Serif', serif",
                 fontWeight: 700,
-                fontSize: 44,
-                lineHeight: 1.1,
+                fontSize: long ? 30 : 44,
+                lineHeight: long ? 1.25 : 1.1,
                 color: s.accent,
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
+                ...(long
+                  ? {
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical" as const,
+                      overflow: "hidden",
+                      overflowWrap: "anywhere" as const,
+                    }
+                  : { whiteSpace: "nowrap" as const }),
               }}
             >
-              {v}
+              {value}
             </div>
-            <div style={{ fontSize: 20, color: s.muted }}>{l}</div>
+            <div style={{ fontSize: 20, color: s.muted, marginTop: 2 }}>
+              {label}
+            </div>
           </div>
         ))}
       </div>
