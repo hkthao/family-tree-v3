@@ -4,9 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { ClanOgImage } from "@/components/cards/ClanOgImage";
 import { OG_H, OG_W } from "@/components/cards/KhoeOgImage";
-import { IconChevronDown } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   CLAN_OG_STYLES,
   clanOgStyle,
@@ -48,7 +55,6 @@ export function ClanOgPanel({
   });
   const [styleId, setStyleId] = useState<ClanOgStyleId>("classic");
   const [touched, setTouched] = useState(false);
-  const [open, setOpen] = useState(false);
   const exportRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.3);
@@ -107,33 +113,29 @@ export function ClanOgPanel({
 
   const d = data.data;
   return (
-    <section
-      className="rounded-xl border bg-card p-3 sm:px-4"
-      aria-labelledby="clan-og-title"
-    >
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-        <h2
-          id="clan-og-title"
-          className="text-sm font-semibold"
-        >{t`Ảnh xem trước khi chia sẻ`}</h2>
-        <span
-          className={cn(
-            "rounded-full px-2 py-0.5 text-xs",
-            state.data?.path
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-              : "bg-muted text-muted-foreground",
-          )}
-        >
-          {state.data?.path ? t`Ảnh riêng` : t`Ảnh chung`}
-        </span>
-      </div>
-      <p className="mt-0.5 text-xs text-muted-foreground">
-        {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng.`}
-      </p>
+    <Card defaultOpen={false} aria-labelledby="clan-og-title">
+      <CardHeader>
+        <div className="flex flex-wrap items-center gap-2">
+          <CardTitle id="clan-og-title">{t`Ảnh xem trước khi chia sẻ`}</CardTitle>
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-0.5 text-xs",
+              state.data?.path
+                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                : "bg-muted text-muted-foreground",
+            )}
+          >
+            {state.data?.path ? t`Đang dùng ảnh riêng` : t`Đang dùng ảnh chung`}
+          </span>
+        </div>
+        <CardDescription>
+          {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng.`}
+        </CardDescription>
+      </CardHeader>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+      <CardContent className="space-y-4">
         <div
-          className="flex flex-wrap gap-1.5"
+          className="flex flex-wrap gap-2"
           role="radiogroup"
           aria-label={t`Kiểu ảnh`}
         >
@@ -148,7 +150,7 @@ export function ClanOgPanel({
                 setStyleId(s.id);
               }}
               className={cn(
-                "flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs",
+                "flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm",
                 styleId === s.id
                   ? "border-primary bg-primary/10 font-semibold"
                   : "hover:border-primary/60",
@@ -156,54 +158,17 @@ export function ClanOgPanel({
             >
               <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 rounded-full border"
+                className="h-4 w-4 rounded-full border"
                 style={{ background: s.background }}
               />
               {s.label}
             </button>
           ))}
         </div>
-        <div className="ml-auto flex gap-1.5">
-          {state.data?.path && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-8 px-3 text-xs"
-              disabled={clear.isPending}
-              onClick={() => clear.mutate()}
-            >
-              {t`Dùng ảnh chung`}
-            </Button>
-          )}
-          <Button
-            size="sm"
-            className="h-8 px-3 text-xs"
-            disabled={!d || save.isPending}
-            onClick={() => save.mutate()}
-          >
-            {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
-          </Button>
-        </div>
-      </div>
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="clan-og-body"
-        className="mt-2 flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-      >
-        <IconChevronDown
-          className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")}
-        />
-        {open ? t`Ẩn ảnh xem trước` : t`Xem ảnh xem trước`}
-      </button>
-
-      {/* Luôn dựng (chỉ ẩn) để ảnh giữ trạng thái và đo được độ rộng khi mở. */}
-      <div id="clan-og-body" hidden={!open} className="mt-2">
         <div
           ref={boxRef}
-          className="relative w-full max-w-md overflow-hidden rounded-lg border"
+          className="relative w-full max-w-lg overflow-hidden rounded-lg border"
           style={{ aspectRatio: `${OG_W} / ${OG_H}` }}
         >
           {d ? (
@@ -221,7 +186,22 @@ export function ClanOgPanel({
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{t`Đang tải…`}</div>
           )}
         </div>
-      </div>
+      </CardContent>
+
+      <CardFooter className="justify-end gap-2 border-t pt-4">
+        {state.data?.path && (
+          <Button
+            variant="outline"
+            disabled={clear.isPending}
+            onClick={() => clear.mutate()}
+          >
+            {t`Dùng ảnh chung`}
+          </Button>
+        )}
+        <Button disabled={!d || save.isPending} onClick={() => save.mutate()}>
+          {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
+        </Button>
+      </CardFooter>
 
       {/* Bản đủ kích thước 1200×630 ngoài màn hình để xuất JPEG (bản xem trước ở trên bị thu nhỏ). */}
       {d && (
@@ -239,6 +219,6 @@ export function ClanOgPanel({
           </div>
         </div>
       )}
-    </section>
+    </Card>
   );
 }
