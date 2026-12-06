@@ -149,7 +149,9 @@ export function countUnsupported(tree: GedcomVnTree): { facts: number } {
 }
 
 /** Mô hình GEDCOM-VN → payload JSON cho RPC `import_gedcom_vn`. */
-export function treeToPayload(tree: GedcomVnTree): Json {
+export type ImportMode = "skip" | "fill" | "update";
+
+export function treeToPayload(tree: GedcomVnTree, mode: ImportMode = "skip"): Json {
   const birthFam = new Map<string, string>();
   const adoptFam = new Map<string, string>();
   for (const f of tree.families) {
@@ -163,7 +165,8 @@ export function treeToPayload(tree: GedcomVnTree): Json {
     return {
       uid: p.uid,
       full_name: name,
-      gender: p.sex === "F" ? "F" : "M",
+      // null khi tệp không nói: người mới mặc định nam (SQL), người đã có giữ nguyên giới tính.
+      gender: p.sex === "F" ? "F" : p.sex === "M" ? "M" : null,
       is_living: !p.death,
       is_root: !!p.isRoot,
       ...dateCols("birth", p.birth?.date),
@@ -196,7 +199,7 @@ export function treeToPayload(tree: GedcomVnTree): Json {
     husband_uid: f.husbandUid ?? null,
     wife_uid: f.wifeUid ?? null,
     spouse_order: f.spouseOrder ?? null,
-    union_type: f.union ?? "marriage",
+    union_type: f.union ?? null,
     notes: f.notes ?? null,
   }));
   const branches = tree.branches.map((b) => ({
@@ -206,10 +209,14 @@ export function treeToPayload(tree: GedcomVnTree): Json {
     notes: b.notes ?? null,
     head_uid: b.headUid ?? null,
   }));
-  return { persons, families, branches, ...treeToProvenancePayload(tree) } as unknown as Json;
+  return { mode, persons, families, branches, ...treeToProvenancePayload(tree) } as unknown as Json;
 }
 
 export interface ImportResult {
+  mode: ImportMode;
+  persons_updated: number;
+  families_updated: number;
+  branches_updated: number;
   persons_created: number;
   persons_skipped: number;
   families_created: number;
@@ -223,10 +230,10 @@ export interface ImportResult {
   unmatched_sources: string[];
 }
 
-export async function importGedcomVn(clanId: string, tree: GedcomVnTree): Promise<ImportResult> {
+export async function importGedcomVn(clanId: string, tree: GedcomVnTree, mode: ImportMode = "skip"): Promise<ImportResult> {
   const { data, error } = await supabase.rpc("import_gedcom_vn", {
     target_clan: clanId,
-    payload: treeToPayload(tree),
+    payload: treeToPayload(tree, mode),
   });
   if (error) throw new Error(error.message);
   return data as unknown as ImportResult;

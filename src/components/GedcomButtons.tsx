@@ -25,6 +25,7 @@ export function GedcomButtons({ clan }: Props) {
   const toast = useToast();
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [hideLiving, setHideLiving] = useState(false);
+  const [importMode, setImportMode] = useState<"skip" | "fill" | "update">("skip");
   const [vnPreview, setVnPreview] = useState<
     import("@/lib/gedcomVn/importGpvn").GpvnPreview | import("@/lib/gedcomVn/importClan").ImportPreview | null
   >(null);
@@ -98,15 +99,20 @@ export function GedcomButtons({ clan }: Props) {
     mutationFn: async () => {
       if (!vnPreview) throw new Error("no preview");
       const { importGpvn } = await import("@/lib/gedcomVn/importGpvn");
-      return importGpvn(clan.id, {
-        tree: vnPreview.tree,
-        extension: "extension" in vnPreview ? vnPreview.extension : null,
-      });
+      return importGpvn(
+        clan.id,
+        {
+          tree: vnPreview.tree,
+          extension: "extension" in vnPreview ? vnPreview.extension : null,
+        },
+        importMode,
+      );
     },
     onSuccess: ({ tree: r, layer2: l }) => {
       const summary =
         t`Đã nhập ${r.persons_created} người, ${r.families_created} gia đình` +
-        (r.persons_skipped ? t`; bỏ qua ${r.persons_skipped} người đã có` : "") +
+        (r.persons_updated ? t`; cập nhật ${r.persons_updated} người đã có` : "") +
+        (r.mode === "skip" && r.persons_skipped ? t`; bỏ qua ${r.persons_skipped} người đã có` : "") +
         (r.titles_created || r.citations_created
           ? t`; ${r.titles_created} chức tước, ${r.citations_created} trích dẫn nguồn`
           : "") +
@@ -172,6 +178,7 @@ export function GedcomButtons({ clan }: Props) {
                 if (file) {
                   setImportMsg(null);
                   setVnPreview(null);
+                  setImportMode("skip");
                   previewVnM.mutate(file);
                 }
                 e.target.value = "";
@@ -190,14 +197,36 @@ export function GedcomButtons({ clan }: Props) {
               {vnPreview.counts.families} <Trans>gia đình</Trans>, {vnPreview.counts.branches} <Trans>chi</Trans>.{" "}
               {vnPreview.existing.persons > 0 && (
                 <>
-                  {vnPreview.existing.persons} <Trans>người đã có trong dòng họ sẽ được bỏ qua (không ghi đè).</Trans>
+                  {vnPreview.existing.persons} <Trans>người đã có trong dòng họ.</Trans>
                 </>
               )}
             </p>
+            {vnPreview.existing.persons > 0 && (
+              <fieldset className="space-y-1.5 text-sm" aria-label={t`Cách xử lý người đã có`}>
+                {(
+                  [
+                    ["skip", t`Bỏ qua người đã có (an toàn nhất)`],
+                    ["fill", t`Bổ sung ô còn trống của người đã có`],
+                    ["update", t`Cập nhật theo tệp: tệp thắng khi có giá trị, không xoá gì`],
+                  ] as const
+                ).map(([value, label]) => (
+                  <label key={value} className="flex items-start gap-2">
+                    <input
+                      type="radio"
+                      name="gedcom-import-mode"
+                      className="mt-1"
+                      checked={importMode === value}
+                      onChange={() => setImportMode(value)}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             {(vnPreview.provenance.titles > 0 || vnPreview.provenance.citations > 0) && (
               <p>
                 <Trans>Có</Trans> {vnPreview.provenance.titles} <Trans>chức tước</Trans>, {vnPreview.provenance.citations}{" "}
-                <Trans>trích dẫn nguồn (chỉ thêm cho người mới, và chỉ khi nguồn đã có trong app).</Trans>
+                <Trans>trích dẫn nguồn (chỉ thêm khi nguồn đã có trong app).</Trans>
               </p>
             )}
             {vnPreview.provenance.unsupportedFacts > 0 && (

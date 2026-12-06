@@ -236,6 +236,11 @@ msgstr "; skipped {0} citations because the source is not in the app yet"
 msgid "; bỏ qua {0} người đã có"
 msgstr "; skipped {0} people already in the clan"
 
+#. placeholder {0}: r.persons_updated
+#: src/components/GedcomButtons.tsx
+msgid "; cập nhật {0} người đã có"
+msgstr "; updated {0} existing people"
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid ": tải ảnh lên, bấm \"Chia sẻ\" → \"Bất kỳ ai có liên kết\", rồi copy link. (Hoặc dùng dịch vụ ảnh có link trực tiếp như imgur.com.)"
 msgstr ": upload the photo, tap \"Share\" → \"Anyone with the link\", then copy the link. (Or use a photo service that gives a direct link, such as imgur.com.)"
@@ -2294,6 +2299,10 @@ msgstr "Unsave"
 msgid "Bỏ qua"
 msgstr "Skip"
 
+#: src/components/GedcomButtons.tsx
+msgid "Bỏ qua người đã có (an toàn nhất)"
+msgstr "Skip people already in the clan (safest)"
+
 #. placeholder {0}: titleParts.join(" & ")
 #: src/components/QuickDateFixSheet.tsx
 msgid "Bổ sung {0}"
@@ -2302,6 +2311,10 @@ msgstr "Add {0}"
 #: src/pages/clan/People.tsx
 msgid "Bổ sung →"
 msgstr "Complete →"
+
+#: src/components/GedcomButtons.tsx
+msgid "Bổ sung ô còn trống của người đã có"
+msgstr "Fill in empty fields of people already in the clan"
 
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
@@ -2611,6 +2624,10 @@ msgstr "How the tree diagram is laid out"
 msgid "Cách xem"
 msgstr "How to view"
 
+#: src/components/GedcomButtons.tsx
+msgid "Cách xử lý người đã có"
+msgstr "How to handle people already in the clan"
+
 #: src/lib/nextSteps.ts
 #: src/lib/pageTitle.ts
 msgid "Cách xưng hô"
@@ -2792,6 +2809,10 @@ msgstr "Updated at {0}"
 #: src/pages/Changelog.tsx
 msgid "Cập nhật mới"
 msgstr "What's new"
+
+#: src/components/GedcomButtons.tsx
+msgid "Cập nhật theo tệp: tệp thắng khi có giá trị, không xoá gì"
+msgstr "Update from the file: the file wins when it has a value, nothing is deleted"
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Cập nhật token"
@@ -13392,8 +13413,8 @@ msgid "người còn thiếu thông tin"
 msgstr "people missing info"
 
 #: src/components/GedcomButtons.tsx
-msgid "người đã có trong dòng họ sẽ được bỏ qua (không ghi đè)."
-msgstr "people already in the clan will be skipped (not overwritten)."
+msgid "người đã có trong dòng họ."
+msgstr "people already in the clan."
 
 #: src/components/ClanFormFields.tsx
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
@@ -18380,8 +18401,8 @@ msgid "Trị vì & tước hiệu"
 msgstr "Reign & titles"
 
 #: src/components/GedcomButtons.tsx
-msgid "trích dẫn nguồn (chỉ thêm cho người mới, và chỉ khi nguồn đã có trong app)."
-msgstr "source citations (added only for new people, and only when the source already exists in the app)."
+msgid "trích dẫn nguồn (chỉ thêm khi nguồn đã có trong app)."
+msgstr "source citations (added only when the source already exists in the app)."
 
 #: src/components/gallery/palettes.ts
 msgid "Triển lãm tối"

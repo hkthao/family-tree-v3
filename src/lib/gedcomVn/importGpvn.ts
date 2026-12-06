@@ -3,7 +3,7 @@ import { readGpvn, type ExtensionData } from "gedcom-vn";
 import type { Json } from "@/lib/database.types";
 import { supabase } from "@/lib/supabase";
 
-import { importGedcomVn, withExisting, type ImportPreview, type ImportResult } from "./importClan";
+import { importGedcomVn, withExisting, type ImportMode, type ImportPreview, type ImportResult } from "./importClan";
 
 export interface GpvnPreview extends ImportPreview {
   extension: ExtensionData | null;
@@ -54,8 +54,9 @@ export async function previewGpvn(clanId: string, bytes: Uint8Array): Promise<Gp
 export async function importGpvn(
   clanId: string,
   preview: Pick<GpvnPreview, "tree" | "extension">,
+  mode: ImportMode = "skip",
 ): Promise<{ tree: ImportResult; layer2: Layer2Result | null }> {
-  const tree = await importGedcomVn(clanId, preview.tree);
+  const tree = await importGedcomVn(clanId, preview.tree, mode);
   if (!preview.extension) return { tree, layer2: null };
   const { data, error } = await supabase.rpc("import_gedcom_vn_layer2", {
     target_clan: clanId,
