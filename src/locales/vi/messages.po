@@ -11516,6 +11516,10 @@ msgstr "Loại khỏi danh sách (không hiện ở đây nữa)"
 msgid "Loại liên kết"
 msgstr "Loại liên kết"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Loại mục, nội dung chính và nơi diễn ra."
+msgstr "Loại mục, nội dung chính và nơi diễn ra."
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Loại nội dung"
 msgstr "Loại nội dung"
@@ -13035,6 +13039,10 @@ msgstr "Năm xây"
 msgid "Năm xây (tuỳ chọn)"
 msgstr "Năm xây (tuỳ chọn)"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy."
+msgstr "Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy."
+
 #: src/lib/timeline/eras.ts
 msgid "Nạn đói năm Ất Dậu (1945)"
 msgstr "Nạn đói năm Ất Dậu (1945)"
@@ -14209,6 +14217,7 @@ msgid "Nối dòng họ này với dòng họ khác qua một thành viên: thô
 msgstr "Nối dòng họ này với dòng họ khác qua một thành viên: thông gia, tổ tiên – hậu duệ, hoặc họ hàng. Admin bên kia phải xác nhận."
 
 #: src/components/BoardPostForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/admin/Announcements.tsx
@@ -17077,6 +17086,10 @@ msgstr "Thời Đổi Mới"
 msgid "Thời gian"
 msgstr "Thời gian"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Thời gian & ghi chú"
+msgstr "Thời gian & ghi chú"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Thời hạn"
 msgstr "Thời hạn"
@@ -19061,6 +19074,22 @@ msgstr "Vật liệu"
 msgid "Vật liệu (tuỳ chọn)"
 msgstr "Vật liệu (tuỳ chọn)"
 
+#: src/components/PersonFactsCard.tsx
+msgid "vd 15"
+msgstr "vd 15"
+
+#: src/components/PersonFactsCard.tsx
+msgid "vd 1972"
+msgstr "vd 1972"
+
+#: src/components/PersonFactsCard.tsx
+msgid "vd 2010"
+msgstr "vd 2010"
+
+#: src/components/PersonFactsCard.tsx
+msgid "vd 4"
+msgstr "vd 4"
+
 #: src/components/BookMetaFields.tsx
 msgid "Vd: 10 tháng 3 âm lịch"
 msgstr "Vd: 10 tháng 3 âm lịch"
@@ -19077,6 +19106,10 @@ msgstr "vd: 1975"
 #: src/pages/clan/Mosaics.tsx
 msgid "VD: 24 (tối đa 150)"
 msgstr "VD: 24 (tối đa 150)"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: 5"
+msgstr "Vd: 5"
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "VD: 6 (từ 3 đến 12)"
@@ -19122,9 +19155,17 @@ msgstr "Vd: Chi Giáp, Chi trưởng"
 msgid "vd: Chi họ Cao Minh Triết"
 msgstr "vd: Chi họ Cao Minh Triết"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Chi nhất"
+msgstr "Vd: Chi nhất"
+
 #: src/lib/queries/restingPlaces.ts
 msgid "vd: Chùa Vĩnh Nghiêm"
 msgstr "vd: Chùa Vĩnh Nghiêm"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Cử nhân Sư phạm, Học chữ Nho"
+msgstr "Vd: Cử nhân Sư phạm, Học chữ Nho"
 
 #: src/pages/clan/InlawsNew.tsx
 msgid "Vd: Cưới năm 2010, có 2 con."
@@ -19147,6 +19188,10 @@ msgstr "VD: Đại gia đình Tết 2027"
 msgid "vd: Đất nước chia hai miền"
 msgstr "vd: Đất nước chia hai miền"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Dạy lớp ba suốt ba mươi năm"
+msgstr "Vd: Dạy lớp ba suốt ba mươi năm"
+
 #: src/pages/clan/InlawsNew.tsx
 msgid "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
 msgstr "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
@@ -19154,6 +19199,10 @@ msgstr "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
 #: src/pages/clan/ClanFund.tsx
 msgid "Vd: Đóng góp giỗ tổ / Mua vật liệu"
 msgstr "Vd: Đóng góp giỗ tổ / Mua vật liệu"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: ghi thêm chi tiết nếu cần"
+msgstr "Vd: ghi thêm chi tiết nếu cần"
 
 #: src/components/ClanFormFields.tsx
 msgid "Vd: Họ Nguyễn Hữu"
@@ -19174,6 +19223,18 @@ msgstr "vd: Kệ A, số 8"
 #: src/pages/MyFeedback.tsx
 msgid "Vd: Khi bấm 'Lưu' thì hiện trang trắng, hoặc app thiếu chỗ ghi 'tên thường gọi'…"
 msgstr "Vd: Khi bấm 'Lưu' thì hiện trang trắng, hoặc app thiếu chỗ ghi 'tên thường gọi'…"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Kinh, Việt Nam"
+msgstr "Vd: Kinh, Việt Nam"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Làm ruộng, Giáo viên, Thợ mộc"
+msgstr "Vd: Làm ruộng, Giáo viên, Thợ mộc"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Lập chi, Chia nhà thờ"
+msgstr "Vd: Lập chi, Chia nhà thờ"
 
 #: src/pages/clan/HeritageForm.tsx
 msgid "vd: Lệ giỗ Tổ mùng 10 tháng Giêng"
@@ -19227,6 +19288,14 @@ msgstr "Vd: Nguyễn Văn A"
 msgid "Vd: Nguyễn Văn C"
 msgstr "Vd: Nguyễn Văn C"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Nhà đất, ruộng hương hoả"
+msgstr "Vd: Nhà đất, ruộng hương hoả"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Nhà thờ họ, làng Mẫu"
+msgstr "Vd: Nhà thờ họ, làng Mẫu"
+
 #: src/pages/clan/HonorBook.tsx
 msgid "Vd: Ông Lê Văn A, hoặc cháu Lê Thị B"
 msgstr "Vd: Ông Lê Văn A, hoặc cháu Lê Thị B"
@@ -19243,6 +19312,10 @@ msgstr "VD: Phả đồ chi trưởng"
 #: src/pages/clan/AddParent.tsx
 msgid "Vd: Phạm Thị B"
 msgstr "Vd: Phạm Thị B"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Vd: Phật giáo, Công giáo, Thờ cúng tổ tiên"
+msgstr "Vd: Phật giáo, Công giáo, Thờ cúng tổ tiên"
 
 #: src/components/PersonAddressCard.tsx
 msgid "vd: số 12, ngõ 5, thôn Đông"
@@ -19287,6 +19360,7 @@ msgstr "Vd: Ủng hộ xây từ đường / Đỗ Đại học Bách Khoa"
 msgid "vd: xã …, huyện …, tỉnh …"
 msgstr "vd: xã …, huyện …, tỉnh …"
 
+#: src/components/PersonFactsCard.tsx
 #: src/components/PersonFormFields.tsx
 msgid "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 msgstr "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"

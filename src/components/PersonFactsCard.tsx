@@ -2,10 +2,22 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { FormGroup } from "@/components/FormGroup";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
-import { IconBook, IconCheck, IconPencil, IconPlus, IconTrash } from "@/components/icons";
+import {
+  IconBook,
+  IconCalendar,
+  IconCheck,
+  IconList,
+  IconMapPin,
+  IconMoon,
+  IconPencil,
+  IconPlus,
+  IconScroll,
+  IconTrash,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
@@ -30,7 +42,8 @@ import {
 
 import { t } from "@lingui/core/macro";
 
-const key = (clanId: string, personId: string) => ["person-facts", clanId, personId] as const;
+const key = (clanId: string, personId: string) =>
+  ["person-facts", clanId, personId] as const;
 
 /**
  * Nghề nghiệp, nơi ở, học vấn, tôn giáo và các sự kiện khác của một người (bảng `person_facts`).
@@ -61,12 +74,19 @@ export function PersonFactsCard({
   // `null` = đóng; `"new"` = thêm; còn lại = đang sửa mục đó.
   const [panel, setPanel] = useState<PersonFactRow | "new" | null>(null);
 
-  const refresh = () => qc.invalidateQueries({ queryKey: key(clanId, personId) });
-  const onErr = (e: unknown) => toast.error(t`Không lưu được`, { description: (e as Error).message });
+  const refresh = () =>
+    qc.invalidateQueries({ queryKey: key(clanId, personId) });
+  const onErr = (e: unknown) =>
+    toast.error(t`Không lưu được`, { description: (e as Error).message });
 
   const saveM = useMutation({
     mutationFn: (input: PersonFactInput) =>
-      panel && panel !== "new" ? updatePersonFact(panel.id, input) : createPersonFact(clanId, personId, { ...input, sort: rows?.length ?? 0 }),
+      panel && panel !== "new"
+        ? updatePersonFact(panel.id, input)
+        : createPersonFact(clanId, personId, {
+            ...input,
+            sort: rows?.length ?? 0,
+          }),
     onSuccess: async () => {
       await refresh();
       setPanel(null);
@@ -80,7 +100,8 @@ export function PersonFactsCard({
       await refresh();
       toast.success(t`Đã xoá`);
     },
-    onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
+    onError: (e) =>
+      toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
   if (!rows) return null;
@@ -119,7 +140,9 @@ export function PersonFactsCard({
                 onDelete={async () => {
                   const ok = await confirm({
                     title: t`Xoá mục này?`,
-                    description: [factLabel(r.tag), r.value].filter(Boolean).join(": "),
+                    description: [factLabel(r.tag), r.value]
+                      .filter(Boolean)
+                      .join(": "),
                     confirmLabel: t`Xoá`,
                     destructive: true,
                   });
@@ -164,22 +187,39 @@ function FactItem({
   onEdit: () => void;
   onDelete: () => void;
 }) {
-  const label = row.tag === "EVEN" && row.fact_type ? row.fact_type : factLabel(row.tag);
+  const label =
+    row.tag === "EVEN" && row.fact_type ? row.fact_type : factLabel(row.tag);
   const years = yearsLabel(row.from_year, row.to_year);
-  const detail = [row.value, row.place, years, lunarLabel(row)].filter(Boolean).join(" · ");
+  const detail = [row.value, row.place, years, lunarLabel(row)]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <li className="flex items-start gap-3 px-3 py-2.5">
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{label}</p>
         {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
-        {row.note && <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">{row.note}</p>}
+        {row.note && (
+          <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">
+            {row.note}
+          </p>
+        )}
       </div>
       {canEdit && (
         <div className="flex shrink-0 gap-1">
-          <Button size="icon-sm" variant="ghost" aria-label={t`Sửa`} onClick={onEdit}>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={t`Sửa`}
+            onClick={onEdit}
+          >
             <IconPencil className="h-5 w-5" />
           </Button>
-          <Button size="icon-sm" variant="ghost" aria-label={t`Xoá`} onClick={onDelete}>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={t`Xoá`}
+            onClick={onDelete}
+          >
             <IconTrash className="h-5 w-5" />
           </Button>
         </div>
@@ -197,17 +237,51 @@ const toYear = (s: string): number | null => {
  * Danh sách năm để chọn, nhãn theo Can Chi ("Canh Thân (1980)"): người lớn tuổi hay nhớ năm theo Can Chi. Theo đời người
  * (sinh → mất, hoặc sinh + 110 năm) cho ngắn; không biết năm sinh thì 1600 → nay. Luôn có năm đang chọn.
  */
-export function canChiYearOptions(birthYear: number | null | undefined, deathYear: number | null | undefined, selected?: number | null) {
+export function canChiYearOptions(
+  birthYear: number | null | undefined,
+  deathYear: number | null | undefined,
+  selected?: number | null,
+) {
   const now = new Date().getFullYear();
   const lo = birthYear ? birthYear - 1 : 1600;
-  const hi = deathYear ? deathYear + 1 : birthYear ? Math.min(birthYear + 110, now + 1) : now + 1;
+  const hi = deathYear
+    ? deathYear + 1
+    : birthYear
+      ? Math.min(birthYear + 110, now + 1)
+      : now + 1;
   const years = new Set<number>();
   for (let y = Math.min(lo, hi); y <= Math.max(lo, hi); y++) years.add(y);
   if (selected) years.add(selected);
   return [
     { value: "", label: t`Không nhớ năm` },
-    ...[...years].sort((a, b) => a - b).map((y) => ({ value: String(y), label: `${yearToCanChi(y)} (${y})` })),
+    ...[...years]
+      .sort((a, b) => a - b)
+      .map((y) => ({ value: String(y), label: `${yearToCanChi(y)} (${y})` })),
   ];
+}
+
+/** Chữ gợi ý ở ô "Nội dung" theo loại đang chọn, để người nhập biết nên ghi gì. */
+function valuePlaceholder(tag: FactTag): string {
+  switch (tag) {
+    case "OCCU":
+      return t`Vd: Làm ruộng, Giáo viên, Thợ mộc`;
+    case "RESI":
+      return t`Vd: Nhà thờ họ, làng Mẫu`;
+    case "EDUC":
+      return t`Vd: Cử nhân Sư phạm, Học chữ Nho`;
+    case "RELI":
+      return t`Vd: Phật giáo, Công giáo, Thờ cúng tổ tiên`;
+    case "NATI":
+      return t`Vd: Kinh, Việt Nam`;
+    case "PROP":
+      return t`Vd: Nhà đất, ruộng hương hoả`;
+    case "NCHI":
+      return t`Vd: 5`;
+    case "EVEN":
+      return t`Vd: Chi nhất`;
+    default:
+      return t`Vd: ghi thêm chi tiết nếu cần`;
+  }
 }
 
 function FactForm({
@@ -229,17 +303,30 @@ function FactForm({
   const [type, setType] = useState(initial?.fact_type ?? "");
   const [value, setValue] = useState(initial?.value ?? "");
   const [place, setPlace] = useState(initial?.place ?? "");
-  const [from, setFrom] = useState(initial?.from_year != null ? String(initial.from_year) : "");
-  const [to, setTo] = useState(initial?.to_year != null ? String(initial.to_year) : "");
-  const [lYear, setLYear] = useState(initial?.lunar_year != null ? String(initial.lunar_year) : "");
-  const [lMonth, setLMonth] = useState(initial?.lunar_month != null ? String(initial.lunar_month) : "");
-  const [lDay, setLDay] = useState(initial?.lunar_day != null ? String(initial.lunar_day) : "");
+  const [from, setFrom] = useState(
+    initial?.from_year != null ? String(initial.from_year) : "",
+  );
+  const [to, setTo] = useState(
+    initial?.to_year != null ? String(initial.to_year) : "",
+  );
+  const [lYear, setLYear] = useState(
+    initial?.lunar_year != null ? String(initial.lunar_year) : "",
+  );
+  const [lMonth, setLMonth] = useState(
+    initial?.lunar_month != null ? String(initial.lunar_month) : "",
+  );
+  const [lDay, setLDay] = useState(
+    initial?.lunar_day != null ? String(initial.lunar_day) : "",
+  );
   const [lLeap, setLLeap] = useState(initial?.lunar_is_leap ?? false);
   const [note, setNote] = useState(initial?.note ?? "");
 
   const fy = toYear(from);
   const ty = toYear(to);
-  const yearsOk = (from.trim() === "" || fy !== null) && (to.trim() === "" || ty !== null) && !(fy !== null && ty !== null && fy > ty);
+  const yearsOk =
+    (from.trim() === "" || fy !== null) &&
+    (to.trim() === "" || ty !== null) &&
+    !(fy !== null && ty !== null && fy > ty);
   const ly = toYear(lYear);
   const lm = toYear(lMonth);
   const ld = toYear(lDay);
@@ -247,11 +334,36 @@ function FactForm({
   const lunarOk =
     (lYear.trim() === "" || (ly !== null && ly >= 1 && ly <= 9999)) &&
     (lMonth.trim() === "" || (lm !== null && lm >= 1 && lm <= 12)) &&
-    (lDay.trim() === "" || (ld !== null && ld >= 1 && ld <= 30 && lm !== null)) &&
+    (lDay.trim() === "" ||
+      (ld !== null && ld >= 1 && ld <= 30 && lm !== null)) &&
     (!lLeap || lm !== null);
   // Phải có ít nhất một nội dung để mục không rỗng; riêng sự kiện (hoả táng, di chúc…) chỉ cần chọn loại.
-  const hasContent = !!(value.trim() || place.trim() || type.trim() || note.trim() || fy !== null || ty !== null || ly !== null || lm !== null);
-  const valid = yearsOk && lunarOk && (hasContent || !["OCCU", "RESI", "EDUC", "RELI", "NATI", "PROP", "CAST", "DSCR", "NCHI", "EVEN"].includes(tag));
+  const hasContent = !!(
+    value.trim() ||
+    place.trim() ||
+    type.trim() ||
+    note.trim() ||
+    fy !== null ||
+    ty !== null ||
+    ly !== null ||
+    lm !== null
+  );
+  const valid =
+    yearsOk &&
+    lunarOk &&
+    (hasContent ||
+      ![
+        "OCCU",
+        "RESI",
+        "EDUC",
+        "RELI",
+        "NATI",
+        "PROP",
+        "CAST",
+        "DSCR",
+        "NCHI",
+        "EVEN",
+      ].includes(tag));
 
   return (
     <form
@@ -274,73 +386,163 @@ function FactForm({
         });
       }}
     >
-      <div className="space-y-1.5">
-        <Label>{t`Loại`}</Label>
-        <Select value={tag} aria-label={t`Loại`} onChange={(e) => setTag(e.target.value as FactTag)}>
-          {FACT_TAGS.map((x) => (
-            <option key={x} value={x}>
-              {factLabel(x)}
-            </option>
-          ))}
-        </Select>
-      </div>
-      {tag === "EVEN" && (
+      <FormGroup
+        step={1}
+        title={t`Nội dung`}
+        desc={t`Loại mục, nội dung chính và nơi diễn ra.`}
+      >
         <div className="space-y-1.5">
-          <Label htmlFor="pf-type">{t`Tên sự kiện`}</Label>
-          <Input id="pf-type" value={type} maxLength={100} onChange={(e) => setType(e.target.value)} />
+          <Label>{t`Loại`}</Label>
+          <Select
+            value={tag}
+            aria-label={t`Loại`}
+            onChange={(e) => setTag(e.target.value as FactTag)}
+          >
+            {FACT_TAGS.map((x) => (
+              <option key={x} value={x}>
+                {factLabel(x)}
+              </option>
+            ))}
+          </Select>
         </div>
-      )}
-      <div className="space-y-1.5">
-        <Label htmlFor="pf-value">{t`Nội dung`}</Label>
-        <Input id="pf-value" value={value} maxLength={500} autoFocus onChange={(e) => setValue(e.target.value)} />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="pf-place">{t`Nơi`}</Label>
-        <Input id="pf-place" value={place} maxLength={300} onChange={(e) => setPlace(e.target.value)} />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
+        {tag === "EVEN" && (
+          <div className="space-y-1.5">
+            <Label htmlFor="pf-type">{t`Tên sự kiện`}</Label>
+            <Input
+              id="pf-type"
+              placeholder={t`Vd: Lập chi, Chia nhà thờ`}
+              icon={<IconScroll />}
+              value={type}
+              maxLength={100}
+              onChange={(e) => setType(e.target.value)}
+            />
+          </div>
+        )}
         <div className="space-y-1.5">
-          <Label htmlFor="pf-from">{t`Từ năm`}</Label>
-          <Input id="pf-from" inputMode="numeric" value={from} maxLength={5} onChange={(e) => setFrom(e.target.value)} />
+          <Label htmlFor="pf-value">{t`Nội dung`}</Label>
+          <Input
+            id="pf-value"
+            placeholder={valuePlaceholder(tag)}
+            icon={<IconList />}
+            value={value}
+            maxLength={500}
+            autoFocus
+            onChange={(e) => setValue(e.target.value)}
+          />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="pf-to">{t`Đến năm`}</Label>
-          <Input id="pf-to" inputMode="numeric" value={to} maxLength={5} onChange={(e) => setTo(e.target.value)} />
+          <Label htmlFor="pf-place">{t`Nơi`}</Label>
+          <Input
+            id="pf-place"
+            placeholder={t`Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam`}
+            icon={<IconMapPin />}
+            value={place}
+            maxLength={300}
+            onChange={(e) => setPlace(e.target.value)}
+          />
         </div>
-      </div>
-      {!yearsOk && <p className="text-sm text-destructive">{t`Năm phải là số, và "từ năm" không lớn hơn "đến năm".`}</p>}
-      <fieldset className="space-y-2 rounded-lg border p-3">
-        <legend className="px-1 text-sm font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
-        <p className="text-xs text-muted-foreground">{t`Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm.`}</p>
-        <RichSelect
-          label={t`Năm âm lịch (Can Chi)`}
-          ariaLabel={t`Năm âm lịch`}
-          value={lYear}
-          onChange={setLYear}
-          searchable
-          searchPlaceholder={t`Gõ Can Chi hoặc năm để lọc, ví dụ: canh than`}
-          options={canChiYearOptions(birthYear, deathYear, toYear(lYear))}
-        />
+      </FormGroup>
+
+      <FormGroup
+        step={2}
+        title={t`Thời gian & ghi chú`}
+        desc={t`Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy.`}
+        badge="optional"
+      >
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <Label htmlFor="pf-lm">{t`Tháng`}</Label>
-            <Input id="pf-lm" inputMode="numeric" value={lMonth} maxLength={2} onChange={(e) => setLMonth(e.target.value)} />
+            <Label htmlFor="pf-from">{t`Từ năm`}</Label>
+            <Input
+              id="pf-from"
+              placeholder={t`vd 1972`}
+              icon={<IconCalendar />}
+              inputMode="numeric"
+              value={from}
+              maxLength={5}
+              onChange={(e) => setFrom(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pf-ld">{t`Ngày`}</Label>
-            <Input id="pf-ld" inputMode="numeric" value={lDay} maxLength={2} onChange={(e) => setLDay(e.target.value)} />
+            <Label htmlFor="pf-to">{t`Đến năm`}</Label>
+            <Input
+              id="pf-to"
+              placeholder={t`vd 2010`}
+              icon={<IconCalendar />}
+              inputMode="numeric"
+              value={to}
+              maxLength={5}
+              onChange={(e) => setTo(e.target.value)}
+            />
           </div>
         </div>
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-          <input type="checkbox" checked={lLeap} onChange={(e) => setLLeap(e.target.checked)} className="h-5 w-5 accent-primary" />
-          {t`Tháng nhuận`}
-        </label>
-        {!lunarOk && <p className="text-sm text-destructive">{t`Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng.`}</p>}
-      </fieldset>
-      <div className="space-y-1.5">
-        <Label htmlFor="pf-note">{t`Ghi chú`}</Label>
-        <Textarea id="pf-note" rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />
-      </div>
+        {!yearsOk && (
+          <p className="text-sm text-destructive">{t`Năm phải là số, và "từ năm" không lớn hơn "đến năm".`}</p>
+        )}
+        <fieldset className="space-y-2">
+          <legend className="mb-1 text-base font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
+          <p className="text-sm text-muted-foreground">{t`Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm.`}</p>
+          <RichSelect
+            label={t`Năm âm lịch (Can Chi)`}
+            ariaLabel={t`Năm âm lịch`}
+            value={lYear}
+            onChange={setLYear}
+            searchable
+            searchPlaceholder={t`Gõ Can Chi hoặc năm để lọc, ví dụ: canh than`}
+            options={canChiYearOptions(birthYear, deathYear, toYear(lYear))}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="pf-lm">{t`Tháng`}</Label>
+              <Input
+                id="pf-lm"
+                placeholder={t`vd 4`}
+                icon={<IconMoon />}
+                inputMode="numeric"
+                value={lMonth}
+                maxLength={2}
+                onChange={(e) => setLMonth(e.target.value)}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="pf-ld">{t`Ngày`}</Label>
+              <Input
+                id="pf-ld"
+                placeholder={t`vd 15`}
+                icon={<IconMoon />}
+                inputMode="numeric"
+                value={lDay}
+                maxLength={2}
+                onChange={(e) => setLDay(e.target.value)}
+              />
+            </div>
+          </div>
+          <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
+            <input
+              type="checkbox"
+              checked={lLeap}
+              onChange={(e) => setLLeap(e.target.checked)}
+              className="h-5 w-5 accent-primary"
+            />
+            {t`Tháng nhuận`}
+          </label>
+          {!lunarOk && (
+            <p className="text-sm text-destructive">{t`Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng.`}</p>
+          )}
+        </fieldset>
+        <div className="space-y-1.5">
+          <Label htmlFor="pf-note">{t`Ghi chú`}</Label>
+          <Textarea
+            id="pf-note"
+            placeholder={t`Vd: Dạy lớp ba suốt ba mươi năm`}
+            icon={<IconPencil />}
+            rows={3}
+            maxLength={2000}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+        </div>
+      </FormGroup>
+
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           {t`Huỷ`}
