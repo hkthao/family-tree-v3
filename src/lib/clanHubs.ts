@@ -268,8 +268,8 @@ export function clanHubs(): ClanHubDef[] {
       key: "du-lieu",
       path: "du-lieu",
       label: t`Dữ liệu`,
-      hint: t`Chỗ còn thiếu cần bổ sung, nhập từ Excel, gộp người trùng và nhật ký thay đổi.`,
-      alsoActive: ["du-lieu", "todo", "import", "merge", "audit"],
+      hint: t`Chỗ còn thiếu cần bổ sung, nhập từ Excel hoặc GEDCOM, gộp người trùng và nhật ký thay đổi.`,
+      alsoActive: ["du-lieu", "todo", "import", "import-gedcom", "merge", "audit"],
       tabs: [
         {
           id: "can-bo-sung",
@@ -283,6 +283,13 @@ export function clanHubs(): ClanHubDef[] {
           label: t`Nhập Excel`,
           legacyPath: "import",
           aliases: ["nhập từ excel", "nhập hàng loạt", "csv"],
+          visible: (a) => a.canEditData,
+        },
+        {
+          id: "nhap-gedcom",
+          label: t`Nhập GEDCOM`,
+          legacyPath: "import-gedcom",
+          aliases: ["gedcom", "nhập gedcom", "ged", "gpvn", "chuyển từ phần mềm khác", "gramps", "myheritage"],
           visible: (a) => a.canEditData,
         },
         {

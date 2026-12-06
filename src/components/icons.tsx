@@ -373,6 +373,34 @@ export function IconGrid(p: IconProps) {
   );
 }
 
+/** Bảng tính (Excel / CSV): khung có lưới 3×3. */
+export function IconSheet(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <line x1="3" y1="9" x2="21" y2="9" />
+      <line x1="3" y1="15" x2="21" y2="15" />
+      <line x1="9" y1="3" x2="9" y2="21" />
+      <line x1="15" y1="3" x2="15" y2="21" />
+    </Svg>
+  );
+}
+
+/** Tệp GEDCOM (gia phả): trang giấy gập góc, bên trong có cây ba nút. Khác IconTree (xem cây) và IconSheet (bảng tính). */
+export function IconFileTree(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 3 14 8 19 8" />
+      <circle cx="12" cy="11.5" r="1" />
+      <circle cx="9.5" cy="17" r="1" />
+      <circle cx="14.5" cy="17" r="1" />
+      <line x1="12" y1="12.5" x2="9.8" y2="16" />
+      <line x1="12" y1="12.5" x2="14.2" y2="16" />
+    </Svg>
+  );
+}
+
 export function IconLayoutVertical(p: IconProps) {
   return (
     <Svg {...p}>

@@ -39,14 +39,15 @@ import {
   IconClock,
   IconSend,
   IconCopy,
+  IconFileTree,
   IconGrid,
   IconList,
   IconMapPin,
   IconPlus,
   IconSearch,
+  IconSheet,
   IconTrash,
   IconTree,
-  IconUpload,
   IconUsers,
   IconX,
 } from "@/components/icons";
@@ -410,8 +411,13 @@ export default function People() {
             },
             {
               label: t`Nhập từ Excel`,
-              icon: <IconUpload />,
+              icon: <IconSheet />,
               to: `/clans/${clan.id}/import`,
+            },
+            {
+              label: t`Nhập từ GEDCOM`,
+              icon: <IconFileTree />,
+              to: `/clans/${clan.id}/import-gedcom`,
             },
           ]}
         />
@@ -806,7 +812,7 @@ export default function People() {
                     ? {
                         label: t`Nhập từ Excel`,
                         to: `/clans/${clan.id}/import`,
-                        icon: <IconUpload className="h-4 w-4 mr-1.5" />,
+                        icon: <IconSheet className="h-4 w-4 mr-1.5" />,
                       }
                     : null
                 }

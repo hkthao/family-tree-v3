@@ -12,6 +12,7 @@ import {
   IconCheck,
   IconDownload,
   IconList,
+  IconSheet,
   IconUpload,
 } from "@/components/icons";
 import { downloadIssuesCsv } from "@/lib/csv/exportImportIssues";
@@ -121,7 +122,7 @@ export default function Import() {
         ]}
       />
       <PageHeader
-        icon={<IconUpload className="h-7 w-7" />}
+        icon={<IconSheet className="h-7 w-7" />}
         title={t`Nhập từ Excel`}
         description={t`Import gia phả lớn từ file .xlsx hoặc .csv.`}
       />

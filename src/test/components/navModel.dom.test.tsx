@@ -183,7 +183,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const editor = { ...clan, myRole: "editor" } as unknown as ClanDetail;
     const items = build({ clan: editor }).find((x) => x.id === "clan-work")!.items;
     const du = items.find((i) => i.label === "Dữ liệu")!;
-    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhap-excel", "gop-trung", "nhat-ky"]);
+    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhap-excel", "nhap-gedcom", "gop-trung", "nhat-ky"]);
     expect(items.map((i) => i.label)).not.toContain("Cài đặt dòng họ");
   });
 

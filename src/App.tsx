@@ -370,6 +370,10 @@ export default function App() {
                   element={<LegacyHubRedirect legacyPath="import" />}
                 />
                 <Route
+                  path="import-gedcom"
+                  element={<LegacyHubRedirect legacyPath="import-gedcom" />}
+                />
+                <Route
                   path="merge"
                   element={<LegacyHubRedirect legacyPath="merge" />}
                 />

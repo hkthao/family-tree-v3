@@ -52,6 +52,7 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "quy:bang-vang": lazy(() => import("@/pages/clan/HonorBook")),
   "du-lieu:can-bo-sung": lazy(() => import("@/pages/clan/Todo")),
   "du-lieu:nhap-excel": lazy(() => import("@/pages/clan/Import")),
+  "du-lieu:nhap-gedcom": lazy(() => import("@/pages/clan/ImportGedcom")),
   "du-lieu:gop-trung": lazy(() => import("@/pages/clan/Merge")),
   "du-lieu:nhat-ky": lazy(() => import("@/pages/clan/Audit")),
   "chia-se:lien-ket": lazy(() => import("@/pages/clan/ShareHub")),
