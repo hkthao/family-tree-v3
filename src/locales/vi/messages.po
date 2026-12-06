@@ -226,6 +226,11 @@ msgstr "; {0} chức tước, {1} trích dẫn nguồn"
 msgid "; {0} mộ phần, {1} sự kiện, {2} di sản"
 msgstr "; {0} mộ phần, {1} sự kiện, {2} di sản"
 
+#. placeholder {0}: r.facts_created
+#: src/components/GedcomButtons.tsx
+msgid "; {0} mục nghề nghiệp, nơi ở, tôn giáo…"
+msgstr "; {0} mục nghề nghiệp, nơi ở, tôn giáo…"
+
 #. placeholder {0}: r.citations_unmatched_source
 #: src/components/GedcomButtons.tsx
 msgid "; bỏ {0} trích dẫn vì nguồn chưa có trong app"
@@ -4127,6 +4132,10 @@ msgstr "Chưa có mục di sản nào."
 msgid "Chưa có mục lịch sử"
 msgstr "Chưa có mục lịch sử"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Chưa có mục nào. Nghề nghiệp, nơi ở, tôn giáo… chỉ thành viên dòng họ xem được."
+msgstr "Chưa có mục nào. Nghề nghiệp, nơi ở, tôn giáo… chỉ thành viên dòng họ xem được."
+
 #: src/pages/site/SiteGraves.tsx
 msgid "Chưa có nơi an nghỉ nào."
 msgstr "Chưa có nơi an nghỉ nào."
@@ -4367,6 +4376,10 @@ msgstr "chức tước"
 msgid "Chung"
 msgstr "Chung"
 
+#: src/lib/queries/personFacts.ts
+msgid "Chứng thực di chúc"
+msgstr "Chứng thực di chúc"
+
 #: src/lib/navModel.tsx
 msgid "Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng."
 msgstr "Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng."
@@ -4441,6 +4454,7 @@ msgid "CN"
 msgstr "CN"
 
 #: src/components/ContributionDiffView.tsx
+#: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
 msgid "Có"
 msgstr "Có"
@@ -5307,6 +5321,7 @@ msgid "Đã loại khỏi danh sách"
 msgstr "Đã loại khỏi danh sách"
 
 #: src/components/community/MemoryFaces.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -5773,6 +5788,7 @@ msgstr "Đá xám"
 msgid "Đã xem"
 msgstr "Đã xem"
 
+#: src/components/PersonFactsCard.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -5924,6 +5940,10 @@ msgstr "Đã xuất gói .gpvn"
 msgid "Đã xuất PDF"
 msgstr "Đã xuất PDF"
 
+#: src/lib/queries/personFacts.ts
+msgid "Đặc điểm"
+msgstr "Đặc điểm"
+
 #: src/lib/queries/vnDivisions.ts
 msgid "Đặc khu"
 msgstr "Đặc khu"
@@ -5969,6 +5989,10 @@ msgstr "Dán link gia phả (vd <0>https://vietnamgiapha.com/XemGiaPha/1691/giap
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Dán link https://… vào đây"
 msgstr "Dán link https://… vào đây"
+
+#: src/lib/queries/personFacts.ts
+msgid "Dân tộc / quốc tịch"
+msgstr "Dân tộc / quốc tịch"
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Dán URL ảnh (https://…) — bỏ trống dùng ảnh mặc định"
@@ -6235,6 +6259,7 @@ msgstr "Đang loại…"
 #: src/components/HistoricalKindCard.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
@@ -7005,12 +7030,17 @@ msgid "đến"
 msgstr "đến"
 
 #: src/components/HistoricalPersonSections.tsx
+#: src/lib/queries/personFacts.ts
 msgid "đến {to}"
 msgstr "đến {to}"
 
 #: src/pages/clan/TetOverview.tsx
 msgid "đến mùng 1 Tết Đinh Mùi (6/2/2027)"
 msgstr "đến mùng 1 Tết Đinh Mùi (6/2/2027)"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Đến năm"
+msgstr "Đến năm"
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Đến vị trí ngắm đẹp"
@@ -7024,9 +7054,17 @@ msgstr "Đến vị trí ngắm đẹp bức này"
 msgid "Dị bản"
 msgstr "Dị bản"
 
+#: src/lib/queries/personFacts.ts
+msgid "Di chúc"
+msgstr "Di chúc"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Di chuyển"
 msgstr "Di chuyển"
+
+#: src/lib/queries/personFacts.ts
+msgid "Di cư đi"
+msgstr "Di cư đi"
 
 #: src/lib/timeline/templates.ts
 msgid "Di cư, lập nghiệp nơi mới"
@@ -7165,6 +7203,10 @@ msgstr "Điều khoản dịch vụ"
 #: src/lib/navModel.tsx
 msgid "Điều khoản sử dụng"
 msgstr "Điều khoản sử dụng"
+
+#: src/lib/queries/personFacts.ts
+msgid "Điều tra dân số"
+msgstr "Điều tra dân số"
 
 #: src/pages/clan/Import.tsx
 msgid "Định dạng .xlsx hoặc .csv. Các cột:"
@@ -8114,6 +8156,7 @@ msgstr "Ghi âm kể chuyện"
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -9271,6 +9314,10 @@ msgstr "Hoa đào"
 msgid "Hoa mai"
 msgstr "Hoa mai"
 
+#: src/lib/queries/personFacts.ts
+msgid "Hoả táng"
+msgstr "Hoả táng"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hoa văn trám"
 msgstr "Hoa văn trám"
@@ -9325,6 +9372,10 @@ msgstr "Hoạt động"
 #: src/pages/admin/Health.tsx
 msgid "Hoạt động gần đây"
 msgstr "Hoạt động gần đây"
+
+#: src/lib/queries/personFacts.ts
+msgid "Học vấn"
+msgstr "Học vấn"
 
 #: src/lib/timeline/eras.ts
 msgid "Học, làm việc và kết nối trực tuyến"
@@ -9544,6 +9595,7 @@ msgstr "Hưởng thọ"
 #: src/components/GedcomButtons.tsx
 #: src/components/occasions/OccasionCreate.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
@@ -10355,6 +10407,7 @@ msgstr "Không lấy được vị trí (cần cấp quyền)"
 #: src/components/BoardPostForm.tsx
 #: src/components/BookTextsSection.tsx
 #: src/components/HistoricalKindCard.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/SeasonThemeCard.tsx
@@ -10701,6 +10754,7 @@ msgstr "Không xác nhận được"
 #: src/components/BranchesSection.tsx
 #: src/components/community/MemoryFaces.tsx
 #: src/components/HeritagePhotosSection.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
@@ -11012,6 +11066,10 @@ msgstr "Lấy vị trí hiện tại"
 msgid "Lề (cm)"
 msgstr "Lề (cm)"
 
+#: src/lib/queries/personFacts.ts
+msgid "Lễ báp-têm"
+msgstr "Lễ báp-têm"
+
 #: src/lib/queries/heritage.ts
 msgid "Lệ giỗ, gia phong, văn khấn, hương ước, cách xưng hô trong họ…"
 msgstr "Lệ giỗ, gia phong, văn khấn, hương ước, cách xưng hô trong họ…"
@@ -11031,6 +11089,10 @@ msgstr "Lê Lợi dấy nghĩa Lam Sơn (1418)"
 #: src/lib/festivals.ts
 msgid "Lễ Phật Đản"
 msgstr "Lễ Phật Đản"
+
+#: src/lib/queries/personFacts.ts
+msgid "Lễ rửa tội"
+msgstr "Lễ rửa tội"
 
 #: src/lib/queries/customs.ts
 msgid "Lễ Tết theo mùa"
@@ -11371,6 +11433,8 @@ msgstr "Lô – hàng – số"
 #: src/components/HistoricalKindCard.tsx
 #: src/components/occasions/OccasionItemForm.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HonorBook.tsx
@@ -11734,6 +11798,7 @@ msgstr "Lượt xem thiệp khoe"
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -12713,6 +12778,10 @@ msgstr "Một trang lớn chứa cả cây (mặc định)"
 msgid "mục"
 msgstr "mục"
 
+#: src/components/GedcomButtons.tsx
+msgid "mục chưa được lưu trong app (sự kiện của gia đình như ly hôn, đính hôn; số định danh) nên không được nhập."
+msgstr "mục chưa được lưu trong app (sự kiện của gia đình như ly hôn, đính hôn; số định danh) nên không được nhập."
+
 #: src/pages/clan/MapStats.tsx
 msgid "mục di sản"
 msgstr "mục di sản"
@@ -12742,8 +12811,8 @@ msgid "Mục lục"
 msgstr "Mục lục"
 
 #: src/components/GedcomButtons.tsx
-msgid "mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập."
-msgstr "mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập."
+msgid "mục nghề nghiệp, nơi ở, tôn giáo… (chỉ thành viên dòng họ xem được)."
+msgstr "mục nghề nghiệp, nơi ở, tôn giáo… (chỉ thành viên dòng họ xem được)."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Mũi tên"
@@ -12887,6 +12956,10 @@ msgstr "Năm mất không hợp lệ"
 #: src/pages/clan/PersonDetail.tsx
 msgid "năm mất/giỗ"
 msgstr "năm mất/giỗ"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm phải là số, và \"từ năm\" không lớn hơn \"đến năm\"."
+msgstr "Năm phải là số, và \"từ năm\" không lớn hơn \"đến năm\"."
 
 #: src/components/QuickDateFixSheet.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -13244,6 +13317,15 @@ msgstr "Nghe / xem ở {0}"
 msgid "Nghe gì hôm nay"
 msgstr "Nghe gì hôm nay"
 
+#: src/lib/queries/personFacts.ts
+msgid "Nghề nghiệp"
+msgstr "Nghề nghiệp"
+
+#: src/components/PersonFactsCard.tsx
+#: src/components/PersonFactsCard.tsx
+msgid "Nghề nghiệp & sự kiện khác"
+msgstr "Nghề nghiệp & sự kiện khác"
+
 #: src/lib/navModel.tsx
 msgid "Nghe những câu chuyện ngắn về gia phả."
 msgstr "Nghe những câu chuyện ngắn về gia phả."
@@ -13252,6 +13334,10 @@ msgstr "Nghe những câu chuyện ngắn về gia phả."
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Nghe thử trước khi lưu ({0}):"
 msgstr "Nghe thử trước khi lưu ({0}):"
+
+#: src/lib/queries/personFacts.ts
+msgid "Nghỉ hưu"
+msgstr "Nghỉ hưu"
 
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
@@ -13810,6 +13896,10 @@ msgstr "Nhánh nghi sót"
 msgid "Nháp"
 msgstr "Nháp"
 
+#: src/lib/queries/personFacts.ts
+msgid "Nhập cư"
+msgstr "Nhập cư"
+
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Nhấp để sửa chữ"
@@ -13853,6 +13943,10 @@ msgstr "Nhập lại mật khẩu mới"
 #: src/pages/ResetPassword.tsx
 msgid "Nhập mật khẩu mới cho tài khoản"
 msgstr "Nhập mật khẩu mới cho tài khoản"
+
+#: src/lib/queries/personFacts.ts
+msgid "Nhập quốc tịch"
+msgstr "Nhập quốc tịch"
 
 #: src/components/BirthOrderPicker.tsx
 msgid "Nhập số (≥ 7)"
@@ -14013,6 +14107,7 @@ msgstr "Những việc cả họ cùng chuẩn bị cho các dịp lễ. Lịch 
 msgid "Niên hiệu"
 msgstr "Niên hiệu"
 
+#: src/components/PersonFactsCard.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nơi"
 msgstr "Nơi"
@@ -14076,6 +14171,7 @@ msgid "Nối dòng họ này với dòng họ khác qua một thành viên: thô
 msgstr "Nối dòng họ này với dòng họ khác qua một thành viên: thông gia, tổ tiên – hậu duệ, hoặc họ hàng. Admin bên kia phải xác nhận."
 
 #: src/components/BoardPostForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/Feedback.tsx
@@ -14123,6 +14219,10 @@ msgstr "Nối một người đã có sẵn trong cây làm con của người n
 #: src/pages/clan/AddSpouse.tsx
 msgid "Nối một người đã có sẵn trong cây làm vợ/chồng (thay vì tạo mới) — tránh trùng người."
 msgstr "Nối một người đã có sẵn trong cây làm vợ/chồng (thay vì tạo mới) — tránh trùng người."
+
+#: src/lib/queries/personFacts.ts
+msgid "Nơi ở"
+msgstr "Nơi ở"
 
 #. placeholder {0}: selected.size
 #: src/pages/clan/People.tsx
@@ -15023,6 +15123,10 @@ msgstr "SMS (sắp có)"
 msgid "SMS sẽ thêm sau"
 msgstr "SMS sẽ thêm sau"
 
+#: src/lib/queries/personFacts.ts
+msgid "Số con"
+msgstr "Số con"
+
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Số cột"
 msgstr "Số cột"
@@ -15224,6 +15328,10 @@ msgstr "Sự kiện & giỗ"
 msgid "Sự kiện dòng họ ngày này"
 msgstr "Sự kiện dòng họ ngày này"
 
+#: src/lib/queries/personFacts.ts
+msgid "Sự kiện khác"
+msgstr "Sự kiện khác"
+
 #: src/components/TodayHubCard.tsx
 msgid "Sự kiện trong dòng họ"
 msgstr "Sự kiện trong dòng họ"
@@ -15236,6 +15344,7 @@ msgstr "Sự kiện tuỳ chỉnh"
 
 #: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/RecentActivityPanel.tsx
 #: src/components/ui/view-edit-actions.tsx
 #: src/pages/clan/Audit.tsx
@@ -15319,6 +15428,10 @@ msgstr "Sửa mốc {0}"
 #: src/components/panel/PanelHost.tsx
 msgid "Sửa mốc dòng thời gian"
 msgstr "Sửa mốc dòng thời gian"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Sửa mục"
+msgstr "Sửa mục"
 
 #: src/components/panel/PanelHost.tsx
 #: src/pages/clan/HeritageForm.tsx
@@ -15564,6 +15677,10 @@ msgstr "Tải PDF"
 #: src/components/QrCodeModal.tsx
 msgid "Tải PDF danh thiếp"
 msgstr "Tải PDF danh thiếp"
+
+#: src/lib/queries/personFacts.ts
+msgid "Tài sản"
+msgstr "Tài sản"
 
 #: src/pages/clan/Import.tsx
 msgid "Tải toàn bộ lỗi và cảnh báo về CSV để mở trong Excel cùng file gốc và sửa hàng loạt"
@@ -16114,6 +16231,7 @@ msgstr "Tên người…"
 msgid "Tên phòng"
 msgstr "Tên phòng"
 
+#: src/components/PersonFactsCard.tsx
 #: src/pages/clan/Events.tsx
 msgid "Tên sự kiện"
 msgstr "Tên sự kiện"
@@ -16317,6 +16435,10 @@ msgstr "Thành"
 msgid "Thành công"
 msgstr "Thành công"
 
+#: src/lib/queries/personFacts.ts
+msgid "Thành phần"
+msgstr "Thành phần"
+
 #: src/lib/queries/honor.ts
 msgid "Thành tích học tập"
 msgstr "Thành tích học tập"
@@ -16440,6 +16562,7 @@ msgstr "Thẻ: Ngang"
 
 #: src/components/FabGroup.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/PersonRelationsPanel.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
@@ -16616,6 +16739,10 @@ msgstr "Thêm một đoạn vào cuối tiểu sử, kèm ghi nguồn. Sửa l�
 #: src/components/QuickAddSheet.tsx
 msgid "Thêm một hoặc nhiều con"
 msgstr "Thêm một hoặc nhiều con"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Thêm mục"
+msgstr "Thêm mục"
 
 #: src/components/panel/PanelHost.tsx
 #: src/pages/clan/HeritageForm.tsx
@@ -18172,6 +18299,7 @@ msgid "Tombstone ghi ngày âm — bấm 'Nhập theo lịch Âm' khi sửa ngư
 msgstr "Tombstone ghi ngày âm — bấm 'Nhập theo lịch Âm' khi sửa người."
 
 #: src/lib/queries/customs.ts
+#: src/lib/queries/personFacts.ts
 msgid "Tôn giáo"
 msgstr "Tôn giáo"
 
@@ -18219,6 +18347,10 @@ msgstr "tổng từ trước đến nay"
 #: src/pages/admin/PodcastPage.tsx
 msgid "tốt"
 msgstr "tốt"
+
+#: src/lib/queries/personFacts.ts
+msgid "Tốt nghiệp"
+msgstr "Tốt nghiệp"
 
 #: src/pages/Docs.tsx
 msgid "Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được)."
@@ -18550,6 +18682,7 @@ msgid "Từ"
 msgstr "Từ"
 
 #: src/components/HistoricalPersonSections.tsx
+#: src/lib/queries/personFacts.ts
 msgid "từ {from}"
 msgstr "từ {from}"
 
@@ -18635,6 +18768,10 @@ msgstr "Từ khoá tìm kiếm"
 #: src/lib/queries/heritage.ts
 msgid "Tư liệu / kỷ vật"
 msgstr "Tư liệu / kỷ vật"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Từ năm"
+msgstr "Từ năm"
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tự xếp lại theo đời"
@@ -19838,6 +19975,8 @@ msgstr "Xem việc"
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/PersonFactsCard.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/PhotoUploadField.tsx
 #: src/components/RecentActivityPanel.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -20075,6 +20214,10 @@ msgstr "Xoá mốc \"{0}\"?"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá mục di sản này?"
 msgstr "Xoá mục di sản này?"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Xoá mục này?"
+msgstr "Xoá mục này?"
 
 #: src/components/ui/date-picker.tsx
 msgid "Xoá ngày"

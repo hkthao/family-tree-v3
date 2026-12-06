@@ -62,14 +62,27 @@ export interface CitationRow {
   quote: string;
   confidence: string;
 }
+export interface FactRow {
+  person_id: string;
+  tag: string;
+  fact_type: string | null;
+  value: string | null;
+  place: string | null;
+  from_year: number | null;
+  to_year: number | null;
+  note: string | null;
+  sort: number;
+}
 export interface Provenance {
   sources: SourceRow[];
   titles: TitleRow[];
   reigns: ReignRow[];
   citations: CitationRow[];
+  /** Nghề nghiệp, nơi ở, học vấn, tôn giáo… (person_facts). Không có thì bỏ trống. */
+  facts?: FactRow[];
 }
 
-export const EMPTY_PROVENANCE: Provenance = { sources: [], titles: [], reigns: [], citations: [] };
+export const EMPTY_PROVENANCE: Provenance = { sources: [], titles: [], reigns: [], citations: [], facts: [] };
 
 const ROLE_VI: Record<string, string> = {
   emperor: "Hoàng đế",
@@ -79,7 +92,7 @@ const ROLE_VI: Record<string, string> = {
 };
 
 export async function fetchProvenance(clanId: string, client: Client = defaultClient): Promise<Provenance> {
-  const [tq, rq, cq] = await Promise.all([
+  const [tq, rq, cq, fq] = await Promise.all([
     client.from("person_titles").select("person_id, title, from_year, to_year, sort").eq("clan_id", clanId).order("sort").range(0, MAX_ROWS),
     client
       .from("person_reigns")
@@ -89,8 +102,13 @@ export async function fetchProvenance(clanId: string, client: Client = defaultCl
       .from("person_citations")
       .select("person_id, family_id, field, source_id, locator, quote, confidence")
       .eq("clan_id", clanId).range(0, MAX_ROWS),
+    // person_facts chưa nằm trong database.types.ts nên đi qua client không gắn kiểu.
+    (client as unknown as SupabaseClient)
+      .from("person_facts")
+      .select("person_id, tag, fact_type, value, place, from_year, to_year, note, sort")
+      .eq("clan_id", clanId).order("sort").range(0, MAX_ROWS),
   ]);
-  for (const r of [tq, rq, cq]) if (r.error) throw new Error(r.error.message);
+  for (const r of [tq, rq, cq, fq]) if (r.error) throw new Error(r.error.message);
   const citations = (cq.data ?? []) as CitationRow[];
   const ids = [...new Set(citations.map((c) => c.source_id))];
   let sources: SourceRow[] = [];
@@ -102,7 +120,7 @@ export async function fetchProvenance(clanId: string, client: Client = defaultCl
     if (sq.error) throw new Error(sq.error.message);
     sources = (sq.data ?? []) as SourceRow[];
   }
-  return { sources, titles: (tq.data ?? []) as TitleRow[], reigns: (rq.data ?? []) as ReignRow[], citations };
+  return { sources, titles: (tq.data ?? []) as TitleRow[], reigns: (rq.data ?? []) as ReignRow[], citations, facts: (fq.data ?? []) as FactRow[] };
 }
 
 /** Khoảng năm → giá trị ngày GEDCOM: một năm, hoặc `FROM a TO b` / `FROM a` / `TO b` giữ nguyên văn. */
@@ -190,6 +208,22 @@ export function applyProvenance(tree: GedcomVnTree, book: ClanBookData, prov: Pr
     };
     (person.facts ??= []).push(fact);
     reignBySort.set(`${uid}|${r.sort}`, fact);
+  }
+
+  // Nghề nghiệp, nơi ở, học vấn, tôn giáo… (person_facts) → sự kiện/thuộc tính khác.
+  for (const f of [...(prov.facts ?? [])].sort((a, b) => a.sort - b.sort)) {
+    const uid = pUid.get(f.person_id);
+    const person = uid ? byUid.get(uid) : undefined;
+    if (!person) continue;
+    const date = yearsToDate(f.from_year, f.to_year);
+    (person.facts ??= []).push({
+      tag: f.tag as PersonFactTag,
+      ...(f.fact_type ? { type: f.fact_type } : {}),
+      ...(f.value ? { value: f.value } : {}),
+      ...(f.place ? { place: f.place } : {}),
+      ...(date ? { date } : {}),
+      ...(f.note ? { notes: f.note } : {}),
+    });
   }
 
   for (const c of prov.citations) {

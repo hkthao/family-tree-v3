@@ -2,7 +2,7 @@ import { readGedcomVn, validateGedcom } from "gedcom-vn";
 import { describe, expect, it } from "vitest";
 
 import { buildGedcomVn } from "@/lib/gedcomVn/exportClan";
-import { dateToYears, treeToProvenancePayload } from "@/lib/gedcomVn/importClan";
+import { countUnsupported, dateToYears, treeToProvenancePayload } from "@/lib/gedcomVn/importClan";
 import { applyProvenance, yearsToDate, type Provenance } from "@/lib/gedcomVn/provenance";
 import { clanBookToTree } from "@/lib/gedcomVn/toTree";
 import type { ClanBookData } from "@/lib/queries/clan-book";
@@ -156,5 +156,53 @@ describe("khoảng năm", () => {
     expect(dateToYears(undefined)).toEqual({ from: null, to: null });
     expect(dateToYears({ raw: "FROM 3 JAN 1428 TO 5 FEB 1433" })).toEqual({ from: 1428, to: 1433 }); // ngày đủ → lấy năm
     expect(dateToYears({ raw: "BET 1795 AND 1800" })).toEqual({ from: null, to: null }); // dạng khác: không đoán
+  });
+});
+
+describe("nghề nghiệp, nơi ở, sự kiện khác (person_facts)", () => {
+  const factsProv = (): Provenance => ({
+    ...prov(),
+    facts: [
+      { person_id: U(1), tag: "OCCU", fact_type: null, value: "Làm ruộng", place: "Làng Mẫu", from_year: 1420, to_year: 1440, note: "Ghi chú nghề", sort: 0 },
+      { person_id: U(1), tag: "EVEN", fact_type: "Lập chi", value: "Chi nhất", place: null, from_year: 1450, to_year: 1450, note: null, sort: 1 },
+      { person_id: U(1), tag: "RELI", fact_type: null, value: "Phật giáo", place: null, from_year: null, to_year: null, note: null, sort: 2 },
+      { person_id: U(999), tag: "OCCU", fact_type: null, value: "Người không có trong sổ", place: null, from_year: null, to_year: null, note: null, sort: 0 },
+    ],
+  });
+
+  it("ghép vào facts của người (sau trị vì), bỏ mục của người không có trong sổ", () => {
+    const { tree } = clanBookToTree({ name: "x", description: null }, book());
+    const to = applyProvenance(tree, book(), factsProv()).persons.find((p) => p.uid === U(1))!;
+    expect(to.facts!.map((f) => f.tag)).toEqual(["EVEN", "OCCU", "EVEN", "RELI"]); // EVEN đầu là "Trị vì"
+    expect(to.facts![1]).toEqual({ tag: "OCCU", value: "Làm ruộng", place: "Làng Mẫu", date: { raw: "FROM 1420 TO 1440" }, notes: "Ghi chú nghề" });
+    expect(to.facts![2]).toEqual({ tag: "EVEN", type: "Lập chi", value: "Chi nhất", date: { year: 1450 } });
+    expect(JSON.stringify(to)).not.toContain("không có trong sổ");
+  });
+
+  it.each(["7.0", "5.5.1"] as const)("(%s) qua tệp, đọc lại, đổi ngược ra payload đúng cột (khép vòng)", (profile) => {
+    const { text } = buildGedcomVn({ name: "x", description: null }, book(), { profile, provenance: factsProv() });
+    const back = readGedcomVn(text).tree;
+    const { facts } = treeToProvenancePayload(back) as { facts: Record<string, unknown>[] };
+    // SDK 0.2 đọc sự kiện khác theo thứ tự tag cố định chứ không theo thứ tự trong tệp → so sánh không theo thứ tự.
+    const rows = facts
+      .filter((f) => f.tag !== "EVEN" || f.fact_type !== "Trị vì")
+      .map((f) => [f.tag, f.fact_type, f.value, f.place, f.from_year, f.to_year, f.note] as const)
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    expect(rows).toEqual([
+      ["EVEN", "Lập chi", "Chi nhất", null, 1450, 1450, null],
+      ["OCCU", null, "Làm ruộng", "Làng Mẫu", 1420, 1440, "Ghi chú nghề"],
+      ["RELI", null, "Phật giáo", null, null, null, null],
+    ]);
+  });
+
+  it("IDNO (số định danh) và sự kiện của gia đình không được lưu: chỉ đếm là chưa hỗ trợ", () => {
+    const tree = readGedcomVn(
+      ["0 HEAD", "1 GEDC", "2 VERS 5.5.1", "1 CHAR UTF-8",
+       "0 @I1@ INDI", "1 NAME A /B/", "1 IDNO 012345678901", "1 OCCU Thợ", "0 @F1@ FAM", "1 DIV", "2 DATE 1900", "0 TRLR"].join("\n"),
+    ).tree;
+    const { facts } = treeToProvenancePayload(tree) as { facts: Record<string, unknown>[] };
+    expect(facts.map((f) => f.tag)).toEqual(["OCCU"]);
+    expect(JSON.stringify(facts)).not.toContain("012345678901");
+    expect(countUnsupported(tree).facts).toBe(2); // IDNO + DIV
   });
 });

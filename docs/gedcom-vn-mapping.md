@@ -93,3 +93,14 @@ Nhập (`import_gedcom_vn` v2, migration 20261206200000): trong cùng giao dịc
 Trích dẫn cấp người → `field = existence`; sinh/mất/an táng → `birth`/`death`/`burial_place`; chức tước i → `title:i`; hôn nhân → `union`.
 `historical_sources` là bảng dùng chung (chỉ quản trị viên nền tảng ghi): nguồn trong tệp khớp theo id, mã viết tắt (`ABBR`) hoặc tên;
 không khớp thì **bỏ trích dẫn đó và báo lại**. Nghề nghiệp, nơi ở, tôn giáo… (`facts`) chưa có chỗ lưu trong app nên không nhập, xem trước có báo số lượng.
+
+## Nghề nghiệp, nơi ở, tôn giáo… — `person_facts` (07/12/2026)
+Bảng mới `person_facts` (migration 20261207200000): `tag` (OCCU, RESI, EDUC, RELI, NATI, PROP, CAST, DSCR, NCHI, CHR, BAPM, CREM, EMIG, IMMI, NATU,
+GRAD, RETI, PROB, WILL, CENS, EVEN), `fact_type` (tên loại, cho EVEN), `value`, `place`, `from_year`/`to_year`, `note`.
+- Xuất: `OCCU Làm ruộng` + `DATE FROM … TO …` + `PLAC` + `NOTE`; nhập: nhập qua `import_gedcom_vn` v4 (migration 20261207300000), như chức tước:
+  người mới thì thêm, người đã có chỉ khi chế độ fill/update và chưa có mục y hệt.
+- Thời gian chỉ lưu theo NĂM (tháng/ngày trong tệp bị bỏ).
+- **Riêng tư:** CHỈ thành viên dòng họ đọc được (RLS), kể cả dòng họ công khai; không có ở trang chia sẻ hay `persons_public_safe`.
+  Có test chặn người ngoài và khách. `IDNO` (số định danh) cố ý KHÔNG lưu. Sự kiện của gia đình (`DIV`, `ENGA`…) chưa có chỗ lưu.
+- Giao diện: thẻ "Nghề nghiệp & sự kiện khác" ở trang chi tiết người (`PersonFactsCard`), thêm/sửa/xoá bằng ngăn kéo bên phải.
+- `person_facts` chưa có trong `database.types.ts` (client không gắn kiểu, như `clan_timeline_milestones`): chạy `npm run db:types` khi DB local đồng bộ với prod.

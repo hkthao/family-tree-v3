@@ -116,6 +116,7 @@ export function GedcomButtons({ clan }: Props) {
         (r.titles_created || r.citations_created
           ? t`; ${r.titles_created} chức tước, ${r.citations_created} trích dẫn nguồn`
           : "") +
+        (r.facts_created ? t`; ${r.facts_created} mục nghề nghiệp, nơi ở, tôn giáo…` : "") +
         (r.citations_unmatched_source
           ? t`; bỏ ${r.citations_unmatched_source} trích dẫn vì nguồn chưa có trong app`
           : "") +
@@ -229,10 +230,16 @@ export function GedcomButtons({ clan }: Props) {
                 <Trans>trích dẫn nguồn (chỉ thêm khi nguồn đã có trong app).</Trans>
               </p>
             )}
+            {vnPreview.provenance.facts > 0 && (
+              <p>
+                <Trans>Có</Trans> {vnPreview.provenance.facts}{" "}
+                <Trans>mục nghề nghiệp, nơi ở, tôn giáo… (chỉ thành viên dòng họ xem được).</Trans>
+              </p>
+            )}
             {vnPreview.provenance.unsupportedFacts > 0 && (
               <p className="text-xs text-muted-foreground">
                 {vnPreview.provenance.unsupportedFacts}{" "}
-                <Trans>mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập.</Trans>
+                <Trans>mục chưa được lưu trong app (sự kiện của gia đình như ly hôn, đính hôn; số định danh) nên không được nhập.</Trans>
               </p>
             )}
             {"extCounts" in vnPreview && (

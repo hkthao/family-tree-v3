@@ -106,4 +106,44 @@ describe("RPC import_gedcom_vn — nguồn gốc (DB local)", () => {
     expect(back.tree.sources![0]).toMatchObject({ uid: sourceId, title, abbreviation: code });
     expect(back.tree.families[0]!.citations).toHaveLength(1);
   });
+
+  it("nghề nghiệp, nơi ở… (person_facts): người mới thì thêm, nhập lại không nhân đôi, IDNO bị bỏ", async () => {
+    const clan2 = await createTestClan(owner, { name: "Họ Nghề" });
+    const Q1 = randomUUID();
+    const mk = (): GedcomVnTree => ({
+      branches: [], families: [],
+      persons: [{
+        uid: Q1, name: { surname: "Thử", given: "Nghề" },
+        facts: [
+          { tag: "OCCU", value: "Làm ruộng", place: "Làng Thử", date: { raw: "FROM 1420 TO 1440" }, notes: "ghi chú" },
+          { tag: "RELI", value: "Phật giáo" },
+          { tag: "IDNO", value: "012345678901" },
+        ],
+      }],
+    });
+    const go = async (mode: "skip" | "fill" = "skip") => {
+      const { data, error } = await owner.client.rpc("import_gedcom_vn", { target_clan: clan2, payload: treeToPayload(mk(), mode) });
+      expect(error).toBeNull();
+      return data as Record<string, unknown>;
+    };
+    expect(await go()).toMatchObject({ persons_created: 1, facts_created: 2 });
+    const q = () => (owner.client as unknown as typeof admin).from("person_facts" as never)
+      .select("tag, value, place, from_year, to_year, note").eq("clan_id", clan2).order("tag");
+    expect((await q()).data).toEqual([
+      { tag: "OCCU", value: "Làm ruộng", place: "Làng Thử", from_year: 1420, to_year: 1440, note: "ghi chú" },
+      { tag: "RELI", value: "Phật giáo", place: null, from_year: null, to_year: null, note: null },
+    ]);
+    expect(JSON.stringify((await q()).data)).not.toContain("012345678901");
+    // nhập lại: skip → không thêm; fill → không trùng
+    expect(await go("skip")).toMatchObject({ persons_created: 0, facts_created: 0 });
+    expect(await go("fill")).toMatchObject({ persons_created: 0, facts_created: 0 });
+    expect(((await q()).data ?? []).length).toBe(2);
+
+    // xuất ngược từ DB
+    const book = await getClanBookData(clan2, owner.client);
+    const provenance = await fetchProvenance(clan2, owner.client);
+    const { text } = buildGedcomVn({ name: "Họ Nghề", description: null }, book, { provenance });
+    const back = readGedcomVn(text).tree.persons.find((p) => p.uid === Q1)!;
+    expect(back.facts!.map((f) => [f.tag, f.value])).toEqual(expect.arrayContaining([["OCCU", "Làm ruộng"], ["RELI", "Phật giáo"]]));
+  });
 });
