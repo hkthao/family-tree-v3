@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ClanOgImage } from "@/components/cards/ClanOgImage";
 import { OG_H, OG_W } from "@/components/cards/KhoeOgImage";
+import { IconCheck, IconUndo } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import {
@@ -195,10 +196,12 @@ export function ClanOgPanel({
             disabled={clear.isPending}
             onClick={() => clear.mutate()}
           >
+            <IconUndo className="h-4 w-4" />
             {t`Dùng ảnh chung`}
           </Button>
         )}
         <Button disabled={!d || save.isPending} onClick={() => save.mutate()}>
+          <IconCheck className="h-4 w-4" />
           {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
         </Button>
       </CardFooter>
