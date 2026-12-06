@@ -130,7 +130,9 @@ export function treeToProvenancePayload(tree: GedcomVnTree) {
       const { from, to } = dateToYears(f.date);
       facts.push({
         person_uid: p.uid, tag: f.tag, fact_type: f.type ?? null, value: f.value ?? null, place: f.place ?? null,
-        from_year: from, to_year: to, note: f.notes ?? null, sort: i,
+        from_year: from, to_year: to,
+        lunar_year: f.lunar?.year ?? null, lunar_month: f.lunar?.month ?? null, lunar_day: f.lunar?.day ?? null,
+        lunar_is_leap: !!f.lunar?.leap, note: f.notes ?? null, sort: i,
       });
     });
     addCit(o, "birth", p.birth?.citations);

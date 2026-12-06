@@ -265,9 +265,12 @@ create or replace function public.import_gedcom_vn(
     get diagnostics n_titles = row_count;
 
     -- Nghề nghiệp, nơi ở, học vấn, tôn giáo… (person_facts): người mới, hoặc đã có khi mode ≠ skip và chưa có mục y hệt.
-    insert into public.person_facts(clan_id, person_id, tag, fact_type, value, place, from_year, to_year, note, sort, created_by)
+    insert into public.person_facts(clan_id, person_id, tag, fact_type, value, place, from_year, to_year,
+                                    lunar_year, lunar_month, lunar_day, lunar_is_leap, note, sort, created_by)
     select target_clan, m.id, upper(f->>'tag'), nullif(left(f->>'fact_type', 100), ''), nullif(left(f->>'value', 500), ''),
            nullif(left(f->>'place', 300), ''), nullif(f->>'from_year', '')::int, nullif(f->>'to_year', '')::int,
+           nullif(f->>'lunar_year', '')::int, nullif(f->>'lunar_month', '')::int, nullif(f->>'lunar_day', '')::int,
+           coalesce((f->>'lunar_is_leap')::boolean, false) and nullif(f->>'lunar_month', '') is not null,
            nullif(left(f->>'note', 2000), ''), coalesce(nullif(f->>'sort', '')::int, 0), caller
     from jsonb_array_elements(coalesce(payload->'facts', '[]'::jsonb)) f
     join _pmap m on m.uid = f->>'person_uid' and (m.is_new or v_mode <> 'skip')
@@ -279,7 +282,10 @@ create or replace function public.import_gedcom_vn(
                          and coalesce(pf.value, '') = coalesce(nullif(left(f->>'value', 500), ''), '')
                          and coalesce(pf.place, '') = coalesce(nullif(left(f->>'place', 300), ''), '')
                          and coalesce(pf.from_year, 0) = coalesce(nullif(f->>'from_year', '')::int, 0)
-                         and coalesce(pf.to_year, 0) = coalesce(nullif(f->>'to_year', '')::int, 0));
+                         and coalesce(pf.to_year, 0) = coalesce(nullif(f->>'to_year', '')::int, 0)
+                         and coalesce(pf.lunar_year, 0) = coalesce(nullif(f->>'lunar_year', '')::int, 0)
+                         and coalesce(pf.lunar_month, 0) = coalesce(nullif(f->>'lunar_month', '')::int, 0)
+                         and coalesce(pf.lunar_day, 0) = coalesce(nullif(f->>'lunar_day', '')::int, 0));
     get diagnostics n_facts = row_count;
 
     -- Trích dẫn: khớp nguồn có sẵn; người/gia đình mới tạo, hoặc đã có khi mode ≠ skip (không trùng; `title:N` chỉ cho người mới).

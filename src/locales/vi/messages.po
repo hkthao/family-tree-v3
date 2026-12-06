@@ -3292,6 +3292,10 @@ msgstr "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Bấm 'N
 msgid "Chỉ nhớ năm cũng được. Bấm 'Nhập theo lịch Âm' nếu tài liệu ghi ngày âm."
 msgstr "Chỉ nhớ năm cũng được. Bấm 'Nhập theo lịch Âm' nếu tài liệu ghi ngày âm."
 
+#: src/components/PersonFactsCard.tsx
+msgid "Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm."
+msgstr "Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm."
+
 #: src/components/McpGuidePanel.tsx
 msgid "Chỉ quản trị dòng họ mới cấp được (admin hệ thống có thêm lựa chọn dùng cho mọi dòng họ). Kết nối hiện trong menu Công cụ & Quản trị → Kết nối AI, thu hồi ở đó bất cứ lúc nào."
 msgstr "Chỉ quản trị dòng họ mới cấp được (admin hệ thống có thêm lựa chọn dùng cho mọi dòng họ). Kết nối hiện trong menu Công cụ & Quản trị → Kết nối AI, thu hồi ở đó bất cứ lúc nào."
@@ -12893,6 +12897,7 @@ msgid "Nam"
 msgstr "Nam"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/date-picker.tsx
@@ -13090,6 +13095,7 @@ msgstr "ngày"
 
 #: src/components/CalendarDateInput.tsx
 #: src/components/occasions/OccasionItemForm.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/TetCountdown.tsx
 #: src/pages/site/SiteHonor.tsx
 msgid "Ngày"
@@ -13131,6 +13137,14 @@ msgstr "Ngày & giờ hoàng đạo"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Ngày âm"
 msgstr "Ngày âm"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng."
+msgstr "Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Ngày âm lịch (tuỳ chọn)"
+msgstr "Ngày âm lịch (tuỳ chọn)"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Ngày cải táng (tuỳ chọn)"
@@ -16361,6 +16375,7 @@ msgid "Thân mật"
 msgstr "Thân mật"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/PersonFactsCard.tsx
 #: src/components/ui/date-picker.tsx
 msgid "Tháng"
 msgstr "Tháng"
@@ -16408,6 +16423,7 @@ msgid "Tháng mất (âm)"
 msgstr "Tháng mất (âm)"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/PersonFactsCard.tsx
 msgid "Tháng nhuận"
 msgstr "Tháng nhuận"
 

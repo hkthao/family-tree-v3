@@ -116,7 +116,7 @@ describe("RPC import_gedcom_vn — nguồn gốc (DB local)", () => {
         uid: Q1, name: { surname: "Thử", given: "Nghề" },
         facts: [
           { tag: "OCCU", value: "Làm ruộng", place: "Làng Thử", date: { raw: "FROM 1420 TO 1440" }, notes: "ghi chú" },
-          { tag: "RELI", value: "Phật giáo" },
+          { tag: "RELI", value: "Phật giáo", lunar: { month: 4, day: 15, leap: true } },
           { tag: "IDNO", value: "012345678901" },
         ],
       }],
@@ -128,10 +128,10 @@ describe("RPC import_gedcom_vn — nguồn gốc (DB local)", () => {
     };
     expect(await go()).toMatchObject({ persons_created: 1, facts_created: 2 });
     const q = () => (owner.client as unknown as typeof admin).from("person_facts" as never)
-      .select("tag, value, place, from_year, to_year, note").eq("clan_id", clan2).order("tag");
+      .select("tag, value, place, from_year, to_year, lunar_year, lunar_month, lunar_day, lunar_is_leap, note").eq("clan_id", clan2).order("tag");
     expect((await q()).data).toEqual([
-      { tag: "OCCU", value: "Làm ruộng", place: "Làng Thử", from_year: 1420, to_year: 1440, note: "ghi chú" },
-      { tag: "RELI", value: "Phật giáo", place: null, from_year: null, to_year: null, note: null },
+      { tag: "OCCU", value: "Làm ruộng", place: "Làng Thử", from_year: 1420, to_year: 1440, lunar_year: null, lunar_month: null, lunar_day: null, lunar_is_leap: false, note: "ghi chú" },
+      { tag: "RELI", value: "Phật giáo", place: null, from_year: null, to_year: null, lunar_year: null, lunar_month: 4, lunar_day: 15, lunar_is_leap: true, note: null },
     ]);
     expect(JSON.stringify((await q()).data)).not.toContain("012345678901");
     // nhập lại: skip → không thêm; fill → không trùng
@@ -145,5 +145,6 @@ describe("RPC import_gedcom_vn — nguồn gốc (DB local)", () => {
     const { text } = buildGedcomVn({ name: "Họ Nghề", description: null }, book, { provenance });
     const back = readGedcomVn(text).tree.persons.find((p) => p.uid === Q1)!;
     expect(back.facts!.map((f) => [f.tag, f.value])).toEqual(expect.arrayContaining([["OCCU", "Làm ruộng"], ["RELI", "Phật giáo"]]));
+    expect(back.facts!.find((f) => f.tag === "RELI")!.lunar).toEqual({ month: 4, leap: true, day: 15 }); // ngày âm xuất ngược ra tệp
   });
 });

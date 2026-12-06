@@ -83,5 +83,12 @@ describe("RLS: person_facts", () => {
     expect((await bad({ tag: "LUNG_TUNG" })).error).not.toBeNull();
     expect((await bad({ from_year: 1900, to_year: 1800 })).error).not.toBeNull();
     expect((await bad({ from_year: 1800, to_year: 1900 })).error).toBeNull();
+    // ngày âm: ngày hoặc nhuận cần có tháng; tháng 1–12, ngày 1–30
+    expect((await bad({ lunar_day: 15 })).error).not.toBeNull();
+    expect((await bad({ lunar_is_leap: true })).error).not.toBeNull();
+    expect((await bad({ lunar_month: 13 })).error).not.toBeNull();
+    expect((await bad({ lunar_month: 4, lunar_day: 31 })).error).not.toBeNull();
+    expect((await bad({ lunar_year: 1950 })).error).toBeNull(); // chỉ nhớ năm âm
+    expect((await bad({ lunar_month: 4, lunar_day: 15, lunar_is_leap: true })).error).toBeNull(); // chỉ nhớ ngày âm
   });
 });

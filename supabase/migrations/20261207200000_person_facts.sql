@@ -2,7 +2,8 @@
 -- person_facts: nghề nghiệp, nơi ở, học vấn, tôn giáo… và sự kiện khác của một người (GEDCOM `OCCU`, `RESI`, `EDUC`,
 -- `RELI`, `EVEN`…), để nhập/xuất GEDCOM-VN không mất các mục này.
 --
--- Thời gian ghi theo KHOẢNG NĂM (from_year/to_year) như person_titles: nguồn gia phả thường chỉ có năm.
+-- Thời gian ghi theo KHOẢNG NĂM (from_year/to_year) như person_titles: nguồn gia phả thường chỉ có năm. Kèm NGÀY ÂM LỊCH
+-- tuỳ chọn (lunar_*): người lớn tuổi thường chỉ nhớ năm hoặc ngày âm chứ không nhớ đủ ngày tháng năm dương.
 -- Cố ý KHÔNG có `IDNO` (số định danh): app không thu thập số căn cước từ tệp nhập.
 -- RIÊNG TƯ: đây là thông tin cá nhân của người (kể cả người còn sống) nên CHỈ thành viên dòng họ xem được; không có
 -- chính sách đọc cho khách hay cho dòng họ công khai, và không được đưa vào trang chia sẻ / view công khai.
@@ -21,12 +22,18 @@ create table if not exists public.person_facts (
   place text check (place is null or char_length(place) <= 300),
   from_year int check (from_year is null or from_year between -3000 and 9999),
   to_year int check (to_year is null or to_year between -3000 and 9999),
+  lunar_year int check (lunar_year is null or lunar_year between 1 and 9999),
+  lunar_month int check (lunar_month is null or lunar_month between 1 and 12),
+  lunar_day int check (lunar_day is null or lunar_day between 1 and 30),
+  lunar_is_leap boolean not null default false,
   note text check (note is null or char_length(note) <= 2000),
   sort int not null default 0,
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  check (from_year is null or to_year is null or from_year <= to_year)
+  check (from_year is null or to_year is null or from_year <= to_year),
+  check (lunar_day is null or lunar_month is not null),
+  check (not lunar_is_leap or lunar_month is not null)
 );
 
 create index if not exists person_facts_person_idx on public.person_facts (person_id, sort);

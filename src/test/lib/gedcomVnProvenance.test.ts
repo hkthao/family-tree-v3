@@ -165,7 +165,7 @@ describe("nghề nghiệp, nơi ở, sự kiện khác (person_facts)", () => {
     facts: [
       { person_id: U(1), tag: "OCCU", fact_type: null, value: "Làm ruộng", place: "Làng Mẫu", from_year: 1420, to_year: 1440, note: "Ghi chú nghề", sort: 0 },
       { person_id: U(1), tag: "EVEN", fact_type: "Lập chi", value: "Chi nhất", place: null, from_year: 1450, to_year: 1450, note: null, sort: 1 },
-      { person_id: U(1), tag: "RELI", fact_type: null, value: "Phật giáo", place: null, from_year: null, to_year: null, note: null, sort: 2 },
+      { person_id: U(1), tag: "RELI", fact_type: null, value: "Phật giáo", place: null, from_year: null, to_year: null, lunar_year: null, lunar_month: 4, lunar_day: 15, lunar_is_leap: true, note: null, sort: 2 },
       { person_id: U(999), tag: "OCCU", fact_type: null, value: "Người không có trong sổ", place: null, from_year: null, to_year: null, note: null, sort: 0 },
     ],
   });
@@ -176,6 +176,8 @@ describe("nghề nghiệp, nơi ở, sự kiện khác (person_facts)", () => {
     expect(to.facts!.map((f) => f.tag)).toEqual(["EVEN", "OCCU", "EVEN", "RELI"]); // EVEN đầu là "Trị vì"
     expect(to.facts![1]).toEqual({ tag: "OCCU", value: "Làm ruộng", place: "Làng Mẫu", date: { raw: "FROM 1420 TO 1440" }, notes: "Ghi chú nghề" });
     expect(to.facts![2]).toEqual({ tag: "EVEN", type: "Lập chi", value: "Chi nhất", date: { year: 1450 } });
+    // chỉ nhớ ngày âm (không nhớ năm): ra _LUNAR có tháng nhuận, không có năm
+    expect(to.facts![3]).toEqual({ tag: "RELI", value: "Phật giáo", lunar: { month: 4, leap: true, day: 15 } });
     expect(JSON.stringify(to)).not.toContain("không có trong sổ");
   });
 
@@ -193,6 +195,9 @@ describe("nghề nghiệp, nơi ở, sự kiện khác (person_facts)", () => {
       ["OCCU", null, "Làm ruộng", "Làng Mẫu", 1420, 1440, "Ghi chú nghề"],
       ["RELI", null, "Phật giáo", null, null, null, null],
     ]);
+    // ngày âm đi hết vòng: DB → tệp → đọc lại → payload
+    const reli = facts.find((f) => f.tag === "RELI")!;
+    expect(reli).toMatchObject({ lunar_year: null, lunar_month: 4, lunar_day: 15, lunar_is_leap: true });
   });
 
   it("IDNO (số định danh) và sự kiện của gia đình không được lưu: chỉ đếm là chưa hỗ trợ", () => {

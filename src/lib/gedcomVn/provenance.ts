@@ -70,6 +70,10 @@ export interface FactRow {
   place: string | null;
   from_year: number | null;
   to_year: number | null;
+  lunar_year?: number | null;
+  lunar_month?: number | null;
+  lunar_day?: number | null;
+  lunar_is_leap?: boolean | null;
   note: string | null;
   sort: number;
 }
@@ -105,7 +109,7 @@ export async function fetchProvenance(clanId: string, client: Client = defaultCl
     // person_facts chưa nằm trong database.types.ts nên đi qua client không gắn kiểu.
     (client as unknown as SupabaseClient)
       .from("person_facts")
-      .select("person_id, tag, fact_type, value, place, from_year, to_year, note, sort")
+      .select("person_id, tag, fact_type, value, place, from_year, to_year, lunar_year, lunar_month, lunar_day, lunar_is_leap, note, sort")
       .eq("clan_id", clanId).order("sort").range(0, MAX_ROWS),
   ]);
   for (const r of [tq, rq, cq, fq]) if (r.error) throw new Error(r.error.message);
@@ -216,12 +220,17 @@ export function applyProvenance(tree: GedcomVnTree, book: ClanBookData, prov: Pr
     const person = uid ? byUid.get(uid) : undefined;
     if (!person) continue;
     const date = yearsToDate(f.from_year, f.to_year);
+    const lunar = {
+      ...(f.lunar_year ? { year: f.lunar_year } : {}),
+      ...(f.lunar_month ? { month: f.lunar_month, ...(f.lunar_is_leap ? { leap: true } : {}), ...(f.lunar_day ? { day: f.lunar_day } : {}) } : {}),
+    };
     (person.facts ??= []).push({
       tag: f.tag as PersonFactTag,
       ...(f.fact_type ? { type: f.fact_type } : {}),
       ...(f.value ? { value: f.value } : {}),
       ...(f.place ? { place: f.place } : {}),
       ...(date ? { date } : {}),
+      ...(Object.keys(lunar).length ? { lunar } : {}),
       ...(f.note ? { notes: f.note } : {}),
     });
   }

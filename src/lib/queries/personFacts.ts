@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { formatLunarAnniversary, formatLunarDate } from "@/lib/lunarDate";
 import { supabase as defaultClient } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
@@ -12,7 +13,7 @@ import { t } from "@lingui/core/macro";
  */
 type Client = SupabaseClient;
 const TABLE = "person_facts";
-const COLS = "id, clan_id, person_id, tag, fact_type, value, place, from_year, to_year, note, sort";
+const COLS = "id, clan_id, person_id, tag, fact_type, value, place, from_year, to_year, lunar_year, lunar_month, lunar_day, lunar_is_leap, note, sort";
 
 /** Tag GEDCOM mà app lưu (không có `IDNO`: app không thu thập số định danh). */
 export const FACT_TAGS = [
@@ -61,6 +62,11 @@ export interface PersonFactRow {
   place: string | null;
   from_year: number | null;
   to_year: number | null;
+  /** Ngày âm lịch (tuỳ chọn): người lớn tuổi thường chỉ nhớ năm hoặc ngày âm. Chỉ có năm, hoặc năm + tháng, đều được. */
+  lunar_year: number | null;
+  lunar_month: number | null;
+  lunar_day: number | null;
+  lunar_is_leap: boolean;
   note: string | null;
   sort: number;
 }
@@ -113,4 +119,12 @@ export function yearsLabel(from: number | null, to: number | null): string {
   if (from) return t`từ ${from}`;
   if (to) return t`đến ${to}`;
   return "";
+}
+
+/** Ngày âm hiển thị: "15/4 nhuận ÂL — năm Canh Thân" khi có năm; chỉ tháng/ngày thì "15/4 âm lịch". */
+export function lunarLabel(r: Pick<PersonFactRow, "lunar_year" | "lunar_month" | "lunar_day" | "lunar_is_leap">): string {
+  if (r.lunar_year) {
+    return formatLunarDate({ year: r.lunar_year, month: r.lunar_month ?? undefined, day: r.lunar_day ?? undefined, isLeap: r.lunar_is_leap });
+  }
+  return formatLunarAnniversary({ month: r.lunar_month ?? undefined, day: r.lunar_day ?? undefined, isLeap: r.lunar_is_leap });
 }

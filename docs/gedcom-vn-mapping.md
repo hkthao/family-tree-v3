@@ -99,7 +99,7 @@ Bảng mới `person_facts` (migration 20261207200000): `tag` (OCCU, RESI, EDUC,
 GRAD, RETI, PROB, WILL, CENS, EVEN), `fact_type` (tên loại, cho EVEN), `value`, `place`, `from_year`/`to_year`, `note`.
 - Xuất: `OCCU Làm ruộng` + `DATE FROM … TO …` + `PLAC` + `NOTE`; nhập: nhập qua `import_gedcom_vn` v4 (migration 20261207300000), như chức tước:
   người mới thì thêm, người đã có chỉ khi chế độ fill/update và chưa có mục y hệt.
-- Thời gian chỉ lưu theo NĂM (tháng/ngày trong tệp bị bỏ).
+- Thời gian lưu theo NĂM (khoảng `from_year`/`to_year`; tháng/ngày DƯƠNG trong tệp bị bỏ) và tuỳ chọn NGÀY ÂM (`lunar_year/month/day/is_leap`, chỉ năm hoặc chỉ tháng+ngày đều được) vì người lớn tuổi thường chỉ nhớ năm hoặc ngày âm. Ngày âm ra tệp là `_LUNAR`.
 - **Riêng tư:** CHỈ thành viên dòng họ đọc được (RLS), kể cả dòng họ công khai; không có ở trang chia sẻ hay `persons_public_safe`.
   Có test chặn người ngoài và khách. `IDNO` (số định danh) cố ý KHÔNG lưu. Sự kiện của gia đình (`DIV`, `ENGA`…) chưa có chỗ lưu.
 - Giao diện: thẻ "Nghề nghiệp & sự kiện khác" ở trang chi tiết người (`PersonFactsCard`), thêm/sửa/xoá bằng ngăn kéo bên phải.
