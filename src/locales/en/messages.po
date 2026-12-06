@@ -12998,10 +12998,6 @@ msgstr "Invalid year of death"
 msgid "năm mất/giỗ"
 msgstr "year of death / death anniversary"
 
-#: src/components/PersonFactsCard.tsx
-msgid "Năm phải là số, và \"từ năm\" không lớn hơn \"đến năm\"."
-msgstr "Years must be numbers, and \"from year\" must not be after \"to year\"."
-
 #: src/components/QuickDateFixSheet.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "năm sinh"
@@ -13030,6 +13026,10 @@ msgstr "Invalid year of birth"
 #: src/components/CalendarDateInput.tsx
 msgid "Năm theo Can Chi"
 msgstr "Year by Can Chi"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm từ 1900 đến 9999, và \"từ năm\" không lớn hơn \"đến năm\"."
+msgstr "Years must be between 1900 and 9999, and \"from year\" must not be after \"to year\"."
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Nam về làm rể"

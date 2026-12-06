@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { RichSelect } from "@/components/ui/rich-select";
-import { Input } from "@/components/ui/input";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
 import {
   canChiToYears,
@@ -186,18 +186,17 @@ export function CalendarDateInput({
           <Label htmlFor={`${idPrefix}-day`} className="text-sm">
             {t`Ngày`}
           </Label>
-          <Input
+          <NumericInput
             id={`${idPrefix}-day`}
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={2}
             value={value.parts.day}
-            onChange={(e) =>
+            onChange={(v) =>
               onChange({
                 ...value,
-                parts: { ...value.parts, day: e.target.value },
+                parts: { ...value.parts, day: v },
               })
             }
+            min={1}
+            max={isLunar ? 30 : 31}
             placeholder="—"
           />
         </div>
@@ -206,18 +205,17 @@ export function CalendarDateInput({
           <Label htmlFor={`${idPrefix}-month`} className="text-sm">
             {t`Tháng`}
           </Label>
-          <Input
+          <NumericInput
             id={`${idPrefix}-month`}
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={2}
             value={value.parts.month}
-            onChange={(e) =>
+            onChange={(v) =>
               onChange({
                 ...value,
-                parts: { ...value.parts, month: e.target.value },
+                parts: { ...value.parts, month: v },
               })
             }
+            min={1}
+            max={12}
             placeholder="—"
           />
         </div>
@@ -226,19 +224,18 @@ export function CalendarDateInput({
           <Label htmlFor={`${idPrefix}-year`} className="text-sm">
             {t`Năm`}
           </Label>
-          <Input
+          <NumericInput
             id={`${idPrefix}-year`}
             data-testid={`${idPrefix}-year-input`}
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={4}
             value={value.parts.year}
-            onChange={(e) =>
+            onChange={(v) =>
               onChange({
                 ...value,
-                parts: { ...value.parts, year: e.target.value },
+                parts: { ...value.parts, year: v },
               })
             }
+            min={1}
+            max={9999}
             placeholder="vd 1980"
           />
         </div>

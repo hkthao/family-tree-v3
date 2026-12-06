@@ -12998,10 +12998,6 @@ msgstr "Năm mất không hợp lệ"
 msgid "năm mất/giỗ"
 msgstr "năm mất/giỗ"
 
-#: src/components/PersonFactsCard.tsx
-msgid "Năm phải là số, và \"từ năm\" không lớn hơn \"đến năm\"."
-msgstr "Năm phải là số, và \"từ năm\" không lớn hơn \"đến năm\"."
-
 #: src/components/QuickDateFixSheet.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "năm sinh"
@@ -13030,6 +13026,10 @@ msgstr "Năm sinh không hợp lệ"
 #: src/components/CalendarDateInput.tsx
 msgid "Năm theo Can Chi"
 msgstr "Năm theo Can Chi"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm từ 1900 đến 9999, và \"từ năm\" không lớn hơn \"đến năm\"."
+msgstr "Năm từ 1900 đến 9999, và \"từ năm\" không lớn hơn \"đến năm\"."
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Nam về làm rể"

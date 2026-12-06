@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
 import { RichSelect } from "@/components/ui/rich-select";
 import { Select } from "@/components/ui/select";
@@ -228,6 +229,9 @@ function FactItem({
   );
 }
 
+const YEAR_MIN = 1900;
+const YEAR_MAX = 9999;
+
 const toYear = (s: string): number | null => {
   const n = Number(s.trim());
   return s.trim() !== "" && Number.isInteger(n) ? n : null;
@@ -321,11 +325,21 @@ function FactForm({
   const [lLeap, setLLeap] = useState(initial?.lunar_is_leap ?? false);
   const [note, setNote] = useState(initial?.note ?? "");
 
+  // Năm nhập mới: 1900–9999. Mục đã có từ trước năm 1900 (vd. nhập từ tệp dòng họ cổ) vẫn sửa được: hạ mức nhỏ nhất xuống năm đó.
+  const minYear = Math.min(
+    YEAR_MIN,
+    initial?.from_year ?? YEAR_MIN,
+    initial?.to_year ?? YEAR_MIN,
+  );
   const fy = toYear(from);
   const ty = toYear(to);
+  const yearInRange = (y: number | null) =>
+    y === null || (y >= minYear && y <= YEAR_MAX);
   const yearsOk =
     (from.trim() === "" || fy !== null) &&
     (to.trim() === "" || ty !== null) &&
+    yearInRange(fy) &&
+    yearInRange(ty) &&
     !(fy !== null && ty !== null && fy > ty);
   const ly = toYear(lYear);
   const lm = toYear(lMonth);
@@ -456,31 +470,31 @@ function FactForm({
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="pf-from">{t`Từ năm`}</Label>
-            <Input
+            <NumericInput
               id="pf-from"
               placeholder={t`vd 1972`}
               icon={<IconCalendar />}
-              inputMode="numeric"
               value={from}
-              maxLength={5}
-              onChange={(e) => setFrom(e.target.value)}
+              min={minYear}
+              max={YEAR_MAX}
+              onChange={setFrom}
             />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="pf-to">{t`Đến năm`}</Label>
-            <Input
+            <NumericInput
               id="pf-to"
               placeholder={t`vd 2010`}
               icon={<IconCalendar />}
-              inputMode="numeric"
               value={to}
-              maxLength={5}
-              onChange={(e) => setTo(e.target.value)}
+              min={minYear}
+              max={YEAR_MAX}
+              onChange={setTo}
             />
           </div>
         </div>
         {!yearsOk && (
-          <p className="text-sm text-destructive">{t`Năm phải là số, và "từ năm" không lớn hơn "đến năm".`}</p>
+          <p className="text-sm text-destructive">{t`Năm từ 1900 đến 9999, và "từ năm" không lớn hơn "đến năm".`}</p>
         )}
         <fieldset className="space-y-2">
           <legend className="mb-1 text-base font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
@@ -489,26 +503,26 @@ function FactForm({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="pf-ld">{t`Ngày`}</Label>
-              <Input
+              <NumericInput
                 id="pf-ld"
                 placeholder={t`vd 15`}
                 icon={<IconMoon />}
-                inputMode="numeric"
                 value={lDay}
-                maxLength={2}
-                onChange={(e) => setLDay(e.target.value)}
+                min={1}
+                max={30}
+                onChange={setLDay}
               />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="pf-lm">{t`Tháng`}</Label>
-              <Input
+              <NumericInput
                 id="pf-lm"
                 placeholder={t`vd 4`}
                 icon={<IconMoon />}
-                inputMode="numeric"
                 value={lMonth}
-                maxLength={2}
-                onChange={(e) => setLMonth(e.target.value)}
+                min={1}
+                max={12}
+                onChange={setLMonth}
               />
             </div>
           </div>
