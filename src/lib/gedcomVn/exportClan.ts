@@ -3,6 +3,7 @@ import { redactLiving, serializeGedcom, type GedcomVnTree, type Profile } from "
 import { getClanBookData, type ClanBookData } from "@/lib/queries/clan-book";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 
+import { applyProvenance, fetchProvenance, type Provenance } from "./provenance";
 import { clanBookToTree, type ToTreeWarning } from "./toTree";
 
 export interface GedcomVnExportOptions {
@@ -12,6 +13,8 @@ export interface GedcomVnExportOptions {
   hideLiving?: boolean;
   /** Với hideLiving: coi người sinh trước năm này mà thiếu ngày mất là đã mất. */
   assumeDeceasedIfBornBefore?: number;
+  /** Nguồn, trích dẫn, chức tước, trị vì (xem provenance.ts). Không truyền thì tệp không có các phần này. */
+  provenance?: Provenance;
 }
 
 export interface GedcomVnExport {
@@ -26,7 +29,9 @@ export function buildGedcomVn(
   data: ClanBookData,
   opts: GedcomVnExportOptions = {},
 ): GedcomVnExport {
-  const { tree: full, warnings } = clanBookToTree(clan, data);
+  const base = clanBookToTree(clan, data);
+  const warnings = base.warnings;
+  const full = opts.provenance ? applyProvenance(base.tree, data, opts.provenance) : base.tree;
   const tree = opts.hideLiving
     ? redactLiving(full, { assumeDeceasedIfBornBefore: opts.assumeDeceasedIfBornBefore })
     : full;
@@ -51,8 +56,8 @@ export async function downloadClanGedcomVn(
   clan: ClanDetail,
   opts: GedcomVnExportOptions = {},
 ): Promise<{ filename: string; bytes: number; warnings: ToTreeWarning[] }> {
-  const data = await getClanBookData(clan.id);
-  const { text, warnings } = buildGedcomVn(clan, data, opts);
+  const [data, provenance] = await Promise.all([getClanBookData(clan.id), fetchProvenance(clan.id)]);
+  const { text, warnings } = buildGedcomVn(clan, data, { ...opts, provenance });
   const today = new Date().toISOString().slice(0, 10);
   const filename = `gia-pha_${safeFileName(clan.name)}_${today}${opts.hideLiving ? "_an-nguoi-song" : ""}.ged`;
   const blob = new Blob([text], { type: "application/x-gedcom;charset=utf-8" });

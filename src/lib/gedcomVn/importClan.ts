@@ -1,4 +1,4 @@
-import { readGedcomVn, validateGedcom, type GedcomVnTree, type ReadIssue } from "gedcom-vn";
+import { readGedcomVn, validateGedcom, type Citation, type GedcomVnTree, type ReadIssue } from "gedcom-vn";
 
 import { supabase } from "@/lib/supabase";
 
@@ -36,6 +36,8 @@ export interface ImportPreview {
   counts: { persons: number; families: number; branches: number };
   /** Số bản ghi đã có trong dòng họ (sẽ được bỏ qua, không ghi đè). */
   existing: { persons: number; families: number; branches: number };
+  /** Chức tước và trích dẫn trong tệp (chỉ nhập cho người/gia đình mới), và mục app chưa có nơi lưu. */
+  provenance: { titles: number; citations: number; unsupportedFacts: number };
 }
 
 export function parseVnFile(text: string): Pick<ImportPreview, "tree" | "errors" | "warnings"> {
@@ -73,11 +75,76 @@ export async function withExisting(
   return {
     ...parsed,
     counts: { persons: tree.persons.length, families: tree.families.length, branches: tree.branches.length },
+    provenance: provenanceCounts(tree),
     existing: {
       persons: tree.persons.filter((p) => pk.has(p.uid)).length,
       families: tree.families.filter((f) => fk.has(f.uid)).length,
       branches: tree.branches.filter((b) => bIds.has(b.uid) || bNames.has(b.name.toLowerCase())).length,
     },
+  };
+}
+
+/** Chức tước trong tệp → khoảng năm của app (`FROM a TO b`, `FROM a`, `TO b`, hoặc một năm). */
+export function dateToYears(d: { year?: number; raw?: string } | undefined): { from: number | null; to: number | null } {
+  if (!d) return { from: null, to: null };
+  if (d.year) return { from: d.year, to: d.year };
+  const m = /^\s*(?:FROM\s+(?:\S+\s+)*?(\d{1,4}))?\s*(?:TO\s+(?:\S+\s+)*?(\d{1,4}))?\s*$/i.exec(d.raw ?? "");
+  return { from: m?.[1] ? Number(m[1]) : null, to: m?.[2] ? Number(m[2]) : null };
+}
+
+/**
+ * Trích dẫn trong tệp → dòng person_citations. `field` là trường của app mà trích dẫn gắn vào:
+ * sinh/mất/an táng/chức tước/hôn nhân theo vị trí; trích dẫn cấp người không nói trường nào nên dùng "existence"
+ * (người này có thật). Ngược lại của provenance.ts.
+ */
+export function treeToProvenancePayload(tree: GedcomVnTree) {
+  const srcByUid = new Map((tree.sources ?? []).map((x) => [x.uid, x]));
+  const titles: unknown[] = [];
+  const citations: unknown[] = [];
+  const addCit = (owner: { person_uid?: string; family_uid?: string }, field: string, cs: Citation[] | undefined) => {
+    for (const c of cs ?? []) {
+      const src = srcByUid.get(c.sourceUid);
+      if (!src) continue;
+      citations.push({
+        ...owner,
+        field,
+        source: { uid: src.uid, code: src.abbreviation ?? "", title: src.title },
+        locator: c.page ?? "",
+        quote: c.text ?? "",
+        confidence: c.confidence ?? "single_source",
+      });
+    }
+  };
+  for (const p of tree.persons) {
+    const o = { person_uid: p.uid };
+    (p.titles ?? []).forEach((t, i) => {
+      const { from, to } = dateToYears(t.date);
+      titles.push({ person_uid: p.uid, title: t.text, from_year: from, to_year: to, sort: i });
+      addCit(o, `title:${i}`, t.citations);
+    });
+    addCit(o, "birth", p.birth?.citations);
+    addCit(o, "death", p.death?.citations);
+    addCit(o, "burial_place", p.burial?.citations);
+    addCit(o, "existence", p.citations);
+  }
+  for (const f of tree.families) {
+    const o = { family_uid: f.uid };
+    addCit(o, "union", f.citations);
+    addCit(o, "union", f.marriage?.citations);
+  }
+  return { titles, citations };
+}
+
+function provenanceCounts(tree: GedcomVnTree) {
+  const { titles, citations } = treeToProvenancePayload(tree);
+  return { titles: titles.length, citations: citations.length, unsupportedFacts: countUnsupported(tree).facts };
+}
+
+/** Số mục trong tệp mà app chưa có nơi lưu (nghề nghiệp, nơi ở, tôn giáo… và ghi chú riêng trong sự kiện). */
+export function countUnsupported(tree: GedcomVnTree): { facts: number } {
+  return {
+    facts:
+      tree.persons.reduce((n, p) => n + (p.facts?.length ?? 0), 0) + tree.families.reduce((n, f) => n + (f.facts?.length ?? 0), 0),
   };
 }
 
@@ -139,7 +206,7 @@ export function treeToPayload(tree: GedcomVnTree): Json {
     notes: b.notes ?? null,
     head_uid: b.headUid ?? null,
   }));
-  return { persons, families, branches } as unknown as Json;
+  return { persons, families, branches, ...treeToProvenancePayload(tree) } as unknown as Json;
 }
 
 export interface ImportResult {
@@ -149,6 +216,11 @@ export interface ImportResult {
   families_skipped: number;
   branches_created: number;
   branches_matched: number;
+  titles_created: number;
+  citations_created: number;
+  /** Trích dẫn bị bỏ vì nguồn chưa có trong bảng nguồn của app (người dùng thường không tạo được nguồn). */
+  citations_unmatched_source: number;
+  unmatched_sources: string[];
 }
 
 export async function importGedcomVn(clanId: string, tree: GedcomVnTree): Promise<ImportResult> {

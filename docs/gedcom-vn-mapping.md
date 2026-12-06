@@ -48,8 +48,9 @@ Trạng thái: ✅ đã xuất ở `src/lib/gedcom/serialize.ts` · ⚠️ xuấ
 | `resting_places` (+`cemeteries`, `_occupants`, `_relocations`, `_photos`) | `restingPlaces[]` | ❌ |
 | `events` (`event_type` ∈ custom/reunion/memorial/tomb_visit) | `events[]` | ❌ |
 | `heritage_items` (+`heritage_people`, `heritage_media`) | `heritage[]` | ❌ |
-| `person_titles` | `TITL` (lớp 1) | ❌ |
-| `person_citations` + `historical_sources` | `SOUR` + `_CONF` | ❌ |
+| `person_titles` (`title`, `from_year`, `to_year`, `sort`) | `TITL` + `DATE FROM … TO …` | ✅ xuất; ✅ nhập (chỉ cho người mới) |
+| `person_citations` + `historical_sources` | `SOUR` + `PAGE`/`DATA.TEXT`/`_CONF` | ✅ xuất; ✅ nhập khi nguồn đã có trong app (xem bên dưới) |
+| `person_reigns` | `EVEN` + `TYPE Trị vì` | ✅ xuất (niên hiệu, vai trò vào `NOTE`); ❌ nhập (app chưa có nơi lưu từ tệp) |
 | `person_timeline`, `person_reigns` | ngoài phạm vi v1 | — |
 
 ## Điểm cần xử lý khi làm Pha 1–2
@@ -79,3 +80,16 @@ Hệ quả trong code (`src/lib/gedcomVn/calendar.ts`):
 - **Nhập:** ngày đủ năm-tháng-ngày được quy về quy ước trên (Gregorian trước 1582 → chữ số Julian; Julian sau 15/10/1582 → Gregorian). Thiếu ngày thì giữ chữ số.
 - Không cần migrate dữ liệu prod.
 - Giới hạn: người dùng nhập tay ngày dương trước 1582 ở form (hiện chưa ai) sẽ được hiểu là Julian khi xuất.
+
+## Nguồn, trích dẫn, chức tước, trị vì (06/12/2026)
+Xuất (`src/lib/gedcomVn/provenance.ts`): `person_citations.field` quyết định vị trí trong tệp:
+`birth`/`death` → trích dẫn của sinh/mất · `title:N` → chức tước có `sort = N` · `reign:N` → sự kiện "Trị vì" thứ N ·
+`union` (gắn gia đình) → trích dẫn của gia đình · còn lại (`bio`, `parents`, `existence`, `full_name`, `lifespan`, `nickname`,
+`posthumous_name`, `burial_place`…) → trích dẫn cấp người. `locator` → `PAGE`, `quote` → `DATA.TEXT`, `confidence` → `_CONF`.
+Chuẩn chưa có chỗ nói trích dẫn chứng cho trường nào, nên **tên trường và giá trị `value` không ra tệp**.
+Trích dẫn của mộ phần / di sản / sự kiện (lớp 2) chưa được mang theo.
+
+Nhập (`import_gedcom_vn` v2, migration 20261206200000): trong cùng giao dịch với cây, **chỉ cho người/gia đình mới tạo**.
+Trích dẫn cấp người → `field = existence`; sinh/mất/an táng → `birth`/`death`/`burial_place`; chức tước i → `title:i`; hôn nhân → `union`.
+`historical_sources` là bảng dùng chung (chỉ quản trị viên nền tảng ghi): nguồn trong tệp khớp theo id, mã viết tắt (`ABBR`) hoặc tên;
+không khớp thì **bỏ trích dẫn đó và báo lại**. Nghề nghiệp, nơi ở, tôn giáo… (`facts`) chưa có chỗ lưu trong app nên không nhập, xem trước có báo số lượng.

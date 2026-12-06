@@ -213,12 +213,23 @@ msgstr "— phóng to / thu nhỏ"
 msgid ", {0} thiếu giới tính"
 msgstr ", {0} thiếu giới tính"
 
+#. placeholder {0}: r.titles_created
+#. placeholder {1}: r.citations_created
+#: src/components/GedcomButtons.tsx
+msgid "; {0} chức tước, {1} trích dẫn nguồn"
+msgstr "; {0} chức tước, {1} trích dẫn nguồn"
+
 #. placeholder {0}: l.resting_places_created
 #. placeholder {1}: l.events_created
 #. placeholder {2}: l.heritage_created
 #: src/components/GedcomButtons.tsx
 msgid "; {0} mộ phần, {1} sự kiện, {2} di sản"
 msgstr "; {0} mộ phần, {1} sự kiện, {2} di sản"
+
+#. placeholder {0}: r.citations_unmatched_source
+#: src/components/GedcomButtons.tsx
+msgid "; bỏ {0} trích dẫn vì nguồn chưa có trong app"
+msgstr "; bỏ {0} trích dẫn vì nguồn chưa có trong app"
 
 #. placeholder {0}: r.persons_skipped
 #: src/components/GedcomButtons.tsx
@@ -4326,6 +4337,10 @@ msgstr "Chưa xác định được quan hệ — chọn nhóm người nhận b
 msgid "Chúc mừng năm mới"
 msgstr "Chúc mừng năm mới"
 
+#: src/components/GedcomButtons.tsx
+msgid "chức tước"
+msgstr "chức tước"
+
 #: src/lib/clanHubs.ts
 #: src/lib/navModel.tsx
 msgid "Chung"
@@ -4405,6 +4420,7 @@ msgid "CN"
 msgstr "CN"
 
 #: src/components/ContributionDiffView.tsx
+#: src/components/GedcomButtons.tsx
 msgid "Có"
 msgstr "Có"
 
@@ -12704,6 +12720,10 @@ msgstr "Mức độ"
 msgid "Mục lục"
 msgstr "Mục lục"
 
+#: src/components/GedcomButtons.tsx
+msgid "mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập."
+msgstr "mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập."
+
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Mũi tên"
 msgstr "Mũi tên"
@@ -18358,6 +18378,10 @@ msgstr "Tri ân những người đã góp công, góp của và làm rạng dan
 #: src/components/HistoricalPersonSections.tsx
 msgid "Trị vì & tước hiệu"
 msgstr "Trị vì & tước hiệu"
+
+#: src/components/GedcomButtons.tsx
+msgid "trích dẫn nguồn (chỉ thêm cho người mới, và chỉ khi nguồn đã có trong app)."
+msgstr "trích dẫn nguồn (chỉ thêm cho người mới, và chỉ khi nguồn đã có trong app)."
 
 #: src/components/gallery/palettes.ts
 msgid "Triển lãm tối"

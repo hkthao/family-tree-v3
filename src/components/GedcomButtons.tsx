@@ -107,6 +107,12 @@ export function GedcomButtons({ clan }: Props) {
       const summary =
         t`Đã nhập ${r.persons_created} người, ${r.families_created} gia đình` +
         (r.persons_skipped ? t`; bỏ qua ${r.persons_skipped} người đã có` : "") +
+        (r.titles_created || r.citations_created
+          ? t`; ${r.titles_created} chức tước, ${r.citations_created} trích dẫn nguồn`
+          : "") +
+        (r.citations_unmatched_source
+          ? t`; bỏ ${r.citations_unmatched_source} trích dẫn vì nguồn chưa có trong app`
+          : "") +
         (l
           ? t`; ${l.resting_places_created} mộ phần, ${l.events_created} sự kiện, ${l.heritage_created} di sản`
           : "");
@@ -188,6 +194,18 @@ export function GedcomButtons({ clan }: Props) {
                 </>
               )}
             </p>
+            {(vnPreview.provenance.titles > 0 || vnPreview.provenance.citations > 0) && (
+              <p>
+                <Trans>Có</Trans> {vnPreview.provenance.titles} <Trans>chức tước</Trans>, {vnPreview.provenance.citations}{" "}
+                <Trans>trích dẫn nguồn (chỉ thêm cho người mới, và chỉ khi nguồn đã có trong app).</Trans>
+              </p>
+            )}
+            {vnPreview.provenance.unsupportedFacts > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {vnPreview.provenance.unsupportedFacts}{" "}
+                <Trans>mục nghề nghiệp, nơi ở, tôn giáo… chưa có chỗ lưu trong app nên không được nhập.</Trans>
+              </p>
+            )}
             {"extCounts" in vnPreview && (
               <p>
                 <Trans>Kèm</Trans> {vnPreview.extCounts.restingPlaces} <Trans>mộ phần</Trans>,{" "}
