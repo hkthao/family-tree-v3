@@ -157,5 +157,5 @@ Repo **riêng** (đúng tinh thần [[feedback-data-separate-from-code]]): `giap
 - [ ] Gói `.gpvn` (mộ phần, sự kiện, di sản, ảnh) từ app.
 - [ ] Ngày trước 1582: hiện chỉ cảnh báo, chưa chuyển Julian.
 - [x] **Gói `.gpvn` từ app** (06/12/2026): xuất mộ phần/sự kiện/di sản (`exportGpvn.ts`, `toExtension.ts`). **Quyết định: giai đoạn này chỉ lưu liên kết ngoài, KHÔNG đóng ảnh/âm thanh vào `media/`** (bucket private, link ký hết hạn; đóng ảnh để sau). Tệp lưu trên máy chủ bị bỏ qua và báo `local-media-skipped`.
-- [ ] Nhập `.gpvn` vào app (mộ phần, sự kiện, di sản).
+- [x] Nhập `.gpvn` vào app (06/12/2026, local, CHƯA lên prod): RPC `import_gedcom_vn_layer2` (migration 20261206100000) + `importGpvn.ts`; nút "Nhập GEDCOM" nhận cả .gpvn. Bỏ qua bản ghi trùng UID; ảnh trong media/ chưa nhập (chỉ liên kết ngoài).
 - [ ] (Sau) Đóng ảnh vào gói, tuỳ chọn "kèm ảnh".

@@ -2,6 +2,7 @@ import { readGpvn } from "gedcom-vn";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { buildGpvn, fetchLayer2 } from "@/lib/gedcomVn/exportGpvn";
+import { treeToPayload } from "@/lib/gedcomVn/importClan";
 import { getClanBookData } from "@/lib/queries/clan-book";
 
 import { adminClient, createTestClan, createTestUser, deleteUser, type TestUser } from "../supabase-helpers";
@@ -15,7 +16,7 @@ describe("xuất gói .gpvn từ DB local", () => {
   let placeId: string;
 
   beforeAll(async () => {
-    owner = await createTestUser({ displayName: "GpvnOwner" });
+    owner = await createTestUser({ displayName: "GpvnOwner", maxClans: 5 });
     clanId = await createTestClan(owner, { name: "Họ Gói" });
     const add = async (full_name: string, extra: Record<string, unknown> = {}) => {
       const { data, error } = await admin.from("persons").insert({ clan_id: clanId, full_name, gender: "M", ...extra }).select("id").single();
@@ -84,5 +85,57 @@ describe("xuất gói .gpvn từ DB local", () => {
     expect(rp.occupants).toHaveLength(1);
     expect(pkg.manifest!.redactedLiving).toBe(true);
     expect(out.bytes.length).toBeGreaterThan(0);
+  });
+
+  it("nhập gói vào dòng họ khác, nhập lại không nhân đôi (khép vòng)", async () => {
+    const { pkg } = await build(false);
+    const target = await createTestClan(owner, { name: "Họ Nhận" });
+    const stranger = await createTestUser({ displayName: "GpvnStranger" });
+    try {
+      const run = async () => {
+        const t = await owner.client.rpc("import_gedcom_vn", { target_clan: target, payload: treeToPayload(pkg.tree) });
+        expect(t.error).toBeNull();
+        const l = await owner.client.rpc("import_gedcom_vn_layer2", { target_clan: target, payload: pkg.extension as never });
+        expect(l.error).toBeNull();
+        return l.data as Record<string, number>;
+      };
+      const first = await run();
+      expect(first).toMatchObject({
+        resting_places_created: 1, events_created: 3, heritage_created: 1, person_refs_missing: 0, local_media_ignored: 0,
+      });
+
+      const { data: rps } = await owner.client.from("resting_places")
+        .select("name, latitude, cemetery:cemeteries(name), resting_place_occupants(person_id), resting_place_relocations(from_label, moved_on)")
+        .eq("clan_id", target);
+      expect(rps).toHaveLength(1);
+      expect(rps![0]).toMatchObject({ name: "Mộ Cụ Tổ", latitude: 10.5, cemetery: { name: "Nghĩa trang X" } });
+      expect(rps![0].resting_place_occupants).toHaveLength(2);
+      expect(rps![0].resting_place_relocations).toEqual([{ from_label: "Mộ cũ", moved_on: "2001-04-05" }]);
+
+      const { data: evs } = await owner.client.from("events")
+        .select("title, event_type, is_yearly, lunar_month, lunar_day, lunar_is_leap, date_solar, related_person_id, resting_place_id")
+        .eq("clan_id", target).order("title");
+      const memorial = evs!.find((e) => e.title === "Giỗ Cụ Tổ")!;
+      expect(memorial).toMatchObject({ event_type: "memorial", is_yearly: true, lunar_month: 4, lunar_day: 15, lunar_is_leap: true, date_solar: null });
+      expect(memorial.related_person_id).not.toBeNull();
+      expect(memorial.resting_place_id).not.toBeNull();
+      expect(evs!.find((e) => e.title === "Họp họ")).toMatchObject({ date_solar: "2026-02-10", is_yearly: false });
+
+      const { data: her } = await owner.client.from("heritage_items")
+        .select("title, sections, built_year, heritage_people(role_note), heritage_media!heritage_media_item_id_fkey(external_url, path)").eq("clan_id", target).single();
+      expect(her).toMatchObject({ title: "Chuyện họ", sections: [{ heading: "Mở đầu", body: "Ngày xưa" }], built_year: 1900 });
+      expect(her!.heritage_people).toEqual([{ role_note: "nhân vật" }]);
+      expect(her!.heritage_media).toEqual([{ external_url: "https://example.org/a.jpg", path: null }]);
+
+      const second = await run();
+      expect(second).toMatchObject({ resting_places_created: 0, resting_places_skipped: 1, events_created: 0, events_skipped: 3, heritage_created: 0, heritage_skipped: 1 });
+      const { count } = await owner.client.from("events").select("id", { count: "exact", head: true }).eq("clan_id", target);
+      expect(count).toBe(3);
+
+      const denied = await stranger.client.rpc("import_gedcom_vn_layer2", { target_clan: target, payload: pkg.extension as never });
+      expect(denied.error).not.toBeNull();
+    } finally {
+      await deleteUser(stranger.id);
+    }
   });
 });

@@ -38,7 +38,13 @@ export function parseVnFile(text: string): Pick<ImportPreview, "tree" | "errors"
 
 /** Đếm bản ghi trong tệp đã có sẵn trong dòng họ (cùng luật khớp với hàm SQL import_gedcom_vn). */
 export async function previewImport(clanId: string, text: string): Promise<ImportPreview> {
-  const parsed = parseVnFile(text);
+  return withExisting(clanId, parseVnFile(text));
+}
+
+export async function withExisting(
+  clanId: string,
+  parsed: Pick<ImportPreview, "tree" | "errors" | "warnings">,
+): Promise<ImportPreview> {
   const [pq, fq, bq] = await Promise.all([
     supabase.from("persons").select("id, external_key").eq("clan_id", clanId).is("deleted_at", null).range(0, 9999),
     supabase.from("families").select("id, external_key").eq("clan_id", clanId).is("deleted_at", null).range(0, 9999),

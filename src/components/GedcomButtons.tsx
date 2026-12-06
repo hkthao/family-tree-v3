@@ -26,7 +26,7 @@ export function GedcomButtons({ clan }: Props) {
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [hideLiving, setHideLiving] = useState(false);
   const [vnPreview, setVnPreview] = useState<
-    import("@/lib/gedcomVn/importClan").ImportPreview | null
+    import("@/lib/gedcomVn/importGpvn").GpvnPreview | import("@/lib/gedcomVn/importClan").ImportPreview | null
   >(null);
 
   const exportM = useMutation({
@@ -82,6 +82,10 @@ export function GedcomButtons({ clan }: Props) {
 
   const previewVnM = useMutation({
     mutationFn: async (file: File) => {
+      if (file.name.toLowerCase().endsWith(".gpvn")) {
+        const { previewGpvn } = await import("@/lib/gedcomVn/importGpvn");
+        return previewGpvn(clan.id, new Uint8Array(await file.arrayBuffer()));
+      }
       const { previewImport } = await import("@/lib/gedcomVn/importClan");
       return previewImport(clan.id, await file.text());
     },
@@ -93,13 +97,19 @@ export function GedcomButtons({ clan }: Props) {
   const importVnM = useMutation({
     mutationFn: async () => {
       if (!vnPreview) throw new Error("no preview");
-      const { importGedcomVn } = await import("@/lib/gedcomVn/importClan");
-      return importGedcomVn(clan.id, vnPreview.tree);
+      const { importGpvn } = await import("@/lib/gedcomVn/importGpvn");
+      return importGpvn(clan.id, {
+        tree: vnPreview.tree,
+        extension: "extension" in vnPreview ? vnPreview.extension : null,
+      });
     },
-    onSuccess: (r) => {
+    onSuccess: ({ tree: r, layer2: l }) => {
       const summary =
         t`Đã nhập ${r.persons_created} người, ${r.families_created} gia đình` +
-        (r.persons_skipped ? t`; bỏ qua ${r.persons_skipped} người đã có` : "");
+        (r.persons_skipped ? t`; bỏ qua ${r.persons_skipped} người đã có` : "") +
+        (l
+          ? t`; ${l.resting_places_created} mộ phần, ${l.events_created} sự kiện, ${l.heritage_created} di sản`
+          : "");
       setVnPreview(null);
       setImportMsg(summary);
       invalidateClanData(qc, clan.id);
@@ -149,7 +159,7 @@ export function GedcomButtons({ clan }: Props) {
           <label aria-disabled={previewVnM.isPending}>
             <input
               type="file"
-              accept=".ged,.gedcom,text/plain"
+              accept=".ged,.gedcom,.gpvn,text/plain"
               className="sr-only"
               onChange={(e) => {
                 const file = e.target.files?.[0];
@@ -178,6 +188,13 @@ export function GedcomButtons({ clan }: Props) {
                 </>
               )}
             </p>
+            {"extCounts" in vnPreview && (
+              <p>
+                <Trans>Kèm</Trans> {vnPreview.extCounts.restingPlaces} <Trans>mộ phần</Trans>,{" "}
+                {vnPreview.extCounts.events} <Trans>sự kiện</Trans>, {vnPreview.extCounts.heritage} <Trans>di sản</Trans>.{" "}
+                <Trans>Ảnh lưu trong gói (nếu có) chưa được nhập, chỉ nhập liên kết ngoài.</Trans>
+              </p>
+            )}
             {vnPreview.errors.length > 0 && (
               <ul className="list-disc pl-5 text-destructive">
                 {vnPreview.errors.slice(0, 5).map((m) => (
