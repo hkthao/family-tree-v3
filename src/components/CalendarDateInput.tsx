@@ -181,7 +181,7 @@ export function CalendarDateInput({
       )}
 
       {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="grid max-w-md grid-cols-[1fr_1fr_1.4fr] gap-2">
+      <div className="grid grid-cols-3 gap-2">
         <div className="space-y-1">
           <Label htmlFor={`${idPrefix}-day`} className="text-sm">
             {t`Ngày`}
