@@ -7238,7 +7238,6 @@ msgstr "Census"
 msgid "Định dạng .xlsx hoặc .csv. Các cột:"
 msgstr ".xlsx or .csv format. Columns:"
 
-#: src/lib/clanHubs.ts
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteOccasions.tsx
 msgid "Dịp lễ"
@@ -16374,6 +16373,10 @@ msgstr "The file has no identifiers (UID), so importing it again creates new cop
 #: src/components/GedcomImport.tsx
 msgid "Tệp có"
 msgstr "The file has"
+
+#: src/lib/clanHubs.ts
+msgid "Tết"
+msgstr "Tết"
 
 #: src/lib/festivals.ts
 msgid "Tết Đoan Ngọ"

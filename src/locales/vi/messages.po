@@ -7238,7 +7238,6 @@ msgstr "Điều tra dân số"
 msgid "Định dạng .xlsx hoặc .csv. Các cột:"
 msgstr "Định dạng .xlsx hoặc .csv. Các cột:"
 
-#: src/lib/clanHubs.ts
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteOccasions.tsx
 msgid "Dịp lễ"
@@ -16374,6 +16373,10 @@ msgstr "Tệp chưa có mã định danh (UID) nên mỗi lần nhập lại s�
 #: src/components/GedcomImport.tsx
 msgid "Tệp có"
 msgstr "Tệp có"
+
+#: src/lib/clanHubs.ts
+msgid "Tết"
+msgstr "Tết"
 
 #: src/lib/festivals.ts
 msgid "Tết Đoan Ngọ"

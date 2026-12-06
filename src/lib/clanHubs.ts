@@ -110,7 +110,7 @@ export function clanHubs(): ClanHubDef[] {
     {
       key: "dip-le",
       path: "dip-le",
-      label: t`Dịp lễ`,
+      label: t`Tết`,
       hint: t`Đếm ngược, gửi thiệp và lời chúc cho người thân dịp Tết, Vu Lan, Trung thu, Noel…`,
       alsoActive: ["dip-le"],
       tabs: [
@@ -118,7 +118,7 @@ export function clanHubs(): ClanHubDef[] {
           id: "tong-quan",
           label: t`Tổng quan`,
           legacyPath: "dip-le",
-          aliases: ["đếm ngược", "tết", "tết đinh mùi", "giao diện tết", "noel", "vu lan", "trung thu", "ngày lễ"],
+          aliases: ["dịp lễ", "đếm ngược", "tết", "tết đinh mùi", "giao diện tết", "noel", "vu lan", "trung thu", "ngày lễ"],
           visible: (a) => a.isMember,
         },
         {
