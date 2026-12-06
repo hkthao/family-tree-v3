@@ -8556,6 +8556,10 @@ msgstr "Gỡ {0} khỏi con cái của {name}?"
 msgid "Gõ <0>XOA</0> để xác nhận"
 msgstr "Gõ <0>XOA</0> để xác nhận"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
+msgstr "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
+
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Gõ có dấu hoặc không dấu"
 msgstr "Gõ có dấu hoặc không dấu"
@@ -10500,6 +10504,10 @@ msgstr "Không nhập được"
 #: src/components/CalendarDateInput.tsx
 msgid "Không nhớ đủ thì bỏ trống ngày, hoặc cả ngày-tháng — chỉ năm cũng được."
 msgstr "Không nhớ đủ thì bỏ trống ngày, hoặc cả ngày-tháng — chỉ năm cũng được."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Không nhớ năm"
+msgstr "Không nhớ năm"
 
 #: src/lib/tipCatalogue.ts
 msgid "Không nhớ năm dương?"
@@ -12897,7 +12905,6 @@ msgid "Nam"
 msgstr "Nam"
 
 #: src/components/CalendarDateInput.tsx
-#: src/components/PersonFactsCard.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/date-picker.tsx
@@ -12922,6 +12929,14 @@ msgstr "Năm {0}"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Năm {yearNum} đã có {0} mốc khác. Số nhỏ hiện trước, đổi số để sắp xếp lại."
 msgstr "Năm {yearNum} đã có {0} mốc khác. Số nhỏ hiện trước, đổi số để sắp xếp lại."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm âm lịch"
+msgstr "Năm âm lịch"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm âm lịch (Can Chi)"
+msgstr "Năm âm lịch (Can Chi)"
 
 #: src/components/BookMetaFields.tsx
 msgid "Năm biên soạn"

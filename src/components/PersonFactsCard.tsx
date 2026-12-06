@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RichSelect } from "@/components/ui/rich-select";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { yearToCanChi } from "@/lib/canChi";
 import {
   createPersonFact,
   deletePersonFact,
@@ -39,10 +41,15 @@ export function PersonFactsCard({
   clanId,
   personId,
   canEdit,
+  birthYear,
+  deathYear,
 }: {
   clanId: string;
   personId: string;
   canEdit: boolean;
+  /** Để thu hẹp danh sách năm âm lịch (Can Chi) theo đời người; thiếu thì dùng khoảng rộng. */
+  birthYear?: number | null;
+  deathYear?: number | null;
 }) {
   const qc = useQueryClient();
   const toast = useToast();
@@ -134,6 +141,8 @@ export function PersonFactsCard({
           <FactForm
             key={panel === "new" ? "new" : panel.id}
             initial={panel === "new" ? undefined : panel}
+            birthYear={birthYear}
+            deathYear={deathYear}
             saving={saveM.isPending}
             onCancel={() => setPanel(null)}
             onSave={(v) => saveM.mutate(v)}
@@ -184,13 +193,34 @@ const toYear = (s: string): number | null => {
   return s.trim() !== "" && Number.isInteger(n) ? n : null;
 };
 
+/**
+ * Danh sách năm để chọn, nhãn theo Can Chi ("Canh Thân (1980)"): người lớn tuổi hay nhớ năm theo Can Chi. Theo đời người
+ * (sinh → mất, hoặc sinh + 110 năm) cho ngắn; không biết năm sinh thì 1600 → nay. Luôn có năm đang chọn.
+ */
+export function canChiYearOptions(birthYear: number | null | undefined, deathYear: number | null | undefined, selected?: number | null) {
+  const now = new Date().getFullYear();
+  const lo = birthYear ? birthYear - 1 : 1600;
+  const hi = deathYear ? deathYear + 1 : birthYear ? Math.min(birthYear + 110, now + 1) : now + 1;
+  const years = new Set<number>();
+  for (let y = Math.min(lo, hi); y <= Math.max(lo, hi); y++) years.add(y);
+  if (selected) years.add(selected);
+  return [
+    { value: "", label: t`Không nhớ năm` },
+    ...[...years].sort((a, b) => a - b).map((y) => ({ value: String(y), label: `${yearToCanChi(y)} (${y})` })),
+  ];
+}
+
 function FactForm({
   initial,
+  birthYear,
+  deathYear,
   saving,
   onSave,
   onCancel,
 }: {
   initial?: PersonFactRow;
+  birthYear?: number | null;
+  deathYear?: number | null;
   saving?: boolean;
   onSave: (v: PersonFactInput) => void;
   onCancel: () => void;
@@ -282,11 +312,16 @@ function FactForm({
       <fieldset className="space-y-2 rounded-lg border p-3">
         <legend className="px-1 text-sm font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
         <p className="text-xs text-muted-foreground">{t`Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm.`}</p>
-        <div className="grid grid-cols-3 gap-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="pf-ly">{t`Năm`}</Label>
-            <Input id="pf-ly" inputMode="numeric" value={lYear} maxLength={4} onChange={(e) => setLYear(e.target.value)} />
-          </div>
+        <RichSelect
+          label={t`Năm âm lịch (Can Chi)`}
+          ariaLabel={t`Năm âm lịch`}
+          value={lYear}
+          onChange={setLYear}
+          searchable
+          searchPlaceholder={t`Gõ Can Chi hoặc năm để lọc, ví dụ: canh than`}
+          options={canChiYearOptions(birthYear, deathYear, toYear(lYear))}
+        />
+        <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="pf-lm">{t`Tháng`}</Label>
             <Input id="pf-lm" inputMode="numeric" value={lMonth} maxLength={2} onChange={(e) => setLMonth(e.target.value)} />

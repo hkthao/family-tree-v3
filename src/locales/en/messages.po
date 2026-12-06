@@ -8556,6 +8556,10 @@ msgstr "Remove {0} from the children of {name}?"
 msgid "Gõ <0>XOA</0> để xác nhận"
 msgstr "Type <0>XOA</0> to confirm"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
+msgstr "Type a Can Chi name or a year to filter, e.g. canh than"
+
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Gõ có dấu hoặc không dấu"
 msgstr "Type with or without accents"
@@ -10500,6 +10504,10 @@ msgstr "Could not import"
 #: src/components/CalendarDateInput.tsx
 msgid "Không nhớ đủ thì bỏ trống ngày, hoặc cả ngày-tháng — chỉ năm cũng được."
 msgstr "If you don't remember everything, leave the day — or both day and month — blank; the year alone is fine."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Không nhớ năm"
+msgstr "Year not known"
 
 #: src/lib/tipCatalogue.ts
 msgid "Không nhớ năm dương?"
@@ -12897,7 +12905,6 @@ msgid "Nam"
 msgstr "Male"
 
 #: src/components/CalendarDateInput.tsx
-#: src/components/PersonFactsCard.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/date-picker.tsx
@@ -12922,6 +12929,14 @@ msgstr "Year {0}"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Năm {yearNum} đã có {0} mốc khác. Số nhỏ hiện trước, đổi số để sắp xếp lại."
 msgstr "{yearNum} already has {0} other milestones. Lower numbers come first; change the number to reorder."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm âm lịch"
+msgstr "Lunar year"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Năm âm lịch (Can Chi)"
+msgstr "Lunar year (Can Chi)"
 
 #: src/components/BookMetaFields.tsx
 msgid "Năm biên soạn"

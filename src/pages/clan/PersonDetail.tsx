@@ -33,6 +33,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { PersonTimelineCard } from "@/components/timeline/PersonTimelineCard";
 import { HistoricalPersonSections } from "@/components/HistoricalPersonSections";
 import { PersonFactsCard } from "@/components/PersonFactsCard";
+import { yearOf } from "@/lib/personTimeline";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { ContributeDialog } from "@/components/ContributeDialog";
 import { PersonMemoriesSection } from "@/components/community/PersonMemoriesSection";
@@ -458,7 +459,13 @@ export default function PersonDetail({
 
             {/* Nghề nghiệp, nơi ở, tôn giáo… — thông tin cá nhân: chỉ thành viên dòng họ (RLS), không có ở trang chia sẻ. */}
             {effectiveRole(clan) !== null && (
-              <PersonFactsCard clanId={clanId!} personId={person.id} canEdit={canEdit} />
+              <PersonFactsCard
+                clanId={clanId!}
+                personId={person.id}
+                canEdit={canEdit}
+                birthYear={yearOf(person.birth_date) ?? undefined}
+                deathYear={yearOf(person.death_date) ?? undefined}
+              />
             )}
 
             {/* Dòng thời gian của người: CÙNG kho dữ liệu, poster và form với dòng thời gian dòng họ. */}
