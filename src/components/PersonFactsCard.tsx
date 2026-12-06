@@ -485,28 +485,8 @@ function FactForm({
         <fieldset className="space-y-2">
           <legend className="mb-1 text-base font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
           <p className="text-sm text-muted-foreground">{t`Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm.`}</p>
-          <RichSelect
-            label={t`Năm âm lịch (Can Chi)`}
-            ariaLabel={t`Năm âm lịch`}
-            value={lYear}
-            onChange={setLYear}
-            searchable
-            searchPlaceholder={t`Gõ Can Chi hoặc năm để lọc, ví dụ: canh than`}
-            options={canChiYearOptions(birthYear, deathYear, toYear(lYear))}
-          />
+          {/* Thứ tự nói tự nhiên: Ngày, Tháng (+ nhuận), rồi Năm Can Chi. */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="pf-lm">{t`Tháng`}</Label>
-              <Input
-                id="pf-lm"
-                placeholder={t`vd 4`}
-                icon={<IconMoon />}
-                inputMode="numeric"
-                value={lMonth}
-                maxLength={2}
-                onChange={(e) => setLMonth(e.target.value)}
-              />
-            </div>
             <div className="space-y-1.5">
               <Label htmlFor="pf-ld">{t`Ngày`}</Label>
               <Input
@@ -519,6 +499,18 @@ function FactForm({
                 onChange={(e) => setLDay(e.target.value)}
               />
             </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="pf-lm">{t`Tháng`}</Label>
+              <Input
+                id="pf-lm"
+                placeholder={t`vd 4`}
+                icon={<IconMoon />}
+                inputMode="numeric"
+                value={lMonth}
+                maxLength={2}
+                onChange={(e) => setLMonth(e.target.value)}
+              />
+            </div>
           </div>
           <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
             <input
@@ -529,6 +521,15 @@ function FactForm({
             />
             {t`Tháng nhuận`}
           </label>
+          <RichSelect
+            label={t`Năm âm lịch (Can Chi)`}
+            ariaLabel={t`Năm âm lịch`}
+            value={lYear}
+            onChange={setLYear}
+            searchable
+            searchPlaceholder={t`Gõ Can Chi hoặc năm để lọc, ví dụ: canh than`}
+            options={canChiYearOptions(birthYear, deathYear, toYear(lYear))}
+          />
           {!lunarOk && (
             <p className="text-sm text-destructive">{t`Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng.`}</p>
           )}
