@@ -369,7 +369,6 @@ export function PersonFormFields({
                 placeholder="VD: 82"
                 value={v.lifespanYears}
                 onChange={(e) => onChange({ lifespanYears: e.target.value })}
-                className="max-w-[10rem]"
               />
               <p className="text-sm text-muted-foreground">
                 {t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
@@ -491,13 +490,7 @@ export function PersonFormFields({
         )}
 
         <div className="space-y-1.5">
-          <Label
-            htmlFor="bio"
-            className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4"
-          >
-            <IconScroll />
-            {t`Tiểu sử`}
-          </Label>
+          <Label htmlFor="bio">{t`Tiểu sử`}</Label>
           <Suspense
             fallback={<p className="text-sm text-muted-foreground">…</p>}
           >

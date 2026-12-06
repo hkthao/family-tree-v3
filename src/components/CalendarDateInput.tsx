@@ -147,16 +147,25 @@ export function CalendarDateInput({
 
       {/* Chọn lịch: hai nút tròn trên MỘT hàng (giống ô Giới tính). Chế độ xem chỉ ghi chú khi là âm lịch. */}
       {hideHelp ? (
-        isLunar ? <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p> : null
+        isLunar ? (
+          <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p>
+        ) : null
       ) : !allowLunar && !isLunar ? null : (
-        <div role="radiogroup" aria-label={t`Chọn lịch`} className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div
+          role="radiogroup"
+          aria-label={t`Chọn lịch`}
+          className="flex flex-wrap items-center gap-x-6 gap-y-1"
+        >
           {(
             [
               ["solar", t`Dương lịch`],
               ["lunar", t`Âm lịch`],
             ] as const
           ).map(([mode, text]) => (
-            <label key={mode} className="flex min-h-10 cursor-pointer items-center gap-2.5">
+            <label
+              key={mode}
+              className="flex min-h-10 cursor-pointer items-center gap-2.5"
+            >
               <input
                 type="radio"
                 name={`${idPrefix}-calendar`}
@@ -250,7 +259,7 @@ export function CalendarDateInput({
         )}
         {!hideHelp &&
           (showCanChi ? (
-            <div className="w-full max-w-xs">
+            <div className="w-full">
               <RichSelect
                 searchable
                 label={t`Năm Can Chi`}
@@ -258,7 +267,10 @@ export function CalendarDateInput({
                 value={canChiName}
                 onChange={onCanChiPick}
                 searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
-                options={[{ value: "", label: t`Chọn Can Chi…` }, ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n }))]}
+                options={[
+                  { value: "", label: t`Chọn Can Chi…` },
+                  ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
+                ]}
               />
             </div>
           ) : (
@@ -270,7 +282,9 @@ export function CalendarDateInput({
               {t`Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn`}
             </button>
           ))}
-        {preview && <span className="text-sm text-muted-foreground">{preview}</span>}
+        {preview && (
+          <span className="text-sm text-muted-foreground">{preview}</span>
+        )}
       </div>
 
       {showCanChi && canChi && /^\d+$/.test(value.parts.year) && (
@@ -295,7 +309,9 @@ export function CalendarDateInput({
 }
 
 /** 60 năm Can Chi theo thứ tự chu kỳ (Giáp Tý … Quý Hợi), lấy từ chu kỳ bắt đầu 1984. */
-const CAN_CHI_NAMES = Array.from({ length: 60 }, (_, i) => yearToCanChi(1984 + i));
+const CAN_CHI_NAMES = Array.from({ length: 60 }, (_, i) =>
+  yearToCanChi(1984 + i),
+);
 
 function CanChiChip({
   parsed,
