@@ -62,6 +62,24 @@ export function GedcomButtons({ clan }: Props) {
       toast.error(t`Không xuất được`, { description: (e as Error).message }),
   });
 
+  const exportGpvnM = useMutation({
+    mutationFn: async () => {
+      const { downloadClanGpvn } = await import("@/lib/gedcomVn/exportGpvn");
+      return downloadClanGpvn(clan, { hideLiving });
+    },
+    onSuccess: (res) => {
+      track("export", { kind: "gpvn" });
+      toast.success(t`Đã xuất gói .gpvn`, {
+        description:
+          `${res.filename} (${Math.round(res.bytes / 1024)} KB)` +
+          (res.warnings.length ? t`. Có ${res.warnings.length} lưu ý (xem console).` : ""),
+      });
+      if (res.warnings.length) console.warn(res.warnings);
+    },
+    onError: (e) =>
+      toast.error(t`Không xuất được`, { description: (e as Error).message }),
+  });
+
   const previewVnM = useMutation({
     mutationFn: async (file: File) => {
       const { previewImport } = await import("@/lib/gedcomVn/importClan");
@@ -111,6 +129,16 @@ export function GedcomButtons({ clan }: Props) {
         >
           <IconDownload className="h-4 w-4 mr-1.5" />
           {exportVnM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM-VN`}
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => exportGpvnM.mutate()}
+          disabled={exportGpvnM.isPending}
+          title={t`Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản`}
+        >
+          <IconDownload className="h-4 w-4 mr-1.5" />
+          {exportGpvnM.isPending ? t`Đang xuất…` : t`Xuất gói .gpvn`}
         </Button>
         <Button
           asChild
@@ -188,12 +216,12 @@ export function GedcomButtons({ clan }: Props) {
           checked={hideLiving}
           onChange={(e) => setHideLiving(e.target.checked)}
         />
-        <Trans>Ẩn người còn sống khi xuất GEDCOM-VN (nên bật khi gửi cho người ngoài dòng họ)</Trans>
+        <Trans>Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho người ngoài dòng họ)</Trans>
       </label>
-      {(exportM.error || exportVnM.error) && (
+      {(exportM.error || exportVnM.error || exportGpvnM.error) && (
         <Alert variant="destructive">
           <AlertDescription>
-            {((exportM.error ?? exportVnM.error) as Error).message}
+            {((exportM.error ?? exportVnM.error ?? exportGpvnM.error) as Error).message}
           </AlertDescription>
         </Alert>
       )}
