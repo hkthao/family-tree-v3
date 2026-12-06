@@ -108,133 +108,118 @@ export function ClanOgPanel({
   const d = data.data;
   return (
     <section
-      className="rounded-xl border bg-card"
+      className="rounded-xl border bg-card p-3 sm:px-4"
       aria-labelledby="clan-og-title"
     >
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <h2
+          id="clan-og-title"
+          className="text-sm font-semibold"
+        >{t`Ảnh xem trước khi chia sẻ`}</h2>
+        <span
+          className={cn(
+            "rounded-full px-2 py-0.5 text-xs",
+            state.data?.path
+              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+              : "bg-muted text-muted-foreground",
+          )}
+        >
+          {state.data?.path ? t`Ảnh riêng` : t`Ảnh chung`}
+        </span>
+      </div>
+      <p className="mt-0.5 text-xs text-muted-foreground">
+        {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng.`}
+      </p>
+
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="radiogroup"
+          aria-label={t`Kiểu ảnh`}
+        >
+          {CLAN_OG_STYLES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              role="radio"
+              aria-checked={styleId === s.id}
+              onClick={() => {
+                setTouched(true);
+                setStyleId(s.id);
+              }}
+              className={cn(
+                "flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs",
+                styleId === s.id
+                  ? "border-primary bg-primary/10 font-semibold"
+                  : "hover:border-primary/60",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rounded-full border"
+                style={{ background: s.background }}
+              />
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <div className="ml-auto flex gap-1.5">
+          {state.data?.path && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-8 px-3 text-xs"
+              disabled={clear.isPending}
+              onClick={() => clear.mutate()}
+            >
+              {t`Dùng ảnh chung`}
+            </Button>
+          )}
+          <Button
+            size="sm"
+            className="h-8 px-3 text-xs"
+            disabled={!d || save.isPending}
+            onClick={() => save.mutate()}
+          >
+            {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
+          </Button>
+        </div>
+      </div>
+
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="clan-og-body"
-        className="flex w-full items-center gap-3 p-3 text-left sm:px-4"
+        className="mt-2 flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2">
-            <span
-              id="clan-og-title"
-              className="text-sm font-semibold"
-            >{t`Ảnh xem trước khi chia sẻ`}</span>
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 text-xs",
-                state.data?.path
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {state.data?.path ? t`Ảnh riêng` : t`Ảnh chung`}
-            </span>
-          </span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo…`}
-          </span>
-        </span>
-        <span className="shrink-0 text-xs text-muted-foreground">
-          {open ? t`Thu gọn` : t`Tuỳ chỉnh`}
-        </span>
         <IconChevronDown
-          className={cn(
-            "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
-            open && "rotate-180",
-          )}
+          className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")}
         />
+        {open ? t`Ẩn ảnh xem trước` : t`Xem ảnh xem trước`}
       </button>
 
-      {/* Luôn dựng (chỉ ẩn) để ảnh xem trước giữ nguyên trạng thái và đo được độ rộng khi mở. */}
-      <div
-        id="clan-og-body"
-        hidden={!open}
-        className="border-t p-3 sm:p-4"
-      >
-        <p className="mb-3 text-xs text-muted-foreground">
-          {t`Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng.`}
-        </p>
-        <div className="grid gap-3 sm:grid-cols-[11rem_1fr] sm:items-start">
-          <div className="flex flex-col gap-2">
+      {/* Luôn dựng (chỉ ẩn) để ảnh giữ trạng thái và đo được độ rộng khi mở. */}
+      <div id="clan-og-body" hidden={!open} className="mt-2">
+        <div
+          ref={boxRef}
+          className="relative w-full max-w-md overflow-hidden rounded-lg border"
+          style={{ aspectRatio: `${OG_W} / ${OG_H}` }}
+        >
+          {d ? (
             <div
-              className="flex flex-wrap gap-2 sm:flex-col"
-              role="radiogroup"
-              aria-label={t`Kiểu ảnh`}
+              style={{
+                width: OG_W,
+                height: OG_H,
+                transform: `scale(${scale})`,
+                transformOrigin: "top left",
+              }}
             >
-              {CLAN_OG_STYLES.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={styleId === s.id}
-                  onClick={() => {
-                    setTouched(true);
-                    setStyleId(s.id);
-                  }}
-                  className={cn(
-                    "flex min-h-9 items-center gap-2 rounded-lg border px-2.5 text-sm",
-                    styleId === s.id
-                      ? "border-primary bg-primary/10 font-semibold"
-                      : "hover:border-primary/60",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-4 w-4 rounded-full border"
-                    style={{ background: s.background }}
-                  />
-                  {s.label}
-                </button>
-              ))}
+              <ClanOgImage styleId={styleId} data={d} />
             </div>
-            <div className="flex flex-wrap gap-2 sm:flex-col">
-              <Button
-                size="sm"
-                className="px-3 text-sm"
-                disabled={!d || save.isPending}
-                onClick={() => save.mutate()}
-              >
-                {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
-              </Button>
-              {state.data?.path && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="px-3 text-sm"
-                  disabled={clear.isPending}
-                  onClick={() => clear.mutate()}
-                >
-                  {t`Dùng ảnh chung`}
-                </Button>
-              )}
-            </div>
-          </div>
-
-          <div
-            ref={boxRef}
-            className="relative w-full max-w-md overflow-hidden rounded-lg border"
-            style={{ aspectRatio: `${OG_W} / ${OG_H}` }}
-          >
-            {d ? (
-              <div
-                style={{
-                  width: OG_W,
-                  height: OG_H,
-                  transform: `scale(${scale})`,
-                  transformOrigin: "top left",
-                }}
-              >
-                <ClanOgImage styleId={styleId} data={d} />
-              </div>
-            ) : (
-              <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{t`Đang tải…`}</div>
-            )}
-          </div>
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{t`Đang tải…`}</div>
+          )}
         </div>
       </div>
 
