@@ -213,14 +213,31 @@ msgstr "— zoom in / out"
 msgid ", {0} thiếu giới tính"
 msgstr ", {0} missing gender"
 
+#. placeholder {0}: l.resting_places_created
+#. placeholder {1}: l.events_created
+#. placeholder {2}: l.heritage_created
+#: src/components/GedcomButtons.tsx
+msgid "; {0} mộ phần, {1} sự kiện, {2} di sản"
+msgstr "; {0} graves, {1} events, {2} heritage items"
+
+#. placeholder {0}: r.persons_skipped
+#: src/components/GedcomButtons.tsx
+msgid "; bỏ qua {0} người đã có"
+msgstr "; skipped {0} people already in the clan"
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid ": tải ảnh lên, bấm \"Chia sẻ\" → \"Bất kỳ ai có liên kết\", rồi copy link. (Hoặc dùng dịch vụ ảnh có link trực tiếp như imgur.com.)"
 msgstr ": upload the photo, tap \"Share\" → \"Anyone with the link\", then copy the link. (Or use a photo service that gives a direct link, such as imgur.com.)"
 
 #. placeholder {0}: res.warnings.length
 #: src/components/GedcomButtons.tsx
-msgid ". Có {0} cảnh báo (xem console)."
-msgstr ". {0} warnings (see the console)."
+msgid ". Có {0} cảnh báo về ngày tháng."
+msgstr ". {0} date warnings."
+
+#. placeholder {0}: res.warnings.length
+#: src/components/GedcomButtons.tsx
+msgid ". Có {0} lưu ý (xem console)."
+msgstr ". {0} notes (see console)."
 
 #: src/components/ClanPostCard.tsx
 msgid "· Chờ duyệt"
@@ -1252,6 +1269,10 @@ msgstr "Hide piece"
 msgid "Ẩn menu"
 msgstr "Hide menu"
 
+#: src/components/GedcomButtons.tsx
+msgid "Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho người ngoài dòng họ)"
+msgstr "Hide living people when exporting GEDCOM-VN / .gpvn (turn on when sending to people outside the clan)"
+
 #: src/pages/clan/ClanFund.tsx
 msgid "Ẩn nhật ký thay đổi"
 msgstr "Hide the change log"
@@ -1369,6 +1390,10 @@ msgstr "Chinese influence"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Ảnh kỷ niệm"
 msgstr "Keepsake photo"
+
+#: src/components/GedcomButtons.tsx
+msgid "Ảnh lưu trong gói (nếu có) chưa được nhập, chỉ nhập liên kết ngoài."
+msgstr "Photos stored inside the package (if any) are not imported; only external links are."
 
 #: src/lib/quickCatalog.tsx
 msgid "Ảnh mời cả nhà góp"
@@ -3104,6 +3129,7 @@ msgstr "Copy token"
 msgid "Chép token ngay — sẽ không hiện lại lần nữa. Mất thì tạo token mới."
 msgstr "Copy the token now — it will not be shown again. If lost, create a new one."
 
+#: src/components/GedcomButtons.tsx
 #: src/pages/clan/Branches.tsx
 msgid "chi"
 msgstr "branches"
@@ -5259,8 +5285,8 @@ msgid "Đã lưu — link chia sẻ sẽ hiện các phần đã chọn"
 msgstr "Saved — the share link will show the selected sections"
 
 #: src/components/ClanOgPanel.tsx
-msgid "Đã lưu ảnh chia sẻ"
-msgstr "Share image saved"
+msgid "Đã lưu ảnh này làm ảnh khi chia sẻ"
+msgstr "Saved this image as the share preview"
 
 #: src/components/BoardPostForm.tsx
 msgid "Đã lưu bài"
@@ -5370,8 +5396,8 @@ msgstr "Duplicated"
 msgid "Đã nhập"
 msgstr "Imported"
 
-#. placeholder {0}: res.personsCreated
-#. placeholder {1}: res.familiesCreated
+#. placeholder {0}: r.persons_created
+#. placeholder {1}: r.families_created
 #: src/components/GedcomButtons.tsx
 msgid "Đã nhập {0} người, {1} gia đình"
 msgstr "Imported {0} people, {1} families"
@@ -5384,8 +5410,8 @@ msgid "Đã nhập <0>{0}</0> người, {1} gia đình, {2} chi."
 msgstr "Imported <0>{0}</0> people, {1} families, {2} branches."
 
 #: src/components/GedcomButtons.tsx
-msgid "Đã nhập GEDCOM"
-msgstr "GEDCOM imported"
+msgid "Đã nhập GEDCOM-VN"
+msgstr "GEDCOM-VN imported"
 
 #: src/pages/admin/GiaPha.tsx
 msgid "Đã nhập gia phả"
@@ -5401,8 +5427,8 @@ msgid "Đã nối Trang {0}"
 msgstr "Connected Page {0}"
 
 #: src/components/ClanOgPanel.tsx
-msgid "Đã quay về ảnh chung của ứng dụng"
-msgstr "Back to the default app image"
+msgid "Đã quay về ảnh mặc định của ứng dụng"
+msgstr "Reverted to the app's default image"
 
 #: src/components/community/ContributeLinkPanel.tsx
 #: src/components/community/QuestionPanel.tsx
@@ -5849,6 +5875,14 @@ msgstr "CSV exported"
 msgid "Đã xuất GEDCOM"
 msgstr "GEDCOM exported"
 
+#: src/components/GedcomButtons.tsx
+msgid "Đã xuất GEDCOM-VN"
+msgstr "GEDCOM-VN exported"
+
+#: src/components/GedcomButtons.tsx
+msgid "Đã xuất gói .gpvn"
+msgstr ".gpvn package exported"
+
 #: src/pages/clan/Relations.tsx
 msgid "Đã xuất PDF"
 msgstr "PDF exported"
@@ -6018,6 +6052,10 @@ msgstr "Laying out pages…"
 msgid "Đang đăng"
 msgstr "Publishing"
 
+#: src/components/GedcomButtons.tsx
+msgid "Đang đọc…"
+msgstr "Reading…"
+
 #: src/pages/Account.tsx
 #: src/pages/clan/People.tsx
 msgid "Đang đổi…"
@@ -6032,7 +6070,7 @@ msgid "Đang dùng"
 msgstr "Active"
 
 #: src/components/ClanOgPanel.tsx
-msgid "Đang dùng ảnh chung"
+msgid "Đang dùng ảnh mặc định"
 msgstr "Using the default image"
 
 #: src/components/ClanOgPanel.tsx
@@ -6611,6 +6649,8 @@ msgstr "Sign out"
 
 #: src/components/CsvExportButton.tsx
 #: src/components/GedcomButtons.tsx
+#: src/components/GedcomButtons.tsx
+#: src/components/GedcomButtons.tsx
 #: src/components/share/ShareTree.tsx
 #: src/lib/pdf/exportStageLabel.ts
 #: src/pages/clan/ClanFund.tsx
@@ -6954,6 +6994,10 @@ msgstr "Move"
 #: src/lib/timeline/templates.ts
 msgid "Di cư, lập nghiệp nơi mới"
 msgstr "Migrating and starting anew"
+
+#: src/components/GedcomButtons.tsx
+msgid "di sản"
+msgstr "heritage items"
 
 #: src/components/ShareSectionsCard.tsx
 #: src/lib/clanHubs.ts
@@ -7782,10 +7826,6 @@ msgstr "Used {0}"
 msgid "Dừng & nghe lại"
 msgstr "Stop & listen back"
 
-#: src/components/ClanOgPanel.tsx
-msgid "Dùng ảnh chung"
-msgstr "Use default image"
-
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Dùng ảnh của đóng góp này làm ảnh chân dung trên cây và hồ sơ."
 msgstr "Use this contribution's photo as the portrait on the tree and profile."
@@ -8021,8 +8061,8 @@ msgid "Gây dựng cơ nghiệp, làm ăn"
 msgstr "Building a livelihood"
 
 #: src/components/GedcomButtons.tsx
-msgid "GEDCOM 5.5.1 là chuẩn trao đổi dữ liệu phả hệ. Nhập sẽ tạo người mới — không hợp nhất với dữ liệu hiện có."
-msgstr "GEDCOM 5.5.1 is the standard for exchanging genealogy data. Importing creates new people — it does not merge with existing data."
+msgid "GEDCOM là chuẩn trao đổi dữ liệu phả hệ (đọc được cả 5.5.1 và 7.0). Người đã có trong dòng họ (cùng mã định danh) được bỏ qua, không ghi đè."
+msgstr "GEDCOM is the standard for exchanging genealogy data (both 5.5.1 and 7.0 are supported). People already in the clan (same identifier) are skipped, not overwritten."
 
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
@@ -8120,6 +8160,10 @@ msgstr "Write from hamlet / commune / district up to province, using the adminis
 #: src/pages/site/SiteBoard.tsx
 msgid "Ghim"
 msgstr "Pin"
+
+#: src/components/GedcomButtons.tsx
+msgid "gia đình"
+msgstr "families"
 
 #: src/components/RecentActivityPanel.tsx
 #: src/components/timeline/TimelineIcon.tsx
@@ -8568,6 +8612,10 @@ msgstr "Remove this card now?"
 msgid "Gõ tình huống cũng được — vd \"nhà mới\", \"có em bé\"…"
 msgstr "You can type a situation too — e.g. \"new house\", \"new baby\"…"
 
+#: src/components/GedcomButtons.tsx
+msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
+msgstr "A .gpvn package contains the family tree, graves, events and heritage"
+
 #: src/lib/nextSteps.ts
 msgid "Gọi nhau là gì theo truyền thống"
 msgstr "Traditional forms of address"
@@ -8944,8 +8992,8 @@ msgid "Hiện hữu"
 msgstr "Existing"
 
 #: src/components/ClanOgPanel.tsx
-msgid "Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng."
-msgstr "Shown when the clan home link is pasted into Facebook, Zalo… Until saved, the link shows only the app's default image."
+msgid "Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu ảnh riêng thì link hiện ảnh mặc định của ứng dụng."
+msgstr "Shown when the clan home page link is pasted into Facebook, Zalo… If no custom image is saved, the link shows the app's default image."
 
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/Memories.tsx
@@ -9456,6 +9504,7 @@ msgstr "Lifespan"
 #: src/components/ConfirmDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/GedcomButtons.tsx
 #: src/components/occasions/OccasionCreate.tsx
 #: src/components/occasions/OccasionItemForm.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
@@ -9566,6 +9615,10 @@ msgstr "Tell our ancestors' stories"
 #: src/pages/clan/HeritageForm.tsx
 msgid "Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)"
 msgstr "Tell it in your own words… (Markdown supported: ## heading, - list, > quote)"
+
+#: src/components/GedcomButtons.tsx
+msgid "Kèm"
+msgstr "Includes"
 
 #: src/pages/clan/Tree.tsx
 msgid "Kèm cả thành viên chưa gắn vào cây"
@@ -10138,6 +10191,10 @@ msgstr "Could not move the piece"
 msgid "Không đọc được ảnh"
 msgstr "Could not read the image"
 
+#: src/components/GedcomButtons.tsx
+msgid "Không đọc được tệp"
+msgstr "Could not read the file"
+
 #: src/components/BranchesSection.tsx
 #: src/pages/Account.tsx
 msgid "Không đổi được"
@@ -10656,6 +10713,8 @@ msgid "Không xử lý được"
 msgstr "Could not process"
 
 #: src/components/CsvExportButton.tsx
+#: src/components/GedcomButtons.tsx
+#: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Không xuất được"
@@ -11687,8 +11746,8 @@ msgid "Lưu ảnh"
 msgstr "Save image"
 
 #: src/components/ClanOgPanel.tsx
-msgid "Lưu ảnh chia sẻ"
-msgstr "Save share image"
+msgid "Lưu ảnh này"
+msgstr "Save this image"
 
 #: src/components/QrCodeModal.tsx
 msgid "Lưu ảnh QR"
@@ -11751,6 +11810,10 @@ msgstr "Save the ancestral hall, customs"
 #: src/components/McpGuidePanel.tsx
 msgid "Lưu ý an toàn"
 msgstr "Safety notes"
+
+#: src/components/GedcomButtons.tsx
+msgid "lưu ý khi đọc (UID mới được tạo, tag chưa hỗ trợ…)."
+msgstr "notes while reading (new UIDs created, unsupported tags…)."
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Lưu ý: link phải bắt đầu bằng <0>https://</0> và để chế độ ai có link đều xem được, nếu không người trong họ sẽ không mở được."
@@ -12143,6 +12206,10 @@ msgstr "Open menu — {0} tasks to do"
 #: src/pages/clan/MapStats.tsx
 msgid "Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / Xã ở mục Khu vực."
 msgstr "Open Graves & ashes → edit each place and choose the Province / Commune in the Area section."
+
+#: src/components/GedcomButtons.tsx
+msgid "mộ phần"
+msgstr "graves"
 
 #: src/lib/clanHubs.ts
 #: src/lib/pageTitle.ts
@@ -13206,6 +13273,7 @@ msgstr "Interface language"
 msgid "Ngũ hành {0}"
 msgstr "Five Elements {0}"
 
+#: src/components/GedcomButtons.tsx
 #: src/components/MapOverviewCard.tsx
 #: src/pages/clan/MapStats.tsx
 #: src/pages/clan/People.tsx
@@ -13302,6 +13370,10 @@ msgstr "Living people & photos"
 #: src/pages/clan/People.tsx
 msgid "người còn thiếu thông tin"
 msgstr "people missing info"
+
+#: src/components/GedcomButtons.tsx
+msgid "người đã có trong dòng họ sẽ được bỏ qua (không ghi đè)."
+msgstr "people already in the clan will be skipped (not overwritten)."
 
 #: src/components/ClanFormFields.tsx
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
@@ -13777,6 +13849,7 @@ msgstr "Import from Excel"
 msgid "Nhập từ vietnamgiapha.com"
 msgstr "Import from vietnamgiapha.com"
 
+#: src/components/GedcomButtons.tsx
 #: src/pages/clan/Import.tsx
 msgid "Nhập vào dòng họ"
 msgstr "Import into the clan"
@@ -14522,6 +14595,10 @@ msgstr "Back"
 msgid "Quay lại danh sách dòng họ"
 msgstr "Back to the list of clans"
 
+#: src/components/ClanOgPanel.tsx
+msgid "Quay về ảnh mặc định"
+msgstr "Revert to default image"
+
 #: src/pages/clan/BoardModeration.tsx
 msgid "Quay về bảng tin"
 msgstr "Back to the news feed"
@@ -15069,6 +15146,7 @@ msgstr "Honor roll"
 msgid "Sơn thuỷ"
 msgstr "Landscape (sơn thuỷ)"
 
+#: src/components/GedcomButtons.tsx
 #: src/pages/clan/Events.tsx
 msgid "sự kiện"
 msgstr "events"
@@ -16053,6 +16131,14 @@ msgstr "Name Z → A"
 #: src/components/ShareSectionsCard.tsx
 msgid "Tên, khu vực, người an nghỉ đã mất — không có toạ độ."
 msgstr "Name, area, deceased people resting there — no coordinates."
+
+#: src/components/GedcomButtons.tsx
+msgid "Tệp chưa có mã định danh (UID) nên mỗi lần nhập lại sẽ tạo bản mới. Tệp xuất từ app này hoặc theo chuẩn GEDCOM-VN thì nhập lại không bị trùng."
+msgstr "The file has no identifiers (UID), so importing it again creates new copies. Files exported from this app or following the GEDCOM-VN standard are not duplicated on re-import."
+
+#: src/components/GedcomButtons.tsx
+msgid "Tệp có"
+msgstr "The file has"
 
 #: src/lib/festivals.ts
 msgid "Tết Đoan Ngọ"
@@ -20076,6 +20162,14 @@ msgstr "Export file"
 #: src/components/GedcomButtons.tsx
 msgid "Xuất GEDCOM"
 msgstr "Export GEDCOM"
+
+#: src/components/GedcomButtons.tsx
+msgid "Xuất GEDCOM-VN"
+msgstr "Export GEDCOM-VN"
+
+#: src/components/GedcomButtons.tsx
+msgid "Xuất gói .gpvn"
+msgstr "Export .gpvn package"
 
 #: src/lib/pageTitle.ts
 msgid "Xuất mã QR"
