@@ -4566,6 +4566,10 @@ msgstr "A clan has asked to connect with someone in your clan. Preview it, then 
 msgid "Có ngày âm?"
 msgstr "Have a lunar date?"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
+msgstr "Some fields in \"Time & notes\" are not valid — expand that card to fix them."
+
 #: src/pages/MyFeedback.tsx
 msgid "Có phản hồi"
 msgstr "Has a reply"

@@ -4566,6 +4566,10 @@ msgstr "Có một dòng họ đề nghị nối với người trong dòng họ 
 msgid "Có ngày âm?"
 msgstr "Có ngày âm?"
 
+#: src/components/PersonFactsCard.tsx
+msgid "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
+msgstr "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
+
 #: src/pages/MyFeedback.tsx
 msgid "Có phản hồi"
 msgstr "Có phản hồi"

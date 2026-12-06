@@ -388,6 +388,9 @@ function FactForm({
     >
       <FormGroup
         step={1}
+        collapsible
+        defaultOpen
+        badge="required"
         title={t`Nội dung`}
         desc={t`Loại mục, nội dung chính và nơi diễn ra.`}
       >
@@ -445,9 +448,10 @@ function FactForm({
 
       <FormGroup
         step={2}
+        collapsible
+        defaultOpen
         title={t`Thời gian & ghi chú`}
         desc={t`Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy.`}
-        badge="optional"
       >
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
@@ -543,6 +547,12 @@ function FactForm({
         </div>
       </FormGroup>
 
+      {/* Luôn thấy lý do nút Lưu bị khoá, kể cả khi thẻ 2 đang thu gọn. */}
+      {(!yearsOk || !lunarOk) && (
+        <p className="text-sm text-destructive">
+          {t`Có ô chưa hợp lệ ở phần "Thời gian & ghi chú" — hãy mở rộng thẻ đó để sửa.`}
+        </p>
+      )}
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           {t`Huỷ`}
