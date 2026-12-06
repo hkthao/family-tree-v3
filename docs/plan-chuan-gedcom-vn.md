@@ -156,3 +156,6 @@ Repo **riêng** (đúng tinh thần [[feedback-data-separate-from-code]]): `giap
 - [x] **Nhập** (DB local, chưa lên prod): RPC `import_gedcom_vn` (migration 20261204100000, một giao dịch, nhận ra trùng theo external_key/id → bỏ qua, nhập lại không nhân đôi, chặn max_persons) + `src/lib/gedcomVn/importClan.ts` + nút "Nhập GEDCOM-VN" có xem trước. Test: `src/test/rls/gedcom-vn-import.test.ts`. UID xuất = external_key (nếu là UUID) hoặc id. Chưa làm: chế độ cập nhật/ghi đè bản ghi đã có; áp migration lên prod (áp tay, xem memory migrations self-host); importer/nút cũ vẫn giữ.
 - [ ] Gói `.gpvn` (mộ phần, sự kiện, di sản, ảnh) từ app.
 - [ ] Ngày trước 1582: hiện chỉ cảnh báo, chưa chuyển Julian.
+- [x] **Gói `.gpvn` từ app** (06/12/2026): xuất mộ phần/sự kiện/di sản (`exportGpvn.ts`, `toExtension.ts`). **Quyết định: giai đoạn này chỉ lưu liên kết ngoài, KHÔNG đóng ảnh/âm thanh vào `media/`** (bucket private, link ký hết hạn; đóng ảnh để sau). Tệp lưu trên máy chủ bị bỏ qua và báo `local-media-skipped`.
+- [ ] Nhập `.gpvn` vào app (mộ phần, sự kiện, di sản).
+- [ ] (Sau) Đóng ảnh vào gói, tuỳ chọn "kèm ảnh".
