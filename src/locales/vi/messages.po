@@ -16226,8 +16226,8 @@ msgid "Tên gọi (tuỳ chọn)"
 msgstr "Tên gọi (tuỳ chọn)"
 
 #: src/components/PersonFormFields.tsx
-msgid "Tên gọi khác, nơi sinh, an táng, tiểu sử."
-msgstr "Tên gọi khác, nơi sinh, an táng, tiểu sử."
+msgid "Tên gọi khác, nơi sinh, tiểu sử."
+msgstr "Tên gọi khác, nơi sinh, tiểu sử."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/Account.tsx

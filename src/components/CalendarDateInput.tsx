@@ -252,7 +252,6 @@ export function CalendarDateInput({
           (showCanChi ? (
             <div className="w-full max-w-xs">
               <RichSelect
-                compact
                 searchable
                 label={t`Năm Can Chi`}
                 ariaLabel={t`Năm theo Can Chi`}

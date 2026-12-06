@@ -32,7 +32,9 @@ import { Trans } from "@lingui/react/macro";
  * Trang chủ form chỉ lo nạp dữ liệu, nút Lưu và những gì riêng của nó (ảnh, dòng thời gian…).
  */
 // Trình soạn Markdown nặng → chỉ nạp khi mở form.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
+const MarkdownEditor = lazy(
+  () => import("@/components/markdown/MarkdownEditor"),
+);
 
 export interface PersonFormValues {
   fullName: string;
@@ -111,19 +113,14 @@ export function personFormFromPerson(p: PersonDetail): PersonFormValues {
 
 /** Người này đã có dữ liệu ở card "Chi tiết bổ sung" chưa — có thì mở sẵn, không giấu dữ liệu. */
 export function personHasDetails(p: PersonDetail): boolean {
+  // Ngày mất, nơi an táng, tuổi thọ đã nằm ở card "Thông tin chính" (hiện khi tích "Đã mất") nên không tính ở đây.
   return !!(
     p.courtesy_name ||
     p.nickname ||
     p.posthumous_name ||
     p.birth_place ||
-    p.burial_place ||
     p.bio ||
-    p.death_date ||
-    // Người chỉ có giỗ âm (tháng/ngày, không năm) → death_date NULL nhưng vẫn có ngày mất đã ghi.
-    p.death_lunar_month != null ||
-    p.death_anniv_lunar_month != null ||
     p.birth_order != null ||
-    p.lifespan_years != null ||
     p.todo_excluded
   );
 }
@@ -274,7 +271,11 @@ export function PersonFormFields({
         </div>
 
         {/* Tên nhóm và hai lựa chọn nằm CÙNG MỘT HÀNG (trước đây tiêu đề + hàng nút cách nhau ~60px). */}
-        <div role="radiogroup" aria-labelledby="gender-legend" className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div
+          role="radiogroup"
+          aria-labelledby="gender-legend"
+          className="flex flex-wrap items-center gap-x-6 gap-y-1"
+        >
           <span id="gender-legend" className="text-base font-medium">
             {t`Giới tính`}
           </span>
@@ -284,7 +285,10 @@ export function PersonFormFields({
               ["F", t`Nữ`],
             ] as const
           ).map(([g, label]) => (
-            <label key={g} className="flex min-h-10 cursor-pointer items-center gap-2.5">
+            <label
+              key={g}
+              className="flex min-h-10 cursor-pointer items-center gap-2.5"
+            >
               <input
                 type="radio"
                 name="gender"
@@ -313,8 +317,17 @@ export function PersonFormFields({
             type="checkbox"
             checked={!v.isLiving}
             onChange={(e) =>
-              // Bỏ tích "Đã mất" thì xoá ngày mất đã gõ, để người còn sống không mang ngày mất.
-              onChange(e.target.checked ? { isLiving: false } : { isLiving: true, death: EMPTY_LUNAR_CALENDAR_DATE })
+              // Bỏ tích "Đã mất" thì xoá ngày mất, nơi an táng, tuổi thọ đã gõ, để người còn sống không mang thông tin mất.
+              onChange(
+                e.target.checked
+                  ? { isLiving: false }
+                  : {
+                      isLiving: true,
+                      death: EMPTY_LUNAR_CALENDAR_DATE,
+                      burialPlace: "",
+                      lifespanYears: "",
+                    },
+              )
             }
             className="h-5 w-5 shrink-0 accent-primary"
           />
@@ -323,26 +336,57 @@ export function PersonFormFields({
 
         {/* Ngày mất ngay dưới ô "Đã mất" (chỉ hiện khi đã tích) — trước đây nằm ở card "Chi tiết bổ sung". */}
         {!v.isLiving && (
-          <CalendarDateInput
-            label={t`Ngày mất`}
-            idPrefix="death"
-            hideHelp={readOnly}
-            value={v.death}
-            onChange={(death) =>
-              onChange({
-                death,
-                ...(death.parts.year || death.parts.month || death.parts.day
-                  ? { isLiving: false }
-                  : {}),
-              })
-            }
-            helperText={t`Chỉ cần nhớ ngày giỗ là đủ: chọn Âm lịch, điền tháng và ngày, bỏ trống năm cũng được.`}
-            referenceYear={
-              v.birth.parts.year && /^\d+$/.test(v.birth.parts.year)
-                ? Number(v.birth.parts.year) + 70
-                : undefined
-            }
-          />
+          <>
+            <CalendarDateInput
+              label={t`Ngày mất`}
+              idPrefix="death"
+              hideHelp={readOnly}
+              value={v.death}
+              onChange={(death) =>
+                onChange({
+                  death,
+                  ...(death.parts.year || death.parts.month || death.parts.day
+                    ? { isLiving: false }
+                    : {}),
+                })
+              }
+              helperText={t`Chỉ cần nhớ ngày giỗ là đủ: chọn Âm lịch, điền tháng và ngày, bỏ trống năm cũng được.`}
+              referenceYear={
+                v.birth.parts.year && /^\d+$/.test(v.birth.parts.year)
+                  ? Number(v.birth.parts.year) + 70
+                  : undefined
+              }
+            />
+            <div className="space-y-2">
+              <Label htmlFor="lifespan_years">{t`Tuổi thọ`}</Label>
+              <Input
+                icon={<IconCalendar />}
+                id="lifespan_years"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={150}
+                placeholder="VD: 82"
+                value={v.lifespanYears}
+                onChange={(e) => onChange({ lifespanYears: e.target.value })}
+                className="max-w-[10rem]"
+              />
+              <p className="text-sm text-muted-foreground">
+                {t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="burial_place">{t`Nơi an táng`}</Label>
+              <Input
+                icon={<IconGrave />}
+                id="burial_place"
+                maxLength={200}
+                value={v.burialPlace}
+                onChange={(e) => onChange({ burialPlace: e.target.value })}
+                placeholder={t`Vd: nghĩa trang xã, khu mộ dòng họ`}
+              />
+            </div>
+          </>
         )}
 
         <label className="flex cursor-pointer items-start gap-3">
@@ -366,7 +410,7 @@ export function PersonFormFields({
         key={`more-${detailsOpen}`}
         step={2}
         title={t`Chi tiết bổ sung`}
-        desc={t`Tên gọi khác, nơi sinh, an táng, tiểu sử.`}
+        desc={t`Tên gọi khác, nơi sinh, tiểu sử.`}
         collapsible
         defaultOpen={detailsOpen}
       >
@@ -416,39 +460,6 @@ export function PersonFormFields({
           />
         </div>
 
-        {!v.isLiving && (
-          <div className="space-y-2">
-            <Label htmlFor="lifespan_years">{t`Tuổi thọ`}</Label>
-            <Input
-              icon={<IconCalendar />}
-              id="lifespan_years"
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={150}
-              placeholder="VD: 82"
-              value={v.lifespanYears}
-              onChange={(e) => onChange({ lifespanYears: e.target.value })}
-              className="max-w-[10rem]"
-            />
-            <p className="text-sm text-muted-foreground">
-              {t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
-            </p>
-          </div>
-        )}
-
-        <div className="space-y-2">
-          <Label htmlFor="burial_place">{t`Nơi an táng`}</Label>
-          <Input
-            icon={<IconGrave />}
-            id="burial_place"
-            maxLength={200}
-            value={v.burialPlace}
-            onChange={(e) => onChange({ burialPlace: e.target.value })}
-            placeholder={t`Vd: nghĩa trang xã, khu mộ dòng họ`}
-          />
-        </div>
-
         {edit && (
           <>
             <BirthOrderPicker
@@ -480,11 +491,16 @@ export function PersonFormFields({
         )}
 
         <div className="space-y-1.5">
-          <Label htmlFor="bio" className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
+          <Label
+            htmlFor="bio"
+            className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4"
+          >
             <IconScroll />
             {t`Tiểu sử`}
           </Label>
-          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+          <Suspense
+            fallback={<p className="text-sm text-muted-foreground">…</p>}
+          >
             <MarkdownEditor
               value={v.bio}
               onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
