@@ -273,29 +273,30 @@ export function PersonFormFields({
           />
         </div>
 
-        <fieldset className="space-y-3">
-          <legend className="mb-2 text-base font-medium">{t`Giới tính`}</legend>
-          <div className="flex gap-6">
-            {(
-              [
-                ["M", t`Nam`],
-                ["F", t`Nữ`],
-              ] as const
-            ).map(([g, label]) => (
-              <label key={g} className="flex cursor-pointer items-center gap-3">
-                <input
-                  type="radio"
-                  name="gender"
-                  value={g}
-                  checked={v.gender === g}
-                  onChange={() => onChange({ gender: g })}
-                  className="h-4 w-4 accent-primary"
-                />
-                <span>{label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        {/* Tên nhóm và hai lựa chọn nằm CÙNG MỘT HÀNG (trước đây tiêu đề + hàng nút cách nhau ~60px). */}
+        <div role="radiogroup" aria-labelledby="gender-legend" className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <span id="gender-legend" className="text-base font-medium">
+            {t`Giới tính`}
+          </span>
+          {(
+            [
+              ["M", t`Nam`],
+              ["F", t`Nữ`],
+            ] as const
+          ).map(([g, label]) => (
+            <label key={g} className="flex min-h-10 cursor-pointer items-center gap-2.5">
+              <input
+                type="radio"
+                name="gender"
+                value={g}
+                checked={v.gender === g}
+                onChange={() => onChange({ gender: g })}
+                className="h-5 w-5 accent-primary"
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
 
         <CalendarDateInput
           label={t`Ngày sinh`}
@@ -303,7 +304,7 @@ export function PersonFormFields({
           hideHelp={readOnly}
           value={v.birth}
           onChange={(birth) => onChange({ birth })}
-          helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Bấm 'Nhập theo lịch Âm' nếu tài liệu hoặc bia mộ ghi ngày âm.`}
+          helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Chọn Âm lịch nếu bia mộ ghi ngày âm.`}
         />
 
         <label className="flex cursor-pointer items-center gap-3">
@@ -585,7 +586,7 @@ export function PersonCoreFields({
         idPrefix="birth"
         value={v.birth}
         onChange={(birth) => onChange({ birth })}
-        helperText={t`Chỉ nhớ năm cũng được. Bấm 'Nhập theo lịch Âm' nếu tài liệu ghi ngày âm.`}
+        helperText={t`Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm.`}
       />
 
       <label className="flex cursor-pointer items-center gap-3">

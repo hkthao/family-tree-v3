@@ -1224,6 +1224,7 @@ msgid "Ấm áp, truyền thống — mặc định"
 msgstr "Warm and traditional — default"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/EventDetailDialog.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/Events.tsx
@@ -2298,7 +2299,6 @@ msgstr "The Hồng Đức legal code"
 msgid "Bỏ lưu"
 msgstr "Unsave"
 
-#: src/components/CalendarDateInput.tsx
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Bỏ qua"
@@ -3283,14 +3283,22 @@ msgstr "Deceased only"
 msgid "Chỉ người quản trị hoặc biên tập viên mới sửa được dòng thời gian."
 msgstr "Only admins or editors can change the timeline."
 
+#: src/components/CalendarDateInput.tsx
+msgid "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
+msgstr "Only remember the Can Chi year (e.g. Bính Thìn)? Tap to choose"
+
+#: src/components/CalendarDateInput.tsx
+msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng."
+msgstr "The year alone is fine — leave the day and month empty."
+
 #: src/components/PersonFormFields.tsx
-msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Bấm 'Nhập theo lịch Âm' nếu tài liệu hoặc bia mộ ghi ngày âm."
-msgstr "Just the year is fine — leave the day and month blank. Tap 'Enter in lunar calendar' if the document or tombstone gives a lunar date."
+msgid "Chỉ nhớ năm cũng được — bỏ trống ngày, tháng. Chọn Âm lịch nếu bia mộ ghi ngày âm."
+msgstr "The year alone is fine — leave the day and month empty. Choose Lunar calendar if the tombstone shows a lunar date."
 
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
-msgid "Chỉ nhớ năm cũng được. Bấm 'Nhập theo lịch Âm' nếu tài liệu ghi ngày âm."
-msgstr "Just the year is fine. Tap 'Enter in the lunar calendar' if the document gives a lunar date."
+msgid "Chỉ nhớ năm cũng được. Chọn Âm lịch nếu tài liệu ghi ngày âm."
+msgstr "The year alone is fine. Choose Lunar calendar if the document shows a lunar date."
 
 #: src/components/PersonFactsCard.tsx
 msgid "Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm."
@@ -3599,6 +3607,10 @@ msgstr "Select page ({0})"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chọn cả trang này ({count})"
 msgstr "Select this whole page ({count})"
+
+#: src/components/CalendarDateInput.tsx
+msgid "Chọn Can Chi…"
+msgstr "Choose Can Chi…"
 
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Chọn câu hỏi · bấm Trả lời · viết (hoặc bấm 🎤 trên bàn phím để nói) · bấm Gửi. Không cần đăng ký."
@@ -8576,6 +8588,10 @@ msgstr "Type to filter provinces / cities (no accents needed)"
 msgid "Gõ để lọc xã / phường (không cần dấu)"
 msgstr "Type to filter wards / communes (no accents needed)"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Gõ để lọc, ví dụ: binh thin"
+msgstr "Type to filter, e.g. binh thin"
+
 #: src/components/FilterableSelect.tsx
 msgid "Gõ để tìm (không cần dấu)"
 msgstr "Type to search (accents not required)"
@@ -10317,6 +10333,10 @@ msgstr "Could not rename"
 msgid "Không đóng được"
 msgstr "Couldn't close"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Không dùng Can Chi nữa"
+msgstr "Stop using Can Chi"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Không dùng được ảnh này"
 msgstr "Could not use this image"
@@ -10500,10 +10520,6 @@ msgstr "Did not receive a link"
 #: src/pages/clan/Import.tsx
 msgid "Không nhập được"
 msgstr "Could not import"
-
-#: src/components/CalendarDateInput.tsx
-msgid "Không nhớ đủ thì bỏ trống ngày, hoặc cả ngày-tháng — chỉ năm cũng được."
-msgstr "If you don't remember everything, leave the day — or both day and month — blank; the year alone is fine."
 
 #: src/components/PersonFactsCard.tsx
 msgid "Không nhớ năm"
@@ -12925,6 +12941,10 @@ msgstr "Southern and Northern courts in conflict"
 msgid "Năm {0}"
 msgstr "Year {0}"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Năm {label} có thể là năm nào? Bấm vào năm đúng:"
+msgstr "Which year could {label} be? Tap the right year:"
+
 #. placeholder {0}: sameYear.length
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Năm {yearNum} đã có {0} mốc khác. Số nhỏ hiện trước, đổi số để sắp xếp lại."
@@ -12941,6 +12961,10 @@ msgstr "Lunar year (Can Chi)"
 #: src/components/BookMetaFields.tsx
 msgid "Năm biên soạn"
 msgstr "Year compiled"
+
+#: src/components/CalendarDateInput.tsx
+msgid "Năm Can Chi"
+msgstr "Can Chi year"
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Nam cùng huyết thống"
@@ -13005,6 +13029,10 @@ msgstr "Year of birth (lunar)"
 #: src/components/QuickDateFixSheet.tsx
 msgid "Năm sinh không hợp lệ"
 msgstr "Invalid year of birth"
+
+#: src/components/CalendarDateInput.tsx
+msgid "Năm theo Can Chi"
+msgstr "Year by Can Chi"
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Nam về làm rể"
@@ -13988,14 +14016,6 @@ msgstr "Enter a name and paste the connection address into Server URL"
 #: src/pages/admin/GiaPha.tsx
 msgid "Nhập thất bại"
 msgstr "Import failed"
-
-#: src/components/CalendarDateInput.tsx
-msgid "Nhập theo can-chi (Bính Thìn…)"
-msgstr "Enter by Stem–Branch (Bính Thìn…)"
-
-#: src/components/CalendarDateInput.tsx
-msgid "Nhập theo lịch Âm"
-msgstr "Enter in the lunar calendar"
 
 #: src/components/PersonFormFields.tsx
 msgid "Nhập thì người này hiện trên Bản đồ của dòng họ."
@@ -19082,10 +19102,6 @@ msgstr "e.g. 7"
 #: src/pages/clan/MemoryRooms.tsx
 msgid "VD: Ảnh kỷ niệm dòng họ"
 msgstr "E.g. Clan keepsake photos"
-
-#: src/components/CalendarDateInput.tsx
-msgid "vd: Bính Thìn"
-msgstr "e.g. Bính Thìn"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "vd: bốc mộ sang cát, người chủ trì…"

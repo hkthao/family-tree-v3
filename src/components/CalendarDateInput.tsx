@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { OptionSelect } from "@/components/ui/select";
-import { IconMoon } from "@/components/icons";
+import { RichSelect } from "@/components/ui/rich-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -18,7 +17,6 @@ import {
 import { formatLunarDate, solarStringToLunar } from "@/lib/lunarDate";
 import { dateFromParts, formatPartialDate } from "@/lib/partialDate";
 
-import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 interface Props {
   /** Visible legend, e.g. "Ngày sinh". */
@@ -67,32 +65,21 @@ export function CalendarDateInput({
   referenceYear,
 }: Props) {
   const isLunar = value.mode === "lunar";
-  // Hide the Dương/Âm tab strip + leap checkbox by default so older
-  // users see only the 3 plain inputs. The toggle reveals lunar
-  // controls. If the incoming value is already lunar (editing an old
-  // record) we auto-expand so the user can see what's set.
-  const [lunarUiOpen, setLunarUiOpen] = useState(isLunar);
-  const showLunarControls = lunarUiOpen || isLunar;
-
-  // Optional can-chi field — hidden by default. Reveals on demand
-  // for users who only remember "Bính Thìn" instead of the Gregorian
-  // year. The numeric year input stays primary so mobile keeps its
-  // number pad.
+  // Can-chi: danh sách 60 năm Can Chi chọn được (có ô lọc không dấu), ẩn mặc định vì ô số mới là cách nhập chính
+  // (bàn phím số trên điện thoại). Chọn xong thì tự đặt năm gần `referenceYear` nhất, và chip cho đổi đời (±60 năm).
   const [canChiUiOpen, setCanChiUiOpen] = useState(false);
-  const [canChiInput, setCanChiInput] = useState("");
-  // Stores the parsed pair so the chip can offer ±60y siblings
-  // without re-parsing.
+  const [canChiName, setCanChiName] = useState("");
+  // Giữ cặp đã phân tích để chip đưa ra các năm cùng Can Chi mà không phải phân tích lại.
   const [canChi, setCanChi] = useState<CanChi | null>(null);
   const defaultReferenceYear = referenceYear ?? new Date().getFullYear() - 30;
 
-  function onCanChiBlur() {
-    const text = canChiInput.trim();
-    if (!text) {
+  function onCanChiPick(name: string) {
+    setCanChiName(name);
+    const parsed = name ? parseCanChi(name) : null;
+    if (!parsed) {
       setCanChi(null);
       return;
     }
-    const parsed = parseCanChi(text);
-    if (!parsed) return; // garbage — leave the chip / year as-is
     const years = canChiToYears(parsed);
     if (years.length === 0) return;
     let best = years[0];
@@ -138,51 +125,50 @@ export function CalendarDateInput({
   // Preview text — show the same date in the other calendar to help
   // the user orient.
   const preview = useMemo(() => buildPreview(value), [value]);
+  const legendId = `${idPrefix}-legend`;
+  const showCanChi = !hideHelp && (canChiUiOpen || !!canChi);
 
   return (
-    <fieldset className="space-y-2">
-      <legend className="text-base font-medium">{label}</legend>
-      {!hideHelp &&
-        (helperText ? (
-          <p className="text-sm text-muted-foreground">{helperText}</p>
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-              <Trans>
-                <Trans>
-                  Không nhớ đủ thì bỏ trống ngày, hoặc cả ngày-tháng — chỉ năm
-                  cũng được.
-                </Trans>
-              </Trans>
-            </Trans>
-          </p>
-        ))}
+    <div role="group" aria-labelledby={legendId} className="space-y-1.5">
+      <span id={legendId} className="block text-base font-medium">
+        {label}
+      </span>
+      {!hideHelp && (
+        <p className="text-sm text-muted-foreground">
+          {helperText ?? t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
+        </p>
+      )}
 
-      {showLunarControls ? (
-        <OptionSelect
-          ariaLabel={t`Chọn lịch`}
-          className="w-44"
-          value={isLunar ? "lunar" : "solar"}
-          onChange={setMode}
-          options={[
-            { value: "solar", label: t`Dương lịch` },
-            { value: "lunar", label: t`Âm lịch` },
-          ]}
-        />
-      ) : hideHelp ? null : (
-        <button
-          type="button"
-          onClick={() => setLunarUiOpen(true)}
-          className="text-sm text-primary hover:underline underline-offset-2"
-        >
-          {t`Nhập theo lịch Âm`}
-        </button>
+      {/* Chọn lịch: hai nút tròn trên MỘT hàng (giống ô Giới tính). Chế độ xem chỉ ghi chú khi là âm lịch. */}
+      {hideHelp ? (
+        isLunar ? <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p> : null
+      ) : (
+        <div role="radiogroup" aria-label={t`Chọn lịch`} className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          {(
+            [
+              ["solar", t`Dương lịch`],
+              ["lunar", t`Âm lịch`],
+            ] as const
+          ).map(([mode, text]) => (
+            <label key={mode} className="flex min-h-10 cursor-pointer items-center gap-2.5">
+              <input
+                type="radio"
+                name={`${idPrefix}-calendar`}
+                value={mode}
+                checked={(isLunar ? "lunar" : "solar") === mode}
+                onChange={() => setMode(mode)}
+                className="h-5 w-5 accent-primary"
+              />
+              <span>{text}</span>
+            </label>
+          ))}
+        </div>
       )}
 
       {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2 max-w-md">
+      <div className="grid max-w-md grid-cols-[1fr_1fr_1.4fr] gap-2">
         <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-day`} className="text-xs">
+          <Label htmlFor={`${idPrefix}-day`} className="text-sm">
             {t`Ngày`}
           </Label>
           <Input
@@ -202,7 +188,7 @@ export function CalendarDateInput({
         </div>
         {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
         <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-month`} className="text-xs">
+          <Label htmlFor={`${idPrefix}-month`} className="text-sm">
             {t`Tháng`}
           </Label>
           <Input
@@ -222,7 +208,7 @@ export function CalendarDateInput({
         </div>
         {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
         <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-year`} className="text-xs">
+          <Label htmlFor={`${idPrefix}-year`} className="text-sm">
             {t`Năm`}
           </Label>
           <Input
@@ -243,67 +229,68 @@ export function CalendarDateInput({
         </div>
       </div>
 
-      {/* Can-chi entry is OFF by default — the numeric keyboard is the
-          right default for the common case (gõ 1976). Old users who
-          only remember "Bính Thìn" can opt in. */}
-      {!canChiUiOpen && !canChi ? (
-        <button
-          type="button"
-          onClick={() => setCanChiUiOpen(true)}
-          className="text-sm text-primary hover:underline underline-offset-2"
-        >
-          {t`Nhập theo can-chi (Bính Thìn…)`}
-        </button>
-      ) : (
-        <div className="space-y-2">
-          <Label htmlFor={`${idPrefix}-canchi`} className="text-xs">
-            Can-chi
-          </Label>
-          <Input
-            id={`${idPrefix}-canchi`}
-            icon={<IconMoon />}
-            value={canChiInput}
-            onChange={(e) => setCanChiInput(e.target.value)}
-            onBlur={onCanChiBlur}
-            placeholder={t`vd: Bính Thìn`}
-            className="max-w-[240px]"
-          />
-          {canChi && /^\d+$/.test(value.parts.year) && (
-            <CanChiChip
-              parsed={canChi}
-              pickedYear={Number(value.parts.year)}
-              onPick={(y) =>
-                onChange({
-                  ...value,
-                  parts: { ...value.parts, year: String(y) },
-                })
-              }
-              onDismiss={() => {
-                setCanChi(null);
-                setCanChiInput("");
-                setCanChiUiOpen(false);
-              }}
+      {/* Hàng phụ gộp một dòng: tháng nhuận · chọn theo Can Chi · xem trước sang lịch kia. */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        {isLunar && (
+          <label className="flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              checked={value.isLeap}
+              onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
+              className="h-5 w-5 shrink-0 accent-primary"
             />
-          )}
-        </div>
-      )}
+            <span>{t`Tháng nhuận`}</span>
+          </label>
+        )}
+        {!hideHelp &&
+          (showCanChi ? (
+            <div className="w-full max-w-xs">
+              <RichSelect
+                compact
+                searchable
+                label={t`Năm Can Chi`}
+                ariaLabel={t`Năm theo Can Chi`}
+                value={canChiName}
+                onChange={onCanChiPick}
+                searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
+                options={[{ value: "", label: t`Chọn Can Chi…` }, ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n }))]}
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setCanChiUiOpen(true)}
+              className="min-h-10 text-left text-base text-primary underline underline-offset-2"
+            >
+              {t`Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn`}
+            </button>
+          ))}
+        {preview && <span className="text-sm text-muted-foreground">{preview}</span>}
+      </div>
 
-      {isLunar && (
-        <label className="flex items-center gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={value.isLeap}
-            onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
-            className="h-5 w-5 accent-primary shrink-0"
-          />
-          <span>{t`Tháng nhuận`}</span>
-        </label>
+      {showCanChi && canChi && /^\d+$/.test(value.parts.year) && (
+        <CanChiChip
+          parsed={canChi}
+          pickedYear={Number(value.parts.year)}
+          onPick={(y) =>
+            onChange({
+              ...value,
+              parts: { ...value.parts, year: String(y) },
+            })
+          }
+          onDismiss={() => {
+            setCanChi(null);
+            setCanChiName("");
+            setCanChiUiOpen(false);
+          }}
+        />
       )}
-
-      {preview && <p className="text-xs text-muted-foreground">{preview}</p>}
-    </fieldset>
+    </div>
   );
 }
+
+/** 60 năm Can Chi theo thứ tự chu kỳ (Giáp Tý … Quý Hợi), lấy từ chu kỳ bắt đầu 1984. */
+const CAN_CHI_NAMES = Array.from({ length: 60 }, (_, i) => yearToCanChi(1984 + i));
 
 function CanChiChip({
   parsed,
@@ -324,20 +311,20 @@ function CanChiChip({
     (y) => Math.abs(y - pickedYear) <= 60,
   );
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/30 px-3 py-2 text-sm">
-      <span>
-        Hiểu là <strong>{pickedYear}</strong> ({label}) — bấm để đổi đời:
-      </span>
-      <div className="flex flex-wrap gap-1">
+    <div className="space-y-2 rounded-lg border bg-muted/30 p-3">
+      <p className="text-base">
+        {t`Năm ${label} có thể là năm nào? Bấm vào năm đúng:`}
+      </p>
+      <div className="flex flex-wrap gap-2">
         {candidates.map((y) => (
           <button
             key={y}
             type="button"
             onClick={() => onPick(y)}
             aria-pressed={y === pickedYear}
-            className={`px-2 py-0.5 rounded border text-xs ${
+            className={`min-h-10 min-w-[4.5rem] rounded-lg border px-3 text-base ${
               y === pickedYear
-                ? "bg-primary text-primary-foreground border-primary"
+                ? "border-primary bg-primary font-semibold text-primary-foreground"
                 : "bg-card hover:bg-muted/50"
             }`}
           >
@@ -348,9 +335,9 @@ function CanChiChip({
       <button
         type="button"
         onClick={onDismiss}
-        className="ml-auto text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
+        className="min-h-10 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
       >
-        {t`Bỏ qua`}
+        {t`Không dùng Can Chi nữa`}
       </button>
     </div>
   );
