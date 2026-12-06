@@ -277,7 +277,7 @@ export function CalendarDateInput({
             <button
               type="button"
               onClick={() => setCanChiUiOpen(true)}
-              className="min-h-10 text-left text-base text-primary underline underline-offset-2"
+              className="py-0.5 text-left text-base text-primary underline underline-offset-2"
             >
               {t`Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn`}
             </button>
