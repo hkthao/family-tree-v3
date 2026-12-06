@@ -94,7 +94,7 @@ export function ClanOgPanel({
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["clan-og-state", clan.id] });
-      toast.success(t`Đã lưu ảnh chia sẻ`, {
+      toast.success(t`Đã lưu ảnh này làm ảnh khi chia sẻ`, {
         description: t`Facebook nhớ ảnh cũ: bấm "Scrape Again" ở công cụ gỡ lỗi chia sẻ của Facebook để thấy ảnh mới.`,
       });
     },
@@ -106,7 +106,7 @@ export function ClanOgPanel({
       clearClanOg({ clanId: clan.id, oldPath: state.data?.path ?? null }),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["clan-og-state", clan.id] });
-      toast.success(t`Đã quay về ảnh chung của ứng dụng`);
+      toast.success(t`Đã quay về ảnh mặc định của ứng dụng`);
     },
     onError: (e) =>
       toast.error(t`Không gỡ được`, { description: (e as Error).message }),
@@ -126,11 +126,11 @@ export function ClanOgPanel({
                 : "bg-muted text-muted-foreground",
             )}
           >
-            {state.data?.path ? t`Đang dùng ảnh riêng` : t`Đang dùng ảnh chung`}
+            {state.data?.path ? t`Đang dùng ảnh riêng` : t`Đang dùng ảnh mặc định`}
           </span>
         </div>
         <CardDescription>
-          {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu thì link chỉ hiện ảnh chung của ứng dụng.`}
+          {t`Hiện khi dán link trang chủ dòng họ lên Facebook, Zalo… Chưa lưu ảnh riêng thì link hiện ảnh mặc định của ứng dụng.`}
         </CardDescription>
       </CardHeader>
 
@@ -197,12 +197,12 @@ export function ClanOgPanel({
             onClick={() => clear.mutate()}
           >
             <IconUndo className="h-4 w-4" />
-            {t`Dùng ảnh chung`}
+            {t`Quay về ảnh mặc định`}
           </Button>
         )}
         <Button disabled={!d || save.isPending} onClick={() => save.mutate()}>
           <IconCheck className="h-4 w-4" />
-          {save.isPending ? t`Đang lưu…` : t`Lưu ảnh chia sẻ`}
+          {save.isPending ? t`Đang lưu…` : t`Lưu ảnh này`}
         </Button>
       </CardFooter>
 
