@@ -244,8 +244,8 @@ export function CalendarDateInput({
         </div>
       </div>
 
-      {/* Hàng phụ gộp một dòng: tháng nhuận · chọn theo Can Chi · xem trước sang lịch kia. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      {/* Các dòng phụ, mỗi mục một dòng: tháng nhuận · chọn theo Can Chi · xem trước sang lịch kia. */}
+      <div className="flex flex-col items-start gap-y-1">
         {isLunar && (
           <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
             <input
