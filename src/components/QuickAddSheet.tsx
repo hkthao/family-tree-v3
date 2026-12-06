@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BirthOrderPicker } from "@/components/BirthOrderPicker";
 import { CalendarDateInput } from "@/components/CalendarDateInput";
+import { GenderRadioGroup } from "@/components/GenderRadioGroup";
 import {
   IconCheck,
   IconChevronUp,
@@ -15,10 +16,6 @@ import {
 } from "@/components/icons";
 import { RelationSheet } from "@/components/RelationSheet";
 import { useToast } from "@/components/Toast";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -359,25 +356,6 @@ function RelationCard({
 }
 
 // ─── Shared mini-bits ─────────────────────────────────────────────
-
-function GenderToggle({
-  value,
-  onChange,
-}: {
-  value: "M" | "F";
-  onChange: (g: "M" | "F") => void;
-}) {
-  return (
-    <SegmentedControl ariaLabel={t`Giới tính`}>
-      <SegmentedButton active={value === "M"} onClick={() => onChange("M")}>
-        Nam
-      </SegmentedButton>
-      <SegmentedButton active={value === "F"} onClick={() => onChange("F")}>
-        {t`Nữ`}
-      </SegmentedButton>
-    </SegmentedControl>
-  );
-}
 
 function BackToPickerButton({ onBack }: { onBack: () => void }) {
   return (
@@ -747,16 +725,13 @@ function QuickAddChild({
             />
           </div>
 
-          <div className="flex flex-col items-start gap-2">
-            <Label>{t`Giới tính`}</Label>
-            <GenderToggle
+          <GenderRadioGroup
               value={gender}
               onChange={(g) => {
                 setGender(g);
                 setGenderTouched(true);
               }}
             />
-          </div>
 
           <BirthOrderPicker
             value={birthOrder}
@@ -836,7 +811,8 @@ function QuickAddChild({
                 {/* icon-audit: ok — cùng lý do hàng 1: mỗi ô chỉ ~90px */}
                 {/* Hàng 2: giới tính + năm sinh/mất + đổi thứ tự */}
                 <div className="flex items-center gap-2 pl-8">
-                  <GenderToggle
+                  <GenderRadioGroup
+                    showLabel={false}
                     value={r.gender}
                     onChange={(g) =>
                       updateRow(i, { gender: g, genderTouched: true })
@@ -1016,16 +992,13 @@ function QuickAddSpouse({
         />
       </div>
 
-      <div className="flex flex-col items-start gap-2">
-        <Label>{t`Giới tính`}</Label>
-        <GenderToggle
-          value={gender}
-          onChange={(g) => {
-            setGender(g);
-            setGenderTouched(true);
-          }}
-        />
-      </div>
+      <GenderRadioGroup
+              value={gender}
+              onChange={(g) => {
+                setGender(g);
+                setGenderTouched(true);
+              }}
+            />
 
       <DateFields
         idPrefix="qa-spouse"

@@ -8504,11 +8504,7 @@ msgstr "Giới thiệu"
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributionDiffView.tsx
 #: src/components/ContributionDiffView.tsx
-#: src/components/PersonFormFields.tsx
-#: src/components/PersonFormFields.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
+#: src/components/GenderRadioGroup.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/Relations.tsx
@@ -12883,9 +12879,8 @@ msgstr "Muốn xem thêm, mở"
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
+#: src/components/GenderRadioGroup.tsx
 #: src/components/InlawFamilyCard.tsx
-#: src/components/PersonFormFields.tsx
-#: src/components/PersonFormFields.tsx
 #: src/components/RelationshipGroup.tsx
 #: src/components/Tree3DView.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -14330,10 +14325,8 @@ msgstr "Notify thất bại (tổng)"
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
+#: src/components/GenderRadioGroup.tsx
 #: src/components/InlawFamilyCard.tsx
-#: src/components/PersonFormFields.tsx
-#: src/components/PersonFormFields.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/components/RelationshipGroup.tsx
 #: src/components/Tree3DView.tsx
 #: src/pages/clan/Inlaws.tsx

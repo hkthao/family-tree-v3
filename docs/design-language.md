@@ -921,3 +921,10 @@ npx vitest run src/test/ui/conventions.test.ts
 Hai phép kiểm quét mã nguồn: lưới thiếu cột nền, và ngày thô lọt ra giao diện.
 Khác script icon (chỉ liệt kê), hai phép này **chặn CI** — vì cả hai lỗi đều
 từng ra tới tay người dùng rồi mới có người báo.
+
+## Control dùng chung: một loại, một dáng (12/2026)
+Người dùng chủ yếu là người lớn tuổi, không rành công nghệ: **cùng một việc chọn thì phải trông giống nhau ở mọi form**, không đổi kiểu theo từng màn.
+- **Giới tính** → luôn dùng `GenderRadioGroup` (`components/GenderRadioGroup.tsx`): nhãn + hai nút tròn Nam / Nữ trên MỘT hàng. Không dùng nút dạng tab
+  (`SegmentedControl`) cho lựa chọn này. Chỗ quá hẹp (dòng nhập nhiều người) dùng `showLabel={false}`, vẫn là nút tròn.
+- **Chọn lịch Dương / Âm** (`CalendarDateInput`) cũng là nút tròn một hàng, cùng kiểu với Giới tính; ngày sinh chỉ dương lịch (`allowLunar={false}`).
+- Ô chọn từ danh sách dài (năm Can Chi…) dùng `RichSelect` có ô lọc không dấu, cao bằng các ô nhập, rộng hết bề ngang.
