@@ -135,7 +135,7 @@ export function CalendarDateInput({
   const showCanChi = !hideHelp && (canChiUiOpen || !!canChi);
 
   return (
-    <div role="group" aria-labelledby={legendId} className="space-y-1.5">
+    <div role="group" aria-labelledby={legendId} className="space-y-2">
       <span id={legendId} className="block text-base font-medium">
         {label}
       </span>
@@ -247,7 +247,7 @@ export function CalendarDateInput({
       {/* Hàng phụ gộp một dòng: tháng nhuận · chọn theo Can Chi · xem trước sang lịch kia. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
         {isLunar && (
-          <label className="flex cursor-pointer items-center gap-2">
+          <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
             <input
               type="checkbox"
               checked={value.isLeap}
