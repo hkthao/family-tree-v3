@@ -1,6 +1,57 @@
 import { OG_H, OG_W } from "@/components/cards/KhoeOgImage";
 import { clanOgStyle, type ClanOgStyleId } from "@/lib/cards/clanOgStyles";
 
+/** Con triện của app (public/icons/app-icon.svg) nhúng thẳng để xuất JPEG không phải tải ảnh ngoài. */
+function SealLogo({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 1024 1024"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <rect width="1024" height="1024" rx="228" ry="228" fill="#7A2230" />
+      <rect
+        x="150"
+        y="150"
+        width="724"
+        height="724"
+        rx="48"
+        ry="48"
+        fill="none"
+        stroke="#F4EBDD"
+        strokeWidth="26"
+      />
+      <g stroke="#F4EBDD" strokeWidth="26" strokeLinecap="round" fill="none">
+        <path d="M512 360 L398 512" />
+        <path d="M512 360 L626 512" />
+        <path d="M398 512 L344 664" />
+        <path d="M398 512 L452 664" />
+        <path d="M626 512 L572 664" />
+        <path d="M626 512 L680 664" />
+      </g>
+      <g fill="#F4EBDD">
+        <circle cx="398" cy="512" r="40" />
+        <circle cx="626" cy="512" r="40" />
+        <circle cx="344" cy="664" r="30" />
+        <circle cx="452" cy="664" r="30" />
+        <circle cx="572" cy="664" r="30" />
+        <circle cx="680" cy="664" r="30" />
+      </g>
+      <circle cx="512" cy="360" r="56" fill="#C19A5B" />
+      <circle
+        cx="512"
+        cy="360"
+        r="56"
+        fill="none"
+        stroke="#F4EBDD"
+        strokeWidth="10"
+      />
+    </svg>
+  );
+}
+
 export interface ClanOgData {
   clanName: string;
   /** Câu giới thiệu ngắn (đã cắt); trống thì bỏ dòng này. */
@@ -146,11 +197,16 @@ export function ClanOgImage({
         style={{
           position: "absolute",
           right: 56,
-          bottom: 44,
-          fontSize: 22,
+          bottom: 40,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          fontSize: 24,
+          fontWeight: 600,
           color: s.accent,
         }}
       >
+        <SealLogo size={44} />
         Dòng Họ Việt
       </div>
     </div>
