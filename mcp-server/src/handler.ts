@@ -25,6 +25,7 @@ import { challenge, resolveAccessToken } from "./oauth.ts";
 import { runTool } from "./tools.ts";
 import { UserError } from "./fields.ts";
 import { OPS } from "./ops.ts";
+import { getPersonDetail } from "./personDetail.ts";
 import { MAX_NAME, UUID_RE, validateChanges, validateNewPerson, validateNote } from "./proposals.ts";
 import { ADMIN_OPS, type AdminCtx } from "./admin.ts";
 import { MCP_TOOLS, scopeAllows, toolsForScope, withClanId, type Scope } from "./specs.ts";
@@ -195,35 +196,6 @@ function unauthorized(message: string, req: Request): Response {
 }
 
 // ─── Tool đọc bổ sung ──────────────────────────────────────────────────────────────
-
-const PERSON_DETAIL_COLS =
-  "id, full_name, courtesy_name, posthumous_name, nickname, gender, is_living, generation, " +
-  "birth_date, birth_date_precision, death_date, death_date_precision, birth_place, burial_place, bio, " +
-  "birth_lunar_year, birth_lunar_month, birth_lunar_day, birth_lunar_is_leap, " +
-  "death_lunar_year, death_lunar_month, death_lunar_day, death_lunar_is_leap, " +
-  "death_anniv_lunar_month, death_anniv_lunar_day, death_anniv_lunar_is_leap, " +
-  "birth_order, lifespan_years, branch_id, photo_path, birth_family_id";
-
-async function getPersonDetail(a: Auth, id: string): Promise<string> {
-  if (!UUID_RE.test(id)) return "person_id không hợp lệ — lấy id từ search_person.";
-  const { data: p, error } = await a.db
-    .from("persons")
-    .select(PERSON_DETAIL_COLS)
-    .eq("clan_id", a.clanId)
-    .eq("id", id)
-    .is("deleted_at", null)
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!p) return "Không tìm thấy người này.";
-  const rec = p as unknown as Record<string, unknown>;
-  const { birth_family_id: _omit, photo_path, ...rest } = rec;
-  if (photo_path) (rest as Record<string, unknown>).has_photo = true;
-  return JSON.stringify(
-    Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== null && v !== "")),
-    null,
-    2,
-  );
-}
 
 async function getRelatives(a: Auth, id: string): Promise<string> {
   if (!UUID_RE.test(id)) return "person_id không hợp lệ — lấy id từ search_person.";

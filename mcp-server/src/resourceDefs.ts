@@ -17,9 +17,9 @@ export type FieldDef =
   | { k: "int"; min: number; max: number; req?: boolean; d?: string }
   | { k: "num"; min: number; max?: number; gt?: boolean; req?: boolean; d?: string }
   | { k: "bool"; d?: string }
-  | { k: "date"; d?: string }
-  | { k: "person"; d?: string }
-  | { k: "uuid"; d?: string }
+  | { k: "date"; req?: boolean; d?: string }
+  | { k: "person"; req?: boolean; d?: string }
+  | { k: "uuid"; req?: boolean; d?: string }
   | { k: "url"; max: number; d?: string }
   /** Hình của mốc dòng thời gian: link https HOẶC `lib:<id>` (cảnh minh hoạ trong thư viện của app). */
   | { k: "image"; max: number; d?: string };
@@ -78,6 +78,12 @@ export const TIMELINE_ICONS = [
   "radio",
   "phone",
   "ring",
+] as const;
+
+/** Tag của mục nghề nghiệp & sự kiện khác (person_facts). Cố ý KHÔNG có IDNO (số định danh): app không thu thập. Trùng CHECK của bảng. */
+export const PERSON_FACT_TAGS = [
+  "OCCU", "RESI", "EDUC", "RELI", "NATI", "PROP", "CAST", "DSCR", "NCHI",
+  "CHR", "BAPM", "CREM", "EMIG", "IMMI", "NATU", "GRAD", "RETI", "PROB", "WILL", "CENS", "EVEN",
 ] as const;
 
 export const RESOURCES: ResourceDef[] = [
@@ -302,6 +308,40 @@ export const RESOURCES: ResourceDef[] = [
       image_url: { k: "image", max: 500, d: "Picture: an https link, or `lib:<scene-id>` for a ready-made illustration (ids from list_timeline_library). Overrides the person's photo on the poster" },
       context_title: { k: "str", max: 200, d: "Era note title shown beside the milestone (custom). Leave both context fields unset for the default era of the year" },
       context_body: { k: "str", max: 1000, d: "Era note points, ONE POINT PER LINE (max 6 lines, 160 chars each)" },
+    },
+  },
+  {
+    key: "person_fact",
+    plural: "person_facts",
+    table: "person_facts",
+    label:
+      "Occupation & other life facts of ONE person (Nghề nghiệp & sự kiện khác): occupation, residence, education, religion, cremation, emigration, will… each with a year range and/or a LUNAR date. PRIVATE: only clan members can read these (never shown on public pages). Birth, death and burial are NOT stored here — they are fields of the person",
+    soft: false,
+    order: [["person_id", true], ["sort", true]],
+    searchCol: "value",
+    filters: ["person_id", "tag"],
+    extraCols: ["created_at"],
+    createHint:
+      "Pass person_id (from search_person), tag, and only what the family actually remembers: value (e.g. \"Giáo viên tiểu học\"), place, from_year/to_year (YEARS only — elders often remember just the year), or a lunar date (lunar_day + lunar_month, optional lunar_year; lunar_is_leap for a leap month). Never guess a date: leave unknown parts unset. For tag EVEN put the event's name in fact_type.",
+    fields: {
+      person_id: { k: "person", req: true, d: "Person this fact is about (from search_person)" },
+      tag: {
+        k: "enum",
+        v: PERSON_FACT_TAGS,
+        req: true,
+        d: "OCCU occupation, RESI residence, EDUC education, RELI religion, NATI ethnicity/nationality, PROP property, CAST social class, DSCR description, NCHI number of children, CHR christening, BAPM baptism, CREM cremation, EMIG emigration, IMMI immigration, NATU naturalisation, GRAD graduation, RETI retirement, PROB probate, WILL will, CENS census, EVEN any other event",
+      },
+      fact_type: { k: "str", max: 100, d: "Name of the event — mainly for tag EVEN (e.g. \"Lập chi\")" },
+      value: { k: "str", max: 500, d: 'What it is, e.g. "Giáo viên tiểu học", "Phật giáo", "Cử nhân Sư phạm"' },
+      place: { k: "str", max: 300, d: "Where (free text, as the family says it)" },
+      from_year: { k: "int", min: 1, max: 9999, d: "Start year, or the single year" },
+      to_year: { k: "int", min: 1, max: 9999, d: "End year; must not be before from_year" },
+      lunar_year: { k: "int", min: 1, max: 9999, d: "Lunar year, if remembered" },
+      lunar_month: { k: "int", min: 1, max: 12, d: "Lunar month 1–12" },
+      lunar_day: { k: "int", min: 1, max: 30, d: "Lunar day 1–30; needs lunar_month" },
+      lunar_is_leap: { k: "bool", d: "Leap lunar month; needs lunar_month" },
+      note: { k: "str", max: 2000, d: "Free note" },
+      sort: { k: "int", min: 0, max: 9999, d: "Order among this person's facts (smaller first)" },
     },
   },
 ];

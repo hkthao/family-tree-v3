@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { addMember, adminClient, anonClient, createTestClan, createTestUser, deleteUser, type TestUser } from "../supabase-helpers";
@@ -18,7 +19,12 @@ describe("RLS: person_facts", () => {
     return data.id as string;
   };
   const addFact = async (clan: string, person: string, extra: Record<string, unknown> = {}) => {
-    const { data, error } = await admin.from("person_facts").insert({ clan_id: clan, person_id: person, tag: "OCCU", value: "Làm ruộng", ...extra } as never).select("id").single();
+    // person_facts chưa có trong database.types.ts → client không gắn kiểu.
+    const { data, error } = await (admin as unknown as SupabaseClient)
+      .from("person_facts")
+      .insert({ clan_id: clan, person_id: person, tag: "OCCU", value: "Làm ruộng", ...extra })
+      .select("id")
+      .single();
     if (error) throw new Error(error.message);
     return (data as { id: string }).id;
   };

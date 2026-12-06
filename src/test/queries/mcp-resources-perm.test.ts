@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { getPersonDetail } from "../../../mcp-server/src/personDetail";
 import { RESOURCE_OPS } from "../../../mcp-server/src/resources";
 
 import { addMember, adminClient, createTestClan, createTestUser, deleteUser, type TestUser } from "../supabase-helpers";
@@ -365,5 +366,45 @@ describe("MCP resources: phân quyền với phiên thật", () => {
   it("bản đồ: thành viên đọc được số liệu, người ngoài thì không", async () => {
     expect((await run(viewer, "map_stats", {})).ok).toBe(true);
     expect((await run(outsider, "map_stats", {})).ok).toBe(false);
+  });
+
+  it("nghề nghiệp & sự kiện khác: người biên tập ghi được; người xem chỉ đọc; người ngoài KHÔNG đọc được kể cả họ công khai", async () => {
+    const made = await run(editor, "create_person_fact", { person_id: personA, tag: "OCCU", value: "Giáo viên", place: "Làng Mẫu", from_year: 1972, to_year: 2010, lunar_month: 4, lunar_day: 15, lunar_is_leap: true });
+    expect(made.ok, made.text).toBe(true);
+    const fid = idOf(made.text);
+
+    const read = await run(viewer, "list_person_facts", { person_id: personA });
+    expect(read.ok).toBe(true);
+    expect(read.text).toContain("Giáo viên");
+    expect(refused(await run(viewer, "create_person_fact", { person_id: personA, tag: "RELI", value: "x" }))).toBe(true);
+    expect(refused(await run(viewer, "update_person_fact", { person_fact_id: fid, value: "bị sửa" }))).toBe(true);
+    expect(refused(await run(viewer, "delete_person_fact", { person_fact_id: fid, confirm: true }))).toBe(true);
+    expect((await svc.from("person_facts" as never).select("value").eq("id", fid).single()).data).toMatchObject({ value: "Giáo viên" });
+
+    // người ngoài, kể cả khi dòng họ để CÔNG KHAI: không thấy mục nào
+    await svc.from("clans").update({ visibility: "public" }).eq("id", A);
+    const out = await run(outsider, "list_person_facts", {});
+    expect(out.text).not.toContain("Giáo viên");
+    await svc.from("clans").update({ visibility: "private" }).eq("id", A);
+  });
+
+  it("nghề nghiệp: người thuộc dòng họ khác, tag IDNO, ngày âm sai, xoá không confirm đều bị từ chối", async () => {
+    expect((await run(admin, "create_person_fact", { person_id: personB, tag: "OCCU", value: "x" })).ok).toBe(false); // người họ B, kết nối họ A
+    expect((await run(admin, "create_person_fact", { person_id: personA, tag: "IDNO", value: "012345678901" })).ok).toBe(false);
+    expect((await run(admin, "create_person_fact", { person_id: personA, tag: "OCCU", lunar_day: 15 })).ok).toBe(false); // ngày âm cần có tháng (CHECK của bảng)
+    expect((await run(admin, "create_person_fact", { person_id: personA, tag: "OCCU", from_year: 2000, to_year: 1990 })).ok).toBe(false);
+    const ok = await run(admin, "create_person_fact", { person_id: personA, tag: "EDUC", value: "Cử nhân", from_year: 1990 });
+    const fid = idOf(ok.text);
+    expect((await run(admin, "delete_person_fact", { person_fact_id: fid })).text).toMatch(/confirm/);
+    expect((await run(admin, "delete_person_fact", { person_fact_id: fid, confirm: true })).ok).toBe(true);
+    expect((await run(admin, "list_person_facts", { person_id: personA })).text).not.toContain("Cử nhân");
+  });
+
+  it("get_person kèm danh sách nghề nghiệp & sự kiện khác của người đó (thành viên thấy, người ngoài không)", async () => {
+    const detail = async (u: TestUser) => getPersonDetail({ db: u.client as never, clanId: A }, personA);
+    const mine = JSON.parse(await detail(admin)) as { facts?: { tag: string; value?: string; lunar_is_leap?: boolean }[] };
+    expect(mine.facts?.some((f) => f.tag === "OCCU" && f.value === "Giáo viên" && f.lunar_is_leap === true)).toBe(true);
+    // người ngoài không đọc được cả người lẫn nghề nghiệp
+    expect(await detail(outsider)).not.toContain("Giáo viên");
   });
 });

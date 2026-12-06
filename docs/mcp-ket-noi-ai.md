@@ -41,7 +41,7 @@ của app áp dụng nguyên vẹn, không có bản luật thứ hai để lệ
 - Dòng họ & sổ: `update_clan_info` (tên, mô tả, offset đời, và đánh dấu dòng họ lịch sử `kind` = historical|family + `historical_category` royal|noble|official|military — hai trường này CHỈ platform admin; CỐ Ý không đổi được chế độ công khai/giới hạn/tính năng),
   `update_book_texts`.
 
-### Bảng tin, Phòng ký ức, Ảnh ghép, Di sản, Mộ phần, Quỹ họ, Bảng vàng, Bản đồ
+### Bảng tin, Phòng ký ức, Ảnh ghép, Di sản, Mộ phần, Nghề nghiệp & sự kiện khác, Quỹ họ, Bảng vàng, Bản đồ
 
 Mỗi mục có `list_*` (đọc, mọi gói; truyền `id` để đọc một mục đầy đủ, danh sách tự cắt chữ dài), `create_*`, `update_*`
 (chỉ trường được truyền thay đổi, `null` xoá trống) và `delete_*` (gói write; cần `confirm`). Khai báo trường nằm ở
@@ -54,6 +54,7 @@ Mỗi mục có `list_*` (đọc, mọi gói; truyền `id` để đọc một m
 | Ảnh ghép | `list/create/update/delete_mosaic(s)`, `set_mosaic_dashboard`, `list_mosaic_tiles`, `set_mosaic_tile_status`, `delete_mosaic_tile` |
 | Di sản | `list/create/update/delete_heritage_item(s)`, `add_heritage_person`, `remove_heritage_person`, `list/add/remove_heritage_photo(s)` (ảnh CHỈ bằng link https, không upload) |
 | Mộ phần | `list/create/update/delete_resting_place(s)`, `add/remove_resting_place_occupant`, `list_resting_place_occupants`, `add_resting_place_relocation`, `list/add/remove_resting_place_photo(s)` (ảnh CHỈ bằng link https, không upload) |
+| Nghề nghiệp & sự kiện khác | `list/create/update/delete_person_fact(s)` — nghề nghiệp, nơi ở, học vấn, tôn giáo, hoả táng, di cư, di chúc… của MỘT người (`person_id`, `tag`, `value`, `place`, khoảng năm `from_year`/`to_year`, **ngày âm lịch** `lunar_day`/`lunar_month`/`lunar_year`/`lunar_is_leap`, `note`; tag `EVEN` kèm tên sự kiện ở `fact_type`). Lọc list theo `person_id` / `tag`. **RIÊNG TƯ: chỉ thành viên dòng họ đọc được (kể cả khi họ công khai).** Không có tag `IDNO` (app không lưu số định danh). `get_person` cũng trả danh sách này (`facts`). Không đoán ngày: chỉ ghi phần gia đình nhớ |
 | Quỹ họ | `list/create/update/delete_fund_transaction(s)`, `fund_summary` (tổng thu/chi/số dư) |
 | Bảng vàng | `list/create/update/delete_honor_entr(y|ies)` |
 | Dòng thời gian (một kho dùng chung) | `list/create/update/delete_timeline_milestone(s)` — mốc của poster dòng họ **và** của từng người (cùng cấu trúc: `year`, `title`, `body`, `era`, `icon_key`, `sort_order`, `image_url`; `person_id` gắn mốc vào người, `on_clan` = có hiện trên poster dòng họ; lọc list theo `person_id` / `on_clan`). Lối tắt theo người: `get_person_timeline`, `set_person_timeline` (`mode=append` thêm sau các mốc cũ; `mode=replace` chỉ thay các mốc **riêng** của người — mốc không hiện trên poster dòng họ — và cần `confirm` khi đã có; mỗi mốc cần `title` và/hoặc `body`, chỉ có `body` thì tiêu đề được suy ra; tối đa 100 mốc/lần). **Bối cảnh & hình:** `fill_context=true` chép bối cảnh của thời đại chứa năm của mốc; `hide_context=true` ẩn thẻ bối cảnh; hoặc tự viết `context_title` + `context_body` (mỗi dòng một ý, tối đa 6); bỏ trống = app tự lấy bối cảnh mặc định theo năm. `image_url` nhận link `https` **hoặc** `lib:<id cảnh>` (cảnh minh hoạ dựng sẵn của app); `icon_key` chọn biểu tượng. `list_timeline_library` liệt kê thời đại (bối cảnh), cảnh minh hoạ và mẫu mốc để AI chọn. Dữ liệu thư viện và bộ `icon_key` trùng app (có test đối chiếu; file `mcp-server/src/timelineData.ts` SINH TỰ ĐỘNG, không sửa tay) |
@@ -74,7 +75,7 @@ Chữ thường không ký hiệu vẫn hiển thị bình thường. Trong sổ
 
 **Phân quyền (hai lớp, kiểm bằng `src/test/queries/mcp-resources-perm.test.ts` với phiên đăng nhập thật):**
 - Gói token: tool ghi chỉ gói `write`/`admin` thấy và gọi được; `read`/`propose` chỉ thấy tool đọc.
-- RLS của app theo VAI TRÒ THẬT của chủ token: Bảng vàng, Quỹ họ, Di sản, Mộ phần, Phòng ký ức, Ảnh ghép, Dòng thời gian cần quyền biên tập
+- RLS của app theo VAI TRÒ THẬT của chủ token: Bảng vàng, Quỹ họ, Di sản, Mộ phần, Nghề nghiệp & sự kiện khác, Phòng ký ức, Ảnh ghép, Dòng thời gian cần quyền biên tập
   (người xem chỉ đọc). Bảng tin: quản trị đăng thẳng, thành viên khác chỉ gửi được bài **chờ duyệt**, chỉ quản trị kiểm duyệt.
 - Code tự kiểm thêm những điều RLS không làm: mọi truy vấn khoá theo dòng họ đang chọn; id cha (di sản, mộ phần, phòng,
   bức ảnh ghép, bài đăng), `person_id`, `event_id` phải thuộc CÙNG dòng họ — nếu không, token nhiều họ hoặc admin hệ thống
