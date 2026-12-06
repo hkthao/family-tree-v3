@@ -99,7 +99,7 @@ export function PersonFactsCard({
         contentClassName="space-y-2"
         footer={
           canEdit && (
-            <Button onClick={() => setPanel("new")}>
+            <Button size="sm" onClick={() => setPanel("new")}>
               <IconPlus className="h-4 w-4" />
               {t`Thêm`}
             </Button>
