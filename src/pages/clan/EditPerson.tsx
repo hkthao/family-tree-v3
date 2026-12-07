@@ -39,10 +39,19 @@ import { track } from "@/lib/analytics";
 import { invalidateClanData } from "@/lib/cache";
 import { queryKeys } from "@/lib/queries/keys";
 import { getPerson, updatePerson } from "@/lib/queries/persons";
-import { EMPTY_RELATION_DRAFT, type RelationDraft } from "@/lib/personRelationsDraft";
+import {
+  EMPTY_RELATION_DRAFT,
+  type RelationDraft,
+} from "@/lib/personRelationsDraft";
 import { getPersonRelationships } from "@/lib/queries/families";
-import { applyDraftForPerson, relationFailureText } from "@/lib/queries/personRelationsApply";
-import { PersonRelationsFields, SHOW_RELATIONS_IN_PERSON_FORM } from "@/components/PersonRelationsFields";
+import {
+  applyDraftForPerson,
+  relationFailureText,
+} from "@/lib/queries/personRelationsApply";
+import {
+  PersonRelationsFields,
+  SHOW_RELATIONS_IN_PERSON_FORM,
+} from "@/components/PersonRelationsFields";
 import { EMPTY_PERSON_ADDRESS } from "@/components/PersonAddressCard";
 import {
   getPersonAddress,
@@ -119,7 +128,8 @@ export function EditPersonForm({
     setValues((v) => ({ ...v, ...p }));
   const [formError, setFormError] = useState<string | null>(null);
   // Quan hệ chọn ngay trong form (cha / mẹ / vợ chồng / con): gắn sau khi lưu người.
-  const [relations, setRelations] = useState<RelationDraft>(EMPTY_RELATION_DRAFT);
+  const [relations, setRelations] =
+    useState<RelationDraft>(EMPTY_RELATION_DRAFT);
   // Cha mẹ HIỆN CÓ: ô Cha / Mẹ chọn sẵn họ; đổi sang người khác thì chuyển riêng người này sang gia đình mới.
   const { data: relNow } = useQuery({
     queryKey: ["person-relations-current", personId],
@@ -129,7 +139,12 @@ export function EditPersonForm({
   const curFatherId = relNow?.parents.find((p) => p.gender === "M")?.id ?? null;
   const curMotherId = relNow?.parents.find((p) => p.gender === "F")?.id ?? null;
   useEffect(() => {
-    if (relNow) setRelations((r) => ({ ...r, fatherId: curFatherId, motherId: curMotherId }));
+    if (relNow)
+      setRelations((r) => ({
+        ...r,
+        fatherId: curFatherId,
+        motherId: curMotherId,
+      }));
   }, [relNow, curFatherId, curMotherId]);
   // Progressive disclosure for the optional fields. Auto-opens when
   // any of them is already filled so existing data isn't hidden after
@@ -176,30 +191,50 @@ export function EditPersonForm({
         birth_order: values.birthOrder.trim()
           ? Math.max(1, Math.floor(Number(values.birthOrder)))
           : null,
-      }).then(async (res) => {
-        // Chỉ ghi khi người dùng đã đụng vào thẻ "Nơi ở hiện tại".
-        if (addressTouched) {
-          await savePersonAddress(personId, address);
-          await queryClient.invalidateQueries({
-            queryKey: ["person-address", personId],
+      })
+        .then(async (res) => {
+          // Chỉ ghi khi người dùng đã đụng vào thẻ "Nơi ở hiện tại".
+          if (addressTouched) {
+            await savePersonAddress(personId, address);
+            await queryClient.invalidateQueries({
+              queryKey: ["person-address", personId],
+            });
+            await queryClient.invalidateQueries({
+              queryKey: ["clan-map-stats", clanId],
+            });
+          }
+          return res;
+        })
+        .then(async (res) => {
+          const failures = await applyDraftForPerson(
+            queryClient,
+            clanId,
+            userId,
+            { id: personId, gender: values.gender },
+            relations,
+            { fatherId: curFatherId, motherId: curMotherId },
+          );
+          if (failures.length > 0) {
+            toast.error(t`Đã lưu nhưng chưa gắn được một số quan hệ`, {
+              description: await relationFailureText(
+                queryClient,
+                clanId,
+                userId,
+                failures,
+              ),
+            });
+          }
+          // Làm mới quan hệ hiện có (ô Cha / Mẹ chọn lại theo dữ liệu mới); vợ/chồng, con đã gắn thì xoá khỏi bản nháp.
+          setRelations({
+            ...EMPTY_RELATION_DRAFT,
+            fatherId: relations.fatherId,
+            motherId: relations.motherId,
           });
           await queryClient.invalidateQueries({
-            queryKey: ["clan-map-stats", clanId],
+            queryKey: ["person-relations-current", personId],
           });
-        }
-        return res;
-      }).then(async (res) => {
-        const failures = await applyDraftForPerson(queryClient, clanId, userId, { id: personId, gender: values.gender }, relations, { fatherId: curFatherId, motherId: curMotherId });
-        if (failures.length > 0) {
-          toast.error(t`Đã lưu nhưng chưa gắn được một số quan hệ`, {
-            description: await relationFailureText(queryClient, clanId, userId, failures),
-          });
-        }
-        // Làm mới quan hệ hiện có (ô Cha / Mẹ chọn lại theo dữ liệu mới); vợ/chồng, con đã gắn thì xoá khỏi bản nháp.
-        setRelations({ ...EMPTY_RELATION_DRAFT, fatherId: relations.fatherId, motherId: relations.motherId });
-        await queryClient.invalidateQueries({ queryKey: ["person-relations-current", personId] });
-        return res;
-      });
+          return res;
+        });
     },
     onSuccess: async () => {
       track("person_edited");
@@ -277,7 +312,7 @@ export function EditPersonForm({
           detailsOpen={showOptional}
           photoSlot={
             <div
-              className={`space-y-2 text-center ${readOnly ? "pointer-events-none [&_button]:hidden [&_p]:hidden" : ""}`}
+              className={`space-y-2 text-center ${readOnly ? "[&_p]:hidden" : ""}`}
             >
               <Label>{t`Ảnh đại diện`}</Label>
               <PhotoUploadField
@@ -285,6 +320,7 @@ export function EditPersonForm({
                 personId={personId}
                 gender={values.gender}
                 photoPath={person.photo_path ?? null}
+                readOnly={readOnly}
               />
             </div>
           }

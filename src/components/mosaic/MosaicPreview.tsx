@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { MosaicBoard } from "@/components/mosaic/MosaicBoard";
 import { MosaicFrame } from "@/components/mosaic/MosaicFrame";
 import type { MosaicTile } from "@/lib/queries/mosaics";
@@ -11,7 +14,7 @@ export interface PreviewTile {
 
 /**
  * Bức ảnh ghép CHỈ XEM trong khung (puzzle dạng lưới) — DÙNG CHUNG cho thẻ "Ảnh gia đình" ở Tổng quan và mục ảnh ghép
- * của trang chia sẻ. `onSelect` có = bấm vào bức để mở trang chi tiết (Tổng quan).
+ * của trang chia sẻ. Bấm vào một mảnh có ảnh = mở ảnh lớn (qua lại giữa các mảnh); `onSelect` chỉ chạy khi bấm mảnh trống.
  */
 export function MosaicPreview({
   seed,
@@ -40,21 +43,37 @@ export function MosaicPreview({
     status: "approved",
     url: x.url,
   }));
+  const [open, setOpen] = useState<number | null>(null);
+  const photos = full.filter((x) => !!x.url);
   return (
-    <MosaicFrame wide={wide}>
-      <MosaicBoard
-        seed={seed}
-        variant="grid"
-        cols={cols}
-        slots={slots}
-        tiles={full}
-        arrange={false}
-        canMove={() => false}
-        canAdd={false}
-        onSelect={() => onSelect?.()}
-        onAdd={() => undefined}
-        onMove={() => undefined}
-      />
-    </MosaicFrame>
+    <>
+      <MosaicFrame wide={wide}>
+        <MosaicBoard
+          seed={seed}
+          variant="grid"
+          cols={cols}
+          slots={slots}
+          tiles={full}
+          arrange={false}
+          canMove={() => false}
+          canAdd={false}
+          onSelect={(tile) => {
+            const i = photos.findIndex((x) => x.id === tile.id);
+            if (i >= 0) setOpen(i);
+            else onSelect?.();
+          }}
+          onAdd={() => undefined}
+          onMove={() => undefined}
+        />
+      </MosaicFrame>
+      {open !== null && (
+        <ImageLightbox
+          images={photos.map((x) => ({ src: x.url!, caption: x.caption }))}
+          index={open}
+          onIndexChange={setOpen}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </>
   );
 }

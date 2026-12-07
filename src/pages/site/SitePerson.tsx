@@ -1,8 +1,9 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import { lazy, Suspense, useMemo, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { RevealHeading } from "@/components/site/Reveal";
 import { HistoricalPersonSections } from "@/components/HistoricalPersonSections";
 import { IconArrowLeft, IconCalendar, IconCopy, IconGrave, IconMapPin, IconShare2, IconTree, IconUser } from "@/components/icons";
@@ -36,6 +37,37 @@ const initials = (name: string) => {
 
 const lunar = (l?: { year: number | null; month: number | null; day: number | null }) =>
   l?.year ? formatLunarDate({ year: l.year, month: l.month ?? undefined, day: l.day ?? undefined, isLeap: false }) : "";
+
+/** Bọc một ảnh: bấm vào thì mở ảnh lớn (có thể nhiều ảnh, qua lại bằng mũi tên). */
+function ZoomPhoto({
+  images,
+  index = 0,
+  className,
+  children,
+}: {
+  images: { src: string; caption?: string | null }[];
+  index?: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(index)}
+        title={t`Xem ảnh lớn`}
+        aria-label={t`Xem ảnh lớn`}
+        className={`cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${className ?? ""}`}
+      >
+        {children}
+      </button>
+      {open !== null && (
+        <ImageLightbox images={images} index={open} onIndexChange={setOpen} onClose={() => setOpen(null)} />
+      )}
+    </>
+  );
+}
 
 function Card({ title, children, className }: { title?: string; children: ReactNode; className?: string }) {
   return (
@@ -123,7 +155,13 @@ export default function SitePerson() {
     const bornLiving = showLiving ? formatPartialDate({ date: person.birth_date, precision: person.birth_date_precision }) : "";
     return (
       <div className="container max-w-2xl py-12 text-center">
-        <PersonAvatar gender={person.gender} photoUrl={showLiving ? (person.photo_url ?? null) : null} size={96} className="mx-auto" />
+        {showLiving && person.photo_url ? (
+          <ZoomPhoto images={[{ src: person.photo_url, caption: person.full_name }]} className="mx-auto block rounded-full">
+            <PersonAvatar gender={person.gender} photoUrl={person.photo_url} size={96} />
+          </ZoomPhoto>
+        ) : (
+          <PersonAvatar gender={person.gender} photoUrl={null} size={96} className="mx-auto" />
+        )}
         <h1 className="clan-name mt-4 break-words text-3xl font-bold">{person.full_name}</h1>
         {gen != null && <p className="mt-1 text-muted-foreground">{t`Đời ${gen}`}</p>}
         {bornLiving && <p className="mt-1 text-muted-foreground">{t`Sinh ${bornLiving}`}</p>}
@@ -178,7 +216,9 @@ export default function SitePerson() {
       <section className="flex flex-wrap items-center gap-7 rounded-3xl border bg-card p-6 md:p-7">
         <div className="shrink-0 rounded-full border-[3px] border-accent p-1">
           {person.photo_url ? (
-            <img src={person.photo_url} alt="" className="h-36 w-36 rounded-full object-cover md:h-40 md:w-40" />
+            <ZoomPhoto images={[{ src: person.photo_url, caption: person.full_name }]} className="block rounded-full">
+              <img src={person.photo_url} alt="" className="h-36 w-36 rounded-full object-cover md:h-40 md:w-40" />
+            </ZoomPhoto>
           ) : (
             <div aria-hidden="true" className="flex h-36 w-36 items-center justify-center rounded-full bg-gradient-to-br from-primary/80 to-primary/30 font-serif text-5xl font-bold text-white/85 md:h-40 md:w-40">
               {initials(person.full_name)}
@@ -263,8 +303,15 @@ export default function SitePerson() {
           {photos.length > 0 && (
             <Section title={t`Hình ảnh & tư liệu`}>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {photos.map((m) => (
-                  <img key={m.id} src={m.media_url!} alt={m.body ?? ""} loading="lazy" referrerPolicy="no-referrer" className="aspect-square w-full rounded-xl object-cover" />
+                {photos.map((m, i) => (
+                  <ZoomPhoto
+                    key={m.id}
+                    images={photos.map((p) => ({ src: p.media_url!, caption: p.body }))}
+                    index={i}
+                    className="block rounded-xl"
+                  >
+                    <img src={m.media_url!} alt={m.body ?? ""} loading="lazy" referrerPolicy="no-referrer" className="aspect-square w-full rounded-xl object-cover" />
+                  </ZoomPhoto>
                 ))}
               </div>
             </Section>

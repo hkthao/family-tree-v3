@@ -35,6 +35,8 @@ interface Props {
    * path; we also invalidate the relevant query keys here.
    */
   onChange?: (newPath: string | null) => void;
+  /** Chỉ xem: không kéo thả ảnh vào (nút đã được ẩn bởi nơi dùng). */
+  readOnly?: boolean;
 }
 
 /**
@@ -48,6 +50,7 @@ export function PhotoUploadField({
   gender,
   photoPath,
   onChange,
+  readOnly,
 }: Props) {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -127,14 +130,18 @@ export function PhotoUploadField({
           }}
           onUnreadable={(f) => {
             setCropping(null);
-            toast.info(t`Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc`, {
-              description: t`Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn.`,
-            });
+            toast.info(
+              t`Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc`,
+              {
+                description: t`Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn.`,
+              },
+            );
             uploadM.mutate(f);
           }}
         />
       )}
       <AvatarControl
+        readOnly={readOnly}
         gender={gender}
         imageUrl={photoPath ? (signedUrl ?? null) : null}
         hasPhoto={!!photoPath}
@@ -155,7 +162,9 @@ export function PhotoUploadField({
           try {
             const blob = await (await fetch(signedUrl)).blob();
             setCropping(
-              new File([blob], "avatar.jpg", { type: blob.type || "image/jpeg" }),
+              new File([blob], "avatar.jpg", {
+                type: blob.type || "image/jpeg",
+              }),
             );
           } catch {
             toast.error(t`Không mở được ảnh để chỉnh`);
@@ -190,9 +199,7 @@ export function PhotoUploadField({
       </p>
       {stats && (
         <p className="text-xs text-muted-foreground">
-          <Trans>
-          Đã tải lên — {Math.round(stats.bytes / 1024)} KB.
-          </Trans>
+          <Trans>Đã tải lên — {Math.round(stats.bytes / 1024)} KB.</Trans>
         </p>
       )}
       {uploadM.error && (

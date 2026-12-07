@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { IconPencil, IconTrash, IconUpload } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,8 @@ interface Props {
   /** Căn lại ảnh hiện có (kéo, phóng to). */
   onEdit: () => void;
   onDelete: () => void;
+  /** Chỉ xem: không nhận kéo thả (vẫn bấm ảnh để xem lớn). */
+  readOnly?: boolean;
 }
 
 /** Ảnh xem trước + các nút Tải/Đổi, Chỉnh ảnh, Xoá của ảnh đại diện. Chỉ hiển thị, không tự gọi API. */
@@ -32,9 +35,11 @@ export function AvatarControl({
   onPick,
   onEdit,
   onDelete,
+  readOnly = false,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [viewing, setViewing] = useState(false);
   const hasFiles = (e: React.DragEvent) =>
     e.dataTransfer.types.includes("Files");
   return (
@@ -43,7 +48,7 @@ export function AvatarControl({
         dragging ? "border-primary bg-primary/5" : "border-transparent"
       }`}
       onDragOver={(e) => {
-        if (uploading || !hasFiles(e)) return;
+        if (readOnly || uploading || !hasFiles(e)) return;
         e.preventDefault();
         setDragging(true);
       }}
@@ -54,7 +59,7 @@ export function AvatarControl({
       onDrop={(e) => {
         e.preventDefault();
         setDragging(false);
-        if (uploading) return;
+        if (readOnly || uploading) return;
         const file = Array.from(e.dataTransfer.files).find((f) =>
           f.type.startsWith("image/"),
         );
@@ -62,14 +67,22 @@ export function AvatarControl({
       }}
     >
       {imageUrl ? (
-        <img
-          src={imageUrl}
-          alt=""
-          width={96}
-          height={96}
-          style={{ width: 96, height: 96 }}
-          className="shrink-0 rounded-full object-cover object-top bg-muted"
-        />
+        <button
+          type="button"
+          onClick={() => setViewing(true)}
+          title={t`Xem ảnh lớn`}
+          aria-label={t`Xem ảnh lớn`}
+          className="shrink-0 cursor-zoom-in rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <img
+            src={imageUrl}
+            alt=""
+            width={96}
+            height={96}
+            style={{ width: 96, height: 96 }}
+            className="rounded-full bg-muted object-cover object-top"
+          />
+        </button>
       ) : (
         <PersonAvatar gender={gender} size={96} />
       )}
@@ -89,7 +102,7 @@ export function AvatarControl({
           e.target.value = "";
         }}
       />
-      <div className="flex justify-center gap-2">
+      <div className={readOnly ? "hidden" : "flex justify-center gap-2"}>
         <Button
           type="button"
           variant="outline"
@@ -128,6 +141,14 @@ export function AvatarControl({
           </Button>
         )}
       </div>
+      {viewing && imageUrl && (
+        <ImageLightbox
+          images={[{ src: imageUrl }]}
+          index={0}
+          onIndexChange={() => {}}
+          onClose={() => setViewing(false)}
+        />
+      )}
     </div>
   );
 }

@@ -188,6 +188,7 @@ export function ImageLightbox({
             maxWidth: "100%",
             maxHeight: "100%",
             objectFit: "contain",
+            borderRadius: 16,
             transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
             transition:
               drag.current || pinch.current ? "none" : "transform 0.12s",

@@ -19927,13 +19927,19 @@ msgstr "View & suggest"
 msgid "Xem ảnh"
 msgstr "View photo"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
+#: src/pages/site/SitePerson.tsx
+#: src/pages/site/SitePerson.tsx
 msgid "Xem ảnh lớn"
 msgstr "View large photo"
 

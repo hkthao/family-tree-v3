@@ -37,16 +37,14 @@ import { yearOf } from "@/lib/personTimeline";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { ContributeDialog } from "@/components/ContributeDialog";
 import { PersonMemoriesSection } from "@/components/community/PersonMemoriesSection";
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { KhoeButton } from "@/components/KhoeButton";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
 import { useToast } from "@/components/Toast";
 import { useShareQr } from "@/hooks/useShareQr";
-import {
-  getSignedPhotoUrl,
-  PHOTO_URL_STALE_MS,
-} from "@/lib/photoUpload";
+import { getSignedPhotoUrl, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DrawerViewActions } from "@/components/ui/form-actions";
@@ -74,9 +72,7 @@ import { computeLifespanYears, lifespanLabel } from "@/lib/lifespan";
 import { listPostsForPerson } from "@/lib/queries/clan_posts";
 import { postExcerpt } from "@/lib/postMarkdown";
 import { queryKeys } from "@/lib/queries/keys";
-import {
-  getPersonRelationships,
-} from "@/lib/queries/families";
+import { getPersonRelationships } from "@/lib/queries/families";
 import {
   getRestingPlacesForPerson,
   RESTING_PLACE_KIND_LABEL,
@@ -188,7 +184,11 @@ export default function PersonDetail({
   });
 
   const [contribOpen, setContribOpen] = useState(false);
-  const qr = useShareQr(clanId, personId ? { kind: "person", id: personId } : null);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const qr = useShareQr(
+    clanId,
+    personId ? { kind: "person", id: personId } : null,
+  );
 
   if (!clanId || !personId) return null;
 
@@ -229,11 +229,35 @@ export default function PersonDetail({
         {person && (
           <>
             <header className="flex items-center gap-3">
-              <PersonAvatar
-                gender={person.gender}
-                photoUrl={photoUrl ?? null}
-                size={56}
-              />
+              {photoUrl ? (
+                <button
+                  type="button"
+                  onClick={() => setPhotoOpen(true)}
+                  title={t`Xem ảnh lớn`}
+                  aria-label={t`Xem ảnh lớn`}
+                  className="shrink-0 cursor-zoom-in rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <PersonAvatar
+                    gender={person.gender}
+                    photoUrl={photoUrl}
+                    size={56}
+                  />
+                </button>
+              ) : (
+                <PersonAvatar
+                  gender={person.gender}
+                  photoUrl={null}
+                  size={56}
+                />
+              )}
+              {photoOpen && photoUrl && (
+                <ImageLightbox
+                  images={[{ src: photoUrl, caption: person.full_name }]}
+                  index={0}
+                  onIndexChange={() => {}}
+                  onClose={() => setPhotoOpen(false)}
+                />
+              )}
               <div className="space-y-0.5 min-w-0 flex-1">
                 <h1 className="clan-name text-xl sm:text-3xl font-semibold break-words">
                   {person.full_name}
@@ -491,26 +515,28 @@ export default function PersonDetail({
             <RelatedPostsSection personId={personId!} clanId={clan.id} />
 
             {/* Ký ức cộng đồng (docs/plan-dong-gop-cong-dong.md): mọi thành viên kể / mời người khác kể. */}
-            {effectiveRole(clan) !== null && clan.kind !== "historical" && userId && (
-              <PersonMemoriesSection
-                clanId={clan.id}
-                clanName={clan.name}
-                personId={person.id}
-                personName={person.full_name}
-                userId={userId}
-                canModerate={canEdit}
-                facts={{
-                  full_name: person.full_name,
-                  is_living: person.is_living,
-                  birth_date: person.birth_date,
-                  death_date: person.death_date,
-                  birth_place: person.birth_place,
-                  burial_place: person.burial_place,
-                  death_anniv_lunar_month: person.death_anniv_lunar_month,
-                  death_anniv_lunar_day: person.death_anniv_lunar_day,
-                }}
-              />
-            )}
+            {effectiveRole(clan) !== null &&
+              clan.kind !== "historical" &&
+              userId && (
+                <PersonMemoriesSection
+                  clanId={clan.id}
+                  clanName={clan.name}
+                  personId={person.id}
+                  personName={person.full_name}
+                  userId={userId}
+                  canModerate={canEdit}
+                  facts={{
+                    full_name: person.full_name,
+                    is_living: person.is_living,
+                    birth_date: person.birth_date,
+                    death_date: person.death_date,
+                    birth_place: person.birth_place,
+                    burial_place: person.burial_place,
+                    death_anniv_lunar_month: person.death_anniv_lunar_month,
+                    death_anniv_lunar_day: person.death_anniv_lunar_day,
+                  }}
+                />
+              )}
 
             {/* Actions row — desktop: nút rộng cố định 100px, dạt phải; mobile: các nút
                 chia đều bề ngang để cả hàng nằm gọn một dòng (cố định 100px thì 4 nút
@@ -680,7 +706,6 @@ export default function PersonDetail({
                 </AlertDescription>
               </Alert>
             )}
-
           </>
         )}
       </div>
