@@ -2543,6 +2543,10 @@ msgstr "Các lịch dịp lễ (Tết, giỗ, Vu Lan…) mà bạn bật chia s�
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 
+#: src/pages/clan/Tree.tsx
+msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
+msgstr "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
+
 #: src/components/BranchesSection.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Các người đang thuộc chi này sẽ không còn chi."
@@ -9786,6 +9790,14 @@ msgstr "Kèm"
 #: src/pages/clan/Tree.tsx
 msgid "Kèm cả thành viên chưa gắn vào cây"
 msgstr "Kèm cả thành viên chưa gắn vào cây"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
+msgstr "Kèm mục “Dâu / rể kết hôn vào họ”"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Dòng thời gian”"
+msgstr "Kèm trang “Dòng thời gian”"
 
 #: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
@@ -20199,6 +20211,10 @@ msgstr "Xem và khám phá cây các đời."
 #: src/lib/tipCatalogue.ts
 msgid "Xem việc"
 msgstr "Xem việc"
+
+#: src/pages/clan/Tree.tsx
+msgid "Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn."
+msgstr "Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn."
 
 #: src/components/BranchesSection.tsx
 #: src/components/BranchesSection.tsx

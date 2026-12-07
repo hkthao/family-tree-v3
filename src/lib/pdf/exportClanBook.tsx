@@ -23,6 +23,10 @@ export interface ExportClanBookOptions {
   treeSinglePage?: boolean;
   /** Kèm thành viên chưa gắn vào cây ở cuối sơ đồ (mặc định false). */
   treeUnlinked?: boolean;
+  /** In mục "Dâu / rể kết hôn vào họ" (mặc định true). */
+  inLaws?: boolean;
+  /** In trang "Dòng thời gian" theo trục dọc (mặc định false). */
+  timeline?: boolean;
   /** Hình nền mờ in chìm dưới mọi trang. Bỏ trống = phượng (mặc định);
    *  null = không có hình nền. */
   watermark?: BookWatermarkId | null;
@@ -83,6 +87,8 @@ export async function buildClanBookPdf(
       ...includeOptions,
       treeSinglePage: options.treeSinglePage ?? true,
       treeUnlinked: options.treeUnlinked ?? false,
+      inLaws: options.inLaws ?? true,
+      timeline: options.timeline ?? false,
       watermark:
         options.watermark === undefined
           ? DEFAULT_WATERMARK

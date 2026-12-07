@@ -2543,6 +2543,10 @@ msgstr "Holiday calendars (Tết, death anniversaries, Vu Lan…) you choose to 
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Graves linked to this site will be unlinked (the graves are not deleted)."
 
+#: src/pages/clan/Tree.tsx
+msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
+msgstr "The clan’s milestones on a vertical axis, each with a year seal — in the same style as the timeline on the share page."
+
 #: src/components/BranchesSection.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Các người đang thuộc chi này sẽ không còn chi."
@@ -9786,6 +9790,14 @@ msgstr "Includes"
 #: src/pages/clan/Tree.tsx
 msgid "Kèm cả thành viên chưa gắn vào cây"
 msgstr "Include members not yet linked to the tree"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
+msgstr "Include the “In-laws” section"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Dòng thời gian”"
+msgstr "Include the “Timeline” page"
 
 #: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
@@ -20199,6 +20211,10 @@ msgstr "View and explore the tree across generations."
 #: src/lib/tipCatalogue.ts
 msgid "Xem việc"
 msgstr "View tasks"
+
+#: src/pages/clan/Tree.tsx
+msgid "Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn."
+msgstr "Sorted by the generation of the spouse in the clan. In-laws already appear next to their spouse in the Genealogy section, so you can untick this for a shorter book."
 
 #: src/components/BranchesSection.tsx
 #: src/components/BranchesSection.tsx

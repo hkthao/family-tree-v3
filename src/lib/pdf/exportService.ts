@@ -42,6 +42,8 @@ export async function tryServerExport(
     treePerPage: options.treePerPage,
     treeSinglePage: options.treeSinglePage ?? true,
     treeUnlinked: options.treeUnlinked ?? false,
+    inLaws: options.inLaws ?? true,
+    timeline: options.timeline ?? false,
     watermark: options.watermark === null ? "none" : (options.watermark ?? "phoenix"),
     coverQrDataUri: qr,
   };

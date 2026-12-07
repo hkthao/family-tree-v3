@@ -18,7 +18,7 @@ import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
 import { stripMarkdown } from "@/lib/postMarkdown";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import type { ClanBookData } from "@/lib/queries/clan-book";
+import type { ClanBookData, ClanBookTimelineItem } from "@/lib/queries/clan-book";
 import type { HonorCategory } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
 import { displayGenLabel } from "@/lib/displayGeneration";
@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
     marginBottom: 2,
   },
   h1Underline: {
-    width: 60,
+    // Không đặt width: nằm trong khối co theo chữ tiêu đề (H1Rule) nên tự giãn đúng bằng chiều rộng chữ.
     height: 1.5,
     backgroundColor: COLORS.accent,
     marginBottom: 14,
@@ -482,6 +482,10 @@ interface Props {
     treeUnlinked?: boolean;
     /** Hình nền mờ in chìm dưới mọi trang; bỏ trống = không có. */
     watermark?: BookWatermarkId;
+    /** In mục "Dâu / rể kết hôn vào họ" (mặc định có). Dâu rể đã ghi kèm tên vợ/chồng ở phần Phả hệ nên có thể tắt cho gọn. */
+    inLaws?: boolean;
+    /** In trang "Dòng thời gian" (trục dọc các mốc của dòng họ). Mặc định tắt. */
+    timeline?: boolean;
     /** Mục lục, lời nói đầu, phả ký, phả hệ theo đời, ngoại phả, phụ khảo (mặc định có). */
     genealogy?: boolean;
   };
@@ -520,6 +524,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   const showHeritage = include?.heritage ?? true;
   const showHonor = include?.honor ?? true;
   const showGenealogy = include?.genealogy ?? true;
+  const showInLaws = include?.inLaws ?? true;
+  const showTimeline = include?.timeline ?? false;
   const texts = data.texts ?? null;
 
   const HERITAGE_CAT_LABEL: Record<string, string> = {
@@ -772,7 +778,22 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     0,
     ...[...detailModels.values()].map(estimateCardHeight),
   );
-  const inLawsSorted = [...inLaws].sort((a, b) => a.full_name.localeCompare(b.full_name, "vi"));
+  // Dâu/rể xếp theo ĐỜI của vợ/chồng trong họ (đời 1, 2, 3…), cùng đời thì theo số thứ tự của vợ/chồng (đúng thứ tự anh chị em);
+  // người không nối được tới ai trong họ xếp cuối, theo bảng chữ cái.
+  const inLawSpouseKey = (p: PersonDetail) => {
+    for (const sid of spousesByPerson.get(p.id) ?? []) {
+      const sp = personById.get(sid);
+      if (sp && isLineage(sp.id)) {
+        return { gen: sp.generation ?? Number.MAX_SAFE_INTEGER - 1, stt: sttById.get(sp.id) ?? "999999" };
+      }
+    }
+    return { gen: Number.MAX_SAFE_INTEGER, stt: "999999" };
+  };
+  const inLawsSorted = [...inLaws].sort((a, b) => {
+    const ka = inLawSpouseKey(a);
+    const kb = inLawSpouseKey(b);
+    return ka.gen - kb.gen || compareStt(ka.stt, kb.stt) || a.full_name.localeCompare(b.full_name, "vi");
+  });
   const inLawModels = new Map(
     inLawsSorted.map((p) => [p.id, fitCardModel(inLawCardModel(p, spousesByPerson, personById, photoByPersonId))] as const),
   );
@@ -845,7 +866,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     ...(showDetail && bloodlineSorted.length > 0
       ? [{ title: "Danh bạ chi tiết", id: "sec-danhba" }]
       : []),
-    ...(inLaws.length > 0 ? [{ title: "Dâu / rể kết hôn vào họ", id: "sec-dauree" }] : []),
+    ...(showInLaws && inLaws.length > 0 ? [{ title: "Dâu / rể kết hôn vào họ", id: "sec-dauree" }] : []),
+    ...(showTimeline && (data.timeline?.length ?? 0) > 0 ? [{ title: "Dòng thời gian", id: "sec-thoigian" }] : []),
     ...(texts?.ngoai_pha ? [{ title: "Ngoại phả", id: "sec-ngoaipha" }] : []),
     ...(hasAnniversaries(persons) ? [{ title: "Danh sách ngày giỗ", id: "sec-gio" }] : []),
     ...(hasMarriages(bloodlineSorted, spousesByPerson, personById)
@@ -930,8 +952,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       <Page size="A4" style={styles.page}>
         <VineBorder />
 <PageNumber />
-        <SectionTitle id="sec-phamle" style={[styles.h1, serifStyle()]}>Phàm lệ</SectionTitle>
-        <View style={styles.h1Underline} />
+        <H1Rule id="sec-phamle">Phàm lệ</H1Rule>
         <Text style={styles.intro}>
           Một vài quy ước sử dụng trong cuốn gia phả này.
         </Text>
@@ -1024,8 +1045,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         <Page size="A4" style={styles.page}>
         <VineBorder />
 <PageNumber />
-          <SectionTitle id="sec-danhba" style={[styles.h1, serifStyle()]}>Danh bạ chi tiết</SectionTitle>
-          <View style={styles.h1Underline} />
+          <H1Rule id="sec-danhba">Danh bạ chi tiết</H1Rule>
           <Text style={styles.intro}>
             Bắt đầu từ Thuỷ tổ, lần lượt theo từng đời; trong mỗi đời
             xếp theo thứ tự anh - chị - em (con trưởng trước). Mỗi hàng
@@ -1053,15 +1073,15 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       )}
 
       {/* ─── Dâu / rể (3-card grid, same style as danh bạ) ──── */}
-      {inLaws.length > 0 && (
+      {showInLaws && inLaws.length > 0 && (
         <Page size="A4" style={styles.page}>
         <VineBorder />
 <PageNumber />
-          <SectionTitle id="sec-dauree" style={[styles.h1, serifStyle()]}>Dâu / rể kết hôn vào họ</SectionTitle>
-          <View style={styles.h1Underline} />
+          <H1Rule id="sec-dauree">Dâu / rể kết hôn vào họ</H1Rule>
           <Text style={styles.intro}>
-            Người ngoài huyết thống. Không gắn số đời, sắp theo bảng
-            chữ cái. Ghi kèm vợ/chồng trong họ để tra ngược.
+            Người ngoài huyết thống, xếp theo đời của vợ/chồng trong họ
+            (đời 1 trước), cùng đời thì theo thứ tự anh - chị - em. Ghi
+            kèm vợ/chồng trong họ để tra ngược.
           </Text>
           {chunk(inLawsSorted, 3).map((row, i) => (
             <View key={i} style={styles.cardRow} wrap={false}>
@@ -1082,6 +1102,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           ))}
         </Page>
       )}
+
+      {showTimeline && (data.timeline?.length ?? 0) > 0 && <TimelinePages items={data.timeline ?? []} />}
 
       {showGenealogy && texts?.ngoai_pha && <NgoaiPhaTextPage text={texts.ngoai_pha} />}
       {showGenealogy && (
@@ -1104,8 +1126,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         <Page size="A4" style={styles.page}>
           <VineBorder />
 <PageNumber />
-          <SectionTitle id="sec-bangvang" style={[styles.h1, serifStyle()]}>Bảng vàng công đức</SectionTitle>
-          <View style={styles.h1Underline} />
+          <H1Rule id="sec-bangvang">Bảng vàng công đức</H1Rule>
           <Text style={styles.intro}>
             Ghi công những tấm lòng đóng góp và vinh danh thành tích của con
             cháu dòng họ.
@@ -1158,8 +1179,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         <Page size="A4" style={styles.page}>
           <VineBorder />
 <PageNumber />
-          <SectionTitle id="sec-mophan" style={[styles.h1, serifStyle()]}>Mộ phần & tro cốt</SectionTitle>
-          <View style={styles.h1Underline} />
+          <H1Rule id="sec-mophan">Mộ phần & tro cốt</H1Rule>
           <Text style={styles.intro}>
             Nơi an nghỉ của các cụ: mộ phần, tro cốt gửi chùa / tháp họ.
           </Text>
@@ -1200,8 +1220,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         <Page size="A4" style={styles.page}>
           <VineBorder />
 <PageNumber />
-          <SectionTitle id="sec-disan" style={[styles.h1, serifStyle()]}>Di sản & Văn hoá</SectionTitle>
-          <View style={styles.h1Underline} />
+          <H1Rule id="sec-disan">Di sản & Văn hoá</H1Rule>
           <Text style={styles.intro}>
             Từ đường, tục lệ, giai thoại, tư liệu — những giá trị tinh thần
             của dòng họ.
@@ -2177,8 +2196,7 @@ function TreeDiagramPage({
     >
       <VineBorder width={pageW} height={pageH} />
 <PageNumber pageHeight={fitPage ? pageH : 595} />
-      <SectionTitle id="sec-tree" style={[styles.h1]}>{title}</SectionTitle>
-      <View style={styles.h1Underline} />
+      <H1Rule id="sec-tree" serif={false}>{title}</H1Rule>
       <Text style={styles.intro}>
         {subtitle ??
           "Mỗi ô là một thành viên; ô nhạt viền đứt là dâu/rể kết hôn vào họ. Tên đọc từ trên xuống. Thuỷ tổ ở đầu, các đời xuôi xuống dưới."}
@@ -2394,6 +2412,111 @@ function birthOrder(a: PersonDetail, b: PersonDetail): number {
 
 function avatarSrc(g: "M" | "F"): string {
   return g === "M" ? pdfAssets.avatarM : pdfAssets.avatarF;
+}
+
+/**
+ * Trang "Dòng thời gian" cùng diện mạo với dòng thời gian trên app / trang chia sẻ: một TRỤC THẲNG đỏ son chạy dọc giữa trang nối các con dấu
+ * năm (đỏ son, viền ngà), nội dung xen kẽ hai bên trục với nhãn can chi vàng, tiêu đề
+ * chữ có chân, vạch vàng nhỏ, chữ mô tả màu xám và thẻ bối cảnh. Mỗi hàng giữ nguyên trong một trang; trục liền mạch qua các trang.
+ * Trục là một đường SVG thẳng kéo hết chiều cao hàng nên liền mạch qua các hàng và các trang.
+ * Hai bên trục là hai cột `flexBasis: 0` KHÔNG padding (padding ở lớp trong) nên trục luôn nằm đúng giữa ở mọi hàng.
+ * Không in ảnh minh hoạ của mốc (bản PDF chỉ có chữ).
+ */
+const TL_SEAL = 40;
+const TL_AXIS_W = 56;
+const TL_SIDE = { flexGrow: 1, flexShrink: 1, flexBasis: 0, justifyContent: "center" } as const;
+const clipText = (v: string, n: number) => (v.length > n ? `${v.slice(0, n).trimEnd()}…` : v);
+
+export function TimelinePages({ items }: { items: ClanBookTimelineItem[] }) {
+  return (
+    <Page size="A4" style={styles.page}>
+      <VineBorder />
+      <PageNumber />
+      <H1Rule id="sec-thoigian">Dòng thời gian</H1Rule>
+      <Text style={[styles.intro, { marginTop: 12 }]}>
+        Câu chuyện dòng họ qua các thế hệ, theo từng năm từ xưa đến nay.
+      </Text>
+      {items.map((m, i) => {
+        const left = i % 2 === 0; // nội dung nằm bên trái trục (chữ căn phải), như hàng lẻ trên web
+        const align = left ? "right" : "left";
+        const xt = TL_AXIS_W / 2;
+        const block = (
+          <View style={TL_SIDE}>
+            <View style={{ paddingVertical: 12, paddingLeft: left ? 0 : 6, paddingRight: left ? 6 : 0, alignItems: left ? "flex-end" : "flex-start" }}>
+              {m.era ? (
+                <Text style={{ fontSize: 8, fontWeight: 700, color: COLORS.accent, textTransform: "uppercase", letterSpacing: 1.2, marginRight: left ? -1.2 : 0 }}>{m.era}</Text>
+              ) : null}
+              <Text style={[{ fontSize: 13, fontWeight: 700, color: COLORS.ink, textAlign: align, marginTop: 1 }, serifStyle()]}>{m.title}</Text>
+              <View style={{ width: 28, height: 2, borderRadius: 1, backgroundColor: COLORS.accent, opacity: 0.6, marginVertical: 5 }} />
+              {m.body ? <Text style={{ fontSize: 10, color: COLORS.muted, textAlign: "justify", lineHeight: 1.5 }}>{clipText(m.body, 700)}</Text> : null}
+            </View>
+          </View>
+        );
+        // Bối cảnh nằm ở BÊN ĐỐI DIỆN nội dung (so le như ảnh minh hoạ trên app): chữ nhỏ, không khung/nền, căn sát phía trục
+        // (bên trái căn phải, bên phải căn trái).
+        const hasCtx = !!m.contextTitle || m.contextBullets.length > 0;
+        const ctxAlign = left ? "left" : "right"; // bối cảnh nằm bên đối diện nội dung nên căn ngược lại `align`
+        const ctxBlock = (
+          <View style={TL_SIDE}>
+            {hasCtx ? (
+              <View style={{ paddingVertical: 12, paddingLeft: left ? 6 : 0, paddingRight: left ? 0 : 6, alignItems: left ? "flex-start" : "flex-end" }}>
+                {m.contextTitle ? (
+                  <Text style={{ fontSize: 8.5, fontWeight: 700, color: COLORS.ink, textAlign: ctxAlign }}>{m.contextTitle}</Text>
+                ) : null}
+                {m.contextBullets.map((b, bi) => (
+                  <Text key={bi} style={{ fontSize: 8, color: COLORS.muted, marginTop: 1, textAlign: ctxAlign }}>
+                    {clipText(b, 160)}
+                  </Text>
+                ))}
+              </View>
+            ) : null}
+          </View>
+        );
+        return (
+          <View key={m.id} style={{ flexDirection: "row" }} wrap={false}>
+            {left ? block : ctxBlock}
+            <View style={{ width: TL_AXIS_W, justifyContent: "center" }}>
+              <Svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: TL_AXIS_W }}
+              >
+                <Path d="M 50 0 L 50 100" stroke={COLORS.primary} strokeWidth={1.6} fill="none" />
+              </Svg>
+              <View
+                style={{
+                  marginLeft: xt - TL_SEAL / 2,
+                  width: TL_SEAL,
+                  height: TL_SEAL,
+                  borderRadius: TL_SEAL / 2,
+                  backgroundColor: COLORS.primary,
+                  borderWidth: 3,
+                  borderColor: COLORS.paper,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={[{ fontSize: 9.5, fontWeight: 700, color: "#FFFFFF" }, serifStyle()]}>{m.year}</Text>
+              </View>
+            </View>
+            {left ? ctxBlock : block}
+          </View>
+        );
+      })}
+    </Page>
+  );
+}
+
+/** Tiêu đề trang + gạch chân vàng DÀI BẰNG CHỮ tiêu đề (khối co theo chữ, gạch phủ 100% khối đó). */
+function H1Rule({ id, serif = true, children }: { id: string; serif?: boolean; children: string }) {
+  return (
+    <View style={{ alignSelf: "flex-start" }}>
+      <SectionTitle id={id} style={serif ? [styles.h1, serifStyle()] : [styles.h1]}>
+        {children}
+      </SectionTitle>
+      <View style={styles.h1Underline} />
+    </View>
+  );
 }
 
 function chunk<T>(arr: T[], n: number): T[][] {

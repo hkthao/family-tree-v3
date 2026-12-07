@@ -4,6 +4,7 @@ import { supabase as defaultClient } from "@/lib/supabase";
 import type { Database } from "@/lib/database.types";
 import type { HonorEntry } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
+import { textToBullets } from "@/lib/timeline/context";
 
 type Client = SupabaseClient<Database>;
 
@@ -145,6 +146,19 @@ export interface ClanBookData {
   honor: HonorEntry[];
   /** child_id → family_id (their birth family). */
   childToFamily: Record<string, string>;
+  /** Mốc dòng thời gian của dòng họ (poster dòng họ), xếp theo năm — in thành trang "Dòng thời gian" khi bật. */
+  timeline?: ClanBookTimelineItem[];
+}
+
+/** Một mốc dòng thời gian đủ để in vào sổ (chỉ in bối cảnh do dòng họ tự soạn; bối cảnh mặc định theo năm cần bản dịch của trình duyệt nên không đưa vào sổ). */
+export interface ClanBookTimelineItem {
+  id: string;
+  year: number;
+  era: string | null;
+  title: string;
+  body: string;
+  contextTitle: string | null;
+  contextBullets: string[];
 }
 
 const DETAIL_COLS =
@@ -274,8 +288,46 @@ export async function getClanBookData(
     amount: r.amount == null ? null : Number(r.amount),
   }));
 
+  // Bảng chưa nằm trong database.types.ts nên đọc bằng client không gắn kiểu; lỗi (bảng chưa có…) thì sổ vẫn xuất, chỉ thiếu mục này.
+  let timeline: ClanBookTimelineItem[] = [];
+  try {
+    const { data: tl, error: tlErr } = await (client as unknown as SupabaseClient)
+      .from("clan_timeline_milestones")
+      .select("id, year, era, sort_order, title, body, context_title, context_body")
+      .eq("clan_id", clanId)
+      .eq("on_clan", true)
+      .order("year", { ascending: true })
+      .order("sort_order", { ascending: true })
+      .range(0, MAX_ROWS);
+    if (!tlErr) {
+      timeline = ((tl ?? []) as {
+        id: string;
+        year: number;
+        era: string | null;
+        title: string;
+        body: string | null;
+        context_title: string | null;
+        context_body: string | null;
+      }[]).map((r) => {
+        const custom = r.context_title !== null || r.context_body !== null;
+        return {
+          id: r.id,
+          year: r.year,
+          era: r.era,
+          title: r.title,
+          body: r.body ?? "",
+          contextTitle: custom ? (r.context_title ?? "").trim() || null : null,
+          contextBullets: custom ? textToBullets(r.context_body ?? "") : [],
+        };
+      });
+    }
+  } catch {
+    timeline = [];
+  }
+
   return {
     texts,
+    timeline,
     persons: persons.map(({ birth_family_id: _b, ...rest }) => rest as PersonDetail & PersonVnExtras),
     families: (fq.data ?? []) as ClanBookFamily[],
     branches: (bq.data ?? []) as ClanBookBranch[],

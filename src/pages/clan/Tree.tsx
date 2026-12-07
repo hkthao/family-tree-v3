@@ -2147,6 +2147,8 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
   const [perPage, setPerPage] = useState(24);
   const [folderTree, setFolderTree] = useState(true);
   const [treeUnlinked, setTreeUnlinked] = useState(false);
+  const [inLaws, setInLaws] = useState(true);
+  const [timeline, setTimeline] = useState(false);
   const [singlePage, setSinglePage] = useState(true);
   const [watermark, setWatermark] = useState<BookWatermarkId | "">("phoenix");
 
@@ -2163,6 +2165,8 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
         treeSinglePage: singlePage,
         folderTree,
         treeUnlinked,
+        inLaws,
+        timeline,
         watermark: watermark || null,
         onProgress: setStage,
       });
@@ -2276,6 +2280,40 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 <Trans>
                   Cả dòng họ liền một cột trên một trang; trang dài ra theo số
                   người (họ lớn thì dài hơn A4).
+                </Trans>
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2 pt-1 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-primary"
+              checked={inLaws}
+              onChange={(e) => setInLaws(e.target.checked)}
+            />
+            <span>
+              {t`Kèm mục “Dâu / rể kết hôn vào họ”`}
+              <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <Trans>
+                  Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên
+                  vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn.
+                </Trans>
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2 pt-1 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-primary"
+              checked={timeline}
+              onChange={(e) => setTimeline(e.target.checked)}
+            />
+            <span>
+              {t`Kèm trang “Dòng thời gian”`}
+              <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <Trans>
+                  Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm
+                  — cùng kiểu với dòng thời gian trên trang chia sẻ.
                 </Trans>
               </span>
             </span>
