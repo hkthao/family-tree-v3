@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { IconPencil, IconTrash, IconUpload } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -34,8 +34,33 @@ export function AvatarControl({
   onDelete,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const hasFiles = (e: React.DragEvent) =>
+    e.dataTransfer.types.includes("Files");
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div
+      className={`flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-3 transition-colors ${
+        dragging ? "border-primary bg-primary/5" : "border-transparent"
+      }`}
+      onDragOver={(e) => {
+        if (uploading || !hasFiles(e)) return;
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          setDragging(false);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        if (uploading) return;
+        const file = Array.from(e.dataTransfer.files).find((f) =>
+          f.type.startsWith("image/"),
+        );
+        if (file) onPick(file);
+      }}
+    >
       {imageUrl ? (
         <img
           src={imageUrl}
@@ -48,6 +73,11 @@ export function AvatarControl({
       ) : (
         <PersonAvatar gender={gender} size={96} />
       )}
+      <p className="text-xs text-muted-foreground">
+        {dragging
+          ? t`Thả ảnh vào đây`
+          : t`Kéo thả ảnh vào đây hoặc bấm nút tải lên`}
+      </p>
       <input
         ref={fileInputRef}
         type="file"

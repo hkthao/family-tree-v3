@@ -9836,6 +9836,10 @@ msgstr "Kéo nhìn · <0>chạm đúp sàn</0> để đi"
 msgid "Kéo nhìn · WASD/<0>nhấp đúp sàn</0> để đi · chạm khung xem"
 msgstr "Kéo nhìn · WASD/<0>nhấp đúp sàn</0> để đi · chạm khung xem"
 
+#: src/components/AvatarControl.tsx
+msgid "Kéo thả ảnh vào đây hoặc bấm nút tải lên"
+msgstr "Kéo thả ảnh vào đây hoặc bấm nút tải lên"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Kéo thả thẻ thiết kế sẵn, nối đường, sửa chữ, chọn nền rồi xuất PDF khổ tuỳ ý."
 msgstr "Kéo thả thẻ thiết kế sẵn, nối đường, sửa chữ, chọn nền rồi xuất PDF khổ tuỳ ý."
@@ -16491,6 +16495,10 @@ msgstr "Tết Trùng Thập · Tết cơm mới"
 #: src/lib/festivals.ts
 msgid "Tết Trung Thu"
 msgstr "Tết Trung Thu"
+
+#: src/components/AvatarControl.tsx
+msgid "Thả ảnh vào đây"
+msgstr "Thả ảnh vào đây"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Thả vào canvas"

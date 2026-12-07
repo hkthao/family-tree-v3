@@ -9836,6 +9836,10 @@ msgstr "Drag to look · <0>double-tap the floor</0> to walk"
 msgid "Kéo nhìn · WASD/<0>nhấp đúp sàn</0> để đi · chạm khung xem"
 msgstr "Drag to look · WASD / <0>double-click the floor</0> to walk · tap a frame to view"
 
+#: src/components/AvatarControl.tsx
+msgid "Kéo thả ảnh vào đây hoặc bấm nút tải lên"
+msgstr "Drag a photo here or use the upload button"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Kéo thả thẻ thiết kế sẵn, nối đường, sửa chữ, chọn nền rồi xuất PDF khổ tuỳ ý."
 msgstr "Drag ready-made cards, connect lines, edit text, choose a background, then export a PDF in any size."
@@ -16491,6 +16495,10 @@ msgstr "Double Tenth · New Rice Festival (Tết cơm mới)"
 #: src/lib/festivals.ts
 msgid "Tết Trung Thu"
 msgstr "Mid-Autumn Festival (Tết Trung Thu)"
+
+#: src/components/AvatarControl.tsx
+msgid "Thả ảnh vào đây"
+msgstr "Drop the photo here"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Thả vào canvas"

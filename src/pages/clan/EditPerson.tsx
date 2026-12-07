@@ -277,7 +277,7 @@ export function EditPersonForm({
           detailsOpen={showOptional}
           photoSlot={
             <div
-              className={`space-y-2 text-center ${readOnly ? "[&_button]:hidden [&_p]:hidden" : ""}`}
+              className={`space-y-2 text-center ${readOnly ? "pointer-events-none [&_button]:hidden [&_p]:hidden" : ""}`}
             >
               <Label>{t`Ảnh đại diện`}</Label>
               <PhotoUploadField
