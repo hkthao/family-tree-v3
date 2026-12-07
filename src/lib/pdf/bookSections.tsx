@@ -8,6 +8,7 @@ import { formatLunarAnniversary } from "@/lib/lunarDate";
 
 import { COLORS, VineBorder, styles as bookStyles } from "./ClanBookPdf";
 import { PageNumber, SectionTitle } from "./bookPages";
+import { familyRankMap, groupFamilyRank } from "./childOrder";
 import { serifStyle } from "./registerFont";
 
 /**
@@ -768,6 +769,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
   const s = S();
   const { bloodline, personById, spousesByPerson, fatherOf, motherOf, sttById, genOffset } = input;
 
+  const familyRank = familyRankMap(input.data.families);
   const burialByName = new Map<string, string>();
   for (const rp of input.data.restingPlaces) {
     const where = [rp.name, rp.location_name].filter(Boolean).join(", ");
@@ -834,7 +836,13 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
         xếp theo thứ tự trưởng – thứ, kèm vợ/chồng. Ngày giỗ tính theo âm lịch.
       </Text>
       {genList.map((g) => {
-        const gGroups = [...groups.get(g)!.values()].sort((x, y) => cmp(sttKey(x), sttKey(y)));
+        // Cùng một cha thì các nhóm con có cùng số thứ tự → so tiếp theo thứ bậc bà vợ (vợ cả → vợ hai), như cây trong app.
+        const gGroups = [...groups.get(g)!.values()].sort(
+          (x, y) =>
+            cmp(sttKey(x), sttKey(y)) ||
+            groupFamilyRank(x.kids.map((k) => k.id), input.data.childToFamily, familyRank) -
+              groupFamilyRank(y.kids.map((k) => k.id), input.data.childToFamily, familyRank),
+        );
         const count = gGroups.reduce((n, grp) => n + grp.kids.length, 0);
         return (
           <Fragment key={g}>

@@ -11,7 +11,10 @@ import {
   IconPuzzle,
   IconTree,
 } from "@/components/icons";
-import { ProvinceMap } from "@/components/ProvinceMap";
+import { Reveal, RevealHeading } from "@/components/site/Reveal";
+import { ClanMapSummary } from "@/components/ClanMapSummary";
+import { ClanStatsBody } from "@/components/ClanStatsPanel";
+import { MosaicPreview } from "@/components/mosaic/MosaicPreview";
 import { UpcomingEventList } from "@/components/UpcomingEventList";
 import { Button } from "@/components/ui/button";
 import { HERITAGE_CATEGORY_LABEL } from "@/lib/queries/heritage";
@@ -74,6 +77,10 @@ export default function SiteHome() {
   const maxGen =
     stats.data?.max_generation ?? (gens.length ? Math.max(...gens) : null);
   const generations = maxGen != null ? maxGen - offset : null;
+  // Số người theo đời (đã trừ generation_offset để khớp cách đánh số của cây).
+  const byGen = (stats.data?.by_generation ?? []).map(
+    ([g, n]) => [g - offset, n] as [number, number],
+  );
 
   const info = useQuery({
     queryKey: ["site", key, "info"],
@@ -180,9 +187,12 @@ export default function SiteHome() {
         <div className="container flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-8 py-12 max-sm:max-w-none max-sm:gap-y-6 max-sm:rounded-2xl max-sm:border max-sm:bg-card max-sm:p-5">
           <div className="min-w-0 flex-[1_1_30rem]">
             <div className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{t`Gia phả dòng họ`}</div>
-            <h1 className="clan-name my-3 break-words text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-tight [text-wrap:balance]">
+            <RevealHeading
+              as="h1"
+              className="clan-name my-3 break-words text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-tight [text-wrap:balance]"
+            >
               {data.clan_name ?? t`Dòng họ`}
-            </h1>
+            </RevealHeading>
             {info.data?.description && (
               <p className="mb-5 max-w-2xl whitespace-pre-line break-words text-left text-muted-foreground sm:text-justify">
                 {info.data.description}
@@ -202,6 +212,13 @@ export default function SiteHome() {
               label={t`đời`}
             />
             <Stat value={root?.full_name ?? "—"} label={t`thuỷ tổ`} small />
+            {stats.data?.male != null && (
+              <>
+                <Stat value={String(stats.data.male)} label={t`nam`} />
+                <Stat value={String(stats.data.female ?? 0)} label={t`nữ`} />
+                <Stat value={String(stats.data.living ?? 0)} label={t`còn sống`} />
+              </>
+            )}
           </div>
           {facts.length > 0 && (
             <dl className="grid w-full grid-cols-1 gap-x-8 gap-y-2 border-t pt-5 text-sm sm:grid-cols-2">
@@ -218,6 +235,24 @@ export default function SiteHome() {
       )}
 
       <div className="container flex max-w-6xl flex-col gap-12 py-10">
+        {stats.data?.male != null && (
+          <Block title={t`Số liệu dòng họ`}>
+            <div className="rounded-2xl border bg-card p-4 sm:p-6">
+              <ClanStatsBody
+                counts={{
+                  total,
+                  maxGen: generations,
+                  males: stats.data.male,
+                  females: stats.data.female ?? 0,
+                  living: stats.data.living ?? 0,
+                  deceased: stats.data.deceased ?? 0,
+                }}
+                byGen={byGen}
+              />
+            </div>
+          </Block>
+        )}
+
         {upcoming.length > 0 && (
           <Block
             title={t`Sắp tới trong họ`}
@@ -359,43 +394,20 @@ export default function SiteHome() {
             Object.keys(map.data.graves).length >
             0 && (
             <Block title={t`Bản đồ dòng họ`}>
-              <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border bg-card p-6 sm:grid-cols-[minmax(0,16rem)_1fr]">
-                <div className="mx-auto w-full max-w-[16rem]">
-                  <ProvinceMap
-                    counts={map.data.people}
-                    selected={null}
-                    onSelect={() => {}}
-                    unit={t`người`}
-                    className="mx-auto h-[22rem] max-h-[22rem] w-full"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="clan-name mb-3 text-lg font-semibold">{t`Con cháu nhiều nhất ở`}</h3>
-                  <ol className="space-y-2 text-sm">
-                    {Object.entries(map.data.people)
-                      .sort((a, b) => b[1] - a[1])
-                      .slice(0, 6)
-                      .map(([code, n], i) => (
-                        <li
-                          key={code}
-                          className="flex items-baseline justify-between gap-3"
-                        >
-                          <span className="min-w-0 truncate">
-                            <span className="mr-2 text-muted-foreground">
-                              {i + 1}.
-                            </span>
-                            {map.data.province_names[code] ?? code}
-                          </span>
-                          <span className="shrink-0 tabular-nums text-muted-foreground">{t`${n} người`}</span>
-                        </li>
-                      ))}
-                  </ol>
-                  {Object.keys(map.data.graves).length > 0 && (
-                    <p className="mt-4 border-t pt-3 text-sm text-muted-foreground">
-                      {t`Nơi an nghỉ của tiền nhân ở ${Object.keys(map.data.graves).length} tỉnh, thành.`}
-                    </p>
-                  )}
-                </div>
+              <div className="rounded-2xl border bg-card p-6">
+                <ClanMapSummary
+                  people={map.data.people}
+                  nameOf={(code) => map.data!.province_names[code] ?? code}
+                  topN={6}
+                  size="md"
+                  after={
+                    Object.keys(map.data.graves).length > 0 ? (
+                      <p className="border-t pt-3 text-sm text-muted-foreground">
+                        {t`Nơi an nghỉ của tiền nhân ở ${Object.keys(map.data.graves).length} tỉnh, thành.`}
+                      </p>
+                    ) : undefined
+                  }
+                />
               </div>
             </Block>
           )}
@@ -407,28 +419,17 @@ export default function SiteHome() {
                 {mosaic.data.description}
               </p>
             )}
-            <div
-              className="grid gap-1 overflow-hidden rounded-2xl"
-              style={{
-                gridTemplateColumns: `repeat(${mosaic.data.cols}, minmax(0, 1fr))`,
-              }}
-            >
-              {Array.from({ length: mosaic.data.slots }, (_, i) => {
-                const tile = mosaic.data!.tiles.find((x) => x.position === i);
-                return tile?.photo_url ? (
-                  <img
-                    key={i}
-                    src={tile.photo_url}
-                    alt={tile.caption ?? ""}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="aspect-square w-full bg-muted object-cover text-transparent"
-                  />
-                ) : (
-                  <div key={i} className="aspect-square bg-muted" />
-                );
-              })}
-            </div>
+            <MosaicPreview
+              wide
+              seed="site-mosaic"
+              cols={mosaic.data.cols}
+              slots={mosaic.data.slots}
+              tiles={mosaic.data.tiles.map((x) => ({
+                position: x.position,
+                caption: x.caption,
+                url: x.photo_url,
+              }))}
+            />
             <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground">
               <IconPuzzle className="h-4 w-4" />
               {t`${mosaic.data.tiles.length} người đã góp mảnh ảnh`}
@@ -491,7 +492,7 @@ function Block({
   return (
     <section>
       <div className="mb-5 flex items-baseline justify-between gap-3">
-        <h2 className="clan-name site-heading text-2xl font-bold">{title}</h2>
+        <RevealHeading as="h2" className="clan-name site-heading text-2xl font-bold">{title}</RevealHeading>
         {more && (
           <Link
             to={sitePagePath(base, more.page)}
@@ -501,7 +502,7 @@ function Block({
           </Link>
         )}
       </div>
-      {children}
+      <Reveal>{children}</Reveal>
     </section>
   );
 }
@@ -524,11 +525,11 @@ function Stat({
   small?: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-xl border bg-background px-2 py-4 text-center">
+    <div className="flex min-w-0 flex-col items-center justify-center rounded-xl border bg-background px-2 py-4 text-center">
       <div
         className={
           small
-            ? "clan-name break-words pt-1.5 text-base font-bold leading-snug"
+            ? "clan-name line-clamp-2 w-full break-words text-base font-bold leading-snug [text-wrap:balance]"
             : "clan-name text-3xl font-bold leading-none text-primary"
         }
       >

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { IconArrowLeft, IconArrowRight } from "@/components/icons";
+import { Reveal, RevealHeading } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +13,14 @@ import { useSite } from "./siteContext";
 export function SitePageHead({ title, intro }: { title: string; intro?: string }) {
   return (
     <>
-      <h1 className="clan-name site-heading text-3xl font-bold md:text-4xl">{title}</h1>
-      {intro && <p className="mb-6 mt-2 max-w-2xl text-muted-foreground">{intro}</p>}
+      <RevealHeading as="h1" className="clan-name site-heading text-3xl font-bold md:text-4xl">
+        {title}
+      </RevealHeading>
+      {intro && (
+        <Reveal className="mb-6 mt-2 max-w-2xl text-muted-foreground">
+          <p>{intro}</p>
+        </Reveal>
+      )}
     </>
   );
 }

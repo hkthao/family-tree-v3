@@ -187,6 +187,69 @@
       .step p { color: hsl(var(--muted-fg)); margin-top: .5rem; font-size: 1.02rem; }
       .step .bar { width: 46px; height: 3px; background: hsl(var(--accent)/.5); border-radius: 2px; margin: 1rem auto 0; }
 
+      /* Hiệu ứng hiện chữ: từng chữ của tiêu đề hiện mờ nhoè + trồi lên lần lượt khi cuộn tới (JS bên dưới tách chữ). */
+      .rv-word { display: inline-block; opacity: 0; filter: blur(5px); transform: translateY(.35em); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
+      [data-in] .rv-word { opacity: 1; filter: none; transform: none; }
+      .accent .rv-word { transition-delay: calc(var(--i, 0) * 70ms + .15s); }
+      /* Ba bước dạng đường uốn — mobile-first: một cột, đường dọc bên trái; từ 820px xen kẽ trái–phải quanh trục giữa */
+      .zz { position: relative; margin-top: 2.4rem; --axis: 56px; --dot: 42px; }
+      .zz-list { list-style: none; position: relative; }
+      .zz-row { display: grid; grid-template-columns: var(--axis) minmax(0,1fr); grid-template-areas: "axis body" "axis media"; row-gap: 1rem; column-gap: .5rem; align-items: start; padding-block: 1.4rem; }
+      .zz-axis { grid-area: axis; position: relative; align-self: stretch; }
+      .zz-dot { position: absolute; top: 1.1rem; left: 50%; width: var(--dot); height: var(--dot); transform: translate(-50%,0); display: grid; place-items: center; }
+      .zz-row:nth-child(odd) .zz-dot { left: 42%; }
+      .zz-row:nth-child(even) .zz-dot { left: 58%; }
+      .zz-seal { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: 700 1.05rem/1 "Noto Serif", serif; background: hsl(var(--card)); color: hsl(var(--muted-fg)); border: 1.5px dashed hsl(var(--border)); transform: scale(.82); transition: all .5s cubic-bezier(.22,1,.36,1); }
+      .zz-row.on .zz-seal { background: radial-gradient(circle at 34% 30%, hsl(var(--primary)/.8), hsl(var(--primary)) 65%); color: hsl(var(--primary-fg)); border: 1.5px solid hsl(var(--primary)); transform: scale(1) rotate(-6deg); box-shadow: 0 0 0 4px hsl(var(--bg)), 0 10px 20px -8px hsl(var(--primary)/.6); animation: zz-stamp .7s cubic-bezier(.3,1.4,.5,1) both; }
+      .zz-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid hsl(var(--accent)); opacity: 0; }
+      .zz-row.on .zz-dot::after { animation: zz-ring 1.2s cubic-bezier(.22,1,.36,1) .25s; }
+      @keyframes zz-stamp { 0% { transform: scale(1.7) rotate(-14deg); opacity: 0; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+      @keyframes zz-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+      .zz-media { grid-area: media; position: relative; margin: 0; isolation: isolate; --fx: 1; min-width: 0; }
+      .zz-media img { width: 100%; height: auto; border-radius: 12px; border: 1px solid hsl(var(--border)); box-shadow: 0 18px 32px -16px hsl(var(--fg)/.28); opacity: 0; transform: translate(calc(var(--fx) * 28px), 14px) scale(.96); transition: opacity .9s cubic-bezier(.22,1,.36,1) .1s, transform 1.1s cubic-bezier(.22,1,.36,1) .1s; }
+      .zz-row.on .zz-media img { opacity: 1; transform: none; }
+      .zz-halo { position: absolute; inset: -8% -6%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, hsl(var(--accent)/.22), transparent); opacity: 0; transition: opacity 1.4s ease; }
+      .zz-row.on .zz-halo { opacity: 1; }
+      .zz-body { grid-area: body; position: relative; text-align: left; min-width: 0; padding-top: .3rem; }
+      .zz-no { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: hsl(var(--accent)); }
+      .zz-body h3 { font-size: 1.3rem; font-weight: 600; margin-top: .35rem; }
+      .zz-flourish { display: block; width: 40px; height: 3px; border-radius: 2px; background: hsl(var(--accent)/.55); margin: .7rem 0; transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.22,1,.36,1) .3s; }
+      .zz-row.on .zz-flourish { transform: scaleX(1); }
+      .zz-body p { color: hsl(var(--muted-fg)); font-size: 1rem; }
+      .zz-body ul { list-style: none; margin-top: .7rem; display: grid; gap: .3rem; font-size: .95rem; }
+      .zz-body li::before { content: "◆ "; color: hsl(var(--accent)); font-size: .7em; }
+      .zz-body > *:not(.zz-numeral) { opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+      .zz-row.on .zz-body > *:not(.zz-numeral) { opacity: 1; transform: none; }
+      .zz-row.on .zz-body > :nth-child(2) { transition-delay: .08s; }
+      .zz-row.on .zz-body > :nth-child(4) { transition-delay: .16s; }
+      .zz-row.on .zz-body > :nth-child(5) { transition-delay: .24s; }
+      .zz-numeral { position: absolute; z-index: -1; top: -.6rem; right: 0; font: 700 4.5rem/1 "Noto Serif", serif; color: hsl(var(--primary)/.07); pointer-events: none; }
+      .zz-curve { position: absolute; inset: 0; left: 0; width: var(--axis); pointer-events: none; }
+      .zz-curve svg { width: 100%; height: 100%; overflow: visible; display: block; }
+      .zz-ghost { fill: none; stroke: hsl(var(--border)); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      .zz-draw { fill: none; stroke: hsl(var(--primary)); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      .zz-tip { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: hsl(var(--accent)); box-shadow: 0 0 12px 3px hsl(var(--accent)/.7); opacity: 0; transition: opacity .4s; }
+      @media (min-width: 820px) {
+        .zz { --axis: 120px; --dot: 48px; margin-top: 3.4rem; }
+        .zz-curve { left: calc(50% - var(--axis) / 2); }
+        .zz-row { grid-template-columns: minmax(0,1fr) var(--axis) minmax(0,1fr); grid-template-areas: "body axis media"; align-items: center; column-gap: 1.6rem; row-gap: 0; padding-block: 1.6rem; }
+        .zz-row:nth-child(2n) { grid-template-areas: "media axis body"; }
+        .zz-row:nth-child(n) .zz-dot { top: 50%; transform: translate(-50%,-50%); }
+        .zz-row:nth-child(odd) .zz-dot { left: 30%; }
+        .zz-row:nth-child(even) .zz-dot { left: 70%; }
+        .zz-seal { font-size: 1.2rem; }
+        .zz-row:nth-child(even) .zz-media { --fx: -1; }
+        .zz-media img { transform: translate(calc(var(--fx) * 48px), 18px) scale(.95); }
+        .zz-body { padding-top: 0; }
+        .zz-row:nth-child(odd) .zz-body { text-align: right; }
+        .zz-row:nth-child(odd) .zz-flourish { margin-left: auto; transform-origin: right; }
+        .zz-body h3 { font-size: 1.5rem; }
+        .zz-numeral { top: -1.2rem; font-size: 6rem; }
+        .zz-row:nth-child(odd) .zz-numeral { right: 0; }
+        .zz-row:nth-child(even) .zz-numeral { right: auto; left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) { .zz-media img, .zz-body > *:not(.zz-numeral) { opacity: 1 !important; transform: none !important; } .zz-flourish { transform: none !important; } .zz-seal { transform: none; } }
+
       /* Editorial rows */
       .row { display: grid; grid-template-columns: 1fr; gap: 2.4rem; align-items: center; }
       @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: stretch; } .row.flip .row-text { order: 2; } .row-text { align-self: center; } }
@@ -517,10 +580,25 @@
           <h2 class="h-sec">Cả họ cùng làm — chỉ ba bước</h2>
           <p class="lead">Bạn không phải ngồi nhập hàng nghìn người một mình. Khởi tạo, mời cả họ, rồi cây gia phả tự lớn lên.</p>
         </div>
-        <div class="wrap steps">
-          <div class="step reveal"><div class="n">1</div><h3>Tạo dòng họ</h3><p>Lập dòng họ trong vài phút, thêm cụ tổ và vài đời đầu bạn nhớ. Không cần đầy đủ ngay.</p><div class="bar"></div></div>
-          <div class="step reveal"><div class="n">2</div><h3>Mời cả họ cùng góp</h3><p>Gửi link qua Zalo hay Facebook — người nhận <b>không cần tài khoản</b> vẫn góp được câu chuyện, ảnh cũ, thông tin nhánh nhà mình. Người lớn tuổi chỉ cần nói, không phải gõ.</p><div class="bar"></div></div>
-          <div class="step reveal"><div class="n">3</div><h3>Lưu giữ cho muôn đời</h3><p>Cây nhiều đời dần hoàn chỉnh, in thành sổ gia phả, treo phả đồ ở từ đường, quét QR ở mộ phần — được sao lưu an toàn, không lo thất lạc.</p><div class="bar"></div></div>
+        <div class="wrap zz" id="zz">
+          <div class="zz-curve" aria-hidden="true"><svg preserveAspectRatio="none"><path class="zz-ghost"/><path class="zz-draw"/></svg><span class="zz-tip"></span></div>
+          <ol class="zz-list">
+            <li class="zz-row">
+              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-tong-quan.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Màn hình tổng quan dòng họ" /></figure>
+              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">1</span></span></div>
+              <div class="zz-body"><span class="zz-no">Bước 01</span><h3>Tạo dòng họ</h3><span class="zz-flourish" aria-hidden="true"></span><p>Lập dòng họ trong vài phút, thêm cụ tổ và vài đời đầu bạn nhớ. Không cần đầy đủ ngay.</p><ul><li>Thêm cụ tổ và vài đời đầu</li><li>Hoàn thiện dần theo thời gian</li></ul><span class="zz-numeral" aria-hidden="true">01</span></div>
+            </li>
+            <li class="zz-row">
+              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-danh-ba.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Danh bạ thành viên dòng họ" /></figure>
+              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">2</span></span></div>
+              <div class="zz-body"><span class="zz-no">Bước 02</span><h3>Mời cả họ cùng góp</h3><span class="zz-flourish" aria-hidden="true"></span><p>Gửi link qua Zalo hay Facebook — người nhận <b>không cần tài khoản</b> vẫn góp được câu chuyện, ảnh cũ, thông tin nhánh nhà mình. Người lớn tuổi chỉ cần nói, không phải gõ.</p><ul><li>Mời bằng một đường link</li><li>Mỗi người bổ sung hồ sơ của mình</li></ul><span class="zz-numeral" aria-hidden="true">02</span></div>
+            </li>
+            <li class="zz-row">
+              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-cay-gia-pha.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Cây gia phả nhiều đời" /></figure>
+              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">3</span></span></div>
+              <div class="zz-body"><span class="zz-no">Bước 03</span><h3>Lưu giữ cho muôn đời</h3><span class="zz-flourish" aria-hidden="true"></span><p>Cây nhiều đời dần hoàn chỉnh, in thành sổ gia phả, treo phả đồ ở từ đường, quét QR ở mộ phần — được sao lưu an toàn, không lo thất lạc.</p><ul><li>In thành sổ gia phả</li><li>QR ở mộ phần, phả đồ ở từ đường</li></ul><span class="zz-numeral" aria-hidden="true">03</span></div>
+            </li>
+          </ol>
         </div>
         <div class="wrap center" style="margin-top:3rem">
           <a class="btn btn-primary reveal" data-cta="mid" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=mid"><svg class="ico"><use href="#i-arrow"/></svg>Bắt đầu dòng họ của bạn</a>
@@ -762,6 +840,103 @@
       })();
     </script>
   
+    <script>
+      // Ba bước dạng đường uốn: dựng đường cong qua các con dấu, vẽ dần theo cuộn trang, đánh dấu bước đang tới.
+      (function () {
+        var root = document.getElementById("zz");
+        if (!root || !root.querySelector) return;
+        var rows = [].slice.call(root.querySelectorAll(".zz-row"));
+        var curve = root.querySelector(".zz-curve");
+        var ghost = root.querySelector(".zz-ghost");
+        var draw = root.querySelector(".zz-draw");
+        var tip = root.querySelector(".zz-tip");
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var len = 0;
+        function build() {
+          var cr = curve.getBoundingClientRect();
+          if (!cr.width || !cr.height) return;
+          var pts = rows.map(function (r) {
+            var d = r.querySelector(".zz-dot").getBoundingClientRect();
+            return { x: d.left + d.width / 2 - cr.left, y: d.top + d.height / 2 - cr.top };
+          });
+          var first = { x: pts[0].x, y: 0 }, last = { x: pts[pts.length - 1].x, y: cr.height };
+          var all = [first].concat(pts, [last]);
+          var d = "M" + all[0].x + " " + all[0].y;
+          for (var i = 1; i < all.length; i++) {
+            var p = all[i - 1], q = all[i], my = (p.y + q.y) / 2;
+            d += " C" + p.x + " " + my + " " + q.x + " " + my + " " + q.x + " " + q.y;
+          }
+          curve.firstElementChild.setAttribute("viewBox", "0 0 " + cr.width + " " + cr.height);
+          ghost.setAttribute("d", d); draw.setAttribute("d", d);
+          len = draw.getTotalLength();
+          draw.style.strokeDasharray = len;
+          update();
+        }
+        function update() {
+          if (!len) return;
+          var cr = curve.getBoundingClientRect();
+          var vh = window.innerHeight, mark = vh * 0.6;
+          var atEnd = vh + window.scrollY >= document.documentElement.scrollHeight - 4;
+          var prog = still || atEnd ? 1 : Math.max(0, Math.min(1, (mark - cr.top) / cr.height));
+          draw.style.strokeDashoffset = len * (1 - prog);
+          var pt = draw.getPointAtLength(len * prog);
+          var sx = cr.width / (curve.firstElementChild.viewBox.baseVal.width || cr.width);
+          tip.style.transform = "translate(" + pt.x * sx + "px," + pt.y + "px)";
+          tip.style.opacity = prog > 0 && prog < 1 && !still && !atEnd ? 1 : 0;
+          rows.forEach(function (r) {
+            var d = r.querySelector(".zz-dot").getBoundingClientRect();
+            if (still || atEnd || d.top + d.height / 2 < mark) r.classList.add("on");
+            else r.classList.remove("on");
+          });
+        }
+        var raf = 0;
+        function tick() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }
+        window.addEventListener("scroll", tick, { passive: true });
+        window.addEventListener("resize", function () { build(); });
+        window.addEventListener("load", build);
+        build();
+      })();
+    </script>
+    <script>
+      // Hiệu ứng hiện chữ cho tiêu đề (h1, h2): tách từng chữ thành span, thêm data-in khi tiêu đề vào khung nhìn.
+      // Bỏ qua hoàn toàn nếu máy bật "giảm chuyển động" hoặc không có IntersectionObserver: tiêu đề giữ nguyên, không bao giờ bị ẩn.
+      (function () {
+        try {
+          if (!("IntersectionObserver" in window)) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var heads = [].slice.call(document.querySelectorAll("main h1, main h2"));
+          heads.forEach(function (h) {
+            var n = 0;
+            var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+            var nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(function (tn) {
+              var parts = tn.nodeValue.split(/(\s+)/);
+              var frag = document.createDocumentFragment();
+              parts.forEach(function (p) {
+                if (!p) return;
+                if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+                var sp = document.createElement("span");
+                sp.className = "rv-word";
+                sp.style.setProperty("--i", Math.min(n++, 14));
+                sp.textContent = p;
+                frag.appendChild(sp);
+              });
+              tn.parentNode.replaceChild(frag, tn);
+            });
+          });
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
+            });
+          }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+          heads.forEach(function (h) { io.observe(h); });
+        } catch (e) {
+          /* hiệu ứng chỉ là trang trí: lỗi thì để tiêu đề hiện bình thường */
+          document.querySelectorAll(".rv-word").forEach(function (w) { w.style.cssText = "opacity:1;filter:none;transform:none"; });
+        }
+      })();
+    </script>
     <script>
       // Đo hành vi trên landing. Không có gì ở đây được phép làm vỡ trang:
       // Umami chặn bởi adblock là chuyện thường, nên mọi lời gọi đều bọc

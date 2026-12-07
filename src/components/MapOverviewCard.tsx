@@ -9,7 +9,7 @@ import {
   IconScroll,
   IconUsers,
 } from "@/components/icons";
-import { ProvinceMap } from "@/components/ProvinceMap";
+import { ClanMapSummary } from "@/components/ClanMapSummary";
 import { SectionCard } from "@/components/SectionCard";
 import { useClanContext } from "@/hooks/useClanContext";
 import { isFeatureEnabled } from "@/lib/clanFeatures";
@@ -58,9 +58,6 @@ export function MapOverviewCard({ clanId }: { clanId: string }) {
     provinces.find((p) => p.code === code)?.name ?? code;
 
   const people = stats?.people ?? {};
-  const top = Object.entries(people)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3);
   const nothing =
     !!stats &&
     layers.every((l) => (stats.total[l] ?? 0) - (stats.missing[l] ?? 0) <= 0);
@@ -82,20 +79,12 @@ export function MapOverviewCard({ clanId }: { clanId: string }) {
       {!stats ? (
         <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
       ) : (
-        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,15rem)_1fr]">
-          {/* Bản đồ thu nhỏ: bấm là vào trang bản đồ đầy đủ. */}
-          <div className="mx-auto w-full max-w-[15rem]">
-            <ProvinceMap
-              counts={people}
-              selected={null}
-              onSelect={() => navigate(full)}
-              unit={t`người`}
-              className="h-auto max-h-72 w-full"
-            />
-          </div>
-
-          <div className="space-y-3">
-            {/* Số liệu từng lớp: đã có khu vực / tổng. */}
+        <ClanMapSummary
+          people={people}
+          nameOf={nameOf}
+          onSelect={() => navigate(full)}
+          before={
+            /* Số liệu từng lớp: đã có khu vực / tổng. */
             <div className="flex flex-wrap gap-2">
               {layers.map((l) => {
                 const Ic = ICON[l];
@@ -112,46 +101,18 @@ export function MapOverviewCard({ clanId }: { clanId: string }) {
                 );
               })}
             </div>
-
-            {nothing ? (
-              <p className="text-sm text-muted-foreground">
-                <Trans>
+          }
+          emptyHint={
+            nothing ? (
+              <Trans>
                 Chưa có dữ liệu khu vực. Nhập
                 <strong>"Nơi ở hiện tại"</strong> cho từng người trong Danh
                 bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện
                 lên bản đồ.
-                </Trans>
-              </p>
-            ) : (
-              <div>
-                <p className="mb-1.5 text-sm font-medium">{t`Con cháu nhiều nhất ở`}</p>
-                <ol className="space-y-1 text-sm">
-                  {top.map(([code, n], i) => (
-                    <li
-                      key={code}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <span className="truncate">
-                        <span className="mr-2 text-muted-foreground">
-                          {i + 1}.
-                        </span>
-                        {nameOf(code)}
-                      </span>
-                      <span className="shrink-0 tabular-nums text-muted-foreground">
-                        <Trans>
-                        {n} người
-                        </Trans>
-                      </span>
-                    </li>
-                  ))}
-                  {top.length === 0 && (
-                    <li className="text-muted-foreground">{t`Chưa có.`}</li>
-                  )}
-                </ol>
-              </div>
-            )}
-          </div>
-        </div>
+              </Trans>
+            ) : undefined
+          }
+        />
       )}
     </SectionCard>
   );

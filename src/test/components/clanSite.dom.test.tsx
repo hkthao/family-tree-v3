@@ -784,10 +784,10 @@ describe("ảnh ghép ở trang chủ", () => {
     expect(await screen.findByText("Ảnh của họ")).toBeInTheDocument();
     expect(screen.getByText("Mỗi người một mảnh")).toBeInTheDocument();
     expect(screen.getByText("1 người đã góp mảnh ảnh")).toBeInTheDocument();
-    expect(screen.getByAltText("Ông")).toHaveAttribute(
-      "src",
-      "https://a.vn/1.jpg",
-    );
+    // Mảnh ảnh vẽ bằng SVG <image> (MosaicBoard): link ảnh ở href, chú thích ở <title> con (getByTitle của testing-library không nhận <title> lồng trong <image>).
+    const img = document.querySelector("image");
+    expect(img).toHaveAttribute("href", "https://a.vn/1.jpg");
+    expect(img?.querySelector("title")?.textContent).toBe("Ông");
   });
 });
 

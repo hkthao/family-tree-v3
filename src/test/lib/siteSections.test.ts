@@ -48,6 +48,10 @@ describe("buildSiteMenu", () => {
     expect(
       pages(buildSiteMenu(["board", "events", "heritage", "graves", "honor"], { canContribute: true })),
     ).toEqual(["home", "board", "tree", "events", "group:heritage+graves+honor", "contribute"]);
+    // Bật thêm dịp lễ và dòng thời gian: gom vào hai nhóm thả xuống để menu không vỡ dòng.
+    expect(
+      pages(buildSiteMenu(["board", "events", "occasions", "timeline", "heritage", "graves", "honor"], { canContribute: true })),
+    ).toEqual(["home", "board", "tree", "group:events+occasions", "group:heritage+timeline+graves+honor", "contribute"]);
   });
 
   it("không bật gì: chỉ Trang chủ và Cây", () => {

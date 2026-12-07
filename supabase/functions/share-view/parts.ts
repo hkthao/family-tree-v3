@@ -98,6 +98,8 @@ export async function handlePart(
       return on("info") ? info(ctx) : off();
     case "stats":
       return stats(ctx);
+    case "timeline":
+      return on("timeline") ? timeline(ctx) : off();
     case "map":
       return on("map") ? mapCounts(ctx) : off();
     case "person":
@@ -408,12 +410,17 @@ async function info(ctx: PartCtx): Promise<PartResult> {
  * cây con (người gốc + con cháu + vợ/chồng) nên đếm từ payload ra thấp hơn số thật. Chỉ trả hai con số tổng hợp, không lộ ai.
  */
 async function stats(ctx: PartCtx): Promise<PartResult> {
-  const [{ count, error }, { data: top }] = await Promise.all([
+  const base = () =>
     ctx.sb
       .from("persons")
       .select("id", { count: "exact", head: true })
       .eq("clan_id", ctx.clanId)
-      .is("deleted_at", null),
+      .is("deleted_at", null);
+  const [all, male, female, living, { data: top }] = await Promise.all([
+    base(),
+    base().eq("gender", "M"),
+    base().eq("gender", "F"),
+    base().eq("is_living", true),
     ctx.sb
       .from("persons")
       .select("generation")
@@ -423,11 +430,47 @@ async function stats(ctx: PartCtx): Promise<PartResult> {
       .order("generation", { ascending: false })
       .limit(1),
   ]);
-  if (error) return fail(500, error.message);
+  if (all.error) return fail(500, all.error.message);
+  const total = all.count ?? 0;
+  // Số người theo đời (chỉ số đếm, không tên): đọc cột generation rồi gom nhóm.
+  const gens = await fetchAllRows<{ generation: number | null }>((from, to) =>
+    ctx.sb
+      .from("persons")
+      .select("generation")
+      .eq("clan_id", ctx.clanId)
+      .is("deleted_at", null)
+      .not("generation", "is", null)
+      .order("id", { ascending: true })
+      .range(from, to),
+  );
+  const byGen = new Map<number, number>();
+  for (const r of gens.data)
+    if (r.generation != null)
+      byGen.set(r.generation, (byGen.get(r.generation) ?? 0) + 1);
   return ok({
-    total: count ?? 0,
+    by_generation: [...byGen.entries()].sort((a, b) => a[0] - b[0]),
+    total,
     max_generation: (top?.[0]?.generation as number | null) ?? null,
+    male: male.count ?? 0,
+    female: female.count ?? 0,
+    living: living.count ?? 0,
+    deceased: Math.max(0, total - (living.count ?? 0)),
   });
+}
+
+// ─── Dòng thời gian (poster dòng họ: các mốc on_clan) ───────────────
+
+async function timeline(ctx: PartCtx): Promise<PartResult> {
+  const { data, error } = await ctx.sb
+    .from("clan_timeline_milestones")
+    .select("id, era, year, sort_order, title, body, icon_key, image_url, context_title, context_body")
+    .eq("clan_id", ctx.clanId)
+    .eq("on_clan", true)
+    .order("year", { ascending: true })
+    .order("sort_order", { ascending: true })
+    .limit(300);
+  if (error) return fail(500, error.message);
+  return ok({ items: data ?? [] });
 }
 
 // ─── Bảng tin ──────────────────────────────────────────────────────

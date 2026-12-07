@@ -116,7 +116,8 @@ export function MosaicBoard({
   };
 
   const cells = Array.from({ length: total }, (_, i) => i);
-  const m = CELL * TAB_MARGIN;
+  // Lề chừa cho răng cưa chỉ cần ở dạng puzzle; dạng lưới không có răng nên ảnh phủ kín khung.
+  const m = variant === "puzzle" ? CELL * TAB_MARGIN : 0;
 
   const renderTile = (t: MosaicTile) => {
     const r = Math.floor(t.position / cols);
@@ -161,7 +162,10 @@ export function MosaicBoard({
               preserveAspectRatio="xMidYMid slice"
               // Phủ một tông ấm chung lên mọi ảnh để các mảnh hài hoà.
               style={{ filter: TILE_FILTER }}
-            />
+            >
+              {/* Chú thích: tooltip khi rê chuột và nhãn cho trình đọc màn hình. */}
+              {t.caption && <title>{t.caption}</title>}
+            </image>
           )}
         </g>
         {variant === "puzzle" ? (

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { IconTrash, IconUpload } from "@/components/icons";
+import { AvatarCropDialog } from "@/components/AvatarCropDialog";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,7 @@ export function PhotoUploadField({
   const [stats, setStats] = useState<{ bytes: number } | null>(null);
   const [progress, setProgress] = useState<UploadProgress | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [cropping, setCropping] = useState<File | null>(null);
 
   const { data: signedUrl } = useQuery({
     queryKey: ["signed-photo", personId, photoPath],
@@ -118,6 +120,20 @@ export function PhotoUploadField({
 
   return (
     <div className="space-y-3">
+      {cropping && (
+        <AvatarCropDialog
+          file={cropping}
+          onCancel={() => setCropping(null)}
+          onConfirm={(f) => {
+            setCropping(null);
+            uploadM.mutate(f);
+          }}
+          onUnreadable={(f) => {
+            setCropping(null);
+            uploadM.mutate(f);
+          }}
+        />
+      )}
       <div className="flex flex-col items-start gap-3">
         {photoPath && signedUrl ? (
           <img
@@ -138,7 +154,7 @@ export function PhotoUploadField({
           className="sr-only"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) uploadM.mutate(file);
+            if (file) setCropping(file);
             e.target.value = "";
           }}
         />

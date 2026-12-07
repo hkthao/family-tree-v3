@@ -28,7 +28,14 @@ function CornerL({ className, d }: { className: string; d: string }) {
  * (`--tree-card-*`, tự đổi theo sáng/tối), viền đỏ rượu vang bo 4px, đường chỉ vàng
  * bên trong và bốn góc chữ L vàng.
  */
-export function MosaicFrame({ children }: { children: ReactNode }) {
+export function MosaicFrame({
+  children,
+  wide = false,
+}: {
+  children: ReactNode;
+  /** true = rộng hết khung chứa (trang chia sẻ); mặc định giới hạn 5xl và căn giữa (trong app). */
+  wide?: boolean;
+}) {
   const card = {
     background: "var(--tree-card-male)",
     color: "var(--tree-card-text)",
@@ -37,7 +44,7 @@ export function MosaicFrame({ children }: { children: ReactNode }) {
   } as const;
 
   return (
-    <figure className="mx-auto w-full max-w-5xl">
+    <figure className={wide ? "w-full" : "mx-auto w-full max-w-5xl"}>
       <div className="relative p-5 shadow-md sm:p-7" style={card}>
         {/* Đường chỉ vàng bên trong */}
         <div

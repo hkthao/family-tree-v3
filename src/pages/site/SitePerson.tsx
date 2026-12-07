@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { RevealHeading } from "@/components/site/Reveal";
 import { HistoricalPersonSections } from "@/components/HistoricalPersonSections";
 import { IconArrowLeft, IconCalendar, IconCopy, IconGrave, IconMapPin, IconShare2, IconTree, IconUser } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -48,7 +49,7 @@ function Card({ title, children, className }: { title?: string; children: ReactN
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="clan-name site-heading mb-3.5 text-2xl font-bold">{title}</h2>
+      <RevealHeading as="h2" className="clan-name site-heading mb-3.5 text-2xl font-bold">{title}</RevealHeading>
       {children}
     </section>
   );

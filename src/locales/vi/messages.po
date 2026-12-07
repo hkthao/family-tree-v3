@@ -807,8 +807,7 @@ msgstr "{mins} phút trước"
 msgid "{n} đóng góp"
 msgstr "{n} đóng góp"
 
-#: src/components/MapOverviewCard.tsx
-#: src/pages/site/SiteHome.tsx
+#: src/components/ClanMapSummary.tsx
 msgid "{n} người"
 msgstr "{n} người"
 
@@ -1520,7 +1519,7 @@ msgstr "Áp cho avatar của mọi thành viên trong họ."
 msgid "Áp dụng"
 msgstr "Áp dụng"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
 msgstr "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
 
@@ -2077,10 +2076,6 @@ msgstr "Bắt buộc"
 msgid "Bật chế độ nối: nhấp lần lượt hai thẻ"
 msgstr "Bật chế độ nối: nhấp lần lượt hai thẻ"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Bật công tắc ở trên rồi bấm Xem thử."
-msgstr "Bật công tắc ở trên rồi bấm Xem thử."
-
 #: src/lib/tipCatalogue.ts
 msgid "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
 msgstr "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
@@ -2448,7 +2443,7 @@ msgstr "Cả họ theo dõi sẽ được nhắc trước (xem ở Sự kiện).
 msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 msgstr "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
 msgstr "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
 
@@ -2693,6 +2688,11 @@ msgstr "Cảm ơn bạn. Phản hồi đã ghi nhận. Nếu để lại liên l
 msgid "Cảm ơn cả nhà"
 msgstr "Cảm ơn cả nhà"
 
+#: src/components/AvatarCropDialog.tsx
+#: src/components/AvatarCropDialog.tsx
+msgid "Căn ảnh đại diện"
+msgstr "Căn ảnh đại diện"
+
 #: src/lib/clanHubs.ts
 #: src/lib/quickCatalog.tsx
 msgid "Cần bổ sung"
@@ -2840,6 +2840,7 @@ msgid "Câu chuyện"
 msgstr "Câu chuyện"
 
 #: src/pages/clan/TimelineDetail.tsx
+#: src/pages/site/SiteTimeline.tsx
 msgid "Câu chuyện dòng họ qua các thế hệ."
 msgstr "Câu chuyện dòng họ qua các thế hệ."
 
@@ -3561,6 +3562,10 @@ msgstr "Chờ xác nhận"
 msgid "Chờ xác nhận · {0} gợi ý"
 msgstr "Chờ xác nhận · {0} gợi ý"
 
+#: src/components/SeasonThemeFields.tsx
+msgid "Chọn \"Tự động\" hoặc \"Luôn bật\" rồi bấm Xem thử."
+msgstr "Chọn \"Tự động\" hoặc \"Luôn bật\" rồi bấm Xem thử."
+
 #. placeholder {0}: person.full_name
 #. placeholder {0}: row.full_name
 #: src/pages/clan/People.tsx
@@ -4138,6 +4143,10 @@ msgstr "Chưa có mốc nào cho người này."
 msgid "Chưa có mốc nào được thêm."
 msgstr "Chưa có mốc nào được thêm."
 
+#: src/pages/site/SiteTimeline.tsx
+msgid "Chưa có mốc nào."
+msgstr "Chưa có mốc nào."
+
 #: src/components/TimelineOverviewCard.tsx
 msgid "Chưa có mốc nào. Kể câu chuyện dòng họ qua các thế hệ bằng một poster có sẵn mẫu, chọn là xong."
 msgstr "Chưa có mốc nào. Kể câu chuyện dòng họ qua các thế hệ bằng một poster có sẵn mẫu, chọn là xong."
@@ -4241,7 +4250,7 @@ msgstr "Chưa có việc nào giao cho bạn."
 msgid "Chưa có vợ / chồng."
 msgstr "Chưa có vợ / chồng."
 
-#: src/components/MapOverviewCard.tsx
+#: src/components/ClanMapSummary.tsx
 msgid "Chưa có."
 msgstr "Chưa có."
 
@@ -4696,8 +4705,7 @@ msgstr "Con cháu học hành, đỗ đạt"
 msgid "Con cháu khắp nơi về họp mặt, cùng tưởng nhớ tổ tiên."
 msgstr "Con cháu khắp nơi về họp mặt, cùng tưởng nhớ tổ tiên."
 
-#: src/components/MapOverviewCard.tsx
-#: src/pages/site/SiteHome.tsx
+#: src/components/ClanMapSummary.tsx
 msgid "Con cháu nhiều nhất ở"
 msgstr "Con cháu nhiều nhất ở"
 
@@ -4762,6 +4770,10 @@ msgstr "Còn nhiều trang trống"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Con rể"
 msgstr "Con rể"
+
+#: src/pages/site/SiteHome.tsx
+msgid "còn sống"
+msgstr "còn sống"
 
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributionDiffView.tsx
@@ -5358,6 +5370,7 @@ msgstr "Đã loại khỏi danh sách"
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Đã lưu"
 msgstr "Đã lưu"
@@ -6320,6 +6333,7 @@ msgstr "Đang loại…"
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/Settings.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Đang lưu…"
 msgstr "Đang lưu…"
@@ -6610,6 +6624,7 @@ msgstr "đang tải…"
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePost.tsx
 #: src/pages/site/SitePost.tsx
+#: src/pages/site/SiteTimeline.tsx
 msgid "Đang tải…"
 msgstr "Đang tải…"
 
@@ -6649,10 +6664,6 @@ msgstr "Đang tạo PDF…"
 #: src/pages/Signup.tsx
 msgid "Đang tạo…"
 msgstr "Đang tạo…"
-
-#: src/components/SeasonThemeCard.tsx
-msgid "Đang tắt"
-msgstr "Đang tắt"
 
 #: src/pages/admin/Config.tsx
 msgid "Đang tắt với mọi người"
@@ -6709,7 +6720,7 @@ msgstr "Đang xác nhận…"
 msgid "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
 msgstr "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Đang xem thử giao diện Tết trên thiết bị này"
 msgstr "Đang xem thử giao diện Tết trên thiết bị này"
 
@@ -7109,7 +7120,6 @@ msgstr "di sản"
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/site/ClanSiteLayout.tsx
-#: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteHeritageItem.tsx
 #: src/pages/site/SiteSearch.tsx
 msgid "Di sản"
@@ -7400,6 +7410,7 @@ msgstr "Đời {0}"
 msgid "Đời {dispGen}"
 msgstr "Đời {dispGen}"
 
+#: src/components/ClanStatsPanel.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePerson.tsx
@@ -7449,7 +7460,7 @@ msgstr "Đời đông nhất"
 msgid "Đổi email"
 msgstr "Đổi email"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Đổi lại ở Tài khoản › Giao diện Tết."
 msgstr "Đổi lại ở Tài khoản › Giao diện Tết."
 
@@ -7494,7 +7505,7 @@ msgstr "Đổi tên cây"
 msgid "Đời thứ {0}"
 msgstr "Đời thứ {0}"
 
-#. placeholder {0}: pct(n, counts.total)
+#. placeholder {0}: pct(n, total)
 #: src/components/ClanStatsPanel.tsx
 msgid "Đời thứ {gen}: {n} người ({0})"
 msgstr "Đời thứ {gen}: {n} người ({0})"
@@ -7849,12 +7860,16 @@ msgid "dòng thời gian"
 msgstr "dòng thời gian"
 
 #: src/components/HomeCustomizeDrawer.tsx
+#: src/components/ShareSectionsCard.tsx
 #: src/components/timeline/PersonTimelineCard.tsx
 #: src/components/TimelineOverviewCard.tsx
 #: src/lib/clanHubs.ts
 #: src/pages/clan/TimelineDetail.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/TimelineList.tsx
+#: src/pages/site/ClanSiteLayout.tsx
+#: src/pages/site/SiteTimeline.tsx
+#: src/pages/site/SiteTimeline.tsx
 msgid "Dòng thời gian"
 msgstr "Dòng thời gian"
 
@@ -7933,6 +7948,14 @@ msgstr "Dừng & nghe lại"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Dùng ảnh của đóng góp này làm ảnh chân dung trên cây và hồ sơ."
 msgstr "Dùng ảnh của đóng góp này làm ảnh chân dung trên cây và hồ sơ."
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Dùng ảnh gốc"
+msgstr "Dùng ảnh gốc"
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Dùng ảnh này"
+msgstr "Dùng ảnh này"
 
 #: src/pages/clan/Merge.tsx
 msgid "Dùng cặp này"
@@ -8390,12 +8413,15 @@ msgstr "Giao diện sáng"
 msgid "Giao diện Tết"
 msgstr "Giao diện Tết"
 
-#: src/components/SeasonThemeCard.tsx
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
+msgid "Giao diện theo dịp"
+msgstr "Giao diện theo dịp"
+
+#: src/components/SeasonThemeFields.tsx
 msgid "Giao diện theo dịp của dòng họ"
 msgstr "Giao diện theo dịp của dòng họ"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Giao diện theo dịp của dòng họ đang tắt"
 msgstr "Giao diện theo dịp của dòng họ đang tắt"
 
@@ -9375,6 +9401,10 @@ msgstr "Hoặc tìm thành viên (có ảnh) để thay…"
 msgid "hoặc xem trang"
 msgstr "hoặc xem trang"
 
+#: src/pages/clan/Settings.tsx
+msgid "Hoàn tác"
+msgstr "Hoàn tác"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hoàn tác (Ctrl+Z)"
 msgstr "Hoàn tác (Ctrl+Z)"
@@ -9611,6 +9641,7 @@ msgstr "Hướng ngang"
 msgid "Hưởng thọ"
 msgstr "Hưởng thọ"
 
+#: src/components/AvatarCropDialog.tsx
 #: src/components/BoardPostForm.tsx
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/components/community/ContributeLinkPanel.tsx
@@ -9774,6 +9805,10 @@ msgstr "Kéo chấm xanh ở hai đầu để nối sang thẻ khác hoặc th�
 #: src/components/gallery/GalleryScene.tsx
 msgid "Kéo chọn màu bất kỳ; hoặc dùng các \"tông phòng\" có sẵn ở trên."
 msgstr "Kéo chọn màu bất kỳ; hoặc dùng các \"tông phòng\" có sẵn ở trên."
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook."
+msgstr "Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook."
 
 #: src/pages/clan/MemoryRoom.tsx
 msgid "Kéo để nhìn quanh · WASD/phím mũi tên (hoặc joystick) để đi · chạm khung để xem ảnh."
@@ -10443,7 +10478,6 @@ msgstr "Không lấy được vị trí (cần cấp quyền)"
 #: src/components/PersonFactsCard.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/components/QuickDateFixSheet.tsx
-#: src/components/SeasonThemeCard.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/SubscriptionSettings.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -11803,8 +11837,7 @@ msgstr "Lúa"
 msgid "Lưới"
 msgstr "Lưới"
 
-#: src/components/SeasonThemeCard.tsx
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Luôn bật"
 msgstr "Luôn bật"
 
@@ -11812,9 +11845,9 @@ msgstr "Luôn bật"
 msgid "Luôn bật (xem thử)"
 msgstr "Luôn bật (xem thử)"
 
-#: src/components/SeasonThemeCard.tsx
-msgid "Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
-msgstr "Luôn dùng giao diện mặc định ban đầu, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
+#: src/components/SeasonThemeFields.tsx
+msgid "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
+msgstr "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
 
 #: src/components/SeasonToggle.tsx
 msgid "Luôn dùng màu thường."
@@ -11938,6 +11971,7 @@ msgstr "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
 #: src/components/ShareSectionsCard.tsx
 #: src/components/SubscriptionSettings.tsx
 #: src/pages/clan/BookInfo.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Lưu thay đổi"
 msgstr "Lưu thay đổi"
@@ -12895,6 +12929,10 @@ msgstr "Muốn lập gia phả cho họ nhà bạn?"
 msgid "Muốn xem thêm, mở"
 msgstr "Muốn xem thêm, mở"
 
+#: src/pages/site/SiteHome.tsx
+msgid "nam"
+msgstr "nam"
+
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
@@ -13469,12 +13507,11 @@ msgstr "Ngôn ngữ giao diện"
 msgid "Ngũ hành {0}"
 msgstr "Ngũ hành {0}"
 
+#: src/components/ClanMapSummary.tsx
 #: src/components/GedcomImport.tsx
-#: src/components/MapOverviewCard.tsx
 #: src/pages/clan/MapStats.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/QrExport.tsx
-#: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/TetSections.tsx
 msgid "người"
@@ -14357,6 +14394,10 @@ msgstr "Nối với dòng họ khác qua một thành viên — admin bên kia p
 msgid "Notify thất bại (tổng)"
 msgstr "Notify thất bại (tổng)"
 
+#: src/pages/site/SiteHome.tsx
+msgid "nữ"
+msgstr "nữ"
+
 #: src/components/ClanStatsPanel.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
@@ -14553,6 +14594,7 @@ msgstr "Phòng ký ức (ảnh 3D)"
 msgid "Phòng ký ức 3D"
 msgstr "Phòng ký ức 3D"
 
+#: src/components/AvatarCropDialog.tsx
 #: src/components/ImageLightbox.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
@@ -14638,6 +14680,10 @@ msgstr "Phút"
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Podcast hôm nay"
 msgstr "Podcast hôm nay"
+
+#: src/components/ShareSectionsCard.tsx
+msgid "Poster các mốc của dòng họ qua các thế hệ (chỉ xem)."
+msgstr "Poster các mốc của dòng họ qua các thế hệ (chỉ xem)."
 
 #: src/pages/admin/Announcements.tsx
 msgid "Public — hiện ở /changelog"
@@ -15249,6 +15295,7 @@ msgstr "Sổ gia phả"
 
 #: src/components/ClanStatsPanel.tsx
 #: src/components/HomeCustomizeDrawer.tsx
+#: src/pages/site/SiteHome.tsx
 msgid "Số liệu dòng họ"
 msgstr "Số liệu dòng họ"
 
@@ -15384,6 +15431,7 @@ msgstr "sự kiện"
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/GoodDays.tsx
+#: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/postUi.tsx
 msgid "Sự kiện"
 msgstr "Sự kiện"
@@ -16034,7 +16082,7 @@ msgstr "Tập sau"
 msgid "Tập trước"
 msgstr "Tập trước"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 #: src/components/SeasonToggle.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -16390,7 +16438,7 @@ msgstr "Tết Dương lịch"
 msgid "Tết Hàn thực"
 msgstr "Tết Hàn thực"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Tết Nguyên Đán"
 msgstr "Tết Nguyên Đán"
 
@@ -18771,7 +18819,7 @@ msgstr "Từ"
 msgid "từ {from}"
 msgstr "từ {from}"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Từ 20/12 đến 10/01 (âm lịch), tự tính theo lịch âm mỗi năm."
 msgstr "Từ 20/12 đến 10/01 (âm lịch), tự tính theo lịch âm mỗi năm."
 
@@ -18783,7 +18831,7 @@ msgstr "Từ bạn ngược lên các đời"
 msgid "Tự bật hình nền theo dịp"
 msgstr "Tự bật hình nền theo dịp"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
 msgstr "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
 
@@ -18808,7 +18856,6 @@ msgstr "Từ chối đóng góp?"
 msgid "Tự chọn theo hình dạng cây"
 msgstr "Tự chọn theo hình dạng cây"
 
-#: src/components/SeasonThemeCard.tsx
 #: src/components/SeasonToggle.tsx
 msgid "Tự động"
 msgstr "Tự động"
@@ -18817,7 +18864,7 @@ msgstr "Tự động"
 msgid "Từ dòng họ:"
 msgstr "Từ dòng họ:"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Tự động theo dịp"
 msgstr "Tự động theo dịp"
 
@@ -19582,8 +19629,8 @@ msgid "Viền avatar cả dòng họ"
 msgstr "Viền avatar cả dòng họ"
 
 #: src/pages/clan/Settings.tsx
-msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
-msgstr "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây, giao diện theo dịp. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+msgstr "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây, giao diện theo dịp. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
 
 #: src/lib/pageTitle.ts
 msgid "Viết bài"
@@ -20064,7 +20111,7 @@ msgstr "Xem thêm {0} sự kiện →"
 msgid "Xem thử gia phả mẫu"
 msgstr "Xem thử gia phả mẫu"
 
-#: src/components/SeasonThemeCard.tsx
+#: src/components/SeasonThemeFields.tsx
 msgid "Xem thử trên thiết bị này"
 msgstr "Xem thử trên thiết bị này"
 

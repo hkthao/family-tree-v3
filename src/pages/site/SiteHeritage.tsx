@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Link } from "react-router-dom";
 
+import { Reveal } from "@/components/site/Reveal";
 import { HERITAGE_CATEGORY_LABEL } from "@/lib/queries/heritage";
 import { fetchSiteHeritage } from "@/lib/queries/site-parts";
 import { sitePagePath } from "@/lib/siteSections";
@@ -29,7 +30,7 @@ export default function SiteHeritage() {
         options={[{ value: "", label: t`Tất cả` }, ...CATEGORIES.map((c) => ({ value: c, label: HERITAGE_CATEGORY_LABEL[c] }))]}
       />
       <ListState loading={isLoading} error={error as Error | null} empty={!data?.items.length} emptyText={t`Chưa có mục di sản nào.`}>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data?.items.map((h) => (
             <Link key={h.id} to={sitePagePath(base, "heritage", h.id)} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary">
               {h.photo_url ? (
@@ -46,7 +47,7 @@ export default function SiteHeritage() {
               </div>
             </Link>
           ))}
-        </div>
+        </Reveal>
         <SitePager page={list.page} pages={list.pages} onPage={list.setPage} />
       </ListState>
     </div>

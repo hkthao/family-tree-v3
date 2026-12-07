@@ -4,8 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { IconCamera } from "@/components/icons";
 import { SectionCard } from "@/components/SectionCard";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
-import { MosaicBoard } from "@/components/mosaic/MosaicBoard";
-import { MosaicFrame } from "@/components/mosaic/MosaicFrame";
+import { MosaicPreview } from "@/components/mosaic/MosaicPreview";
 import { listMosaicSummaries, listMosaicTiles } from "@/lib/queries/mosaics";
 
 import { Trans } from "@lingui/react/macro";
@@ -66,21 +65,13 @@ export function FamilyPhotoCard({
     >
       {latest ? (
         <div className="space-y-2">
-          <MosaicFrame>
-            <MosaicBoard
-              seed={latest.id}
-              variant="grid"
-              cols={latest.cols}
-              slots={latest.slots}
-              tiles={tiles ?? []}
-              arrange={false}
-              canMove={() => false}
-              canAdd={false}
-              onSelect={() => navigate(`${base}/${latest.id}`)}
-              onAdd={() => undefined}
-              onMove={() => undefined}
-            />
-          </MosaicFrame>
+          <MosaicPreview
+            seed={latest.id}
+            cols={latest.cols}
+            slots={latest.slots}
+            tiles={tiles ?? []}
+            onSelect={() => navigate(`${base}/${latest.id}`)}
+          />
           <p className="text-sm">
             <span className="font-medium">{latest.title}</span>
             <span className="text-muted-foreground">

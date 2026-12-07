@@ -101,14 +101,14 @@ export function TetHero({
             </Link>
           </div>
         </div>
-        <div className="hidden flex-wrap gap-2.5 sm:flex">
+        <div className="hidden grid-cols-3 gap-2.5 sm:grid sm:w-[420px]">
           {stats.map(([v, l, small]) => (
             <div
               key={l}
-              className="min-w-[104px] rounded-xl border border-white/20 bg-black/35 px-3 py-3.5 text-center"
+              className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-white/20 bg-black/35 px-3 py-3.5 text-center"
             >
               <div
-                className={small ? "text-lg leading-tight" : "text-[30px]"}
+                className={small ? "line-clamp-2 w-full text-lg leading-tight [text-wrap:balance]" : "text-[30px]"}
                 style={{
                   fontFamily: small ? PLAYFAIR : SANS,
                   fontWeight: 700,

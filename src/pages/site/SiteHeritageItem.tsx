@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { RevealHeading } from "@/components/site/Reveal";
 import { IconArrowLeft, IconMapPin } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -99,7 +100,7 @@ export default function SiteHeritageItem() {
 
       {h.audios.length > 0 && (
         <section className="mt-8">
-          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Ghi âm kể chuyện`}</h2>
+          <RevealHeading as="h2" className="clan-name site-heading mb-3 text-xl font-bold">{t`Ghi âm kể chuyện`}</RevealHeading>
           <div className="space-y-2">
             {h.audios.map((a, i) => (
               <audio
@@ -115,7 +116,7 @@ export default function SiteHeritageItem() {
       )}
       {h.videos.length > 0 && (
         <section className="mt-8">
-          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Video`}</h2>
+          <RevealHeading as="h2" className="clan-name site-heading mb-3 text-xl font-bold">{t`Video`}</RevealHeading>
           <div className="space-y-3">
             {h.videos.map((v, i) => {
               const embed = videoEmbedUrl(v.url);
@@ -146,7 +147,7 @@ export default function SiteHeritageItem() {
       <aside className="w-full min-w-0 space-y-8 flex-[1_1_18rem] lg:max-w-xs">
       {h.photo_urls.length > 1 && (
         <section>
-          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Hình ảnh`}</h2>
+          <RevealHeading as="h2" className="clan-name site-heading mb-3 text-xl font-bold">{t`Hình ảnh`}</RevealHeading>
           <div className="grid grid-cols-2 gap-2">
             {h.photo_urls.slice(1).map((u, i) => (
               <img
@@ -162,7 +163,7 @@ export default function SiteHeritageItem() {
       )}
       {h.people.length > 0 && (
         <section>
-          <h2 className="clan-name site-heading mb-3 text-xl font-bold">{t`Người liên quan`}</h2>
+          <RevealHeading as="h2" className="clan-name site-heading mb-3 text-xl font-bold">{t`Người liên quan`}</RevealHeading>
           <ul className="divide-y rounded-2xl border bg-card">
             {h.people.map((p, i) => (
               <li key={i} className="px-4 py-3">

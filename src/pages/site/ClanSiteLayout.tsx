@@ -12,6 +12,7 @@ import { ThemeQuickToggle } from "@/components/ThemeQuickToggle";
 import { cn } from "@/lib/utils";
 import {
   buildSiteMenu,
+  type SiteGroupId,
   sitePagePath,
   type SiteMenuEntry,
   type SitePageKey,
@@ -34,6 +35,8 @@ function pageLabel(p: SitePageKey): string {
       return t`Cây gia phả`;
     case "events":
       return t`Sự kiện & giỗ`;
+    case "timeline":
+      return t`Dòng thời gian`;
     case "occasions":
       return t`Dịp lễ`;
     case "heritage":
@@ -85,6 +88,10 @@ function useIsActive() {
   };
 }
 
+function groupLabel(id: SiteGroupId): string {
+  return id === "events" ? t`Sự kiện` : t`Di sản`;
+}
+
 function GroupMenu({
   entry,
 }: {
@@ -119,7 +126,7 @@ function GroupMenu({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <NavUnderline active={activeInGroup}>{t`Di sản`}</NavUnderline>
+        <NavUnderline active={activeInGroup}>{groupLabel(entry.id)}</NavUnderline>
         <IconChevronDown className="h-4 w-4 text-muted-foreground" />
       </button>
       {open && (
@@ -200,7 +207,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
             >
               {menu.map((e) =>
                 e.kind === "group" ? (
-                  <GroupMenu key="group" entry={e} />
+                  <GroupMenu key={e.id} entry={e} />
                 ) : (
                   <Link
                     key={e.page}
@@ -255,10 +262,10 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
                 e.kind === "group"
                   ? [
                       <div
-                        key="g-head"
+                        key={`g-head-${e.id}`}
                         className="px-3 pb-0.5 pt-3 text-xs font-semibold uppercase tracking-wider text-accent"
                       >
-                        {t`Di sản`}
+                        {groupLabel(e.id)}
                       </div>,
                       ...e.pages.map((p) => (
                         <MobileLink

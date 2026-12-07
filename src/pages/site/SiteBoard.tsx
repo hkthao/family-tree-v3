@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
+import { Reveal, RevealHeading } from "@/components/site/Reveal";
 import { IconArrowLeft, IconArrowRight, IconPin } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { fetchSitePosts, type SitePostItem } from "@/lib/queries/site-parts";
@@ -149,8 +150,8 @@ export default function SiteBoard() {
   return (
     <div className="container max-w-6xl py-8 md:py-10">
       <SiteCrumbs items={[{ label: t`Bảng tin` }]} />
-      <h1 className="clan-name site-heading text-3xl font-bold md:text-4xl">{t`Bảng tin`}</h1>
-      <p className="mb-6 mt-2 max-w-2xl text-muted-foreground">{t`Chuyện của dòng họ: tin vui, thông báo và những ghi chép do người quản lý họ soạn.`}</p>
+      <RevealHeading as="h1" className="clan-name site-heading text-3xl font-bold md:text-4xl">{t`Bảng tin`}</RevealHeading>
+      <Reveal className="mb-6 mt-2 max-w-2xl text-muted-foreground"><p>{t`Chuyện của dòng họ: tin vui, thông báo và những ghi chép do người quản lý họ soạn.`}</p></Reveal>
 
       <div
         className="mb-7 flex flex-wrap gap-2"
@@ -194,11 +195,11 @@ export default function SiteBoard() {
         </div>
       )}
       {gridItems.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {gridItems.map((p) => (
             <PostCard key={p.id} post={p} base={base} />
           ))}
-        </div>
+        </Reveal>
       )}
 
       {pages > 1 && (

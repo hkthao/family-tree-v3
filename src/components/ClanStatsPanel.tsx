@@ -21,7 +21,7 @@ interface Segment {
   className: string;
 }
 
-function pct(part: number, total: number): string {
+export function pct(part: number, total: number): string {
   return total > 0 ? `${Math.round((part / total) * 100)}%` : "0%";
 }
 
@@ -88,11 +88,104 @@ function SplitBar({ title, segments }: { title: string; segments: Segment[] }) {
   );
 }
 
+/** Thanh ngang số người theo từng đời. `byGen` = [đời, số người] đã sắp tăng dần. */
+function GenerationBars({
+  byGen,
+  total,
+}: {
+  byGen: [number, number][];
+  total: number;
+}) {
+  const maxInGen = Math.max(1, ...byGen.map(([, n]) => n));
+  return (
+    <>
+      <p className="mb-2 text-sm font-medium">{t`Số người theo đời`}</p>
+      <ul className="space-y-1.5">
+        {byGen.map(([gen, n]) => (
+          <li
+            key={gen}
+            className="grid grid-cols-[3.25rem_1fr_2rem] items-center gap-2 text-sm"
+            title={t`Đời thứ ${gen}: ${n} người (${pct(n, total)})`}
+          >
+            <span className="text-muted-foreground">{t`Đời ${gen}`}</span>
+            <div className="h-2.5 rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${(n / maxInGen) * 100}%` }}
+              />
+            </div>
+            <span className="text-right font-semibold tabular-nums">{n}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /**
- * Số liệu dòng họ: chỉ số chính, cơ cấu giới tính / còn sống – đã mất, và số
- * người theo từng đời (thanh ngang). Thanh dẹt, nhãn chữ thường, không có số
- * trên từng điểm ngoài giá trị cuối thanh.
+ * Thân khối "Số liệu dòng họ" DÙNG CHUNG cho Tổng quan trong app (ClanStatsPanel) và trang chia sẻ (SiteHome):
+ * chỉ số chính, cơ cấu giới tính / còn sống – đã mất, số người theo từng đời (thanh ngang). Không có khung bọc —
+ * mỗi nơi tự bọc theo giao diện của mình. `byGen` = [đời, số người] tăng dần, cùng cách đánh số với `counts.maxGen`.
  */
+export function ClanStatsBody({
+  counts,
+  byGen,
+  children,
+}: {
+  counts: ClanCounts;
+  byGen: [number, number][];
+  /** Phần thêm ở cuối (vd. hàng lối tắt kho tư liệu). */
+  children?: ReactNode;
+}) {
+  const biggest = byGen.reduce<[number, number] | null>(
+    (best, cur) => (!best || cur[1] > best[1] ? cur : best),
+    null,
+  );
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-3 gap-4">
+        <Kpi value={counts.total} label={t`Thành viên`} />
+        <Kpi value={counts.maxGen ?? "—"} label={t`Số đời`} />
+        <Kpi
+          value={biggest ? biggest[1] : "—"}
+          label={t`Đời đông nhất`}
+          hint={biggest ? t`Đời thứ ${biggest[0]}` : undefined}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 border-t pt-4 sm:grid-cols-2">
+        <SplitBar
+          title={t`Giới tính`}
+          segments={[
+            { label: t`Nam`, value: counts.males, className: "bg-primary" },
+            { label: t`Nữ`, value: counts.females, className: "bg-gold" },
+          ]}
+        />
+        <SplitBar
+          title={t`Tình trạng`}
+          segments={[
+            { label: t`Còn sống`, value: counts.living, className: "bg-primary" },
+            {
+              label: t`Đã mất`,
+              value: counts.deceased,
+              className: "bg-muted-foreground/40",
+            },
+          ]}
+        />
+      </div>
+
+      {byGen.length > 1 && (
+        <div className="border-t pt-4">
+          <GenerationBars byGen={byGen} total={counts.total} />
+        </div>
+      )}
+
+      {children}
+    </div>
+  );
+}
+
+/** Số liệu dòng họ trong app: tính số người theo đời từ cây, bọc trong SectionCard của Tổng quan. */
 export function ClanStatsPanel({
   counts,
   persons,
@@ -111,86 +204,12 @@ export function ClanStatsPanel({
     }
     return [...m.entries()].sort((a, b) => a[0] - b[0]);
   }, [persons]);
-  const maxInGen = Math.max(1, ...byGen.map(([, n]) => n));
-  const biggest = byGen.reduce<[number, number] | null>(
-    (best, cur) => (!best || cur[1] > best[1] ? cur : best),
-    null,
-  );
 
   return (
     <SectionCard id="stats" icon={<IconChart />} title={t`Số liệu dòng họ`}>
-      <div className="space-y-5">
-        <div className="grid grid-cols-3 gap-4">
-          <Kpi value={counts.total} label={t`Thành viên`} />
-          <Kpi value={counts.maxGen ?? "—"} label={t`Số đời`} />
-          <Kpi
-            value={biggest ? biggest[1] : "—"}
-            label={t`Đời đông nhất`}
-            hint={biggest ? t`Đời thứ ${biggest[0]}` : undefined}
-          />
-        </div>
-
-        {
-          <>
-            <div className="grid grid-cols-1 gap-5 border-t pt-4 sm:grid-cols-2">
-              <SplitBar
-                title={t`Giới tính`}
-                segments={[
-                  {
-                    label: t`Nam`,
-                    value: counts.males,
-                    className: "bg-primary",
-                  },
-                  { label: t`Nữ`, value: counts.females, className: "bg-gold" },
-                ]}
-              />
-              <SplitBar
-                title={t`Tình trạng`}
-                segments={[
-                  {
-                    label: t`Còn sống`,
-                    value: counts.living,
-                    className: "bg-primary",
-                  },
-                  {
-                    label: t`Đã mất`,
-                    value: counts.deceased,
-                    className: "bg-muted-foreground/40",
-                  },
-                ]}
-              />
-            </div>
-
-            {byGen.length > 1 && (
-              <div className="border-t pt-4">
-                <p className="mb-2 text-sm font-medium">{t`Số người theo đời`}</p>
-                <ul className="space-y-1.5">
-                  {byGen.map(([gen, n]) => (
-                    <li
-                      key={gen}
-                      className="grid grid-cols-[3.25rem_1fr_2rem] items-center gap-2 text-sm"
-                      title={t`Đời thứ ${gen}: ${n} người (${pct(n, counts.total)})`}
-                    >
-                      <span className="text-muted-foreground">Đời {gen}</span>
-                      <div className="h-2.5 rounded-full bg-muted">
-                        <div
-                          className="h-full rounded-full bg-primary"
-                          style={{ width: `${(n / maxInGen) * 100}%` }}
-                        />
-                      </div>
-                      <span className="text-right font-semibold tabular-nums">
-                        {n}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {children}
-          </>
-        }
-      </div>
+      <ClanStatsBody counts={counts} byGen={byGen}>
+        {children}
+      </ClanStatsBody>
     </SectionCard>
   );
 }

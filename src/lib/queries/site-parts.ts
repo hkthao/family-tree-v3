@@ -116,7 +116,27 @@ export const fetchSitePost = (a: SiteAccess, id: string) => fetchSitePart<SitePo
 export interface SiteStats {
   total: number;
   max_generation: number | null;
+  male?: number;
+  female?: number;
+  living?: number;
+  deceased?: number;
+  /** [đời, số người] tăng dần theo đời. */
+  by_generation?: [number, number][];
 }
+
+export interface SiteTimelineRow {
+  id: string;
+  era: string | null;
+  year: number;
+  sort_order: number;
+  title: string;
+  body: string | null;
+  icon_key: string | null;
+  image_url: string | null;
+  context_title: string | null;
+  context_body: string | null;
+}
+export const fetchSiteTimeline = (a: SiteAccess) => fetchSitePart<{ items: SiteTimelineRow[] }>(a, "timeline");
 
 export interface SiteInfo {
   description: string | null;

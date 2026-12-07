@@ -10,6 +10,7 @@ import {
   IconFacebook,
   IconShare2,
 } from "@/components/icons";
+import { RevealHeading } from "@/components/site/Reveal";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -200,7 +201,7 @@ export default function SitePost() {
       {others.length > 0 && (
         <aside className="w-full min-w-0 flex-[1_1_18rem] lg:max-w-xs">
           <div className="rounded-2xl border bg-card p-5">
-            <h2 className="clan-name site-heading mb-3 text-lg font-bold">{t`Đọc tiếp`}</h2>
+            <RevealHeading as="h2" className="clan-name site-heading mb-3 text-lg font-bold">{t`Đọc tiếp`}</RevealHeading>
             {others.map((p) => (
               <Link
                 key={p.id}

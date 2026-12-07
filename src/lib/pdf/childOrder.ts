@@ -10,17 +10,24 @@ export interface FamilyOrderInput {
   created_at?: string | null;
 }
 
-/** familyId → vị trí (0, 1, 2…) theo spouse_order, rồi created_at, rồi id. */
+/**
+ * familyId → vị trí (0, 1, 2…) theo spouse_order (không ghi → sau), rồi created_at, rồi THỨ TỰ GỐC của danh sách.
+ *
+ * Tiêu chí cuối là thứ tự gốc chứ KHÔNG phải id: gia đình tạo hàng loạt (nhập Excel / GEDCOM) có created_at trùng nhau và
+ * spouse_order trống; cây trong app (compareBySpouseOrder, sort ổn định) giữ nguyên thứ tự dữ liệu, còn so theo id (UUID ngẫu nhiên)
+ * làm sổ in xếp vợ hai trước vợ cả dù cây hiển thị đúng.
+ */
 export function familyRankMap(families: FamilyOrderInput[]): Map<string, number> {
   return new Map(
-    [...families]
+    families
+      .map((f, idx) => ({ f, idx }))
       .sort(
         (a, b) =>
-          (a.spouse_order ?? Number.MAX_SAFE_INTEGER) - (b.spouse_order ?? Number.MAX_SAFE_INTEGER) ||
-          (a.created_at ?? "").localeCompare(b.created_at ?? "") ||
-          a.id.localeCompare(b.id),
+          (a.f.spouse_order ?? Number.MAX_SAFE_INTEGER) - (b.f.spouse_order ?? Number.MAX_SAFE_INTEGER) ||
+          (a.f.created_at ?? "").localeCompare(b.f.created_at ?? "") ||
+          a.idx - b.idx,
       )
-      .map((f, i) => [f.id, i] as const),
+      .map(({ f }, i) => [f.id, i] as const),
   );
 }
 
@@ -38,4 +45,22 @@ export function compareChildren<T extends { id: string }>(
   const fa = rank.get(familyOfChild[a.id]) ?? 0;
   const fb = rank.get(familyOfChild[b.id]) ?? 0;
   return fa - fb || siblingCompare(a, b);
+}
+
+/**
+ * Thứ bậc của một NHÓM con cùng cha mẹ (dùng khi xếp các nhóm con dưới CÙNG một người cha): vị trí gia đình (bà vợ) nhỏ nhất
+ * trong các con của nhóm. Hai nhóm cùng cha có cùng số thứ tự d'Aboville nên chỉ so số thứ tự sẽ hoà → thứ tự rơi về ngày sinh của
+ * con, làm con vợ hai (sinh sớm hơn) nhảy lên trước vợ cả. Dùng số này làm tiêu chí phụ để khớp thứ tự vợ cả → vợ hai của cây.
+ */
+export function groupFamilyRank(
+  kidIds: string[],
+  familyOfChild: Record<string, string>,
+  rank: Map<string, number>,
+): number {
+  let best = Number.MAX_SAFE_INTEGER;
+  for (const id of kidIds) {
+    const r = rank.get(familyOfChild[id]);
+    if (r != null && r < best) best = r;
+  }
+  return best;
 }

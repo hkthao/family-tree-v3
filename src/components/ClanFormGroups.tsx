@@ -105,6 +105,7 @@ export function ClanDisplayGroup({
   desc,
   defaultOpen,
   footer,
+  children,
 }: {
   value: ClanFormValues;
   onChange: (next: ClanFormValues) => void;
@@ -116,6 +117,8 @@ export function ClanDisplayGroup({
   defaultOpen?: boolean;
   /** Hàng hành động ở đáy card (nút Lưu thay đổi). */
   footer?: React.ReactNode;
+  /** Mục thêm cuối card (vd. Giao diện theo dịp ở Cài đặt). */
+  children?: React.ReactNode;
 }) {
   return (
     <FormGroup
@@ -139,6 +142,7 @@ export function ClanDisplayGroup({
         onChange={onChange}
         part={internalOnly ? "internal" : withVisibility ? "all" : "rest"}
       />
+      {children}
     </FormGroup>
   );
 }

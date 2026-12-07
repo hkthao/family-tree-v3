@@ -1,9 +1,15 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { getPersonDetail } from "../../../mcp-server/src/personDetail";
 import { RESOURCE_OPS } from "../../../mcp-server/src/resources";
 
 import { addMember, adminClient, createTestClan, createTestUser, deleteUser, type TestUser } from "../supabase-helpers";
+
+// Tool kiểm link ảnh bằng cách tải thật (404 với example.com): test phân quyền không cần mạng nên chỉ giả lập bước này.
+vi.mock("../../../mcp-server/src/photo", async (orig) => ({
+  ...(await orig<typeof import("../../../mcp-server/src/photo")>()),
+  checkImageUrl: async () => {},
+}));
 
 /**
  * Phân quyền của bộ tool CRUD (Bảng tin, Phòng ký ức, Ảnh ghép, Di sản, Mộ phần, Quỹ họ, Bảng vàng) chạy với phiên

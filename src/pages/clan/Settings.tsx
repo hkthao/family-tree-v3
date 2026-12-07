@@ -3,7 +3,10 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { SeasonThemeCard } from "@/components/SeasonThemeCard";
+import {
+  SeasonThemeFields,
+  type SeasonThemeValue,
+} from "@/components/SeasonThemeFields";
 import { PublicSharingCard } from "@/components/PublicSharingCard";
 import { PageHeader } from "@/components/PageHeader";
 import { CsvExportButton } from "@/components/CsvExportButton";
@@ -21,6 +24,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -55,8 +59,11 @@ export default function Settings({
     clanFormFromClan(clan),
   );
 
+  const [season, setSeason] = useState<SeasonThemeValue>(clan.season_theme);
+
   useEffect(() => {
     setValues(clanFormFromClan(clan));
+    setSeason(clan.season_theme);
   }, [clan.id]);
 
   // Mở từ hub / tìm kiếm với #xuat-du-lieu: cuộn tới thẻ Xuất / nhập dữ liệu.
@@ -82,6 +89,7 @@ export default function Settings({
         display_death_details: values.display_death_details,
         display_living_full_dob: values.display_living_full_dob,
         tree_default_depth: values.tree_default_depth,
+        season_theme: season,
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -126,12 +134,6 @@ export default function Settings({
           <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
           <PublicSharingCard clan={clan} userId={userId} />
-
-          <SeasonThemeCard
-            clanId={clan.id}
-            userId={userId}
-            value={clan.season_theme}
-          />
         </>
       )}
 
@@ -157,7 +159,7 @@ export default function Settings({
             onChange={setValues}
             internalOnly
             defaultOpen
-            desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+            desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây, giao diện theo dịp. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
             footer={
               <>
                 {mutation.error && (
@@ -188,7 +190,9 @@ export default function Settings({
                 </Button>
               </>
             }
-          />
+          >
+            <SeasonThemeFields value={season} onChange={setSeason} />
+          </ClanDisplayGroup>
         </form>
       )}
 
@@ -273,25 +277,29 @@ function FeaturesCard({
   useEffect(() => {
     setDisabled(clan.disabled_features ?? []);
   }, [clan.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const saved = clan.disabled_features ?? [];
+  const dirty =
+    disabled.length !== saved.length || disabled.some((k) => !saved.includes(k));
   const m = useMutation({
     mutationFn: (next: string[]) =>
       updateClan(clan.id, { disabled_features: next }),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: queryKeys.clan(clan.id, userId),
-      }),
-    onError: (e) => {
-      setDisabled(clan.disabled_features ?? []); // hoàn tác optimistic
-      toast.error(t`Không lưu được`, { description: friendlyError(e) });
+      });
+      toast.success(t`Đã lưu`);
     },
+    onError: (e) =>
+      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
   });
 
+  // Tick chỉ đổi bản nháp; bấm "Lưu thay đổi" mới ghi (cùng kiểu các card cài đặt khác).
   function toggle(key: ClanFeatureKey, on: boolean) {
-    const next = on
-      ? disabled.filter((k) => k !== key)
-      : [...new Set([...disabled, key])];
-    setDisabled(next);
-    m.mutate(next);
+    setDisabled(
+      on
+        ? disabled.filter((k) => k !== key)
+        : [...new Set([...disabled, key])],
+    );
   }
 
   return (
@@ -333,6 +341,26 @@ function FeaturesCard({
           );
         })}
       </CardContent>
+      <CardFooter className="justify-end gap-2">
+        {dirty && (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={m.isPending}
+            onClick={() => setDisabled(saved)}
+          >
+            {t`Hoàn tác`}
+          </Button>
+        )}
+        <Button
+          type="button"
+          disabled={!dirty || m.isPending}
+          onClick={() => m.mutate(disabled)}
+        >
+          <IconCheck className="mr-1.5 h-4 w-4" />
+          {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
+        </Button>
+      </CardFooter>
     </Card>
   );
 }

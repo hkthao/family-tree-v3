@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 
+import { Reveal } from "@/components/site/Reveal";
 import { IconGrave, IconMapPin } from "@/components/icons";
 import { RESTING_PLACE_KIND_LABEL, RESTING_PLACE_STATUS_LABEL } from "@/lib/queries/restingPlaces";
 import { fetchSiteGraves } from "@/lib/queries/site-parts";
@@ -24,7 +25,7 @@ export default function SiteGraves() {
         options={[{ value: "", label: t`Tất cả` }, ...KINDS.map((k) => ({ value: k, label: RESTING_PLACE_KIND_LABEL[k] }))]}
       />
       <ListState loading={isLoading} error={error as Error | null} empty={!data?.items.length} emptyText={t`Chưa có nơi an nghỉ nào.`}>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data?.items.map((g) => (
             <article key={g.id} className="flex min-w-0 flex-col gap-2.5 rounded-2xl border bg-card p-5">
               <div className="flex items-center justify-between gap-2 text-xs">
@@ -49,7 +50,7 @@ export default function SiteGraves() {
               )}
             </article>
           ))}
-        </div>
+        </Reveal>
         <SitePager page={list.page} pages={list.pages} onPage={list.setPage} />
         <p className="mt-7 rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground">{t`Chỉ hiện nơi an nghỉ của người đã mất. Địa chỉ chi tiết và toạ độ không công khai trên trang này.`}</p>
       </ListState>
