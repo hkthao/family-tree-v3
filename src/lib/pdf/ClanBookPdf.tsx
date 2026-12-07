@@ -16,6 +16,7 @@ import { createContext, useContext } from "react";
 
 import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
+import { VN_MAP_PROVINCES, VN_MAP_VIEWBOX } from "@/lib/vnMapPaths";
 import { stripMarkdown } from "@/lib/postMarkdown";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { ClanBookData, ClanBookTimelineItem } from "@/lib/queries/clan-book";
@@ -484,6 +485,10 @@ interface Props {
     watermark?: BookWatermarkId;
     /** In mục "Dâu / rể kết hôn vào họ" (mặc định có). Dâu rể đã ghi kèm tên vợ/chồng ở phần Phả hệ nên có thể tắt cho gọn. */
     inLaws?: boolean;
+    /** In trang "Số liệu dòng họ" (số thành viên, số đời, tỉ lệ nam/nữ, còn sống/đã mất, số người theo từng đời). Mặc định tắt. */
+    stats?: boolean;
+    /** In trang "Bản đồ dòng họ" (bản đồ Việt Nam tô theo số con cháu từng tỉnh). Mặc định tắt; cần đã nhập "Nơi ở hiện tại". */
+    map?: boolean;
     /** In trang "Dòng thời gian" (trục dọc các mốc của dòng họ). Mặc định tắt. */
     timeline?: boolean;
     /** Mục lục, lời nói đầu, phả ký, phả hệ theo đời, ngoại phả, phụ khảo (mặc định có). */
@@ -526,6 +531,9 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   const showGenealogy = include?.genealogy ?? true;
   const showInLaws = include?.inLaws ?? true;
   const showTimeline = include?.timeline ?? false;
+  const showStats = include?.stats ?? false;
+  const mapPeople = data.mapPeople ?? {};
+  const showMap = (include?.map ?? false) && Object.keys(mapPeople).length > 0;
   const texts = data.texts ?? null;
 
   const HERITAGE_CAT_LABEL: Record<string, string> = {
@@ -859,6 +867,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     ...(hasClanIntro(texts) ? [{ title: "Giới thiệu dòng họ", id: "sec-intro" }] : []),
     ...(texts?.preface ? [{ title: "Lời nói đầu", id: "sec-preface" }] : []),
     { title: "Phả ký", id: "sec-phaky" },
+    ...(showStats && persons.length > 0 ? [{ title: "Số liệu dòng họ", id: "sec-solieu" }] : []),
+    ...(showMap ? [{ title: "Bản đồ dòng họ", id: "sec-bando" }] : []),
     ...(bloodline.length > 0 ? [{ title: "Phả hệ", id: "sec-phahe" }] : []),
     ...((showTree && bloodline.length > 0) || folderRows.length > 0
       ? [{ title: "Sơ đồ cây gia phả", id: showTree && bloodline.length > 0 ? "sec-tree" : "sec-tree-folder" }]
@@ -1008,6 +1018,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           }}
         />
       )}
+      {showStats && persons.length > 0 && <ClanStatsPage persons={persons} genOffset={clan.generation_offset ?? 0} />}
+      {showMap && <ClanMapPage counts={mapPeople} />}
       {showGenealogy && bloodline.length > 0 && (
         <PhaHePages
           input={{
@@ -2503,6 +2515,139 @@ export function TimelinePages({ items }: { items: ClanBookTimelineItem[] }) {
           </View>
         );
       })}
+    </Page>
+  );
+}
+
+/* ─── Trang "Số liệu dòng họ" và "Bản đồ dòng họ" ─────────────────────────────────────────────────────────
+ * Cùng nội dung với khối "Số liệu dòng họ" / "Bản đồ dòng họ" ở Tổng quan và trang chia sẻ, vẽ lại bằng phần tử của PDF. */
+const pct = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
+
+function StatKpi({ value, label }: { value: string; label: string }) {
+  return (
+    <View style={{ flex: 1, alignItems: "center", paddingVertical: 10, borderWidth: 0.8, borderColor: COLORS.divider, borderRadius: 6, backgroundColor: "#FBF6EA" }}>
+      <Text style={[{ fontSize: 20, fontWeight: 700, color: COLORS.primary, lineHeight: 1.3 }, serifStyle()]}>{value}</Text>
+      <Text style={{ fontSize: 8.5, color: COLORS.muted, marginTop: 3, textAlign: "center" }}>{label}</Text>
+    </View>
+  );
+}
+
+/** Thanh chia hai phần (nam/nữ, còn sống/đã mất) kèm số và phần trăm. */
+function StatSplit({ title, a, b }: { title: string; a: { label: string; value: number; color: string }; b: { label: string; value: number; color: string } }) {
+  const total = a.value + b.value;
+  const pa = pct(a.value, total);
+  return (
+    <View style={{ marginTop: 14 }} wrap={false}>
+      <Text style={{ fontSize: 10, fontWeight: 700, color: COLORS.ink, marginBottom: 4 }}>{title}</Text>
+      <View style={{ flexDirection: "row", height: 10, borderRadius: 5, overflow: "hidden", backgroundColor: COLORS.divider }}>
+        <View style={{ width: `${total > 0 ? (a.value / total) * 100 : 0}%`, backgroundColor: a.color }} />
+        <View style={{ width: `${total > 0 ? (b.value / total) * 100 : 0}%`, backgroundColor: b.color }} />
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 3 }}>
+        <Text style={{ fontSize: 9, color: COLORS.muted }}>{`${a.label}: ${a.value} (${pa}%)`}</Text>
+        <Text style={{ fontSize: 9, color: COLORS.muted }}>{`${b.label}: ${b.value} (${total > 0 ? 100 - pa : 0}%)`}</Text>
+      </View>
+    </View>
+  );
+}
+
+export function ClanStatsPage({ persons, genOffset }: { persons: { gender: "M" | "F"; is_living: boolean; generation: number | null }[]; genOffset: number }) {
+  const total = persons.length;
+  const males = persons.filter((p) => p.gender === "M").length;
+  const living = persons.filter((p) => p.is_living).length;
+  const byGenMap = new Map<number, number>();
+  for (const p of persons) {
+    if (p.generation == null) continue;
+    const g = p.generation - genOffset;
+    byGenMap.set(g, (byGenMap.get(g) ?? 0) + 1);
+  }
+  const byGen = [...byGenMap.entries()].sort((x, y) => x[0] - y[0]);
+  const maxInGen = Math.max(1, ...byGen.map(([, n]) => n));
+  const biggest = byGen.reduce<[number, number] | null>((best, cur) => (!best || cur[1] > best[1] ? cur : best), null);
+  const maxGen = byGen.length ? byGen[byGen.length - 1][0] : null;
+  return (
+    <Page size="A4" style={styles.page}>
+      <VineBorder />
+      <PageNumber />
+      <H1Rule id="sec-solieu">Số liệu dòng họ</H1Rule>
+      <Text style={[styles.intro, { marginTop: 12 }]}>Tổng hợp từ toàn bộ thành viên đã nhập trong gia phả.</Text>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <StatKpi value={String(total)} label="Thành viên" />
+        <StatKpi value={maxGen != null ? String(maxGen) : "—"} label="Số đời" />
+        <StatKpi value={biggest ? `Đời ${biggest[0]}` : "—"} label={biggest ? `Đông nhất · ${biggest[1]} người` : "Đời đông nhất"} />
+      </View>
+      <StatSplit title="Nam – Nữ" a={{ label: "Nam", value: males, color: COLORS.primary }} b={{ label: "Nữ", value: total - males, color: COLORS.accent }} />
+      <StatSplit title="Còn sống – Đã mất" a={{ label: "Còn sống", value: living, color: COLORS.primary }} b={{ label: "Đã mất", value: total - living, color: "#9A8F84" }} />
+      {byGen.length > 1 ? (
+        <View style={{ marginTop: 18 }}>
+          <Text style={{ fontSize: 10, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>Số người theo từng đời</Text>
+          {byGen.map(([g, n]) => (
+            <View key={g} style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }} wrap={false}>
+              <Text style={{ width: 46, fontSize: 9, color: COLORS.muted }}>{`Đời ${g}`}</Text>
+              <View style={{ flex: 1, height: 9, borderRadius: 4.5, backgroundColor: "#EFE6D3" }}>
+                <View style={{ width: `${(n / maxInGen) * 100}%`, height: 9, borderRadius: 4.5, backgroundColor: COLORS.primary }} />
+              </View>
+              <Text style={{ width: 52, fontSize: 9, fontWeight: 700, color: COLORS.ink, textAlign: "right" }}>{`${n} người`}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </Page>
+  );
+}
+
+const MAP_W = 270;
+const MAP_H = (MAP_W * 642.8) / 600;
+
+export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
+  const max = Math.max(1, ...Object.values(counts));
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const top = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .map(([code, n]) => ({ code, n, name: VN_MAP_PROVINCES.find((p) => p.code === code)?.name ?? code }));
+  const topMax = top[0]?.n ?? 1;
+  return (
+    <Page size="A4" style={styles.page}>
+      <VineBorder />
+      <PageNumber />
+      <H1Rule id="sec-bando">Bản đồ dòng họ</H1Rule>
+      <Text style={[styles.intro, { marginTop: 12 }]}>
+        Nơi ở hiện tại của con cháu theo tỉnh/thành; màu càng đậm càng nhiều người. Chỉ tính những người đã nhập “Nơi ở hiện tại” trong nước.
+      </Text>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 18 }}>
+        <Svg viewBox={VN_MAP_VIEWBOX} style={{ width: MAP_W, height: MAP_H }}>
+          {VN_MAP_PROVINCES.map((p) => {
+            const n = counts[p.code] ?? 0;
+            // Căn bậc hai như bản đồ trên app để tỉnh ít người vẫn thấy được.
+            const strength = n > 0 ? 0.3 + 0.7 * Math.sqrt(n / max) : 0;
+            return (
+              <Path
+                key={p.code}
+                d={p.d}
+                fill={n > 0 ? COLORS.primary : "#E4DACA"}
+                fillOpacity={n > 0 ? strength : 0.6}
+                stroke="#BFB3A2"
+                strokeWidth={0.6}
+              />
+            );
+          })}
+        </Svg>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 10, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>{`Tỉnh/thành nhiều con cháu nhất (${total} người có nơi ở)`}</Text>
+          {top.map((t, i) => (
+            <View key={t.code} style={{ marginBottom: 7 }} wrap={false}>
+              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                <Text style={{ fontSize: 9.5, color: COLORS.ink }}>{`${i + 1}. ${t.name}`}</Text>
+                <Text style={{ fontSize: 9.5, fontWeight: 700, color: COLORS.primary }}>{`${t.n} người`}</Text>
+              </View>
+              <View style={{ height: 5, borderRadius: 2.5, backgroundColor: "#EFE6D3", marginTop: 2 }}>
+                <View style={{ width: `${(t.n / topMax) * 100}%`, height: 5, borderRadius: 2.5, backgroundColor: COLORS.accent }} />
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
     </Page>
   );
 }

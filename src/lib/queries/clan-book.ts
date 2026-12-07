@@ -148,6 +148,8 @@ export interface ClanBookData {
   childToFamily: Record<string, string>;
   /** Mốc dòng thời gian của dòng họ (poster dòng họ), xếp theo năm — in thành trang "Dòng thời gian" khi bật. */
   timeline?: ClanBookTimelineItem[];
+  /** Số người theo mã tỉnh (từ nơi ở hiện tại đã nhập, trong nước) — in thành trang "Bản đồ dòng họ" khi bật. Chỉ có số đếm, không có tên/địa chỉ. */
+  mapPeople?: Record<string, number>;
 }
 
 /** Một mốc dòng thời gian đủ để in vào sổ (chỉ in bối cảnh do dòng họ tự soạn; bối cảnh mặc định theo năm cần bản dịch của trình duyệt nên không đưa vào sổ). */
@@ -325,9 +327,30 @@ export async function getClanBookData(
     timeline = [];
   }
 
+  // Số người theo tỉnh cho trang bản đồ (người đã xoá không tính). Lỗi → sổ vẫn xuất, thiếu trang bản đồ.
+  const mapPeople: Record<string, number> = {};
+  try {
+    const { data: addr, error: addrErr } = await (client as unknown as SupabaseClient)
+      .from("person_addresses")
+      .select("province_code, country, persons!inner(deleted_at)")
+      .eq("clan_id", clanId)
+      .is("persons.deleted_at", null)
+      .not("province_code", "is", null)
+      .range(0, MAX_ROWS);
+    if (!addrErr) {
+      for (const a of (addr ?? []) as { province_code: string | null; country: string | null }[]) {
+        if (!a.province_code || (a.country ?? "VN") !== "VN") continue;
+        mapPeople[a.province_code] = (mapPeople[a.province_code] ?? 0) + 1;
+      }
+    }
+  } catch {
+    /* bỏ qua */
+  }
+
   return {
     texts,
     timeline,
+    mapPeople,
     persons: persons.map(({ birth_family_id: _b, ...rest }) => rest as PersonDetail & PersonVnExtras),
     families: (fq.data ?? []) as ClanBookFamily[],
     branches: (bq.data ?? []) as ClanBookBranch[],

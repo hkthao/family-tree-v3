@@ -27,6 +27,10 @@ export interface ExportClanBookOptions {
   inLaws?: boolean;
   /** In trang "Dòng thời gian" theo trục dọc (mặc định false). */
   timeline?: boolean;
+  /** In trang "Số liệu dòng họ" (mặc định false). */
+  stats?: boolean;
+  /** In trang "Bản đồ dòng họ" (mặc định false). */
+  map?: boolean;
   /** Hình nền mờ in chìm dưới mọi trang. Bỏ trống = phượng (mặc định);
    *  null = không có hình nền. */
   watermark?: BookWatermarkId | null;
@@ -89,6 +93,8 @@ export async function buildClanBookPdf(
       treeUnlinked: options.treeUnlinked ?? false,
       inLaws: options.inLaws ?? true,
       timeline: options.timeline ?? false,
+      stats: options.stats ?? false,
+      map: options.map ?? false,
       watermark:
         options.watermark === undefined
           ? DEFAULT_WATERMARK

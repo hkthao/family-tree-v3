@@ -44,6 +44,8 @@ export async function tryServerExport(
     treeUnlinked: options.treeUnlinked ?? false,
     inLaws: options.inLaws ?? true,
     timeline: options.timeline ?? false,
+    stats: options.stats ?? false,
+    map: options.map ?? false,
     watermark: options.watermark === null ? "none" : (options.watermark ?? "phoenix"),
     coverQrDataUri: qr,
   };

@@ -1918,6 +1918,10 @@ msgstr "Bản đồ sẽ cập nhật ngay."
 msgid "Bản đồ Việt Nam theo tỉnh"
 msgstr "Bản đồ Việt Nam theo tỉnh"
 
+#: src/pages/clan/Tree.tsx
+msgid "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
+msgstr "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
+
 #: src/pages/clan/ImportGedcom.tsx
 msgid "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
 msgstr "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
@@ -9796,12 +9800,20 @@ msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
 msgstr "Kèm mục “Dâu / rể kết hôn vào họ”"
 
 #: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Bản đồ dòng họ”"
+msgstr "Kèm trang “Bản đồ dòng họ”"
+
+#: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Dòng thời gian”"
 msgstr "Kèm trang “Dòng thời gian”"
 
 #: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
 msgstr "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Số liệu dòng họ”"
+msgstr "Kèm trang “Số liệu dòng họ”"
 
 #: src/components/SubscriptionSettings.tsx
 msgid "Kênh nhận"
@@ -15421,6 +15433,10 @@ msgstr "Sổ tay Văn hoá"
 #: src/lib/queries/clans.ts
 msgid "Số thành viên (nhiều → ít)"
 msgstr "Số thành viên (nhiều → ít)"
+
+#: src/pages/clan/Tree.tsx
+msgid "Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số người theo từng đời — giống phần Số liệu ở Tổng quan."
+msgstr "Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số người theo từng đời — giống phần Số liệu ở Tổng quan."
 
 #: src/lib/clanHubs.ts
 msgid "Sổ thu chi minh bạch và bảng vàng ghi nhận công đức."

@@ -69,6 +69,8 @@ function sanitizeOptions(o: Record<string, unknown>) {
       treeUnlinked: bool("treeUnlinked", false),
       inLaws: bool("inLaws", true),
       timeline: bool("timeline", false),
+      stats: bool("stats", false),
+      map: bool("map", false),
       watermark: wm === "none" ? undefined : (wm as "phoenix" | "dragon"),
     },
     qr,

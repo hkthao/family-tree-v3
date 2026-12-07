@@ -1918,6 +1918,10 @@ msgstr "The map will update right away."
 msgid "Bản đồ Việt Nam theo tỉnh"
 msgstr "Map of Vietnam by province"
 
+#: src/pages/clan/Tree.tsx
+msgid "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
+msgstr "A map of Vietnam shaded by the number of descendants per province. Needs “Current address” entered for members; with no data this page is left out."
+
 #: src/pages/clan/ImportGedcom.tsx
 msgid "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
 msgstr "You can preview the number of people, families and any warnings before importing."
@@ -9796,12 +9800,20 @@ msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
 msgstr "Include the “In-laws” section"
 
 #: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Bản đồ dòng họ”"
+msgstr "Include the “Clan map” page"
+
+#: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Dòng thời gian”"
 msgstr "Include the “Timeline” page"
 
 #: src/pages/clan/Tree.tsx
 msgid "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
 msgstr "Include the “Family tree diagram” page (folder style)"
+
+#: src/pages/clan/Tree.tsx
+msgid "Kèm trang “Số liệu dòng họ”"
+msgstr "Include the “Clan statistics” page"
 
 #: src/components/SubscriptionSettings.tsx
 msgid "Kênh nhận"
@@ -15421,6 +15433,10 @@ msgstr "Culture handbook"
 #: src/lib/queries/clans.ts
 msgid "Số thành viên (nhiều → ít)"
 msgstr "Number of members (most → fewest)"
+
+#: src/pages/clan/Tree.tsx
+msgid "Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số người theo từng đời — giống phần Số liệu ở Tổng quan."
+msgstr "Member count, generations, male–female and living–deceased ratios and people per generation — like the Statistics section on the Overview."
 
 #: src/lib/clanHubs.ts
 msgid "Sổ thu chi minh bạch và bảng vàng ghi nhận công đức."

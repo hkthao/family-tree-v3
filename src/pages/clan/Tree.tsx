@@ -2149,6 +2149,8 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
   const [treeUnlinked, setTreeUnlinked] = useState(false);
   const [inLaws, setInLaws] = useState(true);
   const [timeline, setTimeline] = useState(false);
+  const [stats, setStats] = useState(false);
+  const [mapPage, setMapPage] = useState(false);
   const [singlePage, setSinglePage] = useState(true);
   const [watermark, setWatermark] = useState<BookWatermarkId | "">("phoenix");
 
@@ -2167,6 +2169,8 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
         treeUnlinked,
         inLaws,
         timeline,
+        stats,
+        map: mapPage,
         watermark: watermark || null,
         onProgress: setStage,
       });
@@ -2314,6 +2318,41 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 <Trans>
                   Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm
                   — cùng kiểu với dòng thời gian trên trang chia sẻ.
+                </Trans>
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2 pt-1 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-primary"
+              checked={stats}
+              onChange={(e) => setStats(e.target.checked)}
+            />
+            <span>
+              {t`Kèm trang “Số liệu dòng họ”`}
+              <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <Trans>
+                  Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và
+                  số người theo từng đời — giống phần Số liệu ở Tổng quan.
+                </Trans>
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2 pt-1 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-primary"
+              checked={mapPage}
+              onChange={(e) => setMapPage(e.target.checked)}
+            />
+            <span>
+              {t`Kèm trang “Bản đồ dòng họ”`}
+              <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <Trans>
+                  Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập
+                  “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang
+                  này không xuất hiện.
                 </Trans>
               </span>
             </span>
