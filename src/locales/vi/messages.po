@@ -1404,6 +1404,10 @@ msgstr "Ảnh gia đình"
 msgid "Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống."
 msgstr "Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống."
 
+#: src/components/PhotoUploadField.tsx
+msgid "Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn."
+msgstr "Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn."
+
 #: src/lib/queries/customs.ts
 msgid "Ảnh hưởng Trung Hoa"
 msgstr "Ảnh hưởng Trung Hoa"
@@ -1449,10 +1453,6 @@ msgstr "Ảnh PNG"
 #: src/components/ImageLightbox.tsx
 msgid "Ảnh sau"
 msgstr "Ảnh sau"
-
-#: src/components/PhotoUploadField.tsx
-msgid "Ảnh sẽ được nén còn tối đa 512×512, ≈ 80 KB (JPEG). Định dạng gốc: JPG, PNG, WebP, HEIC."
-msgstr "Ảnh sẽ được nén còn tối đa 512×512, ≈ 80 KB (JPEG). Định dạng gốc: JPG, PNG, WebP, HEIC."
 
 #: src/pages/clan/Tree.tsx
 msgid "Ảnh thường — phần đang xem"
@@ -2833,6 +2833,10 @@ msgstr "Cập nhật token"
 msgid "cát tinh"
 msgstr "cát tinh"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
+msgstr "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
+
 #: src/components/community/MemoryForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
@@ -3445,6 +3449,11 @@ msgstr "Chiến thắng Điện Biên Phủ (1954)"
 msgid "Chiến trận"
 msgstr "Chiến trận"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
+msgid "Chỉnh ảnh"
+msgstr "Chỉnh ảnh"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chỉnh hiện vật 3D"
 msgstr "Chỉnh hiện vật 3D"
@@ -3712,6 +3721,10 @@ msgstr "Chọn mẫu ({0} mẫu)"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chọn màu bất kỳ"
 msgstr "Chọn màu bất kỳ"
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Chọn màu khác"
+msgstr "Chọn màu khác"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Chọn mẫu nền"
@@ -6724,8 +6737,9 @@ msgstr "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang n�
 msgid "Đang xem thử giao diện Tết trên thiết bị này"
 msgstr "Đang xem thử giao diện Tết trên thiết bị này"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
 #: src/components/BranchesSection.tsx
-#: src/components/PhotoUploadField.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/GiaPha.tsx
@@ -10535,6 +10549,10 @@ msgstr "Không lưu được nơi ở"
 msgid "Không lưu được phòng: {msg}"
 msgstr "Không lưu được phòng: {msg}"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Không mở được ảnh để chỉnh"
+msgstr "Không mở được ảnh để chỉnh"
+
 #: src/components/QrScannerModal.tsx
 msgid "Không mở được camera. Cho phép quyền camera trong trình duyệt rồi thử lại."
 msgstr "Không mở được camera. Cho phép quyền camera trong trình duyệt rồi thử lại."
@@ -10817,6 +10835,10 @@ msgstr "Không viền"
 #: src/pages/InlawsConfirm.tsx
 msgid "Không xác nhận được"
 msgstr "Không xác nhận được"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc"
+msgstr "Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc"
 
 #: src/components/BranchesSection.tsx
 #: src/components/community/MemoryFaces.tsx
@@ -12184,6 +12206,10 @@ msgstr "Màu da bò sẫm, như gia phả xưa"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Màu đường nối trên cây"
 msgstr "Màu đường nối trên cây"
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Màu nền (khi ảnh không phủ kín)"
+msgstr "Màu nền (khi ảnh không phủ kín)"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -20258,8 +20284,9 @@ msgstr "Xoá {0} xã/phường đã chọn?"
 msgid "Xoá {0}?"
 msgstr "Xoá {0}?"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
 #: src/components/HeritagePhotosSection.tsx
-#: src/components/PhotoUploadField.tsx
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx

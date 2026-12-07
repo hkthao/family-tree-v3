@@ -218,26 +218,35 @@ export function PersonFormFields({
         title={t`Thông tin chính`}
         desc={t`Chỉ cần họ tên là lưu được; các nhóm bên dưới điền sau cũng được.`}
       >
-        {photoSlot}
+        {/* Ảnh, họ tên, giới tính: mỗi thông tin một dòng. */}
+        <div className="space-y-5">
+          {photoSlot}
+          <div className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="full_name" required>
+                {t`Họ và tên`}
+              </Label>
+              <Input
+                icon={<IconUser />}
+                id="full_name"
+                data-testid={
+                  edit ? "edit-person-name-input" : "person-name-input"
+                }
+                required
+                autoFocus={!edit}
+                maxLength={200}
+                value={v.fullName}
+                onChange={(e) => onChange({ fullName: e.target.value })}
+                placeholder={t`Vd: Nguyễn Văn A`}
+              />
+            </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="full_name" required>
-            {t`Họ và tên`}
-          </Label>
-          <Input
-            icon={<IconUser />}
-            id="full_name"
-            data-testid={edit ? "edit-person-name-input" : "person-name-input"}
-            required
-            autoFocus={!edit}
-            maxLength={200}
-            value={v.fullName}
-            onChange={(e) => onChange({ fullName: e.target.value })}
-            placeholder={t`Vd: Nguyễn Văn A`}
-          />
+            <GenderRadioGroup
+              value={v.gender}
+              onChange={(gender) => onChange({ gender })}
+            />
+          </div>
         </div>
-
-        <GenderRadioGroup value={v.gender} onChange={(gender) => onChange({ gender })} />
 
         <CalendarDateInput
           label={t`Ngày sinh`}

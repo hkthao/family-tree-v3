@@ -1,13 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
-import { IconTrash, IconUpload } from "@/components/icons";
+import { AvatarControl } from "@/components/AvatarControl";
 import { AvatarCropDialog } from "@/components/AvatarCropDialog";
-import { PersonAvatar } from "@/components/PersonAvatar";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queries/keys";
 import { updatePerson } from "@/lib/queries/persons";
@@ -58,7 +56,6 @@ export function PhotoUploadField({
   const toast = useToast();
   const [stats, setStats] = useState<{ bytes: number } | null>(null);
   const [progress, setProgress] = useState<UploadProgress | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [cropping, setCropping] = useState<File | null>(null);
 
   const { data: signedUrl } = useQuery({
@@ -119,7 +116,7 @@ export function PhotoUploadField({
   });
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 text-center">
       {cropping && (
         <AvatarCropDialog
           file={cropping}
@@ -130,73 +127,52 @@ export function PhotoUploadField({
           }}
           onUnreadable={(f) => {
             setCropping(null);
+            toast.info(t`Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc`, {
+              description: t`Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn.`,
+            });
             uploadM.mutate(f);
           }}
         />
       )}
-      <div className="flex flex-col items-start gap-3">
-        {photoPath && signedUrl ? (
-          <img
-            src={signedUrl}
-            alt=""
-            width={96}
-            height={96}
-            style={{ width: 96, height: 96 }}
-            className="shrink-0 rounded-full object-cover object-top bg-muted"
-          />
-        ) : (
-          <PersonAvatar gender={gender} size={96} />
-        )}
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          className="sr-only"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) setCropping(file);
-            e.target.value = "";
-          }}
-        />
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={uploadM.isPending}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <IconUpload className="h-4 w-4 mr-1.5" />
-            {uploadM.isPending
-              ? progress?.phase === "upload"
-                ? t`Đang tải lên…`
-                : t`Đang nén ảnh…`
-              : photoPath
-                ? t`Đổi ảnh`
-                : t`Tải ảnh lên`}
-          </Button>
-          {photoPath && (
-            <Button
-              type="button"
-              variant="destructive-outline"
-              onClick={async () => {
-                const ok = await confirm({
-                  title: t`Xoá ảnh của người này?`,
-                  confirmLabel: t`Xoá`,
-                  destructive: true,
-                });
-                if (ok) deleteM.mutate();
-              }}
-              disabled={deleteM.isPending}
-            >
-              <IconTrash className="h-4 w-4 mr-1.5" />
-              {deleteM.isPending ? t`Đang xoá…` : t`Xoá ảnh`}
-            </Button>
-          )}
-        </div>
-      </div>
+      <AvatarControl
+        gender={gender}
+        imageUrl={photoPath ? (signedUrl ?? null) : null}
+        hasPhoto={!!photoPath}
+        uploading={uploadM.isPending}
+        uploadLabel={
+          uploadM.isPending
+            ? progress?.phase === "upload"
+              ? t`Đang tải lên…`
+              : t`Đang nén ảnh…`
+            : photoPath
+              ? t`Đổi ảnh`
+              : t`Tải ảnh lên`
+        }
+        deleting={deleteM.isPending}
+        onPick={setCropping}
+        onEdit={async () => {
+          if (!signedUrl) return;
+          try {
+            const blob = await (await fetch(signedUrl)).blob();
+            setCropping(
+              new File([blob], "avatar.jpg", { type: blob.type || "image/jpeg" }),
+            );
+          } catch {
+            toast.error(t`Không mở được ảnh để chỉnh`);
+          }
+        }}
+        onDelete={async () => {
+          const ok = await confirm({
+            title: t`Xoá ảnh của người này?`,
+            confirmLabel: t`Xoá`,
+            destructive: true,
+          });
+          if (ok) deleteM.mutate();
+        }}
+      />
       {progress && (
         <div className="space-y-1">
-          <div className="h-1.5 w-full max-w-xs rounded-full bg-muted overflow-hidden">
+          <div className="mx-auto h-1.5 w-full max-w-xs rounded-full bg-muted overflow-hidden">
             <div
               className="h-full bg-primary transition-[width] duration-150"
               style={{ width: `${Math.round(progress.percent)}%` }}
@@ -210,14 +186,7 @@ export function PhotoUploadField({
         </div>
       )}
       <p className="text-xs text-muted-foreground">
-        <Trans>
-          <Trans>
-            <Trans>
-              Ảnh sẽ được nén còn tối đa 512×512, ≈ 80 KB (JPEG). Định dạng gốc:
-              JPG, PNG, WebP, HEIC.
-            </Trans>
-          </Trans>
-        </Trans>
+        {t`Cắt vuông 512×512 · JPG, PNG, WebP, HEIC`}
       </p>
       {stats && (
         <p className="text-xs text-muted-foreground">

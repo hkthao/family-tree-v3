@@ -1404,6 +1404,10 @@ msgstr "Family photos"
 msgid "Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống."
 msgstr "The photo is kept elsewhere; if its owner deletes it, the piece will be empty."
 
+#: src/components/PhotoUploadField.tsx
+msgid "Ảnh HEIC hoặc định dạng lạ: hãy đổi sang JPG/PNG rồi tải lại nếu muốn căn."
+msgstr "HEIC or unusual format: convert to JPG/PNG and upload again if you want to adjust it."
+
 #: src/lib/queries/customs.ts
 msgid "Ảnh hưởng Trung Hoa"
 msgstr "Chinese influence"
@@ -1449,10 +1453,6 @@ msgstr "PNG image"
 #: src/components/ImageLightbox.tsx
 msgid "Ảnh sau"
 msgstr "Next photo"
-
-#: src/components/PhotoUploadField.tsx
-msgid "Ảnh sẽ được nén còn tối đa 512×512, ≈ 80 KB (JPEG). Định dạng gốc: JPG, PNG, WebP, HEIC."
-msgstr "Photos are compressed to at most 512×512, ≈ 80 KB (JPEG). Original formats: JPG, PNG, WebP, HEIC."
 
 #: src/pages/clan/Tree.tsx
 msgid "Ảnh thường — phần đang xem"
@@ -2833,6 +2833,10 @@ msgstr "Update token"
 msgid "cát tinh"
 msgstr "auspicious star"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
+msgstr "Square 512×512 crop · JPG, PNG, WebP, HEIC"
+
 #: src/components/community/MemoryForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
@@ -3445,6 +3449,11 @@ msgstr "Victory at Điện Biên Phủ (1954)"
 msgid "Chiến trận"
 msgstr "Battle"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
+msgid "Chỉnh ảnh"
+msgstr "Adjust photo"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chỉnh hiện vật 3D"
 msgstr "Adjust the 3D object"
@@ -3712,6 +3721,10 @@ msgstr "Choose a template ({0})"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chọn màu bất kỳ"
 msgstr "Choose any color"
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Chọn màu khác"
+msgstr "Pick another color"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Chọn mẫu nền"
@@ -6724,8 +6737,9 @@ msgstr "Verifying the link… If you opened this page directly, please click the
 msgid "Đang xem thử giao diện Tết trên thiết bị này"
 msgstr "Previewing the Tết theme on this device"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
 #: src/components/BranchesSection.tsx
-#: src/components/PhotoUploadField.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/GiaPha.tsx
@@ -10535,6 +10549,10 @@ msgstr "Could not save the residence"
 msgid "Không lưu được phòng: {msg}"
 msgstr "Could not save the room: {msg}"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Không mở được ảnh để chỉnh"
+msgstr "Couldn't open the photo to adjust"
+
 #: src/components/QrScannerModal.tsx
 msgid "Không mở được camera. Cho phép quyền camera trong trình duyệt rồi thử lại."
 msgstr "Could not open the camera. Allow camera permission in your browser and try again."
@@ -10817,6 +10835,10 @@ msgstr "No frame"
 #: src/pages/InlawsConfirm.tsx
 msgid "Không xác nhận được"
 msgstr "Could not confirm"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Không xem trước được ảnh này nên chưa căn được, đã dùng ảnh gốc"
+msgstr "This photo can't be previewed, so it couldn't be adjusted — the original was used"
 
 #: src/components/BranchesSection.tsx
 #: src/components/community/MemoryFaces.tsx
@@ -12184,6 +12206,10 @@ msgstr "Deep tan, like an old family book"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Màu đường nối trên cây"
 msgstr "Connector colors on the tree"
+
+#: src/components/AvatarCropDialog.tsx
+msgid "Màu nền (khi ảnh không phủ kín)"
+msgstr "Background (when the photo does not fill the frame)"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -20258,8 +20284,9 @@ msgstr "Delete the {0} selected communes / wards?"
 msgid "Xoá {0}?"
 msgstr "Delete {0}?"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
 #: src/components/HeritagePhotosSection.tsx
-#: src/components/PhotoUploadField.tsx
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
