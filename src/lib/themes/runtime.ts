@@ -303,3 +303,31 @@ export function useActiveBackground(dark = false): {
     saturate: num(slots.saturate, d.saturate, 0.3, 1),
   };
 }
+
+/** Ảnh của chủ đề đang chạy ở ô `hero` (ảnh bìa trang chủ chia sẻ) hoặc `footer` (nền chân trang): URL công khai hoặc null. */
+export function themeSlotUrl(
+  theme: Theme | null,
+  assets: AssetMap,
+  kind: "hero" | "footer",
+): string | null {
+  const slot = (
+    theme?.slots as
+      Record<string, { asset_id?: string } | undefined> | undefined
+  )?.[kind];
+  const a = slot?.asset_id ? assets[slot.asset_id] : undefined;
+  return a ? assetPublicUrl(a.path) : null;
+}
+
+export function useThemeImages(): {
+  theme: Theme | null;
+  hero: string | null;
+  footer: string | null;
+} {
+  useSyncExternalStore(subscribe, getRev, () => 0);
+  const theme = getActiveTheme();
+  return {
+    theme,
+    hero: themeSlotUrl(theme, state.assets, "hero"),
+    footer: themeSlotUrl(theme, state.assets, "footer"),
+  };
+}

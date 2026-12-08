@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { TetCountdown } from "@/components/TetCountdown";
 import { currentLocale } from "@/lib/i18n";
 import { sitePagePath } from "@/lib/siteSections";
-import { useActiveTheme } from "@/lib/themes/runtime";
+import { useActiveTheme, useThemeImages } from "@/lib/themes/runtime";
 
 import { t } from "@lingui/core/macro";
 
@@ -55,6 +55,7 @@ export function TetHero({
         ? g?.en
         : g?.vi
       : undefined;
+  const heroUrl = useThemeImages().hero;
   const stats: [string, string, boolean?][] = [
     [String(total), t`người`],
     [generations != null ? String(generations) : "—", t`đời`],
@@ -63,7 +64,7 @@ export function TetHero({
   return (
     <section className="relative flex min-h-[520px] items-end text-white sm:min-h-[460px]">
       <img
-        src="/tet/photos/hoa-dao-1.webp"
+        src={heroUrl ?? "/tet/photos/hoa-dao-1.webp"}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: "center 28%" }}
@@ -151,12 +152,135 @@ export function TetHero({
  * để token màu của phần còn lại chuyển sang bảng màu tối.
  */
 export function TetFooterBackdrop() {
+  const footer = useThemeImages().footer;
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0"
-      style={{ background: "linear-gradient(180deg,#1a1612,#2a0f12)" }}
-    />
+    <>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg,#1a1612,#2a0f12)" }}
+      />
+      {footer && <FooterPhoto src={footer} />}
+    </>
+  );
+}
+
+/** Ảnh nền chân trang của chủ đề, phủ lớp tối để chữ vẫn rõ. */
+function FooterPhoto({ src }: { src: string }) {
+  return (
+    <>
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg,rgba(26,22,18,.55),rgba(26,22,18,.85))",
+        }}
+      />
+    </>
+  );
+}
+
+/** Chân trang của chủ đề KHÔNG thuộc mùa Tết (Giáng sinh…): ảnh nền theo chủ đề + lời chúc. */
+export function ThemeFooterBackdrop() {
+  const footer = useThemeImages().footer;
+  if (!footer) return null;
+  return (
+    <>
+      <div aria-hidden="true" className="absolute inset-0 bg-[#1a1612]" />
+      <FooterPhoto src={footer} />
+    </>
+  );
+}
+
+export function ThemeGreeting() {
+  const { theme } = useThemeImages();
+  const g = theme?.greeting as { vi?: string; en?: string } | undefined;
+  const text = currentLocale() === "en" ? g?.en : g?.vi;
+  if (!theme) return null;
+  return (
+    <div className="mx-auto flex max-w-xl flex-col items-center gap-2 px-4 py-10 text-center text-[#efe9db]">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
+        {theme.name}
+      </div>
+      {text && <div className="text-sm leading-relaxed">{text}</div>}
+    </div>
+  );
+}
+
+/**
+ * Hero trang chủ chia sẻ cho chủ đề KHÔNG thuộc mùa Tết (Giáng sinh…) khi chủ đề có ảnh bìa: ảnh + lớp tối, tên chủ đề,
+ * lời chúc và hai nút như hero Tết. Không có ảnh bìa thì trang chủ giữ nguyên.
+ */
+export function ThemeHero({
+  base,
+  clanName,
+  eventsOn,
+}: {
+  base: string;
+  clanName: string;
+  eventsOn: boolean;
+}) {
+  const { theme, hero } = useThemeImages();
+  if (!theme || !hero) return null;
+  const g = theme.greeting as { vi?: string; en?: string } | undefined;
+  const text =
+    (currentLocale() === "en" ? g?.en : g?.vi) ??
+    t`${clanName} kính chúc toàn thể con cháu một mùa lễ an lành.`;
+  return (
+    <section className="relative flex min-h-[420px] items-end text-white">
+      <img
+        src={hero}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg,rgba(20,14,12,.45) 0%,rgba(20,14,12,.72) 60%,#1a1612 100%)",
+        }}
+      />
+      <div className="relative w-full px-5 pb-8 pt-14 sm:px-14 sm:pb-12">
+        <div className="max-w-[620px]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e7c873] sm:text-xs">
+            {theme.name}
+          </div>
+          <h1
+            className="mt-2 text-[34px] font-bold leading-tight sm:text-[52px]"
+            style={{ fontFamily: PLAYFAIR }}
+          >
+            {clanName}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#f3e6dc] sm:text-base">
+            {text}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            {eventsOn && (
+              <Link
+                to={sitePagePath(base, "events")}
+                className="max-sm:flex-1 max-sm:text-center rounded-[10px] bg-[#c23a3a] px-5 py-3 text-sm font-semibold text-white hover:bg-[#d24545]"
+              >
+                {t`Xem sự kiện & giỗ`}
+              </Link>
+            )}
+            <Link
+              to={sitePagePath(base, "tree")}
+              className="max-sm:flex-1 max-sm:text-center rounded-[10px] border border-white/40 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              {t`Xem cây gia phả`}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

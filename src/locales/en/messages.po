@@ -716,6 +716,10 @@ msgid "{0}/{1} mảnh · mỗi người góp tối đa {2}"
 msgstr "{0}/{1} pieces · each person may contribute at most {2}"
 
 #: src/pages/site/TetSections.tsx
+msgid "{clanName} kính chúc toàn thể con cháu một mùa lễ an lành."
+msgstr ""
+
+#: src/pages/site/TetSections.tsx
 msgid "{clanName} kính chúc toàn thể con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy."
 msgstr "{clanName} wishes all descendants a peaceful, prosperous New Year and a full, happy reunion."
 
@@ -7940,6 +7944,7 @@ msgstr "clans"
 #: src/pages/Contact.tsx
 #: src/pages/NewClan.tsx
 #: src/pages/site/ClanSiteLayout.tsx
+#: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
 msgid "Dòng họ"
@@ -20487,6 +20492,7 @@ msgstr "View the tree + suggest additions (you approve before they enter the tre
 #: src/pages/KhoeCard.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/TetSections.tsx
+#: src/pages/site/TetSections.tsx
 msgid "Xem cây gia phả"
 msgstr "Explore the family tree"
 
@@ -20620,6 +20626,7 @@ msgstr "View only the branch of {0}"
 msgid "Xem riêng nhánh này trở xuống"
 msgstr "View only this branch and below"
 
+#: src/pages/site/TetSections.tsx
 #: src/pages/site/TetSections.tsx
 msgid "Xem sự kiện & giỗ"
 msgstr "See events & death anniversaries"

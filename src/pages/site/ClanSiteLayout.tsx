@@ -22,7 +22,8 @@ import { usePageTitle } from "@/hooks/usePageTitle";
 import { SiteSearch } from "./SiteSearch";
 
 import { SiteNotices } from "./SiteNotices";
-import { TetFooterBackdrop, TetGoldLine, TetGreeting } from "./TetSections";
+import { TetFooterBackdrop, TetGoldLine, TetGreeting, ThemeFooterBackdrop, ThemeGreeting } from "./TetSections";
+import { useThemeImages } from "@/lib/themes/runtime";
 import { useSite } from "./siteContext";
 
 function pageLabel(p: SitePageKey): string {
@@ -340,18 +341,22 @@ function SiteFooter({ name }: { name: string }) {
     .filter((p) => p !== "home");
   const explore = pages.filter((p) => p !== "contribute");
   const tet = useTetSeason();
+  // Chủ đề ngoài mùa Tết (Giáng sinh…) có ảnh chân trang thì chân trang tối có ảnh nền + lời chúc.
+  const themed = !tet.active && !!useThemeImages().footer;
   return (
     <footer
       className={cn(
         "print-hide",
-        tet.active
+        tet.active || themed
           ? "dark relative overflow-hidden bg-background text-foreground"
           : "border-t bg-background",
       )}
     >
       {tet.active && <TetFooterBackdrop />}
+      {themed && <ThemeFooterBackdrop />}
       <div className="relative">
         {tet.active && <TetGreeting />}
+        {themed && <ThemeGreeting />}
         <div className="container grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <Link

@@ -39,7 +39,7 @@ import { cn } from "@/lib/utils";
 import { coverFallbackClass, formatPostDate, postTypeLabel } from "./postUi";
 import { PostCover } from "./SiteBoard";
 import { useSite } from "./siteContext";
-import { TetHero } from "./TetSections";
+import { TetHero, ThemeHero } from "./TetSections";
 
 const vnd = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)} đ`;
 
@@ -159,6 +159,13 @@ export default function SiteHome() {
 
   return (
     <>
+      {!tet.active && (
+        <ThemeHero
+          base={base}
+          clanName={data.clan_name ?? t`Dòng họ`}
+          eventsOn={on("events")}
+        />
+      )}
       {tet.active ? (
         <>
           <TetHero
@@ -183,55 +190,58 @@ export default function SiteHome() {
           )}
         </>
       ) : (
-      <section className="max-sm:px-4 max-sm:pt-4 sm:border-b sm:bg-card">
-        <div className="container flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-8 py-12 max-sm:max-w-none max-sm:gap-y-6 max-sm:rounded-2xl max-sm:border max-sm:bg-card max-sm:p-5">
-          <div className="min-w-0 flex-[1_1_30rem]">
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{t`Gia phả dòng họ`}</div>
-            <RevealHeading
-              as="h1"
-              className="clan-name my-3 break-words text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-tight [text-wrap:balance]"
-            >
-              {data.clan_name ?? t`Dòng họ`}
-            </RevealHeading>
-            {info.data?.description && (
-              <p className="mb-5 max-w-2xl whitespace-pre-line break-words text-left text-muted-foreground sm:text-justify">
-                {info.data.description}
-              </p>
+        <section className="max-sm:px-4 max-sm:pt-4 sm:border-b sm:bg-card">
+          <div className="container flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-8 py-12 max-sm:max-w-none max-sm:gap-y-6 max-sm:rounded-2xl max-sm:border max-sm:bg-card max-sm:p-5">
+            <div className="min-w-0 flex-[1_1_30rem]">
+              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{t`Gia phả dòng họ`}</div>
+              <RevealHeading
+                as="h1"
+                className="clan-name my-3 break-words text-[clamp(1.875rem,5vw,3.25rem)] font-bold leading-tight [text-wrap:balance]"
+              >
+                {data.clan_name ?? t`Dòng họ`}
+              </RevealHeading>
+              {info.data?.description && (
+                <p className="mb-5 max-w-2xl whitespace-pre-line break-words text-left text-muted-foreground sm:text-justify">
+                  {info.data.description}
+                </p>
+              )}
+              <Button asChild size="sm" className="px-3 text-sm">
+                <Link to={sitePagePath(base, "tree")}>
+                  <IconTree className="mr-1.5 h-4 w-4" />
+                  {t`Xem cây gia phả`}
+                </Link>
+              </Button>
+            </div>
+            <div className="grid w-full max-w-md flex-[1_1_20rem] grid-cols-3 gap-2.5">
+              <Stat value={String(total)} label={t`người`} />
+              <Stat
+                value={generations != null ? String(generations) : "—"}
+                label={t`đời`}
+              />
+              <Stat value={root?.full_name ?? "—"} label={t`thuỷ tổ`} small />
+              {stats.data?.male != null && (
+                <>
+                  <Stat value={String(stats.data.male)} label={t`nam`} />
+                  <Stat value={String(stats.data.female ?? 0)} label={t`nữ`} />
+                  <Stat
+                    value={String(stats.data.living ?? 0)}
+                    label={t`còn sống`}
+                  />
+                </>
+              )}
+            </div>
+            {facts.length > 0 && (
+              <dl className="grid w-full grid-cols-1 gap-x-8 gap-y-2 border-t pt-5 text-sm sm:grid-cols-2">
+                {facts.map(([k, v]) => (
+                  <div key={k} className="flex min-w-0 gap-2">
+                    <dt className="shrink-0 text-muted-foreground">{k}:</dt>
+                    <dd className="min-w-0 break-words">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
-            <Button asChild size="sm" className="px-3 text-sm">
-              <Link to={sitePagePath(base, "tree")}>
-                <IconTree className="mr-1.5 h-4 w-4" />
-                {t`Xem cây gia phả`}
-              </Link>
-            </Button>
           </div>
-          <div className="grid w-full max-w-md flex-[1_1_20rem] grid-cols-3 gap-2.5">
-            <Stat value={String(total)} label={t`người`} />
-            <Stat
-              value={generations != null ? String(generations) : "—"}
-              label={t`đời`}
-            />
-            <Stat value={root?.full_name ?? "—"} label={t`thuỷ tổ`} small />
-            {stats.data?.male != null && (
-              <>
-                <Stat value={String(stats.data.male)} label={t`nam`} />
-                <Stat value={String(stats.data.female ?? 0)} label={t`nữ`} />
-                <Stat value={String(stats.data.living ?? 0)} label={t`còn sống`} />
-              </>
-            )}
-          </div>
-          {facts.length > 0 && (
-            <dl className="grid w-full grid-cols-1 gap-x-8 gap-y-2 border-t pt-5 text-sm sm:grid-cols-2">
-              {facts.map(([k, v]) => (
-                <div key={k} className="flex min-w-0 gap-2">
-                  <dt className="shrink-0 text-muted-foreground">{k}:</dt>
-                  <dd className="min-w-0 break-words">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      </section>
+        </section>
       )}
 
       <div className="container flex max-w-6xl flex-col gap-12 py-10">
@@ -492,7 +502,12 @@ function Block({
   return (
     <section>
       <div className="mb-5 flex items-baseline justify-between gap-3">
-        <RevealHeading as="h2" className="clan-name site-heading text-2xl font-bold">{title}</RevealHeading>
+        <RevealHeading
+          as="h2"
+          className="clan-name site-heading text-2xl font-bold"
+        >
+          {title}
+        </RevealHeading>
         {more && (
           <Link
             to={sitePagePath(base, more.page)}
