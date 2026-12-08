@@ -32,6 +32,7 @@ const AdminGopY = lazy(() => import("@/pages/admin/GopYPage"));
 const AdminKetNoiAi = lazy(() => import("@/pages/admin/KetNoiAiPage"));
 const AdminCauHinh = lazy(() => import("@/pages/admin/CauHinhPage"));
 const AdminThongBao = lazy(() => import("@/pages/admin/ThongBaoPage"));
+const AdminChuDe = lazy(() => import("@/pages/admin/ChuDePage"));
 const AdminDanhMucDiaGioi = lazy(
   () => import("@/pages/admin/DanhMucDiaGioiPage"),
 );
@@ -538,6 +539,14 @@ export default function App() {
                 element={
                   <RequireAuth>
                     <AdminThongBao />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/admin/chu-de"
+                element={
+                  <RequireAuth>
+                    <AdminChuDe />
                   </RequireAuth>
                 }
               />

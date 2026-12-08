@@ -9,6 +9,7 @@ import {
   IconScroll,
   IconSettings,
   IconShield,
+  IconSparkles,
   IconUsers,
 } from "@/components/icons";
 import { msg } from "@lingui/core/macro";
@@ -117,6 +118,14 @@ export const ADMIN_SCREENS: AdminScreen[] = lazyMessages([
     icon: <IconBell className={ic} />,
     area: "settings",
     legacyTab: "announcements",
+  },
+  {
+    slug: "chu-de",
+    label: msg`Chủ đề`,
+    description: msg`Bảng màu, lịch và ưu tiên các chủ đề giao diện (Tết, Noel…).`,
+    icon: <IconSparkles className={ic} />,
+    area: "settings",
+    legacyTab: "themes",
   },
   {
     slug: "danh-muc-dia-gioi",

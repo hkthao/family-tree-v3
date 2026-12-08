@@ -5,7 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
 import { QrSignInButton } from "@/components/QrSignInButton";
-import { BackgroundPicker } from "@/components/BackgroundPicker";
 import { LanguageSelect } from "@/components/LanguageSwitcher";
 import { SeasonToggle } from "@/components/SeasonToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -167,18 +166,6 @@ export default function Account() {
             <div className="mt-5 border-t pt-5">
               <SeasonToggle />
             </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t`Hình nền`}</CardTitle>
-            <CardDescription>
-              {t`Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này.`}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BackgroundPicker />
           </CardContent>
         </Card>
 

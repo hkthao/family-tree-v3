@@ -1,12 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
-import {
-  SeasonThemeFields,
-  type SeasonThemeValue,
-} from "@/components/SeasonThemeFields";
+import { ClanThemeFields, type ClanThemeValue } from "@/components/ClanThemeFields";
 import { PublicSharingCard } from "@/components/PublicSharingCard";
 import { PageHeader } from "@/components/PageHeader";
 import { CsvExportButton } from "@/components/CsvExportButton";
@@ -59,11 +56,8 @@ export default function Settings({
     clanFormFromClan(clan),
   );
 
-  const [season, setSeason] = useState<SeasonThemeValue>(clan.season_theme);
-
   useEffect(() => {
     setValues(clanFormFromClan(clan));
-    setSeason(clan.season_theme);
   }, [clan.id]);
 
   // Mở từ hub / tìm kiếm với #xuat-du-lieu: cuộn tới thẻ Xuất / nhập dữ liệu.
@@ -89,7 +83,6 @@ export default function Settings({
         display_death_details: values.display_death_details,
         display_living_full_dob: values.display_living_full_dob,
         tree_default_depth: values.tree_default_depth,
-        season_theme: season,
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -147,53 +140,55 @@ export default function Settings({
       )}
 
       {showDisplay && (
-        <form
-          className="space-y-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            mutation.mutate();
-          }}
-        >
-          <ClanDisplayGroup
-            value={values}
-            onChange={setValues}
-            internalOnly
-            defaultOpen
-            desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây, giao diện theo dịp. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
-            footer={
-              <>
-                {mutation.error && (
-                  <p
-                    role="alert"
-                    className="text-sm text-destructive sm:mr-auto"
-                  >
-                    {(mutation.error as Error).message}
-                  </p>
-                )}
-                {mutation.isSuccess && !mutation.error && (
-                  <p
-                    role="status"
-                    className="text-sm text-muted-foreground sm:mr-auto"
-                  >
-                    {t`Đã lưu.`}
-                  </p>
-                )}
-                <Button type="submit" disabled={mutation.isPending}>
-                  {mutation.isPending ? (
-                    t`Đang lưu…`
-                  ) : (
-                    <>
-                      <IconCheck className="h-4 w-4 mr-1.5" />
-                      {t`Lưu thay đổi`}
-                    </>
-                  )}
-                </Button>
-              </>
-            }
+        <>
+          <ThemeCard clan={clan} userId={userId} queryClient={queryClient} />
+
+          <form
+            className="space-y-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              mutation.mutate();
+            }}
           >
-            <SeasonThemeFields value={season} onChange={setSeason} />
-          </ClanDisplayGroup>
-        </form>
+            <ClanDisplayGroup
+              value={values}
+              onChange={setValues}
+              internalOnly
+              defaultOpen
+              desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+              footer={
+                <>
+                  {mutation.error && (
+                    <p
+                      role="alert"
+                      className="text-sm text-destructive sm:mr-auto"
+                    >
+                      {(mutation.error as Error).message}
+                    </p>
+                  )}
+                  {mutation.isSuccess && !mutation.error && (
+                    <p
+                      role="status"
+                      className="text-sm text-muted-foreground sm:mr-auto"
+                    >
+                      {t`Đã lưu.`}
+                    </p>
+                  )}
+                  <Button type="submit" disabled={mutation.isPending}>
+                    {mutation.isPending ? (
+                      t`Đang lưu…`
+                    ) : (
+                      <>
+                        <IconCheck className="h-4 w-4 mr-1.5" />
+                        {t`Lưu thay đổi`}
+                      </>
+                    )}
+                  </Button>
+                </>
+              }
+            ></ClanDisplayGroup>
+          </form>
+        </>
       )}
 
       {/* Lối tắt Sổ gia phả / Thành viên / Nhật ký / Xuất QR đã ra trang hub "Tính năng" và tìm kiếm toàn cục;
@@ -279,7 +274,8 @@ function FeaturesCard({
   }, [clan.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const saved = clan.disabled_features ?? [];
   const dirty =
-    disabled.length !== saved.length || disabled.some((k) => !saved.includes(k));
+    disabled.length !== saved.length ||
+    disabled.some((k) => !saved.includes(k));
   const m = useMutation({
     mutationFn: (next: string[]) =>
       updateClan(clan.id, { disabled_features: next }),
@@ -296,9 +292,7 @@ function FeaturesCard({
   // Tick chỉ đổi bản nháp; bấm "Lưu thay đổi" mới ghi (cùng kiểu các card cài đặt khác).
   function toggle(key: ClanFeatureKey, on: boolean) {
     setDisabled(
-      on
-        ? disabled.filter((k) => k !== key)
-        : [...new Set([...disabled, key])],
+      on ? disabled.filter((k) => k !== key) : [...new Set([...disabled, key])],
     );
   }
 
@@ -356,6 +350,77 @@ function FeaturesCard({
           type="button"
           disabled={!dirty || m.isPending}
           onClick={() => m.mutate(disabled)}
+        >
+          <IconCheck className="mr-1.5 h-4 w-4" />
+          {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+/** Thẻ "Chủ đề" của dòng họ (giai đoạn 0 của docs/plan-chu-de-giao-dien.md): một chủ đề cho cả app của họ và trang chia sẻ. */
+function ThemeCard({
+  clan,
+  userId,
+  queryClient,
+}: {
+  clan: { id: string; theme_mode: ClanThemeValue["mode"]; theme_id: string | null; theme_background: string | null };
+  userId: string;
+  queryClient: ReturnType<typeof useQueryClient>;
+}) {
+  const toast = useToast();
+  const saved = useMemo<ClanThemeValue>(
+    () => ({ mode: clan.theme_mode, themeId: clan.theme_id, background: clan.theme_background }),
+    [clan.theme_mode, clan.theme_id, clan.theme_background],
+  );
+  const [draft, setDraft] = useState<ClanThemeValue>(saved);
+  useEffect(() => {
+    setDraft(saved);
+  }, [clan.id, saved]);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  const m = useMutation({
+    mutationFn: (next: ClanThemeValue) =>
+      updateClan(clan.id, {
+        theme_mode: next.mode,
+        theme_id: next.mode === "fixed" ? next.themeId : null,
+        theme_background: next.mode === "fixed" ? next.background : null,
+      }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.clan(clan.id, userId),
+      });
+      toast.success(t`Đã lưu`);
+    },
+    onError: (e) =>
+      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
+  });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t`Chủ đề`}</CardTitle>
+        <CardDescription>
+          {t`Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ.`}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ClanThemeFields value={draft} onChange={setDraft} />
+      </CardContent>
+      <CardFooter className="justify-end gap-2">
+        {dirty && (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={m.isPending}
+            onClick={() => setDraft(saved)}
+          >
+            {t`Hoàn tác`}
+          </Button>
+        )}
+        <Button
+          type="button"
+          disabled={!dirty || m.isPending}
+          onClick={() => m.mutate(draft)}
         >
           <IconCheck className="mr-1.5 h-4 w-4" />
           {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}

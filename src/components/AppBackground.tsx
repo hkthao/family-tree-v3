@@ -2,14 +2,9 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
-import {
-  backgroundSuppressed,
-  backgroundUrl,
-  effectiveBackgroundId,
-  useBackground,
-} from "@/lib/background";
-import { useTetSeason } from "@/lib/season";
+import { backgroundSuppressed } from "@/lib/background";
 import { getTheme, subscribeTheme, type Theme } from "@/lib/theme";
+import { useActiveBackground } from "@/lib/themes/runtime";
 
 /** Trang công khai / chia sẻ giữ nền trơn (ngoài phạm vi hình nền). */
 const PLAIN_PREFIXES = [
@@ -30,14 +25,11 @@ function isDark(t: Theme): boolean {
 }
 
 /**
- * Lớp nền cố định dưới toàn app: tranh + một lớp phủ bằng chính màu nền (alpha = độ phủ người dùng chỉnh).
+ * Lớp nền cố định dưới toàn app: hình nền CỦA CHỦ ĐỀ (do quản trị dòng họ chọn) + một lớp phủ bằng chính màu nền.
  * Thẻ vẫn đặc nên nội dung không đổi; chỉ lề, khe giữa thẻ và header/menu (bán trong suốt) lộ tranh.
  */
 export function AppBackground() {
-  const bg = useBackground();
-  const season = useTetSeason();
-  const id = effectiveBackgroundId(bg, season.active);
-  const dim = bg.dim;
+  const { background, dim } = useActiveBackground();
   const { pathname } = useLocation();
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [theme, setLocalTheme] = useState<Theme>(() => getTheme());
@@ -46,14 +38,16 @@ export function AppBackground() {
   const plain = PLAIN_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + "/"),
   );
+  const on = !!background && !plain && !backgroundSuppressed();
   useEffect(() => {
-    // Trang trơn: gỡ cờ để layout lấy lại nền đặc.
-    if (plain) delete document.documentElement.dataset.bg;
-    else if (id && !backgroundSuppressed())
-      document.documentElement.dataset.bg = "on";
-  }, [plain, id]);
+    if (on) document.documentElement.dataset.bg = "on";
+    else delete document.documentElement.dataset.bg;
+    return () => {
+      delete document.documentElement.dataset.bg;
+    };
+  }, [on]);
 
-  if (!id || plain || backgroundSuppressed()) return null;
+  if (!on || !background) return null;
   return (
     <div
       aria-hidden="true"
@@ -63,7 +57,7 @@ export function AppBackground() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: `url(${backgroundUrl(id, isDark(theme), desktop)})`,
+          backgroundImage: `url(${background.url(isDark(theme), desktop)})`,
         }}
       />
       <div

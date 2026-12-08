@@ -19,7 +19,9 @@ export interface UpdateClanInput {
   share_show_living?: boolean;
   /** Các phần hiện ở trang chia sẻ (clans.share_sections). */
   share_sections?: string[];
-  season_theme?: "auto" | "off" | "tet";
+  theme_mode?: "auto" | "fixed" | "off";
+  theme_id?: string | null;
+  theme_background?: string | null;
   /** CHỈ quản trị hệ thống (trigger protect_clan_kind chặn người khác). */
   kind?: "family" | "historical";
   historical_category?: "royal" | "noble" | "official" | "military" | null;

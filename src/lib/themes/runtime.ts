@@ -1,0 +1,261 @@
+import { useSyncExternalStore } from "react";
+
+import { supabase } from "@/lib/supabase";
+import { backgroundUrl, isBuiltinBackground } from "@/lib/background";
+import {
+  listPublishedThemeAssets,
+  listPublishedThemes,
+} from "@/lib/queries/themes";
+
+import { BUILTIN_THEMES } from "./builtin";
+import { resolveTheme } from "./resolve";
+import { themeToCss } from "./tokens";
+import type { ClanThemeChoice, Theme } from "./types";
+
+/**
+ * Chủ đề đang áp lên app (docs/plan-chu-de-giao-dien.md, giai đoạn 2). Một nơi duy nhất:
+ *  - danh sách chủ đề ĐÃ ĐĂNG (cache localStorage; chưa tải được thì dùng chủ đề gốc trong bản build);
+ *  - lựa chọn của dòng họ đang xem (ClanLayout / ClanSiteRoot đặt); ngoài dòng họ = giao diện mặc định;
+ *  - công tắc trợ năng "tắt chủ đề trên thiết bị này".
+ * Áp: một thẻ <style id="theme-css"> chứa token của MỌI chủ đề đã đăng theo `html[data-theme="slug"]`, và gán data-theme
+ * (+ data-season="tet" cho phần trang trí Tết còn viết bằng CSS) lên <html>. Đổi sáng/tối không phải áp lại.
+ */
+
+const CACHE_KEY = "family-tree:themes:v1";
+const CHOICE_KEY = "family-tree:theme-choice:v1";
+const OFF_KEY = "family-tree:theme-off";
+
+export type AssetMap = Record<
+  string,
+  { path: string; kind: string; themeId: string }
+>;
+
+interface State {
+  themes: Theme[];
+  assets: AssetMap;
+  choice: ClanThemeChoice;
+  /** Nền người quản trị dòng họ chọn: null = nền đầu tiên của chủ đề, "none" = không hình, hoặc khoá nền. */
+  background: string | null;
+  deviceOff: boolean;
+  /** Tăng mỗi lần đổi để useSyncExternalStore thấy snapshot mới. */
+  rev: number;
+}
+
+const OFF_CHOICE: ClanThemeChoice = { mode: "off" };
+const listeners = new Set<() => void>();
+
+const safeGet = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const safeSet = (k: string, v: string | null) => {
+  try {
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, v);
+  } catch {
+    /* chế độ riêng tư */
+  }
+};
+
+function readJson<T>(k: string): T | null {
+  const raw = safeGet(k);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+function initialState(): State {
+  const cached =
+    typeof window === "undefined"
+      ? null
+      : readJson<{ themes: Theme[]; assets: AssetMap }>(CACHE_KEY);
+  const choice =
+    typeof window === "undefined"
+      ? null
+      : readJson<ClanThemeChoice>(CHOICE_KEY);
+  return {
+    themes: cached?.themes?.length ? cached.themes : BUILTIN_THEMES,
+    assets: cached?.assets ?? {},
+    choice: choice ?? OFF_CHOICE,
+    background: null,
+    deviceOff: typeof window !== "undefined" && safeGet(OFF_KEY) === "1",
+    rev: 0,
+  };
+}
+
+let state: State = initialState();
+
+export function getActiveTheme(now: Date = new Date()): Theme | null {
+  if (state.deviceOff) return null;
+  return resolveTheme(state.choice, state.themes, now);
+}
+
+let styleEl: HTMLStyleElement | null = null;
+function apply() {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  if (!styleEl) {
+    styleEl = document.getElementById("theme-css") as HTMLStyleElement | null;
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = "theme-css";
+      document.head.appendChild(styleEl);
+    }
+  }
+  const css = state.themes.map(themeToCss).join("");
+  if (styleEl.textContent !== css) styleEl.textContent = css;
+  const active = getActiveTheme();
+  if (active) root.dataset.theme = active.slug;
+  else delete root.dataset.theme;
+  // Phần trang trí Tết (TetSections, banner…) vẫn viết bằng CSS theo data-season; chỉ bật khi chủ đề đang chạy là Tết.
+  if (active?.slug === "tet") root.dataset.season = "tet";
+  else delete root.dataset.season;
+}
+
+function emit() {
+  state = { ...state, rev: state.rev + 1 };
+  apply();
+  listeners.forEach((l) => l());
+}
+
+/** Gọi một lần khi khởi động: dọn khoá cũ, áp chủ đề từ cache rồi cập nhật từ máy chủ. */
+export function initThemes() {
+  // Khoá cũ: "off" của chủ đề theo thiết bị → công tắc trợ năng; hình nền riêng của từng người bị bỏ (gộp vào chủ đề).
+  if (safeGet("family-tree:season") === "off") safeSet(OFF_KEY, "1");
+  safeSet("family-tree:season", null);
+  safeSet("family-tree:bg", null);
+  state = initialState();
+  apply();
+  void refreshThemes();
+}
+
+export async function refreshThemes(): Promise<void> {
+  try {
+    const [themes, assets] = await Promise.all([
+      listPublishedThemes(),
+      listPublishedThemeAssets(),
+    ]);
+    if (!themes.length) return;
+    safeSet(CACHE_KEY, JSON.stringify({ themes, assets }));
+    state = { ...state, themes, assets };
+    emit();
+  } catch {
+    /* mất mạng: giữ cache / chủ đề gốc */
+  }
+}
+
+/** Dòng họ đang xem đặt lựa chọn; null khi rời dòng họ (về giao diện mặc định). */
+export function setClanThemeChoice(
+  choice: {
+    mode?: string | null;
+    themeId?: string | null;
+    background?: string | null;
+  } | null,
+) {
+  const next: ClanThemeChoice = !choice
+    ? OFF_CHOICE
+    : choice.mode === "fixed"
+      ? { mode: "fixed", themeId: choice.themeId ?? null }
+      : choice.mode === "off"
+        ? OFF_CHOICE
+        : { mode: "auto" };
+  const bg = choice?.background ?? null;
+  if (
+    JSON.stringify(next) === JSON.stringify(state.choice) &&
+    bg === state.background
+  )
+    return;
+  state = { ...state, choice: next, background: bg };
+  // Nhớ lựa chọn cuối để lần mở sau không nháy giao diện trước khi tải dòng họ.
+  if (choice) safeSet(CHOICE_KEY, JSON.stringify(next));
+  emit();
+}
+
+export function setThemeDeviceOff(off: boolean) {
+  state = { ...state, deviceOff: off };
+  safeSet(OFF_KEY, off ? "1" : null);
+  emit();
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const getRev = () => state.rev;
+
+/** Chủ đề đang chạy (hoặc null = giao diện mặc định). */
+export function useActiveTheme(): Theme | null {
+  useSyncExternalStore(subscribe, getRev, () => 0);
+  return getActiveTheme();
+}
+export function useDeviceThemeOff(): boolean {
+  useSyncExternalStore(subscribe, getRev, () => 0);
+  return state.deviceOff;
+}
+export function usePublishedThemes(): { themes: Theme[]; assets: AssetMap } {
+  useSyncExternalStore(subscribe, getRev, () => 0);
+  return { themes: state.themes, assets: state.assets };
+}
+
+export interface ThemeBackground {
+  /** Khoá lưu vào clans.theme_background: id hình tải lên hoặc "builtin:<id>". */
+  key: string;
+  url: (dark: boolean, desktop: boolean) => string;
+}
+
+export const assetPublicUrl = (path: string): string =>
+  supabase.storage.from("theme-assets").getPublicUrl(path).data.publicUrl;
+
+/** Các nền của một chủ đề (hình tải lên + hình có sẵn trong bản build). */
+export function themeBackgrounds(
+  theme: Theme,
+  assets: AssetMap,
+): ThemeBackground[] {
+  const raw = (
+    theme.slots as { backgrounds?: { asset_id?: string; builtin?: string }[] }
+  ).backgrounds;
+  if (!Array.isArray(raw)) return [];
+  const out: ThemeBackground[] = [];
+  for (const b of raw) {
+    if (b.builtin && isBuiltinBackground(b.builtin)) {
+      const id = b.builtin;
+      out.push({
+        key: `builtin:${id}`,
+        url: (dark, desktop) => backgroundUrl(id, dark, desktop),
+      });
+    } else if (b.asset_id && assets[b.asset_id]) {
+      const url = assetPublicUrl(assets[b.asset_id].path);
+      out.push({ key: b.asset_id, url: () => url });
+    }
+  }
+  return out;
+}
+
+/** Nền đang dùng: CHỈ khi quản trị dòng họ đã chọn và nền còn trong chủ đề; mặc định / "none" = không hình (như trước đây). */
+export function pickBackground(
+  theme: Theme | null,
+  assets: AssetMap,
+  chosen: string | null,
+): ThemeBackground | null {
+  if (!theme || !chosen || chosen === "none") return null;
+  return themeBackgrounds(theme, assets).find((b) => b.key === chosen) ?? null;
+}
+
+export function useActiveBackground(): {
+  background: ThemeBackground | null;
+  dim: number;
+} {
+  useSyncExternalStore(subscribe, getRev, () => 0);
+  const theme = getActiveTheme();
+  const dim = Number((theme?.slots as { dim?: number } | undefined)?.dim);
+  return {
+    background: pickBackground(theme, state.assets, state.background),
+    dim: Number.isFinite(dim) ? Math.min(0.95, Math.max(0.45, dim)) : 0.62,
+  };
+}

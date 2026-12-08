@@ -26,7 +26,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
-import { setClanSeasonPolicy } from "@/lib/season";
+import { setClanThemeChoice } from "@/lib/themes/runtime";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
 import { useClanRealtime } from "@/hooks/useClanRealtime";
 import { useCompletionMilestone } from "@/hooks/useCompletionMilestone";
@@ -72,12 +72,15 @@ export function ClanLayout() {
   // RefreshButton, not in place of it.
   useClanRealtime(clanId, clan?.data_version);
 
-  // Admin tắt "Giao diện theo dịp" thì cả app của dòng họ này dùng giao diện mặc định (thôi áp khi rời dòng họ).
-  const seasonTheme = clan?.season_theme;
+  // Chủ đề của dòng họ (Tự động / cố định / tắt) áp cho cả app của họ; rời dòng họ thì về giao diện mặc định.
+  const themeMode = clan?.theme_mode;
+  const themeId = clan?.theme_id;
+  const themeBg = clan?.theme_background;
   useEffect(() => {
-    setClanSeasonPolicy(seasonTheme);
-    return () => setClanSeasonPolicy("auto");
-  }, [seasonTheme]);
+    if (!themeMode) return;
+    setClanThemeChoice({ mode: themeMode, themeId, background: themeBg });
+    return () => setClanThemeChoice(null);
+  }, [themeMode, themeId, themeBg]);
 
   if (!clanId) return <Navigate to="/clans" replace />;
 

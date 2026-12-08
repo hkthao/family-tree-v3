@@ -117,7 +117,7 @@ export function ClanDisplayGroup({
   defaultOpen?: boolean;
   /** Hàng hành động ở đáy card (nút Lưu thay đổi). */
   footer?: React.ReactNode;
-  /** Mục thêm cuối card (vd. Giao diện theo dịp ở Cài đặt). */
+  /** Mục thêm cuối card (vd. mục thêm của Cài đặt). */
   children?: React.ReactNode;
 }) {
   return (

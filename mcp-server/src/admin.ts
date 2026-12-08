@@ -13,6 +13,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { requireConfirm, UserError, UUID_RE } from "./fields.ts";
 import { getArticle, listArticles, publishArticle } from "./articles.ts";
+import { THEME_OPS } from "./themes.ts";
 
 export interface AdminCtx {
   db: SupabaseClient;
@@ -377,4 +378,5 @@ export const ADMIN_OPS: Record<string, (c: AdminCtx, a: Args) => Promise<string>
   admin_list_api_tokens: (c) => listApiTokens(c),
   admin_revoke_api_token: revokeApiToken,
   admin_audit_log: auditLog,
+  ...THEME_OPS,
 };

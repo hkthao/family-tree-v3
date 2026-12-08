@@ -1106,6 +1106,9 @@ export type Database = {
           public_show_heritage: boolean
           public_show_tree: boolean
           season_theme: string
+          theme_background: string | null
+          theme_id: string | null
+          theme_mode: string
           share_og_path: string | null
           share_og_style: string | null
           share_og_updated_at: string | null
@@ -1143,6 +1146,9 @@ export type Database = {
           public_show_heritage?: boolean
           public_show_tree?: boolean
           season_theme?: string
+          theme_background?: string | null
+          theme_id?: string | null
+          theme_mode?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null
@@ -1180,6 +1186,9 @@ export type Database = {
           public_show_heritage?: boolean
           public_show_tree?: boolean
           season_theme?: string
+          theme_background?: string | null
+          theme_id?: string | null
+          theme_mode?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null

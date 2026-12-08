@@ -1,17 +1,10 @@
-import { useSyncExternalStore } from "react";
-
 import { lunarToSolarString, solarStringToLunar } from "@/lib/lunarDate";
+import { useActiveTheme } from "@/lib/themes/runtime";
 
 /**
- * Giao diện theo mùa (hiện có: Tết). `auto` bật từ 20 tháng Chạp đến mùng 10 tháng Giêng (âm lịch);
- * `off` luôn tắt; `tet` ép bật để xem thử. Lưu theo thiết bị (localStorage), như lib/theme.ts.
- * Ghi `data-season="tet"` lên <html> để index.css đổi token màu (xem khối "Mùa Tết" trong index.css).
- * Plan: docs/plan-tet-2027.md › P1-A.
+ * Tiện ích ngày Tết (âm lịch) cho đếm ngược và lịch Tết. Việc CHỌN chủ đề nào đang chạy nằm ở lib/themes (resolveTheme,
+ * runtime); `useTetSeason` chỉ cho biết chủ đề Tết có đang chạy không.
  */
-export type SeasonMode = "auto" | "off" | "tet";
-
-const KEY = "family-tree:season";
-const listeners = new Set<() => void>();
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isoOf = (d: Date) =>
@@ -85,87 +78,8 @@ export function splitCountdown(ms: number): CountdownParts {
   };
 }
 
-/**
- * Quản trị dòng họ có thể TẮT giao diện theo dịp (clans.season_theme = "off"): khi đó app và trang chia sẻ của họ
- * dùng giao diện mặc định, thắng cả lựa chọn "Luôn bật" của từng người. Đặt bởi ClanLayout / ClanSiteRoot theo dòng họ đang xem.
- */
-export type ClanSeasonPolicy = "auto" | "off" | "tet";
-let clanPolicy: ClanSeasonPolicy = "auto";
-
-export function setClanSeasonPolicy(p: ClanSeasonPolicy | null | undefined) {
-  const next: ClanSeasonPolicy = p === "off" || p === "tet" ? p : "auto";
-  if (next === clanPolicy) return;
-  clanPolicy = next;
-  apply();
-  for (const l of listeners) l();
-}
-
-/** Áp dụng chế độ cho một ngày: có bật giao diện Tết hay không. */
-export function seasonActive(mode: SeasonMode, date: Date): boolean {
-  if (clanPolicy === "off") return false;
-  // Admin ép bật cho cả dòng họ: người xem (kể cả khách) đều thấy Tết; riêng ai tự chọn "Tắt" ở Tài khoản thì vẫn tắt được.
-  if (clanPolicy === "tet" && mode !== "off") return true;
-  if (mode === "tet") return true;
-  if (mode === "off") return false;
-  return isTetSeasonDate(date);
-}
-
-function read(): SeasonMode {
-  try {
-    const v = localStorage.getItem(KEY);
-    if (v === "auto" || v === "off" || v === "tet") return v;
-  } catch {
-    /* chế độ riêng tư */
-  }
-  return "auto";
-}
-
-let mode: SeasonMode = typeof window === "undefined" ? "auto" : read();
-
-function apply() {
-  if (typeof document === "undefined") return;
-  if (seasonActive(mode, new Date()))
-    document.documentElement.dataset.season = "tet";
-  else delete document.documentElement.dataset.season;
-}
-
-export function initSeason() {
-  apply();
-}
-
-export function getSeasonMode(): SeasonMode {
-  return mode;
-}
-
-export function setSeasonMode(next: SeasonMode) {
-  mode = next;
-  try {
-    localStorage.setItem(KEY, next);
-  } catch {
-    /* ignore */
-  }
-  apply();
-  for (const l of listeners) l();
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l);
-  return () => listeners.delete(l);
-}
-
-export function useSeasonMode(): SeasonMode {
-  return useSyncExternalStore(subscribe, getSeasonMode, () => "auto");
-}
-
-function getClanPolicy(): ClanSeasonPolicy {
-  return clanPolicy;
-}
-
-/** Trạng thái mùa Tết cho giao diện: có đang bật không + còn mấy ngày (null khi ép bật ngoài mùa). */
+/** Trạng thái mùa Tết cho giao diện: chủ đề đang chạy có phải Tết không + còn mấy ngày (null ngoài mùa). */
 export function useTetSeason(): { active: boolean; days: number | null } {
-  const m = useSeasonMode();
-  // Đăng ký theo chính sách của dòng họ để đổi (admin tắt/bật) là giao diện cập nhật ngay.
-  useSyncExternalStore(subscribe, getClanPolicy, () => "auto");
-  const now = new Date();
-  return { active: seasonActive(m, now), days: daysToTet(now) };
+  const theme = useActiveTheme();
+  return { active: theme?.slug === "tet", days: daysToTet(new Date()) };
 }

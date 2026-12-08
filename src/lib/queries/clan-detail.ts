@@ -25,8 +25,11 @@ export interface ClanDetail {
   tree_default_depth: number;
   /** Link chia sẻ được xem thêm thông tin người còn sống (ngày sinh). */
   share_show_living: boolean;
-  /** Giao diện theo dịp (Tết…): "auto" = đổi theo dịp, "off" = luôn mặc định (admin tắt). */
-  season_theme: "auto" | "off" | "tet";
+  /** Chủ đề của dòng họ: "auto" = theo lịch của chủ đề, "fixed" = luôn dùng theme_id, "off" = giao diện mặc định. */
+  theme_mode: "auto" | "fixed" | "off";
+  theme_id: string | null;
+  /** Nền trong chủ đề: null = không hình, "none", id hình tải lên hoặc "builtin:<id>". */
+  theme_background: string | null;
   /**
    * Offset hiển thị "Đời N" — 0 (mặc định) = Thủy tổ là Đời 1;
    * 1 = Thủy tổ là Đời 0. DB vẫn lưu generation thực (1-based).
@@ -71,7 +74,7 @@ export async function getClanDetail(
     client
       .from("clans")
       .select(
-        "id, name, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, share_show_living, season_theme, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
+        "id, name, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, share_show_living, theme_mode, theme_id, theme_background, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
       )
       .eq("id", clanId)
       .maybeSingle(),
@@ -95,7 +98,9 @@ export async function getClanDetail(
     ...clan,
     visibility: clan.visibility as ClanDetail["visibility"],
     kind: clan.kind as ClanDetail["kind"],
-    season_theme: clan.season_theme === "off" || clan.season_theme === "tet" ? clan.season_theme : "auto",
+    theme_mode: clan.theme_mode === "off" || clan.theme_mode === "fixed" ? clan.theme_mode : "auto",
+    theme_id: clan.theme_id ?? null,
+    theme_background: clan.theme_background ?? null,
     historical_category: clan.historical_category as ClanDetail["historical_category"],
     myRole: (membership?.role as ClanDetail["myRole"]) ?? null,
     isPlatformAdmin: !!profile?.is_platform_admin,

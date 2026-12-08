@@ -1210,6 +1210,14 @@ msgstr "The AI looks up people, relationships, anniversaries and records. It can
 msgid "ÂL"
 msgstr "Lunar"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "âm"
+#~ msgstr "lunar"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Âm"
+#~ msgstr "Lunar"
+
 #: src/components/gallery/palettes.ts
 msgid "Ấm (kem)"
 msgstr "Warm (cream)"
@@ -1320,6 +1328,10 @@ msgstr "Photos & memories"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Ảnh + tin nhắn mời người thân góp"
 msgstr "Image + message inviting relatives to contribute"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Ảnh bìa"
+msgstr "Cover image"
 
 #: src/pages/clan/TetSendCard.tsx
 #: src/pages/site/SitePerson.tsx
@@ -1519,9 +1531,9 @@ msgstr "Applies to the avatars of all members of the clan."
 msgid "Áp dụng"
 msgstr "Applies to"
 
-#: src/components/SeasonThemeFields.tsx
-msgid "Áp dụng cho mọi người trong họ và khách xem trang chia sẻ. Mỗi người còn tự chọn riêng cho thiết bị của mình ở Tài khoản."
-msgstr "Applies to everyone in the clan and to visitors of the share page. Each person can also choose for their own device in Account."
+#: src/components/ClanThemeFields.tsx
+msgid "Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn."
+msgstr "Applies to the clan's app and its share page: everyone in the clan and visitors see the same theme. Light/dark mode is still each person's choice."
 
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
@@ -1710,6 +1722,10 @@ msgstr "Tap the '+' button to send feedback or report a problem. The processing 
 #: src/pages/clan/Mosaics.tsx
 msgid "Bấm nút '+' để tạo bức đầu tiên, rồi mời cả nhà góp ảnh."
 msgstr "Tap the '+' button to create the first mosaic, then invite the whole family to add photos."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Bấm nút '+' để tạo chủ đề đầu tiên."
+msgstr "Press '+' to create the first theme."
 
 #: src/pages/clan/Cemeteries.tsx
 msgid "Bấm nút '+' để tạo cơ sở đầu tiên."
@@ -2002,6 +2018,18 @@ msgstr "By email"
 msgid "Bằng link"
 msgstr "By link"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Bảng màu"
+msgstr "Color palette"
+
+#: src/pages/admin/ChuDePage.tsx
+msgid "Bảng màu, lịch hiển thị và ưu tiên của các chủ đề giao diện (Tết, Noel…)."
+msgstr "Color palette, display schedule and priority of UI themes (Tet, Christmas…)."
+
+#: src/lib/adminScreens.tsx
+msgid "Bảng màu, lịch và ưu tiên các chủ đề giao diện (Tết, Noel…)."
+msgstr "Color palette, schedule and priority of UI themes (Tet, Christmas…)."
+
 #: src/components/ShareSectionsCard.tsx
 #: src/lib/clanFeatures.ts
 #: src/lib/navModel.tsx
@@ -2043,8 +2071,8 @@ msgid "Bảng vàng công đức"
 msgstr "Honor roll"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Bánh chưng"
-msgstr "Chưng cake"
+#~ msgid "Bánh chưng"
+#~ msgstr "Chưng cake"
 
 #: src/lib/festivals.ts
 msgid "Bánh trôi bánh chay, nhớ về tổ tiên."
@@ -2079,6 +2107,14 @@ msgstr "Required"
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Bật chế độ nối: nhấp lần lượt hai thẻ"
 msgstr "Turn on connect mode: click two cards in turn"
+
+#: src/components/SeasonToggle.tsx
+#~ msgid "Bật chủ đề Tết từ 20 tháng Chạp đến mùng 10 tháng Giêng, đúng như dòng họ đặt."
+#~ msgstr "Show the Tet theme from the 20th of the 12th lunar month to the 10th of the 1st, as the clan sets it."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Bắt đầu"
+#~ msgstr "Start"
 
 #: src/lib/tipCatalogue.ts
 msgid "Bắt đầu bằng cách tạo gia phả của bạn — chỉ vài bước."
@@ -2115,10 +2151,6 @@ msgstr "Turn on to receive event notifications for one specific branch only. Use
 #: src/pages/Account.tsx
 msgid "Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt."
 msgstr "Turn on to receive push notifications. The app still reminds you by email and on the Today page if you leave it off."
-
-#: src/components/SeasonToggle.tsx
-msgid "Bật giao diện Tết từ 20 tháng Chạp đến mùng 10 tháng Giêng."
-msgstr "Turn on the Tết look from the 20th of the 12th lunar month to the 10th of the 1st."
 
 #: src/pages/clan/Members.tsx
 msgid "Bật khi bạn chắc người này đúng là người trong cây."
@@ -2221,6 +2253,10 @@ msgstr "Comments"
 msgid "Bình thường hoá quan hệ với Mỹ (1995)"
 msgstr "Relations with the US normalised (1995)"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "bỏ"
+#~ msgstr "clear"
+
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Bỏ"
@@ -2301,6 +2337,14 @@ msgstr "The Hồng Đức legal code"
 #: src/pages/CustomsDetail.tsx
 msgid "Bỏ lưu"
 msgstr "Unsave"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Bỏ màu {k}"
+msgstr "Clear color {k}"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Bỏ màu này"
+msgstr "Clear this color"
 
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/clan/Todo.tsx
@@ -2447,9 +2491,13 @@ msgstr "The whole clan that follows it will be reminded in advance (see Events).
 msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 msgstr "The whole clan bids farewell to someone who did much for the family."
 
+#: src/components/ClanThemeFields.tsx
+msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+msgstr "The whole clan and share-page visitors see the chosen theme right away, without waiting for the occasion (to preview or start early)."
+
 #: src/components/SeasonThemeFields.tsx
-msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
-msgstr "The whole clan and visitors of the share page see the Tết theme right away, without waiting for the season (to preview or start early)."
+#~ msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+#~ msgstr "The whole clan and visitors of the share page see the Tết theme right away, without waiting for the season (to preview or start early)."
 
 #: src/pages/clan/Events.tsx
 msgid "Cả năm"
@@ -2771,8 +2819,8 @@ msgid "Canvas phả đồ"
 msgstr "Pedigree canvas"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Cao hơn → tranh mờ hơn, chữ dễ đọc hơn. Chỉ áp dụng trong app, không áp dụng cho trang chia sẻ công khai."
-msgstr "Higher → fainter painting, easier-to-read text. Applies inside the app only, not to public share pages."
+#~ msgid "Cao hơn → tranh mờ hơn, chữ dễ đọc hơn. Chỉ áp dụng trong app, không áp dụng cho trang chia sẻ công khai."
+#~ msgstr "Higher → fainter painting, easier-to-read text. Applies inside the app only, not to public share pages."
 
 #: src/components/BoardPostForm.tsx
 #: src/components/ClanPostCard.tsx
@@ -2809,6 +2857,7 @@ msgid "Cập nhật {updatedFull}"
 msgstr "Updated {updatedFull}"
 
 #: src/lib/queries/clans.ts
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Cập nhật gần đây"
 msgstr "Recently updated"
 
@@ -2881,8 +2930,8 @@ msgid "Câu của tuần: {s}"
 msgstr "This week's question: {s}"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Câu đối"
-msgstr "Couplets"
+#~ msgid "Câu đối"
+#~ msgstr "Couplets"
 
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/CauHinhPage.tsx
@@ -3060,6 +3109,10 @@ msgstr "Tap a card to make it the center"
 msgid "Chạm thẻ để xem hồ sơ / xem nhánh"
 msgstr "Tap a card to view the profile / branch"
 
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chân trang"
+msgstr "Footer"
+
 #. placeholder {0}: community.recipient_label
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Chào {0}! Cả nhà muốn hỏi bạn"
@@ -3117,6 +3170,10 @@ msgstr "Visibility"
 msgid "Chế độ Lịch luôn hiển thị cả năm. Chuyển sang Danh sách hoặc Lưới để chọn khoảng thời gian."
 msgstr "Calendar mode always shows the whole year. Switch to List or Grid to choose a time range."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chế độ màu"
+msgstr "Color mode"
+
 #: src/pages/Account.tsx
 msgid "Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại."
 msgstr "Color mode for this account only, on the current device."
@@ -3124,6 +3181,10 @@ msgstr "Color mode for this account only, on the current device."
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Chế độ nối đường"
 msgstr "Connect mode"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chế độ sáng"
+msgstr "Light mode"
 
 #: src/pages/clan/AddParent.tsx
 msgid "Chế độ thêm cha/mẹ"
@@ -3137,6 +3198,10 @@ msgstr "Add-children mode"
 #: src/pages/clan/AddSpouse.tsx
 msgid "Chế độ thêm vợ/chồng"
 msgstr "Add-spouse mode"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chế độ tối"
+msgstr "Dark mode"
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Chế độ xem"
@@ -3215,10 +3280,6 @@ msgstr "Branch applies to the selection"
 msgid "Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó."
 msgstr "Only applies to clans on the other side that are public. The app emails that side's admin automatically."
 
-#: src/components/SeasonToggle.tsx
-msgid "Chỉ áp dụng cho thiết bị này. Dòng họ nào đã tắt “Giao diện theo dịp” trong Cài đặt dòng họ thì luôn dùng giao diện thường."
-msgstr "Applies to this device only. A clan whose admin turned off “Occasion themes” in the clan settings always uses the normal look."
-
 #: src/pages/Contact.tsx
 msgid "Chỉ ban quản trị xem; không hiện cho người khác."
 msgstr "Visible only to the administrators; not shown to anyone else."
@@ -3242,6 +3303,10 @@ msgstr "Unread only"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Chỉ đánh dấu đã dùng"
 msgstr "Just mark as used"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chỉ đặt token muốn thay; bỏ trống = giữ màu mặc định."
+msgstr "Set only the tokens you want to change; empty = keep the default color."
 
 #: src/components/apiTokenMeta.ts
 msgid "Chỉ đọc"
@@ -3295,6 +3360,10 @@ msgstr "Expenses only"
 #: src/pages/clan/ClanFund.tsx
 msgid "Chỉ khoản thu"
 msgstr "Income only"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Chỉ năm"
+#~ msgstr "Only year"
 
 #: src/pages/clan/QrExport.tsx
 msgid "Chỉ người đã mất"
@@ -3580,8 +3649,8 @@ msgid "Chờ xác nhận · {0} gợi ý"
 msgstr "Awaiting confirmation · suggested by {0}"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Chọn \"Tự động\" hoặc \"Luôn bật\" rồi bấm Xem thử."
-msgstr "Choose \"Automatic\" or \"Always on\", then press Preview."
+#~ msgid "Chọn \"Tự động\" hoặc \"Luôn bật\" rồi bấm Xem thử."
+#~ msgstr "Choose \"Automatic\" or \"Always on\", then press Preview."
 
 #. placeholder {0}: person.full_name
 #. placeholder {0}: row.full_name
@@ -3936,6 +4005,48 @@ msgstr "Choose the task and the time range, and the system lists the good days f
 msgid "Chồng"
 msgstr "Husband"
 
+#: src/components/ClanThemeFields.tsx
+#: src/lib/adminScreens.tsx
+#: src/pages/admin/ChuDePage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/clan/Settings.tsx
+msgid "Chủ đề"
+msgstr "Theme"
+
+#: src/components/SeasonToggle.tsx
+msgid "Chủ đề (Tết, Noel…) do quản trị dòng họ đặt cho cả họ và trang chia sẻ. Ở đây chỉ có thể tắt trên thiết bị này."
+msgstr "Themes (Tet, Christmas…) are set by the clan admin for the whole clan and the share page. Here you can only turn them off on this device."
+
+#: src/components/ClanThemeFields.tsx
+#: src/components/SeasonToggle.tsx
+msgid "Chủ đề của dòng họ"
+msgstr "Clan theme"
+
+#: src/components/SeasonThemeFields.tsx
+#~ msgid "Chủ đề của dòng họ đang tắt"
+#~ msgstr "The clan theme is turned off"
+
+#: src/components/SeasonToggle.tsx
+#~ msgid "Chủ đề do quản trị dòng họ đặt cho cả họ. Ở đây chỉ chọn cách hiện trên thiết bị này; dòng họ nào đã tắt chủ đề thì luôn dùng giao diện thường."
+#~ msgstr "The theme is set by the clan admin for the whole clan. Here you only choose how it shows on this device; clans that turned the theme off always use the normal look."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chủ đề mới"
+msgstr "New theme"
+
+#: src/components/SeasonThemeFields.tsx
+#~ msgid "Chủ đề theo dịp"
+#~ msgstr "Seasonal theme"
+
+#: src/components/SeasonToggle.tsx
+#~ msgid "Chủ đề trên thiết bị này"
+#~ msgstr "Theme on this device"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để \"Tự động\" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ."
+msgstr "The theme turns on from the start date to the end date (solar calendar); after the range, clans set to \"Automatic\" return to the default look. Next year, create a new range or edit the old one."
+
 #: src/lib/timeline/eras.ts
 msgid "Chữ Nôm phát triển"
 msgstr "Chữ Nôm develops"
@@ -4058,6 +4169,10 @@ msgstr "No branches yet"
 msgid "Chưa có chi nào."
 msgstr "No branches yet."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chưa có chủ đề nào"
+msgstr "No themes yet"
+
 #: src/pages/clan/Cemeteries.tsx
 msgid "Chưa có cơ sở nào"
 msgstr "No sites yet"
@@ -4134,6 +4249,14 @@ msgstr "No transactions yet"
 #: src/pages/admin/Feedback.tsx
 msgid "Chưa có góp ý nào"
 msgstr "No feedback yet"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chưa có hình nào."
+msgstr "No images yet."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định."
+msgstr "No date range yet: the theme is only used when a clan fixes it."
 
 #: src/pages/clan/OccasionCalendar.tsx
 msgid "Chưa có lịch dịp lễ nào."
@@ -4653,6 +4776,10 @@ msgstr "may be missing children"
 msgid "Có thể khôi phục từ nhật ký."
 msgstr "Can be restored from the log."
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Có thể sớm hơn ngày bắt đầu: khoảng sẽ vắt qua cuối năm."
+#~ msgstr "May be earlier than the start date: the range then wraps past year end."
+
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaces.tsx
 msgid "Có vị trí"
@@ -5134,6 +5261,10 @@ msgstr "Already on the canvas — drop to move it to a new place"
 msgid "Đã có vợ/chồng và đủ tuổi (30+) nhưng chưa ghi con — nhiều khả năng còn thiếu."
 msgstr "Married and old enough (30+) but no children recorded — likely something is missing."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã đăng"
+msgstr "Published"
+
 #: src/components/BoardPostForm.tsx
 msgid "Đã đăng bài"
 msgstr "Post published"
@@ -5388,9 +5519,11 @@ msgstr "Removed from the list"
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Đã lưu"
@@ -5637,6 +5770,10 @@ msgstr "Copy created"
 msgid "Đã tạo cây mới"
 msgstr "New tree created"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã tạo chủ đề (nháp)"
+msgstr "Theme created (draft)"
+
 #: src/pages/NewClan.tsx
 msgid "Đã tạo dòng họ"
 msgstr "Clan created"
@@ -5730,6 +5867,10 @@ msgstr "Site added"
 #: src/pages/clan/AddChild.tsx
 msgid "Đã thêm con"
 msgstr "Child added"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Đã thêm hình"
+msgstr "Image added"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Đã thêm lần cải táng"
@@ -6023,6 +6164,14 @@ msgstr "Paste an image link (starting with https://). An image hosted elsewhere 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Dán hoặc khắc QR này tại mộ / tháp — quét để xem thông tin nơi an nghỉ."
 msgstr "Paste or engrave this QR code at the grave / tower — scan it to see the resting-place information."
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Dán liên kết ảnh"
+msgstr "Paste an image link"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
+msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB. Source and license are required."
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Dán link"
@@ -6355,6 +6504,7 @@ msgstr "Excluding…"
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Đang lưu…"
 msgstr "Saving…"
@@ -6536,6 +6686,7 @@ msgid "Đang tải lên server…"
 msgstr "Uploading to the server…"
 
 #: src/components/PhotoUploadField.tsx
+#: src/pages/admin/ThemeImages.tsx
 msgid "Đang tải lên…"
 msgstr "Uploading…"
 
@@ -6579,6 +6730,7 @@ msgstr "loading…"
 #: src/pages/admin/Health.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/shared.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/AnnouncementDetail.tsx
@@ -6742,8 +6894,8 @@ msgid "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang nà
 msgstr "Verifying the link… If you opened this page directly, please click the link in the \"Reset your Dòng Họ Việt password\" email."
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Đang xem thử giao diện Tết trên thiết bị này"
-msgstr "Previewing the Tết theme on this device"
+#~ msgid "Đang xem thử chủ đề Tết trên thiết bị này"
+#~ msgstr "Previewing the Tet theme on this device"
 
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
@@ -6942,6 +7094,10 @@ msgstr "Give it a name and a few basic details — once created the clan is empt
 msgid "Đặt tên, dán địa chỉ kết nối rồi bấm Continue"
 msgstr "Enter a name, paste the connection address, then click Continue"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Đặt thử ngày"
+#~ msgstr "Try a date"
+
 #: src/pages/site/SitePerson.tsx
 msgid "Dấu mốc cuộc đời"
 msgstr "Life milestones"
@@ -7017,6 +7173,10 @@ msgstr "Later"
 #: src/components/ContributeDialog.tsx
 msgid "Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab "
 msgstr "To add biography details (what the ancestor did, where they lived…), switch to the "
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Để trống Năm = lặp lại hằng năm."
+#~ msgstr "Leave Year empty = repeats every year."
 
 #: src/components/PersonFormFields.tsx
 msgid "Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị \"hưởng thọ\", dưới 60 là \"hưởng dương\"."
@@ -7298,8 +7458,8 @@ msgid "Độ dày ({0})"
 msgstr "Thickness ({0})"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Độ mờ lớp phủ"
-msgstr "Overlay opacity"
+#~ msgid "Độ mờ lớp phủ"
+#~ msgstr "Overlay opacity"
 
 #: src/pages/clan/Settings.tsx
 msgid "Do quản trị nền tảng đặt, không sửa được ở đây."
@@ -7483,8 +7643,8 @@ msgid "Đổi email"
 msgstr "Change email"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Đổi lại ở Tài khoản › Giao diện Tết."
-msgstr "Change it back in Account › Tết theme."
+#~ msgid "Đổi lại ở Tài khoản › Chủ đề trên thiết bị này."
+#~ msgstr "Change it back under Account › Theme on this device."
 
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
@@ -7801,6 +7961,10 @@ msgstr "The clan is private: only people with the clan’s share link can see th
 msgid "Dòng họ đang theo dõi"
 msgstr "Clans you follow"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Dòng họ để \"Tự động\" sẽ thấy chủ đề: {0}."
+#~ msgstr "A clan set to \"Automatic\" will see the theme: {0}."
+
 #: src/pages/admin/Config.tsx
 msgid "Dòng họ demo"
 msgstr "Demo clan"
@@ -7987,6 +8151,10 @@ msgstr "Use this pair"
 msgid "Dùng gần nhất"
 msgstr "Last used"
 
+#: src/pages/admin/ThemeImages.tsx
+msgid "Dùng làm"
+msgstr "Use as"
+
 #: src/pages/admin/Health.tsx
 msgid "Dung lượng"
 msgstr "Size"
@@ -8001,8 +8169,8 @@ msgid "Dùng mẫu"
 msgstr "Use template"
 
 #: src/components/SeasonToggle.tsx
-msgid "Dùng màu đỏ – vàng ngay cả ngoài dịp Tết."
-msgstr "Use red and gold even outside Tết."
+#~ msgid "Dùng màu đỏ – vàng ngay cả ngoài dịp Tết."
+#~ msgstr "Use red and gold even outside Tết."
 
 #: src/components/RelationshipGroup.tsx
 msgid "Dùng mũi tên để xếp thứ tự (vợ cả lên trên cùng)."
@@ -8036,6 +8204,14 @@ msgstr "Use it in a conversation"
 #: src/lib/adminScreens.tsx
 msgid "Đụng vào vài lần rồi thôi — và đụng nhầm thì hỏng thật."
 msgstr "Touch a few times and then leave alone — and a mistake really breaks things."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "dương"
+#~ msgstr "solar"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Dương"
+#~ msgstr "Solar"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -8431,22 +8607,6 @@ msgstr "Appearance"
 msgid "Giao diện sáng"
 msgstr "Light mode"
 
-#: src/components/SeasonToggle.tsx
-msgid "Giao diện Tết"
-msgstr "Tết theme"
-
-#: src/components/SeasonThemeFields.tsx
-msgid "Giao diện theo dịp"
-msgstr "Seasonal theme"
-
-#: src/components/SeasonThemeFields.tsx
-msgid "Giao diện theo dịp của dòng họ"
-msgstr "Clan occasion themes"
-
-#: src/components/SeasonThemeFields.tsx
-msgid "Giao diện theo dịp của dòng họ đang tắt"
-msgstr "The clan’s occasion themes are turned off"
-
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện tối"
@@ -8475,6 +8635,10 @@ msgstr "Birth certificate · gravestone · old family records · my parents told
 #: src/components/community/InviteCardDialog.tsx
 msgid "Giấy ngà"
 msgstr "Ivory paper"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Giấy phép"
+msgstr "License"
 
 #: src/components/TetCountdown.tsx
 msgid "giờ"
@@ -8768,6 +8932,14 @@ msgstr "Remove this card now?"
 #: src/pages/Customs.tsx
 msgid "Gõ tình huống cũng được — vd \"nhà mới\", \"có em bé\"…"
 msgstr "You can type a situation too — e.g. \"new house\", \"new baby\"…"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Gỡ về nháp"
+#~ msgstr "Back to draft"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Góc trang trí"
+msgstr "Corner decoration"
 
 #: src/components/GedcomButtons.tsx
 msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
@@ -9108,6 +9280,10 @@ msgstr "Expires {0}"
 msgid "Hết hạn / thu hồi"
 msgstr "Expired / revoked"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Hết khoảng ngày thì dòng họ để \"Tự động\" tự về giao diện mặc định. Khoảng có thể vắt qua cuối năm (vd. âm 20/12 → 10/1)."
+#~ msgstr "When the date range ends, clans set to \"Automatic\" return to the default look. A range may wrap past year end (e.g. lunar 20/12 → 10/1)."
+
 #: src/components/ExistingPersonPicker.tsx
 msgid "Hiện {cap} / {totalMatched} kết quả — gõ thêm để thu hẹp."
 msgstr "Showing {cap} / {totalMatched} results — type more to narrow down."
@@ -9209,6 +9385,10 @@ msgstr "Show on the Overview screen"
 msgid "Hiển thị trên trang chủ"
 msgstr "Shown on the home page"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Hiển thị trong (ngày)"
+msgstr "Shown for (days)"
+
 #: src/lib/clanHubs.ts
 msgid "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
 msgstr "Display and view permissions; GEDCOM export/import; info and family book; branches."
@@ -9222,6 +9402,7 @@ msgid "Hiện trên trang Podcast"
 msgstr "Shown on the Podcast page"
 
 #: src/components/HeritagePhotosSection.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/site/SiteHeritageItem.tsx
@@ -9232,11 +9413,16 @@ msgstr "Photos"
 msgid "Hình ảnh & tư liệu"
 msgstr "Photos & documents"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Hình ảnh của chủ đề: tải bằng công cụ MCP admin_set_theme_asset (bắt buộc ghi nguồn/giấy phép)."
+#~ msgstr "Theme images: upload with the MCP tool admin_set_theme_asset (source/license required)."
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Hình minh hoạ"
 msgstr "Illustration"
 
-#: src/pages/Account.tsx
+#: src/components/ClanThemeFields.tsx
+#: src/pages/admin/ThemeImages.tsx
 msgid "Hình nền"
 msgstr "Background"
 
@@ -9252,9 +9438,13 @@ msgstr "Faint background"
 msgid "Hình nền mờ của sổ"
 msgstr "The book's faint background"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Hình nền và trang trí của chủ đề hiện được quản lý qua MCP; màn này chưa có nút tải ảnh."
+#~ msgstr "Theme backgrounds and decorations are currently managed via MCP; this screen has no image upload yet."
+
 #: src/components/BackgroundPicker.tsx
-msgid "Hình Tết"
-msgstr "Tết images"
+#~ msgid "Hình Tết"
+#~ msgstr "Tết images"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -9384,12 +9574,12 @@ msgid "Họ và tên"
 msgstr "Full name"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Hoa đào"
-msgstr "Peach blossom"
+#~ msgid "Hoa đào"
+#~ msgstr "Peach blossom"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Hoa mai"
-msgstr "Apricot blossom"
+#~ msgid "Hoa mai"
+#~ msgstr "Apricot blossom"
 
 #: src/lib/queries/personFacts.ts
 msgid "Hoả táng"
@@ -9411,6 +9601,10 @@ msgstr "Or write the person's name"
 msgid "Hoặc gửi trực tiếp tới:"
 msgstr "Or send directly to:"
 
+#: src/pages/admin/ThemeImages.tsx
+msgid "Hoặc tải ảnh từ máy"
+msgstr "Or upload from your device"
+
 #: src/components/SocialAuthButtons.tsx
 msgid "hoặc tiếp tục với"
 msgstr "or continue with"
@@ -9423,6 +9617,7 @@ msgstr "Or find a member (with a photo) to replace it…"
 msgid "hoặc xem trang"
 msgstr "or see the page"
 
+#: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Hoàn tác"
 msgstr "Undo"
@@ -9897,6 +10092,10 @@ msgstr "Facebook connection"
 msgid "Kết quả"
 msgstr "Result"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Kết thúc"
+#~ msgstr "End"
+
 #: src/components/McpGuidePanel.tsx
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
@@ -9998,6 +10197,10 @@ msgstr "Lock the account"
 #: src/pages/clan/ClanFund.tsx
 msgid "Khoản thu / chi của quỹ họ."
 msgstr "Income / expense entries of the clan fund."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Khoảng"
+msgstr "Range"
 
 #. placeholder {0}: memory.year_approx
 #: src/components/community/MemoryCard.tsx
@@ -10120,6 +10323,10 @@ msgstr "If none is chosen, the Overview uses the first mosaic in the list."
 msgid "Không chọn được"
 msgstr "Could not select"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Không chủ đề nào trong lịch → giao diện mặc định."
+#~ msgstr "No theme in schedule → default look."
+
 #: src/pages/clan/Tree.tsx
 msgid "Không có"
 msgstr "None"
@@ -10173,6 +10380,10 @@ msgstr "no branch"
 #: src/pages/clan/Branches.tsx
 msgid "Không có chi nào khớp"
 msgstr "No matching branches"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Không có chủ đề nào khớp"
+msgstr "No matching themes"
 
 #: src/pages/clan/Cemeteries.tsx
 msgid "Không có cơ sở nào khớp"
@@ -10240,6 +10451,10 @@ msgstr "No matching results."
 #: src/pages/clan/Kinship.tsx
 msgid "Không có kết quả."
 msgstr "No result."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Không có lịch (chỉ chọn cố định)"
+msgstr "No schedule (fixed choice only)"
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Không có liên kết phù hợp"
@@ -10466,6 +10681,10 @@ msgstr "Could not send"
 msgid "không hết hạn"
 msgstr "does not expire"
 
+#: src/components/ClanThemeFields.tsx
+msgid "Không hình"
+msgstr "No image"
+
 #: src/components/SubscriptionSettings.tsx
 #: src/pages/Account.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -10537,6 +10756,7 @@ msgstr "Could not get the location (permission needed)"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/PodcastPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/clan/BookInfo.tsx
 #: src/pages/clan/Branches.tsx
@@ -10552,6 +10772,7 @@ msgstr "Could not get the location (permission needed)"
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/OccasionCalendar.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
+#: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/clan/Todo.tsx
@@ -10665,6 +10886,7 @@ msgstr "Could not load the heritage item."
 
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/InviteLinkCard.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TreeCanvases.tsx
@@ -10747,6 +10969,10 @@ msgstr "Could not add"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Không thêm được ảnh"
 msgstr "Could not add the photo"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Không thêm được hình"
+msgstr "Could not add image"
 
 #: src/components/ApiTokenPanels.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -10879,6 +11105,7 @@ msgstr "This photo can't be previewed, so it couldn't be adjusted — the origin
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Health.tsx
+#: src/pages/admin/ThemeImages.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -11286,6 +11513,10 @@ msgstr "Death anniversaries on your phone"
 msgid "Lịch giỗ và các dịp chung của dòng họ (họp họ, lễ tiết)."
 msgstr "Memorial-day calendar and shared occasions of the clan (clan meetings, festivals)."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Lịch hiển thị"
+msgstr "Display schedule"
+
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Lịch hôm nay"
 msgstr "Today's calendar"
@@ -11607,6 +11838,10 @@ msgstr "Remove from \"To-do\""
 msgid "Loại khỏi danh sách (không hiện ở đây nữa)"
 msgstr "Remove from the list (no longer shown here)"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Loại lịch"
+#~ msgstr "Calendar type"
+
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -11648,6 +11883,10 @@ msgstr "Filter posts"
 #: src/pages/Changelog.tsx
 msgid "Lọc cập nhật"
 msgstr "Filter updates"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Lọc chủ đề"
+msgstr "Filter themes"
 
 #: src/pages/clan/HonorBook.tsx
 msgid "Lọc công đức"
@@ -11780,6 +12019,7 @@ msgstr "Filter by size"
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/Feedback.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
@@ -11888,20 +12128,28 @@ msgid "Lưới"
 msgstr "Grid"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Luôn bật"
-msgstr "Always on"
+#~ msgid "Luôn bật"
+#~ msgstr "Always on"
 
 #: src/components/SeasonToggle.tsx
-msgid "Luôn bật (xem thử)"
-msgstr "Always on (preview)"
+#~ msgid "Luôn bật (xem thử)"
+#~ msgstr "Always on (preview)"
+
+#: src/components/ClanThemeFields.tsx
+msgid "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
+msgstr "Always use the default look, even during holidays."
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
-msgstr "Always use the default theme, even during Tết. Occasion calendars still work as usual."
+#~ msgid "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
+#~ msgstr "Always use the default theme, even during Tết. Occasion calendars still work as usual."
 
 #: src/components/SeasonToggle.tsx
-msgid "Luôn dùng màu thường."
-msgstr "Always use the normal colours."
+msgid "Luôn dùng màu thường, không trang trí (hợp cho người nhạy với hình động hay màu rực)."
+msgstr "Always use the normal colors, no decoration (good for people sensitive to motion or bright colors)."
+
+#: src/components/ClanThemeFields.tsx
+msgid "Luôn dùng một chủ đề"
+msgstr "Always use one theme"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Lượt ghé tuần này"
@@ -12023,12 +12271,21 @@ msgstr "Save, then keep adding other people (keeps the gender)"
 #: src/pages/clan/BookInfo.tsx
 #: src/pages/clan/Settings.tsx
 #: src/pages/clan/Settings.tsx
+#: src/pages/clan/Settings.tsx
 msgid "Lưu thay đổi"
 msgstr "Save changes"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Lưu trữ"
+msgstr "Archive"
 
 #: src/lib/nextSteps.ts
 msgid "Lưu từ đường, tục lệ"
 msgstr "Save the ancestral hall, customs"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Lưu và đăng"
+#~ msgstr "Save and publish"
 
 #: src/components/McpGuidePanel.tsx
 msgid "Lưu ý an toàn"
@@ -12059,6 +12316,10 @@ msgstr "code"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Mã"
 msgstr "Code"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Mã (a-z, 0-9, gạch ngang)"
+msgstr "Code (a-z, 0-9, dashes)"
 
 #. placeholder {0}: w.code
 #. placeholder {1}: provinceName(w.province_code)
@@ -12141,16 +12402,16 @@ msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… B
 msgstr "By default the founding ancestor is Generation 1, with descendants in Generations 2, 3, 4… Turn on if your clan counts the founding ancestor as Generation 0. This only changes the display, not the underlying data."
 
 #: src/components/BackgroundPicker.tsx
-msgid "Mai dưới trăng"
-msgstr "Plum under the moon"
+#~ msgid "Mai dưới trăng"
+#~ msgstr "Plum under the moon"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Mâm cơm sum họp"
-msgstr "Family reunion meal"
+#~ msgid "Mâm cơm sum họp"
+#~ msgstr "Family reunion meal"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Mâm ngũ quả"
-msgstr "Five-fruit tray"
+#~ msgid "Mâm ngũ quả"
+#~ msgstr "Five-fruit tray"
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh ghép"
@@ -12243,6 +12504,10 @@ msgstr "Background (when the photo does not fill the frame)"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Màu phòng tuỳ chỉnh"
 msgstr "Custom room color"
+
+#: src/pages/clan/Settings.tsx
+msgid "Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ."
+msgstr "Seasonal colors and decoration. Applies to the clan's app and its share page."
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Màu thẻ {label}"
@@ -12524,6 +12789,10 @@ msgstr "Description"
 msgid "Mô tả (tuỳ chọn)"
 msgstr "Description (optional)"
 
+#: src/pages/admin/ThemeImages.tsx
+msgid "Mô tả ảnh (tuỳ chọn)"
+msgstr "Image description (optional)"
+
 #: src/pages/Contact.tsx
 msgid "Mô tả càng cụ thể càng tốt — bạn đang làm gì, app trả lời thế nào, mong app nên xử thế nào…"
 msgstr "The more specific the better — what you were doing, how the app responded, how you'd like it to behave…"
@@ -12609,6 +12878,10 @@ msgstr "Recently updated"
 #: src/pages/Customs.tsx
 msgid "Mọi chủ đề"
 msgstr "All topics"
+
+#: src/components/ClanThemeFields.tsx
+msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
+msgstr "Each theme turns on during the date range set by the system admin; when the occasion ends it returns to the normal look."
 
 #: src/pages/admin/Users.tsx
 msgid "Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được."
@@ -12819,6 +13092,7 @@ msgstr "Anything else."
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Mọi trạng thái"
 msgstr "All statuses"
@@ -13293,6 +13567,10 @@ msgstr "Invalid lunar date: month 1–12, day 1–30, and a day or leap month ne
 msgid "Ngày âm lịch (tuỳ chọn)"
 msgstr "Lunar date (optional)"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Ngày bắt đầu"
+msgstr "Start date"
+
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Ngày cải táng (tuỳ chọn)"
 msgstr "Reburial date (optional)"
@@ -13363,9 +13641,17 @@ msgstr "Memorial days and shared occasions of the clan, by the lunar calendar."
 msgid "Ngày giỗ, sinh nhật và sự kiện của dòng họ vào Google / Apple Calendar"
 msgstr "Your clan's death anniversaries, birthdays and events in Google / Apple Calendar"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Ngày kết thúc"
+msgstr "End date"
+
 #: src/components/ui/date-picker.tsx
 msgid "Ngày không hợp lệ hoặc ngoài khoảng cho phép."
 msgstr "Invalid date, or outside the allowed range."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Ngày không hợp lệ."
+#~ msgstr "Invalid date."
 
 #: src/components/TodayHubCard.tsx
 msgid "Ngày kia"
@@ -13917,6 +14203,10 @@ msgstr "People, graves, heritage, guides…"
 msgid "Nguồn"
 msgstr "Source"
 
+#: src/pages/admin/ThemeImages.tsx
+msgid "Nguồn / tác giả"
+msgstr "Source / author"
+
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Nguồn ảnh"
@@ -14057,6 +14347,7 @@ msgid "Nhánh nghi sót"
 msgstr "Branches that may be missing"
 
 #: src/pages/admin/Announcements.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Nháp"
 msgstr "Draft"
 
@@ -14494,8 +14785,8 @@ msgid "Nữ về làm dâu"
 msgstr "Female, married in"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Núi sương"
-msgstr "Misty mountains"
+#~ msgid "Núi sương"
+#~ msgstr "Misty mountains"
 
 #: src/components/McpGuidePanel.tsx
 msgid "Ở Authentication chọn \"OAuth\""
@@ -15087,6 +15378,7 @@ msgid "Sàn"
 msgstr "Floor"
 
 #: src/components/ThemeToggle.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Sáng"
 msgstr "Light"
 
@@ -15156,6 +15448,7 @@ msgstr "Expiring soon ({0} days)"
 msgid "Sắp tới trong họ"
 msgstr "Coming up in the clan"
 
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -15204,8 +15497,8 @@ msgid "Sẽ xoá cache cục bộ trên máy này (an toàn khi dùng chung máy
 msgstr "This will clear the local cache on this device (safe when sharing a computer)."
 
 #: src/components/BackgroundPicker.tsx
-msgid "Sen"
-msgstr "Lotus"
+#~ msgid "Sen"
+#~ msgstr "Lotus"
 
 #: src/components/PersonAvatar.tsx
 msgid "Sen hồng"
@@ -15464,8 +15757,8 @@ msgid "Sổ vàng"
 msgstr "Honor roll"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Sơn thuỷ"
-msgstr "Landscape (sơn thuỷ)"
+#~ msgid "Sơn thuỷ"
+#~ msgstr "Landscape (sơn thuỷ)"
 
 #: src/components/GedcomImport.tsx
 #: src/pages/clan/Events.tsx
@@ -15564,6 +15857,10 @@ msgstr "Edit the tree directly. For trusted relatives."
 #: src/pages/clan/Branches.tsx
 msgid "Sửa chi"
 msgstr "Edit branch"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Sửa chủ đề"
+msgstr "Edit theme"
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Sửa chữ trên ảnh"
@@ -15763,6 +16060,10 @@ msgstr "Photo upload failed"
 #: src/pages/clan/TetSendCard.tsx
 msgid "Tải ảnh thiệp"
 msgstr "Download card image"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Tải bằng công cụ MCP admin_set_theme_asset (bắt buộc ghi nguồn/giấy phép)."
+#~ msgstr "Upload with the MCP tool admin_set_theme_asset (source/license required)."
 
 #: src/pages/clan/Events.tsx
 msgid "Tải file .ics để nhập vào lịch"
@@ -16140,8 +16441,7 @@ msgstr "Next episode"
 msgid "Tập trước"
 msgstr "Previous episode"
 
-#: src/components/SeasonThemeFields.tsx
-#: src/components/SeasonToggle.tsx
+#: src/components/ClanThemeFields.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -16240,6 +16540,10 @@ msgstr "Turn off tree move mode to scroll the page"
 msgid "Tắt chế độ nối (Esc)"
 msgstr "Turn off connect mode (Esc)"
 
+#: src/components/SeasonToggle.tsx
+msgid "Tắt chủ đề trên thiết bị này"
+msgstr "Turn off themes on this device"
+
 #: src/pages/admin/Config.tsx
 msgid "Tắt linh vật"
 msgstr "Turn off the mascot"
@@ -16252,12 +16556,18 @@ msgstr "No background"
 msgid "Tất niên · Giao thừa"
 msgstr "Year-end · New Year's Eve (Giao thừa)"
 
+#: src/components/SeasonToggle.tsx
+#~ msgid "Tắt trên thiết bị này"
+#~ msgstr "Off on this device"
+
 #: src/lib/timeline/eras.ts
 msgid "Tem phiếu, sổ gạo"
 msgstr "Ration coupons and rice books"
 
 #: src/components/ApiTokenPanels.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Tên"
 msgstr "Name"
@@ -16270,11 +16580,16 @@ msgstr "Name (A → Z)"
 msgid "Tên (không kèm \"Xã/Phường\")"
 msgstr "Name (without \"Commune / Ward\")"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Tên (tiếng Anh)"
+msgstr "Name (English)"
+
 #: src/pages/clan/HeritageForm.tsx
 msgid "Tên / tiêu đề"
 msgstr "Name / title"
 
 #: src/components/HistoricalClansSection.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Tên A → Z"
@@ -16497,8 +16812,8 @@ msgid "Tết Hàn thực"
 msgstr "Cold Food Festival (Tết Hàn thực)"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Tết Nguyên Đán"
-msgstr "Tết (Lunar New Year)"
+#~ msgid "Tết Nguyên Đán"
+#~ msgstr "Tết (Lunar New Year)"
 
 #: src/lib/festivals.ts
 msgid "Tết Nguyên Đán — cúng gia tiên, mừng tuổi."
@@ -16548,6 +16863,10 @@ msgstr "Join the clan"
 #: src/pages/clan/TetSendCard.tsx
 msgid "Thân mật"
 msgstr "Warm"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "tháng"
+#~ msgstr "month"
 
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
@@ -16757,6 +17076,7 @@ msgstr "Cards: Horizontal"
 #: src/components/PersonRelationsPanel.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
@@ -16886,6 +17206,15 @@ msgstr "Add a 3D object"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Thêm hiện vật 3D (GLB/GLTF)"
 msgstr "Add a 3D object (GLB/GLTF)"
+
+#: src/pages/admin/ThemeImages.tsx
+#: src/pages/admin/ThemeImages.tsx
+msgid "Thêm hình"
+msgstr "Add image"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Thêm khoảng ngày"
+msgstr "Add date range"
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Thêm lần cải táng"
@@ -17049,6 +17378,10 @@ msgstr "Follow separately by branch"
 #: src/pages/clan/Events.tsx
 msgid "Theo dõi sự kiện"
 msgstr "Follow events"
+
+#: src/components/SeasonToggle.tsx
+#~ msgid "Theo dòng họ"
+#~ msgstr "Follow the clan"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Theo khung chung"
@@ -17346,6 +17679,10 @@ msgstr "the details you entered"
 msgid "Thông tin chính"
 msgstr "Main information"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Thông tin chung"
+msgstr "General"
+
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Thông tin cơ bản"
@@ -17395,6 +17732,7 @@ msgstr "No. {0}"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/PodcastPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/Announcements.tsx
 #: src/pages/Changelog.tsx
@@ -17756,6 +18094,10 @@ msgstr "Find trees"
 msgid "Tìm chi"
 msgstr "Search branches"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Tìm chủ đề"
+msgstr "Search themes"
+
 #: src/pages/clan/Cemeteries.tsx
 msgid "Tìm cơ sở"
 msgstr "Find sites"
@@ -18000,6 +18342,10 @@ msgstr "Search by name (no accents needed)"
 #: src/pages/clan/Cemeteries.tsx
 msgid "Tìm theo tên / địa chỉ…"
 msgstr "Search by name / address…"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Tìm theo tên / mã…"
+msgstr "Search by name / code…"
 
 #: src/pages/clan/Heritage.tsx
 msgid "Tìm theo tên / mô tả bài…"
@@ -18363,6 +18709,7 @@ msgid "Tôi"
 msgstr "Me"
 
 #: src/components/ThemeToggle.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tối"
 msgstr "Dark"
@@ -18652,6 +18999,7 @@ msgid "Trang sơ đồ cây"
 msgstr "Tree diagram pages"
 
 #: src/pages/admin/Feedback.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -18687,8 +19035,8 @@ msgid "Trắng xám, nét mực đen — trang nhã"
 msgstr "Grey-white with black ink strokes — refined"
 
 #: src/pages/Account.tsx
-msgid "Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này."
-msgstr "Ink-wash paintings and Tết pictures as the app background, for this device only."
+#~ msgid "Tranh thuỷ mặc và hình Tết làm nền cho app, riêng trên thiết bị này."
+#~ msgstr "Ink-wash paintings and Tết pictures as the app background, for this device only."
 
 #: src/lib/timeline/themes.ts
 msgid "Tre xanh"
@@ -18796,12 +19144,12 @@ msgid "Trống đồng"
 msgstr "Bronze drum"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Trong mùa Tết (20 tháng Chạp đến mùng 10 tháng Giêng) tự dùng hình hoa đào; hết mùa tự về như cũ. Hình bạn đã chọn ở trên luôn được ưu tiên."
-msgstr "During Tết (from the 20th of the 12th lunar month to the 10th of the 1st) the peach-blossom picture is used automatically; afterwards it goes back. A picture you chose above always takes priority."
+#~ msgid "Trong mùa Tết (20 tháng Chạp đến mùng 10 tháng Giêng) tự dùng hình hoa đào; hết mùa tự về như cũ. Hình bạn đã chọn ở trên luôn được ưu tiên."
+#~ msgstr "During Tết (from the 20th of the 12th lunar month to the 10th of the 1st) the peach-blossom picture is used automatically; afterwards it goes back. A picture you chose above always takes priority."
 
 #: src/components/BackgroundPicker.tsx
-msgid "Trúc"
-msgstr "Bamboo"
+#~ msgid "Trúc"
+#~ msgstr "Bamboo"
 
 #. placeholder {0}: day.truc.name
 #. placeholder {0}: info.truc.name
@@ -18882,20 +19230,20 @@ msgid "từ {from}"
 msgstr "from {from}"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Từ 20/12 đến 10/01 (âm lịch), tự tính theo lịch âm mỗi năm."
-msgstr "From 20/12 to 10/01 (lunar calendar), worked out automatically each year."
+#~ msgid "Từ 20/12 đến 10/01 (âm lịch), tự tính theo lịch âm mỗi năm."
+#~ msgstr "From 20/12 to 10/01 (lunar calendar), worked out automatically each year."
 
 #: src/lib/nextSteps.ts
 msgid "Từ bạn ngược lên các đời"
 msgstr "From you up through the generations"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Tự bật hình nền theo dịp"
-msgstr "Turn on the seasonal background automatically"
+#~ msgid "Tự bật hình nền theo dịp"
+#~ msgstr "Turn on the seasonal background automatically"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
-msgstr "Turns on from the 20th of the 12th lunar month to the 10th of the 1st, then goes back to the normal look."
+#~ msgid "Tự bật từ 20 tháng Chạp đến mùng 10 tháng Giêng, hết dịp tự về giao diện thường."
+#~ msgstr "Turns on from the 20th of the 12th lunar month to the 10th of the 1st, then goes back to the normal look."
 
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
@@ -18918,15 +19266,11 @@ msgstr "Reject the contribution?"
 msgid "Tự chọn theo hình dạng cây"
 msgstr "Chosen to fit the shape of the tree"
 
-#: src/components/SeasonToggle.tsx
-msgid "Tự động"
-msgstr "Automatic"
-
 #: src/pages/InlawsConfirm.tsx
 msgid "Từ dòng họ:"
 msgstr "From the clan:"
 
-#: src/components/SeasonThemeFields.tsx
+#: src/components/ClanThemeFields.tsx
 msgid "Tự động theo dịp"
 msgstr "Automatic by occasion"
 
@@ -18984,8 +19328,8 @@ msgid "Tục lệ / gia phong"
 msgstr "Customs / family rules"
 
 #: src/components/BackgroundPicker.tsx
-msgid "Tùng và núi"
-msgstr "Pine and mountains"
+#~ msgid "Tùng và núi"
+#~ msgstr "Pine and mountains"
 
 #: src/components/HistoricalPersonSections.tsx
 msgid "Tước hiệu"
@@ -19010,6 +19354,10 @@ msgstr "Remembrance"
 #: src/lib/timeline/computeClanTimeline.ts
 msgid "Tưởng nhớ những người đã khuất"
 msgstr "Remembering those who have passed"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Tương phản chưa đạt 4.5:1 — chưa thể đăng:"
+msgstr "Contrast below 4.5:1 — cannot publish yet:"
 
 #: src/components/cards/CardSteps.tsx
 #: src/pages/clan/Events.tsx
@@ -19132,6 +19480,22 @@ msgstr "useClanContext must be inside ClanLayout (Outlet or PanelHost)"
 msgid "user này"
 msgstr "this user"
 
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "ưu tiên"
+#~ msgstr "priority"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Ưu tiên"
+msgstr "Priority"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Ưu tiên (0–100, cao thắng khi lịch chồng nhau)"
+msgstr "Priority (0–100, higher wins when schedules overlap)"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Ưu tiên cao trước"
+msgstr "Highest priority first"
+
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
 msgid "Ưu tiên ghi ngày âm. Chỉ cần ngày giỗ (tháng/ngày), bỏ trống năm cũng được."
@@ -19140,6 +19504,10 @@ msgstr "Lunar date preferred. Only the anniversary (month/day) is needed; the ye
 #: src/components/CaptchaNotice.tsx
 msgid "và"
 msgstr "and"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Vạch phân cách"
+msgstr "Divider"
 
 #: src/pages/clan/Mosaics.tsx
 msgid "Vài dòng giới thiệu bức ảnh (tuỳ chọn)…"
@@ -19216,6 +19584,10 @@ msgstr "Material"
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Vật liệu (tuỳ chọn)"
 msgstr "Material (optional)"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "vắt qua cuối năm"
+#~ msgstr "wraps past year end"
 
 #: src/components/PersonFactsCard.tsx
 msgid "vd 15"
@@ -19691,8 +20063,8 @@ msgid "Viền avatar cả dòng họ"
 msgstr "Avatar frame for the whole clan"
 
 #: src/pages/clan/Settings.tsx
-msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây, giao diện theo dịp. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
-msgstr "Avatar frame, generation numbering, death anniversaries, default tree depth, seasonal theme. Who sees what is set in the “Share page & public viewers” card. Name, description and the clan book are edited on the “Info & Clan book” page."
+msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
+msgstr "Avatar frame, generation numbering, death anniversaries, default tree depth. Who can see what is chosen in the “Share page & public viewers” card. Name, description and the genealogy book are edited on the “Info & Genealogy book” page."
 
 #: src/lib/pageTitle.ts
 msgid "Viết bài"
@@ -20180,8 +20552,8 @@ msgid "Xem thử gia phả mẫu"
 msgstr "Try the sample family tree"
 
 #: src/components/SeasonThemeFields.tsx
-msgid "Xem thử trên thiết bị này"
-msgstr "Preview on this device"
+#~ msgid "Xem thử trên thiết bị này"
+#~ msgstr "Preview on this device"
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem toàn bộ lịch →"
@@ -20249,6 +20621,7 @@ msgstr "Sorted by the generation of the spouse in the clan. In-laws already appe
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Branches.tsx
@@ -20432,6 +20805,11 @@ msgstr "Delete permanently"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xoá hiện vật 3D này?"
 msgstr "Delete this 3D object?"
+
+#: src/pages/admin/ThemeImages.tsx
+#: src/pages/admin/ThemeImages.tsx
+msgid "Xoá hình"
+msgstr "Delete image"
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Xoá khỏi canvas"

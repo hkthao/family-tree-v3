@@ -69,6 +69,7 @@ export const queryKeys = {
   announcementsUnreadCount: () => ["announcements-unread-count"] as const,
   announcementReads: () => ["announcement-reads"] as const,
   adminAnnouncements: () => ["admin-announcements"] as const,
+  adminThemes: () => ["admin-themes"] as const,
   publicAnnouncements: () => ["public-announcements"] as const,
   vnProvinces: () => ["vn-provinces"] as const,
   vnWards: (p: object) => ["vn-wards", p] as const,

@@ -8,7 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 import { track } from "@/lib/analytics";
-import { setClanSeasonPolicy } from "@/lib/season";
+import { setClanThemeChoice } from "@/lib/themes/runtime";
 import { fetchPublicClanView, fetchShareView } from "@/lib/queries/share-view";
 import { isPageVisible, isSiteScope, SITE_PAGE_PATH, type SitePageKey } from "@/lib/siteSections";
 
@@ -53,12 +53,14 @@ export default function ClanSiteRoot() {
     else track("share_viewed", { scope });
   }, [scope, token]);
 
-  // Admin tắt "Giao diện theo dịp" thì trang chia sẻ dùng giao diện mặc định.
-  const seasonTheme = data?.season_theme;
+  // Trang chia sẻ theo chủ đề của dòng họ (cùng hàm giải với app); khách vẫn tự chọn sáng/tối.
+  const themeMode = data?.theme_mode;
+  const themeId = data?.theme_id;
   useEffect(() => {
-    setClanSeasonPolicy(seasonTheme);
-    return () => setClanSeasonPolicy("auto");
-  }, [seasonTheme]);
+    if (!themeMode) return;
+    setClanThemeChoice({ mode: themeMode, themeId });
+    return () => setClanThemeChoice(null);
+  }, [themeMode, themeId]);
 
   if (isLoading) return <p className="p-8 text-center text-muted-foreground">{t`Đang tải…`}</p>;
   if (error || !data || !isSiteScope(data.scope)) {

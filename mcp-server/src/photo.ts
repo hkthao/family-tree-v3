@@ -97,7 +97,7 @@ function fetchOnce(url: URL): Promise<{ status: number; location?: string; body:
   });
 }
 
-async function downloadImage(rawUrl: string): Promise<Buffer> {
+export async function downloadImage(rawUrl: string): Promise<Buffer> {
   let url: URL;
   try {
     url = new URL(rawUrl);
