@@ -35,6 +35,7 @@ import {
 import { isoToVi, parseIso, todayIso, toIso } from "@/lib/isoDate";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { refreshThemes } from "@/lib/themes/runtime";
 import { ThemeImages } from "@/pages/admin/ThemeImages";
 import { unaccent } from "@/lib/unaccent";
 import { queryKeys } from "@/lib/queries/keys";
@@ -105,8 +106,10 @@ export function ThemesAdminTab() {
     staleTime: 30_000,
   });
   const rows = q.data ?? [];
-  const invalidate = () =>
-    qc.invalidateQueries({ queryKey: queryKeys.adminThemes() });
+  const invalidate = () => {
+    void qc.invalidateQueries({ queryKey: queryKeys.adminThemes() });
+    void refreshThemes();
+  };
 
   const filtered = useMemo(() => {
     const needle = unaccent(search.trim());

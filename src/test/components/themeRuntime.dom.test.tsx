@@ -65,7 +65,16 @@ describe("runtime chủ đề", () => {
   it("nền: chỉ khi dòng họ đã chọn và còn trong chủ đề", () => {
     const tet = BUILTIN_THEMES[0];
     expect(themeBackgrounds(tet, {}).length).toBe(6);
-    expect(pickBackground(tet, {}, null)).toBeNull();
+    expect(pickBackground(tet, {}, null)).toBeNull(); // nền có sẵn của Tết chỉ hiện khi dòng họ chọn
+    const withUpload = {
+      ...tet,
+      slots: { backgrounds: [{ builtin: "tet-hoa-dao" }, { asset_id: "a1" }] },
+    };
+    const assets = {
+      a1: { path: "x/y.webp", kind: "background", themeId: tet.id },
+    };
+    expect(pickBackground(withUpload, assets, null)?.key).toBe("a1"); // hình admin đã tải lên hiện mặc định
+    expect(pickBackground(withUpload, assets, "none")).toBeNull();
     expect(pickBackground(tet, {}, "none")).toBeNull();
     expect(pickBackground(tet, {}, "builtin:khong-co")).toBeNull();
     const b = pickBackground(tet, {}, "builtin:tet-hoa-mai");

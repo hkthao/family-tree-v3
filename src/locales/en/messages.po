@@ -17374,6 +17374,10 @@ msgstr "Add commune / ward"
 msgid "Theo cài đặt thiết bị / trình duyệt."
 msgstr "Follow the device / browser setting."
 
+#: src/components/ClanThemeFields.tsx
+msgid "Theo chủ đề"
+msgstr "Theme default"
+
 #: src/components/SubscribeToggle.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Theo dõi"

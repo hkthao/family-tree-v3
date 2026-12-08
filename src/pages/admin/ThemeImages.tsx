@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { refreshThemes } from "@/lib/themes/runtime";
 import {
   THEME_ASSET_KINDS,
   addThemeAsset,
@@ -67,6 +68,7 @@ export function ThemeImages({
       if (fileRef.current) fileRef.current.value = "";
       qc.invalidateQueries({ queryKey: key });
       qc.invalidateQueries({ queryKey: ["admin-themes"] });
+      void refreshThemes();
     },
     onError: (e) =>
       toast.error(t`Không thêm được hình`, {
@@ -79,6 +81,7 @@ export function ThemeImages({
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: key });
       qc.invalidateQueries({ queryKey: ["admin-themes"] });
+      void refreshThemes();
     },
     onError: (e) =>
       toast.error(t`Không xoá được`, { description: (e as Error).message }),

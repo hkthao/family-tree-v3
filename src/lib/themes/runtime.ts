@@ -251,14 +251,20 @@ export function themeBackgrounds(
   return out;
 }
 
-/** Nền đang dùng: CHỈ khi quản trị dòng họ đã chọn và nền còn trong chủ đề; mặc định / "none" = không hình (như trước đây). */
+/**
+ * Nền đang dùng: nền quản trị dòng họ đã chọn (còn trong chủ đề); "none" = không hình.
+ * Chưa chọn: dùng hình ĐÃ TẢI LÊN đầu tiên của chủ đề (admin hệ thống đã tải hình thì chủ đề phải hiện hình). Hình có sẵn
+ * trong bản build (nền Tết) chỉ hiện khi dòng họ tự chọn — giữ đúng hành vi cũ.
+ */
 export function pickBackground(
   theme: Theme | null,
   assets: AssetMap,
   chosen: string | null,
 ): ThemeBackground | null {
-  if (!theme || !chosen || chosen === "none") return null;
-  return themeBackgrounds(theme, assets).find((b) => b.key === chosen) ?? null;
+  if (!theme || chosen === "none") return null;
+  const list = themeBackgrounds(theme, assets);
+  if (chosen) return list.find((b) => b.key === chosen) ?? null;
+  return list.find((b) => !b.key.startsWith("builtin:")) ?? null;
 }
 
 export function useActiveBackground(): {

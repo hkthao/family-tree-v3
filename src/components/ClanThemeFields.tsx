@@ -135,11 +135,24 @@ export function ClanThemeFields({
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             <button
               type="button"
-              aria-pressed={!value.background || value.background === "none"}
+              aria-pressed={!value.background}
               onClick={() => onChange({ ...value, background: null })}
               className={cn(
-                "flex aspect-video items-center justify-center rounded-lg border-2 bg-muted text-xs text-muted-foreground",
-                !value.background || value.background === "none"
+                "flex aspect-video items-center justify-center rounded-lg border-2 bg-muted px-1 text-center text-xs text-muted-foreground",
+                !value.background
+                  ? "border-primary text-foreground"
+                  : "border-border hover:border-primary/50",
+              )}
+            >
+              {t`Theo chủ đề`}
+            </button>
+            <button
+              type="button"
+              aria-pressed={value.background === "none"}
+              onClick={() => onChange({ ...value, background: "none" })}
+              className={cn(
+                "flex aspect-video items-center justify-center rounded-lg border-2 bg-muted px-1 text-center text-xs text-muted-foreground",
+                value.background === "none"
                   ? "border-primary text-foreground"
                   : "border-border hover:border-primary/50",
               )}

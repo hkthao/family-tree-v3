@@ -17374,6 +17374,10 @@ msgstr "Thêm xã/phường"
 msgid "Theo cài đặt thiết bị / trình duyệt."
 msgstr "Theo cài đặt thiết bị / trình duyệt."
 
+#: src/components/ClanThemeFields.tsx
+msgid "Theo chủ đề"
+msgstr "Theo chủ đề"
+
 #: src/components/SubscribeToggle.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Theo dõi"
