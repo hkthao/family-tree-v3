@@ -191,7 +191,7 @@ Deno.serve(async (req) => {
   // ---- 2b. Fetch clan-level toggles that affect masking + display ----
   const { data: clanRow } = await sb
     .from("clans")
-    .select("name, description, hide_photos_in_share, share_show_living, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at")
+    .select("name, description, hide_photos_in_share, share_show_living, season_theme, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at")
     .eq("id", link.clan_id)
     .maybeSingle();
   const hidePhotos = !!clanRow?.hide_photos_in_share;
@@ -677,6 +677,8 @@ Deno.serve(async (req) => {
       : undefined,
     generation_offset: generationOffset,
     share_show_living: showLiving,
+    // season_theme giữ lại một bản phát hành để bản app cũ (chưa cập nhật) vẫn đúng.
+    season_theme: clanRow?.season_theme === "off" || clanRow?.season_theme === "tet" ? clanRow.season_theme : "auto",
     theme_mode: clanRow?.theme_mode === "off" || clanRow?.theme_mode === "fixed" ? clanRow.theme_mode : "auto",
     theme_id: clanRow?.theme_id ?? null,
     persons: masked,
