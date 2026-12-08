@@ -623,7 +623,7 @@ function ThemeEditor({
             defaultOpen
             step={4}
             title={t`Hình ảnh`}
-            desc={t`Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép.`}
+            desc={t`Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB.`}
             badge="optional"
           >
             <ThemeImages themeId={row.id} readOnly={readOnly} />

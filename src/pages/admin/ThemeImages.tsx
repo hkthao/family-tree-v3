@@ -85,11 +85,7 @@ export function ThemeImages({
   });
 
   const hasSource = !!file || url.trim() !== "";
-  const canAdd =
-    hasSource &&
-    credit.trim() !== "" &&
-    license.trim() !== "" &&
-    !add.isPending;
+  const canAdd = hasSource && !add.isPending;
 
   return (
     <div className="space-y-4">
@@ -167,16 +163,17 @@ export function ThemeImages({
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="ti-credit" required>{t`Nguồn / tác giả`}</Label>
+          <Label htmlFor="ti-credit">{t`Nguồn / tác giả (tuỳ chọn)`}</Label>
           <Input
             id="ti-credit"
             maxLength={300}
             value={credit}
             onChange={(e) => setCredit(e.target.value)}
+            placeholder={t`vd. Wikimedia Commons, ảnh gia đình, tên tác giả…`}
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="ti-license" required>{t`Giấy phép`}</Label>
+          <Label htmlFor="ti-license">{t`Giấy phép (tuỳ chọn)`}</Label>
           <Input
             id="ti-license"
             maxLength={200}

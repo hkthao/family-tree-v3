@@ -6170,8 +6170,12 @@ msgid "Dán liên kết ảnh"
 msgstr "Paste an image link"
 
 #: src/pages/admin/ThemesAdmin.tsx
-msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
-msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB. Source and license are required."
+msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
+#~ msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB. Source and license are required."
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Dán link"
@@ -8637,8 +8641,12 @@ msgid "Giấy ngà"
 msgstr "Ivory paper"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Giấy phép"
-msgstr "License"
+#~ msgid "Giấy phép"
+#~ msgstr "License"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Giấy phép (tuỳ chọn)"
+msgstr "License (optional)"
 
 #: src/components/TetCountdown.tsx
 msgid "giờ"
@@ -14204,8 +14212,12 @@ msgid "Nguồn"
 msgstr "Source"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Nguồn / tác giả"
-msgstr "Source / author"
+#~ msgid "Nguồn / tác giả"
+#~ msgstr "Source / author"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Nguồn / tác giả (tuỳ chọn)"
+msgstr "Source / author (optional)"
 
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -19879,6 +19891,10 @@ msgstr "e.g. … commune, … district, … province"
 #: src/components/PersonFormFields.tsx
 msgid "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 msgstr "e.g. Mỹ Thọ commune, Bình Lục district, Hà Nam province"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "vd. Wikimedia Commons, ảnh gia đình, tên tác giả…"
+msgstr "e.g. Wikimedia Commons, family photo, author name…"
 
 #: src/components/community/CommunityCard.tsx
 msgid "về"

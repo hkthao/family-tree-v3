@@ -6170,8 +6170,12 @@ msgid "Dán liên kết ảnh"
 msgstr "Dán liên kết ảnh"
 
 #: src/pages/admin/ThemesAdmin.tsx
-msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
-msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
+msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
+#~ msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Dán link"
@@ -8637,8 +8641,12 @@ msgid "Giấy ngà"
 msgstr "Giấy ngà"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Giấy phép"
-msgstr "Giấy phép"
+#~ msgid "Giấy phép"
+#~ msgstr "Giấy phép"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Giấy phép (tuỳ chọn)"
+msgstr "Giấy phép (tuỳ chọn)"
 
 #: src/components/TetCountdown.tsx
 msgid "giờ"
@@ -14204,8 +14212,12 @@ msgid "Nguồn"
 msgstr "Nguồn"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Nguồn / tác giả"
-msgstr "Nguồn / tác giả"
+#~ msgid "Nguồn / tác giả"
+#~ msgstr "Nguồn / tác giả"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Nguồn / tác giả (tuỳ chọn)"
+msgstr "Nguồn / tác giả (tuỳ chọn)"
 
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -19879,6 +19891,10 @@ msgstr "vd: xã …, huyện …, tỉnh …"
 #: src/components/PersonFormFields.tsx
 msgid "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 msgstr "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "vd. Wikimedia Commons, ảnh gia đình, tên tác giả…"
+msgstr "vd. Wikimedia Commons, ảnh gia đình, tên tác giả…"
 
 #: src/components/community/CommunityCard.tsx
 msgid "về"

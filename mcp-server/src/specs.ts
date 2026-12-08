@@ -752,7 +752,7 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_set_theme_asset",
     needs: "admin",
-    description: "Set an image slot of a theme from an https image_url (or image_base64). Converted to WebP <= 500 KB. credit and license are REQUIRED (where the image came from). kind background appends to the theme's backgrounds; other kinds replace that slot.",
+    description: "Set an image slot of a theme from an https image_url (or image_base64). Converted to WebP <= 500 KB. credit and license are optional (where the image came from). kind background appends to the theme's backgrounds; other kinds replace that slot.",
     inputSchema: obj(
       {
         theme_id: uuidProp("Theme id"),
@@ -760,11 +760,11 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
         kind: { type: "string", enum: ["background", "hero", "corner", "footer", "divider"] },
         image_url: { type: "string" },
         image_base64: { type: "string" },
-        credit: { type: "string", description: "Source / author" },
-        license: { type: "string", description: "License or permission" },
+        credit: { type: "string", description: "Source / author (optional)" },
+        license: { type: "string", description: "License or permission (optional)" },
         alt: { type: "string" },
       },
-      ["kind", "credit", "license"],
+      ["kind"],
     ),
   },
   { name: "admin_publish_theme", needs: "admin", description: "Publish a theme (refused when text/background contrast is below 4.5:1). Clans on Auto pick it up inside its schedule.", inputSchema: obj({ theme_id: uuidProp("Theme id"), slug: { type: "string" } }) },

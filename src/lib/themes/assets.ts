@@ -100,8 +100,8 @@ export async function addThemeAsset(args: {
   themeId: string;
   kind: ThemeAssetKind;
   file: File;
-  credit: string;
-  license: string;
+  credit?: string;
+  license?: string;
   alt?: string;
 }): Promise<void> {
   const { themeId, kind, file } = args;
@@ -120,13 +120,11 @@ export async function addThemeAsset(args: {
     );
   const { width, height } = await dimensions(webp);
   const path = `${themeId}/${kind}-${await sha(webp)}.webp`;
-  const up = await supabase.storage
-    .from("theme-assets")
-    .upload(path, webp, {
-      upsert: true,
-      contentType: "image/webp",
-      cacheControl: "31536000",
-    });
+  const up = await supabase.storage.from("theme-assets").upload(path, webp, {
+    upsert: true,
+    contentType: "image/webp",
+    cacheControl: "31536000",
+  });
   if (up.error) throw new Error(up.error.message);
 
   const { data: asset, error } = await supabase
@@ -138,8 +136,8 @@ export async function addThemeAsset(args: {
       width,
       height,
       bytes: webp.size,
-      credit: args.credit.trim(),
-      license: args.license.trim(),
+      credit: args.credit?.trim() || null,
+      license: args.license?.trim() || null,
       alt: args.alt?.trim() || null,
     } as never)
     .select("id")

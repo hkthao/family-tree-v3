@@ -364,8 +364,8 @@ export async function setThemeAsset(c: AdminCtx, a: Args): Promise<string> {
   const kind = a.kind as (typeof KINDS)[number];
   if (!KINDS.includes(kind))
     throw new UserError(`kind phải là: ${KINDS.join(", ")}.`);
-  const credit = str(a.credit, "credit (nguồn/tác giả)", 300);
-  const license = str(a.license, "license (giấy phép)", 200);
+  const credit = optStr(a.credit, "credit (nguồn/tác giả)", 300);
+  const license = optStr(a.license, "license (giấy phép)", 200);
   const alt = optStr(a.alt, "alt", 200);
   const { buf, width, height } = await toThemeWebp(await loadImage(a), kind);
   const hash = crypto
