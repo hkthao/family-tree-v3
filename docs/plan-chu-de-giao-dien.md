@@ -134,3 +134,17 @@ Bảng quyết định `resolveTheme` (đơn vị); ảnh chụp app + trang chi
 2. Khi hai khoảng ngày của hai chủ đề chồng nhau, quy tắc "ưu tiên cao thắng, bằng nhau thì khoảng ngắn hơn thắng" có ổn không?
 
 **Giải thích mục 1:** vì người dùng không tự chọn chủ đề, nên một người nhạy với hình động hoặc màu rực (đau mắt, động kinh nhạy sáng, mắt kém) sẽ không có cách tắt khi dòng họ bật chủ đề. "Lối thoát trợ năng" là một công tắc nhỏ trong Tài khoản — **"Tắt chủ đề, dùng giao diện đơn giản trên thiết bị này"** — chỉ tắt trang trí và màu chủ đề cho riêng thiết bị đó, không ảnh hưởng ai khác, không phải chọn chủ đề khác. Đề xuất: **có**, vì rẻ (một khoá localStorage) và tránh bị khiếu nại về trợ năng; hệ thống vẫn tự tôn trọng "giảm chuyển động" của máy.
+
+
+## 8. Trạng thái triển khai (08/12/2026)
+
+Giai đoạn 0–3 đã làm và đã lên prod (migration `20261208100000_themes`, edge function `share-view`, app). Khác kế hoạch ban đầu:
+- **Lịch hiển thị:** admin chỉ nhập ngày bắt đầu + số ngày (hoặc ngày kết thúc), dương lịch, KHÔNG lặp hằng năm — mỗi năm tạo khoảng mới hoặc sửa khoảng cũ. Bộ giải vẫn hiểu lịch âm / lặp hằng năm (dữ liệu cũ, MCP).
+- **Mặc định** là một mục hệ thống (thẻ trong thư viện chọn + dòng ở danh sách quản trị), thay cho "Tắt"; chọn Mặc định lưu `theme_mode = off`.
+- **Ngoài dòng họ** (trang công khai khác, đăng nhập…): Tự động theo lịch như hành vi cũ, không phải "giao diện mặc định" như kế hoạch.
+- **Trang chia sẻ giải chủ đề ở máy khách** (cùng `resolveTheme`), `share-view` chỉ trả `theme_mode`/`theme_id`; trang chia sẻ KHÔNG có hình nền (`/share`, `/xem`, `/khoe`).
+- **Hình nền:** hình admin tải lên hiện mặc định khi chủ đề chạy; nền có sẵn trong build (Tết) chỉ hiện khi dòng họ chọn. Độ phủ/mờ theo sáng/tối (slots.dim/blur/saturate).
+- **Nút "Áp dụng ngay"** (chủ đề và Mặc định) thay cho việc chỉnh ưu tiên tay.
+- Lối thoát trợ năng: ô "Tắt chủ đề trên thiết bị này" ở Tài khoản.
+
+Việc còn lại (giai đoạn 4, sau 06/02/2027): quay lại phiên bản chủ đề trên màn quản trị, thêm chủ đề (Giỗ Tổ, Trung thu, Trang nghiêm), hình cho Noel / Ông Công Ông Táo / Giao thừa, gỡ cột `clans.season_theme` sau một bản phát hành.
