@@ -2492,8 +2492,12 @@ msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia �
 msgstr "The whole clan bids farewell to someone who did much for the family."
 
 #: src/components/ClanThemeFields.tsx
-msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
-msgstr "The whole clan and share-page visitors see the chosen theme right away, without waiting for the occasion (to preview or start early)."
+#~ msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+#~ msgstr "The whole clan and share-page visitors see the chosen theme right away, without waiting for the occasion (to preview or start early)."
+
+#: src/components/ClanThemeFields.tsx
+msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn \"Mặc định\" để luôn dùng giao diện gốc, kể cả trong dịp lễ."
+msgstr "The whole clan and share-page visitors see the chosen theme right away, without waiting for the occasion. Choose \"Default\" to always use the original look, even during holidays."
 
 #: src/components/SeasonThemeFields.tsx
 #~ msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
@@ -3827,6 +3831,10 @@ msgstr "Choose a question above, then tap \"Answer\"."
 #: src/pages/site/SiteContribute.tsx
 msgid "Chọn một câu hỏi, bấm Trả lời rồi viết (hoặc nói bằng micro trên bàn phím điện thoại). Không cần đăng ký."
 msgstr "Pick a question, tap Answer, then write (or speak with the phone keyboard microphone). No sign-up needed."
+
+#: src/components/ClanThemeFields.tsx
+msgid "Chọn một chủ đề"
+msgstr "Choose a theme"
 
 #: src/components/McpGuidePanel.tsx
 msgid "Chọn một hoặc nhiều dòng họ và quyền cho AI, bấm \"Cho phép\""
@@ -8606,6 +8614,14 @@ msgstr "Transactions"
 msgid "Giao diện"
 msgstr "Appearance"
 
+#: src/components/ClanThemeFields.tsx
+msgid "Giao diện gốc của app"
+msgstr "The app's original look"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
+msgstr "The app's original look: used when no theme is scheduled, or when a clan chooses \"Default\". Cannot be edited."
+
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện sáng"
@@ -9250,6 +9266,7 @@ msgstr "Enter a title for the milestone."
 #: src/components/ThemeToggle.tsx
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/HeThongPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Hệ thống"
 msgstr "System"
@@ -12144,8 +12161,8 @@ msgstr "Grid"
 #~ msgstr "Always on (preview)"
 
 #: src/components/ClanThemeFields.tsx
-msgid "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
-msgstr "Always use the default look, even during holidays."
+#~ msgid "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
+#~ msgstr "Always use the default look, even during holidays."
 
 #: src/components/SeasonThemeFields.tsx
 #~ msgid "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
@@ -12156,8 +12173,8 @@ msgid "Luôn dùng màu thường, không trang trí (hợp cho người nhạy 
 msgstr "Always use the normal colors, no decoration (good for people sensitive to motion or bright colors)."
 
 #: src/components/ClanThemeFields.tsx
-msgid "Luôn dùng một chủ đề"
-msgstr "Always use one theme"
+#~ msgid "Luôn dùng một chủ đề"
+#~ msgstr "Always use one theme"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Lượt ghé tuần này"
@@ -12383,8 +12400,10 @@ msgstr "QR code to open the app"
 msgid "Mã QR xem dòng thời gian"
 msgstr "QR code to view the timeline"
 
+#: src/components/ClanThemeFields.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Mặc định"
 msgstr "Default"
 
@@ -12888,8 +12907,12 @@ msgid "Mọi chủ đề"
 msgstr "All topics"
 
 #: src/components/ClanThemeFields.tsx
-msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
-msgstr "Each theme turns on during the date range set by the system admin; when the occasion ends it returns to the normal look."
+msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định."
+msgstr "Each theme turns on during the date range set by the system admin; when the occasion ends it returns to the Default look."
+
+#: src/components/ClanThemeFields.tsx
+#~ msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
+#~ msgstr "Each theme turns on during the date range set by the system admin; when the occasion ends it returns to the normal look."
 
 #: src/pages/admin/Users.tsx
 msgid "Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được."
@@ -16453,7 +16476,6 @@ msgstr "Next episode"
 msgid "Tập trước"
 msgstr "Previous episode"
 
-#: src/components/ClanThemeFields.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx

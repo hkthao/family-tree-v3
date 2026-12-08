@@ -2492,8 +2492,12 @@ msgid "Cả họ tiễn đưa một người đã có công vun đắp cho gia �
 msgstr "Cả họ tiễn đưa một người đã có công vun đắp cho gia đình."
 
 #: src/components/ClanThemeFields.tsx
-msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
-msgstr "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+#~ msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+#~ msgstr "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
+
+#: src/components/ClanThemeFields.tsx
+msgid "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn \"Mặc định\" để luôn dùng giao diện gốc, kể cả trong dịp lễ."
+msgstr "Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn \"Mặc định\" để luôn dùng giao diện gốc, kể cả trong dịp lễ."
 
 #: src/components/SeasonThemeFields.tsx
 #~ msgid "Cả họ và khách xem trang chia sẻ thấy giao diện Tết ngay, không đợi tới dịp (để xem trước hoặc chạy sớm)."
@@ -3827,6 +3831,10 @@ msgstr "Chọn một câu hỏi ở trên rồi bấm \"Trả lời\"."
 #: src/pages/site/SiteContribute.tsx
 msgid "Chọn một câu hỏi, bấm Trả lời rồi viết (hoặc nói bằng micro trên bàn phím điện thoại). Không cần đăng ký."
 msgstr "Chọn một câu hỏi, bấm Trả lời rồi viết (hoặc nói bằng micro trên bàn phím điện thoại). Không cần đăng ký."
+
+#: src/components/ClanThemeFields.tsx
+msgid "Chọn một chủ đề"
+msgstr "Chọn một chủ đề"
 
 #: src/components/McpGuidePanel.tsx
 msgid "Chọn một hoặc nhiều dòng họ và quyền cho AI, bấm \"Cho phép\""
@@ -8606,6 +8614,14 @@ msgstr "Giao dịch"
 msgid "Giao diện"
 msgstr "Giao diện"
 
+#: src/components/ClanThemeFields.tsx
+msgid "Giao diện gốc của app"
+msgstr "Giao diện gốc của app"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
+msgstr "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
+
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện sáng"
@@ -9250,6 +9266,7 @@ msgstr "Hãy nhập tiêu đề cho mốc."
 #: src/components/ThemeToggle.tsx
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/HeThongPage.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Hệ thống"
 msgstr "Hệ thống"
@@ -12144,8 +12161,8 @@ msgstr "Lưới"
 #~ msgstr "Luôn bật (xem thử)"
 
 #: src/components/ClanThemeFields.tsx
-msgid "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
-msgstr "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
+#~ msgid "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
+#~ msgstr "Luôn dùng giao diện mặc định, kể cả trong dịp lễ."
 
 #: src/components/SeasonThemeFields.tsx
 #~ msgid "Luôn dùng giao diện mặc định, kể cả trong dịp Tết. Lịch dịp lễ vẫn dùng bình thường."
@@ -12156,8 +12173,8 @@ msgid "Luôn dùng màu thường, không trang trí (hợp cho người nhạy 
 msgstr "Luôn dùng màu thường, không trang trí (hợp cho người nhạy với hình động hay màu rực)."
 
 #: src/components/ClanThemeFields.tsx
-msgid "Luôn dùng một chủ đề"
-msgstr "Luôn dùng một chủ đề"
+#~ msgid "Luôn dùng một chủ đề"
+#~ msgstr "Luôn dùng một chủ đề"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Lượt ghé tuần này"
@@ -12383,8 +12400,10 @@ msgstr "Mã QR mở app"
 msgid "Mã QR xem dòng thời gian"
 msgstr "Mã QR xem dòng thời gian"
 
+#: src/components/ClanThemeFields.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Mặc định"
 msgstr "Mặc định"
 
@@ -12888,8 +12907,12 @@ msgid "Mọi chủ đề"
 msgstr "Mọi chủ đề"
 
 #: src/components/ClanThemeFields.tsx
-msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
-msgstr "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
+msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định."
+msgstr "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định."
+
+#: src/components/ClanThemeFields.tsx
+#~ msgid "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
+#~ msgstr "Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường."
 
 #: src/pages/admin/Users.tsx
 msgid "Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được."
@@ -16453,7 +16476,6 @@ msgstr "Tập sau"
 msgid "Tập trước"
 msgstr "Tập trước"
 
-#: src/components/ClanThemeFields.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx

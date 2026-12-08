@@ -23,7 +23,7 @@ const swatches = (theme: Theme) =>
     .filter((c): c is string => !!c);
 
 /**
- * Chọn chủ đề của dòng họ (Cài đặt › Chủ đề): Tự động theo lịch của chủ đề / Luôn dùng một chủ đề / Tắt,
+ * Chọn chủ đề của dòng họ (Cài đặt › Chủ đề): Tự động theo lịch / chọn một chủ đề cố định (có "Mặc định" = giao diện gốc),
  * và (nếu chủ đề có) hình nền. Áp dụng cho cả app của họ và trang chia sẻ; sáng/tối vẫn do từng người chọn.
  */
 export function ClanThemeFields({
@@ -34,22 +34,24 @@ export function ClanThemeFields({
   onChange: (next: ClanThemeValue) => void;
 }) {
   const { themes, assets } = usePublishedThemes();
-  const options: [ThemeMode, string, string][] = [
+  // Hai cách: Tự động theo lịch, hoặc chọn MỘT chủ đề cố định trong thư viện — trong đó có "Mặc định" (giao diện gốc của app).
+  const picking = value.mode !== "auto";
+  const options: ["auto" | "pick", string, string][] = [
     [
       "auto",
       t`Tự động theo dịp`,
-      t`Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện thường.`,
+      t`Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định.`,
     ],
     [
-      "fixed",
-      t`Luôn dùng một chủ đề`,
-      t`Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp (để xem trước hoặc chạy sớm).`,
+      "pick",
+      t`Chọn một chủ đề`,
+      t`Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn "Mặc định" để luôn dùng giao diện gốc, kể cả trong dịp lễ.`,
     ],
-    ["off", t`Tắt`, t`Luôn dùng giao diện mặc định, kể cả trong dịp lễ.`],
   ];
   const chosen = themes.find((th) => th.id === value.themeId) ?? null;
   const bgs =
     chosen && value.mode === "fixed" ? themeBackgrounds(chosen, assets) : [];
+  const defaultOn = value.mode === "off";
 
   return (
     <fieldset className="space-y-3">
@@ -63,16 +65,13 @@ export function ClanThemeFields({
             <input
               type="radio"
               name="clan-theme-mode"
-              checked={value.mode === v}
+              checked={(v === "pick") === picking}
               onChange={() =>
-                onChange({
-                  mode: v,
-                  themeId:
-                    v === "fixed"
-                      ? (value.themeId ?? themes[0]?.id ?? null)
-                      : null,
-                  background: v === "fixed" ? value.background : null,
-                })
+                onChange(
+                  v === "auto"
+                    ? { mode: "auto", themeId: null, background: null }
+                    : { mode: "off", themeId: null, background: null },
+                )
               }
               className="mt-1.5 h-4 w-4 shrink-0 accent-primary"
             />
@@ -86,12 +85,43 @@ export function ClanThemeFields({
         ))}
       </div>
 
-      {value.mode === "fixed" && (
+      {picking && (
         <div
           className="grid grid-cols-1 gap-2 sm:grid-cols-2"
           role="radiogroup"
           aria-label={t`Chủ đề`}
         >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={defaultOn}
+            onClick={() =>
+              onChange({ mode: "off", themeId: null, background: null })
+            }
+            className={cn(
+              "flex items-center gap-3 rounded-lg border-2 p-3 text-left",
+              defaultOn
+                ? "border-primary"
+                : "border-border hover:border-primary/50",
+            )}
+          >
+            <span className="flex shrink-0 pl-1.5" aria-hidden="true">
+              {["#F5F1E8", "#8B1E1E", "#B58A2A"].map((c) => (
+                <span
+                  key={c}
+                  className="-ml-1.5 h-[22px] w-[22px] rounded-full border-2 border-card"
+                  style={{ background: c }}
+                />
+              ))}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{t`Mặc định`}</span>
+              <span className="block truncate text-xs text-muted-foreground">
+                {t`Giao diện gốc của app`}
+              </span>
+            </span>
+            {defaultOn && <IconCheck className="h-4 w-4 text-primary" />}
+          </button>
           {themes.map((th) => {
             const on = th.id === value.themeId;
             return (
@@ -101,7 +131,7 @@ export function ClanThemeFields({
                 role="radio"
                 aria-checked={on}
                 onClick={() =>
-                  onChange({ ...value, themeId: th.id, background: null })
+                  onChange({ mode: "fixed", themeId: th.id, background: null })
                 }
                 className={cn(
                   "flex items-center gap-3 rounded-lg border-2 p-3 text-left",

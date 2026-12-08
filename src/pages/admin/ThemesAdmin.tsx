@@ -211,6 +211,20 @@ export function ThemesAdminTab() {
 
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          {!statusFilter && !search.trim() && paging.page === 1 && (
+            <li className="p-3">
+              <p className="truncate font-medium">{t`Mặc định`}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định". Không sửa được.`}
+              </p>
+              <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+                <Chip tone="neutral" icon={<IconTag />}>
+                  {t`Hệ thống`}
+                </Chip>
+              </div>
+            </li>
+          )}
+
           {paging.paged.map((r) => {
             const sched = themeFromRow(r).schedule;
             return (
