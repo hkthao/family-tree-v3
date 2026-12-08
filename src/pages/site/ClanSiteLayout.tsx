@@ -342,7 +342,8 @@ function SiteFooter({ name }: { name: string }) {
   const explore = pages.filter((p) => p !== "contribute");
   const tet = useTetSeason();
   // Chủ đề ngoài mùa Tết (Giáng sinh…) có ảnh chân trang thì chân trang tối có ảnh nền + lời chúc.
-  const themed = !tet.active && !!useThemeImages().footer;
+  const themeImgs = useThemeImages();
+  const themed = !tet.active && !!(themeImgs.footer || themeImgs.corner);
   return (
     <footer
       className={cn(

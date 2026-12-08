@@ -24,8 +24,8 @@ const kindLabel = (k: ThemeAssetKind) =>
   ({
     background: t`Hình nền`,
     hero: t`Ảnh bìa`,
-    corner: t`Góc trang trí`,
-    footer: t`Chân trang`,
+    corner: t`Chân trang — ảnh góc trên phải`,
+    footer: t`Chân trang — ảnh góc dưới trái`,
     divider: t`Vạch phân cách`,
   })[k];
 

@@ -3139,8 +3139,16 @@ msgid "Chạm thẻ để xem hồ sơ / xem nhánh"
 msgstr "Chạm thẻ để xem hồ sơ / xem nhánh"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Chân trang"
-msgstr "Chân trang"
+#~ msgid "Chân trang"
+#~ msgstr "Chân trang"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chân trang — ảnh góc dưới trái"
+msgstr "Chân trang — ảnh góc dưới trái"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chân trang — ảnh góc trên phải"
+msgstr "Chân trang — ảnh góc trên phải"
 
 #. placeholder {0}: community.recipient_label
 #: src/components/community/CommunitySharePanel.tsx
@@ -9012,8 +9020,8 @@ msgstr "Gõ tình huống cũng được — vd \"nhà mới\", \"có em bé\"�
 #~ msgstr "Gỡ về nháp"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Góc trang trí"
-msgstr "Góc trang trí"
+#~ msgid "Góc trang trí"
+#~ msgstr "Góc trang trí"
 
 #: src/components/GedcomButtons.tsx
 msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"

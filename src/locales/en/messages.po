@@ -717,7 +717,7 @@ msgstr "{0}/{1} pieces · each person may contribute at most {2}"
 
 #: src/pages/site/TetSections.tsx
 msgid "{clanName} kính chúc toàn thể con cháu một mùa lễ an lành."
-msgstr ""
+msgstr "{clanName} wishes all descendants a peaceful holiday season."
 
 #: src/pages/site/TetSections.tsx
 msgid "{clanName} kính chúc toàn thể con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy."
@@ -3139,8 +3139,16 @@ msgid "Chạm thẻ để xem hồ sơ / xem nhánh"
 msgstr "Tap a card to view the profile / branch"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Chân trang"
-msgstr "Footer"
+#~ msgid "Chân trang"
+#~ msgstr "Footer"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chân trang — ảnh góc dưới trái"
+msgstr "Footer — bottom-left image"
+
+#: src/pages/admin/ThemeImages.tsx
+msgid "Chân trang — ảnh góc trên phải"
+msgstr "Footer — top-right image"
 
 #. placeholder {0}: community.recipient_label
 #: src/components/community/CommunitySharePanel.tsx
@@ -9012,8 +9020,8 @@ msgstr "You can type a situation too — e.g. \"new house\", \"new baby\"…"
 #~ msgstr "Back to draft"
 
 #: src/pages/admin/ThemeImages.tsx
-msgid "Góc trang trí"
-msgstr "Corner decoration"
+#~ msgid "Góc trang trí"
+#~ msgstr "Corner decoration"
 
 #: src/components/GedcomButtons.tsx
 msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"

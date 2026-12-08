@@ -18,8 +18,8 @@ export type ThemeAssetKind = (typeof THEME_ASSET_KINDS)[number];
 const MAX_EDGE: Record<ThemeAssetKind, number> = {
   background: 1600,
   hero: 1600,
-  corner: 600,
-  footer: 1600,
+  corner: 700,
+  footer: 900,
   divider: 1200,
 };
 const MAX_BYTES = 500 * 1024;

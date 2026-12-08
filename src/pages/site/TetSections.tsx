@@ -151,66 +151,98 @@ export function TetHero({
  * CHỈ nằm trong phần chúc ở đầu khối (`TetGreeting`), không đè lên cột liên kết / bản quyền bên dưới. Footer ghi `dark`
  * để token màu của phần còn lại chuyển sang bảng màu tối.
  */
+const TET_FOOTER_BG = "linear-gradient(180deg,#1a1612,#2a0f12)";
+
+/** Nền chân trang theo MÀU chủ đề (token chế độ tối): tối dần về phía dưới, pha màu chủ đạo. Chủ đề Tết giữ đúng nền cũ. */
+function footerBackground(
+  theme: ReturnType<typeof useThemeImages>["theme"],
+): string {
+  if (!theme || theme.slug === "tet") return TET_FOOTER_BG;
+  const d = theme.tokens.dark ?? {};
+  const bg = d.background ?? "20 10% 8%";
+  const tint = d.primary ?? "0 60% 40%";
+  return `linear-gradient(180deg,hsl(${bg}),color-mix(in srgb,hsl(${tint}) 22%,hsl(${bg})))`;
+}
+
 export function TetFooterBackdrop() {
-  const footer = useThemeImages().footer;
+  const { theme } = useThemeImages();
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg,#1a1612,#2a0f12)" }}
-      />
-      {footer && <FooterPhoto src={footer} />}
-    </>
+    <div
+      aria-hidden="true"
+      className="absolute inset-0"
+      style={{ background: footerBackground(theme) }}
+    />
   );
 }
 
-/** Ảnh nền chân trang của chủ đề, phủ lớp tối để chữ vẫn rõ. */
-function FooterPhoto({ src }: { src: string }) {
-  return (
-    <>
-      <img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg,rgba(26,22,18,.55),rgba(26,22,18,.85))",
-        }}
-      />
-    </>
-  );
-}
-
-/** Chân trang của chủ đề KHÔNG thuộc mùa Tết (Giáng sinh…): ảnh nền theo chủ đề + lời chúc. */
+/** Chân trang của chủ đề KHÔNG thuộc mùa Tết (Giáng sinh…): cùng kiểu nền, đổi màu theo chủ đề. */
 export function ThemeFooterBackdrop() {
-  const footer = useThemeImages().footer;
-  if (!footer) return null;
+  return <TetFooterBackdrop />;
+}
+
+const FADE = {
+  WebkitMaskImage: "radial-gradient(closest-side,#000 55%,transparent 100%)",
+  maskImage: "radial-gradient(closest-side,#000 55%,transparent 100%)",
+} as const;
+
+/** Hai ảnh trang trí hai bên chân trang (góc trên phải + góc dưới trái): ảnh của chủ đề nếu có, không thì ảnh Tết mặc định. */
+function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
+  const { footer, corner } = useThemeImages();
+  const right = corner ?? (tetDefaults ? "/tet/decor/hoa-dao-canh.webp" : null);
+  const left =
+    footer ?? (tetDefaults ? "/tet/decor/hoa-mai-den-long.webp" : null);
+  const themed = (u: string | null, own: string | null) =>
+    u !== null && u === own;
   return (
     <>
-      <div aria-hidden="true" className="absolute inset-0 bg-[#1a1612]" />
-      <FooterPhoto src={footer} />
+      {right && (
+        <img
+          src={right}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`pointer-events-none absolute right-0 top-0 w-[120px] sm:w-[200px] lg:w-[300px] ${themed(right, corner) ? "opacity-60" : "opacity-90"}`}
+          style={themed(right, corner) ? FADE : { transform: "scaleX(-1)" }}
+        />
+      )}
+      {left && (
+        <img
+          src={left}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`pointer-events-none absolute bottom-0 left-0 w-[100px] sm:w-[170px] lg:w-[260px] ${themed(left, footer) ? "opacity-60" : "opacity-90"}`}
+          style={themed(left, footer) ? FADE : undefined}
+        />
+      )}
     </>
   );
 }
 
+/** Lời chúc ở đầu chân trang của chủ đề ngoài mùa Tết: kicker vàng (tên chủ đề) + lời chúc, ảnh trang trí hai bên. */
 export function ThemeGreeting() {
   const { theme } = useThemeImages();
   const g = theme?.greeting as { vi?: string; en?: string } | undefined;
   const text = currentLocale() === "en" ? g?.en : g?.vi;
   if (!theme) return null;
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center gap-2 px-4 py-10 text-center text-[#efe9db]">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
-        {theme.name}
+    <div className="relative overflow-hidden">
+      <FooterDecor tetDefaults={false} />
+      <div className="relative mx-auto flex max-w-xl flex-col items-center gap-3 px-[110px] py-10 text-center text-[#efe9db] sm:px-[190px] sm:py-12 lg:px-4">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
+          {theme.name}
+        </div>
+        {text && (
+          <div className="text-[13.5px] leading-relaxed text-[#e6dccb]">
+            {text}
+          </div>
+        )}
       </div>
-      {text && <div className="text-sm leading-relaxed">{text}</div>}
+      <div
+        aria-hidden="true"
+        className="mx-auto h-px w-full max-w-6xl"
+        style={{ background: GOLD_LINE }}
+      />
     </div>
   );
 }
@@ -288,19 +320,7 @@ export function ThemeHero({
 export function TetGreeting() {
   return (
     <div className="relative overflow-hidden">
-      <img
-        src="/tet/decor/hoa-dao-canh.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 w-[120px] opacity-90 sm:w-[200px] lg:w-[300px]"
-        style={{ transform: "scaleX(-1)" }}
-      />
-      <img
-        src="/tet/decor/hoa-mai-den-long.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 w-[100px] opacity-90 sm:w-[170px] lg:w-[260px]"
-      />
+      <FooterDecor tetDefaults />
       <div className="relative mx-auto flex max-w-xl flex-col items-center gap-3 px-[110px] py-10 text-center text-[#efe9db] sm:px-[190px] sm:py-12 lg:px-4">
         <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
           {t`Xuân Đinh Mùi · 2027`}

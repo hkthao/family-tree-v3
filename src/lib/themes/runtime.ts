@@ -308,7 +308,7 @@ export function useActiveBackground(dark = false): {
 export function themeSlotUrl(
   theme: Theme | null,
   assets: AssetMap,
-  kind: "hero" | "footer",
+  kind: "hero" | "footer" | "corner",
 ): string | null {
   const slot = (
     theme?.slots as
@@ -321,7 +321,10 @@ export function themeSlotUrl(
 export function useThemeImages(): {
   theme: Theme | null;
   hero: string | null;
+  /** Ảnh trang trí chân trang góc dưới TRÁI. */
   footer: string | null;
+  /** Ảnh trang trí chân trang góc trên PHẢI. */
+  corner: string | null;
 } {
   useSyncExternalStore(subscribe, getRev, () => 0);
   const theme = getActiveTheme();
@@ -329,5 +332,6 @@ export function useThemeImages(): {
     theme,
     hero: themeSlotUrl(theme, state.assets, "hero"),
     footer: themeSlotUrl(theme, state.assets, "footer"),
+    corner: themeSlotUrl(theme, state.assets, "corner"),
   };
 }
