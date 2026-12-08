@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -28,6 +28,8 @@ import { ActionArea, Button } from "@/components/ui/button";
 import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
+import { TET_FAMILY, useActiveTheme } from "@/lib/themes/runtime";
+import { getTheme, subscribeTheme } from "@/lib/theme";
 import { getPosterThemes } from "@/lib/timeline/themes";
 
 import { t } from "@lingui/core/macro";
@@ -37,6 +39,17 @@ import { t } from "@lingui/core/macro";
  * (`/timeline/p/:personId`). Cùng một trang, cùng poster; chỉ khác dữ liệu (mốc `on_clan` hay mốc `person_id`).
  * Người sửa được: bấm vào mốc để sửa, nút nổi để thêm mốc (ngăn kéo bên phải như các màn khác).
  */
+/** Chế độ tối của app (theo lựa chọn hoặc theo hệ thống). */
+function useAppDark(): boolean {
+  const calc = () => {
+    const t = getTheme();
+    return t === "dark" || (t === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  };
+  const [dark, setDark] = useState(calc);
+  useEffect(() => subscribeTheme(() => setDark(calc())), []);
+  return dark;
+}
+
 export default function TimelineDetail() {
   const { personId } = useParams<{ personId?: string }>();
   const { clan, userId, persons, milestones, suggestions, isLoading, canEdit } = useClanTimeline({ personId });
@@ -87,7 +100,17 @@ export default function TimelineDetail() {
   const [huong, setHuong] = useUrlState("huong", isPhone ? "doc" : "ngang");
   const layout = huong === "doc" ? "vertical" : "horizontal";
   // Mẫu nền poster (nằm trên URL để gửi link / tải lại vẫn đúng mẫu).
-  const [nen, setNen] = useUrlState("nen", "giay-kem");
+  // Mẫu nền: người xem chọn thì theo lựa chọn (?nen=); chưa chọn thì mặc định theo giao diện app — chủ đề Tết thì Đỏ vàng, chế độ tối thì Xanh đêm.
+  const [nenChosen, setNen] = useUrlState("nen", "");
+  const activeTheme = useActiveTheme();
+  const appDark = useAppDark();
+  const nen =
+    nenChosen ||
+    (activeTheme && TET_FAMILY.includes(activeTheme.slug)
+      ? "do-vang"
+      : appDark
+        ? "xanh-dem"
+        : "giay-kem");
   const themeOptions = useMemo(
     () => getPosterThemes().map((x) => ({ value: x.id, label: `${x.label} — ${x.hint}` })),
     [],
@@ -302,6 +325,7 @@ export default function TimelineDetail() {
         </div>
       ) : (
         <>
+          <div className="overflow-hidden rounded-xl border shadow-sm">
           <div ref={posterRef}>
           <TimelinePoster
             qrUrl={qrUrl}
@@ -319,6 +343,7 @@ export default function TimelineDetail() {
             layout={layout}
             themeId={nen}
           />
+          </div>
           </div>
         </>
       )}
