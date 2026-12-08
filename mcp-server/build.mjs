@@ -35,6 +35,8 @@ const SHIM = {
 const feAlias = {
   name: "fe-alias",
   setup(b) {
+    // Macro Lingui không chạy ngoài Vite (dòng thời gian / eras dùng `t`, `msg`): dùng bản rút gọn bằng tiếng Việt.
+    b.onResolve({ filter: /^@lingui\/core\/macro$/ }, () => ({ path: path.resolve("mcp-server/src/shims/lingui-macro.ts") }));
     b.onResolve({ filter: /^@\// }, async (a) => {
       const rest = a.path.slice(2);
       if (SHIM[rest]) return { path: SHIM[rest] };
