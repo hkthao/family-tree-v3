@@ -6223,12 +6223,16 @@ msgid "Dán liên kết ảnh"
 msgstr "Dán liên kết ảnh"
 
 #: src/pages/admin/ThemesAdmin.tsx
-msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
-msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+#~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+#~ msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
 
 #: src/pages/admin/ThemesAdmin.tsx
 #~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
 #~ msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Hai ảnh chân trang nên là PNG/WebP nền trong suốt (chủ thể đã tách nền)."
+msgstr "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Hai ảnh chân trang nên là PNG/WebP nền trong suốt (chủ thể đã tách nền)."
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Dán link"

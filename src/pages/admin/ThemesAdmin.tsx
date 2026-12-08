@@ -698,7 +698,7 @@ function ThemeEditor({
             defaultOpen
             step={4}
             title={t`Hình ảnh`}
-            desc={t`Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB.`}
+            desc={t`Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Hai ảnh chân trang nên là PNG/WebP nền trong suốt (chủ thể đã tách nền).`}
             badge="optional"
           >
             <ThemeImages themeId={row.id} readOnly={readOnly} />

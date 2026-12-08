@@ -6223,12 +6223,16 @@ msgid "Dán liên kết ảnh"
 msgstr "Paste an image link"
 
 #: src/pages/admin/ThemesAdmin.tsx
-msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
-msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB."
+#~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB."
+#~ msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB."
 
 #: src/pages/admin/ThemesAdmin.tsx
 #~ msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Bắt buộc ghi nguồn và giấy phép."
 #~ msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB. Source and license are required."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Hai ảnh chân trang nên là PNG/WebP nền trong suốt (chủ thể đã tách nền)."
+msgstr "Paste a link or upload an image you already have; images are compressed to WebP under 500 KB. The two footer images should be PNG/WebP with a transparent background (subject cut out)."
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Dán link"

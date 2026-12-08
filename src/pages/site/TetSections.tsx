@@ -180,19 +180,15 @@ export function ThemeFooterBackdrop() {
   return <TetFooterBackdrop />;
 }
 
-const FADE = {
-  WebkitMaskImage: "radial-gradient(closest-side,#000 55%,transparent 100%)",
-  maskImage: "radial-gradient(closest-side,#000 55%,transparent 100%)",
-} as const;
-
-/** Hai ảnh trang trí hai bên chân trang (góc trên phải + góc dưới trái): ảnh của chủ đề nếu có, không thì ảnh Tết mặc định. */
+/**
+ * Hai ảnh trang trí hai bên chân trang (góc trên phải + góc dưới trái), như hoa đào / hoa mai của Tết: ảnh của chủ đề
+ * (PNG/WebP NỀN TRONG SUỐT, chủ thể đã tách nền) nếu có, không thì ảnh Tết mặc định.
+ */
 function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
   const { footer, corner } = useThemeImages();
   const right = corner ?? (tetDefaults ? "/tet/decor/hoa-dao-canh.webp" : null);
   const left =
     footer ?? (tetDefaults ? "/tet/decor/hoa-mai-den-long.webp" : null);
-  const themed = (u: string | null, own: string | null) =>
-    u !== null && u === own;
   return (
     <>
       {right && (
@@ -201,8 +197,8 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className={`pointer-events-none absolute right-0 top-0 w-[120px] sm:w-[200px] lg:w-[300px] ${themed(right, corner) ? "opacity-60" : "opacity-90"}`}
-          style={themed(right, corner) ? FADE : { transform: "scaleX(-1)" }}
+          className="pointer-events-none absolute right-0 top-0 max-h-[150px] w-[120px] object-contain object-right-top opacity-90 sm:max-h-[200px] sm:w-[200px] lg:max-h-[240px] lg:w-[300px]"
+          style={right === corner ? undefined : { transform: "scaleX(-1)" }}
         />
       )}
       {left && (
@@ -211,8 +207,7 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className={`pointer-events-none absolute bottom-0 left-0 w-[100px] sm:w-[170px] lg:w-[260px] ${themed(left, footer) ? "opacity-60" : "opacity-90"}`}
-          style={themed(left, footer) ? FADE : undefined}
+          className="pointer-events-none absolute bottom-0 left-0 max-h-[150px] w-[100px] object-contain object-left-bottom opacity-90 sm:max-h-[200px] sm:w-[170px] lg:max-h-[240px] lg:w-[260px]"
         />
       )}
     </>
