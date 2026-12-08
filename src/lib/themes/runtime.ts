@@ -21,6 +21,9 @@ import type { ClanThemeChoice, Theme } from "./types";
  * (+ data-season="tet" cho phần trang trí Tết còn viết bằng CSS) lên <html>. Đổi sáng/tối không phải áp lại.
  */
 
+/** Các chủ đề thuộc mùa Tết: dùng chung phần trang trí Tết viết bằng CSS (data-season="tet"), đếm ngược, lịch Tết. */
+export const TET_FAMILY = ["tet", "ong-cong-ong-tao", "giao-thua"];
+
 const CACHE_KEY = "family-tree:themes:v1";
 const CHOICE_KEY = "family-tree:theme-choice:v1";
 const OFF_KEY = "family-tree:theme-off";
@@ -113,8 +116,8 @@ function apply() {
   const active = getActiveTheme();
   if (active) root.dataset.theme = active.slug;
   else delete root.dataset.theme;
-  // Phần trang trí Tết (TetSections, banner…) vẫn viết bằng CSS theo data-season; chỉ bật khi chủ đề đang chạy là Tết.
-  if (active?.slug === "tet") root.dataset.season = "tet";
+  // Phần trang trí Tết (TetSections, banner…) vẫn viết bằng CSS theo data-season; chỉ bật khi chủ đề đang chạy thuộc mùa Tết (Tết, Ông Công Ông Táo, Giao thừa).
+  if (active && TET_FAMILY.includes(active.slug)) root.dataset.season = "tet";
   else delete root.dataset.season;
 }
 

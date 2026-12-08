@@ -1,5 +1,5 @@
 import { lunarToSolarString, solarStringToLunar } from "@/lib/lunarDate";
-import { useActiveTheme } from "@/lib/themes/runtime";
+import { TET_FAMILY, useActiveTheme } from "@/lib/themes/runtime";
 
 /**
  * Tiện ích ngày Tết (âm lịch) cho đếm ngược và lịch Tết. Việc CHỌN chủ đề nào đang chạy nằm ở lib/themes (resolveTheme,
@@ -81,5 +81,5 @@ export function splitCountdown(ms: number): CountdownParts {
 /** Trạng thái mùa Tết cho giao diện: chủ đề đang chạy có phải Tết không + còn mấy ngày (null ngoài mùa). */
 export function useTetSeason(): { active: boolean; days: number | null } {
   const theme = useActiveTheme();
-  return { active: theme?.slug === "tet", days: daysToTet(new Date()) };
+  return { active: !!theme && TET_FAMILY.includes(theme.slug), days: daysToTet(new Date()) };
 }

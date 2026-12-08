@@ -219,3 +219,58 @@ describe("token và CSS", () => {
     expect(hslContrast("bad", "0 0% 0%")).toBeNull();
   });
 });
+
+describe("chủ đề mùa Tết 2026–27 (scripts/themes/seed-2026-27.json)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { validateTokens, hslContrast } = await import("@/lib/themes/tokens");
+  const seed = JSON.parse(readFileSync("scripts/themes/seed-2026-27.json", "utf8")) as Array<
+    Record<string, unknown> & { slug: string; tokens: never; schedule: never; priority: number; name: string }
+  >;
+  const themes = [
+    ...seed.map((s, i) => ({
+      id: `seed-${i}`,
+      slug: s.slug,
+      name: s.name,
+      status: "published" as const,
+      priority: s.priority,
+      schedule: s.schedule,
+      tokens: s.tokens,
+      slots: {},
+      greeting: {},
+      countdown: {},
+      version: 1,
+    })),
+    ...BUILTIN_THEMES,
+  ];
+  const at = (y: number, m: number, d: number) =>
+    resolveTheme({ mode: "auto" }, themes, new Date(y, m - 1, d))?.slug ?? null;
+
+  it("token hợp lệ và chữ/nền đạt tương phản 4.5:1", () => {
+    for (const s of seed) {
+      expect(validateTokens(s.tokens), s.slug).toEqual([]);
+      for (const scheme of ["light", "dark"] as const) {
+        const m = (s.tokens as Record<string, Record<string, string>>)[scheme];
+        if (m["primary-foreground"] && m.primary)
+          expect(hslContrast(m["primary-foreground"], m.primary)!, `${s.slug} ${scheme}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("đúng chủ đề theo ngày", () => {
+    expect(at(2026, 12, 19)).toBeNull();
+    expect(at(2026, 12, 20)).toBe("noel");
+    expect(at(2026, 12, 26)).toBe("noel");
+    expect(at(2026, 12, 27)).toBeNull();
+    expect(at(2027, 1, 27)).toBe("tet"); // 20 tháng Chạp
+    expect(at(2027, 1, 28)).toBe("tet");
+    expect(at(2027, 1, 29)).toBe("ong-cong-ong-tao"); // 22 Chạp
+    expect(at(2027, 1, 30)).toBe("ong-cong-ong-tao"); // 23 Chạp
+    expect(at(2027, 1, 31)).toBe("tet");
+    expect(at(2027, 2, 4)).toBe("tet");
+    expect(at(2027, 2, 5)).toBe("giao-thua"); // 29 Chạp (ngày cuối tháng Chạp thiếu)
+    expect(at(2027, 2, 6)).toBe("giao-thua"); // mùng 1
+    expect(at(2027, 2, 7)).toBe("tet");
+    expect(at(2027, 2, 15)).toBe("tet");
+    expect(at(2027, 2, 16)).toBeNull();
+  });
+});
