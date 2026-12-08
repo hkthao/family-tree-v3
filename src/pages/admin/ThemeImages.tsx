@@ -189,6 +189,7 @@ export function ThemeImages({
             maxLength={200}
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
+            placeholder={t`vd. Hoa đào nở trước sân nhà`}
           />
         </div>
         <div className="flex justify-end">

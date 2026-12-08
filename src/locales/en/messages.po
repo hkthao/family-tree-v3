@@ -19893,6 +19893,10 @@ msgid "Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 msgstr "e.g. Mỹ Thọ commune, Bình Lục district, Hà Nam province"
 
 #: src/pages/admin/ThemeImages.tsx
+msgid "vd. Hoa đào nở trước sân nhà"
+msgstr "e.g. Peach blossoms in front of the house"
+
+#: src/pages/admin/ThemeImages.tsx
 msgid "vd. Wikimedia Commons, ảnh gia đình, tên tác giả…"
 msgstr "e.g. Wikimedia Commons, family photo, author name…"
 
