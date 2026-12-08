@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 
 import { TetCountdown } from "@/components/TetCountdown";
+import { currentLocale } from "@/lib/i18n";
 import { sitePagePath } from "@/lib/siteSections";
+import { useActiveTheme } from "@/lib/themes/runtime";
 
 import { t } from "@lingui/core/macro";
 
@@ -44,6 +46,15 @@ export function TetHero({
   rootName: string | null;
   eventsOn: boolean;
 }) {
+  // Lời chúc riêng của chủ đề (Ông Công Ông Táo, Giao thừa…); chủ đề Tết giữ lời chúc có tên họ.
+  const theme = useActiveTheme();
+  const g = theme?.greeting as { vi?: string; en?: string } | undefined;
+  const themedGreeting =
+    theme && theme.slug !== "tet"
+      ? currentLocale() === "en"
+        ? g?.en
+        : g?.vi
+      : undefined;
   const stats: [string, string, boolean?][] = [
     [String(total), t`người`],
     [generations != null ? String(generations) : "—", t`đời`],
@@ -79,7 +90,8 @@ export function TetHero({
             {t`Chúc mừng năm mới`}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#f3e6dc] sm:mt-3.5 sm:text-base sm:leading-relaxed">
-            {t`${clanName} kính chúc toàn thể con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy.`}
+            {themedGreeting ??
+              t`${clanName} kính chúc toàn thể con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy.`}
           </p>
           {/* Điện thoại dùng cỡ nhỏ (đồng hồ cỡ thường rộng hơn màn 390px nên bị cắt), máy tính dùng cỡ thường. */}
           <TetCountdown size="sm" className="mt-4 sm:hidden" />
@@ -108,7 +120,11 @@ export function TetHero({
               className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-white/20 bg-black/35 px-3 py-3.5 text-center"
             >
               <div
-                className={small ? "line-clamp-2 w-full text-lg leading-tight [text-wrap:balance]" : "text-[30px]"}
+                className={
+                  small
+                    ? "line-clamp-2 w-full text-lg leading-tight [text-wrap:balance]"
+                    : "text-[30px]"
+                }
                 style={{
                   fontFamily: small ? PLAYFAIR : SANS,
                   fontWeight: 700,

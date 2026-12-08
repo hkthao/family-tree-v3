@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
+import { currentLocale } from "@/lib/i18n";
 import { nextTetStart, splitCountdown } from "@/lib/season";
+import { useActiveTheme } from "@/lib/themes/runtime";
 import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
@@ -82,7 +84,17 @@ export function TetCountdown({
     return () => window.clearInterval(id);
   }, [nowProp]);
   const now = nowProp ?? tick;
-  const target = nextTetStart(now);
+  // Chủ đề có thể đặt đích đếm ngược riêng (vd. Giao thừa: countdown.target = "2027-02-06T00:00:00+07:00"); không có thì tới mùng 1 Tết sắp tới.
+  const cd = useActiveTheme()?.countdown as
+    { target?: string; label_vi?: string; label_en?: string } | undefined;
+  const themed = cd?.target ? new Date(cd.target) : null;
+  const target =
+    themed && !Number.isNaN(themed.getTime()) && themed > now
+      ? themed
+      : nextTetStart(now);
+  const themedLabel = currentLocale() === "en" ? cd?.label_en : cd?.label_vi;
+  if (label === undefined && themed && target === themed && themedLabel)
+    label = themedLabel;
   if (!target) return null;
   const ms = target.getTime() - now.getTime();
   if (ms <= 0) return null;

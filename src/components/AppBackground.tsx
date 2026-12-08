@@ -9,6 +9,7 @@ import { useActiveBackground } from "@/lib/themes/runtime";
 /** Trang công khai / chia sẻ giữ nền trơn (ngoài phạm vi hình nền). */
 const PLAIN_PREFIXES = [
   "/share",
+  "/xem",
   "/khoe",
   "/login",
   "/signup",
