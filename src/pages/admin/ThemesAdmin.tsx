@@ -503,6 +503,7 @@ function ThemeEditor({
           </FormGroup>
 
           <FormGroup
+            allowOverflow
             collapsible
             defaultOpen
             step={2}

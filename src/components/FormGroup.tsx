@@ -15,6 +15,7 @@ export function FormGroup({
   defaultOpen,
   badge,
   footer,
+  allowOverflow,
   children,
 }: {
   /** Số thứ tự; bỏ trống khi card đứng một mình (vd. trang Cài đặt). */
@@ -27,6 +28,8 @@ export function FormGroup({
   badge?: "required" | "optional" | "none";
   /** Hàng hành động cuối card (vd. nút Lưu thay đổi): kẻ ngang phía trên, nút dồn phải; điện thoại xếp dọc, nút chính ở dưới cùng. */
   footer?: React.ReactNode;
+  /** Card chứa ô có popup thả xuống (lịch chọn ngày…): không cắt phần tràn ra ngoài khung. */
+  allowOverflow?: boolean;
   children: React.ReactNode;
 }) {
   const kind = badge ?? (collapsible ? "optional" : "required");
@@ -65,9 +68,8 @@ export function FormGroup({
       </div>
     </ActionArea>
   ) : null;
-  const card =
-    "overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm";
-  const headCls = "flex items-start gap-3 bg-muted/30 px-4 py-3";
+  const card = `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
+  const headCls = `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[11px] group-[:not([open])]:rounded-b-[11px]" : ""}`;
   if (!collapsible) {
     return (
       <section className={card}>
