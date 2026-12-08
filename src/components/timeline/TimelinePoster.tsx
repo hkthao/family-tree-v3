@@ -8,6 +8,7 @@ import { parseImageRef } from "@/lib/timeline/images";
 import { creditText, findLibraryPhotoByUrl } from "@/lib/timeline/photoLibrary";
 import type { MilestoneContext } from "@/lib/timeline/context";
 import type { Milestone } from "@/lib/timeline/mergeTimeline";
+import { useAppPosterThemeId } from "@/lib/timeline/appPosterTheme";
 import { getPosterTheme, type PosterTheme } from "@/lib/timeline/themes";
 
 import { t } from "@lingui/core/macro";
@@ -78,7 +79,8 @@ export function TimelinePoster({
    */
   iconFrames?: boolean;
 }) {
-  const th = getPosterTheme(themeId);
+  const appThemeId = useAppPosterThemeId();
+  const th = getPosterTheme(themeId || appThemeId);
   // Tên dòng họ thường đã có chữ "Họ" ("Họ Hồ") → bỏ đi để tiêu đề không thành "Dòng họ Họ Hồ".
   const shortName = clanName.replace(/^\s*họ\s+/i, "").trim() || clanName;
   return (
