@@ -15,7 +15,7 @@ import type { ClanThemeChoice, Theme } from "./types";
 /**
  * Chủ đề đang áp lên app (docs/plan-chu-de-giao-dien.md, giai đoạn 2). Một nơi duy nhất:
  *  - danh sách chủ đề ĐÃ ĐĂNG (cache localStorage; chưa tải được thì dùng chủ đề gốc trong bản build);
- *  - lựa chọn của dòng họ đang xem (ClanLayout / ClanSiteRoot đặt); ngoài dòng họ = giao diện mặc định;
+ *  - lựa chọn của dòng họ đang xem (ClanLayout / ClanSiteRoot đặt); ngoài dòng họ = Tự động theo lịch (như hành vi cũ);
  *  - công tắc trợ năng "tắt chủ đề trên thiết bị này".
  * Áp: một thẻ <style id="theme-css"> chứa token của MỌI chủ đề đã đăng theo `html[data-theme="slug"]`, và gán data-theme
  * (+ data-season="tet" cho phần trang trí Tết còn viết bằng CSS) lên <html>. Đổi sáng/tối không phải áp lại.
@@ -25,7 +25,6 @@ import type { ClanThemeChoice, Theme } from "./types";
 export const TET_FAMILY = ["tet", "ong-cong-ong-tao", "giao-thua"];
 
 const CACHE_KEY = "family-tree:themes:v1";
-const CHOICE_KEY = "family-tree:theme-choice:v1";
 const OFF_KEY = "family-tree:theme-off";
 
 export type AssetMap = Record<
@@ -40,11 +39,15 @@ interface State {
   /** Nền người quản trị dòng họ chọn: null = nền đầu tiên của chủ đề, "none" = không hình, hoặc khoá nền. */
   background: string | null;
   deviceOff: boolean;
+  /** Đã tải được danh sách từ máy chủ chưa (chưa thì chủ đề cố định theo id chưa tìm thấy được). */
+  loaded: boolean;
   /** Tăng mỗi lần đổi để useSyncExternalStore thấy snapshot mới. */
   rev: number;
 }
 
 const OFF_CHOICE: ClanThemeChoice = { mode: "off" };
+/** Ngoài dòng họ (và trước khi biết dòng họ): Tự động theo lịch — giữ đúng hành vi cũ, trang công khai thấy Tết đúng dịp. */
+const AUTO_CHOICE: ClanThemeChoice = { mode: "auto" };
 const listeners = new Set<() => void>();
 
 const safeGet = (k: string) => {
@@ -78,15 +81,12 @@ function initialState(): State {
     typeof window === "undefined"
       ? null
       : readJson<{ themes: Theme[]; assets: AssetMap }>(CACHE_KEY);
-  const choice =
-    typeof window === "undefined"
-      ? null
-      : readJson<ClanThemeChoice>(CHOICE_KEY);
   return {
     themes: cached?.themes?.length ? cached.themes : BUILTIN_THEMES,
     assets: cached?.assets ?? {},
-    choice: choice ?? OFF_CHOICE,
+    choice: AUTO_CHOICE,
     background: null,
+    loaded: false,
     deviceOff: typeof window !== "undefined" && safeGet(OFF_KEY) === "1",
     rev: 0,
   };
@@ -96,7 +96,11 @@ let state: State = initialState();
 
 export function getActiveTheme(now: Date = new Date()): Theme | null {
   if (state.deviceOff) return null;
-  return resolveTheme(state.choice, state.themes, now);
+  const hit = resolveTheme(state.choice, state.themes, now);
+  // Dòng họ chọn cố định chủ đề Tết nhưng danh sách chưa tải (id máy chủ ≠ id chủ đề gốc): dùng Tết gốc, khỏi mất Tết lúc mới mở.
+  if (!hit && state.choice.mode === "fixed" && !state.loaded)
+    return state.themes.find((t) => t.slug === "tet") ?? null;
+  return hit;
 }
 
 let styleEl: HTMLStyleElement | null = null;
@@ -127,6 +131,11 @@ function emit() {
   listeners.forEach((l) => l());
 }
 
+/** Áp lại theo ngày hiện tại (qua nửa đêm / mở lại tab mà trang không tải lại). */
+export function reapplyThemes() {
+  emit();
+}
+
 /** Gọi một lần khi khởi động: dọn khoá cũ, áp chủ đề từ cache rồi cập nhật từ máy chủ. */
 export function initThemes() {
   // Khoá cũ: "off" của chủ đề theo thiết bị → công tắc trợ năng; hình nền riêng của từng người bị bỏ (gộp vào chủ đề).
@@ -136,6 +145,10 @@ export function initThemes() {
   state = initialState();
   apply();
   void refreshThemes();
+  if (typeof document !== "undefined")
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") reapplyThemes();
+    });
 }
 
 export async function refreshThemes(): Promise<void> {
@@ -146,7 +159,7 @@ export async function refreshThemes(): Promise<void> {
     ]);
     if (!themes.length) return;
     safeSet(CACHE_KEY, JSON.stringify({ themes, assets }));
-    state = { ...state, themes, assets };
+    state = { ...state, themes, assets, loaded: true };
     emit();
   } catch {
     /* mất mạng: giữ cache / chủ đề gốc */
@@ -162,7 +175,7 @@ export function setClanThemeChoice(
   } | null,
 ) {
   const next: ClanThemeChoice = !choice
-    ? OFF_CHOICE
+    ? AUTO_CHOICE
     : choice.mode === "fixed"
       ? { mode: "fixed", themeId: choice.themeId ?? null }
       : choice.mode === "off"
@@ -175,8 +188,6 @@ export function setClanThemeChoice(
   )
     return;
   state = { ...state, choice: next, background: bg };
-  // Nhớ lựa chọn cuối để lần mở sau không nháy giao diện trước khi tải dòng họ.
-  if (choice) safeSet(CHOICE_KEY, JSON.stringify(next));
   emit();
 }
 

@@ -1,7 +1,14 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect } from "react";
-import { Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 
 import { IconLogIn } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -10,7 +17,12 @@ import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { setClanThemeChoice } from "@/lib/themes/runtime";
 import { fetchPublicClanView, fetchShareView } from "@/lib/queries/share-view";
-import { isPageVisible, isSiteScope, SITE_PAGE_PATH, type SitePageKey } from "@/lib/siteSections";
+import {
+  isPageVisible,
+  isSiteScope,
+  SITE_PAGE_PATH,
+  type SitePageKey,
+} from "@/lib/siteSections";
 
 import { ClanSiteLayout } from "./ClanSiteLayout";
 import { SiteProvider, type SiteCtx } from "./siteContext";
@@ -40,7 +52,8 @@ export default function ClanSiteRoot() {
   // Cùng khoá truy vấn với màn Share → không gọi hai lần.
   const { data, isLoading, error } = useQuery({
     queryKey: ["share-view", token ?? `clan:${clanId}`],
-    queryFn: () => (token ? fetchShareView(token) : fetchPublicClanView(clanId!)),
+    queryFn: () =>
+      token ? fetchShareView(token) : fetchPublicClanView(clanId!),
     enabled: !!token || !!clanId,
     retry: false,
   });
@@ -54,7 +67,17 @@ export default function ClanSiteRoot() {
   }, [scope, token]);
 
   // Trang chia sẻ theo chủ đề của dòng họ (cùng hàm giải với app); khách vẫn tự chọn sáng/tối.
-  const themeMode = data?.theme_mode;
+  // Máy chủ chưa cập nhật (edge function cũ chỉ trả season_theme) thì quy đổi từ giá trị cũ để KHÔNG mất giao diện Tết.
+  const legacy = data?.season_theme;
+  const themeMode =
+    data?.theme_mode ??
+    (legacy === "off"
+      ? "off"
+      : legacy === "tet"
+        ? "fixed"
+        : legacy
+          ? "auto"
+          : undefined);
   const themeId = data?.theme_id;
   useEffect(() => {
     if (!themeMode) return;
@@ -62,12 +85,19 @@ export default function ClanSiteRoot() {
     return () => setClanThemeChoice(null);
   }, [themeMode, themeId]);
 
-  if (isLoading) return <p className="p-8 text-center text-muted-foreground">{t`Đang tải…`}</p>;
+  if (isLoading)
+    return (
+      <p className="p-8 text-center text-muted-foreground">{t`Đang tải…`}</p>
+    );
   if (error || !data || !isSiteScope(data.scope)) {
     return (
       <div className="mx-auto w-full max-w-md space-y-3 p-6">
         <Alert variant="destructive">
-          <AlertDescription>{error ? (error as Error).message : t`Liên kết này không hợp lệ hoặc đã hết hạn.`}</AlertDescription>
+          <AlertDescription>
+            {error
+              ? (error as Error).message
+              : t`Liên kết này không hợp lệ hoặc đã hết hạn.`}
+          </AlertDescription>
         </Alert>
         {!token && clanId && (
           <Button asChild className="w-full">
@@ -91,28 +121,82 @@ export default function ClanSiteRoot() {
     canContribute,
   };
   const guard = (page: SitePageKey, el: JSX.Element) =>
-    isPageVisible(page, sections, { canContribute }) ? el : <Navigate to={ctx.base} replace />;
+    isPageVisible(page, sections, { canContribute }) ? (
+      el
+    ) : (
+      <Navigate to={ctx.base} replace />
+    );
 
   return (
     <SiteProvider value={ctx}>
       <ClanSiteLayout>
-        <Suspense fallback={<p className="p-8 text-center text-muted-foreground">…</p>}>
+        <Suspense
+          fallback={<p className="p-8 text-center text-muted-foreground">…</p>}
+        >
           <Routes>
-            <Route index element={<InviteRedirect base={ctx.base} search={search} home={<SiteHome />} />} />
-            <Route path={SITE_PAGE_PATH.board} element={guard("board", <SiteBoard />)} />
-            <Route path={`${SITE_PAGE_PATH.board}/:postId`} element={guard("board", <SitePost />)} />
-            <Route path={SITE_PAGE_PATH.events} element={guard("events", <SiteEvents />)} />
-            <Route path={SITE_PAGE_PATH.timeline} element={guard("timeline", <SiteTimeline />)} />
-            <Route path={SITE_PAGE_PATH.occasions} element={guard("occasions", <SiteOccasions />)} />
-            <Route path={SITE_PAGE_PATH.heritage} element={guard("heritage", <SiteHeritage />)} />
-            <Route path={`${SITE_PAGE_PATH.heritage}/:itemId`} element={guard("heritage", <SiteHeritageItem />)} />
-            <Route path={SITE_PAGE_PATH.graves} element={guard("graves", <SiteGraves />)} />
+            <Route
+              index
+              element={
+                <InviteRedirect
+                  base={ctx.base}
+                  search={search}
+                  home={<SiteHome />}
+                />
+              }
+            />
+            <Route
+              path={SITE_PAGE_PATH.board}
+              element={guard("board", <SiteBoard />)}
+            />
+            <Route
+              path={`${SITE_PAGE_PATH.board}/:postId`}
+              element={guard("board", <SitePost />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.events}
+              element={guard("events", <SiteEvents />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.timeline}
+              element={guard("timeline", <SiteTimeline />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.occasions}
+              element={guard("occasions", <SiteOccasions />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.heritage}
+              element={guard("heritage", <SiteHeritage />)}
+            />
+            <Route
+              path={`${SITE_PAGE_PATH.heritage}/:itemId`}
+              element={guard("heritage", <SiteHeritageItem />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.graves}
+              element={guard("graves", <SiteGraves />)}
+            />
             {/* QR tại mộ: /mo-phan/<id> mở mục Mộ phần (cùng trang với link chia sẻ). */}
-            <Route path={`${SITE_PAGE_PATH.graves}/:restingPlaceId`} element={guard("graves", <SiteGraves />)} />
-            <Route path={SITE_PAGE_PATH.honor} element={guard("honor", <SiteHonor />)} />
-            <Route path={SITE_PAGE_PATH.tree} element={guard("tree", <SiteTree />)} />
-            <Route path={`${SITE_PAGE_PATH.person}/:personId`} element={<SitePerson />} />
-            <Route path={SITE_PAGE_PATH.contribute} element={guard("contribute", <SiteContribute />)} />
+            <Route
+              path={`${SITE_PAGE_PATH.graves}/:restingPlaceId`}
+              element={guard("graves", <SiteGraves />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.honor}
+              element={guard("honor", <SiteHonor />)}
+            />
+            <Route
+              path={SITE_PAGE_PATH.tree}
+              element={guard("tree", <SiteTree />)}
+            />
+            <Route
+              path={`${SITE_PAGE_PATH.person}/:personId`}
+              element={<SitePerson />}
+            />
+            <Route
+              path={SITE_PAGE_PATH.contribute}
+              element={guard("contribute", <SiteContribute />)}
+            />
             <Route path="*" element={<Navigate to={ctx.base} replace />} />
           </Routes>
         </Suspense>
@@ -124,15 +208,27 @@ export default function ClanSiteRoot() {
 /**
  * Link mời góp cũ (`/share/:token?tab=gop|hoi&p=…&q=…`) mở thẳng khu Cùng góp; mọi thứ khác là trang chủ.
  */
-function InviteRedirect({ base, search, home }: { base: string; search: string; home: JSX.Element }) {
+function InviteRedirect({
+  base,
+  search,
+  home,
+}: {
+  base: string;
+  search: string;
+  home: JSX.Element;
+}) {
   const sp = new URLSearchParams(search);
   const tab = sp.get("tab");
   if (tab === "gop" || tab === "hoi" || sp.get("q")) {
     const next = new URLSearchParams(search);
     next.delete("site");
     const qs = next.toString();
-    return <Navigate to={`${base}/${SITE_PAGE_PATH.contribute}${qs ? `?${qs}` : ""}`} replace />;
+    return (
+      <Navigate
+        to={`${base}/${SITE_PAGE_PATH.contribute}${qs ? `?${qs}` : ""}`}
+        replace
+      />
+    );
   }
   return home;
 }
-

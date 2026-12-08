@@ -236,6 +236,8 @@ export interface ShareViewPayload {
   /** Chủ đề của dòng họ (clans.theme_*): trang chia sẻ giải bằng cùng resolveTheme với app. */
   theme_mode?: "auto" | "fixed" | "off";
   theme_id?: string | null;
+  /** Cũ (trước chủ đề): chỉ còn để tương thích khi edge function chưa cập nhật. */
+  season_theme?: "auto" | "off" | "tet";
   persons: ShareViewPerson[];
   families: ShareViewFamily[];
   resting_places?: ShareViewRestingPlace[];

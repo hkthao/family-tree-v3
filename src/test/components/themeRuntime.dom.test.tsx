@@ -5,6 +5,7 @@ import { BUILTIN_THEMES } from "@/lib/themes/builtin";
 import {
   getActiveTheme,
   pickBackground,
+  reapplyThemes,
   setClanThemeChoice,
   setThemeDeviceOff,
   themeBackgrounds,
@@ -21,19 +22,24 @@ describe("runtime chủ đề", () => {
     vi.useRealTimers();
   });
 
-  it("ngoài dòng họ: giao diện mặc định", () => {
-    expect(getActiveTheme(inTet)).toBeNull();
+  it("ngoài dòng họ (trang công khai khác, đăng nhập…): Tự động theo lịch như hành vi cũ", () => {
+    expect(getActiveTheme(inTet)?.slug).toBe("tet");
+    expect(getActiveTheme(outTet)).toBeNull();
+  });
+
+  it("dòng họ cố định Tết mà danh sách chưa tải: vẫn ra Tết gốc", () => {
+    setClanThemeChoice({ mode: "fixed", themeId: "id-may-chu-chua-tai" });
+    expect(getActiveTheme(outTet)?.slug).toBe("tet");
   });
 
   it("Tự động: Tết bật trong mùa, hết mùa về mặc định; gán data-theme + data-season", () => {
     vi.useFakeTimers({ now: inTet });
-    setClanThemeChoice({ mode: "auto" });
+    reapplyThemes();
     expect(getActiveTheme()?.slug).toBe("tet");
     expect(document.documentElement.dataset.theme).toBe("tet");
     expect(document.documentElement.dataset.season).toBe("tet");
     vi.setSystemTime(outTet);
-    setClanThemeChoice({ mode: "off" });
-    setClanThemeChoice({ mode: "auto" });
+    reapplyThemes();
     expect(getActiveTheme()).toBeNull();
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
