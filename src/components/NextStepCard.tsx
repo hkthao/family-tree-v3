@@ -48,7 +48,7 @@ export function NextStepCard({
 
   return (
     <div
-      className="flex items-stretch overflow-hidden rounded-xl border border-primary/25 bg-primary/5 shadow-sm"
+      className="flex items-stretch overflow-hidden rounded-xl border border-primary/25 bg-card shadow-sm [background-image:linear-gradient(hsl(var(--primary)/0.06),hsl(var(--primary)/0.06))]"
       data-testid="next-step-card"
     >
       <Link
