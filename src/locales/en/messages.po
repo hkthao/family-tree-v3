@@ -1527,17 +1527,33 @@ msgstr "Readable by anonymous visitors. Turn on when this is an update you want 
 msgid "Áp cho avatar của mọi thành viên trong họ."
 msgstr "Applies to the avatars of all members of the clan."
 
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Áp dụng"
 msgstr "Applies to"
+
+#. placeholder {0}: row.name
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng \"{0}\" ngay?"
+msgstr "Apply \"{0}\" now?"
 
 #: src/components/ClanThemeFields.tsx
 msgid "Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn."
 msgstr "Applies to the clan's app and its share page: everyone in the clan and visitors see the same theme. Light/dark mode is still each person's choice."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng giao diện Mặc định ngay?"
+msgstr "Apply the Default look now?"
+
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
 msgstr "Applies whenever anyone opens the Family tree page. Anyone can temporarily change it with the \"Generations\" box on the tree."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng ngay"
+msgstr "Apply now"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -2574,6 +2590,11 @@ msgstr "The clan's self-designed trees: drag cards, connect lines, choose a back
 #: src/pages/clan/Branches.tsx
 msgid "Các chi/nhánh của dòng họ. Mỗi người có thể thuộc một chi."
 msgstr "The clan's branches. Each person can belong to one branch."
+
+#. placeholder {0}: names.join(", ")
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Các chủ đề đang chạy sẽ kết thúc từ hôm qua: {0}. Khoảng lặp hằng năm (cũ) được gỡ về Nháp."
+msgstr "Running themes will end as of yesterday: {0}. Old yearly-repeating ranges are moved back to Draft."
 
 #: src/pages/clan/HeritageForm.tsx
 msgid "Các đoạn nội dung (tuỳ chọn)"
@@ -5103,6 +5124,14 @@ msgstr "hidden"
 msgid "Đã ẩn"
 msgstr "Hidden"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã áp dụng chủ đề"
+msgstr "Theme applied"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã áp dụng giao diện Mặc định"
+msgstr "Default look applied"
+
 #. placeholder {0}: f.tagger_label
 #: src/components/community/MemoryFaces.tsx
 msgid "Đã bác · {0} gợi ý"
@@ -5644,6 +5673,10 @@ msgstr "Share opened"
 #: src/pages/clan/Memories.tsx
 msgid "Đã mở lại link"
 msgstr "Link reopened"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã nằm trong lịch hôm nay."
+msgstr "Already in today's schedule."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đã nhân bản"
@@ -6313,6 +6346,10 @@ msgstr "Waiting for your turn…"
 #: src/pages/clan/People.tsx
 msgid "Đang chọn…"
 msgstr "Selecting…"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đăng chủ đề (nếu đang nháp)."
+msgstr "Publish the theme (if it is a draft)."
 
 #: src/components/ShareCardDialog.tsx
 msgid "Đang chuẩn bị link mời góp…"
@@ -8619,6 +8656,10 @@ msgid "Giao diện gốc của app"
 msgstr "The app's original look"
 
 #: src/pages/admin/ThemesAdmin.tsx
+msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\"."
+msgstr "The app's original look: used when no theme is scheduled, or when a clan chooses \"Default\"."
+
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
 msgstr "The app's original look: used when no theme is scheduled, or when a clan chooses \"Default\". Cannot be edited."
 
@@ -8782,6 +8823,10 @@ msgstr "Keep"
 #: src/components/McpGuidePanel.tsx
 msgid "Giữ nguyên Authentication; ở OAuth client chọn \"Register automatically\""
 msgstr "Keep Authentication as is; under OAuth client choose \"Register automatically\""
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Giữ nguyên ưu tiên."
+msgstr "Keep the priority."
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Gỗ"
@@ -9741,6 +9786,15 @@ msgstr "Today"
 msgid "Hôm nay — {label}"
 msgstr "Today — {label}"
 
+#. placeholder {0}: names.join(", ")
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Hôm nay đang chạy: {0}."
+msgstr "Running today: {0}."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định."
+msgstr "No theme runs today — the app uses the Default look."
+
 #: src/components/TodayHubCard.tsx
 msgid "Hôm nay không có giỗ, sinh nhật hay lễ tết nào."
 msgstr "No death anniversaries, birthdays or festivals today."
@@ -10285,6 +10339,11 @@ msgstr "Restore to the state before the deletion?"
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Không"
 msgstr "No"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Không áp dụng được"
+msgstr "Could not apply"
 
 #: src/components/PersonAddressCard.tsx
 msgid "Không bắt buộc. Nếu bạn nhập thông tin ở đây,<0>tỉnh/thành sẽ được hiển thị trên Bản đồ</0> của dòng họ (chỉ thành viên dòng họ xem được). Không nhập thì người này sẽ không xuất hiện trên bản đồ."
@@ -12404,6 +12463,7 @@ msgstr "QR code to view the timeline"
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Mặc định"
 msgstr "Default"
 
@@ -13458,6 +13518,11 @@ msgstr "Year, lunar date and notes — fill in whatever you remember."
 #: src/lib/timeline/eras.ts
 msgid "Nạn đói năm Ất Dậu (1945)"
 msgstr "The great famine of 1945"
+
+#. placeholder {0}: plan.priority
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Nâng ưu tiên lên {0} để thắng chủ đề đang chạy."
+msgstr "Raise priority to {0} to win over the running theme."
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Nạp sẵn ảnh thành viên"
@@ -15852,6 +15917,7 @@ msgstr "Custom event"
 #: src/components/PersonFactsCard.tsx
 #: src/components/RecentActivityPanel.tsx
 #: src/components/ui/view-edit-actions.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -17245,6 +17311,11 @@ msgstr "Add a 3D object (GLB/GLTF)"
 #: src/pages/admin/ThemeImages.tsx
 msgid "Thêm hình"
 msgstr "Add image"
+
+#. placeholder {0}: rangeText(plan.addedRange)
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Thêm khoảng hiển thị 7 ngày từ hôm nay: {0}."
+msgstr "Add a 7-day display range from today: {0}."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Thêm khoảng ngày"
@@ -19393,6 +19464,7 @@ msgstr "Remembrance"
 msgid "Tưởng nhớ những người đã khuất"
 msgstr "Remembering those who have passed"
 
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Tương phản chưa đạt 4.5:1 — chưa thể đăng:"
 msgstr "Contrast below 4.5:1 — cannot publish yet:"

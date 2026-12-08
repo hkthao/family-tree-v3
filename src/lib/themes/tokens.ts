@@ -1,4 +1,4 @@
-import type { Theme, ThemeTokenMap } from "./types";
+import type { Theme, ThemeScheme, ThemeTokenMap } from "./types";
 
 /**
  * Danh sách token màu CHO PHÉP (khớp CHECK `theme_tokens_valid` trong DB): admin chỉ chỉnh được các token này, giá trị là HSL
@@ -124,4 +124,37 @@ export function hslContrast(a: string, b: string): number | null {
   if (la === null || lb === null) return null;
   const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
   return (hi + 0.05) / (lo + 0.05);
+}
+
+
+/** Cặp (chữ, nền) phải đạt tương phản AA khi cả hai cùng được chủ đề đặt. */
+export const CONTRAST_PAIRS: [string, string][] = [
+  ["foreground", "background"],
+  ["card-foreground", "card"],
+  ["primary-foreground", "primary"],
+  ["muted-foreground", "muted"],
+];
+
+export interface ContrastProblem {
+  scheme: ThemeScheme;
+  fg: string;
+  bg: string;
+  ratio: number;
+}
+
+/** Các cặp chữ/nền chưa đạt 4.5:1 (chỉ xét cặp mà chủ đề đặt đủ cả hai). Dùng chung cho màn quản trị, MCP và nút "Áp dụng ngay". */
+export function contrastProblems(
+  tokens: Partial<Record<ThemeScheme, ThemeTokenMap>>,
+): ContrastProblem[] {
+  const out: ContrastProblem[] = [];
+  for (const scheme of ["light", "dark"] as const) {
+    const m = tokens[scheme];
+    if (!m) continue;
+    for (const [fg, bg] of CONTRAST_PAIRS) {
+      if (!m[fg] || !m[bg]) continue;
+      const ratio = hslContrast(m[fg], m[bg]);
+      if (ratio != null && ratio < 4.5) out.push({ scheme, fg, bg, ratio });
+    }
+  }
+  return out;
 }

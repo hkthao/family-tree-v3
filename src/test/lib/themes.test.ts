@@ -274,3 +274,69 @@ describe("chủ đề mùa Tết 2026–27 (scripts/themes/seed-2026-27.json)", 
     expect(at(2027, 2, 16)).toBeNull();
   });
 });
+
+describe("planApplyNow", async () => {
+  const { planApplyNow } = await import("@/lib/themes/applyNow");
+  const mk = (id: string, priority: number, schedule: Theme["schedule"], status: Theme["status"] = "published"): Theme => ({
+    id, slug: id, name: id, status, priority, schedule, tokens: {}, slots: {}, greeting: {}, countdown: {}, version: 1,
+  });
+  const range = (from: [number, number, number], to: [number, number, number]) => ({
+    calendar: "solar" as const,
+    from: { y: from[0], m: from[1], d: from[2] },
+    to: { y: to[0], m: to[1], d: to[2] },
+    repeat: "once" as const,
+  });
+  const today = new Date(2027, 0, 29);
+
+  it("chưa trong lịch → thêm khoảng 7 ngày từ hôm nay", () => {
+    const plan = planApplyNow(mk("a", 0, []), [], today);
+    expect(plan.addedRange?.from).toEqual({ y: 2027, m: 1, d: 29 });
+    expect(plan.addedRange?.to).toEqual({ y: 2027, m: 2, d: 4 });
+    expect(plan.raisedPriority).toBe(false);
+  });
+  it("đang trong lịch và không đối thủ → không đổi gì", () => {
+    const self = mk("a", 0, [range([2027, 1, 1], [2027, 1, 31])]);
+    const plan = planApplyNow(self, [], today);
+    expect(plan.addedRange).toBeNull();
+    expect(plan.priority).toBe(0);
+  });
+  it("đối thủ đang chạy ưu tiên cao → nâng lên trên; nháp / hết hạn không tính", () => {
+    const self = mk("a", 0, []);
+    const rivals = [
+      mk("tet", 0, [range([2027, 1, 27], [2027, 2, 15])]),
+      mk("tao", 50, [range([2027, 1, 29], [2027, 1, 30])]),
+      mk("nhap", 90, [range([2027, 1, 29], [2027, 1, 30])], "draft"),
+      mk("het", 80, [range([2026, 1, 1], [2026, 1, 2])]),
+    ];
+    const plan = planApplyNow(self, rivals, today);
+    expect(plan.priority).toBe(51);
+    expect(plan.raisedPriority).toBe(true);
+    const th = [{ ...self, priority: plan.priority, schedule: plan.schedule }, ...rivals];
+    expect(resolveTheme({ mode: "auto" }, th, today)?.slug).toBe("a");
+  });
+});
+
+describe("planApplyDefault", async () => {
+  const { planApplyDefault } = await import("@/lib/themes/applyNow");
+  const mk = (id: string, schedule: Theme["schedule"], status: Theme["status"] = "published"): Theme => ({
+    id, slug: id, name: id, status, priority: 0, schedule, tokens: {}, slots: {}, greeting: {}, countdown: {}, version: 1,
+  });
+  const r = (a: [number, number, number], b: [number, number, number]) => ({
+    calendar: "solar" as const, from: { y: a[0], m: a[1], d: a[2] }, to: { y: b[0], m: b[1], d: b[2] }, repeat: "once" as const,
+  });
+  const today = new Date(2027, 0, 29);
+
+  it("cắt khoảng đang chạy tới hôm qua; bỏ khoảng bắt đầu hôm nay; sau đó không còn chủ đề nào chạy", () => {
+    const themes = [mk("tet", [r([2027, 1, 27], [2027, 2, 15])]), mk("tao", [r([2027, 1, 29], [2027, 1, 30])]), mk("nhap", [r([2027, 1, 1], [2027, 2, 1])], "draft")];
+    const plan = planApplyDefault(themes, today);
+    expect(plan.map((c) => c.themeId).sort()).toEqual(["tao", "tet"]);
+    expect(plan.find((c) => c.themeId === "tet")!.schedule[0].to).toEqual({ y: 2027, m: 1, d: 28 });
+    expect(plan.find((c) => c.themeId === "tao")!.schedule).toEqual([]);
+    const after = themes.map((t) => ({ ...t, schedule: plan.find((c) => c.themeId === t.id)?.schedule ?? t.schedule }));
+    expect(resolveTheme({ mode: "auto" }, after, today)).toBeNull();
+  });
+  it("khoảng lặp hằng năm không cắt được → gỡ về Nháp", () => {
+    const yearly = { calendar: "lunar" as const, from: { m: 12, d: 20 }, to: { m: 1, d: 10 }, repeat: "yearly" as const };
+    expect(planApplyDefault([mk("tet", [yearly])], today)[0].unpublish).toBe(true);
+  });
+});

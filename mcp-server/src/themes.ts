@@ -9,7 +9,7 @@ import sharp, { type OutputInfo } from "sharp";
 
 import { resolveTheme } from "@/lib/themes/resolve";
 import {
-  hslContrast,
+  contrastProblems,
   isValidThemeSlug,
   validateTokens,
 } from "@/lib/themes/tokens";
@@ -241,31 +241,15 @@ export async function updateTheme(c: AdminCtx, a: Args): Promise<string> {
   return `Đã cập nhật (v${data[0].version}${data[0].status === "published" ? ", chủ đề ĐÃ ĐĂNG nên người dùng thấy ngay" : ""}).`;
 }
 
-/** Cặp (chữ, nền) phải đạt tương phản AA khi cả hai cùng được chủ đề đặt. */
-const PAIRS: [string, string][] = [
-  ["foreground", "background"],
-  ["card-foreground", "card"],
-  ["primary-foreground", "primary"],
-  ["muted-foreground", "muted"],
-];
-export function contrastProblems(tokens: Theme["tokens"]): string[] {
-  const out: string[] = [];
-  for (const scheme of ["light", "dark"] as const) {
-    const m = tokens[scheme];
-    if (!m) continue;
-    for (const [fg, bg] of PAIRS) {
-      if (!m[fg] || !m[bg]) continue;
-      const r = hslContrast(m[fg], m[bg]);
-      if (r != null && r < 4.5)
-        out.push(`${scheme}: ${fg} / ${bg} chỉ ${r.toFixed(1)}:1 (cần ≥ 4.5)`);
-    }
-  }
-  return out;
+export function contrastProblemTexts(tokens: Theme["tokens"]): string[] {
+  return contrastProblems(tokens).map(
+    (p) => `${p.scheme}: ${p.fg} / ${p.bg} chỉ ${p.ratio.toFixed(1)}:1 (cần ≥ 4.5)`,
+  );
 }
 
 export async function publishTheme(c: AdminCtx, a: Args): Promise<string> {
   const r = await load(c, a);
-  const bad = contrastProblems(r.tokens);
+  const bad = contrastProblemTexts(r.tokens);
   if (bad.length)
     throw new UserError(
       `Không đăng được, tương phản chưa đạt: ${bad.join("; ")}`,

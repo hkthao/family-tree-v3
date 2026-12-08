@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { AdminCtx } from "../../../mcp-server/src/admin.ts";
 import { ADMIN_OPS } from "../../../mcp-server/src/admin.ts";
 import { MCP_ADMIN_TOOLS } from "../../../mcp-server/src/specs.ts";
-import { contrastProblems, createTheme, publishTheme } from "../../../mcp-server/src/themes.ts";
+import { contrastProblemTexts, createTheme, publishTheme } from "../../../mcp-server/src/themes.ts";
 
 const ctx = (db: unknown) => ({ db, userId: "u", tokenId: "t" }) as unknown as AdminCtx;
 
@@ -40,8 +40,8 @@ describe("MCP chủ đề giao diện", () => {
 
   it("báo tương phản thấp và chặn đăng", async () => {
     const low = { light: { foreground: "0 0% 60%", background: "0 0% 70%" } };
-    expect(contrastProblems(low)[0]).toMatch(/light: foreground \/ background/);
-    expect(contrastProblems({ light: { foreground: "0 0% 10%", background: "0 0% 95%" } })).toEqual([]);
+    expect(contrastProblemTexts(low)[0]).toMatch(/light: foreground \/ background/);
+    expect(contrastProblemTexts({ light: { foreground: "0 0% 10%", background: "0 0% 95%" } })).toEqual([]);
     const row = { id: "00000000-0000-0000-0000-000000000001", slug: "x", name: "X", status: "draft", schedule: [], tokens: low };
     const db = { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: row, error: null }) }) }) }) };
     await expect(publishTheme(ctx(db), { theme_id: row.id })).rejects.toThrow(/tương phản/);

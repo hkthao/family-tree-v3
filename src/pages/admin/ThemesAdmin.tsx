@@ -6,9 +6,13 @@ import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { DatePicker } from "@/components/ui/date-picker";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { DrawerViewActions } from "@/components/ui/form-actions";
 import { FormGroup } from "@/components/FormGroup";
 import {
+  IconCheck,
   IconClock,
+  IconPencil,
   IconSearch,
   IconSliders,
   IconX,
@@ -35,6 +39,7 @@ import {
 import { isoToVi, parseIso, todayIso, toIso } from "@/lib/isoDate";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { planApplyDefault, planApplyNow } from "@/lib/themes/applyNow";
 import { refreshThemes } from "@/lib/themes/runtime";
 import { ThemeImages } from "@/pages/admin/ThemeImages";
 import { unaccent } from "@/lib/unaccent";
@@ -49,7 +54,7 @@ import {
 import { hexToHsl, hslToHex } from "@/lib/themes/color";
 import {
   THEME_TOKEN_NAMES,
-  hslContrast,
+  contrastProblems,
   isValidThemeSlug,
 } from "@/lib/themes/tokens";
 import type { ScheduleRange, ThemeStatus } from "@/lib/themes/types";
@@ -69,13 +74,6 @@ const STATUS_TONE: Record<ThemeStatus, ChipTone> = {
   archived: "warning",
 };
 
-const PAIRS: [string, string][] = [
-  ["foreground", "background"],
-  ["card-foreground", "card"],
-  ["primary-foreground", "primary"],
-  ["muted-foreground", "muted"],
-];
-
 const rangeText = (r: ScheduleRange) => {
   const f = (p: ScheduleRange["from"]) =>
     isoToVi(toIso({ y: p.y ?? new Date().getFullYear(), m: p.m, d: p.d }));
@@ -83,7 +81,10 @@ const rangeText = (r: ScheduleRange) => {
 };
 
 type PanelState =
-  { mode: "new" } | { mode: "view" | "edit"; id: string } | null;
+  | { mode: "new" }
+  | { mode: "default" }
+  | { mode: "view" | "edit"; id: string }
+  | null;
 type SortKey = "priority" | "name" | "updated";
 
 export function ThemesAdminTab() {
@@ -132,7 +133,7 @@ export function ThemesAdminTab() {
   const paging = useClientPaging(filtered, 20);
 
   const open =
-    panel && panel.mode !== "new"
+    panel && (panel.mode === "view" || panel.mode === "edit")
       ? (rows.find((r) => r.id === panel.id) ?? null)
       : null;
 
@@ -212,16 +213,22 @@ export function ThemesAdminTab() {
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {!statusFilter && !search.trim() && paging.page === 1 && (
-            <li className="p-3">
-              <p className="truncate font-medium">{t`Mặc định`}</p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định". Không sửa được.`}
-              </p>
-              <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-                <Chip tone="neutral" icon={<IconTag />}>
-                  {t`Hệ thống`}
-                </Chip>
-              </div>
+            <li>
+              <button
+                type="button"
+                onClick={() => setPanel({ mode: "default" })}
+                className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+              >
+                <p className="truncate font-medium">{t`Mặc định`}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định".`}
+                </p>
+                <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+                  <Chip tone="neutral" icon={<IconTag />}>
+                    {t`Hệ thống`}
+                  </Chip>
+                </div>
+              </button>
             </li>
           )}
 
@@ -272,13 +279,18 @@ export function ThemesAdminTab() {
       )}
 
       <SidePanel
-        open={panel !== null && (panel.mode === "new" || !!open)}
+        open={
+          panel !== null &&
+          (panel.mode === "new" || panel.mode === "default" || !!open)
+        }
         title={
-          panel?.mode === "new"
-            ? t`Chủ đề mới`
-            : panel?.mode === "edit"
-              ? t`Sửa chủ đề`
-              : t`Chủ đề`
+          panel?.mode === "default"
+            ? t`Mặc định`
+            : panel?.mode === "new"
+              ? t`Chủ đề mới`
+              : panel?.mode === "edit"
+                ? t`Sửa chủ đề`
+                : t`Chủ đề`
         }
         subtitle={open?.name}
         onClose={() => setPanel(null)}
@@ -294,8 +306,18 @@ export function ThemesAdminTab() {
             }}
           />
         )}
-        {panel && panel.mode !== "new" && open && (
+        {panel?.mode === "default" && (
+          <DefaultPanel
+            themes={rows}
+            onApplied={() => {
+              invalidate();
+              setPanel(null);
+            }}
+          />
+        )}
+        {panel && (panel.mode === "view" || panel.mode === "edit") && open && (
           <ThemeEditor
+            allRows={rows}
             key={`${panel.mode}-${open.id}`}
             row={open}
             readOnly={panel.mode === "view"}
@@ -379,12 +401,14 @@ type Tokens = { light: Record<string, string>; dark: Record<string, string> };
 
 function ThemeEditor({
   row,
+  allRows,
   readOnly,
   onEdit,
   onCancel,
   onSaved,
 }: {
   row: AdminThemeRow;
+  allRows: AdminThemeRow[];
   readOnly: boolean;
   onEdit: () => void;
   onCancel: () => void;
@@ -403,21 +427,55 @@ function ThemeEditor({
     dark: { ...(theme.tokens.dark ?? {}) },
   });
 
-  const problems = useMemo(() => {
-    const out: string[] = [];
-    for (const s of ["light", "dark"] as const)
-      for (const [fg, bg] of PAIRS) {
-        const a = tokens[s][fg];
-        const b = tokens[s][bg];
-        if (!a || !b) continue;
-        const r = hslContrast(a, b);
-        if (r != null && r < 4.5)
-          out.push(
-            `${s === "light" ? t`Sáng` : t`Tối`}: ${fg} / ${bg} = ${r.toFixed(1)}:1`,
-          );
-      }
-    return out;
-  }, [tokens]);
+  const problems = useMemo(
+    () =>
+      contrastProblems(tokens).map(
+        (p) =>
+          `${p.scheme === "light" ? t`Sáng` : t`Tối`}: ${p.fg} / ${p.bg} = ${p.ratio.toFixed(1)}:1`,
+      ),
+    [tokens],
+  );
+
+  const confirm = useConfirm();
+  const apply = useMutation({
+    mutationFn: async () => {
+      if (problems.length)
+        throw new Error(
+          t`Tương phản chưa đạt 4.5:1 — chưa thể đăng:` +
+            " " +
+            problems.join("; "),
+        );
+      const plan = planApplyNow(theme, allRows.map(themeFromRow), new Date());
+      const lines = [
+        t`Đăng chủ đề (nếu đang nháp).`,
+        plan.addedRange
+          ? t`Thêm khoảng hiển thị 7 ngày từ hôm nay: ${rangeText(plan.addedRange)}.`
+          : t`Đã nằm trong lịch hôm nay.`,
+        plan.raisedPriority
+          ? t`Nâng ưu tiên lên ${plan.priority} để thắng chủ đề đang chạy.`
+          : t`Giữ nguyên ưu tiên.`,
+      ];
+      const ok = await confirm({
+        title: t`Áp dụng "${row.name}" ngay?`,
+        description: lines.join(" "),
+        confirmLabel: t`Áp dụng`,
+      });
+      if (!ok) return false;
+      await updateThemeAdmin(row.id, {
+        status: "published",
+        priority: plan.priority,
+        schedule: plan.schedule,
+      });
+      return true;
+    },
+    onSuccess: (done) => {
+      if (!done) return;
+      toast.success(t`Đã áp dụng chủ đề`);
+      onSaved();
+    },
+    onError: (e) =>
+      toast.error(t`Không áp dụng được`, { description: (e as Error).message }),
+  });
 
   const save = useMutation({
     mutationFn: async () => {
@@ -647,13 +705,31 @@ function ThemeEditor({
           </FormGroup>
         </div>
       </ReadOnlyFieldset>
-      <ViewEditActions
-        readOnly={readOnly}
-        onEdit={onEdit}
-        onCancel={onCancel}
-        saving={save.isPending}
-        canSave={!!name.trim() && !publishBlocked}
-      />
+      {readOnly ? (
+        <DrawerViewActions>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={apply.isPending}
+            onClick={() => apply.mutate()}
+          >
+            <IconCheck className="mr-1.5 h-4 w-4" />
+            {t`Áp dụng ngay`}
+          </Button>
+          <Button type="button" onClick={onEdit}>
+            <IconPencil className="mr-1.5 h-4 w-4" />
+            {t`Sửa`}
+          </Button>
+        </DrawerViewActions>
+      ) : (
+        <ViewEditActions
+          readOnly={false}
+          onEdit={onEdit}
+          onCancel={onCancel}
+          saving={save.isPending}
+          canSave={!!name.trim() && !publishBlocked}
+        />
+      )}
     </form>
   );
 }
@@ -764,6 +840,68 @@ function ScheduleRow({
         </div>
       </div>
       <p className="text-sm text-muted-foreground">{rangeText(range)}</p>
+    </div>
+  );
+}
+
+/** Ngăn kéo "Mặc định": xem hôm nay đang chạy gì và áp dụng Mặc định (kết thúc các chủ đề đang chạy từ hôm qua). */
+function DefaultPanel({
+  themes,
+  onApplied,
+}: {
+  themes: AdminThemeRow[];
+  onApplied: () => void;
+}) {
+  const toast = useToast();
+  const confirm = useConfirm();
+  const parsed = useMemo(() => themes.map(themeFromRow), [themes]);
+  const plan = useMemo(() => planApplyDefault(parsed, new Date()), [parsed]);
+  const names = plan
+    .map((c) => parsed.find((p) => p.id === c.themeId)?.name ?? "")
+    .filter(Boolean);
+  const apply = useMutation({
+    mutationFn: async () => {
+      const ok = await confirm({
+        title: t`Áp dụng giao diện Mặc định ngay?`,
+        description: t`Các chủ đề đang chạy sẽ kết thúc từ hôm qua: ${names.join(", ")}. Khoảng lặp hằng năm (cũ) được gỡ về Nháp.`,
+        confirmLabel: t`Áp dụng`,
+      });
+      if (!ok) return false;
+      for (const c of plan)
+        await updateThemeAdmin(
+          c.themeId,
+          c.unpublish ? { status: "draft" } : { schedule: c.schedule },
+        );
+      return true;
+    },
+    onSuccess: (done) => {
+      if (!done) return;
+      toast.success(t`Đã áp dụng giao diện Mặc định`);
+      onApplied();
+    },
+    onError: (e) =>
+      toast.error(t`Không áp dụng được`, { description: (e as Error).message }),
+  });
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định". Không sửa được.`}
+      </p>
+      <p className="text-sm">
+        {names.length
+          ? t`Hôm nay đang chạy: ${names.join(", ")}.`
+          : t`Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định.`}
+      </p>
+      <DrawerViewActions>
+        <Button
+          type="button"
+          disabled={!names.length || apply.isPending}
+          onClick={() => apply.mutate()}
+        >
+          <IconCheck className="mr-1.5 h-4 w-4" />
+          {t`Áp dụng ngay`}
+        </Button>
+      </DrawerViewActions>
     </div>
   );
 }

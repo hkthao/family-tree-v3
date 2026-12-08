@@ -1527,17 +1527,33 @@ msgstr "Anon đọc được. Bật khi đây là cập nhật muốn quảng b�
 msgid "Áp cho avatar của mọi thành viên trong họ."
 msgstr "Áp cho avatar của mọi thành viên trong họ."
 
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Áp dụng"
 msgstr "Áp dụng"
+
+#. placeholder {0}: row.name
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng \"{0}\" ngay?"
+msgstr "Áp dụng \"{0}\" ngay?"
 
 #: src/components/ClanThemeFields.tsx
 msgid "Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn."
 msgstr "Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn."
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng giao diện Mặc định ngay?"
+msgstr "Áp dụng giao diện Mặc định ngay?"
+
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
 msgstr "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
+
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Áp dụng ngay"
+msgstr "Áp dụng ngay"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -2574,6 +2590,11 @@ msgstr "Các cây tự thiết kế của dòng họ: kéo thả thẻ, nối đ
 #: src/pages/clan/Branches.tsx
 msgid "Các chi/nhánh của dòng họ. Mỗi người có thể thuộc một chi."
 msgstr "Các chi/nhánh của dòng họ. Mỗi người có thể thuộc một chi."
+
+#. placeholder {0}: names.join(", ")
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Các chủ đề đang chạy sẽ kết thúc từ hôm qua: {0}. Khoảng lặp hằng năm (cũ) được gỡ về Nháp."
+msgstr "Các chủ đề đang chạy sẽ kết thúc từ hôm qua: {0}. Khoảng lặp hằng năm (cũ) được gỡ về Nháp."
 
 #: src/pages/clan/HeritageForm.tsx
 msgid "Các đoạn nội dung (tuỳ chọn)"
@@ -5103,6 +5124,14 @@ msgstr "đã ẩn"
 msgid "Đã ẩn"
 msgstr "Đã ẩn"
 
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã áp dụng chủ đề"
+msgstr "Đã áp dụng chủ đề"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã áp dụng giao diện Mặc định"
+msgstr "Đã áp dụng giao diện Mặc định"
+
 #. placeholder {0}: f.tagger_label
 #: src/components/community/MemoryFaces.tsx
 msgid "Đã bác · {0} gợi ý"
@@ -5644,6 +5673,10 @@ msgstr "Đã mở chia sẻ"
 #: src/pages/clan/Memories.tsx
 msgid "Đã mở lại link"
 msgstr "Đã mở lại link"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đã nằm trong lịch hôm nay."
+msgstr "Đã nằm trong lịch hôm nay."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đã nhân bản"
@@ -6313,6 +6346,10 @@ msgstr "Đang chờ tới lượt…"
 #: src/pages/clan/People.tsx
 msgid "Đang chọn…"
 msgstr "Đang chọn…"
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Đăng chủ đề (nếu đang nháp)."
+msgstr "Đăng chủ đề (nếu đang nháp)."
 
 #: src/components/ShareCardDialog.tsx
 msgid "Đang chuẩn bị link mời góp…"
@@ -8619,6 +8656,10 @@ msgid "Giao diện gốc của app"
 msgstr "Giao diện gốc của app"
 
 #: src/pages/admin/ThemesAdmin.tsx
+msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\"."
+msgstr "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\"."
+
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
 msgstr "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
 
@@ -8782,6 +8823,10 @@ msgstr "Giữ lại"
 #: src/components/McpGuidePanel.tsx
 msgid "Giữ nguyên Authentication; ở OAuth client chọn \"Register automatically\""
 msgstr "Giữ nguyên Authentication; ở OAuth client chọn \"Register automatically\""
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Giữ nguyên ưu tiên."
+msgstr "Giữ nguyên ưu tiên."
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Gỗ"
@@ -9741,6 +9786,15 @@ msgstr "Hôm nay"
 msgid "Hôm nay — {label}"
 msgstr "Hôm nay — {label}"
 
+#. placeholder {0}: names.join(", ")
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Hôm nay đang chạy: {0}."
+msgstr "Hôm nay đang chạy: {0}."
+
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định."
+msgstr "Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định."
+
 #: src/components/TodayHubCard.tsx
 msgid "Hôm nay không có giỗ, sinh nhật hay lễ tết nào."
 msgstr "Hôm nay không có giỗ, sinh nhật hay lễ tết nào."
@@ -10285,6 +10339,11 @@ msgstr "Khôi phục về trạng thái trước khi xoá?"
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Không"
 msgstr "Không"
+
+#: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Không áp dụng được"
+msgstr "Không áp dụng được"
 
 #: src/components/PersonAddressCard.tsx
 msgid "Không bắt buộc. Nếu bạn nhập thông tin ở đây,<0>tỉnh/thành sẽ được hiển thị trên Bản đồ</0> của dòng họ (chỉ thành viên dòng họ xem được). Không nhập thì người này sẽ không xuất hiện trên bản đồ."
@@ -12404,6 +12463,7 @@ msgstr "Mã QR xem dòng thời gian"
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 msgid "Mặc định"
 msgstr "Mặc định"
 
@@ -13458,6 +13518,11 @@ msgstr "Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy."
 #: src/lib/timeline/eras.ts
 msgid "Nạn đói năm Ất Dậu (1945)"
 msgstr "Nạn đói năm Ất Dậu (1945)"
+
+#. placeholder {0}: plan.priority
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Nâng ưu tiên lên {0} để thắng chủ đề đang chạy."
+msgstr "Nâng ưu tiên lên {0} để thắng chủ đề đang chạy."
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Nạp sẵn ảnh thành viên"
@@ -15852,6 +15917,7 @@ msgstr "Sự kiện tuỳ chỉnh"
 #: src/components/PersonFactsCard.tsx
 #: src/components/RecentActivityPanel.tsx
 #: src/components/ui/view-edit-actions.tsx
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -17245,6 +17311,11 @@ msgstr "Thêm hiện vật 3D (GLB/GLTF)"
 #: src/pages/admin/ThemeImages.tsx
 msgid "Thêm hình"
 msgstr "Thêm hình"
+
+#. placeholder {0}: rangeText(plan.addedRange)
+#: src/pages/admin/ThemesAdmin.tsx
+msgid "Thêm khoảng hiển thị 7 ngày từ hôm nay: {0}."
+msgstr "Thêm khoảng hiển thị 7 ngày từ hôm nay: {0}."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Thêm khoảng ngày"
@@ -19393,6 +19464,7 @@ msgstr "Tưởng nhớ"
 msgid "Tưởng nhớ những người đã khuất"
 msgstr "Tưởng nhớ những người đã khuất"
 
+#: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Tương phản chưa đạt 4.5:1 — chưa thể đăng:"
 msgstr "Tương phản chưa đạt 4.5:1 — chưa thể đăng:"
