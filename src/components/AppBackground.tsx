@@ -29,11 +29,14 @@ function isDark(t: Theme): boolean {
  * Thẻ vẫn đặc nên nội dung không đổi; chỉ lề, khe giữa thẻ và header/menu (bán trong suốt) lộ tranh.
  */
 export function AppBackground() {
-  const { background, dim } = useActiveBackground();
   const { pathname } = useLocation();
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [theme, setLocalTheme] = useState<Theme>(() => getTheme());
   useEffect(() => subscribeTheme(setLocalTheme), []);
+
+  const { background, dim, blur, saturate } = useActiveBackground(
+    isDark(theme),
+  );
 
   const plain = PLAIN_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + "/"),
@@ -58,6 +61,9 @@ export function AppBackground() {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${background.url(isDark(theme), desktop)})`,
+          // Mờ + giảm bão hoà để hình lùi ra sau nội dung; phóng nhẹ để viền mờ không lộ mép.
+          filter: `blur(${blur}px) saturate(${saturate})`,
+          transform: blur > 0 ? "scale(1.06)" : undefined,
         }}
       />
       <div

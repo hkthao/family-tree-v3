@@ -267,15 +267,39 @@ export function pickBackground(
   return list.find((b) => !b.key.startsWith("builtin:")) ?? null;
 }
 
-export function useActiveBackground(): {
+/**
+ * Độ nổi của hình nền so với nội dung — cách các app chuyên nghiệp (iOS, Telegram, Notion) làm hình nền không lấn chữ:
+ * phủ một lớp màu nền (dim) + làm mờ + giảm bão hoà, và CHỈNH THEO SÁNG/TỐI: nền tối cần phủ dày (hình rực dễ chói),
+ * nền sáng chỉ phủ nhẹ (phủ dày làm hình nhạt như không có). Chủ đề chỉnh được qua slots.dim / blur / saturate
+ * (kẹp trong khoảng an toàn để chữ luôn đủ tương phản; thẻ nội dung vẫn là nền đặc).
+ */
+export const BACKGROUND_DEFAULTS = {
+  light: { dim: 0.4, blur: 3, saturate: 0.9 },
+  dark: { dim: 0.82, blur: 6, saturate: 0.7 },
+};
+
+export function useActiveBackground(dark = false): {
   background: ThemeBackground | null;
   dim: number;
+  blur: number;
+  saturate: number;
 } {
   useSyncExternalStore(subscribe, getRev, () => 0);
   const theme = getActiveTheme();
-  const dim = Number((theme?.slots as { dim?: number } | undefined)?.dim);
+  const slots = (theme?.slots ?? {}) as {
+    dim?: number;
+    blur?: number;
+    saturate?: number;
+  };
+  const d = BACKGROUND_DEFAULTS[dark ? "dark" : "light"];
+  const num = (v: unknown, def: number, lo: number, hi: number) =>
+    v != null && Number.isFinite(Number(v))
+      ? Math.min(hi, Math.max(lo, Number(v)))
+      : def;
   return {
     background: pickBackground(theme, state.assets, state.background),
-    dim: Number.isFinite(dim) ? Math.min(0.95, Math.max(0.45, dim)) : 0.62,
+    dim: num(slots.dim, d.dim, 0.2, 0.95),
+    blur: num(slots.blur, d.blur, 0, 16),
+    saturate: num(slots.saturate, d.saturate, 0.3, 1),
   };
 }
