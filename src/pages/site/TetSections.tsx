@@ -192,7 +192,7 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
   // Ảnh của chủ đề (vd. ông già Noel, tuần lộc) có thể cao hơn khung chân trang: cho vừa trọn chiều cao khung (không bị cắt đầu/chân).
   const fitR = right === corner;
   const fitL = left === footer;
-  return (
+  const imgs = (
     <>
       {right && (
         <img
@@ -222,6 +222,13 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
         />
       )}
     </>
+  );
+  // Ảnh của chủ đề ngoài Tết: căn vào hai mép container (thẳng hàng với nội dung chân trang); ảnh Tết mặc định giữ sát mép trang.
+  if (tetDefaults) return imgs;
+  return (
+    <div className="pointer-events-none absolute inset-0">
+      <div className="container relative h-full max-w-6xl">{imgs}</div>
+    </div>
   );
 }
 
