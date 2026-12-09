@@ -288,7 +288,7 @@ export function ThemeHero({
             "linear-gradient(180deg,rgba(20,14,12,.45) 0%,rgba(20,14,12,.72) 60%,#1a1612 100%)",
         }}
       />
-      <div className="relative w-full px-5 pb-8 pt-14 sm:px-14 sm:pb-12">
+      <div className="container relative max-w-6xl pb-8 pt-14 sm:pb-12">
         <div className="max-w-[620px]">
           <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e7c873] sm:text-xs">
             {theme.name}

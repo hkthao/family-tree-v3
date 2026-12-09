@@ -33,6 +33,8 @@ export function SiteNotices() {
     .endsWith(`/${SITE_PAGE_PATH.tree}`);
   if (focus || onTree) return null;
   const publicClan = !access.token && !!access.clanId;
+  // Đã đóng lưu ý và không có nút đăng nhập: không dựng khung rỗng (padding của nó làm hở khoảng trống phía trên hero).
+  if (!open && !publicClan) return null;
   const dismiss = () => {
     setOpen(false);
     try {
