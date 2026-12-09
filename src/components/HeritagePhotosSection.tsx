@@ -12,6 +12,7 @@ import {
   PHOTO_URL_STALE_MS,
   uploadHeritagePhoto,
 } from "@/lib/photoUpload";
+import { shrinkExternalImage } from "@/lib/imageUrl";
 import {
   addMedia,
   clanHeritageStorageBytes,
@@ -66,7 +67,7 @@ export function HeritagePhotosSection({
     staleTime: PHOTO_URL_STALE_MS,
   });
   const srcOf = (m: HeritageMedia): string | undefined =>
-    m.external_url ?? (m.path ? mediaUrls?.get(m.path) : undefined);
+    shrinkExternalImage(m.external_url) ?? (m.path ? mediaUrls?.get(m.path) : undefined);
 
   const photoImages: LightboxImage[] = photos.flatMap((ph) => {
     const src = srcOf(ph);

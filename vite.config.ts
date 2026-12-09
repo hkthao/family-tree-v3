@@ -18,7 +18,9 @@ function readCommitSha(): string {
     process.env.VERCEL_GIT_COMMIT_SHA;
   if (fromEnv) return fromEnv.slice(0, 7);
   try {
-    return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+    return execSync("git rev-parse --short HEAD", {
+      stdio: ["ignore", "pipe", "ignore"],
+    })
       .toString()
       .trim();
   } catch {
@@ -26,7 +28,9 @@ function readCommitSha(): string {
   }
 }
 
-const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8")) as {
+const pkg = JSON.parse(
+  readFileSync(path.resolve(__dirname, "package.json"), "utf-8"),
+) as {
   version: string;
 };
 
@@ -95,7 +99,13 @@ export default defineConfig({
         // Functions) must always go to the network — caching mutations
         // or auth tokens would be wrong + dangerous. Realtime WS isn't
         // an HTTP request so it bypasses the SW automatically.
-        navigateFallbackDenylist: [/^\/rest\//, /^\/auth\//, /^\/storage\//, /^\/functions\//, /^\/realtime\//],
+        navigateFallbackDenylist: [
+          /^\/rest\//,
+          /^\/auth\//,
+          /^\/storage\//,
+          /^\/functions\//,
+          /^\/realtime\//,
+        ],
         runtimeCaching: [
           // App fonts (served from /public) — cache aggressively.
           {
@@ -104,6 +114,28 @@ export default defineConfig({
             options: {
               cacheName: "app-fonts",
               expiration: { maxEntries: 16, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+          // Ảnh link ngoài của dòng họ lịch sử (Wikimedia Commons, Pexels…): các máy chủ này không gửi Cache-Control nên trình duyệt hỏi
+          // lại mỗi lần mở trang chi tiết di sản / mộ phần. Cache trong Cache Storage (ảnh cross-origin là "opaque", status 0) để lần sau
+          // hiện ngay không cần mạng; làm mới nền sau 30 ngày.
+          {
+            urlPattern: ({ request, url }: { request: Request; url: URL }) =>
+              request.destination === "image" &&
+              [
+                "upload.wikimedia.org",
+                "thumb.wikimedia.org",
+                "images.pexels.com",
+              ].includes(url.hostname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "external-heritage-images",
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: {
+                maxEntries: 400,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+                purgeOnQuotaError: true,
+              },
             },
           },
           // App icons / avatars served from /public — cache for a week.

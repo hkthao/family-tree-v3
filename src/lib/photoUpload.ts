@@ -1,5 +1,6 @@
 import imageCompression from "browser-image-compression";
 
+import { shrinkExternalImage } from "@/lib/imageUrl";
 import { supabase } from "@/lib/supabase";
 
 /**
@@ -345,7 +346,7 @@ export async function getSignedPhotoUrl(
   expiresInSec = PHOTO_URL_TTL_SEC,
 ): Promise<string | null> {
   if (!photoPath) return null;
-  if (isExternalPhoto(photoPath)) return photoPath;
+  if (isExternalPhoto(photoPath)) return shrinkExternalImage(photoPath);
   const { data, error } = await supabase.storage
     .from(BUCKET)
     .createSignedUrl(photoPath, expiresInSec);
@@ -365,7 +366,7 @@ export async function getSignedPhotoUrlMap(
 ): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   const unique = [...new Set(photoPaths.filter(Boolean))];
-  for (const p of unique) if (isExternalPhoto(p)) out.set(p, p);
+  for (const p of unique) if (isExternalPhoto(p)) out.set(p, shrinkExternalImage(p) ?? p);
   const cleaned = unique.filter((p) => !isExternalPhoto(p));
   if (cleaned.length === 0) return out;
   const { data, error } = await supabase.storage

@@ -2,6 +2,7 @@
  * Gọi `share-view?part=…` cho trang dòng họ (docs/plan-trang-dong-ho.md, mục 3). Cùng kiểu truy cập với
  * fetchShareView: link token (`?token=`) hoặc dòng họ công khai (`?clan=`), không cần đăng nhập.
  */
+import { shrinkExternalImage } from "@/lib/imageUrl";
 import type { RESTING_PLACE_KIND_LABEL, RESTING_PLACE_STATUS_LABEL } from "./restingPlaces";
 
 export interface SiteAccess {
@@ -179,7 +180,7 @@ export interface SiteHonor {
 
 /** Link ảnh trả về dạng đường dẫn (không kèm origin) → ghép với địa chỉ Supabase của app. */
 export const siteAssetUrl = (u: string | null | undefined): string | null =>
-  !u ? null : u.startsWith("/") ? `${import.meta.env.VITE_SUPABASE_URL}${u}` : u;
+  !u ? null : u.startsWith("/") ? `${import.meta.env.VITE_SUPABASE_URL}${u}` : shrinkExternalImage(u);
 
 export const fetchSiteInfo = (a: SiteAccess) => fetchSitePart<SiteInfo>(a, "info");
 export const fetchSiteStats = (a: SiteAccess) => fetchSitePart<SiteStats>(a, "stats");

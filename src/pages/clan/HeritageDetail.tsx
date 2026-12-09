@@ -52,6 +52,7 @@ import {
   uploadHeritageAudio,
   uploadHeritagePhoto,
 } from "@/lib/photoUpload";
+import { shrinkExternalImage } from "@/lib/imageUrl";
 import {
   addMedia,
   clanHeritageStorageBytes,
@@ -125,7 +126,7 @@ export default function HeritageDetail({
   });
   // Nguồn hiển thị của một media: link ngoài (trực tiếp) hoặc URL đã ký.
   const srcOf = (m: HeritageMedia): string | undefined =>
-    m.external_url ?? (m.path ? mediaUrls?.get(m.path) : undefined);
+    shrinkExternalImage(m.external_url) ?? (m.path ? mediaUrls?.get(m.path) : undefined);
 
   // Danh sách ảnh (có URL) cho lightbox + cách tìm index khi click 1 ảnh.
   const photoImages: LightboxImage[] = photos.flatMap((ph) => {
