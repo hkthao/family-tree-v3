@@ -202,7 +202,7 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           loading="lazy"
           className={
             fitR
-              ? "pointer-events-none absolute inset-y-0 right-0 h-full w-[120px] object-contain object-right opacity-90 sm:w-[200px] lg:w-[300px]"
+              ? "pointer-events-none absolute inset-y-0 right-0 h-full w-[90px] object-contain object-right opacity-90 sm:w-[130px] lg:w-[170px]"
               : "pointer-events-none absolute right-0 top-0 max-h-[150px] w-[120px] object-contain object-right-top opacity-90 sm:max-h-[200px] sm:w-[200px] lg:max-h-[240px] lg:w-[300px]"
           }
           style={right === corner ? undefined : { transform: "scaleX(-1)" }}
@@ -216,7 +216,7 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           loading="lazy"
           className={
             fitL
-              ? "pointer-events-none absolute inset-y-0 left-0 h-full w-[100px] object-contain object-left-bottom opacity-90 sm:w-[170px] lg:w-[260px]"
+              ? "pointer-events-none absolute inset-y-0 left-0 h-full w-[90px] object-contain object-left opacity-90 sm:w-[130px] lg:w-[170px]"
               : "pointer-events-none absolute bottom-0 left-0 max-h-[150px] w-[100px] object-contain object-left-bottom opacity-90 sm:max-h-[200px] sm:w-[170px] lg:max-h-[240px] lg:w-[260px]"
           }
         />
@@ -241,7 +241,7 @@ export function ThemeGreeting() {
   return (
     <div className="relative overflow-hidden">
       <FooterDecor tetDefaults={false} />
-      <div className="relative mx-auto flex max-w-xl flex-col items-center gap-3 px-[110px] py-10 text-center text-[#efe9db] sm:px-[190px] sm:py-12 lg:px-4">
+      <div className="relative mx-auto flex max-w-xl flex-col items-center gap-2 px-[100px] py-6 text-center text-[#efe9db] sm:px-[140px] sm:py-7 lg:px-4">
         <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
           {theme.name}
         </div>
