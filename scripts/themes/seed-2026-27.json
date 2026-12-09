@@ -10,7 +10,8 @@
       "light": { "background": "140 18% 95%", "primary": "350 56% 31%", "primary-foreground": "0 0% 100%", "ring": "350 56% 31%", "accent": "150 45% 24%", "gold": "43 78% 46%" },
       "dark": { "background": "150 25% 7%", "card": "150 20% 11%", "primary": "350 55% 56%", "primary-foreground": "0 0% 100%", "ring": "350 55% 56%", "accent": "145 45% 62%", "gold": "44 85% 60%" }
     },
-    "greeting": { "vi": "Chúc cả nhà một mùa Giáng sinh an lành", "en": "Wishing your family a peaceful Christmas" }
+    "greeting": { "vi": "Chúc cả nhà một mùa Giáng sinh an lành", "en": "Wishing your family a peaceful Christmas" },
+    "countdown": { "target": "2026-12-25T00:00:00+07:00", "label_vi": "Còn lại đến Giáng sinh", "label_en": "Until Christmas" }
   },
   {
     "slug": "ong-cong-ong-tao",
