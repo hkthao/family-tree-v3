@@ -31,6 +31,9 @@ const TILE_FILTER = "sepia(0.3) saturate(0.8) contrast(0.95) brightness(1.02)";
 /** Bán kính bo góc của bức (đơn vị SVG, 1 ô = 100). */
 const BOARD_RADIUS = 7;
 
+/** Mỗi trang chỉ hiện tối đa chừng này hàng; xem thêm bằng nút Trước / Sau. */
+const PAGE_ROWS = 3;
+
 const cells0 = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export function MosaicBoard({
@@ -68,7 +71,13 @@ export function MosaicBoard({
   const total = gridTotal(maxPos, slots, cols);
   const rows = gridRows(total, cols);
   const W = cols * CELL;
-  const H = rows * CELL;
+  const pages = Math.max(1, Math.ceil(rows / PAGE_ROWS));
+  const [pageRaw, setPage] = useState(0);
+  const page = Math.min(pageRaw, pages - 1);
+  const r0 = page * PAGE_ROWS;
+  const viewRows = Math.min(PAGE_ROWS, rows - r0);
+  const offY = r0 * CELL;
+  const H = viewRows * CELL;
   const bySlot = new Map(tiles.map((t) => [t.position, t]));
   const firstEmpty = cells0(total).find((i) => !bySlot.has(i)) ?? -1;
 
@@ -77,7 +86,7 @@ export function MosaicBoard({
     const rect = svgRef.current!.getBoundingClientRect();
     return {
       x: ((e.clientX - rect.left) / rect.width) * (W + 2 * m) - m,
-      y: ((e.clientY - rect.top) / rect.height) * (H + 2 * m) - m,
+      y: ((e.clientY - rect.top) / rect.height) * (H + 2 * m) - m + offY,
     };
   };
   const slotAt = (x: number, y: number) => {
@@ -116,6 +125,7 @@ export function MosaicBoard({
   };
 
   const cells = Array.from({ length: total }, (_, i) => i);
+  const inView = (r: number) => r >= r0 - 1 && r <= r0 + viewRows;
   // Lề chừa cho răng cưa chỉ cần ở dạng puzzle; dạng lưới không có răng nên ảnh phủ kín khung.
   const m = variant === "puzzle" ? CELL * TAB_MARGIN : 0;
 
@@ -199,64 +209,93 @@ export function MosaicBoard({
   };
 
   return (
-    <svg
-      ref={svgRef}
-      viewBox={`${-m} ${-m} ${W + 2 * m} ${H + 2 * m}`}
-      className="block h-auto w-full select-none"
-      onPointerMove={moveDrag}
-      onPointerUp={endDrag}
-      onPointerCancel={() => {
-        setDrag(null);
-        setHover(null);
-      }}
-      role="img"
-      aria-label={t`Bức ảnh đại gia đình ghép mảnh`}
-    >
-      <defs>
-        {/* Bo tròn nhẹ bốn góc của cả bức */}
-        <clipPath id={`${uid}-board`}>
-          <rect width={W} height={H} rx={BOARD_RADIUS} />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${uid}-board)`}>
-        {/* Ô trống: gỗ + răng cưa để nhìn ra chỗ cần ghép */}
-        {cells
-          .filter((i) => !bySlot.has(i))
-          .map((i) => {
-            const r = Math.floor(i / cols);
-            const c = i % cols;
-            const isTarget = hover === i && drag?.moved;
-            return (
-              <g
-                key={i}
-                style={{ cursor: canAdd && !arrange ? "pointer" : "default" }}
-                onClick={() => canAdd && !arrange && onAdd(i)}
-              >
-                <path
-                  d={cellPath(variant, seed, r, c, rows, cols, total)}
-                  fill={isTarget ? "#c9a46b" : "#a9824f"}
-                  fillOpacity={isTarget ? 0.9 : 0.55}
-                  stroke="rgba(0,0,0,0.3)"
-                  strokeWidth={1}
-                />
-                {canAdd && !arrange && i === firstEmpty && (
-                  <text
-                    x={c * CELL + CELL / 2}
-                    y={r * CELL + CELL / 2 + 8}
-                    textAnchor="middle"
-                    fontSize={26}
-                    fill="#fff"
-                    fillOpacity={0.85}
-                  >
-                    +
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        {tiles.filter((t) => t.id !== drag?.id).map(renderTile)}
-        {drag && tiles.filter((t) => t.id === drag.id).map(renderTile)}
-      </g>
-    </svg>
+    <div>
+      <svg
+        ref={svgRef}
+        viewBox={`${-m} ${offY - m} ${W + 2 * m} ${H + 2 * m}`}
+        className="block h-auto w-full select-none"
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={() => {
+          setDrag(null);
+          setHover(null);
+        }}
+        role="img"
+        aria-label={t`Bức ảnh đại gia đình ghép mảnh`}
+      >
+        <defs>
+          {/* Bo tròn nhẹ bốn góc của cả bức */}
+          <clipPath id={`${uid}-board`}>
+            <rect y={offY} width={W} height={H} rx={BOARD_RADIUS} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${uid}-board)`}>
+          {/* Ô trống: gỗ + răng cưa để nhìn ra chỗ cần ghép */}
+          {cells
+            .filter((i) => !bySlot.has(i) && inView(Math.floor(i / cols)))
+            .map((i) => {
+              const r = Math.floor(i / cols);
+              const c = i % cols;
+              const isTarget = hover === i && drag?.moved;
+              return (
+                <g
+                  key={i}
+                  style={{ cursor: canAdd && !arrange ? "pointer" : "default" }}
+                  onClick={() => canAdd && !arrange && onAdd(i)}
+                >
+                  <path
+                    d={cellPath(variant, seed, r, c, rows, cols, total)}
+                    fill={isTarget ? "#c9a46b" : "#a9824f"}
+                    fillOpacity={isTarget ? 0.9 : 0.55}
+                    stroke="rgba(0,0,0,0.3)"
+                    strokeWidth={1}
+                  />
+                  {canAdd && !arrange && i === firstEmpty && (
+                    <text
+                      x={c * CELL + CELL / 2}
+                      y={r * CELL + CELL / 2 + 8}
+                      textAnchor="middle"
+                      fontSize={26}
+                      fill="#fff"
+                      fillOpacity={0.85}
+                    >
+                      +
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          {tiles
+            .filter(
+              (t) => t.id !== drag?.id && inView(Math.floor(t.position / cols)),
+            )
+            .map(renderTile)}
+          {drag && tiles.filter((t) => t.id === drag.id).map(renderTile)}
+        </g>
+      </svg>
+      {pages > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-3 text-sm">
+          <button
+            type="button"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+            className="inline-flex h-9 items-center rounded-md border px-3 disabled:opacity-40"
+          >
+            {t`Trước`}
+          </button>
+          <span className="tabular-nums text-muted-foreground">
+            {page + 1} / {pages}
+          </span>
+          <button
+            type="button"
+            disabled={page >= pages - 1}
+            onClick={() => setPage(page + 1)}
+            className="inline-flex h-9 items-center rounded-md border px-3 disabled:opacity-40"
+          >
+            {t`Sau`}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

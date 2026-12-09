@@ -76,13 +76,18 @@ export function jigsawPath(
   ].join(" ");
 }
 
-/** Tổng số ô hiển thị: đủ `slots`, dư một ô trống sau mảnh cuối, và luôn tròn hàng. */
+/**
+ * Tổng số ô hiển thị: các hàng đã có mảnh + MỘT hàng ô trống để thêm tiếp (không vẽ cả trăm ô trống khi mới có vài ảnh),
+ * tối đa bằng `slots` (làm tròn hàng) và luôn dư một ô trống sau mảnh cuối.
+ */
 export function gridTotal(
   maxPosition: number,
   slots: number,
   cols: number,
 ): number {
-  return Math.ceil(Math.max(slots, maxPosition + 2) / cols) * cols;
+  const full = Math.ceil(Math.max(slots, maxPosition + 2) / cols) * cols;
+  const compact = (Math.ceil((maxPosition + 1) / cols) + 1) * cols;
+  return Math.min(full, Math.max(compact, cols));
 }
 
 export function gridRows(total: number, cols: number): number {

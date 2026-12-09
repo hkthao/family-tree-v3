@@ -15588,6 +15588,7 @@ msgstr "Sort: Birth year"
 msgid "Sắp: Tên"
 msgstr "Sort: Name"
 
+#: src/components/mosaic/MosaicBoard.tsx
 #: src/components/Pagination.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Sau"
@@ -19305,6 +19306,7 @@ msgstr "Same name"
 msgid "Trùng tên + năm sinh"
 msgstr "Same name + birth year"
 
+#: src/components/mosaic/MosaicBoard.tsx
 #: src/components/Pagination.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Trước"
