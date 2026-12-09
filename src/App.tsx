@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { ClanLayout } from "@/components/ClanLayout";
-import ClanHub, { LegacyHubRedirect } from "@/pages/clan/ClanHub";
+import ClanHub, { LegacyHubRedirect, MovedPathRedirect } from "@/pages/clan/ClanHub";
 import { TodayRedirect } from "@/pages/clan/TodayRedirect";
 import { ToolsRedirect } from "@/pages/clan/ToolsRedirect";
 import { FeatureGuard } from "@/components/FeatureGuard";
@@ -81,6 +81,8 @@ const Cemeteries = lazy(() => import("@/pages/clan/Cemeteries"));
 const MyLineage = lazy(() => import("@/pages/clan/MyLineage"));
 const NewPerson = lazy(() => import("@/pages/clan/NewPerson"));
 const People = lazy(() => import("@/pages/clan/People"));
+const TetCardPage = lazy(() => import("@/pages/clan/TetCardPage"));
+const KhoeCardPage = lazy(() => import("@/pages/clan/KhoeCardPage"));
 const PersonDetail = lazy(() => import("@/pages/clan/PersonDetail"));
 const AiConnect = lazy(() => import("@/pages/clan/AiConnect"));
 const Tree = lazy(() => import("@/pages/clan/Tree"));
@@ -324,7 +326,11 @@ export default function App() {
                   }
                 />
                 <Route path="events" element={<ClanHub hub="lich" />} />
-                <Route path="dip-le" element={<ClanHub hub="dip-le" />} />
+                <Route path="thiep" element={<ClanHub hub="thiep" />} />
+                <Route path="thiep/new" element={<TetCardPage />} />
+                <Route path="thiep/khoe/new" element={<KhoeCardPage />} />
+                <Route path="thiep/:cardId/edit" element={<TetCardPage />} />
+                <Route path="dip-le" element={<MovedPathRedirect to="thiep" />} />
                 <Route
                   path="honor"
                   element={<LegacyHubRedirect legacyPath="honor" />}

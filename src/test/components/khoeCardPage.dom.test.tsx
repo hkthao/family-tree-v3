@@ -12,6 +12,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
 
 import { ToastProvider } from "@/components/Toast";
 
@@ -37,29 +38,13 @@ vi.mock("@/lib/cards/fonts", () => ({
   ensureCardFontsLoaded: async () => {},
 }));
 vi.mock("@/lib/photoUpload", () => ({ getSignedPhotoUrl: async () => null }));
-vi.mock("@/components/SidePanel", () => ({
-  SidePanel: ({
-    open,
-    title,
-    children,
-  }: {
-    open: boolean;
-    title: string;
-    children: React.ReactNode;
-  }) =>
-    open ? (
-      <aside aria-label={`panel:${title}`}>
-        <div className="flex">{children}</div>
-      </aside>
-    ) : null,
-}));
 const getOrCreateGeneralInviteUrl = vi.fn();
 vi.mock("@/components/community/inviteLink", () => ({
   getOrCreateGeneralInviteUrl: (...a: unknown[]) =>
     getOrCreateGeneralInviteUrl(...a),
 }));
 vi.mock("@/components/community/InviteCardDialog", () => ({
-  InviteCardBody: ({
+  InviteCardEditor: ({
     url,
     clanId,
     variants,
@@ -78,30 +63,42 @@ vi.mock("@/lib/cards/registry", () => {
     id: "a",
     name: "Mẫu A",
     genre: "story",
+    kicker: "KA",
     render: () => <div>RENDER-A</div>,
   };
   const tplB = {
     id: "b",
     name: "Mẫu B",
     genre: "story",
+    kicker: "KB",
     render: () => <div>RENDER-B</div>,
   };
   return { CARD_TEMPLATES: [tplA, tplB], templatesByGenre: () => [tplA, tplB] };
 });
+const clanCtx = {
+  clan: { id: "c1", name: "Họ Trần", myRole: "member", isPlatformAdmin: false },
+};
+vi.mock("@/hooks/useClanContext", async (orig) => ({
+  ...(await orig<typeof import("@/hooks/useClanContext")>()),
+  useClanContext: () => clanCtx,
+  effectiveRole: () => clanCtx.clan.myRole,
+}));
+vi.mock("@/hooks/useMediaQuery", async (orig) => ({ ...(await orig<typeof import("@/hooks/useMediaQuery")>()), useMediaQuery: () => true }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+vi.mock("@/lib/queries/tree", () => ({
+  getTreeData: async () => ({
+    persons: [{ id: "p1", full_name: "Trần Văn A", photo_path: null }],
+  }),
+}));
 
-import { ShareCardDialog } from "@/components/ShareCardDialog";
+import KhoeCardPage from "@/pages/clan/KhoeCardPage";
 
-const props = {
-  open: true,
-  onClose: vi.fn(),
-  clanName: "Họ Trần",
-  shareUrl: "https://app.example/share/t",
+const seed = {
   initialTitle: "Chào đón",
   initialExcerpt: "Lời nhắn",
+  shareUrl: "https://app.example/share/t",
 };
-const renderDlg = (
-  over: Partial<React.ComponentProps<typeof ShareCardDialog>> = {},
-) =>
+const renderPage = (over: Record<string, unknown> = {}) =>
   render(
     <QueryClientProvider
       client={
@@ -109,7 +106,16 @@ const renderDlg = (
       }
     >
       <ToastProvider>
-        <ShareCardDialog {...props} {...over} />
+        <MemoryRouter
+          initialEntries={[
+            {
+              pathname: "/clans/c1/thiep/khoe/new",
+              state: { seed: { ...seed, ...over } },
+            },
+          ]}
+        >
+          <KhoeCardPage />
+        </MemoryRouter>
       </ToastProvider>
     </QueryClientProvider>,
   );
@@ -129,7 +135,8 @@ beforeEach(() => {
   nodeToPngBlob.mockResolvedValue(new Blob(["x"], { type: "image/png" }));
   nodeToJpegBlob.mockResolvedValue(new Blob(["og"], { type: "image/jpeg" }));
   sharePngBlob.mockResolvedValue("shared");
-  publishKhoeCard.mockResolvedValue(undefined);
+  publishKhoeCard.mockResolvedValue({ id: "k1" });
+  clanCtx.clan.myRole = "member";
   Object.assign(navigator, {
     clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
   });
@@ -139,77 +146,90 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("Hộp thoại tạo thiệp — 3 bước", () => {
-  it("mở ở bước 1 (Chọn kiểu): chọn thể loại + khổ thiệp bằng ô chọn; CHƯA có nút chia sẻ / ô chữ", () => {
-    renderDlg();
+const goStep = (n: number, label: string) =>
+  fireEvent.click(
+    screen.getByRole("button", { name: new RegExp(`${n}\\s*${label}`) }),
+  );
+
+describe("Trang tạo thiệp khoe — 3 bước", () => {
+  it("mở ở bước Kiểu thiệp: chọn thể loại + khổ + mẫu; CHƯA có ô chữ / nút chia sẻ", () => {
+    renderPage();
     expect(screen.getByLabelText("Bạn muốn khoe điều gì?")).toBeInTheDocument();
     expect(screen.getByLabelText("Khổ thiệp")).toHaveValue("square");
-    expect(screen.queryByRole("button", { name: "Chia sẻ" })).toBeNull();
     expect(screen.queryByLabelText("Tiêu đề")).toBeNull();
-    expect(screen.queryByRole("button", { name: /Quay lại/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Chia sẻ" })).toBeNull();
+    expect(
+      (screen.getByRole("button", { name: /Quay lại/ }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
   });
 
-  it("chọn mẫu ở cột ảnh thu nhỏ cạnh ảnh xem trước (luôn thấy ở mọi bước); bấm mẫu là ảnh đổi ngay", () => {
-    renderDlg();
+  it("bấm mẫu là ảnh xem trước đổi ngay; lựa chọn giữ khi đi sang bước khác rồi quay lại", () => {
+    renderPage();
     const list = screen.getByRole("listbox", { name: "Chọn mẫu" });
     const options = within(list).getAllByRole("option");
-    expect(options.map((o) => o.getAttribute("aria-selected"))).toEqual(["true", "false"]);
-    expect(within(screen.getByTestId("card-preview")).getByText("RENDER-A")).toBeInTheDocument();
+    expect(options.map((o) => o.getAttribute("aria-selected"))).toEqual([
+      "true",
+      "false",
+    ]);
+    expect(
+      within(screen.getByTestId("card-preview")).getByText("RENDER-A"),
+    ).toBeInTheDocument();
     fireEvent.click(within(list).getByRole("option", { name: /Mẫu B/ }));
-    expect(within(screen.getByTestId("card-preview")).getByText("RENDER-B")).toBeInTheDocument();
-    // sang bước khác cột mẫu vẫn còn, lựa chọn giữ nguyên
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
-    expect(screen.getByRole("option", { name: /Mẫu B/ })).toHaveAttribute("aria-selected", "true");
+    expect(
+      within(screen.getByTestId("card-preview")).getByText("RENDER-B"),
+    ).toBeInTheDocument();
+    goStep(3, "Gửi");
+    goStep(1, "Kiểu thiệp");
+    expect(screen.getByRole("option", { name: /Mẫu B/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   it("đổi khổ thiệp bằng ô chọn", () => {
-    renderDlg();
-    fireEvent.change(screen.getByLabelText("Khổ thiệp"), { target: { value: "vertical" } });
+    renderPage();
+    fireEvent.change(screen.getByLabelText("Khổ thiệp"), {
+      target: { value: "vertical" },
+    });
     expect(screen.getByLabelText("Khổ thiệp")).toHaveValue("vertical");
   });
 
-  it("tiêu đề ngăn kéo không đổi khi chuyển tab (không làm bố cục nhảy)", () => {
-    renderDlg({ clanId: "c1" });
-    expect(screen.getByRole("complementary", { name: "panel:Tạo thiệp chia sẻ" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("tab", { name: "Mời người thân góp" }));
-    expect(screen.getByRole("complementary", { name: "panel:Tạo thiệp chia sẻ" })).toBeInTheDocument();
-  });
-
-  it("bước 2 (Tuỳ chỉnh): sửa chữ, kiểu chữ; giá trị giữ nguyên khi quay lại bước 1 rồi tới lại", () => {
-    renderDlg();
-    fireEvent.click(screen.getByRole("button", { name: /Tiếp: Tuỳ chỉnh/ }));
-    const title = screen.getByDisplayValue("Chào đón");
-    fireEvent.change(title, { target: { value: "Tin vui mới" } });
+  it("bước Nội dung: sửa chữ, kiểu chữ; giá trị giữ khi quay lại rồi tới lại", () => {
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp theo/ }));
+    fireEvent.change(screen.getByDisplayValue("Chào đón"), {
+      target: { value: "Tin vui mới" },
+    });
     expect(screen.getByText("Kiểu chữ tiêu đề")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Quay lại/ }));
     expect(screen.getByText("Bạn muốn khoe điều gì?")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Tiếp: Tuỳ chỉnh/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp theo/ }));
     expect(screen.getByDisplayValue("Tin vui mới")).toBeInTheDocument();
   });
 
-  it("bấm số bước nhảy thẳng tới bước đó; bước 3 không còn nút Tiếp", () => {
-    renderDlg();
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
+  it("bấm chấm bước nhảy thẳng; bước cuối không còn Tiếp theo, có Tải ảnh", () => {
+    renderPage();
+    goStep(3, "Gửi");
     expect(screen.getByRole("button", { name: /Tải ảnh/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Tiếp:/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Tiếp theo/ })).toBeNull();
     expect(
       screen.getByRole("button", { name: /Quay lại/ }),
     ).toBeInTheDocument();
   });
 
-  it("bước 3 (Chia sẻ): chia sẻ xuất ảnh và gọi sharePngBlob; không khoe thì không lưu link công khai", async () => {
-    renderDlg();
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
+  it("bước Gửi: chia sẻ xuất ảnh và gọi sharePngBlob; không khoe thì không lưu link công khai, không dựng ảnh OG", async () => {
+    renderPage();
+    goStep(3, "Gửi");
     fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
     await waitFor(() => expect(sharePngBlob).toHaveBeenCalled());
     expect(publishKhoeCard).not.toHaveBeenCalled();
+    expect(nodeToJpegBlob).not.toHaveBeenCalled();
   });
 
-  it("chế độ khoe: chọn hạn, cảnh báo công khai, chia sẻ lưu thiệp với đúng hạn; sao chép link khoe", async () => {
-    renderDlg({
-      publish: { clanId: "c1", personId: "p1", subtitle: "Đời 32" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
+  it("chế độ khoe: chọn hạn, cảnh báo công khai, chia sẻ lưu thiệp đúng hạn; sao chép link khoe", async () => {
+    renderPage({ publish: { personId: "p1", subtitle: "Đời 32" } });
+    goStep(3, "Gửi");
     expect(
       screen.getByText(/sẽ công khai tới khi hết hạn/),
     ).toBeInTheDocument();
@@ -233,22 +253,19 @@ describe("Hộp thoại tạo thiệp — 3 bước", () => {
     );
   });
 
-  it("ảnh xem trước nằm ở khối cố định phía trên, ngoài vùng cuộn của các bước", () => {
-    renderDlg();
-    const preview = screen.getByTestId("card-preview");
-    const steps = screen.getByRole("list", { name: "Các bước" });
-    // vùng cuộn (overflow-y-auto) chứa các bước, KHÔNG chứa ảnh xem trước
-    const scroller = steps.closest(".overflow-y-auto");
-    expect(scroller).not.toBeNull();
-    expect(scroller!.contains(preview)).toBe(false);
-    // đổi sang bước 3 ảnh vẫn còn đó (không bị cuộn / bỏ đi)
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
-    expect(screen.getByTestId("card-preview")).toBeInTheDocument();
+  it("người ngoài dòng họ: không có chế độ khoe (không lưu link công khai) và không có tab Mời người thân góp", async () => {
+    clanCtx.clan.myRole = null as unknown as string;
+    renderPage({ publish: { personId: "p1" } });
+    expect(
+      screen.queryByRole("tab", { name: "Mời người thân góp" }),
+    ).toBeNull();
+    goStep(3, "Gửi");
+    expect(screen.queryByText(/sẽ công khai tới khi hết hạn/)).toBeNull();
   });
 
-  it("khoe: dựng thêm ảnh OG 1200×630 và gửi kèm khi lưu thiệp; dựng lỗi thì vẫn lưu thiệp (không ogBlob)", async () => {
-    renderDlg({ publish: { clanId: "c1" } });
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
+  it("khoe: dựng thêm ảnh OG 1200×630 gửi kèm khi lưu thiệp; dựng lỗi thì vẫn lưu (không ogBlob)", async () => {
+    renderPage({ publish: {} });
+    goStep(3, "Gửi");
     fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
     await waitFor(() => expect(publishKhoeCard).toHaveBeenCalled());
     expect(nodeToJpegBlob).toHaveBeenCalledWith(expect.anything(), 1200, 630);
@@ -265,22 +282,9 @@ describe("Hộp thoại tạo thiệp — 3 bước", () => {
     expect(sharePngBlob).toHaveBeenCalledTimes(2);
   });
 
-  it("không khoe thì không dựng ảnh OG", async () => {
-    renderDlg();
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
-    await waitFor(() => expect(sharePngBlob).toHaveBeenCalled());
-    expect(nodeToJpegBlob).not.toHaveBeenCalled();
-  });
-
-  it("không biết dòng họ thì không có tab Mời người thân góp; có clanId thì có, và chọn tab mới lấy link mời góp", async () => {
-    renderDlg();
-    expect(
-      screen.queryByRole("tab", { name: "Mời người thân góp" }),
-    ).toBeNull();
-    cleanup();
-    renderDlg({ clanId: "c1" });
-    expect(getOrCreateGeneralInviteUrl).not.toHaveBeenCalled(); // chưa chọn tab thì chưa tạo link
+  it("thành viên có tab Mời người thân góp; chọn tab mới lấy link mời góp, quay lại tab khoe vẫn còn", async () => {
+    renderPage();
+    expect(getOrCreateGeneralInviteUrl).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("tab", { name: "Mời người thân góp" }));
     expect(await screen.findByTestId("invite-body")).toHaveTextContent(
       "INVITE:c1:https://app.example/share/inv/cung-gop?tab=gop:chung+camon",
@@ -294,10 +298,23 @@ describe("Hộp thoại tạo thiệp — 3 bước", () => {
 
   it("không tạo được link mời góp: báo lỗi, không sập", async () => {
     getOrCreateGeneralInviteUrl.mockRejectedValue(new Error("boom"));
-    renderDlg({ publish: { clanId: "c1" } });
+    renderPage();
     fireEvent.click(screen.getByRole("tab", { name: "Mời người thân góp" }));
     expect(
       await screen.findByText(/Không tạo được link mời góp/),
     ).toBeInTheDocument();
+  });
+
+  it("mở thẳng không có ngữ cảnh: thiệp trống, vẫn thiết kế được", () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <ToastProvider>
+          <MemoryRouter initialEntries={["/clans/c1/thiep/khoe/new"]}>
+            <KhoeCardPage />
+          </MemoryRouter>
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+    expect(screen.getByLabelText("Bạn muốn khoe điều gì?")).toBeInTheDocument();
   });
 });

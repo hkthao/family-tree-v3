@@ -296,7 +296,7 @@ export function hubIcon(key: ClanHubKey, className: string): ReactNode {
   switch (key) {
     case "lich":
       return <IconCalendar className={className} />;
-    case "dip-le":
+    case "thiep":
       return <IconSparkles className={className} />;
     case "dong-gop":
       return <IconBook className={className} />;
@@ -511,9 +511,9 @@ export function buildSections(
     // "Lịch": Sự kiện + Lịch âm dương (hai tab), về sau thêm tab "Dịp lễ".
     const lichItem = hubItem("lich");
     if (lichItem) topItems.push(lichItem);
-    // "Dịp lễ": mục riêng cho các dịp lớn trong năm (Tết, Vu Lan, Trung thu, Noel…): đếm ngược, gửi thiệp, lời chúc; sau này lịch dịp lễ.
-    const dipLeItem = hubItem("dip-le");
-    if (dipLeItem) topItems.push(dipLeItem);
+    // "Thiệp": thiết kế và gửi thiệp (Tết, Vu Lan, Trung thu, Noel…), thiệp đã gửi và thiệp khoe gia phả.
+    const thiepItem = hubItem("thiep");
+    if (thiepItem) topItems.push(thiepItem);
     // "Hôm nay" đã gộp thành một thẻ ở ĐẦU trang Tổng quan; `/today` (link trong email, push) chuyển hướng về đó.
     sections.push({
       id: "clan-core",

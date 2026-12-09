@@ -17,11 +17,12 @@ vi.mock("@/lib/cards/exportCard", () => ({
   downloadBlob: vi.fn(),
 }));
 vi.mock("@/lib/cards/fonts", () => ({ ensureCardFontsLoaded: async () => {} }));
+vi.mock("@/hooks/useMediaQuery", async (orig) => ({ ...(await orig<typeof import("@/hooks/useMediaQuery")>()), useMediaQuery: () => true }));
 vi.mock("@/lib/analytics", () => ({ track: vi.fn() }));
 vi.mock("@/lib/queries/community", () => ({ getCommunitySummary: async () => ({ visits_total: 0 }), listClanMemories: async () => [] }));
 vi.mock("@/components/SidePanel", () => ({ SidePanel: ({ open, children }: { open: boolean; children: React.ReactNode }) => (open ? <aside>{children}</aside> : null) }));
 
-import { InviteCardBody } from "@/components/community/InviteCardDialog";
+import { InviteCardBody, InviteCardEditor } from "@/components/community/InviteCardDialog";
 
 const renderBody = () =>
   render(
@@ -81,5 +82,38 @@ describe("Thiệp mời góp — 3 bước", () => {
     fireEvent.click(screen.getByRole("button", { name: /Tiếp: Tuỳ chỉnh/ }));
     fireEvent.click(screen.getByRole("button", { name: /Quay lại/ }));
     expect(screen.getByLabelText("Khổ ảnh")).toHaveValue("vertical");
+  });
+});
+
+
+/** Dạng TRANG (trang thiết kế thiệp): cùng khung CardDesignerShell với thiệp chúc / thiệp khoe. */
+describe("Thiệp mời góp — dạng trang (CardDesignerShell)", () => {
+  const renderPage = () =>
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <ToastProvider>
+          <InviteCardEditor clanId="c1" clanName="Họ Trần" url="https://app.example/share/t/cung-gop?tab=gop" variants={["chung", "camon"]} />
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+
+  it("bước Chọn kiểu: mỗi trường một dòng, mẫu xếp thành lưới ngay trong bước, ảnh xem trước ở cột trái", () => {
+    renderPage();
+    expect(screen.getByTestId("invite-preview")).toBeInTheDocument();
+    expect(screen.getByLabelText("Khổ ảnh")).toBeInTheDocument();
+    expect(screen.getByLabelText("Người đọc")).toBeInTheDocument();
+    expect(screen.getAllByRole("option").length).toBeGreaterThan(1);
+    expect(screen.queryByRole("button", { name: "Chia sẻ" })).toBeNull();
+  });
+
+  it("đi hết các bước bằng Tiếp theo; bước cuối có Sao chép tin nhắn / Tải ảnh / Chia sẻ ở thẻ điều khiển", () => {
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp theo/ }));
+    expect(screen.getByLabelText("Xưng hô")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp theo/ }));
+    expect(screen.getByLabelText("Link nằm ở đâu")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Tải ảnh/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Chia sẻ" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Tiếp theo/ })).toBeNull();
   });
 });

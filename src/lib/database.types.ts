@@ -335,6 +335,7 @@ export type Database = {
           clan_id: string
           created_at: string
           created_by: string
+          design: Json | null
           expires_at: string
           from_name: string | null
           id: string
@@ -355,6 +356,7 @@ export type Database = {
           clan_id: string
           created_at?: string
           created_by: string
+          design?: Json | null
           expires_at: string
           from_name?: string | null
           id?: string
@@ -375,6 +377,7 @@ export type Database = {
           clan_id?: string
           created_at?: string
           created_by?: string
+          design?: Json | null
           expires_at?: string
           from_name?: string | null
           id?: string

@@ -2,6 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
+  CardDesignerShell,
+  ScaledCard,
+} from "@/components/cards/CardDesignerShell";
+import {
   CardStepFooter,
   CardStepper,
   type CardStep,
@@ -80,6 +84,7 @@ export function InviteCardBody({
   url,
   variants,
   context,
+  layout = "drawer",
 }: {
   open: boolean;
   clanId: string;
@@ -89,6 +94,8 @@ export function InviteCardBody({
   /** Các mẫu dùng được trong ngữ cảnh này (mẫu đầu là mặc định). */
   variants: InviteVariant[];
   context?: InviteContext;
+  /** "drawer": trong ngăn kéo (ảnh cố định ở trên, cột mẫu bên cạnh). "page": trang riêng, cùng khung với các trình thiết kế thiệp khác (CardDesignerShell). */
+  layout?: "drawer" | "page";
 }) {
   const toast = useToast();
   const exportRef = useRef<HTMLDivElement>(null);
@@ -322,6 +329,329 @@ export function InviteCardBody({
     camon: t`Cảm ơn cả nhà`,
   };
 
+  const gridCls =
+    layout === "page"
+      ? "grid grid-cols-1 gap-3"
+      : "grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3";
+  const actionsRow = (
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="w-full px-3 text-sm"
+        onClick={() => {
+          void navigator.clipboard
+            .writeText(message)
+            .then(() => toast.success(t`Đã sao chép tin nhắn`));
+        }}
+      >
+        <IconCopy className="mr-1.5 h-4 w-4" />
+        <span className="sm:hidden">{t`Chép tin`}</span>
+        <span className="hidden sm:inline">{t`Sao chép tin nhắn`}</span>
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="w-full px-3 text-sm"
+        disabled={busy}
+        onClick={() => void onDownload()}
+      >
+        <IconDownload className="mr-1.5 h-4 w-4" />
+        {t`Tải ảnh`}
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        className="w-full px-3 text-sm"
+        disabled={busy}
+        onClick={() => void onShare()}
+      >
+        <IconShare2 className="mr-1.5 h-4 w-4" />
+        {busy ? t`Đang tạo…` : t`Chia sẻ`}
+      </Button>
+    </div>
+  );
+  // Trang riêng: các mẫu xếp thành lưới ngay trong bước 1 (ngăn kéo thì ở cột bên cạnh ảnh).
+  const templateGrid = (
+    <div className="space-y-1.5">
+      <Label>{t`Mẫu thiệp`}</Label>
+      <div
+        role="listbox"
+        aria-label={t`Chọn mẫu (${templates.length} mẫu)`}
+        className="flex flex-wrap gap-2"
+      >
+        {templates.map((tp) => {
+          const active = tp.variant === variant && tp.theme === theme;
+          const sc = 72 / dim.w;
+          return (
+            <button
+              key={`${tp.variant}-${tp.theme}`}
+              type="button"
+              role="option"
+              aria-selected={active}
+              onClick={() => {
+                setVariant(tp.variant);
+                setTheme(tp.theme);
+              }}
+              title={`${VARIANT_LABEL[tp.variant]} · ${THEME_LABEL[tp.theme]}`}
+              className={`shrink-0 rounded-lg border-2 p-1 text-left ${active ? "border-primary bg-background" : "border-transparent hover:border-muted-foreground/40"}`}
+            >
+              <div
+                className="overflow-hidden rounded-md"
+                style={{ width: 72, height: dim.h * sc }}
+              >
+                <div
+                  style={{
+                    transform: `scale(${sc})`,
+                    transformOrigin: "top left",
+                    width: dim.w,
+                    height: dim.h,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <InviteCard
+                    data={{ ...data, variant: tp.variant, theme: tp.theme }}
+                    format={format}
+                  />
+                </div>
+              </div>
+              <div className="mt-1 max-w-[72px] truncate text-[11px] font-medium leading-tight">
+                {VARIANT_LABEL[tp.variant]}
+              </div>
+              <div className="max-w-[72px] truncate text-[10px] leading-tight text-muted-foreground">
+                {THEME_LABEL[tp.theme]}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+  const stepBody = (
+    <>
+      {step === 1 && (
+        <div className="space-y-4">
+          <div className={gridCls}>
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor="inv-format">{t`Khổ ảnh`}</Label>
+              <Select
+                id="inv-format"
+                icon={<IconCamera />}
+                value={format}
+                onChange={(e) => setFormat(e.target.value as CardFormat)}
+              >
+                <option value="square">{t`Vuông (FB, Zalo)`}</option>
+                <option value="vertical">{t`Dọc (Story)`}</option>
+              </Select>
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor="inv-aud">{t`Người đọc`}</Label>
+              <Select
+                id="inv-aud"
+                icon={<IconUsers />}
+                value={audience}
+                onChange={(e) => setAudience(e.target.value as InviteAudience)}
+              >
+                <option value="young">{t`Người trẻ`}</option>
+                <option value="old">{t`Người lớn tuổi`}</option>
+              </Select>
+            </div>
+          </div>
+          {layout === "page" ? (
+            templateGrid
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              {t`Chọn mẫu ở cột ảnh thu nhỏ bên cạnh ảnh xem trước.`}
+            </p>
+          )}
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="space-y-4">
+          <div className={gridCls}>
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor="inv-xh">{t`Xưng hô`}</Label>
+              <Select
+                id="inv-xh"
+                icon={<IconUser />}
+                value={xungHo}
+                onChange={(e) => setXungHo(e.target.value)}
+              >
+                {["con", "cháu", "em", "mình"].map((x) => (
+                  <option key={x} value={x}>
+                    {x}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div className="col-span-2 min-w-0 space-y-1.5">
+              <Label htmlFor="inv-preset">{t`Mẫu chữ trên ảnh`}</Label>
+              <Select
+                id="inv-preset"
+                icon={<IconPencil />}
+                value={presetId}
+                onChange={(e) => applyPreset(e.target.value)}
+              >
+                <option value="auto">{t`Mặc định (theo lựa chọn ở trên)`}</option>
+                {INVITE_TEXT_PRESETS[variant].map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {PRESET_LABEL[p.id] ?? p.label}
+                  </option>
+                ))}
+                {presetId === "custom" && (
+                  <option value="custom">{t`Đã sửa tay`}</option>
+                )}
+              </Select>
+            </div>
+            <label className="col-span-2 flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-primary"
+                checked={showGuide}
+                onChange={(e) => setShowGuide(e.target.checked)}
+              />
+              {t`Hiện hướng dẫn 3 bước`}
+            </label>
+          </div>
+          <details className="rounded-lg border bg-muted/30 px-3 py-2">
+            <summary className="cursor-pointer text-sm font-medium">{t`Sửa chữ trên ảnh`}</summary>
+            <div className="mt-3 space-y-3">
+              <p className="text-xs text-muted-foreground">
+                {t`Sửa trực tiếp, ảnh đổi ngay. Chữ đã sửa chỉ áp cho mẫu đang chọn. Đổi người đọc, xưng hô hay chỗ đặt link sẽ không ghi đè chỗ bạn đã sửa.`}
+              </p>
+              {(
+                [
+                  ["kicker", t`Dòng nhỏ trên cùng`],
+                  ...(variant === "hoso" || variant === "hoi"
+                    ? [["lead", t`Dòng dẫn`]]
+                    : []),
+                  ["title", t`Tiêu đề lớn`],
+                  ["cta", t`Lời kêu gọi`],
+                ] as [
+                  keyof Pick<
+                    InviteCustomText,
+                    "kicker" | "lead" | "title" | "cta"
+                  >,
+                  string,
+                ][]
+              ).map(([key, label]) => (
+                <div key={key} className="space-y-1.5">
+                  <Label htmlFor={`inv-t-${key}`}>{label}</Label>
+                  <Input
+                    id={`inv-t-${key}`}
+                    value={custom?.[key] ?? autoCopy[key]}
+                    onChange={(e) => editCustom({ [key]: e.target.value })}
+                  />
+                </div>
+              ))}
+              {showGuide &&
+                autoCopy.steps.map((auto, i) => (
+                  <div key={i} className="space-y-1.5">
+                    <Label htmlFor={`inv-s-${i}`}>{t`Bước ${i + 1}`}</Label>
+                    <Input
+                      id={`inv-s-${i}`}
+                      value={custom?.steps?.[i] ?? auto}
+                      onChange={(e) => editStep(i, e.target.value)}
+                    />
+                  </div>
+                ))}
+              {custom && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => applyPreset("auto")}
+                >
+                  {t`Khôi phục chữ gốc`}
+                </Button>
+              )}
+            </div>
+          </details>
+        </div>
+      )}
+
+      {step === 3 && (
+        <div className="space-y-4">
+          <div className="min-w-0 space-y-1.5">
+            <Label htmlFor="inv-link">{t`Link nằm ở đâu`}</Label>
+            <Select
+              id="inv-link"
+              icon={<IconLink />}
+              value={linkPlace}
+              onChange={(e) => setLinkPlace(e.target.value as InviteLinkPlace)}
+            >
+              <option value="post">{t`Link trong bài viết`}</option>
+              <option value="comment">{t`Link ở bình luận`}</option>
+              {format === "vertical" && (
+                <option value="sticker">{t`Nhãn dán link (Story)`}</option>
+              )}
+            </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="inv-msg">{t`Tin nhắn đăng kèm (sửa thoải mái)`}</Label>
+            <Textarea
+              id="inv-msg"
+              rows={4}
+              value={message}
+              onChange={(e) => {
+                setEdited(true);
+                setMessage(e.target.value);
+              }}
+            />
+            <p className="text-xs text-muted-foreground">
+              {t`Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên.`}
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+  const exportNode = (
+    <div
+      aria-hidden="true"
+      style={{ position: "fixed", left: -100000, top: 0 }}
+    >
+      <div ref={exportRef}>
+        <InviteCard data={data} format={format} />
+      </div>
+    </div>
+  );
+
+  if (layout === "page") {
+    const PAGE_STEPS = [t`Chọn kiểu`, t`Tuỳ chỉnh`, t`Chia sẻ`];
+    return (
+      <CardDesignerShell
+        steps={PAGE_STEPS}
+        step={step - 1}
+        onStep={(v) =>
+          setStep(((typeof v === "function" ? v(step - 1) : v) + 1) as CardStep)
+        }
+        renderPreview={(w) => (
+          <ScaledCard
+            width={w}
+            cardW={dim.w}
+            cardH={dim.h}
+            testId="invite-preview"
+          >
+            <InviteCard data={data} format={format} />
+          </ScaledCard>
+        )}
+        mobileNote={
+          <p className="line-clamp-2 text-xs text-muted-foreground">
+            {VARIANT_LABEL[variant]}
+          </p>
+        }
+        lastActions={actionsRow}
+        offscreen={exportNode}
+      >
+        {stepBody}
+      </CardDesignerShell>
+    );
+  }
+
   return (
     <>
       {/* Ảnh xem trước CỐ ĐỊNH ở trên; phần chỉnh sửa bên dưới cuộn riêng; thanh nút dính đáy. */}
@@ -427,244 +757,20 @@ export function InviteCardBody({
           <div className="space-y-4">
             <CardStepper step={step} onStep={setStep} />
 
-            {step === 1 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3">
-                  <div className="min-w-0 space-y-1.5">
-                    <Label htmlFor="inv-format">{t`Khổ ảnh`}</Label>
-                    <Select
-                      id="inv-format"
-                      icon={<IconCamera />}
-                      value={format}
-                      onChange={(e) => setFormat(e.target.value as CardFormat)}
-                    >
-                      <option value="square">{t`Vuông (FB, Zalo)`}</option>
-                      <option value="vertical">{t`Dọc (Story)`}</option>
-                    </Select>
-                  </div>
-                  <div className="min-w-0 space-y-1.5">
-                    <Label htmlFor="inv-aud">{t`Người đọc`}</Label>
-                    <Select
-                      id="inv-aud"
-                      icon={<IconUsers />}
-                      value={audience}
-                      onChange={(e) =>
-                        setAudience(e.target.value as InviteAudience)
-                      }
-                    >
-                      <option value="young">{t`Người trẻ`}</option>
-                      <option value="old">{t`Người lớn tuổi`}</option>
-                    </Select>
-                  </div>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {t`Chọn mẫu ở cột ảnh thu nhỏ bên cạnh ảnh xem trước.`}
-                </p>
-              </div>
-            )}
-
-            {step === 2 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3">
-                  <div className="min-w-0 space-y-1.5">
-                    <Label htmlFor="inv-xh">{t`Xưng hô`}</Label>
-                    <Select
-                      id="inv-xh"
-                      icon={<IconUser />}
-                      value={xungHo}
-                      onChange={(e) => setXungHo(e.target.value)}
-                    >
-                      {["con", "cháu", "em", "mình"].map((x) => (
-                        <option key={x} value={x}>
-                          {x}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-                  <div className="col-span-2 min-w-0 space-y-1.5">
-                    <Label htmlFor="inv-preset">{t`Mẫu chữ trên ảnh`}</Label>
-                    <Select
-                      id="inv-preset"
-                      icon={<IconPencil />}
-                      value={presetId}
-                      onChange={(e) => applyPreset(e.target.value)}
-                    >
-                      <option value="auto">{t`Mặc định (theo lựa chọn ở trên)`}</option>
-                      {INVITE_TEXT_PRESETS[variant].map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {PRESET_LABEL[p.id] ?? p.label}
-                        </option>
-                      ))}
-                      {presetId === "custom" && (
-                        <option value="custom">{t`Đã sửa tay`}</option>
-                      )}
-                    </Select>
-                  </div>
-                  <label className="col-span-2 flex cursor-pointer items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 accent-primary"
-                      checked={showGuide}
-                      onChange={(e) => setShowGuide(e.target.checked)}
-                    />
-                    {t`Hiện hướng dẫn 3 bước`}
-                  </label>
-                </div>
-                <details className="rounded-lg border bg-muted/30 px-3 py-2">
-                  <summary className="cursor-pointer text-sm font-medium">{t`Sửa chữ trên ảnh`}</summary>
-                  <div className="mt-3 space-y-3">
-                    <p className="text-xs text-muted-foreground">
-                      {t`Sửa trực tiếp, ảnh đổi ngay. Chữ đã sửa chỉ áp cho mẫu đang chọn. Đổi người đọc, xưng hô hay chỗ đặt link sẽ không ghi đè chỗ bạn đã sửa.`}
-                    </p>
-                    {(
-                      [
-                        ["kicker", t`Dòng nhỏ trên cùng`],
-                        ...(variant === "hoso" || variant === "hoi"
-                          ? [["lead", t`Dòng dẫn`]]
-                          : []),
-                        ["title", t`Tiêu đề lớn`],
-                        ["cta", t`Lời kêu gọi`],
-                      ] as [
-                        keyof Pick<
-                          InviteCustomText,
-                          "kicker" | "lead" | "title" | "cta"
-                        >,
-                        string,
-                      ][]
-                    ).map(([key, label]) => (
-                      <div key={key} className="space-y-1.5">
-                        <Label htmlFor={`inv-t-${key}`}>{label}</Label>
-                        <Input
-                          id={`inv-t-${key}`}
-                          value={custom?.[key] ?? autoCopy[key]}
-                          onChange={(e) =>
-                            editCustom({ [key]: e.target.value })
-                          }
-                        />
-                      </div>
-                    ))}
-                    {showGuide &&
-                      autoCopy.steps.map((auto, i) => (
-                        <div key={i} className="space-y-1.5">
-                          <Label
-                            htmlFor={`inv-s-${i}`}
-                          >{t`Bước ${i + 1}`}</Label>
-                          <Input
-                            id={`inv-s-${i}`}
-                            value={custom?.steps?.[i] ?? auto}
-                            onChange={(e) => editStep(i, e.target.value)}
-                          />
-                        </div>
-                      ))}
-                    {custom && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => applyPreset("auto")}
-                      >
-                        {t`Khôi phục chữ gốc`}
-                      </Button>
-                    )}
-                  </div>
-                </details>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="space-y-4">
-                <div className="min-w-0 space-y-1.5">
-                  <Label htmlFor="inv-link">{t`Link nằm ở đâu`}</Label>
-                  <Select
-                    id="inv-link"
-                    icon={<IconLink />}
-                    value={linkPlace}
-                    onChange={(e) =>
-                      setLinkPlace(e.target.value as InviteLinkPlace)
-                    }
-                  >
-                    <option value="post">{t`Link trong bài viết`}</option>
-                    <option value="comment">{t`Link ở bình luận`}</option>
-                    {format === "vertical" && (
-                      <option value="sticker">{t`Nhãn dán link (Story)`}</option>
-                    )}
-                  </Select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="inv-msg">{t`Tin nhắn đăng kèm (sửa thoải mái)`}</Label>
-                  <Textarea
-                    id="inv-msg"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => {
-                      setEdited(true);
-                      setMessage(e.target.value);
-                    }}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    {t`Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên.`}
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    className="w-full px-3 text-sm"
-                    onClick={() => {
-                      void navigator.clipboard
-                        .writeText(message)
-                        .then(() => toast.success(t`Đã sao chép tin nhắn`));
-                    }}
-                  >
-                    <IconCopy className="mr-1.5 h-4 w-4" />
-                    <span className="sm:hidden">{t`Chép tin`}</span>
-                    <span className="hidden sm:inline">{t`Sao chép tin nhắn`}</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    className="w-full px-3 text-sm"
-                    disabled={busy}
-                    onClick={() => void onDownload()}
-                  >
-                    <IconDownload className="mr-1.5 h-4 w-4" />
-                    {t`Tải ảnh`}
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="w-full px-3 text-sm"
-                    disabled={busy}
-                    onClick={() => void onShare()}
-                  >
-                    <IconShare2 className="mr-1.5 h-4 w-4" />
-                    {busy ? t`Đang tạo…` : t`Chia sẻ`}
-                  </Button>
-                </div>
-              </div>
-            )}
+            {stepBody}
+            {step === 3 && actionsRow}
           </div>
         </div>
 
         <CardStepFooter step={step} onStep={setStep} />
       </div>
 
-      {/* Bản đủ kích thước để xuất PNG (ngoài màn hình). */}
-      <div
-        aria-hidden="true"
-        style={{ position: "fixed", left: -100000, top: 0 }}
-      >
-        <div ref={exportRef}>
-          <InviteCard data={data} format={format} />
-        </div>
-      </div>
+      {exportNode}
     </>
   );
 }
 
-/** Ngăn kéo riêng của thiệp mời góp (dùng khi đã có sẵn link + ngữ cảnh, vd link trả lời câu hỏi). Từ nút Khoe thì nằm chung ngăn kéo thiệp (ShareCardDialog). */
+/** Ngăn kéo riêng của thiệp mời góp (dùng khi đã có sẵn link + ngữ cảnh, vd link trả lời câu hỏi). Từ nút Khoe thì nằm ở trang thiết kế thiệp khoe (KhoeCardPage). */
 export function InviteCardDialog(
   props: Omit<Parameters<typeof InviteCardBody>[0], "open"> & {
     open: boolean;
@@ -685,4 +791,11 @@ export function InviteCardDialog(
       <InviteCardBody {...rest} />
     </SidePanel>
   );
+}
+
+/** Trình thiết kế thiệp mời góp dạng TRANG (cùng khung với thiệp chúc / thiệp khoe): xem `KhoeCardPage`. */
+export function InviteCardEditor(
+  props: Omit<Parameters<typeof InviteCardBody>[0], "open" | "layout">,
+) {
+  return <InviteCardBody {...props} open layout="page" />;
 }

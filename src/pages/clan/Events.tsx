@@ -18,7 +18,7 @@ import { FormActions } from "@/components/ui/form-actions";
 import { SidePanel } from "@/components/SidePanel";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ShareCardDialog } from "@/components/ShareCardDialog";
+import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
 import { eventWhenText } from "@/lib/eventWhen";
 import type { CardGenre } from "@/lib/cards/types";
 import { PageHeader } from "@/components/PageHeader";
@@ -78,10 +78,7 @@ import {
 import { useUrlState } from "@/hooks/useUrlState";
 import { unaccent } from "@/lib/unaccent";
 import { EventDetailDialog } from "@/components/EventDetailDialog";
-import {
-  computeClanUpcoming,
-  type UpcomingEvent,
-} from "@/lib/upcomingEvents";
+import { computeClanUpcoming, type UpcomingEvent } from "@/lib/upcomingEvents";
 
 import { Trans } from "@lingui/react/macro";
 import { t, msg } from "@lingui/core/macro";
@@ -98,7 +95,7 @@ export default function Events() {
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
   const [detailEventId, setDetailEventId] = useState<string | null>(null);
-  const [cardEvt, setCardEvt] = useState<UpcomingEvent | null>(null);
+  const openKhoeDesigner = useOpenKhoeDesigner();
   const qc = useQueryClient();
   const toast = useToast();
 
@@ -159,17 +156,6 @@ export default function Events() {
         .includes(q),
     );
   }, [upcoming, query]);
-
-  // Danh sách thành viên để chọn ảnh nền thiệp (id, tên, ảnh).
-  const cardMembers = useMemo(
-    () =>
-      (tree?.persons ?? []).map((p) => ({
-        id: p.id,
-        full_name: p.full_name,
-        photo_path: p.photo_path,
-      })),
-    [tree],
-  );
 
   // Phân trang danh sách sự kiện sắp tới (họ lớn có thể hàng trăm sinh nhật / ngày giỗ). Số trang
   // nằm trên URL; đổi khoảng ngày thì về trang đầu trong cùng một lần ghi URL.
@@ -364,7 +350,14 @@ export default function Events() {
             clanId={clan.id}
             view={view === "grid" ? "grid" : "list"}
             onOpenEvent={setDetailEventId}
-            onCreateCard={setCardEvt}
+            onCreateCard={(ev) =>
+              openKhoeDesigner(clan.id, {
+                initialTitle: ev.title,
+                initialExcerpt: ev.subtitle ?? "",
+                dateText: upcomingDateText(ev),
+                defaultGenre: upcomingGenre(ev.kind),
+              })
+            }
           />
           <Pagination
             page={paging.page}
@@ -407,11 +400,10 @@ export default function Events() {
                 <CustomEventItem
                   key={e.id}
                   event={e}
-                  clanName={clan.name}
+                  clanId={clan.id}
                   canDelete={canEdit}
                   onOpen={() => setDetailEventId(e.id)}
                   onDeleted={() => invalidateClanData(qc, clan.id)}
-                  members={cardMembers}
                 />
               ))}
             </ul>
@@ -451,24 +443,8 @@ export default function Events() {
         onClose={() => setDetailEventId(null)}
         event={(events ?? []).find((e) => e.id === detailEventId) ?? null}
         clanId={clan.id}
-        clanName={clan.name}
       />
 
-      {cardEvt && (
-        <ShareCardDialog
-          key={cardEvt.key}
-          open
-          onClose={() => setCardEvt(null)}
-          clanName={clan.name}
-          shareUrl=""
-          clanId={clan.id}
-          initialTitle={cardEvt.title}
-          initialExcerpt={cardEvt.subtitle ?? ""}
-          dateText={upcomingDateText(cardEvt)}
-          defaultGenre={upcomingGenre(cardEvt.kind)}
-          members={cardMembers}
-        />
-      )}
       {userId && (
         <CalendarFeedPanel
           clanId={clan.id}
@@ -503,26 +479,20 @@ function upcomingDateText(ev: UpcomingEvent): string {
 
 function CustomEventItem({
   event,
-  clanName,
+  clanId,
   canDelete,
   onOpen,
   onDeleted,
-  members,
 }: {
   event: EventRow;
-  clanName: string;
+  clanId: string;
   canDelete: boolean;
   onOpen: () => void;
   onDeleted: () => void;
-  members?: Array<{
-    id: string;
-    full_name: string;
-    photo_path?: string | null;
-  }>;
 }) {
   const confirm = useConfirm();
   const toast = useToast();
-  const [cardOpen, setCardOpen] = useState(false);
+  const openKhoeDesigner = useOpenKhoeDesigner();
   const delM = useMutation({
     mutationFn: () => deleteEvent(event.id),
     onSuccess: () => {
@@ -566,7 +536,14 @@ function CustomEventItem({
             size="sm"
             variant="outline"
             className="flex-1 sm:flex-none"
-            onClick={() => setCardOpen(true)}
+            onClick={() =>
+              openKhoeDesigner(clanId, {
+                initialTitle: event.title,
+                initialExcerpt: event.notes ?? "",
+                dateText: cardDate,
+                defaultGenre: cardGenre,
+              })
+            }
           >
             <IconSparkles className="h-4 w-4 mr-1" />
             {t`Thiệp`}
@@ -592,18 +569,6 @@ function CustomEventItem({
           )}
         </div>
       </div>
-
-      <ShareCardDialog
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        clanName={clanName}
-        shareUrl=""
-        initialTitle={event.title}
-        initialExcerpt={event.notes ?? ""}
-        dateText={cardDate}
-        defaultGenre={cardGenre}
-        members={members}
-      />
     </li>
   );
 }
@@ -846,7 +811,11 @@ function AddEventForm({
           {calendar === "solar" ? (
             <div className="space-y-2">
               <Label htmlFor="evt-solar">{t`Ngày dương lịch`}</Label>
-              <DatePicker id="evt-solar" value={dateSolar} onChange={setDateSolar} />
+              <DatePicker
+                id="evt-solar"
+                value={dateSolar}
+                onChange={setDateSolar}
+              />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 max-w-xs">

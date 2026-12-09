@@ -2,10 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import {
-  ArticleActionBar,
-  ArticleSection,
-} from "@/components/Article";
+import { ArticleActionBar, ArticleSection } from "@/components/Article";
 import { personMetaLine } from "@/lib/personMeta";
 import { HeritageArticle } from "@/components/HeritageArticle";
 import { PanelLink } from "@/components/panel/PanelLink";
@@ -28,7 +25,9 @@ import {
 } from "@/components/icons";
 import { ImageLightbox, type LightboxImage } from "@/components/ImageLightbox";
 import { QrCodeModal } from "@/components/QrCodeModal";
-import { ShareCardDialog } from "@/components/ShareCardDialog";
+import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
+import { shareLinkUrl } from "@/lib/shareUrls";
 import type { CardGenre } from "@/lib/cards/types";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -291,8 +290,11 @@ export default function HeritageDetail({
   });
 
   // QR chia sẻ công khai + thiệp chia sẻ
-  const [cardOpen, setCardOpen] = useState(false);
-  const qr = useShareQr(clan.id, itemId ? { kind: "heritage", id: itemId } : null);
+  const openKhoeDesigner = useOpenKhoeDesigner();
+  const qr = useShareQr(
+    clan.id,
+    itemId ? { kind: "heritage", id: itemId } : null,
+  );
 
   if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
   if (!item)
@@ -603,7 +605,8 @@ export default function HeritageDetail({
                   icon={<IconLink />}
                   className="h-11"
                   action={
-                    <Button size="icon-sm"
+                    <Button
+                      size="icon-sm"
                       variant="ghost"
                       onClick={() => addExternalM.mutate()}
                       disabled={addExternalM.isPending || !extUrl.trim()}
@@ -664,9 +667,27 @@ export default function HeritageDetail({
           <Button
             size="sm"
             variant="outline"
-            onClick={() => {
-              setCardOpen(true);
-              qr.prepare();
+            onClick={async () => {
+              // QR trên thiệp trỏ về trang di sản này: lấy / tạo link chia sẻ trước rồi mở trang thiết kế.
+              let shareUrl = qr.url;
+              if (!shareUrl && itemId) {
+                try {
+                  const link = await getOrCreateShareLink(clan.id, {
+                    kind: "heritage",
+                    id: itemId,
+                  });
+                  shareUrl = shareLinkUrl(window.location.origin, link);
+                } catch {
+                  shareUrl = "";
+                }
+              }
+              openKhoeDesigner(clan.id, {
+                initialTitle: item.title,
+                initialExcerpt: cardExcerpt,
+                photoUrls: cardPhotoUrls,
+                defaultGenre: cardGenre,
+                shareUrl,
+              });
             }}
           >
             <IconSparkles className={iconCls} />
@@ -716,7 +737,6 @@ export default function HeritageDetail({
       )}
     </>
   );
-
 
   return (
     <div className="space-y-3">
@@ -781,18 +801,6 @@ export default function HeritageDetail({
         loading={qr.loading}
         title={item.title}
         description={t`Quét QR để xem mục di sản này — chia sẻ với con cháu trong họ.`}
-      />
-
-      <ShareCardDialog
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        clanName={clan.name}
-        shareUrl={qr.url}
-        clanId={clan.id}
-        initialTitle={item.title}
-        initialExcerpt={cardExcerpt}
-        photoUrls={cardPhotoUrls}
-        defaultGenre={cardGenre}
       />
 
       {lightboxIdx !== null && photoImages.length > 0 && (

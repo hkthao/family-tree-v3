@@ -58,9 +58,9 @@ describe("clanHubs: khai báo", () => {
     }
   });
 
-  it("địa chỉ của mục = địa chỉ cũ của tab đầu (link và ô Thao tác nhanh đã ghim không hỏng), trừ mục Dữ liệu (mới)", () => {
+  it("địa chỉ của mục = địa chỉ cũ của tab đầu (link và ô Thao tác nhanh đã ghim không hỏng), trừ mục Dữ liệu và Thiệp (mới)", () => {
     for (const h of clanHubs()) {
-      if (h.key === "du-lieu") continue;
+      if (h.key === "du-lieu" || h.key === "thiep") continue;
       expect(h.tabs[0].legacyPath).toBe(h.path);
     }
   });
@@ -69,6 +69,7 @@ describe("clanHubs: khai báo", () => {
     expect(findHubByLegacyPath("xem-ngay")).toMatchObject({ hub: { key: "lich" }, tab: { id: "am-duong" } });
     expect(findHubByLegacyPath("graves")).toMatchObject({ hub: { key: "di-san" }, tab: { id: "mo-phan" } });
     expect(findHubByLegacyPath("honor")).toMatchObject({ hub: { key: "quy" }, tab: { id: "bang-vang" } });
+    expect(findHubByLegacyPath("dip-le-da-gui")).toMatchObject({ hub: { key: "thiep" }, tab: { id: "danh-sach" } });
     expect(findHubByLegacyPath("todo")).toMatchObject({ hub: { key: "du-lieu" }, tab: { id: "can-bo-sung" } });
     expect(findHubByLegacyPath("branches")).toMatchObject({ hub: { key: "cai-dat" }, tab: { id: "chi" } });
     expect(findHubByLegacyPath("so-gia-pha")).toMatchObject({ hub: { key: "cai-dat" }, tab: { id: "so-gia-pha" } });

@@ -63,13 +63,15 @@ export interface ClanHubDef {
   label: string;
   hint: string;
   tabs: ClanHubTab[];
+  /** Mục chỉ có MỘT trang: hiện thẳng như trang thường (tiêu đề + nội dung), không khung tab. */
+  bare?: boolean;
   /** Tiền tố địa chỉ con (trang chi tiết…) cũng làm mục này sáng, tương đối theo dòng họ. */
   alsoActive: string[];
 }
 
 export type ClanHubKey =
   | "lich"
-  | "dip-le"
+  | "thiep"
   | "dong-gop"
   | "ky-uc"
   | "di-san"
@@ -108,56 +110,40 @@ export function clanHubs(): ClanHubDef[] {
       ],
     },
     {
-      key: "dip-le",
-      path: "dip-le",
-      label: t`Tết`,
-      hint: t`Đếm ngược, gửi thiệp và lời chúc cho người thân dịp Tết, Vu Lan, Trung thu, Noel…`,
-      alsoActive: ["dip-le"],
+      key: "thiep",
+      path: "thiep",
+      label: t`Thiệp`,
+      hint: t`Thiết kế và gửi thiệp chúc Tết, Vu Lan, Trung thu, Noel…; thiệp khoe gia phả để mời người thân góp thông tin.`,
+      alsoActive: ["thiep"],
+      bare: true,
       tabs: [
         {
-          id: "tong-quan",
-          label: t`Tổng quan`,
-          legacyPath: "dip-le",
-          aliases: ["dịp lễ", "đếm ngược", "tết", "tết đinh mùi", "giao diện tết", "noel", "vu lan", "trung thu", "ngày lễ"],
-          visible: (a) => a.isMember,
-        },
-        {
-          id: "lich",
-          label: t`Lịch`,
-          legacyPath: "dip-le-lich",
+          id: "danh-sach",
+          label: t`Danh sách thiệp`,
+          legacyPath: "dip-le-da-gui",
           aliases: [
-            "lịch tết",
-            "lịch dịp lễ",
-            "việc của tôi",
-            "giỗ",
-            "thanh minh",
-            "vu lan",
-            "trung thu",
-            "noel",
-            "giáng sinh",
-            "chia việc",
-          ],
-          visible: (a) => a.isMember,
-        },
-        {
-          id: "gui-thiep",
-          label: t`Gửi thiệp`,
-          legacyPath: "dip-le-gui-thiep",
-          aliases: [
+            "gửi thiệp",
+            "tạo thiệp",
+            "thiết kế thiệp",
+            "thiệp đã gửi",
+            "link thiệp",
+            "thiệp đã tạo",
+            "thiệp khoe",
+            "thiệp mời góp",
+            "khoe gia phả",
+            "link khoe",
             "chúc tết",
             "lời chúc",
             "thiệp tết",
             "thiệp xuân",
             "chúc mừng năm mới",
             "xưng hô",
+            "dịp lễ",
+            "tết",
+            "noel",
+            "vu lan",
+            "trung thu",
           ],
-          visible: (a) => a.isMember,
-        },
-        {
-          id: "da-gui",
-          label: t`Đã gửi`,
-          legacyPath: "dip-le-da-gui",
-          aliases: ["thiệp đã gửi", "link thiệp", "thiệp đã tạo"],
           visible: (a) => a.isMember,
         },
       ],
@@ -312,7 +298,7 @@ export function clanHubs(): ClanHubDef[] {
       key: "chia-se",
       path: "chia-se",
       label: t`Chia sẻ & xuất`,
-      hint: t`Mọi liên kết và mã QR của dòng họ; thiệp khoe; mã QR từng người để in, khắc.`,
+      hint: t`Mọi liên kết và mã QR của dòng họ; mã QR từng người để in, khắc.`,
       alsoActive: ["chia-se", "qr-export"],
       tabs: [
         {
@@ -325,14 +311,6 @@ export function clanHubs(): ClanHubDef[] {
             "thu hồi link",
             "gia hạn",
           ],
-          visible: (a) => a.isAdmin,
-        },
-        {
-          id: "thiep-khoe",
-          label: t`Thiệp khoe`,
-          legacyPath: "thiep-khoe",
-          noQuick: true,
-          aliases: ["thiệp", "thiệp mời góp", "khoe gia phả", "thiệp tết"],
           visible: (a) => a.isAdmin,
         },
         {

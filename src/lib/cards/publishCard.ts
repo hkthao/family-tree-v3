@@ -1,3 +1,4 @@
+import type { Json } from "@/lib/database.types";
 import { supabase } from "@/lib/supabase";
 
 const BUCKET = "card-shares";
@@ -23,6 +24,8 @@ export interface PublishKhoeInput {
   subtitle?: string | null;
   /** Số ngày sống của link (tối đa 90 = 3 tháng). */
   ttlDays: number;
+  /** Thiết kế đã dùng (JSON) để mở lại và sửa thiệp; chỉ thiệp chúc gửi một người cần. */
+  design?: unknown;
   /** Thiệp chúc gửi một người: ghi người nhận / người gửi / lời chúc để trang nhận thiệp hiển thị. */
   greeting?: {
     toPersonId?: string | null;
@@ -37,7 +40,7 @@ export interface PublishKhoeInput {
  * card_shares để trang /khoe/:token hiển thị. Upsert theo token nên
  * chia sẻ lại (đổi mẫu/hạn) sẽ ghi đè đúng ảnh đó.
  */
-export async function publishKhoeCard(input: PublishKhoeInput): Promise<void> {
+export async function publishKhoeCard(input: PublishKhoeInput): Promise<{ id: string | null }> {
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
   if (!uid) throw new Error("Cần đăng nhập để tạo link khoe.");
@@ -59,7 +62,7 @@ export async function publishKhoeCard(input: PublishKhoeInput): Promise<void> {
   const expiresAt = new Date(
     Date.now() + input.ttlDays * 86_400_000,
   ).toISOString();
-  const { error } = await supabase.from("card_shares").upsert(
+  const { data: row, error } = await supabase.from("card_shares").upsert(
     {
       token: input.token,
       clan_id: input.clanId,
@@ -70,6 +73,7 @@ export async function publishKhoeCard(input: PublishKhoeInput): Promise<void> {
       title: input.title,
       subtitle: input.subtitle ?? null,
       expires_at: expiresAt,
+      ...(input.design !== undefined ? { design: input.design as Json } : {}),
       ...(input.greeting
         ? {
             kind: "greeting",
@@ -81,8 +85,9 @@ export async function publishKhoeCard(input: PublishKhoeInput): Promise<void> {
         : {}),
     },
     { onConflict: "token" },
-  );
+  ).select("id").maybeSingle();
   if (error) throw new Error(error.message);
+  return { id: (row as { id?: string } | null)?.id ?? null };
 }
 
 /** URL công khai của ảnh thẻ trong bucket card-shares. */

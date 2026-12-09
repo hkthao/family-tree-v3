@@ -15,7 +15,7 @@ import { publishKhoeCard } from "@/lib/cards/publishCard";
 const base = { token: "tok", clanId: "c1", blob: new Blob(["png"]), title: "T", ttlDays: 7 };
 beforeEach(() => {
   upload.mockReset().mockResolvedValue({ error: null });
-  upsert.mockReset().mockResolvedValue({ error: null });
+  upsert.mockReset().mockReturnValue({ select: () => ({ maybeSingle: async () => ({ data: { id: "card1" }, error: null }) }) });
 });
 
 describe("publishKhoeCard — ảnh OG", () => {
@@ -37,6 +37,12 @@ describe("publishKhoeCard — ảnh OG", () => {
     upload.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: { message: "quota" } });
     await publishKhoeCard({ ...base, ogBlob: new Blob(["jpg"]) });
     expect(upsert.mock.calls[0][0].og_image_path).toBeNull();
+  });
+
+  it("trả về id dòng thiệp và lưu thiết kế khi có", async () => {
+    const r = await publishKhoeCard({ ...base, design: { v: 1, templateId: "a" } });
+    expect(r).toEqual({ id: "card1" });
+    expect(upsert.mock.calls[0][0].design).toEqual({ v: 1, templateId: "a" });
   });
 
   it("tải ảnh thiệp chính lỗi: ném lỗi, không ghi dòng card_shares", async () => {

@@ -1,16 +1,11 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 
-import {
-  IconMapPin,
-  IconSparkles,
-  IconUser,
-  IconX,
-} from "@/components/icons";
+import { IconMapPin, IconSparkles, IconUser, IconX } from "@/components/icons";
 import { EventDetailBody } from "@/components/EventDetailBody";
-import { ShareCardDialog } from "@/components/ShareCardDialog";
+import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
 import { Button } from "@/components/ui/button";
 import { eventWhenText } from "@/lib/eventWhen";
 import type { EventRow } from "@/lib/queries/events";
@@ -30,15 +25,13 @@ export function EventDetailDialog({
   onClose,
   event,
   clanId,
-  clanName,
 }: {
   open: boolean;
   onClose: () => void;
   event: EventRow | null;
   clanId: string;
-  clanName: string;
 }) {
-  const [cardOpen, setCardOpen] = useState(false);
+  const openDesigner = useOpenKhoeDesigner();
 
   useEffect(() => {
     if (!open) return;
@@ -104,30 +97,31 @@ export function EventDetailDialog({
                     className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
                     onClick={onClose}
                   >
-                    <IconMapPin className="h-4 w-4" /> {t`Nơi an nghỉ liên quan`}
+                    <IconMapPin className="h-4 w-4" />{" "}
+                    {t`Nơi an nghỉ liên quan`}
                   </Link>
                 )}
               </>
             }
             footer={
-              <Button className="w-full" onClick={() => setCardOpen(true)}>
-                <IconSparkles className="h-4 w-4 mr-1.5" /> {t`Tạo thiệp chia sẻ`}
+              <Button
+                className="w-full"
+                onClick={() =>
+                  openDesigner(clanId, {
+                    initialTitle: event.title,
+                    initialExcerpt: event.notes ?? "",
+                    dateText: cardDate,
+                    defaultGenre: "event",
+                  })
+                }
+              >
+                <IconSparkles className="h-4 w-4 mr-1.5" />{" "}
+                {t`Tạo thiệp chia sẻ`}
               </Button>
             }
           />
         </div>
       </div>
-
-      <ShareCardDialog
-        open={cardOpen}
-        onClose={() => setCardOpen(false)}
-        clanName={clanName}
-        shareUrl=""
-        initialTitle={event.title}
-        initialExcerpt={event.notes ?? ""}
-        dateText={cardDate}
-        defaultGenre="event"
-      />
     </div>,
     document.body,
   );

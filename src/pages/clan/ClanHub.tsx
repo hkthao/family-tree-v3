@@ -29,7 +29,7 @@ import { hubIcon } from "@/lib/navModel";
 import { t } from "@lingui/core/macro";
 
 /**
- * Mục gộp của dòng họ (Lịch, Đóng góp, Ảnh & ký ức, Di sản & mộ phần, Quỹ & công đức, Dữ liệu, Cài đặt):
+ * Mục gộp của dòng họ (Lịch, Thiệp, Đóng góp, Ảnh & ký ức, Di sản & mộ phần, Quỹ & công đức, Dữ liệu, Cài đặt):
  * tiêu đề + hàng tab gạch chân, bên dưới nhúng NGUYÊN trang cũ của tab đang chọn. Định nghĩa mục/tab/quyền ở
  * lib/clanHubs.ts. Mỗi tab tải lười (chỉ tải trang đang mở). Tab chọn bằng `?muc=`; đổi tab bỏ các tham số lọc
  * của tab trước (bộ lọc thuộc về từng trang).
@@ -38,10 +38,7 @@ import { t } from "@lingui/core/macro";
 const TAB_PAGES: Record<string, ComponentType> = {
   "lich:su-kien": lazy(() => import("@/pages/clan/Events")),
   "lich:am-duong": lazy(() => import("@/pages/clan/GoodDays")),
-  "dip-le:tong-quan": lazy(() => import("@/pages/clan/TetOverview")),
-  "dip-le:da-gui": lazy(() => import("@/pages/clan/TetSentCards")),
-  "dip-le:lich": lazy(() => import("@/pages/clan/OccasionCalendar")),
-  "dip-le:gui-thiep": lazy(() => import("@/pages/clan/TetSendCard")),
+  "thiep:danh-sach": lazy(() => import("@/pages/clan/TetCardList")),
   "dong-gop:cau-chuyen": lazy(() => import("@/pages/clan/Memories")),
   "dong-gop:de-xuat": lazy(() => import("@/pages/clan/Contributions")),
   "ky-uc:phong-ky-uc": lazy(() => import("@/pages/clan/MemoryRooms")),
@@ -56,10 +53,6 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "du-lieu:gop-trung": lazy(() => import("@/pages/clan/Merge")),
   "du-lieu:nhat-ky": lazy(() => import("@/pages/clan/Audit")),
   "chia-se:lien-ket": lazy(() => import("@/pages/clan/ShareHub")),
-  "chia-se:thiep-khoe": lazy(async () => {
-    const { default: ShareHub } = await import("@/pages/clan/ShareHub");
-    return { default: () => <ShareHub presetKind="card" /> };
-  }),
   "chia-se:qr-ca-nhan": lazy(() => import("@/pages/clan/QrExport")),
   "ban-do:ban-do": lazy(() => import("@/pages/clan/MapStats")),
   "ban-do:dong-thoi-gian": lazy(() => import("@/pages/clan/TimelineList")),
@@ -81,6 +74,11 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const [sp] = useSearchParams();
   const { hash } = useLocation();
 
+  // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & xuất) → danh sách thiệp, lọc loại "Thiệp khoe".
+  if (key === "chia-se" && sp.get(HUB_PARAM) === "thiep-khoe") {
+    return <Navigate to={`/clans/${clan.id}/thiep?kind=khoe`} replace />;
+  }
+
   const def = clanHubs().find((h) => h.key === key);
   if (!def) return <Navigate to={`/clans/${clan.id}`} replace />;
 
@@ -92,6 +90,20 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const want = sp.get(HUB_PARAM) ?? (hash === "#xuat-du-lieu" ? "chung" : null);
   const active = tabs.find((x) => x.id === want) ?? tabs[0];
   const Page = TAB_PAGES[`${key}:${active.id}`];
+
+  // Mục một trang: như Danh bạ — tiêu đề rồi nội dung, không khung tab.
+  if (def.bare) {
+    return (
+      <div className="space-y-3">
+        <PageHeader icon={hubIcon(key, "h-7 w-7")} title={def.label} description={def.hint} />
+        <HubEmbedContext.Provider value>
+          <Suspense fallback={<LoadingState />}>
+            <Page key={active.id} />
+          </Suspense>
+        </HubEmbedContext.Provider>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">
@@ -142,4 +154,12 @@ export function LegacyHubRedirect({ legacyPath }: { legacyPath: string }) {
       replace
     />
   );
+}
+
+/** Địa chỉ cũ đổi chỗ hẳn (vd `dip-le` → `thiep`): giữ tham số và `#hash`; tab không còn thì hub tự mở tab đầu. */
+export function MovedPathRedirect({ to }: { to: string }) {
+  const { clanId } = useParams();
+  const { search, hash } = useLocation();
+  if (!clanId) return <Navigate to="/clans" replace />;
+  return <Navigate to={`/clans/${clanId}/${to}${search}${hash}`} replace />;
 }
