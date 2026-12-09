@@ -594,6 +594,22 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     inputSchema: obj({ clan_id: { type: "string", description: "Clan id (UUID) — from admin_list_clans." }, max_persons: { type: "integer", minimum: 1 }, max_users: { type: "integer", minimum: 1 } }, ["clan_id"]),
   },
   {
+    name: "admin_create_historical_clan",
+    needs: "admin",
+    description: "Create a new PUBLIC historical clan (e.g. a dynasty), owned by the token owner. Create-only: refuses if a historical clan with the same name exists. Populate it afterwards with create_person, timelines, heritage and resting places.",
+    inputSchema: obj(
+      {
+        name: { type: "string", description: "Clan name, e.g. \"Nhà Đinh\"" },
+        description: { type: "string" },
+        historical_category: { type: "string", enum: ["royal", "noble", "official", "military"], description: "Default royal" },
+        external_key: { type: "string", description: "Optional stable key for re-imports" },
+        share_sections: { type: "array", items: { type: "string" }, description: "Default: info, board, map, heritage, graves, honor, timeline" },
+        max_persons: { type: "integer", minimum: 1, description: "Default 5000" },
+      },
+      ["name"],
+    ),
+  },
+  {
     name: "admin_list_contributions",
     needs: "admin",
     description: "Contribution proposals across ALL clans (default status pending). Each shows clan, type, target person and the proposed data.",

@@ -161,6 +161,44 @@ export async function setClanLimits(c: AdminCtx, a: Args): Promise<string> {
   return data?.length ? `Đã cập nhật giới hạn: ${Object.entries(patch).map(([k, v]) => `${k}=${v}`).join(", ")}.` : "Không tìm thấy dòng họ.";
 }
 
+// ─── Tạo dòng họ lịch sử ────────────────────────────────────────────────
+
+const HIST_CATEGORIES = ["royal", "noble", "official", "military"];
+const HIST_SHARE_SECTIONS = ["info", "board", "map", "heritage", "graves", "honor", "timeline"];
+
+/** Tạo dòng họ LỊCH SỬ (công khai). Chủ = chủ token (admin hệ thống); chỉ tạo mới, không sửa/xoá dòng họ có sẵn. */
+export async function createHistoricalClan(c: AdminCtx, a: Args): Promise<string> {
+  const name = typeof a.name === "string" ? a.name.trim() : "";
+  if (name.length < 2 || name.length > 120) throw new UserError("name phải dài 2–120 ký tự.");
+  const category = typeof a.historical_category === "string" ? a.historical_category : "royal";
+  if (!HIST_CATEGORIES.includes(category)) throw new UserError(`historical_category phải là một trong: ${HIST_CATEGORIES.join(", ")}.`);
+  const description = a.description === undefined ? null : optStr(a.description, "description", 2000);
+  const externalKey = a.external_key === undefined ? null : optStr(a.external_key, "external_key", 60);
+  const sections = a.share_sections === undefined ? HIST_SHARE_SECTIONS : a.share_sections;
+  if (!Array.isArray(sections) || sections.some((x) => typeof x !== "string")) throw new UserError("share_sections phải là mảng chuỗi.");
+  const maxPersons = a.max_persons === undefined ? 5000 : (a.max_persons as number);
+  if (!Number.isInteger(maxPersons) || maxPersons < 1) throw new UserError("max_persons phải là số nguyên ≥ 1.");
+  const { data: dup, error: dupErr } = await c.db.from("clans").select("id").eq("name", name).eq("kind", "historical").limit(1);
+  if (dupErr) throw new UserError(dupErr.message);
+  if (dup?.length) return `Đã có dòng họ lịch sử tên "${name}" (id ${dup[0].id}) — không tạo thêm.`;
+  const row: Record<string, unknown> = {
+    name,
+    description,
+    owner_id: c.userId,
+    visibility: "public",
+    kind: "historical",
+    historical_category: category,
+    avatar_frame: category,
+    max_persons: maxPersons,
+    max_users: 3,
+    share_sections: sections,
+  };
+  if (externalKey) row.external_key = externalKey;
+  const { data, error } = await c.db.from("clans").insert(row).select("id, name").single();
+  if (error) throw new UserError(error.message);
+  return `Đã tạo dòng họ lịch sử "${data.name}" (id ${data.id}, loại ${category}, công khai).`;
+}
+
 // ─── Đóng góp (duyệt) ───────────────────────────────────────────────────
 
 export async function listContributions(c: AdminCtx, a: Args): Promise<string> {
@@ -361,6 +399,7 @@ export const ADMIN_OPS: Record<string, (c: AdminCtx, a: Args) => Promise<string>
   admin_user_action: userAction,
   admin_list_clans: listClans,
   admin_set_clan_limits: setClanLimits,
+  admin_create_historical_clan: createHistoricalClan,
   admin_list_contributions: listContributions,
   admin_review_contribution: reviewContribution,
   admin_list_feedback: listFeedback,
