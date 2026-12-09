@@ -7,8 +7,8 @@
     "priority": 0,
     "schedule": [{ "calendar": "solar", "from": { "y": 2026, "m": 12, "d": 20 }, "to": { "y": 2026, "m": 12, "d": 26 }, "repeat": "once" }],
     "tokens": {
-      "light": { "background": "140 18% 95%", "primary": "350 42% 29%", "primary-foreground": "0 0% 100%", "ring": "350 42% 29%", "accent": "150 45% 24%", "gold": "43 78% 46%" },
-      "dark": { "background": "150 25% 7%", "card": "150 20% 11%", "primary": "350 38% 52%", "primary-foreground": "0 0% 100%", "ring": "350 38% 52%", "accent": "145 45% 62%", "gold": "44 85% 60%" }
+      "light": { "background": "140 18% 95%", "primary": "0 70% 38%", "primary-foreground": "0 0% 100%", "ring": "0 70% 38%", "accent": "150 45% 24%", "gold": "43 78% 46%" },
+      "dark": { "background": "150 25% 7%", "card": "150 20% 11%", "primary": "0 72% 50%", "primary-foreground": "0 0% 100%", "ring": "0 72% 50%", "accent": "145 45% 62%", "gold": "44 85% 60%" }
     },
     "greeting": { "vi": "Chúc cả nhà một mùa Giáng sinh an lành", "en": "Wishing your family a peaceful Christmas" },
     "countdown": { "target": "2026-12-25T00:00:00+07:00", "label_vi": "Còn lại đến Giáng sinh", "label_en": "Until Christmas" }
