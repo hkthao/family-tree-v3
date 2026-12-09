@@ -257,6 +257,8 @@ export function ThemeHero({
 }) {
   const { theme, hero } = useThemeImages();
   if (!theme || !hero) return null;
+  const cdTarget = (theme.countdown as { target?: string } | undefined)?.target;
+  const hasCountdown = !!cdTarget && new Date(cdTarget).getTime() > Date.now();
   const g = theme.greeting as { vi?: string; en?: string } | undefined;
   const text =
     (currentLocale() === "en" ? g?.en : g?.vi) ??
@@ -289,6 +291,12 @@ export function ThemeHero({
           <p className="mt-3 text-sm leading-relaxed text-[#f3e6dc] sm:text-base">
             {text}
           </p>
+          {hasCountdown && (
+            <>
+              <TetCountdown size="sm" className="mt-4 sm:hidden" />
+              <TetCountdown className="mt-[18px] hidden sm:inline-block" />
+            </>
+          )}
           <div className="mt-4 flex flex-wrap gap-2.5">
             {eventsOn && (
               <Link
