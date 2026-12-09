@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import {
   CardDesignerShell,
@@ -70,11 +70,14 @@ export default function KhoeCardEditor({
   clanName,
   seed,
   members,
+  typeSlot,
 }: {
   clanId: string;
   clanName: string;
   seed: KhoeSeed;
   members?: KhoeMember[];
+  /** Ô chọn loại thiệp (Khoe / Mời góp) do trang cấp, đặt ở đầu bước 1. */
+  typeSlot?: ReactNode;
 }) {
   const toast = useToast();
   const qc = useQueryClient();
@@ -373,6 +376,7 @@ export default function KhoeCardEditor({
     >
       {step === 0 && (
         <>
+          {typeSlot}
           <div className="grid grid-cols-1 gap-3">
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="card-genre">{t`Bạn muốn khoe điều gì?`}</Label>

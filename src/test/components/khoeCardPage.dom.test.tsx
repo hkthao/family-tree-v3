@@ -48,12 +48,15 @@ vi.mock("@/components/community/InviteCardDialog", () => ({
     url,
     clanId,
     variants,
+    typeSlot,
   }: {
     url: string;
     clanId: string;
     variants: string[];
+    typeSlot?: React.ReactNode;
   }) => (
     <div data-testid="invite-body">
+      {typeSlot}
       INVITE:{clanId}:{url}:{variants.join("+")}
     </div>
   ),
@@ -83,7 +86,10 @@ vi.mock("@/hooks/useClanContext", async (orig) => ({
   useClanContext: () => clanCtx,
   effectiveRole: () => clanCtx.clan.myRole,
 }));
-vi.mock("@/hooks/useMediaQuery", async (orig) => ({ ...(await orig<typeof import("@/hooks/useMediaQuery")>()), useMediaQuery: () => true }));
+vi.mock("@/hooks/useMediaQuery", async (orig) => ({
+  ...(await orig<typeof import("@/hooks/useMediaQuery")>()),
+  useMediaQuery: () => true,
+}));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 vi.mock("@/lib/queries/tree", () => ({
   getTreeData: async () => ({
@@ -282,24 +288,29 @@ describe("Trang tạo thiệp khoe — 3 bước", () => {
     expect(sharePngBlob).toHaveBeenCalledTimes(2);
   });
 
-  it("thành viên có tab Mời người thân góp; chọn tab mới lấy link mời góp, quay lại tab khoe vẫn còn", async () => {
+  it("thành viên có ô chọn loại thiệp (không còn hai tab); chọn Mời người thân góp mới lấy link, đổi lại Khoe vẫn còn", async () => {
     renderPage();
+    expect(screen.queryByRole("tab")).toBeNull();
     expect(getOrCreateGeneralInviteUrl).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("tab", { name: "Mời người thân góp" }));
+    fireEvent.change(screen.getByLabelText("Bạn muốn làm gì?"), {
+      target: { value: "invite" },
+    });
     expect(await screen.findByTestId("invite-body")).toHaveTextContent(
       "INVITE:c1:https://app.example/share/inv/cung-gop?tab=gop:chung+camon",
     );
     expect(getOrCreateGeneralInviteUrl).toHaveBeenCalledWith("c1");
-    fireEvent.click(
-      screen.getByRole("tab", { name: "Thiệp khoe / giới thiệu" }),
-    );
+    fireEvent.change(screen.getByLabelText("Bạn muốn làm gì?"), {
+      target: { value: "share" },
+    });
     expect(screen.getByText("Bạn muốn khoe điều gì?")).toBeInTheDocument();
   });
 
   it("không tạo được link mời góp: báo lỗi, không sập", async () => {
     getOrCreateGeneralInviteUrl.mockRejectedValue(new Error("boom"));
     renderPage();
-    fireEvent.click(screen.getByRole("tab", { name: "Mời người thân góp" }));
+    fireEvent.change(screen.getByLabelText("Bạn muốn làm gì?"), {
+      target: { value: "invite" },
+    });
     expect(
       await screen.findByText(/Không tạo được link mời góp/),
     ).toBeInTheDocument();

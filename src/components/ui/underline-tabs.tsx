@@ -95,14 +95,14 @@ export function UnderlineTabs<T extends string>({
   );
 }
 
-/** Lớp cho hàng tab nằm TRONG khung (TabFrame): bỏ viền/bo riêng, chỉ còn đường kẻ dưới. */
+/** Lớp cho hàng tab của mục có tab (TabFrame): không viền khung, không nền, không đệm ngang — chỉ còn đường kẻ dưới hàng tab. */
 export const TAB_BAR_IN_FRAME =
-  "rounded-none border-x-0 border-t-0 bg-muted/40";
+  "rounded-none border-x-0 border-t-0 bg-transparent px-0";
 
 /**
- * Khung của một mục có tab: hàng tab ở đầu khung, nội dung của tab nằm ngay dưới trong CÙNG khung
- * (tab + tab content là một khối, không để hàng tab trôi riêng). Dùng cho mọi mục có tab trang
- * (xem docs/design-language.md › Tab).
+ * Bố cục của một mục có tab: hàng tab gạch chân ở đầu, nội dung của tab ngay bên dưới. KHÔNG khung, KHÔNG viền, KHÔNG
+ * đệm ngang — chỉ còn đường kẻ dưới hàng tab, để nội dung dùng trọn bề rộng trang (đặc biệt trên điện thoại).
+ * Dùng cho mọi mục có tab trang (xem docs/design-language.md › Tab).
  */
 export function TabFrame({
   bar,
@@ -113,13 +113,12 @@ export function TabFrame({
   children: ReactNode;
   contentClassName?: string;
 }) {
-  // overflow-clip (không phải hidden): vẫn bo góc nhưng không tạo vùng cuộn, nên phần tử `sticky` bên trong vẫn dính theo màn hình.
   return (
-    <div className="overflow-clip rounded-lg border bg-card/40">
+    <div>
       {bar}
       <div
         role={bar ? "tabpanel" : undefined}
-        className={cn("space-y-3 p-3 sm:p-4", contentClassName)}
+        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName)}
       >
         {children}
       </div>

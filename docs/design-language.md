@@ -626,18 +626,19 @@ trên.
 - Khi xem (`read-view`) ô chọn có lọc hiện như chữ thường (quy tắc
   `.read-view button[role="combobox"]`).
 
-## Tab trang: hàng tab gạch chân + nội dung trong CÙNG một khung
+## Tab trang: hàng tab gạch chân, không khung (nội dung dùng trọn bề rộng)
 
 Mọi mục có nhiều tab (Lịch, Đóng góp, Ảnh & ký ức, Di sản & mộ phần, Quỹ & công đức, Dữ liệu,
 Chia sẻ & xuất, Bản đồ & dòng thời gian, Cài đặt dòng họ; Thông báo ↔ Có gì mới; Chính sách ↔
 Điều khoản) dùng MỘT kiểu, không tự vẽ:
 
-- **Khung (`TabFrame`, `ui/underline-tabs.tsx`)**: viền + bo góc, nền `bg-card/40`. Hàng tab nằm ở
-  ĐẦU khung, nội dung của tab nằm ngay dưới trong cùng khung (`role="tabpanel"`, đệm `p-3 sm:p-4`).
-  Hàng tab không được trôi riêng ngoài khung.
+- **Bố cục (`TabFrame`, `ui/underline-tabs.tsx`)**: KHÔNG khung, KHÔNG viền, KHÔNG nền, KHÔNG đệm ngang
+  (trước đây là khung viền `bg-card/40` đệm `p-3 sm:p-4`, ăn mất bề rộng trên điện thoại). Hàng tab ở
+  ĐẦU, nội dung của tab ngay dưới (`role="tabpanel"`, chỉ cách hàng tab `pt-3`); thẻ / danh sách trong
+  tab tự có viền riêng nếu cần.
 - **Hàng tab (`UnderlineTabs`)**: chữ `text-sm font-medium`, cao `min-h-12`; tab đang chọn chữ màu
   chủ đạo + đậm + gạch chân 3px; tab còn lại `text-foreground/70` (không mờ quá). Trong khung thì
-  thêm `className={TAB_BAR_IN_FRAME}` (nền `bg-muted/40`, chỉ còn đường kẻ dưới). Cuộn ngang khi hẹp,
+  thêm `className={TAB_BAR_IN_FRAME}` (không nền, không viền khung, không đệm ngang — chỉ còn đường kẻ dưới). Cuộn ngang khi hẹp,
   ẩn thanh cuộn, `overflow-y-hidden` (không lệch 1px gây thanh cuộn dọc). Bàn phím: ← → Home End.
 - **Tab theo gì**: mục gộp trong dòng họ → `?muc=<tab>` (`ClanHub`, khai báo ở `lib/clanHubs.ts`;
   KHÔNG dùng `?tab=` vì Di sản đã dùng). Các trang rời nhau nhưng chung một mục menu → tab theo

@@ -75,8 +75,22 @@ export function CardDesignerShell({
 }) {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const panelRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLOListElement>(null);
   const first = useRef(true);
   const last = steps.length - 1;
+
+  // Mọi lúc đổi bước (kể cả lần đầu, vd mở ở bước 2 khi sửa thiệp) cuộn chấm bước đang chọn vào giữa hàng chip.
+  useEffect(() => {
+    const el = chipsRef.current?.querySelector<HTMLElement>(
+      `[data-step="${step}"]`,
+    );
+    const box = chipsRef.current;
+    if (el && box)
+      box.scrollTo?.({
+        left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+  }, [step]);
 
   useEffect(() => {
     // Đổi bước: cuộn tới đầu thẻ điều khiển (chừa chỗ thanh thiệp dính ở điện thoại) để nội dung mới không nằm khuất.
@@ -108,18 +122,21 @@ export function CardDesignerShell({
         ref={panelRef}
         className="flex min-w-0 scroll-mt-60 flex-col gap-4 rounded-lg border bg-card p-4 lg:scroll-mt-24"
       >
+        {/* Chấm bước: rộng cố định, cuộn ngang được; bước đang chọn tự cuộn vào giữa khung. */}
         <ol
-          className="flex flex-wrap items-center gap-1.5"
+          ref={chipsRef}
+          className="-mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label={t`Các bước`}
         >
           {steps.map((label, i) => (
-            <li key={label} className="flex shrink-0 items-center gap-1.5">
+            <li key={label} className="shrink-0">
               <button
                 type="button"
+                data-step={i}
                 aria-current={i === step ? "step" : undefined}
                 onClick={() => onStep(i)}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm",
+                  "inline-flex min-h-9 w-36 items-center gap-1.5 rounded-full border px-3 text-sm",
                   i === step
                     ? "border-primary bg-primary text-primary-foreground"
                     : i < step
@@ -127,10 +144,10 @@ export function CardDesignerShell({
                       : "text-muted-foreground hover:border-primary",
                 )}
               >
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-background/20 text-xs font-semibold">
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-background/20 text-xs font-semibold">
                   {i + 1}
                 </span>
-                {label}
+                <span className="min-w-0 truncate">{label}</span>
               </button>
             </li>
           ))}

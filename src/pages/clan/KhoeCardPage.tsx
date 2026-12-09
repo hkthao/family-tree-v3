@@ -7,6 +7,8 @@ import { getOrCreateGeneralInviteUrl } from "@/components/community/inviteLink";
 import { IconArrowLeft, IconSparkles } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { parseKhoeSeed } from "@/lib/cards/khoeSeed";
@@ -62,8 +64,21 @@ export default function KhoeCardPage() {
     retry: false,
   });
 
-  const tabs: [Mode, string][] = [["share", t`Thiệp khoe / giới thiệu`]];
-  if (isMember) tabs.push(["invite", t`Mời người thân góp`]);
+  // Một trình thiết kế duy nhất: loại thiệp (khoe / mời góp) chọn bằng ô ở đầu bước 1, không còn hai tab.
+  const typeSlot = isMember ? (
+    <div className="min-w-0 space-y-1.5">
+      <Label htmlFor="card-type">{t`Bạn muốn làm gì?`}</Label>
+      <Select
+        id="card-type"
+        icon={<IconSparkles />}
+        value={mode}
+        onChange={(e) => setMode(e.target.value as Mode)}
+      >
+        <option value="share">{t`Khoe, giới thiệu dòng họ`}</option>
+        <option value="invite">{t`Mời người thân góp thông tin`}</option>
+      </Select>
+    </div>
+  ) : null;
 
   return (
     <div className="space-y-4">
@@ -81,33 +96,13 @@ export default function KhoeCardPage() {
         />
       </div>
 
-      {tabs.length > 1 && (
-        <div
-          role="tablist"
-          aria-label={t`Loại thiệp`}
-          className="flex gap-5 overflow-x-auto border-b"
-        >
-          {tabs.map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={mode === k}
-              onClick={() => setMode(k)}
-              className={`min-h-11 whitespace-nowrap border-b-2 px-1 text-sm ${mode === k ? "border-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-
       {mode === "share" && (
         <KhoeCardEditor
           clanId={clan.id}
           clanName={clan.name}
           seed={seed}
           members={members}
+          typeSlot={typeSlot}
         />
       )}
       {mode === "invite" &&
@@ -118,13 +113,18 @@ export default function KhoeCardPage() {
             clanName={clan.name}
             url={inviteUrl.data}
             variants={["chung", "camon"]}
+            typeSlot={typeSlot}
           />
         ) : (
-          <p className="p-6 text-center text-muted-foreground">
-            {inviteUrl.isError
-              ? t`Không tạo được link mời góp. Hãy thử lại sau.`
-              : t`Đang chuẩn bị link mời góp…`}
-          </p>
+          // Chưa có link mời góp: vẫn giữ ô chọn loại để người dùng quay lại được.
+          <div className="max-w-md space-y-4 rounded-lg border bg-card p-4">
+            {typeSlot}
+            <p className="text-center text-muted-foreground">
+              {inviteUrl.isError
+                ? t`Không tạo được link mời góp. Hãy thử lại sau.`
+                : t`Đang chuẩn bị link mời góp…`}
+            </p>
+          </div>
         ))}
     </div>
   );

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import {
   CardDesignerShell,
@@ -85,6 +85,7 @@ export function InviteCardBody({
   variants,
   context,
   layout = "drawer",
+  typeSlot,
 }: {
   open: boolean;
   clanId: string;
@@ -96,6 +97,8 @@ export function InviteCardBody({
   context?: InviteContext;
   /** "drawer": trong ngăn kéo (ảnh cố định ở trên, cột mẫu bên cạnh). "page": trang riêng, cùng khung với các trình thiết kế thiệp khác (CardDesignerShell). */
   layout?: "drawer" | "page";
+  /** Chỉ dạng trang: ô chọn loại thiệp (Khoe / Mời góp) do trang cấp, đặt ở đầu bước 1. */
+  typeSlot?: ReactNode;
 }) {
   const toast = useToast();
   const exportRef = useRef<HTMLDivElement>(null);
@@ -433,6 +436,7 @@ export function InviteCardBody({
     <>
       {step === 1 && (
         <div className="space-y-4">
+          {layout === "page" && typeSlot}
           <div className={gridCls}>
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="inv-format">{t`Khổ ảnh`}</Label>
@@ -621,7 +625,7 @@ export function InviteCardBody({
   );
 
   if (layout === "page") {
-    const PAGE_STEPS = [t`Chọn kiểu`, t`Tuỳ chỉnh`, t`Chia sẻ`];
+    const PAGE_STEPS = [t`Kiểu thiệp`, t`Nội dung`, t`Gửi`];
     return (
       <CardDesignerShell
         steps={PAGE_STEPS}
