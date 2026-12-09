@@ -19,6 +19,8 @@ interface Props {
   onOpenEvent?: (eventId: string) => void;
   /** Trang dòng họ công khai: không dẫn sang trang người trong app. */
   readOnly?: boolean;
+  /** Bấm một sự kiện trong ngày để xem chi tiết (cả ở chế độ chỉ xem). */
+  onOpenDetail?: (ev: UpcomingEvent) => void;
 }
 
 const VN_MONTHS = [
@@ -96,6 +98,7 @@ export function EventsCalendar({
   clanId,
   onOpenEvent,
   readOnly,
+  onOpenDetail,
 }: Props) {
   const today = useMemo(() => new Date(), []);
   const todayIso = isoOf(today);
@@ -319,7 +322,18 @@ export function EventsCalendar({
               );
               return (
                 <li key={e.key}>
-                  {e.eventId && onOpenEvent && !readOnly ? (
+                  {onOpenDetail ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPanelOpen(false);
+                        onOpenDetail(e);
+                      }}
+                      className="block w-full text-left"
+                    >
+                      {inner}
+                    </button>
+                  ) : e.eventId && onOpenEvent && !readOnly ? (
                     <button
                       type="button"
                       onClick={() => {

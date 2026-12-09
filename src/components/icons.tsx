@@ -168,13 +168,13 @@ export function IconChevronUp(p: IconProps) {
 }
 
 export function IconGrave(p: IconProps) {
-  // Headstone: rounded-top slab on a base.
+  // Bia đá truyền thống: vòm tròn, có dòng chữ dọc và chân đế, dựng trên gò đất. Vẽ choán gần hết khung 24x24.
   return (
     <Svg {...p}>
-      <path d="M7 21V8a5 5 0 0 1 10 0v13" />
-      <line x1="5" y1="21" x2="19" y2="21" />
-      <line x1="12" y1="10" x2="12" y2="15" />
-      <line x1="9.5" y1="12.5" x2="14.5" y2="12.5" />
+      <path d="M6.5 16V7.5a5.5 5.5 0 0 1 11 0V16" />
+      <path d="M12 7.5v5.5" />
+      <path d="M4 16h16" />
+      <path d="M1.5 22c1.5-3.8 4.5-6 10.5-6s9 2.2 10.5 6" />
     </Svg>
   );
 }

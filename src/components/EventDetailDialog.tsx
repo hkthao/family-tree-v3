@@ -4,12 +4,12 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 
 import {
-  IconCalendar,
   IconMapPin,
   IconSparkles,
   IconUser,
   IconX,
 } from "@/components/icons";
+import { EventDetailBody } from "@/components/EventDetailBody";
 import { ShareCardDialog } from "@/components/ShareCardDialog";
 import { Button } from "@/components/ui/button";
 import { eventWhenText } from "@/lib/eventWhen";
@@ -81,51 +81,40 @@ export function EventDetailDialog({
           </button>
         </header>
 
-        <div className="p-5 space-y-4">
-          <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              {EVENT_TYPE_LABEL[event.event_type] ?? t`Sự kiện`}
-            </p>
-            <h3 className="text-xl font-semibold mt-0.5">{event.title}</h3>
-          </div>
-
-          <div className="flex items-start gap-2 text-sm">
-            <IconCalendar className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
-            <span>{cardDate}</span>
-          </div>
-
-          {event.notes && (
-            <p className="text-sm whitespace-pre-wrap leading-relaxed">
-              {event.notes}
-            </p>
-          )}
-
-          <div className="flex flex-col gap-1.5">
-            {event.related_person_id && (
-              <Link
-                to={`/clans/${clanId}/people/${event.related_person_id}`}
-                className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-                onClick={onClose}
-              >
-                <IconUser className="h-4 w-4" /> {t`Người liên quan`}
-              </Link>
-            )}
-            {event.resting_place_id && (
-              <Link
-                to={`/clans/${clanId}/graves/${event.resting_place_id}`}
-                className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-                onClick={onClose}
-              >
-                <IconMapPin className="h-4 w-4" /> {t`Nơi an nghỉ liên quan`}
-              </Link>
-            )}
-          </div>
-
-          <div className="pt-1">
-            <Button className="w-full" onClick={() => setCardOpen(true)}>
-              <IconSparkles className="h-4 w-4 mr-1.5" /> {t`Tạo thiệp chia sẻ`}
-            </Button>
-          </div>
+        <div className="p-5">
+          <EventDetailBody
+            kicker={EVENT_TYPE_LABEL[event.event_type] ?? t`Sự kiện`}
+            title={event.title}
+            dateLines={[cardDate]}
+            notes={event.notes}
+            links={
+              <>
+                {event.related_person_id && (
+                  <Link
+                    to={`/clans/${clanId}/people/${event.related_person_id}`}
+                    className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                    onClick={onClose}
+                  >
+                    <IconUser className="h-4 w-4" /> {t`Người liên quan`}
+                  </Link>
+                )}
+                {event.resting_place_id && (
+                  <Link
+                    to={`/clans/${clanId}/graves/${event.resting_place_id}`}
+                    className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                    onClick={onClose}
+                  >
+                    <IconMapPin className="h-4 w-4" /> {t`Nơi an nghỉ liên quan`}
+                  </Link>
+                )}
+              </>
+            }
+            footer={
+              <Button className="w-full" onClick={() => setCardOpen(true)}>
+                <IconSparkles className="h-4 w-4 mr-1.5" /> {t`Tạo thiệp chia sẻ`}
+              </Button>
+            }
+          />
         </div>
       </div>
 

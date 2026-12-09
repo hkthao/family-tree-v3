@@ -2,6 +2,7 @@
  * Gọi `share-view?part=…` cho trang dòng họ (docs/plan-trang-dong-ho.md, mục 3). Cùng kiểu truy cập với
  * fetchShareView: link token (`?token=`) hoặc dòng họ công khai (`?clan=`), không cần đăng nhập.
  */
+import type { RESTING_PLACE_KIND_LABEL, RESTING_PLACE_STATUS_LABEL } from "./restingPlaces";
 
 export interface SiteAccess {
   token?: string;
@@ -183,13 +184,36 @@ export const siteAssetUrl = (u: string | null | undefined): string | null =>
 export const fetchSiteInfo = (a: SiteAccess) => fetchSitePart<SiteInfo>(a, "info");
 export const fetchSiteStats = (a: SiteAccess) => fetchSitePart<SiteStats>(a, "stats");
 
-export const fetchSiteHeritage = async (a: SiteAccess, p: { page?: number; per?: number; category?: string } = {}) => {
+export const fetchSiteHeritage = async (a: SiteAccess, p: { page?: number; per?: number; category?: string; q?: string } = {}) => {
   const r = await fetchSitePart<SitePage<SiteHeritageItem>>(a, "heritage", p);
   return { ...r, items: r.items.map((h) => ({ ...h, photo_url: siteAssetUrl(h.photo_url) })) };
 };
 
-export const fetchSiteGraves = (a: SiteAccess, p: { page?: number; per?: number; kind?: string } = {}) =>
+export const fetchSiteGraves = (a: SiteAccess, p: { page?: number; per?: number; kind?: string; q?: string } = {}) =>
   fetchSitePart<SitePage<SiteGrave>>(a, "graves", p);
+
+export interface SiteGraveDetail {
+  id: string;
+  kind: keyof typeof RESTING_PLACE_KIND_LABEL;
+  name: string | null;
+  location_name: string | null;
+  status: keyof typeof RESTING_PLACE_STATUS_LABEL;
+  built_year: number | null;
+  material: string | null;
+  orientation: string | null;
+  notes: string | null;
+  updated_at: string;
+  cemetery_name: string | null;
+  /** Chỉ người ĐÃ MẤT. Không toạ độ / địa chỉ. */
+  occupants: { id: string; full_name: string; gender: "M" | "F"; generation: number | null; is_root: boolean; note: string | null }[];
+  relocations: { id: string; from_label: string | null; moved_on: string | null; note: string | null }[];
+  photos: { id: string; caption: string | null; url: string }[];
+}
+
+export const fetchSiteGrave = async (a: SiteAccess, id: string): Promise<SiteGraveDetail> => {
+  const r = await fetchSitePart<SiteGraveDetail>(a, "grave", { id });
+  return { ...r, photos: r.photos.map((p) => ({ ...p, url: siteAssetUrl(p.url) as string })) };
+};
 
 export const fetchSiteHonor = (a: SiteAccess, p: { page?: number; per?: number; category?: string } = {}) =>
   fetchSitePart<SitePage<SiteHonor>>(a, "honor", p);
@@ -227,12 +251,15 @@ export interface SiteHeritageDetail {
   title: string;
   summary: string | null;
   body: string | null;
+  /** Bài chia đoạn (có tiêu đề); rỗng = dùng `body`. */
+  sections?: { heading?: string | null; body: string }[];
+  updated_at?: string | null;
   location_name: string | null;
   built_year: number | null;
   photo_urls: string[];
   audios: { url: string; duration_sec: number | null }[];
   videos: { url: string }[];
-  people: { full_name: string; gender: "M" | "F"; role_note: string | null }[];
+  people: { full_name: string; gender: "M" | "F"; generation?: number | null; is_root?: boolean; is_living?: boolean; role_note: string | null }[];
 }
 
 export const fetchSiteHeritageItem = async (a: SiteAccess, id: string): Promise<SiteHeritageDetail> => {

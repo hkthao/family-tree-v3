@@ -32,6 +32,8 @@ interface Props {
    * không "Xem ngày →" — vì người xem không ở trong app của dòng họ.
    */
   readOnly?: boolean;
+  /** Bấm cả dòng để xem chi tiết (hoạt động cả ở chế độ chỉ xem — trang dòng họ công khai mở ngăn kéo). */
+  onOpenDetail?: (ev: UpcomingEvent) => void;
 }
 
 /** Lớp màu cho nhãn "Còn N ngày" theo độ gấp. */
@@ -57,6 +59,7 @@ export function UpcomingEventRow({
   onOpenEvent,
   onCreateCard,
   readOnly,
+  onOpenDetail,
 }: Props) {
   const renderThiep = (full?: boolean) =>
     onCreateCard && !readOnly ? (
@@ -86,6 +89,12 @@ export function UpcomingEventRow({
   const canChi = getCanChiForSolarDate(event.date);
 
   const wrap = (node: ReactNode, className = "block h-full") => {
+    if (onOpenDetail)
+      return (
+        <button type="button" onClick={() => onOpenDetail(event)} className={className}>
+          {node}
+        </button>
+      );
     if (readOnly) return <div className={className}>{node}</div>;
     // Sự kiện của dòng họ (có eventId) → mở chi tiết sự kiện.
     if (event.eventId && onOpenEvent)
@@ -237,7 +246,7 @@ export function UpcomingEventRow({
   );
 }
 
-function kindLabel(k: UpcomingEvent["kind"]): string {
+export function kindLabel(k: UpcomingEvent["kind"]): string {
   switch (k) {
     case "birthday":
       return t`Sinh nhật`;

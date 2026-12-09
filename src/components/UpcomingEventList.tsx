@@ -13,6 +13,7 @@ export function UpcomingEventList({
   readOnly,
   onOpenEvent,
   onCreateCard,
+  onOpenDetail,
 }: {
   events: UpcomingEvent[];
   clanId: string;
@@ -21,6 +22,7 @@ export function UpcomingEventList({
   readOnly?: boolean;
   onOpenEvent?: (eventId: string) => void;
   onCreateCard?: (ev: UpcomingEvent) => void;
+  onOpenDetail?: (ev: UpcomingEvent) => void;
 }) {
   return (
     <ul
@@ -37,6 +39,7 @@ export function UpcomingEventList({
             readOnly={readOnly}
             onOpenEvent={onOpenEvent}
             onCreateCard={onCreateCard}
+            onOpenDetail={onOpenDetail}
           />
         </li>
       ))}

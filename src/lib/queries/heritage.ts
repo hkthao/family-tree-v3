@@ -193,6 +193,8 @@ export interface HeritagePersonLink {
   full_name: string;
   gender: "M" | "F";
   is_living: boolean;
+  generation: number | null;
+  is_root: boolean;
   role_note: string | null;
 }
 
@@ -272,7 +274,7 @@ export async function getHeritageItem(
     .select(
       `${COLS},
        heritage_media!heritage_media_item_id_fkey(id, kind, path, external_url, caption, sort, bytes, duration_sec),
-       heritage_people(id, role_note, person:persons(id, full_name, gender, is_living))`,
+       heritage_people(id, role_note, person:persons(id, full_name, gender, is_living, generation, is_root))`,
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -288,7 +290,7 @@ export async function getHeritageItem(
   });
   const people: HeritagePersonLink[] = (heritage_people ?? [])
     .map((l) => {
-      const p = (l as { person: { id: string; full_name: string; gender: "M" | "F"; is_living: boolean } | null }).person;
+      const p = (l as { person: { id: string; full_name: string; gender: "M" | "F"; is_living: boolean; generation: number | null; is_root: boolean } | null }).person;
       if (!p) return null;
       return {
         link_id: l.id as string,
@@ -296,6 +298,8 @@ export async function getHeritageItem(
         full_name: p.full_name,
         gender: p.gender,
         is_living: p.is_living,
+        generation: p.generation,
+        is_root: p.is_root,
         role_note: (l.role_note as string | null) ?? null,
       };
     })

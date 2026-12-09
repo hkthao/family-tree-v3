@@ -23,6 +23,7 @@ const fetchSitePost = vi.fn();
 const fetchSiteInfo = vi.fn();
 const fetchSiteHeritage = vi.fn();
 const fetchSiteGraves = vi.fn();
+const fetchSiteGrave = vi.fn();
 const fetchSiteHonor = vi.fn();
 const fetchSiteEvents = vi.fn();
 const fetchSiteHeritageItem = vi.fn();
@@ -42,6 +43,7 @@ vi.mock("@/lib/queries/site-parts", async (orig) => ({
   fetchSiteInfo: (...a: unknown[]) => fetchSiteInfo(...a),
   fetchSiteHeritage: (...a: unknown[]) => fetchSiteHeritage(...a),
   fetchSiteGraves: (...a: unknown[]) => fetchSiteGraves(...a),
+  fetchSiteGrave: (...a: unknown[]) => fetchSiteGrave(...a),
   fetchSiteHonor: (...a: unknown[]) => fetchSiteHonor(...a),
   fetchSiteEvents: (...a: unknown[]) => fetchSiteEvents(...a),
   fetchSiteHeritageItem: (...a: unknown[]) => fetchSiteHeritageItem(...a),
@@ -610,6 +612,41 @@ describe("các trang danh sách", () => {
     expect(screen.queryByRole("link", { name: /Trần Thừa/ })).toBeNull();
   });
 
+  it("Sự kiện: tìm không dấu lọc danh sách; bấm một mục mở ngăn kéo có link trang riêng; /su-kien/<mã> mở trang chi tiết", async () => {
+    fetchShareView.mockResolvedValue(payload({ site_sections: ["events"] }));
+    fetchSiteEvents.mockResolvedValue({
+      items: [
+        { id: "e1", title: "Họp họ cuối năm", event_type: "reunion", date_solar: null, lunar_month: 12, lunar_day: 20, lunar_is_leap: false, is_yearly: true, related_person_id: null, notes: "Mang theo ảnh gia đình" },
+        { id: "e2", title: "Tảo mộ đầu xuân", event_type: "tomb_visit", date_solar: null, lunar_month: 1, lunar_day: 10, lunar_is_leap: false, is_yearly: true, related_person_id: null, notes: null },
+      ],
+    });
+    renderAt("/share/tok/su-kien");
+    fireEvent.click(await screen.findByRole("button", { name: /Danh sách/ }));
+    expect(await screen.findByText("Tảo mộ đầu xuân")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("searchbox", { name: "Tìm sự kiện và ngày giỗ" }), { target: { value: "hop ho" } });
+    await waitFor(() => expect(screen.queryByText("Tảo mộ đầu xuân")).toBeNull());
+    fireEvent.click(screen.getByText("Họp họ cuối năm"));
+    expect(await screen.findByRole("complementary")).toBeInTheDocument();
+    expect(screen.getByText("Mang theo ảnh gia đình")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Mở trang riêng/ })).toHaveAttribute("href", expect.stringContaining("/su-kien/custom~e1"));
+    cleanup();
+    renderAt("/share/tok/su-kien/custom~e1");
+    expect(await screen.findByText("Mang theo ảnh gia đình")).toBeInTheDocument();
+  });
+
+  it("Sự kiện: danh sách chia trang, có nút Trang sau", async () => {
+    fetchShareView.mockResolvedValue(payload({ site_sections: ["events"] }));
+    fetchSiteEvents.mockResolvedValue({
+      items: Array.from({ length: 30 }, (_, i) => ({ id: `x${i}`, title: `Dịp số ${i}`, event_type: "custom", date_solar: null, lunar_month: (i % 12) + 1, lunar_day: 5, lunar_is_leap: false, is_yearly: true, related_person_id: null, notes: null })),
+    });
+    renderAt("/share/tok/su-kien");
+    fireEvent.click(await screen.findByRole("button", { name: /Danh sách/ }));
+    const next = await screen.findByRole("button", { name: "Trang sau" });
+    expect(document.querySelectorAll("ul > li").length).toBeLessThanOrEqual(12);
+    fireEvent.click(next);
+    expect(await screen.findByRole("button", { name: "Trang trước" })).toBeInTheDocument();
+  });
+
   it("Di sản: thẻ trỏ tới trang chi tiết; chọn loại gọi lại với category", async () => {
     fetchSiteHeritage.mockResolvedValue(
       page([
@@ -634,6 +671,14 @@ describe("các trang danh sách", () => {
         { page: 1, per: 12, category: "custom" },
       ),
     );
+  });
+
+  it("Di sản: gõ vào ô tìm kiếm gọi máy chủ với q", async () => {
+    fetchSiteHeritage.mockResolvedValue(page([]));
+    renderAt("/share/tok/di-san");
+    fireEvent.change(await screen.findByRole("searchbox", { name: "Tìm di sản" }), { target: { value: "đền" } });
+    await waitFor(() => expect(fetchSiteHeritage).toHaveBeenLastCalledWith({ token: "tok" }, expect.objectContaining({ q: "đền" })));
+    expect(await screen.findByText("Không tìm thấy di sản nào khớp.")).toBeInTheDocument();
   });
 
   it("Di sản: giá trị lọc lạ trên URL bị bỏ, không gửi lên máy chủ", async () => {
@@ -1088,17 +1133,60 @@ describe("hồ sơ người + đo lượt xem", () => {
       expect(menuLabels().length).toBeGreaterThan(1);
     });
 
-    it("QR mộ /mo-phan/<id> mở mục Mộ phần, không bị đưa về trang chủ", async () => {
-      fetchSiteGraves.mockResolvedValue({
-        items: [
-          { id: "g1", kind: "grave", name: "Thọ Lăng", location_name: null, status: "existing", built_year: null, occupants: [] },
-        ],
-        page: 1,
-        per: 4,
-        total: 1,
+    it("QR mộ /mo-phan/<id> mở chi tiết nơi an nghỉ (không toạ độ / địa chỉ), không bị đưa về trang chủ", async () => {
+      fetchSiteGrave.mockResolvedValue({
+        id: "g1",
+        kind: "grave",
+        name: "Thọ Lăng",
+        location_name: "hương Tinh Cương",
+        status: "existing",
+        built_year: 1230,
+        material: "đá",
+        orientation: null,
+        notes: null,
+        updated_at: "2026-01-01T00:00:00Z",
+        cemetery_name: null,
+        occupants: [{ id: "o1", full_name: "Trần Thừa", gender: "M", note: null }],
+        relocations: [],
+        photos: [],
       });
       renderAt("/share/tok/mo-phan/g1");
-      expect(await screen.findByText("Thọ Lăng")).toBeInTheDocument();
+      expect(await screen.findAllByText("Thọ Lăng")).not.toHaveLength(0);
+      expect(screen.getAllByText("Trần Thừa").length).toBeGreaterThan(0);
+      expect(screen.queryByText(/Chỉ đường/)).toBeNull();
+      expect(fetchSiteGrave).toHaveBeenCalledWith({ token: "tok" }, "g1");
+    });
+
+    it("danh sách mộ: gõ vào ô tìm kiếm thì gọi máy chủ với q (sau khi dừng gõ)", async () => {
+      fetchSiteGraves.mockResolvedValue({ items: [], page: 1, per: 12, total: 0 });
+      renderAt("/share/tok/mo-phan");
+      const box = await screen.findByRole("searchbox", { name: "Tìm nơi an nghỉ" });
+      fireEvent.change(box, { target: { value: "Thừa" } });
+      await waitFor(() => expect(fetchSiteGraves).toHaveBeenLastCalledWith({ token: "tok" }, expect.objectContaining({ q: "Thừa", page: 1 })));
+      expect(await screen.findByText("Không tìm thấy nơi an nghỉ nào khớp.")).toBeInTheDocument();
+    });
+
+    it("danh sách mộ: bấm một mục mở ngăn kéo chi tiết, bấm mục khác đổi nội dung, có link trang riêng", async () => {
+      const mk = (id: string, name: string) => ({ id, kind: "grave", name, location_name: null, status: "existing", built_year: null, material: null, orientation: null, notes: null, updated_at: "2026-01-01T00:00:00Z", cemetery_name: null, occupants: [], relocations: [], photos: [] });
+      fetchSiteGraves.mockResolvedValue({
+        items: [
+          { id: "g1", kind: "grave", name: "Lăng Một", location_name: null, status: "existing", built_year: null, occupants: [] },
+          { id: "g2", kind: "grave", name: "Lăng Hai", location_name: null, status: "existing", built_year: null, occupants: [] },
+        ],
+        page: 1,
+        per: 12,
+        total: 2,
+      });
+      fetchSiteGrave.mockImplementation((_a: unknown, id: string) => Promise.resolve(mk(id, id === "g1" ? "Lăng Một" : "Lăng Hai")));
+      renderAt("/share/tok/mo-phan");
+      fireEvent.click(await screen.findByRole("button", { name: /Xem chi tiết Lăng Một/ }));
+      expect(await screen.findByRole("complementary")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /Mở trang riêng/ })).toHaveAttribute("href", expect.stringContaining("/mo-phan/g1"));
+      fireEvent.click(screen.getByRole("button", { name: /Xem chi tiết Lăng Hai/ }));
+      await waitFor(() => expect(fetchSiteGrave).toHaveBeenLastCalledWith({ token: "tok" }, "g2"));
+      expect(screen.getByRole("link", { name: /Mở trang riêng/ })).toHaveAttribute("href", expect.stringContaining("/mo-phan/g2"));
+      fireEvent.keyDown(window, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("complementary")).toBeNull());
     });
   });
 

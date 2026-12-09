@@ -1,19 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
-  Article,
   ArticleActionBar,
-  ArticleFactBox,
-  ArticleFigure,
-  ArticleHeader,
-  ArticleList,
   ArticleSection,
-  ArticleToc,
 } from "@/components/Article";
+import { personMetaLine } from "@/lib/personMeta";
+import { HeritageArticle } from "@/components/HeritageArticle";
 import { PanelLink } from "@/components/panel/PanelLink";
-import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PersonViewLink } from "@/components/panel/PersonViewLink";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -21,7 +16,6 @@ import {
   IconCamera,
   IconCheck,
   IconLink,
-  IconMapPin,
   IconMicrophone,
   IconPencil,
   IconPlay,
@@ -33,7 +27,6 @@ import {
   IconX,
 } from "@/components/icons";
 import { ImageLightbox, type LightboxImage } from "@/components/ImageLightbox";
-import { PersonAvatar } from "@/components/PersonAvatar";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { ShareCardDialog } from "@/components/ShareCardDialog";
 import type { CardGenre } from "@/lib/cards/types";
@@ -43,7 +36,6 @@ import { DrawerViewActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
-import { formatDate } from "@/lib/formatDate";
 import {
   canEditClan,
   isClanAdmin,
@@ -68,7 +60,6 @@ import {
   formatBytes,
   getHeritageItem,
   heritageDirectionsUrl,
-  HERITAGE_CATEGORY_LABEL,
   HERITAGE_CLAN_QUOTA_BYTES,
   removeMedia,
   setCoverMedia,
@@ -89,20 +80,6 @@ function fmtDuration(sec: number | null): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
-}
-
-/** Hiện trong ngăn kéo XEM (thay cho form khoá ô): lấy id từ đây, bỏ breadcrumb, xoá xong thì đóng ngăn kéo. */
-const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
-
-/** Nội dung di sản là Markdown (AI/MCP và trang dòng họ đều ghi ## tiêu đề, danh sách). */
-function HeritageMarkdown({ source }: { source: string }) {
-  return (
-    <Suspense fallback={<p className="text-muted-foreground">…</p>}>
-      <div className="site-prose break-words">
-        <MarkdownView source={normalizePostMarkdown(source)} />
-      </div>
-    </Suspense>
-  );
 }
 
 export interface EmbeddedHeritage {
@@ -740,8 +717,6 @@ export default function HeritageDetail({
     </>
   );
 
-  const secId = (i: number) => `hsec-${i}`;
-  const updated = formatDate(item.updated_at);
 
   return (
     <div className="space-y-3">
@@ -755,117 +730,49 @@ export default function HeritageDetail({
         />
       )}
 
-      {/* Dạng bài báo: không bọc thẻ — chuyên mục, tít, sapo, ảnh lớn, thân bài, hộp thông tin, tư liệu. */}
-      <Article>
-        <ArticleHeader
-          kicker={HERITAGE_CATEGORY_LABEL[item.category]}
-          title={item.title}
-          deck={item.summary}
-          meta={[
-            // Mục "nơi" đã có hộp Thông tin (nơi, năm lập) — dòng thông tin không lặp lại.
-            item.category === "place" ? null : item.location_name,
-            item.category !== "place" && item.built_year
-              ? t`Lập năm ${item.built_year}`
-              : null,
-            updated ? t`Cập nhật ${updated}` : null,
-          ]}
-        />
-
-        {cover && coverSrc && (
-          <ArticleFigure
-            src={coverSrc}
-            alt={cover.caption ?? item.title}
-            caption={cover.caption}
-            onOpen={() => setLightboxIdx(lightboxIndexOf(cover))}
-            openLabel={t`Xem ảnh lớn`}
-          />
-        )}
-
-        {sections.length >= 3 && (
-          <ArticleToc
-            label={t`Trong bài này`}
-            items={sections.map((s, i) => ({
-              id: secId(i),
-              title: s.heading || t`Đoạn ${i + 1}`,
-            }))}
-          />
-        )}
-
-        {/* Kiểu cũ: 1 ô body (khi chưa chia đoạn). Kiểu mới: nhiều đoạn, hiện đầy đủ — không bắt bấm mở. */}
-        {sections.length === 0 && item.body && (
-          <ArticleSection>
-            <HeritageMarkdown source={item.body} />
-          </ArticleSection>
-        )}
-        {sections.map((s, i) => (
-          <ArticleSection
-            key={i}
-            id={secId(i)}
-            title={
-              s.heading || (sections.length > 1 ? t`Đoạn ${i + 1}` : undefined)
-            }
-          >
-            <HeritageMarkdown source={s.body} />
-          </ArticleSection>
-        ))}
-
-        {/* Thông tin nơi (place) */}
-        {item.category === "place" && (
-          <ArticleFactBox
-            title={t`Thông tin`}
-            rows={[
-              { label: t`Ở đâu`, value: item.location_name },
-              { label: t`Địa chỉ`, value: item.address },
-              {
-                label: t`Lập / xây năm`,
-                value: item.built_year ? String(item.built_year) : null,
-              },
-            ]}
-            footer={
-              dir && (
-                <Button size="sm" variant="outline" asChild>
-                  <a href={dir} target="_blank" rel="noopener noreferrer">
-                    <IconMapPin className="h-4 w-4 mr-1" /> {t`Chỉ đường`}
-                  </a>
-                </Button>
-              )
-            }
-          />
-        )}
-
-        {/* Người liên quan */}
-        {item.people.length > 0 && (
-          <ArticleSection
-            title={t`Người liên quan`}
-            aside={String(item.people.length)}
-          >
-            <ArticleList>
-              {item.people.map((p) => (
-                <li key={p.link_id}>
-                  <PersonViewLink
-                    inPanel={!!embedded}
-                    personId={p.person_id}
-                    to={`/clans/${clan.id}/people/${p.person_id}`}
-                    className="flex items-center gap-3 py-2.5 transition-colors hover:text-primary"
-                  >
-                    <PersonAvatar gender={p.gender} photoUrl={null} size={36} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{p.full_name}</p>
-                      {p.role_note && (
-                        <p className="truncate text-sm text-muted-foreground">
-                          {p.role_note}
-                        </p>
-                      )}
-                    </div>
-                  </PersonViewLink>
-                </li>
-              ))}
-            </ArticleList>
-          </ArticleSection>
-        )}
-
-        {mediaBlock}
-      </Article>
+      <HeritageArticle
+        data={{
+          category: item.category,
+          title: item.title,
+          summary: item.summary,
+          body: item.body,
+          sections,
+          location_name: item.location_name,
+          address: item.address,
+          built_year: item.built_year,
+          updated_at: item.updated_at,
+          directionsUrl: dir,
+          people: item.people.map((p) => ({
+            key: p.link_id,
+            personId: p.person_id,
+            full_name: p.full_name,
+            gender: p.gender,
+            role_note: p.role_note,
+            meta: personMetaLine(p, clan.generation_offset),
+          })),
+        }}
+        slots={{
+          cover:
+            cover && coverSrc
+              ? {
+                  src: coverSrc,
+                  caption: cover.caption,
+                  onOpen: () => setLightboxIdx(lightboxIndexOf(cover)),
+                }
+              : undefined,
+          wrapPerson: (p, content) => (
+            <PersonViewLink
+              inPanel={!!embedded}
+              personId={p.personId!}
+              to={`/clans/${clan.id}/people/${p.personId}`}
+              className="flex items-center gap-3 py-2.5 transition-colors hover:text-primary"
+            >
+              {content}
+            </PersonViewLink>
+          ),
+          media: mediaBlock,
+        }}
+      />
 
       <QrCodeModal
         open={qr.open}

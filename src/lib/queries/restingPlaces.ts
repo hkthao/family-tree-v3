@@ -91,6 +91,8 @@ export interface OccupantBrief {
   full_name: string;
   gender: "M" | "F";
   is_living: boolean;
+  generation: number | null;
+  is_root: boolean;
   note: string | null;
 }
 export interface RestingPlacePhoto {
@@ -166,7 +168,7 @@ export async function getRestingPlace(
     .from("resting_places")
     .select(
       `${COLS},
-       resting_place_occupants(id, note, person:persons(id, full_name, gender, is_living)),
+       resting_place_occupants(id, note, person:persons(id, full_name, gender, is_living, generation, is_root)),
        resting_place_photos(id, path, caption, sort),
        resting_place_relocations(id, from_label, moved_on, note),
        cemetery:cemeteries(name)`,
@@ -181,7 +183,7 @@ export async function getRestingPlace(
   // deno-lint shape: person may be object or null
   const occupants: OccupantBrief[] = (resting_place_occupants ?? [])
     .map((o) => {
-      const p = (o as { person: { id: string; full_name: string; gender: "M" | "F"; is_living: boolean } | null }).person;
+      const p = (o as { person: { id: string; full_name: string; gender: "M" | "F"; is_living: boolean; generation: number | null; is_root: boolean } | null }).person;
       if (!p) return null;
       return {
         occupant_id: o.id as string,
@@ -189,6 +191,8 @@ export async function getRestingPlace(
         full_name: p.full_name,
         gender: p.gender,
         is_living: p.is_living,
+        generation: p.generation,
+        is_root: p.is_root,
         note: (o.note as string | null) ?? null,
       };
     })

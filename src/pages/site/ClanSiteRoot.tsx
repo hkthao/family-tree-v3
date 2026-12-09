@@ -37,6 +37,8 @@ const SiteOccasions = lazy(() => import("./SiteOccasions"));
 const SiteTimeline = lazy(() => import("./SiteTimeline"));
 const SiteHeritage = lazy(() => import("./SiteHeritage"));
 const SiteHeritageItem = lazy(() => import("./SiteHeritageItem"));
+const SiteEventItem = lazy(() => import("./SiteEventItem"));
+const SiteGraveItem = lazy(() => import("./SiteGraveItem"));
 const SiteGraves = lazy(() => import("./SiteGraves"));
 const SiteHonor = lazy(() => import("./SiteHonor"));
 const SiteContribute = lazy(() => import("./SiteContribute"));
@@ -153,6 +155,10 @@ export default function ClanSiteRoot() {
               element={guard("board", <SitePost />)}
             />
             <Route
+              path={`${SITE_PAGE_PATH.events}/:ref`}
+              element={guard("events", <SiteEventItem />)}
+            />
+            <Route
               path={SITE_PAGE_PATH.events}
               element={guard("events", <SiteEvents />)}
             />
@@ -176,10 +182,10 @@ export default function ClanSiteRoot() {
               path={SITE_PAGE_PATH.graves}
               element={guard("graves", <SiteGraves />)}
             />
-            {/* QR tại mộ: /mo-phan/<id> mở mục Mộ phần (cùng trang với link chia sẻ). */}
+            {/* Chi tiết một nơi an nghỉ; QR tại mộ cũng trỏ về đây: /mo-phan/<id>. */}
             <Route
               path={`${SITE_PAGE_PATH.graves}/:restingPlaceId`}
-              element={guard("graves", <SiteGraves />)}
+              element={guard("graves", <SiteGraveItem />)}
             />
             <Route
               path={SITE_PAGE_PATH.honor}

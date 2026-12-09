@@ -1,28 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import {
-  Article,
   ArticleActionBar,
-  ArticleFactBox,
-  ArticleFigure,
-  ArticleHeader,
-  ArticleList,
-  ArticleProse,
   ArticleSection,
 } from "@/components/Article";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ImageLightbox } from "@/components/ImageLightbox";
+import { personMetaLine } from "@/lib/personMeta";
+import { RestingPlaceArticle, type RestingPlaceArticleData } from "@/components/RestingPlaceArticle";
 import { PersonViewLink } from "@/components/panel/PersonViewLink";
 import { useConfirm } from "@/components/ConfirmDialog";
 import {
   IconBell,
   IconCalendar,
   IconCheck,
-  IconGrave,
   IconMapPin,
   IconPencil,
   IconPlus,
@@ -31,7 +25,6 @@ import {
   IconTrash,
   IconX,
 } from "@/components/icons";
-import { PersonAvatar } from "@/components/PersonAvatar";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -44,7 +37,6 @@ import {
   isClanAdmin,
   useClanContext,
 } from "@/hooks/useClanContext";
-import { formatDate } from "@/lib/formatDate";
 import { createEvent } from "@/lib/queries/events";
 import { useShareQr } from "@/hooks/useShareQr";
 import {
@@ -61,7 +53,6 @@ import {
   removePhoto,
   removeRelocation,
   RESTING_PLACE_KIND_LABEL,
-  RESTING_PLACE_STATUS_LABEL,
 } from "@/lib/queries/restingPlaces";
 
 import { Trans } from "@lingui/react/macro";
@@ -70,8 +61,6 @@ import { t } from "@lingui/core/macro";
 const MAX_GRAVE_PHOTOS = 12;
 
 /** Hiện trong ngăn kéo XEM (thay cho form khoá ô): lấy id từ đây, bỏ breadcrumb, xoá xong thì đóng ngăn kéo. */
-import { normalizePostMarkdown } from "@/lib/postMarkdown";
-const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 export interface EmbeddedRestingPlace {
   id: string;
@@ -220,7 +209,6 @@ export default function RestingPlaceDetail({
 
   // QR tại mộ (clan admin) — public share link of this resting place.
   const canAdmin = isClanAdmin(clan);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const qr = useShareQr(clan.id, graveId ? { kind: "grave", id: graveId } : null);
 
   if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
@@ -231,330 +219,46 @@ export default function RestingPlaceDetail({
   const title =
     place.name || place.location_name || RESTING_PLACE_KIND_LABEL[place.kind];
 
-  // Ảnh: ảnh đầu tiên là ảnh lớn đầu bài; mục "Hình ảnh" cuối bài chỉ hiện khi còn ảnh khác / người sửa cần quản lý.
   const canEditMedia = canEdit && !embedded;
-  const photoImages = place.photos.flatMap((ph) => {
-    const src = photoUrls?.get(ph.path);
-    return src ? [{ src, caption: ph.caption }] : [];
-  });
-  const cover = place.photos.find((ph) => photoUrls?.get(ph.path));
-  const coverSrc = cover ? photoUrls?.get(cover.path) : undefined;
-  const photosBlock = (
-    <>
-      {(place.photos.length > 1 || canEditMedia) && (
-        <ArticleSection
-          title={t`Hình ảnh`}
-          aside={
-            place.photos.length > 0
-              ? `${place.photos.length}/${MAX_GRAVE_PHOTOS}`
-              : undefined
-          }
-        >
-          {place.photos.length === 0 ? (
-            <p className="font-sans text-sm text-muted-foreground">{t`Chưa có ảnh.`}</p>
-          ) : (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {place.photos.map((ph) => (
-                <div
-                  key={ph.id}
-                  className="relative aspect-square overflow-hidden rounded-md bg-muted"
-                >
-                  {photoUrls?.get(ph.path) ? (
-                    <button
-                      type="button"
-                      className="block h-full w-full cursor-zoom-in"
-                      onClick={() =>
-                        setLightboxIdx(
-                          photoImages.findIndex(
-                            (im) => im.src === photoUrls.get(ph.path),
-                          ),
-                        )
-                      }
-                      aria-label={t`Xem ảnh lớn`}
-                    >
-                      <img
-                        src={photoUrls.get(ph.path)}
-                        alt={ph.caption ?? ""}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ) : (
-                    <div className="grid h-full w-full place-items-center">
-                      <IconGrave className="h-5 w-5 text-muted-foreground" />
-                    </div>
-                  )}
-                  {canEditMedia && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        removePhotoM.mutate({ id: ph.id, path: ph.path })
-                      }
-                      className="absolute right-1 top-1 rounded-full bg-background/80 p-1 hover:bg-background"
-                      aria-label={t`Xoá ảnh`}
-                    >
-                      <IconX className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-          {canEditMedia && (
-            <div className="mt-3 flex justify-end font-sans">
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) uploadM.mutate(f);
-                  e.target.value = "";
-                }}
-              />
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={
-                  uploadM.isPending || place.photos.length >= MAX_GRAVE_PHOTOS
-                }
-                onClick={() => fileRef.current?.click()}
-                title={
-                  place.photos.length >= MAX_GRAVE_PHOTOS
-                    ? t`Tối đa ${MAX_GRAVE_PHOTOS} ảnh`
-                    : undefined
-                }
-              >
-                <IconPlus className="h-4 w-4 mr-1" />
-                {uploadM.isPending ? t`Đang tải…` : t`Thêm ảnh`}
-              </Button>
-            </div>
-          )}
-        </ArticleSection>
-      )}
-    </>
-  );
-
-  // Thanh dính đáy (Xoá → QR → Sửa): ngăn kéo — DrawerViewActions; trang đầy đủ — ArticleActionBar.
-  const actionButtons = (
-    <>
-      {canAdmin && (
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            qr.show();
-          }}
-        >
-          <IconQrCode className="h-4 w-4 mr-1" /> QR
-        </Button>
-      )}
-      <Button size="sm" className="order-last" asChild>
-        <PanelLink
-          to={`/clans/${clan.id}/graves/${place.id}/edit`}
-          panel="grave-edit"
-          panelParams={{ pid: place.id }}
-        >
-          <IconPencil className="h-4 w-4 mr-1" /> {t`Sửa`}
-        </PanelLink>
-      </Button>
-      <Button
-        size="sm"
-        variant="destructive-outline"
-        className="order-first"
-        onClick={() =>
-          askConfirm({
-            title: t`Xoá nơi an nghỉ này?`,
-            description: t`Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người).`,
-            confirmLabel: t`Xoá`,
-            destructive: true,
-          }).then((ok) => ok && deleteM.mutate())
-        }
+  const articleData: RestingPlaceArticleData = {
+    kind: place.kind,
+    name: place.name,
+    location_name: place.location_name,
+    location_detail: place.location_detail,
+    address: place.address,
+    orientation: place.orientation,
+    status: place.status,
+    built_year: place.built_year,
+    material: place.material,
+    notes: place.notes,
+    updated_at: place.updated_at,
+    directionsUrl: dir,
+    cemetery: place.cemetery_name && (
+      <Link
+        to={`/clans/${clan.id}/graves?cemetery=${place.cemetery_id}`}
+        className="text-primary hover:underline"
       >
-        <IconTrash className="h-4 w-4 mr-1" /> {t`Xoá`}
-      </Button>
-    </>
-  );
+        {place.cemetery_name}
+      </Link>
+    ),
+    occupants: place.occupants.map((o) => ({
+      key: o.occupant_id,
+      personId: o.person_id,
+      full_name: o.full_name,
+      gender: o.gender,
+      note: o.note,
+      meta: personMetaLine(o, clan.generation_offset),
+    })),
+    relocations: place.relocations,
+    photos: place.photos.map((ph) => ({
+      id: ph.id,
+      src: photoUrls?.get(ph.path) ?? null,
+      caption: ph.caption,
+    })),
+  };
 
-  const names = place.occupants.map((o) => o.full_name);
-  const updated = formatDate(place.updated_at);
-
-  return (
-    <div className="space-y-3">
-      {!embedded && (
-        <Breadcrumb
-          items={[
-            { label: clan.name, to: `/clans/${clan.id}` },
-            { label: t`Mộ phần & tro cốt`, to: `/clans/${clan.id}/graves` },
-            { label: title },
-          ]}
-        />
-      )}
-
-      {/* Dạng bài báo: không bọc thẻ — chuyên mục, tít, sapo (người an nghỉ), ảnh lớn, hộp thông tin, các mục. */}
-      <Article>
-        <ArticleHeader
-          kicker={RESTING_PLACE_KIND_LABEL[place.kind]}
-          title={title}
-          deck={
-            names.length > 0
-              ? t`Nơi an nghỉ của ${names.join(", ")}.`
-              : undefined
-          }
-          meta={[
-            place.location_name !== title ? place.location_name : null,
-            RESTING_PLACE_STATUS_LABEL[place.status],
-            updated ? t`Cập nhật ${updated}` : null,
-          ]}
-        />
-
-        {cover && coverSrc && (
-          <ArticleFigure
-            src={coverSrc}
-            alt={cover.caption ?? title}
-            caption={cover.caption}
-            onOpen={() =>
-              setLightboxIdx(photoImages.findIndex((im) => im.src === coverSrc))
-            }
-            openLabel={t`Xem ảnh lớn`}
-          />
-        )}
-
-        {place.notes && (
-          <ArticleSection>
-            <div className="site-prose break-words">
-              <Suspense fallback={<ArticleProse>…</ArticleProse>}>
-                <MarkdownView source={normalizePostMarkdown(place.notes)} />
-              </Suspense>
-            </div>
-          </ArticleSection>
-        )}
-
-        <ArticleFactBox
-          title={t`Thông tin`}
-          rows={[
-            {
-              label: t`Hình thức`,
-              value: RESTING_PLACE_KIND_LABEL[place.kind],
-            },
-            {
-              label: t`Cơ sở`,
-              value: place.cemetery_name && (
-                <Link
-                  to={`/clans/${clan.id}/graves?cemetery=${place.cemetery_id}`}
-                  className="text-primary hover:underline"
-                >
-                  {place.cemetery_name}
-                </Link>
-              ),
-            },
-            { label: t`Nơi`, value: place.location_name },
-            { label: t`Vị trí chi tiết`, value: place.location_detail },
-            { label: t`Địa chỉ`, value: place.address },
-            { label: t`Hướng`, value: place.orientation },
-            {
-              label: t`Trạng thái`,
-              value: RESTING_PLACE_STATUS_LABEL[place.status],
-            },
-            {
-              label: t`Năm xây`,
-              value: place.built_year ? String(place.built_year) : null,
-            },
-            { label: t`Vật liệu`, value: place.material },
-          ]}
-          footer={
-            dir && (
-              <Button size="sm" variant="outline" asChild>
-                <a href={dir} target="_blank" rel="noopener noreferrer">
-                  <IconMapPin className="h-4 w-4 mr-1" /> {t`Chỉ đường`}
-                </a>
-              </Button>
-            )
-          }
-        />
-
-        {/* Người an nghỉ */}
-        <ArticleSection
-          title={t`Người an nghỉ`}
-          aside={String(place.occupants.length)}
-        >
-          {place.occupants.length === 0 ? (
-            <p className="font-sans text-sm text-muted-foreground">
-              {t`Chưa gắn người nào. Bấm Sửa để thêm.`}
-            </p>
-          ) : (
-            <ArticleList>
-              {place.occupants.map((o) => (
-                <li key={o.occupant_id}>
-                  <PersonViewLink
-                    inPanel={!!embedded}
-                    personId={o.person_id}
-                    to={`/clans/${clan.id}/people/${o.person_id}`}
-                    className="flex items-center gap-3 py-2.5 transition-colors hover:text-primary"
-                  >
-                    <PersonAvatar gender={o.gender} photoUrl={null} size={36} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{o.full_name}</p>
-                      {o.note && (
-                        <p className="truncate text-sm text-muted-foreground">
-                          {o.note}
-                        </p>
-                      )}
-                    </div>
-                  </PersonViewLink>
-                </li>
-              ))}
-            </ArticleList>
-          )}
-        </ArticleSection>
-
-        {/* Lịch sử cải táng */}
-        {(place.relocations.length > 0 || canEdit) && (
-          <ArticleSection title={t`Lịch sử cải táng`}>
-            <div className="space-y-3 font-sans">
-              {place.relocations.length === 0 && !relOpen && (
-                <p className="text-sm text-muted-foreground">
-                  {t`Chưa ghi lần cải táng nào (bốc mộ / sang cát).`}
-                </p>
-              )}
-              {place.relocations.length > 0 && (
-                <ol className="space-y-2 border-l pl-4">
-                  {place.relocations.map((r) => (
-                    <li key={r.id} className="relative">
-                      <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-primary" />
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-base">
-                            {r.moved_on && (
-                              <span className="font-medium">{r.moved_on}</span>
-                            )}
-                            {r.from_label && (
-                              <span> · cải táng từ {r.from_label}</span>
-                            )}
-                          </p>
-                          {r.note && (
-                            <p className="text-sm text-muted-foreground">
-                              {r.note}
-                            </p>
-                          )}
-                        </div>
-                        {canEdit && (
-                          <button
-                            type="button"
-                            aria-label={t`Xoá`}
-                            onClick={() => removeRelM.mutate(r.id)}
-                            className="shrink-0 text-muted-foreground hover:text-foreground"
-                          >
-                            <IconX className="h-4 w-4" />
-                          </button>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              )}
+  const relocationEditor = (
+    <>
               {relOpen && (
                 <div className="space-y-3 rounded-lg border p-3">
                   <div className="space-y-2">
@@ -620,12 +324,10 @@ export default function RestingPlaceDetail({
                   </Button>
                 </div>
               )}
-            </div>
-          </ArticleSection>
-        )}
+    </>
+  );
 
-        {/* Nhắc tảo mộ / chạp họ */}
-        {canEdit && (
+  const reminderSection = (
           <ArticleSection title={t`Nhắc tảo mộ / chạp họ`}>
             <div className="space-y-3 font-sans">
               {!reminderOpen ? (
@@ -711,10 +413,143 @@ export default function RestingPlaceDetail({
               </div>
             </div>
           </ArticleSection>
-        )}
+        
+  );
 
-        {photosBlock}
-      </Article>
+  const photoUploader = (
+            <div className="mt-3 flex justify-end font-sans">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) uploadM.mutate(f);
+                  e.target.value = "";
+                }}
+              />
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={
+                  uploadM.isPending || place.photos.length >= MAX_GRAVE_PHOTOS
+                }
+                onClick={() => fileRef.current?.click()}
+                title={
+                  place.photos.length >= MAX_GRAVE_PHOTOS
+                    ? t`Tối đa ${MAX_GRAVE_PHOTOS} ảnh`
+                    : undefined
+                }
+              >
+                <IconPlus className="h-4 w-4 mr-1" />
+                {uploadM.isPending ? t`Đang tải…` : t`Thêm ảnh`}
+              </Button>
+            </div>
+          
+  );
+
+  // Thanh dính đáy (Xoá → QR → Sửa): ngăn kéo — DrawerViewActions; trang đầy đủ — ArticleActionBar.
+  const actionButtons = (
+    <>
+      {canAdmin && (
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            qr.show();
+          }}
+        >
+          <IconQrCode className="h-4 w-4 mr-1" /> QR
+        </Button>
+      )}
+      <Button size="sm" className="order-last" asChild>
+        <PanelLink
+          to={`/clans/${clan.id}/graves/${place.id}/edit`}
+          panel="grave-edit"
+          panelParams={{ pid: place.id }}
+        >
+          <IconPencil className="h-4 w-4 mr-1" /> {t`Sửa`}
+        </PanelLink>
+      </Button>
+      <Button
+        size="sm"
+        variant="destructive-outline"
+        className="order-first"
+        onClick={() =>
+          askConfirm({
+            title: t`Xoá nơi an nghỉ này?`,
+            description: t`Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người).`,
+            confirmLabel: t`Xoá`,
+            destructive: true,
+          }).then((ok) => ok && deleteM.mutate())
+        }
+      >
+        <IconTrash className="h-4 w-4 mr-1" /> {t`Xoá`}
+      </Button>
+    </>
+  );
+
+  return (
+    <div className="space-y-3">
+      {!embedded && (
+        <Breadcrumb
+          items={[
+            { label: clan.name, to: `/clans/${clan.id}` },
+            { label: t`Mộ phần & tro cốt`, to: `/clans/${clan.id}/graves` },
+            { label: title },
+          ]}
+        />
+      )}
+
+      <RestingPlaceArticle
+        data={articleData}
+        slots={{
+          occupantsEmptyText: t`Chưa gắn người nào. Bấm Sửa để thêm.`,
+          wrapOccupant: (o, content) => (
+            <PersonViewLink
+              inPanel={!!embedded}
+              personId={o.personId!}
+              to={`/clans/${clan.id}/people/${o.personId}`}
+              className="flex items-center gap-3 py-2.5 transition-colors hover:text-primary"
+            >
+              {content}
+            </PersonViewLink>
+          ),
+          relocationExtra: (r) =>
+            canEdit ? (
+              <button
+                type="button"
+                aria-label={t`Xoá`}
+                onClick={() => removeRelM.mutate(r.id)}
+                className="shrink-0 text-muted-foreground hover:text-foreground"
+              >
+                <IconX className="h-4 w-4" />
+              </button>
+            ) : null,
+          relocationFooter: canEdit ? relocationEditor : undefined,
+          afterSections: canEdit ? reminderSection : undefined,
+          photosAside:
+            place.photos.length > 0
+              ? `${place.photos.length}/${MAX_GRAVE_PHOTOS}`
+              : undefined,
+          photoExtra: (ph) =>
+            canEditMedia ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const full = place.photos.find((x) => x.id === ph.id);
+                  if (full) removePhotoM.mutate({ id: full.id, path: full.path });
+                }}
+                className="absolute right-1 top-1 rounded-full bg-background/80 p-1 hover:bg-background"
+                aria-label={t`Xoá ảnh`}
+              >
+                <IconX className="h-3.5 w-3.5" />
+              </button>
+            ) : null,
+          photosFooter: canEditMedia ? photoUploader : undefined,
+        }}
+      />
 
       <QrCodeModal
         open={qr.open}
@@ -724,14 +559,6 @@ export default function RestingPlaceDetail({
         title={title}
         description={t`Dán hoặc khắc QR này tại mộ / tháp — quét để xem thông tin nơi an nghỉ.`}
       />
-      {lightboxIdx !== null && photoImages.length > 0 && (
-        <ImageLightbox
-          images={photoImages}
-          index={Math.max(0, lightboxIdx)}
-          onIndexChange={setLightboxIdx}
-          onClose={() => setLightboxIdx(null)}
-        />
-      )}
       {canEdit &&
         (embedded ? (
           <DrawerViewActions>{actionButtons}</DrawerViewActions>

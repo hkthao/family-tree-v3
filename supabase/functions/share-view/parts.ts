@@ -92,6 +92,8 @@ export async function handlePart(
       return on("heritage") ? heritageOne(ctx, q) : off();
     case "graves":
       return on("graves") ? graves(ctx, q) : off();
+    case "grave":
+      return on("graves") ? graveOne(ctx, q) : off();
     case "honor":
       return on("honor") ? honor(ctx, q) : off();
     case "info":
@@ -649,6 +651,7 @@ async function heritageList(
   const category = q.get("category");
   if (category && !HERITAGE_CATEGORIES.includes(category))
     return fail(400, "category không hợp lệ.");
+  const term = fold((q.get("q") ?? "").trim().slice(0, 80));
   let query = ctx.sb
     .from("heritage_items")
     .select(
@@ -659,10 +662,22 @@ async function heritageList(
     .eq("status", "active")
     .is("deleted_at", null);
   if (category) query = query.eq("category", category);
-  const { data, count, error } = await query
-    .order("sort", { ascending: true })
-    .range(from, to);
+  query = query.order("sort", { ascending: true });
+  // Có từ khoá: lấy tối đa 1000 mục rồi lọc (không dấu) + phân trang trong bộ nhớ.
+  const { data: fetched, count, error } = await (term
+    ? query.limit(1000)
+    : query.range(from, to));
   if (error) return fail(500, error.message);
+  // deno-lint-ignore no-explicit-any
+  let data = (fetched ?? []) as any[];
+  let total = count ?? data.length;
+  if (term) {
+    data = data.filter((r) =>
+      fold([r.title, r.summary, r.location_name].filter(Boolean).join(" ")).includes(term),
+    );
+    total = data.length;
+    data = data.slice(from, to + 1);
+  }
   // deno-lint-ignore no-explicit-any
   const rows = (data ?? []) as any[];
   const paths = ctx.hidePhotos
@@ -690,7 +705,7 @@ async function heritageList(
             : (signed.get(r.cover.path) ?? null)
           : null,
   }));
-  return ok({ items, page, per, total: count ?? items.length });
+  return ok({ items, page, per, total });
 }
 
 /**
@@ -708,7 +723,7 @@ export async function loadHeritageItem(
   const { data: hi } = await sb
     .from("heritage_items")
     .select(
-      "id, clan_id, category, title, summary, body, location_name, address, latitude, longitude, built_year, status, deleted_at, heritage_media!heritage_media_item_id_fkey(kind, path, external_url, caption, sort, duration_sec), heritage_people(role_note, person:persons(full_name, gender, is_living))",
+      "id, clan_id, category, title, summary, body, sections, updated_at, location_name, address, latitude, longitude, built_year, status, deleted_at, heritage_media!heritage_media_item_id_fkey(kind, path, external_url, caption, sort, duration_sec), heritage_people(role_note, person:persons(full_name, gender, is_living, generation, is_root))",
     )
     .eq("id", itemId)
     .maybeSingle();
@@ -777,6 +792,8 @@ export async function loadHeritageItem(
           full_name: string;
           gender: string;
           is_living: boolean;
+          generation: number | null;
+          is_root: boolean;
         } | null;
       }) => {
         if (!l.person) return null;
@@ -785,6 +802,10 @@ export async function loadHeritageItem(
             ? "(Người đang sống)"
             : l.person.full_name,
           gender: l.person.gender,
+          // Người đang sống: không lộ đời / thuỷ tổ ngoài tên đã che.
+          generation: l.person.is_living ? null : l.person.generation,
+          is_root: l.person.is_living ? false : !!l.person.is_root,
+          is_living: !!l.person.is_living,
           role_note: l.role_note,
         };
       },
@@ -827,10 +848,19 @@ async function heritageOne(
 
 // ─── Mộ phần & tro cốt ─────────────────────────────────────────────
 
+/** Bỏ dấu + hạ chữ thường để tìm không phân biệt dấu (đ → d). */
+const fold = (v: string) =>
+  v
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .toLowerCase();
+
 async function graves(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
   const { page, per, from, to } = parsePaging(q, 12, 30);
   const kind = q.get("kind");
   if (kind && !KINDS.includes(kind)) return fail(400, "kind không hợp lệ.");
+  const term = fold((q.get("q") ?? "").trim().slice(0, 80));
   let query = ctx.sb
     .from("resting_places")
     .select(
@@ -840,12 +870,12 @@ async function graves(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
     .eq("clan_id", ctx.clanId)
     .is("deleted_at", null);
   if (kind) query = query.eq("kind", kind);
-  const { data, count, error } = await query
-    .order("created_at", { ascending: true })
-    .range(from, to);
+  query = query.order("created_at", { ascending: true });
+  // Có từ khoá: lấy tối đa 1000 nơi của dòng họ rồi lọc + phân trang trong bộ nhớ (không dấu, cả tên người an nghỉ).
+  const { data, count, error } = await (term ? query.limit(1000) : query.range(from, to));
   if (error) return fail(500, error.message);
   // deno-lint-ignore no-explicit-any
-  const items = ((data ?? []) as any[]).map((g) => ({
+  const all = ((data ?? []) as any[]).map((g) => ({
     id: g.id,
     kind: g.kind,
     name: g.name,
@@ -858,9 +888,86 @@ async function graves(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
       // deno-lint-ignore no-explicit-any
       .filter((p: any) => p && !p.is_living && !p.deleted_at)
       // deno-lint-ignore no-explicit-any
-      .map((p: any) => p.full_name),
+      .map((p: any) => p.full_name as string),
   }));
-  return ok({ items, page, per, total: count ?? items.length });
+  if (!term) return ok({ items: all, page, per, total: count ?? all.length });
+  const hit = all.filter((g) =>
+    fold([g.name, g.location_name, ...g.occupants].filter(Boolean).join(" ")).includes(term),
+  );
+  return ok({ items: hit.slice(from, to + 1), page, per, total: hit.length });
+}
+
+/**
+ * Chi tiết một nơi an nghỉ cho trang dòng họ: cùng nội dung như trang quản trị nhưng KHÔNG toạ độ, địa chỉ,
+ * vị trí chi tiết; chỉ người ĐÃ MẤT; ảnh chịu cờ ẩn ảnh.
+ */
+async function graveOne(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
+  const id = q.get("id") ?? "";
+  if (!UUID.test(id)) return fail(400, "id không hợp lệ.");
+  const { data: g, error } = await ctx.sb
+    .from("resting_places")
+    .select(
+      "id, kind, name, location_name, status, built_year, material, orientation, notes, updated_at, cemetery:cemeteries(name), resting_place_occupants(id, note, person:persons(id, full_name, gender, is_living, deleted_at, generation, is_root)), resting_place_photos(id, path, caption, sort), resting_place_relocations(id, from_label, moved_on, note)",
+    )
+    .eq("id", id)
+    .eq("clan_id", ctx.clanId)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (error) return fail(500, error.message);
+  if (!g) return fail(404, "Nơi an nghỉ này không còn.");
+  // deno-lint-ignore no-explicit-any
+  const row = g as any;
+  const photoRows = ctx.hidePhotos
+    ? []
+    : // deno-lint-ignore no-explicit-any
+      [...(row.resting_place_photos ?? [])].sort((a: any, b: any) => a.sort - b.sort);
+  const signed = new Map<string, string>();
+  if (photoRows.length > 0) {
+    const { data: urls } = await ctx.sb.storage
+      .from("person-photos")
+      .createSignedUrls(
+        // deno-lint-ignore no-explicit-any
+        photoRows.map((p: any) => p.path),
+        3600,
+      );
+    (urls ?? []).forEach((u: { signedUrl?: string }, i: number) => {
+      if (u.signedUrl) signed.set(photoRows[i].path, stripOrigin(u.signedUrl));
+    });
+  }
+  return ok({
+    id: row.id,
+    kind: row.kind,
+    name: row.name,
+    location_name: row.location_name,
+    status: row.status,
+    built_year: row.built_year,
+    material: row.material,
+    orientation: row.orientation,
+    notes: row.notes,
+    updated_at: row.updated_at,
+    cemetery_name: row.cemetery?.name ?? null,
+    occupants: (row.resting_place_occupants ?? [])
+      // deno-lint-ignore no-explicit-any
+      .filter((o: any) => o.person && !o.person.is_living && !o.person.deleted_at)
+      // deno-lint-ignore no-explicit-any
+      .map((o: any) => ({
+        id: o.id,
+        full_name: o.person.full_name,
+        gender: o.person.gender,
+        generation: o.person.generation,
+        is_root: !!o.person.is_root,
+        note: o.note,
+      })),
+    relocations: [...(row.resting_place_relocations ?? [])].sort(
+      // deno-lint-ignore no-explicit-any
+      (a: any, b: any) => (a.moved_on ?? "").localeCompare(b.moved_on ?? ""),
+    ),
+    photos: photoRows
+      // deno-lint-ignore no-explicit-any
+      .map((p: any) => ({ id: p.id, caption: p.caption, url: signed.get(p.path) ?? null }))
+      // deno-lint-ignore no-explicit-any
+      .filter((p: any) => p.url),
+  });
 }
 
 // ─── Bảng vàng công đức ────────────────────────────────────────────

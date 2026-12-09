@@ -22,7 +22,9 @@ import {
 import { normalizePostMarkdown, postExcerpt } from "@/lib/postMarkdown";
 import { sitePagePath } from "@/lib/siteSections";
 
-import { formatPostDate, postTypeLabel } from "./postUi";
+import { cn } from "@/lib/utils";
+
+import { coverFallbackClass, formatPostDate, postTypeLabel } from "./postUi";
 import { SiteCrumbs } from "./SiteListParts";
 import { useSite } from "./siteContext";
 
@@ -45,7 +47,7 @@ export default function SitePost() {
   });
   const { data: more } = useQuery({
     queryKey: ["site", access.token ?? access.clanId, "posts", "", 1, "more"],
-    queryFn: () => fetchSitePosts(access, { page: 1, per: 5 }),
+    queryFn: () => fetchSitePosts(access, { page: 1, per: 8 }),
     retry: false,
   });
   usePageTitle(post?.title ?? null, post ? postExcerpt(post.body, 160) : null);
@@ -86,7 +88,7 @@ export default function SitePost() {
   }
   const others = (more?.items ?? [])
     .filter((p) => p.id !== post.id)
-    .slice(0, 3);
+    .slice(0, 6);
 
   return (
     <div className="container flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-10 py-8 md:py-10">
@@ -199,33 +201,33 @@ export default function SitePost() {
       </article>
 
       {others.length > 0 && (
-        <aside className="w-full min-w-0 flex-[1_1_18rem] lg:max-w-xs">
-          <div className="rounded-2xl border bg-card p-5">
-            <RevealHeading as="h2" className="clan-name site-heading mb-3 text-lg font-bold">{t`Đọc tiếp`}</RevealHeading>
+        <aside aria-label={t`Đọc tiếp`} className="w-full min-w-0 flex-[1_1_18rem] lg:max-w-xs">
+          <RevealHeading as="h2" className="clan-name site-heading mb-3 text-lg font-bold">{t`Đọc tiếp`}</RevealHeading>
+          <ul className="space-y-2.5">
             {others.map((p) => (
-              <Link
-                key={p.id}
-                to={sitePagePath(base, "board", p.id)}
-                className="block border-t py-3 first:border-t-0"
-              >
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  {postTypeLabel(p.type)}
-                </span>
-                <span className="clan-name line-clamp-2 block break-words font-semibold leading-snug">
-                  {p.title}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {formatPostDate(p.created_at)}
-                </span>
-              </Link>
+              <li key={p.id}>
+                <Link
+                  to={sitePagePath(base, "board", p.id)}
+                  className="flex min-w-0 items-stretch gap-3 overflow-hidden rounded-xl border bg-card p-2.5 transition-colors hover:border-primary"
+                >
+                  {/* Khung ảnh cao bằng phần chữ: ảnh phủ kín khung (absolute) nên không làm thẻ cao thêm. */}
+                  <div aria-hidden="true" className={cn("relative min-h-20 w-20 shrink-0 self-stretch overflow-hidden rounded-lg", !p.cover && "bg-gradient-to-br " + coverFallbackClass(p.id))}>
+                    {p.cover && <img src={p.cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="clan-name line-clamp-2 min-h-[2.75em] break-words text-sm font-semibold leading-snug">{p.title}</div>
+                    <p className="mt-0.5 line-clamp-2 max-h-8 overflow-hidden [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground">{p.excerpt}</p>
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground/80">
+                      {[postTypeLabel(p.type), formatPostDate(p.created_at), t`${p.read_minutes} phút đọc`].join(" · ")}
+                    </p>
+                  </div>
+                </Link>
+              </li>
             ))}
-            <Link
-              to={sitePagePath(base, "board")}
-              className="mt-1 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary"
-            >
-              {t`Xem tất cả bài viết`} <IconArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </ul>
+          <Link to={sitePagePath(base, "board")} className="mt-3 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary">
+            {t`Xem tất cả bài viết`} <IconArrowRight className="h-4 w-4" />
+          </Link>
         </aside>
       )}
     </div>

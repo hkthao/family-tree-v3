@@ -15,16 +15,19 @@ export function useSiteList<T>(
     per: number;
     filterParam: string;
     allowed: readonly string[];
+    /** Tên tham số URL của ô tìm kiếm (vd "q"); bỏ trống = danh sách không có tìm kiếm. */
+    searchParam?: string;
     fetcher: (a: SiteAccess, p: { page: number; per: number; [k: string]: string | number | undefined }) => Promise<SitePage<T>>;
   },
 ) {
   const { access } = useSite();
   const [sp, setSp] = useSearchParams();
   const filter = opts.allowed.find((x) => x === sp.get(opts.filterParam)) ?? "";
+  const search = opts.searchParam ? (sp.get(opts.searchParam) ?? "").trim() : "";
   const page = Math.max(1, Number.parseInt(sp.get("page") ?? "1", 10) || 1);
   const query = useQuery({
-    queryKey: ["site", access.token ?? access.clanId, part, filter, page, opts.per],
-    queryFn: () => opts.fetcher(access, { page, per: opts.per, [opts.filterParam]: filter || undefined }),
+    queryKey: ["site", access.token ?? access.clanId, part, filter, search, page, opts.per],
+    queryFn: () => opts.fetcher(access, { page, per: opts.per, [opts.filterParam]: filter || undefined, ...(opts.searchParam ? { [opts.searchParam]: search || undefined } : {}) }),
     retry: false,
   });
   const setParam = (patch: Record<string, string | null>) => {
@@ -36,9 +39,11 @@ export function useSiteList<T>(
   return {
     query,
     filter,
+    search,
     page,
     pages,
     setFilter: (v: string) => setParam({ [opts.filterParam]: v || null, page: null }),
+    setSearch: (v: string) => opts.searchParam && setParam({ [opts.searchParam]: v.trim() ? v : null, page: null }),
     setPage: (p: number) => setParam({ page: p > 1 ? String(p) : null }),
   };
 }

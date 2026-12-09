@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { IconArrowLeft, IconArrowRight } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconSearch } from "@/components/icons";
 import { Reveal, RevealHeading } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -94,5 +94,39 @@ export function SiteCrumbs({ items }: { items: { label: string; to?: string }[] 
         </span>
       ))}
     </nav>
+  );
+}
+
+/** Ô tìm kiếm của danh sách: gõ xong ~0,35 giây mới cập nhật (không gọi máy chủ từng phím); giá trị nằm trên URL qua `onSearch`. */
+export function SiteSearchInput({ value, onSearch, label, placeholder }: { value: string; onSearch: (v: string) => void; label: string; placeholder?: string }) {
+  const [text, setText] = useState(value);
+  useEffect(() => setText(value), [value]);
+  useEffect(() => {
+    if (text.trim() === value) return;
+    const id = window.setTimeout(() => onSearch(text), 350);
+    return () => window.clearTimeout(id);
+  }, [text, value, onSearch]);
+  return (
+    <form
+      role="search"
+      className="relative mb-4 w-full sm:max-w-md"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSearch(text);
+      }}
+    >
+      <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <input
+        type="search"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        aria-label={label}
+        placeholder={placeholder}
+        maxLength={80}
+        enterKeyHint="search"
+        autoComplete="off"
+        className="h-11 w-full rounded-full border bg-card pl-9 pr-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      />
+    </form>
   );
 }
