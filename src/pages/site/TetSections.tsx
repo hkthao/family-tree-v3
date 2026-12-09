@@ -189,6 +189,9 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
   const right = corner ?? (tetDefaults ? "/tet/decor/hoa-dao-canh.webp" : null);
   const left =
     footer ?? (tetDefaults ? "/tet/decor/hoa-mai-den-long.webp" : null);
+  // Ảnh của chủ đề (vd. ông già Noel, tuần lộc) có thể cao hơn khung chân trang: cho vừa trọn chiều cao khung (không bị cắt đầu/chân).
+  const fitR = right === corner;
+  const fitL = left === footer;
   return (
     <>
       {right && (
@@ -197,7 +200,11 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="pointer-events-none absolute right-0 top-0 max-h-[150px] w-[120px] object-contain object-right-top opacity-90 sm:max-h-[200px] sm:w-[200px] lg:max-h-[240px] lg:w-[300px]"
+          className={
+            fitR
+              ? "pointer-events-none absolute inset-y-0 right-0 h-full w-[120px] object-contain object-right opacity-90 sm:w-[200px] lg:w-[300px]"
+              : "pointer-events-none absolute right-0 top-0 max-h-[150px] w-[120px] object-contain object-right-top opacity-90 sm:max-h-[200px] sm:w-[200px] lg:max-h-[240px] lg:w-[300px]"
+          }
           style={right === corner ? undefined : { transform: "scaleX(-1)" }}
         />
       )}
@@ -207,7 +214,11 @@ function FooterDecor({ tetDefaults }: { tetDefaults: boolean }) {
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="pointer-events-none absolute bottom-0 left-0 max-h-[150px] w-[100px] object-contain object-left-bottom opacity-90 sm:max-h-[200px] sm:w-[170px] lg:max-h-[240px] lg:w-[260px]"
+          className={
+            fitL
+              ? "pointer-events-none absolute inset-y-0 left-0 h-full w-[100px] object-contain object-left-bottom opacity-90 sm:w-[170px] lg:w-[260px]"
+              : "pointer-events-none absolute bottom-0 left-0 max-h-[150px] w-[100px] object-contain object-left-bottom opacity-90 sm:max-h-[200px] sm:w-[170px] lg:max-h-[240px] lg:w-[260px]"
+          }
         />
       )}
     </>
