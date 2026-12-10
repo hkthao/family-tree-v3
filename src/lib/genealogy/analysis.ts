@@ -388,8 +388,10 @@ export function computeStats(
     set.add(b);
     partners.set(a, set);
   };
+  const alive = new Set(persons.map((p) => p.id));
   for (const f of families) {
-    if (!f.husband_id || !f.wife_id) continue;
+    // Bản ghi gia đình có thể còn trỏ tới người đã xoá: chỉ tính khi cả hai còn trong cây.
+    if (!f.husband_id || !f.wife_id || !alive.has(f.husband_id) || !alive.has(f.wife_id)) continue;
     couples.add(`${f.husband_id}|${f.wife_id}`);
     addPartner(f.husband_id, f.wife_id);
     addPartner(f.wife_id, f.husband_id);

@@ -199,6 +199,15 @@ describe("computeStats — hôn nhân", () => {
     expect(s.multipleWives).toBe(1);
     expect(s.marriages).toBe(3); // a-b, c-d, c-e
   });
+  it("bỏ cặp có người đã xoá (gia đình còn trỏ tới người không còn trong cây)", () => {
+    const fams: GFamily[] = [
+      { id: "f0", husband_id: "a", wife_id: "b" },
+      { id: "f1", husband_id: "a", wife_id: "da-xoa" },
+    ];
+    const s = computeStats([P("a"), P("b", { gender: "F" })], fams);
+    expect(s.marriages).toBe(1);
+    expect(s.remarried).toBe(0);
+  });
 });
 
 describe("patrilinealIds", () => {
