@@ -173,7 +173,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const viewer = { ...clan, myRole: "viewer" } as unknown as ClanDetail;
     const items = build({ clan: viewer }).find((x) => x.id === "clan-work")!.items;
     expect(items.map((i) => i.label)).toEqual(["Dữ liệu"]);
-    expect(items[0].tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhat-ky"]);
+    expect(items[0].tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "thong-ke", "nhat-ky"]);
     // Người ngoài (không phải thành viên) không có công cụ nào.
     const outsider = { ...clan, myRole: null } as unknown as ClanDetail;
     expect(ids(build({ clan: outsider }))).not.toContain("clan-work");
@@ -183,7 +183,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const editor = { ...clan, myRole: "editor" } as unknown as ClanDetail;
     const items = build({ clan: editor }).find((x) => x.id === "clan-work")!.items;
     const du = items.find((i) => i.label === "Dữ liệu")!;
-    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "nhap-excel", "nhap-gedcom", "gop-trung", "nhat-ky"]);
+    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "thong-ke", "nhap-excel", "nhap-gedcom", "gop-trung", "nhat-ky"]);
     expect(items.map((i) => i.label)).not.toContain("Cài đặt dòng họ");
   });
 

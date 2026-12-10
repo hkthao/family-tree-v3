@@ -1,3 +1,4 @@
+import { GenealogyStatsTiles } from "@/components/GenealogyStatsTiles";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { HomeCustomizeDrawer } from "@/components/HomeCustomizeDrawer";
@@ -14,6 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import {
+  IconArrowRight,
   IconCheck,
   IconSettings,
   IconHome,
@@ -455,7 +457,21 @@ export default function Dashboard() {
                     deceased: tree.persons.filter((p) => !p.is_living).length,
                   };
               return (
-                <ClanStatsPanel counts={counts} persons={tree.persons}>
+                <ClanStatsPanel
+                  counts={counts}
+                  persons={tree.persons}
+                  footer={
+                    isMember ? (
+                      <Link
+                        to={`/clans/${clan.id}/du-lieu?muc=thong-ke`}
+                        className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                      >
+                        {t`Xem thống kê và kiểm tra dữ liệu`}
+                        <IconArrowRight className="h-4 w-4" />
+                      </Link>
+                    ) : undefined
+                  }
+                >
                   {isMember && contentCounts && (
                     <div className="grid grid-cols-3 gap-2 border-t pt-4">
                       <ResourceLink
@@ -475,6 +491,7 @@ export default function Dashboard() {
                       />
                     </div>
                   )}
+                  {isMember && <GenealogyStatsTiles clanId={clan.id} />}
                   {communityOn && community && (
                     <div className="grid grid-cols-3 gap-2 border-t pt-4">
                       <ResourceLink

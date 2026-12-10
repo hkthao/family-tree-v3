@@ -164,7 +164,11 @@ export function ClanStatsBody({
         <SplitBar
           title={t`Tình trạng`}
           segments={[
-            { label: t`Còn sống`, value: counts.living, className: "bg-primary" },
+            {
+              label: t`Còn sống`,
+              value: counts.living,
+              className: "bg-primary",
+            },
             {
               label: t`Đã mất`,
               value: counts.deceased,
@@ -189,10 +193,13 @@ export function ClanStatsBody({
 export function ClanStatsPanel({
   counts,
   persons,
+  footer,
   children,
 }: {
   counts: ClanCounts;
   persons: PersonForTree[];
+  /** Hành động của thẻ (vd. link "Xem thống kê…"), hàng căn phải dưới cùng thẻ. */
+  footer?: ReactNode;
   /** Hàng lối tắt kho tư liệu, đặt dưới cùng. */
   children?: ReactNode;
 }) {
@@ -206,7 +213,12 @@ export function ClanStatsPanel({
   }, [persons]);
 
   return (
-    <SectionCard id="stats" icon={<IconChart />} title={t`Số liệu dòng họ`}>
+    <SectionCard
+      id="stats"
+      icon={<IconChart />}
+      title={t`Số liệu dòng họ`}
+      footer={footer}
+    >
       <ClanStatsBody counts={counts} byGen={byGen}>
         {children}
       </ClanStatsBody>

@@ -48,6 +48,7 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "quy:quy-ho": lazy(() => import("@/pages/clan/ClanFund")),
   "quy:bang-vang": lazy(() => import("@/pages/clan/HonorBook")),
   "du-lieu:can-bo-sung": lazy(() => import("@/pages/clan/Todo")),
+  "du-lieu:thong-ke": lazy(() => import("@/pages/clan/DataCheck")),
   "du-lieu:nhap-excel": lazy(() => import("@/pages/clan/Import")),
   "du-lieu:nhap-gedcom": lazy(() => import("@/pages/clan/ImportGedcom")),
   "du-lieu:gop-trung": lazy(() => import("@/pages/clan/Merge")),
@@ -95,7 +96,11 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   if (def.bare) {
     return (
       <div className="space-y-3">
-        <PageHeader icon={hubIcon(key, "h-7 w-7")} title={def.label} description={def.hint} />
+        <PageHeader
+          icon={hubIcon(key, "h-7 w-7")}
+          title={def.label}
+          description={def.hint}
+        />
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
             <Page key={active.id} />

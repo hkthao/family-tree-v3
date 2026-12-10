@@ -4,6 +4,8 @@ import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { GenderRadioGroup } from "@/components/GenderRadioGroup";
 import { FormGroup } from "@/components/FormGroup";
 import {
+  IconAward,
+  IconBook,
   IconCalendar,
   IconGrave,
   IconMapPin,
@@ -14,6 +16,7 @@ import { PersonAddressCard } from "@/components/PersonAddressCard";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import {
   buildDeathAnniversary,
   buildPersonDateColumns,
@@ -51,6 +54,12 @@ export interface PersonFormValues {
   posthumousName: string;
   bio: string;
   lifespanYears: string;
+  /** Học vị, đỗ đạt. */
+  education: string;
+  /** Nghề nghiệp, chức vụ, truy phong. */
+  occupation: string;
+  /** Hoàn cảnh mất ("" = bình thường). */
+  deathCircumstance: "" | "hy_sinh" | "chet_tran" | "mat_tich";
   /** Chỉ form Sửa. */
   todoExcluded: boolean;
   /** Chỉ form Sửa. */
@@ -71,6 +80,9 @@ export const EMPTY_PERSON_FORM: PersonFormValues = {
   posthumousName: "",
   bio: "",
   lifespanYears: "",
+  education: "",
+  occupation: "",
+  deathCircumstance: "",
   todoExcluded: false,
   birthOrder: "",
 };
@@ -107,6 +119,9 @@ export function personFormFromPerson(p: PersonDetail): PersonFormValues {
     posthumousName: p.posthumous_name ?? "",
     bio: p.bio ?? "",
     lifespanYears: p.lifespan_years != null ? String(p.lifespan_years) : "",
+    education: p.education ?? "",
+    occupation: p.occupation ?? "",
+    deathCircumstance: p.death_circumstance ?? "",
     todoExcluded: p.todo_excluded ?? false,
     birthOrder: p.birth_order != null ? String(p.birth_order) : "",
   };
@@ -121,6 +136,8 @@ export function personHasDetails(p: PersonDetail): boolean {
     p.posthumous_name ||
     p.birth_place ||
     p.bio ||
+    p.education ||
+    p.occupation ||
     p.birth_order != null ||
     p.todo_excluded
   );
@@ -171,6 +188,9 @@ export function personFormToColumns(v: PersonFormValues) {
     lifespan_years: v.lifespanYears.trim()
       ? Math.max(0, Math.min(150, Math.floor(Number(v.lifespanYears))))
       : null,
+    education: v.education.trim() || null,
+    occupation: v.occupation.trim() || null,
+    death_circumstance: v.isLiving ? null : v.deathCircumstance || null,
   };
 }
 
@@ -321,6 +341,25 @@ export function PersonFormFields({
               </p>
             </div>
             <div className="space-y-2">
+              <Label htmlFor="death_circumstance">{t`Hoàn cảnh mất`}</Label>
+              <Select
+                id="death_circumstance"
+                icon={<IconScroll />}
+                value={v.deathCircumstance}
+                onChange={(e) =>
+                  onChange({
+                    deathCircumstance: e.target
+                      .value as PersonFormValues["deathCircumstance"],
+                  })
+                }
+              >
+                <option value="">{t`Bình thường`}</option>
+                <option value="hy_sinh">{t`Hy sinh trong chiến đấu`}</option>
+                <option value="chet_tran">{t`Chết trận`}</option>
+                <option value="mat_tich">{t`Mất tích`}</option>
+              </Select>
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="burial_place">{t`Nơi an táng`}</Label>
               <Input
                 icon={<IconGrave />}
@@ -390,6 +429,30 @@ export function PersonFormFields({
             value={v.posthumousName}
             onChange={(e) => onChange({ posthumousName: e.target.value })}
             placeholder={t`Tên đặt khi mất, dùng trong văn cúng`}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="education">{t`Học vị, đỗ đạt`}</Label>
+          <Input
+            icon={<IconBook />}
+            id="education"
+            maxLength={300}
+            value={v.education}
+            onChange={(e) => onChange({ education: e.target.value })}
+            placeholder={t`Vd: Cử nhân, Tiến sĩ, Hương cống`}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="occupation">{t`Nghề nghiệp, chức vụ`}</Label>
+          <Input
+            icon={<IconAward />}
+            id="occupation"
+            maxLength={300}
+            value={v.occupation}
+            onChange={(e) => onChange({ occupation: e.target.value })}
+            placeholder={t`Vd: Thầy giáo, Lý trưởng, Truy phong Tòng ngũ phẩm`}
           />
         </div>
 

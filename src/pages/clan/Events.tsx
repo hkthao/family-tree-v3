@@ -17,6 +17,7 @@ import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { FormActions } from "@/components/ui/form-actions";
 import { SidePanel } from "@/components/SidePanel";
 import { Fab } from "@/components/Fab";
+import { GioHoiSuggestion } from "@/components/GioHoiSuggestion";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
 import { eventWhenText } from "@/lib/eventWhen";
@@ -388,6 +389,14 @@ export default function Events() {
                 existing={events ?? []}
                 onCreated={() => invalidateClanData(qc, clan.id)}
               />
+              {tree && (
+                <GioHoiSuggestion
+                  clanId={clan.id}
+                  persons={tree.persons}
+                  existing={events ?? []}
+                  onCreated={() => invalidateClanData(qc, clan.id)}
+                />
+              )}
               <AddEventForm
                 clanId={clan.id}
                 onCreated={() => invalidateClanData(qc, clan.id)}

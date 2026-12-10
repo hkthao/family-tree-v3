@@ -38,7 +38,9 @@ export type CardFrame = "royal" | "simple";
 export const CARD_FRAME_KEY = "family-tree:card-frame";
 export function readCardFrame(): CardFrame {
   try {
-    return localStorage.getItem(CARD_FRAME_KEY) === "simple" ? "simple" : "royal";
+    return localStorage.getItem(CARD_FRAME_KEY) === "simple"
+      ? "simple"
+      : "royal";
   } catch {
     return "royal";
   }
@@ -60,6 +62,16 @@ export const CARD_AVATAR_KEY = "family-tree:card-avatar";
 export function readCardAvatar(): boolean {
   try {
     return localStorage.getItem(CARD_AVATAR_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+/** Phả đồ nội tộc: chỉ vẽ thuỷ tổ và con cháu theo dòng cha (ẩn con của con gái). Mặc định tắt. */
+export const PATERNAL_ONLY_KEY = "family-tree:paternal-only";
+export function readPaternalOnly(): boolean {
+  try {
+    return localStorage.getItem(PATERNAL_ONLY_KEY) === "on";
   } catch {
     return false;
   }
@@ -90,6 +102,8 @@ export interface TreeViewPrefs {
   setCardColors: (v: CardColors) => void;
   linkMode: LinkMode;
   setLinkMode: (v: LinkMode) => void;
+  paternalOnly: boolean;
+  setPaternalOnly: (v: boolean) => void;
 }
 
 /**
@@ -102,9 +116,12 @@ export function useTreeViewPrefs(): TreeViewPrefs {
   const [cardLayout, setCardLayoutState] = useState<CardLayout>(readCardLayout);
   const [cardAvatar, setCardAvatarState] = useState<boolean>(readCardAvatar);
   const [nameFont, setNameFontState] = useState<string>(readNameFontId);
-  const [avatarStyle, setAvatarStyleState] = useState<AvatarStyle>(readAvatarStyle);
+  const [avatarStyle, setAvatarStyleState] =
+    useState<AvatarStyle>(readAvatarStyle);
   const [cardColors, setCardColorsState] = useState<CardColors>(readCardColors);
   const [linkMode, setLinkModeState] = useState<LinkMode>(readLinkMode);
+  const [paternalOnly, setPaternalOnlyState] =
+    useState<boolean>(readPaternalOnly);
 
   const setBackdrop = useCallback((v: Backdrop) => {
     write(BACKDROP_KEY, v);
@@ -129,6 +146,11 @@ export function useTreeViewPrefs(): TreeViewPrefs {
   const setAvatarStyle = useCallback((v: AvatarStyle) => {
     write(AVATAR_STYLE_KEY, v);
     setAvatarStyleState(v);
+  }, []);
+
+  const setPaternalOnly = useCallback((v: boolean) => {
+    write(PATERNAL_ONLY_KEY, v ? "on" : "off");
+    setPaternalOnlyState(v);
   }, []);
 
   const setCardColors = useCallback((v: CardColors) => {
@@ -157,5 +179,7 @@ export function useTreeViewPrefs(): TreeViewPrefs {
     setCardColors,
     linkMode,
     setLinkMode,
+    paternalOnly,
+    setPaternalOnly,
   };
 }

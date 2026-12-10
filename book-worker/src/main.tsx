@@ -67,6 +67,7 @@ function sanitizeOptions(o: Record<string, unknown>) {
       treePerPage: typeof tpp === "number" ? tpp : undefined,
       treeSinglePage: bool("treeSinglePage", true),
       treeUnlinked: bool("treeUnlinked", false),
+      directoryOrder: (["generation", "branch", "combined"] as const).find((v) => v === o.directoryOrder) ?? "generation",
       inLaws: bool("inLaws", true),
       timeline: bool("timeline", false),
       stats: bool("stats", false),

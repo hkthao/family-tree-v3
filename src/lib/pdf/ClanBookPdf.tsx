@@ -479,6 +479,13 @@ interface Props {
     treePerPage?: number;
     /** Vẽ CẢ sơ đồ trên một trang khổ tự tính thay vì tách nhiều trang A4. */
     treeSinglePage?: boolean;
+    /**
+     * Thứ tự liệt kê danh bạ (giáo trình gia phả học, tr.47–49):
+     *  - "generation" (hợp dựng, mặc định): hết đời 1 sang đời 2, đời 3…; dễ nhận vai vế;
+     *  - "branch" (đơn dựng): đi hết một chi rồi mới sang chi khác; dễ nắm từng nhánh;
+     *  - "combined": cắt dọc theo từng chi, trong mỗi chi xếp theo đời (hợp cho dòng họ lớn).
+     */
+    directoryOrder?: "generation" | "branch" | "combined";
     /** Kèm cả thành viên huyết thống CHƯA GẮN vào cây (không nối được tới Thuỷ tổ) như gốc phụ ở cuối sơ đồ. Mặc định tắt cho sơ đồ gọn. */
     treeUnlinked?: boolean;
     /** Hình nền mờ in chìm dưới mọi trang; bỏ trống = không có. */
@@ -670,11 +677,19 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   // theo thứ tự anh chị em (số d'Aboville giữ đúng nhánh + thứ tự con).
   // Sắp theo generation trước, rồi compareStt, nên đọc lần lượt Đời 1,
   // Đời 2, Đời 3… thay vì đi sâu hết một nhánh mới sang nhánh khác.
-  const bloodlineSorted = [...bloodline].sort(
-    (a, b) =>
-      (a.generation ?? 0) - (b.generation ?? 0) ||
-      compareStt(sttById.get(a.id) ?? "999999", sttById.get(b.id) ?? "999999"),
-  );
+  const directoryOrder = include?.directoryOrder ?? "generation";
+  const sttOf = (id: string) => sttById.get(id) ?? "999999";
+  const bloodlineSorted = [...bloodline].sort((a, b) => {
+    if (directoryOrder === "branch") return compareStt(sttOf(a.id), sttOf(b.id));
+    if (directoryOrder === "combined") {
+      return (
+        compareStt(branchKeyOfStt(sttOf(a.id)), branchKeyOfStt(sttOf(b.id))) ||
+        (a.generation ?? 0) - (b.generation ?? 0) ||
+        compareStt(sttOf(a.id), sttOf(b.id))
+      );
+    }
+    return (a.generation ?? 0) - (b.generation ?? 0) || compareStt(sttOf(a.id), sttOf(b.id));
+  });
 
   // Gốc cho SƠ ĐỒ CÂY = Thuỷ tổ + mọi người huyết thống không tới được từ
   // Thuỷ tổ (mồ côi liên kết) làm gốc phụ → không sót ai trên sơ đồ (khớp
@@ -2668,6 +2683,11 @@ function chunk<T>(arr: T[], n: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
   return out;
+}
+
+/** Khoá "chi" của số thứ tự d'Aboville: hai đoạn đầu (ví dụ chi 1-2-3 thuộc chi 1-2); thuỷ tổ "1" tự là một nhóm. */
+export function branchKeyOfStt(stt: string): string {
+  return stt.split(".").slice(0, 2).join(".");
 }
 
 function compareStt(a: string, b: string): number {

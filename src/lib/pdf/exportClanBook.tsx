@@ -23,6 +23,8 @@ export interface ExportClanBookOptions {
   treeSinglePage?: boolean;
   /** Kèm thành viên chưa gắn vào cây ở cuối sơ đồ (mặc định false). */
   treeUnlinked?: boolean;
+  /** Thứ tự danh bạ: theo đời (mặc định), theo chi, hoặc kết hợp. */
+  directoryOrder?: "generation" | "branch" | "combined";
   /** In mục "Dâu / rể kết hôn vào họ" (mặc định true). */
   inLaws?: boolean;
   /** In trang "Dòng thời gian" theo trục dọc (mặc định false). */
@@ -91,6 +93,7 @@ export async function buildClanBookPdf(
       ...includeOptions,
       treeSinglePage: options.treeSinglePage ?? true,
       treeUnlinked: options.treeUnlinked ?? false,
+      directoryOrder: options.directoryOrder ?? "generation",
       inLaws: options.inLaws ?? true,
       timeline: options.timeline ?? false,
       stats: options.stats ?? false,

@@ -42,6 +42,7 @@ export async function tryServerExport(
     treePerPage: options.treePerPage,
     treeSinglePage: options.treeSinglePage ?? true,
     treeUnlinked: options.treeUnlinked ?? false,
+    directoryOrder: options.directoryOrder ?? "generation",
     inLaws: options.inLaws ?? true,
     timeline: options.timeline ?? false,
     stats: options.stats ?? false,

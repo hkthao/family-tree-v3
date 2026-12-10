@@ -3689,6 +3689,9 @@ export type Database = {
           is_living: boolean
           is_root: boolean
           lifespan_years: number | null
+          education: string | null
+          occupation: string | null
+          death_circumstance: string | null
           nickname: string | null
           photo_path: string | null
           posthumous_name: string | null
@@ -3735,6 +3738,9 @@ export type Database = {
           is_living?: boolean
           is_root?: boolean
           lifespan_years?: number | null
+          education?: string | null
+          occupation?: string | null
+          death_circumstance?: string | null
           nickname?: string | null
           photo_path?: string | null
           posthumous_name?: string | null
@@ -3781,6 +3787,9 @@ export type Database = {
           is_living?: boolean
           is_root?: boolean
           lifespan_years?: number | null
+          education?: string | null
+          occupation?: string | null
+          death_circumstance?: string | null
           nickname?: string | null
           photo_path?: string | null
           posthumous_name?: string | null

@@ -34,11 +34,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
-import {
-  applyCardColor,
-  cardRole,
-  linkColor,
-} from "@/lib/tree/cardColors";
+import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
@@ -96,6 +92,7 @@ import { EditPersonForm } from "@/pages/clan/EditPerson";
 import { LineageContent } from "@/pages/clan/MyLineage";
 import { track } from "@/lib/analytics";
 import { bloodlineIds } from "@/lib/bloodline";
+import { patrilinealIds } from "@/lib/genealogy/analysis";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { getTreeData } from "@/lib/queries/tree";
 
@@ -147,7 +144,10 @@ interface F3Card {
   setCardImageField?: (field: string) => F3Card;
   setOnCardUpdate: (fn: OnCardUpdateFn) => F3Card;
   setOnCardClick: (
-    fn: (e: unknown, d: { data?: { id?: string; data?: Record<string, unknown> } }) => void,
+    fn: (
+      e: unknown,
+      d: { data?: { id?: string; data?: Record<string, unknown> } },
+    ) => void,
   ) => F3Card;
 }
 
@@ -320,13 +320,23 @@ export default function Tree() {
 
   // Tuỳ chọn hiển thị (nền, khung, kiểu thẻ, ảnh, font, avatar) dùng CHUNG với trang Chia sẻ.
   const prefs = useTreeViewPrefs();
-  const { backdrop, cardFrame, cardLayout, cardAvatar, nameFont, avatarStyle, cardColors, linkMode } =
-    prefs;
+  const {
+    backdrop,
+    cardFrame,
+    cardLayout,
+    cardAvatar,
+    nameFont,
+    avatarStyle,
+    cardColors,
+    linkMode,
+  } = prefs;
   const nameFontFamily = fontFamilyOf(nameFont);
 
   // Số đời quanh người trung tâm: nằm trên URL (?depth=) để quay lại từ trang khác vẫn giữ nguyên.
   // Mặc định lấy từ cài đặt dòng họ (clans.tree_default_depth); ?depth= ghi đè tạm thời.
-  const DEFAULT_DEPTH: TreeDepth = (DEPTH_OPTIONS as readonly number[]).includes(clan.tree_default_depth)
+  const DEFAULT_DEPTH: TreeDepth = (
+    DEPTH_OPTIONS as readonly number[]
+  ).includes(clan.tree_default_depth)
     ? (clan.tree_default_depth as TreeDepth)
     : FALLBACK_DEPTH;
   const depthParam = searchParams.get("depth");
@@ -397,11 +407,35 @@ export default function Tree() {
     staleTime: 60_000,
   });
 
+  // Phả đồ nội tộc: bỏ con (và hậu duệ) của các con gái; giữ vợ/chồng của người nội tộc, cắt cha mẹ của họ.
+  const chartSource = useMemo(() => {
+    if (!data || !prefs.paternalOnly) return data;
+    const inner = patrilinealIds(data.persons, data.families);
+    if (!inner) return data;
+    const keep = new Set(inner);
+    for (const f of data.families) {
+      if (f.husband_id && inner.has(f.husband_id) && f.wife_id)
+        keep.add(f.wife_id);
+      if (f.wife_id && inner.has(f.wife_id) && f.husband_id)
+        keep.add(f.husband_id);
+    }
+    return {
+      persons: data.persons
+        .filter((p) => keep.has(p.id))
+        .map((p) => (inner.has(p.id) ? p : { ...p, birth_family_id: null })),
+      families: data.families.filter(
+        (f) =>
+          (!f.husband_id || keep.has(f.husband_id)) &&
+          (!f.wife_id || keep.has(f.wife_id)),
+      ),
+    };
+  }, [data, prefs.paternalOnly]);
+
   const f3Data = useMemo(() => {
-    if (!data) return null;
+    if (!chartSource) return null;
     const base = toFamilyChart(
-      data.persons,
-      data.families,
+      chartSource.persons,
+      chartSource.families,
       photoUrls,
       avatarStyle,
     );
@@ -409,7 +443,7 @@ export default function Tree() {
       addInlawGhosts(base, ghostSpouses, avatarStyle);
     }
     return base;
-  }, [data, photoUrls, ghostSpouses, avatarStyle]);
+  }, [chartSource, photoUrls, ghostSpouses, avatarStyle]);
 
   // Persons with an active cross-clan in-law link — used to decorate
   // their card with a "↔" badge. We only need the set of ids; the
@@ -762,7 +796,14 @@ export default function Tree() {
             const datum = d.data as DatumNode | undefined;
             const fields = datum?.data ?? {};
             if (!(fields["is_ghost"] === true)) {
-              applyCardColor(this, cardColors, cardRole(fields["gender"] as string | undefined, !!datum?.id && !blood.has(datum.id)));
+              applyCardColor(
+                this,
+                cardColors,
+                cardRole(
+                  fields["gender"] as string | undefined,
+                  !!datum?.id && !blood.has(datum.id),
+                ),
+              );
             }
             const personId = datum?.id;
             const isGhost = fields["is_ghost"] === true;
@@ -1216,7 +1257,11 @@ export default function Tree() {
               if (!d) return;
               let color = MARRIAGE;
               if (!d.spouse) {
-                const parents = Array.isArray(d.source) ? d.source : Array.isArray(d.target) ? d.target : [];
+                const parents = Array.isArray(d.source)
+                  ? d.source
+                  : Array.isArray(d.target)
+                    ? d.target
+                    : [];
                 const child = Array.isArray(d.source) ? d.target : d.source;
                 const gender = (
                   child as { data?: { data?: { gender?: string } } } | undefined
@@ -1225,7 +1270,12 @@ export default function Tree() {
                   .map((x) => x?.data?.id ?? "")
                   .sort()
                   .join("+");
-                color = linkColor({ mode: linkMode, dark, childGender: gender, familyKey });
+                color = linkColor({
+                  mode: linkMode,
+                  dark,
+                  childGender: gender,
+                  familyKey,
+                });
               }
               // style.stroke (inline) thắng cả presentation attr "#fff" lẫn CSS.
               p.style.stroke = color;
@@ -1444,7 +1494,10 @@ export default function Tree() {
       ? data?.persons.find((p) => p.id === myPersonId)
       : null;
     return me
-      ? [{ value: ME_OPTION, label: t`Tôi · ${me.full_name}` }, ...personOptions]
+      ? [
+          { value: ME_OPTION, label: t`Tôi · ${me.full_name}` },
+          ...personOptions,
+        ]
       : personOptions;
   }, [data, myPersonId, personOptions]);
 
@@ -1591,6 +1644,7 @@ export default function Tree() {
             onViewChange={isMember ? setView : undefined}
             orientation={orientation}
             onOrientationChange={setOrientation}
+            paternalOption
           />
         </FilterDrawer>
       </div>
@@ -1921,7 +1975,11 @@ export default function Tree() {
                     </button>
                   )}
                   {/* Cách xem — hướng dẫn + chú thích: component dùng chung với trang Chia sẻ. */}
-                  <TreeGuide cardColors={cardColors} linkMode={linkMode} clickAction="menu" />
+                  <TreeGuide
+                    cardColors={cardColors}
+                    linkMode={linkMode}
+                    clickAction="menu"
+                  />
                 </div>,
               )}
               <p className="text-xs text-muted-foreground print-hide">
@@ -1956,7 +2014,9 @@ export default function Tree() {
 
           <PersonActionDialog
             open={menuPersonId !== null}
-            name={data?.persons.find((p) => p.id === menuPersonId)?.full_name ?? ""}
+            name={
+              data?.persons.find((p) => p.id === menuPersonId)?.full_name ?? ""
+            }
             subtitle={t`Cây gia phả ${clan.name}`}
             onClose={() => setMenuPersonId(null)}
             actions={
@@ -1967,7 +2027,8 @@ export default function Tree() {
                       icon: <IconUser />,
                       title: t`Xem chi tiết`,
                       desc: t`Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây.`,
-                      onSelect: () => openPanel("person-view", { pid: menuPersonId }),
+                      onSelect: () =>
+                        openPanel("person-view", { pid: menuPersonId }),
                     },
                     {
                       key: "focus",
@@ -2147,6 +2208,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
   const [perPage, setPerPage] = useState(24);
   const [folderTree, setFolderTree] = useState(true);
   const [treeUnlinked, setTreeUnlinked] = useState(false);
+  const [directoryOrder, setDirectoryOrder] = useState<
+    "generation" | "branch" | "combined"
+  >("generation");
   const [inLaws, setInLaws] = useState(true);
   const [timeline, setTimeline] = useState(false);
   const [stats, setStats] = useState(false);
@@ -2167,6 +2231,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
         treeSinglePage: singlePage,
         folderTree,
         treeUnlinked,
+        directoryOrder,
         inLaws,
         timeline,
         stats,
@@ -2253,6 +2318,23 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </Select>
             </>
           )}
+          <div className="space-y-1 pt-1">
+            <Select
+              aria-label={t`Thứ tự liệt kê trong danh bạ`}
+              value={directoryOrder}
+              onChange={(e) =>
+                setDirectoryOrder(e.target.value as typeof directoryOrder)
+              }
+              className="w-full h-11 text-base"
+            >
+              <option value="generation">{t`Danh bạ: theo đời (hợp dựng)`}</option>
+              <option value="branch">{t`Danh bạ: theo chi (đơn dựng)`}</option>
+              <option value="combined">{t`Danh bạ: theo chi, trong chi theo đời`}</option>
+            </Select>
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              {t`Theo đời: hết đời 1 sang đời 2, dễ nhận vai vế. Theo chi: đi hết một chi rồi sang chi khác, dễ nắm từng nhánh. Dòng họ lớn nên chọn kiểu kết hợp.`}
+            </p>
+          </div>
           <label className="flex items-start gap-2 pt-1 text-sm">
             <input
               type="checkbox"
@@ -2333,8 +2415,8 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               {t`Kèm trang “Số liệu dòng họ”`}
               <span className="block text-[11px] leading-relaxed text-muted-foreground">
                 <Trans>
-                  Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và
-                  số người theo từng đời — giống phần Số liệu ở Tổng quan.
+                  Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số
+                  người theo từng đời — giống phần Số liệu ở Tổng quan.
                 </Trans>
               </span>
             </span>

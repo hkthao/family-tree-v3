@@ -51,6 +51,7 @@ export function TreeOptionsPanel({
   onViewChange,
   orientation,
   onOrientationChange,
+  paternalOption = false,
 }: {
   prefs: TreeViewPrefs;
   mode: TreeMode;
@@ -64,6 +65,8 @@ export function TreeOptionsPanel({
   onViewChange?: (v: TreeView) => void;
   orientation: TreeOrientation;
   onOrientationChange: (o: TreeOrientation) => void;
+  /** Hiện ô "Phả đồ nội tộc" — chỉ trang Cây (cần dữ liệu thuỷ tổ + quan hệ để lọc). */
+  paternalOption?: boolean;
 }) {
   const treeView = (view ?? "tree") === "tree";
   return (
@@ -175,6 +178,23 @@ export function TreeOptionsPanel({
           )}
         </>
       )}
+      {paternalOption && treeView && (
+        // Cùng kiểu ô chọn của form (checkbox h-5, tiêu đề đậm, mô tả text-sm), đặt trong khung cùng chiều cao hàng với các ô chọn.
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+            checked={prefs.paternalOnly}
+            onChange={(e) => prefs.setPaternalOnly(e.target.checked)}
+          />
+          <span className="min-w-0">
+            <span className="block font-medium">{t`Phả đồ nội tộc`}</span>
+            <span className="block text-sm text-muted-foreground">
+              {t`Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các con gái. Vợ, chồng vẫn hiện. Cần đặt một người làm Thuỷ tổ.`}
+            </span>
+          </span>
+        </label>
+      )}
       {/* Font tên + avatar mặc định áp dụng cho cả 2D, 3D và Thư mục. */}
       <Select
         aria-label={t`Font tên`}
@@ -243,7 +263,11 @@ function CardColorFields({ prefs }: { prefs: TreeViewPrefs }) {
                   className="h-8 w-10 cursor-pointer rounded border bg-transparent p-0.5"
                 />
                 {cur ? (
-                  <button type="button" className="underline" onClick={() => set(role, null)}>
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => set(role, null)}
+                  >
                     {t`Mặc định`}
                   </button>
                 ) : (
@@ -285,7 +309,11 @@ function LinkModeFields({ prefs }: { prefs: TreeViewPrefs }) {
   const swatch = (colors: string[]) => () => (
     <span className="flex shrink-0 items-center gap-0.5" aria-hidden="true">
       {colors.map((c) => (
-        <span key={c} className="h-3 w-3 rounded-full border border-black/10" style={{ background: c }} />
+        <span
+          key={c}
+          className="h-3 w-3 rounded-full border border-black/10"
+          style={{ background: c }}
+        />
       ))}
     </span>
   );

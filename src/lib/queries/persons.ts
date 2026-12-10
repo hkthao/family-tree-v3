@@ -240,6 +240,12 @@ export interface CreatePersonInput {
   birth_order?: number | null;
   /** Hưởng thọ (tuổi). Tự ghi cho người đã mất; null = không rõ. */
   lifespan_years?: number | null;
+  /** Học vị, đỗ đạt (vd. "Cử nhân", "Tiến sĩ"). */
+  education?: string | null;
+  /** Nghề nghiệp, chức vụ, truy phong. */
+  occupation?: string | null;
+  /** Hoàn cảnh mất: hy sinh, chết trận, mất tích. */
+  death_circumstance?: "hy_sinh" | "chet_tran" | "mat_tich" | null;
 }
 
 export async function createPerson(
@@ -281,6 +287,9 @@ export async function createPerson(
       death_anniv_lunar_is_leap: input.death_anniv_lunar_is_leap ?? false,
       birth_order: input.birth_order ?? null,
       lifespan_years: input.lifespan_years ?? null,
+      education: input.education ?? null,
+      occupation: input.occupation ?? null,
+      death_circumstance: input.death_circumstance ?? null,
     })
     .select("id")
     .single();
@@ -309,6 +318,10 @@ export interface PersonDetail extends PersonRow {
   todo_excluded: boolean;
   birth_order: number | null;
   lifespan_years: number | null;
+  /** Chỉ có khi đọc từ bảng gốc (thành viên); view an toàn không có. */
+  education?: string | null;
+  occupation?: string | null;
+  death_circumstance?: "hy_sinh" | "chet_tran" | "mat_tich" | null;
 }
 
 // Columns the masked view exposes (subset of raw `persons` — no
@@ -317,7 +330,7 @@ export interface PersonDetail extends PersonRow {
 const DETAIL_COLS_SAFE =
   "id, clan_id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, courtesy_name, posthumous_name, nickname, bio, birth_place, burial_place, photo_path, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, death_anniv_lunar_month, death_anniv_lunar_day, birth_order, lifespan_years";
 // Raw table adds member-only columns (todo_excluded).
-const DETAIL_COLS = `${DETAIL_COLS_SAFE}, todo_excluded`;
+const DETAIL_COLS = `${DETAIL_COLS_SAFE}, todo_excluded, education, occupation, death_circumstance`;
 
 export async function getPerson(
   personId: string,
@@ -361,6 +374,8 @@ export interface UpdatePersonInput {
   is_root?: boolean;
   birth_date?: string | null;
   birth_date_precision?: DatePrecision | null;
+  /** "circa" = ước chừng (vd. năm sinh suy ra theo quy tắc gia phả học). */
+  birth_date_qualifier?: "circa" | "before" | "after" | null;
   death_date?: string | null;
   death_date_precision?: DatePrecision | null;
   bio?: string | null;
@@ -514,7 +529,10 @@ export async function deletePersonsBulk(
 }
 
 /** Dòng họ đã có Thuỷ tổ (`is_root`) chưa — cây chỉ vẽ đúng khi có. Chỉ thành viên đọc được. */
-export async function clanHasRoot(clanId: string, client: Client = defaultClient): Promise<boolean> {
+export async function clanHasRoot(
+  clanId: string,
+  client: Client = defaultClient,
+): Promise<boolean> {
   const { count, error } = await client
     .from("persons")
     .select("id", { count: "exact", head: true })
