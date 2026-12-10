@@ -1,3 +1,4 @@
+import { computeStats, genealogyStatRows, pickYear } from "@/lib/genealogy/analysis";
 import {
   Circle,
   Document,
@@ -1033,7 +1034,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           }}
         />
       )}
-      {showStats && persons.length > 0 && <ClanStatsPage persons={persons} genOffset={clan.generation_offset ?? 0} />}
+      {showStats && persons.length > 0 && <ClanStatsPage persons={persons} families={families} genOffset={clan.generation_offset ?? 0} />}
       {showMap && <ClanMapPage counts={mapPeople} />}
       {showGenealogy && bloodline.length > 0 && (
         <PhaHePages
@@ -1393,6 +1394,12 @@ interface CardField {
   items?: string[];
 }
 
+const DEATH_CIRCUMSTANCE_TEXT: Record<string, string> = {
+  hy_sinh: "Hy sinh trong chiến đấu",
+  chet_tran: "Chết trận",
+  mat_tich: "Mất tích",
+};
+
 function personCardModel(
   p: PersonDetail,
   orderInSiblings: Map<string, number>,
@@ -1455,6 +1462,9 @@ function personCardModel(
     add("Giỗ", gioRow || null);
     if (showDeathDetails && thoYears != null) add(lifespanLabel(thoYears), `${thoYears} tuổi`);
   }
+  add("Học vị", p.education?.trim());
+  add("Nghề nghiệp", p.occupation?.trim());
+  if (!p.is_living) add("Hoàn cảnh mất", DEATH_CIRCUMSTANCE_TEXT[p.death_circumstance ?? ""]);
   add("Cha", father?.full_name);
   add("Mẹ", mother?.full_name);
   add(
@@ -1635,6 +1645,8 @@ function inLawCardModel(
     spouseList.length > 0 ? spouseList.map((x) => x.full_name).join(", ") : null,
     spouseList.map((x) => x.full_name),
   );
+  add("Học vị", p.education?.trim());
+  add("Nghề nghiệp", p.occupation?.trim());
   add("Nơi sinh", p.birth_place);
   add("Nơi an táng", p.burial_place);
   // Tiểu sử dài làm cả trang thẻ cao theo (mọi thẻ cùng chiều cao), nên cắt gọn.
@@ -2566,7 +2578,55 @@ function StatSplit({ title, a, b }: { title: string; a: { label: string; value: 
   );
 }
 
-export function ClanStatsPage({ persons, genOffset }: { persons: { gender: "M" | "F"; is_living: boolean; generation: number | null }[]; genOffset: number }) {
+/** Người dùng cho số liệu: các trường gia phả học là tuỳ chọn (không có thì chỉ in phần cơ bản). */
+export interface StatsPerson {
+  id?: string;
+  full_name?: string;
+  gender: "M" | "F";
+  is_living: boolean;
+  generation: number | null;
+  birth_date?: string | null;
+  death_date?: string | null;
+  birth_lunar_year?: number | null;
+  death_lunar_year?: number | null;
+  lifespan_years?: number | null;
+  birth_order?: number | null;
+  birth_family_id?: string | null;
+  death_anniv_lunar_month?: number | null;
+  education?: string | null;
+  occupation?: string | null;
+  death_circumstance?: "hy_sinh" | "chet_tran" | "mat_tich" | null;
+}
+
+export function ClanStatsPage({
+  persons,
+  families,
+  genOffset,
+}: {
+  persons: StatsPerson[];
+  families?: { id: string; husband_id: string | null; wife_id: string | null; union_type?: string | null }[];
+  genOffset: number;
+}) {
+  const genealogy = families
+    ? computeStats(
+        persons.map((p, i) => ({
+          id: p.id ?? `p${i}`,
+          full_name: p.full_name ?? "",
+          gender: p.gender,
+          is_living: p.is_living,
+          birth_year: pickYear(p.birth_date, p.birth_lunar_year),
+          death_year: pickYear(p.death_date, p.death_lunar_year),
+          lifespan_years: p.lifespan_years,
+          birth_order: p.birth_order,
+          birth_family_id: p.birth_family_id,
+          death_circumstance: p.death_circumstance,
+          education: p.education,
+          occupation: p.occupation,
+          has_anniversary: p.death_anniv_lunar_month != null,
+        })),
+        families,
+      )
+    : null;
   const total = persons.length;
   const males = persons.filter((p) => p.gender === "M").length;
   const living = persons.filter((p) => p.is_living).length;
@@ -2603,6 +2663,17 @@ export function ClanStatsPage({ persons, genOffset }: { persons: { gender: "M" |
                 <View style={{ width: `${(n / maxInGen) * 100}%`, height: 9, borderRadius: 4.5, backgroundColor: COLORS.primary }} />
               </View>
               <Text style={{ width: 52, fontSize: 9, fontWeight: 700, color: COLORS.ink, textAlign: "right" }}>{`${n} người`}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {genealogy ? (
+        <View style={{ marginTop: 18 }} wrap={false}>
+          <Text style={{ fontSize: 10, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>Chỉ số gia phả học</Text>
+          {genealogyStatRows(genealogy).map(([label, value]) => (
+            <View key={label} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 2.5, borderBottomWidth: 0.5, borderBottomColor: COLORS.divider }}>
+              <Text style={{ fontSize: 9, color: COLORS.muted }}>{label}</Text>
+              <Text style={{ fontSize: 9, fontWeight: 700, color: COLORS.ink }}>{value}</Text>
             </View>
           ))}
         </View>

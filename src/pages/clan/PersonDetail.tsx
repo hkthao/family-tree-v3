@@ -395,7 +395,24 @@ export default function PersonDetail({
                   })()}
                 </>
               )}
+              <DetailRow label={t`Học vị, đỗ đạt`} value={person.education} />
+              <DetailRow
+                label={t`Nghề nghiệp, chức vụ`}
+                value={person.occupation}
+              />
               <DetailRow label={t`Nơi sinh`} value={person.birth_place} />
+              {!person.is_living && person.death_circumstance && (
+                <DetailRow
+                  label={t`Hoàn cảnh mất`}
+                  value={
+                    {
+                      hy_sinh: t`Hy sinh trong chiến đấu`,
+                      chet_tran: t`Chết trận`,
+                      mat_tich: t`Mất tích`,
+                    }[person.death_circumstance]
+                  }
+                />
+              )}
               <DetailRow label={t`Nơi an táng`} value={person.burial_place} />
               {restingPlaces && restingPlaces.length > 0 && (
                 <DetailRow

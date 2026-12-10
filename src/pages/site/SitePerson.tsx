@@ -35,6 +35,12 @@ const initials = (name: string) => {
   return (w[w.length - 1] ?? "?").charAt(0).toUpperCase();
 };
 
+const DEATH_CIRCUMSTANCE_LABEL: Record<"hy_sinh" | "chet_tran" | "mat_tich", () => string> = {
+  hy_sinh: () => t`Hy sinh trong chiến đấu`,
+  chet_tran: () => t`Chết trận`,
+  mat_tich: () => t`Mất tích`,
+};
+
 const lunar = (l?: { year: number | null; month: number | null; day: number | null }) =>
   l?.year ? formatLunarDate({ year: l.year, month: l.month ?? undefined, day: l.day ?? undefined, isLeap: false }) : "";
 
@@ -193,7 +199,10 @@ export default function SitePerson() {
     [t`Ngày sinh`, [born, lunar(x?.birth_lunar)].filter(Boolean).join(" · ")],
     [t`Ngày mất`, [died, lunar(x?.death_lunar)].filter(Boolean).join(" · ")],
     [t`Ngày giỗ`, anniv],
+    [t`Học vị, đỗ đạt`, x?.education],
+    [t`Nghề nghiệp, chức vụ`, x?.occupation],
     [t`Nơi sinh`, x?.birth_place],
+    [t`Hoàn cảnh mất`, x?.death_circumstance ? DEATH_CIRCUMSTANCE_LABEL[x.death_circumstance]() : null],
     [t`Nơi an táng`, x?.burial_place],
     [t`Thuộc đời`, gen != null ? t`Đời ${gen}` : null],
   ];
@@ -213,7 +222,7 @@ export default function SitePerson() {
       <SiteCrumbs items={[{ label: t`Cây gia phả`, to: sitePagePath(base, "tree") }, { label: person.full_name }]} />
 
       {/* Đầu hồ sơ */}
-      <section className="flex flex-wrap items-center gap-7 rounded-3xl border bg-card p-6 md:p-7">
+      <section className="flex flex-col items-center gap-6 rounded-3xl border bg-card p-6 text-center sm:flex-row sm:flex-wrap sm:gap-7 sm:text-left md:p-7">
         <div className="shrink-0 rounded-full border-[3px] border-accent p-1">
           {person.photo_url ? (
             <ZoomPhoto images={[{ src: person.photo_url, caption: person.full_name }]} className="block rounded-full">
@@ -225,23 +234,23 @@ export default function SitePerson() {
             </div>
           )}
         </div>
-        <div className="min-w-0 flex-[1_1_22rem]">
-          <div className="mb-2.5 flex flex-wrap gap-2 text-xs">
+        <div className="min-w-0 sm:flex-[1_1_22rem]">
+          <div className="mb-2.5 flex flex-wrap justify-center gap-2 text-xs sm:justify-start">
             {gen != null && <span className="rounded-full border px-3 py-0.5 font-semibold uppercase tracking-wider text-accent">{t`Đời ${gen}`}</span>}
             <span className="rounded-full border px-3 py-0.5 text-muted-foreground">{t`Đã mất`}</span>
             <span className="rounded-full border px-3 py-0.5 text-muted-foreground">{person.gender === "M" ? t`Nam` : t`Nữ`}</span>
           </div>
           <h1 className="clan-name break-words text-[clamp(1.875rem,5vw,2.75rem)] font-bold leading-tight [overflow-wrap:anywhere]">{person.full_name}</h1>
           {(alias || lifespan) && <p className="mt-1.5 text-lg text-muted-foreground">{[alias, lifespan].filter(Boolean).join(" · ")}</p>}
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <Button asChild size="sm" className="px-3 text-sm">
+          <div className="mx-auto mt-5 flex w-full max-w-xs flex-col gap-2.5 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap">
+            <Button asChild size="sm" className="w-full px-3 text-sm sm:w-auto">
               <Link to={treeLink}>
                 <IconTree className="mr-1.5 h-4 w-4" />
                 {t`Xem trên cây`}
               </Link>
             </Button>
             {canContribute && (
-              <Button asChild size="sm" variant="outline" className="px-3 text-sm">
+              <Button asChild size="sm" variant="outline" className="w-full px-3 text-sm sm:w-auto">
                 <Link to={`${sitePagePath(base, "contribute")}?p=${personId}`}>
                   <IconUser className="mr-1.5 h-4 w-4" />
                   {t`Đóng góp về người này`}
@@ -249,12 +258,12 @@ export default function SitePerson() {
               </Button>
             )}
             {canNativeShare && (
-              <Button size="sm" variant="outline" className="px-3 text-sm" onClick={() => void navigator.share({ title: person.full_name, url }).catch(() => {})}>
+              <Button size="sm" variant="outline" className="w-full px-3 text-sm sm:w-auto" onClick={() => void navigator.share({ title: person.full_name, url }).catch(() => {})}>
                 <IconShare2 className="mr-1.5 h-4 w-4" />
                 {t`Chia sẻ hồ sơ`}
               </Button>
             )}
-            <Button size="sm" variant="outline" className="px-3 text-sm" onClick={() => void copy()}>
+            <Button size="sm" variant="outline" className="w-full px-3 text-sm sm:w-auto" onClick={() => void copy()}>
               <IconCopy className="mr-1.5 h-4 w-4" />
               {t`Sao chép liên kết`}
             </Button>

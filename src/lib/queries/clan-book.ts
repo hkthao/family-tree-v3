@@ -185,7 +185,7 @@ export async function getClanBookData(
   const [pq, fq, bq, rq, hq, honq, texts] = await Promise.all([
     client
       .from("persons")
-      .select(`${DETAIL_COLS}, birth_family_id, adoptive_family_id, birth_lunar_is_leap, death_lunar_is_leap, death_anniv_lunar_is_leap, birth_date_qualifier, death_date_qualifier, external_key`)
+      .select(`${DETAIL_COLS}, birth_family_id, adoptive_family_id, birth_lunar_is_leap, death_lunar_is_leap, death_anniv_lunar_is_leap, birth_date_qualifier, death_date_qualifier, external_key, education, occupation, death_circumstance`)
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .order("generation", { ascending: true, nullsFirst: false })

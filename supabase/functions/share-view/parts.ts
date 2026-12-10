@@ -12,6 +12,7 @@ import {
   postExcerpt,
   readMinutes,
 } from "../_shared/vendor/postMarkdown.ts";
+import { genealogyCounts, type RawFamily, type RawPerson } from "./genealogy.ts";
 import { fetchAllRows } from "./paging.ts";
 import { subtreeScope } from "./scope.ts";
 
@@ -118,7 +119,7 @@ export async function handlePart(
 // ─── Hồ sơ một người (tiểu sử cá nhân) ─────────────────────────────
 
 const PERSON_COLS =
-  "id, full_name, generation, is_living, courtesy_name, posthumous_name, nickname, birth_place, burial_place, bio, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day";
+  "id, full_name, generation, is_living, courtesy_name, posthumous_name, nickname, birth_place, burial_place, bio, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, education, occupation, death_circumstance";
 
 /**
  * Chi tiết hồ sơ của MỘT người đã mất ngoài những gì payload cây đã có (tên, ngày, ảnh, quan hệ): tên hiệu / tự / húy / thụy,
@@ -187,6 +188,9 @@ async function person(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
         nickname: p.nickname,
         birth_place: p.birth_place,
         burial_place: p.burial_place,
+        education: p.education,
+        occupation: p.occupation,
+        death_circumstance: p.death_circumstance,
         bio: p.bio,
         birth_lunar: {
           year: p.birth_lunar_year,
@@ -449,6 +453,31 @@ async function stats(ctx: PartCtx): Promise<PartResult> {
   for (const r of gens.data)
     if (r.generation != null)
       byGen.set(r.generation, (byGen.get(r.generation) ?? 0) + 1);
+  // Chỉ số gia phả học tổng hợp (chỉ con số đếm). Lỗi đọc thì bỏ phần này, không làm hỏng số liệu cơ bản.
+  const [rawPersons, rawFamilies] = await Promise.all([
+    fetchAllRows<RawPerson>((from, to) =>
+      ctx.sb
+        .from("persons")
+        .select(
+          "id, gender, is_living, birth_date, death_date, birth_lunar_year, death_lunar_year, lifespan_years, death_anniv_lunar_month, education, occupation, death_circumstance",
+        )
+        .eq("clan_id", ctx.clanId)
+        .is("deleted_at", null)
+        .order("id", { ascending: true })
+        .range(from, to),
+    ),
+    fetchAllRows<RawFamily>((from, to) =>
+      ctx.sb
+        .from("families")
+        .select("husband_id, wife_id")
+        .eq("clan_id", ctx.clanId)
+        .is("deleted_at", null)
+        .order("id", { ascending: true })
+        .range(from, to),
+    ),
+  ]);
+  const genealogy =
+    rawPersons.error || rawFamilies.error ? null : genealogyCounts(rawPersons.data, rawFamilies.data);
   return ok({
     by_generation: [...byGen.entries()].sort((a, b) => a[0] - b[0]),
     total,
@@ -457,6 +486,7 @@ async function stats(ctx: PartCtx): Promise<PartResult> {
     female: female.count ?? 0,
     living: living.count ?? 0,
     deceased: Math.max(0, total - (living.count ?? 0)),
+    genealogy,
   });
 }
 

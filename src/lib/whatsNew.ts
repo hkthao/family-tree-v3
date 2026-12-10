@@ -13,7 +13,7 @@ export interface NewFeature {
 }
 
 export const NEW_FEATURES: NewFeature[] = [
-  { path: "du-lieu", since: "2026-12-02" },
+  { path: "du-lieu", since: "2026-12-10" },
   { path: "thiep", since: "2026-12-09" },
   { path: "chia-se", since: "2026-11-25" },
   { path: "dong-gop", since: "2026-11-21" },

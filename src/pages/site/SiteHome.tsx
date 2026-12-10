@@ -14,6 +14,7 @@ import {
 import { Reveal, RevealHeading } from "@/components/site/Reveal";
 import { ClanMapSummary } from "@/components/ClanMapSummary";
 import { ClanStatsBody } from "@/components/ClanStatsPanel";
+import { genealogyStatRows } from "@/lib/genealogy/analysis";
 import { MosaicPreview } from "@/components/mosaic/MosaicPreview";
 import { UpcomingEventList } from "@/components/UpcomingEventList";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,34 @@ export default function SiteHome() {
   const byGen = (stats.data?.by_generation ?? []).map(
     ([g, n]) => [g - offset, n] as [number, number],
   );
+
+  // Chỉ số gia phả học tổng hợp (cần máy chủ đã trả `genealogy`; chưa có thì ẩn mục này).
+  const genealogyRows = useMemo(() => {
+    const g = stats.data?.genealogy;
+    const d = stats.data;
+    if (!g || d?.male == null) return [];
+    return genealogyStatRows({
+      total,
+      living: d.living ?? 0,
+      deceased: d.deceased ?? 0,
+      male: d.male,
+      female: d.female ?? 0,
+      lifespanKnown: g.lifespan_known,
+      lived60: g.lived60,
+      lived70: g.lived70,
+      lived80: g.lived80,
+      remarried: g.remarried,
+      multipleWives: g.multiple_wives,
+      diedYoung: g.died_young,
+      killedInAction: g.killed_in_action,
+      diedInBattle: g.died_in_battle,
+      missing: g.missing,
+      educated: g.educated,
+      withOccupation: g.with_occupation,
+      marriages: g.marriages,
+      withAnniversary: g.with_anniversary,
+    });
+  }, [stats.data, total]);
 
   const info = useQuery({
     queryKey: ["site", key, "info"],
@@ -258,7 +287,21 @@ export default function SiteHome() {
                   deceased: stats.data.deceased ?? 0,
                 }}
                 byGen={byGen}
-              />
+              >
+                {genealogyRows.length > 0 && (
+                  <div className="border-t pt-4">
+                    <p className="mb-2 text-sm font-medium">{t`Chỉ số gia phả học`}</p>
+                    <dl className="divide-y text-sm">
+                      {genealogyRows.map(([k, v]) => (
+                        <div key={k} className="flex items-baseline justify-between gap-4 py-1.5">
+                          <dt className="text-muted-foreground">{k}</dt>
+                          <dd className="shrink-0 font-semibold tabular-nums">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+              </ClanStatsBody>
             </div>
           </Block>
         )}

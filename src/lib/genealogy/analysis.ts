@@ -432,6 +432,27 @@ export function computeStats(
   return s;
 }
 
+/** Các dòng "nhãn – giá trị" của mục "Chỉ số gia phả học" (giáo trình tr.84–85); bỏ chỉ số 0 ở nhóm tuỳ chọn cho gọn. Dùng chung sổ PDF và trang chia sẻ. */
+export function genealogyStatRows(s: GenealogyStats): [string, string][] {
+  const rows: [string, string][] = [
+    ["Tổng số người (còn sống / đã mất)", `${s.total} (${s.living} / ${s.deceased})`],
+    ["Nam / nữ", `${s.male} / ${s.female}`],
+    ["Số cuộc hôn nhân đã ghi", String(s.marriages)],
+  ];
+  if (s.lifespanKnown > 0) {
+    rows.push([`Thọ từ 60 / 70 / 80 tuổi (trong ${s.lifespanKnown} người đã mất biết tuổi thọ)`, `${s.lived60} / ${s.lived70} / ${s.lived80}`]);
+    rows.push(["Mất lúc từ 10 tuổi trở xuống", String(s.diedYoung)]);
+  }
+  rows.push(["Người kết hôn từ 2 lần (trong đó nam có từ 2 vợ)", `${s.remarried} (${s.multipleWives})`]);
+  if (s.killedInAction + s.diedInBattle + s.missing > 0) {
+    rows.push(["Hy sinh / chết trận / mất tích", `${s.killedInAction} / ${s.diedInBattle} / ${s.missing}`]);
+  }
+  if (s.educated > 0) rows.push(["Người có học vị, đỗ đạt", String(s.educated)]);
+  if (s.withOccupation > 0) rows.push(["Người có ghi nghề nghiệp, chức vụ", String(s.withOccupation)]);
+  if (s.deceased > 0) rows.push(["Người đã mất có ngày giỗ", `${s.withAnniversary} / ${s.deceased}`]);
+  return rows;
+}
+
 // ───────────────────────── Nội tộc (phả đồ) ─────────────────────────
 
 /**

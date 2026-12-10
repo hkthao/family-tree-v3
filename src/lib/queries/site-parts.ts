@@ -124,6 +124,23 @@ export interface SiteStats {
   deceased?: number;
   /** [đời, số người] tăng dần theo đời. */
   by_generation?: [number, number][];
+  /** Chỉ số gia phả học tổng hợp (chỉ số đếm); null/thiếu khi máy chủ chưa hỗ trợ. */
+  genealogy?: {
+    lifespan_known: number;
+    lived60: number;
+    lived70: number;
+    lived80: number;
+    remarried: number;
+    multiple_wives: number;
+    died_young: number;
+    killed_in_action: number;
+    died_in_battle: number;
+    missing: number;
+    educated: number;
+    with_occupation: number;
+    marriages: number;
+    with_anniversary: number;
+  } | null;
 }
 
 export interface SiteTimelineRow {
@@ -317,6 +334,9 @@ export interface SitePersonExtras {
   nickname?: string | null;
   birth_place?: string | null;
   burial_place?: string | null;
+  education?: string | null;
+  occupation?: string | null;
+  death_circumstance?: "hy_sinh" | "chet_tran" | "mat_tich" | null;
   bio?: string | null;
   birth_lunar?: { year: number | null; month: number | null; day: number | null };
   death_lunar?: { year: number | null; month: number | null; day: number | null };
