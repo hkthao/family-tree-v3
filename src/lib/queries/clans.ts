@@ -46,9 +46,12 @@ export const CLAN_SIZE_BUCKETS: Record<
   { label: string; min: number; max: number | null }
 >;
 
-export type ClanSort = "members" | "name" | "newest" | "updated";
+export type ClanSort = "quality" | "members" | "name" | "newest" | "updated";
+
+export type ClanVisibilityFilter = "public" | "private";
 
 export const CLAN_SORT_LABEL: Record<ClanSort, string> = lazyMessages({
+  quality: msg`Chất lượng hồ sơ (cao → thấp)`,
   members: msg`Số thành viên (nhiều → ít)`,
   name: msg`Tên (A → Z)`,
   newest: msg`Mới tạo`,
@@ -60,8 +63,10 @@ export interface ListClansParams {
   pageSize: number;
   search?: string;
   sizeBucket?: ClanSizeBucket | null;
-  /** Tiêu chí sắp xếp; mặc định theo số thành viên (nhiều → ít). */
+  /** Tiêu chí sắp xếp; mặc định theo điểm chất lượng hồ sơ (cao → thấp). */
   sort?: ClanSort;
+  /** Lọc theo chế độ hiển thị; bỏ trống = tất cả. */
+  visibility?: ClanVisibilityFilter | null;
 }
 
 /** Cột + chiều sắp xếp theo tiêu chí. */
@@ -77,8 +82,10 @@ function sortColumn(sort: ClanSort | undefined): {
     case "updated":
       return { col: "updated_at", ascending: false };
     case "members":
-    default:
       return { col: "person_count", ascending: false };
+    case "quality":
+    default:
+      return { col: "quality_score", ascending: false };
   }
 }
 
@@ -92,7 +99,10 @@ export interface ListClansResult {
 const COLS =
   "id, name, description, visibility, max_persons, max_users, owner_id, person_count, generation_offset, created_at, updated_at";
 
-async function isPlatformAdmin(userId: string, client: Client): Promise<boolean> {
+async function isPlatformAdmin(
+  userId: string,
+  client: Client,
+): Promise<boolean> {
   const { data } = await client
     .from("profiles")
     .select("is_platform_admin")
@@ -138,8 +148,11 @@ export async function listMyClans(
     .select(COLS, { count: "exact" })
     .in("id", ids)
     .order(sort.col, { ascending: sort.ascending })
+    .order("person_count", { ascending: false })
     .order("name_unaccent", { ascending: true })
     .range(from, to);
+
+  if (params.visibility) q = q.eq("visibility", params.visibility);
 
   if (params.search?.trim()) {
     q = q.ilike("name_unaccent", `%${unaccent(params.search)}%`);
@@ -152,7 +165,12 @@ export async function listMyClans(
     ...(c as Omit<ClanSummary, "role">),
     role: roleById.get((c as { id: string }).id) ?? null,
   }));
-  return { rows, total: count ?? 0, page: params.page, pageSize: params.pageSize };
+  return {
+    rows,
+    total: count ?? 0,
+    page: params.page,
+    pageSize: params.pageSize,
+  };
 }
 
 /**
@@ -181,12 +199,14 @@ export async function listCommunityClans(
     .from("clans")
     .select(COLS, { count: "exact" })
     .order(sort.col, { ascending: sort.ascending })
+    .order("person_count", { ascending: false })
     .order("name_unaccent", { ascending: true })
     .range(from, to);
 
   // Platform admin sees every non-member clan (public + private).
   // Everyone else sees only public non-member clans.
   if (!pa) q = q.eq("visibility", "public");
+  else if (params.visibility) q = q.eq("visibility", params.visibility);
   // Dòng họ lịch sử có mục riêng ("Gia phả lịch sử"), không vào bảng xếp hạng.
   q = q.eq("kind", "family");
 
@@ -307,14 +327,30 @@ export async function createClan(
       description: input.description ?? null,
       visibility: input.visibility ?? "private",
       owner_id: ownerId,
-      ...(input.avatar_frame !== undefined && { avatar_frame: input.avatar_frame }),
-      ...(input.generation_offset !== undefined && { generation_offset: input.generation_offset }),
-      ...(input.hide_photos_in_share !== undefined && { hide_photos_in_share: input.hide_photos_in_share }),
-      ...(input.display_death_details !== undefined && { display_death_details: input.display_death_details }),
-      ...(input.display_living_full_dob !== undefined && { display_living_full_dob: input.display_living_full_dob }),
-      ...(input.share_show_living !== undefined && { share_show_living: input.share_show_living }),
-      ...(input.tree_default_depth !== undefined && { tree_default_depth: input.tree_default_depth }),
-      ...(input.public_show_tree !== undefined && { public_show_tree: input.public_show_tree }),
+      ...(input.avatar_frame !== undefined && {
+        avatar_frame: input.avatar_frame,
+      }),
+      ...(input.generation_offset !== undefined && {
+        generation_offset: input.generation_offset,
+      }),
+      ...(input.hide_photos_in_share !== undefined && {
+        hide_photos_in_share: input.hide_photos_in_share,
+      }),
+      ...(input.display_death_details !== undefined && {
+        display_death_details: input.display_death_details,
+      }),
+      ...(input.display_living_full_dob !== undefined && {
+        display_living_full_dob: input.display_living_full_dob,
+      }),
+      ...(input.share_show_living !== undefined && {
+        share_show_living: input.share_show_living,
+      }),
+      ...(input.tree_default_depth !== undefined && {
+        tree_default_depth: input.tree_default_depth,
+      }),
+      ...(input.public_show_tree !== undefined && {
+        public_show_tree: input.public_show_tree,
+      }),
     })
     .select("id")
     .single();

@@ -9,6 +9,7 @@ import { AppHeader } from "@/components/AppHeader";
 import {
   IconBuildings,
   IconChevronDown,
+  IconGlobe,
   IconLink,
   IconList,
   IconPlus,
@@ -17,6 +18,7 @@ import {
   IconUsers,
 } from "@/components/icons";
 import { ClanBadges } from "@/components/ClanBadges";
+import { ClanQualityTip } from "@/components/ClanQualityTip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -47,6 +49,7 @@ import {
   type ClanSizeBucket,
   type ClanSort,
   type ClanSummary,
+  type ClanVisibilityFilter,
   type InlawLinkedClan,
 } from "@/lib/queries/clans";
 import {
@@ -84,10 +87,19 @@ export default function Clans() {
   const sizeBucket = (sp.get("size") ?? "") as ClanSizeBucket | "";
   const rawSort = sp.get("sort");
   const sort: ClanSort =
-    rawSort === "name" || rawSort === "newest" || rawSort === "updated"
+    rawSort === "name" ||
+    rawSort === "newest" ||
+    rawSort === "updated" ||
+    rawSort === "members"
       ? rawSort
-      : "members";
+      : "quality";
+  const rawVis = sp.get("vis");
+  const visibility: ClanVisibilityFilter | "" =
+    rawVis === "public" || rawVis === "private" ? rawVis : "";
   const debounced = sp.get("q") ?? "";
+  // Người ngoài chỉ thấy dòng họ công khai ở tab Cộng đồng nên bộ lọc chỉ có nghĩa với tab "Của tôi" hoặc quản trị viên.
+  const visibilityFilterShown =
+    tab === "mine" || (tab === "community" && isPlatformAdmin);
   const page = Math.max(1, Number(sp.get("page")) || 1);
   const view: "list" | "grid" = sp.get("view") === "grid" ? "grid" : "list";
 
@@ -109,7 +121,9 @@ export default function Clans() {
   const setSizeBucket = (next: ClanSizeBucket | "") =>
     patch({ size: next || null, page: null });
   const setSort = (next: ClanSort) =>
-    patch({ sort: next === "members" ? null : next, page: null });
+    patch({ sort: next === "quality" ? null : next, page: null });
+  const setVisibility = (next: ClanVisibilityFilter | "") =>
+    patch({ vis: next || null, page: null });
   const setPage = (next: number) =>
     patch({ page: next <= 1 ? null : String(next) });
   const setView = (next: "list" | "grid") =>
@@ -133,6 +147,7 @@ export default function Clans() {
     // unfiltered so the user can always find clans they joined.
     sizeBucket: tab === "community" && sizeBucket ? sizeBucket : null,
     sort,
+    visibility: visibilityFilterShown && visibility ? visibility : null,
   };
 
   const mineQ = useQuery({
@@ -219,7 +234,8 @@ export default function Clans() {
   // Huy chương thứ hạng chỉ có nghĩa khi đang xếp theo số thành viên ở tab
   // Cộng đồng (bảng "ganh đua" toàn nền tảng). Tab "Của tôi" / sắp theo
   // tên-mới-tạo thì không gắn medal (gây hiểu nhầm).
-  const showMedals = tab === "community" && sort === "members";
+  const showMedals =
+    tab === "community" && (sort === "quality" || sort === "members");
   const rankBase = (page - 1) * PAGE_SIZE;
 
   return (
@@ -286,6 +302,8 @@ export default function Clans() {
           </div>
         </div>
 
+        {tab !== "historical" && <ClanQualityTip />}
+
         {/* Filter row — single line on sm+. No external labels; the
             search icon + placeholder, and the dropdown's own default
             label, carry the meaning. h-10 is denser than the default
@@ -294,8 +312,9 @@ export default function Clans() {
           {/* Sắp xếp + quy mô + kiểu hiển thị: nằm trong ngăn kéo bên phải (phễu). */}
           <CollapsibleFilters
             onReset={() => {
-              setSort("members");
+              setSort("quality");
               setSizeBucket("");
+              setVisibility("");
               changeHistSort("era_asc");
             }}
             search={(toggle) => (
@@ -331,9 +350,13 @@ export default function Clans() {
                 ? histSort !== "era_asc"
                   ? 1
                   : 0
-                : sort !== "members"
+                : sort !== "quality"
                   ? 1
-                  : 0) + (tab === "community" && sizeBucket ? 1 : 0)
+                  : 0) +
+              (tab === "community" && sizeBucket ? 1 : 0) +
+              (tab !== "historical" && visibilityFilterShown && visibility
+                ? 1
+                : 0)
             }
           >
             {/* Bề ngang các ô chọn: KHÔNG dùng `min-w-*` với `flex-none`.
@@ -358,6 +381,21 @@ export default function Clans() {
                       {CLAN_SORT_LABEL[k]}
                     </option>
                   ))}
+                </Select>
+              )}
+              {tab !== "historical" && visibilityFilterShown && (
+                <Select
+                  value={visibility}
+                  onChange={(e) =>
+                    setVisibility(e.target.value as ClanVisibilityFilter | "")
+                  }
+                  aria-label={t`Lọc theo chế độ hiển thị`}
+                  icon={<IconGlobe />}
+                  className="h-11 w-full text-base"
+                >
+                  <option value="">{t`Tất cả (công khai và riêng tư)`}</option>
+                  <option value="public">{t`Công khai`}</option>
+                  <option value="private">{t`Riêng tư`}</option>
                 </Select>
               )}
               {tab === "community" && (
@@ -694,6 +732,7 @@ function roleLabel(role: "admin" | "editor" | "viewer"): string {
 }
 
 /** Dòng "Tạo … • Cập nhật …" — chỉ render phần có ngày hợp lệ. */
+/** Từ sm: "Tạo … · Cập nhật …"; trên điện thoại chỉ giữ "Cập nhật …" cho gọn (vẫn thấy thời gian cập nhật gần nhất). */
 function ClanDates({
   clan,
   className,
@@ -701,12 +740,19 @@ function ClanDates({
   clan: ClanSummary;
   className: string;
 }) {
+  const base = className.replace("hidden sm:block", "").trim();
   return (
-    <RecordDates
-      createdAt={clan.created_at}
-      updatedAt={clan.updated_at}
-      className={className}
-    />
+    <>
+      <RecordDates
+        createdAt={clan.created_at}
+        updatedAt={clan.updated_at}
+        className={`hidden sm:block ${base}`}
+      />
+      <RecordDates
+        updatedAt={clan.updated_at}
+        className={`sm:hidden ${base}`}
+      />
+    </>
   );
 }
 

@@ -50,6 +50,40 @@ describe("queries: clans", () => {
     expect(r.rows[0].visibility).toBe("private");
   });
 
+  it("listMyClans lọc theo chế độ hiển thị và xếp mặc định theo điểm chất lượng", async () => {
+    const user = await createTestUser({ displayName: "Filter", maxClans: 3 });
+    cleanup.push(user.id);
+    await createClan(
+      { name: "Họ Công Khai", visibility: "public" },
+      user.id,
+      user.client,
+    );
+    await createClan(
+      { name: "Họ Riêng Tư", visibility: "private" },
+      user.id,
+      user.client,
+    );
+
+    const pub = await listMyClans(
+      user.id,
+      { ...DEFAULT_PARAMS, visibility: "public" },
+      user.client,
+    );
+    expect(pub.rows.map((r) => r.name)).toEqual(["Họ Công Khai"]);
+    const priv = await listMyClans(
+      user.id,
+      { ...DEFAULT_PARAMS, visibility: "private" },
+      user.client,
+    );
+    expect(priv.rows.map((r) => r.name)).toEqual(["Họ Riêng Tư"]);
+    const all = await listMyClans(
+      user.id,
+      { ...DEFAULT_PARAMS, sort: "quality" },
+      user.client,
+    );
+    expect(all.total).toBe(2);
+  });
+
   it("listMyClans search by unaccent matches diacritics", async () => {
     const user = await createTestUser({ displayName: "Searcher", maxClans: 3 });
     cleanup.push(user.id);
