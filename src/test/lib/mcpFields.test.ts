@@ -28,6 +28,19 @@ describe("normalizePerson", () => {
     expect(() => normalizePerson({ gender: null })).toThrow(UserError);
     expect(() => normalizePerson({ is_living: null })).toThrow(UserError);
   });
+  it("học vị, nghề nghiệp và hoàn cảnh mất (chỉ nhận giá trị hợp lệ)", () => {
+    expect(normalizePerson({ education: " Cử nhân ", occupation: "Thầy giáo", death_circumstance: "hy_sinh" })).toEqual({
+      education: "Cử nhân",
+      occupation: "Thầy giáo",
+      death_circumstance: "hy_sinh",
+    });
+    expect(normalizePerson({ death_circumstance: null })).toEqual({ death_circumstance: null });
+    expect(() => normalizePerson({ death_circumstance: "bi_giet" })).toThrow(UserError);
+    expect(() => normalizePerson({ death_circumstance: 1 })).toThrow(UserError);
+    expect(() => normalizePerson({ education: "x".repeat(301) })).toThrow(UserError);
+    const prop = personProperties(["death_circumstance"]).death_circumstance as { enum: unknown[] };
+    expect(prop.enum).toEqual(["hy_sinh", "chet_tran", "mat_tich", null]);
+  });
   it("chuỗi rỗng ở trường tuỳ chọn thành null", () => {
     expect(normalizePerson({ nickname: "   " })).toEqual({ nickname: null });
   });

@@ -12,7 +12,7 @@ const PERSON_DETAIL_COLS =
   "birth_lunar_year, birth_lunar_month, birth_lunar_day, birth_lunar_is_leap, " +
   "death_lunar_year, death_lunar_month, death_lunar_day, death_lunar_is_leap, " +
   "death_anniv_lunar_month, death_anniv_lunar_day, death_anniv_lunar_is_leap, " +
-  "birth_order, lifespan_years, branch_id, photo_path, birth_family_id";
+  "birth_order, lifespan_years, education, occupation, death_circumstance, branch_id, photo_path, birth_family_id";
 
 export async function getPersonDetail(a: { db: SupabaseClient; clanId: string }, id: string): Promise<string> {
   if (!UUID_RE.test(id)) return "person_id không hợp lệ — lấy id từ search_person.";

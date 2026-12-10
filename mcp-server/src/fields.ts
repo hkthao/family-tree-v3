@@ -16,13 +16,15 @@ export function requireConfirm(a: Record<string, unknown>): string {
   return reason;
 }
 
-type Kind = "text" | "bool" | "int" | "date" | "gender" | "uuid";
+type Kind = "text" | "bool" | "int" | "date" | "gender" | "uuid" | "enum";
 
 interface FieldDef {
   kind: Kind;
   /** text: độ dài tối đa · int: [min, max] */
   max?: number;
   range?: [number, number];
+  /** enum: các giá trị hợp lệ. */
+  values?: string[];
   /** Cho phép null = xoá trống. */
   nullable: boolean;
   description: string;
@@ -37,6 +39,7 @@ const int = (description: string, min: number, max: number): FieldDef => ({
   nullable: true,
   description,
 });
+const enumOf = (description: string, values: string[]): FieldDef => ({ kind: "enum", values, nullable: true, description });
 const lunarMonth = (d: string) => int(d, 1, 12);
 const lunarDay = (d: string) => int(d, 1, 30);
 const lunarYear = (d: string) => int(d, 1, 2100);
@@ -68,6 +71,12 @@ export const PERSON_FIELDS: Record<string, FieldDef> = {
   bio: text("Tiểu sử / ghi chú dài. Viết bằng Markdown: \"## Mục\" cho tiêu đề, \"- ý\" hoặc \"1. ý\" cho danh sách, \"> lời\" trích dẫn, **đậm**; đoạn cách nhau một dòng trống. Chữ thường không ký hiệu vẫn hiển thị bình thường", 20000),
   birth_order: int("Con thứ mấy trong gia đình (1 = con cả)", 1, 99),
   lifespan_years: int("Hưởng thọ (tuổi), chỉ cho người đã mất", 0, 150),
+  education: text("Học vị, đỗ đạt (vd. Cử nhân, Tiến sĩ, Hương cống)", 300),
+  occupation: text("Nghề nghiệp, chức vụ, truy phong (vd. Thầy giáo, Lý trưởng)", 300),
+  death_circumstance: enumOf(
+    "Hoàn cảnh mất: hy_sinh (hy sinh trong chiến đấu), chet_tran (chết trận), mat_tich (mất tích); null = bình thường",
+    ["hy_sinh", "chet_tran", "mat_tich"],
+  ),
   branch_id: { kind: "uuid", nullable: true, description: "Id chi/nhánh (từ list_branches); null = bỏ khỏi chi" },
 };
 
@@ -76,6 +85,7 @@ const jsonType = (d: FieldDef): Record<string, unknown> => {
   const t = d.kind === "bool" ? "boolean" : d.kind === "int" ? "integer" : "string";
   base.type = d.nullable ? [t, "null"] : t;
   if (d.kind === "gender") base.enum = ["M", "F"];
+  if (d.kind === "enum" && d.values) base.enum = d.nullable ? [...d.values, null] : d.values;
   if (d.kind === "int" && d.range) {
     base.minimum = d.range[0];
     base.maximum = d.range[1];
@@ -145,6 +155,10 @@ export function normalizePerson(input: unknown, opts: { requireNameAndGender?: b
       }
       case "gender":
         if (v !== "M" && v !== "F") throw new UserError("gender phải là M hoặc F.");
+        out[k] = v;
+        break;
+      case "enum":
+        if (typeof v !== "string" || !def.values!.includes(v)) throw new UserError(`${k} phải là một trong: ${def.values!.join(", ")}.`);
         out[k] = v;
         break;
       case "uuid":
