@@ -55,11 +55,21 @@ export function genealogyCounts(persons: RawPerson[], families: RawFamily[]): Ge
     lifespan_known: 0, lived60: 0, lived70: 0, lived80: 0, remarried: 0, multiple_wives: 0, died_young: 0,
     killed_in_action: 0, died_in_battle: 0, missing: 0, educated: 0, with_occupation: 0, marriages: 0, with_anniversary: 0,
   };
-  const marriagesOf = new Map<string, number>();
+  // Chỉ tính cặp đủ cả hai người, đếm theo vợ/chồng KHÁC NHAU (khớp computeStats của web).
+  const partners = new Map<string, Set<string>>();
+  const couples = new Set<string>();
+  const addPartner = (a: string, b: string) => {
+    const set = partners.get(a) ?? new Set<string>();
+    set.add(b);
+    partners.set(a, set);
+  };
   for (const f of families) {
-    for (const id of [f.husband_id, f.wife_id]) if (id) marriagesOf.set(id, (marriagesOf.get(id) ?? 0) + 1);
-    if (f.husband_id && f.wife_id) c.marriages++;
+    if (!f.husband_id || !f.wife_id) continue;
+    couples.add(`${f.husband_id}|${f.wife_id}`);
+    addPartner(f.husband_id, f.wife_id);
+    addPartner(f.wife_id, f.husband_id);
   }
+  c.marriages = couples.size;
   for (const p of persons) {
     if (!p.is_living) {
       const b = pick(p.birth_date, p.birth_lunar_year);
@@ -79,7 +89,7 @@ export function genealogyCounts(persons: RawPerson[], families: RawFamily[]): Ge
     if (p.death_circumstance === "mat_tich") c.missing++;
     if (p.education?.trim()) c.educated++;
     if (p.occupation?.trim()) c.with_occupation++;
-    const n = marriagesOf.get(p.id) ?? 0;
+    const n = partners.get(p.id)?.size ?? 0;
     if (n >= 2) c.remarried++;
     if (p.gender === "M" && n >= 2) c.multiple_wives++;
   }

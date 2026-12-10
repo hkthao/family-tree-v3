@@ -185,6 +185,22 @@ describe("computeStats", () => {
   });
 });
 
+describe("computeStats — hôn nhân", () => {
+  it("bỏ gia đình chỉ có một người và bản ghi trùng cặp; đếm theo vợ/chồng khác nhau", () => {
+    const fams: GFamily[] = [
+      { id: "f0", husband_id: "a", wife_id: "b" },
+      { id: "f1", husband_id: "a", wife_id: "b" }, // trùng cặp
+      { id: "f2", husband_id: "a", wife_id: null }, // chỉ có cha
+      { id: "f3", husband_id: "c", wife_id: "d" },
+      { id: "f4", husband_id: "c", wife_id: "e" }, // c có hai vợ
+    ];
+    const s = computeStats([P("a"), P("b", { gender: "F" }), P("c"), P("d", { gender: "F" }), P("e", { gender: "F" })], fams);
+    expect(s.remarried).toBe(1); // chỉ c
+    expect(s.multipleWives).toBe(1);
+    expect(s.marriages).toBe(3); // a-b, c-d, c-e
+  });
+});
+
 describe("patrilinealIds", () => {
   it("không gồm con của con gái", () => {
     const persons = [

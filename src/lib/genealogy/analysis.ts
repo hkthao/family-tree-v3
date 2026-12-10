@@ -381,7 +381,19 @@ export function computeStats(
   persons: GPerson[],
   families: GFamily[],
 ): GenealogyStats {
-  const idx = buildIndex(persons, families);
+  const partners = new Map<string, Set<string>>();
+  const couples = new Set<string>();
+  const addPartner = (a: string, b: string) => {
+    const set = partners.get(a) ?? new Set<string>();
+    set.add(b);
+    partners.set(a, set);
+  };
+  for (const f of families) {
+    if (!f.husband_id || !f.wife_id) continue;
+    couples.add(`${f.husband_id}|${f.wife_id}`);
+    addPartner(f.husband_id, f.wife_id);
+    addPartner(f.wife_id, f.husband_id);
+  }
   const s: GenealogyStats = {
     total: persons.length,
     living: 0,
@@ -424,11 +436,13 @@ export function computeStats(
     if (p.death_circumstance === "mat_tich") s.missing++;
     if (p.education?.trim()) s.educated++;
     if (p.occupation?.trim()) s.withOccupation++;
-    const ms = idx.marriages.get(p.id) ?? [];
-    if (ms.length >= 2) s.remarried++;
-    if (p.gender === "M" && ms.length >= 2) s.multipleWives++;
+    // Chỉ tính cặp đủ cả hai người và đếm theo vợ/chồng KHÁC NHAU: bản ghi gia đình chỉ có cha hoặc mẹ (chưa ghi người kia)
+    // hay nhiều bản ghi trùng một cặp không phải thêm một lần kết hôn.
+    const n = partners.get(p.id)?.size ?? 0;
+    if (n >= 2) s.remarried++;
+    if (p.gender === "M" && n >= 2) s.multipleWives++;
   }
-  s.marriages = families.filter((f) => f.husband_id && f.wife_id).length;
+  s.marriages = couples.size;
   return s;
 }
 

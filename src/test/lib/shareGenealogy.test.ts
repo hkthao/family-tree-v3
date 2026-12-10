@@ -32,6 +32,8 @@ describe("chỉ số gia phả học của trang chia sẻ (bản sao trong edge
     const families: RawFamily[] = [
       { husband_id: "a", wife_id: "b" },
       { husband_id: "a", wife_id: "c" },
+      { husband_id: "a", wife_id: "b" },
+      { husband_id: "d", wife_id: null },
     ];
     const server = genealogyCounts(persons, families);
     const web = computeStats(
