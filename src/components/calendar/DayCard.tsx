@@ -88,7 +88,7 @@ export function DayCard({
   const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
   return (
-    <section className="overflow-hidden rounded-md border bg-card shadow-sm">
+    <section className="mx-auto w-full max-w-sm overflow-hidden rounded-md border bg-card shadow-md">
       <div className="bg-primary px-3 py-1.5 text-center text-xs font-medium text-primary-foreground sm:text-sm">
         {banner}
       </div>
@@ -138,12 +138,12 @@ export function DayCard({
         </div>
 
         {/* Giữa: số ngày to có vòng; hai mũi tên đối xứng hai bên, cùng tâm với vòng. */}
-        <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-1 px-2 pb-3 pt-3 sm:grid-cols-[2.75rem_1fr_2.75rem] sm:px-4">
+        <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-1 px-2 pb-3 pt-3">
           <button
             type="button"
             onClick={onPrev}
             aria-label={t`Ngày trước`}
-            className="inline-flex h-10 w-10 items-center justify-center justify-self-start rounded-full border bg-card/90 hover:bg-muted sm:h-11 sm:w-11"
+            className="inline-flex h-10 w-10 items-center justify-center justify-self-start rounded-full border bg-card/90 hover:bg-muted"
           >
             <IconArrowLeft className="h-5 w-5" />
           </button>
@@ -152,7 +152,7 @@ export function DayCard({
             <div
               className={`grid h-28 w-28 place-items-center rounded-full border-4 border-primary/40 bg-card/90 shadow-inner sm:h-36 sm:w-36 ${tone.text}`}
             >
-              <span className="text-6xl font-bold leading-none tabular-nums sm:text-7xl">
+              <span className="text-6xl font-bold leading-none tabular-nums">
                 {info.solar.day}
               </span>
             </div>
@@ -177,7 +177,7 @@ export function DayCard({
             type="button"
             onClick={onNext}
             aria-label={t`Ngày sau`}
-            className="inline-flex h-10 w-10 items-center justify-center justify-self-end rounded-full border bg-card/90 hover:bg-muted sm:h-11 sm:w-11"
+            className="inline-flex h-10 w-10 items-center justify-center justify-self-end rounded-full border bg-card/90 hover:bg-muted"
           >
             <IconArrowRight className="h-5 w-5" />
           </button>

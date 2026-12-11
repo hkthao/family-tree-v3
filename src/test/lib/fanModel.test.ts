@@ -157,4 +157,50 @@ describe("fanModel", () => {
     expect(s).toBeGreaterThan(1.5);
     expect(fanSide(4) * s).toBeGreaterThan(900);
   });
+
+  it("chỉ có người gốc: không đòi phóng to", () => {
+    const only: TreeData = { persons: [P("solo")], families: [] };
+    expect(fanMinScale(buildAncestorFan(only, "solo", 5), 5)).toBe(0);
+    expect(fanMinScale(buildDescendantFan(only, "solo", 4), 4)).toBe(0);
+  });
+});
+
+describe("paternalTreeData (phả đồ nội tộc)", () => {
+  // root(nam) → con gái g (có chồng h và con c) + con trai s; mẹ của root là m (vợ) với cha mẹ của m là mp.
+  const persons = [
+    P("root", { is_root: true }),
+    P("m", { gender: "F", birth_family_id: "fm" }),
+    P("mp"),
+    P("g", { gender: "F", birth_family_id: "f1" }),
+    P("h"),
+    P("c", { birth_family_id: "fg" }),
+    P("s", { birth_family_id: "f1" }),
+  ];
+  const families = [
+    F("fm", "mp", null),
+    F("f1", "root", "m"),
+    F("fg", "h", "g"),
+  ];
+  const d = { persons, families };
+
+  it("giữ nội tộc và vợ/chồng; bỏ con của con gái; cắt cha mẹ của người ngoài", async () => {
+    const { paternalTreeData } = await import("@/lib/tree/paternal");
+    const out = paternalTreeData(d);
+    const ids = out.persons.map((p) => p.id).sort();
+    expect(ids).toEqual(["g", "h", "m", "root", "s"]); // c (con của con gái) bị bỏ
+    // m là vợ → còn, nhưng cha mẹ của m bị cắt.
+    expect(out.persons.find((p) => p.id === "m")?.birth_family_id).toBeNull();
+    // Quạt tổ tiên của s chỉ có cha (root) và mẹ (m); không còn ông ngoại.
+    const fan = buildAncestorFan(out, "s", 4).filter((x) => x.personId);
+    expect(fan.map((x) => x.personId).sort()).toEqual(["m", "root", "s"]);
+  });
+
+  it("chưa đặt Thuỷ tổ thì trả nguyên dữ liệu", async () => {
+    const { paternalTreeData } = await import("@/lib/tree/paternal");
+    const noRoot = {
+      persons: persons.map((p) => ({ ...p, is_root: false })),
+      families,
+    };
+    expect(paternalTreeData(noRoot)).toBe(noRoot);
+  });
 });

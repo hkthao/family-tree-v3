@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { FanChartView } from "@/components/tree/FanChartView";
 import type { TreeData } from "@/lib/queries/tree";
@@ -44,83 +44,67 @@ const data: TreeData = {
   ],
 };
 
-describe("FanChartView", () => {
-  it("vẽ tổ tiên và bấm một ô thì đặt người đó làm gốc", () => {
-    const onPick = vi.fn();
-    const { container } = render(
-      <FanChartView data={data} focal="c" onPick={onPick} />,
-    );
-    expect(
-      container.querySelectorAll(
-        "svg[role=img] > path, svg[role=img] > g > path",
-      ).length,
-    ).toBe(2 ** 5 - 1); // 5 đời mặc định
-    fireEvent.click(screen.getAllByText(/Nguyễn Văn Bố|Bố/)[0]);
-    expect(onPick).toHaveBeenCalledWith("b");
+// jsdom không có canvas và matchMedia: thay bằng bản rỗng (phần vẽ được kiểm tra ở fanCanvas.test.ts).
+beforeAll(() => {
+  HTMLCanvasElement.prototype.getContext = (() => null) as never;
+  window.matchMedia = ((q: string) => ({
+    matches: true,
+    media: q,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+});
+
+const view = (dir: "ancestors" | "descendants" = "ancestors") => (
+  <FanChartView data={data} focal="c" onPick={() => {}} dir={dir} gens={5} />
+);
+
+describe("FanChartView (canvas)", () => {
+  it("vẽ vào một canvas có nhãn trợ năng, kèm nút phóng to / thu nhỏ / vừa khung", () => {
+    const { container } = render(view());
+    const canvas = container.querySelector("canvas");
+    expect(canvas).not.toBeNull();
+    expect(canvas?.getAttribute("role")).toBe("img");
+    expect(screen.getByLabelText("Phóng to")).toBeTruthy();
+    expect(screen.getByLabelText("Thu nhỏ")).toBeTruthy();
+    expect(screen.getByLabelText("Vừa khung")).toBeTruthy();
   });
 
-  it("dùng màu thẻ người xem đã cấu hình và chọn chữ đọc được", () => {
-    const { container } = render(
-      <FanChartView
-        data={data}
-        focal="c"
-        onPick={() => {}}
-        cardColors={{ son: "#102030" }}
-      />,
-    );
-    const filled = [...container.querySelectorAll("svg[role=img] > g > path")];
-    expect(filled.some((p) => p.getAttribute("fill") === "#102030")).toBe(true);
-    // Nền tối → chữ sáng.
-    const dark = filled.find((p) => p.getAttribute("fill") === "#102030")!;
-    const text = dark.parentElement!.querySelector("text")!;
-    expect(text.getAttribute("fill")).toBe("#FBF7F0");
+  it("không có dòng thông tin thừa về người gốc", () => {
+    const { container } = render(view());
+    expect(container.textContent).not.toContain("1950");
+    expect(container.textContent).not.toContain("Nguyễn Văn Con");
   });
 
-  it("hiện hướng dẫn lần đầu, ẩn được và nhớ lựa chọn", () => {
-    localStorage.clear();
-    const { unmount } = render(
-      <FanChartView data={data} focal="c" onPick={() => {}} />,
-    );
-    expect(screen.getByText("Cách xem biểu đồ quạt")).toBeTruthy();
+  it("Cách xem kiểu cây 2D: khung nổi, ẩn / hiện được, nội dung theo hướng", () => {
+    const { rerender } = render(view("ancestors"));
+    expect(screen.getByText("Cách xem")).toBeTruthy();
     expect(screen.getByText(/bên cha \(nội\)/)).toBeTruthy();
+    expect(screen.getByText("Lăn chuột")).toBeTruthy();
+    rerender(view("descendants"));
+    expect(screen.getByText(/theo từng bà vợ/)).toBeTruthy();
+    expect(screen.getByText(/không có vợ\/chồng/)).toBeTruthy();
     fireEvent.click(screen.getByLabelText("Ẩn hướng dẫn"));
-    expect(screen.queryByText("Cách xem biểu đồ quạt")).toBeNull();
-    unmount();
-    // Mở lại: vẫn ẩn; bấm nút "Cách xem" thì hiện lại.
-    render(<FanChartView data={data} focal="c" onPick={() => {}} />);
-    expect(screen.queryByText("Cách xem biểu đồ quạt")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /Cách xem/ }));
-    expect(screen.getByText("Cách xem biểu đồ quạt")).toBeTruthy();
+    expect(screen.queryByText("Lăn chuột")).toBeNull();
+    // Ẩn rồi còn nút "Cách xem" để mở lại (cùng cách với cây 2D).
+    fireEvent.click(screen.getByLabelText("Hiện hướng dẫn"));
+    expect(screen.getByText("Lăn chuột")).toBeTruthy();
   });
 
-  it("nhánh đông người tự chọn mức phóng to lớn hơn 100%", () => {
-    const persons = [P("root", "Gốc")];
-    const families = [
-      {
-        id: "f",
-        husband_id: "root",
-        wife_id: null,
-        spouse_order: null,
-        created_at: null,
-      },
-    ];
-    for (let i = 0; i < 300; i++) persons.push(P(`k${i}`, `Con ${i}`, "f"));
-    localStorage.setItem(
-      "tree-fan-prefs",
-      JSON.stringify({ dir: "descendants", gens: 5 }),
-    );
+  it("chưa chọn người làm tâm thì nhắc chọn", () => {
     render(
       <FanChartView
-        data={{ persons, families }}
-        focal="root"
+        data={data}
+        focal={null}
         onPick={() => {}}
+        dir="ancestors"
+        gens={5}
       />,
     );
-    const zoom = screen.getByLabelText(
-      "Phóng to biểu đồ quạt",
-    ) as HTMLSelectElement;
-    expect(Number(zoom.value)).toBeGreaterThan(1);
-    expect(screen.getByText(/tự phóng to/)).toBeTruthy();
-    localStorage.clear();
+    expect(screen.getByText(/Chọn một người làm tâm/)).toBeTruthy();
   });
 });

@@ -25,6 +25,12 @@ import type {
   TreeViewPrefs,
 } from "@/lib/tree/viewPrefs";
 
+import {
+  clampFanGens,
+  fanGenChoices,
+  type FanDirection,
+} from "@/lib/tree/fanModel";
+
 import { t } from "@lingui/core/macro";
 export type TreeMode = "2d" | "3d" | "folder" | "fan";
 export type TreeOrientation = "vertical" | "horizontal";
@@ -52,6 +58,7 @@ export function TreeOptionsPanel({
   orientation,
   onOrientationChange,
   paternalOption = false,
+  fan,
 }: {
   prefs: TreeViewPrefs;
   mode: TreeMode;
@@ -67,6 +74,12 @@ export function TreeOptionsPanel({
   onOrientationChange: (o: TreeOrientation) => void;
   /** Hiện ô "Phả đồ nội tộc" — chỉ trang Cây (cần dữ liệu thuỷ tổ + quan hệ để lọc). */
   paternalOption?: boolean;
+  /** Kiểu quạt (hướng + số đời) — chỉ truyền khi trang có chế độ "Quạt"; hiện thay ô "Số đời" khi chọn Quạt. */
+  fan?: {
+    dir: FanDirection;
+    gens: number;
+    onChange: (next: { dir: FanDirection; gens: number }) => void;
+  };
 }) {
   const treeView = (view ?? "tree") === "tree";
   return (
@@ -85,6 +98,38 @@ export function TreeOptionsPanel({
         )}
         {modes.includes("fan") && <option value="fan">{t`Quạt`}</option>}
       </Select>
+      {mode === "fan" && fan && (
+        <>
+          <Select
+            aria-label={t`Hướng biểu đồ quạt`}
+            icon={<IconTree />}
+            value={fan.dir}
+            onChange={(e) => {
+              const dir = e.target.value as FanDirection;
+              fan.onChange({ dir, gens: clampFanGens(dir, fan.gens) });
+            }}
+            className={SELECT}
+          >
+            <option value="ancestors">{t`Quạt tổ tiên`}</option>
+            <option value="descendants">{t`Quạt con cháu`}</option>
+          </Select>
+          <Select
+            aria-label={t`Số đời trong biểu đồ quạt`}
+            icon={<IconLayers />}
+            value={fan.gens}
+            onChange={(e) =>
+              fan.onChange({ dir: fan.dir, gens: Number(e.target.value) })
+            }
+            className={SELECT}
+          >
+            {fanGenChoices(fan.dir).map((g) => (
+              <option key={g} value={g}>
+                {t`Số đời: ${g}`}
+              </option>
+            ))}
+          </Select>
+        </>
+      )}
       {mode !== "folder" && mode !== "fan" && (
         <Select
           aria-label={t`Số đời hiển thị quanh người làm tâm`}
@@ -196,32 +241,36 @@ export function TreeOptionsPanel({
           </span>
         </label>
       )}
-      {/* Font tên + avatar mặc định áp dụng cho cả 2D, 3D và Thư mục. */}
-      <Select
-        aria-label={t`Font tên`}
-        icon={<IconPencil />}
-        value={prefs.nameFont}
-        onChange={(e) => prefs.setNameFont(e.target.value)}
-        className={SELECT}
-      >
-        {NAME_FONTS.map((f) => (
-          <option key={f.id} value={f.id}>
-            Font: {f.label}
-          </option>
-        ))}
-      </Select>
-      <Select
-        aria-label={t`Avatar mặc định`}
-        icon={<IconUser />}
-        value={prefs.avatarStyle}
-        onChange={(e) =>
-          prefs.setAvatarStyle(e.target.value as "royal" | "classic")
-        }
-        className={SELECT}
-      >
-        <option value="royal">{t`Avatar: Hoàng gia`}</option>
-        <option value="classic">{t`Avatar: Cổ điển`}</option>
-      </Select>
+      {/* Font tên + avatar mặc định áp dụng cho 2D, 3D và Thư mục; biểu đồ quạt không dùng hai ô này nên ẩn. */}
+      {mode !== "fan" && (
+        <>
+          <Select
+            aria-label={t`Font tên`}
+            icon={<IconPencil />}
+            value={prefs.nameFont}
+            onChange={(e) => prefs.setNameFont(e.target.value)}
+            className={SELECT}
+          >
+            {NAME_FONTS.map((f) => (
+              <option key={f.id} value={f.id}>
+                Font: {f.label}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t`Avatar mặc định`}
+            icon={<IconUser />}
+            value={prefs.avatarStyle}
+            onChange={(e) =>
+              prefs.setAvatarStyle(e.target.value as "royal" | "classic")
+            }
+            className={SELECT}
+          >
+            <option value="royal">{t`Avatar: Hoàng gia`}</option>
+            <option value="classic">{t`Avatar: Cổ điển`}</option>
+          </Select>
+        </>
+      )}
     </div>
   );
 }

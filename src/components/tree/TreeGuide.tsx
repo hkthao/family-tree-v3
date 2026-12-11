@@ -13,6 +13,8 @@ export function TreeGuide({
   cardColors = {},
   linkMode = "gender",
   clickAction = "center",
+  variant = "tree",
+  fanDirection = "ancestors",
 }: {
   defaultOpen?: boolean;
   /** Màu thẻ người xem đã chọn (trống = màu mặc định của giao diện). */
@@ -21,6 +23,10 @@ export function TreeGuide({
   linkMode?: LinkMode;
   /** "menu": bấm thẻ hiện hộp thoại chọn việc; "center": bấm thẻ đặt người đó làm trung tâm. */
   clickAction?: "menu" | "center";
+  /** "fan": hướng dẫn riêng cho biểu đồ quạt (cùng khung nổi, cùng kiểu với cây 2D). */
+  variant?: "tree" | "fan";
+  /** Chỉ dùng khi variant = "fan": nội dung theo hướng đang xem. */
+  fanDirection?: "ancestors" | "descendants";
 }) {
   const [showGuide, setShowGuide] = useState(defaultOpen);
   return (
@@ -39,6 +45,10 @@ export function TreeGuide({
               ✕
             </button>
           </div>
+          {variant === "fan" ? (
+            <FanGuideBody direction={fanDirection} cardColors={cardColors} />
+          ) : (
+            <>
           {/* Máy tính */}
           <div className="hidden space-y-1 sm:block">
             <div>
@@ -101,6 +111,8 @@ export function TreeGuide({
               </span>
             </div>
           </div>
+            </>
+          )}
         </div>
       ) : (
         <button
@@ -116,6 +128,81 @@ export function TreeGuide({
           {t`Cách xem`}
         </button>
       )}
+    </>
+  );
+}
+
+/** Nội dung "Cách xem" của biểu đồ quạt: cùng giọng văn và cỡ chữ với phần hướng dẫn cây 2D ("Kéo — di chuyển"). */
+function FanGuideBody({
+  direction,
+  cardColors,
+}: {
+  direction: "ancestors" | "descendants";
+  cardColors: CardColors;
+}) {
+  return (
+    <>
+      <div className="space-y-1">
+        <div>
+          <b className="text-foreground">{t`Ô giữa`}</b> {t`— người gốc`}
+        </div>
+        {direction === "ancestors" ? (
+          <>
+            <div>
+              <b className="text-foreground">{t`Mỗi vòng`}</b> {t`— một đời tổ tiên, càng ra ngoài càng xa`}
+            </div>
+            <div>
+              <b className="text-foreground">{t`Từ đỉnh, theo kim đồng hồ`}</b>{" "}
+              {t`— nửa phải bên cha (nội), nửa trái bên mẹ (ngoại); cha đứng trước mẹ`}
+            </div>
+            <div>
+              <b className="text-foreground">{t`Ô nét đứt`}</b> {t`— chưa có người`}
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <b className="text-foreground">{t`Mỗi vòng`}</b> {t`— một đời con cháu`}
+            </div>
+            <div>
+              <b className="text-foreground">{t`Thứ tự`}</b>{" "}
+              {t`— theo từng bà vợ (vợ cả trước), rồi thứ tự con; nhánh đông chiếm góc rộng hơn`}
+            </div>
+            <div>
+              <b className="text-foreground">{t`Chỉ con cháu ruột`}</b> {t`— kể cả con của con gái; không có vợ/chồng`}
+            </div>
+          </>
+        )}
+        {/* Máy tính */}
+        <div className="hidden space-y-1 sm:block">
+          <div>
+            <b className="text-foreground">{t`Kéo`}</b> {t`— di chuyển`}
+          </div>
+          <div>
+            <b className="text-foreground">{t`Lăn chuột`}</b> {t`— phóng to / thu nhỏ`}
+          </div>
+          <div>
+            <b className="text-foreground">{t`Bấm một ô`}</b> {t`— đặt làm gốc; rê chuột để xem tên, năm sinh – mất`}
+          </div>
+        </div>
+        {/* Điện thoại */}
+        <div className="space-y-1 sm:hidden">
+          <div>{t`Vuốt 1 ngón để di chuyển`}</div>
+          <div>{t`Kéo 2 ngón để phóng to / thu nhỏ`}</div>
+          <div>{t`Chạm một ô để đặt làm gốc`}</div>
+        </div>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-1.5 text-foreground">
+        {[
+          { label: t`Người gốc`, bg: "hsl(var(--primary))" },
+          { label: t`Nam`, bg: cardColors.son ?? "var(--tree-card-male)" },
+          { label: t`Nữ`, bg: cardColors.daughter ?? "var(--tree-card-female)" },
+        ].map((c) => (
+          <span key={c.label} className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full border border-border" style={{ background: c.bg }} /> {c.label}
+          </span>
+        ))}
+      </div>
     </>
   );
 }

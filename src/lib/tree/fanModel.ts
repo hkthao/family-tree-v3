@@ -273,7 +273,8 @@ export function fanMinScale(
   let outer = -1;
   for (const s of slots) if (s.personId && s.gen > outer) outer = s.gen;
   const base = minFont / 11;
-  if (outer < 1) return base;
+  // Chưa có ai ngoài người gốc: không có chữ nào cần đọc nên không đòi phóng to.
+  if (outer < 1) return 0;
   const spans = slots
     .filter((s) => s.personId && s.gen === outer)
     .map((s) => s.a1 - s.a0)

@@ -10,7 +10,6 @@ import {
   IconDownload,
   IconSliders,
   IconGrid,
-  IconHome,
   IconLayers,
   IconMaximize,
   IconMinimize,
@@ -35,6 +34,7 @@ import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
+import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
@@ -97,7 +97,7 @@ import { EditPersonForm } from "@/pages/clan/EditPerson";
 import { LineageContent } from "@/pages/clan/MyLineage";
 import { track } from "@/lib/analytics";
 import { bloodlineIds } from "@/lib/bloodline";
-import { patrilinealIds } from "@/lib/genealogy/analysis";
+import { paternalTreeData } from "@/lib/tree/paternal";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { getTreeData } from "@/lib/queries/tree";
 
@@ -331,6 +331,7 @@ export default function Tree() {
 
   // Tuỳ chọn hiển thị (nền, khung, kiểu thẻ, ảnh, font, avatar) dùng CHUNG với trang Chia sẻ.
   const prefs = useTreeViewPrefs();
+  const fanPrefs = useFanPrefs();
   const {
     backdrop,
     cardFrame,
@@ -421,25 +422,7 @@ export default function Tree() {
   // Phả đồ nội tộc: bỏ con (và hậu duệ) của các con gái; giữ vợ/chồng của người nội tộc, cắt cha mẹ của họ.
   const chartSource = useMemo(() => {
     if (!data || !prefs.paternalOnly) return data;
-    const inner = patrilinealIds(data.persons, data.families);
-    if (!inner) return data;
-    const keep = new Set(inner);
-    for (const f of data.families) {
-      if (f.husband_id && inner.has(f.husband_id) && f.wife_id)
-        keep.add(f.wife_id);
-      if (f.wife_id && inner.has(f.wife_id) && f.husband_id)
-        keep.add(f.husband_id);
-    }
-    return {
-      persons: data.persons
-        .filter((p) => keep.has(p.id))
-        .map((p) => (inner.has(p.id) ? p : { ...p, birth_family_id: null })),
-      families: data.families.filter(
-        (f) =>
-          (!f.husband_id || keep.has(f.husband_id)) &&
-          (!f.wife_id || keep.has(f.wife_id)),
-      ),
-    };
+    return paternalTreeData(data);
   }, [data, prefs.paternalOnly]);
 
   const f3Data = useMemo(() => {
@@ -1575,30 +1558,9 @@ export default function Tree() {
               />
             </div>
           </div>
-          {/* Hàng dưới ô tìm kiếm (điện thoại: chỉ còn nút Về Thuỷ tổ khi cần, các nút còn lại ở ngăn kéo Tuỳ chọn). */}
-          <div
-            className={`flex items-center justify-end gap-2 ${defaultFocal && focal !== defaultFocal ? "" : "max-sm:hidden"}`}
-          >
-            {defaultFocal && focal !== defaultFocal && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="shrink-0 w-10 sm:w-auto px-0 sm:px-3"
-                onClick={() => {
-                  setFocal(defaultFocal);
-                }}
-                aria-label={t`Về Thuỷ tổ`}
-                title={
-                  focalName
-                    ? t`Đang chính giữa là ${focalName}. Bấm để về Thuỷ tổ.`
-                    : t`Về Thuỷ tổ`
-                }
-              >
-                <IconHome className="h-4 w-4 sm:mr-1.5 shrink-0" />
-                <span className="hidden sm:inline">{t`Về Thuỷ tổ`}</span>
-              </Button>
-            )}
+          {/* Hàng nút bên cạnh ô chọn người (điện thoại: các nút nằm ở ngăn kéo Tuỳ chọn). "Về Thuỷ tổ" không còn nút riêng vì
+              dòng đầu của danh sách chọn người đã là Thuỷ tổ. */}
+          <div className="flex items-center justify-end gap-2 max-sm:hidden">
             {!isPhone && actionButtons}
           </div>
         </div>
@@ -1656,6 +1618,11 @@ export default function Tree() {
             orientation={orientation}
             onOrientationChange={setOrientation}
             paternalOption
+            fan={{
+              dir: fanPrefs.dir,
+              gens: fanPrefs.gens,
+              onChange: fanPrefs.setPrefs,
+            }}
           />
         </FilterDrawer>
       </div>
@@ -1731,28 +1698,32 @@ export default function Tree() {
       ) : mode === "fan" ? (
         <>
           {focalSearch}
-          <div className="flex items-center justify-end gap-2 print-hide">
-            {actionButtons}
+          <div className="space-y-2">
+            {isLoading && (
+              <p className="text-muted-foreground">{t`Đang tải cây…`}</p>
+            )}
+            {data && (
+              <Suspense
+                fallback={
+                  <div className="grid h-[calc(100dvh-260px)] min-h-[440px] place-items-center rounded-xl border text-muted-foreground">
+                    {t`Đang tải biểu đồ quạt…`}
+                  </div>
+                }
+              >
+                <FanChartView
+                  data={data}
+                  focal={focal}
+                  onPick={setFocal}
+                  cardColors={cardColors}
+                  dir={fanPrefs.dir}
+                  gens={fanPrefs.gens}
+                  backdrop={backdrop}
+                  paternalOnly={prefs.paternalOnly}
+                  className="h-[calc(100dvh-260px)] min-h-[440px] rounded-xl border"
+                />
+              </Suspense>
+            )}
           </div>
-          {isLoading && (
-            <p className="text-muted-foreground">{t`Đang tải cây…`}</p>
-          )}
-          {data && (
-            <Suspense
-              fallback={
-                <p className="p-4 text-sm text-muted-foreground">
-                  {t`Đang tải biểu đồ…`}
-                </p>
-              }
-            >
-              <FanChartView
-                data={data}
-                focal={focal}
-                onPick={setFocal}
-                cardColors={cardColors}
-              />
-            </Suspense>
-          )}
         </>
       ) : mode === "3d" ? (
         <>

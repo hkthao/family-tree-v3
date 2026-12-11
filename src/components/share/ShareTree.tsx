@@ -30,6 +30,7 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import {
   applyCardColor,
   cardRole,
@@ -207,6 +208,7 @@ export function ShareTree({
   // Kiểu thẻ: dọc (hẹp, xem được nhiều người) hoặc ngang; ảnh mặc định ẩn.
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).
   const prefs = useTreeViewPrefs();
+  const fanPrefs = useFanPrefs();
   const { cardLayout, cardAvatar, cardFrame, nameFont, backdrop, avatarStyle, cardColors, linkMode } =
     prefs;
 
@@ -779,6 +781,11 @@ export function ShareTree({
             setTreeMode(m === "3d" ? "3d" : m === "fan" ? "fan" : "2d")
           }
           modes={["2d", "3d", "fan"]}
+          fan={{
+            dir: fanPrefs.dir,
+            gens: fanPrefs.gens,
+            onChange: fanPrefs.setPrefs,
+          }}
           depth={depth}
           onDepthChange={setDepth}
           orientation={orientation}
@@ -789,7 +796,7 @@ export function ShareTree({
       {/* Điện thoại: cây tràn mép cho rộng; từ sm: nằm trong khung có viền, cùng bề rộng với phần trên. */}
       <div className="container flex min-h-0 max-w-6xl flex-1 flex-col pb-3">
         {treeMode === "fan" && tree3dData ? (
-          <div className="min-h-0 w-full flex-1 overflow-auto rounded-lg border bg-card p-3">
+          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border">
             <Suspense
               fallback={
                 <p className="p-8 text-center text-muted-foreground">
@@ -802,6 +809,10 @@ export function ShareTree({
                 focal={focal}
                 onPick={setFocal}
                 cardColors={cardColors}
+                dir={fanPrefs.dir}
+                gens={fanPrefs.gens}
+                backdrop={backdrop}
+                className="h-full w-full"
               />
             </Suspense>
           </div>
