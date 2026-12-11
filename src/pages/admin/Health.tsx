@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
@@ -10,13 +10,76 @@ import { Button } from "@/components/ui/button";
 import {
   clearFailedNotification,
   getPlatformDbStats,
+  getUserActivityStats,
   type FailedNotification,
+  type UserActivityStats,
 } from "@/lib/queries/admin";
 import { queryKeys } from "@/lib/queries/keys";
 
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+/** Phần trăm làm tròn, "—" nếu chia cho 0. */
+function pctText(n: number, total: number): string {
+  return total > 0 ? `${Math.round((n / total) * 100)}%` : "—";
+}
+
+/**
+ * Người dùng hoạt động: đánh giá tỉ lệ người dùng thật sự dùng app. "Hoạt động" = lần truy cập gần nhất (làm mới phiên khi mở app)
+ * hoặc đăng nhập; "Đăng nhập" chỉ tính lần đăng nhập nên thấp hơn. Chỉ là số đếm, không hiện danh tính.
+ */
+function UserActivitySection() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: queryKeys.userActivityStats(),
+    queryFn: () => getUserActivityStats(),
+    staleTime: 60_000,
+  });
+  if (isLoading) return null;
+  if (error || !data) {
+    return (
+      <Alert variant="destructive">
+        <AlertDescription>
+          {error ? (error as Error).message : t`Không tải được số người dùng hoạt động.`}
+        </AlertDescription>
+      </Alert>
+    );
+  }
+  const d: UserActivityStats = data;
+  const tiles: Array<{ label: string; value: number; sub?: string }> = [
+    { label: t`Hoạt động 24 giờ`, value: d.active_24h, sub: pctText(d.active_24h, d.users_total) },
+    { label: t`Hoạt động 7 ngày`, value: d.active_7d, sub: pctText(d.active_7d, d.users_total) },
+    { label: t`Hoạt động 30 ngày`, value: d.active_30d, sub: pctText(d.active_30d, d.users_total) },
+    { label: t`Đăng nhập 7 ngày`, value: d.signed_in_7d, sub: pctText(d.signed_in_7d, d.users_total) },
+    { label: t`Đăng nhập 30 ngày`, value: d.signed_in_30d, sub: pctText(d.signed_in_30d, d.users_total) },
+    { label: t`Thành viên dòng họ hoạt động 30 ngày`, value: d.members_active_30d, sub: pctText(d.members_active_30d, d.members_total) },
+    { label: t`Ngừng quá 30 ngày`, value: d.dormant_30d, sub: pctText(d.dormant_30d, d.users_total) },
+    { label: t`Chưa từng đăng nhập`, value: d.never_signed_in, sub: pctText(d.never_signed_in, d.users_total) },
+    { label: t`Tài khoản mới 30 ngày quay lại`, value: d.new_30d_returned, sub: `${pctText(d.new_30d_returned, d.new_30d)} / ${formatNumber(d.new_30d)}` },
+    { label: t`Lượt vào dòng họ (thành viên) 7 / 30 ngày`, value: d.member_visits_7d, sub: `/ ${formatNumber(d.member_visits_30d)}` },
+    { label: t`Lượt xem trang chia sẻ 7 / 30 ngày`, value: d.share_visits_7d, sub: `/ ${formatNumber(d.share_visits_30d)}` },
+  ];
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{t`Người dùng hoạt động`}</h2>
+      <p className="text-xs text-muted-foreground">
+        {t`Tỉ lệ tính trên ${formatNumber(d.users_total)} tài khoản. "Hoạt động" gồm cả người được giữ phiên đăng nhập (mở app là tính); "Đăng nhập" chỉ tính lần nhập mật khẩu hoặc đăng nhập lại nên thấp hơn. Chưa tách tài khoản thử nghiệm.`}
+      </p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        {tiles.map((x) => (
+          <div key={x.label} className="rounded-xl border bg-card shadow-sm p-3">
+            <p className="text-xl font-semibold tabular-nums">
+              {formatNumber(x.value)}
+              {x.sub && <span className="ml-1.5 text-sm font-normal text-muted-foreground">{x.sub}</span>}
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">{x.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function HealthTab() {
+  const qc = useQueryClient();
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: queryKeys.platformDbStats(),
     queryFn: () => getPlatformDbStats(),
@@ -43,7 +106,10 @@ export function HealthTab() {
         </p>
         <Button size="icon-sm"
           variant="outline"
-          onClick={() => refetch()}
+          onClick={() => {
+            void refetch();
+            void qc.invalidateQueries({ queryKey: queryKeys.userActivityStats() });
+          }}
           disabled={isFetching}
           aria-label={t`Làm mới`}
           title={isFetching ? t`Đang tải…` : t`Làm mới`}
@@ -87,6 +153,8 @@ export function HealthTab() {
           />
         </div>
       </section>
+
+      <UserActivitySection />
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t`Hoạt động gần đây`}</h2>

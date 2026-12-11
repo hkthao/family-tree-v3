@@ -19,6 +19,7 @@ import { RecordDates } from "@/components/RecordDates";
 import {
   deletePersonsBulk,
   listMatchingPersonIds,
+  previewDeletePersons,
   updatePersonsBranchBulk,
 } from "@/lib/queries/persons";
 import { BranchesSection } from "@/components/BranchesSection";
@@ -247,8 +248,21 @@ export default function People() {
       }),
   });
 
+  const [deleteProgress, setDeleteProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
   const bulkDeleteM = useMutation({
-    mutationFn: () => deletePersonsBulk([...selected]),
+    mutationFn: async () => {
+      setDeleteProgress({ done: 0, total: selected.size });
+      try {
+        return await deletePersonsBulk(clan.id, [...selected], {
+          onProgress: (done, total) => setDeleteProgress({ done, total }),
+        });
+      } finally {
+        setDeleteProgress(null);
+      }
+    },
     onSuccess: async (res) => {
       await invalidateClanData(qc, clan.id);
       toast.success(t`Đã xoá ${res.deleted} người`, {
@@ -631,8 +645,9 @@ export default function People() {
           {canEdit && selected.size > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-primary/5 px-3 py-2 text-sm">
               <span className="font-medium">
-                Đã chọn {selected.size}
-                {total > 0 ? ` / ${total}` : ""} người
+                {deleteProgress
+                  ? t`Đang xoá ${deleteProgress.done} / ${deleteProgress.total} người…`
+                  : `Đã chọn ${selected.size}${total > 0 ? ` / ${total}` : ""} người`}
               </span>
               {/* Chỉ icon cho gọn — nhãn nằm ở title / aria-label. */}
               <div className="flex items-center gap-1.5">
@@ -658,9 +673,34 @@ export default function People() {
                   aria-label={t`Xoá`}
                   title={t`Xoá`}
                   onClick={async () => {
+                    // Báo trước hậu quả: người còn lại mất cha mẹ trên cây, xoá cả Thuỷ tổ…
+                    let impact = "";
+                    let severe = false;
+                    try {
+                      const p = await previewDeletePersons(clan.id, [
+                        ...selected,
+                      ]);
+                      const lines: string[] = [];
+                      if (p.includes_root) {
+                        severe = true;
+                        lines.push(
+                          t`Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới.`,
+                        );
+                      }
+                      if (p.orphaned_children > 0) {
+                        lines.push(
+                          t`${p.orphaned_children} người ở lại sẽ mất cha mẹ trên cây (con của ${p.parents_with_children_left} người trong nhóm xoá).`,
+                        );
+                      }
+                      impact = lines.join(" ");
+                    } catch {
+                      /* không xem trước được thì vẫn cho xoá, chỉ thiếu phần cảnh báo */
+                    }
                     const ok = await confirm({
-                      title: t`Xoá ${selected.size} người?`,
-                      description: t`Mỗi người được xoá mềm và có thể khôi phục từ nhật ký.`,
+                      title: severe
+                        ? t`Xoá ${selected.size} người, gồm cả Thuỷ tổ?`
+                        : t`Xoá ${selected.size} người?`,
+                      description: `${impact ? impact + " " : ""}${t`Mỗi người được xoá mềm và có thể khôi phục từ Nhật ký trong 30 ngày.`}`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });

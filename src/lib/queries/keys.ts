@@ -63,6 +63,7 @@ export const queryKeys = {
     ["relatives-index", clanId, userId] as const,
   adminProfiles: () => ["admin-profiles"] as const,
   platformDbStats: () => ["platform-db-stats"] as const,
+  userActivityStats: () => ["user-activity-stats"] as const,
   adminClans: () => ["admin-clans"] as const,
   adminFeedback: () => ["admin-feedback"] as const,
   announcements: () => ["announcements"] as const,

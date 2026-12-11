@@ -174,6 +174,41 @@ export interface PlatformDbStats {
   generated_at: string;
 }
 
+/** Số người dùng hoạt động (chỉ số đếm, không danh tính) — xem migration user_activity_stats. */
+export interface UserActivityStats {
+  users_total: number;
+  /** Chưa từng đăng nhập (tạo tài khoản nhưng không vào lại). */
+  never_signed_in: number;
+  /** Có hoạt động (truy cập / đăng nhập) trong mốc thời gian. */
+  active_24h: number;
+  active_7d: number;
+  active_30d: number;
+  /** Chỉ tính lần ĐĂNG NHẬP; thấp hơn hoạt động vì phiên được giữ. */
+  signed_in_7d: number;
+  signed_in_30d: number;
+  /** Từng hoạt động nhưng đã quá 30 ngày không vào lại. */
+  dormant_30d: number;
+  members_total: number;
+  members_active_30d: number;
+  new_30d: number;
+  /** Tài khoản mới 30 ngày qua có quay lại sau hơn 1 ngày. */
+  new_30d_returned: number;
+  suspended: number;
+  member_visits_7d: number;
+  member_visits_30d: number;
+  share_visits_7d: number;
+  share_visits_30d: number;
+  generated_at: string;
+}
+
+export async function getUserActivityStats(
+  client: Client = defaultClient,
+): Promise<UserActivityStats> {
+  const { data, error } = await client.rpc("get_user_activity_stats");
+  if (error) throw new Error(error.message);
+  return data as unknown as UserActivityStats;
+}
+
 export async function clearFailedNotification(
   notificationId: string,
   client: Client = defaultClient,

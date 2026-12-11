@@ -5128,6 +5128,9 @@ export type Database = {
         }[]
       }
       get_platform_db_stats: { Args: never; Returns: Json }
+      get_user_activity_stats: { Args: never; Returns: Json }
+      preview_delete_persons: { Args: { p_clan: string; p_ids: string[] }; Returns: Json }
+      delete_persons_bulk: { Args: { p_clan: string; p_ids: string[] }; Returns: number }
       get_profile_emails: {
         Args: { user_ids: string[] }
         Returns: {

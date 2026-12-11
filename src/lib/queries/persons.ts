@@ -510,22 +510,55 @@ export async function listPersonsForQrExport(
   return (data ?? []) as QrExportRow[];
 }
 
-/**
- * Bulk-soft-delete persons. The BEFORE DELETE trigger converts each
- * DELETE into a soft-delete (set deleted_at = now()). Single
- * round-trip; per-row audit entries are emitted.
- */
-export async function deletePersonsBulk(
+/** Hậu quả của việc xoá một nhóm người (đếm trước khi xoá, không ghi gì). */
+export interface DeletePersonsPreview {
+  /** Số người thật sự sẽ bị xoá (còn trong cây, đúng dòng họ). */
+  total: number;
+  /** Có xoá cả Thuỷ tổ: cây không vẽ được cho tới khi đặt Thuỷ tổ mới. */
+  includes_root: boolean;
+  /** Người KHÔNG bị xoá nhưng mất hết cha mẹ trên cây (cha mẹ đều nằm trong nhóm xoá). */
+  orphaned_children: number;
+  /** Số cha/mẹ trong nhóm xoá có con ở lại. */
+  parents_with_children_left: number;
+}
+
+export async function previewDeletePersons(
+  clanId: string,
   ids: string[],
   client: Client = defaultClient,
-): Promise<{ deleted: number }> {
-  if (ids.length === 0) return { deleted: 0 };
-  const { error, count } = await client
-    .from("persons")
-    .delete({ count: "exact" })
-    .in("id", ids);
+): Promise<DeletePersonsPreview> {
+  if (ids.length === 0) {
+    return { total: 0, includes_root: false, orphaned_children: 0, parents_with_children_left: 0 };
+  }
+  // Danh sách dài đi trong thân yêu cầu (RPC), không bị giới hạn độ dài địa chỉ như `.in()`.
+  const { data, error } = await client.rpc("preview_delete_persons", { p_clan: clanId, p_ids: ids });
   if (error) throw new Error(error.message);
-  return { deleted: count ?? 0 };
+  return data as unknown as DeletePersonsPreview;
+}
+
+/** Số người mỗi lô khi xoá hàng loạt (máy chủ giới hạn 2000; lô nhỏ cho thanh tiến độ mượt và tránh quá thời gian). */
+export const BULK_DELETE_CHUNK = 400;
+
+/**
+ * Xoá mềm nhiều người, chia lô để hiện tiến độ. Mỗi người vẫn đi qua trigger xoá mềm + nhật ký nên Hoàn tác từ Nhật ký dùng được.
+ * Trả số người đã xoá (đếm đúng, khác bản cũ luôn báo 0 vì trigger xoá mềm huỷ DELETE gốc).
+ */
+export async function deletePersonsBulk(
+  clanId: string,
+  ids: string[],
+  opts: { onProgress?: (done: number, total: number) => void } = {},
+  client: Client = defaultClient,
+): Promise<{ deleted: number }> {
+  const unique = [...new Set(ids)];
+  let deleted = 0;
+  for (let i = 0; i < unique.length; i += BULK_DELETE_CHUNK) {
+    const chunk = unique.slice(i, i + BULK_DELETE_CHUNK);
+    const { data, error } = await client.rpc("delete_persons_bulk", { p_clan: clanId, p_ids: chunk });
+    if (error) throw new Error(error.message);
+    deleted += (data as number) ?? 0;
+    opts.onProgress?.(Math.min(i + chunk.length, unique.length), unique.length);
+  }
+  return { deleted };
 }
 
 /** Dòng họ đã có Thuỷ tổ (`is_root`) chưa — cây chỉ vẽ đúng khi có. Chỉ thành viên đọc được. */
