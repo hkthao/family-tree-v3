@@ -1,5 +1,10 @@
 import { weekdayName } from "@/lib/formatDate";
+import { ConvertDay } from "@/components/calendar/ConvertDay";
+import { DayCard } from "@/components/calendar/DayCard";
 import { Callout } from "@/components/ui/callout";
+import { SegmentedButton, SegmentedControl } from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
+import { festivalShort, WEEKDAY_TONE, yearCanChi } from "@/lib/calendarView";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useQuery } from "@tanstack/react-query";
 import type { ComponentType } from "react";
@@ -170,7 +175,21 @@ export default function GoodDays() {
 
   // Lịch tháng + ngày đang xem chi tiết. Nhận ?date=YYYY-MM-DD (từ trang Sự
   // kiện / thẻ Hôm nay) để mở đúng ngày.
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Ba chế độ xem: Lịch ngày (tờ lịch) · Lịch tháng · Đổi ngày. Nằm trên địa chỉ (?xem=) để chia sẻ / quay lại được.
+  const xem = searchParams.get("xem");
+  const view: "ngay" | "thang" | "doi" =
+    xem === "thang" || xem === "doi" ? xem : "ngay";
+  const setView = (v: typeof view) =>
+    setSearchParams(
+      (prev) => {
+        const p = new URLSearchParams(prev);
+        if (v === "ngay") p.delete("xem");
+        else p.set("xem", v);
+        return p;
+      },
+      { replace: true },
+    );
   const dateParam = searchParams.get("date");
   const initialIso =
     dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : today;
@@ -251,11 +270,16 @@ export default function GoodDays() {
       : ACTIVITIES.find((a) => a.key === activity)?.label.toLowerCase();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <PageHeader
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Lịch âm dương & xem ngày`}
-        description={t`Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, và tìm ngày đẹp cho việc lớn.`}
+        description={
+          // Ẩn trên điện thoại cho đỡ tốn chỗ (ba chế độ xem ngay bên dưới đã tự nói rõ).
+          <span className="hidden sm:inline">
+            {t`Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, và tìm ngày đẹp cho việc lớn.`}
+          </span>
+        }
       />
 
       {/* Ô tìm (sự kiện dòng họ, lễ tết, hoặc gõ ngày) + icon Tuỳ chọn trong ô — kiểu chung; tuỳ chọn hiển thị ở ngăn kéo. */}
@@ -278,7 +302,7 @@ export default function GoodDays() {
       </CollapsibleFilters>
 
       {q.trim() && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <ul className="divide-y overflow-hidden rounded-md border bg-card shadow-sm">
           {searchHits.length === 0 ? (
             <li className="p-3 text-sm text-muted-foreground">
               {t`Không thấy ngày hay sự kiện nào khớp.`}
@@ -308,26 +332,77 @@ export default function GoodDays() {
         </ul>
       )}
 
+      <SegmentedControl ariaLabel={t`Chế độ xem lịch`} className="flex w-full rounded-md sm:w-auto">
+        <SegmentedButton
+          active={view === "ngay"}
+          onClick={() => setView("ngay")}
+          className="h-8 flex-1 px-3 text-sm"
+        >
+          {t`Lịch ngày`}
+        </SegmentedButton>
+        <SegmentedButton
+          active={view === "thang"}
+          onClick={() => setView("thang")}
+          className="h-8 flex-1 px-3 text-sm"
+        >
+          {t`Lịch tháng`}
+        </SegmentedButton>
+        <SegmentedButton
+          active={view === "doi"}
+          onClick={() => setView("doi")}
+          className="h-8 flex-1 px-3 text-sm"
+        >
+          {t`Đổi ngày`}
+        </SegmentedButton>
+      </SegmentedControl>
+
+      {view === "ngay" && (
+        <DayCard
+          iso={selectedIso}
+          todayIso={today}
+          onPrev={() => jumpTo(addDays(selectedIso, -1))}
+          onNext={() => jumpTo(addDays(selectedIso, 1))}
+          onToday={() => jumpTo(today)}
+          dayEvents={eventsByDay.get(selectedIso) ?? []}
+        />
+      )}
+
       {/* Lịch tháng âm–dương — bấm một ngày để xem chi tiết bên dưới. */}
-      <MonthCalendar
-        cursor={cursor}
-        setCursor={setCursor}
-        selectedIso={selectedIso}
-        todayIso={today}
-        onSelect={setSelectedIso}
-        eventsByDay={eventsByDay}
-      />
+      {view === "thang" && (
+        <MonthCalendar
+          cursor={cursor}
+          setCursor={setCursor}
+          selectedIso={selectedIso}
+          todayIso={today}
+          onSelect={setSelectedIso}
+          eventsByDay={eventsByDay}
+        />
+      )}
+
+      {view === "doi" && (
+        <ConvertDay
+          todayIso={today}
+          onOpen={(iso) => {
+            jumpTo(iso);
+            setView("ngay");
+          }}
+        />
+      )}
 
       {/* Chi tiết ngày đang chọn (tốt/xấu, giờ, ngũ hành, sao, sự kiện…). */}
-      <DayDetail
-        iso={selectedIso}
-        prefs={prefs}
-        clanId={clan.id}
-        dayEvents={eventsByDay.get(selectedIso) ?? []}
-      />
+      {view !== "doi" && (
+        <DayDetail
+          iso={selectedIso}
+          prefs={prefs}
+          clanId={clan.id}
+          dayEvents={eventsByDay.get(selectedIso) ?? []}
+          hideDateBoxes={view === "ngay"}
+        />
+      )}
 
       {/* ─── Công cụ tìm ngày đẹp cho một việc: gom trong MỘT thẻ (chọn việc → khoảng thời gian → kết quả). */}
-      <div className="space-y-5 rounded-xl border bg-card p-4 shadow-sm sm:p-5">
+      {view !== "doi" && (
+      <div className="space-y-5 rounded-md border bg-card p-4 shadow-sm sm:p-5">
         <div>
           <h2 className="clan-name mb-1 text-xl font-semibold">{t`Tìm ngày đẹp cho việc lớn`}</h2>
           <p className="text-sm text-muted-foreground">
@@ -440,6 +515,7 @@ export default function GoodDays() {
           )}
         </section>
       </div>
+      )}
 
       <Callout>
         <Trans>
@@ -500,7 +576,7 @@ function MonthCalendar({
   const atCurrent = y === ty && m === tm;
 
   return (
-    <section className="overflow-hidden rounded-xl border bg-card">
+    <section className="overflow-hidden rounded-md border bg-card">
       <div className="flex items-center justify-between gap-2 border-b bg-muted/30 px-2 py-2">
         <button
           type="button"
@@ -510,21 +586,36 @@ function MonthCalendar({
         >
           <IconArrowLeft className="h-5 w-5" />
         </button>
-        <div className="flex items-center gap-2">
-          <span className="text-base font-semibold">
-            <Trans>
-              Tháng {m + 1}/{y}
-            </Trans>
-          </span>
-          {!atCurrent && (
-            <button
-              type="button"
-              onClick={() => setCursor({ y: ty, m: tm })}
-              className="rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary hover:bg-primary/10"
-            >
-              {t`Về tháng này`}
-            </button>
-          )}
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+          <div className="min-w-0 flex-1">
+          <Select
+            aria-label={t`Chọn tháng`}
+            icon={<IconCalendar />}
+            value={m}
+            onChange={(e) => setCursor({ y, m: Number(e.target.value) })}
+            className="h-9 w-full pr-1 text-sm"
+          >
+            {Array.from({ length: 12 }, (_, i) => i).map((i) => (
+              <option key={i} value={i}>
+                {t`Tháng ${i + 1}`}
+              </option>
+            ))}
+          </Select>
+          </div>
+          <div className="min-w-0 flex-[1.6]">
+          <Select
+            aria-label={t`Chọn năm`}
+            value={y}
+            onChange={(e) => setCursor({ y: Number(e.target.value), m })}
+            className="h-9 w-full pr-1 text-sm"
+          >
+            {Array.from({ length: 181 }, (_, i) => 1920 + i).map((yy) => (
+              <option key={yy} value={yy}>
+                {`${yy} • ${yearCanChi(yy)}`}
+              </option>
+            ))}
+          </Select>
+          </div>
         </div>
         <button
           type="button"
@@ -536,10 +627,25 @@ function MonthCalendar({
         </button>
       </div>
 
+      {!atCurrent && (
+        <div className="flex justify-center border-b bg-muted/20 py-1.5">
+            <button
+              type="button"
+              onClick={() => setCursor({ y: ty, m: tm })}
+              className="rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary hover:bg-primary/10"
+            >
+              {t`Về tháng này`}
+            </button>
+        </div>
+      )}
+
       <div className="grid grid-cols-7 border-b text-center text-xs font-semibold text-muted-foreground">
-        {CAL_WEEKDAY_ORDER.map((d) => weekdayName(d, "short")).map((w) => (
-          <div key={w} className="py-1.5">
-            {w}
+        {CAL_WEEKDAY_ORDER.map((d) => (
+          <div
+            key={d}
+            className={`py-1.5 ${d === 0 || d === 6 ? WEEKDAY_TONE[d].text : ""}`}
+          >
+            {weekdayName(d, "short")}
           </div>
         ))}
       </div>
@@ -570,7 +676,11 @@ function MonthCalendar({
             >
               <span
                 className={`relative z-10 text-sm font-bold leading-none tabular-nums sm:text-base ${
-                  isToday ? "text-primary underline" : ""
+                  isToday
+                    ? "text-primary underline"
+                    : c.info && (c.info.weekday === 0 || c.info.weekday === 6)
+                      ? WEEKDAY_TONE[c.info.weekday].text
+                      : ""
                 }`}
               >
                 {c.day}
@@ -602,9 +712,18 @@ function MonthCalendar({
                   <IconLantern className="h-[78%] w-[78%]" />
                 </span>
               )}
+              {c.info && hasFestival(c.iso) && (
+                // Nhãn lễ ngắn ngay trong ô (Giao Thừa, M.1 Tết, Rằm 15/1…) — nhìn lưới là biết ngày lễ, khỏi bấm từng ô.
+                <span className="absolute inset-x-0 bottom-0.5 z-10 truncate px-0.5 text-center text-[8px] font-semibold leading-none text-primary sm:text-[9px]">
+                  {(() => {
+                    const f = festivalsOn(c.iso)[0];
+                    return f ? festivalShort(f.key, f.name) : "";
+                  })()}
+                </span>
+              )}
               {eventsByDay.has(c.iso) && (
                 <span
-                  className="absolute bottom-1 h-1.5 w-1.5 rounded-full bg-amber-500"
+                  className="absolute left-1 top-1 h-1.5 w-1.5 rounded-full bg-amber-500"
                   title={t`Có giỗ / sinh nhật / sự kiện dòng họ`}
                 />
               )}
@@ -666,11 +785,14 @@ function DayDetail({
   prefs,
   clanId,
   dayEvents,
+  hideDateBoxes = false,
 }: {
   iso: string;
   prefs: AlmanacPrefs;
   clanId: string;
   dayEvents: UpcomingEvent[];
+  /** Tờ lịch ngày đã có ô ngày dương / âm to nên bỏ hai ô này khỏi chi tiết cho khỏi lặp. */
+  hideDateBoxes?: boolean;
 }) {
   const info = describeDay(iso);
   if (!info) return null;
@@ -685,9 +807,9 @@ function DayDetail({
   ].filter(Boolean);
 
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-3 sm:p-4">
+    <section className="space-y-3 rounded-md border bg-card p-3 sm:p-4">
       {/* Đầu: hai ô ngày (dương | âm) cân đôi chiều ngang — điện thoại không bị ép thành 3 cột hẹp. */}
-      <div className="grid grid-cols-2 gap-2">
+      <div className={hideDateBoxes ? "hidden" : "grid grid-cols-2 gap-2"}>
         <div className="rounded-lg border bg-muted/30 px-2 py-2.5 text-center">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {weekdayName(info.weekday)}
@@ -984,7 +1106,7 @@ function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
   ].filter(Boolean);
 
   return (
-    <li className="flex gap-3 rounded-xl border bg-card shadow-sm p-3">
+    <li className="flex gap-3 rounded-md border bg-card shadow-sm p-3">
       {/* Tờ lịch dương — gọn */}
       <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-primary/5 py-1 text-primary">
         <span className="text-[11px] font-semibold uppercase tracking-wide">
@@ -1031,7 +1153,7 @@ function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
                 />
                 <div
                   role="tooltip"
-                  className="absolute left-0 top-7 z-20 w-64 rounded-xl border bg-card p-3 text-sm leading-relaxed shadow-lg"
+                  className="absolute left-0 top-7 z-20 w-64 rounded-md border bg-card p-3 text-sm leading-relaxed shadow-lg"
                 >
                   <span className="mb-0.5 block font-semibold text-primary">
                     {t`Vì sao đẹp?`}
