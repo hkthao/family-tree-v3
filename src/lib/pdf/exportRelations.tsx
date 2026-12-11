@@ -1,7 +1,7 @@
 import { pdf } from "@react-pdf/renderer";
 
 import { makeQrDataUrl } from "@/lib/cards/exportCard";
-import { RelationsPdf } from "@/lib/pdf/RelationsPdf";
+import { RelationsPdf, type RelationsFanOptions } from "@/lib/pdf/RelationsPdf";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { shareLinkUrl } from "@/lib/shareUrls";
 import { getOrCreateShareLink } from "@/lib/queries/share-links";
@@ -20,6 +20,7 @@ const slug = (s: string): string =>
 export async function buildRelationsPdf(
   clan: ClanDetail,
   report: RelationsReport,
+  fan?: RelationsFanOptions | null,
 ): Promise<{ blob: Blob; filename: string }> {
   // QR trang bìa → link gia phả công khai, như bìa Sổ. Lỗi (không tạo được link) thì bỏ QR.
   let coverQrDataUri: string | undefined;
@@ -37,6 +38,7 @@ export async function buildRelationsPdf(
       genOffset={clan.generation_offset ?? 0}
       generatedAt={new Date()}
       coverQrDataUri={coverQrDataUri}
+      fan={fan}
     />,
   ).toBlob();
   const today = new Date().toISOString().slice(0, 10);
@@ -50,8 +52,9 @@ export async function buildRelationsPdf(
 export async function downloadRelationsPdf(
   clan: ClanDetail,
   report: RelationsReport,
+  fan?: RelationsFanOptions | null,
 ): Promise<{ filename: string; bytes: number }> {
-  const { blob, filename } = await buildRelationsPdf(clan, report);
+  const { blob, filename } = await buildRelationsPdf(clan, report, fan);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

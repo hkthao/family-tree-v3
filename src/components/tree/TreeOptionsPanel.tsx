@@ -26,7 +26,7 @@ import type {
 } from "@/lib/tree/viewPrefs";
 
 import { t } from "@lingui/core/macro";
-export type TreeMode = "2d" | "3d" | "folder";
+export type TreeMode = "2d" | "3d" | "folder" | "fan";
 export type TreeOrientation = "vertical" | "horizontal";
 export type TreeView = "tree" | "lineage";
 
@@ -44,7 +44,7 @@ export function TreeOptionsPanel({
   prefs,
   mode,
   onModeChange,
-  modes = ["2d", "3d", "folder"],
+  modes = ["2d", "3d", "folder", "fan"],
   depth,
   onDepthChange,
   view,
@@ -83,8 +83,9 @@ export function TreeOptionsPanel({
         {modes.includes("folder") && (
           <option value="folder">{t`Thư mục`}</option>
         )}
+        {modes.includes("fan") && <option value="fan">{t`Quạt`}</option>}
       </Select>
-      {mode !== "folder" && (
+      {mode !== "folder" && mode !== "fan" && (
         <Select
           aria-label={t`Số đời hiển thị quanh người làm tâm`}
           icon={<IconLayers />}

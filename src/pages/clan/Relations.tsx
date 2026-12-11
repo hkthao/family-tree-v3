@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -7,17 +7,23 @@ import { EmptyState } from "@/components/EmptyState";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconDownload,
+  IconLayers,
   IconTree,
   IconUser,
   IconUsers,
+  IconX,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionCard } from "@/components/SectionCard";
+import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
+import { PanelActionBar } from "@/components/ui/form-actions";
+import { Select } from "@/components/ui/select";
 import { useToast } from "@/components/Toast";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { getRelationsData } from "@/lib/queries/relations";
+import { clampFanGens, fanGenChoices, readFanPrefs } from "@/lib/tree/fanModel";
 import {
   ancestorLabel,
   buildRelationsIndex,
@@ -96,16 +102,46 @@ export default function Relations() {
     [idx, focal, off],
   );
   const toast = useToast();
+  // Tuỳ chọn xuất PDF: kèm trang Biểu đồ quạt quanh người đang xem. Tổ tiên (4–6 đời) và con cháu (3–5 đời) chọn
+  // độc lập, có thể kèm cả hai; mỗi loại một trang riêng, tổ tiên trước.
+  const [exportOpen, setExportOpen] = useState(false);
+  const [ancOn, setAncOn] = useState(false);
+  const [descOn, setDescOn] = useState(false);
+  const [ancGens, setAncGens] = useState(() =>
+    clampFanGens("ancestors", readFanPrefs().gens),
+  );
+  const [descGens, setDescGens] = useState(() =>
+    clampFanGens("descendants", readFanPrefs().gens),
+  );
   const pdfM = useMutation({
     mutationFn: async () => {
       if (!report) throw new Error(t`Chưa có dữ liệu để xuất`);
       // @react-pdf/renderer nặng (~1,5MB): chỉ nạp khi bấm xuất.
       const { downloadRelationsPdf } =
         await import("@/lib/pdf/exportRelations");
-      return downloadRelationsPdf(clan, report);
+      return downloadRelationsPdf(
+        clan,
+        report,
+        data && (ancOn || descOn)
+          ? {
+              pages: [
+                ...(ancOn
+                  ? [{ direction: "ancestors" as const, gens: ancGens }]
+                  : []),
+                ...(descOn
+                  ? [{ direction: "descendants" as const, gens: descGens }]
+                  : []),
+              ],
+              persons: data.persons,
+              families: data.families,
+            }
+          : null,
+      );
     },
-    onSuccess: (r) =>
-      toast.success(t`Đã xuất PDF`, { description: r.filename }),
+    onSuccess: (r) => {
+      setExportOpen(false);
+      toast.success(t`Đã xuất PDF`, { description: r.filename });
+    },
     onError: (e) =>
       toast.error(t`Không xuất được PDF`, {
         description: (e as Error).message,
@@ -180,7 +216,7 @@ export default function Relations() {
               variant="outline"
               size="sm"
               className="shrink-0"
-              onClick={() => pdfM.mutate()}
+              onClick={() => setExportOpen(true)}
               disabled={pdfM.isPending || !report}
               aria-label={t`Xuất PDF`}
               title={t`Xuất PDF`}
@@ -191,6 +227,114 @@ export default function Relations() {
               </span>
             </Button>
           </div>
+          <SidePanel
+            open={exportOpen}
+            title={t`Xuất PDF`}
+            subtitle={t`Tra cứu quan hệ của ${focal.full_name}.`}
+            onClose={() => setExportOpen(false)}
+            guard={false}
+          >
+            <div className="flex flex-1 flex-col space-y-3">
+              <p className="text-sm font-medium">{t`Biểu đồ quạt`}</p>
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <Trans>
+                  Hình quạt quanh {focal.full_name}, mỗi vòng là một đời. Chọn
+                  tổ tiên, con cháu hoặc cả hai — mỗi loại một trang riêng ở
+                  cuối tài liệu. Nhánh đông người thì khổ trang tự nới ra cho
+                  đọc được tên.
+                </Trans>
+              </p>
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 accent-primary"
+                  checked={ancOn}
+                  onChange={(e) => setAncOn(e.target.checked)}
+                />
+                <span>
+                  {t`Kèm trang “Biểu đồ quạt tổ tiên”`}
+                  <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                    <Trans>
+                      Các đời tổ tiên của {focal.full_name}: cha ở nửa bên phải,
+                      mẹ ở nửa bên trái, mỗi vòng chia đôi tiếp (ông bà, cụ…). Ô
+                      nét đứt là chưa có người trong gia phả.
+                    </Trans>
+                  </span>
+                </span>
+              </label>
+              {ancOn && (
+                <div className="pl-6">
+                  <Select
+                    aria-label={t`Số đời tổ tiên trong biểu đồ quạt`}
+                    value={ancGens}
+                    onChange={(e) => setAncGens(Number(e.target.value))}
+                    icon={<IconLayers />}
+                    className="h-9 text-sm"
+                  >
+                    {fanGenChoices("ancestors").map((g) => (
+                      <option key={g} value={g}>
+                        {t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời tổ tiên)`}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              )}
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 accent-primary"
+                  checked={descOn}
+                  onChange={(e) => setDescOn(e.target.checked)}
+                />
+                <span>
+                  {t`Kèm trang “Biểu đồ quạt con cháu”`}
+                  <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                    <Trans>
+                      Con cháu của {focal.full_name}: con xếp theo từng bà vợ
+                      rồi theo thứ tự con, nhánh đông con cháu chiếm góc rộng
+                      hơn. Chỉ có con cháu ruột, kể cả con của con gái; vợ/chồng
+                      không có trong hình.
+                    </Trans>
+                  </span>
+                </span>
+              </label>
+              {descOn && (
+                <div className="pl-6">
+                  <Select
+                    aria-label={t`Số đời con cháu trong biểu đồ quạt`}
+                    value={descGens}
+                    onChange={(e) => setDescGens(Number(e.target.value))}
+                    icon={<IconLayers />}
+                    className="h-9 text-sm"
+                  >
+                    {fanGenChoices("descendants").map((g) => (
+                      <option key={g} value={g}>
+                        {t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời con cháu)`}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              )}
+              <PanelActionBar>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setExportOpen(false)}
+                >
+                  <IconX className="h-4 w-4 mr-1.5" />
+                  {t`Đóng`}
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => pdfM.mutate()}
+                  disabled={pdfM.isPending || !report}
+                >
+                  <IconDownload className="h-4 w-4 mr-1.5" />
+                  {pdfM.isPending ? t`Đang xuất…` : t`Tải PDF`}
+                </Button>
+              </PanelActionBar>
+            </div>
+          </SidePanel>
           <RelationsBody
             clanId={clan.id}
             off={off}
@@ -452,9 +596,7 @@ function RelationsBody({
         ) : (
           <>
             <p className="border-b px-3 py-2 text-sm text-muted-foreground sm:px-4">
-              <Trans>
-              Có {summary}.
-              </Trans>
+              <Trans>Có {summary}.</Trans>
             </p>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">

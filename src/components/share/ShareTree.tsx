@@ -17,6 +17,11 @@ import { bloodlineIds } from "@/lib/bloodline";
 import type { TreeData } from "@/lib/queries/tree";
 
 // Lazy — kéo three.js + 3d-force-graph ra chunk riêng, chỉ tải khi bật 3D.
+const FanChartView = lazy(() =>
+  import("@/components/tree/FanChartView").then((m) => ({
+    default: m.FanChartView,
+  })),
+);
 const Tree3DView = lazy(() =>
   import("@/components/Tree3DView").then((m) => ({ default: m.Tree3DView })),
 );
@@ -193,7 +198,7 @@ export function ShareTree({
   };
   // Chế độ cây: 2D (family-chart) | 3D (Tree3DView). Áp cho cả share-link lẫn
   // trang xem trước công khai.
-  const [treeMode, setTreeMode] = useState<"2d" | "3d">("2d");
+  const [treeMode, setTreeMode] = useState<"2d" | "3d" | "fan">("2d");
   const [orientation, setOrientation] = useState<Orientation>("vertical");
   // Số đời hiển thị quanh người làm tâm. Link chia sẻ: mặc định xem TẤT CẢ các đời (0); người xem thu hẹp được trong Tuỳ chọn cây
   // nếu họ quá lớn làm máy yếu bị chậm.
@@ -770,8 +775,10 @@ export function ShareTree({
         <TreeOptionsPanel
           prefs={prefs}
           mode={treeMode}
-          onModeChange={(m) => setTreeMode(m === "3d" ? "3d" : "2d")}
-          modes={["2d", "3d"]}
+          onModeChange={(m) =>
+            setTreeMode(m === "3d" ? "3d" : m === "fan" ? "fan" : "2d")
+          }
+          modes={["2d", "3d", "fan"]}
           depth={depth}
           onDepthChange={setDepth}
           orientation={orientation}
@@ -781,7 +788,24 @@ export function ShareTree({
 
       {/* Điện thoại: cây tràn mép cho rộng; từ sm: nằm trong khung có viền, cùng bề rộng với phần trên. */}
       <div className="container flex min-h-0 max-w-6xl flex-1 flex-col pb-3">
-        {treeMode === "3d" && tree3dData ? (
+        {treeMode === "fan" && tree3dData ? (
+          <div className="min-h-0 w-full flex-1 overflow-auto rounded-lg border bg-card p-3">
+            <Suspense
+              fallback={
+                <p className="p-8 text-center text-muted-foreground">
+                  {t`Đang dựng biểu đồ quạt…`}
+                </p>
+              }
+            >
+              <FanChartView
+                data={tree3dData}
+                focal={focal}
+                onPick={setFocal}
+                cardColors={cardColors}
+              />
+            </Suspense>
+          </div>
+        ) : treeMode === "3d" && tree3dData ? (
           <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border">
             <Suspense
               fallback={

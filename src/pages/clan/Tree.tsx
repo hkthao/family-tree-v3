@@ -53,6 +53,11 @@ const TreeFolderView = lazy(() =>
     default: m.TreeFolderView,
   })),
 );
+const FanChartView = lazy(() =>
+  import("@/components/tree/FanChartView").then((m) => ({
+    default: m.FanChartView,
+  })),
+);
 const Tree3DView = lazy(() =>
   import("@/components/Tree3DView").then((m) => ({ default: m.Tree3DView })),
 );
@@ -236,9 +241,15 @@ export default function Tree() {
     );
   // Chế độ hiển thị: "2d" (family-chart) | "3d" (3d-force-graph). Lưu ở URL.
   const modeParam = searchParams.get("mode");
-  const mode: "2d" | "3d" | "folder" =
-    modeParam === "3d" ? "3d" : modeParam === "folder" ? "folder" : "2d";
-  const setMode = (m: "2d" | "3d" | "folder") => {
+  const mode: "2d" | "3d" | "folder" | "fan" =
+    modeParam === "3d"
+      ? "3d"
+      : modeParam === "folder"
+        ? "folder"
+        : modeParam === "fan"
+          ? "fan"
+          : "2d";
+  const setMode = (m: "2d" | "3d" | "folder" | "fan") => {
     if (m === "3d") track("tree_3d_opened");
     setSearchParams(
       (prev) => {
@@ -1650,7 +1661,9 @@ export default function Tree() {
       </div>
 
       {/* Báo mặc định chỉ hiện một số đời để người dùng biết còn nữa — xem thêm ở Tuỳ chọn. */}
-      {mode !== "folder" && !(mode === "2d" && view === "lineage") && (
+      {mode !== "folder" &&
+        mode !== "fan" &&
+        !(mode === "2d" && view === "lineage") && (
         // Icon + MỘT đoạn chữ chảy liền (không flex-wrap từng mảnh — mảnh "Tuỳ chọn" bị đẩy xuống dòng riêng).
         <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
           <IconLayers className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1714,6 +1727,32 @@ export default function Tree() {
               </Suspense>
             </div>
           </div>
+        </>
+      ) : mode === "fan" ? (
+        <>
+          {focalSearch}
+          <div className="flex items-center justify-end gap-2 print-hide">
+            {actionButtons}
+          </div>
+          {isLoading && (
+            <p className="text-muted-foreground">{t`Đang tải cây…`}</p>
+          )}
+          {data && (
+            <Suspense
+              fallback={
+                <p className="p-4 text-sm text-muted-foreground">
+                  {t`Đang tải biểu đồ…`}
+                </p>
+              }
+            >
+              <FanChartView
+                data={data}
+                focal={focal}
+                onPick={setFocal}
+                cardColors={cardColors}
+              />
+            </Suspense>
+          )}
         </>
       ) : mode === "3d" ? (
         <>
