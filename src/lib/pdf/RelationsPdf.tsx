@@ -222,7 +222,7 @@ export function RelationsPdf({
             rows={infoRows}
           />
 
-          {heading("Tổ tiên (dòng cha) và mẹ")}
+          {heading(`Tổ tiên (dòng cha) và mẹ (${ancestorRows.length})`)}
           {ancestorRows.length === 0 ? (
             empty("Chưa ghi nhận cha mẹ.")
           ) : (
@@ -295,14 +295,14 @@ export function RelationsPdf({
 
           {descendantRows.length === 0 ? (
             <>
-              {heading("Con cháu")}
+              {heading("Con cháu (0)")}
               {empty("Chưa ghi nhận con cháu.")}
             </>
           ) : (
             <>
               {/* minPresenceAhead: tiêu đề + tóm tắt không mồ côi cuối trang — phải còn chỗ cho vài hàng đầu của bảng. */}
               <View minPresenceAhead={90}>
-                {heading("Con cháu")}
+                {heading(`Con cháu (${descendantRows.length})`)}
                 <Text style={[s.intro, { marginBottom: 6 }]}>
                   Có {report.summary}.
                 </Text>

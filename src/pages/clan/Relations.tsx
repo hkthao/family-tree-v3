@@ -340,7 +340,7 @@ function RelationsBody({
       <SectionCard
         id="rel-ancestors"
         icon={<IconTree />}
-        title={t`Tổ tiên (dòng cha)`}
+        title={t`Tổ tiên (dòng cha) (${line.length + (report.mother ? 1 : 0)})`}
         bodyClassName="p-0"
       >
         <RelTable
@@ -442,8 +442,7 @@ function RelationsBody({
       <SectionCard
         id="rel-descendants"
         icon={<IconTree />}
-        title={t`Con cháu`}
-        action={rows.length > 0 ? t`${rows.length} người` : undefined}
+        title={t`Con cháu (${rows.length})`}
         bodyClassName="p-0"
       >
         {rows.length === 0 ? (
