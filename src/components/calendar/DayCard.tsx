@@ -93,7 +93,7 @@ export function DayCard({
         {banner}
       </div>
 
-      <div className="relative isolate overflow-hidden">
+      <div className="relative isolate flex min-h-[26rem] flex-col overflow-hidden">
         {picture ? (
           <div
             aria-hidden="true"
@@ -113,8 +113,8 @@ export function DayCard({
         />
 
         {/* Hàng đầu: tháng–năm · Về hôm nay · con giáp của ngày — cùng một hàng, cùng chiều cao, căn đều hai bên. */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 pt-3">
-          <span className="justify-self-start whitespace-nowrap rounded-full border bg-card/90 px-2.5 py-1 text-xs font-medium">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 pt-3">
+          <span className="justify-self-start whitespace-nowrap rounded-full border bg-card/90 px-2 py-1 text-[11px] font-medium sm:px-2.5 sm:text-xs">
             {t`Tháng ${info.solar.month} · ${info.solar.year}`}
           </span>
           {isToday ? (
@@ -123,14 +123,15 @@ export function DayCard({
             <button
               type="button"
               onClick={onToday}
-              className="justify-self-center whitespace-nowrap rounded-full border border-primary/40 bg-card/90 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/10"
+              className="justify-self-center whitespace-nowrap rounded-full border border-primary/40 bg-card/90 px-2 py-1 text-[11px] font-medium sm:px-2.5 sm:text-xs text-primary hover:bg-primary/10"
             >
               {t`Về hôm nay`}
             </button>
           )}
           {animal ? (
-            <span className="justify-self-end whitespace-nowrap rounded-full border bg-card/90 px-2.5 py-1 text-xs font-medium">
-              {t`Ngày ${animal.chi} (${animal.animal})`}
+            <span className="justify-self-end whitespace-nowrap rounded-full border bg-card/90 px-2 py-1 text-[11px] font-medium sm:px-2.5 sm:text-xs">
+              <span className="max-sm:hidden">{t`Ngày`} </span>
+              {`${animal.chi} (${animal.animal})`}
             </span>
           ) : (
             <span aria-hidden="true" />
@@ -138,7 +139,7 @@ export function DayCard({
         </div>
 
         {/* Giữa: số ngày to có vòng; hai mũi tên đối xứng hai bên, cùng tâm với vòng. */}
-        <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-1 px-2 pb-3 pt-3">
+        <div className="grid grid-cols-[2.5rem_1fr_2.5rem] flex-1 items-center gap-1 px-2 pb-4 pt-3">
           <button
             type="button"
             onClick={onPrev}
