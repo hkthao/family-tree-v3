@@ -295,6 +295,32 @@ export default function GoodDays() {
           />
         )}
       >
+        <div className="space-y-1.5">
+          <p className="text-sm font-medium">{t`Chế độ xem`}</p>
+        <SegmentedControl ariaLabel={t`Chế độ xem lịch`} className="flex w-full rounded-md sm:w-auto">
+          <SegmentedButton
+            active={view === "ngay"}
+            onClick={() => setView("ngay")}
+            className="h-8 flex-1 px-3 text-sm"
+          >
+            {t`Lịch ngày`}
+          </SegmentedButton>
+          <SegmentedButton
+            active={view === "thang"}
+            onClick={() => setView("thang")}
+            className="h-8 flex-1 px-3 text-sm"
+          >
+            {t`Lịch tháng`}
+          </SegmentedButton>
+          <SegmentedButton
+            active={view === "doi"}
+            onClick={() => setView("doi")}
+            className="h-8 flex-1 px-3 text-sm"
+          >
+            {t`Đổi ngày`}
+          </SegmentedButton>
+        </SegmentedControl>
+        </div>
         <p className="text-sm text-muted-foreground">
           {t`Chọn loại thông tin hiện ở chi tiết ngày.`}
         </p>
@@ -332,39 +358,17 @@ export default function GoodDays() {
         </ul>
       )}
 
-      <SegmentedControl ariaLabel={t`Chế độ xem lịch`} className="flex w-full rounded-md sm:w-auto">
-        <SegmentedButton
-          active={view === "ngay"}
-          onClick={() => setView("ngay")}
-          className="h-8 flex-1 px-3 text-sm"
-        >
-          {t`Lịch ngày`}
-        </SegmentedButton>
-        <SegmentedButton
-          active={view === "thang"}
-          onClick={() => setView("thang")}
-          className="h-8 flex-1 px-3 text-sm"
-        >
-          {t`Lịch tháng`}
-        </SegmentedButton>
-        <SegmentedButton
-          active={view === "doi"}
-          onClick={() => setView("doi")}
-          className="h-8 flex-1 px-3 text-sm"
-        >
-          {t`Đổi ngày`}
-        </SegmentedButton>
-      </SegmentedControl>
-
       {view === "ngay" && (
-        <DayCard
-          iso={selectedIso}
-          todayIso={today}
-          onPrev={() => jumpTo(addDays(selectedIso, -1))}
-          onNext={() => jumpTo(addDays(selectedIso, 1))}
-          onToday={() => jumpTo(today)}
-          dayEvents={eventsByDay.get(selectedIso) ?? []}
-        />
+        <div className="md:rounded-md md:border md:bg-card md:p-4 md:shadow-sm">
+          <DayCard
+            iso={selectedIso}
+            todayIso={today}
+            onPrev={() => jumpTo(addDays(selectedIso, -1))}
+            onNext={() => jumpTo(addDays(selectedIso, 1))}
+            onToday={() => jumpTo(today)}
+            dayEvents={eventsByDay.get(selectedIso) ?? []}
+          />
+        </div>
       )}
 
       {/* Lịch tháng âm–dương — bấm một ngày để xem chi tiết bên dưới. */}
