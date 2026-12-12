@@ -4,6 +4,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
 import { IconLock, IconLogIn, IconMail, IconQrCode } from "@/components/icons";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { useTurnstile } from "@/hooks/useTurnstile";
 import { LegalLinks } from "@/components/LegalLinks";
 import { QrScannerModal } from "@/components/QrScannerModal";
 import { GoogleGlyph } from "@/components/SocialAuthButtons";
@@ -43,6 +45,7 @@ export default function Login() {
   const [oauthBusy, setOauthBusy] = useState(false);
   const [oauthError, setOauthError] = useState<string | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
+  const captcha = useTurnstile();
 
   // Dòng họ demo (cấu hình động ở /admin) — cho khách xem thử TRƯỚC khi đăng
   // nhập, giảm rơi ở trang /login (nguồn chính từ Facebook).
@@ -105,6 +108,7 @@ export default function Login() {
         const { error } = await supabase.auth.signInWithPassword({
           email,
           password,
+          options: captcha.options,
         });
         if (error) setError(error.message);
         else {
@@ -115,6 +119,7 @@ export default function Login() {
         const { error } = await supabase.auth.signInWithOtp({
           email,
           options: {
+            ...captcha.options,
             emailRedirectTo: `${window.location.origin}${next ?? "/clans"}`,
           },
         });
@@ -126,6 +131,7 @@ export default function Login() {
       }
     } finally {
       setBusy(false);
+      captcha.renew();
     }
   }
 
@@ -248,7 +254,13 @@ export default function Login() {
               </Alert>
             )}
 
-            <Button type="submit" className="w-full" disabled={busy}>
+            <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
+
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={busy || !captcha.ready}
+            >
               {busy ? (
                 t`Đang xử lý…`
               ) : (

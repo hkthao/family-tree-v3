@@ -3,6 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
 import { IconLock, IconMail, IconUser, IconUserPlus } from "@/components/icons";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { useTurnstile } from "@/hooks/useTurnstile";
 import { LegalLinks } from "@/components/LegalLinks";
 import { SocialAuthButtons } from "@/components/SocialAuthButtons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -28,6 +30,7 @@ export default function Signup() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const captcha = useTurnstile();
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,6 +42,7 @@ export default function Signup() {
         email,
         password,
         options: {
+          ...captcha.options,
           data: {
             display_name: displayName || email.split("@")[0],
             // Bằng chứng đã đồng ý điều khoản + chính sách (Nghị định 13/2023).
@@ -51,6 +55,7 @@ export default function Signup() {
       else navigate(next ?? "/");
     } finally {
       setBusy(false);
+      captcha.renew();
     }
   }
 
@@ -122,7 +127,13 @@ export default function Signup() {
           </span>
         </label>
 
-        <Button type="submit" className="w-full" disabled={busy || !agreed}>
+        <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
+
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={busy || !agreed || !captcha.ready}
+        >
           {busy ? (
             t`Đang tạo…`
           ) : (

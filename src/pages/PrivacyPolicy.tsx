@@ -120,6 +120,10 @@ export default function PrivacyPolicy() {
               dành cho khách (xem mục bên dưới).
             </li>
             <li>
+              <b>Cloudflare (Turnstile)</b> — ở trang đăng nhập, đăng ký và quên mật khẩu, để phân
+              biệt người thật với chương trình tự động (xem mục bên dưới).
+            </li>
+            <li>
               <b>Công cụ AI bạn chủ động kết nối</b> — ứng dụng <b>không tự gửi</b> dữ liệu gia
               phả cho dịch vụ AI nào. Chỉ khi quản trị dòng họ hoặc quản trị hệ thống tạo một{" "}
               <b>token kết nối AI</b> và dán vào công cụ AI của họ (Claude, ChatGPT…), công cụ đó
@@ -164,8 +168,8 @@ export default function PrivacyPolicy() {
             chọn giao diện được lưu trong bộ nhớ của trình duyệt — cần để dịch vụ chạy. Thống kê
             sử dụng do chúng tôi tự chạy (Umami) <b>không dùng cookie, không lần dấu vân tay thiết
             bị</b>, không chia sẻ số liệu với bên nào; đường dẫn được làm sạch trước khi ghi nên
-            mã chia sẻ và mã đăng nhập không nằm trong số liệu. Duy nhất reCAPTCHA của Google (mục
-            dưới) có thể đặt cookie của Google.
+            mã chia sẻ và mã đăng nhập không nằm trong số liệu. Chỉ các bước chống thư rác (mục dưới) có
+            thể dùng dữ liệu của Google hoặc Cloudflare.
           </p>
         </Section>
 
@@ -178,6 +182,17 @@ export default function PrivacyPolicy() {
             tôi chỉ nhận điểm đó, không gửi nội dung gia phả cho Google. Việc này áp dụng Chính
             sách quyền riêng tư và Điều khoản dịch vụ của Google. Người đã đăng nhập không bị
             kiểm tra khi dùng các biểu mẫu của thành viên.
+          </p>
+        </Section>
+
+        <Section title="Chống tài khoản giả (Cloudflare Turnstile)">
+          <p>
+            Trang đăng nhập, đăng ký và quên mật khẩu dùng <b>Cloudflare Turnstile</b> để chặn chương
+            trình tự động tạo tài khoản hàng loạt. Thường bạn không thấy gì; khi nghi ngờ, Cloudflare
+            sẽ hiện một bước kiểm tra nhỏ. Trình duyệt của bạn gửi cho Cloudflare một số thông tin kỹ
+            thuật (địa chỉ IP, dữ liệu trình duyệt) để chấm điểm; chúng tôi chỉ nhận kết quả đạt hoặc
+            không, không gửi email hay nội dung gia phả cho Cloudflare. Việc này áp dụng chính sách
+            quyền riêng tư của Cloudflare. Đăng nhập bằng Google không qua bước này.
           </p>
         </Section>
 

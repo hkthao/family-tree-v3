@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { useTurnstile } from "@/hooks/useTurnstile";
 import { AuthLayout } from "@/components/AuthLayout";
 import { IconMail } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -17,6 +19,8 @@ export default function ForgotPassword() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
+  const captcha = useTurnstile();
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -24,11 +28,13 @@ export default function ForgotPassword() {
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
+        ...captcha.options,
       });
       if (error) setError(error.message);
       else setSent(true);
     } finally {
       setBusy(false);
+      captcha.renew();
     }
   }
 
@@ -85,7 +91,13 @@ export default function ForgotPassword() {
             </Alert>
           )}
 
-          <Button type="submit" className="w-full" disabled={busy}>
+          <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
+
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={busy || !captcha.ready}
+          >
             <IconMail className="h-4 w-4 mr-1.5" />
             {busy ? t`Đang gửi…` : t`Gửi liên kết đặt lại`}
           </Button>
