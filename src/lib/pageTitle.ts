@@ -49,6 +49,11 @@ export interface RouteMeta {
 export const ROUTE_META: RouteMeta[] = lazyMessages([
   // ── Công khai / SEO ──────────────────────────────────────────────
   {
+    pattern: "/dai-gia-pha",
+    title: msg`Đại gia phả`,
+    description: msg`Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ. Ai cũng xem được; có tài khoản thì thêm nhánh của mình hoặc đưa dòng họ công khai vào.`,
+  },
+  {
     pattern: "/so-tay",
     title: msg`Sổ tay Văn hoá`,
     description: msg`Phong tục, nghi lễ và tín ngưỡng Việt Nam: giỗ chạp, tang lễ, cưới hỏi, thờ cúng tổ tiên — giải thích ngắn gọn, dễ tra cứu.`,

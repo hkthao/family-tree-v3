@@ -14,7 +14,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * nhiều hơn code làm là chỗ tệ nhất để nói quá.
  */
 
-const UPDATED = "12/12/2026";
+const UPDATED = "13/12/2026";
 
 export default function PrivacyPolicy() {
   usePageTitle("Chính sách riêng tư");
@@ -103,6 +103,47 @@ export default function PrivacyPolicy() {
           </p>
         </Section>
 
+        <Section title="Đại gia phả (cây gia phả chung của người Việt)">
+          <p>
+            Đại gia phả là <b>một cây chung</b>, bắt đầu từ Lạc Long Quân – Âu Cơ, khác với gia phả
+            riêng của từng dòng họ. <b>Ai cũng xem được, kể cả khách chưa đăng nhập</b>; chỉ người
+            đã đăng nhập (và được mở quyền) mới thêm, sửa hoặc báo cáo.
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              Khách thấy: tên, giới tính, năm sinh – mất, nơi sinh, nguồn, quan hệ cha mẹ – vợ
+              chồng và bình luận. <b>Người còn sống và nội dung đã bị ẩn không hiện với khách</b>;
+              chỉ người tạo hồ sơ, người đã nhận hồ sơ và người điều hành thấy đầy đủ.
+            </li>
+            <li>
+              Người đóng góp hiện bằng <b>tên hiển thị tự đặt</b> hoặc mã dạng “Thành viên #…”;
+              chúng tôi không công khai email hay tên đăng ký của bạn. Mỗi lần sửa được ghi vào lịch
+              sử (cũ → mới, bậc của người sửa, thời điểm, lý do) để hoàn tác khi cần.
+            </li>
+            <li>
+              <b>Thêm dòng họ vào Đại gia phả:</b> chỉ chủ dòng họ hoặc quản trị hệ thống làm được,
+              và chỉ với dòng họ đang để <b>công khai</b>. Người <b>đã mất</b> được sao chép sang với
+              mã mới, kèm ghi nguồn là danh bạ dòng họ; người còn sống không được sao chép. Tên, năm
+              sinh – mất và nơi sinh của bản sao được cập nhật định kỳ theo danh bạ dòng họ. Dòng
+              họ chuyển sang riêng tư thì các bản sao bị ẩn.
+            </li>
+            <li>
+              Nội dung bạn thêm vào Đại gia phả thuộc về cộng đồng và có thể bị người khác thêm
+              nhánh, sửa có lịch sử, gộp hoặc ẩn khi vi phạm luật (xem Điều khoản).
+            </li>
+          </ul>
+          <p>
+            <b>Giới hạn tần suất cho khách.</b> Để chống thu thập dữ liệu hàng loạt, mỗi lần khách
+            xem Đại gia phả chúng tôi cộng vào một bộ đếm theo phút. Bộ đếm chỉ lưu <b>chuỗi băm
+            một chiều</b> của địa chỉ IP trộn với ngày (không lưu địa chỉ IP gốc, và chuỗi này đổi
+            mỗi ngày), dọn thường xuyên và không dùng vào việc nào khác. Người đã đăng nhập không
+            bị tính bộ đếm này. Dù đã băm, chúng tôi vẫn coi đây là dữ liệu cần bảo vệ.
+          </p>
+          <p>
+            Muốn ẩn hoặc sửa thông tin của mình hay người thân trong Đại gia phả: báo cáo trực
+            tiếp trên hồ sơ, hoặc liên hệ chúng tôi.
+          </p>
+        </Section>
         <Section title="Độ tuổi">
           <p>
             Dịch vụ dành cho người từ đủ 16 tuổi. Người dưới 16 tuổi cần cha mẹ hoặc người giám

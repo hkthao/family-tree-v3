@@ -15,7 +15,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * để mọi tài khoản được hỏi đồng ý lại.
  */
 
-const UPDATED = "12/12/2026";
+const UPDATED = "13/12/2026";
 
 export default function TermsOfUse() {
   usePageTitle("Điều khoản sử dụng");
@@ -88,6 +88,40 @@ export default function TermsOfUse() {
             <li>
               Người ngoài gửi kỷ niệm hoặc đề xuất sửa qua link chia sẻ chỉ có hiệu lực khi quản
               trị dòng họ duyệt; quản trị dòng họ chịu trách nhiệm về nội dung mình duyệt.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Đại gia phả (cây gia phả chung)">
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              Đại gia phả là một cây chung cho cả cộng đồng: <b>ai cũng xem được</b>, người đăng
+              nhập mới thêm, sửa, báo cáo. Nội dung bạn thêm vào đó <b>thuộc về cộng đồng</b>; bạn
+              cho phép chúng tôi hiển thị công khai nội dung đó và cho phép người khác thêm nhánh,
+              sửa (có lịch sử, hoàn tác được), gộp hoặc ẩn khi cần.
+            </li>
+            <li>
+              Chỉ ghi điều bạn biết hoặc có nguồn. Không bịa quan hệ, không tự nhận dòng dõi để nổi.
+              Chỉ thêm người còn sống khi bạn là người thân và họ có thể nhận hồ sơ của mình; không
+              đăng thông tin hay ảnh của trẻ em.
+            </li>
+            <li>
+              Dữ kiện lịch sử và truyền thuyết (ví dụ Kinh Dương Vương, Lạc Long Quân – Âu Cơ,
+              Hùng Vương) chỉ để tham khảo, có thể thiếu hoặc khác nhau giữa các nguồn; chúng tôi
+              không bảo đảm chính xác tuyệt đối. Các dòng không nối được với nhau được giữ thành
+              nhánh riêng thay vì ghép bừa.
+            </li>
+            <li>
+              Nội dung bị báo cáo đủ nhiều sẽ tự ẩn và do người điều hành xem xét; tài khoản vi phạm
+              có thể bị giới hạn chỉ xem. Quyết định cuối cùng thuộc người điều hành.
+            </li>
+            <li>
+              Khi thêm dòng họ của bạn vào Đại gia phả, bạn xác nhận mình có quyền công khai các
+              thông tin đó và chịu trách nhiệm về nội dung dòng họ; người đã mất mới được sao
+              chép, thông tin được cập nhật theo danh bạ dòng họ của bạn.
+            </li>
+            <li>
+              Không thu thập dữ liệu Đại gia phả hàng loạt; việc xem quá nhanh có thể bị tạm chặn.
             </li>
           </ul>
         </Section>

@@ -1,0 +1,121 @@
+import { useState } from "react";
+
+import { IconAlertTriangle } from "@/components/icons";
+import { SidePanel } from "@/components/SidePanel";
+import { useToast } from "@/components/Toast";
+import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
+import { FormActions } from "@/components/ui/form-actions";
+import { Label } from "@/components/ui/label";
+import { OptionSelect } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+
+import { communityErrorText, reportComment, reportPerson } from "./api";
+import { REPORT_REASON_LABEL, type ReportReason } from "./types";
+
+/**
+ * Ngăn kéo "Báo cáo": chọn lý do + ghi chú. Báo cáo chỉ gửi cho người điều hành; nội dung tự ẩn khi đủ nhiều báo cáo
+ * (hoặc ngay lập tức nếu báo "người còn sống"). Mọi kiểm tra thật nằm ở server (community_report_person).
+ */
+export type ReportTarget =
+  | { kind: "person"; id: string; name: string }
+  | { kind: "comment"; id: number; name: string };
+
+const COMMENT_REASONS: ReportReason[] = ["false_info", "abuse", "spam"];
+
+export function ReportPanel({
+  target,
+  onClose,
+  onDone,
+}: {
+  target: ReportTarget | null;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const toast = useToast();
+  const [reason, setReason] = useState<ReportReason>("false_info");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!target || busy) return;
+    setBusy(true);
+    try {
+      const r =
+        target.kind === "person"
+          ? await reportPerson(target.id, reason, note)
+          : await reportComment(target.id, reason, note);
+      toast.success(
+        r.hidden
+          ? "Đã gửi báo cáo. Nội dung này đã được ẩn chờ xử lý."
+          : "Đã gửi báo cáo. Cảm ơn bạn đã giữ cây sạch.",
+      );
+      setNote("");
+      onDone();
+      onClose();
+    } catch (err) {
+      toast.error(communityErrorText((err as Error).message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SidePanel
+      open={!!target}
+      onClose={onClose}
+      title={
+        target?.kind === "comment" ? "Báo cáo bình luận" : "Báo cáo nội dung"
+      }
+      subtitle={target?.name}
+    >
+      <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
+        <OptionSelect<ReportReason>
+          id="ct-report-reason"
+          label="Lý do"
+          ariaLabel="Lý do báo cáo"
+          icon={<IconAlertTriangle className="h-4 w-4" />}
+          value={reason}
+          onChange={setReason}
+          options={(target?.kind === "comment"
+            ? COMMENT_REASONS
+            : (Object.keys(REPORT_REASON_LABEL) as ReportReason[])
+          ).map((r) => ({ value: r, label: REPORT_REASON_LABEL[r] }))}
+        />
+        <div className="space-y-1.5">
+          <Label htmlFor="ct-report-note">Ghi chú</Label>
+          <p className="text-xs text-muted-foreground">
+            Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.
+          </p>
+          <Textarea
+            id="ct-report-note"
+            maxLength={500}
+            placeholder="Vd: Ông mất năm 1962 theo bia mộ, không phải 1952"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+        </div>
+        {reason === "living" && (
+          <Callout tone="warning">
+            Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá
+            nhân, trong lúc chờ người điều hành xem.
+          </Callout>
+        )}
+        <Callout tone="note">
+          Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì
+          bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú.
+        </Callout>
+        <FormActions>
+          <Button type="button" variant="outline" onClick={onClose}>
+            Hủy
+          </Button>
+          <Button type="submit" disabled={busy}>
+            <IconAlertTriangle className="mr-1.5 h-4 w-4" />
+            {busy ? "Đang gửi…" : "Gửi báo cáo"}
+          </Button>
+        </FormActions>
+      </form>
+    </SidePanel>
+  );
+}

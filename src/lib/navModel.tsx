@@ -34,6 +34,7 @@ import {
 } from "@/lib/clanHubs";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
+import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import type { MyProfile } from "@/lib/queries/profile";
 
 import { t } from "@lingui/core/macro";
@@ -352,6 +353,17 @@ export function buildSections(
       icon: <IconBuildings className={ic} />,
       end: true,
     },
+    // Đang dựng cây cơ bản: chỉ admin hệ thống thấy mục này (xem lib/daiGiaPhaAccess.ts).
+    ...(DAI_GIA_PHA_OPEN || profile?.is_platform_admin
+      ? [
+          {
+            to: "/dai-gia-pha",
+            label: t`Đại gia phả`,
+            hint: t`Cây gia phả chung của người Việt, ai cũng cùng xây.`,
+            icon: <IconTree className={ic} />,
+          },
+        ]
+      : []),
     // Thông báo + Có gì mới: MỘT mục, hai tab (hai trang rời nhau, tab theo địa chỉ — xem RouteTabs).
     {
       to: "/announcements",

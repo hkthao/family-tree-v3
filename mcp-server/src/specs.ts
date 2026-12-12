@@ -811,6 +811,124 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     description: "Revoke any MCP token immediately (use when a leak is suspected). You cannot revoke the token you are using.",
     inputSchema: obj({ token_id: uuidProp("Token id from admin_list_api_tokens"), ...dangerous }, ["token_id", "confirm", "reason"]),
   },
+  // ─── Đại gia phả (cây gia phả chung của người Việt) ─────────────────────────────────────────────────────────────
+  {
+    name: "admin_dgp_overview",
+    needs: "admin",
+    description:
+      "Dai gia pha (the single shared Vietnamese family tree): the root person (default tree starts from Lac Long Quan + Au Co) and the newest branch heads — people without recorded parents, drawn as dashed branches under the root. Start here.",
+    inputSchema: obj({}),
+  },
+  {
+    name: "admin_dgp_search",
+    needs: "admin",
+    description: "Search people in the Dai gia pha by name (accent-insensitive). Returns ids, years, source flag. Always search before adding to avoid duplicates.",
+    inputSchema: obj({ q: { type: "string", description: "At least 2 characters" }, gender: { type: "string", enum: ["M", "F"] }, limit: { type: "integer", description: "1-50, default 20" } }, ["q"]),
+  },
+  {
+    name: "admin_dgp_tree",
+    needs: "admin",
+    description: "Indented text tree around a person: ancestors (up) and descendants with spouses (down). Shows 🔒 locked, ⚠chưa nguồn (no source) and '+N con chưa hiện'.",
+    inputSchema: obj({ person_id: uuidProp("Person id (UUID) from admin_dgp_search / admin_dgp_overview"), up: { type: "integer", description: "0-8, default 2" }, down: { type: "integer", description: "0-8, default 3" } }, ["person_id"]),
+  },
+  {
+    name: "admin_dgp_upsert",
+    needs: "admin",
+    description:
+      "BULK add/update people and relationships (up to 500 nodes). Each node has a stable `key` you choose (e.g. \"hb.lac-long-quan\"); re-running with the same key UPDATES instead of duplicating, so it is safe to resume. Links: `father`/`mother` (one each) and `spouses` take a key from this call, an earlier key, or a person id. Validations: gender M/F, father must be M and mother F, parent born before child, no cycles, one father/mother per child. Errors are reported per node/link; the rest still applies. Years must be 1–2100 (BCE years cannot be stored: leave years empty and put the era in `source`, e.g. \"ước 2879 TCN\"). Every historical person MUST carry a `source` (book/chapter). Legendary relations (e.g. Mỵ Châu ⚭ Trọng Thủy) must say so in `source`; do NOT invent parent-child links between unrelated dynasties — leave them as separate branches (they hang under the root as dashed branches). Created people are locked by default (lock=false to leave editable).",
+    inputSchema: obj(
+      {
+        nodes: {
+          type: "array",
+          maxItems: 500,
+          items: obj(
+            {
+              key: { type: "string", description: "Stable unique key, ≤120 chars" },
+              name: { type: "string", description: "Required for new nodes, ≤120 chars, no links" },
+              gender: { type: "string", enum: ["M", "F"], description: "Required for new nodes" },
+              birth_year: { type: "integer", description: "1-2100" },
+              death_year: { type: "integer", description: "1-2100, not before birth_year" },
+              birth_place: { type: "string" },
+              source: { type: "string", description: "≤500 chars. Book / chapter / page; mark legend" },
+              father: { type: "string", description: "Key or person id (must be male)" },
+              mother: { type: "string", description: "Key or person id (must be female)" },
+              spouses: { type: "array", items: { type: "string" }, description: "Keys or person ids" },
+            },
+            ["key"],
+          ),
+        },
+        lock: { type: "boolean", description: "Lock created people (default true)" },
+      },
+      ["nodes"],
+    ),
+  },
+  {
+    name: "admin_dgp_edit",
+    needs: "admin",
+    description: "Edit one person (full_name, gender, birth_year, death_year, birth_place, source, is_living). Recorded in the history with the reason; undoable in the app.",
+    inputSchema: obj({ person_id: uuidProp("Person id"), patch: { type: "object", description: "Fields to change; null clears a field" }, reason: { type: "string", description: "Why (≥3 chars when editing someone else's data)" } }, ["person_id", "patch"]),
+  },
+  {
+    name: "admin_dgp_link",
+    needs: "admin",
+    description: "Link two EXISTING people. kind=parent: a is the CHILD, b is the PARENT (father if male, mother if female). kind=spouse: a and b are spouses. Applied immediately for an admin. Refuses cycles, a second father/mother, a parent born after the child.",
+    inputSchema: obj({ kind: { type: "string", enum: ["parent", "spouse"] }, a: uuidProp("Child (parent link) or first spouse"), b: uuidProp("Parent (parent link) or second spouse"), note: { type: "string" } }, ["kind", "a", "b"]),
+  },
+  {
+    name: "admin_dgp_unlink",
+    needs: "admin",
+    description: "Remove a link: kind=father|mother removes that parent of person a; kind=spouse removes the marriage between a and b.",
+    inputSchema: obj({ kind: { type: "string", enum: ["father", "mother", "spouse"] }, a: uuidProp("Child (father/mother) or first spouse"), b: uuidProp("Second spouse (kind=spouse only)"), ...dangerous }, ["kind", "a", "confirm", "reason"]),
+  },
+  {
+    name: "admin_dgp_delete",
+    needs: "admin",
+    description: "Soft-delete one person. Refuses while the person still has children unless detach=true (which unlinks the children from this parent).",
+    inputSchema: obj({ person_id: uuidProp("Person id"), detach: { type: "boolean", description: "Unlink children first (default false)" }, ...dangerous }, ["person_id", "confirm", "reason"]),
+  },
+  {
+    name: "admin_dgp_set_root",
+    needs: "admin",
+    description: "Set the person the default tree is drawn from (the couple Lac Long Quan + Au Co: pass Lac Long Quan). person_id=null removes the root (the app falls back to a virtual root).",
+    inputSchema: obj({ person_id: { type: ["string", "null"], description: "Person id (UUID) or null" } }, ["person_id"]),
+  },
+  {
+    name: "admin_dgp_lock",
+    needs: "admin",
+    description: "Lock (or unlock) a person's facts: only trusted members and above can then change them. Locking requires a source.",
+    inputSchema: obj({ person_id: uuidProp("Person id"), locked: { type: "boolean", description: "Default true" } }, ["person_id"]),
+  },
+  {
+    name: "admin_dgp_merge",
+    needs: "admin",
+    description: "Merge a duplicate person into the one to keep (relationships move over; undoable in the app). A locked person must be the one kept. Refuses different gender or living status, or ancestor/descendant pairs.",
+    inputSchema: obj({ keep_id: uuidProp("Person to keep"), duplicate_id: uuidProp("Duplicate to merge in"), ...dangerous }, ["keep_id", "duplicate_id", "confirm", "reason"]),
+  },
+  {
+    name: "admin_dgp_import_clan",
+    needs: "admin",
+    description:
+      "Copy a PUBLIC clan (visibility public + tree shown) into the Dai gia pha with NEW ids, linked to the clan directory (origin). Living people are skipped. Re-running only adds new people/links. Info is refreshed from the clan by admin_dgp_sync_clan (also nightly).",
+    inputSchema: obj({ clan_id: uuidProp("Clan id from admin_list_clans") }, ["clan_id"]),
+  },
+  {
+    name: "admin_dgp_sync_clan",
+    needs: "admin",
+    description: "Refresh imported people's name/years/place from the clan directory; mark people removed from the clan; hide copies of clans that became private. Omit clan_id for all clans.",
+    inputSchema: obj({ clan_id: uuidProp("Clan id (optional)") }),
+  },
+  {
+    name: "admin_dgp_queue",
+    needs: "admin",
+    description: "Moderation queue of the Dai gia pha: reported or auto-hidden people with report counts.",
+    inputSchema: obj({ limit: { type: "integer", description: "1-50, default 20" }, offset: { type: "integer" } }),
+  },
+  {
+    name: "admin_dgp_resolve",
+    needs: "admin",
+    description: "Resolve a queue item: hide (keep hidden), restore (show again) or dismiss (reports were wrong).",
+    inputSchema: obj({ person_id: uuidProp("Person id from admin_dgp_queue"), action: { type: "string", enum: ["hide", "restore", "dismiss"] } }, ["person_id", "action"]),
+  },
   {
     name: "admin_audit_log",
     needs: "admin",

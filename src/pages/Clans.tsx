@@ -19,6 +19,7 @@ import {
 } from "@/components/icons";
 import { ClanBadges } from "@/components/ClanBadges";
 import { ClanQualityTip } from "@/components/ClanQualityTip";
+import { DaiGiaPhaBanner } from "@/components/DaiGiaPhaBanner";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -301,6 +302,8 @@ export default function Clans() {
             )}
           </div>
         </div>
+
+        <DaiGiaPhaBanner />
 
         {tab !== "historical" && <ClanQualityTip />}
 

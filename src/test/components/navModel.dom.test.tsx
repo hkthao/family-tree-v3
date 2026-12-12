@@ -203,13 +203,24 @@ describe("buildSections — nhóm của dòng họ", () => {
   });
 
   it("nhóm Chung xếp theo lượt dùng thật (Umami 90 ngày)", () => {
-    // Danh sách dòng họ 193 · Thông báo 88 · Trợ giúp 36 · Sổ tay 30.
+    // Danh sách dòng họ 193 · Thông báo 88 · Trợ giúp 36 · Sổ tay 30. Người thường chưa thấy "Đại gia phả" (đang dựng cây cơ bản).
     const global = build().find((s) => s.id === "global")!;
     expect(global.items.slice(0, 4).map((i) => i.label)).toEqual([
       "Dòng họ của tôi",
       "Thông báo & cập nhật",
       "Trợ giúp",
       "Sổ tay Văn hoá",
+    ]);
+  });
+
+  it("Đại gia phả: chỉ admin hệ thống thấy mục menu khi chưa mở cho mọi người (đặt ngay sau mục đầu)", () => {
+    const labels = (profile?: MyProfile | null) =>
+      build({ profile }).find((s) => s.id === "global")!.items.map((i) => i.label);
+    expect(labels()).not.toContain("Đại gia phả");
+    expect(labels(admin).slice(0, 3)).toEqual([
+      "Tất cả dòng họ",
+      "Đại gia phả",
+      "Thông báo & cập nhật",
     ]);
   });
 

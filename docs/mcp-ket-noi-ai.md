@@ -138,6 +138,22 @@ dòng họ (`api_tokens.clan_id` null): mỗi lệnh theo dòng họ truyền th
   KHÔNG có tool xoá dòng họ, xoá sạch danh mục, xoá tài khoản, cấp/thu quyền admin hệ thống hay đổi cấu hình nền tảng:
   nội dung do người ngoài nhập (góp ý, đóng góp) có thể cài lệnh điều khiển AI mà `confirm` do chính AI tự điền thì không
   chặn được — các việc này chỉ làm trong giao diện admin.
+- **Đại gia phả (`admin_dgp_*`, 15 tool):** dựng và dọn cây gia phả chung của người Việt (bắt đầu từ Lạc Long Quân + Âu Cơ),
+  chỉ token admin hệ thống. Chạy bằng JWT của chủ token, kiểm quyền thật do máy chủ làm (hàm `community_*`).
+  - Đọc: `admin_dgp_overview` (người gốc + các đầu nhánh), `admin_dgp_search`, `admin_dgp_tree` (cây thụt lề, đánh dấu 🔒 khoá,
+    ⚠ chưa nguồn).
+  - Dựng hàng loạt: `admin_dgp_upsert` (≤500 người một lần; mỗi người có `key` do AI đặt và ổn định nên chạy lại là CẬP NHẬT,
+    không nhân đôi; nối `father` / `mother` / `spouses` theo khoá hoặc id; lỗi từng nút báo riêng, phần còn lại vẫn áp dụng).
+    Năm phải 1–2100 (năm TCN không lưu được → bỏ trống năm, ghi niên đại vào `source`). Người lịch sử PHẢI có `source`; quan hệ
+    truyền thuyết ghi rõ trong `source`; KHÔNG bịa liên kết cha–con giữa các dòng không liên quan (để thành nhánh độc lập treo nét
+    đứt dưới gốc).
+  - Sửa / nối / dọn: `admin_dgp_edit`, `admin_dgp_link` (parent: a là con, b là cha mẹ; spouse), `admin_dgp_lock`,
+    `admin_dgp_set_root`, `admin_dgp_unlink` · `admin_dgp_delete` · `admin_dgp_merge` (ba tool này bắt buộc `confirm` + `reason`).
+  - Đưa dòng họ công khai có sẵn vào cây: `admin_dgp_import_clan` (sao chép id mới, gắn danh bạ dòng họ, bỏ người còn sống),
+    `admin_dgp_sync_clan` (cập nhật thông tin từ danh bạ; cũng chạy mỗi đêm nếu có pg_cron).
+  - Kiểm duyệt: `admin_dgp_queue`, `admin_dgp_resolve` (hide / restore / dismiss).
+  - Cần migration `20261211140000…190000` (khối cây), `20261212200000` (xem không cần tài khoản), `20261212210000` (người gốc),
+    `20261212220000` (đưa dòng họ vào), `20261212230000` (hàm admin cho MCP). **Chưa áp prod.**
 - **Nhật ký:** mọi lệnh của token admin (tool, dòng họ, tham số đã rút gọn, kết quả) ghi vào `mcp_admin_log`; xem bằng
   `admin_audit_log`. Ngoài ra thay đổi dữ liệu gia phả vẫn vào audit theo dòng họ dưới tên chủ token.
 - **Chưa có:** nhập gia phả lịch sử (Gia phả vua chúa), danh mục địa giới, Podcast — các màn này còn là việc chuyên biệt.

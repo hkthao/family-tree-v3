@@ -1,3 +1,4 @@
+import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import { DOCS_SECTIONS } from "@/pages/docs/registry";
 import type { DrawerSection } from "@/lib/navModel";
 import { unaccent } from "@/lib/unaccent";
@@ -159,6 +160,18 @@ export const PAGE_ENTRIES: StaticEntry[] = [
     to: "/announcements",
     keywords: "thong bao",
   },
+
+  ...(DAI_GIA_PHA_OPEN
+    ? [
+        {
+          group: "page" as const,
+          title: "Đại gia phả",
+          subtitle: "Cây gia phả chung của người Việt",
+          to: "/dai-gia-pha",
+          keywords: "dai gia pha cay chung lac long quan au co hung vuong",
+        },
+      ]
+    : []),
   {
     group: "page",
     title: "Sổ tay văn hoá",

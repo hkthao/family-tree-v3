@@ -15,6 +15,7 @@ export function TreeGuide({
   clickAction = "center",
   variant = "tree",
   fanDirection = "ancestors",
+  storageKey: storageKeyProp,
 }: {
   defaultOpen?: boolean;
   /** Màu thẻ người xem đã chọn (trống = màu mặc định của giao diện). */
@@ -27,8 +28,26 @@ export function TreeGuide({
   variant?: "tree" | "fan";
   /** Chỉ dùng khi variant = "fan": nội dung theo hướng đang xem. */
   fanDirection?: "ancestors" | "descendants";
+  /** Khoá localStorage nhớ ẩn / hiện. Mặc định dùng CHUNG cho mọi cây (2D, Chia sẻ, cộng đồng): tắt một lần thì không tự hiện lại ở đâu, đến khi người dùng bấm "Cách xem". */
+  storageKey?: string;
 }) {
-  const [showGuide, setShowGuide] = useState(defaultOpen);
+  const storageKey = storageKeyProp ?? `family-tree:tree-guide:${variant}`;
+  const [showGuide, setShowGuideState] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem(storageKey);
+      return v === null ? defaultOpen : v === "1";
+    } catch {
+      return defaultOpen;
+    }
+  });
+  const setShowGuide = (v: boolean) => {
+    setShowGuideState(v);
+    try {
+      localStorage.setItem(storageKey, v ? "1" : "0");
+    } catch {
+      /* chế độ riêng tư — bỏ qua */
+    }
+  };
   return (
     <>
       {showGuide ? (

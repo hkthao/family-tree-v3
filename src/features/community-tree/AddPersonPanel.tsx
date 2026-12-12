@@ -1,0 +1,106 @@
+import { useState } from "react";
+
+import { IconPlus } from "@/components/icons";
+import { SidePanel } from "@/components/SidePanel";
+import { useToast } from "@/components/Toast";
+import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
+import { FormActions } from "@/components/ui/form-actions";
+
+import { addPerson, communityErrorText } from "./api";
+import {
+  EMPTY_PERSON_FORM,
+  PersonFormFields,
+  yearOrNull,
+} from "./PersonFormFields";
+import type { PersonFormValues } from "./types";
+
+/**
+ * Ngăn kéo "Thêm người". `anchor` là người đang chọn trên cây (null = bắt đầu một nhánh mới dưới "Các nhánh chưa nối").
+ * Chỉ nhận người đã mất ở bản đầu; mọi kiểm tra thật nằm ở server (community_add_person). Thanh nút dính đáy:
+ * [ Hủy ] [ Thêm ] (docs/design-language.md › Thanh nút dính đáy).
+ */
+export function AddPersonPanel({
+  open,
+  anchor,
+  canAddLiving,
+  onClose,
+  onAdded,
+}: {
+  open: boolean;
+  anchor: { id: string; name: string } | null;
+  /** Bậc Thành viên trở lên mới thêm được người còn sống. */
+  canAddLiving: boolean;
+  onClose: () => void;
+  onAdded: (newId: string) => void;
+}) {
+  const toast = useToast();
+  const [values, setValues] = useState<PersonFormValues>(EMPTY_PERSON_FORM);
+  const [busy, setBusy] = useState(false);
+  const patch = (p: Partial<PersonFormValues>) =>
+    setValues((v) => ({ ...v, ...p }));
+
+  const relation = anchor ? values.relation : "branch";
+  const gender =
+    relation === "father" ? "M" : relation === "mother" ? "F" : values.gender;
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    try {
+      const id = await addPerson({
+        name: values.name,
+        gender,
+        relation,
+        anchor: anchor?.id ?? null,
+        birthYear: yearOrNull(values.birth),
+        deathYear: yearOrNull(values.death),
+        birthPlace: values.place,
+        source: values.source,
+        living: values.living,
+      });
+      toast.success("Đã thêm vào cây.");
+      setValues({ ...EMPTY_PERSON_FORM, relation: values.relation });
+      onAdded(id);
+      onClose();
+    } catch (err) {
+      toast.error(communityErrorText((err as Error).message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SidePanel
+      open={open}
+      onClose={onClose}
+      title="Thêm người vào cây"
+      subtitle={anchor ? `Quanh: ${anchor.name}` : "Nhánh mới, chưa nối với ai"}
+    >
+      <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
+        <PersonFormFields
+          values={{ ...values, relation }}
+          onChange={patch}
+          anchorName={anchor?.name ?? null}
+          statusChoices={["dead", "living"]}
+          livingLocked={!canAddLiving}
+        />
+        <Callout tone="note">
+          {canAddLiving
+            ? "Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em."
+            : "Người còn sống cần bậc Thành viên (đủ số đóng góp không bị ẩn và đủ ngày tham gia). Bạn vẫn thêm người đã mất được ngay."}
+        </Callout>
+        <FormActions>
+          <Button type="button" variant="outline" onClick={onClose}>
+            Hủy
+          </Button>
+          <Button type="submit" disabled={busy || !values.name.trim()}>
+            <IconPlus className="mr-1.5 h-4 w-4" />
+            {busy ? "Đang thêm…" : "Thêm"}
+          </Button>
+        </FormActions>
+      </form>
+    </SidePanel>
+  );
+}

@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
  * Khi sửa nội dung hai trang đó theo hướng ảnh hưởng quyền lợi/dữ liệu → đổi giá trị
  * này (vd "2027-03-01") để mọi tài khoản được hỏi lại một lần ở lần đăng nhập kế tiếp.
  */
-export const TERMS_VERSION = "2026-12-13";
+export const TERMS_VERSION = "2026-12-14";
 
 type Rpc = (
   fn: string,

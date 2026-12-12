@@ -1,0 +1,278 @@
+/** Kiểu dữ liệu của cây cộng đồng (khớp các hàm community_* ở migration 20261211140000). */
+
+export interface CommunityPerson {
+  id: string;
+  full_name: string;
+  gender: "M" | "F";
+  birth_year: number | null;
+  death_year: number | null;
+  is_living: boolean;
+  birth_place: string | null;
+  source: string | null;
+  created_by: string;
+  /** Số con THẬT trong dữ liệu (để biết nhánh còn chưa tải). */
+  children_count: number;
+  parent_count: number;
+  /** Đang bị ẩn: người thường chỉ thấy "Nội dung đã ẩn"; Điều hành thấy đủ. */
+  hidden?: boolean;
+  /** Server che nội dung: "hidden" (bị ẩn) hoặc "living" (người còn sống mà bạn không có quyền xem). */
+  masked?: "hidden" | "living" | null;
+  /** Đã khoá dữ kiện: chỉ bậc Tin cậy trở lên sửa được. */
+  locked?: boolean;
+  /** Của bạn (bạn tạo hoặc đã nhận hồ sơ). */
+  mine?: boolean;
+  claimed?: boolean;
+}
+
+export interface CommunityParentLink {
+  child_id: string;
+  parent_id: string;
+  role: "father" | "mother";
+}
+
+export interface CommunitySpouseLink {
+  a_id: string;
+  b_id: string;
+}
+
+export interface CommunityWindow {
+  center: string;
+  truncated: boolean;
+  persons: CommunityPerson[];
+  parents: CommunityParentLink[];
+  spouses: CommunitySpouseLink[];
+}
+
+export interface CommunityStatus {
+  signed_in: boolean;
+  allowed: boolean;
+  rules_accepted: boolean;
+  tier: "new" | "member" | "trusted" | "moderator";
+  /** Điều hành (admin hệ thống hoặc bậc moderator): thấy hàng chờ xử lý, người bị ẩn. */
+  moderator: boolean;
+  /** Còn hạn thì tài khoản chỉ đọc được, không ghi. */
+  restricted_until: string | null;
+  contributions: number;
+  hidden_contributions: number;
+  days_member: number;
+  daily_cap: number;
+  used_today: number;
+  has_claim: boolean;
+  display_name: string | null;
+  label: string | null;
+  public_id: string | null;
+  unread_notifications: number;
+}
+
+export interface CommunityListItem {
+  id: string;
+  full_name: string;
+  gender: "M" | "F";
+  birth_year: number | null;
+  death_year: number | null;
+  birth_place: string | null;
+  source: string | null;
+  created_at: string;
+  children_count: number;
+  hidden?: boolean;
+  is_living?: boolean;
+}
+
+export interface CommunityList {
+  total: number;
+  items: CommunityListItem[];
+}
+
+export type CommunityRelation =
+  "branch" | "child" | "father" | "mother" | "spouse";
+
+export interface AddPersonInput {
+  name: string;
+  gender: "M" | "F";
+  relation: CommunityRelation;
+  anchor?: string | null;
+  birthYear?: number | null;
+  deathYear?: number | null;
+  birthPlace?: string | null;
+  source?: string | null;
+  living?: boolean;
+}
+
+export type ListSort = "ten" | "moi";
+export type ListGender = "" | "M" | "F";
+
+/** Bộ giá trị của form thêm / sửa một người — MỘT object + onChange(patch), dùng chung cho thêm và (sau này) sửa. */
+export interface PersonFormValues {
+  relation: CommunityRelation;
+  name: string;
+  gender: "M" | "F";
+  birth: string;
+  death: string;
+  place: string;
+  source: string;
+  /** Người còn sống (chỉ bậc Thành viên trở lên thêm được). */
+  living: boolean;
+}
+
+export type ReportReason =
+  "false_info" | "living" | "abuse" | "spam" | "duplicate";
+
+export interface ModQueueItem extends CommunityListItem {
+  hidden: boolean;
+  hidden_reason: "auto" | "living" | "moderator" | null;
+  created_by: string;
+  report_count: number;
+  score: number;
+  has_living: boolean;
+  reasons: ReportReason[];
+  last_report_at: string;
+}
+
+export interface ModQueue {
+  total: number;
+  items: ModQueueItem[];
+}
+
+export interface ModReport {
+  reason: ReportReason;
+  note: string | null;
+  weight: number;
+  at: string;
+}
+
+export type ModAction = "hide" | "restore" | "dismiss";
+
+export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
+  false_info: "Sai sự thật",
+  living: "Người còn sống",
+  abuse: "Xúc phạm / nội dung xấu",
+  spam: "Rác / quảng cáo",
+  duplicate: "Trùng người đã có",
+};
+
+export interface HistoryEntry {
+  id: number;
+  action: string;
+  field: string | null;
+  old: unknown;
+  new: unknown;
+  reason: string | null;
+  at: string;
+  mine: boolean;
+  by_tier: "new" | "member" | "trusted" | "moderator";
+  reverts: number | null;
+  reverted: boolean;
+}
+
+export type Tier = CommunityStatus["tier"];
+
+export const TIER_LABEL: Record<Tier, string> = {
+  new: "Thành viên mới",
+  member: "Thành viên",
+  trusted: "Tin cậy",
+  moderator: "Điều hành",
+};
+
+/** Các trường sửa được (khớp community_edit_person). */
+export interface PersonPatch {
+  full_name?: string;
+  gender?: "M" | "F";
+  birth_year?: number | null;
+  death_year?: number | null;
+  birth_place?: string | null;
+  source?: string | null;
+  is_living?: boolean;
+}
+
+export interface CommunityComment {
+  id: number;
+  parent_id: number | null;
+  body: string;
+  hidden: boolean;
+  mine: boolean;
+  author: string;
+  label: string;
+  tier: Tier;
+  at: string;
+}
+
+export interface FeedItem {
+  kind: "edit" | "comment";
+  id: number;
+  at: string;
+  action: string;
+  field: string | null;
+  old: unknown;
+  new: unknown;
+  body: string | null;
+  person_id: string;
+  person_name: string;
+  person_gender: "M" | "F";
+  actor: string;
+  label: string;
+  tier: Tier;
+  mine: boolean;
+  thanks: number;
+  thanked: boolean;
+}
+
+export interface Contributor {
+  label: string;
+  tier: Tier;
+  since: string;
+  mine: boolean;
+  contributions: number;
+  comments: number;
+  thanks: number;
+  recent: { id: string; name: string; at: string }[];
+}
+
+export interface CommunityNotification {
+  id: number;
+  kind:
+    | "comment"
+    | "reply"
+    | "thanks"
+    | "comment_hidden"
+    | "link_proposal"
+    | "link_resolved"
+    | "merged";
+  at: string;
+  read: boolean;
+  person_id: string | null;
+  person_name: string | null;
+  label: string | null;
+  actor: string | null;
+}
+
+export type FeedFilter = "tat" | "nhanh" | "toi";
+
+export interface DuplicateCandidate {
+  id: string;
+  full_name: string;
+  gender: "M" | "F";
+  birth_year: number | null;
+  death_year: number | null;
+  birth_place: string | null;
+  source: string | null;
+  locked: boolean;
+  score: number;
+}
+
+export interface LinkProposal {
+  id: number;
+  kind: "parent" | "spouse";
+  note: string | null;
+  at: string;
+  a_id: string;
+  a_name: string;
+  a_birth: number | null;
+  b_id: string;
+  b_name: string;
+  b_birth: number | null;
+  mine: boolean;
+  can_resolve: boolean;
+}
+
+/** Cách nối trong ngăn kéo "Nối với người đã có", tính từ người ĐANG XEM. */
+export type LinkMode = "child_of" | "parent_of" | "spouse_of";

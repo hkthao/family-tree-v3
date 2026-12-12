@@ -8,6 +8,7 @@ import {
   IconMaximize,
   IconMinimize,
   IconSliders,
+  IconPlus,
   IconTree,
   IconUser,
 } from "@/components/icons";
@@ -30,6 +31,8 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import { useTreeExpansion } from "@/lib/tree/expandView";
+import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import {
   applyCardColor,
@@ -297,8 +300,12 @@ export function ShareTree({
   // (Re-)initialise the chart on orientation change. Focal updates do
   // NOT re-init — we call chart.updateMainId() instead so the camera
   // smoothly pans/zooms to the new centre.
+  // "Mở rộng nhánh" tại chỗ (dùng chung với trang Cây): chưa mở nút nào thì chartData / chartDepth chính là f3Data / depth.
+  const expansion = useTreeExpansion(f3Data, focal, depth);
+  const { chartData, chartDepth, showMore } = expansion;
+
   useEffect(() => {
-    if (!containerRef.current || !f3Data) return;
+    if (!containerRef.current || !chartData) return;
     // Tập huyết thống để đánh dấu dâu/rể (viền đứt) chính xác.
     const blood = data
       ? bloodlineIds(
@@ -329,7 +336,7 @@ export function ShareTree({
           f3 as unknown as {
             createChart: (el: HTMLElement, data: unknown) => F3Chart;
           }
-        ).createChart(node, f3Data);
+        ).createChart(node, chartData);
 
         const card = (
           built as F3Chart & {
@@ -401,6 +408,8 @@ export function ShareTree({
             if (!(fields["is_ghost"] === true)) {
               applyCardColor(this, cardColors, cardRole(fields["gender"] as string | undefined, !!datum?.id && !blood.has(datum.id)));
             }
+            // "+N": còn N người thân chưa hiện (chỉ khi đang dùng "Mở rộng nhánh").
+            applyMoreBadge(this, showMore ? Number(fields["hidden_more"] ?? 0) : 0, CW, CH);
 
             const tspans = this.querySelectorAll<SVGTSpanElement>(
               ".card-text text tspan",
@@ -518,7 +527,7 @@ export function ShareTree({
         }
 
         // "3 đời" tính cả người làm tâm = depth - 1 tầng mỗi phía.
-        const d = depth === 0 ? 999 : depth - 1;
+        const d = chartDepth === 0 ? 999 : chartDepth - 1;
         built.setProgenyDepth?.(d);
         built.setAncestryDepth?.(d);
 
@@ -635,7 +644,9 @@ export function ShareTree({
       node.innerHTML = "";
     };
   }, [
-    f3Data,
+    chartData,
+    chartDepth,
+    showMore,
     orientation,
     data?.generation_offset,
     depth,
@@ -764,6 +775,21 @@ export function ShareTree({
                     chartRef.current?.updateTree({});
                   },
                 },
+                ...(expansion.canExpand(menuPersonId)
+                  ? [
+                      {
+                        key: "expand",
+                        icon: <IconPlus />,
+                        title: expansion.isExpanded(menuPersonId)
+                          ? t`Thu gọn nhánh này`
+                          : t`Mở rộng nhánh này`,
+                        desc: expansion.isExpanded(menuPersonId)
+                          ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
+                          : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm.`,
+                        onSelect: () => expansion.toggle(menuPersonId),
+                      },
+                    ]
+                  : []),
               ]
             : []
         }

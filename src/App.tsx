@@ -2,6 +2,8 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { ClanLayout } from "@/components/ClanLayout";
+import { DaiGiaPhaGate } from "@/components/DaiGiaPhaGate";
+import { PlatformShell } from "@/components/PlatformShell";
 import ClanHub, { LegacyHubRedirect, MovedPathRedirect } from "@/pages/clan/ClanHub";
 import { TodayRedirect } from "@/pages/clan/TodayRedirect";
 import { ToolsRedirect } from "@/pages/clan/ToolsRedirect";
@@ -24,6 +26,10 @@ import { t } from "@lingui/core/macro";
 // trang đang vào, không gánh code của cả 65 trang. Giảm mạnh thời gian tải lần
 // đầu, nhất là trên mobile (~67% người dùng) & trình duyệt trong Facebook.
 const Account = lazy(() => import("@/pages/Account"));
+// Đại gia phả (cây gia phả chung của người Việt): tách riêng khỏi chức năng dòng họ, nạp lười.
+const CommunityTree = lazy(
+  () => import("@/features/community-tree/CommunityTreePage"),
+);
 const AdminHub = lazy(() => import("@/pages/admin/AdminHub"));
 const AdminHeThong = lazy(() => import("@/pages/admin/HeThongPage"));
 const AdminNguoiDung = lazy(() => import("@/pages/admin/NguoiDungPage"));
@@ -474,6 +480,21 @@ export default function App() {
                 />
               </Route>
 
+              {/* Xem không cần tài khoản (khách thấy khung tối giản); ghi thì máy chủ buộc đăng nhập. */}
+              <Route
+                path="/dai-gia-pha"
+                element={
+                  <PlatformShell>
+                    <DaiGiaPhaGate>
+                      <CommunityTree />
+                    </DaiGiaPhaGate>
+                  </PlatformShell>
+                }
+              />
+              <Route
+                path="/cay-cong-dong"
+                element={<Navigate to="/dai-gia-pha" replace />}
+              />
               <Route
                 path="/account"
                 element={

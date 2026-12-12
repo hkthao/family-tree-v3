@@ -1,0 +1,133 @@
+import { useEffect, useState } from "react";
+
+import { IconCheck } from "@/components/icons";
+import { SidePanel } from "@/components/SidePanel";
+import { useToast } from "@/components/Toast";
+import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
+import { FormActions } from "@/components/ui/form-actions";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+
+import { communityErrorText, editPerson } from "./api";
+import {
+  PersonFormFields,
+  valuesOfPerson,
+  yearOrNull,
+} from "./PersonFormFields";
+import type { CommunityPerson, PersonFormValues, PersonPatch } from "./types";
+
+/** Chỉ gửi những trường thật sự đổi (server ghi lịch sử từng trường). */
+function diff(p: CommunityPerson, v: PersonFormValues): PersonPatch {
+  const patch: PersonPatch = {};
+  const place = v.place.trim() || null;
+  const source = v.source.trim() || null;
+  if (v.name.trim() !== p.full_name) patch.full_name = v.name.trim();
+  if (v.gender !== p.gender) patch.gender = v.gender;
+  if (yearOrNull(v.birth) !== p.birth_year)
+    patch.birth_year = yearOrNull(v.birth);
+  if (yearOrNull(v.death) !== p.death_year)
+    patch.death_year = yearOrNull(v.death);
+  if (place !== (p.birth_place ?? null)) patch.birth_place = place;
+  if (source !== (p.source ?? null)) patch.source = source;
+  if (v.living !== (p.is_living === true)) patch.is_living = v.living;
+  return patch;
+}
+
+/**
+ * Ngăn kéo SỬA một người: cùng bộ ô với form thêm / xem. Sửa dữ kiện do người khác thêm thì phải ghi lý do; mọi lần sửa đều vào lịch sử
+ * và hoàn tác được. Quyền thật do server quyết định (community_edit_person).
+ */
+export function EditPersonPanel({
+  person,
+  needReason,
+  onClose,
+  onSaved,
+}: {
+  person: CommunityPerson | null;
+  /** Người khác tạo → bắt buộc lý do. */
+  needReason: boolean;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const toast = useToast();
+  const [values, setValues] = useState<PersonFormValues | null>(null);
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setValues(person ? valuesOfPerson(person) : null);
+    setReason("");
+  }, [person]);
+
+  const patch = person && values ? diff(person, values) : {};
+  const changed = Object.keys(patch).length > 0;
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!person || !changed || busy) return;
+    setBusy(true);
+    try {
+      await editPerson(person.id, patch, reason.trim());
+      toast.success("Đã lưu thay đổi.");
+      onSaved();
+      onClose();
+    } catch (err) {
+      toast.error(communityErrorText((err as Error).message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SidePanel
+      open={!!person && !!values}
+      onClose={onClose}
+      title="Sửa thông tin"
+      subtitle={person?.full_name}
+    >
+      {person && values && (
+        <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
+          <PersonFormFields
+            values={values}
+            onChange={(p) => setValues((v) => (v ? { ...v, ...p } : v))}
+            anchorName={null}
+            statusChoices={person.is_living ? ["dead", "living"] : []}
+          />
+          <div className="space-y-1.5">
+            <Label htmlFor="ct-edit-reason">Lý do sửa</Label>
+            <p className="text-xs text-muted-foreground">
+              {needReason
+                ? "Bắt buộc khi sửa thông tin do người khác thêm."
+                : "Giúp người khác hiểu vì sao bạn sửa."}
+            </p>
+            <Textarea
+              id="ct-edit-reason"
+              maxLength={300}
+              placeholder="Vd: Theo bia mộ ông mất năm 1971"
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+            />
+          </div>
+          <Callout tone="note">
+            Mọi lần sửa đều được ghi lại và có thể hoàn tác.
+          </Callout>
+          <FormActions>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Hủy
+            </Button>
+            <Button
+              type="submit"
+              disabled={
+                busy || !changed || (needReason && reason.trim().length < 3)
+              }
+            >
+              <IconCheck className="mr-1.5 h-4 w-4" />
+              {busy ? "Đang lưu…" : "Lưu"}
+            </Button>
+          </FormActions>
+        </form>
+      )}
+    </SidePanel>
+  );
+}
