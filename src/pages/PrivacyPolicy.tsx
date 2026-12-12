@@ -14,7 +14,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * nhiều hơn code làm là chỗ tệ nhất để nói quá.
  */
 
-const UPDATED = "25/10/2026";
+const UPDATED = "12/12/2026";
 
 export default function PrivacyPolicy() {
   usePageTitle("Chính sách riêng tư");
@@ -37,139 +37,184 @@ export default function PrivacyPolicy() {
         >
           <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Nói rõ chúng tôi giữ gì, gửi đi đâu, và giữ trong bao lâu.`}</p>
 
-        <Section title="Gia phả là của dòng họ bạn">
+        <Section title="Ai xử lý dữ liệu của bạn">
           <p>
-            Dữ liệu gia phả — tên, ngày tháng, quan hệ, ảnh, tiểu sử — thuộc về
-            dòng họ đã nhập nó. Chúng tôi không bán, không cho thuê, không dùng
-            để quảng cáo, và không đưa cho dòng họ khác xem.
-          </p>
-          <p>
-            Ai xem được cây của bạn là do <b>chính bạn đặt</b> trong Cài đặt
-            dòng họ: để riêng tư thì chỉ thành viên bạn mời mới vào được; để
-            công khai thì người ngoài xem được phần bạn cho phép, và{" "}
-            <b>người còn sống luôn được ẩn</b> với khách.
+            Dòng Họ Việt (trang giapha.thaohk.com) do <b>một cá nhân</b> vận hành (không phải
+            pháp nhân/công ty) và người vận hành là bên quyết định dữ liệu cá nhân được thu thập,
+            dùng vào việc gì; “chúng tôi” trong các trang này là người vận hành đó. Mọi câu hỏi, yêu cầu về dữ liệu: gửi
+            qua <Link to="/lien-he" className="underline">trang Liên hệ</Link>, email{" "}
+            <a href="mailto:support@thaohk.com" className="underline">support@thaohk.com</a>{" "}
+            hoặc nhắn{" "}
+            <a href="https://www.facebook.com/donghoviet2026" target="_blank" rel="noopener noreferrer" className="underline">
+              Fanpage Dòng Họ Việt
+            </a>
+            .
           </p>
         </Section>
 
-        <Section title="Chúng tôi lưu những gì">
+        <Section title="Gia phả là của dòng họ bạn">
+          <p>
+            Dữ liệu gia phả — tên, ngày tháng, quan hệ, ảnh, tiểu sử — thuộc về dòng họ đã nhập
+            nó. Chúng tôi không bán, không cho thuê, không dùng để quảng cáo, và không đưa cho
+            dòng họ khác xem.
+          </p>
+          <p>
+            Ai xem được cây của bạn là do <b>chính bạn đặt</b> trong Cài đặt dòng họ: để riêng tư
+            thì chỉ thành viên bạn mời mới vào được; để công khai thì người ngoài xem được phần
+            bạn cho phép, và <b>người còn sống luôn được ẩn</b> với khách.
+          </p>
+        </Section>
+
+        <Section title="Chúng tôi thu thập gì, để làm gì">
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>Tài khoản: email và tên hiển thị.</li>
-            <li>Gia phả bạn nhập: người, quan hệ, sự kiện, ảnh, tài liệu.</li>
             <li>
-              Nhật ký thao tác trong dòng họ (ai sửa gì, khi nào) — để dòng họ
-              tự giám sát và khôi phục khi cần.
+              <b>Tài khoản</b> — email và tên hiển thị (đăng ký bằng email), hoặc email, tên và ảnh
+              đại diện từ Google (đăng nhập bằng Google; chúng tôi không xin số điện thoại hay
+              danh bạ). Dùng để đăng nhập, nhận ra bạn và hiện tên bạn trong dòng họ.
             </li>
             <li>
-              Lịch sử trò chuyện với trợ lý, <b>chỉ chính bạn đọc được</b>.
+              <b>Gia phả bạn nhập</b> — người, quan hệ, sự kiện, mộ phần, quỹ họ, ảnh, tài liệu,
+              bình luận, kỷ niệm. Dùng để cung cấp chính dịch vụ này.
+            </li>
+            <li>
+              <b>Nhật ký thao tác trong dòng họ</b> (ai sửa gì, khi nào) — để dòng họ tự giám sát
+              và khôi phục khi nhầm. Nhật ký chỉ giữ một thời gian rồi tự xoá.
+            </li>
+            <li>
+              <b>Nhật ký kỹ thuật của máy chủ</b> (địa chỉ IP, loại trình duyệt, thời điểm truy
+              cập) — để vận hành, tìm lỗi và chặn lạm dụng.
+            </li>
+            <li>
+              <b>Bản ghi đồng ý</b> — thời điểm và phiên bản Điều khoản, Chính sách bạn đã đồng ý
+              (không ghi địa chỉ IP).
             </li>
           </ul>
         </Section>
 
-        <Section title="Đăng nhập bằng Zalo">
+        <Section title="Thông tin về người khác trong gia phả">
           <p>
-            Khi bạn mở Dòng Họ Việt trong Zalo, chúng tôi chỉ nhận từ Zalo{" "}
-            <b>mã định danh của bạn trong ứng dụng này, tên và ảnh đại diện</b>{" "}
-            — để tạo tài khoản và hiện đúng tên bạn. Chúng tôi{" "}
-            <b>không xin số điện thoại hay danh bạ Zalo</b> của bạn.
+            Gia phả có tên, ngày sinh, ảnh của người thân — kể cả người chưa từng dùng dịch vụ.
+            Người nhập có trách nhiệm chỉ ghi những gì mình có quyền chia sẻ và tôn trọng mong
+            muốn của chính người đó. Người còn sống bị ẩn với khách.
           </p>
           <p>
-            Hai quyền thiết bị chỉ dùng khi bạn tự bấm, ở màn Mộ phần:{" "}
-            <b>vị trí</b> (nút “Lấy vị trí hiện tại” — lưu toạ độ của ngôi mộ,
-            không theo dõi bạn) và <b>chọn ảnh/camera</b> (nút “Thêm ảnh”). Chi
-            tiết ở{" "}
-            <Link to="/dieu-khoan-su-dung" className="underline">Điều khoản sử dụng</Link>.
-          </p>
-          <p>
-            Gia phả bạn xem và sửa trong Zalo nằm trên máy chủ của chúng tôi như
-            bản web, không gửi sang Zalo. Bỏ liên kết hoặc xoá tài khoản trong
-            trang Tài khoản là mối nối với Zalo bị xoá theo. Rút lại sự đồng ý
-            trong cài đặt của Zalo cũng vậy: mối nối bị xoá, tài khoản tạo từ
-            Zalo bị xoá nếu chưa đứng tên dòng họ nào, còn không thì gỡ tên và
-            ảnh lấy từ Zalo.
+            Nếu bạn xuất hiện trong gia phả của người khác và muốn sửa, ẩn hoặc xoá thông tin của
+            mình, hãy liên hệ chúng tôi: chúng tôi sẽ cùng quản trị dòng họ xử lý.
           </p>
         </Section>
 
-        <Section title="Kết nối AI bên ngoài — dữ liệu đi ra ngoài chỗ này">
+        <Section title="Độ tuổi">
           <p>
-            Ứng dụng <b>không tự gửi</b> dữ liệu gia phả cho dịch vụ AI nào. Chỉ khi
-            quản trị dòng họ hoặc quản trị hệ thống chủ động tạo một <b>token kết nối AI</b>{" "}
-            và dán vào công cụ AI của họ (Claude, ChatGPT…), công cụ đó mới đọc được
-            dữ liệu dòng họ, với <b>đúng quyền của người tạo token</b>. Dữ liệu AI đọc
-            được thì do nhà cung cấp công cụ AI đó xử lý theo chính sách của họ.
+            Dịch vụ dành cho người từ đủ 16 tuổi. Người dưới 16 tuổi cần cha mẹ hoặc người giám
+            hộ đồng ý và tự đứng ra quản lý tài khoản. Chúng tôi không cố ý thu thập dữ liệu của
+            trẻ em để làm việc riêng; thông tin của trẻ em trong gia phả do người lớn trong họ
+            nhập và được ẩn với khách.
           </p>
+        </Section>
+
+        <Section title="Dữ liệu đi ra ngoài chỗ này">
+          <p>Chúng tôi không bán dữ liệu. Dữ liệu chỉ đến các bên sau, vào đúng việc nêu ra:</p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              <b>Google</b> — khi bạn chọn đăng nhập bằng Google, và qua reCAPTCHA ở các biểu mẫu
+              dành cho khách (xem mục bên dưới).
+            </li>
+            <li>
+              <b>Công cụ AI bạn chủ động kết nối</b> — ứng dụng <b>không tự gửi</b> dữ liệu gia
+              phả cho dịch vụ AI nào. Chỉ khi quản trị dòng họ hoặc quản trị hệ thống tạo một{" "}
+              <b>token kết nối AI</b> và dán vào công cụ AI của họ (Claude, ChatGPT…), công cụ đó
+              mới đọc được dữ liệu dòng họ, với <b>đúng quyền của người tạo token</b>. Token có
+              hạn, thu hồi được bất cứ lúc nào, có ba mức: chỉ đọc, đề xuất (chờ admin duyệt) hoặc
+              ghi trực tiếp; mọi thay đổi AI ghi đều có trong nhật ký thao tác. Dữ liệu AI đọc
+              được do nhà cung cấp công cụ đó xử lý theo chính sách của họ.
+            </li>
+            <li>
+              <b>Cơ quan nhà nước có thẩm quyền</b> — khi pháp luật yêu cầu bằng văn bản hợp lệ.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Lưu trữ và bảo mật">
           <p>
-            Token có hạn, thu hồi được bất cứ lúc nào, và có ba mức: chỉ đọc, đề xuất
-            (chờ admin duyệt) hoặc ghi trực tiếp. Mọi thay đổi AI ghi vào gia phả đều
-            có trong nhật ký thao tác dưới tên người tạo token.
+            Dữ liệu nằm trên máy chủ do chúng tôi quản lý. Kết nối được mã hoá (HTTPS); dữ liệu mỗi
+            dòng họ được phân quyền riêng ở tầng cơ sở dữ liệu nên người ngoài họ không đọc được;
+            chúng tôi sao lưu định kỳ. Không hệ thống nào an toàn tuyệt đối: nếu xảy ra sự cố làm
+            lộ dữ liệu cá nhân, chúng tôi sẽ thông báo cho người bị ảnh hưởng và cơ quan có thẩm
+            quyền theo quy định.
           </p>
         </Section>
 
         <Section title="Giữ trong bao lâu">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Gia phả và tài khoản: giữ cho tới khi bạn xoá. Xoá tài khoản trong
-              trang Tài khoản là dữ liệu cá nhân và thông báo của bạn bị xoá theo.
+              Gia phả và tài khoản: giữ cho tới khi bạn xoá. Xoá tài khoản trong trang Tài khoản
+              là dữ liệu cá nhân và thông báo của bạn bị xoá theo.
             </li>
+            <li>
+              Dữ liệu đã xoá có thể còn trong các bản sao lưu cho tới khi bản sao lưu đó bị thay
+              thế theo chu kỳ, và không được dùng vào việc gì khác.
+            </li>
+            <li>Nhật ký thao tác và nhật ký kỹ thuật chỉ giữ có thời hạn, hết hạn tự xoá.</li>
           </ul>
         </Section>
 
-        <Section title="Đo lường sử dụng">
+        <Section title="Cookie và bộ nhớ trình duyệt">
           <p>
-            Chúng tôi tự chạy công cụ thống kê trên máy chủ của mình (Umami),{" "}
-            <b>không dùng cookie, không lần dấu vân tay thiết bị</b>, và không
-            chia sẻ số liệu với bên nào. Đường dẫn được làm sạch trước khi ghi:
-            mã chia sẻ và mã đăng nhập bị cắt bỏ, nên chúng không nằm trong số
-            liệu.
+            Chúng tôi <b>không dùng cookie quảng cáo hay theo dõi</b>. Phiên đăng nhập và vài tuỳ
+            chọn giao diện được lưu trong bộ nhớ của trình duyệt — cần để dịch vụ chạy. Thống kê
+            sử dụng do chúng tôi tự chạy (Umami) <b>không dùng cookie, không lần dấu vân tay thiết
+            bị</b>, không chia sẻ số liệu với bên nào; đường dẫn được làm sạch trước khi ghi nên
+            mã chia sẻ và mã đăng nhập không nằm trong số liệu. Duy nhất reCAPTCHA của Google (mục
+            dưới) có thể đặt cookie của Google.
           </p>
         </Section>
 
         <Section title="Chống thư rác (reCAPTCHA)">
           <p>
-            Các biểu mẫu dành cho khách chưa đăng nhập (gửi kỷ niệm, trả lời câu hỏi, đề xuất sửa thông tin qua link chia sẻ) dùng{" "}
-            <b>Google reCAPTCHA</b> để phân biệt người thật với chương trình tự động. Khi bạn gửi, trình duyệt gửi cho Google một số
-            thông tin kỹ thuật (địa chỉ IP, dữ liệu trình duyệt, cookie của Google) để Google chấm điểm; chúng tôi chỉ nhận điểm đó,
-            không gửi nội dung gia phả cho Google. Việc này áp dụng Chính sách quyền riêng tư và Điều khoản dịch vụ của Google.
-            Người đã đăng nhập không bị kiểm tra khi dùng các biểu mẫu của thành viên.
+            Các biểu mẫu dành cho khách chưa đăng nhập (gửi kỷ niệm, trả lời câu hỏi, đề xuất sửa
+            thông tin qua link chia sẻ) dùng <b>Google reCAPTCHA</b> để phân biệt người thật với
+            chương trình tự động. Khi bạn gửi, trình duyệt gửi cho Google một số thông tin kỹ
+            thuật (địa chỉ IP, dữ liệu trình duyệt, cookie của Google) để Google chấm điểm; chúng
+            tôi chỉ nhận điểm đó, không gửi nội dung gia phả cho Google. Việc này áp dụng Chính
+            sách quyền riêng tư và Điều khoản dịch vụ của Google. Người đã đăng nhập không bị
+            kiểm tra khi dùng các biểu mẫu của thành viên.
           </p>
         </Section>
 
         <Section title="Email">
           <p>
-            Email nhắc giỗ, thông báo đóng góp và bản tin tuần được gửi thẳng từ
-            máy chủ của chúng tôi, không qua dịch vụ tiếp thị nào. Tắt từng loại
-            trong trang Tài khoản hoặc trong trang Sự kiện của dòng họ.
+            Email nhắc giỗ, thông báo đóng góp và bản tin tuần được gửi thẳng từ máy chủ của chúng
+            tôi, không qua dịch vụ tiếp thị nào. Tắt từng loại trong trang Tài khoản hoặc trong
+            trang Sự kiện của dòng họ.
           </p>
         </Section>
 
         <Section title="Quyền của bạn">
+          <p>Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, bạn có quyền:</p>
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>Xem và sửa dữ liệu của mình bất cứ lúc nào trong app.</li>
+            <li>được biết dữ liệu nào của bạn được xử lý và vì sao (chính là trang này);</li>
+            <li>đồng ý hoặc <b>rút lại sự đồng ý</b> — xoá tài khoản là cách rút lại đầy đủ nhất;</li>
+            <li>xem và <b>sửa</b> dữ liệu của mình bất cứ lúc nào trong app;</li>
             <li>
-              Xoá tài khoản: <Link to="/account" className="underline">trang Tài khoản</Link>.
+              <b>xoá</b> dữ liệu: nút Xoá tài khoản ở <Link to="/account" className="underline">trang Tài khoản</Link>;
             </li>
-            <li>Xoá lịch sử trò chuyện với trợ lý: nút trong khung chat.</li>
+            <li>yêu cầu <b>hạn chế</b> hoặc <b>phản đối</b> việc xử lý dữ liệu của bạn;</li>
             <li>
-              Hỏi hoặc khiếu nại:{" "}
-              <Link to="/lien-he" className="underline">gửi qua trang Liên hệ</Link>{" "}
-              hoặc nhắn{" "}
-              <a
-                href="https://www.facebook.com/donghoviet2026"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-              >
-                Fanpage Dòng Họ Việt
-              </a>
-              .
+              <b>xuất</b> dữ liệu dòng họ do bạn quản trị: Sổ gia phả (PDF) và tệp GEDCOM;
             </li>
+            <li>khiếu nại, tố cáo, yêu cầu bồi thường theo quy định pháp luật.</li>
           </ul>
+          <p>
+            Các việc không tự làm được trong app, hãy gửi yêu cầu qua mục Liên hệ ở đầu trang;
+            chúng tôi trả lời trong thời hạn pháp luật quy định.
+          </p>
         </Section>
 
         <Section title="Khi chính sách này đổi">
           <p>
-            Đổi điều gì đáng kể — nhất là thêm một nơi dữ liệu được gửi tới —
-            chúng tôi sẽ báo trong app trước khi áp dụng, chứ không sửa lặng lẽ
-            rồi đổi ngày cập nhật.
+            Đổi điều gì đáng kể — nhất là thêm một nơi dữ liệu được gửi tới — chúng tôi sẽ báo
+            trong app trước khi áp dụng và hỏi lại sự đồng ý của bạn một lần ở lần đăng nhập kế
+            tiếp, chứ không sửa lặng lẽ rồi đổi ngày cập nhật.
           </p>
         </Section>
 </RouteTabs>

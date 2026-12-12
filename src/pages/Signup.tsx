@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
 import { IconLock, IconMail, IconUser, IconUserPlus } from "@/components/icons";
+import { LegalLinks } from "@/components/LegalLinks";
 import { SocialAuthButtons } from "@/components/SocialAuthButtons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -26,9 +27,11 @@ export default function Signup() {
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!agreed) return;
     setError(null);
     setBusy(true);
     try {
@@ -36,7 +39,11 @@ export default function Signup() {
         email,
         password,
         options: {
-          data: { display_name: displayName || email.split("@")[0] },
+          data: {
+            display_name: displayName || email.split("@")[0],
+            // Bằng chứng đã đồng ý điều khoản + chính sách (Nghị định 13/2023).
+            terms_accepted_at: new Date().toISOString(),
+          },
           emailRedirectTo: `${window.location.origin}${next ?? "/clans"}`,
         },
       });
@@ -103,7 +110,19 @@ export default function Signup() {
           </Alert>
         )}
 
-        <Button type="submit" className="w-full" disabled={busy}>
+        <label className="flex items-start gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={agreed}
+            onChange={(e) => setAgreed(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
+          />
+          <span>
+            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />.
+          </span>
+        </label>
+
+        <Button type="submit" className="w-full" disabled={busy || !agreed}>
           {busy ? (
             t`Đang tạo…`
           ) : (
@@ -122,6 +141,7 @@ export default function Signup() {
         </p>
 
         <SocialAuthButtons
+          disabled={!agreed}
           redirectTo={next ? `${window.location.origin}${next}` : undefined}
         />
       </form>

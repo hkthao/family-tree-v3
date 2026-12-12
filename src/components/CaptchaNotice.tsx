@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import { Link } from "react-router-dom";
+
 import { captchaEnabled, preloadRecaptcha } from "@/lib/recaptcha";
 
 import { t } from "@lingui/core/macro";
@@ -34,7 +36,11 @@ export function CaptchaNotice({ className }: { className?: string }) {
       >
         {t`Điều khoản dịch vụ`}
       </a>{" "}
-      {t`của Google.`}
+      {t`của Google.`}{" "}
+      <Link to="/chinh-sach-rieng-tu" className="underline">
+        {t`Chính sách của chúng tôi`}
+      </Link>
+      .
     </p>
   );
 }

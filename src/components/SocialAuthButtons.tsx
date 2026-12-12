@@ -16,6 +16,8 @@ const SHOW_FACEBOOK = false;
 interface Props {
   /** Where Supabase should redirect after the provider OAuth flow. */
   redirectTo?: string;
+  /** Khoá nút (vd. chưa tick đồng ý điều khoản ở trang đăng ký). */
+  disabled?: boolean;
 }
 
 /**
@@ -34,7 +36,7 @@ interface Props {
  * Authentication → Providers and given a Client ID + Secret. Until
  * that's done, the buttons return "provider is not enabled".
  */
-export function SocialAuthButtons({ redirectTo }: Props) {
+export function SocialAuthButtons({ redirectTo, disabled }: Props) {
   const [busy, setBusy] = useState<OAuthProvider | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -90,7 +92,7 @@ export function SocialAuthButtons({ redirectTo }: Props) {
           label="Google"
           onClick={() => signIn("google")}
           busy={busy === "google"}
-          disabled={busy !== null}
+          disabled={disabled || busy !== null}
           icon={<GoogleGlyph />}
         />
         {SHOW_FACEBOOK && (
@@ -98,7 +100,7 @@ export function SocialAuthButtons({ redirectTo }: Props) {
             label="Facebook"
             onClick={() => signIn("facebook")}
             busy={busy === "facebook"}
-            disabled={busy !== null}
+            disabled={disabled || busy !== null}
             icon={<FacebookGlyph />}
           />
         )}

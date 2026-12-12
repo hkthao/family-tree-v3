@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
 import { IconLock, IconLogIn, IconMail, IconQrCode } from "@/components/icons";
+import { LegalLinks } from "@/components/LegalLinks";
 import { QrScannerModal } from "@/components/QrScannerModal";
 import { GoogleGlyph } from "@/components/SocialAuthButtons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -156,6 +157,9 @@ export default function Login() {
           </Button>
           <p className="text-center text-sm text-muted-foreground">
             {t`Nhanh & an toàn — không cần nhớ mật khẩu.`}
+          </p>
+          <p className="text-center text-xs text-muted-foreground">
+            {t`Tiếp tục nghĩa là bạn đồng ý với`} <LegalLinks />.
           </p>
           {oauthError && (
             <Alert variant="destructive">

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
+import { TermsConsentGate } from "@/components/TermsConsentGate";
 import { useAuth } from "@/hooks/useAuth";
 import { signOutAndClearCache } from "@/lib/auth-actions";
 import { queryKeys } from "@/lib/queries/keys";
@@ -68,5 +69,5 @@ export function RequireAuth({ children }: Props) {
     return <Navigate to={to} replace state={{ from: location }} />;
   }
 
-  return <>{children}</>;
+  return <TermsConsentGate userId={user.id}>{children}</TermsConsentGate>;
 }
