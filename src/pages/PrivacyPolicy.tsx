@@ -205,8 +205,8 @@ export default function PrivacyPolicy() {
             <li>khiếu nại, tố cáo, yêu cầu bồi thường theo quy định pháp luật.</li>
           </ul>
           <p>
-            Các việc không tự làm được trong app, hãy gửi yêu cầu qua mục Liên hệ ở đầu trang;
-            chúng tôi trả lời trong thời hạn pháp luật quy định.
+            Các việc không tự làm được trong app, hãy gửi yêu cầu qua một trong các kênh liên hệ ở
+            mục “Ai xử lý dữ liệu của bạn”; chúng tôi trả lời trong thời hạn pháp luật quy định.
           </p>
         </Section>
 

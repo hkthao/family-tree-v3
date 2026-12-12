@@ -106,7 +106,7 @@ ${body}
     </main>
     <footer>
       <div class="wrap">
-        <div class="foot-bottom">© Dòng Họ Việt · <a href="/">Giới thiệu</a> · <a href="/huong-dan.html">Kiến thức gia phả</a> · <a href="mailto:support@thaohk.com">support@thaohk.com</a> · <a href="${APP}/chinh-sach-rieng-tu">Chính sách riêng tư</a></div>
+        <div class="foot-bottom">© Dòng Họ Việt · <a href="/">Giới thiệu</a> · <a href="/huong-dan.html">Kiến thức gia phả</a> · <a href="mailto:support@thaohk.com">support@thaohk.com</a> · <a href="/chinh-sach-rieng-tu.html">Chính sách riêng tư</a> · <a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a></div>
       </div>
     </footer>
   </body>
