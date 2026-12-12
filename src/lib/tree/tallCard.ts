@@ -8,7 +8,10 @@ export function titleCaseName(name: string): string {
     .trim()
     .replace(/\s+/g, " ")
     .toLocaleLowerCase("vi")
-    .replace(/(^|[\s(\-])(\p{L})/gu, (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase("vi"));
+    .replace(
+      /(^|[\s(\-])(\p{L})/gu,
+      (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase("vi"),
+    );
 }
 
 export type TallMetrics = {
@@ -35,7 +38,12 @@ export function tallMetrics(
   );
   const nameTop = opts.showAvatar ? 72 : 26;
   const content =
-    nameTop + 24 + (nameLines - 1) * TALL_NAME_LINE + 30 + (opts.extraLine ? 20 : 0) + 8;
+    nameTop +
+    24 +
+    (nameLines - 1) * TALL_NAME_LINE +
+    30 +
+    (opts.extraLine ? 20 : 0) +
+    8;
   // Hình chữ nhật đứng cân đối: cao ≥ 1,55 × rộng.
   const h = Math.max(content, Math.round(w * 1.55));
   return {
@@ -62,7 +70,9 @@ export function layoutTallText(
 ): void {
   const nameTspan = tspans[0];
   if (!nameTspan) return;
-  nameTspan.parentNode?.querySelectorAll(".name-extra").forEach((n) => n.remove());
+  nameTspan.parentNode
+    ?.querySelectorAll(".name-extra")
+    .forEach((n) => n.remove());
   const words = titleCaseName(fullName).split(" ");
   const lines = [
     ...words.slice(0, m.nameLines - 1),
@@ -108,4 +118,26 @@ export function layoutTallText(
     extra.setAttribute("font-size", "10");
     extra.setAttribute("fill", "#8A7A66");
   }
+}
+
+/** Cao một dòng phụ (giỗ / tuổi thọ) trong thẻ dọc. */
+export const TALL_EXTRA_LINE = 12;
+
+/**
+ * Dòng phụ của thẻ dọc ("Hưởng dương 31 tuổi · Giỗ 12/3"): thẻ chỉ rộng 108px nên KHÔNG để một dòng dài
+ * tràn mép. Mỗi phần cách nhau " · " là một dòng; phần nào quá `max` ký tự thì ngắt theo từ.
+ */
+export function wrapTallExtra(text: string, max = 19): string[] {
+  const out: string[] = [];
+  for (const part of text.split(" · ")) {
+    let line = "";
+    for (const w of part.trim().split(/\s+/).filter(Boolean)) {
+      if (line && (line + " " + w).length > max) {
+        out.push(line);
+        line = w;
+      } else line = line ? line + " " + w : w;
+    }
+    if (line) out.push(line);
+  }
+  return out;
 }

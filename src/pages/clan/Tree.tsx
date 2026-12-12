@@ -1,4 +1,5 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { TALL_EXTRA_LINE, wrapTallExtra } from "@/lib/tree/tallCard";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -748,12 +749,24 @@ export default function Tree() {
         // Người sửa được thấy hai nút +/sửa ở đáy thẻ dọc: dành hẳn một hàng cho chúng
         // (không đè lên dòng năm sinh – mất).
         const tallActionRow = 0;
+        // Dòng giỗ / tuổi thọ có thể ngắt thành nhiều dòng (thẻ dọc hẹp): chừa chỗ cho số dòng nhiều nhất.
+        const tallExtraLines =
+          tall && showDeceasedDetails
+            ? Math.max(
+                1,
+                ...(f3Data as unknown as DatumNode[]).map(
+                  (n) => wrapTallExtra(deceasedExtra(n)).length,
+                ),
+              )
+            : 1;
         const tallContentH =
           nameTop +
           24 +
           (nameLines - 1) * NAME_LINE +
           30 +
-          (showDeceasedDetails ? 20 : 0) +
+          (showDeceasedDetails
+            ? 20 + (tallExtraLines - 1) * TALL_EXTRA_LINE
+            : 0) +
           8 +
           tallActionRow;
         // Thẻ dọc luôn là hình chữ nhật đứng cân đối (cao ≥ ~1,55 × rộng);
@@ -925,11 +938,28 @@ export default function Tree() {
             const extra = tspans[2];
             if (extra) {
               extra.setAttribute("text-anchor", tall ? "middle" : "start");
-              if (tall) extra.textContent = (extra.textContent ?? "").trim();
+              extra.parentNode
+                ?.querySelectorAll(".extra-wrap")
+                .forEach((n) => n.remove());
+              const extraLines = tall
+                ? wrapTallExtra((extra.textContent ?? "").trim())
+                : [];
+              if (tall) extra.textContent = extraLines[0] ?? "";
               extra.setAttribute("x", "0");
               extra.setAttribute("dy", tall ? "20" : "16");
-              extra.setAttribute("font-size", "10");
+              // Thẻ dọc chỉ rộng 108px, chữ serif rộng: dòng phụ 9px để "Hưởng dương 31 tuổi" nằm gọn.
+              extra.setAttribute("font-size", tall ? "9" : "10");
               extra.setAttribute("fill", "#8A7A66");
+              // Các dòng tiếp theo: bản sao của dòng đầu, mỗi dòng thấp hơn một nấc.
+              let prev: Element = extra;
+              for (const ln of extraLines.slice(1)) {
+                const c = extra.cloneNode(false) as SVGTSpanElement;
+                c.setAttribute("class", "extra-wrap");
+                c.setAttribute("dy", String(TALL_EXTRA_LINE));
+                c.textContent = ln;
+                prev.after(c);
+                prev = c;
+              }
             }
 
             // Ghost-spouse styling: dashed bronze border + "Họ X" tag

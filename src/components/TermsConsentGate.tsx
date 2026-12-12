@@ -28,7 +28,10 @@ export function TermsConsentGate({
   const { data: accepted, isLoading } = useQuery({
     queryKey: key,
     queryFn: hasAcceptedTerms,
-    staleTime: Infinity,
+    // Chỉ tin kết quả "đã đồng ý" (không bao giờ đổi lại). Kết quả "chưa" thì luôn kiểm tra lại khi mở: cache được lưu
+    // bền trong IndexedDB, nên nếu từng lưu "chưa" rồi người dùng đồng ý ở tab / máy khác, giá trị cũ sẽ hỏi lại mãi.
+    staleTime: (q) => (q.state.data === true ? Infinity : 0),
+    refetchOnMount: true,
     retry: 1,
   });
 
@@ -36,6 +39,10 @@ export function TermsConsentGate({
     mutationFn: acceptTerms,
     onSuccess: () => qc.setQueryData(key, true),
   });
+  // Chống bấm đúp: nút bị khoá khi đang lưu, nhưng khoảng trống giữa hai lần bấm rất nhanh vẫn có thể gửi hai lần.
+  const submit = () => {
+    if (!accept.isPending && !accept.isSuccess) accept.mutate();
+  };
 
   if (isLoading) {
     return (
@@ -71,15 +78,17 @@ export function TermsConsentGate({
 
         {accept.error && (
           <Alert variant="destructive">
-            <AlertDescription>{(accept.error as Error).message}</AlertDescription>
+            <AlertDescription>
+              {(accept.error as Error).message}
+            </AlertDescription>
           </Alert>
         )}
 
         <div className="flex flex-col gap-2">
           <Button
             className="w-full"
-            disabled={!agreed || accept.isPending}
-            onClick={() => accept.mutate()}
+            disabled={!agreed || accept.isPending || accept.isSuccess}
+            onClick={submit}
           >
             {accept.isPending ? t`Đang lưu…` : t`Đồng ý và tiếp tục`}
           </Button>
