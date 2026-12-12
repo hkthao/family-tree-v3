@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 
 import type {
   AddPersonInput,
+  CommunityEra,
   CommunityList,
   CommunityStatus,
   CommunityComment,
@@ -111,6 +112,9 @@ async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   if (error) throw new Error(error.message);
   return data as T;
 }
+
+export const getEras = (per = 12) =>
+  call<CommunityEra[]>("community_eras", { p_per: per });
 
 export const getRoot = () => call<string | null>("community_root");
 

@@ -49,6 +49,7 @@ import {
   ownerHide,
   setLock,
   getBranchHeads,
+  getEras,
   getRoot,
 } from "./api";
 import { CommunityChart } from "./CommunityChart";
@@ -75,7 +76,9 @@ import {
   hiddenChildren,
   hiddenParents,
   mergeF3,
+  isEraId,
   mergeWindows,
+  rootEraData,
   rootViewData,
   toF3,
   VIRTUAL_ROOT_ID,
@@ -200,6 +203,14 @@ export default function CommunityTreePage() {
     ...COMMUNITY_QUERY,
   });
 
+  // Trục thời đại của cây mặc định: mỗi triều / dòng họ một hàng, theo thứ tự thời gian.
+  const eras = useQuery({
+    queryKey: ["community", "eras"],
+    queryFn: () => getEras(12),
+    enabled: ready && !!rootId && onRootView,
+    ...COMMUNITY_QUERY,
+  });
+
   const win = useQuery({
     queryKey: ["community", "window", center, tiers],
     queryFn: () => getWindow(center!, tiers, tiers, 300),
@@ -235,19 +246,24 @@ export default function CommunityTreePage() {
     [viewWin, win.data],
   );
   const rootData = useMemo(() => {
-    if (rootId && viewWin && !win.data)
+    if (rootId && viewWin && !win.data) {
+      // Có người gốc + dữ liệu thời đại: các nhánh độc lập xếp theo trục thời gian (không còn cùng hàng với Hùng Vương).
+      if (eras.data && eras.data.length > 0)
+        return rootEraData(viewWin, rootId, eras.data);
+      if (eras.isLoading) return toF3(viewWin);
       return rootViewData(
         viewWin,
         rootId,
         heads.data?.items ?? [],
         heads.data?.total ?? 0,
       );
+    }
     const base = virtualRootData(
       heads.data?.items ?? [],
       heads.data?.total ?? 0,
     );
     return viewWin && !win.data ? mergeF3(base, toF3(viewWin)) : base;
-  }, [rootId, heads.data, viewWin, win.data]);
+  }, [rootId, heads.data, eras.data, eras.isLoading, viewWin, win.data]);
   const centerPerson = win.data?.persons.find((p) => p.id === win.data?.center);
   // Người được chọn ở cây mặc định (đầu nhánh nối vào gốc) chưa nằm trong cửa sổ cây nào: tải riêng hồ sơ đó.
   const pickedId = [menuId, viewId, addAnchorId, editId].find(
@@ -568,9 +584,12 @@ export default function CommunityTreePage() {
                 orientation={orientation}
                 data={rootData}
                 focal={rootId && viewWin ? rootId : VIRTUAL_ROOT_ID}
-                onPick={(id) =>
-                  id === VIRTUAL_ROOT_ID ? setRootMenu(true) : setMenuId(id)
-                }
+                onPick={(id) => {
+                  // Nút thời đại là nút ảo (trục thời gian): không phải người, không có menu.
+                  if (isEraId(id)) return;
+                  if (id === VIRTUAL_ROOT_ID) setRootMenu(true);
+                  else setMenuId(id);
+                }}
               />
             </div>
           )}

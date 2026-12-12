@@ -1,6 +1,7 @@
 import type { F3Datum } from "@/lib/familyChartAdapter";
 
 import type {
+  CommunityEra,
   CommunityListItem,
   CommunityPerson,
   CommunityWindow,
@@ -260,4 +261,114 @@ export function rootViewData(
       rels: { ...d.rels, children: [...kids] },
     };
   });
+}
+
+/** Id các nút thời đại (nút ảo, không phải người, không có trong DB). */
+export const ERA_PREFIX = "era:";
+export const isEraId = (id: string) => id.startsWith(ERA_PREFIX);
+
+function eraSubtitle(year: number): string {
+  if (year >= 9000) return "Thời nay";
+  return year < 0 ? `Từ năm ${-year} TCN` : `Từ năm ${year}`;
+}
+
+/**
+ * Cây mặc định có TRỤC THỜI GIAN: cặp gốc → các thời đại xếp từ cổ tới kim (mỗi triều / dòng họ một nút thời đại, nút ảo nét đứt) →
+ * các đầu nhánh của triều đó. Nhờ vậy nhân vật thế kỷ XIX không còn nằm cùng hàng với Hùng Vương. Quan hệ qua nút thời đại KHÔNG phải
+ * cha–con thật; mọi cạnh qua đó vẽ nét đứt (`unlinked`).
+ */
+export function rootEraData(
+  win: CommunityWindow,
+  rootId: string,
+  eras: CommunityEra[],
+): F3Datum[] {
+  const base = toF3(win);
+  const byId = new Map(base.map((d) => [d.id, d]));
+  const rootDatum = byId.get(rootId);
+  if (!rootDatum) return base;
+  const spouse = (rootDatum.rels.spouses ?? [])[0];
+  const couple = spouse ? [rootId, spouse] : [rootId];
+
+  const sorted = [...eras]
+    .filter((e) => e.heads.length > 0)
+    .sort(
+      (a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name),
+    );
+  const out = new Map(byId);
+  const eraDatums: F3Datum[] = [];
+  const attached = new Set<string>(); // người đã gắn vào một nút thời đại
+
+  sorted.forEach((e, i) => {
+    const id = ERA_PREFIX + e.key;
+    const prevId = i === 0 ? null : ERA_PREFIX + sorted[i - 1].key;
+    const nextId =
+      i === sorted.length - 1 ? null : ERA_PREFIX + sorted[i + 1].key;
+    const headIds: string[] = [];
+    for (const h of e.heads) {
+      if (attached.has(h.id)) continue;
+      attached.add(h.id);
+      headIds.push(h.id);
+      const existing = out.get(h.id);
+      if (existing) {
+        out.set(h.id, {
+          ...existing,
+          data: { ...existing.data, unlinked: true } as F3Datum["data"],
+          rels: { ...existing.rels, parents: [id] },
+        });
+      } else {
+        out.set(h.id, {
+          id: h.id,
+          data: {
+            gender: h.gender,
+            "full name": h.full_name,
+            birthday: h.birth_year != null ? String(h.birth_year) : "",
+            death_year: h.death_year != null ? String(h.death_year) : "",
+            is_living: h.is_living,
+            hidden: h.hidden,
+            hidden_children: h.children_count,
+            unlinked: true,
+            avatar:
+              h.gender === "M"
+                ? "/avatars/male-royal.svg"
+                : "/avatars/female-royal.svg",
+          } as F3Datum["data"],
+          rels: { parents: [id], spouses: [], children: [] },
+        });
+      }
+    }
+    eraDatums.push({
+      id,
+      data: {
+        gender: "" as unknown as "M",
+        "full name": e.name,
+        birthday: eraSubtitle(e.start_year),
+        death_year: "",
+        is_era: true,
+        unlinked: true,
+        hidden_children: Math.max(0, e.total - e.heads.length),
+        avatar: "/avatars/male-royal.svg",
+      } as F3Datum["data"],
+      rels: {
+        parents: prevId ? [prevId] : couple,
+        spouses: [],
+        children: [...(nextId ? [nextId] : []), ...headIds],
+      },
+    });
+  });
+
+  // Cặp gốc: con thêm nút thời đại đầu tiên
+  if (eraDatums.length) {
+    const first = eraDatums[0].id;
+    for (const id of couple) {
+      const d = out.get(id)!;
+      out.set(id, {
+        ...d,
+        rels: {
+          ...d.rels,
+          children: [...new Set([...(d.rels.children ?? []), first])],
+        },
+      });
+    }
+  }
+  return [...out.values(), ...eraDatums];
 }

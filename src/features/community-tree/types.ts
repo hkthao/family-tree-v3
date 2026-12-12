@@ -276,3 +276,25 @@ export interface LinkProposal {
 
 /** Cách nối trong ngăn kéo "Nối với người đã có", tính từ người ĐANG XEM. */
 export type LinkMode = "child_of" | "parent_of" | "spouse_of";
+
+/** Một "thời đại" trên trục thời gian của cây mặc định: một triều / dòng họ đã đưa vào + các đầu nhánh của nó (community_eras). */
+export interface CommunityEra {
+  /** Khoá nhóm: id dòng họ nguồn, "hb" (họ Hồng Bàng nạp tay) hoặc "members" (nhánh do thành viên thêm). */
+  key: string;
+  clan_id: string | null;
+  name: string;
+  /** Năm bắt đầu (âm = TCN); 9999 = thời nay. */
+  start_year: number;
+  /** Tổng số đầu nhánh của thời đại (heads chỉ là một phần). */
+  total: number;
+  heads: Array<{
+    id: string;
+    full_name: string;
+    gender: "M" | "F";
+    birth_year: number | null;
+    death_year: number | null;
+    is_living: boolean;
+    hidden: boolean;
+    children_count: number;
+  }>;
+}

@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { communityErrorText } from "@/features/community-tree/api";
 import {
   mergeF3,
+  isEraId,
   mergeWindows,
+  rootEraData,
   rootViewData,
   toF3,
   VIRTUAL_ROOT_ID,
@@ -300,5 +302,92 @@ describe("rootViewData — cặp gốc + nhánh độc lập treo nét đứt", 
     expect(
       d.find((x) => x.id === "ac")!.data["unlinked" as never],
     ).toBeUndefined();
+  });
+});
+
+describe("rootEraData — trục thời đại", () => {
+  const person = (id: string, g: "M" | "F" = "M", parents = 0) => ({
+    id,
+    full_name: id,
+    gender: g,
+    birth_year: null,
+    death_year: null,
+    is_living: false,
+    birth_place: null,
+    source: "x",
+    created_by: "u",
+    children_count: 0,
+    parent_count: parents,
+  });
+  const win = {
+    center: "llq",
+    truncated: false,
+    persons: [person("llq"), person("ac", "F"), person("hv", "M", 2)],
+    parents: [
+      { child_id: "hv", parent_id: "llq", role: "father" as const },
+      { child_id: "hv", parent_id: "ac", role: "mother" as const },
+    ],
+    spouses: [{ a_id: "llq", b_id: "ac" }],
+  };
+  const head = (id: string) => ({
+    id,
+    full_name: id,
+    gender: "M" as const,
+    birth_year: null,
+    death_year: null,
+    is_living: false,
+    hidden: false,
+    children_count: 0,
+  });
+  const era = (
+    key: string,
+    start: number,
+    ids: string[],
+    total = ids.length,
+  ) => ({
+    key,
+    clan_id: key,
+    name: `Triều ${key}`,
+    start_year: start,
+    total,
+    heads: ids.map(head),
+  });
+
+  it("các triều xếp thành CHUỖI theo năm bắt đầu; đầu nhánh treo dưới nút thời đại của mình, không treo thẳng dưới cặp gốc", () => {
+    const d = rootEraData(win, "llq", [
+      era("nguyen", 1558, ["n1"]),
+      era("thuc", -257, ["t1"]),
+      era("ly", 1009, ["l1"]),
+    ]);
+    const get = (id: string) => d.find((x) => x.id === id)!;
+    // chuỗi: gốc → thuc → ly → nguyen
+    expect(get("era:thuc").rels.parents.sort()).toEqual(["ac", "llq"]);
+    expect(get("era:ly").rels.parents).toEqual(["era:thuc"]);
+    expect(get("era:nguyen").rels.parents).toEqual(["era:ly"]);
+    expect(get("n1").rels.parents).toEqual(["era:nguyen"]);
+    expect(get("t1").rels.parents).toEqual(["era:thuc"]);
+    // Hùng Vương vẫn là con thật của cặp gốc; nhánh độc lập KHÔNG là con của cặp gốc
+    expect(get("llq").rels.children).toEqual(
+      expect.arrayContaining(["hv", "era:thuc"]),
+    );
+    expect(get("llq").rels.children).not.toContain("n1");
+    expect(isEraId("era:ly")).toBe(true);
+    expect(isEraId("llq")).toBe(false);
+  });
+
+  it("nút thời đại đánh dấu is_era + unlinked và ghi số đầu nhánh chưa hiện", () => {
+    const d = rootEraData(win, "llq", [era("tran", 1225, ["a"], 40)]);
+    const e = d.find((x) => x.id === "era:tran")!;
+    expect(e.data["is_era" as never]).toBe(true);
+    expect(e.data["unlinked" as never]).toBe(true);
+    expect(e.data["hidden_children" as never]).toBe(39);
+  });
+
+  it("không có thời đại nào thì giữ nguyên cây của cặp gốc", () => {
+    expect(
+      rootEraData(win, "llq", [])
+        .map((x) => x.id)
+        .sort(),
+    ).toEqual(["ac", "hv", "llq"]);
   });
 });

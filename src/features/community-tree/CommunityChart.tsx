@@ -173,6 +173,8 @@ export function CommunityChart({
             (d: { data?: Record<string, unknown> }) => {
               const f = d.data ?? {};
               if (f["is_virtual_root"]) return "Mọi nhánh bắt đầu từ đây";
+              // Nút thời đại: chỉ hiện "Từ năm …", không có cặp năm sinh – mất.
+              if (f["is_era"]) return String(f["birthday"] ?? "");
               const b = (f["birthday"] as string) || "?";
               const dd = (f["death_year"] as string) || "?";
               return `${b} - ${dd}`;
