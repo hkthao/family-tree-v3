@@ -80,6 +80,7 @@ interface F3Card {
 }
 
 interface F3Chart {
+  setSingleParentEmptyCard: (b: boolean) => F3Chart;
   setTransitionTime: (n: number) => F3Chart;
   setCardXSpacing: (n: number) => F3Chart;
   setCardYSpacing: (n: number) => F3Chart;
@@ -337,6 +338,11 @@ export function ShareTree({
             createChart: (el: HTMLElement, data: unknown) => F3Chart;
           }
         ).createChart(node, chartData);
+
+        // Gia phả Việt thường không ghi vợ: ô "?" mặc định của thư viện cho gia đình chỉ có một người cha / mẹ làm cây trông như
+        // thiếu dữ liệu. Cây 2D, "Dòng họ của tôi" và cây thông gia đều đã tắt; trang Chia sẻ trước đây quên nên khách xem
+        // thấy thêm ô vợ dấu hỏi mà bản PDF thì không.
+        built.setSingleParentEmptyCard(false);
 
         const card = (
           built as F3Chart & {
