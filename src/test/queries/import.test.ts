@@ -145,4 +145,44 @@ describe("queries: bulk_import_persons RPC", () => {
     const r = await listPersons(cid, { page: 1, pageSize: 10 }, newOwner.client);
     expect(r.total).toBe(0);
   });
+
+  it("batch path (>=400 people): spouses linked, generations + person_count set", async () => {
+    const o = await createTestUser({ displayName: "Batch" });
+    cleanup.push(o.id);
+    const { id: cid } = await createClan({ name: "Batch clan" }, o.id, o.client);
+    const mk = (id: string, name: string, g: "M" | "F", root: boolean, fam: string | null) => ({
+      id, full_name: name, gender: g, is_living: false, is_root: root,
+      birth_date: null, birth_date_precision: null, death_date: null,
+      death_date_precision: null, branch_id: null, birth_family_id: fam,
+      birth_order: null, bio: null,
+    });
+    // 70 đời (hàm tính đời giới hạn 80 vòng): mỗi đời một cặp + 4 con khác -> 420 người.
+    const persons: ImportPayload["persons"] = [];
+    const families: ImportPayload["families"] = [];
+    let parentFam: string | null = null;
+    for (let i = 0; i < 70; i++) {
+      const h = randomUUID();
+      const w = randomUUID();
+      const f = randomUUID();
+      persons.push(mk(h, `Chồng ${i}`, "M", i === 0, parentFam));
+      persons.push(mk(w, `Vợ ${i}`, "F", false, null));
+      families.push({ id: f, husband_id: h, wife_id: w });
+      for (let k = 0; k < 4; k++) persons.push(mk(randomUUID(), `Em ${i}-${k}`, "F", false, f));
+      parentFam = f;
+    }
+    const r = await bulkImportPersons(cid, { branches: [], families, persons }, o.client);
+    expect(r.imported_persons).toBe(420);
+
+    const page = await listPersons(cid, { page: 1, pageSize: 10 }, o.client);
+    expect(page.total).toBe(420);
+    const adm = adminClient();
+    const withSpouse = await adm
+      .from("families").select("id", { count: "exact", head: true })
+      .eq("clan_id", cid).not("husband_id", "is", null);
+    expect(withSpouse.count).toBe(70);
+    const clan = await adm.from("clans").select("person_count").eq("id", cid).single();
+    expect(clan.data?.person_count).toBe(420);
+    const last = await adm.from("persons").select("generation").eq("clan_id", cid).eq("full_name", "Chồng 69").single();
+    expect(last.data?.generation).toBe(70);
+  });
 });
