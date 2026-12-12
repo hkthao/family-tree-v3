@@ -1,8 +1,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { EmptyState } from "@/components/EmptyState";
-import { IconAlertTriangle, IconInfo, IconUsers } from "@/components/icons";
-import { IconTile } from "@/components/IconTile";
+import { Chip } from "@/components/Chip";
+import { IconClock, IconInfo } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 
 import { getNotifications, markNotificationsRead } from "./api";
@@ -86,21 +86,17 @@ export function NotificationsList({
                 n.read ? "" : "bg-primary/5"
               }`}
             >
-              <IconTile
-                icon={
-                  n.kind === "comment_hidden" ? IconAlertTriangle : IconUsers
-                }
-                tone={n.kind === "comment_hidden" ? "warning" : "info"}
-              />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm">{text(n)}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {new Date(n.at).toLocaleString("vi-VN", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                <span className="mt-1.5 flex justify-end">
+                  <Chip tone="neutral" icon={<IconClock className="h-3 w-3" />}>
+                    {new Date(n.at).toLocaleString("vi-VN", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </Chip>
                 </span>
               </span>
             </button>

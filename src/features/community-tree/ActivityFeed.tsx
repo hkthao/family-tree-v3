@@ -2,15 +2,7 @@ import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
-import {
-  IconCheck,
-  IconInfo,
-  IconPencil,
-  IconPlus,
-  IconTree,
-  IconUsers,
-} from "@/components/icons";
-import { IconTile } from "@/components/IconTile";
+import { IconClock, IconTree } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 
@@ -54,15 +46,6 @@ function sentence(i: FeedItem): string {
       return `${i.action} · ${i.person_name}`;
   }
 }
-
-const ICON = {
-  add: IconPlus,
-  edit: IconPencil,
-  revert: IconPencil,
-  lock: IconCheck,
-  claim: IconUsers,
-  comment: IconInfo,
-} as const;
 
 /**
  * Bảng hoạt động: dòng thời gian "ai vừa thêm / sửa / bình luận gì", mới nhất lên đầu — KHÔNG xếp theo độ hot, không Like.
@@ -133,14 +116,13 @@ export function ActivityFeed({
     <div className="space-y-3">
       <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
         {items.map((i) => {
-          const Icon = ICON[i.action as keyof typeof ICON] ?? IconInfo;
           return (
-            <li key={`${i.kind}-${i.id}`} className="flex gap-3 p-3">
-              <IconTile
-                icon={Icon}
-                tone={i.kind === "comment" ? "info" : "teal"}
-              />
-              <div className="min-w-0 flex-1 space-y-1">
+            // Không có hình để hiện → không có ô icon / ảnh đầu dòng (cùng khung, cùng khoảng đệm với Danh bạ).
+            <li
+              key={`${i.kind}-${i.id}`}
+              className="p-3 transition-colors hover:bg-muted/40"
+            >
+              <div className="min-w-0 space-y-1">
                 <p className="text-sm">
                   <button
                     type="button"
@@ -162,33 +144,41 @@ export function ActivityFeed({
                     “{i.body}”
                   </p>
                 )}
+                {/* Hàng cuối: nút "Cảm ơn" (nếu có) ở bên trái, các chip (ngày · bậc · cảm ơn) dồn sang PHẢI. */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                    {new Date(i.at).toLocaleString("vi-VN", {
-                      day: "2-digit",
-                      month: "2-digit",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                    {i.tier !== "new" && (
-                      <Chip tone="neutral">{TIER_LABEL[i.tier]}</Chip>
-                    )}
+                  <span>
+                    {i.kind === "edit" &&
+                      ["add", "edit", "revert"].includes(i.action) &&
+                      !i.mine &&
+                      !i.thanked && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => thank(i)}
+                        >
+                          Cảm ơn
+                        </Button>
+                      )}
+                  </span>
+                  <span className="ml-auto flex flex-nowrap items-center justify-end gap-1.5 overflow-hidden">
                     {i.thanks > 0 && (
                       <Chip tone="rose">{i.thanks} lời cảm ơn</Chip>
                     )}
-                  </span>
-                  {i.kind === "edit" &&
-                    ["add", "edit", "revert"].includes(i.action) &&
-                    !i.mine &&
-                    !i.thanked && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => thank(i)}
-                      >
-                        Cảm ơn
-                      </Button>
+                    {i.tier !== "new" && (
+                      <Chip tone="neutral">{TIER_LABEL[i.tier]}</Chip>
                     )}
+                    <Chip
+                      tone="neutral"
+                      icon={<IconClock className="h-3 w-3" />}
+                    >
+                      {new Date(i.at).toLocaleString("vi-VN", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </Chip>
+                  </span>
                 </div>
               </div>
             </li>

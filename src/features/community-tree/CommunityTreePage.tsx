@@ -12,24 +12,32 @@ import { EmptyState } from "@/components/EmptyState";
 import { FabGroup } from "@/components/FabGroup";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import {
+  IconBell,
   IconCheck,
+  IconClock,
   IconInfo,
+  IconList,
   IconLogIn,
   IconPlus,
+  IconRefresh,
+  IconShield,
   IconSliders,
   IconTree,
-  IconUserPlus,
   IconUser,
+  IconUserPlus,
+  IconUsers,
   IconX,
 } from "@/components/icons";
+import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { Callout } from "@/components/ui/callout";
+import { useTreeOrientation } from "@/lib/tree/useTreeOrientation";
+import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { Button } from "@/components/ui/button";
 import { OptionSelect } from "@/components/ui/select";
-import { ViewModeSelect } from "@/components/ViewModeSelect";
 
 import { AddPersonPanel } from "./AddPersonPanel";
 import {
@@ -45,7 +53,11 @@ import {
 } from "./api";
 import { CommunityChart } from "./CommunityChart";
 import { CommunityPeople } from "./CommunityPeople";
-import { useCommunityState, type ViewMode } from "./listState";
+import {
+  DEFAULT_TREE_DEPTH,
+  useCommunityState,
+  type ViewMode,
+} from "./listState";
 import { ModerationPanel } from "./ModerationPanel";
 import { ModQueueList } from "./ModQueueList";
 import { ClaimCodePanel, RedeemClaimPanel } from "./ClaimPanels";
@@ -79,6 +91,15 @@ import {
   type ModQueueItem,
 } from "./types";
 
+const VIEW_LABEL: Record<ViewMode, string> = {
+  cay: "Cây",
+  danhba: "Danh bạ",
+  nhanh: "Các nhánh",
+  hoatdong: "Bảng hoạt động",
+  thongbao: "Thông báo",
+  xuly: "Hàng chờ xử lý",
+};
+
 const RULES = [
   "Chỉ ghi điều mình biết hoặc có nguồn. Không bịa quan hệ, không tự nhận dòng dõi để nổi.",
   "Ngày sinh / mất và quan hệ cha mẹ – con nên có nguồn (gia phả giấy, bia mộ, lời kể của ai). Không có nguồn sẽ hiện “chưa kiểm chứng”.",
@@ -103,8 +124,13 @@ export default function CommunityTreePage() {
   const qc = useQueryClient();
   const toast = useToast();
   const [sp, setSp] = useSearchParams();
-  const { view, center, q, gender, sort, activeCount, patch } =
+  const { view, center, q, gender, sort, activeCount, depth, patch } =
     useCommunityState();
+  // Tuỳ chọn hiển thị của cây (giống cây 2D): MỘT bản ở đây, dùng chung cho ngăn kéo Tuỳ chọn và biểu đồ.
+  const prefs = useTreeViewPrefs();
+  const [orientation, setOrientation] = useTreeOrientation();
+  // "Số đời" tính cả người làm tâm (như cây 2D): 4 đời = 3 tầng mỗi phía; 0 = tất cả (tối đa 8 tầng, giới hạn của máy chủ).
+  const tiers = depth === 0 ? 8 : Math.min(8, depth - 1);
   const [adding, setAdding] = useState<"anchor" | "branch" | null>(null);
   // Thẻ vừa bấm (hộp chọn việc), người đang xem ở ngăn kéo, người làm mốc khi thêm.
   const [menuId, setMenuId] = useState<string | null>(null);
@@ -168,15 +194,15 @@ export default function CommunityTreePage() {
   const rootId = rootQ.data ?? null;
   const onRootView = !center && view === "cay" && !q.trim();
   const rootWin = useQuery({
-    queryKey: ["community", "window", rootId, "root"],
-    queryFn: () => getWindow(rootId!, 1, 3, 300),
+    queryKey: ["community", "window", rootId, "root", tiers],
+    queryFn: () => getWindow(rootId!, 1, tiers, 300),
     enabled: ready && !!rootId && onRootView,
     ...COMMUNITY_QUERY,
   });
 
   const win = useQuery({
-    queryKey: ["community", "window", center],
-    queryFn: () => getWindow(center!, 3, 3, 300),
+    queryKey: ["community", "window", center, tiers],
+    queryFn: () => getWindow(center!, tiers, tiers, 300),
     enabled: ready && !!center,
     ...COMMUNITY_QUERY,
   });
@@ -303,11 +329,29 @@ export default function CommunityTreePage() {
     setSp(n, { replace: false });
   }
 
+  // Tiêu đề + mô tả theo cách xem (như các màn danh sách khác trong app: "Danh bạ" + một câu mô tả).
+  const VIEW_ICON: Record<ViewMode, React.ReactNode> = {
+    cay: <IconTree className="h-7 w-7" />,
+    danhba: <IconUsers className="h-7 w-7" />,
+    nhanh: <IconList className="h-7 w-7" />,
+    hoatdong: <IconClock className="h-7 w-7" />,
+    thongbao: <IconBell className="h-7 w-7" />,
+    xuly: <IconShield className="h-7 w-7" />,
+  };
+  const VIEW_DESC: Record<ViewMode, string> = {
+    cay: "Một cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ. Ai cũng xem được; có tài khoản thì thêm nhánh của mình. Bản thử nghiệm.",
+    danhba: "Danh sách mọi người trong Đại gia phả với tìm kiếm và lọc.",
+    nhanh:
+      "Người đầu nhánh (chưa rõ cha mẹ), treo dưới gốc chung bằng nét đứt.",
+    hoatdong: "Ai vừa thêm hoặc sửa gì trong Đại gia phả.",
+    thongbao: "Thông báo riêng của bạn và các đề xuất nối đang chờ duyệt.",
+    xuly: "Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành xử lý.",
+  };
   const header = (
     <PageHeader
-      icon={<IconTree className="h-7 w-7" />}
-      title="Đại gia phả"
-      description="Một cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ. Ai cũng xem được; có tài khoản thì thêm nhánh của mình. Bản thử nghiệm."
+      icon={VIEW_ICON[view]}
+      title={view === "cay" ? "Đại gia phả" : VIEW_LABEL[view]}
+      description={VIEW_DESC[view]}
     />
   );
 
@@ -321,6 +365,115 @@ export default function CommunityTreePage() {
   }
 
   const hasCenter = !!(center && centerPerson);
+  // Ô tìm chỉ có ở cách xem dùng được nó; tuỳ chọn chỉ có ở cách xem có tuỳ chọn (Cây không có gì để chỉnh).
+  const searchable = view === "cay" || view === "danhba" || view === "nhanh";
+  const hasOptions =
+    view === "cay" ||
+    view === "danhba" ||
+    view === "nhanh" ||
+    view === "hoatdong";
+  const optionsNode =
+    view === "cay" ? (
+      // Cùng bộ tuỳ chọn với cây 2D (số đời, hướng, nền, khung, kiểu thẻ, màu, ảnh, font, avatar); KHÔNG có phần xuất sổ / ảnh / PDF.
+      <TreeOptionsPanel
+        hideMode
+        prefs={prefs}
+        mode="2d"
+        modes={["2d"]}
+        onModeChange={() => {}}
+        depth={depth}
+        onDepthChange={(d) =>
+          patch({ doi: d === DEFAULT_TREE_DEPTH ? null : String(d) })
+        }
+        orientation={orientation}
+        onOrientationChange={setOrientation}
+      />
+    ) : (
+      <div className="flex flex-col gap-4">
+        {(view === "danhba" || view === "nhanh") && (
+          <>
+            <OptionSelect<ListGender>
+              id="ct-f-gender"
+              label="Giới tính"
+              ariaLabel="Lọc theo giới tính"
+              icon={<IconUser className="h-4 w-4" />}
+              value={gender}
+              onChange={(v) => patch({ gt: v || null, trang: null })}
+              options={[
+                { value: "", label: "Tất cả" },
+                { value: "M", label: "Nam" },
+                { value: "F", label: "Nữ" },
+              ]}
+            />
+            <OptionSelect<ListSort>
+              id="ct-f-sort"
+              label="Sắp xếp"
+              ariaLabel="Sắp xếp danh sách"
+              icon={<IconSliders className="h-4 w-4" />}
+              value={sort}
+              onChange={(v) => patch({ xep: v, trang: null })}
+              options={[
+                { value: "ten", label: "Theo tên" },
+                { value: "moi", label: "Mới thêm gần đây" },
+              ]}
+            />
+          </>
+        )}
+        {view === "hoatdong" && (
+          <OptionSelect<FeedFilter>
+            id="ct-f-feed"
+            label="Hiện hoạt động của"
+            ariaLabel="Lọc bảng hoạt động"
+            icon={<IconSliders className="h-4 w-4" />}
+            value={feedFilter}
+            onChange={(v) => patch({ hd: v === "tat" ? null : v })}
+            options={[
+              { value: "tat", label: "Tất cả mọi người" },
+              { value: "nhanh", label: "Nhánh đang xem" },
+              { value: "toi", label: "Chỉ của tôi" },
+            ]}
+          />
+        )}
+      </div>
+    );
+  const searchBox = (toggle: React.ReactNode) => (
+    <SearchInput
+      label="Tìm và chọn người trong Đại gia phả"
+      placeholder={
+        view === "cay" && hasCenter
+          ? `Đang xem quanh: ${centerPerson!.full_name}`
+          : "Tìm theo tên…"
+      }
+      value={q}
+      onChange={(e) => patch({ q: e.target.value, trang: null })}
+      className={view === "cay" && hasCenter ? "pr-20" : undefined}
+      rightSlot={
+        <span className="flex items-center gap-0.5">
+          {view === "cay" && hasCenter && !q && (
+            <button
+              type="button"
+              onClick={() => go({ p: null })}
+              aria-label="Bỏ chọn người đang xem"
+              title="Bỏ chọn"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+            >
+              <IconX className="h-4 w-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={refresh}
+            aria-label="Làm mới"
+            title="Làm mới"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+          >
+            <IconRefresh className="h-4 w-4" />
+          </button>
+          {toggle}
+        </span>
+      }
+    />
+  );
 
   return (
     <div className="space-y-3">
@@ -370,119 +523,28 @@ export default function CommunityTreePage() {
           </Button>
         </section>
       )}
-      {/* Một hàng duy nhất: ô tìm + phễu nằm trong ô. "Cách xem" và bộ lọc nằm trong ngăn kéo Tuỳ chọn. */}
-      <CollapsibleFilters
-        title="Tuỳ chọn"
-        activeCount={view === "cay" ? 0 : activeCount}
-        onReset={() => patch({ gt: null, xep: null, trang: null })}
-        search={(toggle) => (
-          <SearchInput
-            label="Tìm và chọn người trong Đại gia phả"
-            placeholder={
-              view === "cay" && hasCenter
-                ? `Đang xem quanh: ${centerPerson!.full_name}`
-                : "Tìm theo tên…"
-            }
-            value={q}
-            onChange={(e) => patch({ q: e.target.value, trang: null })}
-            className={view === "cay" && hasCenter ? "pr-20" : undefined}
-            rightSlot={
-              <span className="flex items-center gap-0.5">
-                {view === "cay" && hasCenter && !q && (
-                  <button
-                    type="button"
-                    onClick={() => go({ p: null })}
-                    aria-label="Bỏ chọn người đang xem"
-                    title="Bỏ chọn"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
-                  >
-                    <IconX className="h-4 w-4" />
-                  </button>
-                )}
-                {toggle}
-              </span>
-            }
-          />
-        )}
-      >
-        <div className="flex flex-col gap-4">
-          <ViewModeSelect<ViewMode>
-            value={view}
-            onChange={(v) => go({ xem: v })}
-            options={[
-              { value: "cay", label: "Cây" },
-              { value: "danhba", label: "Danh bạ" },
-              { value: "nhanh", label: "Đầu các nhánh (chưa rõ cha mẹ)" },
-              { value: "hoatdong", label: "Bảng hoạt động" },
-              ...(signedIn
-                ? [
-                    { value: "denoi" as const, label: "Đề xuất nối" },
-                    {
-                      value: "thongbao" as const,
-                      label: `Thông báo${status.data?.unread_notifications ? ` (${status.data.unread_notifications})` : ""}`,
-                    },
-                  ]
-                : []),
-              ...(status.data?.moderator
-                ? [
-                    {
-                      value: "xuly" as const,
-                      label: "Hàng chờ xử lý (điều hành)",
-                    },
-                  ]
-                : []),
-            ]}
-          />
-          {view !== "cay" &&
-            view !== "xuly" &&
-            view !== "denoi" &&
-            view !== "hoatdong" &&
-            view !== "thongbao" && (
-              <>
-                <OptionSelect<ListGender>
-                  id="ct-f-gender"
-                  label="Giới tính"
-                  ariaLabel="Lọc theo giới tính"
-                  icon={<IconUser className="h-4 w-4" />}
-                  value={gender}
-                  onChange={(v) => patch({ gt: v || null, trang: null })}
-                  options={[
-                    { value: "", label: "Tất cả" },
-                    { value: "M", label: "Nam" },
-                    { value: "F", label: "Nữ" },
-                  ]}
-                />
-                <OptionSelect<ListSort>
-                  id="ct-f-sort"
-                  label="Sắp xếp"
-                  ariaLabel="Sắp xếp danh sách"
-                  icon={<IconSliders className="h-4 w-4" />}
-                  value={sort}
-                  onChange={(v) => patch({ xep: v, trang: null })}
-                  options={[
-                    { value: "ten", label: "Theo tên" },
-                    { value: "moi", label: "Mới thêm gần đây" },
-                  ]}
-                />
-              </>
-            )}
-          {view === "hoatdong" && (
-            <OptionSelect<FeedFilter>
-              id="ct-f-feed"
-              label="Hiện hoạt động của"
-              ariaLabel="Lọc bảng hoạt động"
-              icon={<IconSliders className="h-4 w-4" />}
-              value={feedFilter}
-              onChange={(v) => patch({ hd: v === "tat" ? null : v })}
-              options={[
-                { value: "tat", label: "Tất cả mọi người" },
-                { value: "nhanh", label: "Nhánh đang xem" },
-                { value: "toi", label: "Chỉ của tôi" },
-              ]}
-            />
-          )}
-        </div>
-      </CollapsibleFilters>
+      {/* Cách xem (Cây / Danh bạ / Các nhánh / …) đã chuyển ra menu trái, nhóm "Đại gia phả". Ngăn kéo "Tuỳ chọn" chỉ hiện
+          tuỳ chọn của cách xem đang chọn; cách xem không có tuỳ chọn thì không có nút. */}
+      {searchable && hasOptions && (
+        <CollapsibleFilters
+          title={`Tuỳ chọn · ${VIEW_LABEL[view]}`}
+          activeCount={view === "cay" ? 0 : activeCount}
+          onReset={() => patch({ gt: null, xep: null, trang: null, hd: null })}
+          search={searchBox}
+        >
+          {optionsNode}
+        </CollapsibleFilters>
+      )}
+      {searchable && !hasOptions && searchBox(null)}
+      {!searchable && hasOptions && (
+        <CollapsibleFilters
+          title={`Tuỳ chọn · ${VIEW_LABEL[view]}`}
+          activeCount={activeCount}
+          onReset={() => patch({ hd: null })}
+        >
+          {optionsNode}
+        </CollapsibleFilters>
+      )}
 
       {/* Cách xem "Cây": đang gõ tìm thì hiện kết quả để chọn người làm tâm; chưa gõ thì hiện cây. */}
       {view === "cay" && q.trim() && (
@@ -502,6 +564,8 @@ export default function CommunityTreePage() {
           {!center && (
             <div className="space-y-2">
               <CommunityChart
+                prefs={prefs}
+                orientation={orientation}
                 data={rootData}
                 focal={rootId && viewWin ? rootId : VIRTUAL_ROOT_ID}
                 onPick={(id) =>
@@ -525,6 +589,8 @@ export default function CommunityTreePage() {
           {center && win.data && (
             <div className="space-y-2">
               <CommunityChart
+                prefs={prefs}
+                orientation={orientation}
                 data={f3}
                 focal={win.data.center}
                 onPick={(id) => setMenuId(id)}
@@ -543,12 +609,14 @@ export default function CommunityTreePage() {
         <CommunityPeople
           mode="all"
           onPick={(id) => go({ p: id, xem: "cay" })}
+          onOpen={(id) => setViewId(id)}
         />
       )}
       {view === "nhanh" && (
         <CommunityPeople
           mode="heads"
           onPick={(id) => go({ p: id, xem: "cay" })}
+          onOpen={(id) => setViewId(id)}
         />
       )}
 
@@ -562,10 +630,11 @@ export default function CommunityTreePage() {
         />
       )}
       {view === "thongbao" && signedIn && (
-        <NotificationsList onOpenPerson={openPerson} />
-      )}
-      {view === "denoi" && signedIn && (
-        <LinkProposalsList onOpenPerson={openPerson} />
+        <div className="space-y-3">
+          {/* Đề xuất nối đang chờ bạn duyệt nằm ngay đầu Thông báo (không còn cách xem riêng): chỉ hiện khi có. */}
+          <LinkProposalsList onOpenPerson={openPerson} hideWhenEmpty />
+          <NotificationsList onOpenPerson={openPerson} />
+        </div>
       )}
 
       {view === "xuly" && status.data?.moderator && (

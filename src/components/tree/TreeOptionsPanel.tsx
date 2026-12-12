@@ -59,6 +59,7 @@ export function TreeOptionsPanel({
   onOrientationChange,
   paternalOption = false,
   fan,
+  hideMode = false,
 }: {
   prefs: TreeViewPrefs;
   mode: TreeMode;
@@ -80,24 +81,28 @@ export function TreeOptionsPanel({
     gens: number;
     onChange: (next: { dir: FanDirection; gens: number }) => void;
   };
+  /** Ẩn ô "Kiểu hiển thị cây" (trang chỉ có một kiểu, vd Đại gia phả chỉ có cây 2D). */
+  hideMode?: boolean;
 }) {
   const treeView = (view ?? "tree") === "tree";
   return (
     <div className="flex flex-col gap-3">
-      <Select
-        aria-label={t`Kiểu hiển thị cây`}
-        icon={<IconTree />}
-        value={mode}
-        onChange={(e) => onModeChange(e.target.value as TreeMode)}
-        className={SELECT}
-      >
-        {modes.includes("2d") && <option value="2d">{t`Cây 2D`}</option>}
-        {modes.includes("3d") && <option value="3d">{t`Cây 3D`}</option>}
-        {modes.includes("folder") && (
-          <option value="folder">{t`Thư mục`}</option>
-        )}
-        {modes.includes("fan") && <option value="fan">{t`Quạt`}</option>}
-      </Select>
+      {!hideMode && (
+        <Select
+          aria-label={t`Kiểu hiển thị cây`}
+          icon={<IconTree />}
+          value={mode}
+          onChange={(e) => onModeChange(e.target.value as TreeMode)}
+          className={SELECT}
+        >
+          {modes.includes("2d") && <option value="2d">{t`Cây 2D`}</option>}
+          {modes.includes("3d") && <option value="3d">{t`Cây 3D`}</option>}
+          {modes.includes("folder") && (
+            <option value="folder">{t`Thư mục`}</option>
+          )}
+          {modes.includes("fan") && <option value="fan">{t`Quạt`}</option>}
+        </Select>
+      )}
       {mode === "fan" && fan && (
         <>
           <Select

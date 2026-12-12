@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from "react";
 
 import {
   IconBell,
+  IconClock,
   IconBook,
   IconBuildings,
   IconCalendar,
@@ -211,14 +212,23 @@ export function sectionBadge(section: DrawerSection): number | undefined {
  * Chỉ `||` thêm vào là không sửa được gì: NavLink vẫn nói "active" cho
  * cả năm mục. Đây đúng là lỗi đã lọt ra production một lần.
  */
+/** Giá trị MẶC ĐỊNH của tham số khi vắng trên URL (vd `?xem` vắng = "cay" ở Đại gia phả). */
+const QUERY_DEFAULTS: Record<string, string> = { xem: "cay" };
+
 export function isTabActive(
   to: string,
   location: { pathname: string; search: string },
 ): boolean {
   const [path, query] = to.split("?");
   if (!query || path !== location.pathname) return false;
-  const want = new URLSearchParams(query).get("tab");
-  return !!want && new URLSearchParams(location.search).get("tab") === want;
+  const want = new URLSearchParams(query);
+  const have = new URLSearchParams(location.search);
+  let any = false;
+  for (const [k, v] of want) {
+    any = true;
+    if ((have.get(k) ?? QUERY_DEFAULTS[k] ?? null) !== v) return false;
+  }
+  return any;
 }
 
 /**
@@ -353,17 +363,6 @@ export function buildSections(
       icon: <IconBuildings className={ic} />,
       end: true,
     },
-    // Đang dựng cây cơ bản: chỉ admin hệ thống thấy mục này (xem lib/daiGiaPhaAccess.ts).
-    ...(DAI_GIA_PHA_OPEN || profile?.is_platform_admin
-      ? [
-          {
-            to: "/dai-gia-pha",
-            label: t`Đại gia phả`,
-            hint: t`Cây gia phả chung của người Việt, ai cũng cùng xây.`,
-            icon: <IconTree className={ic} />,
-          },
-        ]
-      : []),
     // Thông báo + Có gì mới: MỘT mục, hai tab (hai trang rời nhau, tab theo địa chỉ — xem RouteTabs).
     {
       to: "/announcements",
@@ -449,6 +448,60 @@ export function buildSections(
     // của dòng họ, nên cho thu gọn để menu ngắn lại. Nhóm lõi của dòng họ (Cây, Danh bạ) vẫn không gập được.
     defaultOpen: true,
   });
+
+  // ─── Đại gia phả ─────────────────────────────────────────────────
+  // Nhóm lớn riêng, gập / mở như nhóm "Chung". Mỗi mục con là một CÁCH XEM của trang /dai-gia-pha (tham số ?xem=…); ngăn kéo
+  // "Tuỳ chọn" trong trang chỉ hiện tuỳ chọn của mục con đang xem. Đang dựng cây cơ bản: chỉ admin hệ thống thấy nhóm này
+  // (xem lib/daiGiaPhaAccess.ts).
+  if (DAI_GIA_PHA_OPEN || profile?.is_platform_admin) {
+    const dgpItems: DrawerItem[] = [
+      {
+        to: "/dai-gia-pha?xem=cay",
+        label: t`Cây`,
+        hint: t`Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ.`,
+        icon: <IconTree className={ic} />,
+      },
+      {
+        to: "/dai-gia-pha?xem=danhba",
+        label: t`Danh bạ`,
+        hint: t`Mọi người trong Đại gia phả, tìm theo tên.`,
+        icon: <IconUsers className={ic} />,
+      },
+      {
+        to: "/dai-gia-pha?xem=nhanh",
+        label: t`Các nhánh`,
+        hint: t`Người đầu nhánh (chưa rõ cha mẹ), treo dưới gốc chung.`,
+        icon: <IconList className={ic} />,
+      },
+      {
+        to: "/dai-gia-pha?xem=hoatdong",
+        label: t`Bảng hoạt động`,
+        hint: t`Ai vừa thêm, sửa gì trong Đại gia phả.`,
+        icon: <IconClock className={ic} />,
+      },
+      {
+        to: "/dai-gia-pha?xem=thongbao",
+        label: t`Thông báo`,
+        hint: t`Thông báo riêng của bạn trong Đại gia phả.`,
+        icon: <IconBell className={ic} />,
+      },
+    ];
+    if (profile?.is_platform_admin) {
+      dgpItems.push({
+        to: "/dai-gia-pha?xem=xuly",
+        label: t`Hàng chờ xử lý`,
+        hint: t`Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành.`,
+        icon: <IconShield className={ic} />,
+      });
+    }
+    sections.push({
+      id: "dai-gia-pha",
+      label: t`Đại gia phả`,
+      hint: t`Cây gia phả chung của người Việt, ai cũng cùng xây.`,
+      items: dgpItems,
+      defaultOpen: true,
+    });
+  }
 
   if (clanId && clan) {
     const isAdmin = clan.isPlatformAdmin || clan.myRole === "admin";
@@ -668,10 +721,14 @@ export function toDrawerSections(
   // Hai nhóm GIỮ Ở MENU TRÁI, không đưa vào hub: "Chung" (Dòng họ của tôi, Thông báo, Trợ giúp, Sổ tay…, dành
   // cho mọi người) đặt ngay dưới nhóm Gia phả; "Quản trị hệ thống" (chỉ admin nền tảng) dưới cùng.
   const general = sections.filter((x) => x.id === "global");
+  const dgp = sections.filter((x) => x.id === "dai-gia-pha");
   const admin = sections.filter((x) => x.id === "platform-admin");
   const rest = sections.filter(
     (x) =>
-      x.id !== "clan-core" && x.id !== "global" && x.id !== "platform-admin",
+      x.id !== "clan-core" &&
+      x.id !== "global" &&
+      x.id !== "dai-gia-pha" &&
+      x.id !== "platform-admin",
   );
   // Cộng giá trị THẬT của badge (số, hoặc chuỗi như "12"/"99+"), không đếm mỗi badge chuỗi là 1.
   const badge = rest.reduce(
@@ -713,6 +770,7 @@ export function toDrawerSections(
       ],
     },
     ...general,
+    ...dgp,
     ...admin,
   ];
 }

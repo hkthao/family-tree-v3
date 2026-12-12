@@ -1,15 +1,16 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
-import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
+import { Chip } from "@/components/Chip";
 import {
   IconAlertTriangle,
+  IconClock,
+  IconMapPin,
   IconTree,
-  IconUser,
   IconUsers,
 } from "@/components/icons";
-import { IconTile } from "@/components/IconTile";
+import { PersonAvatar } from "@/components/PersonAvatar";
 import { Pagination } from "@/components/Pagination";
 
 import { getBranchHeads, searchPeople } from "./api";
@@ -25,10 +26,15 @@ import type { CommunityListItem } from "./types";
 export function CommunityPeople({
   mode,
   onPick,
+  onOpen,
 }: {
   mode: "all" | "heads";
+  /** Bấm nút cây ở cuối dòng: xem cây quanh người này. */
   onPick: (id: string) => void;
+  /** Bấm cả dòng: mở hồ sơ (như Danh bạ dòng họ). Không truyền thì dùng `onPick`. */
+  onOpen?: (id: string) => void;
 }) {
+  const open = onOpen ?? onPick;
   const { q, gender, sort, size, page, patch } = useCommunityState();
 
   const { data, isFetching, isLoading } = useQuery({
@@ -71,65 +77,96 @@ export function CommunityPeople({
         />
       ) : (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-          {(data?.items ?? []).map((p: CommunityListItem) => (
-            <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => onPick(p.id)}
-                className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+          {(data?.items ?? []).map((p: CommunityListItem) => {
+            const life =
+              p.birth_year || p.death_year
+                ? `${p.birth_year ?? "?"}–${p.death_year ?? "?"}`
+                : "";
+            const meta = [p.gender === "M" ? "Nam" : "Nữ", life]
+              .filter(Boolean)
+              .join(" · ");
+            return (
+              // Cùng khuôn dòng với Danh bạ dòng họ: avatar tròn · tên (+ nhãn nhỏ) · "Giới tính · năm" · dòng phụ · ngày tạo;
+              // hành động ở bên phải, giữa chiều cao dòng.
+              <li
+                key={p.id}
+                className="relative transition-colors hover:bg-muted/40 sm:flex sm:items-center"
               >
-                <IconTile
-                  icon={IconUser}
-                  tone={p.gender === "M" ? "info" : "rose"}
-                />
-                <span className="min-w-0 flex-1 space-y-0.5">
-                  <span className="block truncate font-medium">
-                    {p.full_name}
-                  </span>
-                  {(p.birth_year || p.death_year || p.birth_place) && (
-                    <span className="block truncate text-sm text-muted-foreground">
-                      {p.birth_year || p.death_year
-                        ? `${p.birth_year ?? "?"} – ${p.death_year ?? "?"}`
-                        : ""}
-                      {p.birth_place
-                        ? `${p.birth_year || p.death_year ? " · " : ""}${p.birth_place}`
-                        : ""}
+                <button
+                  type="button"
+                  onClick={() => open(p.id)}
+                  className="flex min-w-0 flex-1 items-start gap-3 p-3 text-left sm:flex-1"
+                >
+                  <PersonAvatar
+                    gender={p.gender}
+                    size={44}
+                    className={p.is_living ? "" : "opacity-80"}
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">
+                      {p.full_name}
                     </span>
-                  )}
-                  <span className="flex flex-wrap justify-end gap-1.5 pt-1">
-                    <Chip
-                      tone={p.gender === "M" ? "info" : "rose"}
-                      icon={<IconUser className="h-3 w-3" />}
-                    >
-                      {p.gender === "M" ? "Nam" : "Nữ"}
-                    </Chip>
-                    {p.children_count > 0 && (
-                      <Chip tone="teal" icon={<IconTree className="h-3 w-3" />}>
-                        {p.children_count} con
-                      </Chip>
-                    )}
-                    {p.is_living && <Chip tone="violet">Còn sống</Chip>}
-                    {p.hidden && (
+                    <span className="block text-sm text-muted-foreground">
+                      {meta}
+                    </span>
+                    {/* MỘT hàng chip dồn sang phải: nơi sinh · số con · trạng thái · ngày tạo (mọi thông tin phụ; như các danh sách khác của Đại gia phả). */}
+                    <span className="mt-1.5 flex flex-nowrap items-center justify-end gap-1.5 overflow-hidden">
+                      {p.birth_place && (
+                        <Chip
+                          tone="neutral"
+                          icon={<IconMapPin className="h-3 w-3" />}
+                        >
+                          {p.birth_place}
+                        </Chip>
+                      )}
+                      {p.children_count > 0 && (
+                        <Chip
+                          tone="teal"
+                          icon={<IconTree className="h-3 w-3" />}
+                        >
+                          {p.children_count} con
+                        </Chip>
+                      )}
+                      {p.is_living && <Chip tone="violet">Còn sống</Chip>}
+                      {p.hidden && (
+                        <Chip
+                          tone="danger"
+                          icon={<IconAlertTriangle className="h-3 w-3" />}
+                        >
+                          Đã ẩn
+                        </Chip>
+                      )}
+                      {!p.source && (
+                        <Chip
+                          tone="warning"
+                          icon={<IconAlertTriangle className="h-3 w-3" />}
+                        >
+                          Chưa kiểm chứng
+                        </Chip>
+                      )}
                       <Chip
-                        tone="danger"
-                        icon={<IconAlertTriangle className="h-3 w-3" />}
+                        tone="neutral"
+                        icon={<IconClock className="h-3 w-3" />}
                       >
-                        Đã ẩn
+                        {new Date(p.created_at).toLocaleDateString("vi-VN")}
                       </Chip>
-                    )}
-                    {!p.source && (
-                      <Chip
-                        tone="warning"
-                        icon={<IconAlertTriangle className="h-3 w-3" />}
-                      >
-                        Chưa kiểm chứng
-                      </Chip>
-                    )}
+                    </span>
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
+                </button>
+                <div className="-mt-1 flex items-center justify-end gap-0.5 px-3 pb-2 sm:mt-0 sm:shrink-0 sm:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => onPick(p.id)}
+                    aria-label={`Xem cây quanh ${p.full_name}`}
+                    title="Xem cây quanh người này"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
+                  >
+                    <IconTree className="h-4 w-4" />
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
 

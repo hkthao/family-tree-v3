@@ -48,8 +48,9 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /from "@\/pages\//,
       /from "@\/lib\/queries\//,
       /from "@\/hooks\/useClanContext"/,
-      // TreeGuide (bảng "Cách xem") được dùng chung có chủ ý để cây cộng đồng trông như cây 2D.
-      /from "@\/components\/tree\/(TreeOptionsPanel|FanChartView)"/,
+      // TreeGuide (bảng "Cách xem") và TreeOptionsPanel (ngăn kéo Tuỳ chọn, bỏ phần xuất) được dùng chung có chủ ý để
+      // cây Đại gia phả giống cây 2D.
+      /from "@\/components\/tree\/(FanChartView)"/,
     ];
     for (const f of featureFiles) {
       const src = read(f);
@@ -67,7 +68,9 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /^@\/lib\/familyChartAdapter$/, // chỉ kiểu F3Datum
       /^@\/lib\/tree\/cardColors$/,
       /^@\/lib\/tree\/tallCard$/,
-      /^@\/lib\/tree\/viewPrefs$/, // chỉ ĐỌC tuỳ chọn nền cây (phượng / rồng), dùng chung với cây 2D
+      /^@\/lib\/tree\/viewPrefs$/,
+      /^@\/lib\/tree\/nameFonts$/,
+      /^@\/lib\/tree\/useTreeOrientation$/, // chỉ ĐỌC tuỳ chọn nền cây (phượng / rồng), dùng chung với cây 2D
       /^@\/lib\/utils$/,
       /^\.\//,
       /^react/,

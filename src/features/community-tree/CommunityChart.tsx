@@ -4,14 +4,15 @@ import { IconMaximize, IconMinimize } from "@/components/icons";
 
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
-import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
+import type { TreeViewPrefs } from "@/lib/tree/viewPrefs";
 import type { F3Datum } from "@/lib/familyChartAdapter";
+import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
+import { nameFontFamily } from "@/lib/tree/nameFonts";
 import {
-  applyCardColor,
-  cardRole,
-  readCardColors,
-} from "@/lib/tree/cardColors";
-import { titleCaseName } from "@/lib/tree/tallCard";
+  layoutTallText,
+  tallMetrics,
+  titleCaseName,
+} from "@/lib/tree/tallCard";
 
 import "family-chart/styles/family-chart.css";
 
@@ -51,22 +52,35 @@ async function loadF3() {
   return f3Module;
 }
 
-const CARD_W = 248;
-const CARD_H = 64;
+/** Cỡ thẻ ngang; thẻ dọc lấy từ tallMetrics (cùng bố cục với cây 2D). */
+const WIDE_W = 248;
+const WIDE_H = 64;
 
 export function CommunityChart({
   data,
   focal,
   onPick,
   orientation = "vertical",
+  prefs,
 }: {
   data: F3Datum[];
   focal: string;
   onPick: (id: string) => void;
   orientation?: "vertical" | "horizontal";
+  /** Tuỳ chọn hiển thị (nền, khung, kiểu thẻ, ảnh, font, avatar, màu thẻ, đường nối) — trang giữ MỘT bản dùng chung với ngăn kéo Tuỳ chọn. */
+  prefs: TreeViewPrefs;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { backdrop } = useTreeViewPrefs();
+  const {
+    backdrop,
+    cardLayout,
+    cardAvatar,
+    cardFrame,
+    nameFont,
+    avatarStyle,
+    cardColors,
+    linkMode,
+  } = prefs;
   const chartRef = useRef<F3Like | null>(null);
   // Toàn màn hình bằng lớp phủ CSS (không dùng Fullscreen API vì iOS Safari không hỗ trợ) — như cây 2D.
   const [full, setFull] = useState(false);
@@ -114,6 +128,28 @@ export function CommunityChart({
     let linkObserver: MutationObserver | null = null;
     let linkRaf = 0;
 
+    const tall = cardLayout === "tall";
+    const tm = tallMetrics(
+      data.map((d) => String(d.data["full name"] ?? "")),
+      { showAvatar: cardAvatar },
+    );
+    const CARD_W = tall ? tm.w : WIDE_W;
+    const CARD_H = tall ? tm.h : WIDE_H;
+    // Avatar theo kiểu đã chọn (Hoàng gia / Cổ điển); nút gốc ảo giữ ảnh riêng.
+    const shown: F3Datum[] = data.map((d) => {
+      const g = d.data.gender as string;
+      if (g !== "M" && g !== "F") return d;
+      const avatar =
+        avatarStyle === "classic"
+          ? g === "M"
+            ? "/avatars/male.png"
+            : "/avatars/female.png"
+          : g === "M"
+            ? "/avatars/male-royal.svg"
+            : "/avatars/female-royal.svg";
+      return { ...d, data: { ...d.data, avatar } as F3Datum["data"] };
+    });
+
     (async () => {
       const f3 = await loadF3();
       if (disposed) return;
@@ -123,11 +159,11 @@ export function CommunityChart({
           f3 as unknown as {
             createChart: (el: HTMLElement, d: unknown) => F3Like;
           }
-        ).createChart(node, data);
+        ).createChart(node, shown);
         chartRef.current = chart;
         chart.setSingleParentEmptyCard(false);
         const card = chart.setCardSvg?.();
-        const colors = readCardColors();
+        const colors = cardColors;
 
         card
           ?.setCardDisplay([
@@ -142,16 +178,29 @@ export function CommunityChart({
               return `${b} - ${dd}`;
             },
           ])
-          .setCardDim({
-            w: CARD_W,
-            h: CARD_H,
-            text_x: 64,
-            text_y: 18,
-            img_w: 50,
-            img_h: 50,
-            img_x: 8,
-            img_y: 7,
-          })
+          .setCardDim(
+            tall
+              ? {
+                  w: tm.w,
+                  h: tm.h,
+                  text_x: tm.textX,
+                  text_y: tm.nameTop,
+                  img_w: 50,
+                  img_h: 50,
+                  img_x: tm.imgX,
+                  img_y: tm.imgY,
+                }
+              : {
+                  w: CARD_W,
+                  h: CARD_H,
+                  text_x: 64,
+                  text_y: 18,
+                  img_w: 50,
+                  img_h: 50,
+                  img_x: 8,
+                  img_y: 7,
+                },
+          )
           .setOnCardClick((_e, d) => {
             if (d.data?.id) pickRef.current(d.data.id);
           })
@@ -164,13 +213,64 @@ export function CommunityChart({
             );
             // Người bị ẩn: thẻ mờ đi (nội dung đã được che từ server).
             this.style.opacity = fields["hidden"] === true ? "0.5" : "";
-            // Tên dài tự thu nhỏ để không tràn thẻ.
-            const name = this.querySelector<SVGTSpanElement>(
-              ".card-text text tspan",
+            const tspans = Array.from(
+              this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );
-            if (name) {
-              const len = (name.textContent ?? "").length;
-              name.style.fontSize = len > 24 ? "11px" : len > 19 ? "12px" : "";
+            if (tall) {
+              // Thẻ dọc: mỗi tiếng tên một dòng, năm ở đáy (dùng chung bố cục với cây 2D).
+              if (!cardAvatar) this.querySelector(".card_image")?.remove();
+              layoutTallText(tspans, String(fields["full name"] ?? ""), tm);
+            } else {
+              // Tên dài tự thu nhỏ để không tràn thẻ.
+              const name = tspans[0];
+              if (name) {
+                const len = (name.textContent ?? "").length;
+                name.style.fontSize =
+                  len > 24 ? "11px" : len > 19 ? "12px" : "";
+              }
+            }
+            // Khung thẻ: "Hoàng gia" = viền vàng + chỉ trong + góc chạm (như cây 2D); "Đơn giản" = giữ nguyên.
+            const rect = this.querySelector(".card-body rect");
+            this.querySelector(".card-body .card-inner-line")?.remove();
+            this.querySelector(".card-body .card-corners")?.remove();
+            if (rect && cardFrame !== "simple") {
+              const NS = "http://www.w3.org/2000/svg";
+              rect.setAttribute("rx", "4");
+              rect.setAttribute("ry", "4");
+              rect.setAttribute("stroke", "#B8862A");
+              rect.setAttribute("stroke-width", "1.2");
+              const line = document.createElementNS(NS, "rect");
+              line.setAttribute("class", "card-inner-line");
+              line.setAttribute("x", "3");
+              line.setAttribute("y", "3");
+              line.setAttribute("width", String(CARD_W - 6));
+              line.setAttribute("height", String(CARD_H - 6));
+              line.setAttribute("rx", "2");
+              line.setAttribute("fill", "none");
+              line.setAttribute("stroke", "#D4A94A");
+              line.setAttribute("stroke-width", "0.6");
+              line.setAttribute("opacity", "0.4");
+              line.setAttribute("pointer-events", "none");
+              rect.parentNode?.insertBefore(line, rect.nextSibling);
+              const L = 7;
+              const o = 3;
+              const corners = document.createElementNS(NS, "path");
+              corners.setAttribute("class", "card-corners");
+              corners.setAttribute(
+                "d",
+                [
+                  `M${o} ${o + L}V${o}H${o + L}`,
+                  `M${o} ${CARD_H - o - L}V${CARD_H - o}H${o + L}`,
+                  `M${CARD_W - o - L} ${o}H${CARD_W - o}V${o + L}`,
+                  `M${CARD_W - o - L} ${CARD_H - o}H${CARD_W - o}V${CARD_H - o - L}`,
+                ].join(""),
+              );
+              corners.setAttribute("fill", "none");
+              corners.setAttribute("stroke", "#D4A94A");
+              corners.setAttribute("stroke-width", "1.4");
+              corners.setAttribute("stroke-linecap", "round");
+              corners.setAttribute("pointer-events", "none");
+              line.parentNode?.insertBefore(corners, line.nextSibling);
             }
             // Nút "+N": còn con / cha mẹ chưa tải (bấm thẻ để xem sâu hơn).
             this.querySelector(".community-more")?.remove();
@@ -200,15 +300,21 @@ export function CommunityChart({
         chart.setTransitionTime(200);
         if (orientation === "horizontal") {
           chart.setOrientationHorizontal?.();
-          chart.setCardXSpacing(300).setCardYSpacing(92);
+          chart
+            .setCardXSpacing(tall ? CARD_W + 40 : 300)
+            .setCardYSpacing(tall ? CARD_H + 20 : 92);
         } else {
           chart.setOrientationVertical?.();
-          chart.setCardXSpacing(292).setCardYSpacing(152);
+          chart
+            .setCardXSpacing(tall ? CARD_W + 22 : 292)
+            .setCardYSpacing(tall ? CARD_H + 58 : 152);
         }
         // Nhánh độc lập treo dưới cặp gốc (chưa nối được bằng quan hệ thật): đường nối nét đứt.
         // family-chart không có hook cho đường nối, nên chỉnh SVG sau khi vẽ (cùng cách với cây 2D): mỗi path.link có
         // __data__ = {spouse?, source, target}, người con là đầu KHÔNG phải mảng cha-mẹ.
-        const dashLinks = () => {
+        const styleLinks = () => {
+          const dark = document.documentElement.classList.contains("dark");
+          const MARRIAGE = dark ? "#D24545" : "#9B3535";
           node
             .querySelectorAll<SVGPathElement>(".links_view .link")
             .forEach((p) => {
@@ -221,20 +327,41 @@ export function CommunityChart({
                   };
                 }
               ).__data__;
-              if (!d || d.spouse) return;
+              if (!d) return;
+              if (d.spouse) {
+                p.style.stroke = MARRIAGE;
+                return;
+              }
+              const parents = Array.isArray(d.source)
+                ? d.source
+                : Array.isArray(d.target)
+                  ? d.target
+                  : [];
               const child = Array.isArray(d.source) ? d.target : d.source;
-              const unlinked = (
+              const cd = (
                 child as
-                  { data?: { data?: { unlinked?: boolean } } } | undefined
-              )?.data?.data?.unlinked;
-              p.style.strokeDasharray = unlinked ? "7 6" : "";
+                  | {
+                      data?: { data?: { unlinked?: boolean; gender?: string } };
+                    }
+                  | undefined
+              )?.data?.data;
+              p.style.stroke = linkColor({
+                mode: linkMode,
+                dark,
+                childGender: cd?.gender,
+                familyKey: (parents as { data?: { id?: string } }[])
+                  .map((x) => x?.data?.id ?? "")
+                  .sort()
+                  .join("+"),
+              });
+              p.style.strokeDasharray = cd?.unlinked ? "7 6" : "";
             });
         };
         const linksView = node.querySelector(".links_view");
         if (linksView) {
           linkObserver = new MutationObserver(() => {
             if (linkRaf) cancelAnimationFrame(linkRaf);
-            linkRaf = requestAnimationFrame(dashLinks);
+            linkRaf = requestAnimationFrame(styleLinks);
           });
           linkObserver.observe(linksView, { childList: true });
         }
@@ -251,7 +378,17 @@ export function CommunityChart({
       if (linkRaf) cancelAnimationFrame(linkRaf);
       node.innerHTML = "";
     };
-  }, [data, focal, orientation]);
+  }, [
+    data,
+    focal,
+    orientation,
+    cardLayout,
+    cardAvatar,
+    cardFrame,
+    avatarStyle,
+    cardColors,
+    linkMode,
+  ]);
 
   const btn =
     "inline-flex h-9 w-9 items-center justify-center rounded-md border bg-card/90 text-lg font-medium text-foreground shadow-sm backdrop-blur-sm hover:border-primary hover:bg-card";
@@ -275,11 +412,16 @@ export function CommunityChart({
               "--male-color": "var(--tree-card-male)",
               "--female-color": "var(--tree-card-female)",
               "--genderless-color": "var(--tree-card-genderless)",
+              "--tree-name-font": nameFontFamily(nameFont),
             } as React.CSSProperties
           }
         />
         {/* Cách xem: cùng bảng hướng dẫn + chú thích màu với cây 2D. */}
-        <TreeGuide cardColors={readCardColors()} clickAction="menu" />
+        <TreeGuide
+          cardColors={cardColors}
+          linkMode={linkMode}
+          clickAction="menu"
+        />
         <div className="absolute right-2 top-2 z-10 flex flex-col items-end gap-1">
           <button
             type="button"

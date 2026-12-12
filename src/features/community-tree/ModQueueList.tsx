@@ -3,8 +3,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
-import { IconAlertTriangle, IconShield, IconUser } from "@/components/icons";
-import { IconTile } from "@/components/IconTile";
+import { IconAlertTriangle, IconClock, IconShield } from "@/components/icons";
+import { PersonAvatar } from "@/components/PersonAvatar";
 import { Pagination } from "@/components/Pagination";
 
 import { getModQueue } from "./api";
@@ -47,10 +47,7 @@ export function ModQueueList({
                 onClick={() => onPick(p)}
                 className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
               >
-                <IconTile
-                  icon={IconUser}
-                  tone={p.has_living ? "danger" : "warning"}
-                />
+                <PersonAvatar gender={p.gender} size={44} />
                 <span className="min-w-0 flex-1 space-y-0.5">
                   <span className="block truncate font-medium">
                     {p.full_name}
@@ -58,7 +55,7 @@ export function ModQueueList({
                   <span className="block truncate text-sm text-muted-foreground">
                     {p.reasons.map((r) => REPORT_REASON_LABEL[r]).join(" · ")}
                   </span>
-                  <span className="flex flex-wrap justify-end gap-1.5 pt-1">
+                  <span className="flex flex-nowrap justify-end gap-1.5 overflow-hidden pt-1">
                     <Chip
                       tone="danger"
                       icon={<IconAlertTriangle className="h-3 w-3" />}
@@ -67,6 +64,12 @@ export function ModQueueList({
                     </Chip>
                     <Chip tone={p.hidden ? "warning" : "neutral"}>
                       {p.hidden ? "Đang ẩn" : "Đang hiện"}
+                    </Chip>
+                    <Chip
+                      tone="neutral"
+                      icon={<IconClock className="h-3 w-3" />}
+                    >
+                      {new Date(p.last_report_at).toLocaleDateString("vi-VN")}
                     </Chip>
                   </span>
                 </span>

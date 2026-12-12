@@ -63,11 +63,15 @@ const ids = (sections: DrawerSection[]) => sections.map((s) => s.id);
 describe("buildSections — nhóm Quản trị hệ thống", () => {
   it("nhóm Chung không còn mục quản trị nào", () => {
     const global = build({ profile: admin }).find((x) => x.id === "global")!;
-    expect(global.items.filter((i) => i.to.startsWith("/admin"))).toHaveLength(0);
+    expect(global.items.filter((i) => i.to.startsWith("/admin"))).toHaveLength(
+      0,
+    );
   });
 
   it("admin thấy MỘT nhóm quản trị hệ thống chỉ có MỘT mục dẫn vào trang hub /admin (các màn con đã nằm ở hub)", () => {
-    const group = build({ profile: admin }).find((x) => x.id === "platform-admin")!;
+    const group = build({ profile: admin }).find(
+      (x) => x.id === "platform-admin",
+    )!;
     expect(group).toBeDefined();
     expect(group.items.map((i) => i.to)).toEqual(["/admin"]);
     // Không liệt kê lại từng màn quản trị ở menu trái.
@@ -76,7 +80,9 @@ describe("buildSections — nhóm Quản trị hệ thống", () => {
   });
 
   it("mục quản trị sáng ở mọi trang con /admin/*", () => {
-    const group = build({ profile: admin }).find((x) => x.id === "platform-admin")!;
+    const group = build({ profile: admin }).find(
+      (x) => x.id === "platform-admin",
+    )!;
     expect(sectionHasPath(group, "/admin")).toBe(true);
     expect(sectionHasPath(group, "/admin/nguoi-dung")).toBe(true);
     expect(sectionHasPath(group, "/clans")).toBe(false);
@@ -90,7 +96,9 @@ describe("buildSections — nhóm Quản trị hệ thống", () => {
   });
 
   it("nhóm quản trị chỉ có một mục nên không gập", () => {
-    const group = build({ profile: admin }).find((x) => x.id === "platform-admin")!;
+    const group = build({ profile: admin }).find(
+      (x) => x.id === "platform-admin",
+    )!;
     expect(group.collapsible).toBe(false);
   });
 
@@ -102,7 +110,9 @@ describe("buildSections — nhóm Quản trị hệ thống", () => {
 
   it("người thường không thấy nhóm quản trị", () => {
     expect(ids(build({ profile: normal }))).not.toContain("platform-admin");
-    const all = build({ profile: normal }).flatMap((x) => x.items.map((i) => i.to));
+    const all = build({ profile: normal }).flatMap((x) =>
+      x.items.map((i) => i.to),
+    );
     expect(all.some((t) => t.startsWith("/admin"))).toBe(false);
   });
 });
@@ -128,7 +138,8 @@ describe("buildSections — nhóm của dòng họ", () => {
     expect(ids_).toContain("clan-community");
     expect(ids_).toContain("clan-work");
     // Các nhóm cũ không còn tồn tại.
-    for (const old of ["clan-culture", "clan-money", "clan-admin"]) expect(ids_).not.toContain(old);
+    for (const old of ["clan-culture", "clan-money", "clan-admin"])
+      expect(ids_).not.toContain(old);
 
     const community = s.find((x) => x.id === "clan-community")!;
     expect(community.items.map((i) => i.label)).toEqual([
@@ -152,7 +163,9 @@ describe("buildSections — nhóm của dòng họ", () => {
 
   it("trang 'Công cụ' trung gian đã bỏ: công cụ trải thẳng vào MỘT nhóm 'Công cụ & Quản trị'", () => {
     const s = build();
-    expect(s.flatMap((x) => x.items.map((i) => i.to))).not.toContain("/clans/c1/tools");
+    expect(s.flatMap((x) => x.items.map((i) => i.to))).not.toContain(
+      "/clans/c1/tools",
+    );
     // Không còn nhóm công cụ riêng — gộp một nhóm cho gọn.
     expect(ids(s)).not.toContain("clan-tools-lookup");
     expect(ids(s)).not.toContain("clan-tools-data");
@@ -171,9 +184,15 @@ describe("buildSections — nhóm của dòng họ", () => {
 
   it("người chỉ xem thấy mục Dữ liệu với tab Cần bổ sung / Nhật ký nhưng KHÔNG thấy nhập & gộp trùng", () => {
     const viewer = { ...clan, myRole: "viewer" } as unknown as ClanDetail;
-    const items = build({ clan: viewer }).find((x) => x.id === "clan-work")!.items;
+    const items = build({ clan: viewer }).find(
+      (x) => x.id === "clan-work",
+    )!.items;
     expect(items.map((i) => i.label)).toEqual(["Dữ liệu"]);
-    expect(items[0].tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "thong-ke", "nhat-ky"]);
+    expect(items[0].tabs!.map((tab) => tab.id)).toEqual([
+      "can-bo-sung",
+      "thong-ke",
+      "nhat-ky",
+    ]);
     // Người ngoài (không phải thành viên) không có công cụ nào.
     const outsider = { ...clan, myRole: null } as unknown as ClanDetail;
     expect(ids(build({ clan: outsider }))).not.toContain("clan-work");
@@ -181,9 +200,18 @@ describe("buildSections — nhóm của dòng họ", () => {
 
   it("người biên tập (không phải admin) thấy nhập & dọn dữ liệu nhưng không thấy mục quản trị", () => {
     const editor = { ...clan, myRole: "editor" } as unknown as ClanDetail;
-    const items = build({ clan: editor }).find((x) => x.id === "clan-work")!.items;
+    const items = build({ clan: editor }).find(
+      (x) => x.id === "clan-work",
+    )!.items;
     const du = items.find((i) => i.label === "Dữ liệu")!;
-    expect(du.tabs!.map((tab) => tab.id)).toEqual(["can-bo-sung", "thong-ke", "nhap-excel", "nhap-gedcom", "gop-trung", "nhat-ky"]);
+    expect(du.tabs!.map((tab) => tab.id)).toEqual([
+      "can-bo-sung",
+      "thong-ke",
+      "nhap-excel",
+      "nhap-gedcom",
+      "gop-trung",
+      "nhat-ky",
+    ]);
     expect(items.map((i) => i.label)).not.toContain("Cài đặt dòng họ");
   });
 
@@ -196,7 +224,9 @@ describe("buildSections — nhóm của dòng họ", () => {
   });
 
   it("badge việc cần làm và liên kết chờ nằm trong nhóm Công cụ & Quản trị", () => {
-    const work = build({ todo: 3, inlaw: 2 }).find((s) => s.id === "clan-work")!;
+    const work = build({ todo: 3, inlaw: 2 }).find(
+      (s) => s.id === "clan-work",
+    )!;
     const byLabel = (l: string) => work.items.find((i) => i.label === l)!;
     expect(byLabel("Dữ liệu").badge).toBeTruthy();
     expect(byLabel("Liên kết dòng họ").badge).toBe(2);
@@ -213,15 +243,46 @@ describe("buildSections — nhóm của dòng họ", () => {
     ]);
   });
 
-  it("Đại gia phả: chỉ admin hệ thống thấy mục menu khi chưa mở cho mọi người (đặt ngay sau mục đầu)", () => {
-    const labels = (profile?: MyProfile | null) =>
-      build({ profile }).find((s) => s.id === "global")!.items.map((i) => i.label);
-    expect(labels()).not.toContain("Đại gia phả");
-    expect(labels(admin).slice(0, 3)).toEqual([
-      "Tất cả dòng họ",
-      "Đại gia phả",
-      "Thông báo & cập nhật",
+  it("Đại gia phả: nhóm menu riêng (gập được), chỉ admin hệ thống thấy khi chưa mở cho mọi người", () => {
+    const dgp = (profile?: MyProfile | null) =>
+      build({ profile }).find((s) => s.id === "dai-gia-pha");
+    expect(dgp()).toBeUndefined();
+    const g = dgp(admin)!;
+    expect(g.label).toBe("Đại gia phả");
+    expect(g.collapsible).not.toBe(false);
+    expect(g.items.map((i) => i.label)).toEqual([
+      "Cây",
+      "Danh bạ",
+      "Các nhánh",
+      "Bảng hoạt động",
+      "Thông báo",
+      "Hàng chờ xử lý",
     ]);
+    // mỗi mục con là một cách xem (?xem=…); "Cây" là mặc định
+    expect(g.items.map((i) => i.to)).toEqual([
+      "/dai-gia-pha?xem=cay",
+      "/dai-gia-pha?xem=danhba",
+      "/dai-gia-pha?xem=nhanh",
+      "/dai-gia-pha?xem=hoatdong",
+      "/dai-gia-pha?xem=thongbao",
+      "/dai-gia-pha?xem=xuly",
+    ]);
+    // không còn mục "Đại gia phả" lẻ trong nhóm Chung
+    expect(
+      build({ profile: admin })
+        .find((s) => s.id === "global")!
+        .items.map((i) => i.label),
+    ).not.toContain("Đại gia phả");
+  });
+
+  it("mục con Đại gia phả sáng đúng theo ?xem= (vắng = Cây)", () => {
+    const at = (search: string) => (to: string) =>
+      isItemActive(to, { pathname: "/dai-gia-pha", search }, true);
+    expect(at("")("/dai-gia-pha?xem=cay")).toBe(true);
+    expect(at("")("/dai-gia-pha?xem=danhba")).toBe(false);
+    expect(at("?xem=danhba")("/dai-gia-pha?xem=danhba")).toBe(true);
+    expect(at("?xem=danhba")("/dai-gia-pha?xem=cay")).toBe(false);
+    expect(at("?xem=cay&p=abc")("/dai-gia-pha?xem=cay")).toBe(true);
   });
 
   it("hai nhóm của dòng họ đều mở sẵn", () => {
@@ -243,7 +304,15 @@ describe("buildSections — nhóm của dòng họ", () => {
     const viewer = { ...clan, myRole: "viewer" } as unknown as ClanDetail;
     const work = build({ clan: viewer }).find((x) => x.id === "clan-work")!;
     const labels = work.items.map((i) => i.label);
-    for (const adminOnly of ["Thành viên", "Liên kết dòng họ", "Xuất QR cá nhân", "Xuất / nhập dữ liệu", "Chia sẻ", "Cài đặt dòng họ", "Kết nối AI"]) {
+    for (const adminOnly of [
+      "Thành viên",
+      "Liên kết dòng họ",
+      "Xuất QR cá nhân",
+      "Xuất / nhập dữ liệu",
+      "Chia sẻ",
+      "Cài đặt dòng họ",
+      "Kết nối AI",
+    ]) {
       expect(labels).not.toContain(adminOnly);
     }
   });
@@ -302,7 +371,11 @@ describe("sectionBadge", () => {
 
   it("không có việc gì thì không hiện badge rỗng", () => {
     expect(
-      sectionBadge({ id: "x", label: "X", items: [{ to: "/a", label: "A", icon: null }] }),
+      sectionBadge({
+        id: "x",
+        label: "X",
+        items: [{ to: "/a", label: "A", icon: null }],
+      }),
     ).toBeUndefined();
   });
 });
@@ -336,15 +409,18 @@ describe("isTabActive", () => {
   const loc = (pathname: string, search: string) => ({ pathname, search });
 
   it("đúng MỘT tab quản trị sáng, không phải cả bốn", () => {
-    expect(isTabActive("/admin?tab=users", loc("/admin", "?tab=users"))).toBe(true);
-    expect(isTabActive("/admin?tab=clans", loc("/admin", "?tab=users"))).toBe(false);
+    expect(isTabActive("/admin?tab=users", loc("/admin", "?tab=users"))).toBe(
+      true,
+    );
+    expect(isTabActive("/admin?tab=clans", loc("/admin", "?tab=users"))).toBe(
+      false,
+    );
   });
 
   it("mục không có query thì để NavLink tự lo", () => {
     expect(isTabActive("/clans", loc("/clans", ""))).toBe(false);
   });
 });
-
 
 describe("useCollapsedSections", () => {
   const closed: DrawerSection = {
@@ -392,7 +468,10 @@ describe("useCollapsedSections", () => {
 
   it("đang xem trang trong nhóm thì nhóm tự mở, kể cả khi lần trước đã gập", () => {
     // Gập từ trước (đã lưu), rồi VÀO một trang của nhóm đó → nhóm mở để menu còn sáng chỗ đang xem.
-    localStorage.setItem("drawer:sections", JSON.stringify({ "clan-money": false }));
+    localStorage.setItem(
+      "drawer:sections",
+      JSON.stringify({ "clan-money": false }),
+    );
     const { result } = renderHook(() => useCollapsedSections("/clans/c1/fund"));
     expect(result.current.isOpen(closed)).toBe(true);
   });
@@ -425,9 +504,12 @@ describe("useCollapsedSections", () => {
         { to: "/clans/c1/tree", label: "Cây gia phả", icon: null },
       ],
     };
-    const { result, rerender } = renderHook(({ p }) => useCollapsedSections(p), {
-      initialProps: { p: "/clans/c1" },
-    });
+    const { result, rerender } = renderHook(
+      ({ p }) => useCollapsedSections(p),
+      {
+        initialProps: { p: "/clans/c1" },
+      },
+    );
     act(() => result.current.toggle(core));
     expect(result.current.isOpen(core)).toBe(false);
     rerender({ p: "/clans/c1/tree" });
@@ -452,7 +534,6 @@ describe("useCollapsedSections", () => {
     expect(result.current.isOpen(open)).toBe(true);
   });
 });
-
 
 describe("pathForLegacyTab", () => {
   /**
@@ -481,7 +562,6 @@ describe("pathForLegacyTab", () => {
   });
 });
 
-
 const lastItem = (d: DrawerSection[]) => d[0].items[d[0].items.length - 1]; // mục hub: cuối nhóm lõi
 
 describe("menu trái rút gọn + trang hub", () => {
@@ -492,7 +572,9 @@ describe("menu trái rút gọn + trang hub", () => {
     expect(drawer[0].id).toBe("clan-core");
     const core = sections.find((x) => x.id === "clan-core")!;
     expect(drawer[0].items).toHaveLength(core.items.length + 1);
-    expect(drawer[0].items[drawer[0].items.length - 1]?.to).toBe(menuHubPath("c1"));
+    expect(drawer[0].items[drawer[0].items.length - 1]?.to).toBe(
+      menuHubPath("c1"),
+    );
   });
 
   it("mục hub mang badge TỔNG của các nhóm đã gập vào (việc cần làm + liên kết chờ)", () => {
@@ -506,20 +588,42 @@ describe("menu trái rút gọn + trang hub", () => {
     const hub = lastItem(toDrawerSections(sections, "c1"));
     expect(hub.alsoActive).toContain("/clans/c1/graves");
     expect(hub.alsoActive).toContain("/clans/c1/settings");
-    expect(isItemActive(hub.to, { pathname: "/clans/c1/graves/x", search: "" }, false, hub.alsoActive)).toBe(true);
-    expect(isItemActive(hub.to, { pathname: "/clans/c1/tree", search: "" }, false, hub.alsoActive)).toBe(false);
+    expect(
+      isItemActive(
+        hub.to,
+        { pathname: "/clans/c1/graves/x", search: "" },
+        false,
+        hub.alsoActive,
+      ),
+    ).toBe(true);
+    expect(
+      isItemActive(
+        hub.to,
+        { pathname: "/clans/c1/tree", search: "" },
+        false,
+        hub.alsoActive,
+      ),
+    ).toBe(false);
   });
 
   it("thứ tự menu trái: Gia phả → Chung → Quản trị hệ thống; Chung và Quản trị không bị tính vào hub", () => {
     const sections = build({ profile: admin, todo: 3 });
     const drawer = toDrawerSections(sections, "c1");
-    expect(drawer.map((x) => x.id)).toEqual(["clan-core", "global", "platform-admin"]);
+    // "Đại gia phả" (chỉ admin thấy khi chưa mở cho mọi người) là nhóm của menu trái, đứng sau "Chung", không bị tính vào hub.
+    expect(drawer.map((x) => x.id)).toEqual([
+      "clan-core",
+      "global",
+      "dai-gia-pha",
+      "platform-admin",
+    ]);
     const hub = lastItem(drawer);
     expect(hub.alsoActive?.some((p) => p.startsWith("/admin"))).toBe(false);
     expect(hub.alsoActive).not.toContain("/announcements");
     expect(hub.alsoActive).not.toContain("/docs");
     // người thường không có nhóm quản trị
-    expect(toDrawerSections(build({ profile: normal }), "c1").map((x) => x.id)).toEqual(["clan-core", "global"]);
+    expect(
+      toDrawerSections(build({ profile: normal }), "c1").map((x) => x.id),
+    ).toEqual(["clan-core", "global"]);
   });
 
   it("ngoài dòng họ (không có nhóm lõi) thì giữ nguyên danh sách đầy đủ", () => {
@@ -531,9 +635,16 @@ describe("menu trái rút gọn + trang hub", () => {
     const sections = build({ profile: admin });
     const all = sections.flatMap((x) => x.items.map((i) => i.to)).sort();
     const drawer = toDrawerSections(sections, "c1");
-    const inDrawer = drawer.flatMap((x) => x.items.map((i) => i.to)).filter((p) => p !== menuHubPath("c1"));
+    const inDrawer = drawer
+      .flatMap((x) => x.items.map((i) => i.to))
+      .filter((p) => p !== menuHubPath("c1"));
     const inHub = sections
-      .filter((x) => !["clan-core", "global", "platform-admin"].includes(x.id))
+      .filter(
+        (x) =>
+          !["clan-core", "global", "dai-gia-pha", "platform-admin"].includes(
+            x.id,
+          ),
+      )
       .flatMap((x) => x.items.map((i) => i.to));
     expect([...inDrawer, ...inHub].sort()).toEqual(all);
   });
