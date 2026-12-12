@@ -7,6 +7,7 @@ import {
   type TurnstileApi,
 } from "@/lib/turnstile";
 
+import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 
 export interface TurnstileHandle {
@@ -49,6 +50,10 @@ export const TurnstileWidget = forwardRef<
       idRef.current = api.render(box.current, {
         sitekey: turnstileSiteKey(),
         appearance: "interaction-only",
+        // Theo theme của APP (class `dark` trên <html>), không theo hệ điều hành; giãn bằng ô nhập.
+        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+        size: "flexible",
+        language: i18n.locale === "en" ? "en" : "vi",
         callback: (tok) => cb.current(tok),
         "expired-callback": () => cb.current(null),
         "error-callback": () => cb.current(null),
@@ -64,7 +69,7 @@ export const TurnstileWidget = forwardRef<
   if (!turnstileEnabled()) return null;
   return (
     <div>
-      <div ref={box} className="flex justify-center" />
+      <div ref={box} className="w-full overflow-hidden rounded-md" />
       {blocked && (
         <p className="text-sm text-destructive">
           {t`Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google.`}

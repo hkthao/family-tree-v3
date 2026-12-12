@@ -13,6 +13,11 @@ export type TurnstileApi = {
     opts: {
       sitekey: string;
       appearance?: "always" | "execute" | "interaction-only";
+      theme?: "auto" | "light" | "dark";
+      /** Ngôn ngữ chữ trong ô ("vi", "en"…). */
+      language?: string;
+      /** `flexible` = giãn theo bề ngang khung chứa (tối thiểu 300px) để khớp ô nhập. */
+      size?: "normal" | "flexible" | "compact";
       callback: (token: string) => void;
       "expired-callback"?: () => void;
       "error-callback"?: () => void;
