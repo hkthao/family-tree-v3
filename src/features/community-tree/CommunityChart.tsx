@@ -53,6 +53,24 @@ async function loadF3() {
   return f3Module;
 }
 
+const PAREN = /^(.*?)\s*\(([^)]*)\)\s*$/;
+const norm = (x: string) => x.trim().toLocaleLowerCase("vi");
+
+/** Tên hiện trên thẻ: bỏ phần ngoặc lặp lại tên ("Lang Liêu (Lang Liêu)"); nút thời đại bỏ luôn khoảng năm (đã nằm ở dòng phụ). */
+function shownName(f: Record<string, unknown>): string {
+  const raw = String(f["full name"] ?? "");
+  const m = PAREN.exec(raw);
+  if (!m) return raw;
+  if (f["is_era"] === true || norm(m[1]) === norm(m[2])) return m[1];
+  return raw;
+}
+
+/** Dòng phụ của nút thời đại: khoảng năm trong ngoặc của tên, không có thì "Từ năm …". */
+function eraRange(f: Record<string, unknown>): string {
+  const m = PAREN.exec(String(f["full name"] ?? ""));
+  return m ? m[2] : String(f["birthday"] ?? "");
+}
+
 /** Cỡ thẻ ngang; thẻ dọc lấy từ tallMetrics (cùng bố cục với cây 2D). */
 const WIDE_W = 248;
 const WIDE_H = 64;
@@ -175,15 +193,17 @@ export function CommunityChart({
           ?.setCardDisplay([
             // Hàm hiển thị nhận DATUM ngoài {id, data, rels}; các trường nằm ở d.data.
             (d: { data?: Record<string, unknown> }) =>
-              titleCaseName(String(d.data?.["full name"] ?? "")),
+              titleCaseName(shownName(d.data ?? {})),
             (d: { data?: Record<string, unknown> }) => {
               const f = d.data ?? {};
               if (f["is_virtual_root"]) return "Mọi nhánh bắt đầu từ đây";
               // Nút thời đại: chỉ hiện "Từ năm …", không có cặp năm sinh – mất.
-              if (f["is_era"]) return String(f["birthday"] ?? "");
-              const b = (f["birthday"] as string) || "?";
-              const dd = (f["death_year"] as string) || "?";
-              return `${b} - ${dd}`;
+              if (f["is_era"]) return eraRange(f);
+              const b = (f["birthday"] as string) || "";
+              const dd = (f["death_year"] as string) || "";
+              // Chưa rõ cả hai năm thì để trống (không "? - ?").
+              if (!b && !dd) return "";
+              return `${b || "?"} - ${dd || "?"}`;
             },
           ])
           .setCardDim(
@@ -225,76 +245,41 @@ export function CommunityChart({
               this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );
             const isEra = fields["is_era"] === true;
-            this.querySelector(".era-band")?.remove();
+            const eraChip = this.querySelector(".era-chip");
+            eraChip?.remove();
             if (isEra) {
-              // Nút thời đại: KHÔNG dùng thẻ. Ẩn thẻ gốc (bị cắt theo khung thẻ) và vẽ một dải nhãn riêng ngay giữa nút,
-              // nằm ngoài khung cắt: "Nhà Trần · từ năm 1225".
-              const NS = "http://www.w3.org/2000/svg";
-              const card = this.querySelector<SVGElement>(".card");
-              if (card) card.style.visibility = "hidden";
-              // Tên + khoảng năm tách hai phần; tên xuống dòng theo bề rộng cột để dải không đè lên thẻ bên cạnh.
-              const raw = String(fields["full name"] ?? "");
-              const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(raw);
-              const nameText = m ? m[1] : raw;
-              const range = m ? m[2] : String(fields["birthday"] ?? "");
-              const cw = tall ? tm.w : CARD_W;
-              const maxChars = Math.max(7, Math.floor((cw - 10) / 7.2));
-              const lines: string[] = [];
-              let cur = "";
-              for (const word of nameText.split(/\s+/)) {
-                if (cur && (cur + " " + word).length > maxChars) {
-                  lines.push(cur);
-                  cur = word;
-                } else cur = cur ? cur + " " + word : word;
+              // Nút thời đại giữ kiểu thẻ thường, chỉ thêm chip "Triều đại" ở đầu thẻ cho khỏi nhầm với người.
+              this.querySelector(".card_image")?.remove();
+              const body = this.querySelector(".card-body");
+              if (body) {
+                const NS = "http://www.w3.org/2000/svg";
+                const g = document.createElementNS(NS, "g");
+                g.setAttribute("class", "era-chip");
+                g.setAttribute("pointer-events", "none");
+                const w = 58;
+                const rr = document.createElementNS(NS, "rect");
+                rr.setAttribute("x", String((CARD_W - w) / 2));
+                rr.setAttribute("y", "8");
+                rr.setAttribute("width", String(w));
+                rr.setAttribute("height", "17");
+                rr.setAttribute("rx", "8.5");
+                rr.setAttribute("fill", "#B8862A");
+                const tt = document.createElementNS(NS, "text");
+                tt.setAttribute("x", String(CARD_W / 2));
+                tt.setAttribute("y", "20");
+                tt.setAttribute("text-anchor", "middle");
+                tt.style.fontSize = "10.5px";
+                tt.style.fontWeight = "700";
+                tt.style.fill = "#1d1608";
+                tt.textContent = "Triều đại";
+                g.append(rr, tt);
+                body.appendChild(g);
               }
-              if (cur) lines.push(cur);
-              const LH = 15;
-              const h = lines.length * LH + (range ? 17 : 0) + 12;
-              const dark = document.documentElement.classList.contains("dark");
-              const g = document.createElementNS(NS, "g");
-              g.setAttribute("class", "era-band");
-              g.setAttribute("pointer-events", "none");
-              const r = document.createElementNS(NS, "rect");
-              r.setAttribute("x", String(-cw / 2));
-              r.setAttribute("y", String(-h / 2));
-              r.setAttribute("width", String(cw));
-              r.setAttribute("height", String(h));
-              r.setAttribute("rx", "9");
-              r.setAttribute(
-                "fill",
-                dark ? "rgba(30,26,18,0.92)" : "rgba(255,250,235,0.95)",
-              );
-              r.setAttribute("stroke", "#B8862A");
-              r.setAttribute("stroke-width", "1.2");
-              r.setAttribute("stroke-dasharray", "5 4");
-              g.append(r);
-              const addText = (
-                txt: string,
-                y: number,
-                size: number,
-                bold: boolean,
-              ) => {
-                const t = document.createElementNS(NS, "text");
-                t.setAttribute("x", "0");
-                t.setAttribute("y", String(y));
-                t.setAttribute("text-anchor", "middle");
-                t.style.fontSize = size + "px";
-                t.style.fontWeight = bold ? "600" : "400";
-                t.style.fill = dark ? "#E8CF8E" : "#6B4A0E";
-                t.textContent = txt;
-                g.append(t);
-              };
-              lines.forEach((ln, i) =>
-                addText(ln, -h / 2 + 6 + LH * (i + 1) - 3, 12.5, true),
-              );
-              if (range) addText(range, h / 2 - 7, 10.5, false);
-              this.appendChild(g);
-              return;
             }
             if (tall) {
               // Thẻ dọc: mỗi tiếng tên một dòng, năm ở đáy (dùng chung bố cục với cây 2D).
               if (!cardAvatar) this.querySelector(".card_image")?.remove();
-              layoutTallText(tspans, String(fields["full name"] ?? ""), tm);
+              layoutTallText(tspans, shownName(fields), tm);
             } else {
               // Tên dài tự thu nhỏ để không tràn thẻ.
               const name = tspans[0];
@@ -370,21 +355,29 @@ export function CommunityChart({
             const more = hc + hp;
             const cardEl = this.querySelector(".card");
             if (more > 0 && cardEl) {
-              const t = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "text",
-              );
-              t.setAttribute("class", "community-more");
-              t.setAttribute("x", String(CARD_W - 8));
-              t.setAttribute("y", String(CARD_H - 8));
-              t.setAttribute("text-anchor", "end");
-              t.setAttribute("pointer-events", "none");
-              t.style.fontSize = "11px";
-              t.style.fontWeight = "700";
-              t.style.fill = "currentColor";
-              t.style.opacity = "0.7";
-              t.textContent = `+${more}`;
-              cardEl.appendChild(t);
+              const NS = "http://www.w3.org/2000/svg";
+              const g = document.createElementNS(NS, "g");
+              g.setAttribute("class", "community-more");
+              g.setAttribute("pointer-events", "none");
+              const label = `+${more} ▾`;
+              const pw = 14 + label.length * 5.6;
+              const pr = document.createElementNS(NS, "rect");
+              pr.setAttribute("x", String(CARD_W - pw - 6));
+              pr.setAttribute("y", String(CARD_H - 23));
+              pr.setAttribute("width", String(pw));
+              pr.setAttribute("height", "17");
+              pr.setAttribute("rx", "8.5");
+              pr.setAttribute("fill", "rgba(184,134,42,0.9)");
+              const pt = document.createElementNS(NS, "text");
+              pt.setAttribute("x", String(CARD_W - pw / 2 - 6));
+              pt.setAttribute("y", String(CARD_H - 11));
+              pt.setAttribute("text-anchor", "middle");
+              pt.style.fontSize = "10.5px";
+              pt.style.fontWeight = "700";
+              pt.style.fill = "#1d1608";
+              pt.textContent = label;
+              g.append(pr, pt);
+              cardEl.appendChild(g);
             }
           });
 
@@ -397,7 +390,7 @@ export function CommunityChart({
         } else {
           chart.setOrientationVertical?.();
           chart
-            .setCardXSpacing(tall ? CARD_W + 22 : 292)
+            .setCardXSpacing(tall ? CARD_W + 46 : 292)
             .setCardYSpacing(tall ? CARD_H + 58 : 152);
         }
         // Nhánh độc lập treo dưới cặp gốc (chưa nối được bằng quan hệ thật): đường nối nét đứt.
@@ -537,9 +530,9 @@ export function CommunityChart({
                   Góc chéo màu trên thẻ = thời đại của người đó
                 </div>
                 <div>
-                  Thẻ nhỏ viền đứt ghi tên thời đại (ví dụ Nhà Trần) chỉ là mốc
-                  thời gian, không phải quan hệ cha–con. Bấm chip thời đại ở
-                  trên cùng để nhảy tới.
+                  Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian,
+                  không phải quan hệ cha–con. Bấm chip thời đại ở trên cùng để
+                  nhảy tới.
                 </div>
               </>
             ) : undefined
