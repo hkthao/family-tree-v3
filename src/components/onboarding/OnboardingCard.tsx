@@ -112,6 +112,13 @@ function OnboardingSession<Answer, Context>({
     typeof step.nextLabel === "function"
       ? step.nextLabel(context)
       : step.nextLabel;
+  // Chưa đủ để đi tiếp: nút nói rõ còn thiếu gì thay vì chỉ mờ đi (dễ tưởng hỏng).
+  const waitingLabel =
+    busy || ready
+      ? undefined
+      : typeof step.waitingLabel === "function"
+        ? step.waitingLabel(context)
+        : step.waitingLabel;
 
   async function next() {
     if (pending.current || !ready) return;
@@ -235,41 +242,48 @@ function OnboardingSession<Answer, Context>({
         )}
       </div>
 
-      <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 rounded-b-3xl border-t bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      {/* Dính đáy màn hình (trên thanh tab) để nút đi tiếp luôn thấy được khi thẻ cao hơn điện thoại. */}
+      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-10 flex items-center gap-2 rounded-b-3xl border-t bg-card px-4 py-3 sm:px-8 sm:py-4">
         <Button
           type="button"
           variant="ghost"
-          className="h-12 px-3 text-muted-foreground sm:h-11"
+          className="mr-auto h-12 shrink-0 px-2 text-muted-foreground sm:h-11 sm:px-3"
           disabled={busy}
           onClick={() => onSkip(step.id)}
         >
           Để sau
         </Button>
-        <div className="flex flex-col-reverse gap-2 sm:flex-row">
-          {current.position > 1 && (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-12 px-4 sm:h-11"
-              disabled={busy}
-              onClick={() => {
-                setError(undefined);
-                navigate(-1);
-              }}
-            >
-              <IconArrowLeft className="size-4" aria-hidden="true" /> Quay lại
-            </Button>
-          )}
+        {current.position > 1 && (
           <Button
             type="button"
-            className="h-12 whitespace-normal px-5 text-base sm:h-11"
-            disabled={busy || !ready}
-            onClick={() => void next()}
+            variant="outline"
+            className="h-12 shrink-0 px-3 sm:h-11 sm:px-4"
+            disabled={busy}
+            onClick={() => {
+              setError(undefined);
+              navigate(-1);
+            }}
           >
-            {busy ? "Đang xử lý…" : (nextLabel ?? "Tiếp")}
-            <IconArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            <IconArrowLeft className="size-4" aria-hidden="true" />
+            {/* Điện thoại: chỉ mũi tên, nhường chỗ cho chữ trên nút chính. */}
+            <span className="sr-only sm:not-sr-only">Quay lại</span>
           </Button>
-        </div>
+        )}
+        <Button
+          type="button"
+          className={cn(
+            "h-auto min-h-12 min-w-0 whitespace-normal px-4 text-base sm:min-h-11 sm:px-5",
+            waitingLabel &&
+              "border border-dashed border-input bg-transparent text-muted-foreground disabled:opacity-100",
+          )}
+          disabled={busy || !ready}
+          onClick={() => void next()}
+        >
+          {busy ? "Đang xử lý…" : (waitingLabel ?? nextLabel ?? "Tiếp")}
+          {!waitingLabel && (
+            <IconArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          )}
+        </Button>
       </div>
     </section>
   );

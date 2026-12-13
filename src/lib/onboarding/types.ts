@@ -21,6 +21,8 @@ export interface Step<Answer, Context> {
   render?: (input: StepInput<Answer>, context: Context) => ReactNode;
   canContinue?: (answer: Answer | undefined, context: Context) => boolean;
   nextLabel?: string | ((context: Context) => string);
+  /** Chữ trên nút khi chưa đủ điều kiện đi tiếp, vd "Chọn một mục". */
+  waitingLabel?: string | ((context: Context) => string | undefined);
   next: (
     answer: Answer | undefined,
     context: Context,

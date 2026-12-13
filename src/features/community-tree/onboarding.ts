@@ -187,6 +187,7 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
       id: "muc-dich",
       title: "Bạn muốn làm gì hôm nay?",
       kind: "choice",
+      waitingLabel: "Chọn một mục",
       render: ({ answer, onAnswer }) =>
         h(ChoiceStep, {
           choices,
@@ -202,6 +203,8 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
       id: "dong-ho",
       title: "Chọn dòng họ của bạn",
       kind: "custom",
+      waitingLabel: (context) =>
+        context.mayWrite ? "Chọn dòng họ" : undefined,
       nextLabel: (context) =>
         context.signedIn ? "Thêm vào Đại gia phả" : "Đăng nhập",
       render: (input, context) => {
@@ -235,6 +238,7 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
       id: "tim-nguoi",
       title: "Bạn muốn tìm ai?",
       kind: "custom",
+      waitingLabel: "Chọn một người",
       render: ({ answer, onAnswer }) =>
         h(PersonSearchStep, {
           search: findPeople,
@@ -253,6 +257,7 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
       title: "Bạn biết họ và quê gốc nào?",
       body: "Danh bạ tìm theo từ khoá. Nếu bạn không thấy ai, hãy thử chỉ nhập họ hoặc một phần tên quê.",
       kind: "custom",
+      waitingLabel: "Nhập họ hoặc quê",
       render: (input) => h(HometownFields, input),
       canContinue: (answer) => {
         const { surname, hometown } = placeAnswer(answer);

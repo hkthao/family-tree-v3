@@ -147,7 +147,7 @@ function expectUrl(url: string) {
 
 it("đẩy bước vào lịch sử và giữ đáp án qua Back, Forward và Quay lại", () => {
   renderRoute();
-  expect(screen.getByRole("button", { name: "Tiếp" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Chọn một mục" })).toBeDisabled();
   click(/Tìm theo họ và quê gốc/);
   click("Tiếp");
   expectUrl(`${guidePath}?b=ho-va-que`);
