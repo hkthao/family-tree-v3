@@ -117,7 +117,7 @@ export function CommunityPeople({
                     {/* MỘT hàng chip dồn sang phải: nơi sinh · số con · trạng thái · ngày tạo (mọi thông tin phụ; như các danh sách khác của Đại gia phả). */}
                     <span className="mt-1.5 flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                       {!p.hidden && (
-                        <PersonRoleChip role={roles?.[p.id]} iconOnly />
+                        <PersonRoleChip role={roles?.[p.id]} />
                       )}
                       {p.birth_place && (
                         <Chip
