@@ -14,6 +14,9 @@ import type { ClanDetail } from "@/lib/queries/clan-detail";
 vi.mock("@/pages/clan/Events", () => ({ default: () => <div>TRANG-SU-KIEN</div> }));
 vi.mock("@/pages/clan/GoodDays", () => ({ default: () => <div>TRANG-AM-DUONG</div> }));
 
+vi.mock("@/pages/clan/RestingPlaces", () => ({ default: () => <div>DANH-SACH-MO</div> }));
+vi.mock("@/pages/clan/Cemeteries", () => ({ default: () => <div>DANH-SACH-CO-SO</div> }));
+
 const base = {
   id: "c1",
   name: "Họ Nguyễn",
@@ -39,6 +42,8 @@ function renderAt(url: string, clan: ClanDetail = mk()) {
           <Route index element={<Probe />} />
           <Route path="events" element={<><ClanHub hub="lich" /><Probe /></>} />
           <Route path="xem-ngay" element={<LegacyHubRedirect legacyPath="xem-ngay" />} />
+          <Route path="heritage" element={<><ClanHub hub="di-san" /><Probe /></>} />
+          <Route path="graves/cemeteries" element={<LegacyHubRedirect legacyPath="graves/cemeteries" />} />
           <Route path="todo" element={<LegacyHubRedirect legacyPath="todo" />} />
           <Route path="du-lieu" element={<Probe />} />
         </Route>
@@ -118,6 +123,15 @@ describe("LegacyHubRedirect", () => {
     expect(screen.getByTestId("loc").textContent).toBe("/clans/c1/events?thang=2&muc=am-duong#top");
   });
 
+  it("link cơ sở cũ mở đúng tab, giữ bộ lọc và cho quay lại danh sách mộ", async () => {
+    renderAt("/clans/c1/graves/cemeteries?q=Phúc");
+    expect(await screen.findByText("DANH-SACH-CO-SO")).toBeTruthy();
+    expect(screen.getByTestId("loc").textContent).toBe("/clans/c1/heritage?q=Ph%C3%BAc&muc=co-so-an-tang");
+    expect(screen.getByRole("tab", { name: "Cơ sở an táng" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("tab", { name: "Mộ phần" }));
+    expect(await screen.findByText("DANH-SACH-MO")).toBeTruthy();
+  });
+
   it("tab thuộc mục có địa chỉ riêng (Dữ liệu) chuyển sang địa chỉ mới", () => {
     renderAt("/clans/c1/todo?loai=missing_parents");
     expect(screen.getByTestId("loc").textContent).toBe("/clans/c1/du-lieu?loai=missing_parents&muc=can-bo-sung");
@@ -156,6 +170,9 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
     const entries = menuSearchEntries(buildSections("c1", mk(), null, 0, 0, 0));
     const top = (q: string) => filterEntries(entries, q, 3).map((e) => `${e.title} → ${e.to}`);
 
+    expect(top("tra cuu quan he")[0]).toBe("Tra cứu quan hệ → /clans/c1/relations");
+    expect(top("tra cuu xung ho")[0]).toBe("Danh bạ › Xưng hô → /clans/c1/people?view=kinship");
+    expect(top("thiep khoe")).toContain("Thiệp → /clans/c1/thiep");
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");
     expect(top("viec can lam")[0]).toBe("Dữ liệu › Cần bổ sung → /clans/c1/du-lieu?muc=can-bo-sung");
     expect(top("su kien")).toContain("Lịch › Sự kiện → /clans/c1/events?muc=su-kien");

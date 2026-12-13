@@ -5,7 +5,7 @@
  * phụ thuộc quyền đóng góp của link chứ không phải một khoá. `events` là khoá mới sẽ thêm ở bước migration.
  */
 
-export type SiteSectionKey = "info" | "board" | "map" | "heritage" | "graves" | "honor" | "mosaic" | "events" | "profiles" | "occasions" | "timeline";
+export type SiteSectionKey = "info" | "board" | "map" | "heritage" | "graves" | "honor" | "mosaic" | "events" | "profiles" | "timeline";
 
 export type SitePageKey =
   | "home"
@@ -14,8 +14,6 @@ export type SitePageKey =
   | "events"
   /** Dòng thời gian (poster dòng họ, chỉ xem). */
   | "timeline"
-  /** Lịch dịp lễ công khai (chỉ xem). */
-  | "occasions"
   | "heritage"
   | "graves"
   | "honor"
@@ -26,9 +24,8 @@ export type SitePageKey =
   | "card";
 
 /** Nhóm menu thả xuống (gọn thanh menu): trang nào thuộc nhóm nào, theo thứ tự hiển thị. */
-export type SiteGroupId = "events" | "heritage";
+export type SiteGroupId = "heritage";
 export const SITE_GROUPS: { id: SiteGroupId; pages: SitePageKey[] }[] = [
-  { id: "events", pages: ["events", "occasions"] },
   { id: "heritage", pages: ["heritage", "timeline", "graves", "honor"] },
 ];
 
@@ -39,7 +36,6 @@ const PAGE_SECTION: Record<SitePageKey, SiteSectionKey | null> = {
   tree: null,
   events: "events",
   timeline: "timeline",
-  occasions: "occasions",
   heritage: "heritage",
   graves: "graves",
   honor: "honor",
@@ -63,7 +59,7 @@ export type SiteMenuEntry =
   | { kind: "group"; id: SiteGroupId; pages: SitePageKey[] };
 
 /**
- * Menu: Trang chủ · Bảng tin · Cây · [Sự kiện ▾ giỗ, dịp lễ] · [Di sản ▾ di sản, dòng thời gian, mộ phần, bảng vàng] · Cùng góp.
+ * Menu: Trang chủ · Bảng tin · Cây · Sự kiện & giỗ · [Di sản ▾ di sản, dòng thời gian, mộ phần, bảng vàng] · Cùng góp.
  * Trang tắt thì bỏ; nhóm còn 1 trang thì hiện thẳng trang đó, hết trang thì bỏ nhóm.
  */
 export function buildSiteMenu(
@@ -72,7 +68,7 @@ export function buildSiteMenu(
 ): SiteMenuEntry[] {
   const vis = (p: SitePageKey) => isPageVisible(p, sections, opts);
   const out: SiteMenuEntry[] = [];
-  for (const p of ["home", "board", "tree"] as const) if (vis(p)) out.push({ kind: "page", page: p });
+  for (const p of ["home", "board", "tree", "events"] as const) if (vis(p)) out.push({ kind: "page", page: p });
   for (const g of SITE_GROUPS) {
     const pages = g.pages.filter(vis);
     if (pages.length === 1) out.push({ kind: "page", page: pages[0] });
@@ -93,7 +89,6 @@ export const SITE_PAGE_PATH: Record<SitePageKey, string> = {
   tree: "cay",
   events: "su-kien",
   timeline: "dong-thoi-gian",
-  occasions: "lich-dip-le",
   heritage: "di-san",
   graves: "mo-phan",
   honor: "bang-vang",

@@ -13,7 +13,7 @@ import {
   guideEntries,
   type StaticEntry,
 } from "@/lib/globalSearchStatic";
-import { menuSearchEntries } from "@/lib/globalSearchStatic";
+import { clanActionEntries, menuSearchEntries } from "@/lib/globalSearchStatic";
 import { buildSections, menuHubPath } from "@/lib/navModel";
 import { getClanDetail } from "@/lib/queries/clan-detail";
 import {
@@ -147,6 +147,7 @@ export function GlobalSearch({
     const out = menuSearchEntries(
       buildSections(clanId, clan ?? null, profile ?? null, 0, 0, 0),
     );
+    if (clan) out.push(...clanActionEntries(clan));
     // Lối vào trang hub + các mục hệ thống không nằm trong buildSections.
     if (clanId)
       out.push({

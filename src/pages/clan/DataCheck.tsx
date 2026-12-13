@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { IconCopy } from "@/components/icons";
+import { PanelLink } from "@/components/panel/PanelLink";
 import { LoadingState } from "@/components/LoadingState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -169,6 +171,17 @@ export default function DataCheck() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t`Dữ liệu cần xem lại`}</h2>
+        {canEdit && (
+          <Button asChild size="sm" variant="outline">
+            <PanelLink
+              to={`/clans/${clan.id}/du-lieu?muc=thong-ke&panel=merge-persons`}
+              panel="merge-persons"
+            >
+              <IconCopy className="h-4 w-4" />
+              {t`Gộp người trùng`}
+            </PanelLink>
+          </Button>
+        )}
         {anomalies.length === 0 ? (
           <Callout tone="success">{t`Không thấy chỗ nào bất thường về năm sinh, năm mất, tuổi cha mẹ khi sinh con.`}</Callout>
         ) : (

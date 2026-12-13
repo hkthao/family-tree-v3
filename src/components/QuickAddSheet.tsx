@@ -166,6 +166,7 @@ interface QuickAddSheetProps {
    * the user can't drift away from the fix.
    */
   defaultRelation?: Relation;
+  embedded?: boolean;
 }
 
 /**
@@ -180,6 +181,7 @@ export function QuickAddSheet({
   clanId,
   personId,
   defaultRelation,
+  embedded = false,
 }: QuickAddSheetProps) {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -205,13 +207,8 @@ export function QuickAddSheet({
   const title = relation ? titleByRelation[relation] : t`Thêm người`;
   const subtitle = focal ? `Cho ${focal.full_name}` : undefined;
 
-  return (
-    <RelationSheet
-      open={open}
-      title={title}
-      subtitle={subtitle}
-      onClose={onClose}
-    >
+  const content = (
+    <>
       {relation === null && <RelationPicker onPick={setRelation} />}
       {relation === "child" && (
         <QuickAddChild
@@ -237,6 +234,22 @@ export function QuickAddSheet({
           onDone={onClose}
         />
       )}
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div className="space-y-3">
+        <h3 className="font-medium">{relation ? title : t`Thêm người thân`}</h3>
+        {focal && <p className="text-sm text-muted-foreground">{focal.full_name}</p>}
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <RelationSheet open={open} title={title} subtitle={subtitle} onClose={onClose}>
+      {content}
     </RelationSheet>
   );
 }

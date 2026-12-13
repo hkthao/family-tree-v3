@@ -8,6 +8,9 @@ import { act, render, renderHook, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import { AppDrawer } from "@/components/AppDrawer";
+import { filterHubGroups, useHubGroups } from "@/hooks/useHubGroups";
+import { menuSearchEntries } from "@/lib/globalSearchStatic";
+import { buildQuickCatalog } from "@/lib/quickCatalog";
 import { useNavSections } from "@/hooks/useNavSections";
 import {
   buildSections,
@@ -160,33 +163,57 @@ describe("buildSections — nhóm của dòng họ", () => {
     ]); // "Hôm nay" đã gộp thành thẻ ở đầu Tổng quan
   });
 
-  it("menu của dòng họ gộp còn đúng HAI nhóm: Cộng đồng & Di sản, Công cụ & Quản trị", () => {
-    const s = build();
-    const ids_ = ids(s);
-    expect(ids_).toContain("clan-community");
-    expect(ids_).toContain("clan-work");
-    // Các nhóm cũ không còn tồn tại.
-    for (const old of ["clan-culture", "clan-money", "clan-admin"])
-      expect(ids_).not.toContain(old);
+  it("tìm và ghim Tra cứu quan hệ theo địa chỉ riêng", () => {
+    const sections = build();
+    const to = "/clans/c1/relations";
+    vi.mocked(useNavSections).mockReturnValue({
+      profile: normal,
+      sections,
+      drawerSections: toDrawerSections(sections, "c1"),
+      clanId: "c1",
+      clan,
+    });
+    const { result } = renderHook(useHubGroups);
+    expect(filterHubGroups(result.current, "to tien").flatMap((s) => s.tiles.map((i) => i.to))).toEqual([to]);
+    expect(menuSearchEntries(sections).filter((i) => i.keywords?.includes("tổ tiên")))
+      .toEqual([expect.objectContaining({ to, title: "Tra cứu quan hệ" })]);
+    expect(buildQuickCatalog(sections, { clan, canEdit: true, isMember: true }).filter((i) => i.key === "relations"))
+      .toEqual([expect.objectContaining({ to, label: "Tra cứu quan hệ", core: true })]);
+  });
 
-    const community = s.find((x) => x.id === "clan-community")!;
-    expect(community.items.map((i) => i.label)).toEqual([
-      "Bảng tin",
-      "Đóng góp",
-      "Bản đồ & dòng thời gian",
-      "Ảnh & ký ức",
-      "Di sản & mộ phần",
-      "Quỹ & công đức",
+  it.each([
+    ["relations?p=person-1", "Tra cứu quan hệ", "Danh bạ"],
+    ["people?view=relations&p=person-1", "Danh bạ", "Tra cứu quan hệ"],
+  ])("menu sáng đúng khi mở %s", (path, active, inactive) => {
+    const sections = build();
+    vi.mocked(useNavSections).mockReturnValue({
+      profile: normal,
+      sections,
+      drawerSections: toDrawerSections(sections, "c1"),
+      clanId: "c1",
+      clan,
+    });
+    render(
+      <MemoryRouter initialEntries={[`/clans/c1/${path}`]}>
+        <AppDrawer open={false} onClose={() => {}} />
+      </MemoryRouter>,
+    );
+    // Nhóm Đại gia phả cũng có mục "Danh bạ": lấy link đầu (của dòng họ, đứng trên).
+    expect(screen.getAllByRole("link", { name: active })[0]).toHaveAttribute("aria-current", "page");
+    expect(screen.getAllByRole("link", { name: inactive })[0]).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Tất cả tính năng" })).not.toHaveClass("border-primary");
+  });
+
+  it("gom tính năng thành bốn nhóm theo việc người dùng cần làm", () => {
+    const groups = build().filter((s) => s.id.startsWith("clan-") && s.id !== "clan-core");
+    expect(groups.map((s) => [s.label, s.items.map((i) => i.label)])).toEqual([
+      ["Tin và đóng góp", ["Bảng tin", "Đóng góp"]],
+      ["Ảnh và di sản", ["Ảnh & ký ức", "Di sản & mộ phần", "Bản đồ & dòng thời gian"]],
+      ["Công đức", ["Quỹ & công đức"]],
+      ["Quản lý họ", ["Cấp quyền gia phả", "Liên kết dòng họ", "Chia sẻ & Mã QR", "Cài đặt dòng họ", "Sổ gia phả", "Kết nối AI", "Dữ liệu"]],
     ]);
-    const work = s.find((x) => x.id === "clan-work")!;
-    expect(work.items.map((i) => i.label)).toEqual([
-      "Cấp quyền gia phả",
-      "Liên kết dòng họ",
-      "Chia sẻ & Mã QR",
-      "Cài đặt dòng họ",
-      "Kết nối AI",
-      "Dữ liệu",
-    ]);
+    const book = groups[3].items.find((i) => i.label === "Sổ gia phả");
+    expect(book?.to).toBe("/clans/c1/settings?muc=so-gia-pha");
   });
 
   it("trang 'Công cụ' trung gian đã bỏ: công cụ trải thẳng vào MỘT nhóm 'Công cụ & Quản trị'", () => {
@@ -204,6 +231,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Liên kết dòng họ",
       "Chia sẻ & Mã QR",
       "Cài đặt dòng họ",
+      "Sổ gia phả",
       "Kết nối AI",
       "Dữ liệu",
     ]);
@@ -269,10 +297,10 @@ describe("buildSections — nhóm của dòng họ", () => {
     ]);
   });
 
-  it("Đại gia phả: nhóm menu riêng (gập được), chỉ admin hệ thống thấy khi chưa mở cho mọi người", () => {
+  it("Đại gia phả: nhóm menu riêng (gập được), ai cũng thấy", () => {
     const dgp = (profile?: MyProfile | null) =>
       build({ profile }).find((s) => s.id === "dai-gia-pha");
-    expect(dgp()).toBeUndefined();
+    expect(dgp()).toBeDefined();
     const g = dgp(admin)!;
     expect(g.label).toBe("Đại gia phả");
     expect(g.collapsible).not.toBe(false);
@@ -313,11 +341,10 @@ describe("buildSections — nhóm của dòng họ", () => {
     expect(at("?xem=cay&p=abc")("/dai-gia-pha?xem=cay")).toBe(true);
   });
 
-  it("hai nhóm của dòng họ đều mở sẵn", () => {
-    const s = build();
-    const open = (id: string) => s.find((x) => x.id === id)!.defaultOpen;
-    expect(open("clan-community")).toBe(true);
-    expect(open("clan-work")).toBe(true);
+  it("menu trái ẩn Cây, Danh bạ và Lịch với khách khi không chia sẻ", () => {
+    const outsider = { ...clan, myRole: null, public_show_tree: false, share_sections: [] } as ClanDetail;
+    const drawer = toDrawerSections(build({ clan: outsider }), "c1");
+    expect(drawer[0].items.map((i) => i.label)).toEqual(["Tổng quan", "Tất cả tính năng"]);
   });
 
   it("Góp ý là một mục trong menu, không còn là nút lẫn ở chân drawer", () => {
@@ -339,6 +366,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Xuất / nhập dữ liệu",
       "Chia sẻ",
       "Cài đặt dòng họ",
+      "Sổ gia phả",
       "Kết nối AI",
     ]) {
       expect(labels).not.toContain(adminOnly);
@@ -346,7 +374,7 @@ describe("buildSections — nhóm của dòng họ", () => {
   });
 
   it("không ở trong dòng họ nào thì chỉ có nhóm Chung", () => {
-    expect(ids(build({ clan: null }))).toEqual(["global"]);
+    expect(ids(build({ clan: null }))).toEqual(["global", "dai-gia-pha"]);
   });
 });
 
@@ -596,7 +624,7 @@ describe("menu trái rút gọn + trang hub", () => {
   it("menu trái: nhóm lõi (+ mục 'Tất cả tính năng') rồi tới nhóm Chung", () => {
     const sections = build({ todo: 3, inlaw: 2 });
     const drawer = toDrawerSections(sections, "c1");
-    expect(drawer.map((x) => x.id)).toEqual(["clan-core", "global"]); // người thường
+    expect(drawer.map((x) => x.id)).toEqual(["clan-core", "global", "dai-gia-pha"]); // người thường
     expect(drawer[0].id).toBe("clan-core");
     const core = sections.find((x) => x.id === "clan-core")!;
     expect(drawer[0].items).toHaveLength(core.items.length + 1);
@@ -651,7 +679,7 @@ describe("menu trái rút gọn + trang hub", () => {
     // người thường không có nhóm quản trị
     expect(
       toDrawerSections(build({ profile: normal }), "c1").map((x) => x.id),
-    ).toEqual(["clan-core", "global"]);
+    ).toEqual(["clan-core", "global", "dai-gia-pha"]);
   });
 
   it("ngoài dòng họ (không có nhóm lõi) thì giữ nguyên danh sách đầy đủ", () => {

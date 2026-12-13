@@ -36,9 +36,15 @@ export interface BreadcrumbItem {
  */
 const SHOW_BREADCRUMB = false;
 
-export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumb({
+  items,
+  visible = SHOW_BREADCRUMB,
+}: {
+  items: BreadcrumbItem[];
+  visible?: boolean;
+}) {
   const embedded = useHubEmbedded();
-  if (!SHOW_BREADCRUMB || embedded || items.length === 0) return null;
+  if (!visible || embedded || items.length === 0) return null;
 
   const current = items[items.length - 1];
   // Mobile: show only the parent (item just before current) as "back".

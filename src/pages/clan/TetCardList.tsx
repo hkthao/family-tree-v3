@@ -192,7 +192,7 @@ export default function TetCardList() {
   async function remove(row: SentRow) {
     const khoe = row.kind === "khoe";
     const ok = await confirm({
-      title: khoe ? t`Gỡ thiệp khoe này?` : t`Xoá thiệp này?`,
+      title: khoe ? t`Gỡ thiệp giới thiệu gia phả này?` : t`Xoá thiệp này?`,
       description: t`Link đã gửi sẽ không mở được nữa.`,
       confirmLabel: khoe ? t`Gỡ thiệp` : t`Xoá thiệp`,
       destructive: true,
@@ -228,7 +228,7 @@ export default function TetCardList() {
           >
             <option value="">{t`Tất cả loại thiệp`}</option>
             <option value="greeting">{t`Thiệp chúc`}</option>
-            <option value="khoe">{t`Thiệp khoe`}</option>
+            <option value="khoe">{t`Thiệp giới thiệu gia phả`}</option>
           </Select>
           <Select
             icon={<IconClock />}
@@ -297,7 +297,7 @@ export default function TetCardList() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">
                   {khoe
-                    ? (r.title ?? t`Thiệp khoe`)
+                    ? (r.title ?? t`Thiệp giới thiệu gia phả`)
                     : r.to_name
                       ? t`Gửi ${r.to_name}`
                       : t`Thiệp chúc`}
@@ -309,7 +309,7 @@ export default function TetCardList() {
                 )}
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
                   {khoe && (
-                    <span className="font-medium text-accent">{t`Thiệp khoe`}</span>
+                    <span className="font-medium text-accent">{t`Thiệp giới thiệu gia phả`}</span>
                   )}
                   {!khoe && r.from_name && <span>{t`Từ ${r.from_name}`}</span>}
                   <span>
@@ -378,8 +378,8 @@ export default function TetCardList() {
                     variant="destructive-ghost"
                     size="icon-sm"
                     className="shrink-0"
-                    aria-label={khoe ? t`Gỡ thiệp khoe` : t`Xoá thiệp`}
-                    title={khoe ? t`Gỡ thiệp khoe` : t`Xoá thiệp`}
+                    aria-label={khoe ? t`Gỡ thiệp giới thiệu gia phả` : t`Xoá thiệp`}
+                    title={khoe ? t`Gỡ thiệp giới thiệu gia phả` : t`Xoá thiệp`}
                     disabled={del.isPending}
                     onClick={() => void remove(r)}
                   >
@@ -414,7 +414,7 @@ export default function TetCardList() {
             testId: "new-greeting-card",
           },
           {
-            label: t`Thiệp khoe`,
+            label: t`Thiệp giới thiệu gia phả`,
             icon: <IconSparkles />,
             to: khoeNewPath(clan.id),
             testId: "new-khoe-card",

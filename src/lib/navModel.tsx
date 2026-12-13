@@ -34,7 +34,6 @@ import {
   visibleHubTabs,
   type ClanHubKey,
 } from "@/lib/clanHubs";
-import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import {
   COMMUNITY_ONBOARDING_PATH,
@@ -284,6 +283,8 @@ export interface DrawerItem {
   hint?: string;
   /** Mục gộp: các tab xem được (menu hiển thị một mục; tìm kiếm và "Thao tác nhanh" trải ra từng tab). */
   tabs?: DrawerTab[];
+  /** Từ khoá phụ của mục trong tìm kiếm. */
+  aliases?: string[];
   /** Đường dẫn khác cũng làm mục này sáng (vd mục "Tất cả tính năng" sáng khi đang ở một trang con của nó). */
   alsoActive?: string[];
 }
@@ -513,13 +514,9 @@ export function buildSections(
   }
 
   if (clanId && clan) {
-    const isAdmin = clan.isPlatformAdmin || clan.myRole === "admin";
-    const isMember = clan.myRole !== null || clan.isPlatformAdmin;
-    const canTree = isMember || clan.public_show_tree;
-    const feat = (k: ClanFeatureKey) =>
-      isFeatureEnabled(clan.disabled_features, k);
-    // Mục gộp: hiện khi còn ít nhất một tab xem được; mô tả/nhãn/địa chỉ lấy từ lib/clanHubs.ts.
+    // Mục gộp hiện khi còn ít nhất một tab xem được.
     const access = clanAccess(clan);
+    const { isAdmin, isMember, canTree, feat } = access;
     const hubItem = (
       key: ClanHubKey,
       extra?: Partial<DrawerItem>,
@@ -570,22 +567,40 @@ export function buildSections(
           label: t`Danh bạ`,
           hint: t`Tìm, thêm, sửa người trong họ.`,
           icon: <IconUsers className={ic} />,
+          tabs: isMember
+            ? [
+                {
+                  id: "people",
+                  label: t`Danh sách`,
+                  legacyPath: "people",
+                  aliases: ["danh bạ"],
+                  to: `/clans/${clanId}/people`,
+                },
+                {
+                  id: "kinship",
+                  label: t`Xưng hô`,
+                  legacyPath: "kinship",
+                  aliases: ["tra cứu xưng hô", "cách gọi"],
+                  to: `/clans/${clanId}/people?view=kinship`,
+                  noQuick: true,
+                },
+              ]
+            : undefined,
         },
       );
-      // Tra cứu quan hệ của một người — đứng ngay dưới Danh bạ (cùng việc tra cứu người trong họ).
-      if (isMember) {
-        topItems.push({
-          to: `/clans/${clanId}/relations`,
-          label: t`Tra cứu quan hệ`,
-          hint: t`Tổ tiên, anh em, con cháu một người.`,
-          icon: <IconTree className={ic} />,
-        });
-      }
     }
-    // "Lịch": Sự kiện + Lịch âm dương (hai tab), về sau thêm tab "Dịp lễ".
+    if (isMember) {
+      topItems.push({
+        to: `/clans/${clanId}/relations`,
+        label: t`Tra cứu quan hệ`,
+        hint: t`Tổ tiên, anh em, con cháu một người.`,
+        icon: <IconTree className={ic} />,
+        aliases: ["tra cứu quan hệ", "tổ tiên", "anh em", "con cháu"],
+      });
+    }
     const lichItem = hubItem("lich");
     if (lichItem) topItems.push(lichItem);
-    // "Thiệp": thiết kế và gửi thiệp (Tết, Vu Lan, Trung thu, Noel…), thiệp đã gửi và thiệp khoe gia phả.
+    // "Thiệp": thiết kế và gửi thiệp, thiệp đã gửi và thiệp giới thiệu gia phả.
     const thiepItem = hubItem("thiep");
     if (thiepItem) topItems.push(thiepItem);
     // "Hôm nay" đã gộp thành một thẻ ở ĐẦU trang Tổng quan; `/today` (link trong email, push) chuyển hướng về đó.
@@ -599,14 +614,9 @@ export function buildSections(
       defaultOpen: true,
     });
 
-    // ─── Hai nhóm gộp của dòng họ ──────────────────────────────────
-    // Trước đây năm nhóm (Cộng đồng, Văn hoá & Tưởng niệm, Tài chính, Cập nhật & Công cụ, Quản trị
-    // dòng họ) làm menu dài và rời rạc; gộp thành hai nhóm theo việc người ta đến để làm:
-    //   1. "Cộng đồng & Di sản": nội dung của dòng họ (tin, bản đồ, ký ức, di sản, mộ phần, quỹ).
-    //   2. "Công cụ & Quản trị": việc cần làm, công cụ và quản lý dòng họ (thành viên, liên kết, cài đặt).
-    const communityItems: DrawerItem[] = [];
+    const newsItems: DrawerItem[] = [];
     if (isMember && feat("board")) {
-      communityItems.push({
+      newsItems.push({
         to: `/clans/${clanId}/board`,
         label: t`Bảng tin`,
         hint: t`Tin tức, tin vui, thông báo chung của họ.`,
@@ -614,27 +624,10 @@ export function buildSections(
       });
     }
     const dongGopItem = hubItem("dong-gop");
-    if (dongGopItem) communityItems.push(dongGopItem);
-    const banDo = hubItem("ban-do");
-    if (banDo) communityItems.push(banDo);
-    for (const key of ["ky-uc", "di-san", "quy"] as const) {
-      const it = hubItem(key);
-      if (it) communityItems.push(it);
-    }
-    if (communityItems.length) {
-      sections.push({
-        id: "clan-community",
-        label: t`Cộng đồng & Di sản`,
-        hint: t`Tin tức, tư liệu, ký ức và nơi chốn của dòng họ.`,
-        items: communityItems,
-        defaultOpen: true,
-      });
-    }
-
+    if (dongGopItem) newsItems.push(dongGopItem);
+    const collectHubs = (...keys: ClanHubKey[]) =>
+      keys.map((key) => hubItem(key)).filter((item) => item !== null);
     const workItems: DrawerItem[] = [];
-    // MỘT nhóm "Công cụ & Quản trị" cho gọn: mục QUẢN TRỊ dòng họ (chỉ admin) đứng trước, rồi việc cần làm, tra cứu,
-    // nhập & dọn dữ liệu (trước đây là trang "Công cụ" trung gian, giờ trải thẳng ở đây). Mục chỉ người sửa được thì chỉ
-    // người sửa được mới thấy; mục quản trị chỉ admin.
     if (isAdmin) {
       workItems.push({
         to: `/clans/${clanId}/members`,
@@ -657,6 +650,15 @@ export function buildSections(
       // Cài đặt dòng họ: Chung (hiển thị, quyền xem, xuất nhập) + Sổ gia phả (thông tin, lời nói đầu…).
       const caiDat = hubItem("cai-dat");
       if (caiDat) workItems.push(caiDat);
+      const book = caiDat?.tabs?.find((tab) => tab.id === "so-gia-pha");
+      if (book) {
+        workItems.push({
+          to: book.to,
+          label: book.label,
+          hint: t`Thông tin, lời nói đầu và phả ký của dòng họ.`,
+          icon: <IconBook className={ic} />,
+        });
+      }
       workItems.push({
         to: `/clans/${clanId}/ket-noi-ai`,
         label: t`Kết nối AI`,
@@ -669,17 +671,29 @@ export function buildSections(
       badge: todoCount > 0 ? formatBadge(todoCount) : undefined,
     });
     if (duLieu) workItems.push(duLieu);
-    if (workItems.length) {
-      sections.push({
+    const featureSections: DrawerSection[] = [
+      {
+        id: "clan-community",
+        label: t`Tin và đóng góp`,
+        items: newsItems,
+      },
+      {
+        id: "clan-heritage",
+        label: t`Ảnh và di sản`,
+        items: collectHubs("ky-uc", "di-san", "ban-do"),
+      },
+      {
+        id: "clan-cards-fund",
+        label: t`Công đức`,
+        items: collectHubs("quy"),
+      },
+      {
         id: "clan-work",
-        label: t`Công cụ & Quản trị`,
-        hint: t`Việc cần làm, tra cứu, nhập & dọn dữ liệu, quản lý dòng họ.`,
+        label: t`Quản lý họ`,
         items: workItems,
-        // Có việc / liên kết đang chờ thì badge phải thấy; còn không, Cài đặt dòng họ vẫn là mục hay
-        // tìm (xem nhiều thứ tư trong một dòng họ) — nên mặc định mở.
-        defaultOpen: true,
-      });
-    }
+      },
+    ];
+    sections.push(...featureSections.filter((section) => section.items.length > 0));
   }
 
   // ─── Quản trị hệ thống (chỉ platform admin) ──────────────────────
@@ -707,13 +721,13 @@ export function buildSections(
   return sections;
 }
 
-/** Trang "Tất cả tính năng" của một dòng họ: mọi mục ngoài sáu mục lõi, gom theo nhóm. */
+/** Trang "Tất cả tính năng" của một dòng họ: mọi mục ngoài nhóm lõi. */
 export function menuHubPath(clanId: string): string {
   return `/clans/${clanId}/menu`;
 }
 
 /**
- * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Tra cứu quan hệ, Sự kiện, Hôm nay)
+ * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Tra cứu quan hệ, Lịch, Thiệp)
  * + một mục "Tất cả tính năng" mở trang hub chứa các mục còn lại. Thứ tự menu trái: Gia phả → Chung → Quản trị
  * hệ thống (hai nhóm sau ở lại menu trái, không đưa vào hub). Menu trước đây dài ~25 mục, trên điện thoại
  * phải cuộn mới thấy cuối; trang hub thì nhóm theo việc, mỗi ô một icon, dễ nhìn và dễ tìm hơn.

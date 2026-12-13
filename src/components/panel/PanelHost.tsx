@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 
 import { HubEmbedContext } from "@/components/hubEmbed";
 import { QuickAddSheet } from "@/components/QuickAddSheet";
 import { SidePanel } from "@/components/SidePanel";
 import { useAuth } from "@/hooks/useAuth";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import { ClanContextProvider, isClanAdmin } from "@/hooks/useClanContext";
+import { canEditClan, ClanContextProvider, isClanAdmin } from "@/hooks/useClanContext";
 import { getClanPost } from "@/lib/queries/clan_posts";
 import { queryKeys } from "@/lib/queries/keys";
 import { getPerson } from "@/lib/queries/persons";
@@ -110,6 +110,10 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
         </HubEmbedContext.Provider>
       </SidePanel>
     );
+  }
+
+  if (current === "tree-start" && canEditClan(clan)) {
+    return <TreeStartPanel key={clanId} clanId={clanId} onClose={close} />;
   }
 
   if (current === "person-new") {
@@ -323,6 +327,21 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
   }
 
   return null;
+}
+
+function TreeStartPanel({ clanId, onClose }: { clanId: string; onClose: () => void }) {
+  const [rootId, setRootId] = useState<string | null>(null);
+  return (
+    <SidePanel open title={rootId ? t`Dựng cây gia phả` : t`Thêm Thuỷ tổ`} onClose={onClose} size="lg">
+      {rootId ? (
+        <QuickAddSheet open embedded clanId={clanId} personId={rootId} onClose={onClose} />
+      ) : (
+        <Suspense fallback={<Loading />}>
+          <NewPersonForm clanId={clanId} firstRoot onDone={setRootId} onCancel={onClose} />
+        </Suspense>
+      )}
+    </SidePanel>
+  );
 }
 
 /** Tải bài rồi dựng form sửa; chỉ tác giả hoặc quản trị dòng họ được sửa (RLS vẫn chặn phía server). */

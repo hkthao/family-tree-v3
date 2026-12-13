@@ -23,7 +23,7 @@ import { useClanContext } from "@/hooks/useClanContext";
 import { invalidateClanData } from "@/lib/cache";
 import { queryKeys } from "@/lib/queries/keys";
 import { track } from "@/lib/analytics";
-import { createPerson, getPerson } from "@/lib/queries/persons";
+import { createPerson, getPerson, listPersons } from "@/lib/queries/persons";
 import { EMPTY_RELATION_DRAFT, type RelationDraft } from "@/lib/personRelationsDraft";
 import { applyDraftForPerson, relationFailureText } from "@/lib/queries/personRelationsApply";
 import { PersonRelationsFields, SHOW_RELATIONS_IN_PERSON_FORM } from "@/components/PersonRelationsFields";
@@ -39,7 +39,8 @@ interface NewPersonFormProps {
   /** Sao chép từ người này (?from=). */
   fromId?: string | null;
   /** Gọi sau khi lưu xong (không phải "Lưu & thêm nữa"). */
-  onDone: () => void;
+  onDone: (personId: string) => void;
+  firstRoot?: boolean;
   onCancel: () => void;
 }
 
@@ -50,6 +51,7 @@ interface NewPersonFormProps {
 export function NewPersonForm({
   clanId,
   fromId = null,
+  firstRoot = false,
   onDone,
   onCancel,
 }: NewPersonFormProps) {
@@ -70,7 +72,7 @@ export function NewPersonForm({
   });
   const isCopy = !!fromId;
 
-  const [values, setValues] = useState<PersonFormValues>(EMPTY_PERSON_FORM);
+  const [values, setValues] = useState<PersonFormValues>(() => ({ ...EMPTY_PERSON_FORM, isRoot: firstRoot }));
   const patch = (p: Partial<PersonFormValues>) =>
     setValues((v) => ({ ...v, ...p }));
   const [formError, setFormError] = useState<string | null>(null);
@@ -107,6 +109,9 @@ export function NewPersonForm({
 
   const mutation = useMutation({
     mutationFn: async () => {
+      if (firstRoot && (await listPersons(clanId, { page: 1, pageSize: 1 })).total > 0) {
+        throw new Error(t`Cây đã có người. Hãy tải lại để xem cây gia phả.`);
+      }
       const created = await createPerson({
         clan_id: clanId,
         ...personFormToColumns(values),
@@ -128,7 +133,7 @@ export function NewPersonForm({
       }
       return created;
     },
-    onSuccess: async () => {
+    onSuccess: async (created) => {
       await invalidateClanData(queryClient, clanId);
       track("person_added", { copy: isCopy });
       const savedName = values.fullName.trim();
@@ -150,7 +155,7 @@ export function NewPersonForm({
       toast.success(isCopy ? t`Đã tạo bản sao` : t`Đã thêm người`, {
         description: savedName,
       });
-      onDone();
+      onDone(created.id);
     },
     onError: (e) =>
       toast.error(t`Không thêm được`, { description: (e as Error).message }),
@@ -187,6 +192,7 @@ export function NewPersonForm({
       <form onSubmit={(e) => handleSubmit(e, false)} className="space-y-6">
         <PersonFormFields
           mode="create"
+          fixedRoot={firstRoot}
           values={values}
           onChange={patch}
           detailsOpen={showOptional}
@@ -194,7 +200,7 @@ export function NewPersonForm({
           onAddressChange={setAddress}
         />
 
-        {SHOW_RELATIONS_IN_PERSON_FORM && (
+        {SHOW_RELATIONS_IN_PERSON_FORM && !firstRoot && (
           <PersonRelationsFields
             clanId={clanId}
             step={4}
@@ -217,7 +223,7 @@ export function NewPersonForm({
             <IconX className="h-4 w-4 mr-1.5" />
             {t`Hủy`}
           </Button>
-          {!isCopy && (
+          {!isCopy && !firstRoot && (
             <Button
               type="button"
               variant="outline"

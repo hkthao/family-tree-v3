@@ -70,9 +70,9 @@ describe("community_import_file (thêm nhánh từ file)", () => {
     await adm.from("community_persons").delete().in("id", ids);
   });
 
-  it("người chưa được mở quyền thì bị từ chối", async () => {
+  it("người chưa đồng ý luật thì bị từ chối", async () => {
     const r = await rpc(outsider, { p_persons: persons, p_source: "s" });
-    expect(r.error?.message).toMatch(/community_not_allowed/);
+    expect(r.error?.message).toMatch(/community_rules_required/);
   });
 
   it("thử trước không ghi; thiếu nguồn hoặc quan hệ vòng thì không ghi gì", async () => {

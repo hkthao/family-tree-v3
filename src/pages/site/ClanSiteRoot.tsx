@@ -33,7 +33,6 @@ const SitePost = lazy(() => import("./SitePost"));
 const SitePerson = lazy(() => import("./SitePerson"));
 const SiteTree = lazy(() => import("./SiteTree"));
 const SiteEvents = lazy(() => import("./SiteEvents"));
-const SiteOccasions = lazy(() => import("./SiteOccasions"));
 const SiteTimeline = lazy(() => import("./SiteTimeline"));
 const SiteHeritage = lazy(() => import("./SiteHeritage"));
 const SiteHeritageItem = lazy(() => import("./SiteHeritageItem"));
@@ -165,10 +164,6 @@ export default function ClanSiteRoot() {
             <Route
               path={SITE_PAGE_PATH.timeline}
               element={guard("timeline", <SiteTimeline />)}
-            />
-            <Route
-              path={SITE_PAGE_PATH.occasions}
-              element={guard("occasions", <SiteOccasions />)}
             />
             <Route
               path={SITE_PAGE_PATH.heritage}

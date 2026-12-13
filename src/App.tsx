@@ -10,10 +10,7 @@ import {
 import { ClanLayout } from "@/components/ClanLayout";
 import { DaiGiaPhaGate } from "@/components/DaiGiaPhaGate";
 import { PlatformShell } from "@/components/PlatformShell";
-import ClanHub, {
-  LegacyHubRedirect,
-  MovedPathRedirect,
-} from "@/pages/clan/ClanHub";
+import ClanHub, { LegacyHubRedirect } from "@/pages/clan/ClanHub";
 import { TodayRedirect } from "@/pages/clan/TodayRedirect";
 import { ToolsRedirect } from "@/pages/clan/ToolsRedirect";
 import { FeatureGuard } from "@/components/FeatureGuard";
@@ -98,7 +95,6 @@ const RestingPlaceDetail = lazy(
   () => import("@/pages/clan/RestingPlaceDetail"),
 );
 const RestingPlaceForm = lazy(() => import("@/pages/clan/RestingPlaceForm"));
-const Cemeteries = lazy(() => import("@/pages/clan/Cemeteries"));
 const MyLineage = lazy(() => import("@/pages/clan/MyLineage"));
 const NewPerson = lazy(() => import("@/pages/clan/NewPerson"));
 const People = lazy(() => import("@/pages/clan/People"));
@@ -318,11 +314,7 @@ export default function App() {
                 />
                 <Route
                   path="graves/cemeteries"
-                  element={
-                    <FeatureGuard feature="graves">
-                      <Cemeteries />
-                    </FeatureGuard>
-                  }
+                  element={<LegacyHubRedirect legacyPath="graves/cemeteries" />}
                 />
                 <Route
                   path="graves/new"
@@ -355,7 +347,7 @@ export default function App() {
                 <Route path="thiep/:cardId/edit" element={<TetCardPage />} />
                 <Route
                   path="dip-le"
-                  element={<MovedPathRedirect to="thiep" />}
+                  element={<Navigate to="../events" replace />}
                 />
                 <Route
                   path="honor"

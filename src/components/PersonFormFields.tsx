@@ -214,6 +214,7 @@ export function PersonFormFields({
   onChange,
   mode,
   readOnly = false,
+  fixedRoot = false,
   detailsOpen,
   photoSlot,
   timelineSlot,
@@ -225,6 +226,7 @@ export function PersonFormFields({
   /** create: thêm/sao chép (ẩn ô chỉ có khi sửa); edit: sửa/xem. */
   mode: "create" | "edit";
   readOnly?: boolean;
+  fixedRoot?: boolean;
   /** Mở sẵn card "Chi tiết bổ sung" (đã có dữ liệu). */
   detailsOpen: boolean;
   /** Đặt đầu card "Thông tin chính" (ảnh đại diện — chỉ form Sửa). */
@@ -390,6 +392,7 @@ export function PersonFormFields({
             type="checkbox"
             data-testid="person-is-root-checkbox"
             checked={v.isRoot}
+            disabled={fixedRoot}
             onChange={(e) => onChange({ isRoot: e.target.checked })}
             className="mt-1 h-5 w-5 shrink-0 accent-primary"
           />

@@ -325,6 +325,14 @@ describe("khung website", () => {
     expect(fetchSitePosts).not.toHaveBeenCalled();
   });
 
+  it.each(["/share/tok", "/xem/clans/c1"])("đưa link lịch dịp lễ cũ về trang chủ %s", async (base) => {
+    fetchShareView.mockResolvedValue(payload({ site_sections: ["occasions"] }));
+    renderAt(`${base}/lich-dip-le`);
+    expect(await screen.findByText("thuỷ tổ")).toBeInTheDocument();
+    const nav = screen.getAllByRole("navigation", { name: "Menu dòng họ" })[0];
+    expect(nav).not.toHaveTextContent("Dịp lễ");
+  });
+
   it("link công khai (không token) không có Cùng góp", async () => {
     renderAt("/xem/clans/c1");
     await screen.findAllByText("Nhà Trần");

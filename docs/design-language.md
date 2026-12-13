@@ -1016,3 +1016,7 @@ Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắ
 ## Viền
 Thẻ, ô nhập, ô chọn và nút viền dùng CÙNG một màu viền: `--input` luôn bằng `--border` (cả sáng và tối).
 Bo góc cũng một cỡ, lấy theo ô nhập: thẻ, nút, ô nhập, ô chọn (`rounded-md` / `lg` / `xl`) đều 6px (`tailwind.config.ts`).
+
+## Trang có tab
+
+- Tiêu đề và phụ đề trang giữ NGUYÊN ở mọi tab, hiện cả trên điện thoại (không `max-sm:hidden`), để đổi tab không làm khung nhảy. Hướng dẫn riêng của một tab đặt bên trong nội dung tab.

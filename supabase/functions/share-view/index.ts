@@ -21,7 +21,7 @@ import { loadKhoe } from "./khoe.ts";
 import { fetchAllRows } from "./paging.ts";
 import { clientIp, isPrivateIp } from "../_shared/clientIp.ts";
 import { handlePart, loadHeritageItem } from "./parts.ts";
-import { buildShareSections } from "./sections.ts";
+import { buildShareSections, SHARE_SECTION_KEYS } from "./sections.ts";
 import { buildShareCard } from "./shareCard.ts";
 
 /**
@@ -688,7 +688,7 @@ Deno.serve(async (req) => {
     scope: link.scope,
     // Các khoá share_sections đang bật — trang dòng họ dựng menu từ đây (cả link token lẫn trang công khai).
     site_sections: SITE_SCOPES.includes(link.scope)
-      ? ((clanRow?.share_sections as string[] | null) ?? [])
+      ? previewSections.filter((key) => (SHARE_SECTION_KEYS as readonly string[]).includes(key))
       : undefined,
     generation_offset: generationOffset,
     share_show_living: showLiving,

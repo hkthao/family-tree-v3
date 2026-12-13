@@ -1,9 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, type ReactNode } from "react";
 
-import { IconArrowRight } from "@/components/icons";
 import { VideoModal } from "@/components/HelpVideoButton";
-import { Button } from "@/components/ui/button";
 import {
   formatDuration,
   getPosterUrl,
@@ -18,7 +15,7 @@ import { Trans } from "@lingui/react/macro";
  * Hiển:
  *  - Title + description ngắn
  *  - Thumbnail (poster frame) với play overlay → click mở modal
- *  - 1 action chính (Link CTA) nếu có
+ *  - Hàng thao tác nếu có
  *
  * Khác với <EmptyState> cũ: nhấn mạnh video tutorial thay vì chỉ
  * text + button.
@@ -27,14 +24,12 @@ export function VideoEmptyState({
   videoId,
   title,
   description,
-  ctaLabel,
-  ctaTo,
+  actions,
 }: {
   videoId: string;
   title: string;
   description: string;
-  ctaLabel?: string;
-  ctaTo?: string;
+  actions?: ReactNode;
 }) {
   const tutorial = VIDEO_BY_ID[videoId];
   const [open, setOpen] = useState(false);
@@ -86,16 +81,7 @@ export function VideoEmptyState({
         </button>
       )}
 
-      {ctaLabel && ctaTo && (
-        <div className="flex justify-center sm:justify-start">
-          <Button asChild>
-            <Link to={ctaTo}>
-              {ctaLabel}
-              <IconArrowRight className="h-4 w-4 ml-1.5" />
-            </Link>
-          </Button>
-        </div>
-      )}
+      {actions}
 
       {tutorial && open && (
         <VideoModal tutorial={tutorial} onClose={() => setOpen(false)} />

@@ -78,10 +78,10 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     expect(await screen.findByText("Gửi Bà Ngoại")).toBeTruthy();
     expect(screen.getByText("Gửi Chú Hai")).toBeTruthy();
     expect(container.querySelector("img")).toBeNull();
-    // Nút nổi "Tạo thiệp": bấm sổ hai lựa chọn Thiệp chúc / Thiệp khoe, mỗi cái mở trang thiết kế riêng.
+    // Nút nổi "Tạo thiệp": bấm sổ hai lựa chọn Thiệp chúc / Thiệp giới thiệu gia phả, mỗi cái mở trang thiết kế riêng.
     fireEvent.click(screen.getByRole("button", { name: "Tạo thiệp" }));
     expect(screen.getByRole("menuitem", { name: /Thiệp chúc/ }).getAttribute("href")).toBe("/clans/c1/thiep/new");
-    expect(screen.getByRole("menuitem", { name: /Thiệp khoe/ }).getAttribute("href")).toBe("/clans/c1/thiep/khoe/new");
+    expect(screen.getByRole("menuitem", { name: /Thiệp giới thiệu gia phả/ }).getAttribute("href")).toBe("/clans/c1/thiep/khoe/new");
     expect(screen.getAllByRole("link", { name: "Sửa thiệp" })[0].getAttribute("href")).toBe("/clans/c1/thiep/k1/edit");
   });
 
@@ -107,7 +107,7 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     expect(copies).toHaveLength(3);
     expect(copies.filter((b) => (b as HTMLButtonElement).disabled)).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Xoá thiệp" })).toHaveLength(2);
-    expect(screen.getAllByRole("button", { name: "Gỡ thiệp khoe" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Gỡ thiệp giới thiệu gia phả" })).toHaveLength(1);
   });
 
   it("thành viên thường cũng thấy thiệp khoe của mình (chung danh sách), lọc loại qua URL", async () => {
@@ -127,7 +127,7 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     expect(screen.queryByText("Gửi Bà Ngoại")).toBeNull();
     // thiệp khoe không có nút Sửa (chỉ thiệp chúc sửa được trong trình thiết kế)
     expect(screen.queryByRole("link", { name: "Sửa thiệp" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Gỡ thiệp khoe" }));
+    fireEvent.click(screen.getByRole("button", { name: "Gỡ thiệp giới thiệu gia phả" }));
     const ok = await screen.findAllByRole("button", { name: "Gỡ thiệp" });
     fireEvent.click(ok[ok.length - 1]);
     await waitFor(() => expect(endCardNow).toHaveBeenCalledWith("k3"));

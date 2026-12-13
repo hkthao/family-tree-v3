@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DaiGiaPhaGate } from "@/components/DaiGiaPhaGate";
 
 let admin = false;
+vi.mock("@/lib/daiGiaPhaAccess", () => ({ DAI_GIA_PHA_OPEN: false }));
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "u1" }, loading: false }),
 }));

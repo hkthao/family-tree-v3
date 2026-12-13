@@ -1,8 +1,10 @@
-import { msg } from "@lingui/core/macro";
+import { msg, t } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import { DOCS_SECTIONS } from "@/pages/docs/registry";
+import { clanAccess } from "@/lib/clanHubs";
 import type { DrawerSection } from "@/lib/navModel";
+import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { unaccent } from "@/lib/unaccent";
 
 /** Mục tìm kiếm cố định (không nằm trong DB): hướng dẫn, chính sách, trang tiện ích, menu. */
@@ -70,12 +72,6 @@ export const POLICY_ENTRIES: StaticEntry[] = [
   policySection(
     PRIVACY,
     "Chính sách riêng tư",
-    "Đăng nhập bằng Zalo",
-    "zalo dang nhap",
-  ),
-  policySection(
-    PRIVACY,
-    "Chính sách riêng tư",
     "Trợ lý AI — dữ liệu đi ra ngoài chỗ này",
     "ai tro ly gui du lieu ben thu ba",
   ),
@@ -118,18 +114,6 @@ export const POLICY_ENTRIES: StaticEntry[] = [
     "Điều khoản sử dụng",
     "Dữ liệu gia phả và quyền trong dòng họ",
     "quyen admin editor viewer phan quyen",
-  ),
-  policySection(
-    TERMS,
-    "Điều khoản sử dụng",
-    "Dữ liệu nhận từ Zalo",
-    "zalo du lieu",
-  ),
-  policySection(
-    TERMS,
-    "Điều khoản sử dụng",
-    "Quyền trong Zalo — dùng vào việc gì",
-    "zalo quyen",
   ),
   policySection(
     TERMS,
@@ -236,7 +220,7 @@ export function menuSearchEntries(sections: DrawerSection[]): StaticEntry[] {
         subtitle: i.hint ?? s.label,
         to: i.to,
         // Mục có nhiều tab thì để từng tab tự khớp (kết quả tab đứng trên); chỉ có một tab xem được thì mục mang từ khoá của tab đó.
-        keywords: `${s.label} ${(i.tabs ?? []).length === 1 ? `${i.tabs![0].label} ${i.tabs![0].aliases.join(" ")}` : ""}`,
+        keywords: `${s.label} ${(i.aliases ?? []).join(" ")} ${(i.tabs ?? []).length === 1 ? `${i.tabs![0].label} ${i.tabs![0].aliases.join(" ")}` : ""}`,
       },
       ...(i.tabs && i.tabs.length > 1
         ? i.tabs.map<StaticEntry>((tab) => ({
@@ -249,4 +233,25 @@ export function menuSearchEntries(sections: DrawerSection[]): StaticEntry[] {
         : []),
     ]),
   );
+}
+
+/**
+ * Việc hay làm nhưng không phải một mục menu (ngăn kéo, nút trong trang): gõ tên việc là tới đúng chỗ.
+ * Chỉ trả mục người xem làm được.
+ */
+export function clanActionEntries(clan: ClanDetail): StaticEntry[] {
+  const { isAdmin, isMember, canEditData, canTree, canEvents } = clanAccess(clan);
+  const base = `/clans/${clan.id}`;
+  const entry = (show: boolean, title: string, subtitle: string, to: string, keywords: string) =>
+    show ? [{ group: "menu" as const, title, subtitle, to: `${base}${to}`, keywords }] : [];
+  return [
+    ...entry(canEditData, t`Thêm người`, t`Thêm một người vào gia phả`, "/people?panel=person-new", "them thanh vien moi nguoi than"),
+    ...entry(canEditData, t`Gộp người trùng`, t`Tìm và gộp hồ sơ bị nhập hai lần`, "/du-lieu?muc=thong-ke&panel=merge-persons", "gop trung lap ho so merge duplicate"),
+    ...entry(isAdmin, t`Mời thành viên`, t`Gửi lời mời bằng link hoặc email`, "/members?moi=1", "moi ho hang tham gia tai khoan phan quyen"),
+    ...entry(isMember, t`Gửi link xem`, t`Nút ở đầu trang Tổng quan`, "", "chia se link xem gia pha"),
+    ...entry(isMember, t`Mời góp ảnh, thông tin`, t`Nút ở đầu trang Tổng quan`, "", "moi gop anh dong gop nguoi than"),
+    ...entry(isMember, t`Thiệp giới thiệu gia phả`, t`Làm thiệp mời họ hàng vào xem`, "/thiep/khoe/new", "thiep khoe gia pha gioi thieu"),
+    ...entry(isMember && canTree, t`Xuất sổ gia phả PDF`, t`Nút Xuất sổ ở trang Cây gia phả`, "/tree", "pdf in so gia pha tai ve"),
+    ...entry(canEvents, t`Đăng ký và tải lịch`, t`Trong Tuỳ chọn của trang Lịch`, "/events?muc=su-kien", "tai lich ics google apple nhac gio dong bo"),
+  ];
 }

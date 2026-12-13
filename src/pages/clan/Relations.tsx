@@ -44,6 +44,33 @@ import { Trans } from "@lingui/react/macro";
  */
 export default function Relations() {
   const { clan } = useClanContext();
+  if (effectiveRole(clan) === null) return <Navigate to={`/clans/${clan.id}`} replace />;
+
+  return (
+    <div className="space-y-3">
+      <Breadcrumb
+        visible
+        items={[
+          { label: clan.name, to: `/clans/${clan.id}` },
+          { label: t`Tra cứu quan hệ` },
+        ]}
+      />
+      <PageHeader
+        icon={<IconTree className="h-7 w-7" />}
+        title={t`Tra cứu quan hệ`}
+        description={relationsDescription()}
+      />
+      <RelationsContent showDescription={false} />
+    </div>
+  );
+}
+
+function relationsDescription() {
+  return t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu.`;
+}
+
+export function RelationsContent({ showDescription = true }: { showDescription?: boolean }) {
+  const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const isMember = effectiveRole(clan) !== null;
@@ -169,17 +196,9 @@ export default function Relations() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Tra cứu quan hệ` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconTree className="h-7 w-7" />}
-        title={t`Tra cứu quan hệ`}
-        description={t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu.`}
-      />
+      {showDescription && (
+        <p className="text-sm text-muted-foreground">{relationsDescription()}</p>
+      )}
 
       {error && (
         <p className="text-sm text-destructive">{(error as Error).message}</p>

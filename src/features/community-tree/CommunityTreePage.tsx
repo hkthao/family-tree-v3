@@ -526,11 +526,11 @@ export default function CommunityTreePage() {
           id="dgp-write-notice"
           tabIndex={-1}
           tone="info"
-          title={t`Đại gia phả đang thử nghiệm kín`}
+          title={t`Tài khoản của bạn chỉ được xem`}
         >
           <Trans>
-            Bạn xem được cây, nhưng tài khoản chưa nằm trong nhóm thử nên chưa
-            thêm hoặc sửa được.
+            Điều hành đã tạm ngừng quyền đóng góp của tài khoản này. Bạn vẫn xem
+            được cây.
           </Trans>
         </Callout>
       )}

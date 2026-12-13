@@ -45,6 +45,7 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "ky-uc:anh-ghep": lazy(() => import("@/pages/clan/Mosaics")),
   "di-san:di-san": lazy(() => import("@/pages/clan/Heritage")),
   "di-san:mo-phan": lazy(() => import("@/pages/clan/RestingPlaces")),
+  "di-san:co-so-an-tang": lazy(() => import("@/pages/clan/Cemeteries")),
   "quy:quy-ho": lazy(() => import("@/pages/clan/ClanFund")),
   "quy:bang-vang": lazy(() => import("@/pages/clan/HonorBook")),
   "du-lieu:can-bo-sung": lazy(() => import("@/pages/clan/Todo")),
@@ -161,12 +162,4 @@ export function LegacyHubRedirect({ legacyPath }: { legacyPath: string }) {
       replace
     />
   );
-}
-
-/** Địa chỉ cũ đổi chỗ hẳn (vd `dip-le` → `thiep`): giữ tham số và `#hash`; tab không còn thì hub tự mở tab đầu. */
-export function MovedPathRedirect({ to }: { to: string }) {
-  const { clanId } = useParams();
-  const { search, hash } = useLocation();
-  if (!clanId) return <Navigate to="/clans" replace />;
-  return <Navigate to={`/clans/${clanId}/${to}${search}${hash}`} replace />;
 }

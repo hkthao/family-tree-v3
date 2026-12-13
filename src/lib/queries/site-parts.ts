@@ -239,30 +239,6 @@ export const fetchSiteHonor = (a: SiteAccess, p: { page?: number; per?: number; 
 export const fetchSiteEvents = (a: SiteAccess) =>
   fetchSitePart<{ items: NonNullable<import("./share-view").ShareViewPayload["events"]> }>(a, "events");
 
-export interface SiteOccasionItem {
-  id: string;
-  offset_days: number;
-  time_of_day: string | null;
-  category: string;
-  title: string;
-  note: string | null;
-  whole_clan: boolean;
-  done: boolean;
-  assignee_name: string | null;
-}
-export interface SiteOccasionPlan {
-  id: string;
-  kind: string;
-  year: number;
-  region: string | null;
-  anchor_date: string;
-  title: string;
-  items: SiteOccasionItem[];
-}
-/** Lịch dịp lễ công khai (chỉ xem): các lịch admin đã bật chia sẻ. */
-export const fetchSiteOccasions = (a: SiteAccess) =>
-  fetchSitePart<{ plans: SiteOccasionPlan[] }>(a, "occasions");
-
 export interface SiteHeritageDetail {
   id: string;
   category: string;

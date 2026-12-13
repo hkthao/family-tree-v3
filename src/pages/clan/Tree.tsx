@@ -1,3 +1,4 @@
+import { EmptyTreeActions } from "@/components/EmptyTreeActions";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
@@ -15,7 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { avatarFrameSvg } from "@/components/PersonAvatar";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import {
   IconDownload,
@@ -27,13 +28,11 @@ import {
   IconPencil,
   IconPlus,
   IconTree,
-  IconUpload,
   IconUser,
   IconUserPlus,
   IconX,
 } from "@/components/icons";
 import { FilterDrawer } from "@/components/FilterDrawer";
-import { PanelLink } from "@/components/panel/PanelLink";
 import { usePanel } from "@/components/panel/usePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { SidePanel } from "@/components/SidePanel";
@@ -1857,27 +1856,13 @@ export default function Tree() {
                 <CardTitle>{t`Chưa có dữ liệu`}</CardTitle>
                 <CardDescription>
                   {canEdit
-                    ? t`Bắt đầu bằng cách thêm Thuỷ tổ (đời 1), hoặc nhập sẵn từ Excel.`
+                    ? t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`
                     : t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
                 </CardDescription>
               </CardHeader>
               {canEdit && (
-                <CardFooter className="flex-wrap gap-3">
-                  <Button asChild variant="outline">
-                    <Link to={`/clans/${clanId}/import`}>
-                      <IconUpload className="h-4 w-4 mr-1.5" />
-                      {t`Nhập từ Excel`}
-                    </Link>
-                  </Button>
-                  <Button asChild>
-                    <PanelLink
-                      to={`/clans/${clanId}/people/new`}
-                      panel="person-new"
-                    >
-                      <IconPlus className="h-4 w-4 mr-1.5" />
-                      {t`Thêm người`}
-                    </PanelLink>
-                  </Button>
+                <CardFooter className="justify-end">
+                  <EmptyTreeActions clanId={clanId} />
                 </CardFooter>
               )}
             </Card>

@@ -44,7 +44,7 @@ const rpc: Rpc = (fn, args) =>
 /** Mã lỗi server → thông báo tiếng Việt. */
 const ERROR_TEXT: Record<string, string> = lazyMessages({
   community_login_required: msg`Bạn cần đăng nhập.`,
-  community_not_allowed: msg`Tài khoản của bạn chưa được mở Đại gia phả.`,
+  community_not_allowed: msg`Tài khoản của bạn đang bị chặn đóng góp vào Đại gia phả.`,
   community_rules_required: msg`Bạn cần đồng ý bộ luật của Đại gia phả trước.`,
   community_suspended: msg`Tài khoản đang bị khoá.`,
   community_quota_exceeded:

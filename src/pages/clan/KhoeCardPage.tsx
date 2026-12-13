@@ -74,7 +74,7 @@ export default function KhoeCardPage() {
         value={mode}
         onChange={(e) => setMode(e.target.value as Mode)}
       >
-        <option value="share">{t`Khoe, giới thiệu dòng họ`}</option>
+        <option value="share">{t`Thiệp giới thiệu gia phả`}</option>
         <option value="invite">{t`Mời người thân góp thông tin`}</option>
       </Select>
     </div>
@@ -92,7 +92,7 @@ export default function KhoeCardPage() {
         <PageHeader
           icon={<IconSparkles className="h-7 w-7" />}
           title={t`Tạo thiệp chia sẻ`}
-          description={t`Chọn kiểu, chỉnh nội dung; thiệp xem trước cập nhật ngay. Chia sẻ lên Zalo, Facebook để khoe gia phả hoặc mời người thân góp.`}
+          description={t`Chọn kiểu, chỉnh nội dung; thiệp xem trước cập nhật ngay. Chia sẻ lên Zalo, Facebook để giới thiệu gia phả hoặc mời người thân góp.`}
         />
       </div>
 

@@ -1,3 +1,4 @@
+import { EmptyTreeActions } from "@/components/EmptyTreeActions";
 import { GenealogyStatsTiles, StatRow } from "@/components/GenealogyStatsTiles";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
@@ -434,9 +435,8 @@ export default function Dashboard() {
           <VideoEmptyState
             videoId="them-thuy-to"
             title={t`Chưa có ai trong dòng họ`}
-            description={t`Bắt đầu bằng cách thêm Thuỷ tổ. Xem video 1 phút bên dưới rồi vào trang Thêm người.`}
-            ctaLabel={t`Thêm Thuỷ tổ`}
-            ctaTo={`/clans/${clan.id}/people/new`}
+            description={t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`}
+            actions={<EmptyTreeActions clanId={clan.id} />}
           />
         ) : (
           <Card>

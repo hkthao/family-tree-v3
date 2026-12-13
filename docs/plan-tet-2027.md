@@ -6,6 +6,8 @@
 
 ## 0. Tiến độ (2/12/2026)
 
+Lịch dịp lễ đã gỡ ngày 14/12/2026, dữ liệu giữ trong DB.
+
 Đã làm xong ở local: giao diện mùa Tết (+ công tắc admin `clans.season_theme`), hero và footer trang chia sẻ, mục **Dịp lễ** riêng trong menu (Tổng quan / Lịch / Gửi thiệp / Đã gửi), 16 mẫu thiệp Tết + trang nhận thiệp (link riêng `/khoe/<mã>`), **Lịch dịp lễ** (bảng `occasion_plans`/`occasion_items` + RLS, mẫu Tết 3 miền + giỗ / Thanh minh / Vu Lan / Trung thu / Noel, trang trong app, trang chia sẻ chỉ xem `lich-dip-le`, khoá `share_sections` mới `occasions`), hình nền Tết + tự bật theo dịp (P1-A2), nhắc việc web push 20:00 (`notify-occasions`, cột `profiles.notify_occasions`).
 Chưa làm / để sau: email (5b), thông báo đếm ngược T-7/T-3/T-1, nhắc "trước giờ việc 1 giờ", ảnh OG theo Tết, giao diện theo dịp khác ngoài Tết, giao diện admin chỉnh khoảng ngày từng dịp, MCP tool cho Lịch dịp lễ. Nội dung mẫu (3 miền, lời chúc) là bản nháp chờ chủ dự án duyệt.
 

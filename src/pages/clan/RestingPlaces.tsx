@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ChipRow } from "@/components/ChipRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { FabGroup } from "@/components/FabGroup";
+import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
@@ -112,26 +112,13 @@ export default function RestingPlaces() {
         title={t`Mộ phần & tro cốt`}
         description={t`Nơi an nghỉ của các cụ: mộ phần, tro cốt gửi chùa / tháp họ.`}
       />
-      <FabGroup
-        label={t`Thêm`}
-        actions={[
-          ...(canEdit
-            ? [
-                {
-                  label: t`Thêm mộ phần`,
-                  icon: <IconPlus />,
-                  to: `/clans/${clan.id}/graves/new`,
-                  panel: { id: "grave-new" as const },
-                },
-              ]
-            : []),
-          {
-            label: t`Quản lý cơ sở`,
-            icon: <IconMapPin />,
-            to: `/clans/${clan.id}/graves/cemeteries`,
-          },
-        ]}
-      />
+      {canEdit && (
+        <Fab
+          label={t`Thêm mộ phần`}
+          to={`/clans/${clan.id}/graves/new`}
+          panel={{ id: "grave-new" }}
+        />
+      )}
 
       <div className="space-y-2">
         <CollapsibleFilters

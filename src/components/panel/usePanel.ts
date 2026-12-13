@@ -10,6 +10,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 export type PanelId =
   | "person-view"
   | "person-new"
+  | "tree-start"
   | "person-edit"
   | "person-add"
   | "merge-persons"

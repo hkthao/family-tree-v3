@@ -26,7 +26,6 @@ export const SHARE_SECTIONS = [
   "honor",
   "mosaic",
   "profiles",
-  "occasions",
   "timeline",
 ] as const;
 export type ShareSection = (typeof SHARE_SECTIONS)[number];
@@ -47,11 +46,6 @@ export function sectionLabel(k: ShareSection): { title: string; hint: string } {
       return {
         title: t`Sự kiện & giỗ`,
         hint: t`Lịch giỗ và các dịp chung của dòng họ (họp họ, lễ tiết).`,
-      };
-    case "occasions":
-      return {
-        title: t`Lịch dịp lễ`,
-        hint: t`Các lịch dịp lễ (Tết, giỗ, Vu Lan…) mà bạn bật chia sẻ: việc cả họ cùng chuẩn bị, chỉ để xem.`,
       };
     case "timeline":
       return {
@@ -104,8 +98,7 @@ function useShareSections(clanId: string) {
         .eq("id", clanId)
         .maybeSingle();
       if (error) throw new Error(error.message);
-      return ((data?.share_sections as string[] | null) ??
-        []) as ShareSection[];
+      return SHARE_SECTIONS.filter((key) => data?.share_sections?.includes(key));
     },
   });
   const save = useMutation({

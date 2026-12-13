@@ -73,7 +73,7 @@ const KIND_LABEL = (k: HubKind): string =>
     grave: t`QR mộ`,
     heritage: t`QR di sản`,
     contribute: t`Mời góp`,
-    card: t`Thiệp khoe`,
+    card: t`Thiệp giới thiệu gia phả`,
   })[k];
 
 function KindIcon({ kind, className }: { kind: HubKind; className?: string }) {
@@ -161,7 +161,7 @@ export default function ShareHub({
             heritageSub: t`QR di sản`,
             contribute: t`Mời góp`,
             contributeSub: t`Link mời góp`,
-            cardSub: t`Thiệp khoe`,
+            cardSub: t`Thiệp giới thiệu gia phả`,
           })
         : [],
     [q.data],
@@ -231,7 +231,7 @@ export default function ShareHub({
           sub={t`trên ${stats.total} link đã tạo`}
         />
         <Stat
-          label={t`Lượt xem thiệp khoe`}
+          label={t`Lượt xem thiệp giới thiệu gia phả`}
           value={stats.cardViews}
           sub={t`tổng từ trước đến nay`}
         />
@@ -608,7 +608,7 @@ function Detail({
             ))}
           </div>
           {item.source === "card" && (
-            <p className="text-xs text-muted-foreground">{t`Thiệp khoe tối đa 90 ngày kể từ lúc gia hạn.`}</p>
+            <p className="text-xs text-muted-foreground">{t`Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia hạn.`}</p>
           )}
         </div>
       )}

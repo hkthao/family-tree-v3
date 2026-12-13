@@ -33,6 +33,7 @@ import { useCompletionMilestone } from "@/hooks/useCompletionMilestone";
 import { getClanDetail, type ClanDetail } from "@/lib/queries/clan-detail";
 import { HISTORICAL_CATEGORY_LABEL } from "@/lib/queries/historical";
 import { queryKeys } from "@/lib/queries/keys";
+import { clanAccess } from "@/lib/clanHubs";
 import { countClanTodo } from "@/lib/queries/todo";
 
 import { t } from "@lingui/core/macro";
@@ -130,6 +131,7 @@ export function ClanLayout() {
   // Hai thanh điều hướng xếp khác nhau thì người dùng phải học hai lần,
   // và trên máy tính họ nhớ vị trí này rồi chuyển sang điện thoại lại
   // phải dò lại từ đầu.
+  const { canTree, canEvents, isMember } = clanAccess(clan);
   const tabs = [
     {
       to: `/clans/${clanId}`,
@@ -137,21 +139,23 @@ export function ClanLayout() {
       icon: <IconHome className="h-5 w-5" />,
       end: true,
     },
-    {
-      to: `/clans/${clanId}/tree`,
-      label: t`Cây`,
-      icon: <IconTree className="h-5 w-5" />,
-    },
-    {
-      to: `/clans/${clanId}/people`,
-      label: t`Danh bạ`,
-      icon: <IconUsers className="h-5 w-5" />,
-    },
-    {
+    ...(canTree ? [
+      {
+        to: `/clans/${clanId}/tree`,
+        label: t`Cây`,
+        icon: <IconTree className="h-5 w-5" />,
+      },
+      {
+        to: `/clans/${clanId}/people`,
+        label: t`Danh bạ`,
+        icon: <IconUsers className="h-5 w-5" />,
+      },
+    ] : []),
+    ...(canEvents ? [{
       to: `/clans/${clanId}/events`,
       label: t`Lịch`,
       icon: <IconCalendar className="h-5 w-5" />,
-    },
+    }] : []),
     {
       // Lối vào trang "Tất cả tính năng" (mọi mục ngoài các tab này) — trên điện thoại trước đây chỉ vào được qua ☰.
       to: `/clans/${clanId}/menu`,
@@ -165,7 +169,7 @@ export function ClanLayout() {
       {/* Member-only signals — non-member visitors of a public clan
           shouldn't trigger the milestone toast or the drawer badge,
           and those queries 403 for them anyway. */}
-      {(clan.myRole !== null || clan.isPlatformAdmin) && (
+      {isMember && (
         <MilestoneWatcher clanId={clan.id} />
       )}
       <header className="border-b bg-background sticky top-0 z-30">

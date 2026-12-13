@@ -214,6 +214,17 @@ export function IconChevronsUp(p: IconProps) {
   );
 }
 
+export function IconSwap(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <polyline points="17 3 21 7 17 11" />
+      <line x1="3" y1="7" x2="21" y2="7" />
+      <polyline points="7 13 3 17 7 21" />
+      <line x1="3" y1="17" x2="21" y2="17" />
+    </Svg>
+  );
+}
+
 export function IconArrowRight(p: IconProps) {
   return (
     <Svg {...p}>

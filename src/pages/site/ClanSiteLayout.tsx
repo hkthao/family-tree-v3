@@ -12,7 +12,6 @@ import { ThemeQuickToggle } from "@/components/ThemeQuickToggle";
 import { cn } from "@/lib/utils";
 import {
   buildSiteMenu,
-  type SiteGroupId,
   sitePagePath,
   type SiteMenuEntry,
   type SitePageKey,
@@ -38,8 +37,6 @@ function pageLabel(p: SitePageKey): string {
       return t`Sự kiện & giỗ`;
     case "timeline":
       return t`Dòng thời gian`;
-    case "occasions":
-      return t`Dịp lễ`;
     case "heritage":
       return t`Di sản & tư liệu`;
     case "graves":
@@ -89,10 +86,6 @@ function useIsActive() {
   };
 }
 
-function groupLabel(id: SiteGroupId): string {
-  return id === "events" ? t`Sự kiện` : t`Di sản`;
-}
-
 function GroupMenu({
   entry,
 }: {
@@ -127,7 +120,7 @@ function GroupMenu({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <NavUnderline active={activeInGroup}>{groupLabel(entry.id)}</NavUnderline>
+        <NavUnderline active={activeInGroup}>{t`Di sản`}</NavUnderline>
         <IconChevronDown className="h-4 w-4 text-muted-foreground" />
       </button>
       {open && (
@@ -267,7 +260,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
                         key={`g-head-${e.id}`}
                         className="px-3 pb-0.5 pt-3 text-xs font-semibold uppercase tracking-wider text-accent"
                       >
-                        {groupLabel(e.id)}
+                        {t`Di sản`}
                       </div>,
                       ...e.pages.map((p) => (
                         <MobileLink

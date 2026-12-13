@@ -41,26 +41,26 @@ export function filterHubGroups(groups: HubGroup[], q: string): HubGroup[] {
 }
 
 /**
- * Các nhóm tính năng của hub "Tất cả tính năng" (lõi dòng họ → cộng đồng & di sản → công cụ & quản trị
- * → chung). MỘT nguồn cho trang hub và ngăn kéo "Tính năng" mở từ thanh đầu trang — hai nơi không lệch
- * nhau về mục nào hiện, badge, quyền. Nhóm Hệ thống (tìm kiếm, ngôn ngữ, sáng/tối) do từng nơi tự thêm.
+ * Các nhóm tính năng của dòng họ dùng chung cho trang và ngăn kéo.
  */
 export function useHubGroups(): HubGroup[] {
-  const { sections } = useNavSections();
-  return ["clan-core", "clan-community", "clan-work", "global"]
-    .map((id) => sections.find((s) => s.id === id))
-    .filter((s): s is NonNullable<typeof s> => !!s)
+  const { sections, clanId } = useNavSections();
+  return sections
+    .filter((s) => s.id.startsWith("clan-"))
     .map((s) => ({
       id: s.id,
       label: s.label,
       hint: s.hint,
-      tiles: s.items.map((i) => ({
+      tiles: (s.id === "clan-core"
+        ? s.items.filter((i) => i.to === `/clans/${clanId}/relations`)
+        : s.items
+      ).map((i) => ({
         key: i.to,
         label: i.label,
         hint: i.hint,
         icon: i.icon,
         badge: i.badge,
-        keywords: i.tabs?.flatMap((tb) => [tb.label, ...tb.aliases]),
+        keywords: [...(i.aliases ?? []), ...(i.tabs?.flatMap((tb) => [tb.label, ...tb.aliases]) ?? [])],
         isNew: i.isNew,
         to: i.to,
       })),
