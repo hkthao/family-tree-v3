@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
 import { Pagination } from "@/components/Pagination";
+import { RecordDates } from "@/components/RecordDates";
 import { IconSearch } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
 import {
@@ -20,7 +21,7 @@ import { lazyMessages } from "@/lib/i18n/lazy";
 const PAGE_SIZE = 12;
 
 export type HistoricalSort =
-  "era_asc" | "era_desc" | "name" | "name_desc" | "people_desc" | "people_asc";
+  "era_asc" | "era_desc" | "updated_desc" | "name" | "name_desc" | "people_desc" | "people_asc";
 export function readHistoricalSort(): HistoricalSort {
   try {
     const v = localStorage.getItem(HISTORICAL_SORT_KEY);
@@ -43,6 +44,7 @@ export const HISTORICAL_SORTS: { value: HistoricalSort; label: string }[] =
   lazyMessages([
     { value: "era_asc", label: msg`Thời kỳ: cũ → mới` },
     { value: "era_desc", label: msg`Thời kỳ: mới → cũ` },
+    { value: "updated_desc", label: msg`Cập nhật gần đây` },
     { value: "name", label: msg`Tên A → Z` },
     { value: "name_desc", label: msg`Tên Z → A` },
     { value: "people_desc", label: msg`Nhiều người nhất` },
@@ -53,31 +55,29 @@ export const HISTORICAL_SORTS: { value: HistoricalSort; label: string }[] =
  * Tab "Gia phả lịch sử" ở trang Dòng họ: dòng họ lịch sử (hoàng tộc, quý tộc,
  * quan lại – khoa bảng, võ tướng), tách khỏi bảng xếp hạng dòng họ thường.
  * Hiển thị theo đúng chế độ danh sách / lưới của trang (cùng kiểu dòng/thẻ);
- * lọc theo ô tìm kiếm (gõ không dấu cũng được) và chip nhóm.
+ * lọc theo ô tìm kiếm (gõ không dấu cũng được) và nhóm (ô chọn trong Tuỳ chọn của trang).
  */
 export function HistoricalClansSection({
   view,
   search,
   sort,
+  category,
 }: {
   view: "list" | "grid";
   search: string;
   sort: HistoricalSort;
+  category: HistoricalCategory | null;
 }) {
   const { data, isLoading } = useQuery({
     queryKey: ["historical-clans"],
     queryFn: () => listHistoricalClans(),
     staleTime: 10 * 60 * 1000,
   });
-  const [category, setCategory] = useState<HistoricalCategory | null>(null);
   const [page, setPage] = useState(1);
   useEffect(() => setPage(1), [search, sort, category]);
   if (isLoading) return <LoadingState />;
   if (!data) return null;
 
-  const present = (
-    Object.keys(HISTORICAL_CATEGORY_LABEL) as HistoricalCategory[]
-  ).filter((c) => data.some((d) => d.historical_category === c));
   const needle = unaccent(search.trim());
   const rows = data
     .filter(
@@ -86,7 +86,9 @@ export function HistoricalClansSection({
         (!needle || unaccent(d.name).includes(needle)),
     )
     .sort((a, b) =>
-      sort === "era_asc"
+      sort === "updated_desc"
+        ? (b.updated_at ?? "").localeCompare(a.updated_at ?? "") || a.name.localeCompare(b.name, "vi")
+        : sort === "era_asc"
         ? startYear(a.name) - startYear(b.name) ||
           a.name.localeCompare(b.name, "vi")
         : sort === "era_desc"
@@ -109,30 +111,6 @@ export function HistoricalClansSection({
 
   return (
     <section aria-label={t`Lịch sử`} className="space-y-3">
-      {present.length > 1 ? (
-        <div
-          className="flex flex-wrap gap-1.5"
-          role="group"
-          aria-label={t`Lọc theo nhóm`}
-        >
-          {[null, ...present].map((c) => (
-            <button
-              key={c ?? "all"}
-              type="button"
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={
-                category === c
-                  ? "rounded-full border border-primary bg-primary px-3 py-1 text-sm text-primary-foreground"
-                  : "rounded-full border bg-card px-3 py-1 text-sm hover:border-primary"
-              }
-            >
-              {c ? HISTORICAL_CATEGORY_LABEL[c] : t`Tất cả`}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
       {rows.length === 0 ? (
         <EmptyState
           icon={<IconSearch className="h-10 w-10" />}
@@ -235,6 +213,7 @@ function HistoricalClanRow({ clan }: { clan: HistoricalClanSummary }) {
             {clan.description}
           </p>
         )}
+        <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80 mt-1" />
         <ClanChips clan={clan} className="mt-2" />
       </Link>
     </li>
@@ -259,7 +238,10 @@ function HistoricalClanCard({ clan }: { clan: HistoricalClanSummary }) {
             {clan.description}
           </p>
         )}
-        <ClanChips clan={clan} className="mt-auto pt-3" />
+        <div className="mt-auto pt-3 space-y-1.5">
+          <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80" />
+          <ClanChips clan={clan} />
+        </div>
       </Link>
     </li>
   );

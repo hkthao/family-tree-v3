@@ -3323,6 +3323,7 @@ msgstr "Cập nhật {updatedFull}"
 msgid "Cập nhật & sao chép link"
 msgstr "Cập nhật & sao chép link"
 
+#: src/components/HistoricalClansSection.tsx
 #: src/lib/queries/clans.ts
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Cập nhật gần đây"
@@ -13681,7 +13682,7 @@ msgstr "Lọc theo mức độ"
 msgid "Lọc theo người đóng góp"
 msgstr "Lọc theo người đóng góp"
 
-#: src/components/HistoricalClansSection.tsx
+#: src/pages/Clans.tsx
 msgid "Lọc theo nhóm"
 msgstr "Lọc theo nhóm"
 
@@ -18717,7 +18718,6 @@ msgstr "Tắt"
 msgid "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện."
 msgstr "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện."
 
-#: src/components/HistoricalClansSection.tsx
 #: src/components/NotificationBell.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
@@ -18783,6 +18783,10 @@ msgstr "Tất cả ngày tốt"
 #: src/pages/admin/GiaPha.tsx
 msgid "tất cả người và quan hệ gia đình"
 msgstr "tất cả người và quan hệ gia đình"
+
+#: src/pages/Clans.tsx
+msgid "Tất cả nhóm"
+msgstr "Tất cả nhóm"
 
 #: src/pages/site/SiteHome.tsx
 msgid "Tất cả nơi an nghỉ"

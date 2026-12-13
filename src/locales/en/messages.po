@@ -3323,6 +3323,7 @@ msgstr "Updated {updatedFull}"
 msgid "Cập nhật & sao chép link"
 msgstr ""
 
+#: src/components/HistoricalClansSection.tsx
 #: src/lib/queries/clans.ts
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Cập nhật gần đây"
@@ -13681,7 +13682,7 @@ msgstr "Filter by level"
 msgid "Lọc theo người đóng góp"
 msgstr "Filter by contributor"
 
-#: src/components/HistoricalClansSection.tsx
+#: src/pages/Clans.tsx
 msgid "Lọc theo nhóm"
 msgstr "Filter by group"
 
@@ -18717,7 +18718,6 @@ msgstr "Off"
 msgid "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện."
 msgstr "Turn off secondary features to keep this clan's menu tidy. The core (Tree, People, Events, Today) is always on. Turning one off only hides it from the menu — existing data stays, and turning it back on shows it again."
 
-#: src/components/HistoricalClansSection.tsx
 #: src/components/NotificationBell.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
@@ -18783,6 +18783,10 @@ msgstr "All good days"
 #: src/pages/admin/GiaPha.tsx
 msgid "tất cả người và quan hệ gia đình"
 msgstr "all people and family relationships"
+
+#: src/pages/Clans.tsx
+msgid "Tất cả nhóm"
+msgstr "All groups"
 
 #: src/pages/site/SiteHome.tsx
 msgid "Tất cả nơi an nghỉ"

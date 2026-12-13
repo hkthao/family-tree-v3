@@ -141,6 +141,7 @@ export interface HistoricalClanSummary {
   description: string | null;
   person_count: number;
   historical_category: HistoricalCategory | null;
+  updated_at: string;
 }
 
 /** Dòng họ lịch sử công khai — mục "Gia phả lịch sử" ở tab Cộng đồng. */
@@ -149,7 +150,7 @@ export async function listHistoricalClans(
 ): Promise<HistoricalClanSummary[]> {
   const { data, error } = await client
     .from("clans")
-    .select("id, name, description, person_count, historical_category")
+    .select("id, name, description, person_count, historical_category, updated_at")
     .eq("kind", "historical")
     .eq("visibility", "public")
     .order("name");

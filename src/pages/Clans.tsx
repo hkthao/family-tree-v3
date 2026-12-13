@@ -8,7 +8,6 @@ import { Fab } from "@/components/Fab";
 import { AppHeader } from "@/components/AppHeader";
 import {
   IconBuildings,
-  IconChevronDown,
   IconGlobe,
   IconLink,
   IconList,
@@ -58,7 +57,11 @@ import {
   LINKED_CLAN_RELATION_LABEL,
   type LinkedClan,
 } from "@/lib/queries/person-links";
-import { listHistoricalClans } from "@/lib/queries/historical";
+import {
+  HISTORICAL_CATEGORY_LABEL,
+  listHistoricalClans,
+  type HistoricalCategory,
+} from "@/lib/queries/historical";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
 
@@ -103,6 +106,9 @@ export default function Clans() {
     tab === "mine" || (tab === "community" && isPlatformAdmin);
   const page = Math.max(1, Number(sp.get("page")) || 1);
   const view: "list" | "grid" = sp.get("view") === "grid" ? "grid" : "list";
+  const rawCategory = sp.get("nhom") ?? "";
+  const histCategory =
+    rawCategory in HISTORICAL_CATEGORY_LABEL ? (rawCategory as HistoricalCategory) : null;
 
   // The text box keeps its own live value (seeded from the URL); only
   // the debounced value is pushed to the URL + used for the query.
@@ -127,6 +133,8 @@ export default function Clans() {
     patch({ vis: next || null, page: null });
   const setPage = (next: number) =>
     patch({ page: next <= 1 ? null : String(next) });
+  const setHistCategory = (next: HistoricalCategory | null) =>
+    patch({ nhom: next });
   const setView = (next: "list" | "grid") =>
     patch({ view: next === "list" ? null : "grid" });
 
@@ -202,6 +210,10 @@ export default function Clans() {
       communityCount.refetch(),
       historicalQ.refetch(),
     ]);
+  // Chỉ đưa vào ô chọn những nhóm đang có dòng họ.
+  const histCategories = (
+    Object.keys(HISTORICAL_CATEGORY_LABEL) as HistoricalCategory[]
+  ).filter((c) => historicalQ.data?.some((d) => d.historical_category === c));
   const data = tab === "historical" ? undefined : active.data;
   const isLoading = tab !== "historical" && active.isLoading;
   const error = tab === "historical" ? null : active.error;
@@ -319,6 +331,7 @@ export default function Clans() {
               setSizeBucket("");
               setVisibility("");
               changeHistSort("era_asc");
+              setHistCategory(null);
             }}
             search={(toggle) => (
               <div>
@@ -356,6 +369,7 @@ export default function Clans() {
                 : sort !== "quality"
                   ? 1
                   : 0) +
+              (tab === "historical" && histCategory ? 1 : 0) +
               (tab === "community" && sizeBucket ? 1 : 0) +
               (tab !== "historical" && visibilityFilterShown && visibility
                 ? 1
@@ -369,7 +383,35 @@ export default function Clans() {
               hẹp hơn thì để flex-1 chia đều và co được. */}
             <div className="flex flex-col gap-3">
               {tab === "historical" && (
-                <SortMenu value={histSort} onChange={changeHistSort} />
+                <Select
+                  value={histSort}
+                  onChange={(e) => changeHistSort(e.target.value as HistoricalSort)}
+                  aria-label={t`Sắp xếp`}
+                  icon={<IconList />}
+                  className="h-11 w-full text-base"
+                >
+                  {HISTORICAL_SORTS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </Select>
+              )}
+              {tab === "historical" && histCategories.length > 1 && (
+                <Select
+                  value={histCategory ?? ""}
+                  onChange={(e) => setHistCategory((e.target.value || null) as HistoricalCategory | null)}
+                  aria-label={t`Lọc theo nhóm`}
+                  icon={<IconUsers />}
+                  className="h-11 w-full text-base"
+                >
+                  <option value="">{t`Tất cả nhóm`}</option>
+                  {histCategories.map((c) => (
+                    <option key={c} value={c}>
+                      {HISTORICAL_CATEGORY_LABEL[c]}
+                    </option>
+                  ))}
+                </Select>
               )}
               {tab !== "historical" && (
                 <Select
@@ -449,6 +491,7 @@ export default function Clans() {
             view={view}
             search={debounced}
             sort={histSort}
+            category={histCategory}
           />
         )}
 
@@ -756,69 +799,5 @@ function ClanDates({
         className={`sm:hidden ${base}`}
       />
     </>
-  );
-}
-
-/** Menu sắp xếp tự vẽ cho tab Lịch sử: chữ 16px, chỉ chiếm 1 ô khi đóng. */
-function SortMenu({
-  value,
-  onChange,
-}: {
-  value: HistoricalSort;
-  onChange: (v: HistoricalSort) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const current = HISTORICAL_SORTS.find((o) => o.value === value);
-  return (
-    <div className="relative w-full">
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={t`Sắp xếp`}
-        onClick={() => setOpen((v) => !v)}
-        className="flex h-11 w-full items-center gap-2 rounded-md border border-input bg-background px-3 text-base"
-      >
-        <IconList className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate text-left">
-          {current?.label}
-        </span>
-        <IconChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-      </button>
-      {open && (
-        <>
-          <button
-            type="button"
-            aria-hidden="true"
-            tabIndex={-1}
-            className="fixed inset-0 z-40 cursor-default"
-            onClick={() => setOpen(false)}
-          />
-          <ul
-            role="listbox"
-            className="absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-md border bg-card shadow-lg"
-          >
-            {HISTORICAL_SORTS.map((o) => (
-              <li key={o.value} role="option" aria-selected={o.value === value}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChange(o.value);
-                    setOpen(false);
-                  }}
-                  className={`block h-11 w-full px-3 text-left text-base ${
-                    o.value === value
-                      ? "bg-primary/10 font-medium text-primary"
-                      : "hover:bg-muted"
-                  }`}
-                >
-                  {o.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </div>
   );
 }
