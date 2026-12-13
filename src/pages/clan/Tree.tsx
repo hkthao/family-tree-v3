@@ -1169,7 +1169,10 @@ export default function Tree() {
                 ? tall
                   ? `0 ${cardAvatar ? 0 : 26}px`
                   : "0 10px"
-                : "";
+                : // Thẻ không chip trong biểu đồ có thẻ chip: chia đều phần cao dôi ra ở trên/dưới (không dồn khoảng trống xuống đáy).
+                  chipSpace
+                  ? `0 ${chipSpace / 2}px`
+                  : "";
             const moveBadges = hasRoleChips && !tall;
             const badgeY = moveBadges ? cardH - 23 : 6;
             const gen = fields["generation"];
