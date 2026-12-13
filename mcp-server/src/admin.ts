@@ -165,6 +165,8 @@ export async function setClanLimits(c: AdminCtx, a: Args): Promise<string> {
 // ─── Tạo dòng họ lịch sử ────────────────────────────────────────────────
 
 const HIST_CATEGORIES = ["royal", "noble", "official", "military"];
+// Khung ảnh mặc định theo loại họ (cột chỉ nhận các khung có thật, không phải tên loại).
+const HIST_AVATAR_FRAME: Record<string, string> = { royal: "royal", noble: "jade", official: "bronze", military: "cinnabar" };
 const HIST_SHARE_SECTIONS = ["info", "board", "map", "heritage", "graves", "honor", "timeline"];
 
 /** Tạo dòng họ LỊCH SỬ (công khai). Chủ = chủ token (admin hệ thống); chỉ tạo mới, không sửa/xoá dòng họ có sẵn. */
@@ -189,7 +191,7 @@ export async function createHistoricalClan(c: AdminCtx, a: Args): Promise<string
     visibility: "public",
     kind: "historical",
     historical_category: category,
-    avatar_frame: category,
+    avatar_frame: HIST_AVATAR_FRAME[category],
     max_persons: maxPersons,
     max_users: 3,
     share_sections: sections,
