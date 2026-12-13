@@ -537,8 +537,9 @@ export function CommunityChart({
                   Vạch màu bên trái thẻ = thời đại của người đó
                 </div>
                 <div>
-                  Dải “Nhà … · từ năm …” chỉ là mốc thời gian, không phải quan
-                  hệ cha–con. Bấm chip thời đại ở trên cùng để nhảy tới.
+                  Thẻ nhỏ viền đứt ghi tên thời đại (ví dụ Nhà Trần) chỉ là mốc
+                  thời gian, không phải quan hệ cha–con. Bấm chip thời đại ở
+                  trên cùng để nhảy tới.
                 </div>
               </>
             ) : undefined
