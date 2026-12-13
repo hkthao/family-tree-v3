@@ -87,23 +87,23 @@
    * user chooses "tối" or when their system preference is dark
    * and the choice is "hệ thống". */
   .dark {
-    --background: 24 14% 8%;            /* #1A1612 warm ink */
-    --foreground: 38 30% 92%;           /* #EFE9DB cream */
+    --background: 24 14% 11%;           /* #201B18 nền ấm, bớt đen tuyền (đỡ loá cho mắt lớn tuổi) */
+    --foreground: 38 24% 88%;           /* #E8E2D9 kem dịu, 13:1 trên nền (trước 15,6:1 gây loá) */
 
-    --card: 24 14% 12%;                 /* #221E19 slightly lifted */
-    --card-foreground: 38 30% 92%;
+    --card: 24 14% 15%;                 /* #2C2521 nổi rõ hơn nền */
+    --card-foreground: 38 24% 88%;
 
-    --popover: 24 14% 12%;
-    --popover-foreground: 38 30% 92%;
+    --popover: 24 14% 15%;
+    --popover-foreground: 38 24% 88%;
 
-    --primary: 0 60% 58%;               /* #D24545 brighter oxblood */
-    --primary-foreground: 38 30% 92%;
+    --primary: 0 52% 40%;               /* #9B3131 nền nút đỏ: chữ kem trên đây 6,7:1 (trước 3,45:1). Chữ/viền đỏ dùng --primary-text bên dưới */
+    --primary-foreground: 38 30% 96%;
 
     --secondary: 24 12% 18%;
     --secondary-foreground: 38 30% 92%;
 
     --muted: 24 12% 18%;                /* #2B2520 */
-    --muted-foreground: 35 18% 70%;     /* #BAB1A3 warm grey */
+    --muted-foreground: 35 20% 76%;     /* #CEC4B6 chữ phụ sáng hơn, 8,7:1 trên thẻ */
 
     --accent: 40 65% 60%;               /* #D4A045 bronze, brighter */
     --accent-foreground: 24 14% 8%;
@@ -114,8 +114,8 @@
     /* Card border literally matches input border color
      * (rgb(56, 50, 46) = hsl(24, 10%, 20%)) — every contained
      * surface uses the same computed border-color. */
-    --border: 24 10% 20%;
-    --input: 24 10% 30%;                /* viền ô nhập / nút viền: đủ sáng để mép nút viền hiện rõ cạnh nút nền đỏ (cùng cao 40px mà trước trông nhỏ hơn) */
+    --border: 24 10% 30%;
+    --input: 24 10% 42%;                /* viền ô nhập / nút viền: đủ sáng để mép nút viền hiện rõ cạnh nút nền đỏ (cùng cao 40px mà trước trông nhỏ hơn) */
     --ring: 0 60% 58%;
 
     /* Darker family-chart card fills so cream text (--foreground
@@ -129,6 +129,29 @@
 
     --gold: 43 55% 60%;
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Màu CHỮ / VIỀN / VÒNG nhấn đỏ trong theme tối: sáng hơn nền nút (--primary đã sẫm lại để chữ kem trên nút đọc được).
+   * Tính từ chính --primary nên chủ đề (Tết, Noel…) đổi --primary thì màu chữ đổi theo. */
+  .dark {
+    --primary-text: color-mix(in srgb, hsl(var(--primary)) 50%, #fff);
+  }
+  @supports (color: hsl(from red h s l)) {
+    .dark {
+      /* Giữ sắc đỏ (đậm hơn một chút) thay vì pha trắng làm nhạt thành hồng. */
+      --primary-text: hsl(from hsl(var(--primary)) h calc(s + 20) 70%);
+    }
+  }
+  .dark .text-primary,
+  .dark .hover\:text-primary:hover,
+  .dark .group:hover .group-hover\:text-primary {
+    color: var(--primary-text);
+  }
+  .dark .border-primary {
+    border-color: var(--primary-text);
+  }
+  .dark .ring-primary {
+    --tw-ring-color: var(--primary-text);
   }
 
   /* Màu của chủ đề (Tết, Noel…) KHÔNG nằm ở đây: lib/themes/runtime.ts chèn thẻ <style id="theme-css"> với
