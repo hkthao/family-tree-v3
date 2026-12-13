@@ -225,43 +225,70 @@ export function CommunityChart({
               this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );
             const isEra = fields["is_era"] === true;
+            this.querySelector(".era-band")?.remove();
             if (isEra) {
-              // Nút thời đại: dải nhãn ngang một dòng (không phải thẻ người) — "Nhà Nguyễn · từ năm 1558".
+              // Nút thời đại: KHÔNG dùng thẻ. Ẩn thẻ gốc (bị cắt theo khung thẻ) và vẽ một dải nhãn riêng ngay giữa nút,
+              // nằm ngoài khung cắt: "Nhà Trần · từ năm 1225".
+              const NS = "http://www.w3.org/2000/svg";
+              const card = this.querySelector<SVGElement>(".card");
+              if (card) card.style.visibility = "hidden";
+              // Tên + khoảng năm tách hai phần; tên xuống dòng theo bề rộng cột để dải không đè lên thẻ bên cạnh.
+              const raw = String(fields["full name"] ?? "");
+              const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(raw);
+              const nameText = m ? m[1] : raw;
+              const range = m ? m[2] : String(fields["birthday"] ?? "");
               const cw = tall ? tm.w : CARD_W;
-              const ch = tall ? tm.h : CARD_H;
-              const BAND_W = 220;
-              const BAND_H = 30;
-              this.querySelector(".card_image")?.remove();
-              this.querySelector(".card-inner-line")?.remove();
-              this.querySelector(".card-corners")?.remove();
-              const r = this.querySelector(".card-body rect");
-              if (r) {
-                r.setAttribute("x", String(cw / 2 - BAND_W / 2));
-                r.setAttribute("y", String(ch / 2 - BAND_H / 2));
-                r.setAttribute("width", String(BAND_W));
-                r.setAttribute("height", String(BAND_H));
-                r.setAttribute("rx", String(BAND_H / 2));
-                r.setAttribute("ry", String(BAND_H / 2));
-                r.setAttribute("fill", "none");
-                r.setAttribute("stroke", "#B8862A");
-                r.setAttribute("stroke-width", "1");
-                r.setAttribute("stroke-dasharray", "4 4");
+              const maxChars = Math.max(7, Math.floor((cw - 10) / 7.2));
+              const lines: string[] = [];
+              let cur = "";
+              for (const word of nameText.split(/\s+/)) {
+                if (cur && (cur + " " + word).length > maxChars) {
+                  lines.push(cur);
+                  cur = word;
+                } else cur = cur ? cur + " " + word : word;
               }
-              const label = [
-                String(fields["full name"] ?? ""),
-                String(fields["birthday"] ?? "").toLowerCase(),
-              ]
-                .filter(Boolean)
-                .join(" · ");
-              tspans.forEach((t, i) => {
-                t.textContent = i === 0 ? label : "";
-                t.setAttribute("x", String(cw / 2));
-                t.setAttribute("y", String(ch / 2 + 4));
+              if (cur) lines.push(cur);
+              const LH = 15;
+              const h = lines.length * LH + (range ? 17 : 0) + 12;
+              const dark = document.documentElement.classList.contains("dark");
+              const g = document.createElementNS(NS, "g");
+              g.setAttribute("class", "era-band");
+              g.setAttribute("pointer-events", "none");
+              const r = document.createElementNS(NS, "rect");
+              r.setAttribute("x", String(-cw / 2));
+              r.setAttribute("y", String(-h / 2));
+              r.setAttribute("width", String(cw));
+              r.setAttribute("height", String(h));
+              r.setAttribute("rx", "9");
+              r.setAttribute(
+                "fill",
+                dark ? "rgba(30,26,18,0.92)" : "rgba(255,250,235,0.95)",
+              );
+              r.setAttribute("stroke", "#B8862A");
+              r.setAttribute("stroke-width", "1.2");
+              r.setAttribute("stroke-dasharray", "5 4");
+              g.append(r);
+              const addText = (
+                txt: string,
+                y: number,
+                size: number,
+                bold: boolean,
+              ) => {
+                const t = document.createElementNS(NS, "text");
+                t.setAttribute("x", "0");
+                t.setAttribute("y", String(y));
                 t.setAttribute("text-anchor", "middle");
-                t.style.fontSize = "12px";
-                t.style.fontStyle = "italic";
-              });
-              this.querySelector(".community-more")?.remove();
+                t.style.fontSize = size + "px";
+                t.style.fontWeight = bold ? "600" : "400";
+                t.style.fill = dark ? "#E8CF8E" : "#6B4A0E";
+                t.textContent = txt;
+                g.append(t);
+              };
+              lines.forEach((ln, i) =>
+                addText(ln, -h / 2 + 6 + LH * (i + 1) - 3, 12.5, true),
+              );
+              if (range) addText(range, h / 2 - 7, 10.5, false);
+              this.appendChild(g);
               return;
             }
             if (tall) {
