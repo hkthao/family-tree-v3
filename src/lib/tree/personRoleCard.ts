@@ -18,39 +18,45 @@ export function drawPersonRole(
     ...(isRoot ? [{ label: "Thuỷ tổ", tone: "violet" as const }] : []),
     ...(isPersonRole(role) ? [PERSON_ROLES[role]] : []),
   ];
+  // Cỡ chữ tự thu nhỏ để TẤT CẢ chip nằm trên MỘT hàng (tối đa 10px, sàn 6.5px).
+  const GAP = 3;
+  const PAD = 8;
+  const totalChars = chips.reduce((n, c) => n + c.label.length, 0);
+  const avail = width - 10 - PAD * chips.length - GAP * (chips.length - 1);
+  const fs = Math.max(6.5, Math.min(10, avail / Math.max(1, totalChars) / 0.6));
+  const chipH = Math.round(fs + 7);
   const widths = chips.map(({ label }) =>
-    Math.min(width - 12, label.length * 6 + 10),
+    Math.min(width - 12, label.length * 0.6 * fs + PAD),
   );
   const rowWidth =
     widths.reduce((total, badgeWidth) => total + badgeWidth, 0) +
-    4 * (chips.length - 1);
-  let rightX = width - rowWidth - 6;
+    GAP * (chips.length - 1);
+  let cursorX = tall ? (width - rowWidth) / 2 : width - rowWidth - 6;
   chips.forEach(({ label, tone }, index) => {
     const ns = "http://www.w3.org/2000/svg";
     const group = document.createElementNS(ns, "g");
     const badge = document.createElementNS(ns, "rect");
     const labelNode = document.createElementNS(ns, "text");
     const badgeWidth = widths[index];
-    const x = tall ? (width - badgeWidth) / 2 : rightX;
-    const y = (tall && avatar ? 58 : 6 + topOffset) + (tall ? index * 21 : 0);
-    rightX += badgeWidth + 4;
+    const x = cursorX;
+    const y = tall && avatar ? 58 : 6 + topOffset;
+    cursorX += badgeWidth + GAP;
 
     group.setAttribute("class", `person-role-chip ${CHIP_TONE_CLASS[tone]}`);
     group.setAttribute("pointer-events", "none");
     badge.setAttribute("x", String(x));
     badge.setAttribute("y", String(y));
     badge.setAttribute("width", String(badgeWidth));
-    badge.setAttribute("height", "16");
-    badge.setAttribute("rx", "8");
+    badge.setAttribute("height", String(chipH));
+    badge.setAttribute("rx", String(chipH / 2));
     badge.setAttribute("fill", "currentColor");
     badge.setAttribute("fill-opacity", "0.14");
     badge.setAttribute("stroke", "currentColor");
     badge.setAttribute("stroke-opacity", "0.35");
     labelNode.setAttribute("x", String(x + badgeWidth / 2));
-    labelNode.setAttribute("y", String(y + 11));
+    labelNode.setAttribute("y", String(y + chipH / 2 + fs * 0.35));
     labelNode.setAttribute("text-anchor", "middle");
-    labelNode.style.cssText =
-      "font-size:10px;font-weight:700;fill:currentColor";
+    labelNode.style.cssText = `font-size:${fs}px;font-weight:700;fill:currentColor`;
     labelNode.textContent = label;
     group.append(badge, labelNode);
     body.append(group);

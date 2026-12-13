@@ -1164,12 +1164,10 @@ export default function Tree() {
               tall && !cardAvatar ? 26 : 0,
             );
             const textGroup = this.querySelector<SVGGElement>(".card-text");
-            const doubleChip =
-              fields["is_root"] === true && isPersonRole(fields["role"]);
             if (textGroup)
               textGroup.style.translate = hasRoleChips
                 ? tall
-                  ? `0 ${(doubleChip ? 21 : 0) + (cardAvatar ? 0 : 26)}px`
+                  ? `0 ${cardAvatar ? 0 : 26}px`
                   : "0 10px"
                 : "";
             const moveBadges = hasRoleChips && !tall;
