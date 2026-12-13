@@ -7,6 +7,7 @@ import { queryKeys } from "@/lib/queries/keys";
 import { getClanCompletion } from "@/lib/queries/todo";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { FileDropzone } from "@/components/FileDropzone";
 import { PageHeader } from "@/components/PageHeader";
 import {
   IconCheck,
@@ -48,7 +49,7 @@ export default function Import() {
   const qc = useQueryClient();
   const toast = useToast();
 
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [plan, setPlan] = useState<ImportPlan | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
   const [parsing, setParsing] = useState(false);
@@ -60,10 +61,8 @@ export default function Import() {
   const canEdit = canEditClan(clan);
   if (!canEdit) return <Navigate to={`/clans/${clanId}`} replace />;
 
-  async function onPickFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setFileName(f.name);
+  async function onPickFile(f: File) {
+    setFile(f);
     setParseError(null);
     setPlan(null);
     setParsing(true);
@@ -158,16 +157,12 @@ export default function Import() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <input
-            type="file"
-            accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
-            onChange={onPickFile}
-            disabled={importM.isPending}
-            className="block w-full text-base file:mr-3 file:rounded-md file:border file:border-input file:bg-background file:px-4 file:py-2 file:font-medium file:cursor-pointer"
+          <FileDropzone
+            extensions={[".xlsx", ".xls", ".csv"]}
+            file={file}
+            onFileSelect={onPickFile}
+            disabled={parsing || importM.isPending}
           />
-          {fileName && (
-            <p className="mt-2 text-sm text-muted-foreground">{fileName}</p>
-          )}
           {parsing && (
             <p className="mt-2 text-sm text-muted-foreground">{t`Đang phân tích file…`}</p>
           )}
@@ -179,7 +174,7 @@ export default function Import() {
         </CardContent>
         <CardFooter className="border-t pt-4">
           <Button
-            variant="outline"
+            variant={plan ? "outline" : "default"}
             size="sm"
             type="button"
             onClick={() => downloadTemplate()}
@@ -216,7 +211,7 @@ export default function Import() {
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => downloadIssuesCsv(fileName, plan.issues)}
+                onClick={() => downloadIssuesCsv(file?.name ?? null, plan.issues)}
                 title={t`Tải toàn bộ lỗi và cảnh báo về CSV để mở trong Excel cùng file gốc và sửa hàng loạt`}
               >
                 <IconDownload className="h-4 w-4 mr-1.5" />

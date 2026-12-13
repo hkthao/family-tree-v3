@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
 import { useToast } from "@/components/Toast";
-import { IconUpload } from "@/components/icons";
+import { FileDropzone } from "@/components/FileDropzone";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { invalidateClanData } from "@/lib/cache";
@@ -18,7 +18,6 @@ import { t } from "@lingui/core/macro";
  */
 export function useGedcomImport(
   clan: ClanDetail,
-  opts: { buttonSize?: "sm" | "default" } = {},
 ): {
   pickButton: ReactNode;
   panel: ReactNode;
@@ -26,6 +25,7 @@ export function useGedcomImport(
 } {
   const qc = useQueryClient();
   const toast = useToast();
+  const [file, setFile] = useState<File | null>(null);
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [importMode, setImportMode] = useState<"skip" | "fill" | "update">(
     "skip",
@@ -94,36 +94,19 @@ export function useGedcomImport(
   });
 
   const pickButton = (
-    <Button
-      asChild
-      size={opts.buttonSize ?? "sm"}
-      variant="outline"
-      className={
-        previewVnM.isPending
-          ? "pointer-events-none opacity-50"
-          : "cursor-pointer"
-      }
-    >
-      <label aria-disabled={previewVnM.isPending}>
-        <input
-          type="file"
-          accept=".ged,.gedcom,.gpvn,text/plain"
-          className="sr-only"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) {
-              setImportMsg(null);
-              setVnPreview(null);
-              setImportMode("skip");
-              previewVnM.mutate(file);
-            }
-            e.target.value = "";
-          }}
-        />
-        <IconUpload className="h-4 w-4" />
-        {previewVnM.isPending ? t`Đang đọc…` : t`Nhập GEDCOM`}
-      </label>
-    </Button>
+    <FileDropzone
+      extensions={[".ged", ".gedcom", ".gpvn"]}
+      file={file}
+      disabled={previewVnM.isPending || importVnM.isPending}
+      label={previewVnM.isPending ? t`Đang đọc…` : t`Nhập GEDCOM`}
+      onFileSelect={(selected) => {
+        setFile(selected);
+        setImportMsg(null);
+        setVnPreview(null);
+        setImportMode("skip");
+        previewVnM.mutate(selected);
+      }}
+    />
   );
 
   const panel = (

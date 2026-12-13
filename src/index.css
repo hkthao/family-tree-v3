@@ -62,7 +62,7 @@
     --destructive-foreground: 40 30% 96%;
 
     --border: 36 12% 76%;              /* #C7C2B8 */
-    --input: 36 12% 70%;               /* #B9B3A8 */
+    --input: 36 12% 76%;               /* = --border: viền ô nhập, nút viền và thẻ cùng một màu */
     --ring: 0 48% 32%;                  /* focus ring = primary */
 
     /* family-chart card fills (consumed via --male-color etc.
@@ -115,7 +115,7 @@
      * (rgb(56, 50, 46) = hsl(24, 10%, 20%)) — every contained
      * surface uses the same computed border-color. */
     --border: 24 10% 30%;
-    --input: 24 10% 42%;                /* viền ô nhập / nút viền: đủ sáng để mép nút viền hiện rõ cạnh nút nền đỏ (cùng cao 40px mà trước trông nhỏ hơn) */
+    --input: 24 10% 30%;               /* = --border: viền ô nhập, nút viền và thẻ cùng một màu */
     --ring: 0 60% 58%;
 
     /* Darker family-chart card fills so cream text (--foreground

@@ -1,3 +1,4 @@
+import { useUrlState } from "@/hooks/useUrlState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
@@ -30,10 +31,6 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -82,7 +79,7 @@ export default function Members() {
   });
 
   const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteOpen, setInviteOpen] = useState(false);
+  const [invite, setInvite] = useUrlState("moi", "");
   const [inviteTab, setInviteTab] = useState<"link" | "email">("link");
   const [inviteRole, setInviteRole] = useState<ClanRole>("viewer");
   const [inviteMessage, setInviteMessage] = useState<{
@@ -177,37 +174,29 @@ export default function Members() {
         description={t`Mời người, đổi vai trò, gỡ thành viên.`}
         actionsBelow
         actions={
-          <Fab onClick={() => setInviteOpen(true)} label={t`Mời thành viên`} />
+          <Fab onClick={() => setInvite("1")} label={t`Mời thành viên`} />
         }
       />
 
       {/* Mời người: nút "+" nổi mở ngăn kéo có hai tab (link / email) thay cho hai thẻ dài trên trang. */}
       <SidePanel
-        open={inviteOpen}
+        open={invite === "1"}
         title={t`Mời thành viên`}
         subtitle={clan.name}
-        onClose={() => setInviteOpen(false)}
+        onClose={() => setInvite("")}
         size="lg"
       >
         <div className="flex flex-1 flex-col space-y-4">
-          <SegmentedControl ariaLabel={t`Cách mời`} className="flex">
-            <SegmentedButton
-              active={inviteTab === "link"}
-              onClick={() => setInviteTab("link")}
-              className="inline-flex flex-1 items-center justify-center gap-1.5"
-            >
-              <IconLink className="h-4 w-4" />
-              {t`Bằng link`}
-            </SegmentedButton>
-            <SegmentedButton
-              active={inviteTab === "email"}
-              onClick={() => setInviteTab("email")}
-              className="inline-flex flex-1 items-center justify-center gap-1.5"
-            >
-              <IconMail className="h-4 w-4" />
-              {t`Bằng email`}
-            </SegmentedButton>
-          </SegmentedControl>
+          <Select
+            aria-label={t`Cách mời`}
+            icon={<IconLink />}
+            value={inviteTab}
+            onChange={(e) => setInviteTab(e.target.value as "link" | "email")}
+            className="w-full"
+          >
+            <option value="link">{t`Bằng link`}</option>
+            <option value="email">{t`Bằng email`}</option>
+          </Select>
           {inviteTab === "link" ? (
             <InviteLinkCard clanId={clanId} clanName={clan.name} bare />
           ) : (

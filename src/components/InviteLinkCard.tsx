@@ -45,7 +45,7 @@ export function InviteLinkCard({
 }: {
   clanId: string;
   clanName: string;
-  /** Trong ngăn kéo: bỏ khung thẻ, nút "Tạo link mời" nằm ở thanh nút dính đáy của ngăn kéo. */
+  /** Trong ngăn kéo: bỏ khung thẻ, nút "Gửi lời mời" nằm ở thanh nút dính đáy của ngăn kéo. */
   bare?: boolean;
 }) {
   const toast = useToast();
@@ -200,7 +200,7 @@ export function InviteLinkCard({
       disabled={createM.isPending}
     >
       <IconLink className="h-4 w-4 mr-1.5" />
-      {createM.isPending ? t`Đang tạo…` : t`Tạo link mời`}
+      {createM.isPending ? t`Đang tạo…` : t`Gửi lời mời`}
     </Button>
   );
 

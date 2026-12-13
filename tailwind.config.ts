@@ -51,7 +51,9 @@ export default {
         sm: "var(--shadow-soft)",
       },
       borderRadius: {
-        lg: "var(--radius)",
+        // Thẻ, nút, ô nhập, ô chọn CÙNG một góc bo (góc của ô nhập: 6px).
+        xl: "calc(var(--radius) - 2px)",
+        lg: "calc(var(--radius) - 2px)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },

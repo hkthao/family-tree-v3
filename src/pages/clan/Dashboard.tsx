@@ -1,6 +1,9 @@
 import { GenealogyStatsTiles, StatRow } from "@/components/GenealogyStatsTiles";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
+import { ContributeLinkPanel } from "@/components/community/ContributeLinkPanel";
+import { ShareTreeButton } from "@/components/ShareTreeButton";
+import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { HomeCustomizeDrawer } from "@/components/HomeCustomizeDrawer";
 import { NextStepCard } from "@/components/NextStepCard";
 import { OverviewSearch } from "@/components/OverviewSearch";
@@ -16,6 +19,9 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import {
   IconArrowRight,
+  IconShare2,
+  IconSend,
+  IconUserPlus,
   IconPlus,
   IconCheck,
   IconSettings,
@@ -228,8 +234,10 @@ export default function Dashboard() {
     ],
   );
 
+  const showQuick = show("quick");
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <PageHeader
         icon={<IconHome className="h-7 w-7" />}
         title={t`Tổng quan`}
@@ -291,6 +299,8 @@ export default function Dashboard() {
         }
       />
 
+      {clan.description && <ClanDescription text={clan.description} />}
+
       {/* Ô tìm người ở ĐẦU trang: tìm người là thao tác dùng nhiều thứ hai của app. */}
       {tree &&
         tree.persons.length > 0 &&
@@ -307,6 +317,14 @@ export default function Dashboard() {
             }
           />
         )}
+
+      <DashboardShortcuts
+        key={clan.id}
+        clan={clan}
+        sharePinned={
+          showQuick && quick.shown.some((entry) => entry.special === "share")
+        }
+      />
 
       {showWelcome && (
         <section
@@ -348,7 +366,15 @@ export default function Dashboard() {
         </section>
       )}
 
-      {clan.description && <ClanDescription text={clan.description} />}
+      {/* Mọi lời nhắc gom một chỗ, ngay dưới lối tắt, cùng một dáng thẻ. */}
+      {tree && tree.persons.length > 0 && isMember && (
+        <div className="space-y-3 empty:hidden">
+          <EnablePushPrompt />
+          {show("nextstep") && (
+            <NextStepCard clanId={clan.id} input={nextStepInput} />
+          )}
+        </div>
+      )}
 
       {(inlaws.length > 0 || linked.length > 0) && (
         <section className="rounded-xl border bg-card shadow-sm p-4">
@@ -383,11 +409,6 @@ export default function Dashboard() {
             ))}
           </div>
         </section>
-      )}
-
-      {/* Gợi ý "Bước tiếp theo" (một việc / một tính năng, xáo ngẫu nhiên) nằm TRÊN thẻ Hôm nay. */}
-      {tree && tree.persons.length > 0 && isMember && show("nextstep") && (
-        <NextStepCard clanId={clan.id} input={nextStepInput} />
       )}
 
       {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
@@ -429,10 +450,6 @@ export default function Dashboard() {
         )
       ) : tree && tree.persons.length > 0 ? (
         <>
-          {/* Lời mời bật thông báo — mở khoá mọi nhắc nhở (giỗ/sinh nhật/sự
-              kiện). Tự ẩn khi đã bật hoặc người dùng bỏ qua. */}
-          {isMember && <EnablePushPrompt />}
-
           {/* Số liệu dòng họ — chỉ số chính + biểu đồ cơ cấu; kho tư liệu: hàng nút nhỏ bấm được. */}
           {show("stats") &&
             (() => {
@@ -523,7 +540,7 @@ export default function Dashboard() {
           )}
 
           {/* Thao tác nhanh — tối đa 12 ô, người dùng tự ghim / tự học theo lượt bấm (xem QuickActionsCard). */}
-          {show("quick") && (
+          {showQuick && (
             <QuickActionsCard
               clan={clan}
               canEdit={canEdit}
@@ -573,6 +590,65 @@ export default function Dashboard() {
         shown={quick.shown}
         pinned={quick.pinned}
       />
+    </div>
+  );
+}
+
+const SHORTCUT_TILE =
+  "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border bg-card px-2 py-2 text-center text-sm font-medium leading-tight shadow-sm transition-colors hover:bg-muted/40";
+
+export function DashboardShortcuts({
+  clan,
+  sharePinned,
+}: {
+  clan: ClanDetail;
+  sharePinned: boolean;
+}) {
+  const [contributeOpen, setContributeOpen] = useState(false);
+  const canManage = isClanAdmin(clan);
+  const canInviteContribution =
+    effectiveRole(clan) !== null && clan.kind !== "historical";
+
+  if (!canManage && !canInviteContribution) return null;
+
+  return (
+    <div className="grid auto-cols-fr grid-flow-col gap-2">
+      {canManage && !sharePinned && (
+        <ShareTreeButton
+          clanId={clan.id}
+          clanName={clan.name}
+          trigger={(open) => (
+            <button type="button" className={SHORTCUT_TILE} onClick={open}>
+              <IconShare2 className="h-5 w-5 text-primary" />
+              {t`Gửi link xem`}
+            </button>
+          )}
+        />
+      )}
+      {canInviteContribution && (
+        <>
+          <button
+            type="button"
+            className={SHORTCUT_TILE}
+            onClick={() => setContributeOpen(true)}
+          >
+            <IconSend className="h-5 w-5 text-primary" />
+            {t`Mời góp ảnh`}
+          </button>
+          <ContributeLinkPanel
+            open={contributeOpen}
+            onClose={() => setContributeOpen(false)}
+            clanId={clan.id}
+            clanName={clan.name}
+          />
+        </>
+      )}
+      {canManage && (
+        <Link className={SHORTCUT_TILE} to={`/clans/${clan.id}/members?moi=1`}>
+          <IconUserPlus className="h-5 w-5 text-primary" />
+          {t`Mời thành viên`}
+        </Link>
+      )}
     </div>
   );
 }

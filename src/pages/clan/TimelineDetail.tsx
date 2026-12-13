@@ -2,12 +2,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
+import { Select } from "@/components/ui/select";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useUrlState } from "@/hooks/useUrlState";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Fab } from "@/components/Fab";
@@ -19,7 +16,7 @@ import { createMilestones } from "@/lib/queries/timeline";
 import { splitTitleBody, suggestIcon } from "@/lib/timeline/titleBody";
 import { queryKeys } from "@/lib/queries/keys";
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconCalendar, IconDownload, IconSliders, IconSparkles } from "@/components/icons";
+import { IconList, IconCalendar, IconDownload, IconSliders, IconSparkles } from "@/components/icons";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { PageHeader } from "@/components/PageHeader";
@@ -215,20 +212,16 @@ export default function TimelineDetail() {
         <div className="space-y-6">
           <section className="space-y-2">
             <p className="text-base font-medium">{t`Kiểu xem`}</p>
-            <SegmentedControl ariaLabel={t`Kiểu xem`}>
-              <SegmentedButton
-                active={layout === "horizontal"}
-                onClick={() => setHuong("ngang")}
-              >
-                {t`Cuộn ngang`}
-              </SegmentedButton>
-              <SegmentedButton
-                active={layout === "vertical"}
-                onClick={() => setHuong("doc")}
-              >
-                {t`Cuộn dọc`}
-              </SegmentedButton>
-            </SegmentedControl>
+            <Select
+              aria-label={t`Kiểu xem`}
+              icon={<IconList />}
+              value={layout === "vertical" ? "doc" : "ngang"}
+              onChange={(e) => setHuong(e.target.value as "ngang" | "doc")}
+              className="w-full"
+            >
+              <option value="ngang">{t`Cuộn ngang`}</option>
+              <option value="doc">{t`Cuộn dọc`}</option>
+            </Select>
           </section>
 
           <section className="space-y-2">

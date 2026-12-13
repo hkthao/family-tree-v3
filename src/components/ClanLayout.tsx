@@ -149,7 +149,7 @@ export function ClanLayout() {
     },
     {
       to: `/clans/${clanId}/events`,
-      label: t`Sự kiện`,
+      label: t`Lịch`,
       icon: <IconCalendar className="h-5 w-5" />,
     },
     {

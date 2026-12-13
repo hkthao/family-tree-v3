@@ -8,19 +8,16 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
+import { Select } from "@/components/ui/select";
 import { AppHeader } from "@/components/AppHeader";
 import { Article, ArticleHeader } from "@/components/Article";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FeedRow } from "@/components/FeedRow";
-import { IconBook, IconScroll } from "@/components/icons";
+import { IconList, IconBook, IconScroll } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 import { unaccent } from "@/lib/unaccent";
 
 import {
@@ -117,18 +114,18 @@ function Index() {
       >
         <section className="flex flex-col gap-2">
           <p className="text-base font-medium">{t`Loại hướng dẫn`}</p>
-          <SegmentedControl ariaLabel={t`Loại hướng dẫn`} className="flex">
-            <SegmentedButton active onClick={() => {}} className="flex-1">
-              {t`Bài viết`}
-            </SegmentedButton>
-            <SegmentedButton
-              active={false}
-              onClick={() => navigate("/huong-dan-video")}
-              className="flex-1"
-            >
-              Video
-            </SegmentedButton>
-          </SegmentedControl>
+          <Select
+            aria-label={t`Loại hướng dẫn`}
+            icon={<IconList />}
+            value={"bai-viet"}
+            onChange={(e) => {
+              if (e.target.value === "video") navigate("/huong-dan-video");
+            }}
+            className="w-full"
+          >
+            <option value="bai-viet">{t`Bài viết`}</option>
+            <option value="video">Video</option>
+          </Select>
         </section>
       </CollapsibleFilters>
 

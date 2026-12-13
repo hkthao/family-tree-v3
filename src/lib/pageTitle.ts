@@ -165,7 +165,7 @@ export const ROUTE_META: RouteMeta[] = lazyMessages([
   { pattern: "/clans/:clanId/graves/:graveId/edit", title: msg`Sửa mộ phần` },
   { pattern: "/clans/:clanId/graves/:graveId", title: msg`Mộ phần` },
   { pattern: "/clans/:clanId/graves", title: msg`Mộ phần & tro cốt` },
-  { pattern: "/clans/:clanId/events", title: msg`Sự kiện` },
+  { pattern: "/clans/:clanId/events", title: msg`Lịch` },
   { pattern: "/clans/:clanId/honor", title: msg`Sổ vàng` },
   { pattern: "/clans/:clanId/fund", title: msg`Quỹ dòng họ` },
   { pattern: "/clans/:clanId/heritage/new", title: msg`Thêm di sản` },

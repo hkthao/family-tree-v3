@@ -39,11 +39,17 @@ export function useQuickEntries(
   const { sections } = useNavSections();
   const { prefs } = useHomePrefs();
   const catalog = useMemo(
-    () => buildQuickCatalog(sections, { clanId: clan.id, canEdit, isMember }),
-    [sections, clan.id, canEdit, isMember],
+    () => buildQuickCatalog(sections, { clan, canEdit, isMember }),
+    [sections, clan, canEdit, isMember],
   );
   const shown = useMemo(
-    () => orderQuick(catalog, prefs, MAX_QUICK - 1),
+    () => orderQuick(
+      prefs.pins === null
+        ? catalog.filter((entry) => entry.special !== "share" && entry.special !== "invite-image")
+        : catalog,
+      prefs,
+      MAX_QUICK - 1,
+    ),
     [catalog, prefs],
   );
   return { catalog, shown, pinned: prefs.pins !== null };

@@ -1,3 +1,4 @@
+import { Select } from "@/components/ui/select";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -9,6 +10,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import {
+  IconList,
   IconCheck,
   IconCopy,
   IconLink,
@@ -21,10 +23,6 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { track } from "@/lib/analytics";
@@ -178,20 +176,16 @@ export default function Inlaws() {
         }
       />
 
-      <SegmentedControl ariaLabel={t`Tab trạng thái`}>
-        <SegmentedButton
-          active={tab === "confirmed"}
-          onClick={() => setTab("confirmed")}
-        >
-          {t`Đã liên kết (${confirmed.length})`}
-        </SegmentedButton>
-        <SegmentedButton
-          active={tab === "pending"}
-          onClick={() => setTab("pending")}
-        >
-          {t`Đang chờ (${pendingTotal})`}
-        </SegmentedButton>
-      </SegmentedControl>
+      <Select
+        aria-label={t`Tab trạng thái`}
+        icon={<IconList />}
+        value={tab}
+        onChange={(e) => setTab(e.target.value as typeof tab)}
+        className="w-full"
+      >
+        <option value="confirmed">{t`Đã liên kết (${confirmed.length})`}</option>
+        <option value="pending">{t`Đang chờ (${pendingTotal})`}</option>
+      </Select>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -247,9 +241,7 @@ export default function Inlaws() {
       {tab === "pending" && !isLoading && pendingIncoming.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-sm font-medium text-primary">
-            <Trans>
-            Đề nghị đến với bạn ({pendingIncoming.length})
-            </Trans>
+            <Trans>Đề nghị đến với bạn ({pendingIncoming.length})</Trans>
           </h3>
           <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
             {pendingIncoming.map((l) => (
@@ -283,9 +275,7 @@ export default function Inlaws() {
       {tab === "pending" && !isLoading && pendingOutgoing.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-sm font-medium text-muted-foreground">
-            <Trans>
-            Đề nghị tôi đã gửi ({pendingOutgoing.length})
-            </Trans>
+            <Trans>Đề nghị tôi đã gửi ({pendingOutgoing.length})</Trans>
           </h3>
           <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
             {pendingOutgoing.map((l) => (
@@ -598,16 +588,12 @@ function PendingRow({
         <p className="font-medium">{localPerson?.full_name ?? "—"}</p>
         {link.person_b_name_hint && (
           <p className="text-xs text-muted-foreground mt-0.5">
-            <Trans>
-            Gợi ý người bên kia: {link.person_b_name_hint}
-            </Trans>
+            <Trans>Gợi ý người bên kia: {link.person_b_name_hint}</Trans>
           </p>
         )}
         {link.note && (
           <p className="text-xs text-muted-foreground mt-0.5">
-            <Trans>
-            Ghi chú: {link.note}
-            </Trans>
+            <Trans>Ghi chú: {link.note}</Trans>
           </p>
         )}
       </div>
@@ -621,20 +607,21 @@ function PendingRow({
           onFocus={(e) => e.currentTarget.select()}
           action={
             <span className="flex items-center">
-            <Button size="icon-sm"
-              type="button"
-              variant="ghost"
-              onClick={copy}
-              aria-label={copied ? t`Đã chép` : t`Chép link`}
-              title={copied ? t`Đã chép` : t`Chép link`}
-            >
-              {copied ? (
-                <IconCheck className="h-4 w-4" />
-              ) : (
-                <IconCopy className="h-4 w-4" />
-              )}
-            </Button>
-            <OpenLinkButton url={confirmUrl} variant="ghost" />
+              <Button
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+                onClick={copy}
+                aria-label={copied ? t`Đã chép` : t`Chép link`}
+                title={copied ? t`Đã chép` : t`Chép link`}
+              >
+                {copied ? (
+                  <IconCheck className="h-4 w-4" />
+                ) : (
+                  <IconCopy className="h-4 w-4" />
+                )}
+              </Button>
+              <OpenLinkButton url={confirmUrl} variant="ghost" />
             </span>
           }
         />

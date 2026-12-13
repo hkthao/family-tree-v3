@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { IconBell } from "@/components/icons";
+import { IconArrowRight, IconBell, IconX } from "@/components/icons";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { queryKeys } from "@/lib/queries/keys";
@@ -95,29 +94,34 @@ export function EnablePushPrompt() {
   // Chỉ mời khi có thể đăng ký nhưng CHƯA bật.
   if (push.state !== "default") return null;
 
+  // Cùng dáng với thẻ "Bước tiếp theo": một dòng bấm được + nút × tách cột.
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 p-3">
-      <IconBell className="h-5 w-5 shrink-0 text-primary" />
-      <div className="min-w-0 flex-1 text-sm">
-        <p className="font-medium">{t`Bật thông báo để không bỏ lỡ`}</p>
-        <p className="text-muted-foreground">
-          <Trans>
-          Nhận nhắc <b>giỗ</b>, <b>sinh nhật</b> và sự kiện dòng họ
-          ngay trên máy.
-          </Trans>
-        </p>
-      </div>
-      <Button size="sm" onClick={enable} disabled={setPref.isPending}>
-        <IconBell className="h-4 w-4 mr-1.5" />
-        {t`Bật ngay`}
-      </Button>
+    <div className="flex items-stretch overflow-hidden rounded-xl border border-primary/25 bg-card shadow-sm [background-image:linear-gradient(hsl(var(--primary)/0.06),hsl(var(--primary)/0.06))]">
+      <button
+        type="button"
+        onClick={enable}
+        disabled={setPref.isPending}
+        className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 px-3 py-1.5 text-left hover:bg-primary/10"
+      >
+        <IconBell className="h-5 w-5 shrink-0 text-primary" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold leading-tight">
+            {t`Bật thông báo`}
+          </span>
+          <span className="block truncate text-xs leading-tight text-muted-foreground">
+            {t`Nhắc giỗ, sinh nhật, sự kiện ngay trên máy`}
+          </span>
+        </span>
+        <IconArrowRight className="h-4 w-4 shrink-0 text-primary" />
+      </button>
       <button
         type="button"
         onClick={dismiss}
-        className="shrink-0 text-muted-foreground hover:text-foreground"
         aria-label={t`Ẩn`}
+        title={t`Ẩn`}
+        className="flex w-11 shrink-0 items-center justify-center border-l border-primary/15 text-muted-foreground hover:bg-primary/10 hover:text-foreground"
       >
-        ✕
+        <IconX className="h-4 w-4" />
       </button>
     </div>
   );

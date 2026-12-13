@@ -6,6 +6,8 @@ import {
   IconPlus,
   IconShare2,
 } from "@/components/icons";
+import { isClanAdmin } from "@/hooks/useClanContext";
+import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { DrawerSection } from "@/lib/navModel";
 
 import { t } from "@lingui/core/macro";
@@ -65,6 +67,8 @@ const DEFAULT_ORDER = [
 
 function shortLabel(key: string, label: string): string {
   switch (key) {
+    case "events":
+      return t`Lịch`;
     case "todo":
       return t`Cần bổ sung`;
     case "graves":
@@ -86,9 +90,9 @@ function shortLabel(key: string, label: string): string {
 
 export function buildQuickCatalog(
   sections: DrawerSection[],
-  opts: { clanId: string; canEdit: boolean; isMember: boolean },
+  opts: { clan: ClanDetail; canEdit: boolean; isMember: boolean },
 ): QuickEntry[] {
-  const base = `/clans/${opts.clanId}/`;
+  const base = `/clans/${opts.clan.id}/`;
   const seen = new Set<string>();
   const entries: QuickEntry[] = [];
 
@@ -141,15 +145,17 @@ export function buildQuickCatalog(
       to: `${base}people/new`,
     });
   }
-  if (opts.isMember) {
+  if (isClanAdmin(opts.clan)) {
     // Mở ngăn kéo "Chia sẻ cây gia phả" (link chỉ-đọc + chọn phần chia sẻ).
     entries.push({
       key: "share",
-      label: t`Chia sẻ gia phả`,
-      short: t`Chia sẻ`,
+      label: t`Gửi link xem`,
+      short: t`Gửi link xem`,
       icon: <IconShare2 className="h-5 w-5" />,
       special: "share",
     });
+  }
+  if (opts.isMember && opts.clan.kind !== "historical") {
     // Mở thẳng trình tạo ảnh mời góp (tự lấy link mời góp chung của mình).
     entries.push({
       key: "invite-image",
@@ -158,6 +164,8 @@ export function buildQuickCatalog(
       icon: <IconCamera className="h-5 w-5" />,
       special: "invite-image",
     });
+  }
+  if (opts.isMember) {
     entries.push({
       key: "pdf",
       label: t`Xuất PDF`,

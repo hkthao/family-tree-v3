@@ -1,3 +1,4 @@
+import { canEditClan } from "@/hooks/useClanContext";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 
@@ -33,7 +34,7 @@ export function clanAccess(clan: ClanDetail): ClanAccess {
   return {
     isAdmin,
     isMember,
-    canEditData: isAdmin || clan.myRole === "editor",
+    canEditData: canEditClan(clan),
     canTree: isMember || clan.public_show_tree,
     canEvents: isMember || clan.share_sections.includes("events"),
     canGraves: isMember || clan.share_sections.includes("graves"),
@@ -99,7 +100,7 @@ export function clanHubs(): ClanHubDef[] {
           id: "su-kien",
           label: t`Sự kiện`,
           legacyPath: "events",
-          aliases: ["giỗ", "sinh nhật", "họp họ", "lễ tết"],
+          aliases: ["Sự kiện", "giỗ", "sinh nhật", "họp họ", "lễ tết"],
           visible: (a) => a.canEvents,
         },
         {
@@ -174,7 +175,7 @@ export function clanHubs(): ClanHubDef[] {
             "duyệt đóng góp",
             "đề xuất chỉnh sửa",
           ],
-          visible: (a) => a.isMember,
+          visible: (a) => a.canEditData,
         },
       ],
     },

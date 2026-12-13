@@ -1504,6 +1504,7 @@ msgstr "Audio"
 
 #: src/components/EnablePushPrompt.tsx
 #: src/components/EnablePushPrompt.tsx
+#: src/components/EnablePushPrompt.tsx
 #: src/features/community-tree/ModerationPanel.tsx
 #: src/features/community-tree/PersonComments.tsx
 #: src/pages/clan/Memories.tsx
@@ -2598,17 +2599,13 @@ msgstr "Turn on the mascot"
 msgid "Bật mở rộng dần: chỉ hiện gốc, bấm để bung từng nhánh"
 msgstr "Progressive expand is on: only the root is shown, tap to open each branch"
 
-#: src/components/EnablePushPrompt.tsx
-msgid "Bật ngay"
-msgstr "Turn on now"
-
 #: src/components/SubscriptionSettings.tsx
 msgid "Bật theo dõi"
 msgstr "Turn on following"
 
 #: src/components/EnablePushPrompt.tsx
-msgid "Bật thông báo để không bỏ lỡ"
-msgstr "Turn on notifications so you don't miss anything"
+msgid "Bật thông báo"
+msgstr "Turn on notifications"
 
 #: src/components/EnablePushPrompt.tsx
 msgid "Bật thông báo trên iPhone/iPad"
@@ -3519,7 +3516,6 @@ msgid "Cây bắt đầu từ Lạc Long Quân – Âu Cơ. Bạn có thể thê
 msgstr "The tree starts with Lạc Long Quân and Âu Cơ. Add your branch, bring in an existing public clan, or explore the tree."
 
 #: src/components/InlawFamilyCard.tsx
-#: src/components/InlawFamilyCard.tsx
 #: src/lib/navModel.tsx
 #: src/lib/pageTitle.ts
 #: src/pages/clan/ShareHub.tsx
@@ -4113,7 +4109,6 @@ msgstr "Partition at the 17th parallel"
 #: src/components/ShareTreeButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
-#: src/lib/quickCatalog.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -4149,10 +4144,6 @@ msgstr "Share the family tree"
 #: src/lib/tipCatalogue.ts
 msgid "Chia sẻ cây với họ hàng"
 msgstr "Share the tree with relatives"
-
-#: src/lib/quickCatalog.tsx
-msgid "Chia sẻ gia phả"
-msgstr "Share family tree"
 
 #: src/pages/site/SitePerson.tsx
 msgid "Chia sẻ hồ sơ"
@@ -4408,9 +4399,10 @@ msgstr "Select a clan…"
 msgid "Chọn đủ hai người để xem kết quả."
 msgstr "Choose both people to see the result."
 
-#: src/features/community-tree/ImportFilePanel.tsx
-msgid "Chọn file Excel, CSV hoặc GEDCOM"
-msgstr "Choose an Excel, CSV or GEDCOM file"
+#: src/components/FileDropzone.tsx
+#: src/components/FileDropzone.tsx
+msgid "Chọn file"
+msgstr "Choose a file"
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn gia phả, sự kiện, mộ phần hoặc di sản (không bắt buộc)"
@@ -8221,7 +8213,6 @@ msgid "Danh nhân"
 msgstr "Notable person"
 
 #: src/components/InlawFamilyCard.tsx
-#: src/components/InlawFamilyCard.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/People.tsx
@@ -10562,6 +10553,16 @@ msgstr "Email me a link"
 msgid "Gửi link trả lời"
 msgstr "Send answer link"
 
+#: src/lib/quickCatalog.tsx
+#: src/lib/quickCatalog.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Gửi link xem"
+msgstr "Send viewing link"
+
+#: src/components/InviteLinkCard.tsx
+msgid "Gửi lời mời"
+msgstr "Send invitation"
+
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Gửi lúc"
 msgstr "Sent at"
@@ -11107,6 +11108,10 @@ msgstr "Or write the person's name"
 #: src/components/ShareTreeButton.tsx
 msgid "Hoặc gửi trực tiếp tới:"
 msgstr "Or send directly to:"
+
+#: src/components/FileDropzone.tsx
+msgid "Hoặc kéo thả một file vào đây ({formats})."
+msgstr "Or drop a file here ({formats})."
 
 #: src/pages/admin/ThemeImages.tsx
 msgid "Hoặc tải ảnh từ máy"
@@ -12695,6 +12700,10 @@ msgstr "No matching date or event."
 msgid "Không thấy tên này. Bạn thử gõ một phần tên nhé."
 msgstr "No matches for this name. Try entering part of the name."
 
+#: src/components/FileDropzone.tsx
+msgid "Không thể chọn “{filename}”. Hãy chọn file có đuôi {formats}."
+msgstr "Cannot select “{filename}”. Choose a file with one of these extensions: {formats}."
+
 #: src/components/BranchesSection.tsx
 #: src/components/GioHoiSuggestion.tsx
 #: src/components/HeritagePhotosSection.tsx
@@ -13268,7 +13277,10 @@ msgstr "Up to the founding ancestor ({0} generations)"
 msgid "Lên lịch"
 msgstr "Schedule"
 
+#: src/components/ClanLayout.tsx
 #: src/lib/clanHubs.ts
+#: src/lib/pageTitle.ts
+#: src/lib/quickCatalog.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/TetOverview.tsx
 #: src/pages/site/SiteEvents.tsx
@@ -14848,6 +14860,10 @@ msgstr "Each file can hold at most {MAX_FILE_PEOPLE} people; please split it."
 msgid "Mời góp"
 msgstr "Invite"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Mời góp ảnh"
+msgstr "Ask for photos"
+
 #. placeholder {0}: missing.join(", ")
 #: src/pages/clan/People.tsx
 msgid "Mời góp thông tin — còn thiếu: {0}"
@@ -14864,6 +14880,10 @@ msgstr "All types"
 #: src/lib/queries/clans.ts
 msgid "Mới khởi tạo (<5)"
 msgstr "Just started (<5)"
+
+#: src/components/FileDropzone.tsx
+msgid "Mỗi lần chỉ chọn một file."
+msgstr "Choose one file at a time."
 
 #: src/features/community-tree/EditPersonPanel.tsx
 msgid "Mọi lần sửa đều được ghi lại và có thể hoàn tác."
@@ -15009,6 +15029,7 @@ msgstr "Any signed-in account can view it; sensitive information about living pe
 msgid "Mới tạo"
 msgstr "Newest"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời thành viên"
@@ -16424,6 +16445,10 @@ msgstr "Clan ancestral hall and family council; main ritual offerings and prayer
 msgid "Nhà Trần"
 msgstr "Trần dynasty"
 
+#: src/components/EnablePushPrompt.tsx
+msgid "Nhắc giỗ, sinh nhật, sự kiện ngay trên máy"
+msgstr "Anniversary, birthday and event reminders on this device"
+
 #: src/pages/Account.tsx
 msgid "Nhắc mùng 1 / rằm âm lịch"
 msgstr "1st / 15th lunar-month reminders"
@@ -16464,10 +16489,6 @@ msgstr "Claim profile"
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Nhận hồ sơ của bạn"
 msgstr "Claim your profile"
-
-#: src/components/EnablePushPrompt.tsx
-msgid "Nhận nhắc <0>giỗ</0>, <1>sinh nhật</1> và sự kiện dòng họ ngay trên máy."
-msgstr "Get reminders for <0>death anniversaries</0>, <1>birthdays</1> and clan events right on your device."
 
 #: src/pages/Account.tsx
 msgid "Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại."
@@ -18143,7 +18164,6 @@ msgid "sự kiện"
 msgstr "events"
 
 #: src/components/BoardPostForm.tsx
-#: src/components/ClanLayout.tsx
 #: src/components/ClanPostCard.tsx
 #: src/components/EventDetailDialog.tsx
 #: src/components/EventDetailDialog.tsx
@@ -18151,7 +18171,6 @@ msgstr "events"
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
 #: src/lib/clanHubs.ts
-#: src/lib/pageTitle.ts
 #: src/lib/queries/global-search.ts
 #: src/lib/timeline/suggestions.ts
 #: src/pages/clan/Board.tsx
@@ -18768,7 +18787,6 @@ msgid "Tạo link mới"
 msgstr "Create a new link"
 
 #: src/components/community/ContributeLinkPanel.tsx
-#: src/components/InviteLinkCard.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Tạo link mời"
 msgstr "Create invite link"

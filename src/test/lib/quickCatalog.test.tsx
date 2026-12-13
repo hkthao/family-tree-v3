@@ -17,7 +17,7 @@ const clan = {
 const profile = { is_platform_admin: false } as unknown as MyProfile;
 const sections = (c = clan) => buildSections("c1", c, profile, 0, 0, 0);
 const keys = (c = clan, canEdit = true, isMember = true) =>
-  buildQuickCatalog(sections(c), { clanId: "c1", canEdit, isMember }).map((e) => e.key);
+  buildQuickCatalog(sections(c), { clan: c, canEdit, isMember }).map((e) => e.key);
 
 describe("buildQuickCatalog", () => {
   it("bốn mục lõi đứng đầu theo đúng thứ tự, không có ô Tổng quan", () => {
@@ -51,14 +51,24 @@ describe("buildQuickCatalog", () => {
     expect(keys()).toContain("pdf");
   });
 
+  it("giữ khoá ghim nhưng kiểm quyền tạo từng loại link", () => {
+    const viewer = { ...clan, myRole: "viewer" } as const;
+    const historical = { ...clan, kind: "historical" } as const;
+    expect(keys()).toEqual(expect.arrayContaining(["share", "invite-image"]));
+    expect(keys(viewer, false)).not.toContain("share");
+    expect(keys(viewer, false)).toContain("invite-image");
+    expect(keys(historical)).not.toContain("invite-image");
+  });
+
   it("không có khoá trùng", () => {
     const k = keys();
     expect(new Set(k).size).toBe(k.length);
   });
 
   it("nhãn ngắn một dòng cho các mục dài", () => {
-    const cat = buildQuickCatalog(sections(), { clanId: "c1", canEdit: true, isMember: true });
+    const cat = buildQuickCatalog(sections(), { clan, canEdit: true, isMember: true });
     const short = (key: string) => cat.find((e) => e.key === key)!.short;
+    expect(short("events")).toBe("Lịch");
     expect(short("graves")).toBe("Mộ phần");
     expect(short("honor")).toBe("Bảng vàng");
     expect(short("todo")).toBe("Cần bổ sung");

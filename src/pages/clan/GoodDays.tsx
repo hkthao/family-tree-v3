@@ -2,7 +2,6 @@ import { weekdayName } from "@/lib/formatDate";
 import { ConvertDay } from "@/components/calendar/ConvertDay";
 import { DayCard } from "@/components/calendar/DayCard";
 import { Callout } from "@/components/ui/callout";
-import { SegmentedButton, SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { festivalShort, WEEKDAY_TONE, yearCanChi } from "@/lib/calendarView";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -297,29 +296,17 @@ export default function GoodDays() {
       >
         <div className="space-y-1.5">
           <p className="text-sm font-medium">{t`Chế độ xem`}</p>
-        <SegmentedControl ariaLabel={t`Chế độ xem lịch`} className="flex w-full rounded-md sm:w-auto">
-          <SegmentedButton
-            active={view === "ngay"}
-            onClick={() => setView("ngay")}
-            className="h-8 flex-1 px-3 text-sm"
-          >
-            {t`Lịch ngày`}
-          </SegmentedButton>
-          <SegmentedButton
-            active={view === "thang"}
-            onClick={() => setView("thang")}
-            className="h-8 flex-1 px-3 text-sm"
-          >
-            {t`Lịch tháng`}
-          </SegmentedButton>
-          <SegmentedButton
-            active={view === "doi"}
-            onClick={() => setView("doi")}
-            className="h-8 flex-1 px-3 text-sm"
-          >
-            {t`Đổi ngày`}
-          </SegmentedButton>
-        </SegmentedControl>
+        <Select
+          aria-label={t`Chế độ xem lịch`}
+          icon={<IconCalendar />}
+          value={view}
+          onChange={(e) => setView(e.target.value as typeof view)}
+          className="w-full"
+        >
+          <option value="ngay">{t`Lịch ngày`}</option>
+          <option value="thang">{t`Lịch tháng`}</option>
+          <option value="doi">{t`Đổi ngày`}</option>
+        </Select>
         </div>
         <p className="text-sm text-muted-foreground">
           {t`Chọn loại thông tin hiện ở chi tiết ngày.`}

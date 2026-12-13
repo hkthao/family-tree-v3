@@ -98,6 +98,14 @@ describe("clanHubs: quyền xem theo tab", () => {
     expect(tabsOf("dong-gop", mk({ kind: "historical" }))).toEqual(["de-xuat"]);
   });
 
+  it("chỉ editor, admin và quản trị hệ thống thấy hàng chờ Đề xuất sửa", () => {
+    expect(tabsOf("dong-gop", mk({ myRole: "viewer" }))).toEqual(["cau-chuyen"]);
+    expect(tabsOf("dong-gop", mk({ myRole: "editor" }))).toEqual(["cau-chuyen", "de-xuat"]);
+    expect(tabsOf("dong-gop", mk({ myRole: null, isPlatformAdmin: true }))).toEqual(["cau-chuyen", "de-xuat"]);
+    expect(tabsOf("dong-gop", mk({ myRole: null }))).toEqual([]);
+    expect(findHubByLegacyPath("contributions")).toMatchObject({ tab: { id: "de-xuat" } });
+  });
+
   it("cài đặt chỉ admin", () => {
     expect(tabsOf("cai-dat", mk())).toEqual(["chung", "so-gia-pha", "chi"]);
     expect(tabsOf("cai-dat", mk({ myRole: "editor" }))).toEqual([]);
@@ -150,6 +158,7 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
 
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");
     expect(top("viec can lam")[0]).toBe("Dữ liệu › Cần bổ sung → /clans/c1/du-lieu?muc=can-bo-sung");
+    expect(top("su kien")).toContain("Lịch › Sự kiện → /clans/c1/events?muc=su-kien");
     expect(top("xem ngay")[0]).toBe("Lịch › Lịch âm dương → /clans/c1/events?muc=am-duong");
     expect(top("tro cot")[0]).toBe("Di sản & mộ phần › Mộ phần → /clans/c1/heritage?muc=mo-phan");
     expect(top("bang vang")[0]).toBe("Quỹ & công đức › Bảng vàng → /clans/c1/fund?muc=bang-vang");

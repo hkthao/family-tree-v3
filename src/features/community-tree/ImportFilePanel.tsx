@@ -1,12 +1,14 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
+import { FileDropzone } from "@/components/FileDropzone";
 import { IconDownload, IconUpload } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,9 +36,8 @@ export function ImportFilePanel({
 }) {
   const toast = useToast();
   const qc = useQueryClient();
-  const inputRef = useRef<HTMLInputElement>(null);
   const [raw, setRaw] = useState<FileTree | null>(null);
-  const [fileName, setFileName] = useState("");
+  const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [allDeceased, setAllDeceased] = useState(false);
   const [source, setSource] = useState("");
@@ -69,16 +70,15 @@ export function ImportFilePanel({
 
   function reset() {
     setRaw(null);
-    setFileName("");
+    setFile(null);
     setErrors([]);
     setAllDeceased(false);
     setSource("");
   }
 
-  async function pick(file: File | undefined) {
-    if (!file) return;
+  async function pick(file: File) {
     reset();
-    setFileName(file.name);
+    setFile(file);
     setBusy(true);
     try {
       const r = await readTreeFile(file);
@@ -125,43 +125,12 @@ export function ImportFilePanel({
             đó bạn nối vào nhánh đã có.
           </Trans>
         </Callout>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() =>
-            void import("@/lib/excel").then((m) => m.downloadTemplate())
-          }
-        >
-          <IconDownload className="mr-1.5 h-4 w-4" />
-          <Trans>Tải file Excel mẫu</Trans>
-        </Button>
-        <div className="space-y-1.5">
-          {/* Ô chọn file của trình duyệt hiện chữ tiếng Anh và khó bấm: ẩn đi, dùng nút của app. */}
-          <input
-            ref={inputRef}
-            type="file"
-            accept=".xlsx,.xls,.csv,.ged,.gedcom"
-            className="hidden"
-            id="ct-import-file"
-            onChange={(e) => {
-              void pick(e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            disabled={busy}
-            onClick={() => inputRef.current?.click()}
-          >
-            <IconUpload className="mr-1.5 h-4 w-4" />
-            <Trans>Chọn file Excel, CSV hoặc GEDCOM</Trans>
-          </Button>
-          {fileName && (
-            <p className="break-all text-sm text-muted-foreground">{fileName}</p>
-          )}
-        </div>
+        <FileDropzone
+          extensions={[".xlsx", ".xls", ".csv", ".ged", ".gedcom"]}
+          file={file}
+          onFileSelect={pick}
+          disabled={busy}
+        />
 
         {errors.length > 0 && (
           <Callout tone="warning">
@@ -237,21 +206,34 @@ export function ImportFilePanel({
                 placeholder={t`Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…`}
               />
             </div>
+          </>
+        )}
+        <PanelActionBar>
+          <Button
+            type="button"
+            size="sm"
+            variant={view ? "outline" : "default"}
+            onClick={() =>
+              void import("@/lib/excel").then((m) => m.downloadTemplate())
+            }
+          >
+            <IconDownload className="mr-1.5 h-4 w-4" />
+            <Trans>Tải file Excel mẫu</Trans>
+          </Button>
+          {view && (
             <Button
+              type="button"
+              size="sm"
               disabled={
-                busy ||
-                !check ||
-                count === 0 ||
-                overQuota ||
-                !source.trim()
+                busy || !check || count === 0 || overQuota || !source.trim()
               }
               onClick={() => void submit()}
             >
               <IconUpload className="mr-1.5 h-4 w-4" />
               {busy ? t`Đang thêm vào…` : t`Thêm ${count} người`}
             </Button>
-          </>
-        )}
+          )}
+        </PanelActionBar>
       </div>
     </SidePanel>
   );

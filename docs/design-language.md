@@ -674,8 +674,8 @@ bản hiển thị riêng — bản riêng sẽ lệch.
 
 Mẫu: `ImportFilePanel` (Đại gia phả).
 
-1. Ngăn kéo: giải thích ngắn → nút tải file mẫu → nút chọn file.
-2. **Không hiện ô `<input type="file">` của trình duyệt** (chữ tiếng Anh, khó bấm): ẩn đi, bấm nút của app.
+1. Ngăn kéo: giải thích ngắn → nút tải file mẫu → vùng chọn file `FileDropzone`.
+2. **Không hiện ô `<input type="file">` của trình duyệt** (chữ tiếng Anh, khó bấm): mở bằng nút của vùng chọn.
 3. Xem trước ngay: sẽ thêm bao nhiêu, bỏ qua bao nhiêu và vì sao, lỗi từng dòng, cảnh báo trùng, hạn mức còn lại.
 4. Nút xác nhận ghi rõ số lượng ("Thêm 12 người"), khoá khi chưa đủ điều kiện.
 5. Máy chủ kiểm lại toàn bộ và ghi trong **một giao dịch** (lỗi thì không ghi gì); có chế độ chạy thử (`dry run`).
@@ -712,7 +712,7 @@ Chia sẻ & xuất, Bản đồ & dòng thời gian, Cài đặt dòng họ; Th�
   không có hai hàng tab chồng nhau.
 - **Một tab = một kết quả tìm kiếm** ("Mục › Tab"); tên cũ của tab (`aliases`) vẫn tìm ra; trang
   "Tất cả tính năng" lọc theo cả tên tab.
-- **Không dùng** `SegmentedControl` để chia tab trang (chỉ để đổi cách xem).
+- **Không dùng** `SegmentedControl`; đổi cách xem dùng `Select`.
 
 ## Tab nhanh / nút lọc: một hàng, cuộn ngang
 
@@ -768,7 +768,7 @@ Mọi ghi chú, cảnh báo, kết quả, lỗi nằm trong trang/form dùng **m
 ## Ô chọn trong form: không dùng dải nút tab
 
 - Chọn một trong vài mục loại trừ nhau (cách thêm, vai trò, loại giao dịch, lịch dương/âm):
-  `OptionSelect` (`ui/select.tsx`). `SegmentedControl` chỉ còn để đổi cách **xem** (lọc, tab trang).
+  `OptionSelect` (`ui/select.tsx`). **Không dùng dãy nút dạng tab (`SegmentedControl`) nữa** — chọn chế độ, cách xem, kiểu mời… đều dùng `Select`.
 - Mục cần hình hoặc lời giải thích (Con chung với ai, Viền avatar, năm/tháng trên lịch):
   `RichSelect` (`ui/rich-select.tsx`) — ô cao `h-12` như `Input`, danh sách có hình + mô tả,
   hơn 7 mục tự có ô lọc không dấu.
@@ -993,3 +993,26 @@ Người dùng chủ yếu là người lớn tuổi, không rành công nghệ:
   (`SegmentedControl`) cho lựa chọn này. Chỗ quá hẹp (dòng nhập nhiều người) dùng `showLabel={false}`, vẫn là nút tròn.
 - **Chọn lịch Dương / Âm** (`CalendarDateInput`) cũng là nút tròn một hàng, cùng kiểu với Giới tính; ngày sinh chỉ dương lịch (`allowLunar={false}`).
 - Ô chọn từ danh sách dài (năm Can Chi…) dùng `RichSelect` có ô lọc không dấu, cao bằng các ô nhập, rộng hết bề ngang.
+
+### Chọn file để nhập dữ liệu
+
+Dùng `FileDropzone` (`src/components/FileDropzone.tsx`) cho các luồng nhập
+Excel/CSV, GEDCOM, gói .gpvn và Đại gia phả. **Cả phần thân là vùng kéo thả**: một nút lớn viền nét đứt, rộng hết cột,
+cao tối thiểu `min-h-40`, có `IconUpload` + nhãn + hướng dẫn và các đuôi được chấp nhận; bấm, chạm, Enter hoặc Space để chọn,
+đổi màu khi kéo file qua. **Không đặt nút nào khác trong phần thân cạnh vùng này** — "Tải file mẫu", "Thêm N người"… nằm ở vùng
+hành động (`CardFooter` / `PanelActionBar`). Các nút này `size="sm"`; nút chính màu đỏ (variant mặc định) — "Tải file mẫu" là nút đỏ khi
+chưa chọn file, lùi về `outline` khi đã có nút "Nhập". Khi chọn thành công, hiện tên đầy đủ có thể xuống dòng, dung lượng và loại theo đuôi file.
+Mỗi lần nhận một file. Kiểm tra đuôi không phân biệt hoa thường cho cả hai
+cách chọn. Hiện lỗi ngay dưới vùng chọn bằng `Callout tone="danger"` và giữ
+file hợp lệ đã chọn trước đó. Khoá vùng chọn khi luồng đang đọc hoặc nhập.
+Màn nhập sở hữu file đã chọn và tiếp tục đọc, kiểm tra nội dung, xem trước
+và nhập theo luồng hiện có.
+
+## Đầu trang Tổng quan
+Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắt** → **lời nhắc** → các thẻ.
+- Lối tắt là các ô đều nhau trên MỘT hàng (icon trên, chữ dưới, `bg-card` viền), không dùng dãy nút rời dễ rớt hàng.
+- Mọi lời nhắc (bật thông báo, bước tiếp theo…) gom một chỗ, cùng một dáng: một dòng bấm được nền đỏ nhạt + nút × tách cột.
+
+## Viền
+Thẻ, ô nhập, ô chọn và nút viền dùng CÙNG một màu viền: `--input` luôn bằng `--border` (cả sáng và tối).
+Bo góc cũng một cỡ, lấy theo ô nhập: thẻ, nút, ô nhập, ô chọn (`rounded-md` / `lg` / `xl`) đều 6px (`tailwind.config.ts`).

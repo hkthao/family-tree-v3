@@ -2,13 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconGrid, IconList } from "@/components/icons";
+import { Select } from "@/components/ui/select";
+import { IconList } from "@/components/icons";
 import { InlawMiniTree } from "@/components/InlawMiniTree";
 import { PersonAvatar } from "@/components/PersonAvatar";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
 import {
   getInlawPeerRelatives,
   type InlawFocalCard,
@@ -52,9 +49,7 @@ export function InlawFamilyCard({
   if (error)
     return (
       <p className="text-sm text-destructive">
-        <Trans>
-        Không lấy được dữ liệu — {(error as Error).message}
-        </Trans>
+        <Trans>Không lấy được dữ liệu — {(error as Error).message}</Trans>
       </p>
     );
   if (!data) return null;
@@ -69,26 +64,16 @@ function FamilyView({ data }: { data: InlawPeerRelatives }) {
         <p className="text-xs text-muted-foreground uppercase tracking-wider">
           {data.peer_clan_name}
         </p>
-        <SegmentedControl ariaLabel={t`Chế độ hiển thị`}>
-          <SegmentedButton
-            active={view === "list"}
-            onClick={() => setView("list")}
-            title={t`Danh sách`}
-            ariaLabel={t`Danh sách`}
-            variant="icon-sm"
-          >
-            <IconList className="h-4 w-4" />
-          </SegmentedButton>
-          <SegmentedButton
-            active={view === "tree"}
-            onClick={() => setView("tree")}
-            title={t`Cây gia phả`}
-            ariaLabel={t`Cây gia phả`}
-            variant="icon-sm"
-          >
-            <IconGrid className="h-4 w-4" />
-          </SegmentedButton>
-        </SegmentedControl>
+        <Select
+          aria-label={t`Chế độ hiển thị`}
+          icon={<IconList />}
+          value={view}
+          onChange={(e) => setView(e.target.value as "list" | "tree")}
+          className="w-auto"
+        >
+          <option value="list">{t`Danh sách`}</option>
+          <option value="tree">{t`Cây gia phả`}</option>
+        </Select>
       </header>
 
       {view === "tree" ? (

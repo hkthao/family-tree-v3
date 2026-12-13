@@ -1,11 +1,8 @@
 import { useState } from "react";
 
-import { IconCheck, IconCopy } from "@/components/icons";
+import { IconSparkles, IconCheck, IconCopy } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -100,37 +97,18 @@ export function McpGuidePanel({
       size="lg"
     >
       <div className="space-y-5">
-        <SegmentedControl
-          ariaLabel={t`Ứng dụng AI`}
-          className="flex w-full sm:w-fit sm:max-w-full sm:self-start"
+        <Select
+          aria-label={t`Ứng dụng AI`}
+          icon={<IconSparkles />}
+          value={client}
+          onChange={(e) => setClient(e.target.value as typeof client)}
+          className="w-full"
         >
-          <SegmentedButton
-            className="min-w-0 flex-1 px-1 sm:flex-none sm:px-4"
-            active={client === "claude"}
-            onClick={() => setClient("claude")}
-          >
-            Claude
-          </SegmentedButton>
-          <SegmentedButton
-            className="min-w-0 flex-1 px-1 sm:flex-none sm:px-4"
-            active={client === "chatgpt"}
-            onClick={() => setClient("chatgpt")}
-          >
-            ChatGPT
-          </SegmentedButton>
-          <SegmentedButton
-            className="min-w-0 flex-1 px-1 sm:flex-none sm:px-4"
-            active={client === "claude-code"}
-            onClick={() => setClient("claude-code")}
-          >
-            Claude Code
-          </SegmentedButton>
-          <SegmentedButton
-            className="min-w-0 flex-1 px-1 sm:flex-none sm:px-4"
-            active={client === "other"}
-            onClick={() => setClient("other")}
-          >{t`Khác`}</SegmentedButton>
-        </SegmentedControl>
+          <option value="claude">Claude</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude-code">Claude Code</option>
+          <option value="other">{t`Khác`}</option>
+        </Select>
 
         <div className="space-y-1.5">
           <Label htmlFor="mcp-url">{t`Địa chỉ kết nối`}</Label>

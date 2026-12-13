@@ -8,7 +8,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -51,10 +50,8 @@ export default function ImportGedcom() {
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p>{t`Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập.`}</p>
           <p>{t`Người đã có trong dòng họ (cùng mã định danh) mặc định được bỏ qua, không bị ghi đè. Bạn có thể chọn bổ sung ô còn trống hoặc cập nhật theo tệp.`}</p>
-        </CardContent>
-        <CardFooter className="justify-end gap-2 border-t pt-4">
           {imp.pickButton}
-        </CardFooter>
+        </CardContent>
       </Card>
 
       {imp.panel}
