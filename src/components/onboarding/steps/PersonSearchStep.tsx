@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t, plural } from "@lingui/core/macro";
 import { useEffect, useId, useState } from "react";
 
 import { IconCheck, IconSearch, IconUser } from "@/components/icons";
@@ -49,7 +51,7 @@ export function PersonSearchStep({
   const results = settled?.results ?? [];
   return (
     <div className="space-y-3">
-      <Label htmlFor={id}>Họ và tên</Label>
+      <Label htmlFor={id}><Trans>Họ và tên</Trans></Label>
       <Input
         id={id}
         icon={<IconSearch />}
@@ -58,17 +60,17 @@ export function PersonSearchStep({
           setText(event.target.value);
           onChange("");
         }}
-        placeholder="Gõ tên người bạn muốn tìm"
+        placeholder={t`Gõ tên người bạn muốn tìm`}
       />
       <p role="status" className="text-base text-muted-foreground">
         {query &&
           (!settled
-            ? "Đang tìm…"
+            ? t`Đang tìm…`
             : settled.error
-              ? "Chưa tìm được. Bạn thử tìm lại nhé."
+              ? t`Chưa tìm được. Bạn thử tìm lại nhé.`
               : results.length === 0
-                ? "Không thấy tên này. Bạn thử gõ một phần tên nhé."
-                : `${results.length} kết quả`)}
+                ? t`Không thấy tên này. Bạn thử gõ một phần tên nhé.`
+                : plural(results.length, { other: "{0} kết quả" }))}
       </p>
       {results.length > 0 && (
         <ul className="divide-y rounded-xl border bg-card shadow-sm">

@@ -1,4 +1,8 @@
-import { roleLabel } from "@/lib/personRoles";
+import { lazyMessages } from "@/lib/i18n/lazy";
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { msg, t } from "@lingui/core/macro";
+import { roleText } from "@/lib/personRoleText";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -14,53 +18,53 @@ import {
 } from "./api";
 import { TIER_LABEL, type HistoryEntry, type Tier } from "./types";
 
-const FIELD_LABEL: Record<string, string> = {
-  role: "vai trò",
-  full_name: "họ tên",
-  gender: "giới tính",
-  birth_year: "năm sinh",
-  death_year: "năm mất",
-  birth_place: "nơi sinh",
-  source: "nguồn",
-  is_living: "tình trạng",
-};
+const FIELD_LABEL: Record<string, string> = lazyMessages({
+  role: msg`vai trò`,
+  full_name: msg`họ tên`,
+  gender: msg`giới tính`,
+  birth_year: msg`năm sinh`,
+  death_year: msg`năm mất`,
+  birth_place: msg`nơi sinh`,
+  source: msg`nguồn`,
+  is_living: msg`tình trạng`,
+});
 
 function show(field: string | null, v: unknown): string {
-  if (v === null || v === undefined || v === "") return "(trống)";
-  if (field === "role") return roleLabel(v) ?? String(v);
-  if (field === "gender") return v === "M" ? "Nam" : "Nữ";
-  if (field === "is_living") return v ? "còn sống" : "đã mất";
+  if (v === null || v === undefined || v === "") return t`(trống)`;
+  if (field === "role") return roleText(v) ?? String(v);
+  if (field === "gender") return v === "M" ? t`Nam` : t`Nữ`;
+  if (field === "is_living") return v ? t`còn sống` : t`đã mất`;
   return String(v);
 }
 
 function describe(e: HistoryEntry): string {
   switch (e.action) {
     case "add":
-      return "Thêm vào cây";
+      return t`Thêm vào cây`;
     case "edit":
-      return `Sửa ${FIELD_LABEL[e.field ?? ""] ?? e.field}: ${show(e.field, e.old)} → ${show(e.field, e.new)}`;
+      return t`Sửa ${FIELD_LABEL[e.field ?? ""] ?? e.field}: ${show(e.field, e.old)} → ${show(e.field, e.new)}`;
     case "revert":
-      return `Hoàn tác ${FIELD_LABEL[e.field ?? ""] ?? e.field}: về ${show(e.field, e.new)}`;
+      return t`Hoàn tác ${FIELD_LABEL[e.field ?? ""] ?? e.field}: về ${show(e.field, e.new)}`;
     case "lock":
-      return "Khoá dữ kiện";
+      return t`Khoá dữ kiện`;
     case "unlock":
-      return "Mở khoá dữ kiện";
+      return t`Mở khoá dữ kiện`;
     case "claim":
-      return "Người này đã nhận hồ sơ";
+      return t`Người này đã nhận hồ sơ`;
     case "link":
       return e.field === "spouse"
-        ? `Nối vợ / chồng với ${(e.new as { name?: string } | null)?.name ?? "một người"}`
-        : `Nối vào cha / mẹ ${(e.new as { name?: string } | null)?.name ?? ""}`;
+        ? t`Nối vợ / chồng với ${(e.new as { name?: string } | null)?.name ?? t`một người`}`
+        : t`Nối vào cha / mẹ ${(e.new as { name?: string } | null)?.name ?? ""}`;
     case "merge":
-      return `Gộp “${(e.new as { dup_name?: string } | null)?.dup_name ?? "một bản trùng"}” vào người này`;
+      return t`Gộp “${(e.new as { dup_name?: string } | null)?.dup_name ?? t`một bản trùng`}” vào người này`;
     case "unmerge":
-      return `Hoàn tác gộp “${(e.new as { dup_name?: string } | null)?.dup_name ?? ""}”`;
+      return t`Hoàn tác gộp “${(e.new as { dup_name?: string } | null)?.dup_name ?? ""}”`;
     case "hide":
-      return "Bị ẩn";
+      return t`Bị ẩn`;
     case "unhide":
-      return "Hiện lại";
+      return t`Hiện lại`;
     default:
-      return e.action.startsWith("mod_") ? "Điều hành xử lý" : e.action;
+      return e.action.startsWith("mod_") ? t`Điều hành xử lý` : e.action;
   }
 }
 
@@ -98,7 +102,7 @@ export function PersonHistory({
     if (!id) return;
     try {
       await unmergePersons(id);
-      toast.success("Đã hoàn tác gộp.");
+      toast.success(t`Đã hoàn tác gộp.`);
       qc.invalidateQueries({ queryKey: ["community"] });
     } catch (err) {
       toast.error(communityErrorText((err as Error).message));
@@ -108,7 +112,7 @@ export function PersonHistory({
   async function undo(e: HistoryEntry) {
     try {
       await revertEdit(e.id);
-      toast.success("Đã hoàn tác.");
+      toast.success(t`Đã hoàn tác.`);
       qc.invalidateQueries({ queryKey: ["community"] });
     } catch (err) {
       toast.error(communityErrorText((err as Error).message));
@@ -116,12 +120,12 @@ export function PersonHistory({
   }
 
   if (isLoading)
-    return <p className="text-sm text-muted-foreground">Đang tải lịch sử…</p>;
+    return <p className="text-sm text-muted-foreground"><Trans>Đang tải lịch sử…</Trans></p>;
   if (!data || data.length === 0) return null;
 
   return (
     <section className="space-y-2">
-      <h3 className="text-base font-medium">Lịch sử thay đổi</h3>
+      <h3 className="text-base font-medium"><Trans>Lịch sử thay đổi</Trans></h3>
       <ul className="divide-y overflow-hidden rounded-xl border bg-card">
         {data.map((e) => {
           const canUndo =
@@ -144,14 +148,14 @@ export function PersonHistory({
               </p>
               {e.reason && (
                 <p className="text-xs text-muted-foreground">
-                  Lý do: {e.reason}
+                  {t`Lý do: ${e.reason}`}
                 </p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  {e.mine ? "Bạn" : TIER_LABEL[e.by_tier as Tier]} ·{" "}
-                  {new Date(e.at).toLocaleDateString("vi-VN")}
-                  {e.reverted && <Chip tone="neutral">Đã hoàn tác</Chip>}
+                  {e.mine ? t`Bạn` : TIER_LABEL[e.by_tier as Tier]} ·{" "}
+                  {new Date(e.at).toLocaleDateString(currentIntlTag())}
+                  {e.reverted && <Chip tone="neutral"><Trans>Đã hoàn tác</Trans></Chip>}
                 </span>
                 {canUndoMerge && (
                   <Button
@@ -159,12 +163,12 @@ export function PersonHistory({
                     variant="outline"
                     onClick={() => undoMerge(e)}
                   >
-                    Hoàn tác gộp
+                    <Trans>Hoàn tác gộp</Trans>
                   </Button>
                 )}
                 {canUndo && (
                   <Button size="sm" variant="outline" onClick={() => undo(e)}>
-                    Hoàn tác
+                    <Trans>Hoàn tác</Trans>
                   </Button>
                 )}
               </div>

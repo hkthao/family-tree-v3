@@ -1,10 +1,11 @@
+import { t } from "@lingui/core/macro";
 import { OptionSelect } from "@/components/ui/select";
 import {
   PERSON_ROLE_CODES,
   isPersonRole,
-  roleLabel,
   type PersonRole,
 } from "@/lib/personRoles";
+import { roleText } from "@/lib/personRoleText";
 
 export function PersonRoleSelect({
   id,
@@ -18,15 +19,15 @@ export function PersonRoleSelect({
   return (
     <OptionSelect<PersonRole | "none">
       id={id}
-      label="Vai trò"
-      ariaLabel="Vai trò"
+      label={t`Vai trò`}
+      ariaLabel={t`Vai trò`}
       value={role ?? "none"}
       onChange={(value) => onChange(isPersonRole(value) ? value : null)}
       options={[
-        { value: "none", label: "Không có" },
+        { value: "none", label: t`Không có` },
         ...PERSON_ROLE_CODES.map((value) => ({
           value,
-          label: roleLabel(value)!,
+          label: roleText(value)!,
         })),
       ]}
     />

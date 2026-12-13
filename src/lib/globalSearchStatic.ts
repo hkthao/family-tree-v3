@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro";
+import { lazyMessages } from "@/lib/i18n/lazy";
 import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import { DOCS_SECTIONS } from "@/pages/docs/registry";
 import type { DrawerSection } from "@/lib/navModel";
@@ -19,6 +21,14 @@ export const STATIC_GROUP_LABEL: Record<StaticEntry["group"], string> = {
   policy: "Quy định & quyền riêng tư",
   page: "Khác",
 };
+
+const communitySearchEntry = lazyMessages({
+  group: "page",
+  title: msg`Đại gia phả`,
+  subtitle: msg`Cây gia phả chung của người Việt`,
+  to: "/dai-gia-pha",
+  keywords: "dai gia pha cay chung lac long quan au co hung vuong",
+} as const);
 
 const PRIVACY = "/chinh-sach-rieng-tu";
 const TERMS = "/dieu-khoan-su-dung";
@@ -161,17 +171,7 @@ export const PAGE_ENTRIES: StaticEntry[] = [
     keywords: "thong bao",
   },
 
-  ...(DAI_GIA_PHA_OPEN
-    ? [
-        {
-          group: "page" as const,
-          title: "Đại gia phả",
-          subtitle: "Cây gia phả chung của người Việt",
-          to: "/dai-gia-pha",
-          keywords: "dai gia pha cay chung lac long quan au co hung vuong",
-        },
-      ]
-    : []),
+  ...(DAI_GIA_PHA_OPEN ? [communitySearchEntry] : []),
   {
     group: "page",
     title: "Sổ tay văn hoá",

@@ -1,3 +1,5 @@
+import { personDisplayName, eraDisplayName } from "./displayText";
+import { t } from "@lingui/core/macro";
 import type { F3Datum } from "@/lib/familyChartAdapter";
 
 import type {
@@ -39,7 +41,7 @@ export function toF3(w: CommunityWindow): F3Datum[] {
     id: p.id,
     data: {
       gender: p.gender,
-      "full name": p.full_name,
+      "full name": personDisplayName(p),
       birthday: p.birth_year != null ? String(p.birth_year) : "",
       death_year: p.death_year != null ? String(p.death_year) : "",
       is_living: p.is_living,
@@ -89,7 +91,7 @@ export function virtualRootData(
 ): F3Datum[] {
   const root = {
     gender: "" as unknown as "M",
-    "full name": "Gốc chung của cây",
+    "full name": t`Gốc chung của cây`,
     birthday: "",
     death_year: "",
     is_virtual_root: true,
@@ -106,7 +108,7 @@ export function virtualRootData(
       id: h.id,
       data: {
         gender: h.gender,
-        "full name": h.full_name,
+        "full name": personDisplayName(h),
         birthday: h.birth_year != null ? String(h.birth_year) : "",
         death_year: h.death_year != null ? String(h.death_year) : "",
         is_living: h.is_living === true,
@@ -218,7 +220,7 @@ export function rootViewData(
       id: h.id,
       data: {
         gender: h.gender,
-        "full name": h.full_name,
+        "full name": personDisplayName(h),
         birthday: h.birth_year != null ? String(h.birth_year) : "",
         death_year: h.death_year != null ? String(h.death_year) : "",
         is_living: h.is_living === true,
@@ -268,8 +270,8 @@ export const ERA_PREFIX = "era:";
 export const isEraId = (id: string) => id.startsWith(ERA_PREFIX);
 
 function eraSubtitle(year: number): string {
-  if (year >= 9000) return "Thời nay";
-  return year < 0 ? `Từ năm ${-year} TCN` : `Từ năm ${year}`;
+  if (year >= 9000) return t`Thời nay`;
+  return year < 0 ? t`Từ năm ${-year} TCN` : t`Từ năm ${year}`;
 }
 
 export interface EraLegendItem {
@@ -287,7 +289,7 @@ export function eraLegend(eras: CommunityEra[]): EraLegendItem[] {
     .sort((a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name))
     .map((e, idx) => ({
       idx,
-      name: e.name,
+      name: eraDisplayName(e),
       start: e.start_year,
       headId: e.heads[0].id,
     }));
@@ -343,7 +345,7 @@ export function rootEraData(
           id: h.id,
           data: {
             gender: h.gender,
-            "full name": h.full_name,
+            "full name": personDisplayName(h),
             birthday: h.birth_year != null ? String(h.birth_year) : "",
             death_year: h.death_year != null ? String(h.death_year) : "",
             is_living: h.is_living,
@@ -363,7 +365,7 @@ export function rootEraData(
       id,
       data: {
         gender: "" as unknown as "M",
-        "full name": e.name,
+        "full name": eraDisplayName(e),
         birthday: eraSubtitle(e.start_year),
         death_year: "",
         is_era: true,

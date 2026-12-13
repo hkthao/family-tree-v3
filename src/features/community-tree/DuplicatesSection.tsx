@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
@@ -31,7 +33,7 @@ export function DuplicatesSection({
   if (!data || data.length === 0) return null;
   return (
     <section className="space-y-2">
-      <h3 className="text-base font-medium">Có thể là cùng một người</h3>
+      <h3 className="text-base font-medium"><Trans>Có thể là cùng một người</Trans></h3>
       <ul className="divide-y overflow-hidden rounded-xl border bg-card">
         {data.map((c) => (
           <li key={c.id} className="space-y-1.5 p-3 text-sm">
@@ -41,21 +43,21 @@ export function DuplicatesSection({
                 tone={c.score >= 80 ? "danger" : "warning"}
                 icon={<IconAlertTriangle className="h-3 w-3" />}
               >
-                Giống {Math.min(c.score, 100)}%
+                {t`Giống ${Math.min(c.score, 100)}%`}
               </Chip>
             </div>
             <p className="text-muted-foreground">
               {c.birth_year ?? "?"} – {c.death_year ?? "?"}
               {c.birth_place ? ` · ${c.birth_place}` : ""}
-              {c.locked ? " · đã khoá" : ""}
+              {c.locked ? t` · đã khoá` : ""}
             </p>
             <div className="flex flex-wrap gap-1.5">
               <Button size="sm" variant="outline" onClick={() => onOpen(c.id)}>
-                Xem người này
+                <Trans>Xem người này</Trans>
               </Button>
               {canMerge && (
                 <Button size="sm" onClick={() => onMerge(c)}>
-                  Gộp
+                  <Trans>Gộp</Trans>
                 </Button>
               )}
             </div>
@@ -63,8 +65,8 @@ export function DuplicatesSection({
         ))}
       </ul>
       <p className="text-xs text-muted-foreground">
-        Chỉ là gợi ý theo tên và năm sinh. Hãy so nguồn và nhánh gia đình trước
-        khi gộp; gộp có thể hoàn tác.
+        <Trans>Chỉ là gợi ý theo tên và năm sinh. Hãy so nguồn và nhánh gia đình trước
+        khi gộp; gộp có thể hoàn tác.</Trans>
       </p>
     </section>
   );

@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconPlus } from "@/components/icons";
@@ -64,10 +66,10 @@ export function AddPersonPanel({
       });
       try {
         if (canSetRole && values.role) await setRole(id, values.role);
-        toast.success("Đã thêm vào cây.");
+        toast.success(t`Đã thêm vào cây.`);
       } catch (err) {
         toast.error(
-          `Đã thêm người, chưa lưu vai trò. ${communityErrorText((err as Error).message)}`,
+          t`Đã thêm người, chưa lưu vai trò. ${communityErrorText((err as Error).message)}`,
         );
       }
       setValues({ ...EMPTY_PERSON_FORM, relation: values.relation });
@@ -84,8 +86,8 @@ export function AddPersonPanel({
     <SidePanel
       open={open}
       onClose={onClose}
-      title="Thêm người vào cây"
-      subtitle={anchor ? `Quanh: ${anchor.name}` : "Nhánh mới, chưa nối với ai"}
+      title={t`Thêm người vào cây`}
+      subtitle={anchor ? `Quanh: ${anchor.name}` : t`Nhánh mới, chưa nối với ai`}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <PersonFormFields
@@ -98,16 +100,16 @@ export function AddPersonPanel({
         />
         <Callout tone="note">
           {canAddLiving
-            ? "Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em."
-            : "Người còn sống cần bậc Thành viên (đủ số đóng góp không bị ẩn và đủ ngày tham gia). Bạn vẫn thêm người đã mất được ngay."}
+            ? t`Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em.`
+            : t`Người còn sống cần bậc Thành viên (đủ số đóng góp không bị ẩn và đủ ngày tham gia). Bạn vẫn thêm người đã mất được ngay.`}
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            Hủy
+            <Trans>Hủy</Trans>
           </Button>
           <Button type="submit" disabled={busy || !values.name.trim()}>
             <IconPlus className="mr-1.5 h-4 w-4" />
-            {busy ? "Đang thêm…" : "Thêm"}
+            {busy ? t`Đang thêm…` : t`Thêm`}
           </Button>
         </FormActions>
       </form>

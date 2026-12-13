@@ -18,6 +18,9 @@ export interface SiteCtx {
   focus?: SitePageKey;
   /** Trang thiệp trong khung đầy đủ của dòng họ công khai: menu như bình thường + mục "Thiệp" đang sáng (trỏ về chính trang này). */
   cardPage?: boolean;
+  /** Trang không thuộc một dòng họ (Đại gia phả): tiêu đề trang và câu giới thiệu ở chân trang riêng. */
+  pageTitle?: string;
+  tagline?: string;
 }
 
 const Ctx = createContext<SiteCtx | null>(null);

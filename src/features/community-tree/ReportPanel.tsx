@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconAlertTriangle } from "@/components/icons";
@@ -48,8 +50,8 @@ export function ReportPanel({
           : await reportComment(target.id, reason, note);
       toast.success(
         r.hidden
-          ? "Đã gửi báo cáo. Nội dung này đã được ẩn chờ xử lý."
-          : "Đã gửi báo cáo. Cảm ơn bạn đã giữ cây sạch.",
+          ? t`Đã gửi báo cáo. Nội dung này đã được ẩn chờ xử lý.`
+          : t`Đã gửi báo cáo. Cảm ơn bạn đã giữ cây sạch.`,
       );
       setNote("");
       onDone();
@@ -66,15 +68,15 @@ export function ReportPanel({
       open={!!target}
       onClose={onClose}
       title={
-        target?.kind === "comment" ? "Báo cáo bình luận" : "Báo cáo nội dung"
+        target?.kind === "comment" ? t`Báo cáo bình luận` : t`Báo cáo nội dung`
       }
       subtitle={target?.name}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <OptionSelect<ReportReason>
           id="ct-report-reason"
-          label="Lý do"
-          ariaLabel="Lý do báo cáo"
+          label={t`Lý do`}
+          ariaLabel={t`Lý do báo cáo`}
           icon={<IconAlertTriangle className="h-4 w-4" />}
           value={reason}
           onChange={setReason}
@@ -84,35 +86,35 @@ export function ReportPanel({
           ).map((r) => ({ value: r, label: REPORT_REASON_LABEL[r] }))}
         />
         <div className="space-y-1.5">
-          <Label htmlFor="ct-report-note">Ghi chú</Label>
+          <Label htmlFor="ct-report-note"><Trans>Ghi chú</Trans></Label>
           <p className="text-xs text-muted-foreground">
-            Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.
+            <Trans>Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.</Trans>
           </p>
           <Textarea
             id="ct-report-note"
             maxLength={500}
-            placeholder="Vd: Ông mất năm 1962 theo bia mộ, không phải 1952"
+            placeholder={t`Vd: Ông mất năm 1962 theo bia mộ, không phải 1952`}
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
         </div>
         {reason === "living" && (
           <Callout tone="warning">
-            Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá
-            nhân, trong lúc chờ người điều hành xem.
+            <Trans>Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá
+            nhân, trong lúc chờ người điều hành xem.</Trans>
           </Callout>
         )}
         <Callout tone="note">
-          Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì
-          bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú.
+          <Trans>Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì
+          bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú.</Trans>
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            Hủy
+            <Trans>Hủy</Trans>
           </Button>
           <Button type="submit" disabled={busy}>
             <IconAlertTriangle className="mr-1.5 h-4 w-4" />
-            {busy ? "Đang gửi…" : "Gửi báo cáo"}
+            {busy ? t`Đang gửi…` : t`Gửi báo cáo`}
           </Button>
         </FormActions>
       </form>

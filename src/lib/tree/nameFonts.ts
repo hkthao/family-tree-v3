@@ -1,11 +1,14 @@
+import { msg } from "@lingui/core/macro";
+import { lazyAs } from "@/lib/i18n/lazy";
+
 /** Font tên trên thẻ cây (2D + 3D). `family` đưa vào CSS / canvas. */
-export const NAME_FONTS = [
-  { id: "default", label: "Mặc định của app", family: '"Be Vietnam Pro"' },
-  { id: "playfair", label: "Trang nhã (Playfair)", family: '"Playfair Display"' },
-  { id: "cormorant", label: "Cổ điển (Cormorant)", family: '"Cormorant Garamond"' },
-  { id: "charm", label: "Thư pháp (Charm)", family: '"Charm"' },
-  { id: "dancing", label: "Thư pháp (Dancing Script)", family: '"Dancing Script"' },
-] as const;
+export const NAME_FONTS = lazyAs<readonly { id: string; label: string; family: string }[]>([
+  { id: "default", label: msg`Mặc định của app`, family: '"Be Vietnam Pro"' },
+  { id: "playfair", label: msg`Trang nhã (Playfair)`, family: '"Playfair Display"' },
+  { id: "cormorant", label: msg`Cổ điển (Cormorant)`, family: '"Cormorant Garamond"' },
+  { id: "charm", label: msg`Thư pháp (Charm)`, family: '"Charm"' },
+  { id: "dancing", label: msg`Thư pháp (Dancing Script)`, family: '"Dancing Script"' },
+]);
 
 export const NAME_FONT_KEY = "family-tree:tree-name-font";
 

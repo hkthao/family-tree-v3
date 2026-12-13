@@ -1,3 +1,5 @@
+import { lazyMessages } from "@/lib/i18n/lazy";
+import { msg, t } from "@lingui/core/macro";
 import type { PersonRole } from "@/lib/personRoles";
 import type { CommunityRoles } from "./types";
 import { supabase } from "@/lib/supabase";
@@ -39,75 +41,75 @@ const rpc: Rpc = (fn, args) =>
   (supabase as unknown as { rpc: Rpc }).rpc(fn, args);
 
 /** Mã lỗi server → thông báo tiếng Việt. */
-const ERROR_TEXT: Record<string, string> = {
-  community_login_required: "Bạn cần đăng nhập.",
-  community_not_allowed: "Tài khoản của bạn chưa được mở Đại gia phả.",
-  community_rules_required: "Bạn cần đồng ý bộ luật của Đại gia phả trước.",
-  community_suspended: "Tài khoản đang bị khoá.",
+const ERROR_TEXT: Record<string, string> = lazyMessages({
+  community_login_required: msg`Bạn cần đăng nhập.`,
+  community_not_allowed: msg`Tài khoản của bạn chưa được mở Đại gia phả.`,
+  community_rules_required: msg`Bạn cần đồng ý bộ luật của Đại gia phả trước.`,
+  community_suspended: msg`Tài khoản đang bị khoá.`,
   community_quota_exceeded:
-    "Hôm nay bạn đã thêm đủ số lượng cho phép. Mai quay lại nhé.",
+    msg`Hôm nay bạn đã thêm đủ số lượng cho phép. Mai quay lại nhé.`,
   community_living_not_allowed:
-    "Thêm người còn sống cần bậc Thành viên trở lên.",
+    msg`Thêm người còn sống cần bậc Thành viên trở lên.`,
   community_bad_name:
-    "Tên không hợp lệ (không chứa liên kết, không giả danh người điều hành).",
-  community_bad_gender: "Chọn giới tính.",
-  community_bad_years: "Năm mất không thể trước năm sinh.",
-  community_bad_relation: "Quan hệ không hợp lệ.",
-  community_anchor_missing: "Không tìm thấy người được chọn.",
-  community_parent_younger: "Cha / mẹ phải sinh trước con.",
-  community_parent_slot_taken: "Người này đã có cha (hoặc mẹ) trong cây.",
-  community_person_missing: "Không tìm thấy người này.",
+    msg`Tên không hợp lệ (không chứa liên kết, không giả danh người điều hành).`,
+  community_bad_gender: msg`Chọn giới tính.`,
+  community_bad_years: msg`Năm mất không thể trước năm sinh.`,
+  community_bad_relation: msg`Quan hệ không hợp lệ.`,
+  community_anchor_missing: msg`Không tìm thấy người được chọn.`,
+  community_parent_younger: msg`Cha / mẹ phải sinh trước con.`,
+  community_parent_slot_taken: msg`Người này đã có cha (hoặc mẹ) trong cây.`,
+  community_person_missing: msg`Không tìm thấy người này.`,
   community_restricted:
-    "Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được.",
-  community_account_too_new: "Tài khoản mới cần chờ 24 giờ trước khi báo cáo.",
+    msg`Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được.`,
+  community_account_too_new: msg`Tài khoản mới cần chờ 24 giờ trước khi báo cáo.`,
   community_already_reported:
-    "Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý.",
-  community_bad_reason: "Chọn lý do báo cáo.",
-  community_invalid_role: "Vai trò không có trong danh mục.",
-  community_moderator_only: "Chỉ người điều hành làm được việc này.",
-  community_bad_action: "Thao tác không hợp lệ.",
+    msg`Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý.`,
+  community_bad_reason: msg`Chọn lý do báo cáo.`,
+  community_invalid_role: msg`Vai trò không có trong danh mục.`,
+  community_moderator_only: msg`Chỉ người điều hành làm được việc này.`,
+  community_bad_action: msg`Thao tác không hợp lệ.`,
   community_link_cycle:
-    "Không nối được: sẽ tạo vòng (người này là tổ tiên hoặc hậu duệ của người kia).",
-  community_already_linked: "Hai người này đã được nối rồi.",
+    msg`Không nối được: sẽ tạo vòng (người này là tổ tiên hoặc hậu duệ của người kia).`,
+  community_already_linked: msg`Hai người này đã được nối rồi.`,
   community_merge_mismatch:
-    "Không gộp được hai người khác giới hoặc khác tình trạng (còn sống / đã mất).",
+    msg`Không gộp được hai người khác giới hoặc khác tình trạng (còn sống / đã mất).`,
   community_merge_direction:
-    "Bản đã khoá luôn là bản được giữ: hãy gộp bản chưa khoá vào bản đã khoá.",
+    msg`Bản đã khoá luôn là bản được giữ: hãy gộp bản chưa khoá vào bản đã khoá.`,
   community_merge_related:
-    "Không gộp được: hai người này là tổ tiên / hậu duệ của nhau.",
+    msg`Không gộp được: hai người này là tổ tiên / hậu duệ của nhau.`,
   community_unmerge_conflict:
-    "Không hoàn tác gộp được vì dữ liệu đã thay đổi nhiều sau đó.",
-  community_bad_comment: "Bình luận không hợp lệ (1–1000 ký tự).",
+    msg`Không hoàn tác gộp được vì dữ liệu đã thay đổi nhiều sau đó.`,
+  community_bad_comment: msg`Bình luận không hợp lệ (1–1000 ký tự).`,
   community_comment_link:
-    "Không dán liên kết trong bình luận. Hãy ghi nguồn bằng chữ (tên sách, bia mộ, lời kể của ai).",
+    msg`Không dán liên kết trong bình luận. Hãy ghi nguồn bằng chữ (tên sách, bia mộ, lời kể của ai).`,
   community_locked:
-    "Dữ kiện này đã được khoá: chỉ bậc Tin cậy trở lên sửa được.",
-  community_edit_tier: "Bậc hiện tại của bạn chưa làm được việc này.",
+    msg`Dữ kiện này đã được khoá: chỉ bậc Tin cậy trở lên sửa được.`,
+  community_edit_tier: msg`Bậc hiện tại của bạn chưa làm được việc này.`,
   community_reason_required:
-    "Sửa dữ kiện do người khác thêm cần ghi lý do (ít nhất 3 ký tự).",
+    msg`Sửa dữ kiện do người khác thêm cần ghi lý do (ít nhất 3 ký tự).`,
   community_revert_conflict:
-    "Không hoàn tác được vì giá trị đã được sửa tiếp sau đó.",
-  community_already_reverted: "Lần sửa này đã được hoàn tác rồi.",
-  community_edit_missing: "Không tìm thấy lần sửa này.",
-  community_bad_code: "Mã không đúng hoặc đã hết hạn.",
+    msg`Không hoàn tác được vì giá trị đã được sửa tiếp sau đó.`,
+  community_already_reverted: msg`Lần sửa này đã được hoàn tác rồi.`,
+  community_edit_missing: msg`Không tìm thấy lần sửa này.`,
+  community_bad_code: msg`Mã không đúng hoặc đã hết hạn.`,
   community_already_claimed:
-    "Hồ sơ này (hoặc tài khoản của bạn) đã nhận một hồ sơ rồi.",
-  community_lock_needs_source: "Chỉ khoá được khi dữ kiện đã có nguồn.",
-  community_bad_field: "Không có gì để sửa.",
+    msg`Hồ sơ này (hoặc tài khoản của bạn) đã nhận một hồ sơ rồi.`,
+  community_lock_needs_source: msg`Chỉ khoá được khi dữ kiện đã có nguồn.`,
+  community_bad_field: msg`Không có gì để sửa.`,
   community_rate_limited:
-    "Bạn xem quá nhanh. Đợi một phút rồi thử lại, hoặc đăng nhập để xem thoải mái hơn.",
-  community_clan_missing: "Không tìm thấy dòng họ này.",
+    msg`Bạn xem quá nhanh. Đợi một phút rồi thử lại, hoặc đăng nhập để xem thoải mái hơn.`,
+  community_clan_missing: msg`Không tìm thấy dòng họ này.`,
   community_clan_owner_only:
-    "Chỉ chủ dòng họ (hoặc admin hệ thống) mới thêm dòng họ vào Đại gia phả.",
+    msg`Chỉ chủ dòng họ (hoặc admin hệ thống) mới thêm dòng họ vào Đại gia phả.`,
   community_clan_not_public:
-    "Chỉ dòng họ công khai (đang bật hiện cây ở trang công khai) mới thêm vào được.",
+    msg`Chỉ dòng họ công khai (đang bật hiện cây ở trang công khai) mới thêm vào được.`,
   community_gender_locked:
-    "Người này đã có con trong cây nên không đổi giới tính.",
-};
+    msg`Người này đã có con trong cây nên không đổi giới tính.`,
+});
 
 export function communityErrorText(message: string): string {
   const code = Object.keys(ERROR_TEXT).find((c) => message.includes(c));
-  return code ? ERROR_TEXT[code] : "Có lỗi xảy ra. Thử lại sau.";
+  return code ? ERROR_TEXT[code] : t`Có lỗi xảy ra. Thử lại sau.`;
 }
 
 async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {

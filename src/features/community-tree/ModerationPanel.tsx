@@ -1,3 +1,6 @@
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -59,16 +62,16 @@ export function ModerationPanel({
   async function restrict() {
     if (!item) return;
     const ok = await confirm({
-      title: "Giới hạn người đã thêm nội dung này?",
+      title: t`Giới hạn người đã thêm nội dung này?`,
       description:
-        "Trong 7 ngày họ chỉ xem được cây, không thêm hay báo cáo được. Bạn gỡ được bất cứ lúc nào.",
-      confirmLabel: "Giới hạn 7 ngày",
+        t`Trong 7 ngày họ chỉ xem được cây, không thêm hay báo cáo được. Bạn gỡ được bất cứ lúc nào.`,
+      confirmLabel: t`Giới hạn 7 ngày`,
       destructive: true,
     });
     if (!ok) return;
     try {
-      await modRestrict(item.created_by, 7, "Nội dung bị báo cáo");
-      toast.success("Đã giới hạn tài khoản 7 ngày.");
+      await modRestrict(item.created_by, 7, t`Nội dung bị báo cáo`);
+      toast.success(t`Đã giới hạn tài khoản 7 ngày.`);
     } catch (err) {
       toast.error(communityErrorText((err as Error).message));
     }
@@ -80,7 +83,7 @@ export function ModerationPanel({
       onClose={onClose}
       guard={false}
       title={item?.full_name ?? ""}
-      subtitle="Xử lý báo cáo"
+      subtitle={t`Xử lý báo cáo`}
     >
       {item && (
         <div className="flex flex-1 flex-col space-y-4">
@@ -88,17 +91,17 @@ export function ModerationPanel({
             tone={item.hidden ? "warning" : "info"}
             title={
               item.hidden
-                ? "Đang ẩn với người dùng thường"
-                : "Đang hiện với mọi người"
+                ? t`Đang ẩn với người dùng thường`
+                : t`Đang hiện với mọi người`
             }
           >
-            {item.report_count} báo cáo đang mở, điểm {item.score}/15 để tự ẩn.
+            {t`${item.report_count} báo cáo đang mở, điểm ${item.score}/15 để tự ẩn.`}
           </Callout>
 
           <section className="space-y-2">
-            <h3 className="text-base font-medium">Các báo cáo</h3>
+            <h3 className="text-base font-medium"><Trans>Các báo cáo</Trans></h3>
             {reports.isLoading && (
-              <p className="text-sm text-muted-foreground">Đang tải…</p>
+              <p className="text-sm text-muted-foreground"><Trans>Đang tải…</Trans></p>
             )}
             <ul className="divide-y overflow-hidden rounded-xl border bg-card">
               {(reports.data ?? []).map((r, i) => (
@@ -111,7 +114,7 @@ export function ModerationPanel({
                       {REPORT_REASON_LABEL[r.reason]}
                     </Chip>
                     <span className="text-xs text-muted-foreground">
-                      {new Date(r.at).toLocaleDateString("vi-VN")}
+                      {new Date(r.at).toLocaleDateString(currentIntlTag())}
                     </span>
                   </div>
                   {r.note && <p>{r.note}</p>}
@@ -130,27 +133,27 @@ export function ModerationPanel({
           <DrawerViewActions>
             <Button variant="destructive-outline" onClick={restrict}>
               <IconLock className="mr-1.5 h-4 w-4" />
-              Giới hạn
+              <Trans>Giới hạn</Trans>
             </Button>
             <Button
               variant="outline"
-              onClick={() => resolve("dismiss", "Đã bỏ qua các báo cáo.")}
+              onClick={() => resolve("dismiss", t`Đã bỏ qua các báo cáo.`)}
             >
-              Bỏ qua
+              <Trans>Bỏ qua</Trans>
             </Button>
             {item.hidden ? (
               <Button
-                onClick={() => resolve("restore", "Đã hiện lại nội dung.")}
+                onClick={() => resolve("restore", t`Đã hiện lại nội dung.`)}
               >
                 <IconCheck className="mr-1.5 h-4 w-4" />
-                Khôi phục
+                <Trans>Khôi phục</Trans>
               </Button>
             ) : (
               <Button
                 variant="destructive-outline"
-                onClick={() => resolve("hide", "Đã ẩn nội dung.")}
+                onClick={() => resolve("hide", t`Đã ẩn nội dung.`)}
               >
-                Ẩn
+                <Trans>Ẩn</Trans>
               </Button>
             )}
           </DrawerViewActions>

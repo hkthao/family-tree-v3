@@ -1,3 +1,6 @@
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { t, plural } from "@lingui/core/macro";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -30,13 +33,13 @@ export function ModQueueList({
     <div className="space-y-3">
       {isLoading ? (
         <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-          Đang tải…
+          <Trans>Đang tải…</Trans>
         </div>
       ) : data && data.items.length === 0 ? (
         <EmptyState
           icon={<IconShield className="h-9 w-9" />}
-          title="Không có báo cáo nào đang chờ"
-          description="Khi có người báo cáo nội dung trong cây, nó sẽ hiện ở đây."
+          title={t`Không có báo cáo nào đang chờ`}
+          description={t`Khi có người báo cáo nội dung trong cây, nó sẽ hiện ở đây.`}
         />
       ) : (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
@@ -60,16 +63,16 @@ export function ModQueueList({
                       tone="danger"
                       icon={<IconAlertTriangle className="h-3 w-3" />}
                     >
-                      {p.report_count} báo cáo
+                      {plural(p.report_count, { other: "{0} báo cáo" })}
                     </Chip>
                     <Chip tone={p.hidden ? "warning" : "neutral"}>
-                      {p.hidden ? "Đang ẩn" : "Đang hiện"}
+                      {p.hidden ? t`Đang ẩn` : t`Đang hiện`}
                     </Chip>
                     <Chip
                       tone="neutral"
                       icon={<IconClock className="h-3 w-3" />}
                     >
-                      {new Date(p.last_report_at).toLocaleDateString("vi-VN")}
+                      {new Date(p.last_report_at).toLocaleDateString(currentIntlTag())}
                     </Chip>
                   </span>
                 </span>
@@ -83,7 +86,7 @@ export function ModQueueList({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit="người"
+        unit={plural(total, { other: "người" })}
         isFetching={isFetching}
         onPageChange={(p) =>
           patch({ trang: p > 1 ? String(p) : null }, { replace: false })

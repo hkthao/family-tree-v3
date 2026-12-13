@@ -1,6 +1,7 @@
 import { Chip } from "@/components/Chip";
 import { IconStar } from "@/components/icons";
 import { isPersonRole, PERSON_ROLES } from "@/lib/personRoles";
+import { rootRoleText, roleText } from "@/lib/personRoleText";
 
 export function PersonRoleChip({
   role,
@@ -10,7 +11,8 @@ export function PersonRoleChip({
   iconOnly?: boolean;
 }) {
   if (!isPersonRole(role)) return null;
-  const { label, tone } = PERSON_ROLES[role];
+  const { tone } = PERSON_ROLES[role];
+  const label = roleText(role);
   return (
     <Chip tone={tone} icon={<IconStar />} iconOnly={iconOnly}>
       {label}
@@ -30,7 +32,7 @@ export function PersonRoleChips({
     <div className="mt-1 flex flex-wrap items-center gap-1">
       {isRoot && (
         <Chip tone="violet" icon={<IconStar />}>
-          Thuỷ tổ
+          {rootRoleText()}
         </Chip>
       )}
       <PersonRoleChip role={role} />

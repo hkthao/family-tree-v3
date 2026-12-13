@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
@@ -132,7 +134,7 @@ function OnboardingSession<Answer, Context>({
         ) {
           setError({
             locationKey: location.key,
-            message: "Chưa mở được bước tiếp theo.",
+            message: t`Chưa mở được bước tiếp theo.`,
           });
           return;
         }
@@ -160,7 +162,7 @@ function OnboardingSession<Answer, Context>({
           message:
             err instanceof Error
               ? err.message
-              : "Chưa thực hiện được. Bạn thử lại nhé.",
+              : t`Chưa thực hiện được. Bạn thử lại nhé.`,
         });
       }
     } finally {
@@ -182,7 +184,7 @@ function OnboardingSession<Answer, Context>({
         className="absolute right-2 top-2 h-11 gap-1 px-2 text-muted-foreground sm:right-3 sm:top-3"
       >
         <IconX className="size-4" aria-hidden="true" />
-        Thoát
+        <Trans>Thoát</Trans>
       </Button>
       <div className="px-5 pb-4 pt-6 sm:px-8 sm:pt-8">
         <div className="mb-5 flex flex-col items-center gap-4 text-center">
@@ -192,7 +194,7 @@ function OnboardingSession<Answer, Context>({
           <div
             className="flex w-full max-w-[16rem] items-center gap-1.5"
             role="group"
-            aria-label={`Bước ${current.position} trên ${total}`}
+            aria-label={t`Bước ${current.position} trên ${total}`}
           >
             {Array.from({ length: total }, (_, index) => (
               <span
@@ -251,7 +253,7 @@ function OnboardingSession<Answer, Context>({
           disabled={busy}
           onClick={() => onSkip(step.id)}
         >
-          Để sau
+          <Trans>Để sau</Trans>
         </Button>
         {current.position > 1 && (
           <Button
@@ -266,7 +268,7 @@ function OnboardingSession<Answer, Context>({
           >
             <IconArrowLeft className="size-4" aria-hidden="true" />
             {/* Điện thoại: chỉ mũi tên, nhường chỗ cho chữ trên nút chính. */}
-            <span className="sr-only sm:not-sr-only">Quay lại</span>
+            <span className="sr-only sm:not-sr-only"><Trans>Quay lại</Trans></span>
           </Button>
         )}
         <Button
@@ -279,7 +281,7 @@ function OnboardingSession<Answer, Context>({
           disabled={busy || !ready}
           onClick={() => void next()}
         >
-          {busy ? "Đang xử lý…" : (waitingLabel ?? nextLabel ?? "Tiếp")}
+          {busy ? t`Đang xử lý…` : (waitingLabel ?? nextLabel ?? t`Tiếp`)}
           {!waitingLabel && (
             <IconArrowRight className="size-4 shrink-0" aria-hidden="true" />
           )}

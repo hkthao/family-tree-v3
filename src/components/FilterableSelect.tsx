@@ -39,6 +39,7 @@ export function FilterableSelect({
   rightSlot,
   required = false,
   withinDialog = false,
+  onQueryChange,
   "aria-label": ariaLabel,
 }: {
   id?: string;
@@ -59,6 +60,8 @@ export function FilterableSelect({
   required?: boolean;
   /** Giữ ô lọc trong phạm vi focus của hộp thoại. */
   withinDialog?: boolean;
+  /** Có thì danh sách được lọc ở nơi khác (tìm phía máy chủ): báo chữ đang gõ, không tự lọc. */
+  onQueryChange?: (query: string) => void;
   "aria-label"?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -82,9 +85,12 @@ export function FilterableSelect({
   );
   const shown = useMemo(() => {
     const q = unaccent(query);
-    if (!q) return all;
+    if (!q || onQueryChange) return all;
     return all.filter((o) => o.value !== "" && unaccent(o.label).includes(q));
-  }, [all, query]);
+  }, [all, query, onQueryChange]);
+  useEffect(() => {
+    onQueryChange?.(query);
+  }, [query, onQueryChange]);
   const current = options.find((o) => o.value === value);
 
   const place = useCallback(() => {

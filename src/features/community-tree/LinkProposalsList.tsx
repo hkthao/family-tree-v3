@@ -1,3 +1,6 @@
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
@@ -12,8 +15,8 @@ import type { LinkProposal } from "./types";
 
 function sentence(p: LinkProposal): string {
   return p.kind === "parent"
-    ? `${p.a_name} là con của ${p.b_name}`
-    : `${p.a_name} là vợ / chồng của ${p.b_name}`;
+    ? t`${p.a_name} là con của ${p.b_name}`
+    : t`${p.a_name} là vợ / chồng của ${p.b_name}`;
 }
 
 /** "Đề xuất nối": các đề xuất đang chờ bạn duyệt và do bạn gửi. Chấp nhận thì server mới kiểm lại và nối. */
@@ -36,7 +39,7 @@ export function LinkProposalsList({
   async function resolve(p: LinkProposal, accept: boolean) {
     try {
       await linkResolve(p.id, accept);
-      toast.success(accept ? "Đã nối vào cây." : "Đã từ chối đề xuất.");
+      toast.success(accept ? t`Đã nối vào cây.` : t`Đã từ chối đề xuất.`);
       qc.invalidateQueries({ queryKey: ["community"] });
     } catch (err) {
       toast.error(communityErrorText((err as Error).message));
@@ -47,15 +50,15 @@ export function LinkProposalsList({
   if (isLoading)
     return (
       <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-        Đang tải…
+        <Trans>Đang tải…</Trans>
       </div>
     );
   if (!data || data.length === 0)
     return (
       <EmptyState
         icon={<IconTree className="h-9 w-9" />}
-        title="Không có đề xuất nối nào đang chờ"
-        description="Khi ai đó đề xuất nối một người với người trong cây của bạn, bạn sẽ thấy ở đây để chấp nhận hoặc từ chối."
+        title={t`Không có đề xuất nối nào đang chờ`}
+        description={t`Khi ai đó đề xuất nối một người với người trong cây của bạn, bạn sẽ thấy ở đây để chấp nhận hoặc từ chối.`}
       />
     );
 
@@ -79,25 +82,25 @@ export function LinkProposalsList({
                 {p.can_resolve && (
                   <>
                     <Button size="sm" onClick={() => resolve(p, true)}>
-                      Chấp nhận
+                      <Trans>Chấp nhận</Trans>
                     </Button>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={() => resolve(p, false)}
                     >
-                      Từ chối
+                      <Trans>Từ chối</Trans>
                     </Button>
                   </>
                 )}
               </span>
               <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
-                {p.mine && <Chip tone="neutral">Bạn đề xuất · đang chờ</Chip>}
+                {p.mine && <Chip tone="neutral"><Trans>Bạn đề xuất · đang chờ</Trans></Chip>}
                 <Chip tone="neutral">
                   {p.a_birth ?? "?"} → {p.b_birth ?? "?"}
                 </Chip>
                 <Chip tone="neutral" icon={<IconClock className="h-3 w-3" />}>
-                  {new Date(p.at).toLocaleDateString("vi-VN")}
+                  {new Date(p.at).toLocaleDateString(currentIntlTag())}
                 </Chip>
               </span>
             </div>

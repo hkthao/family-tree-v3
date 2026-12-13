@@ -1,7 +1,7 @@
+import { Trans } from "@lingui/react/macro";
 import { Link } from "react-router-dom";
 
 import { IconSparkles } from "@/components/icons";
-import { Button } from "@/components/ui/button";
 import { COMMUNITY_ONBOARDING_PATH } from "@/lib/daiGiaPhaAccess";
 import { useOnboarding } from "@/lib/onboarding/useOnboarding";
 
@@ -19,27 +19,30 @@ export function CommunityOnboardingInvite({
   if (!shouldAutoOpen || center || view !== "cay") return null;
 
   return (
-    <aside className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border bg-card px-3 py-2 sm:flex-nowrap">
+    <aside className="flex flex-wrap items-center gap-x-3 rounded-xl border bg-card px-3 py-2 sm:flex-nowrap">
       <IconSparkles
         className="hidden size-5 shrink-0 text-primary sm:block"
         aria-hidden="true"
       />
       <p className="flex-1 basis-full text-[15px] leading-5 sm:basis-auto">
-        <strong>Lần đầu đến Đại gia phả?</strong> Hướng dẫn 1 phút giúp bạn tìm
-        đúng chỗ.
+        <Trans><strong>Lần đầu đến Đại gia phả?</strong> Hướng dẫn 1 phút giúp bạn tìm
+        đúng chỗ.</Trans>
       </p>
-      <div className="ml-auto flex shrink-0 items-center gap-1">
-        <Button className="h-11" size="sm" asChild>
-          <Link to={COMMUNITY_ONBOARDING_PATH}>Bắt đầu</Link>
-        </Button>
-        <Button
-          className="h-11"
-          size="sm"
-          variant="ghost"
+      {/* Chữ liên kết cho gọn; vẫn giữ vùng bấm cao 44px để người lớn tuổi bấm trúng. */}
+      <div className="ml-auto flex shrink-0 items-center gap-4 text-[15px]">
+        <Link
+          to={COMMUNITY_ONBOARDING_PATH}
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+        >
+          <Trans>Bắt đầu</Trans>
+        </Link>
+        <button
+          type="button"
+          className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4"
           onClick={() => skip(communityOnboarding.steps[0].id)}
         >
-          Để sau
-        </Button>
+          <Trans>Để sau</Trans>
+        </button>
       </div>
     </aside>
   );

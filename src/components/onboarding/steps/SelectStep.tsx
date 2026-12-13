@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useId, type ReactNode } from "react";
 
 import {
@@ -31,8 +32,8 @@ export function SelectStep({
         options={options}
         onChange={onChange}
         disabled={disabled}
-        emptyLabel="Chọn một mục…"
-        filterLabel="Lọc danh sách"
+        emptyLabel={t`Chọn một mục…`}
+        filterLabel={t`Lọc danh sách`}
         aria-label={label}
         icon={icon}
         withinDialog

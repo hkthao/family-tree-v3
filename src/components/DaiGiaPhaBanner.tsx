@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -27,7 +29,7 @@ export function DaiGiaPhaBanner() {
     <Callout
       tone="info"
       icon={<IconTree className="h-5 w-5" />}
-      title="Đại gia phả đã mở — cùng xây cây gia phả chung của người Việt"
+      title={t`Đại gia phả đã mở — cùng xây cây gia phả chung của người Việt`}
       action={
         <button
           type="button"
@@ -39,8 +41,8 @@ export function DaiGiaPhaBanner() {
               /* chế độ riêng tư — bỏ qua */
             }
           }}
-          aria-label="Ẩn thông báo"
-          title="Ẩn thông báo"
+          aria-label={t`Ẩn thông báo`}
+          title={t`Ẩn thông báo`}
           className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
         >
           <IconX className="h-4 w-4" />
@@ -48,15 +50,15 @@ export function DaiGiaPhaBanner() {
       }
     >
       <p>
-        Cây bắt đầu từ Lạc Long Quân – Âu Cơ. Bạn có thể thêm nhánh của mình,
-        thêm dòng họ công khai đã có vào cây, hoặc chỉ cần vào xem.
+        <Trans>Cây bắt đầu từ Lạc Long Quân – Âu Cơ. Bạn có thể thêm nhánh của mình,
+        thêm dòng họ công khai đã có vào cây, hoặc chỉ cần vào xem.</Trans>
       </p>
       {/* Liên kết chữ ngay sau đoạn mô tả cho gọn (không dùng nút to: màn hẹp sẽ chiếm cả hàng). */}
       <Link
         to="/dai-gia-pha"
         className="mt-1 inline-block font-medium text-primary underline underline-offset-4 hover:no-underline"
       >
-        Tham gia xây dựng →
+        <Trans>Tham gia xây dựng →</Trans>
       </Link>
     </Callout>
   );

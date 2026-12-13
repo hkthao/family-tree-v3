@@ -156,7 +156,8 @@ function GroupMenu({
 
 /** Khung chung: header + menu (máy tính: tab gạch chân; điện thoại: nút ba gạch) + footer + nút lên đầu trang. */
 export function ClanSiteLayout({ children }: { children: ReactNode }) {
-  const { base, data, sections, canContribute, focus, cardPage } = useSite();
+  const { base, data, sections, canContribute, focus, cardPage, pageTitle } =
+    useSite();
   const tet = useTetSeason();
   const menu: SiteMenuEntry[] = focus
     ? [{ kind: "page", page: focus }]
@@ -181,7 +182,7 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
   useEffect(() => setMobileOpen(false), [pathname]);
   const name = data.clan_name ?? t`Dòng họ`;
   usePageTitle(
-    data.clan_name ? t`Gia phả ${data.clan_name}` : null,
+    pageTitle ?? (data.clan_name ? t`Gia phả ${data.clan_name}` : null),
     data.share_card?.description,
     data.share_card?.image,
   );
@@ -334,7 +335,8 @@ function MobileLink({
 }
 
 function SiteFooter({ name }: { name: string }) {
-  const { base, sections, canContribute, access, focus } = useSite();
+  const { base, sections, canContribute, access, focus, tagline } =
+    useSite();
   const menu = focus ? [] : buildSiteMenu(sections, { canContribute });
   const pages = menu
     .flatMap((e) => (e.kind === "group" ? e.pages : [e.page]))
@@ -367,7 +369,8 @@ function SiteFooter({ name }: { name: string }) {
               <AppLogo size={28} className="shrink-0 rounded" />
               <span className="break-words">{name}</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t`Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về.`}</p>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{tagline ??
+                t`Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về.`}</p>
             <Button
               asChild
               size="sm"

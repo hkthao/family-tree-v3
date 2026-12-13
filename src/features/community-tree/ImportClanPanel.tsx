@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -52,13 +54,13 @@ export function ImportClanPanel({
         const r = await importClan(clan.id);
         toast.success(
           r.imported > 0
-            ? `Đã thêm ${r.imported} người của “${clan.name}” vào Đại gia phả.`
-            : "Không có người mới để thêm.",
+            ? t`Đã thêm ${r.imported} người của “${clan.name}” vào Đại gia phả.`
+            : t`Không có người mới để thêm.`,
         );
       } else {
         const r = await syncClan(clan.id);
         toast.success(
-          `Đã đồng bộ: ${r.updated} cập nhật, ${r.retired} đã rút khỏi danh bạ.`,
+          t`Đã đồng bộ: ${r.updated} cập nhật, ${r.retired} đã rút khỏi danh bạ.`,
         );
       }
       qc.invalidateQueries({ queryKey: ["community"] });
@@ -75,27 +77,27 @@ export function ImportClanPanel({
       open={open}
       onClose={onClose}
       guard={false}
-      title="Thêm dòng họ vào Đại gia phả"
+      title={t`Thêm dòng họ vào Đại gia phả`}
     >
       <div className="flex flex-1 flex-col space-y-4">
         <Callout tone="info">
-          Chỉ dòng họ công khai (đang hiện cây ở trang công khai) mới thêm vào
+          <Trans>Chỉ dòng họ công khai (đang hiện cây ở trang công khai) mới thêm vào
           được. Người được sao chép sang Đại gia phả với mã mới; người còn sống
           không được đưa sang. Tên, năm sinh – mất và nơi sinh được cập nhật
           theo danh bạ dòng họ mỗi đêm. Quan hệ cha mẹ, vợ chồng được chụp một
-          lần; dòng họ thêm người mới thì bấm “Thêm vào” lại để thêm.
+          lần; dòng họ thêm người mới thì bấm “Thêm vào” lại để thêm.</Trans>
         </Callout>
 
-        {clans.isLoading && <p className="text-muted-foreground">Đang tải…</p>}
+        {clans.isLoading && <p className="text-muted-foreground"><Trans>Đang tải…</Trans></p>}
         {clans.data && list.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            Bạn chưa có dòng họ công khai nào. Bật công khai và hiện cây ở phần
-            Chia sẻ của dòng họ trước.
+            <Trans>Bạn chưa có dòng họ công khai nào. Bật công khai và hiện cây ở phần
+            Chia sẻ của dòng họ trước.</Trans>
           </p>
         )}
         {list.length > 0 && (
           <div className="space-y-2">
-            <Label htmlFor="ct-import-clan">Dòng họ của bạn</Label>
+            <Label htmlFor="ct-import-clan"><Trans>Dòng họ của bạn</Trans></Label>
             <FilterableSelect
               id="ct-import-clan"
               icon={<IconBuildings className="h-4 w-4" />}
@@ -103,12 +105,12 @@ export function ImportClanPanel({
               onChange={setPicked}
               options={list.map((c) => ({
                 value: c.id,
-                label: `${c.name} (${c.person_count ?? 0} người)`,
+                label: t`${c.name} (${c.person_count ?? 0} người)`,
               }))}
-              emptyLabel="Chọn dòng họ…"
-              filterPlaceholder="Gõ tên dòng họ để tìm (không cần dấu)"
-              filterLabel="Tìm dòng họ"
-              aria-label="Chọn dòng họ muốn thêm vào"
+              emptyLabel={t`Chọn dòng họ…`}
+              filterPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
+              filterLabel={t`Tìm dòng họ`}
+              aria-label={t`Chọn dòng họ muốn thêm vào`}
               required
             />
           </div>
@@ -120,7 +122,7 @@ export function ImportClanPanel({
               onClick={() => run(current, "import")}
             >
               <IconTree className="mr-1.5 h-4 w-4" />
-              {busy === current.id + "import" ? "Đang thêm vào…" : "Thêm vào"}
+              {busy === current.id + "import" ? t`Đang thêm vào…` : t`Thêm vào`}
             </Button>
             <Button
               variant="outline"
@@ -128,8 +130,8 @@ export function ImportClanPanel({
               onClick={() => run(current, "sync")}
             >
               {busy === current.id + "sync"
-                ? "Đang đồng bộ…"
-                : "Đồng bộ thông tin"}
+                ? t`Đang đồng bộ…`
+                : t`Đồng bộ thông tin`}
             </Button>
           </div>
         )}

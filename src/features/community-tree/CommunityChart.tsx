@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import type { CommunityRoles } from "./types";
 import { useEffect, useRef, useState } from "react";
@@ -198,7 +200,7 @@ export function CommunityChart({
               titleCaseName(shownName(d.data ?? {})),
             (d: { data?: Record<string, unknown> }) => {
               const f = d.data ?? {};
-              if (f["is_virtual_root"]) return "Mọi nhánh bắt đầu từ đây";
+              if (f["is_virtual_root"]) return t`Mọi nhánh bắt đầu từ đây`;
               // Nút thời đại: chỉ hiện "Từ năm …", không có cặp năm sinh – mất.
               if (f["is_era"]) return eraRange(f);
               const b = (f["birthday"] as string) || "";
@@ -280,7 +282,7 @@ export function CommunityChart({
                 tt.style.fontSize = "10.5px";
                 tt.style.fontWeight = "700";
                 tt.style.fill = "#1d1608";
-                tt.textContent = "Triều đại";
+                tt.textContent = t`Triều đại`;
                 g.append(rr, tt);
                 body.appendChild(g);
               }
@@ -537,12 +539,12 @@ export function CommunityChart({
                       clipPath: "polygon(0 0, 100% 0, 0 100%)",
                     }}
                   />
-                  Góc chéo màu trên thẻ = thời đại của người đó
+                  <Trans>Góc chéo màu trên thẻ = thời đại của người đó</Trans>
                 </div>
                 <div>
-                  Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian,
+                  <Trans>Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian,
                   không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để nhảy
-                  tới.
+                  tới.</Trans>
                 </div>
               </>
             ) : undefined
@@ -553,8 +555,8 @@ export function CommunityChart({
             type="button"
             className={btn}
             onClick={() => setFull((v) => !v)}
-            aria-label={full ? "Thoát toàn màn hình" : "Xem toàn màn hình"}
-            title={full ? "Thoát toàn màn hình" : "Xem toàn màn hình"}
+            aria-label={full ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
+            title={full ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
           >
             {full ? (
               <IconMinimize className="h-4 w-4" />
@@ -566,8 +568,8 @@ export function CommunityChart({
             type="button"
             className={btn}
             onClick={() => zoomBy(1.3)}
-            aria-label="Phóng to"
-            title="Phóng to"
+            aria-label={t`Phóng to`}
+            title={t`Phóng to`}
           >
             +
           </button>
@@ -575,8 +577,8 @@ export function CommunityChart({
             type="button"
             className={btn}
             onClick={() => zoomBy(1 / 1.3)}
-            aria-label="Thu nhỏ"
-            title="Thu nhỏ"
+            aria-label={t`Thu nhỏ`}
+            title={t`Thu nhỏ`}
           >
             −
           </button>

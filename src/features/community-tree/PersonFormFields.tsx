@@ -1,3 +1,6 @@
+import { i18n } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { msg, t } from "@lingui/core/macro";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import type { PersonRole } from "@/lib/personRoles";
 import { IconCalendar, IconMapPin, IconUser } from "@/components/icons";
@@ -9,12 +12,12 @@ import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 
 import type { CommunityRelation, PersonFormValues } from "./types";
 
-const RELATION_LABEL: Record<CommunityRelation, string> = {
-  branch: "Bắt đầu một nhánh mới",
-  child: "Con của",
-  father: "Cha của",
-  mother: "Mẹ của",
-  spouse: "Vợ / chồng của",
+const RELATION_LABEL = {
+  branch: msg`Bắt đầu một nhánh mới`,
+  child: msg({ message: "Con của {name}" }),
+  father: msg({ message: "Cha của {name}" }),
+  mother: msg({ message: "Mẹ của {name}" }),
+  spouse: msg({ message: "Vợ / chồng của {name}" }),
 };
 
 /** Tên điền sẵn khi người dùng tích "Chưa rõ tên" (không phải bỏ trống, vì server cần một cái tên). */
@@ -101,23 +104,23 @@ export function PersonFormFields({
     <ReadOnlyFieldset readOnly={readOnly} className="space-y-4">
       <FormGroup
         step={1}
-        title="Thông tin chính"
-        desc="Họ tên, quan hệ và năm sinh – mất."
+        title={t`Thông tin chính`}
+        desc={t`Họ tên, quan hệ và năm sinh – mất.`}
       >
         <div className="space-y-4">
           {anchorName && (
             <OptionSelect<CommunityRelation>
               id="ct-rel"
-              label="Người mới là"
-              ariaLabel="Quan hệ với người đang chọn"
+              label={t`Người mới là`}
+              ariaLabel={t`Quan hệ với người đang chọn`}
               icon={<IconUser className="h-4 w-4" />}
               value={values.relation}
               onChange={(relation) => onChange({ relation })}
               options={(["child", "father", "mother", "spouse"] as const).map(
-                (r) => ({
-                  value: r,
-                  label: `${RELATION_LABEL[r]} ${anchorName}`,
-                }),
+                (r) => {
+                  const { id, message } = RELATION_LABEL[r];
+                  return { value: r, label: i18n._(id, { name: anchorName }, { message }) };
+                },
               )}
             />
           )}
@@ -145,10 +148,10 @@ export function PersonFormFields({
                 className="mt-1 h-5 w-5 shrink-0 accent-primary"
               />
               <span>
-                <span className="font-medium">Chưa rõ</span>
+                <span className="font-medium"><Trans>Chưa rõ</Trans></span>
                 <span className="block text-sm text-muted-foreground">
-                  Chưa biết gì về người này: lưu thành người “Chưa rõ”, các
-                  thông tin khác để trống. Có thể bổ sung sau.
+                  <Trans>Chưa biết gì về người này: lưu thành người “Chưa rõ”, các
+                  thông tin khác để trống. Có thể bổ sung sau.</Trans>
                 </span>
               </span>
             </label>
@@ -156,13 +159,13 @@ export function PersonFormFields({
 
           {!unknown && (
             <div className="space-y-1.5">
-              <Label htmlFor="ct-name">Họ và tên</Label>
+              <Label htmlFor="ct-name"><Trans>Họ và tên</Trans></Label>
               <Input
                 id="ct-name"
                 icon={<IconUser className="h-4 w-4" />}
                 required
                 maxLength={120}
-                placeholder={readOnly ? undefined : "Vd: Nguyễn Văn An"}
+                placeholder={readOnly ? undefined : t`Vd: Nguyễn Văn An`}
                 value={values.name}
                 onChange={(e) => onChange({ name: e.target.value })}
                 autoFocus={!readOnly}
@@ -172,14 +175,14 @@ export function PersonFormFields({
 
           <OptionSelect<"M" | "F">
             id="ct-gender"
-            label="Giới tính"
-            ariaLabel="Giới tính"
+            label={t`Giới tính`}
+            ariaLabel={t`Giới tính`}
             icon={<IconUser className="h-4 w-4" />}
             value={genderFixed ?? values.gender}
             onChange={(gender) => onChange({ gender })}
             options={[
-              { value: "M", label: "Nam", disabled: genderFixed === "F" },
-              { value: "F", label: "Nữ", disabled: genderFixed === "M" },
+              { value: "M", label: t`Nam`, disabled: genderFixed === "F" },
+              { value: "F", label: t`Nữ`, disabled: genderFixed === "M" },
             ]}
           />
 
@@ -187,8 +190,8 @@ export function PersonFormFields({
             (statusChoices.length > 1 || (readOnly && values.living)) && (
               <OptionSelect<"dead" | "living">
                 id="ct-status"
-                label="Tình trạng"
-                ariaLabel="Còn sống hay đã mất"
+                label={t`Tình trạng`}
+                ariaLabel={t`Còn sống hay đã mất`}
                 icon={<IconUser className="h-4 w-4" />}
                 value={values.living ? "living" : "dead"}
                 onChange={(v) =>
@@ -198,12 +201,12 @@ export function PersonFormFields({
                   })
                 }
                 options={[
-                  { value: "dead", label: "Đã mất" },
+                  { value: "dead", label: t`Đã mất` },
                   {
                     value: "living",
                     label: livingLocked
-                      ? "Còn sống (cần bậc Thành viên)"
-                      : "Còn sống",
+                      ? t`Còn sống (cần bậc Thành viên)`
+                      : t`Còn sống`,
                     disabled: livingLocked,
                   },
                 ]}
@@ -221,24 +224,24 @@ export function PersonFormFields({
           {!unknown && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="ct-birth">Năm sinh</Label>
+                <Label htmlFor="ct-birth"><Trans>Năm sinh</Trans></Label>
                 <Input
                   id="ct-birth"
                   icon={<IconCalendar className="h-4 w-4" />}
                   inputMode="numeric"
-                  placeholder={readOnly ? undefined : "Vd: 1930"}
+                  placeholder={readOnly ? undefined : t`Vd: 1930`}
                   value={values.birth}
                   onChange={(e) => onChange({ birth: e.target.value })}
                 />
               </div>
               {!values.living && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="ct-death">Năm mất</Label>
+                  <Label htmlFor="ct-death"><Trans>Năm mất</Trans></Label>
                   <Input
                     id="ct-death"
                     icon={<IconCalendar className="h-4 w-4" />}
                     inputMode="numeric"
-                    placeholder={readOnly ? undefined : "Vd: 2001"}
+                    placeholder={readOnly ? undefined : t`Vd: 2001`}
                     value={values.death}
                     onChange={(e) => onChange({ death: e.target.value })}
                   />
@@ -252,35 +255,35 @@ export function PersonFormFields({
       {!unknown && (
         <FormGroup
           step={2}
-          title="Nơi sinh và nguồn"
-          desc="Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
+          title={t`Nơi sinh và nguồn`}
+          desc={t`Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”.`}
           collapsible
           defaultOpen={hasExtra}
         >
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="ct-place">Quê quán / nơi sinh</Label>
+              <Label htmlFor="ct-place"><Trans>Quê quán / nơi sinh</Trans></Label>
               <Input
                 id="ct-place"
                 icon={<IconMapPin className="h-4 w-4" />}
                 maxLength={160}
                 placeholder={
-                  readOnly ? undefined : "Vd: Làng Đông Ngạc, Hà Nội"
+                  readOnly ? undefined : t`Vd: Làng Đông Ngạc, Hà Nội`
                 }
                 value={values.place}
                 onChange={(e) => onChange({ place: e.target.value })}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ct-source">Nguồn thông tin</Label>
+              <Label htmlFor="ct-source"><Trans>Nguồn thông tin</Trans></Label>
               <p className="text-xs text-muted-foreground">
-                Gia phả giấy, bia mộ, lời kể của ai…
+                <Trans>Gia phả giấy, bia mộ, lời kể của ai…</Trans>
               </p>
               <Input
                 id="ct-source"
                 maxLength={500}
                 placeholder={
-                  readOnly ? undefined : "Vd: Gia phả họ Nguyễn bản 1962"
+                  readOnly ? undefined : t`Vd: Gia phả họ Nguyễn bản 1962`
                 }
                 value={values.source}
                 onChange={(e) => onChange({ source: e.target.value })}

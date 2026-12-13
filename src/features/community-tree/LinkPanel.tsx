@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -42,7 +44,7 @@ export function LinkPanel({
   });
   if (!person)
     return (
-      <SidePanel open={false} onClose={onClose} title="Nối với người đã có">
+      <SidePanel open={false} onClose={onClose} title={t`Nối với người đã có`}>
         {null}
       </SidePanel>
     );
@@ -62,8 +64,8 @@ export function LinkPanel({
             : await linkPropose("spouse", person.id, picked.id, note.trim());
       toast.success(
         r.applied
-          ? "Đã nối vào cây."
-          : "Đã gửi đề xuất nối. Chủ của người kia sẽ xem và chấp nhận.",
+          ? t`Đã nối vào cây.`
+          : t`Đã gửi đề xuất nối. Chủ của người kia sẽ xem và chấp nhận.`,
       );
       setPicked(null);
       setQ("");
@@ -81,35 +83,35 @@ export function LinkPanel({
     <SidePanel
       open
       onClose={onClose}
-      title="Nối với người đã có"
+      title={t`Nối với người đã có`}
       subtitle={person.full_name}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <OptionSelect<LinkMode>
           id="ct-link-mode"
-          label="Quan hệ"
-          ariaLabel="Quan hệ với người được chọn"
+          label={t`Quan hệ`}
+          ariaLabel={t`Quan hệ với người được chọn`}
           icon={<IconTree className="h-4 w-4" />}
           value={mode}
           onChange={setMode}
           options={[
-            { value: "child_of", label: `${person.full_name} là con của…` },
+            { value: "child_of", label: t`${person.full_name} là con của…` },
             {
               value: "parent_of",
-              label: `${person.full_name} là cha / mẹ của…`,
+              label: t`${person.full_name} là cha / mẹ của…`,
             },
             {
               value: "spouse_of",
-              label: `${person.full_name} là vợ / chồng của…`,
+              label: t`${person.full_name} là vợ / chồng của…`,
             },
           ]}
         />
         <div className="space-y-1.5">
-          <Label htmlFor="ct-link-q">Tìm người trong cây</Label>
+          <Label htmlFor="ct-link-q"><Trans>Tìm người trong cây</Trans></Label>
           <SearchInput
             id="ct-link-q"
-            label="Tìm người để nối"
-            placeholder="Gõ ít nhất 2 chữ đầu của tên…"
+            label={t`Tìm người để nối`}
+            placeholder={t`Gõ ít nhất 2 chữ đầu của tên…`}
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
@@ -136,37 +138,37 @@ export function LinkPanel({
             </ul>
           )}
           {picked && (
-            <Callout tone="success" title="Đã chọn">
+            <Callout tone="success" title={t`Đã chọn`}>
               {picked.full_name} · {picked.birth_year ?? "?"} –{" "}
               {picked.death_year ?? "?"}
             </Callout>
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="ct-link-note">Ghi chú</Label>
+          <Label htmlFor="ct-link-note"><Trans>Ghi chú</Trans></Label>
           <p className="text-xs text-muted-foreground">
-            Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt
-            nhanh.
+            <Trans>Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt
+            nhanh.</Trans>
           </p>
           <Textarea
             id="ct-link-note"
             maxLength={300}
-            placeholder="Vd: Theo gia phả giấy, cụ là con thứ ba của ông này"
+            placeholder={t`Vd: Theo gia phả giấy, cụ là con thứ ba của ông này`}
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
         </div>
         <Callout tone="note">
-          Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha
-          mẹ phải sinh trước con và không tạo vòng.
+          <Trans>Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha
+          mẹ phải sinh trước con và không tạo vòng.</Trans>
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            Hủy
+            <Trans>Hủy</Trans>
           </Button>
           <Button type="submit" disabled={busy || !picked}>
             <IconTree className="mr-1.5 h-4 w-4" />
-            {busy ? "Đang gửi…" : "Nối / gửi đề xuất"}
+            {busy ? t`Đang gửi…` : t`Nối / gửi đề xuất`}
           </Button>
         </FormActions>
       </form>

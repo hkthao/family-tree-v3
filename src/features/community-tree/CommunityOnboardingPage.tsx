@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
@@ -33,7 +35,7 @@ export default function CommunityOnboardingPage() {
   return (
     <div className="flex min-h-[calc(100dvh-7rem)] flex-col items-center justify-center gap-3">
       <h1 className="text-sm font-semibold text-muted-foreground">
-        Đại gia phả
+        <Trans>Đại gia phả</Trans>
       </h1>
       <OnboardingCard
         flow={communityOnboarding}
@@ -46,8 +48,8 @@ export default function CommunityOnboardingPage() {
               const result = await importClan(id);
               toast.success(
                 result.imported > 0
-                  ? `Đã thêm ${result.imported} người vào Đại gia phả.`
-                  : "Không có người mới để thêm.",
+                  ? t`Đã thêm ${result.imported} người vào Đại gia phả.`
+                  : t`Không có người mới để thêm.`,
               );
               void qc.invalidateQueries({ queryKey: ["community"] });
             } catch (err) {

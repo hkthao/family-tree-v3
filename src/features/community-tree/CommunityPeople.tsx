@@ -1,3 +1,6 @@
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { plural, t } from "@lingui/core/macro";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
 import type { CommunityRoles } from "./types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -62,22 +65,22 @@ export function CommunityPeople({
     <div className="space-y-3">
       {isLoading ? (
         <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-          Đang tải…
+          <Trans>Đang tải…</Trans>
         </div>
       ) : data && data.items.length === 0 ? (
         <EmptyState
           icon={<IconUsers className="h-9 w-9" />}
           title={
             filtered
-              ? "Không có ai khớp"
+              ? t`Không có ai khớp`
               : mode === "heads"
-                ? "Chưa có nhánh nào"
-                : "Chưa có ai trong cây"
+                ? t`Chưa có nhánh nào`
+                : t`Chưa có ai trong cây`
           }
           description={
             filtered
-              ? "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
-              : "Hãy là người đầu tiên: bấm nút + để bắt đầu một nhánh mới."
+              ? t`Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc.`
+              : t`Hãy là người đầu tiên: bấm nút + để bắt đầu một nhánh mới.`
           }
         />
       ) : (
@@ -87,7 +90,7 @@ export function CommunityPeople({
               p.birth_year || p.death_year
                 ? `${p.birth_year ?? "?"}–${p.death_year ?? "?"}`
                 : "";
-            const meta = [p.gender === "M" ? "Nam" : "Nữ", life]
+            const meta = [p.gender === "M" ? t`Nam` : t`Nữ`, life]
               .filter(Boolean)
               .join(" · ");
             return (
@@ -141,7 +144,7 @@ export function CommunityPeople({
                           iconOnly
                           icon={<IconUser className="h-3 w-3" />}
                         >
-                          Còn sống
+                          <Trans>Còn sống</Trans>
                         </Chip>
                       )}
                       {p.hidden && (
@@ -150,7 +153,7 @@ export function CommunityPeople({
                           iconOnly
                           icon={<IconAlertTriangle className="h-3 w-3" />}
                         >
-                          Đã ẩn
+                          <Trans>Đã ẩn</Trans>
                         </Chip>
                       )}
                       {!p.source && (
@@ -159,14 +162,14 @@ export function CommunityPeople({
                           iconOnly
                           icon={<IconAlertTriangle className="h-3 w-3" />}
                         >
-                          Chưa kiểm chứng
+                          <Trans>Chưa kiểm chứng</Trans>
                         </Chip>
                       )}
                       <Chip
                         tone="neutral"
                         icon={<IconClock className="h-3 w-3" />}
                       >
-                        {new Date(p.created_at).toLocaleDateString("vi-VN")}
+                        {new Date(p.created_at).toLocaleDateString(currentIntlTag())}
                       </Chip>
                     </span>
                   </span>
@@ -175,8 +178,8 @@ export function CommunityPeople({
                   <button
                     type="button"
                     onClick={() => onPick(p.id)}
-                    aria-label={`Xem cây quanh ${p.full_name}`}
-                    title="Xem cây quanh người này"
+                    aria-label={t`Xem cây quanh ${p.full_name}`}
+                    title={t`Xem cây quanh người này`}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
                   >
                     <IconTree className="h-4 w-4" />
@@ -193,7 +196,7 @@ export function CommunityPeople({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit="người"
+        unit={plural(total, { other: "người" })}
         isFetching={isFetching}
         onPageChange={(p) =>
           patch({ trang: p > 1 ? String(p) : null }, { replace: false })

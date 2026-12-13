@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconCheck } from "@/components/icons";
@@ -20,7 +22,7 @@ function line(p: {
   birth_place: string | null;
   locked?: boolean;
 }) {
-  return `${p.full_name} · ${p.birth_year ?? "?"} – ${p.death_year ?? "?"}${p.birth_place ? ` · ${p.birth_place}` : ""}${p.locked ? " · đã khoá" : ""}`;
+  return `${p.full_name} · ${p.birth_year ?? "?"} – ${p.death_year ?? "?"}${p.birth_place ? ` · ${p.birth_place}` : ""}${p.locked ? t` · đã khoá` : ""}`;
 }
 
 /**
@@ -44,7 +46,7 @@ export function MergePanel({
   const [busy, setBusy] = useState(false);
   if (!a || !b)
     return (
-      <SidePanel open={false} onClose={onClose} title="Gộp hai người">
+      <SidePanel open={false} onClose={onClose} title={t`Gộp hai người`}>
         {null}
       </SidePanel>
     );
@@ -64,7 +66,7 @@ export function MergePanel({
       const dupId = side === "a" ? b.id : a.id;
       await mergePersons(keepId, dupId, reason.trim());
       toast.success(
-        "Đã gộp. Bạn có thể hoàn tác trong lịch sử của người được giữ.",
+        t`Đã gộp. Bạn có thể hoàn tác trong lịch sử của người được giữ.`,
       );
       onDone(keepId);
       onClose();
@@ -79,66 +81,66 @@ export function MergePanel({
     <SidePanel
       open
       onClose={onClose}
-      title="Gộp hai người"
-      subtitle="Cùng một người trong hai nơi"
+      title={t`Gộp hai người`}
+      subtitle={t`Cùng một người trong hai nơi`}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <div className="space-y-2 rounded-xl border bg-card p-3 text-sm">
           <p>
-            <span className="font-medium">Bản 1:</span>{" "}
+            <span className="font-medium"><Trans>Bản 1:</Trans></span>{" "}
             {line({ ...a, locked: aLocked })}
           </p>
           <p>
-            <span className="font-medium">Bản 2:</span> {line(b)}
+            <span className="font-medium"><Trans>Bản 2:</Trans></span> {line(b)}
           </p>
         </div>
         <OptionSelect<"a" | "b">
           id="ct-merge-keep"
-          label="Giữ bản nào"
-          ariaLabel="Giữ bản nào"
+          label={t`Giữ bản nào`}
+          ariaLabel={t`Giữ bản nào`}
           value={side}
           onChange={setKeep}
           options={[
             {
               value: "a",
-              label: "Giữ bản 1, gộp bản 2 vào",
+              label: t`Giữ bản 1, gộp bản 2 vào`,
               disabled: forced === "b",
             },
             {
               value: "b",
-              label: "Giữ bản 2, gộp bản 1 vào",
+              label: t`Giữ bản 2, gộp bản 1 vào`,
               disabled: forced === "a",
             },
           ]}
         />
         {forced && (
-          <Callout tone="info">Bản đã khoá luôn là bản được giữ.</Callout>
+          <Callout tone="info"><Trans>Bản đã khoá luôn là bản được giữ.</Trans></Callout>
         )}
         <div className="space-y-1.5">
-          <Label htmlFor="ct-merge-reason">Lý do gộp</Label>
+          <Label htmlFor="ct-merge-reason"><Trans>Lý do gộp</Trans></Label>
           <p className="text-xs text-muted-foreground">
-            Vd: cùng cha mẹ, cùng bia mộ, cùng ngày mất.
+            <Trans>Vd: cùng cha mẹ, cùng bia mộ, cùng ngày mất.</Trans>
           </p>
           <Textarea
             id="ct-merge-reason"
             maxLength={300}
-            placeholder="Vd: Cùng cha là Nguyễn Văn A, cùng năm sinh 1930"
+            placeholder={t`Vd: Cùng cha là Nguyễn Văn A, cùng năm sinh 1930`}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           />
         </div>
         <Callout tone="warning">
-          Gộp chuyển quan hệ và bình luận của bản bị gộp sang bản giữ. Bản bị
+          <Trans>Gộp chuyển quan hệ và bình luận của bản bị gộp sang bản giữ. Bản bị
           gộp không bị xoá và gộp hoàn tác được. Chỉ gộp khi chắc chắn là cùng
-          một người.
+          một người.</Trans>
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            Hủy
+            <Trans>Hủy</Trans>
           </Button>
           <Button type="submit" disabled={busy || reason.trim().length < 3}>
             <IconCheck className="mr-1.5 h-4 w-4" />
-            {busy ? "Đang gộp…" : "Gộp"}
+            {busy ? t`Đang gộp…` : t`Gộp`}
           </Button>
         </FormActions>
       </form>

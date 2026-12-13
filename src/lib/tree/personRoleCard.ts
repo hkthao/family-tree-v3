@@ -1,5 +1,6 @@
 import { CHIP_TONE_CLASS } from "@/components/Chip";
 import { isPersonRole, PERSON_ROLES } from "@/lib/personRoles";
+import { rootRoleText, roleText } from "@/lib/personRoleText";
 
 export function drawPersonRole(
   card: Element,
@@ -15,8 +16,10 @@ export function drawPersonRole(
   if (!body) return false;
 
   const chips = [
-    ...(isRoot ? [{ label: "Thuỷ tổ", tone: "violet" as const }] : []),
-    ...(isPersonRole(role) ? [PERSON_ROLES[role]] : []),
+    ...(isRoot ? [{ label: rootRoleText(), tone: "violet" as const }] : []),
+    ...(isPersonRole(role)
+      ? [{ label: roleText(role)!, tone: PERSON_ROLES[role].tone }]
+      : []),
   ];
   // Cỡ chữ tự thu nhỏ để TẤT CẢ chip nằm trên MỘT hàng (tối đa 10px, sàn 6.5px).
   const GAP = 3;

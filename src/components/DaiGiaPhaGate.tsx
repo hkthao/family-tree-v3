@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -21,14 +23,14 @@ export function DaiGiaPhaGate({ children }: { children: React.ReactNode }) {
 
   if (DAI_GIA_PHA_OPEN) return <>{children}</>;
   if (loading || (user && profile.isLoading)) {
-    return <p className="text-muted-foreground">Đang tải…</p>;
+    return <p className="text-muted-foreground"><Trans>Đang tải…</Trans></p>;
   }
   if (profile.data?.is_platform_admin) return <>{children}</>;
   return (
     <EmptyState
       icon={<IconTree className="h-9 w-9" />}
-      title="Đại gia phả sắp mở"
-      description="Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ, đang được dựng phần cơ bản. Khi xong, ai cũng xem được và cùng thêm nhánh của mình."
+      title={t`Đại gia phả sắp mở`}
+      description={t`Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ, đang được dựng phần cơ bản. Khi xong, ai cũng xem được và cùng thêm nhánh của mình.`}
     />
   );
 }

@@ -42,6 +42,9 @@ const CommunityTree = lazy(
 const CommunityOnboardingPage = lazy(
   () => import("@/features/community-tree/CommunityOnboardingPage"),
 );
+const CommunityShareRoot = lazy(
+  () => import("@/features/community-tree/CommunityShareRoot"),
+);
 const AdminHub = lazy(() => import("@/pages/admin/AdminHub"));
 const AdminHeThong = lazy(() => import("@/pages/admin/HeThongPage"));
 const AdminNguoiDung = lazy(() => import("@/pages/admin/NguoiDungPage"));
@@ -155,6 +158,8 @@ export default function App() {
               {/* Xem trước CÔNG KHAI dòng họ (không cần đăng nhập) — RequireAuth đưa
             khách chưa đăng nhập từ /clans/:id sang đây. */}
               <Route path="/xem/clans/:clanId/*" element={<ClanSiteRoot />} />
+              {/* Đại gia phả bản CHỈ XEM: mở cho mọi người, không qua cổng DaiGiaPhaGate. */}
+              <Route path="/xem/dai-gia-pha/*" element={<CommunityShareRoot />} />
               {/* Đích của nút "Xem thử" bên landing — tự phân giải dòng họ mẫu
             để trang tĩnh không phải hard-code UUID. */}
               <Route path="/xem/demo" element={<DemoRedirect />} />

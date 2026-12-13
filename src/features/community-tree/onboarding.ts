@@ -1,3 +1,5 @@
+import { lazyAs, lazyMessages } from "@/lib/i18n/lazy";
+import { msg, t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { createElement as h, Fragment } from "react";
 
@@ -20,7 +22,7 @@ import { SelectStep } from "@/components/onboarding/steps/SelectStep";
 import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
 import { COMMUNITY_ONBOARDING_PATH } from "@/lib/daiGiaPhaAccess";
-import type { OnboardingFlow, StepInput } from "@/lib/onboarding/types";
+import type { OnboardingFlow, Step, StepInput } from "@/lib/onboarding/types";
 
 import { searchPeople } from "./api";
 import { importableClansQuery } from "./queryOptions";
@@ -39,38 +41,38 @@ const LOGIN = {
   to: `/login?next=${encodeURIComponent(COMMUNITY_ONBOARDING_PATH)}`,
 };
 
-const choices: Choice[] = [
+const choices: Choice[] = lazyMessages([
   {
     value: "dong-ho",
-    label: "Tôi đã có dòng họ trong app",
-    description: "Thêm dòng họ của bạn vào cây chung.",
+    label: msg`Tôi đã có dòng họ trong app`,
+    description: msg`Thêm dòng họ của bạn vào cây chung.`,
     icon: h(IconBuildings),
   },
   {
     value: "tim-nguoi",
-    label: "Tìm người thân / cụ tổ",
-    description: "Tìm một người theo tên.",
+    label: msg`Tìm người thân / cụ tổ`,
+    description: msg`Tìm một người theo tên.`,
     icon: h(IconSearch),
   },
   {
     value: "ho-va-que",
-    label: "Tìm theo họ và quê gốc",
-    description: "Ví dụ họ Huỳnh, quê Quảng Nam.",
+    label: msg`Tìm theo họ và quê gốc`,
+    description: msg`Ví dụ họ Huỳnh, quê Quảng Nam.`,
     icon: h(IconMapPin),
   },
   {
     value: "lich-su",
-    label: "Chỉ muốn xem lịch sử",
-    description: "Xem cây theo từng thời đại.",
+    label: msg`Chỉ muốn xem lịch sử`,
+    description: msg`Xem cây theo từng thời đại.`,
     icon: h(IconBook),
   },
   {
     value: "gop-thong-tin",
-    label: "Tôi muốn góp thông tin",
-    description: "Bổ sung người có ghi chép rõ ràng.",
+    label: msg`Tôi muốn góp thông tin`,
+    description: msg`Bổ sung người có ghi chép rõ ràng.`,
     icon: h(IconUserPlus),
   },
-];
+]);
 
 const textAnswer = (answer: Answer | undefined) =>
   typeof answer === "string" ? answer : "";
@@ -92,19 +94,19 @@ function ClanPicker({
 }) {
   const clans = useQuery(importableClansQuery(ownerId));
   if (clans.isPending)
-    return h("p", { role: "status" }, "Đang tải dòng họ của bạn…");
+    return h("p", { role: "status" }, t`Đang tải dòng họ của bạn…`);
   if (clans.isError) {
     return h(
       Callout,
       { tone: "danger", className: "text-base" },
-      "Chưa tải được danh sách. Bạn quay lại rồi mở bước này lần nữa nhé.",
+      t`Chưa tải được danh sách. Bạn quay lại rồi mở bước này lần nữa nhé.`,
     );
   }
   if (clans.data.length === 0) {
     return h(
       Callout,
       { tone: "info", className: "text-base" },
-      "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ.",
+      t`Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ.`,
     );
   }
   return h(
@@ -113,17 +115,17 @@ function ClanPicker({
     h(
       "p",
       { className: "mb-3 text-muted-foreground" },
-      "Chỉ thêm được dòng họ công khai đang hiện cây. Người còn sống sẽ được giữ lại trong gia phả của bạn.",
+      t`Chỉ thêm được dòng họ công khai đang hiện cây. Người còn sống sẽ được giữ lại trong gia phả của bạn.`,
     ),
     h(SelectStep, {
-      label: "Dòng họ của bạn",
+      label: t`Dòng họ của bạn`,
       value: textAnswer(answer),
       onChange: onAnswer,
       disabled,
       icon: h(IconBuildings),
       options: clans.data.map((clan) => ({
         value: clan.id,
-        label: `${clan.name} (${clan.person_count ?? 0} người)`,
+        label: t`${clan.name} (${clan.person_count ?? 0} người)`,
       })),
     }),
   );
@@ -137,10 +139,10 @@ function HometownFields({ answer, onAnswer }: StepInput<Answer>) {
     h(
       "label",
       { className: "block space-y-2 font-medium" },
-      h("span", null, "Họ"),
+      h("span", null, t`Họ`),
       h(Input, {
         value: value.surname,
-        placeholder: "Ví dụ Huỳnh",
+        placeholder: t`Ví dụ Huỳnh`,
         icon: h(IconUser),
         onChange: (event) =>
           onAnswer({ ...value, surname: event.target.value }),
@@ -149,10 +151,10 @@ function HometownFields({ answer, onAnswer }: StepInput<Answer>) {
     h(
       "label",
       { className: "block space-y-2 font-medium" },
-      h("span", null, "Quê gốc"),
+      h("span", null, t`Quê gốc`),
       h(Input, {
         value: value.hometown,
-        placeholder: "Ví dụ Quảng Nam",
+        placeholder: t`Ví dụ Quảng Nam`,
         icon: h(IconMapPin),
         onChange: (event) =>
           onAnswer({ ...value, hometown: event.target.value }),
@@ -178,16 +180,22 @@ async function findPeople(query: string) {
   }));
 }
 
-export const communityOnboarding: OnboardingFlow<Answer, Context> = {
+type LocalizedStep = Omit<Step<Answer, Context>, "title" | "body" | "waitingLabel"> & {
+  title: ReturnType<typeof msg>;
+  body?: ReturnType<typeof msg>;
+  waitingLabel?: ReturnType<typeof msg> | ((context: Context) => string | undefined);
+};
+
+export const communityOnboarding = lazyAs<OnboardingFlow<Answer, Context>>({
   id: "dai_gia_pha",
   version: 1,
   maxSteps: 2,
   steps: [
     {
       id: "muc-dich",
-      title: "Bạn muốn làm gì hôm nay?",
+      title: msg`Bạn muốn làm gì hôm nay?`,
       kind: "choice",
-      waitingLabel: "Chọn một mục",
+      waitingLabel: msg`Chọn một mục`,
       render: ({ answer, onAnswer }) =>
         h(ChoiceStep, {
           choices,
@@ -201,23 +209,23 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
     },
     {
       id: "dong-ho",
-      title: "Chọn dòng họ của bạn",
+      title: msg`Chọn dòng họ của bạn`,
       kind: "custom",
       waitingLabel: (context) =>
-        context.mayWrite ? "Chọn dòng họ" : undefined,
+        context.mayWrite ? t`Chọn dòng họ` : undefined,
       nextLabel: (context) =>
-        context.signedIn ? "Thêm vào Đại gia phả" : "Đăng nhập",
+        context.signedIn ? t`Thêm vào Đại gia phả` : t`Đăng nhập`,
       render: (input, context) => {
         if (!context.signedIn) {
           return h(LoginPrompt, {
-            children: "Đăng nhập để chọn dòng họ bạn muốn thêm.",
+            children: t`Đăng nhập để chọn dòng họ bạn muốn thêm.`,
           });
         }
         if (!context.mayWrite) {
           return h(
             Callout,
             { tone: "info", className: "text-base" },
-            "Bạn cần có quyền thêm và đồng ý quy định của Đại gia phả. Hãy xem thông báo ở đầu trang.",
+            t`Bạn cần có quyền thêm và đồng ý quy định của Đại gia phả. Hãy xem thông báo ở đầu trang.`,
           );
         }
         return h(ClanPicker, { ...input, ownerId: context.ownerId });
@@ -236,9 +244,9 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
     },
     {
       id: "tim-nguoi",
-      title: "Bạn muốn tìm ai?",
+      title: msg`Bạn muốn tìm ai?`,
       kind: "custom",
-      waitingLabel: "Chọn một người",
+      waitingLabel: msg`Chọn một người`,
       render: ({ answer, onAnswer }) =>
         h(PersonSearchStep, {
           search: findPeople,
@@ -254,10 +262,10 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
     },
     {
       id: "ho-va-que",
-      title: "Bạn biết họ và quê gốc nào?",
-      body: "Danh bạ tìm theo từ khoá. Nếu bạn không thấy ai, hãy thử chỉ nhập họ hoặc một phần tên quê.",
+      title: msg`Bạn biết họ và quê gốc nào?`,
+      body: msg`Danh bạ tìm theo từ khoá. Nếu bạn không thấy ai, hãy thử chỉ nhập họ hoặc một phần tên quê.`,
       kind: "custom",
-      waitingLabel: "Nhập họ hoặc quê",
+      waitingLabel: msg`Nhập họ hoặc quê`,
       render: (input) => h(HometownFields, input),
       canContinue: (answer) => {
         const { surname, hometown } = placeAnswer(answer);
@@ -275,14 +283,14 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
     },
     {
       id: "gop-thong-tin",
-      title: "Góp thông tin cho cây chung",
+      title: msg`Góp thông tin cho cây chung`,
       kind: "info",
       nextLabel: (context) =>
         context.signedIn
           ? context.mayWrite
-            ? "Mở nút Thêm"
-            : "Về cây"
-          : "Đăng nhập",
+            ? t`Mở nút Thêm`
+            : t`Về cây`
+          : t`Đăng nhập`,
       render: (_input, context) =>
         h(InfoStep, {
           icon: h(IconUserPlus),
@@ -292,21 +300,21 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
             h(
               "p",
               null,
-              "Chỉ thêm người có nguồn rõ ràng, ví dụ gia phả giấy, bia mộ hoặc lời kể của người thân.",
+              t`Chỉ thêm người có nguồn rõ ràng, ví dụ gia phả giấy, bia mộ hoặc lời kể của người thân.`,
             ),
             h(
               "p",
               null,
-              "Thông tin người còn sống chỉ người nhà có quyền mới xem được.",
+              t`Thông tin người còn sống chỉ người nhà có quyền mới xem được.`,
             ),
             !context.signedIn &&
-              h("p", null, "Đăng nhập để góp thông tin nhé."),
+              h("p", null, t`Đăng nhập để góp thông tin nhé.`),
             context.signedIn &&
               !context.mayWrite &&
               h(
                 "p",
                 null,
-                "Bạn cần có quyền thêm và đồng ý quy định ở đầu trang.",
+                t`Bạn cần có quyền thêm và đồng ý quy định ở đầu trang.`,
               ),
           ),
         }),
@@ -314,5 +322,5 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
         done: context.signedIn ? { to: "/dai-gia-pha?xem=cay&them=1" } : LOGIN,
       }),
     },
-  ],
-};
+  ] satisfies LocalizedStep[],
+});

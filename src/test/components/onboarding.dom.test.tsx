@@ -1,3 +1,5 @@
+import { activateLocale } from "@/lib/i18n";
+import { I18nRoot } from "@/lib/i18n/I18nRoot";
 /** @vitest-environment jsdom */
 import {
   act,
@@ -289,4 +291,22 @@ it("tìm người bằng hàm truyền vào và chọn bằng nút chuẩn", asy
   fireEvent.click(result);
   expect(search).toHaveBeenCalledWith("An");
   expect(change).toHaveBeenLastCalledWith("p1");
+});
+
+it("renders the National Family Tree onboarding invitation in English", async () => {
+  await activateLocale("en", false);
+  try {
+    const { container } = render(
+      <I18nRoot>
+        <MemoryRouter>
+          <CommunityOnboardingInvite view="cay" center={null} />
+        </MemoryRouter>
+      </I18nRoot>,
+    );
+    expect(screen.getByText("First time visiting the National Family Tree?")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Start" })).toBeVisible();
+    expect(container.textContent).not.toMatch(/[À-ỹ]/);
+  } finally {
+    await act(() => activateLocale("vi", false));
+  }
 });

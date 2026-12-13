@@ -1,3 +1,7 @@
+import { contributorDisplayName } from "./displayText";
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { plural, t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
@@ -35,13 +39,13 @@ export function ContributorPanel({
       title={
         data
           ? data.mine
-            ? `${data.label} (bạn)`
-            : data.label
-          : "Người đóng góp"
+            ? t`${contributorDisplayName(data.label)} (bạn)`
+            : contributorDisplayName(data.label)
+          : t`Người đóng góp`
       }
-      subtitle="Hồ sơ người đóng góp"
+      subtitle={t`Hồ sơ người đóng góp`}
     >
-      {isLoading && <p className="text-sm text-muted-foreground">Đang tải…</p>}
+      {isLoading && <p className="text-sm text-muted-foreground"><Trans>Đang tải…</Trans></p>}
       {data && (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-1.5">
@@ -52,18 +56,17 @@ export function ContributorPanel({
               {TIER_LABEL[data.tier]}
             </Chip>
             <Chip tone="neutral">
-              Từ{" "}
-              {new Date(data.since).toLocaleDateString("vi-VN", {
+              {t`Từ ${new Date(data.since).toLocaleDateString(currentIntlTag(), {
                 month: "2-digit",
                 year: "numeric",
-              })}
+              })}`}
             </Chip>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
             {[
-              [data.contributions, "đóng góp"],
-              [data.comments, "bình luận"],
-              [data.thanks, "lời cảm ơn"],
+              [data.contributions, plural(data.contributions, { other: "đóng góp" })],
+              [data.comments, plural(data.comments, { other: "bình luận" })],
+              [data.thanks, plural(data.thanks, { other: "lời cảm ơn" })],
             ].map(([n, label]) => (
               <div
                 key={label as string}
@@ -76,7 +79,7 @@ export function ContributorPanel({
           </div>
           {data.recent.length > 0 && (
             <section className="space-y-2">
-              <h3 className="text-base font-medium">Đóng góp gần đây</h3>
+              <h3 className="text-base font-medium"><Trans>Đóng góp gần đây</Trans></h3>
               <ul className="divide-y overflow-hidden rounded-xl border bg-card">
                 {data.recent.map((r) => (
                   <li key={r.id}>
@@ -87,7 +90,7 @@ export function ContributorPanel({
                     >
                       <span className="truncate font-medium">{r.name}</span>
                       <span className="shrink-0 text-xs text-muted-foreground">
-                        {new Date(r.at).toLocaleDateString("vi-VN")}
+                        {new Date(r.at).toLocaleDateString(currentIntlTag())}
                       </span>
                     </button>
                   </li>

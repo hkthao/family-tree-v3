@@ -1,9 +1,12 @@
+import { roleText } from "@/lib/personRoleText";
+import { personDisplayName } from "./displayText";
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
 import {
   isPersonRole,
   PERSON_ROLE_CODES,
-  roleLabel,
   type PersonRole,
 } from "@/lib/personRoles";
 import { Chip } from "@/components/Chip";
@@ -20,6 +23,7 @@ import { Callout } from "@/components/ui/callout";
 import { DrawerViewActions } from "@/components/ui/form-actions";
 
 import { PersonFormFields, valuesOfPerson } from "./PersonFormFields";
+import { ShareLinkButton } from "./ShareLinkButton";
 import { PersonComments } from "./PersonComments";
 import { PersonHistory } from "./PersonHistory";
 import { DuplicatesSection } from "./DuplicatesSection";
@@ -90,18 +94,22 @@ export function PersonViewPanel({
       open={!!person}
       onClose={onClose}
       guard={false}
-      title={person?.full_name ?? ""}
-      subtitle="Thông tin trong Đại gia phả"
+      title={person ? personDisplayName(person) : ""}
+      subtitle={t`Thông tin trong Đại gia phả`}
     >
       {person && (
         <div className="flex flex-1 flex-col space-y-4">
           <div className="flex flex-wrap gap-1.5">
             {!person.hidden && <PersonRoleChip role={person.role} />}
-            {mine && <Chip tone="primary">Của bạn</Chip>}
-            {person.is_living && <Chip tone="violet">Còn sống</Chip>}
+            <ShareLinkButton
+              personId={person.id}
+              name={personDisplayName(person)}
+            />
+            {mine && <Chip tone="primary"><Trans>Của bạn</Trans></Chip>}
+            {person.is_living && <Chip tone="violet"><Trans>Còn sống</Trans></Chip>}
             {person.locked && (
               <Chip tone="success" icon={<IconLock className="h-3 w-3" />}>
-                Đã khoá dữ kiện
+                <Trans>Đã khoá dữ kiện</Trans>
               </Chip>
             )}
           </div>
@@ -116,19 +124,20 @@ export function PersonViewPanel({
           {person.is_living && (
             <Callout tone="info">
               {person.claimed
-                ? "Người còn sống: đã nhận hồ sơ. Chỉ người tạo, chính họ và người điều hành thấy đầy đủ."
-                : "Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi."}
+                ? t`Người còn sống: đã nhận hồ sơ. Chỉ người tạo, chính họ và người điều hành thấy đầy đủ.`
+                : t`Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi.`}
             </Callout>
           )}
           {person.hidden && (
             <Callout tone="warning">
-              Hồ sơ này đang được ẩn
-              {mine ? " (bạn có thể hiện lại trong “Thao tác khác”)" : ""}.
+              {mine
+                ? t`Hồ sơ này đang được ẩn (bạn có thể hiện lại trong “Thao tác khác”).`
+                : t`Hồ sơ này đang được ẩn.`}
             </Callout>
           )}
           {!person.source && !person.hidden && (
             <Callout tone="warning">
-              Chưa kiểm chứng: người này chưa có nguồn thông tin.
+              <Trans>Chưa kiểm chứng: người này chưa có nguồn thông tin.</Trans>
             </Callout>
           )}
 
@@ -157,7 +166,7 @@ export function PersonViewPanel({
 
           {!restricted && (
             <section className="space-y-2">
-              <h3 className="text-base font-medium">Thao tác khác</h3>
+              <h3 className="text-base font-medium"><Trans>Thao tác khác</Trans></h3>
               <div className="flex flex-col gap-2">
                 {!person.hidden && (
                   <Button
@@ -166,7 +175,7 @@ export function PersonViewPanel({
                     onClick={() => onReport(person)}
                   >
                     <IconAlertTriangle className="mr-1.5 h-4 w-4" />
-                    Báo cáo nội dung này
+                    <Trans>Báo cáo nội dung này</Trans>
                   </Button>
                 )}
                 {memberUp && !person.hidden && (
@@ -176,12 +185,12 @@ export function PersonViewPanel({
                     onClick={() => onLink(person)}
                   >
                     <IconTree className="mr-1.5 h-4 w-4" />
-                    Nối với người đã có trong cây
+                    <Trans>Nối với người đã có trong cây</Trans>
                   </Button>
                 )}
                 {trustedUp && !person.hidden && (
                   <label className="flex flex-col gap-1 text-sm font-medium">
-                    Vai trò
+                    <Trans>Vai trò</Trans>
                     <select
                       className="h-11 rounded-md border bg-background px-3"
                       value={person.role ?? ""}
@@ -199,10 +208,10 @@ export function PersonViewPanel({
                         }
                       }}
                     >
-                      <option value="">Không có vai trò</option>
+                      <option value=""><Trans>Không có vai trò</Trans></option>
                       {PERSON_ROLE_CODES.map((code) => (
                         <option key={code} value={code}>
-                          {roleLabel(code)}
+                          {roleText(code)}
                         </option>
                       ))}
                     </select>
@@ -216,8 +225,8 @@ export function PersonViewPanel({
                   >
                     <IconLock className="mr-1.5 h-4 w-4" />
                     {person.locked
-                      ? "Mở khoá dữ kiện"
-                      : "Khoá dữ kiện (cần có nguồn)"}
+                      ? t`Mở khoá dữ kiện`
+                      : t`Khoá dữ kiện (cần có nguồn)`}
                   </Button>
                 )}
                 {mine && person.is_living && !person.claimed && (
@@ -227,7 +236,7 @@ export function PersonViewPanel({
                     onClick={() => onClaimCode(person)}
                   >
                     <IconLock className="mr-1.5 h-4 w-4" />
-                    Tạo mã để người này nhận hồ sơ
+                    <Trans>Tạo mã để người này nhận hồ sơ</Trans>
                   </Button>
                 )}
                 {mine && (
@@ -237,8 +246,8 @@ export function PersonViewPanel({
                     onClick={() => onOwnerHide(person)}
                   >
                     {person.hidden
-                      ? "Hiện lại hồ sơ của tôi"
-                      : "Ẩn hồ sơ của tôi khỏi người khác"}
+                      ? t`Hiện lại hồ sơ của tôi`
+                      : t`Ẩn hồ sơ của tôi khỏi người khác`}
                   </Button>
                 )}
               </div>
@@ -248,18 +257,18 @@ export function PersonViewPanel({
           <DrawerViewActions>
             <Button variant="outline" onClick={() => onFocus(person.id)}>
               <IconTree className="mr-1.5 h-4 w-4" />
-              Xem cây
+              <Trans>Xem cây</Trans>
             </Button>
             {!restricted && !person.hidden && (
               <Button variant="outline" onClick={() => onAdd(person)}>
                 <IconPlus className="mr-1.5 h-4 w-4" />
-                Thêm
+                <Trans>Thêm</Trans>
               </Button>
             )}
             {canEdit && (
               <Button onClick={() => onEdit(person)}>
                 <IconPencil className="mr-1.5 h-4 w-4" />
-                Sửa
+                <Trans>Sửa</Trans>
               </Button>
             )}
           </DrawerViewActions>

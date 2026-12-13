@@ -1,3 +1,5 @@
+import { lazyMessages } from "@/lib/i18n/lazy";
+import { msg } from "@lingui/core/macro";
 import type { PersonRole } from "@/lib/personRoles";
 
 export type CommunityRoles = Partial<Record<string, PersonRole>>;
@@ -149,13 +151,13 @@ export interface ModReport {
 
 export type ModAction = "hide" | "restore" | "dismiss";
 
-export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
-  false_info: "Sai sự thật",
-  living: "Người còn sống",
-  abuse: "Xúc phạm / nội dung xấu",
-  spam: "Rác / quảng cáo",
-  duplicate: "Trùng người đã có",
-};
+export const REPORT_REASON_LABEL: Record<ReportReason, string> = lazyMessages({
+  false_info: msg`Sai sự thật`,
+  living: msg`Người còn sống`,
+  abuse: msg`Xúc phạm / nội dung xấu`,
+  spam: msg`Rác / quảng cáo`,
+  duplicate: msg`Trùng người đã có`,
+});
 
 export interface HistoryEntry {
   id: number;
@@ -173,12 +175,12 @@ export interface HistoryEntry {
 
 export type Tier = CommunityStatus["tier"];
 
-export const TIER_LABEL: Record<Tier, string> = {
-  new: "Thành viên mới",
-  member: "Thành viên",
-  trusted: "Tin cậy",
-  moderator: "Điều hành",
-};
+export const TIER_LABEL: Record<Tier, string> = lazyMessages({
+  new: msg`Thành viên mới`,
+  member: msg({ message: "Thành viên", context: "community tier" }),
+  trusted: msg`Tin cậy`,
+  moderator: msg`Điều hành`,
+});
 
 /** Các trường sửa được (khớp community_edit_person). */
 export interface PersonPatch {

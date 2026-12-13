@@ -1,3 +1,8 @@
+import { contributorDisplayName } from "./displayText";
+import { lazyMessages } from "@/lib/i18n/lazy";
+import { currentIntlTag } from "@/lib/i18n";
+import { Trans } from "@lingui/react/macro";
+import { msg, t, plural } from "@lingui/core/macro";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
@@ -11,37 +16,37 @@ import { COMMUNITY_QUERY } from "./queryOptions";
 import { TIER_LABEL, type FeedFilter, type FeedItem } from "./types";
 
 const PAGE = 20;
-const FIELD_LABEL: Record<string, string> = {
-  full_name: "họ tên",
-  gender: "giới tính",
-  birth_year: "năm sinh",
-  death_year: "năm mất",
-  birth_place: "nơi sinh",
-  source: "nguồn",
-  is_living: "tình trạng",
-};
+const FIELD_LABEL: Record<string, string> = lazyMessages({
+  full_name: msg`họ tên`,
+  gender: msg`giới tính`,
+  birth_year: msg`năm sinh`,
+  death_year: msg`năm mất`,
+  birth_place: msg`nơi sinh`,
+  source: msg`nguồn`,
+  is_living: msg`tình trạng`,
+});
 
 function show(field: string | null, v: unknown): string {
-  if (v === null || v === undefined || v === "") return "(trống)";
-  if (field === "gender") return v === "M" ? "Nam" : "Nữ";
-  if (field === "is_living") return v ? "còn sống" : "đã mất";
+  if (v === null || v === undefined || v === "") return t`(trống)`;
+  if (field === "gender") return v === "M" ? t`Nam` : t`Nữ`;
+  if (field === "is_living") return v ? t`còn sống` : t`đã mất`;
   return String(v);
 }
 
 function sentence(i: FeedItem): string {
   switch (i.action) {
     case "add":
-      return `đã thêm ${i.person_name} vào cây`;
+      return t`đã thêm ${i.person_name} vào cây`;
     case "edit":
-      return `đã sửa ${FIELD_LABEL[i.field ?? ""] ?? i.field} của ${i.person_name}: ${show(i.field, i.old)} → ${show(i.field, i.new)}`;
+      return t`đã sửa ${FIELD_LABEL[i.field ?? ""] ?? i.field} của ${i.person_name}: ${show(i.field, i.old)} → ${show(i.field, i.new)}`;
     case "revert":
-      return `đã hoàn tác ${FIELD_LABEL[i.field ?? ""] ?? i.field} của ${i.person_name}`;
+      return t`đã hoàn tác ${FIELD_LABEL[i.field ?? ""] ?? i.field} của ${i.person_name}`;
     case "lock":
-      return `đã khoá dữ kiện của ${i.person_name}`;
+      return t`đã khoá dữ kiện của ${i.person_name}`;
     case "claim":
-      return `${i.person_name} đã nhận hồ sơ của mình`;
+      return t`${i.person_name} đã nhận hồ sơ của mình`;
     case "comment":
-      return `đã bình luận về ${i.person_name}`;
+      return t`đã bình luận về ${i.person_name}`;
     default:
       return `${i.action} · ${i.person_name}`;
   }
@@ -82,7 +87,7 @@ export function ActivityFeed({
   async function thank(i: FeedItem) {
     try {
       await thankEdit(i.id);
-      toast.success("Đã gửi lời cảm ơn.");
+      toast.success(t`Đã gửi lời cảm ơn.`);
       qc.invalidateQueries({ queryKey: ["community", "feed"] });
     } catch (err) {
       toast.error(communityErrorText((err as Error).message));
@@ -92,7 +97,7 @@ export function ActivityFeed({
   if (q.isLoading)
     return (
       <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-        Đang tải…
+        <Trans>Đang tải…</Trans>
       </div>
     );
   if (items.length === 0)
@@ -101,13 +106,13 @@ export function ActivityFeed({
         icon={<IconTree className="h-9 w-9" />}
         title={
           filter === "nhanh" && !branchId
-            ? "Chọn một nhánh trước"
-            : "Chưa có hoạt động nào"
+            ? t`Chọn một nhánh trước`
+            : t`Chưa có hoạt động nào`
         }
         description={
           filter === "nhanh" && !branchId
-            ? "Mở một người trên cây rồi chọn lại “Nhánh đang xem”."
-            : "Khi có người thêm, sửa hoặc bình luận, bạn sẽ thấy ở đây."
+            ? t`Mở một người trên cây rồi chọn lại “Nhánh đang xem”.`
+            : t`Khi có người thêm, sửa hoặc bình luận, bạn sẽ thấy ở đây.`
         }
       />
     );
@@ -129,7 +134,7 @@ export function ActivityFeed({
                     className="font-medium hover:underline"
                     onClick={() => onOpenContributor(i.actor)}
                   >
-                    {i.mine ? "Bạn" : i.label}
+                    {i.mine ? t`Bạn` : contributorDisplayName(i.label)}
                   </button>{" "}
                   <button
                     type="button"
@@ -156,13 +161,13 @@ export function ActivityFeed({
                           variant="outline"
                           onClick={() => thank(i)}
                         >
-                          Cảm ơn
+                          <Trans>Cảm ơn</Trans>
                         </Button>
                       )}
                   </span>
                   <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                     {i.thanks > 0 && (
-                      <Chip tone="rose">{i.thanks} lời cảm ơn</Chip>
+                      <Chip tone="rose">{plural(i.thanks, { other: "{0} lời cảm ơn" })}</Chip>
                     )}
                     {i.tier !== "new" && (
                       <Chip tone="neutral">{TIER_LABEL[i.tier]}</Chip>
@@ -171,7 +176,7 @@ export function ActivityFeed({
                       tone="neutral"
                       icon={<IconClock className="h-3 w-3" />}
                     >
-                      {new Date(i.at).toLocaleString("vi-VN", {
+                      {new Date(i.at).toLocaleString(currentIntlTag(), {
                         day: "2-digit",
                         month: "2-digit",
                         hour: "2-digit",
@@ -192,7 +197,7 @@ export function ActivityFeed({
           disabled={q.isFetchingNextPage}
           onClick={() => q.fetchNextPage()}
         >
-          {q.isFetchingNextPage ? "Đang tải…" : "Xem thêm"}
+          {q.isFetchingNextPage ? t`Đang tải…` : t`Xem thêm`}
         </Button>
       )}
     </div>

@@ -53,7 +53,11 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /from "@\/components\/tree\/(FanChartView)"/,
     ];
     for (const f of featureFiles) {
-      const src = read(f);
+      // Ngoại lệ có chủ ý: trang CHỈ XEM dùng lại khung trang chia sẻ dòng họ để người xem không phải học cách mới
+      // (khung chỉ nhận dữ liệu qua ngữ cảnh, không truy vấn dòng họ); kiểu dữ liệu của khối cây chỉ import kiểu.
+      const src = read(f)
+        .replace(/from "@\/pages\/site\/(ClanSiteLayout|siteContext)";/g, ";")
+        .replace(/import type [^;]*from "@\/lib\/queries\/share-view";/g, "");
       for (const re of FORBIDDEN) {
         expect(src, `${rel(f)} vi phạm ${re}`).not.toMatch(re);
       }
@@ -68,6 +72,10 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /^@\/lib\/daiGiaPhaAccess$/, // Cổng truy cập và đường dẫn xem lại hướng dẫn.
       /^@\/lib\/onboarding\/(types|useOnboarding)$/, // Kho trạng thái riêng theo mã luồng.
       /^@\/lib\/personRoles$/,
+      /^@\/lib\/personRoleText$/,
+      /^@\/pages\/site\/(ClanSiteLayout|siteContext)$/, // khung trang chia sẻ, dùng cho trang chỉ xem
+      /^@\/lib\/siteSections$/, // chỉ hàm ghép đường dẫn
+      /^@\/lib\/queries\/share-view$/, // chỉ kiểu (kiểm ở trên)
       /^@\/lib\/tree\/personRoleCard$/,
       /^@\/lib\/supabase$/,
       /^@\/lib\/familyChartAdapter$/, // chỉ kiểu F3Datum
@@ -77,6 +85,8 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /^@\/lib\/tree\/nameFonts$/,
       /^@\/lib\/tree\/useTreeOrientation$/, // chỉ ĐỌC tuỳ chọn nền cây (phượng / rồng), dùng chung với cây 2D
       /^@\/lib\/utils$/,
+      /^@\/lib\/i18n(?:\/lazy)?$/,
+      /^@lingui\/(?:core|react)\/macro$/,
       /^\.\//,
       /^react/,
       /^@tanstack\//,

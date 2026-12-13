@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconCheck, IconLock } from "@/components/icons";
@@ -31,7 +33,7 @@ export function RedeemClaimPanel({
     setBusy(true);
     try {
       const id = await redeemClaimCode(code);
-      toast.success("Đã nhận hồ sơ. Từ giờ bạn tự quản lý thông tin của mình.");
+      toast.success(t`Đã nhận hồ sơ. Từ giờ bạn tự quản lý thông tin của mình.`);
       setCode("");
       onClaimed(id);
       onClose();
@@ -43,32 +45,32 @@ export function RedeemClaimPanel({
   }
 
   return (
-    <SidePanel open={open} onClose={onClose} title="Nhận hồ sơ của bạn">
+    <SidePanel open={open} onClose={onClose} title={t`Nhận hồ sơ của bạn`}>
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <Callout tone="info">
-          Nếu người thân đã thêm bạn vào cây, họ sẽ gửi cho bạn một mã. Nhập mã
-          để xác nhận đó là bạn: bạn sẽ tự sửa, ẩn hoặc hiện hồ sơ của mình.
+          <Trans>Nếu người thân đã thêm bạn vào cây, họ sẽ gửi cho bạn một mã. Nhập mã
+          để xác nhận đó là bạn: bạn sẽ tự sửa, ẩn hoặc hiện hồ sơ của mình.</Trans>
         </Callout>
         <div className="space-y-1.5">
-          <Label htmlFor="ct-claim-code">Mã nhận hồ sơ</Label>
+          <Label htmlFor="ct-claim-code"><Trans>Mã nhận hồ sơ</Trans></Label>
           <Input
             id="ct-claim-code"
             icon={<IconLock className="h-4 w-4" />}
             autoFocus
             autoCapitalize="characters"
             maxLength={12}
-            placeholder="Vd: 3F9A2-C71BD"
+            placeholder={t`Vd: 3F9A2-C71BD`}
             value={code}
             onChange={(e) => setCode(e.target.value)}
           />
         </div>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            Hủy
+            <Trans>Hủy</Trans>
           </Button>
           <Button type="submit" disabled={busy || code.trim().length < 6}>
             <IconCheck className="mr-1.5 h-4 w-4" />
-            {busy ? "Đang kiểm tra…" : "Nhận hồ sơ"}
+            {busy ? t`Đang kiểm tra…` : t`Nhận hồ sơ`}
           </Button>
         </FormActions>
       </form>
@@ -92,7 +94,7 @@ export function ClaimCodePanel({
       open={!!code}
       onClose={onClose}
       guard={false}
-      title="Mã nhận hồ sơ"
+      title={t`Mã nhận hồ sơ`}
       subtitle={name}
     >
       <div className="flex flex-1 flex-col space-y-4">
@@ -100,8 +102,8 @@ export function ClaimCodePanel({
           {code}
         </p>
         <Callout tone="warning">
-          Mã chỉ hiện một lần, dùng được một lần và hết hạn sau 7 ngày. Chỉ gửi
-          cho đúng người này; ai có mã sẽ nhận được hồ sơ.
+          <Trans>Mã chỉ hiện một lần, dùng được một lần và hết hạn sau 7 ngày. Chỉ gửi
+          cho đúng người này; ai có mã sẽ nhận được hồ sơ.</Trans>
         </Callout>
         <FormActions>
           <Button
@@ -109,14 +111,14 @@ export function ClaimCodePanel({
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(code ?? "");
-                toast.success("Đã chép mã.");
+                toast.success(t`Đã chép mã.`);
               } catch {
-                toast.error("Không chép được, hãy chép tay.");
+                toast.error(t`Không chép được, hãy chép tay.`);
               }
             }}
           >
             <IconCheck className="mr-1.5 h-4 w-4" />
-            Chép mã
+            <Trans>Chép mã</Trans>
           </Button>
         </FormActions>
       </div>

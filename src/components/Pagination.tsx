@@ -68,7 +68,7 @@ export function Pagination({
             >
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>
-                  {n}/trang
+                  {t`${n}/trang`}
                 </option>
               ))}
             </Select>

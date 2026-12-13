@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 
 import { IconCheck } from "@/components/icons";
@@ -75,7 +77,7 @@ export function EditPersonPanel({
     try {
       if (roleChanged) await setRole(person.id, values.role);
       if (fieldsChanged) await editPerson(person.id, patch, reason.trim());
-      toast.success("Đã lưu thay đổi.");
+      toast.success(t`Đã lưu thay đổi.`);
       onSaved();
       onClose();
     } catch (err) {
@@ -89,7 +91,7 @@ export function EditPersonPanel({
     <SidePanel
       open={!!person && !!values}
       onClose={onClose}
-      title="Sửa thông tin"
+      title={t`Sửa thông tin`}
       subtitle={person?.full_name}
     >
       {person && values && (
@@ -102,26 +104,26 @@ export function EditPersonPanel({
             statusChoices={person.is_living ? ["dead", "living"] : []}
           />
           <div className="space-y-1.5">
-            <Label htmlFor="ct-edit-reason">Lý do sửa</Label>
+            <Label htmlFor="ct-edit-reason"><Trans>Lý do sửa</Trans></Label>
             <p className="text-xs text-muted-foreground">
               {needReason
-                ? "Bắt buộc khi sửa thông tin do người khác thêm."
-                : "Giúp người khác hiểu vì sao bạn sửa."}
+                ? t`Bắt buộc khi sửa thông tin do người khác thêm.`
+                : t`Giúp người khác hiểu vì sao bạn sửa.`}
             </p>
             <Textarea
               id="ct-edit-reason"
               maxLength={300}
-              placeholder="Vd: Theo bia mộ ông mất năm 1971"
+              placeholder={t`Vd: Theo bia mộ ông mất năm 1971`}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             />
           </div>
           <Callout tone="note">
-            Mọi lần sửa đều được ghi lại và có thể hoàn tác.
+            <Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>
           </Callout>
           <FormActions>
             <Button type="button" variant="outline" onClick={onClose}>
-              Hủy
+              <Trans>Hủy</Trans>
             </Button>
             <Button
               type="submit"
@@ -132,7 +134,7 @@ export function EditPersonPanel({
               }
             >
               <IconCheck className="mr-1.5 h-4 w-4" />
-              {busy ? "Đang lưu…" : "Lưu"}
+              {busy ? t`Đang lưu…` : t`Lưu`}
             </Button>
           </FormActions>
         </form>
