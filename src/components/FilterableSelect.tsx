@@ -38,6 +38,7 @@ export function FilterableSelect({
   className,
   rightSlot,
   required = false,
+  withinDialog = false,
   "aria-label": ariaLabel,
 }: {
   id?: string;
@@ -56,6 +57,8 @@ export function FilterableSelect({
   rightSlot?: ReactNode;
   /** Ô bắt buộc: không có dòng rỗng "bỏ chọn" trong danh sách (emptyLabel chỉ là chữ khi chưa chọn). */
   required?: boolean;
+  /** Giữ ô lọc trong phạm vi focus của hộp thoại. */
+  withinDialog?: boolean;
   "aria-label"?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -133,9 +136,7 @@ export function FilterableSelect({
     if (!open) return;
     setActive(
       query
-        ? shown.length > 1
-          ? 1
-          : 0
+        ? 0
         : Math.max(
             0,
             shown.findIndex((o) => o.value === value),
@@ -264,7 +265,10 @@ export function FilterableSelect({
                 aria-label={filterLabel}
                 aria-controls={listId}
                 autoComplete="off"
-                className="h-11 w-full bg-transparent pl-9 pr-3 text-base outline-none placeholder:text-muted-foreground"
+                className={cn(
+                  withinDialog ? "h-12" : "h-11",
+                  "w-full bg-transparent pl-9 pr-3 text-base outline-none placeholder:text-muted-foreground",
+                )}
               />
             </div>
             <ul
@@ -274,7 +278,12 @@ export function FilterableSelect({
               className="max-h-64 overflow-y-auto py-1"
             >
               {shown.length === 0 && (
-                <li className="px-3 py-3 text-sm text-muted-foreground">{t`Không có kết quả`}</li>
+                <li
+                  className={cn(
+                    "px-3 py-3 text-muted-foreground",
+                    withinDialog ? "text-base" : "text-sm",
+                  )}
+                >{t`Không có kết quả`}</li>
               )}
               {shown.map((o, i) => {
                 const selected = o.value === value;
@@ -286,7 +295,8 @@ export function FilterableSelect({
                     onMouseEnter={() => setActive(i)}
                     onClick={() => pick(o.value)}
                     className={cn(
-                      "flex min-h-10 cursor-pointer items-center gap-2 px-3 py-2 text-base",
+                      "flex cursor-pointer items-center gap-2 px-3 py-2 text-base",
+                      withinDialog ? "min-h-12" : "min-h-10",
                       i === active && "bg-muted",
                       o.value === "" && "text-muted-foreground",
                     )}
@@ -300,7 +310,8 @@ export function FilterableSelect({
               })}
             </ul>
           </div>,
-          document.body,
+          (withinDialog && triggerRef.current?.closest('[role="dialog"]')) ||
+            document.body,
         )}
     </div>
   );

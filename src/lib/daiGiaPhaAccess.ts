@@ -5,3 +5,6 @@
  * chủ quyết định (danh sách cho phép, community_members.allowed).
  */
 export const DAI_GIA_PHA_OPEN = false;
+
+export const COMMUNITY_REPLAY_PARAM = "huong-dan";
+export const COMMUNITY_REPLAY_PATH = `/dai-gia-pha?${COMMUNITY_REPLAY_PARAM}=1`;

@@ -257,6 +257,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Bảng hoạt động",
       "Thông báo",
       "Hàng chờ xử lý",
+      "Xem lại hướng dẫn",
     ]);
     // mỗi mục con là một cách xem (?xem=…); "Cây" là mặc định
     expect(g.items.map((i) => i.to)).toEqual([
@@ -266,6 +267,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "/dai-gia-pha?xem=hoatdong",
       "/dai-gia-pha?xem=thongbao",
       "/dai-gia-pha?xem=xuly",
+      "/dai-gia-pha?huong-dan=1",
     ]);
     // không còn mục "Đại gia phả" lẻ trong nhóm Chung
     expect(

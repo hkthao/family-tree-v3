@@ -1,3 +1,5 @@
+import { supabase } from "@/lib/supabase";
+
 /**
  * Tuỳ chọn riêng cho mọi truy vấn của cây cộng đồng. Cây này là dữ liệu CHUNG, nhiều người sửa liên tục, nên khác với mặc định của app
  * (làm tươi 4 giờ, không tải lại khi mở lại): ở đây dữ liệu coi là cũ sau 15 giây và được tải lại mỗi khi màn hình mở lại.
@@ -7,3 +9,29 @@ export const COMMUNITY_QUERY = {
   staleTime: 15_000,
   refetchOnMount: true,
 } as const;
+
+export interface ImportableClan {
+  id: string;
+  name: string;
+  person_count: number | null;
+}
+
+export function importableClansQuery(ownerId: string | undefined) {
+  return {
+    queryKey: ["community", "importable-clans", ownerId],
+    queryFn: async (): Promise<ImportableClan[]> => {
+      if (!ownerId) return [];
+      const { data, error } = await supabase
+        .from("clans")
+        .select("id, name, person_count")
+        .eq("owner_id", ownerId)
+        .eq("visibility", "public")
+        .eq("public_show_tree", true)
+        .order("name")
+        .limit(50);
+      if (error) throw new Error(error.message);
+      return data ?? [];
+    },
+    ...COMMUNITY_QUERY,
+  };
+}

@@ -9,15 +9,11 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 
-import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/hooks/useAuth";
 
 import { communityErrorText, importClan, syncClan } from "./api";
 
-interface ClanRow {
-  id: string;
-  name: string;
-  person_count: number | null;
-}
+import { importableClansQuery, type ImportableClan } from "./queryOptions";
 
 /**
  * Ngăn kéo "Thêm dòng họ vào Đại gia phả". Một người chỉ có vài dòng họ công khai nên dùng ô CHỌN (không phải ô tìm kiếm).
@@ -33,27 +29,15 @@ export function ImportClanPanel({
   onClose: () => void;
   onDone: () => void;
 }) {
+  const { user } = useAuth();
   const toast = useToast();
   const qc = useQueryClient();
   const [picked, setPicked] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
 
   const clans = useQuery({
-    queryKey: ["community", "importable-clans"],
-    enabled: open,
-    queryFn: async (): Promise<ClanRow[]> => {
-      const { data: auth } = await supabase.auth.getUser();
-      const { data, error } = await supabase
-        .from("clans")
-        .select("id, name, person_count")
-        .eq("owner_id", auth.user?.id ?? "")
-        .eq("visibility", "public")
-        .eq("public_show_tree", true)
-        .order("name")
-        .limit(50);
-      if (error) throw new Error(error.message);
-      return (data ?? []) as ClanRow[];
-    },
+    ...importableClansQuery(user?.id),
+    enabled: open && !!user,
   });
   const list = clans.data ?? [];
   // Chỉ có một dòng họ thì chọn sẵn.
@@ -61,7 +45,7 @@ export function ImportClanPanel({
     list.find((c) => c.id === picked) ??
     (list.length === 1 ? list[0] : undefined);
 
-  async function run(clan: ClanRow, kind: "import" | "sync") {
+  async function run(clan: ImportableClan, kind: "import" | "sync") {
     setBusy(clan.id + kind);
     try {
       if (kind === "import") {

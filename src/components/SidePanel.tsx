@@ -30,6 +30,7 @@ export interface SidePanelProps {
   bare?: boolean;
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
   guard?: boolean;
+  trapFocus?: boolean;
   children: ReactNode;
 }
 
@@ -50,6 +51,7 @@ export function SidePanel({
   size = "md",
   bare = false,
   guard = true,
+  trapFocus = false,
   children,
 }: SidePanelProps) {
   const confirm = useConfirm();
@@ -164,7 +166,40 @@ export function SidePanel({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={subtitle ? `${id}-subtitle` : undefined}
+        onKeyDown={
+          trapFocus
+            ? (event) => {
+                if (event.key !== "Tab" || event.defaultPrevented) return;
+                const panel = event.currentTarget;
+                const items = Array.from(
+                  panel.querySelectorAll<HTMLElement>(
+                    "a[href], button, input, textarea, select, [tabindex]",
+                  ),
+                ).filter(
+                  (item) =>
+                    item.tabIndex >= 0 &&
+                    !item.matches(":disabled") &&
+                    !item.closest("[hidden], [inert]"),
+                );
+                const index = items.indexOf(
+                  document.activeElement as HTMLElement,
+                );
+                const target = event.shiftKey
+                  ? index <= 0
+                    ? items[items.length - 1]
+                    : undefined
+                  : index < 0 || index === items.length - 1
+                    ? items[0]
+                    : undefined;
+                if (target || items.length === 0) {
+                  event.preventDefault();
+                  (target ?? panel).focus();
+                }
+              }
+            : undefined
+        }
         className={`relative flex h-full min-h-0 w-full flex-col border-l bg-background shadow-xl outline-none duration-200 sm:w-[32rem] ${
           closing
             ? "animate-out slide-out-to-right fill-mode-forwards"
@@ -181,16 +216,26 @@ export function SidePanel({
       >
         <header className="flex shrink-0 items-start gap-3 border-b px-4 pb-3 pt-4 sm:px-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-lg font-semibold leading-tight">{title}</h2>
+            <h2
+              id={`${id}-title`}
+              className="text-lg font-semibold leading-tight"
+            >
+              {title}
+            </h2>
             {subtitle && (
-              <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>
+              <p
+                id={`${id}-subtitle`}
+                className="mt-0.5 text-sm text-muted-foreground"
+              >
+                {subtitle}
+              </p>
             )}
           </div>
           <button
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            className="-mr-2 -mt-1 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+            className={`-mr-2 -mt-1 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground ${trapFocus ? "h-12 w-12" : "h-10 w-10"}`}
           >
             <IconX className="h-5 w-5" />
           </button>

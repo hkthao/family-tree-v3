@@ -26,11 +26,17 @@ export interface FabAction {
 export function FabGroup({
   actions,
   label = t`Thêm`,
+  open: controlledOpen,
+  onOpenChange,
 }: {
   actions: FabAction[];
   label?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = onOpenChange ?? setInternalOpen;
   const single = actions.length === 1 ? actions[0] : null;
   // Cuộn xuống thì ẩn, cuộn lên thì hiện; đang mở nhóm nút thì luôn hiện.
   const hidden = useHideOnScroll({ disabled: open || !!single });
@@ -40,7 +46,7 @@ export function FabGroup({
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, setOpen]);
 
   if (single) {
     return (
@@ -136,7 +142,7 @@ export function FabGroup({
         )}
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpen(!open)}
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={open ? t`Đóng` : label}

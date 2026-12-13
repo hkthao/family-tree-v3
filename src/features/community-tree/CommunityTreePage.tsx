@@ -6,11 +6,15 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { COMMUNITY_QUERY } from "./queryOptions";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
 import { FabGroup } from "@/components/FabGroup";
+import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
+import { ReplayLink } from "@/components/onboarding/ReplayLink";
+import { COMMUNITY_REPLAY_PARAM } from "@/lib/daiGiaPhaAccess";
+import { useOnboarding } from "@/lib/onboarding/useOnboarding";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import {
   IconBell,
@@ -54,6 +58,7 @@ import {
   getBranchHeads,
   getEras,
   getRoot,
+  importClan,
 } from "./api";
 import { CommunityChart } from "./CommunityChart";
 import { CommunityPeople } from "./CommunityPeople";
@@ -70,6 +75,7 @@ import { PersonViewPanel } from "./PersonViewPanel";
 import { ActivityFeed } from "./ActivityFeed";
 import { ContributorPanel } from "./ContributorPanel";
 import { ImportClanPanel } from "./ImportClanPanel";
+import { communityOnboarding } from "./onboarding";
 import { LinkPanel } from "./LinkPanel";
 import { LinkProposalsList } from "./LinkProposalsList";
 import { MergePanel } from "./MergePanel";
@@ -140,6 +146,7 @@ export default function CommunityTreePage() {
   const [orientation, setOrientation] = useTreeOrientation();
   // "Số đời" tính cả người làm tâm (như cây 2D): 4 đời = 3 tầng mỗi phía; 0 = tất cả (tối đa 8 tầng, giới hạn của máy chủ).
   const tiers = depth === 0 ? 8 : Math.min(8, depth - 1);
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
   const [adding, setAdding] = useState<"anchor" | "branch" | null>(null);
   // Thẻ vừa bấm (hộp chọn việc), người đang xem ở ngăn kéo, người làm mốc khi thêm.
   const [menuId, setMenuId] = useState<string | null>(null);
@@ -177,6 +184,44 @@ export default function CommunityTreePage() {
     !!status.data?.allowed &&
     !!status.data?.rules_accepted &&
     !status.data?.restricted_until;
+
+  const onboarding = useOnboarding(communityOnboarding);
+  const { start, shouldAutoOpen } = onboarding;
+  const prompted = useRef(false);
+  const replay = sp.get(COMMUNITY_REPLAY_PARAM) === "1";
+
+  useEffect(() => {
+    if (status.isLoading) return;
+    if (replay) {
+      prompted.current = true;
+      start();
+      const params = new URLSearchParams(sp);
+      params.delete(COMMUNITY_REPLAY_PARAM);
+      setSp(params, { replace: true });
+    } else if (
+      shouldAutoOpen &&
+      !prompted.current &&
+      !center &&
+      view === "cay"
+    ) {
+      prompted.current = true;
+      start();
+    }
+  }, [
+    center,
+    replay,
+    setSp,
+    shouldAutoOpen,
+    sp,
+    start,
+    status.isLoading,
+    view,
+  ]);
+
+  function startOnboarding() {
+    prompted.current = true;
+    start();
+  }
 
   // Cây mặc định: gốc chung + các nhánh nối vào gốc (một trang đầu; còn lại xem ở danh sách).
   const heads = useQuery({
@@ -352,12 +397,17 @@ export default function CommunityTreePage() {
     onError: (e) => toast.error(communityErrorText((e as Error).message)),
   });
 
-  function go(next: { p?: string | null; xem?: ViewMode }) {
+  function go(
+    next: { p?: string | null; xem?: ViewMode; q?: string | null },
+    { explicitTreeView = false } = {},
+  ) {
     const n = new URLSearchParams(sp);
     if (next.p === null) n.delete("p");
     else if (next.p) n.set("p", next.p);
+    if (next.q === null) n.delete("q");
+    else if (next.q !== undefined) n.set("q", next.q);
     if (next.xem) {
-      if (next.xem === "cay") n.delete("xem");
+      if (next.xem === "cay" && !explicitTreeView) n.delete("xem");
       else n.set("xem", next.xem);
       // Đổi cách xem thì bỏ lọc / sắp xếp / trang của cách xem cũ (giữ từ khoá tìm).
       for (const k of ["gt", "xep", "tl", "trang"]) n.delete(k);
@@ -388,6 +438,9 @@ export default function CommunityTreePage() {
       icon={VIEW_ICON[view]}
       title={view === "cay" ? "Đại gia phả" : VIEW_LABEL[view]}
       description={VIEW_DESC[view]}
+      actions={
+        !status.isLoading && <ReplayLink iconOnly start={startOnboarding} />
+      }
     />
   );
 
@@ -540,6 +593,37 @@ export default function CommunityTreePage() {
   return (
     <div className="space-y-3">
       {header}
+      <OnboardingFlow
+        flow={communityOnboarding}
+        controller={onboarding}
+        context={{
+          ownerId: user?.id,
+          signedIn: signedIn || !!user,
+          mayWrite,
+          go: (next) => go(next, { explicitTreeView: true }),
+          openAdd: () => {
+            go({ p: null, xem: "cay", q: null }, { explicitTreeView: true });
+            setAddMenuOpen(mayWrite);
+            if (!mayWrite)
+              requestAnimationFrame(() =>
+                document.getElementById("dgp-write-notice")?.focus(),
+              );
+          },
+          importClan: async (id) => {
+            try {
+              const result = await importClan(id);
+              toast.success(
+                result.imported > 0
+                  ? `Đã thêm ${result.imported} người vào Đại gia phả.`
+                  : "Không có người mới để thêm.",
+              );
+              void refresh();
+            } catch (err) {
+              throw new Error(communityErrorText((err as Error).message));
+            }
+          },
+        }}
+      />
       {!signedIn && (
         <Callout
           tone="info"
@@ -558,13 +642,22 @@ export default function CommunityTreePage() {
         </Callout>
       )}
       {signedIn && !status.data?.allowed && (
-        <Callout tone="info" title="Đại gia phả đang thử nghiệm kín">
+        <Callout
+          id="dgp-write-notice"
+          tabIndex={-1}
+          tone="info"
+          title="Đại gia phả đang thử nghiệm kín"
+        >
           Bạn xem được cây, nhưng tài khoản chưa nằm trong nhóm thử nên chưa
           thêm hoặc sửa được.
         </Callout>
       )}
       {signedIn && !!status.data?.allowed && !status.data.rules_accepted && (
-        <section className="space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+        <section
+          id="dgp-write-notice"
+          tabIndex={-1}
+          className="space-y-3 rounded-xl border bg-card p-4 shadow-sm"
+        >
           <h2 className="text-base font-semibold">Luật của Đại gia phả</h2>
           <ol className="list-decimal space-y-1.5 pl-5 text-sm">
             {RULES.map((r) => (
@@ -713,7 +806,16 @@ export default function CommunityTreePage() {
       )}
 
       {!!status.data?.restricted_until && (
-        <Callout tone="warning" title="Tài khoản của bạn đang bị giới hạn">
+        <Callout
+          id={
+            status.data?.allowed && status.data.rules_accepted
+              ? "dgp-write-notice"
+              : undefined
+          }
+          tabIndex={-1}
+          tone="warning"
+          title="Tài khoản của bạn đang bị giới hạn"
+        >
           Bạn chỉ xem được cây, chưa thêm hoặc báo cáo được đến{" "}
           {new Date(status.data!.restricted_until!).toLocaleDateString("vi-VN")}
           .
@@ -723,6 +825,8 @@ export default function CommunityTreePage() {
       {!restricted && (
         <FabGroup
           label="Thêm vào Đại gia phả"
+          open={addMenuOpen}
+          onOpenChange={setAddMenuOpen}
           actions={[
             {
               label: hasCenter ? "Thêm người" : "Bắt đầu nhánh mới",

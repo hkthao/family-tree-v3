@@ -8,6 +8,7 @@ import {
   IconCalendar,
   IconCube,
   IconGlobe,
+  IconHelp,
   IconGrid,
   IconMicrophone,
   IconHome,
@@ -35,7 +36,7 @@ import {
 } from "@/lib/clanHubs";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
+import { COMMUNITY_REPLAY_PATH, DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import type { MyProfile } from "@/lib/queries/profile";
 
 import { t } from "@lingui/core/macro";
@@ -494,6 +495,11 @@ export function buildSections(
         icon: <IconShield className={ic} />,
       });
     }
+    dgpItems.push({
+      to: COMMUNITY_REPLAY_PATH,
+      label: t`Xem lại hướng dẫn`,
+      icon: <IconHelp className={ic} />,
+    });
     sections.push({
       id: "dai-gia-pha",
       label: t`Đại gia phả`,
