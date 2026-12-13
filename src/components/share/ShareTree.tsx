@@ -45,7 +45,10 @@ import { type ShareViewPayload } from "@/lib/queries/share-view";
 import "family-chart/styles/family-chart.css";
 import {
   layoutTallText,
+  tallChipShift,
   tallMetrics,
+  tallNameLines,
+  TALL_NAME_LINE,
   titleCaseName,
 } from "@/lib/tree/tallCard";
 
@@ -390,8 +393,31 @@ export function ShareTree({
         const hasChips = chartData.some(
           ({ data: { is_root, role } }) => is_root || isPersonRole(role),
         );
-        // Thẻ dọc không ảnh: hàng chip nằm DƯỚI con dấu đời (góc trên phải), nên cao thêm một hàng 20px.
-        const chipSpace = hasChips ? (tall ? (cardAvatar ? 17 : 43) : 10) : 0;
+        // Thẻ dọc: khoảng phải đẩy chữ xuống để nhường hàng chip, tính riêng theo độ dài tên từng người.
+        const chipShiftFor = (fullName: string) =>
+          tallChipShift(
+            tm.slack / 2 +
+              ((tm.nameLines - tallNameLines(fullName).length) *
+                TALL_NAME_LINE) /
+                2,
+            cardAvatar,
+          );
+        // Thẻ chỉ cao thêm đúng phần còn thiếu của người cần nhiều nhất (thường là 0).
+        const chipSpace = !hasChips
+          ? 0
+          : tall
+            ? Math.max(
+                0,
+                ...chartData
+                  .filter(
+                    ({ data: { is_root, role } }) =>
+                      is_root || isPersonRole(role),
+                  )
+                  .map(({ data }) =>
+                    chipShiftFor(String(data["full name"] ?? "")),
+                  ),
+              )
+            : 10;
         const CH = (tall ? tm.h : 64) + chipSpace;
         card
           ?.setCardDisplay([
@@ -533,7 +559,7 @@ export function ShareTree({
             if (textGroup)
               textGroup.style.translate = hasRoleChips
                 ? tall
-                  ? `0 ${cardAvatar ? 0 : 26}px`
+                  ? `0 ${chipShiftFor(String(fields["full name"] ?? ""))}px`
                   : "0 10px"
                 : // Thẻ không chip trong biểu đồ có thẻ chip: chia đều phần cao dôi ra ở trên/dưới (không dồn khoảng trống xuống đáy).
                   chipSpace

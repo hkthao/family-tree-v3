@@ -3,7 +3,13 @@ import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { useTreeExpansion } from "@/lib/tree/expandView";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
-import { TALL_EXTRA_LINE, wrapTallExtra } from "@/lib/tree/tallCard";
+import {
+  fitTspan,
+  TALL_EXTRA_LINE,
+  tallChipShift,
+  tallNameLines,
+  wrapTallExtra,
+} from "@/lib/tree/tallCard";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -743,16 +749,11 @@ export default function Tree() {
         const noAvatar = tall && !cardAvatar;
         const nameTop = noAvatar ? 26 : 72;
         const nameLines = tall
-          ? Math.min(
-              6,
-              Math.max(
-                2,
-                ...(f3Data as { data?: Record<string, unknown> }[]).map(
-                  (n) =>
-                    String(n.data?.["full name"] ?? "")
-                      .trim()
-                      .split(/\s+/).length,
-                ),
+          ? Math.max(
+              2,
+              ...(f3Data as { data?: Record<string, unknown> }[]).map(
+                (n) =>
+                  tallNameLines(String(n.data?.["full name"] ?? "")).length,
               ),
             )
           : 1;
@@ -786,8 +787,29 @@ export default function Tree() {
         const hasChips = chartData.some(
           ({ data: { is_root, role } }) => is_root || isPersonRole(role),
         );
-        // Thẻ dọc không ảnh: hàng chip nằm DƯỚI con dấu đời (góc trên phải), nên cao thêm một hàng 20px.
-        const chipSpace = hasChips ? (tall ? (cardAvatar ? 17 : 43) : 10) : 0;
+        // Thẻ dọc: khoảng phải đẩy chữ xuống để nhường hàng chip, tính riêng theo độ dài tên từng người.
+        const chipShiftFor = (fullName: string) =>
+          tallChipShift(
+            tallSlack / 2 +
+              ((nameLines - tallNameLines(fullName).length) * NAME_LINE) / 2,
+            cardAvatar,
+          );
+        // Thẻ chỉ cao thêm đúng phần còn thiếu của người cần nhiều nhất (thường là 0).
+        const chipSpace = !hasChips
+          ? 0
+          : tall
+            ? Math.max(
+                0,
+                ...chartData
+                  .filter(
+                    ({ data: { is_root, role } }) =>
+                      is_root || isPersonRole(role),
+                  )
+                  .map(({ data }) =>
+                    chipShiftFor(String(data["full name"] ?? "")),
+                  ),
+              )
+            : 10;
         const cardH =
           (tall ? tallH : showDeceasedDetails ? 74 : 64) + chipSpace;
         const imgX = tall ? (cardW - 50) / 2 : 8;
@@ -871,20 +893,14 @@ export default function Tree() {
               nameTspan.parentNode
                 ?.querySelectorAll(".name-extra")
                 .forEach((n) => n.remove());
-              const words = titleCaseName(
-                String(fields["full name"] ?? ""),
-              ).split(" ");
-              const lines = [
-                ...words.slice(0, nameLines - 1),
-                words.slice(nameLines - 1).join(" "),
-              ].filter(Boolean);
+              const lines = tallNameLines(String(fields["full name"] ?? ""));
               nameTspan.textContent = lines[0] ?? "";
               // Căn khối tên giữa vùng chữ: nửa phần dôi + nửa số dòng còn thiếu.
               const padTop =
                 tallSlack / 2 + ((nameLines - lines.length) * NAME_LINE) / 2;
               nameTspan.setAttribute("dy", String(24 + padTop));
-              nameTspan.style.fontSize = "17px";
               nameTspan.style.fontWeight = "700";
+              fitTspan(nameTspan, cardW - 8, 17);
               let anchor: Element = nameTspan;
               nameLinesUsed = lines.length;
               for (const ln of lines.slice(1)) {
@@ -895,10 +911,10 @@ export default function Tree() {
                 t.setAttribute("dy", String(NAME_LINE));
                 t.textContent = ln;
                 // CSS chỉ định dòng thứ 2 là dòng năm (nhỏ, mờ): trả lại kiểu tên.
-                t.style.fontSize = "17px";
                 t.style.opacity = "1";
                 t.style.fontWeight = "700";
                 anchor.after(t);
+                fitTspan(t, cardW - 8, 17);
                 anchor = t;
               }
             } else if (
@@ -940,9 +956,9 @@ export default function Tree() {
               meta.setAttribute("text-anchor", tall ? "middle" : "start");
               if (tall) {
                 meta.textContent = (meta.textContent ?? "").trim();
-                meta.style.fontSize = "13px";
                 meta.style.opacity = "0.7";
                 meta.style.fontWeight = "400";
+                fitTspan(meta, cardW - 10, 13);
               }
               meta.setAttribute("x", "0");
               // Thẻ dọc: năm luôn nằm đáy thẻ — bù số dòng tên còn thiếu.
@@ -1167,7 +1183,7 @@ export default function Tree() {
             if (textGroup)
               textGroup.style.translate = hasRoleChips
                 ? tall
-                  ? `0 ${cardAvatar ? 0 : 26}px`
+                  ? `0 ${chipShiftFor(String(fields["full name"] ?? ""))}px`
                   : "0 10px"
                 : // Thẻ không chip trong biểu đồ có thẻ chip: chia đều phần cao dôi ra ở trên/dưới (không dồn khoảng trống xuống đáy).
                   chipSpace
