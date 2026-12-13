@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 
-import { IconHelp } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-
+/** Link chữ nối trong đoạn mô tả để mở lại hướng dẫn (người lớn tuổi khó đoán icon "?"). */
 export function ReplayLink({ to }: { to: string }) {
   return (
-    <Button variant="outline" size="icon" asChild>
-      <Link to={to} aria-label="Xem lại hướng dẫn" title="Xem lại hướng dẫn">
-        <IconHelp className="size-5" aria-hidden="true" />
-      </Link>
-    </Button>
+    <Link
+      to={to}
+      // py trên phần tử inline: vùng chạm cao hơn mà không giãn dòng.
+      className="py-2 font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {/* Giữ "ở đây" cùng một dòng. */}
+      Xem hướng dẫn ở&nbsp;đây
+    </Link>
   );
 }

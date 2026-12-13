@@ -403,8 +403,11 @@ export default function CommunityTreePage() {
     <PageHeader
       icon={VIEW_ICON[view]}
       title={view === "cay" ? "Đại gia phả" : VIEW_LABEL[view]}
-      description={VIEW_DESC[view]}
-      actions={<ReplayLink to={COMMUNITY_ONBOARDING_PATH} />}
+      description={
+        <>
+          {VIEW_DESC[view]} <ReplayLink to={COMMUNITY_ONBOARDING_PATH} />
+        </>
+      }
     />
   );
 

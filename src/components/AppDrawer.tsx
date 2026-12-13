@@ -131,9 +131,8 @@ export function AppDrawer({ open, onClose }: Props) {
           sidebarHidden ? "lg:-translate-x-full" : "lg:translate-x-0",
         )}
       >
-        {/* Header — matches AppHeader's min-h-[64px] + text-2xl so both
-            align pixel-perfect across the seam between sidebar and main. */}
-        <header className="border-b px-4 flex items-center justify-between h-[64px]">
+        {/* Header — cao bằng appbar: appbar là ruột 64px + viền 1px, ở đây viền nằm trong chiều cao nên ghi 65px. */}
+        <header className="border-b px-4 flex items-center justify-between h-[65px]">
           <Link
             to="/clans"
             onClick={pick}

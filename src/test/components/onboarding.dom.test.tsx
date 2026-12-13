@@ -250,7 +250,7 @@ it("ẩn lời mời sau khi hoàn thành và vẫn có link xem lại", () => {
   );
   expect(screen.queryByRole("link", { name: "Bắt đầu" })).toBeNull();
   expect(
-    screen.getByRole("link", { name: "Xem lại hướng dẫn" }),
+    screen.getByRole("link", { name: /Xem hướng dẫn ở\sđây/ }),
   ).toHaveAttribute("href", guidePath);
 });
 

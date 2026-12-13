@@ -1,4 +1,4 @@
-import { GenealogyStatsTiles } from "@/components/GenealogyStatsTiles";
+import { GenealogyStatsTiles, StatRow } from "@/components/GenealogyStatsTiles";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { HomeCustomizeDrawer } from "@/components/HomeCustomizeDrawer";
@@ -16,6 +16,7 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import {
   IconArrowRight,
+  IconPlus,
   IconCheck,
   IconSettings,
   IconHome,
@@ -56,6 +57,7 @@ import {
   isClanAdmin,
   useClanContext,
 } from "@/hooks/useClanContext";
+import { cn } from "@/lib/utils";
 import { getClanContentCounts, getClanStats } from "@/lib/queries/clan-stats";
 import { getClansInlawLinks } from "@/lib/queries/clans";
 import {
@@ -118,7 +120,10 @@ export default function Dashboard() {
   });
   // Ký ức cộng đồng: hàng số trong thẻ Số liệu + thẻ "Đóng góp mới" (gia phả lịch sử không có).
   const communityOn = isMember && clan.kind !== "historical";
-  const { data: community } = useCommunitySummary(clan.id, !!userId && communityOn);
+  const { data: community } = useCommunitySummary(
+    clan.id,
+    !!userId && communityOn,
+  );
   useEffect(() => {
     if (!userId || !isMember) return;
     // Server bỏ qua admin dòng họ / admin hệ thống; client chỉ gọi 1 lần / ngày.
@@ -387,12 +392,9 @@ export default function Dashboard() {
       )}
 
       {/* "Đóng góp mới" — ký ức / đóng góp cộng đồng, dưới gợi ý + Hôm nay (giữ đầu trang như cũ) (docs/plan-dong-gop-cong-dong.md). */}
-      {tree &&
-        tree.persons.length > 0 &&
-        communityOn &&
-        show("community") && (
-          <CommunityCard clanId={clan.id} canModerate={canEdit} />
-        )}
+      {tree && tree.persons.length > 0 && communityOn && show("community") && (
+        <CommunityCard clanId={clan.id} canModerate={canEdit} />
+      )}
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
 
@@ -473,41 +475,33 @@ export default function Dashboard() {
                   }
                 >
                   {isMember && contentCounts && (
-                    <div className="grid grid-cols-3 gap-2 border-t pt-4">
-                      <ResourceLink
-                        to={`/clans/${clan.id}/memory-room`}
-                        label={t`Phòng ký ức`}
-                        value={contentCounts.memory_rooms}
-                      />
-                      <ResourceLink
-                        to={`/clans/${clan.id}/graves`}
-                        label={t`Mộ phần & tro cốt`}
-                        value={contentCounts.resting_places}
-                      />
-                      <ResourceLink
-                        to={`/clans/${clan.id}/heritage`}
-                        label={t`Di sản văn hoá`}
-                        value={contentCounts.heritage_items}
-                      />
-                    </div>
+                    <ResourceTiles
+                      canEdit={canEdit}
+                      items={[
+                        {
+                          to: `/clans/${clan.id}/graves`,
+                          label: t`Mộ phần & tro cốt`,
+                          value: contentCounts.resting_places,
+                        },
+                        {
+                          to: `/clans/${clan.id}/heritage`,
+                          label: t`Di sản văn hoá`,
+                          value: contentCounts.heritage_items,
+                        },
+                        {
+                          to: `/clans/${clan.id}/memory-room`,
+                          label: t`Phòng ký ức`,
+                          value: contentCounts.memory_rooms,
+                        },
+                      ]}
+                    />
                   )}
                   {isMember && <GenealogyStatsTiles clanId={clan.id} />}
                   {communityOn && community && (
-                    <div className="grid grid-cols-3 gap-2 border-t pt-4">
-                      <ResourceLink
+                    <div className="border-t pt-2">
+                      <StatRow
                         to={`/clans/${clan.id}/dong-gop`}
-                        label={t`Lượt ghé tuần này`}
-                        value={community.visits_week}
-                      />
-                      <ResourceLink
-                        to={`/clans/${clan.id}/dong-gop`}
-                        label={t`Người góp tuần này`}
-                        value={community.contributors_week}
-                      />
-                      <ResourceLink
-                        to={`/clans/${clan.id}/dong-gop`}
-                        label={t`Đóng góp mới`}
-                        value={community.memories_week}
+                        label={weekSummary(community)}
                       />
                     </div>
                   )}
@@ -578,28 +572,70 @@ export default function Dashboard() {
   );
 }
 
-/** Ô kho tư liệu bấm được (nhỏ gọn): số + nhãn, trong thẻ thống kê. */
-function ResourceLink({
-  to,
-  label,
-  value,
+/** Gộp hoạt động trong tuần thành một câu, tránh ba ô số 0. */
+function weekSummary(week: {
+  visits_week: number;
+  contributors_week: number;
+  memories_week: number;
+}): string {
+  const visits = week.visits_week;
+  const contributors = week.contributors_week;
+  const memories = week.memories_week;
+  const parts = [
+    visits > 0 && t`${visits} lượt ghé`,
+    contributors > 0 && t`${contributors} người góp`,
+    memories > 0 ? t`${memories} đóng góp mới` : t`chưa có đóng góp mới`,
+  ].filter(Boolean);
+  const summary = parts.join(" · ");
+  return t`Tuần này: ${summary}`;
+}
+
+/**
+ * Kho tư liệu trong thẻ thống kê: số lớn + nhãn, bấm để mở. Mục còn trống thành lời mời "+" cho người
+ * có quyền sửa, ẩn với người chỉ xem.
+ */
+function ResourceTiles({
+  items,
+  canEdit,
 }: {
-  to: string;
-  label: string;
-  value: number;
+  items: { to: string; label: string; value: number }[];
+  canEdit: boolean;
 }) {
+  const shown = items.filter((item) => canEdit || item.value > 0);
+  if (shown.length === 0) return null;
   return (
-    <Link
-      to={to}
-      className="flex flex-col items-center rounded-md border bg-muted/20 px-2 py-2 text-center hover:border-primary hover:bg-muted/40 transition-colors"
-    >
-      <span className="text-lg font-semibold tabular-nums leading-none">
-        {value}
-      </span>
-      <span className="mt-1 text-xs text-muted-foreground leading-tight">
-        {label}
-      </span>
-    </Link>
+    <div className="border-t pt-4">
+      <p className="mb-2 text-sm font-medium">{t`Tư liệu dòng họ`}</p>
+      <div className="grid grid-cols-3 gap-2">
+        {shown.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className={cn(
+              "flex flex-col items-center rounded-md border bg-muted/20 px-2 py-2.5 text-center transition-colors hover:border-primary hover:bg-muted/40",
+              item.value === 0 && "border-dashed bg-transparent",
+            )}
+          >
+            {item.value > 0 ? (
+              <span className="text-2xl font-semibold leading-none tabular-nums text-primary">
+                {item.value}
+              </span>
+            ) : (
+              <>
+                <IconPlus
+                  className="h-6 w-6 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">{t`Chưa có, bấm để thêm`}</span>
+              </>
+            )}
+            <span className="mt-1 text-xs leading-tight text-muted-foreground">
+              {item.label}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
 
