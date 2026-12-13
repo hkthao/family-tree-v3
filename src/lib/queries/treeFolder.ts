@@ -33,7 +33,7 @@ type Client = SupabaseClient<Database>;
  */
 
 const PERSON_COLS =
-  "id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, generation, birth_family_id, branch_id, photo_path, birth_order";
+  "id, full_name, gender, is_living, is_root, role, birth_date, birth_date_precision, death_date, generation, birth_family_id, branch_id, photo_path, birth_order";
 
 /**
  * Chọn bảng theo nguồn.
@@ -46,7 +46,10 @@ const PERSON_COLS =
  */
 function personsFrom(client: Client, source: TreeSource, clanId: string) {
   return source === "persons_public_safe"
-    ? client.from("persons_public_safe").select(PERSON_COLS).eq("clan_id", clanId)
+    ? client
+        .from("persons_public_safe")
+        .select(PERSON_COLS)
+        .eq("clan_id", clanId)
     : client
         .from("persons")
         .select(PERSON_COLS)
@@ -307,7 +310,9 @@ export async function loadFolderSearch(
   if (rows.length === 0) return [];
 
   const famIds = [
-    ...new Set(rows.map((r) => r.birth_family_id).filter((x): x is string => !!x)),
+    ...new Set(
+      rows.map((r) => r.birth_family_id).filter((x): x is string => !!x),
+    ),
   ];
   const [extras, famRes] = await Promise.all([
     loadRowExtras(
@@ -325,7 +330,9 @@ export async function loadFolderSearch(
 
   const parentIds = [
     ...new Set(
-      fams.flatMap((f) => [f.husband_id, f.wife_id]).filter((x): x is string => !!x),
+      fams
+        .flatMap((f) => [f.husband_id, f.wife_id])
+        .filter((x): x is string => !!x),
     ),
   ];
   const nameById = new Map<string, string>();

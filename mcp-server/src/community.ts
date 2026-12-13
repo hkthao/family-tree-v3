@@ -243,6 +243,22 @@ export async function dgpSetRoot(c: AdminCtx, a: Args): Promise<string> {
     : "Đã bỏ người gốc (cây quay về nút gốc ảo).";
 }
 
+export async function dgpSetRoles(c: AdminCtx, a: Args): Promise<string> {
+  if (!Array.isArray(a.items) || a.items.length > 500)
+    throw new UserError("items phải là mảng tối đa 500 mục.");
+  const result = await rpc<{
+    applied: number;
+    errors: { index: number; id?: string; key?: string; error: string }[];
+  }>(c, "community_admin_set_roles", { p_items: a.items });
+  return [
+    `Đã xử lý ${result.applied} mục.`,
+    ...result.errors.map(
+      ({ index, id, key, error }) =>
+        `Mục ${index + 1} (${id ?? key ?? "thiếu id/key"}): ${error}`,
+    ),
+  ].join("\n");
+}
+
 export async function dgpLock(c: AdminCtx, a: Args): Promise<string> {
   await rpc(c, "community_set_lock", {
     p_id: uuid(a.person_id, "person_id"),
@@ -315,6 +331,7 @@ export const COMMUNITY_OPS: Record<
   admin_dgp_unlink: dgpUnlink,
   admin_dgp_delete: dgpDelete,
   admin_dgp_set_root: dgpSetRoot,
+  admin_dgp_set_roles: dgpSetRoles,
   admin_dgp_lock: dgpLock,
   admin_dgp_merge: dgpMerge,
   admin_dgp_import_clan: dgpImportClan,

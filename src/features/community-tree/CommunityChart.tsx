@@ -1,3 +1,5 @@
+import { drawPersonRole } from "@/lib/tree/personRoleCard";
+import type { CommunityRoles } from "./types";
 import { useEffect, useRef, useState } from "react";
 
 import { IconMaximize, IconMinimize } from "@/components/icons";
@@ -77,17 +79,17 @@ const WIDE_H = 64;
 
 export function CommunityChart({
   data,
+  roles,
   focal,
   onPick,
   orientation = "vertical",
   prefs,
   legend,
-  onLegend,
 }: {
   /** Chú giải thời đại (chỉ cây mặc định có trục thời đại): bấm để nhảy tới nhánh đầu của thời đó. */
   legend?: EraLegendItem[];
-  onLegend?: (headId: string) => void;
   data: F3Datum[];
+  roles?: CommunityRoles;
   focal: string;
   onPick: (id: string) => void;
   orientation?: "vertical" | "horizontal";
@@ -244,6 +246,13 @@ export function CommunityChart({
             const tspans = Array.from(
               this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );
+            const role =
+              fields["hidden"] === true || !d.data?.id
+                ? undefined
+                : roles?.[d.data.id];
+            drawPersonRole(this, role, tall ? tm.w : CARD_W, tall, cardAvatar);
+            const text = this.querySelector<SVGGElement>(".card-text");
+            if (text) text.style.translate = !tall && role ? "0 10px" : "";
             const isEra = fields["is_era"] === true;
             const eraChip = this.querySelector(".era-chip");
             eraChip?.remove();
@@ -475,6 +484,7 @@ export function CommunityChart({
     };
   }, [
     data,
+    roles,
     focal,
     orientation,
     cardLayout,
@@ -531,35 +541,13 @@ export function CommunityChart({
                 </div>
                 <div>
                   Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian,
-                  không phải quan hệ cha–con. Bấm chip thời đại ở trên cùng để
-                  nhảy tới.
+                  không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để nhảy
+                  tới.
                 </div>
               </>
             ) : undefined
           }
         />
-        {legend && legend.length > 0 && (
-          <div
-            className="absolute left-2 right-14 top-2 z-10 flex gap-1 overflow-x-auto pb-1 print-hide"
-            aria-label="Các thời đại"
-          >
-            {legend.map((e) => (
-              <button
-                key={e.idx}
-                type="button"
-                onClick={() => (onLegend ?? pickRef.current)(e.headId)}
-                title={`Nhảy tới ${e.name}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-card/90 px-2.5 py-1 text-xs text-foreground shadow-sm backdrop-blur-sm hover:border-primary"
-              >
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ background: eraColor(e.idx) }}
-                />
-                {e.name}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="absolute right-2 top-2 z-10 flex flex-col items-end gap-1">
           <button
             type="button"

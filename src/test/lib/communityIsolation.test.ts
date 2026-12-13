@@ -64,6 +64,9 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
     const ALLOWED = [
       /^@\/components\//,
       /^@\/hooks\/useUrlState$/,
+      /^@\/hooks\/useAuth$/, // Phân vùng bộ nhớ đệm vai trò theo phiên.
+      /^@\/lib\/personRoles$/,
+      /^@\/lib\/tree\/personRoleCard$/,
       /^@\/lib\/supabase$/,
       /^@\/lib\/familyChartAdapter$/, // chỉ kiểu F3Datum
       /^@\/lib\/tree\/cardColors$/,

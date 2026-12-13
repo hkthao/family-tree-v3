@@ -1108,15 +1108,18 @@ export type Database = {
           public_show_graves: boolean
           public_show_heritage: boolean
           public_show_tree: boolean
+          quality_detail: Json | null
+          quality_score: number
+          quality_scored_at: string | null
           season_theme: string
-          theme_background: string | null
-          theme_id: string | null
-          theme_mode: string
           share_og_path: string | null
           share_og_style: string | null
           share_og_updated_at: string | null
           share_sections: string[]
           share_show_living: boolean
+          theme_background: string | null
+          theme_id: string | null
+          theme_mode: string
           tree_default_depth: number
           updated_at: string
           visibility: string
@@ -1148,15 +1151,18 @@ export type Database = {
           public_show_graves?: boolean
           public_show_heritage?: boolean
           public_show_tree?: boolean
+          quality_detail?: Json | null
+          quality_score?: number
+          quality_scored_at?: string | null
           season_theme?: string
-          theme_background?: string | null
-          theme_id?: string | null
-          theme_mode?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
           share_show_living?: boolean
+          theme_background?: string | null
+          theme_id?: string | null
+          theme_mode?: string
           tree_default_depth?: number
           updated_at?: string
           visibility?: string
@@ -1188,15 +1194,18 @@ export type Database = {
           public_show_graves?: boolean
           public_show_heritage?: boolean
           public_show_tree?: boolean
+          quality_detail?: Json | null
+          quality_score?: number
+          quality_scored_at?: string | null
           season_theme?: string
-          theme_background?: string | null
-          theme_id?: string | null
-          theme_mode?: string
           share_og_path?: string | null
           share_og_style?: string | null
           share_og_updated_at?: string | null
           share_sections?: string[]
           share_show_living?: boolean
+          theme_background?: string | null
+          theme_id?: string | null
+          theme_mode?: string
           tree_default_depth?: number
           updated_at?: string
           visibility?: string
@@ -1207,6 +1216,672 @@ export type Database = {
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clans_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_claim_attempts: {
+        Row: {
+          at: string
+          id: number
+          user_id: string
+        }
+        Insert: {
+          at?: string
+          id?: never
+          user_id: string
+        }
+        Update: {
+          at?: string
+          id?: never
+          user_id?: string
+        }
+        Relationships: []
+      }
+      community_claim_codes: {
+        Row: {
+          code_hash: string
+          created_at: string
+          created_by: string
+          expires_at: string
+          person_id: string
+          used_at: string | null
+          used_by: string | null
+        }
+        Insert: {
+          code_hash: string
+          created_at?: string
+          created_by: string
+          expires_at: string
+          person_id: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          person_id?: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_claim_codes_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_comment_reports: {
+        Row: {
+          comment_id: number
+          created_at: string
+          id: number
+          note: string | null
+          reason: string
+          reporter: string
+          weight: number
+        }
+        Insert: {
+          comment_id: number
+          created_at?: string
+          id?: never
+          note?: string | null
+          reason: string
+          reporter: string
+          weight: number
+        }
+        Update: {
+          comment_id?: number
+          created_at?: string
+          id?: never
+          note?: string | null
+          reason?: string
+          reporter?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_comment_reports_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "community_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_comments: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          hidden_at: string | null
+          hidden_reason: string | null
+          id: number
+          parent_id: number | null
+          person_id: string
+        }
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          hidden_at?: string | null
+          hidden_reason?: string | null
+          id?: never
+          parent_id?: number | null
+          person_id: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          hidden_at?: string | null
+          hidden_reason?: string | null
+          id?: never
+          parent_id?: number | null
+          person_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "community_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_comments_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_edits: {
+        Row: {
+          action: string
+          at: string
+          by_user: string
+          field: string | null
+          id: number
+          new_value: Json | null
+          old_value: Json | null
+          person_id: string
+          reason: string | null
+          reverts: number | null
+        }
+        Insert: {
+          action: string
+          at?: string
+          by_user: string
+          field?: string | null
+          id?: never
+          new_value?: Json | null
+          old_value?: Json | null
+          person_id: string
+          reason?: string | null
+          reverts?: number | null
+        }
+        Update: {
+          action?: string
+          at?: string
+          by_user?: string
+          field?: string | null
+          id?: never
+          new_value?: Json | null
+          old_value?: Json | null
+          person_id?: string
+          reason?: string | null
+          reverts?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_edits_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_edits_reverts_fkey"
+            columns: ["reverts"]
+            isOneToOne: false
+            referencedRelation: "community_edits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_guest_rate: {
+        Row: {
+          bucket: string
+          minute: string
+          n: number
+        }
+        Insert: {
+          bucket: string
+          minute: string
+          n?: number
+        }
+        Update: {
+          bucket?: string
+          minute?: string
+          n?: number
+        }
+        Relationships: []
+      }
+      community_link_proposals: {
+        Row: {
+          a_id: string
+          b_id: string
+          created_at: string
+          id: number
+          kind: string
+          note: string | null
+          proposer: string
+          resolved_at: string | null
+          resolved_by: string | null
+          status: string
+        }
+        Insert: {
+          a_id: string
+          b_id: string
+          created_at?: string
+          id?: never
+          kind: string
+          note?: string | null
+          proposer: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+        }
+        Update: {
+          a_id?: string
+          b_id?: string
+          created_at?: string
+          id?: never
+          kind?: string
+          note?: string | null
+          proposer?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_link_proposals_a_id_fkey"
+            columns: ["a_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_link_proposals_b_id_fkey"
+            columns: ["b_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_members: {
+        Row: {
+          allowed: boolean
+          created_at: string
+          display_name: string | null
+          public_id: string
+          restricted_reason: string | null
+          restricted_until: string | null
+          rules_accepted_at: string | null
+          tier: string
+          user_id: string
+        }
+        Insert: {
+          allowed?: boolean
+          created_at?: string
+          display_name?: string | null
+          public_id?: string
+          restricted_reason?: string | null
+          restricted_until?: string | null
+          rules_accepted_at?: string | null
+          tier?: string
+          user_id: string
+        }
+        Update: {
+          allowed?: boolean
+          created_at?: string
+          display_name?: string | null
+          public_id?: string
+          restricted_reason?: string | null
+          restricted_until?: string | null
+          rules_accepted_at?: string | null
+          tier?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      community_merges: {
+        Row: {
+          at: string
+          by_user: string
+          dup_id: string
+          id: number
+          keep_id: string
+          reason: string | null
+          snapshot: Json
+          undone_at: string | null
+          undone_by: string | null
+        }
+        Insert: {
+          at?: string
+          by_user: string
+          dup_id: string
+          id?: never
+          keep_id: string
+          reason?: string | null
+          snapshot: Json
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Update: {
+          at?: string
+          by_user?: string
+          dup_id?: string
+          id?: never
+          keep_id?: string
+          reason?: string | null
+          snapshot?: Json
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_merges_dup_id_fkey"
+            columns: ["dup_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_merges_keep_id_fkey"
+            columns: ["keep_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_meta: {
+        Row: {
+          key: string
+          value: string
+        }
+        Insert: {
+          key: string
+          value: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      community_notifications: {
+        Row: {
+          actor: string | null
+          comment_id: number | null
+          created_at: string
+          id: number
+          kind: string
+          person_id: string | null
+          read_at: string | null
+          user_id: string
+        }
+        Insert: {
+          actor?: string | null
+          comment_id?: number | null
+          created_at?: string
+          id?: never
+          kind: string
+          person_id?: string | null
+          read_at?: string | null
+          user_id: string
+        }
+        Update: {
+          actor?: string | null
+          comment_id?: number | null
+          created_at?: string
+          id?: never
+          kind?: string
+          person_id?: string | null
+          read_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_notifications_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "community_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_notifications_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_parent_links: {
+        Row: {
+          child_id: string
+          created_at: string
+          created_by: string
+          parent_id: string
+          role: string
+        }
+        Insert: {
+          child_id: string
+          created_at?: string
+          created_by: string
+          parent_id: string
+          role: string
+        }
+        Update: {
+          child_id?: string
+          created_at?: string
+          created_by?: string
+          parent_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_parent_links_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_parent_links_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_persons: {
+        Row: {
+          birth_place: string | null
+          birth_year: number | null
+          claimed_at: string | null
+          claimed_by: string | null
+          created_at: string
+          created_by: string
+          death_year: number | null
+          deleted_at: string | null
+          deleted_by: string | null
+          ext_key: string | null
+          full_name: string
+          gender: string
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
+          id: string
+          is_living: boolean
+          locked_at: string | null
+          locked_by: string | null
+          merged_into: string | null
+          origin_clan_id: string | null
+          origin_person_id: string | null
+          origin_retired_at: string | null
+          origin_synced_at: string | null
+          role: string | null
+          source: string | null
+          updated_at: string
+        }
+        Insert: {
+          birth_place?: string | null
+          birth_year?: number | null
+          claimed_at?: string | null
+          claimed_by?: string | null
+          created_at?: string
+          created_by: string
+          death_year?: number | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          ext_key?: string | null
+          full_name: string
+          gender: string
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          is_living?: boolean
+          locked_at?: string | null
+          locked_by?: string | null
+          merged_into?: string | null
+          origin_clan_id?: string | null
+          origin_person_id?: string | null
+          origin_retired_at?: string | null
+          origin_synced_at?: string | null
+          role?: string | null
+          source?: string | null
+          updated_at?: string
+        }
+        Update: {
+          birth_place?: string | null
+          birth_year?: number | null
+          claimed_at?: string | null
+          claimed_by?: string | null
+          created_at?: string
+          created_by?: string
+          death_year?: number | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          ext_key?: string | null
+          full_name?: string
+          gender?: string
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          is_living?: boolean
+          locked_at?: string | null
+          locked_by?: string | null
+          merged_into?: string | null
+          origin_clan_id?: string | null
+          origin_person_id?: string | null
+          origin_retired_at?: string | null
+          origin_synced_at?: string | null
+          role?: string | null
+          source?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_persons_merged_into_fkey"
+            columns: ["merged_into"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_rate: {
+        Row: {
+          day: string
+          n: number
+          user_id: string
+        }
+        Insert: {
+          day?: string
+          n?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          n?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      community_reports: {
+        Row: {
+          created_at: string
+          handled_at: string | null
+          handled_by: string | null
+          id: number
+          note: string | null
+          person_id: string
+          reason: string
+          reporter: string
+          status: string
+          weight: number
+        }
+        Insert: {
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: never
+          note?: string | null
+          person_id: string
+          reason: string
+          reporter: string
+          status?: string
+          weight: number
+        }
+        Update: {
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: never
+          note?: string | null
+          person_id?: string
+          reason?: string
+          reporter?: string
+          status?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_reports_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_spouse_links: {
+        Row: {
+          a_id: string
+          b_id: string
+          created_at: string
+          created_by: string
+        }
+        Insert: {
+          a_id: string
+          b_id: string
+          created_at?: string
+          created_by: string
+        }
+        Update: {
+          a_id?: string
+          b_id?: string
+          created_at?: string
+          created_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_spouse_links_a_id_fkey"
+            columns: ["a_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_spouse_links_b_id_fkey"
+            columns: ["b_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
             referencedColumns: ["id"]
           },
         ]
@@ -1228,6 +1903,32 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      community_thanks: {
+        Row: {
+          at: string
+          edit_id: number
+          from_user: string
+        }
+        Insert: {
+          at?: string
+          edit_id: number
+          from_user: string
+        }
+        Update: {
+          at?: string
+          edit_id?: number
+          from_user?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_thanks_edit_id_fkey"
+            columns: ["edit_id"]
+            isOneToOne: false
+            referencedRelation: "community_edits"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contributions: {
         Row: {
@@ -3237,6 +3938,91 @@ export type Database = {
           },
         ]
       }
+      person_facts: {
+        Row: {
+          clan_id: string
+          created_at: string
+          created_by: string | null
+          fact_type: string | null
+          from_year: number | null
+          id: string
+          lunar_day: number | null
+          lunar_is_leap: boolean
+          lunar_month: number | null
+          lunar_year: number | null
+          note: string | null
+          person_id: string
+          place: string | null
+          sort: number
+          tag: string
+          to_year: number | null
+          updated_at: string
+          value: string | null
+        }
+        Insert: {
+          clan_id: string
+          created_at?: string
+          created_by?: string | null
+          fact_type?: string | null
+          from_year?: number | null
+          id?: string
+          lunar_day?: number | null
+          lunar_is_leap?: boolean
+          lunar_month?: number | null
+          lunar_year?: number | null
+          note?: string | null
+          person_id: string
+          place?: string | null
+          sort?: number
+          tag: string
+          to_year?: number | null
+          updated_at?: string
+          value?: string | null
+        }
+        Update: {
+          clan_id?: string
+          created_at?: string
+          created_by?: string | null
+          fact_type?: string | null
+          from_year?: number | null
+          id?: string
+          lunar_day?: number | null
+          lunar_is_leap?: boolean
+          lunar_month?: number | null
+          lunar_year?: number | null
+          note?: string | null
+          person_id?: string
+          place?: string | null
+          sort?: number
+          tag?: string
+          to_year?: number | null
+          updated_at?: string
+          value?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "person_facts_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "person_facts_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "person_facts_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "persons_public_safe"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       person_links: {
         Row: {
           clan_a_id: string
@@ -3672,6 +4458,7 @@ export type Database = {
           death_anniv_lunar_day: number | null
           death_anniv_lunar_is_leap: boolean
           death_anniv_lunar_month: number | null
+          death_circumstance: string | null
           death_date: string | null
           death_date_precision: string | null
           death_date_qualifier: string | null
@@ -3680,6 +4467,7 @@ export type Database = {
           death_lunar_month: number | null
           death_lunar_year: number | null
           deleted_at: string | null
+          education: string | null
           external_key: string | null
           full_name: string
           full_name_unaccent: string | null
@@ -3689,12 +4477,11 @@ export type Database = {
           is_living: boolean
           is_root: boolean
           lifespan_years: number | null
-          education: string | null
-          occupation: string | null
-          death_circumstance: string | null
           nickname: string | null
+          occupation: string | null
           photo_path: string | null
           posthumous_name: string | null
+          role: string | null
           search_text: string | null
           todo_excluded: boolean
           updated_at: string
@@ -3721,6 +4508,7 @@ export type Database = {
           death_anniv_lunar_day?: number | null
           death_anniv_lunar_is_leap?: boolean
           death_anniv_lunar_month?: number | null
+          death_circumstance?: string | null
           death_date?: string | null
           death_date_precision?: string | null
           death_date_qualifier?: string | null
@@ -3729,6 +4517,7 @@ export type Database = {
           death_lunar_month?: number | null
           death_lunar_year?: number | null
           deleted_at?: string | null
+          education?: string | null
           external_key?: string | null
           full_name: string
           full_name_unaccent?: string | null
@@ -3738,12 +4527,11 @@ export type Database = {
           is_living?: boolean
           is_root?: boolean
           lifespan_years?: number | null
-          education?: string | null
-          occupation?: string | null
-          death_circumstance?: string | null
           nickname?: string | null
+          occupation?: string | null
           photo_path?: string | null
           posthumous_name?: string | null
+          role?: string | null
           search_text?: string | null
           todo_excluded?: boolean
           updated_at?: string
@@ -3770,6 +4558,7 @@ export type Database = {
           death_anniv_lunar_day?: number | null
           death_anniv_lunar_is_leap?: boolean
           death_anniv_lunar_month?: number | null
+          death_circumstance?: string | null
           death_date?: string | null
           death_date_precision?: string | null
           death_date_qualifier?: string | null
@@ -3778,6 +4567,7 @@ export type Database = {
           death_lunar_month?: number | null
           death_lunar_year?: number | null
           deleted_at?: string | null
+          education?: string | null
           external_key?: string | null
           full_name?: string
           full_name_unaccent?: string | null
@@ -3787,12 +4577,11 @@ export type Database = {
           is_living?: boolean
           is_root?: boolean
           lifespan_years?: number | null
-          education?: string | null
-          occupation?: string | null
-          death_circumstance?: string | null
           nickname?: string | null
+          occupation?: string | null
           photo_path?: string | null
           posthumous_name?: string | null
+          role?: string | null
           search_text?: string | null
           todo_excluded?: boolean
           updated_at?: string
@@ -4058,6 +4847,27 @@ export type Database = {
           notify_occasions?: boolean
           notify_via_push?: boolean
           notify_weekly_digest?: boolean
+        }
+        Relationships: []
+      }
+      purged_orphan_families: {
+        Row: {
+          clan_id: string
+          family_id: string
+          purged_at: string
+          snapshot: Json
+        }
+        Insert: {
+          clan_id: string
+          family_id: string
+          purged_at?: string
+          snapshot: Json
+        }
+        Update: {
+          clan_id?: string
+          family_id?: string
+          purged_at?: string
+          snapshot?: Json
         }
         Relationships: []
       }
@@ -4462,6 +5272,206 @@ export type Database = {
         }
         Relationships: []
       }
+      terms_consents: {
+        Row: {
+          accepted_at: string
+          id: number
+          source: string
+          user_id: string
+          version: string
+        }
+        Insert: {
+          accepted_at?: string
+          id?: never
+          source?: string
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: never
+          source?: string
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
+      theme_assets: {
+        Row: {
+          alt: string | null
+          alt_en: string | null
+          bytes: number | null
+          created_at: string
+          credit: string | null
+          height: number | null
+          id: string
+          kind: string
+          license: string | null
+          path: string
+          sort: number
+          theme_id: string
+          width: number | null
+        }
+        Insert: {
+          alt?: string | null
+          alt_en?: string | null
+          bytes?: number | null
+          created_at?: string
+          credit?: string | null
+          height?: number | null
+          id?: string
+          kind: string
+          license?: string | null
+          path: string
+          sort?: number
+          theme_id: string
+          width?: number | null
+        }
+        Update: {
+          alt?: string | null
+          alt_en?: string | null
+          bytes?: number | null
+          created_at?: string
+          credit?: string | null
+          height?: number | null
+          id?: string
+          kind?: string
+          license?: string | null
+          path?: string
+          sort?: number
+          theme_id?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "theme_assets_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      theme_versions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          snapshot: Json
+          theme_id: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          snapshot: Json
+          theme_id: string
+          version: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          snapshot?: Json
+          theme_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "theme_versions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "theme_versions_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      themes: {
+        Row: {
+          countdown: Json
+          created_at: string
+          created_by: string | null
+          description: string | null
+          greeting: Json
+          id: string
+          name: string
+          name_en: string | null
+          priority: number
+          published_at: string | null
+          schedule: Json
+          slots: Json
+          slug: string
+          status: string
+          tokens: Json
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        Insert: {
+          countdown?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          greeting?: Json
+          id?: string
+          name: string
+          name_en?: string | null
+          priority?: number
+          published_at?: string | null
+          schedule?: Json
+          slots?: Json
+          slug: string
+          status?: string
+          tokens?: Json
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          countdown?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          greeting?: Json
+          id?: string
+          name?: string
+          name_en?: string | null
+          priority?: number
+          published_at?: string | null
+          schedule?: Json
+          slots?: Json
+          slug?: string
+          status?: string
+          tokens?: Json
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "themes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "themes_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tree_canvases: {
         Row: {
           clan_id: string
@@ -4719,6 +5729,7 @@ export type Database = {
           nickname: string | null
           photo_path: string | null
           posthumous_name: string | null
+          role: string | null
         }
         Insert: {
           avatar_frame?: string | null
@@ -4754,6 +5765,7 @@ export type Database = {
           nickname?: never
           photo_path?: never
           posthumous_name?: never
+          role?: never
         }
         Update: {
           avatar_frame?: string | null
@@ -4789,6 +5801,7 @@ export type Database = {
           nickname?: never
           photo_path?: never
           posthumous_name?: never
+          role?: never
         }
         Relationships: [
           {
@@ -4952,6 +5965,7 @@ export type Database = {
           nickname: string | null
           photo_path: string | null
           posthumous_name: string | null
+          role: string | null
         }[]
         SetofOptions: {
           from: "*"
@@ -4961,6 +5975,207 @@ export type Database = {
         }
       }
       clear_failed_notification: { Args: { p_id: string }; Returns: undefined }
+      community_accept_rules: { Args: never; Returns: undefined }
+      community_add_comment: {
+        Args: { p_body: string; p_parent?: number; p_person: string }
+        Returns: number
+      }
+      community_add_person: {
+        Args: {
+          p_anchor?: string
+          p_birth_place?: string
+          p_birth_year?: number
+          p_death_year?: number
+          p_gender: string
+          p_is_living?: boolean
+          p_name: string
+          p_relation: string
+          p_source?: string
+        }
+        Returns: string
+      }
+      community_admin_delete_person: {
+        Args: { p_detach?: boolean; p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      community_admin_set_roles: { Args: { p_items: Json }; Returns: Json }
+      community_admin_unlink: {
+        Args: { p_a: string; p_b?: string; p_kind: string }
+        Returns: number
+      }
+      community_admin_upsert_nodes: {
+        Args: { p_lock?: boolean; p_nodes: Json }
+        Returns: Json
+      }
+      community_apply_link: {
+        Args: { p_a: string; p_b: string; p_kind: string }
+        Returns: undefined
+      }
+      community_assert_member: { Args: never; Returns: undefined }
+      community_assert_viewer: { Args: { p_cost?: number }; Returns: undefined }
+      community_assert_writer: { Args: never; Returns: undefined }
+      community_branch_heads: {
+        Args: {
+          p_gender?: string
+          p_limit?: number
+          p_offset?: number
+          p_query?: string
+          p_sort?: string
+        }
+        Returns: Json
+      }
+      community_claim_code_create: { Args: { p_id: string }; Returns: string }
+      community_claim_redeem: { Args: { p_code: string }; Returns: string }
+      community_comments: { Args: { p_person: string }; Returns: Json }
+      community_contributor: { Args: { p_public: string }; Returns: Json }
+      community_daily_cap: { Args: { p_tier: string }; Returns: number }
+      community_delete_comment: { Args: { p_id: number }; Returns: undefined }
+      community_edit_person: {
+        Args: { p_id: string; p_patch: Json; p_reason?: string }
+        Returns: undefined
+      }
+      community_effective_tier: { Args: { p_user: string }; Returns: string }
+      community_eras: { Args: { p_per?: number }; Returns: Json }
+      community_feed: {
+        Args: {
+          p_actor?: string
+          p_branch?: string
+          p_limit?: number
+          p_offset?: number
+        }
+        Returns: Json
+      }
+      community_guest_take: { Args: { p_cost?: number }; Returns: undefined }
+      community_import_clan: { Args: { p_clan: string }; Returns: Json }
+      community_is_ancestor: {
+        Args: { p_anc: string; p_desc: string }
+        Returns: boolean
+      }
+      community_is_moderator: { Args: never; Returns: boolean }
+      community_label: { Args: { p_user: string }; Returns: string }
+      community_link_proposals: { Args: { p_limit?: number }; Returns: Json }
+      community_link_propose: {
+        Args: { p_a: string; p_b: string; p_kind: string; p_note?: string }
+        Returns: Json
+      }
+      community_link_resolve: {
+        Args: { p_accept: boolean; p_id: number }
+        Returns: undefined
+      }
+      community_mark_notifications_read: { Args: never; Returns: undefined }
+      community_mask_of: {
+        Args: { p: Database["public"]["Tables"]["community_persons"]["Row"] }
+        Returns: string
+      }
+      community_merge: {
+        Args: { p_dup: string; p_keep: string; p_reason?: string }
+        Returns: number
+      }
+      community_mod_comment: {
+        Args: { p_action: string; p_id: number }
+        Returns: undefined
+      }
+      community_mod_queue: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      community_mod_reports: { Args: { p_person: string }; Returns: Json }
+      community_mod_resolve: {
+        Args: { p_action: string; p_person: string }
+        Returns: undefined
+      }
+      community_mod_restrict: {
+        Args: { p_days: number; p_reason?: string; p_user: string }
+        Returns: undefined
+      }
+      community_my_notifications: { Args: { p_limit?: number }; Returns: Json }
+      community_norm: { Args: { p_text: string }; Returns: string }
+      community_notify: {
+        Args: {
+          p_comment: number
+          p_kind: string
+          p_person: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      community_owner_hide: {
+        Args: { p_hide: boolean; p_id: string }
+        Returns: undefined
+      }
+      community_person_history: {
+        Args: { p_id: string; p_limit?: number }
+        Returns: Json
+      }
+      community_person_roles: { Args: never; Returns: Json }
+      community_report_comment: {
+        Args: { p_comment: number; p_note?: string; p_reason: string }
+        Returns: Json
+      }
+      community_report_person: {
+        Args: { p_note?: string; p_person: string; p_reason: string }
+        Returns: Json
+      }
+      community_revert_edit: { Args: { p_edit: number }; Returns: undefined }
+      community_root: { Args: never; Returns: string }
+      community_search: {
+        Args: {
+          p_gender?: string
+          p_limit?: number
+          p_offset?: number
+          p_query?: string
+          p_sort?: string
+        }
+        Returns: Json
+      }
+      community_set_allowed: {
+        Args: { p_allowed: boolean; p_user: string }
+        Returns: undefined
+      }
+      community_set_display_name: {
+        Args: { p_name: string }
+        Returns: undefined
+      }
+      community_set_lock: {
+        Args: { p_id: string; p_locked: boolean }
+        Returns: undefined
+      }
+      community_set_role: {
+        Args: { p_id: string; p_role: string }
+        Returns: undefined
+      }
+      community_set_root: { Args: { p_person: string }; Returns: undefined }
+      community_status: { Args: never; Returns: Json }
+      community_suggest_duplicates: {
+        Args: { p_limit?: number; p_person: string }
+        Returns: Json
+      }
+      community_sync_origin: { Args: { p_clan?: string }; Returns: Json }
+      community_take_quota: { Args: { p_cost?: number }; Returns: undefined }
+      community_thank: { Args: { p_edit: number }; Returns: undefined }
+      community_unmerge: { Args: { p_merge: number }; Returns: undefined }
+      community_visible: {
+        Args: {
+          p: Database["public"]["Tables"]["community_persons"]["Row"]
+          p_mod: boolean
+          p_uid: string
+        }
+        Returns: boolean
+      }
+      community_window: {
+        Args: {
+          p_center: string
+          p_down?: number
+          p_limit?: number
+          p_up?: number
+        }
+        Returns: Json
+      }
+      community_write_role: {
+        Args: { p_id: string; p_role: string }
+        Returns: undefined
+      }
+      community_year_of: { Args: { p_date: string }; Returns: number }
       confirm_link_by_token: {
         Args: { p_clan_b: string; p_person_b: string; p_token: string }
         Returns: string
@@ -4987,6 +6202,10 @@ export type Database = {
       delete_my_push_subscription: {
         Args: { p_endpoint: string }
         Returns: undefined
+      }
+      delete_persons_bulk: {
+        Args: { p_clan: string; p_ids: string[] }
+        Returns: number
       }
       f_unaccent: { Args: { "": string }; Returns: string }
       fb_page_credentials_status: {
@@ -5128,9 +6347,6 @@ export type Database = {
         }[]
       }
       get_platform_db_stats: { Args: never; Returns: Json }
-      get_user_activity_stats: { Args: never; Returns: Json }
-      preview_delete_persons: { Args: { p_clan: string; p_ids: string[] }; Returns: Json }
-      delete_persons_bulk: { Args: { p_clan: string; p_ids: string[] }; Returns: number }
       get_profile_emails: {
         Args: { user_ids: string[] }
         Returns: {
@@ -5138,6 +6354,7 @@ export type Database = {
           id: string
         }[]
       }
+      get_user_activity_stats: { Args: never; Returns: Json }
       global_search: {
         Args: { per_type?: number; q: string }
         Returns: {
@@ -5186,6 +6403,10 @@ export type Database = {
       my_clan_ids: { Args: never; Returns: string[] }
       notifications_mark_all_read: { Args: never; Returns: number }
       peek_clan_invite: { Args: { p_token: string }; Returns: Json }
+      preview_delete_persons: {
+        Args: { p_clan: string; p_ids: string[] }
+        Returns: Json
+      }
       prune_audit_log: { Args: { retention_days?: number }; Returns: number }
       prune_notification_log: {
         Args: { retention_days?: number }
@@ -5196,12 +6417,17 @@ export type Database = {
         Returns: number
       }
       prune_share_view_rate: { Args: never; Returns: undefined }
+      purge_orphan_families: {
+        Args: { p_dry_run?: boolean; p_min_age?: string }
+        Returns: number
+      }
       recompute_generation_for_clan: {
         Args: { target_clan: string }
         Returns: undefined
       }
       record_member_visit: { Args: { p_clan_id: string }; Returns: undefined }
       redeem_clan_invite: { Args: { p_token: string }; Returns: string }
+      refresh_clan_quality: { Args: never; Returns: number }
       reject_contribution: {
         Args: { p_id: string; p_note?: string; p_status: string }
         Returns: undefined
@@ -5209,6 +6435,10 @@ export type Database = {
       release_export_slot: { Args: { p_slot: string }; Returns: undefined }
       resolve_link_token: { Args: { p_token: string }; Returns: Json }
       restore_audit_entry: { Args: { audit_id: string }; Returns: undefined }
+      restore_purged_orphan_families: {
+        Args: { p_clan?: string }
+        Returns: number
+      }
       seed_clan_mosaic_from_members: {
         Args: { p_mosaic_id: string }
         Returns: number
@@ -5227,6 +6457,12 @@ export type Database = {
       }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      terms_accept: {
+        Args: { p_source?: string; p_version: string }
+        Returns: undefined
+      }
+      terms_my_status: { Args: { p_version: string }; Returns: boolean }
+      theme_tokens_valid: { Args: { p: Json }; Returns: boolean }
       unaccent: { Args: { "": string }; Returns: string }
       upsert_my_push_subscription: {
         Args: {

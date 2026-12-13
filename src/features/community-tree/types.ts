@@ -1,6 +1,11 @@
+import type { PersonRole } from "@/lib/personRoles";
+
+export type CommunityRoles = Partial<Record<string, PersonRole>>;
+
 /** Kiểu dữ liệu của cây cộng đồng (khớp các hàm community_* ở migration 20261211140000). */
 
 export interface CommunityPerson {
+  role?: PersonRole;
   id: string;
   full_name: string;
   gender: "M" | "F";
@@ -65,6 +70,7 @@ export interface CommunityStatus {
 }
 
 export interface CommunityListItem {
+  role?: PersonRole;
   id: string;
   full_name: string;
   gender: "M" | "F";
@@ -103,6 +109,7 @@ export type ListGender = "" | "M" | "F";
 
 /** Bộ giá trị của form thêm / sửa một người — MỘT object + onChange(patch), dùng chung cho thêm và (sau này) sửa. */
 export interface PersonFormValues {
+  role: PersonRole | null;
   relation: CommunityRelation;
   name: string;
   gender: "M" | "F";

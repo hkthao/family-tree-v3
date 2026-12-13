@@ -1,3 +1,4 @@
+import { roleLabel } from "@/lib/personRoles";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -14,6 +15,7 @@ import {
 import { TIER_LABEL, type HistoryEntry, type Tier } from "./types";
 
 const FIELD_LABEL: Record<string, string> = {
+  role: "vai trò",
   full_name: "họ tên",
   gender: "giới tính",
   birth_year: "năm sinh",
@@ -25,6 +27,7 @@ const FIELD_LABEL: Record<string, string> = {
 
 function show(field: string | null, v: unknown): string {
   if (v === null || v === undefined || v === "") return "(trống)";
+  if (field === "role") return roleLabel(v) ?? String(v);
   if (field === "gender") return v === "M" ? "Nam" : "Nữ";
   if (field === "is_living") return v ? "còn sống" : "đã mất";
   return String(v);

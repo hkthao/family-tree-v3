@@ -1,3 +1,5 @@
+import { PersonRoleSelect } from "@/components/PersonRoleSelect";
+import type { PersonRole } from "@/lib/personRoles";
 import { IconCalendar, IconMapPin, IconUser } from "@/components/icons";
 import { FormGroup } from "@/components/FormGroup";
 import { Input } from "@/components/ui/input";
@@ -19,6 +21,7 @@ const RELATION_LABEL: Record<CommunityRelation, string> = {
 export const UNKNOWN_NAME = "Chưa rõ";
 
 export const EMPTY_PERSON_FORM: PersonFormValues = {
+  role: null,
   relation: "child",
   name: "",
   gender: "M",
@@ -49,8 +52,10 @@ export function valuesOfPerson(p: {
   birth_place: string | null;
   source: string | null;
   is_living?: boolean;
+  role?: PersonRole | null;
 }): PersonFormValues {
   return {
+    role: p.role ?? null,
     relation: "child",
     name: p.full_name,
     gender: p.gender,
@@ -69,6 +74,7 @@ export function PersonFormFields({
   readOnly = false,
   statusChoices = [],
   livingLocked = false,
+  canSetRole = false,
 }: {
   values: PersonFormValues;
   onChange: (patch: Partial<PersonFormValues>) => void;
@@ -79,6 +85,7 @@ export function PersonFormFields({
   statusChoices?: ("dead" | "living")[];
   /** Hiện lựa chọn "Còn sống" nhưng khoá (tài khoản chưa đủ bậc Thành viên). */
   livingLocked?: boolean;
+  canSetRole?: boolean;
 }) {
   const genderFixed =
     values.relation === "father"
@@ -130,6 +137,7 @@ export function PersonFormFields({
                           place: "",
                           source: "",
                           living: false,
+                          role: null,
                         }
                       : { name: "" },
                   )
@@ -201,6 +209,14 @@ export function PersonFormFields({
                 ]}
               />
             )}
+
+          {canSetRole && !readOnly && !unknown && (
+            <PersonRoleSelect
+              id="ct-role"
+              role={values.role}
+              onChange={(role) => onChange({ role })}
+            />
+          )}
 
           {!unknown && (
             <div className="grid grid-cols-2 gap-3">

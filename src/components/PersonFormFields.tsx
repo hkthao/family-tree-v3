@@ -1,3 +1,5 @@
+import { PersonRoleSelect } from "@/components/PersonRoleSelect";
+import { isPersonRole, type PersonRole } from "@/lib/personRoles";
 import { lazy, Suspense } from "react";
 import { BirthOrderPicker } from "@/components/BirthOrderPicker";
 import { CalendarDateInput } from "@/components/CalendarDateInput";
@@ -45,6 +47,7 @@ export interface PersonFormValues {
   gender: "M" | "F";
   isLiving: boolean;
   isRoot: boolean;
+  role: PersonRole | null;
   birth: CalendarDateValue;
   death: CalendarDateValue;
   birthPlace: string;
@@ -71,6 +74,7 @@ export const EMPTY_PERSON_FORM: PersonFormValues = {
   gender: "M",
   isLiving: true,
   isRoot: false,
+  role: null,
   birth: EMPTY_CALENDAR_DATE,
   death: EMPTY_LUNAR_CALENDAR_DATE,
   birthPlace: "",
@@ -94,6 +98,7 @@ export function personFormFromPerson(p: PersonDetail): PersonFormValues {
     gender: p.gender,
     isLiving: p.is_living,
     isRoot: p.is_root,
+    role: isPersonRole(p.role) ? p.role : null,
     birth: loadCalendarDateValue({
       solarDate: p.birth_date,
       solarPrecision: p.birth_date_precision,
@@ -178,6 +183,7 @@ export function personFormToColumns(v: PersonFormValues) {
     full_name: v.fullName.trim(),
     gender: v.gender,
     is_root: v.isRoot,
+    role: v.role,
     ...personDateColumns(v),
     birth_place: v.birthPlace.trim() || null,
     burial_place: v.burialPlace.trim() || null,
@@ -372,6 +378,12 @@ export function PersonFormFields({
             </div>
           </>
         )}
+
+        <PersonRoleSelect
+          id="person-role"
+          role={v.role}
+          onChange={(role) => onChange({ role })}
+        />
 
         <label className="flex cursor-pointer items-start gap-3">
           <input

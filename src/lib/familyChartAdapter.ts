@@ -37,6 +37,7 @@ export interface F3Datum {
     /** Custom — we use it to render the muted "đã mất" footer. */
     is_living?: boolean;
     is_root?: boolean;
+    role?: string | null;
     /** 1, 2, 3, … null when unknown. Rendered as a corner badge. */
     generation?: number | null;
     /** SVG data-URI consumed by family-chart's <image href=…/> path. */
@@ -79,14 +80,13 @@ export function readAvatarStyle(): AvatarStyle {
   }
 }
 
-function genderAvatar(
-  gender: "M" | "F",
-  style: AvatarStyle = "royal",
-): string {
+function genderAvatar(gender: "M" | "F", style: AvatarStyle = "royal"): string {
   if (style === "classic") {
     return gender === "M" ? "/avatars/male.png" : "/avatars/female.png";
   }
-  return gender === "M" ? "/avatars/male-royal.svg" : "/avatars/female-royal.svg";
+  return gender === "M"
+    ? "/avatars/male-royal.svg"
+    : "/avatars/female-royal.svg";
 }
 
 /**
@@ -202,8 +202,7 @@ export function toFamilyChart(
       .flatMap((f) => childrenByFamily.get(f.id) ?? [])
       .filter((id) => livePersonIds.has(id));
 
-    const uploaded =
-      p.photo_path && photoUrlByPath?.get(p.photo_path);
+    const uploaded = p.photo_path && photoUrlByPath?.get(p.photo_path);
     return {
       id: p.id,
       data: {
@@ -230,6 +229,7 @@ export function toFamilyChart(
         is_living: p.is_living,
         is_root: p.is_root,
         generation: p.generation,
+        role: p.role ?? null,
         avatar: uploaded || genderAvatar(p.gender, avatarStyle),
       },
       rels: { parents, spouses, children },
@@ -299,9 +299,7 @@ export function addInlawGhosts(
       if (localSpouseDuplicates) continue;
     }
 
-    const displayName = g.masked
-      ? "Người còn sống"
-      : g.spouseFullName ?? "?";
+    const displayName = g.masked ? "Người còn sống" : (g.spouseFullName ?? "?");
 
     const ghost: F3Datum = {
       id,

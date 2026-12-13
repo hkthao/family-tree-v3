@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
 
-import { addPerson, communityErrorText } from "./api";
+import { addPerson, communityErrorText, setRole } from "./api";
 import {
   EMPTY_PERSON_FORM,
   PersonFormFields,
@@ -24,6 +24,7 @@ export function AddPersonPanel({
   open,
   anchor,
   canAddLiving,
+  canSetRole,
   onClose,
   onAdded,
 }: {
@@ -31,6 +32,7 @@ export function AddPersonPanel({
   anchor: { id: string; name: string } | null;
   /** Bậc Thành viên trở lên mới thêm được người còn sống. */
   canAddLiving: boolean;
+  canSetRole: boolean;
   onClose: () => void;
   onAdded: (newId: string) => void;
 }) {
@@ -60,7 +62,14 @@ export function AddPersonPanel({
         source: values.source,
         living: values.living,
       });
-      toast.success("Đã thêm vào cây.");
+      try {
+        if (canSetRole && values.role) await setRole(id, values.role);
+        toast.success("Đã thêm vào cây.");
+      } catch (err) {
+        toast.error(
+          `Đã thêm người, chưa lưu vai trò. ${communityErrorText((err as Error).message)}`,
+        );
+      }
       setValues({ ...EMPTY_PERSON_FORM, relation: values.relation });
       onAdded(id);
       onClose();
@@ -84,6 +93,7 @@ export function AddPersonPanel({
           onChange={patch}
           anchorName={anchor?.name ?? null}
           statusChoices={["dead", "living"]}
+          canSetRole={canSetRole}
           livingLocked={!canAddLiving}
         />
         <Callout tone="note">

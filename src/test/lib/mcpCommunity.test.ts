@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ADMIN_OPS } from "../../../mcp-server/src/admin";
 import {
   COMMUNITY_OPS,
+  dgpSetRoles,
   dgpTree,
   dgpUpsert,
 } from "../../../mcp-server/src/community";
@@ -49,6 +50,26 @@ describe("MCP Đại gia phả (admin_dgp_*)", () => {
       const req = (t.inputSchema as { required: string[] }).required;
       expect(req).toEqual(expect.arrayContaining(["confirm", "reason"]));
     }
+  });
+
+  it("dgpSetRoles giữ mục xoá vai trò và báo lỗi riêng từng mục", async () => {
+    const items = [
+      { key: "hb.au-co", role: null },
+      { key: "sai", role: "vua" },
+    ];
+    const out = await dgpSetRoles(
+      ctx((fn, args) => {
+        expect(fn).toBe("community_admin_set_roles");
+        expect(args).toEqual({ p_items: items });
+        return {
+          applied: 1,
+          errors: [{ index: 1, key: "sai", error: "community_person_missing" }],
+        };
+      }),
+      { items },
+    );
+    expect(out).toContain("Đã xử lý 1 mục.");
+    expect(out).toContain("Mục 2 (sai)");
   });
 
   it("dgpUpsert: gửi đúng payload, báo lỗi từng nút và bảng khoá → id", async () => {

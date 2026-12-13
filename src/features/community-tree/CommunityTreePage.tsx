@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/useAuth";
 import {
   useMutation,
   useQueries,
@@ -48,6 +49,8 @@ import {
   getWindow,
   ownerHide,
   setLock,
+  getRoles,
+  setRole,
   getBranchHeads,
   getEras,
   getRoot,
@@ -80,6 +83,7 @@ import {
   mergeWindows,
   rootEraData,
   eraLegend,
+  eraColor,
   rootViewData,
   toF3,
   VIRTUAL_ROOT_ID,
@@ -126,6 +130,7 @@ const LOADING = (
  */
 export default function CommunityTreePage() {
   const qc = useQueryClient();
+  const { user } = useAuth();
   const toast = useToast();
   const [sp, setSp] = useSearchParams();
   const { view, center, q, gender, sort, activeCount, depth, patch } =
@@ -212,6 +217,14 @@ export default function CommunityTreePage() {
     ...COMMUNITY_QUERY,
   });
 
+  const roles = useQuery({
+    queryKey: ["community", "roles", user?.id ?? null],
+    queryFn: getRoles,
+    enabled: ready,
+    ...COMMUNITY_QUERY,
+    staleTime: 5 * 60_000,
+  }).data;
+
   const win = useQuery({
     queryKey: ["community", "window", center, tiers],
     queryFn: () => getWindow(center!, tiers, tiers, 300),
@@ -297,6 +310,8 @@ export default function CommunityTreePage() {
   const restricted = !mayWrite;
   const editPerson = byId(editId);
   const myTier = status.data?.tier ?? "new";
+  const canSetRole =
+    !restricted && (myTier === "trusted" || myTier === "moderator");
 
   // Mở thông tin một người từ bảng hoạt động / thông báo / hồ sơ: đặt người đó làm tâm rồi mở ngăn kéo xem khi cây tải xong (?ct).
   function openPerson(id: string) {
@@ -396,19 +411,45 @@ export default function CommunityTreePage() {
   const optionsNode =
     view === "cay" ? (
       // Cùng bộ tuỳ chọn với cây 2D (số đời, hướng, nền, khung, kiểu thẻ, màu, ảnh, font, avatar); KHÔNG có phần xuất sổ / ảnh / PDF.
-      <TreeOptionsPanel
-        hideMode
-        prefs={prefs}
-        mode="2d"
-        modes={["2d"]}
-        onModeChange={() => {}}
-        depth={depth}
-        onDepthChange={(d) =>
-          patch({ doi: d === DEFAULT_TREE_DEPTH ? null : String(d) })
-        }
-        orientation={orientation}
-        onOrientationChange={setOrientation}
-      />
+      <div className="flex flex-col gap-4">
+        <TreeOptionsPanel
+          hideMode
+          prefs={prefs}
+          mode="2d"
+          modes={["2d"]}
+          onModeChange={() => {}}
+          depth={depth}
+          onDepthChange={(d) =>
+            patch({ doi: d === DEFAULT_TREE_DEPTH ? null : String(d) })
+          }
+          orientation={orientation}
+          onOrientationChange={setOrientation}
+        />
+        {legend && legend.length > 0 && (
+          <section className="space-y-2" aria-label="Thời đại">
+            <h3 className="text-sm font-medium">Thời đại</h3>
+            <p className="text-xs text-muted-foreground">
+              Màu góc thẻ = thời đại. Bấm để nhảy tới nhánh đầu của thời đó.
+            </p>
+            <div className="flex flex-col gap-1">
+              {legend.map((e) => (
+                <button
+                  key={e.idx}
+                  type="button"
+                  onClick={() => go({ p: e.headId })}
+                  className="flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm hover:border-primary hover:bg-muted/40"
+                >
+                  <span
+                    className="h-3 w-3 shrink-0 rounded-full"
+                    style={{ background: eraColor(e.idx) }}
+                  />
+                  <span className="min-w-0 flex-1 truncate">{e.name}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     ) : (
       <div className="flex flex-col gap-4">
         {(view === "danhba" || view === "nhanh") && (
@@ -570,6 +611,7 @@ export default function CommunityTreePage() {
       {/* Cách xem "Cây": đang gõ tìm thì hiện kết quả để chọn người làm tâm; chưa gõ thì hiện cây. */}
       {view === "cay" && q.trim() && (
         <CommunityPeople
+          roles={roles}
           mode="all"
           onPick={(id) => {
             const n = new URLSearchParams(sp);
@@ -587,9 +629,9 @@ export default function CommunityTreePage() {
               <CommunityChart
                 prefs={prefs}
                 orientation={orientation}
+                roles={roles}
                 data={rootData}
                 legend={legend}
-                onLegend={(id) => go({ p: id })}
                 focal={rootId && viewWin ? rootId : VIRTUAL_ROOT_ID}
                 onPick={(id) => {
                   // Nút thời đại là nút ảo (trục thời gian): không phải người, không có menu.
@@ -617,6 +659,7 @@ export default function CommunityTreePage() {
               <CommunityChart
                 prefs={prefs}
                 orientation={orientation}
+                roles={roles}
                 data={f3}
                 focal={win.data.center}
                 onPick={(id) => setMenuId(id)}
@@ -633,6 +676,7 @@ export default function CommunityTreePage() {
 
       {view === "danhba" && (
         <CommunityPeople
+          roles={roles}
           mode="all"
           onPick={(id) => go({ p: id, xem: "cay" })}
           onOpen={(id) => setViewId(id)}
@@ -640,6 +684,7 @@ export default function CommunityTreePage() {
       )}
       {view === "nhanh" && (
         <CommunityPeople
+          roles={roles}
           mode="heads"
           onPick={(id) => go({ p: id, xem: "cay" })}
           onOpen={(id) => setViewId(id)}
@@ -822,7 +867,15 @@ export default function CommunityTreePage() {
       />
 
       <PersonViewPanel
-        person={viewPerson ?? null}
+        person={
+          viewPerson ? { ...viewPerson, role: roles?.[viewPerson.id] } : null
+        }
+        onSetRole={async (id, role) => {
+          await run(async () => {
+            await setRole(id, role);
+            await qc.invalidateQueries({ queryKey: ["community", "roles"] });
+          }, "Đã cập nhật vai trò.");
+        }}
         myTier={myTier}
         restricted={restricted}
         onClose={() => setViewId(null)}
@@ -887,6 +940,8 @@ export default function CommunityTreePage() {
 
       <EditPersonPanel
         person={editPerson ?? null}
+        role={(editPerson && roles?.[editPerson.id]) ?? null}
+        canSetRole={canSetRole}
         needReason={!!editPerson && editPerson.mine !== true}
         onClose={() => setEditId(null)}
         onSaved={refresh}
@@ -942,6 +997,7 @@ export default function CommunityTreePage() {
 
       <AddPersonPanel
         open={adding !== null}
+        canSetRole={canSetRole}
         canAddLiving={myTier !== "new"}
         anchor={
           adding === "anchor" && addAnchor

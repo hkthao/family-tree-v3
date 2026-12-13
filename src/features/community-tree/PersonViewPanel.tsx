@@ -1,3 +1,11 @@
+import { useState } from "react";
+import { PersonRoleChip } from "@/components/PersonRoleChip";
+import {
+  isPersonRole,
+  PERSON_ROLE_CODES,
+  roleLabel,
+  type PersonRole,
+} from "@/lib/personRoles";
 import { Chip } from "@/components/Chip";
 import {
   IconAlertTriangle,
@@ -37,6 +45,7 @@ export function PersonViewPanel({
   onEdit,
   onReport,
   onToggleLock,
+  onSetRole,
   onClaimCode,
   onOwnerHide,
   moderator,
@@ -55,6 +64,7 @@ export function PersonViewPanel({
   onAdd: (p: CommunityPerson) => void;
   onEdit: (p: CommunityPerson) => void;
   onReport: (p: CommunityPerson) => void;
+  onSetRole: (id: string, role: PersonRole | null) => Promise<void>;
   onToggleLock: (p: CommunityPerson) => void;
   onClaimCode: (p: CommunityPerson) => void;
   onOwnerHide: (p: CommunityPerson) => void;
@@ -65,6 +75,7 @@ export function PersonViewPanel({
   onLink: (p: CommunityPerson) => void;
   onOpenPerson: (id: string) => void;
 }) {
+  const [savingRole, setSavingRole] = useState(false);
   const trustedUp = myTier === "trusted" || myTier === "moderator";
   const memberUp = myTier !== "new";
   const mine = person?.mine === true;
@@ -85,6 +96,7 @@ export function PersonViewPanel({
       {person && (
         <div className="flex flex-1 flex-col space-y-4">
           <div className="flex flex-wrap gap-1.5">
+            {!person.hidden && <PersonRoleChip role={person.role} />}
             {mine && <Chip tone="primary">Của bạn</Chip>}
             {person.is_living && <Chip tone="violet">Còn sống</Chip>}
             {person.locked && (
@@ -166,6 +178,35 @@ export function PersonViewPanel({
                     <IconTree className="mr-1.5 h-4 w-4" />
                     Nối với người đã có trong cây
                   </Button>
+                )}
+                {trustedUp && !person.hidden && (
+                  <label className="flex flex-col gap-1 text-sm font-medium">
+                    Vai trò
+                    <select
+                      className="h-11 rounded-md border bg-background px-3"
+                      value={person.role ?? ""}
+                      disabled={savingRole}
+                      onChange={async (event) => {
+                        const value = event.currentTarget.value;
+                        setSavingRole(true);
+                        try {
+                          await onSetRole(
+                            person.id,
+                            isPersonRole(value) ? value : null,
+                          );
+                        } finally {
+                          setSavingRole(false);
+                        }
+                      }}
+                    >
+                      <option value="">Không có vai trò</option>
+                      {PERSON_ROLE_CODES.map((code) => (
+                        <option key={code} value={code}>
+                          {roleLabel(code)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 )}
                 {trustedUp && (
                   <Button

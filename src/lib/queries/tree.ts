@@ -11,6 +11,7 @@ export interface PersonForTree {
   gender: "M" | "F";
   is_living: boolean;
   is_root: boolean;
+  role?: string | null;
   birth_date: string | null;
   birth_date_precision?: "year" | "month" | "day" | null;
   death_date: string | null;
@@ -79,7 +80,7 @@ export async function getTreeData(
   client: Client = defaultClient,
 ): Promise<TreeData> {
   const personCols =
-    "id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, generation, birth_family_id, branch_id, photo_path, birth_order, death_anniv_lunar_month, death_anniv_lunar_day, lifespan_years";
+    "id, full_name, gender, is_living, is_root, role, birth_date, birth_date_precision, death_date, generation, birth_family_id, branch_id, photo_path, birth_order, death_anniv_lunar_month, death_anniv_lunar_day, lifespan_years";
   const personsQuery =
     source === "persons_public_safe"
       ? client

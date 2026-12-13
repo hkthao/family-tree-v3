@@ -1,3 +1,4 @@
+import { PersonRoleChips } from "@/components/PersonRoleChip";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { CollapsibleBio } from "@/components/BioText";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -262,10 +263,8 @@ export default function PersonDetail({
                 <h1 className="clan-name text-xl sm:text-3xl font-semibold break-words">
                   {person.full_name}
                 </h1>
+                <PersonRoleChips isRoot={person.is_root} role={person.role} />
                 <p className="text-sm text-muted-foreground">
-                  {person.is_root && (
-                    <span className="text-accent font-medium">Thuỷ tổ • </span>
-                  )}
                   {person.generation !== null && (
                     <>Đời {person.generation - clan.generation_offset}</>
                   )}

@@ -1,3 +1,5 @@
+import { PersonRoleChip } from "@/components/PersonRoleChip";
+import type { CommunityRoles } from "./types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -25,10 +27,12 @@ import type { CommunityListItem } from "./types";
  * `mode="all"` = mọi người; `mode="heads"` = "Các nhánh chưa nối".
  */
 export function CommunityPeople({
+  roles,
   mode,
   onPick,
   onOpen,
 }: {
+  roles?: CommunityRoles;
   mode: "all" | "heads";
   /** Bấm nút cây ở cuối dòng: xem cây quanh người này. */
   onPick: (id: string) => void;
@@ -112,6 +116,9 @@ export function CommunityPeople({
                     </span>
                     {/* MỘT hàng chip dồn sang phải: nơi sinh · số con · trạng thái · ngày tạo (mọi thông tin phụ; như các danh sách khác của Đại gia phả). */}
                     <span className="mt-1.5 flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
+                      {!p.hidden && (
+                        <PersonRoleChip role={roles?.[p.id]} iconOnly />
+                      )}
                       {p.birth_place && (
                         <Chip
                           tone="neutral"

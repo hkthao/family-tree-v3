@@ -1,3 +1,5 @@
+import type { PersonRole } from "@/lib/personRoles";
+import type { CommunityRoles } from "./types";
 import { supabase } from "@/lib/supabase";
 
 import type {
@@ -61,6 +63,7 @@ const ERROR_TEXT: Record<string, string> = {
   community_already_reported:
     "Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý.",
   community_bad_reason: "Chọn lý do báo cáo.",
+  community_invalid_role: "Vai trò không có trong danh mục.",
   community_moderator_only: "Chỉ người điều hành làm được việc này.",
   community_bad_action: "Thao tác không hợp lệ.",
   community_link_cycle:
@@ -204,6 +207,11 @@ export const getHistory = (id: string) =>
 
 export const revertEdit = (editId: number) =>
   call<void>("community_revert_edit", { p_edit: editId });
+
+export const getRoles = () => call<CommunityRoles>("community_person_roles");
+
+export const setRole = (id: string, role: PersonRole | null) =>
+  call<void>("community_set_role", { p_id: id, p_role: role });
 
 export const setLock = (id: string, locked: boolean) =>
   call<void>("community_set_lock", { p_id: id, p_locked: locked });

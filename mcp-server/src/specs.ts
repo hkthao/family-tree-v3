@@ -1,3 +1,4 @@
+import { PERSON_ROLE_CODES } from "../../src/lib/personRoles.ts";
 /**
  * Khai báo tool của máy chủ MCP — CHỈ dữ liệu, không import gì (test được độc lập).
  *
@@ -35,7 +36,8 @@ export function scopeAllows(scope: Scope, needs: Scope): boolean {
   if (needs === "read") return true;
   // Gói admin: ghi thẳng + quản trị, và cả ĐỀ XUẤT — tổng hợp đóng góp cộng đồng vào gia phả luôn đi qua
   // propose_* (admin duyệt trong app), kể cả khi AI cầm token admin.
-  if (scope === "admin") return needs === "write" || needs === "admin" || needs === "propose";
+  if (scope === "admin")
+    return needs === "write" || needs === "admin" || needs === "propose";
   return scope === needs;
 }
 
@@ -46,7 +48,10 @@ const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
   additionalProperties: false,
 });
 
-const personId = { type: "string", description: "Person id (UUID) from search_person" };
+const personId = {
+  type: "string",
+  description: "Person id (UUID) from search_person",
+};
 /** Đóng góp cộng đồng làm nguồn cho đề xuất — admin duyệt thì các đóng góp này tự đánh dấu "đã đưa vào gia phả". */
 const sourceMemoryIds = {
   type: "array",
@@ -101,13 +106,19 @@ export const MCP_TOOLS: McpToolSpec[] = [
     global: true,
     description:
       "List the clans this connection can work in (name, description, headcount, permission). Call this first when the user names a clan " +
-      "(e.g. \"họ Huỳnh\") — then pass that name as `clan` to other tools. Never ask the user for a clan id; they do not know it.",
-    inputSchema: obj({ q: { type: "string", description: "Optional: filter by part of the clan name" } }),
+      '(e.g. "họ Huỳnh") — then pass that name as `clan` to other tools. Never ask the user for a clan id; they do not know it.',
+    inputSchema: obj({
+      q: {
+        type: "string",
+        description: "Optional: filter by part of the clan name",
+      },
+    }),
   },
   {
     name: "clan_stats",
     needs: "read",
-    description: "Headcount of the family tree: total people, living, number of generations.",
+    description:
+      "Headcount of the family tree: total people, living, number of generations.",
     inputSchema: obj({}),
   },
   {
@@ -147,7 +158,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
     description:
       "Upcoming death anniversaries (giỗ), already converted from the lunar to the solar calendar. ALWAYS use this for giỗ dates.",
     inputSchema: obj({
-      days: { type: "integer", description: "Look-ahead in days, default 60, max 400" },
+      days: {
+        type: "integer",
+        description: "Look-ahead in days, default 60, max 400",
+      },
     }),
   },
   {
@@ -155,7 +169,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
     needs: "read",
     description:
       "Full-text search in the family's written records: preface, chronicle, appendices, heritage items and biographies. Use for history, origin, customs, ancestral hall.",
-    inputSchema: obj({ query: { type: "string", description: "A few key words" } }, ["query"]),
+    inputSchema: obj(
+      { query: { type: "string", description: "A few key words" } },
+      ["query"],
+    ),
   },
   {
     name: "list_my_proposals",
@@ -163,7 +180,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
     description:
       "Status (pending / approved / rejected / needs_info) of proposals submitted through this token's user.",
     inputSchema: obj({
-      status: { type: "string", enum: ["pending", "approved", "rejected", "needs_info"] },
+      status: {
+        type: "string",
+        enum: ["pending", "approved", "rejected", "needs_info"],
+      },
     }),
   },
   {
@@ -179,8 +199,15 @@ export const MCP_TOOLS: McpToolSpec[] = [
     description:
       "Community contributions about people (stories, old photos, answers to family questions) that relatives submitted and the clan approved, and whose authors allowed reuse for biographies. Use these as SOURCES to draft a biography or fix facts — then call propose_add_note / propose_edit_person with source_memory_ids. Never write directly; an admin reviews every proposal. Each item shows author, relation, approximate year, place, how they know, and whether it was already applied to the tree.",
     inputSchema: obj({
-      person_id: { ...personId, description: "Only contributions about this person (from search_person)" },
-      not_applied: { type: "boolean", description: "Only contributions not yet applied to the tree" },
+      person_id: {
+        ...personId,
+        description:
+          "Only contributions about this person (from search_person)",
+      },
+      not_applied: {
+        type: "boolean",
+        description: "Only contributions not yet applied to the tree",
+      },
       limit: { type: "integer", minimum: 1, maximum: 50 },
     }),
   },
@@ -198,10 +225,17 @@ export const MCP_TOOLS: McpToolSpec[] = [
         death_date: { type: "string", description: "YYYY-MM-DD" },
         birth_place: { type: "string" },
         burial_place: { type: "string" },
-        bio: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs" },
+        bio: {
+          type: "string",
+          description:
+            "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs",
+        },
         relation_as: { type: "string", enum: ["child", "spouse"] },
         relation_of_person_id: personId,
-        reason: { type: "string", description: "Source / why, shown to the reviewer" },
+        reason: {
+          type: "string",
+          description: "Source / why, shown to the reviewer",
+        },
         source_memory_ids: sourceMemoryIds,
       },
       ["full_name", "gender"],
@@ -216,7 +250,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
       {
         person_id: personId,
         changes: CHANGES_SCHEMA,
-        reason: { type: "string", description: "Source / why, shown to the reviewer" },
+        reason: {
+          type: "string",
+          description: "Source / why, shown to the reviewer",
+        },
         source_memory_ids: sourceMemoryIds,
       },
       ["person_id", "changes"],
@@ -260,8 +297,15 @@ export const MCP_TOOLS: McpToolSpec[] = [
     inputSchema: obj(
       {
         person_id: personId,
-        direction: { type: "string", enum: ["descendants", "ancestors"], description: "Default descendants" },
-        depth: { type: "integer", description: "Generations to show, 1-8, default 3" },
+        direction: {
+          type: "string",
+          enum: ["descendants", "ancestors"],
+          description: "Default descendants",
+        },
+        depth: {
+          type: "integer",
+          description: "Generations to show, 1-8, default 3",
+        },
       },
       ["person_id"],
     ),
@@ -269,13 +313,15 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "list_branches",
     needs: "read",
-    description: "List clan branches (chi/nhánh) with ids, ancestral house and head.",
+    description:
+      "List clan branches (chi/nhánh) with ids, ancestral house and head.",
     inputSchema: obj({}),
   },
   {
     name: "list_events",
     needs: "read",
-    description: "List the clan's own events (reunions, memorials, tomb visits…), solar or lunar dated.",
+    description:
+      "List the clan's own events (reunions, memorials, tomb visits…), solar or lunar dated.",
     inputSchema: obj({}),
   },
   {
@@ -290,7 +336,12 @@ export const MCP_TOOLS: McpToolSpec[] = [
     needs: "write",
     description:
       "Overview of what the clan has shared outside (tree links, per-person / grave / heritage QR codes, contribution invitations, showcase cards): kind, target, status (active / expiring / expired / revoked), expiry and card views. Read-only and deliberately WITHOUT tokens or URLs — share links are secrets; create, extend and revoke them in the app (Tất cả tính năng › Chia sẻ). Only clan admins see share links.",
-    inputSchema: obj({ active_only: { type: "boolean", description: "Only links still usable (active or expiring soon)" } }),
+    inputSchema: obj({
+      active_only: {
+        type: "boolean",
+        description: "Only links still usable (active or expiring soon)",
+      },
+    }),
   },
   {
     name: "get_book_texts",
@@ -305,13 +356,38 @@ export const MCP_TOOLS: McpToolSpec[] = [
     description:
       "Build the clan's family-book PDF (cover, table of contents, tree diagrams, per-person pages) and return a time-limited download link (30 min). The file is temporary and cleaned up automatically. Slow for big clans (seconds to minutes); only one export runs at a time. The cover has no QR code (no public share link is created).",
     inputSchema: obj({
-      tree: { type: "boolean", description: "Include tree diagrams, default true" },
-      folder_tree: { type: "boolean", description: "Include the folder-style tree page, default true" },
-      detail: { type: "boolean", description: "Include per-person detail pages, default true" },
-      tree_per_page: { type: "integer", minimum: 4, maximum: 60, description: "Max members per diagram page" },
-      tree_single_page: { type: "boolean", description: "Draw the whole diagram on one page, default true" },
-      tree_unlinked: { type: "boolean", description: "Also draw members not attached to the tree (no path to the founder) at the end of the diagram, default false" },
-      watermark: { type: "string", enum: ["phoenix", "dragon", "none"], description: "Faint background image, default phoenix" },
+      tree: {
+        type: "boolean",
+        description: "Include tree diagrams, default true",
+      },
+      folder_tree: {
+        type: "boolean",
+        description: "Include the folder-style tree page, default true",
+      },
+      detail: {
+        type: "boolean",
+        description: "Include per-person detail pages, default true",
+      },
+      tree_per_page: {
+        type: "integer",
+        minimum: 4,
+        maximum: 60,
+        description: "Max members per diagram page",
+      },
+      tree_single_page: {
+        type: "boolean",
+        description: "Draw the whole diagram on one page, default true",
+      },
+      tree_unlinked: {
+        type: "boolean",
+        description:
+          "Also draw members not attached to the tree (no path to the founder) at the end of the diagram, default false",
+      },
+      watermark: {
+        type: "string",
+        enum: ["phoenix", "dragon", "none"],
+        description: "Faint background image, default phoenix",
+      },
     }),
   },
   {
@@ -322,9 +398,17 @@ export const MCP_TOOLS: McpToolSpec[] = [
     inputSchema: obj(
       {
         ...personProperties(),
-        relation_as: { type: "string", enum: ["child", "spouse", "parent"], description: "How the NEW person relates to relation_of_person_id" },
+        relation_as: {
+          type: "string",
+          enum: ["child", "spouse", "parent"],
+          description: "How the NEW person relates to relation_of_person_id",
+        },
         relation_of_person_id: personId,
-        other_parent_id: { type: "string", description: "With relation_as=child: the child's other parent (picks the right marriage)" },
+        other_parent_id: {
+          type: "string",
+          description:
+            "With relation_as=child: the child's other parent (picks the right marriage)",
+        },
       },
       ["full_name", "gender"],
     ),
@@ -334,20 +418,37 @@ export const MCP_TOOLS: McpToolSpec[] = [
     needs: "write",
     description:
       "Change fields of an existing person DIRECTLY; only the fields in `changes` change, pass null to clear an optional field. Dates accept YYYY-MM-DD, YYYY-MM or YYYY. Recorded in the audit log under the token owner.",
-    inputSchema: obj({ person_id: personId, changes: { type: "object", additionalProperties: false, properties: personProperties() } }, ["person_id", "changes"]),
+    inputSchema: obj(
+      {
+        person_id: personId,
+        changes: {
+          type: "object",
+          additionalProperties: false,
+          properties: personProperties(),
+        },
+      },
+      ["person_id", "changes"],
+    ),
   },
   {
     name: "append_person_note",
     needs: "write",
-    description: "Append a paragraph to a person's biography DIRECTLY. The biography is Markdown (## headings, - / 1. lists, > quotes, **bold**); the note is added after a blank line.",
-    inputSchema: obj({ person_id: personId, note: { type: "string" } }, ["person_id", "note"]),
+    description:
+      "Append a paragraph to a person's biography DIRECTLY. The biography is Markdown (## headings, - / 1. lists, > quotes, **bold**); the note is added after a blank line.",
+    inputSchema: obj({ person_id: personId, note: { type: "string" } }, [
+      "person_id",
+      "note",
+    ]),
   },
   {
     name: "delete_person",
     needs: "write",
     description:
       "Soft-delete a person (recover with restore_person). Works only if the token owner may delete people in the app. Set confirm=true only after the user explicitly asked for this deletion.",
-    inputSchema: obj({ person_id: personId, confirm: { type: "boolean" } }, ["person_id", "confirm"]),
+    inputSchema: obj({ person_id: personId, confirm: { type: "boolean" } }, [
+      "person_id",
+      "confirm",
+    ]),
   },
   {
     name: "restore_person",
@@ -365,7 +466,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
         person_id: personId,
         relation: { type: "string", enum: ["parent", "child", "spouse"] },
         other_person_id: personId,
-        other_parent_id: { type: "string", description: "Only with relation=child" },
+        other_parent_id: {
+          type: "string",
+          description: "Only with relation=child",
+        },
       },
       ["person_id", "relation", "other_person_id"],
     ),
@@ -373,24 +477,43 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "unlink_relation",
     needs: "write",
-    description: "Remove a parent/child/spouse link between two people. Neither person is deleted.",
+    description:
+      "Remove a parent/child/spouse link between two people. Neither person is deleted.",
     inputSchema: obj(
-      { person_id: personId, relation: { type: "string", enum: ["parent", "child", "spouse"] }, other_person_id: personId },
+      {
+        person_id: personId,
+        relation: { type: "string", enum: ["parent", "child", "spouse"] },
+        other_person_id: personId,
+      },
       ["person_id", "relation", "other_person_id"],
     ),
   },
   {
     name: "set_spouse_order",
     needs: "write",
-    description: "Set the order of a person's marriages (first wife/husband first). spouse_ids must list every spouse in the desired order.",
-    inputSchema: obj({ person_id: personId, spouse_ids: { type: "array", items: { type: "string" } } }, ["person_id", "spouse_ids"]),
+    description:
+      "Set the order of a person's marriages (first wife/husband first). spouse_ids must list every spouse in the desired order.",
+    inputSchema: obj(
+      {
+        person_id: personId,
+        spouse_ids: { type: "array", items: { type: "string" } },
+      },
+      ["person_id", "spouse_ids"],
+    ),
   },
   {
     name: "set_person_photo",
     needs: "write",
     description:
       "Set a person's profile photo from an https image_url OR image_base64 (JPEG/PNG/WebP, ≤10 MB). It is resized to 512px JPEG like the app does. Private/internal addresses are refused.",
-    inputSchema: obj({ person_id: personId, image_url: { type: "string" }, image_base64: { type: "string" } }, ["person_id"]),
+    inputSchema: obj(
+      {
+        person_id: personId,
+        image_url: { type: "string" },
+        image_base64: { type: "string" },
+      },
+      ["person_id"],
+    ),
   },
   {
     name: "remove_person_photo",
@@ -401,26 +524,43 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "create_branch",
     needs: "write",
-    description: "Create a branch (chi/nhánh). Assign people with update_person { branch_id }.",
+    description:
+      "Create a branch (chi/nhánh). Assign people with update_person { branch_id }.",
     inputSchema: obj(
-      { name: { type: "string" }, head_person_id: { type: ["string", "null"] }, ancestral_house: { type: ["string", "null"] }, notes: { type: ["string", "null"] } },
+      {
+        name: { type: "string" },
+        head_person_id: { type: ["string", "null"] },
+        ancestral_house: { type: ["string", "null"] },
+        notes: { type: ["string", "null"] },
+      },
       ["name"],
     ),
   },
   {
     name: "update_branch",
     needs: "write",
-    description: "Change a branch; only the fields you pass change (null clears optional ones).",
+    description:
+      "Change a branch; only the fields you pass change (null clears optional ones).",
     inputSchema: obj(
-      { branch_id: { type: "string" }, name: { type: "string" }, head_person_id: { type: ["string", "null"] }, ancestral_house: { type: ["string", "null"] }, notes: { type: ["string", "null"] } },
+      {
+        branch_id: { type: "string" },
+        name: { type: "string" },
+        head_person_id: { type: ["string", "null"] },
+        ancestral_house: { type: ["string", "null"] },
+        notes: { type: ["string", "null"] },
+      },
       ["branch_id"],
     ),
   },
   {
     name: "delete_branch",
     needs: "write",
-    description: "Soft-delete a branch. confirm=true only after the user explicitly asked.",
-    inputSchema: obj({ branch_id: { type: "string" }, confirm: { type: "boolean" } }, ["branch_id", "confirm"]),
+    description:
+      "Soft-delete a branch. confirm=true only after the user explicitly asked.",
+    inputSchema: obj(
+      { branch_id: { type: "string" }, confirm: { type: "boolean" } },
+      ["branch_id", "confirm"],
+    ),
   },
   {
     name: "create_event",
@@ -430,7 +570,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
     inputSchema: obj(
       {
         title: { type: "string" },
-        event_type: { type: "string", enum: ["custom", "reunion", "memorial", "tomb_visit"] },
+        event_type: {
+          type: "string",
+          enum: ["custom", "reunion", "memorial", "tomb_visit"],
+        },
         date_solar: { type: ["string", "null"] },
         lunar_year: { type: ["integer", "null"] },
         lunar_month: { type: ["integer", "null"] },
@@ -446,12 +589,16 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "update_event",
     needs: "write",
-    description: "Change an event; only the fields you pass change. To switch between solar and lunar dating set the other group to null.",
+    description:
+      "Change an event; only the fields you pass change. To switch between solar and lunar dating set the other group to null.",
     inputSchema: obj(
       {
         event_id: { type: "string" },
         title: { type: "string" },
-        event_type: { type: "string", enum: ["custom", "reunion", "memorial", "tomb_visit"] },
+        event_type: {
+          type: "string",
+          enum: ["custom", "reunion", "memorial", "tomb_visit"],
+        },
         date_solar: { type: ["string", "null"] },
         lunar_year: { type: ["integer", "null"] },
         lunar_month: { type: ["integer", "null"] },
@@ -467,8 +614,12 @@ export const MCP_TOOLS: McpToolSpec[] = [
   {
     name: "delete_event",
     needs: "write",
-    description: "Delete an event. confirm=true only after the user explicitly asked.",
-    inputSchema: obj({ event_id: { type: "string" }, confirm: { type: "boolean" } }, ["event_id", "confirm"]),
+    description:
+      "Delete an event. confirm=true only after the user explicitly asked.",
+    inputSchema: obj(
+      { event_id: { type: "string" }, confirm: { type: "boolean" } },
+      ["event_id", "confirm"],
+    ),
   },
   {
     name: "update_clan_info",
@@ -479,9 +630,24 @@ export const MCP_TOOLS: McpToolSpec[] = [
       name: { type: "string" },
       description: { type: ["string", "null"] },
       generation_offset: { type: "integer", minimum: 0, maximum: 3 },
-      season_theme: { type: "string", enum: ["auto", "tet", "off"], description: "Giao diện theo dịp (Tết) của cả dòng họ và trang chia sẻ: auto = tự bật từ 20/12 đến 10/01 âm lịch; tet = luôn bật; off = luôn dùng giao diện mặc định." },
-      kind: { type: "string", enum: ["family", "historical"], description: "historical = dòng họ lịch sử (vua chúa, quý tộc, quan lại…, có trích dẫn nguồn); family = dòng họ thường. Platform admin only. Setting family clears historical_category." },
-      historical_category: { type: ["string", "null"], enum: ["royal", "noble", "official", "military", null], description: "Loại dòng họ lịch sử: royal hoàng tộc / noble quý tộc / official quan lại / military võ tướng. Only valid when the clan is historical (set kind=historical in the same call). null = bỏ phân loại. Platform admin only." },
+      season_theme: {
+        type: "string",
+        enum: ["auto", "tet", "off"],
+        description:
+          "Giao diện theo dịp (Tết) của cả dòng họ và trang chia sẻ: auto = tự bật từ 20/12 đến 10/01 âm lịch; tet = luôn bật; off = luôn dùng giao diện mặc định.",
+      },
+      kind: {
+        type: "string",
+        enum: ["family", "historical"],
+        description:
+          "historical = dòng họ lịch sử (vua chúa, quý tộc, quan lại…, có trích dẫn nguồn); family = dòng họ thường. Platform admin only. Setting family clears historical_category.",
+      },
+      historical_category: {
+        type: ["string", "null"],
+        enum: ["royal", "noble", "official", "military", null],
+        description:
+          "Loại dòng họ lịch sử: royal hoàng tộc / noble quý tộc / official quan lại / military võ tướng. Only valid when the clan is historical (set kind=historical in the same call). null = bỏ phân loại. Platform admin only.",
+      },
     }),
   },
   {
@@ -495,10 +661,26 @@ export const MCP_TOOLS: McpToolSpec[] = [
       properties: Object.fromEntries(
         (
           [
-            ["place_line", "Địa danh dưới tựa sách — place line under the book title (village/commune/district/province)", 300],
-            ["origin_place", "Nguyên quán / tổ quán — the clan's place of origin", 300],
-            ["ancestral_hall", "Nhà thờ họ — name and address of the ancestral hall", 300],
-            ["ancestor_anniversary", "Ngày giỗ tổ — ancestor memorial day, free text, e.g. '10 tháng 3 âm lịch'", 300],
+            [
+              "place_line",
+              "Địa danh dưới tựa sách — place line under the book title (village/commune/district/province)",
+              300,
+            ],
+            [
+              "origin_place",
+              "Nguyên quán / tổ quán — the clan's place of origin",
+              300,
+            ],
+            [
+              "ancestral_hall",
+              "Nhà thờ họ — name and address of the ancestral hall",
+              300,
+            ],
+            [
+              "ancestor_anniversary",
+              "Ngày giỗ tổ — ancestor memorial day, free text, e.g. '10 tháng 3 âm lịch'",
+              300,
+            ],
             ["chief_name", "Trưởng họ / người chủ trì — clan chief", 200],
             ["compilers", "Ban biên soạn — compilers' names", 500],
             ["compiled_year", "Năm biên soạn — year compiled, e.g. '2026'", 50],
@@ -508,7 +690,10 @@ export const MCP_TOOLS: McpToolSpec[] = [
             ["ngoai_pha", "Ngoại phả — maternal / in-law records", 50000],
             ["phu_khao", "Phụ khảo — appendices / notes", 50000],
           ] as const
-        ).map(([k, d, max]) => [k, { type: ["string", "null"], maxLength: max, description: d }]),
+        ).map(([k, d, max]) => [
+          k,
+          { type: ["string", "null"], maxLength: max, description: d },
+        ]),
       ),
       required: [],
     },
@@ -520,18 +705,20 @@ export const MCP_TOOLS: McpToolSpec[] = [
 
 // ─── Token ADMIN HỆ THỐNG ──────────────────────────────────────────────────
 
-
 const clanProp = {
   type: "string",
   description:
-    "Which clan to work in: its NAME as the user says it (e.g. \"Huỳnh\" or \"Dòng họ Huỳnh\") or its id. Not sure → call list_my_clans. " +
+    'Which clan to work in: its NAME as the user says it (e.g. "Huỳnh" or "Dòng họ Huỳnh") or its id. Not sure → call list_my_clans. ' +
     "If several clans match, ask the user which one — never guess and never ask the user for an id.",
 };
 
 /** Token admin / kết nối nhiều họ không gắn một dòng họ: mọi tool theo dòng họ nhận thêm `clan` (bắt buộc), nhận tên hoặc mã. */
 export function withClanId(t: McpToolSpec): McpToolSpec {
   if (t.global) return t;
-  const schema = t.inputSchema as { properties?: Record<string, unknown>; required?: string[] };
+  const schema = t.inputSchema as {
+    properties?: Record<string, unknown>;
+    required?: string[];
+  };
   return {
     ...t,
     inputSchema: {
@@ -544,23 +731,47 @@ export function withClanId(t: McpToolSpec): McpToolSpec {
 
 const uuidProp = (d: string) => ({ type: "string", description: d });
 const dangerous = {
-  confirm: { type: "boolean", description: "Must be true — only after the human explicitly asked for this exact action" },
-  reason: { type: "string", description: "Why (min 5 chars). Recorded in the admin log." },
+  confirm: {
+    type: "boolean",
+    description:
+      "Must be true — only after the human explicitly asked for this exact action",
+  },
+  reason: {
+    type: "string",
+    description: "Why (min 5 chars). Recorded in the admin log.",
+  },
 };
 
 export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
-  { name: "admin_platform_stats", needs: "admin", description: "Platform-wide DB statistics (counts, sizes, recent failed notifications).", inputSchema: obj({}) },
+  {
+    name: "admin_platform_stats",
+    needs: "admin",
+    description:
+      "Platform-wide DB statistics (counts, sizes, recent failed notifications).",
+    inputSchema: obj({}),
+  },
   {
     name: "admin_list_users",
     needs: "admin",
-    description: "List user accounts (name, email, limits, suspended / platform-admin flags). Filter by name or email text; paginate with offset.",
-    inputSchema: obj({ q: { type: "string" }, limit: { type: "integer", description: "1-100, default 30" }, offset: { type: "integer" } }),
+    description:
+      "List user accounts (name, email, limits, suspended / platform-admin flags). Filter by name or email text; paginate with offset.",
+    inputSchema: obj({
+      q: { type: "string" },
+      limit: { type: "integer", description: "1-100, default 30" },
+      offset: { type: "integer" },
+    }),
   },
   {
     name: "admin_set_user_limits",
     needs: "admin",
     description: "Set how many clans a user may create (max_clans).",
-    inputSchema: obj({ user_id: uuidProp("User id"), max_clans: { type: "integer", minimum: 0, maximum: 1000 } }, ["user_id", "max_clans"]),
+    inputSchema: obj(
+      {
+        user_id: uuidProp("User id"),
+        max_clans: { type: "integer", minimum: 0, maximum: 1000 },
+      },
+      ["user_id", "max_clans"],
+    ),
   },
   {
     name: "admin_user_action",
@@ -579,7 +790,8 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_list_clans",
     needs: "admin",
-    description: "List every clan with owner, headcount and limits. Filter by name text; sort by newest|name|members|updated; paginate with offset.",
+    description:
+      "List every clan with owner, headcount and limits. Filter by name text; sort by newest|name|members|updated; paginate with offset.",
     inputSchema: obj({
       q: { type: "string" },
       sort: { type: "string", enum: ["newest", "name", "members", "updated"] },
@@ -591,20 +803,47 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     name: "admin_set_clan_limits",
     needs: "admin",
     description: "Set a clan's person and account limits.",
-    inputSchema: obj({ clan_id: { type: "string", description: "Clan id (UUID) — from admin_list_clans." }, max_persons: { type: "integer", minimum: 1 }, max_users: { type: "integer", minimum: 1 } }, ["clan_id"]),
+    inputSchema: obj(
+      {
+        clan_id: {
+          type: "string",
+          description: "Clan id (UUID) — from admin_list_clans.",
+        },
+        max_persons: { type: "integer", minimum: 1 },
+        max_users: { type: "integer", minimum: 1 },
+      },
+      ["clan_id"],
+    ),
   },
   {
     name: "admin_create_historical_clan",
     needs: "admin",
-    description: "Create a new PUBLIC historical clan (e.g. a dynasty), owned by the token owner. Create-only: refuses if a historical clan with the same name exists. Populate it afterwards with create_person, timelines, heritage and resting places.",
+    description:
+      "Create a new PUBLIC historical clan (e.g. a dynasty), owned by the token owner. Create-only: refuses if a historical clan with the same name exists. Populate it afterwards with create_person, timelines, heritage and resting places.",
     inputSchema: obj(
       {
-        name: { type: "string", description: "Clan name, e.g. \"Nhà Đinh\"" },
+        name: { type: "string", description: 'Clan name, e.g. "Nhà Đinh"' },
         description: { type: "string" },
-        historical_category: { type: "string", enum: ["royal", "noble", "official", "military"], description: "Default royal" },
-        external_key: { type: "string", description: "Optional stable key for re-imports" },
-        share_sections: { type: "array", items: { type: "string" }, description: "Default: info, board, map, heritage, graves, honor, timeline" },
-        max_persons: { type: "integer", minimum: 1, description: "Default 5000" },
+        historical_category: {
+          type: "string",
+          enum: ["royal", "noble", "official", "military"],
+          description: "Default royal",
+        },
+        external_key: {
+          type: "string",
+          description: "Optional stable key for re-imports",
+        },
+        share_sections: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Default: info, board, map, heritage, graves, honor, timeline",
+        },
+        max_persons: {
+          type: "integer",
+          minimum: 1,
+          description: "Default 5000",
+        },
       },
       ["name"],
     ),
@@ -612,37 +851,57 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_list_contributions",
     needs: "admin",
-    description: "Contribution proposals across ALL clans (default status pending). Each shows clan, type, target person and the proposed data.",
+    description:
+      "Contribution proposals across ALL clans (default status pending). Each shows clan, type, target person and the proposed data.",
     inputSchema: obj({
       clan_id: { type: "string" },
-      status: { type: "string", enum: ["pending", "approved", "rejected", "needs_info"] },
+      status: {
+        type: "string",
+        enum: ["pending", "approved", "rejected", "needs_info"],
+      },
       limit: { type: "integer", description: "1-50, default 20" },
     }),
   },
   {
     name: "admin_review_contribution",
     needs: "admin",
-    description: "Approve (applies the change to the tree), reject, or mark needs_info for a pending contribution. Approving writes real data.",
+    description:
+      "Approve (applies the change to the tree), reject, or mark needs_info for a pending contribution. Approving writes real data.",
     inputSchema: obj(
-      { contribution_id: uuidProp("Contribution id"), decision: { type: "string", enum: ["approve", "reject", "needs_info"] }, note: { type: "string", description: "Reviewer note shown to the submitter" } },
+      {
+        contribution_id: uuidProp("Contribution id"),
+        decision: { type: "string", enum: ["approve", "reject", "needs_info"] },
+        note: {
+          type: "string",
+          description: "Reviewer note shown to the submitter",
+        },
+      },
       ["contribution_id", "decision"],
     ),
   },
   {
     name: "admin_list_feedback",
     needs: "admin",
-    description: "User feedback / bug reports (newest first), optionally by status.",
-    inputSchema: obj({ status: { type: "string", enum: ["new", "seen", "resolved", "spam"] }, limit: { type: "integer", description: "1-100, default 30" } }),
+    description:
+      "User feedback / bug reports (newest first), optionally by status.",
+    inputSchema: obj({
+      status: { type: "string", enum: ["new", "seen", "resolved", "spam"] },
+      limit: { type: "integer", description: "1-100, default 30" },
+    }),
   },
   {
     name: "admin_update_feedback",
     needs: "admin",
-    description: "Update a feedback item: status, category, internal admin_note, or admin_reply shown to the sender.",
+    description:
+      "Update a feedback item: status, category, internal admin_note, or admin_reply shown to the sender.",
     inputSchema: obj(
       {
         feedback_id: uuidProp("Feedback id"),
         status: { type: "string", enum: ["new", "seen", "resolved", "spam"] },
-        category: { type: "string", enum: ["bug", "idea", "question", "other"] },
+        category: {
+          type: "string",
+          enum: ["bug", "idea", "question", "other"],
+        },
         admin_note: { type: ["string", "null"] },
         admin_reply: { type: ["string", "null"] },
       },
@@ -652,14 +911,26 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_list_articles",
     needs: "admin",
-    description: "List Sổ tay / Blog articles stored as files in the content repo: slug · status · category · title. Optional q filters slugs.",
-    inputSchema: obj({ q: { type: "string", description: "Text to match in the slug" } }),
+    description:
+      "List Sổ tay / Blog articles stored as files in the content repo: slug · status · category · title. Optional q filters slugs.",
+    inputSchema: obj({
+      q: { type: "string", description: "Text to match in the slug" },
+    }),
   },
   {
     name: "admin_get_article",
     needs: "admin",
-    description: "Read one article's Markdown file (frontmatter + body) by slug, e.g. to review or revise it before overwriting.",
-    inputSchema: obj({ slug: { type: "string", description: "Article slug (from admin_list_articles)" } }, ["slug"]),
+    description:
+      "Read one article's Markdown file (frontmatter + body) by slug, e.g. to review or revise it before overwriting.",
+    inputSchema: obj(
+      {
+        slug: {
+          type: "string",
+          description: "Article slug (from admin_list_articles)",
+        },
+      },
+      ["slug"],
+    ),
   },
   {
     name: "admin_publish_article",
@@ -669,35 +940,71 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     inputSchema: obj(
       {
         title: { type: "string", description: "1-140 chars" },
-        description: { type: "string", description: "20-320 chars, shown in search results and cards" },
+        description: {
+          type: "string",
+          description: "20-320 chars, shown in search results and cards",
+        },
         category: { type: "string", enum: [...CATEGORIES] },
         body: { type: "string", description: "Markdown article body" },
-        status: { type: "string", enum: ["needs_review", "published"], description: "default needs_review" },
-        slug: { type: "string", description: "Optional; derived from the title when omitted" },
+        status: {
+          type: "string",
+          enum: ["needs_review", "published"],
+          description: "default needs_review",
+        },
+        slug: {
+          type: "string",
+          description: "Optional; derived from the title when omitted",
+        },
         tags: { type: "array", items: { type: "string" } },
         aliases: { type: "array", items: { type: "string" } },
         regions: { type: "array", items: { type: "string" } },
         timing: { type: "string" },
-        overwrite: { type: "boolean", description: "Replace an existing article with the same slug" },
+        overwrite: {
+          type: "boolean",
+          description: "Replace an existing article with the same slug",
+        },
         ...dangerous,
       },
       ["title", "description", "category", "body"],
     ),
   },
-  { name: "admin_list_announcements", needs: "admin", description: "All announcements including drafts and expired ones.", inputSchema: obj({}) },
+  {
+    name: "admin_list_announcements",
+    needs: "admin",
+    description: "All announcements including drafts and expired ones.",
+    inputSchema: obj({}),
+  },
   {
     name: "admin_create_announcement",
     needs: "admin",
-    description: "Create an announcement. Omit published_at for a draft; is_public=true shows it on the public changelog page.",
+    description:
+      "Create an announcement. Omit published_at for a draft; is_public=true shows it on the public changelog page.",
     inputSchema: obj(
       {
         title: { type: "string" },
-        body: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML" },
-        level: { type: "string", enum: ["info", "update", "warning", "critical"] },
+        body: {
+          type: "string",
+          description:
+            "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML",
+        },
+        level: {
+          type: "string",
+          enum: ["info", "update", "warning", "critical"],
+        },
         is_public: { type: "boolean" },
-        published_at: { type: ["string", "null"], description: "ISO datetime; null = draft" },
-        publish_now: { type: "boolean", description: "true = publish immediately (published_at = now) when published_at is not given" },
-        expires_at: { type: ["string", "null"], description: "ISO datetime; null = never" },
+        published_at: {
+          type: ["string", "null"],
+          description: "ISO datetime; null = draft",
+        },
+        publish_now: {
+          type: "boolean",
+          description:
+            "true = publish immediately (published_at = now) when published_at is not given",
+        },
+        expires_at: {
+          type: ["string", "null"],
+          description: "ISO datetime; null = never",
+        },
       },
       ["title", "body"],
     ),
@@ -710,8 +1017,15 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
       {
         announcement_id: uuidProp("Announcement id"),
         title: { type: "string" },
-        body: { type: "string", description: "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML" },
-        level: { type: "string", enum: ["info", "update", "warning", "critical"] },
+        body: {
+          type: "string",
+          description:
+            "Markdown: ## headings, - / 1. lists, > quotes, **bold**; blank line between paragraphs; no HTML",
+        },
+        level: {
+          type: "string",
+          enum: ["info", "update", "warning", "critical"],
+        },
         is_public: { type: "boolean" },
         published_at: { type: ["string", "null"] },
         expires_at: { type: ["string", "null"] },
@@ -723,21 +1037,43 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     name: "admin_delete_announcement",
     needs: "admin",
     description: "Delete an announcement permanently.",
-    inputSchema: obj({ announcement_id: uuidProp("Announcement id"), ...dangerous }, ["announcement_id", "confirm", "reason"]),
+    inputSchema: obj(
+      { announcement_id: uuidProp("Announcement id"), ...dangerous },
+      ["announcement_id", "confirm", "reason"],
+    ),
   },
-  { name: "admin_list_themes", needs: "admin", description: "All UI themes (drafts, published, archived) with schedule and priority. Themes are platform-wide; clans only choose among published ones.", inputSchema: obj({}) },
-  { name: "admin_get_theme", needs: "admin", description: "One theme in full (tokens, slots, schedule, assets). Pass theme_id or slug.", inputSchema: obj({ theme_id: uuidProp("Theme id"), slug: { type: "string" } }) },
+  {
+    name: "admin_list_themes",
+    needs: "admin",
+    description:
+      "All UI themes (drafts, published, archived) with schedule and priority. Themes are platform-wide; clans only choose among published ones.",
+    inputSchema: obj({}),
+  },
+  {
+    name: "admin_get_theme",
+    needs: "admin",
+    description:
+      "One theme in full (tokens, slots, schedule, assets). Pass theme_id or slug.",
+    inputSchema: obj({
+      theme_id: uuidProp("Theme id"),
+      slug: { type: "string" },
+    }),
+  },
   {
     name: "admin_create_theme",
     needs: "admin",
-    description: "Create a theme as a DRAFT. tokens = {light:{...},dark:{...}} of HSL values \"H S% L%\" for allowed shadcn tokens (background, foreground, card, primary, accent, gold, ...); anything else is rejected. schedule = [{calendar:'solar'|'lunar', from:{m,d,y?}, to:{m,d,y?}, repeat?:'once'|'yearly'}]; a range with y on both ends runs only that period, otherwise every year; ranges may wrap over year end.",
+    description:
+      "Create a theme as a DRAFT. tokens = {light:{...},dark:{...}} of HSL values \"H S% L%\" for allowed shadcn tokens (background, foreground, card, primary, accent, gold, ...); anything else is rejected. schedule = [{calendar:'solar'|'lunar', from:{m,d,y?}, to:{m,d,y?}, repeat?:'once'|'yearly'}]; a range with y on both ends runs only that period, otherwise every year; ranges may wrap over year end.",
     inputSchema: obj(
       {
         slug: { type: "string", description: "a-z 0-9 and dashes, e.g. noel" },
         name: { type: "string" },
         name_en: { type: "string" },
         description: { type: "string" },
-        priority: { type: "integer", description: "0-100; higher wins when schedules overlap (default 0)" },
+        priority: {
+          type: "integer",
+          description: "0-100; higher wins when schedules overlap (default 0)",
+        },
         schedule: { type: "array", items: { type: "object" } },
         tokens: { type: "object" },
         greeting: { type: "object", description: "e.g. {vi:'...', en:'...'}" },
@@ -749,7 +1085,8 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_update_theme",
     needs: "admin",
-    description: "Change a theme; only the fields you pass change. Editing a PUBLISHED theme takes effect for users immediately (a version snapshot is kept).",
+    description:
+      "Change a theme; only the fields you pass change. Editing a PUBLISHED theme takes effect for users immediately (a version snapshot is kept).",
     inputSchema: obj(
       {
         theme_id: uuidProp("Theme id"),
@@ -768,48 +1105,100 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_set_theme_asset",
     needs: "admin",
-    description: "Set an image slot of a theme from an https image_url (or image_base64). Converted to WebP <= 500 KB. credit and license are optional (where the image came from). kind background appends to the theme's backgrounds; other kinds replace that slot.",
+    description:
+      "Set an image slot of a theme from an https image_url (or image_base64). Converted to WebP <= 500 KB. credit and license are optional (where the image came from). kind background appends to the theme's backgrounds; other kinds replace that slot.",
     inputSchema: obj(
       {
         theme_id: uuidProp("Theme id"),
         slug: { type: "string" },
-        kind: { type: "string", enum: ["background", "hero", "corner", "footer", "divider"] },
+        kind: {
+          type: "string",
+          enum: ["background", "hero", "corner", "footer", "divider"],
+        },
         image_url: { type: "string" },
         image_base64: { type: "string" },
         credit: { type: "string", description: "Source / author (optional)" },
-        license: { type: "string", description: "License or permission (optional)" },
+        license: {
+          type: "string",
+          description: "License or permission (optional)",
+        },
         alt: { type: "string" },
       },
       ["kind"],
     ),
   },
-  { name: "admin_publish_theme", needs: "admin", description: "Publish a theme (refused when text/background contrast is below 4.5:1). Clans on Auto pick it up inside its schedule.", inputSchema: obj({ theme_id: uuidProp("Theme id"), slug: { type: "string" } }) },
-  { name: "admin_archive_theme", needs: "admin", description: "Archive a theme; clans fixed on it fall back to the default look.", inputSchema: obj({ theme_id: uuidProp("Theme id"), slug: { type: "string" }, ...dangerous }, ["confirm", "reason"]) },
-  { name: "admin_preview_theme", needs: "admin", description: "Which theme a clan on Auto would get on a given date (YYYY-MM-DD, default today), from published themes.", inputSchema: obj({ date: { type: "string" } }) },
+  {
+    name: "admin_publish_theme",
+    needs: "admin",
+    description:
+      "Publish a theme (refused when text/background contrast is below 4.5:1). Clans on Auto pick it up inside its schedule.",
+    inputSchema: obj({
+      theme_id: uuidProp("Theme id"),
+      slug: { type: "string" },
+    }),
+  },
+  {
+    name: "admin_archive_theme",
+    needs: "admin",
+    description:
+      "Archive a theme; clans fixed on it fall back to the default look.",
+    inputSchema: obj(
+      {
+        theme_id: uuidProp("Theme id"),
+        slug: { type: "string" },
+        ...dangerous,
+      },
+      ["confirm", "reason"],
+    ),
+  },
+  {
+    name: "admin_preview_theme",
+    needs: "admin",
+    description:
+      "Which theme a clan on Auto would get on a given date (YYYY-MM-DD, default today), from published themes.",
+    inputSchema: obj({ date: { type: "string" } }),
+  },
   {
     name: "admin_get_settings",
     needs: "admin",
-    description: "Platform settings (key/value). Pass key for one value, or omit to list all keys.",
+    description:
+      "Platform settings (key/value). Pass key for one value, or omit to list all keys.",
     inputSchema: obj({ key: { type: "string" } }),
   },
   {
     name: "admin_list_failed_notifications",
     needs: "admin",
-    description: "Recently failed email/push notifications from the platform stats.",
+    description:
+      "Recently failed email/push notifications from the platform stats.",
     inputSchema: obj({}),
   },
   {
     name: "admin_clear_failed_notification",
     needs: "admin",
     description: "Dismiss one failed-notification entry.",
-    inputSchema: obj({ notification_id: uuidProp("Failed notification id") }, ["notification_id"]),
+    inputSchema: obj({ notification_id: uuidProp("Failed notification id") }, [
+      "notification_id",
+    ]),
   },
-  { name: "admin_list_api_tokens", needs: "admin", description: "Every MCP token on the platform (never the secret): owner, clan, scope, expiry, last use.", inputSchema: obj({}) },
+  {
+    name: "admin_list_api_tokens",
+    needs: "admin",
+    description:
+      "Every MCP token on the platform (never the secret): owner, clan, scope, expiry, last use.",
+    inputSchema: obj({}),
+  },
   {
     name: "admin_revoke_api_token",
     needs: "admin",
-    description: "Revoke any MCP token immediately (use when a leak is suspected). You cannot revoke the token you are using.",
-    inputSchema: obj({ token_id: uuidProp("Token id from admin_list_api_tokens"), ...dangerous }, ["token_id", "confirm", "reason"]),
+    description:
+      "Revoke any MCP token immediately (use when a leak is suspected). You cannot revoke the token you are using.",
+    inputSchema: obj(
+      {
+        token_id: uuidProp("Token id from admin_list_api_tokens"),
+        ...dangerous,
+      },
+      ["token_id", "confirm", "reason"],
+    ),
   },
   // ─── Đại gia phả (cây gia phả chung của người Việt) ─────────────────────────────────────────────────────────────
   {
@@ -822,20 +1211,38 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_dgp_search",
     needs: "admin",
-    description: "Search people in the Dai gia pha by name (accent-insensitive). Returns ids, years, source flag. Always search before adding to avoid duplicates.",
-    inputSchema: obj({ q: { type: "string", description: "At least 2 characters" }, gender: { type: "string", enum: ["M", "F"] }, limit: { type: "integer", description: "1-50, default 20" } }, ["q"]),
+    description:
+      "Search people in the Dai gia pha by name (accent-insensitive). Returns ids, years, source flag. Always search before adding to avoid duplicates.",
+    inputSchema: obj(
+      {
+        q: { type: "string", description: "At least 2 characters" },
+        gender: { type: "string", enum: ["M", "F"] },
+        limit: { type: "integer", description: "1-50, default 20" },
+      },
+      ["q"],
+    ),
   },
   {
     name: "admin_dgp_tree",
     needs: "admin",
-    description: "Indented text tree around a person: ancestors (up) and descendants with spouses (down). Shows 🔒 locked, ⚠chưa nguồn (no source) and '+N con chưa hiện'.",
-    inputSchema: obj({ person_id: uuidProp("Person id (UUID) from admin_dgp_search / admin_dgp_overview"), up: { type: "integer", description: "0-8, default 2" }, down: { type: "integer", description: "0-8, default 3" } }, ["person_id"]),
+    description:
+      "Indented text tree around a person: ancestors (up) and descendants with spouses (down). Shows 🔒 locked, ⚠chưa nguồn (no source) and '+N con chưa hiện'.",
+    inputSchema: obj(
+      {
+        person_id: uuidProp(
+          "Person id (UUID) from admin_dgp_search / admin_dgp_overview",
+        ),
+        up: { type: "integer", description: "0-8, default 2" },
+        down: { type: "integer", description: "0-8, default 3" },
+      },
+      ["person_id"],
+    ),
   },
   {
     name: "admin_dgp_upsert",
     needs: "admin",
     description:
-      "BULK add/update people and relationships (up to 500 nodes). Each node has a stable `key` you choose (e.g. \"hb.lac-long-quan\"); re-running with the same key UPDATES instead of duplicating, so it is safe to resume. Links: `father`/`mother` (one each) and `spouses` take a key from this call, an earlier key, or a person id. Validations: gender M/F, father must be M and mother F, parent born before child, no cycles, one father/mother per child. Errors are reported per node/link; the rest still applies. Years must be 1–2100 (BCE years cannot be stored: leave years empty and put the era in `source`, e.g. \"ước 2879 TCN\"). Every historical person MUST carry a `source` (book/chapter). Legendary relations (e.g. Mỵ Châu ⚭ Trọng Thủy) must say so in `source`; do NOT invent parent-child links between unrelated dynasties — leave them as separate branches (they hang under the root as dashed branches). Created people are locked by default (lock=false to leave editable).",
+      'BULK add/update people and relationships (up to 500 nodes). Each node has a stable `key` you choose (e.g. "hb.lac-long-quan"); re-running with the same key UPDATES instead of duplicating, so it is safe to resume. Links: `father`/`mother` (one each) and `spouses` take a key from this call, an earlier key, or a person id. Validations: gender M/F, father must be M and mother F, parent born before child, no cycles, one father/mother per child. Errors are reported per node/link; the rest still applies. Years must be 1–2100 (BCE years cannot be stored: leave years empty and put the era in `source`, e.g. "ước 2879 TCN"). Every historical person MUST carry a `source` (book/chapter). Legendary relations (e.g. Mỵ Châu ⚭ Trọng Thủy) must say so in `source`; do NOT invent parent-child links between unrelated dynasties — leave them as separate branches (they hang under the root as dashed branches). Created people are locked by default (lock=false to leave editable).',
     inputSchema: obj(
       {
         nodes: {
@@ -843,21 +1250,50 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
           maxItems: 500,
           items: obj(
             {
-              key: { type: "string", description: "Stable unique key, ≤120 chars" },
-              name: { type: "string", description: "Required for new nodes, ≤120 chars, no links" },
-              gender: { type: "string", enum: ["M", "F"], description: "Required for new nodes" },
+              key: {
+                type: "string",
+                description: "Stable unique key, ≤120 chars",
+              },
+              name: {
+                type: "string",
+                description: "Required for new nodes, ≤120 chars, no links",
+              },
+              gender: {
+                type: "string",
+                enum: ["M", "F"],
+                description: "Required for new nodes",
+              },
               birth_year: { type: "integer", description: "1-2100" },
-              death_year: { type: "integer", description: "1-2100, not before birth_year" },
+              death_year: {
+                type: "integer",
+                description: "1-2100, not before birth_year",
+              },
               birth_place: { type: "string" },
-              source: { type: "string", description: "≤500 chars. Book / chapter / page; mark legend" },
-              father: { type: "string", description: "Key or person id (must be male)" },
-              mother: { type: "string", description: "Key or person id (must be female)" },
-              spouses: { type: "array", items: { type: "string" }, description: "Keys or person ids" },
+              source: {
+                type: "string",
+                description: "≤500 chars. Book / chapter / page; mark legend",
+              },
+              father: {
+                type: "string",
+                description: "Key or person id (must be male)",
+              },
+              mother: {
+                type: "string",
+                description: "Key or person id (must be female)",
+              },
+              spouses: {
+                type: "array",
+                items: { type: "string" },
+                description: "Keys or person ids",
+              },
             },
             ["key"],
           ),
         },
-        lock: { type: "boolean", description: "Lock created people (default true)" },
+        lock: {
+          type: "boolean",
+          description: "Lock created people (default true)",
+        },
       },
       ["nodes"],
     ),
@@ -865,82 +1301,201 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
   {
     name: "admin_dgp_edit",
     needs: "admin",
-    description: "Edit one person (full_name, gender, birth_year, death_year, birth_place, source, is_living). Recorded in the history with the reason; undoable in the app.",
-    inputSchema: obj({ person_id: uuidProp("Person id"), patch: { type: "object", description: "Fields to change; null clears a field" }, reason: { type: "string", description: "Why (≥3 chars when editing someone else's data)" } }, ["person_id", "patch"]),
+    description:
+      "Edit one person (full_name, gender, birth_year, death_year, birth_place, source, is_living). Recorded in the history with the reason; undoable in the app.",
+    inputSchema: obj(
+      {
+        person_id: uuidProp("Person id"),
+        patch: {
+          type: "object",
+          description: "Fields to change; null clears a field",
+        },
+        reason: {
+          type: "string",
+          description: "Why (≥3 chars when editing someone else's data)",
+        },
+      },
+      ["person_id", "patch"],
+    ),
   },
   {
     name: "admin_dgp_link",
     needs: "admin",
-    description: "Link two EXISTING people. kind=parent: a is the CHILD, b is the PARENT (father if male, mother if female). kind=spouse: a and b are spouses. Applied immediately for an admin. Refuses cycles, a second father/mother, a parent born after the child.",
-    inputSchema: obj({ kind: { type: "string", enum: ["parent", "spouse"] }, a: uuidProp("Child (parent link) or first spouse"), b: uuidProp("Parent (parent link) or second spouse"), note: { type: "string" } }, ["kind", "a", "b"]),
+    description:
+      "Link two EXISTING people. kind=parent: a is the CHILD, b is the PARENT (father if male, mother if female). kind=spouse: a and b are spouses. Applied immediately for an admin. Refuses cycles, a second father/mother, a parent born after the child.",
+    inputSchema: obj(
+      {
+        kind: { type: "string", enum: ["parent", "spouse"] },
+        a: uuidProp("Child (parent link) or first spouse"),
+        b: uuidProp("Parent (parent link) or second spouse"),
+        note: { type: "string" },
+      },
+      ["kind", "a", "b"],
+    ),
   },
   {
     name: "admin_dgp_unlink",
     needs: "admin",
-    description: "Remove a link: kind=father|mother removes that parent of person a; kind=spouse removes the marriage between a and b.",
-    inputSchema: obj({ kind: { type: "string", enum: ["father", "mother", "spouse"] }, a: uuidProp("Child (father/mother) or first spouse"), b: uuidProp("Second spouse (kind=spouse only)"), ...dangerous }, ["kind", "a", "confirm", "reason"]),
+    description:
+      "Remove a link: kind=father|mother removes that parent of person a; kind=spouse removes the marriage between a and b.",
+    inputSchema: obj(
+      {
+        kind: { type: "string", enum: ["father", "mother", "spouse"] },
+        a: uuidProp("Child (father/mother) or first spouse"),
+        b: uuidProp("Second spouse (kind=spouse only)"),
+        ...dangerous,
+      },
+      ["kind", "a", "confirm", "reason"],
+    ),
   },
   {
     name: "admin_dgp_delete",
     needs: "admin",
-    description: "Soft-delete one person. Refuses while the person still has children unless detach=true (which unlinks the children from this parent).",
-    inputSchema: obj({ person_id: uuidProp("Person id"), detach: { type: "boolean", description: "Unlink children first (default false)" }, ...dangerous }, ["person_id", "confirm", "reason"]),
+    description:
+      "Soft-delete one person. Refuses while the person still has children unless detach=true (which unlinks the children from this parent).",
+    inputSchema: obj(
+      {
+        person_id: uuidProp("Person id"),
+        detach: {
+          type: "boolean",
+          description: "Unlink children first (default false)",
+        },
+        ...dangerous,
+      },
+      ["person_id", "confirm", "reason"],
+    ),
   },
   {
     name: "admin_dgp_set_root",
     needs: "admin",
-    description: "Set the person the default tree is drawn from (the couple Lac Long Quan + Au Co: pass Lac Long Quan). person_id=null removes the root (the app falls back to a virtual root).",
-    inputSchema: obj({ person_id: { type: ["string", "null"], description: "Person id (UUID) or null" } }, ["person_id"]),
+    description:
+      "Set the person the default tree is drawn from (the couple Lac Long Quan + Au Co: pass Lac Long Quan). person_id=null removes the root (the app falls back to a virtual root).",
+    inputSchema: obj(
+      {
+        person_id: {
+          type: ["string", "null"],
+          description: "Person id (UUID) or null",
+        },
+      },
+      ["person_id"],
+    ),
+  },
+  {
+    name: "admin_dgp_set_roles",
+    needs: "admin",
+    description:
+      "Gán hoặc xoá vai trò cho tối đa 500 người trong Đại gia phả. Dùng id hoặc key, role=null để xoá. Kết quả báo lỗi theo từng mục.",
+    inputSchema: obj(
+      {
+        items: {
+          type: "array",
+          maxItems: 500,
+          items: {
+            type: "object",
+            properties: {
+              id: uuidProp("ID người trong Đại gia phả"),
+              key: {
+                type: "string",
+                description: "Khoá ổn định đã dùng khi nhập người",
+              },
+              role: { enum: [...PERSON_ROLE_CODES, null] },
+            },
+            required: ["role"],
+            oneOf: [{ required: ["id"] }, { required: ["key"] }],
+            additionalProperties: false,
+          },
+        },
+      },
+      ["items"],
+    ),
   },
   {
     name: "admin_dgp_lock",
     needs: "admin",
-    description: "Lock (or unlock) a person's facts: only trusted members and above can then change them. Locking requires a source.",
-    inputSchema: obj({ person_id: uuidProp("Person id"), locked: { type: "boolean", description: "Default true" } }, ["person_id"]),
+    description:
+      "Lock (or unlock) a person's facts: only trusted members and above can then change them. Locking requires a source.",
+    inputSchema: obj(
+      {
+        person_id: uuidProp("Person id"),
+        locked: { type: "boolean", description: "Default true" },
+      },
+      ["person_id"],
+    ),
   },
   {
     name: "admin_dgp_merge",
     needs: "admin",
-    description: "Merge a duplicate person into the one to keep (relationships move over; undoable in the app). A locked person must be the one kept. Refuses different gender or living status, or ancestor/descendant pairs.",
-    inputSchema: obj({ keep_id: uuidProp("Person to keep"), duplicate_id: uuidProp("Duplicate to merge in"), ...dangerous }, ["keep_id", "duplicate_id", "confirm", "reason"]),
+    description:
+      "Merge a duplicate person into the one to keep (relationships move over; undoable in the app). A locked person must be the one kept. Refuses different gender or living status, or ancestor/descendant pairs.",
+    inputSchema: obj(
+      {
+        keep_id: uuidProp("Person to keep"),
+        duplicate_id: uuidProp("Duplicate to merge in"),
+        ...dangerous,
+      },
+      ["keep_id", "duplicate_id", "confirm", "reason"],
+    ),
   },
   {
     name: "admin_dgp_import_clan",
     needs: "admin",
     description:
       "Copy a PUBLIC clan (visibility public + tree shown) into the Dai gia pha with NEW ids, linked to the clan directory (origin). Living people are skipped. Re-running only adds new people/links. Info is refreshed from the clan by admin_dgp_sync_clan (also nightly).",
-    inputSchema: obj({ clan_id: uuidProp("Clan id from admin_list_clans") }, ["clan_id"]),
+    inputSchema: obj({ clan_id: uuidProp("Clan id from admin_list_clans") }, [
+      "clan_id",
+    ]),
   },
   {
     name: "admin_dgp_sync_clan",
     needs: "admin",
-    description: "Refresh imported people's name/years/place from the clan directory; mark people removed from the clan; hide copies of clans that became private. Omit clan_id for all clans.",
+    description:
+      "Refresh imported people's name/years/place from the clan directory; mark people removed from the clan; hide copies of clans that became private. Omit clan_id for all clans.",
     inputSchema: obj({ clan_id: uuidProp("Clan id (optional)") }),
   },
   {
     name: "admin_dgp_queue",
     needs: "admin",
-    description: "Moderation queue of the Dai gia pha: reported or auto-hidden people with report counts.",
-    inputSchema: obj({ limit: { type: "integer", description: "1-50, default 20" }, offset: { type: "integer" } }),
+    description:
+      "Moderation queue of the Dai gia pha: reported or auto-hidden people with report counts.",
+    inputSchema: obj({
+      limit: { type: "integer", description: "1-50, default 20" },
+      offset: { type: "integer" },
+    }),
   },
   {
     name: "admin_dgp_resolve",
     needs: "admin",
-    description: "Resolve a queue item: hide (keep hidden), restore (show again) or dismiss (reports were wrong).",
-    inputSchema: obj({ person_id: uuidProp("Person id from admin_dgp_queue"), action: { type: "string", enum: ["hide", "restore", "dismiss"] } }, ["person_id", "action"]),
+    description:
+      "Resolve a queue item: hide (keep hidden), restore (show again) or dismiss (reports were wrong).",
+    inputSchema: obj(
+      {
+        person_id: uuidProp("Person id from admin_dgp_queue"),
+        action: { type: "string", enum: ["hide", "restore", "dismiss"] },
+      },
+      ["person_id", "action"],
+    ),
   },
   {
     name: "admin_audit_log",
     needs: "admin",
-    description: "Log of what admin MCP tokens did (tool, clan, arguments, result). Newest first.",
-    inputSchema: obj({ limit: { type: "integer", description: "1-100, default 30" }, tool: { type: "string", description: "Filter by exact tool name" } }),
+    description:
+      "Log of what admin MCP tokens did (tool, clan, arguments, result). Newest first.",
+    inputSchema: obj({
+      limit: { type: "integer", description: "1-100, default 30" },
+      tool: { type: "string", description: "Filter by exact tool name" },
+    }),
   },
 ];
 
 /** Danh sách tool một gói được thấy; token admin thấy tool theo dòng họ (kèm clan_id) và tool quản trị. */
 export function toolsForScope(scope: Scope): McpToolSpec[] {
   if (scope === "admin") {
-    return [...MCP_TOOLS.filter((t) => t.needs === "read" || t.needs === "write").map(withClanId), ...MCP_ADMIN_TOOLS];
+    return [
+      ...MCP_TOOLS.filter((t) => t.needs === "read" || t.needs === "write").map(
+        withClanId,
+      ),
+      ...MCP_ADMIN_TOOLS,
+    ];
   }
   return MCP_TOOLS.filter((t) => scopeAllows(scope, t.needs));
 }

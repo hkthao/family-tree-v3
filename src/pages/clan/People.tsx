@@ -1,3 +1,4 @@
+import { PersonRoleChips } from "@/components/PersonRoleChip";
 import {
   useMutation,
   useQuery,
@@ -651,7 +652,8 @@ export default function People() {
               </span>
               {/* Chỉ icon cho gọn — nhãn nằm ở title / aria-label. */}
               <div className="flex items-center gap-1.5">
-                <Button size="icon-sm"
+                <Button
+                  size="icon-sm"
                   variant="outline"
                   onClick={() => setBranchOpen(true)}
                   aria-label={t`Đổi chi / quản lý chi`}
@@ -659,7 +661,8 @@ export default function People() {
                 >
                   <IconGrid className="h-4 w-4" />
                 </Button>
-                <Button size="icon-sm"
+                <Button
+                  size="icon-sm"
                   variant="outline"
                   onClick={() => setAddrOpen(true)}
                   aria-label={t`Đặt nơi ở`}
@@ -667,7 +670,8 @@ export default function People() {
                 >
                   <IconMapPin className="h-4 w-4" />
                 </Button>
-                <Button size="icon-sm"
+                <Button
+                  size="icon-sm"
                   variant="destructive-outline"
                   disabled={bulkDeleteM.isPending}
                   aria-label={t`Xoá`}
@@ -709,7 +713,8 @@ export default function People() {
                 >
                   <IconTrash className="h-4 w-4" />
                 </Button>
-                <Button size="icon-sm"
+                <Button
+                  size="icon-sm"
                   variant="ghost"
                   onClick={() => setSelected(new Set())}
                   aria-label={t`Bỏ chọn`}
@@ -1127,14 +1132,12 @@ function PersonListItem({
             {/* Name line: các nút hành động nằm ở hàng riêng dưới đáy, không đè lên tên.
               Các dòng meta + cha/mẹ/vợ phía dưới full width → hiển thị
               được nhiều hơn vì copy button ko còn chiếm 1 cột bên phải. */}
-            <p className={`truncate font-medium ${community && community.total > 0 ? "pr-28" : ""}`}>
+            <p
+              className={`truncate font-medium ${community && community.total > 0 ? "pr-28" : ""}`}
+            >
               {person.full_name}
-              {person.is_root && (
-                <span className="ml-2 text-xs text-accent font-medium">
-                  {t`Thuỷ tổ`}
-                </span>
-              )}
             </p>
+            <PersonRoleChips isRoot={person.is_root} role={person.role} />
             <p className="text-sm text-muted-foreground">
               {metaBits.join(" · ")}
             </p>
@@ -1375,9 +1378,7 @@ function PersonGridCard({
           <p className="font-medium text-sm leading-tight truncate">
             {person.full_name}
           </p>
-          {person.is_root && (
-            <p className="text-xs text-accent font-medium mt-0.5">{t`Thuỷ tổ`}</p>
-          )}
+          <PersonRoleChips isRoot={person.is_root} role={person.role} />
           <p className="text-xs text-muted-foreground mt-1 truncate">
             {genderLabel(person.gender)}
             {life ? ` · ${life}` : ""}

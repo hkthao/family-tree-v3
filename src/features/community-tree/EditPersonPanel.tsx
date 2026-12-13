@@ -9,7 +9,7 @@ import { FormActions } from "@/components/ui/form-actions";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-import { communityErrorText, editPerson } from "./api";
+import { communityErrorText, editPerson, setRole } from "./api";
 import {
   PersonFormFields,
   valuesOfPerson,
@@ -41,12 +41,16 @@ function diff(p: CommunityPerson, v: PersonFormValues): PersonPatch {
 export function EditPersonPanel({
   person,
   needReason,
+  canSetRole,
+  role,
   onClose,
   onSaved,
 }: {
   person: CommunityPerson | null;
   /** Người khác tạo → bắt buộc lý do. */
   needReason: boolean;
+  canSetRole: boolean;
+  role: PersonFormValues["role"];
   onClose: () => void;
   onSaved: () => void;
 }) {
@@ -56,19 +60,21 @@ export function EditPersonPanel({
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    setValues(person ? valuesOfPerson(person) : null);
+    setValues(person ? valuesOfPerson({ ...person, role }) : null);
     setReason("");
-  }, [person]);
+  }, [person, role]);
 
   const patch = person && values ? diff(person, values) : {};
-  const changed = Object.keys(patch).length > 0;
+  const fieldsChanged = Object.keys(patch).length > 0;
+  const roleChanged = canSetRole && values != null && values.role !== role;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!person || !changed || busy) return;
+    if (!person || !values || (!fieldsChanged && !roleChanged) || busy) return;
     setBusy(true);
     try {
-      await editPerson(person.id, patch, reason.trim());
+      if (roleChanged) await setRole(person.id, values.role);
+      if (fieldsChanged) await editPerson(person.id, patch, reason.trim());
       toast.success("Đã lưu thay đổi.");
       onSaved();
       onClose();
@@ -92,6 +98,7 @@ export function EditPersonPanel({
             values={values}
             onChange={(p) => setValues((v) => (v ? { ...v, ...p } : v))}
             anchorName={null}
+            canSetRole={canSetRole}
             statusChoices={person.is_living ? ["dead", "living"] : []}
           />
           <div className="space-y-1.5">
@@ -119,7 +126,9 @@ export function EditPersonPanel({
             <Button
               type="submit"
               disabled={
-                busy || !changed || (needReason && reason.trim().length < 3)
+                busy ||
+                (!fieldsChanged && !roleChanged) ||
+                (fieldsChanged && needReason && reason.trim().length < 3)
               }
             >
               <IconCheck className="mr-1.5 h-4 w-4" />

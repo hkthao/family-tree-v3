@@ -14,6 +14,7 @@ export interface PersonRow {
   gender: "M" | "F";
   is_living: boolean;
   is_root: boolean;
+  role?: string | null;
   birth_date: string | null;
   birth_date_precision: DatePrecision | null;
   death_date: string | null;
@@ -84,7 +85,7 @@ export async function listPersons(
       ? client
           .from("persons_public_safe")
           .select(
-            "id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, photo_path",
+            "id, full_name, gender, is_living, is_root, role, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, photo_path",
             { count: "exact" },
           )
           .eq("clan_id", clanId)
@@ -92,7 +93,7 @@ export async function listPersons(
       : client
           .from("persons")
           .select(
-            "id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, photo_path, created_at, updated_at, birth_place, burial_place, death_anniv_lunar_month, death_anniv_lunar_day",
+            "id, full_name, gender, is_living, is_root, role, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, photo_path, created_at, updated_at, birth_place, burial_place, death_anniv_lunar_month, death_anniv_lunar_day",
             { count: "exact" },
           )
           .eq("clan_id", clanId)
@@ -206,6 +207,7 @@ export interface CreatePersonInput {
   gender: "M" | "F";
   is_living?: boolean;
   is_root?: boolean;
+  role?: string | null;
   birth_date?: string | null;
   birth_date_precision?: DatePrecision | null;
   death_date?: string | null;
@@ -260,6 +262,7 @@ export async function createPerson(
       gender: input.gender,
       is_living: input.is_living ?? true,
       is_root: input.is_root ?? false,
+      ...(input.role !== undefined ? { role: input.role } : {}),
       birth_date: input.birth_date ?? null,
       birth_date_precision:
         input.birth_date_precision ?? (input.birth_date ? "day" : null),
@@ -328,7 +331,7 @@ export interface PersonDetail extends PersonRow {
 // todo_excluded, no full_name_unaccent). Used when reading on
 // behalf of a non-member of a public clan.
 const DETAIL_COLS_SAFE =
-  "id, clan_id, full_name, gender, is_living, is_root, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, courtesy_name, posthumous_name, nickname, bio, birth_place, burial_place, photo_path, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, death_anniv_lunar_month, death_anniv_lunar_day, birth_order, lifespan_years";
+  "id, clan_id, full_name, gender, is_living, is_root, role, birth_date, birth_date_precision, death_date, death_date_precision, generation, branch_id, courtesy_name, posthumous_name, nickname, bio, birth_place, burial_place, photo_path, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, death_anniv_lunar_month, death_anniv_lunar_day, birth_order, lifespan_years";
 // Raw table adds member-only columns (todo_excluded).
 const DETAIL_COLS = `${DETAIL_COLS_SAFE}, todo_excluded, education, occupation, death_circumstance`;
 
@@ -372,6 +375,7 @@ export interface UpdatePersonInput {
   gender?: "M" | "F";
   is_living?: boolean;
   is_root?: boolean;
+  role?: string | null;
   birth_date?: string | null;
   birth_date_precision?: DatePrecision | null;
   /** "circa" = ước chừng (vd. năm sinh suy ra theo quy tắc gia phả học). */
@@ -528,10 +532,18 @@ export async function previewDeletePersons(
   client: Client = defaultClient,
 ): Promise<DeletePersonsPreview> {
   if (ids.length === 0) {
-    return { total: 0, includes_root: false, orphaned_children: 0, parents_with_children_left: 0 };
+    return {
+      total: 0,
+      includes_root: false,
+      orphaned_children: 0,
+      parents_with_children_left: 0,
+    };
   }
   // Danh sách dài đi trong thân yêu cầu (RPC), không bị giới hạn độ dài địa chỉ như `.in()`.
-  const { data, error } = await client.rpc("preview_delete_persons", { p_clan: clanId, p_ids: ids });
+  const { data, error } = await client.rpc("preview_delete_persons", {
+    p_clan: clanId,
+    p_ids: ids,
+  });
   if (error) throw new Error(error.message);
   return data as unknown as DeletePersonsPreview;
 }
@@ -553,7 +565,10 @@ export async function deletePersonsBulk(
   let deleted = 0;
   for (let i = 0; i < unique.length; i += BULK_DELETE_CHUNK) {
     const chunk = unique.slice(i, i + BULK_DELETE_CHUNK);
-    const { data, error } = await client.rpc("delete_persons_bulk", { p_clan: clanId, p_ids: chunk });
+    const { data, error } = await client.rpc("delete_persons_bulk", {
+      p_clan: clanId,
+      p_ids: chunk,
+    });
     if (error) throw new Error(error.message);
     deleted += (data as number) ?? 0;
     opts.onProgress?.(Math.min(i + chunk.length, unique.length), unique.length);

@@ -1,3 +1,5 @@
+import { drawPersonRole } from "@/lib/tree/personRoleCard";
+import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -34,11 +36,7 @@ import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { useTreeExpansion } from "@/lib/tree/expandView";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import { useFanPrefs } from "@/lib/tree/useFanPrefs";
-import {
-  applyCardColor,
-  cardRole,
-  linkColor,
-} from "@/lib/tree/cardColors";
+import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { pickDefaultFocal, toFamilyChart } from "@/lib/familyChartAdapter";
@@ -213,8 +211,16 @@ export function ShareTree({
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).
   const prefs = useTreeViewPrefs();
   const fanPrefs = useFanPrefs();
-  const { cardLayout, cardAvatar, cardFrame, nameFont, backdrop, avatarStyle, cardColors, linkMode } =
-    prefs;
+  const {
+    cardLayout,
+    cardAvatar,
+    cardFrame,
+    nameFont,
+    backdrop,
+    avatarStyle,
+    cardColors,
+    linkMode,
+  } = prefs;
 
   // Pick a default focal synchronously the moment data lands — using
   // a setState-inside-render guard (only fires once) instead of an
@@ -228,6 +234,7 @@ export function ShareTree({
         gender: p.gender,
         is_living: p.is_living,
         is_root: p.is_root,
+        role: p.role,
         birth_date: p.birth_date,
         death_date: p.death_date,
         generation: p.generation,
@@ -251,6 +258,7 @@ export function ShareTree({
         gender: p.gender,
         is_living: p.is_living,
         is_root: p.is_root,
+        role: p.role,
         birth_order: p.birth_order,
         birth_date: p.birth_date,
         death_date: p.death_date,
@@ -274,6 +282,7 @@ export function ShareTree({
         gender: p.gender,
         is_living: p.is_living,
         is_root: p.is_root,
+        role: p.role,
         birth_date: p.birth_date,
         death_date: p.death_date,
         generation: p.generation,
@@ -378,7 +387,11 @@ export function ShareTree({
           { showAvatar: cardAvatar },
         );
         const CW = tall ? tm.w : 220;
-        const CH = tall ? tm.h : 64;
+        const hasChips = chartData.some(
+          ({ data: { is_root, role } }) => is_root || isPersonRole(role),
+        );
+        const chipSpace = hasChips ? (tall ? 17 : 10) : 0;
+        const CH = (tall ? tm.h : 64) + chipSpace;
         card
           ?.setCardDisplay([
             (d) =>
@@ -389,7 +402,7 @@ export function ShareTree({
             tall
               ? {
                   w: tm.w,
-                  h: tm.h,
+                  h: CH,
                   text_x: tm.textX,
                   text_y: tm.nameTop,
                   img_w: 50,
@@ -399,7 +412,7 @@ export function ShareTree({
                 }
               : {
                   w: 220,
-                  h: 64,
+                  h: CH,
                   text_x: 64,
                   text_y: 18,
                   img_w: 50,
@@ -412,10 +425,22 @@ export function ShareTree({
             const datum = d.data as DatumNode | undefined;
             const fields = datum?.data ?? {};
             if (!(fields["is_ghost"] === true)) {
-              applyCardColor(this, cardColors, cardRole(fields["gender"] as string | undefined, !!datum?.id && !blood.has(datum.id)));
+              applyCardColor(
+                this,
+                cardColors,
+                cardRole(
+                  fields["gender"] as string | undefined,
+                  !!datum?.id && !blood.has(datum.id),
+                ),
+              );
             }
             // "+N": còn N người thân chưa hiện (chỉ khi đang dùng "Mở rộng nhánh").
-            applyMoreBadge(this, showMore ? Number(fields["hidden_more"] ?? 0) : 0, CW, CH);
+            applyMoreBadge(
+              this,
+              showMore ? Number(fields["hidden_more"] ?? 0) : 0,
+              CW,
+              CH,
+            );
 
             const tspans = this.querySelectorAll<SVGTSpanElement>(
               ".card-text text tspan",
@@ -494,6 +519,27 @@ export function ShareTree({
               }
             }
 
+            const hasRoleChips = drawPersonRole(
+              this,
+              fields["role"],
+              CW,
+              tall,
+              cardAvatar,
+              fields["is_root"] === true,
+            );
+            const textGroup = this.querySelector<SVGGElement>(".card-text");
+            const doubleChip =
+              fields["is_root"] === true && isPersonRole(fields["role"]);
+            if (textGroup)
+              textGroup.style.translate = hasRoleChips
+                ? tall
+                  ? doubleChip
+                    ? "0 17px"
+                    : ""
+                  : "0 10px"
+                : "";
+            const moveBadges = hasRoleChips && (!tall || !cardAvatar);
+            const badgeY = moveBadges ? CH - 23 : 6;
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
               this.querySelector(".gen-badge")?.remove();
@@ -503,12 +549,12 @@ export function ShareTree({
               );
               badge.setAttribute("class", "gen-badge");
               badge.innerHTML = `
-                <rect x="${CW - 30}" y="6" width="24" height="18" rx="2"
+                <rect x="${CW - 30}" y="${badgeY}" width="24" height="18" rx="2"
                       fill="#7A2E2E" />
-                <rect class="seal-in" x="${CW - 28}" y="8" width="20" height="14"
+                <rect class="seal-in" x="${CW - 28}" y="${badgeY + 2}" width="20" height="14"
                       rx="1" fill="none" stroke="#F2D68A" stroke-width="0.8"
                       opacity="0.75" />
-                <text x="${CW - 18}" y="18.5" text-anchor="middle"
+                <text x="${CW - 18}" y="${badgeY + 12.5}" text-anchor="middle"
                       fill="#FFFFFF" font-size="10" font-weight="700"
                       style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
                   ${gen - (data?.generation_offset ?? 0)}
@@ -516,7 +562,6 @@ export function ShareTree({
                 <title>${t`Đời ${gen - (data?.generation_offset ?? 0)}`}</title>`;
               this.querySelector(".card-body")?.appendChild(badge);
             }
-
           });
 
         built.setTransitionTime(200);
@@ -567,7 +612,11 @@ export function ShareTree({
               if (!d) return;
               let color = MARRIAGE;
               if (!d.spouse) {
-                const parents = Array.isArray(d.source) ? d.source : Array.isArray(d.target) ? d.target : [];
+                const parents = Array.isArray(d.source)
+                  ? d.source
+                  : Array.isArray(d.target)
+                    ? d.target
+                    : [];
                 const child = Array.isArray(d.source) ? d.target : d.source;
                 const gender = (
                   child as { data?: { data?: { gender?: string } } } | undefined
@@ -576,7 +625,12 @@ export function ShareTree({
                   .map((x) => x?.data?.id ?? "")
                   .sort()
                   .join("+");
-                color = linkColor({ mode: linkMode, dark, childGender: gender, familyKey });
+                color = linkColor({
+                  mode: linkMode,
+                  dark,
+                  childGender: gender,
+                  familyKey,
+                });
               }
               p.style.stroke = color;
             });

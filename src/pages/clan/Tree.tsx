@@ -1,3 +1,5 @@
+import { drawPersonRole } from "@/lib/tree/personRoleCard";
+import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { useTreeExpansion } from "@/lib/tree/expandView";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
@@ -781,7 +783,12 @@ export default function Tree() {
         // phần dôi ra chia đều quanh khối tên, năm vẫn nằm đáy thẻ.
         const tallH = Math.max(tallContentH, Math.round(cardW * 1.55));
         const tallSlack = tallH - tallContentH;
-        const cardH = tall ? tallH : showDeceasedDetails ? 74 : 64;
+        const hasChips = chartData.some(
+          ({ data: { is_root, role } }) => is_root || isPersonRole(role),
+        );
+        const chipSpace = hasChips ? (tall ? 17 : 10) : 0;
+        const cardH =
+          (tall ? tallH : showDeceasedDetails ? 74 : 64) + chipSpace;
         const imgX = tall ? (cardW - 50) / 2 : 8;
         const imgY = tall ? 8 : showDeceasedDetails ? 12 : 7;
         const textX = tall ? cardW / 2 : 64;
@@ -1146,6 +1153,27 @@ export default function Tree() {
             // Generation badge — small pill in the top-right corner.
             // DB lưu generation thực (1-based); trừ clan.generation_offset
             // khi render để tôn trọng cài đặt "Thủy tổ là Đời 0".
+            const hasRoleChips = drawPersonRole(
+              this,
+              fields["role"],
+              cardW,
+              tall,
+              cardAvatar,
+              fields["is_root"] === true,
+            );
+            const textGroup = this.querySelector<SVGGElement>(".card-text");
+            const doubleChip =
+              fields["is_root"] === true && isPersonRole(fields["role"]);
+            if (textGroup)
+              textGroup.style.translate = hasRoleChips
+                ? tall
+                  ? doubleChip
+                    ? "0 17px"
+                    : ""
+                  : "0 10px"
+                : "";
+            const moveBadges = hasRoleChips && (!tall || !cardAvatar);
+            const badgeY = moveBadges ? cardH - 23 : 6;
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
               this.querySelector(".gen-badge")?.remove();
@@ -1159,12 +1187,12 @@ export default function Tree() {
               // Dạng triện đỏ (con dấu sơn): khối vuông bo nhẹ, viền chỉ trong, chữ serif.
               const gx = tall ? cardW - 30 : cardW - 42;
               badge.innerHTML = `
-                <rect x="${gx}" y="6" width="24" height="18" rx="2"
+                <rect x="${gx}" y="${badgeY}" width="24" height="18" rx="2"
                       fill="#7A2E2E" />
-                <rect class="seal-in" x="${gx + 2}" y="8" width="20" height="14"
+                <rect class="seal-in" x="${gx + 2}" y="${badgeY + 2}" width="20" height="14"
                       rx="1" fill="none" stroke="#F2D68A" stroke-width="0.8"
                       opacity="0.75" />
-                <text x="${gx + 12}" y="18.5" text-anchor="middle"
+                <text x="${gx + 12}" y="${badgeY + 12.5}" text-anchor="middle"
                       fill="#FFFFFF" font-size="10" font-weight="700"
                       style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
                   ${gen - clan.generation_offset}
@@ -1188,9 +1216,9 @@ export default function Tree() {
               inlaw.setAttribute("class", "inlaw-badge");
               const ix = tall ? 16 : cardW - 55;
               inlaw.innerHTML = `
-                <circle cx="${ix}" cy="15" r="9" fill="#B8862A"
+                <circle cx="${ix}" cy="${badgeY + 9}" r="9" fill="#B8862A"
                         stroke="#FBF7F0" stroke-width="1" />
-                <text x="${ix}" y="19" text-anchor="middle"
+                <text x="${ix}" y="${badgeY + 13}" text-anchor="middle"
                       fill="#FFFFFF" font-size="12" font-weight="700">↔</text>
                 <title>${t`Liên kết — bấm để xem`}</title>`;
               inlaw.style.cursor = "pointer";
@@ -1679,30 +1707,33 @@ export default function Tree() {
       {mode !== "folder" &&
         mode !== "fan" &&
         !(mode === "2d" && view === "lineage") && (
-        // Icon + MỘT đoạn chữ chảy liền (không flex-wrap từng mảnh — mảnh "Tuỳ chọn" bị đẩy xuống dòng riêng).
-        <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
-          <IconLayers className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="min-w-0">
-            {depth === 0
-              ? t`Đang hiển thị tất cả các đời.`
-              : t`Đang hiển thị ${depth} đời quanh người làm tâm.`}
-            {depth !== 0 && (
-              <>
-                {" "}
-                {t`Muốn xem thêm, mở`}{" "}
-                <button
-                  type="button"
-                  onClick={() => setShowOpts(true)}
-                  className="inline font-medium text-primary underline-offset-2 hover:underline"
-                >
-                  {t`Tuỳ chọn`}
-                </button>
-                .
-              </>
-            )}
-          </span>
-        </p>
-      )}
+          // Icon + MỘT đoạn chữ chảy liền (không flex-wrap từng mảnh — mảnh "Tuỳ chọn" bị đẩy xuống dòng riêng).
+          <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
+            <IconLayers
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="min-w-0">
+              {depth === 0
+                ? t`Đang hiển thị tất cả các đời.`
+                : t`Đang hiển thị ${depth} đời quanh người làm tâm.`}
+              {depth !== 0 && (
+                <>
+                  {" "}
+                  {t`Muốn xem thêm, mở`}{" "}
+                  <button
+                    type="button"
+                    onClick={() => setShowOpts(true)}
+                    className="inline font-medium text-primary underline-offset-2 hover:underline"
+                  >
+                    {t`Tuỳ chọn`}
+                  </button>
+                  .
+                </>
+              )}
+            </span>
+          </p>
+        )}
 
       {mode === "folder" ? (
         // KHÔNG hiện ô "đặt người trung tâm" ở đây: cây thư mục đi từ

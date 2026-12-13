@@ -6,6 +6,7 @@ export interface ShareViewPerson {
   gender: "M" | "F";
   is_living: boolean;
   is_root: boolean;
+  role?: string | null;
   generation: number | null;
   branch_id: string | null;
   birth_family_id: string | null;
@@ -163,7 +164,12 @@ export interface ShareViewCommunity {
   can_contribute: boolean;
   /** Tên người nhận của link mời góp ("Bác Ba") — để chào. */
   recipient_label: string | null;
-  stats: { visits_total: number; visits_week: number; contributors: number; memories: number } | null;
+  stats: {
+    visits_total: number;
+    visits_week: number;
+    contributors: number;
+    memories: number;
+  } | null;
   memories: ShareViewMemory[];
   questions?: ShareViewQuestion[];
 }
@@ -180,8 +186,19 @@ export interface ShareViewSections {
     ancestor_anniversary: string | null;
     chief_name: string | null;
   };
-  board?: { id: string; type: string; title: string | null; excerpt: string; pinned: boolean; created_at: string }[];
-  map?: { people: Record<string, number>; graves: Record<string, number>; province_names: Record<string, string> };
+  board?: {
+    id: string;
+    type: string;
+    title: string | null;
+    excerpt: string;
+    pinned: boolean;
+    created_at: string;
+  }[];
+  map?: {
+    people: Record<string, number>;
+    graves: Record<string, number>;
+    province_names: Record<string, string>;
+  };
   heritage?: {
     id: string;
     category: string;
@@ -213,7 +230,11 @@ export interface ShareViewSections {
     description: string | null;
     cols: number;
     slots: number;
-    tiles: { position: number; caption: string | null; photo_url: string | null }[];
+    tiles: {
+      position: number;
+      caption: string | null;
+      photo_url: string | null;
+    }[];
   };
 }
 
@@ -262,7 +283,9 @@ export interface ShareViewPayload {
  * has verify_jwt = false.
  */
 export async function fetchShareView(token: string): Promise<ShareViewPayload> {
-  return fetchShareViewQuery(`token=${encodeURIComponent(token)}${await visitParam(`t:${token}`)}`);
+  return fetchShareViewQuery(
+    `token=${encodeURIComponent(token)}${await visitParam(`t:${token}`)}`,
+  );
 }
 
 /**
@@ -290,7 +313,9 @@ async function visitParam(key: string): Promise<string> {
 export async function fetchPublicClanView(
   clanId: string,
 ): Promise<ShareViewPayload> {
-  return fetchShareViewQuery(`clan=${encodeURIComponent(clanId)}${await visitParam(`c:${clanId}`)}`);
+  return fetchShareViewQuery(
+    `clan=${encodeURIComponent(clanId)}${await visitParam(`c:${clanId}`)}`,
+  );
 }
 
 async function fetchShareViewQuery(qs: string): Promise<ShareViewPayload> {
@@ -310,9 +335,7 @@ async function fetchShareViewQuery(qs: string): Promise<ShareViewPayload> {
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(
-      body.error ?? `share-view error (${res.status})`,
-    );
+    throw new Error(body.error ?? `share-view error (${res.status})`);
   }
   const payload = (await res.json()) as ShareViewPayload;
   // The function returns photo_url as a path-only string (no origin),
@@ -331,13 +354,19 @@ async function fetchShareViewQuery(qs: string): Promise<ShareViewPayload> {
       photo_urls: rp.photo_urls.map(fixUrl),
     })),
     resting_place: payload.resting_place
-      ? { ...payload.resting_place, photo_urls: payload.resting_place.photo_urls.map(fixUrl) }
+      ? {
+          ...payload.resting_place,
+          photo_urls: payload.resting_place.photo_urls.map(fixUrl),
+        }
       : undefined,
     heritage_item: payload.heritage_item
       ? {
           ...payload.heritage_item,
           photo_urls: payload.heritage_item.photo_urls.map(fixUrl),
-          audios: payload.heritage_item.audios.map((a) => ({ ...a, url: fixUrl(a.url) })),
+          audios: payload.heritage_item.audios.map((a) => ({
+            ...a,
+            url: fixUrl(a.url),
+          })),
           // Video là link ngoài (YouTube/file) — giữ nguyên, không prefix base.
           videos: payload.heritage_item.videos ?? [],
         }
@@ -345,11 +374,17 @@ async function fetchShareViewQuery(qs: string): Promise<ShareViewPayload> {
     sections: payload.sections
       ? {
           ...payload.sections,
-          heritage: payload.sections.heritage?.map((h) => ({ ...h, photo_url: h.photo_url ? fixUrl(h.photo_url) : null })),
+          heritage: payload.sections.heritage?.map((h) => ({
+            ...h,
+            photo_url: h.photo_url ? fixUrl(h.photo_url) : null,
+          })),
           mosaic: payload.sections.mosaic
             ? {
                 ...payload.sections.mosaic,
-                tiles: payload.sections.mosaic.tiles.map((t) => ({ ...t, photo_url: t.photo_url ? fixUrl(t.photo_url) : null })),
+                tiles: payload.sections.mosaic.tiles.map((t) => ({
+                  ...t,
+                  photo_url: t.photo_url ? fixUrl(t.photo_url) : null,
+                })),
               }
             : undefined,
         }

@@ -39,8 +39,11 @@ const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 /** Scope của link xem được cả cây (trang dòng họ dùng được): xem cây thường và link mời góp. */
 const SITE_SCOPES = ["tree_view", "contribute"];
-const CARD_IMAGE_BASE = Deno.env.get("CARD_IMAGE_BASE") ?? `${Deno.env.get("SUPABASE_URL")}/storage/v1/object/public/card-shares`;
-const shareCard = (clanRow: unknown) => buildShareCard(clanRow, CARD_IMAGE_BASE);
+const CARD_IMAGE_BASE =
+  Deno.env.get("CARD_IMAGE_BASE") ??
+  `${Deno.env.get("SUPABASE_URL")}/storage/v1/object/public/card-shares`;
+const shareCard = (clanRow: unknown) =>
+  buildShareCard(clanRow, CARD_IMAGE_BASE);
 
 const RATE_PER_MINUTE = 60;
 /** Hệ số nhân trần khi IP khách không định danh được (bộ đếm dùng chung toàn hệ thống). */
@@ -76,6 +79,7 @@ interface PersonRow {
   gender: "M" | "F";
   is_living: boolean;
   is_root: boolean;
+  role?: string | null;
   generation: number | null;
   branch_id: string | null;
   birth_family_id: string | null;
@@ -185,13 +189,21 @@ Deno.serve(async (req) => {
   // Vì vậy từ đây coi chúng là tree_view, không giới hạn cây con và không còn payload riêng cho QR.
   const LANDING_SCOPES = ["single_person", "resting_place", "heritage_item"];
   const link = LANDING_SCOPES.includes(access.link.scope)
-    ? { ...access.link, scope: "tree_view", root_person_id: null, root_resting_place_id: null, root_heritage_item_id: null }
+    ? {
+        ...access.link,
+        scope: "tree_view",
+        root_person_id: null,
+        root_resting_place_id: null,
+        root_heritage_item_id: null,
+      }
     : access.link;
 
   // ---- 2b. Fetch clan-level toggles that affect masking + display ----
   const { data: clanRow } = await sb
     .from("clans")
-    .select("name, description, hide_photos_in_share, share_show_living, season_theme, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at")
+    .select(
+      "name, description, hide_photos_in_share, share_show_living, season_theme, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at",
+    )
     .eq("id", link.clan_id)
     .maybeSingle();
   const hidePhotos = !!clanRow?.hide_photos_in_share;
@@ -236,7 +248,7 @@ Deno.serve(async (req) => {
 
   // ---- 3. Fetch persons + families ----
   const personSelect =
-    "id, full_name, gender, is_living, is_root, generation, branch_id, birth_family_id, birth_order, birth_date, birth_date_precision, death_date, death_date_precision, photo_path, courtesy_name, posthumous_name, nickname, birth_place, burial_place, bio, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, death_anniv_lunar_month, death_anniv_lunar_day";
+    "id, full_name, gender, is_living, is_root, role, generation, branch_id, birth_family_id, birth_order, birth_date, birth_date_precision, death_date, death_date_precision, photo_path, courtesy_name, posthumous_name, nickname, birth_place, burial_place, bio, birth_lunar_year, birth_lunar_month, birth_lunar_day, death_lunar_year, death_lunar_month, death_lunar_day, death_anniv_lunar_month, death_anniv_lunar_day";
   // Phân trang: PostgREST cắt âm thầm ở max_rows (1000) nên họ đông hơn sẽ mất người ở cây chia sẻ (paging.ts).
   const { data: persons, error: pErr } = await fetchAllRows((a, b) =>
     sb
@@ -391,6 +403,7 @@ Deno.serve(async (req) => {
       gender: p.gender,
       is_living: false,
       is_root: p.is_root,
+      role: p.role,
       generation: p.generation,
       branch_id: p.branch_id,
       birth_family_id: p.birth_family_id,
@@ -660,7 +673,9 @@ Deno.serve(async (req) => {
   return json({
     clan_id: link.clan_id,
     clan_name: clanName,
-    share_card: SITE_SCOPES.includes(link.scope) ? shareCard(clanRow) : undefined,
+    share_card: SITE_SCOPES.includes(link.scope)
+      ? shareCard(clanRow)
+      : undefined,
     root_person_id: link.root_person_id,
     sections: shareSections,
     community: {
@@ -678,8 +693,14 @@ Deno.serve(async (req) => {
     generation_offset: generationOffset,
     share_show_living: showLiving,
     // season_theme giữ lại một bản phát hành để bản app cũ (chưa cập nhật) vẫn đúng.
-    season_theme: clanRow?.season_theme === "off" || clanRow?.season_theme === "tet" ? clanRow.season_theme : "auto",
-    theme_mode: clanRow?.theme_mode === "off" || clanRow?.theme_mode === "fixed" ? clanRow.theme_mode : "auto",
+    season_theme:
+      clanRow?.season_theme === "off" || clanRow?.season_theme === "tet"
+        ? clanRow.season_theme
+        : "auto",
+    theme_mode:
+      clanRow?.theme_mode === "off" || clanRow?.theme_mode === "fixed"
+        ? clanRow.theme_mode
+        : "auto",
     theme_id: clanRow?.theme_id ?? null,
     persons: masked,
     families: scopedFamilies,
