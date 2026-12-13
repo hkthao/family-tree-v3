@@ -8,6 +8,7 @@ export function drawPersonRole(
   tall: boolean,
   avatar: boolean,
   isRoot = false,
+  topOffset = 0,
 ) {
   card.querySelectorAll(".person-role-chip").forEach((chip) => chip.remove());
   const body = card.querySelector(".card-body");
@@ -31,7 +32,7 @@ export function drawPersonRole(
     const labelNode = document.createElementNS(ns, "text");
     const badgeWidth = widths[index];
     const x = tall ? (width - badgeWidth) / 2 : rightX;
-    const y = (tall && avatar ? 58 : 6) + (tall ? index * 17 : 0);
+    const y = (tall && avatar ? 58 : 6 + topOffset) + (tall ? index * 17 : 0);
     rightX += badgeWidth + 4;
 
     group.setAttribute("class", `person-role-chip ${CHIP_TONE_CLASS[tone]}`);
