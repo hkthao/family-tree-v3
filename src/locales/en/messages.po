@@ -9059,6 +9059,7 @@ msgstr "clans"
 
 #: src/components/ApiTokenPanels.tsx
 #: src/components/ApiTokenPanels.tsx
+#: src/features/community-tree/CommunityChart.tsx
 #: src/lib/adminScreens.tsx
 #: src/lib/queries/customs.ts
 #: src/lib/queries/global-search.ts
@@ -11692,6 +11693,10 @@ msgstr "Paper size: {0} × {1} cm (at most 500 cm per side)."
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Khổ thiệp"
 msgstr "Card size"
+
+#: src/features/community-tree/CommunityChart.tsx
+msgid "Khoa bảng"
+msgstr "Scholar-officials"
 
 #: src/lib/timeline/eras.ts
 msgid "Khoa cử, bia tiến sĩ"
@@ -17460,6 +17465,7 @@ msgstr "Clan fund"
 msgid "Quỹ họ"
 msgstr "Clan fund"
 
+#: src/features/community-tree/CommunityChart.tsx
 #: src/lib/queries/historical.ts
 msgid "Quý tộc"
 msgstr "Nobility"
@@ -19244,6 +19250,7 @@ msgstr "members"
 
 #: src/components/ClanStatsPanel.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
+#: src/features/community-tree/CommunityChart.tsx
 #: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Memories.tsx
@@ -19341,8 +19348,8 @@ msgid "Thẻ"
 msgstr "Cards"
 
 #: src/features/community-tree/CommunityChart.tsx
-msgid "Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để nhảy tới."
-msgstr "Cards marked “Dynasty,” such as the Trần dynasty, are timeline markers. Use Options › Eras to jump to one."
+msgid "Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc thời gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để nhảy tới."
+msgstr "Cards with a chip (Dynasty, Scholar-officials, Military…) are only time markers, not parent–child links. Open Options › Era to jump to one."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Thẻ ghi chú bên cạnh mốc trên poster. Chọn một thời đại để điền sẵn, rồi sửa tự do."
@@ -19351,6 +19358,11 @@ msgstr "The note card beside a milestone on the poster. Pick an era to pre-fill 
 #: src/lib/relations.ts
 msgid "thế hệ thứ {level}"
 msgstr "generation {level}"
+
+#. placeholder {0}: e.century
+#: src/features/community-tree/toF3.ts
+msgid "Thế kỷ {0}"
+msgstr "{0} century"
 
 #: src/lib/timeline/computeClanTimeline.ts
 msgid "Thế kỷ {c}"
@@ -21715,6 +21727,7 @@ msgid "Triển lãm tối"
 msgstr "Dark exhibition"
 
 #: src/features/community-tree/CommunityChart.tsx
+#: src/features/community-tree/CommunityChart.tsx
 msgid "Triều đại"
 msgstr "Dynasty"
 
@@ -22924,6 +22937,7 @@ msgstr "spouses"
 msgid "Vợ chồng"
 msgstr "Spouses"
 
+#: src/features/community-tree/CommunityChart.tsx
 #: src/lib/queries/historical.ts
 msgid "Võ tướng"
 msgstr "Military general"

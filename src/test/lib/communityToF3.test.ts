@@ -5,12 +5,14 @@ import {
   mergeF3,
   isEraId,
   mergeWindows,
+  eraAxis,
   rootEraData,
   rootViewData,
   toF3,
   VIRTUAL_ROOT_ID,
   virtualRootData,
 } from "@/features/community-tree/toF3";
+import type { CommunityEra } from "@/features/community-tree/types";
 import type {
   CommunityPerson,
   CommunityWindow,
@@ -302,6 +304,29 @@ describe("rootViewData — cặp gốc + nhánh độc lập treo nét đứt", 
     expect(
       d.find((x) => x.id === "ac")!.data["unlinked" as never],
     ).toBeUndefined();
+  });
+});
+
+describe("eraAxis — họ cùng thời đứng cạnh nhau", () => {
+  const item = (key: string, start_year: number, end_year: number | null, category = "royal", century: string | null = null) =>
+    ({ key, clan_id: key, name: key, category, start_year, end_year, century, total: 1, heads: [] }) as CommunityEra;
+
+  it("triều nối tiếp xếp dọc; triều và dòng họ cùng thời đứng cạnh dưới triều đang trị vì", () => {
+    const { parentOf } = eraAxis([
+      item("ly", 1009, 1225),
+      item("tran", 1225, 1400),
+      item("ho", 1400, 1407),
+      item("le", 1428, 1789),
+      item("mac", 1527, 1677),
+      item("ngo-thi", 1601, null, "official", "XVII"),
+      item("tayson", 1771, 1802),
+    ]);
+    expect(Object.fromEntries(parentOf)).toEqual({ tran: "ly", ho: "tran", le: "ho", mac: "le", "ngo-thi": "le", tayson: "le" });
+  });
+
+  it("mốc chỉ biết thế kỷ so bằng giữa thế kỷ; họ không phải hoàng tộc đứng cạnh, không nằm trên trục", () => {
+    const { parentOf } = eraAxis([item("ho", 1400, 1407), item("nguyen-huy", 1401, null, "official", "XV"), item("le", 1428, 1789)]);
+    expect(Object.fromEntries(parentOf)).toEqual({ "nguyen-huy": "le", le: "ho" });
   });
 });
 

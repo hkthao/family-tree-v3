@@ -70,6 +70,23 @@ function shownName(f: Record<string, unknown>): string {
 }
 
 /** Dòng phụ của nút thời đại: khoảng năm trong ngoặc của tên, không có thì "Từ năm …". */
+/** Nhãn chip của nút thời đại theo loại dòng họ: chỉ dòng họ hoàng tộc (và Hồng Bàng) mới là "Triều đại". */
+function eraChipLabel(f: Record<string, unknown>): string {
+  if (f["era_key"] === "hb") return t`Triều đại`;
+  switch (f["era_category"]) {
+    case "royal":
+      return t`Triều đại`;
+    case "official":
+      return t`Khoa bảng`;
+    case "military":
+      return t`Võ tướng`;
+    case "noble":
+      return t`Quý tộc`;
+    default:
+      return f["era_key"] === "members" ? t`Thành viên` : t`Dòng họ`;
+  }
+}
+
 function eraRange(f: Record<string, unknown>): string {
   const m = PAREN.exec(String(f["full name"] ?? ""));
   return m ? m[2] : String(f["birthday"] ?? "");
@@ -262,7 +279,7 @@ export function CommunityChart({
             const eraChip = this.querySelector(".era-chip");
             eraChip?.remove();
             if (isEra) {
-              // Nút thời đại giữ kiểu thẻ thường, chỉ thêm chip "Triều đại" ở đầu thẻ cho khỏi nhầm với người.
+              // Nút thời đại giữ kiểu thẻ thường, chỉ thêm chip loại dòng họ ở đầu thẻ cho khỏi nhầm với người.
               this.querySelector(".card_image")?.remove();
               const body = this.querySelector(".card-body");
               if (body) {
@@ -270,7 +287,8 @@ export function CommunityChart({
                 const g = document.createElementNS(NS, "g");
                 g.setAttribute("class", "era-chip");
                 g.setAttribute("pointer-events", "none");
-                const w = 58;
+                const label = eraChipLabel(fields);
+                const w = Math.max(58, label.length * 6.6 + 14);
                 const rr = document.createElementNS(NS, "rect");
                 rr.setAttribute("x", String((CARD_W - w) / 2));
                 rr.setAttribute("y", "8");
@@ -285,7 +303,7 @@ export function CommunityChart({
                 tt.style.fontSize = "10.5px";
                 tt.style.fontWeight = "700";
                 tt.style.fill = "#1d1608";
-                tt.textContent = t`Triều đại`;
+                tt.textContent = label;
                 g.append(rr, tt);
                 body.appendChild(g);
               }
@@ -545,9 +563,11 @@ export function CommunityChart({
                   <Trans>Góc chéo màu trên thẻ = thời đại của người đó</Trans>
                 </div>
                 <div>
-                  <Trans>Thẻ có chip “Triều đại” (ví dụ Nhà Trần) chỉ là mốc thời gian,
-                  không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để nhảy
-                  tới.</Trans>
+                  <Trans>
+                    Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc thời
+                    gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để
+                    nhảy tới.
+                  </Trans>
                 </div>
               </>
             ) : undefined

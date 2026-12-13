@@ -292,6 +292,12 @@ export interface CommunityEra {
   key: string;
   clan_id: string | null;
   name: string;
+  /** Loại dòng họ lịch sử nguồn (royal|noble|official|military); null với Hồng Bàng nạp tay và nhánh thành viên. */
+  category?: string | null;
+  /** Năm kết thúc ghi trong tên dòng họ (âm = TCN); null nếu không ghi. */
+  end_year?: number | null;
+  /** Chỉ có khi mốc bắt đầu suy từ THẾ KỶ (số La Mã), không có năm nào chính xác hơn. */
+  century?: string | null;
   /** Năm bắt đầu (âm = TCN); 9999 = thời nay. */
   start_year: number;
   /** Tổng số đầu nhánh của thời đại (heads chỉ là một phần). */

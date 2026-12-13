@@ -274,6 +274,34 @@ function eraSubtitle(year: number): string {
   return year < 0 ? t`Từ năm ${-year} TCN` : t`Từ năm ${year}`;
 }
 
+/**
+ * Trục thời đại: chỉ các triều đại NỐI TIẾP nhau xếp dọc. Triều cùng thời (bắt đầu trước khi triều trên trục kết thúc) đứng
+ * CẠNH nhau bên dưới triều đó; dòng họ không phải hoàng tộc đứng cạnh dưới triều đang trị vì vào lúc họ khởi đầu. Nhờ vậy
+ * hai họ cùng thời không bị hiểu là trước – sau. `sorted` đã xếp theo năm bắt đầu; mốc chỉ biết thế kỷ thì so bằng giữa thế kỷ.
+ */
+export function eraAxis(sorted: CommunityEra[]) {
+  const at = (e: CommunityEra) => (e.century ? e.start_year + 50 : e.start_year);
+  const royal = (e: CommunityEra) => !e.category || e.category === "royal";
+  const parentOf = new Map<string, string>();
+  const spine: CommunityEra[] = [];
+  for (const e of sorted.filter(royal)) {
+    const top = spine[spine.length - 1];
+    if (top) parentOf.set(e.key, top.key);
+    if (!(top && top.end_year != null && at(e) < top.end_year)) spine.push(e);
+  }
+  for (const e of sorted.filter((x) => !royal(x))) {
+    const host = [...spine].reverse().find((s) => s.start_year <= at(e)) ?? spine[0];
+    if (host) parentOf.set(e.key, host.key);
+    else spine.push(e); // không có triều nào trong dữ liệu: dòng họ đầu tiên làm trục
+  }
+  const childrenOf = new Map<string, string[]>();
+  for (const e of sorted) {
+    const parent = parentOf.get(e.key);
+    if (parent) childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), e.key]);
+  }
+  return { parentOf, childrenOf };
+}
+
 export interface EraLegendItem {
   idx: number;
   name: string;
@@ -323,11 +351,11 @@ export function rootEraData(
   const eraDatums: F3Datum[] = [];
   const attached = new Set<string>(); // người đã gắn vào một nút thời đại
 
-  sorted.forEach((e, i) => {
+  const { parentOf, childrenOf } = eraAxis(sorted);
+
+  sorted.forEach((e) => {
     const id = ERA_PREFIX + e.key;
-    const prevId = i === 0 ? null : ERA_PREFIX + sorted[i - 1].key;
-    const nextId =
-      i === sorted.length - 1 ? null : ERA_PREFIX + sorted[i + 1].key;
+    const prevId = parentOf.get(e.key);
     const headIds: string[] = [];
     for (const h of e.heads) {
       if (attached.has(h.id)) continue;
@@ -366,17 +394,19 @@ export function rootEraData(
       data: {
         gender: "" as unknown as "M",
         "full name": eraDisplayName(e),
-        birthday: eraSubtitle(e.start_year),
+        birthday: e.century ? t`Thế kỷ ${e.century}` : eraSubtitle(e.start_year),
         death_year: "",
         is_era: true,
+        era_key: e.key,
+        era_category: e.category ?? null,
         unlinked: true,
         hidden_children: Math.max(0, e.total - e.heads.length),
         avatar: "/avatars/male-royal.svg",
       } as F3Datum["data"],
       rels: {
-        parents: prevId ? [prevId] : couple,
+        parents: prevId ? [ERA_PREFIX + prevId] : couple,
         spouses: [],
-        children: [...(nextId ? [nextId] : []), ...headIds],
+        children: [...(childrenOf.get(e.key) ?? []).map((k) => ERA_PREFIX + k), ...headIds],
       },
     });
   });
