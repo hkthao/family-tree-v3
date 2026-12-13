@@ -18,7 +18,7 @@ import { t } from "@lingui/core/macro";
 
 /**
  * Nhập từ GEDCOM: chuyển gia phả từ phần mềm khác (hoặc từ app này) vào dòng họ mà không phải gõ lại.
- * Lối vào: nút "Thêm" ở Danh bạ, tab "Nhập GEDCOM" ở mục Dữ liệu. Phần xử lý dùng chung với trang Cài đặt (`useGedcomImport`).
+ * Lối vào: nút "Thêm" ở Danh bạ, tab "Nhập / xuất" ở mục Dữ liệu (`DataTransfer`).
  */
 export default function ImportGedcom() {
   const { clanId } = useParams<{ clanId: string }>();
@@ -43,7 +43,7 @@ export default function ImportGedcom() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t`Chọn tệp`}</CardTitle>
+          <CardTitle>{t`Nhập từ GEDCOM`}</CardTitle>
           <CardDescription>
             {t`Tệp .ged hoặc .gedcom (GEDCOM 5.5.1 và 7.0), hoặc gói .gpvn (kèm mộ phần, sự kiện, di sản).`}
           </CardDescription>

@@ -9,12 +9,10 @@ import {
   IconGrid,
   IconLink,
   IconPencil,
-  IconRefresh,
   IconSettings,
   IconSliders,
 } from "@/components/icons";
 import { canEditClan, isClanAdmin } from "@/hooks/useClanContext";
-import { useClanFreshness } from "@/hooks/useClanFreshness";
 import { isFeatureEnabled } from "@/lib/clanFeatures";
 import { InviteImageButton } from "@/components/community/InviteImageButton";
 import { ShareTreeButton } from "@/components/ShareTreeButton";
@@ -278,7 +276,7 @@ export function QuickActionsCard({
 
 /**
  * Hàng ô "Quản lý" cuối thẻ — trước là 5 nút chỉ có icon trên đầu trang Tổng quan (khó đoán với người lớn tuổi /
- * người mới). Giờ là ô CÓ CHỮ cùng kiểu các ô thao tác: Tuỳ chỉnh trang chủ, Làm mới dữ liệu, và (theo quyền) Sửa
+ * người mới). Giờ là ô CÓ CHỮ cùng kiểu các ô thao tác: Tuỳ chỉnh trang chủ và (theo quyền) Sửa
  * thông tin dòng họ, Cài đặt, Liên kết dòng họ. Ô đã có trong lưới phía trên (`skip`) thì không lặp lại.
  */
 function ManageTiles({
@@ -290,8 +288,6 @@ function ManageTiles({
   onCustomize: () => void;
   skip: Set<string>;
 }) {
-  const { isChecking, refresh } = useClanFreshness(clan.id, clan.data_version);
-  const [flash, setFlash] = useState<"fresh" | "updated" | null>(null);
   const links = [
     canEditClan(clan) && {
       to: `/clans/${clan.id}/so-gia-pha`,
@@ -328,34 +324,6 @@ function ManageTiles({
           </span>
           <span className="line-clamp-2 text-sm font-medium leading-tight">
             {t`Tuỳ chỉnh trang`}
-          </span>
-        </button>
-        <button
-          type="button"
-          disabled={isChecking}
-          onClick={async () => {
-            setFlash(await refresh());
-            window.setTimeout(() => setFlash(null), 3000);
-          }}
-          className={TILE}
-        >
-          <span
-            className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5"
-            aria-hidden="true"
-          >
-            <IconRefresh className={isChecking ? "animate-spin" : ""} />
-          </span>
-          <span
-            className="line-clamp-2 text-sm font-medium leading-tight"
-            aria-live="polite"
-          >
-            {isChecking
-              ? t`Đang kiểm tra…`
-              : flash === "updated"
-                ? t`Đã có dữ liệu mới`
-                : flash === "fresh"
-                  ? t`Đã là mới nhất`
-                  : t`Làm mới`}
           </span>
         </button>
         {links.map((l) => (

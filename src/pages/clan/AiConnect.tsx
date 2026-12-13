@@ -3,10 +3,10 @@ import { Navigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ClanApiTokensTab } from "@/components/ClanApiTokensTab";
-import { IconBook, IconSparkles } from "@/components/icons";
+import { IconSparkles } from "@/components/icons";
+import { GuideLink } from "@/components/GuideLink";
 import { McpGuidePanel } from "@/components/McpGuidePanel";
 import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 
 import { t } from "@lingui/core/macro";
@@ -32,13 +32,11 @@ export default function AiConnect() {
       <PageHeader
         icon={<IconSparkles className="h-7 w-7" />}
         title={t`Kết nối AI`}
-        description={t`Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ.`}
-        actionsBelow="mobile"
-        actions={
-          <Button variant="outline" onClick={() => setGuide(true)}>
-            <IconBook className="mr-1.5 h-4 w-4" />
-            {t`Hướng dẫn kết nối`}
-          </Button>
+        description={
+          <>
+            {t`Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ.`}{" "}
+            <GuideLink onClick={() => setGuide(true)} />
+          </>
         }
       />
       <ClanApiTokensTab clanId={clan.id} />

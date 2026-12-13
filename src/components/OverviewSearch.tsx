@@ -11,7 +11,14 @@ import { track } from "@/lib/analytics";
  * Danh bạ với từ khoá đã điền sẵn (`?q=`), dùng lại đúng bộ tìm không dấu của Danh bạ.
  *
  */
-export function OverviewSearch({ clanId }: { clanId: string }) {
+export function OverviewSearch({
+  clanId,
+  rightSlot,
+}: {
+  clanId: string;
+  /** Nút nhỏ (h-8 w-8) nằm trong ô, sát phải — vd. Làm mới. */
+  rightSlot?: React.ReactNode;
+}) {
   const [q, setQ] = useState("");
   const navigate = useNavigate();
 
@@ -28,7 +35,7 @@ export function OverviewSearch({ clanId }: { clanId: string }) {
 
   return (
     <div className="space-y-1.5">
-      <form onSubmit={submit} role="search">
+      <form onSubmit={submit} role="search" className="relative">
         <label className="relative block">
           <span className="sr-only">{t`Tìm người trong họ`}</span>
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -38,9 +45,14 @@ export function OverviewSearch({ clanId }: { clanId: string }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={t`Tìm người trong họ (gõ không dấu cũng được)…`}
-            className="h-12 w-full rounded-lg border bg-card pl-9 pr-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-12 w-full rounded-lg border bg-card pl-9 pr-11 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </label>
+        {rightSlot && (
+          <div className="absolute right-2 top-1/2 -translate-y-1/2">
+            {rightSlot}
+          </div>
+        )}
       </form>
     </div>
   );

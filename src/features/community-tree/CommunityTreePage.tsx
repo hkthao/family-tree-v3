@@ -1,18 +1,13 @@
 import { ShareLinkButton } from "./ShareLinkButton";
 import { personDisplayName } from "./displayText";
 import { lazyMessages } from "@/lib/i18n/lazy";
-import { currentIntlTag, currentLocale, i18n } from "@/lib/i18n";
+import { currentIntlTag, i18n } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
 import { msg, t } from "@lingui/core/macro";
 import { useAuth } from "@/hooks/useAuth";
-import {
-  useMutation,
-  useQueries,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { COMMUNITY_QUERY } from "./queryOptions";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -32,6 +27,7 @@ import {
   IconShield,
   IconSliders,
   IconTree,
+  IconUpload,
   IconUser,
   IconUserPlus,
   IconUsers,
@@ -59,12 +55,12 @@ import {
   setLock,
   getRoles,
   setRole,
-  getBranchHeads,
-  getEras,
-  getRoot,
+  markNotificationsRead,
 } from "./api";
 import { CommunityChart } from "./CommunityChart";
 import { CommunityPeople } from "./CommunityPeople";
+import { EraLegendList } from "./EraLegendList";
+import { useCommunityTree } from "./useCommunityTree";
 import {
   DEFAULT_TREE_DEPTH,
   useCommunityState,
@@ -78,6 +74,7 @@ import { PersonViewPanel } from "./PersonViewPanel";
 import { ActivityFeed } from "./ActivityFeed";
 import { ContributorPanel } from "./ContributorPanel";
 import { ImportClanPanel } from "./ImportClanPanel";
+import { ImportFilePanel } from "./ImportFilePanel";
 import { CommunityOnboardingInvite } from "./CommunityOnboardingInvite";
 import { LinkPanel } from "./LinkPanel";
 import { LinkProposalsList } from "./LinkProposalsList";
@@ -87,20 +84,11 @@ import { ReportPanel, type ReportTarget } from "./ReportPanel";
 import {
   hiddenChildren,
   hiddenParents,
-  mergeF3,
   isEraId,
-  mergeWindows,
-  rootEraData,
-  eraLegend,
-  eraColor,
-  rootViewData,
-  toF3,
   VIRTUAL_ROOT_ID,
-  virtualRootData,
 } from "./toF3";
 import {
   type CommunityPerson,
-  type CommunityWindow,
   type DuplicateCandidate,
   type FeedFilter,
   type ListGender,
@@ -142,7 +130,7 @@ export default function CommunityTreePage() {
   const { user } = useAuth();
   const toast = useToast();
   const [sp, setSp] = useSearchParams();
-  const { view, center, q, gender, sort, activeCount, depth, patch } =
+  const { view, center, q, gender, sort, activeCount, filter, depth, patch } =
     useCommunityState();
   // Tuỳ chọn hiển thị của cây (giống cây 2D): MỘT bản ở đây, dùng chung cho ngăn kéo Tuỳ chọn và biểu đồ.
   const prefs = useTreeViewPrefs();
@@ -155,6 +143,7 @@ export default function CommunityTreePage() {
   const [menuId, setMenuId] = useState<string | null>(null);
   const [rootMenu, setRootMenu] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [fileOpen, setFileOpen] = useState(false);
   const [viewId, setViewId] = useState<string | null>(null);
   const [addAnchorId, setAddAnchorId] = useState<string | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
@@ -198,45 +187,10 @@ export default function CommunityTreePage() {
     setSp(params, { replace: true });
   }, [mayWrite, openAddFromGuide, setSp, sp, status.isLoading]);
 
-  // Cây mặc định: gốc chung + các nhánh nối vào gốc (một trang đầu; còn lại xem ở danh sách).
-  const heads = useQuery({
-    queryKey: ["community", "root-heads"],
-    queryFn: () =>
-      getBranchHeads({
-        query: "",
-        limit: 24,
-        offset: 0,
-        gender: "",
-        sort: "moi",
-      }),
-    enabled: ready && !center && view === "cay" && !q.trim(),
-    ...COMMUNITY_QUERY,
-  });
-
-  // Gốc thật của cây (cặp Lạc Long Quân + Âu Cơ): chưa đặt thì dùng nút "Gốc chung" ảo như trước.
-  const rootQ = useQuery({
-    queryKey: ["community", "root"],
-    queryFn: getRoot,
-    enabled: ready,
-    ...COMMUNITY_QUERY,
-  });
-  const rootId = rootQ.data ?? null;
+  // Dữ liệu cây: dùng CHUNG với trang chỉ xem (useCommunityTree) để hai nơi luôn vẽ giống nhau.
   const onRootView = !center && view === "cay" && !q.trim();
-  const rootWin = useQuery({
-    queryKey: ["community", "window", rootId, "root", tiers],
-    queryFn: () => getWindow(rootId!, 1, tiers, 300),
-    enabled: ready && !!rootId && onRootView,
-    ...COMMUNITY_QUERY,
-  });
-
-  // Trục thời đại của cây mặc định: mỗi triều / dòng họ một hàng, theo thứ tự thời gian.
-  const eras = useQuery({
-    queryKey: ["community", "eras"],
-    queryFn: () => getEras(12),
-    enabled: ready && !!rootId && onRootView,
-    ...COMMUNITY_QUERY,
-  });
-
+  const { rootId, win, viewWin, legend, f3, rootData, expanded, toggleExpand } =
+    useCommunityTree({ center, view, onRootView, tiers, enabled: ready });
   const roles = useQuery({
     queryKey: ["community", "roles", user?.id ?? null],
     queryFn: getRoles,
@@ -244,65 +198,6 @@ export default function CommunityTreePage() {
     ...COMMUNITY_QUERY,
     staleTime: 5 * 60_000,
   }).data;
-
-  const win = useQuery({
-    queryKey: ["community", "window", center, tiers],
-    queryFn: () => getWindow(center!, tiers, tiers, 300),
-    enabled: ready && !!center,
-    ...COMMUNITY_QUERY,
-  });
-  // "Mở rộng nhánh": các nút đã mở rộng tại chỗ trên cây đang xem (không đổi tâm). Mỗi nút tải thêm một cửa sổ nhỏ rồi gộp vào.
-  const [expanded, setExpanded] = useState<string[]>([]);
-  useEffect(() => setExpanded([]), [center, view]);
-  const expandQs = useQueries({
-    queries: expanded.map((id) => ({
-      queryKey: ["community", "window", id, "expand"],
-      queryFn: () => getWindow(id, 1, 2, 300),
-      enabled: ready,
-      ...COMMUNITY_QUERY,
-    })),
-  });
-  const expandKey = expandQs.map((x) => x.dataUpdatedAt).join(",");
-  const extraWins = useMemo(
-    () => expandQs.map((x) => x.data).filter((d): d is CommunityWindow => !!d),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [expandKey],
-  );
-  const viewWin = useMemo(() => {
-    if (win.data)
-      return mergeWindows([win.data, ...extraWins], win.data.center);
-    if (rootWin.data)
-      return mergeWindows([rootWin.data, ...extraWins], rootWin.data.center);
-    return extraWins.length ? mergeWindows(extraWins) : undefined;
-  }, [win.data, rootWin.data, extraWins]);
-  const locale = currentLocale();
-  const f3 = useMemo(
-    () => (viewWin && win.data ? toF3(viewWin) : []),
-    [viewWin, win.data, locale],
-  );
-  const legend = useMemo(
-    () => (eras.data && !win.data ? eraLegend(eras.data) : undefined),
-    [eras.data, win.data, locale],
-  );
-  const rootData = useMemo(() => {
-    if (rootId && viewWin && !win.data) {
-      // Có người gốc + dữ liệu thời đại: các nhánh độc lập xếp theo trục thời gian (không còn cùng hàng với Hùng Vương).
-      if (eras.data && eras.data.length > 0)
-        return rootEraData(viewWin, rootId, eras.data);
-      if (eras.isLoading) return toF3(viewWin);
-      return rootViewData(
-        viewWin,
-        rootId,
-        heads.data?.items ?? [],
-        heads.data?.total ?? 0,
-      );
-    }
-    const base = virtualRootData(
-      heads.data?.items ?? [],
-      heads.data?.total ?? 0,
-    );
-    return viewWin && !win.data ? mergeF3(base, toF3(viewWin)) : base;
-  }, [rootId, heads.data, eras.data, eras.isLoading, viewWin, win.data, locale]);
   const centerPerson = win.data?.persons.find((p) => p.id === win.data?.center);
   // Người được chọn ở cây mặc định (đầu nhánh nối vào gốc) chưa nằm trong cửa sổ cây nào: tải riêng hồ sơ đó.
   const pickedId = [menuId, viewId, addAnchorId, editId].find(
@@ -340,7 +235,7 @@ export default function CommunityTreePage() {
     n.set("p", id);
     n.set("ct", id);
     n.delete("xem");
-    for (const k of ["q", "gt", "xep", "tl", "trang", "hd"]) n.delete(k);
+    for (const k of ["q", "gt", "xep", "tl", "trang", "hd", "loc"]) n.delete(k);
     setSp(n, { replace: false });
   }
   const ctId = sp.get("ct");
@@ -400,8 +295,7 @@ export default function CommunityTreePage() {
   const VIEW_DESC: Record<ViewMode, string> = {
     cay: t`Một cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ. Ai cũng xem được; có tài khoản thì thêm nhánh của mình. Bản thử nghiệm.`,
     danhba: t`Danh sách mọi người trong Đại gia phả với tìm kiếm và lọc.`,
-    nhanh:
-      t`Người đầu nhánh (chưa rõ cha mẹ), treo dưới gốc chung bằng nét đứt.`,
+    nhanh: t`Người đầu nhánh (chưa rõ cha mẹ), treo dưới gốc chung bằng nét đứt.`,
     hoatdong: t`Ai vừa thêm hoặc sửa gì trong Đại gia phả.`,
     thongbao: t`Thông báo riêng của bạn và các đề xuất nối đang chờ duyệt.`,
     xuly: t`Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành xử lý.`,
@@ -429,12 +323,21 @@ export default function CommunityTreePage() {
 
   const hasCenter = !!(center && centerPerson);
   // Ô tìm chỉ có ở cách xem dùng được nó; tuỳ chọn chỉ có ở cách xem có tuỳ chọn (Cây không có gì để chỉnh).
-  const searchable = view === "cay" || view === "danhba" || view === "nhanh";
+  // Danh bạ, Các nhánh, Bảng hoạt động, Thông báo, Hàng chờ: một ô tìm, mọi thứ còn lại (lọc, thao tác, làm mới) nằm trong ngăn kéo.
+  const searchable =
+    view === "cay" ||
+    view === "danhba" ||
+    view === "nhanh" ||
+    view === "hoatdong" ||
+    (view === "thongbao" && signedIn) ||
+    (view === "xuly" && !!status.data?.moderator);
   const hasOptions =
     view === "cay" ||
     view === "danhba" ||
     view === "nhanh" ||
-    view === "hoatdong";
+    view === "hoatdong" ||
+    (view === "thongbao" && signedIn) ||
+    (view === "xuly" && !!status.data?.moderator);
   const optionsNode =
     view === "cay" ? (
       // Cùng bộ tuỳ chọn với cây 2D (số đời, hướng, nền, khung, kiểu thẻ, màu, ảnh, font, avatar); KHÔNG có phần xuất sổ / ảnh / PDF.
@@ -453,30 +356,7 @@ export default function CommunityTreePage() {
           orientation={orientation}
           onOrientationChange={setOrientation}
         />
-        {legend && legend.length > 0 && (
-          <section className="space-y-2" aria-label={t`Thời đại`}>
-            <h3 className="text-sm font-medium"><Trans>Thời đại</Trans></h3>
-            <p className="text-xs text-muted-foreground">
-              <Trans>Màu góc thẻ = thời đại. Bấm để nhảy tới nhánh đầu của thời đó.</Trans>
-            </p>
-            <div className="flex flex-col gap-1">
-              {legend.map((e) => (
-                <button
-                  key={e.idx}
-                  type="button"
-                  onClick={() => go({ p: e.headId })}
-                  className="flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm hover:border-primary hover:bg-muted/40"
-                >
-                  <span
-                    className="h-3 w-3 shrink-0 rounded-full"
-                    style={{ background: eraColor(e.idx) }}
-                  />
-                  <span className="min-w-0 flex-1 truncate">{e.name}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
+        <EraLegendList legend={legend} onPick={(p) => go({ p })} />
       </div>
     ) : (
       <div className="flex flex-col gap-4">
@@ -509,6 +389,51 @@ export default function CommunityTreePage() {
             />
           </>
         )}
+        {view === "thongbao" && (
+          <>
+            <OptionSelect<string>
+              id="ct-f-noti"
+              label={t`Hiện`}
+              ariaLabel={t`Lọc thông báo`}
+              icon={<IconSliders className="h-4 w-4" />}
+              value={filter || "tat"}
+              onChange={(v) =>
+                patch({ loc: v === "tat" ? null : v, trang: null })
+              }
+              options={[
+                { value: "tat", label: t`Tất cả` },
+                { value: "chuadoc", label: t`Chưa đọc` },
+              ]}
+            />
+            <Button
+              variant="outline"
+              className="h-11 w-full justify-start"
+              onClick={() =>
+                void run(markNotificationsRead, t`Đã đánh dấu đã đọc.`)
+              }
+            >
+              <IconCheck className="mr-2 h-4 w-4" />
+              <Trans>Đánh dấu tất cả đã đọc</Trans>
+            </Button>
+          </>
+        )}
+        {view === "xuly" && (
+          <OptionSelect<string>
+            id="ct-f-queue"
+            label={t`Hiện`}
+            ariaLabel={t`Lọc hàng chờ`}
+            icon={<IconSliders className="h-4 w-4" />}
+            value={filter || "tat"}
+            onChange={(v) =>
+              patch({ loc: v === "tat" ? null : v, trang: null })
+            }
+            options={[
+              { value: "tat", label: t`Tất cả` },
+              { value: "an", label: t`Đang ẩn` },
+              { value: "hien", label: t`Đang hiện` },
+            ]}
+          />
+        )}
         {view === "hoatdong" && (
           <OptionSelect<FeedFilter>
             id="ct-f-feed"
@@ -516,7 +441,7 @@ export default function CommunityTreePage() {
             ariaLabel={t`Lọc bảng hoạt động`}
             icon={<IconSliders className="h-4 w-4" />}
             value={feedFilter}
-            onChange={(v) => patch({ hd: v === "tat" ? null : v })}
+            onChange={(v) => patch({ hd: v === "tat" ? null : v, trang: null })}
             options={[
               { value: "tat", label: t`Tất cả mọi người` },
               { value: "nhanh", label: t`Nhánh đang xem` },
@@ -528,15 +453,23 @@ export default function CommunityTreePage() {
     );
   const searchBox = (toggle: React.ReactNode) => (
     <SearchInput
-      label={t`Tìm và chọn người trong Đại gia phả`}
+      label={
+        view === "thongbao"
+          ? t`Tìm trong thông báo`
+          : view === "xuly"
+            ? t`Tìm trong hàng chờ`
+            : t`Tìm và chọn người trong Đại gia phả`
+      }
       placeholder={
         view === "cay" && hasCenter
           ? t`Đang xem quanh: ${personDisplayName(centerPerson!)}`
-          : t`Tìm theo tên…`
+          : view === "thongbao"
+            ? t`Tìm trong thông báo…`
+            : t`Tìm theo tên…`
       }
       value={q}
       onChange={(e) => patch({ q: e.target.value, trang: null })}
-      className={view === "cay" && hasCenter ? "pr-20" : undefined}
+      className={view === "cay" && hasCenter && !q ? "pr-28" : "pr-[4.75rem]"}
       rightSlot={
         <span className="flex items-center gap-0.5">
           {view === "cay" && hasCenter && !q && (
@@ -582,8 +515,10 @@ export default function CommunityTreePage() {
             </Button>
           }
         >
-          <Trans>Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập.
-          Người còn sống và nội dung bị ẩn không hiện với khách.</Trans>
+          <Trans>
+            Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập.
+            Người còn sống và nội dung bị ẩn không hiện với khách.
+          </Trans>
         </Callout>
       )}
       {signedIn && !status.data?.allowed && (
@@ -593,8 +528,10 @@ export default function CommunityTreePage() {
           tone="info"
           title={t`Đại gia phả đang thử nghiệm kín`}
         >
-          <Trans>Bạn xem được cây, nhưng tài khoản chưa nằm trong nhóm thử nên chưa
-          thêm hoặc sửa được.</Trans>
+          <Trans>
+            Bạn xem được cây, nhưng tài khoản chưa nằm trong nhóm thử nên chưa
+            thêm hoặc sửa được.
+          </Trans>
         </Callout>
       )}
       {signedIn && !!status.data?.allowed && !status.data.rules_accepted && (
@@ -603,15 +540,20 @@ export default function CommunityTreePage() {
           tabIndex={-1}
           className="space-y-3 rounded-xl border bg-card p-4 shadow-sm"
         >
-          <h2 className="text-base font-semibold"><Trans>Luật của Đại gia phả</Trans></h2>
+          <h2 className="text-base font-semibold">
+            <Trans>Luật của Đại gia phả</Trans>
+          </h2>
           <ol className="list-decimal space-y-1.5 pl-5 text-sm">
             {RULES.map((r) => (
               <li key={r.id}>{i18n._(r)}</li>
             ))}
           </ol>
           <p className="text-xs text-muted-foreground">
-            <Trans>Nội dung bạn thêm thuộc về cộng đồng. Nội dung vi phạm luật có thể
-            bị ẩn. Bạn đồng ý luật để bắt đầu thêm hoặc sửa; xem thì không cần.</Trans>
+            <Trans>
+              Nội dung bạn thêm thuộc về cộng đồng. Nội dung vi phạm luật có thể
+              bị ẩn. Bạn đồng ý luật để bắt đầu thêm hoặc sửa; xem thì không
+              cần.
+            </Trans>
           </p>
           <Button
             size="sm"
@@ -628,8 +570,10 @@ export default function CommunityTreePage() {
       {searchable && hasOptions && (
         <CollapsibleFilters
           title={t`Tuỳ chọn · ${VIEW_LABEL[view]}`}
-          activeCount={view === "cay" ? 0 : activeCount}
-          onReset={() => patch({ gt: null, xep: null, trang: null, hd: null })}
+          activeCount={view === "cay" ? 0 : activeCount + (filter ? 1 : 0)}
+          onReset={() =>
+            patch({ gt: null, xep: null, trang: null, hd: null, loc: null })
+          }
           search={searchBox}
         >
           {optionsNode}
@@ -640,7 +584,7 @@ export default function CommunityTreePage() {
         <CollapsibleFilters
           title={t`Tuỳ chọn · ${VIEW_LABEL[view]}`}
           activeCount={activeCount}
-          onReset={() => patch({ hd: null })}
+          onReset={() => patch({ hd: null, trang: null })}
         >
           {optionsNode}
         </CollapsibleFilters>
@@ -741,7 +685,7 @@ export default function CommunityTreePage() {
       {view === "thongbao" && signedIn && (
         <div className="space-y-3">
           {/* Đề xuất nối đang chờ bạn duyệt nằm ngay đầu Thông báo (không còn cách xem riêng): chỉ hiện khi có. */}
-          <LinkProposalsList onOpenPerson={openPerson} hideWhenEmpty />
+          <LinkProposalsList onOpenPerson={openPerson} hideWhenEmpty q={q} />
           <NotificationsList onOpenPerson={openPerson} />
         </div>
       )}
@@ -784,9 +728,20 @@ export default function CommunityTreePage() {
               icon: <IconTree />,
               onClick: () => setImportOpen(true),
             },
+            {
+              label: t`Thêm từ file Excel / GEDCOM`,
+              icon: <IconUpload />,
+              onClick: () => setFileOpen(true),
+            },
           ]}
         />
       )}
+
+      <ImportFilePanel
+        open={fileOpen}
+        onClose={() => setFileOpen(false)}
+        onDone={refresh}
+      />
 
       <ImportClanPanel
         open={importOpen}
@@ -821,6 +776,16 @@ export default function CommunityTreePage() {
                   onSelect: () => {
                     setRootMenu(false);
                     setImportOpen(true);
+                  },
+                },
+                {
+                  key: "import-file",
+                  icon: <IconUpload className="h-5 w-5" />,
+                  title: t`Thêm từ file Excel / GEDCOM`,
+                  desc: t`Đưa cả một nhánh từ bảng tính hoặc file gia phả của phần mềm khác vào cây.`,
+                  onSelect: () => {
+                    setRootMenu(false);
+                    setFileOpen(true);
                   },
                 },
                 {
@@ -874,11 +839,7 @@ export default function CommunityTreePage() {
                         onSelect: () => {
                           const id = menuPerson.id;
                           setMenuId(null);
-                          setExpanded((cur) =>
-                            cur.includes(id)
-                              ? cur.filter((x) => x !== id)
-                              : [...cur, id],
-                          );
+                          toggleExpand(id);
                         },
                       },
                     ]
@@ -918,10 +879,13 @@ export default function CommunityTreePage() {
           viewPerson ? { ...viewPerson, role: roles?.[viewPerson.id] } : null
         }
         onSetRole={async (id, role) => {
-          await run(async () => {
-            await setRole(id, role);
-            await qc.invalidateQueries({ queryKey: ["community", "roles"] });
-          }, t`Đã cập nhật vai trò.`);
+          await run(
+            async () => {
+              await setRole(id, role);
+              await qc.invalidateQueries({ queryKey: ["community", "roles"] });
+            },
+            t`Đã cập nhật vai trò.`,
+          );
         }}
         myTier={myTier}
         restricted={restricted}

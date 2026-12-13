@@ -10,7 +10,10 @@ import { EmptyState } from "@/components/EmptyState";
 import { Chip } from "@/components/Chip";
 import {
   IconAlertTriangle,
+  IconCake,
   IconClock,
+  IconFemale,
+  IconMale,
   IconMapPin,
   IconTree,
   IconUser,
@@ -90,35 +93,42 @@ export function CommunityPeople({
               p.birth_year || p.death_year
                 ? `${p.birth_year ?? "?"}–${p.death_year ?? "?"}`
                 : "";
-            const meta = [p.gender === "M" ? t`Nam` : t`Nữ`, life]
-              .filter(Boolean)
-              .join(" · ");
             return (
-              // Cùng khuôn dòng với Danh bạ dòng họ: avatar tròn · tên (+ nhãn nhỏ) · "Giới tính · năm" · dòng phụ · ngày tạo;
-              // hành động ở bên phải, giữa chiều cao dòng.
+              // Avatar tròn · tên; mọi thông tin phụ ngắn là chip dồn bên phải (màn hẹp: xuống dưới tên, vẫn căn phải);
+              // nút xem cây ở cuối dòng (màn hẹp: ngang dòng tên, không lấn hàng chip).
               <li
                 key={p.id}
-                className="relative transition-colors hover:bg-muted/40 sm:flex sm:items-center"
+                className="relative flex items-center transition-colors hover:bg-muted/40"
               >
                 <button
                   type="button"
                   onClick={() => open(p.id)}
-                  className="flex min-w-0 flex-1 items-start gap-3 p-3 text-left sm:flex-1"
+                  className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5 p-3 text-left sm:flex-nowrap"
                 >
                   <PersonAvatar
                     gender={p.gender}
                     size={44}
                     className={p.is_living ? "" : "opacity-80"}
                   />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">
+                  <span className="contents sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:gap-3">
+                    <span className="min-w-0 flex-1 basis-0 break-words font-medium max-sm:pr-8">
                       {p.full_name}
                     </span>
-                    <span className="block text-sm text-muted-foreground">
-                      {meta}
-                    </span>
-                    {/* MỘT hàng chip dồn sang phải: nơi sinh · số con · trạng thái · ngày tạo (mọi thông tin phụ; như các danh sách khác của Đại gia phả). */}
-                    <span className="mt-1.5 flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
+                    <span className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] max-sm:[&>:first-child]:ml-auto sm:w-auto sm:flex-wrap sm:justify-end sm:overflow-visible [&>*]:shrink-0 [&::-webkit-scrollbar]:hidden sm:max-w-[65%]">
+                      <Chip
+                        tone={p.gender === "M" ? "info" : "rose"}
+                        icon={p.gender === "M" ? <IconMale /> : <IconFemale />}
+                      >
+                        {p.gender === "M" ? t`Nam` : t`Nữ`}
+                      </Chip>
+                      {life && (
+                        <Chip
+                          tone="neutral"
+                          icon={<IconCake className="h-3 w-3" />}
+                        >
+                          {life}
+                        </Chip>
+                      )}
                       {!p.hidden && (
                         <PersonRoleChip role={roles?.[p.id]} />
                       )}
@@ -174,7 +184,7 @@ export function CommunityPeople({
                     </span>
                   </span>
                 </button>
-                <div className="-mt-1 flex items-center justify-end gap-0.5 px-3 pb-2 sm:mt-0 sm:shrink-0 sm:pb-0">
+                <div className="flex shrink-0 items-center max-sm:absolute max-sm:right-2 max-sm:top-[18px] sm:pr-3">
                   <button
                     type="button"
                     onClick={() => onPick(p.id)}

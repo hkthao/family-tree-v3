@@ -118,7 +118,7 @@ export function RecoverAndTransfer() {
           Bảo người nhận đăng ký tài khoản trước (1 lần). Lấy email họ dùng.
         </LI>
         <LI>
-          Vào <Code>Thành viên</Code> (Drawer trái) → <Strong>Mời thêm</Strong>
+          Vào <Code>Cấp quyền gia phả</Code> (Drawer trái) → <Strong>Mời thêm</Strong>
           . Gõ email người nhận, chọn vai trò <Strong>Quản trị</Strong>.
         </LI>
         <LI>

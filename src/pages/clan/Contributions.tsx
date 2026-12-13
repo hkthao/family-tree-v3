@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -261,7 +262,7 @@ function ContributionRowItem({
         className="block p-3 transition-colors hover:bg-muted/40"
       >
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{submitterDisplay}</p>
+          <p className="line-clamp-2 break-words font-medium">{submitterDisplay}</p>
           {c.submitter_relation && (
             <p className="truncate text-sm text-muted-foreground">
               {c.submitter_relation}
@@ -271,14 +272,14 @@ function ContributionRowItem({
             {new Date(c.created_at).toLocaleString("vi-VN")}
             {c.submitter_user_id === null && " · qua link chia sẻ"}
           </p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             <Chip tone="neutral" icon={<TypeIcon />}>
               {TYPE_LABEL[c.contribution_type]}
             </Chip>
             <Chip tone={st.tone} icon={<StatusIcon />}>
               {st.label}
             </Chip>
-          </div>
+          </ChipRow>
         </div>
       </Link>
     </li>

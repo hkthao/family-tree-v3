@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
@@ -619,6 +620,7 @@ function PendingRow({
           className="font-mono text-xs"
           onFocus={(e) => e.currentTarget.select()}
           action={
+            <span className="flex items-center">
             <Button size="icon-sm"
               type="button"
               variant="ghost"
@@ -632,6 +634,8 @@ function PendingRow({
                 <IconCopy className="h-4 w-4" />
               )}
             </Button>
+            <OpenLinkButton url={confirmUrl} variant="ghost" />
+            </span>
           }
         />
       ) : (

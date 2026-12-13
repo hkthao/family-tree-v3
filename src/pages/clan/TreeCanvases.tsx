@@ -284,12 +284,7 @@ export default function TreeCanvases() {
                   </p>
                 </Link>
                 <div className="flex items-center justify-end gap-2 border-t p-2">
-                  <Button
-                    asChild
-                    size="sm"
-                    variant="outline"
-                    className="w-10 px-0"
-                  >
+                  <Button asChild size="icon-sm" variant="ghost">
                     <Link
                       to={`${base}/tree-canvases/${c.id}`}
                       title={t`Mở`}
@@ -301,9 +296,8 @@ export default function TreeCanvases() {
                   {canEdit && (
                     <>
                       <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-10 px-0"
+                        size="icon-sm"
+                        variant="ghost"
                         title={t`Đổi tên`}
                         aria-label={t`Đổi tên ${c.name}`}
                         disabled={busyId === c.id}
@@ -315,9 +309,8 @@ export default function TreeCanvases() {
                         <IconPencil className="h-4 w-4" />
                       </Button>
                       <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-10 px-0"
+                        size="icon-sm"
+                        variant="ghost"
                         title={t`Nhân bản`}
                         aria-label={t`Nhân bản ${c.name}`}
                         disabled={busyId === c.id}
@@ -326,9 +319,8 @@ export default function TreeCanvases() {
                         <IconCopy className="h-4 w-4" />
                       </Button>
                       <Button
-                        size="sm"
-                        variant="destructive-outline"
-                        className="w-10 px-0"
+                        size="icon-sm"
+                        variant="destructive-ghost"
                         title={t`Xoá`}
                         aria-label={t`Xoá ${c.name}`}
                         disabled={busyId === c.id}

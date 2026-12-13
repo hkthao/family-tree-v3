@@ -286,11 +286,6 @@ export default function Dashboard() {
                   <IconSettings className="h-4 w-4" />
                 </Link>
               )}
-              <RefreshButton
-                clanId={clan.id}
-                cachedVersion={clan.data_version}
-                compact
-              />
             </div>
           )
         }
@@ -300,7 +295,17 @@ export default function Dashboard() {
       {tree &&
         tree.persons.length > 0 &&
         (isMember || clan.public_show_tree) && (
-          <OverviewSearch clanId={clan.id} />
+          <OverviewSearch
+            clanId={clan.id}
+            rightSlot={
+              <RefreshButton
+                clanId={clan.id}
+                cachedVersion={clan.data_version}
+                compact
+                className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
+              />
+            }
+          />
         )}
 
       {showWelcome && (

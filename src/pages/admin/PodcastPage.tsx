@@ -28,7 +28,10 @@ import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
-import { LIST_PAGE_SIZE_OPTIONS, useClientPaging } from "@/hooks/useClientPaging";
+import {
+  LIST_PAGE_SIZE_OPTIONS,
+  useClientPaging,
+} from "@/hooks/useClientPaging";
 import { unaccent } from "@/lib/unaccent";
 import { formatDateOnly, formatRelative } from "@/lib/formatDate";
 import {
@@ -114,57 +117,13 @@ export default function PodcastPage() {
       description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`}
     >
       <div className="space-y-4">
-        <FacebookConnection />
-
-        <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
-          <div className="p-3 text-sm">
-            <p className="font-medium">
-              {lastSync
-                ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}`
-                : t`Chưa đồng bộ lần nào`}
-            </p>
-            {lastSync && (
-              <p className="text-xs text-muted-foreground">
-                {lastSync.toLocaleString("vi-VN")}
-              </p>
-            )}
-          </div>
-          {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */}
-          <div className="flex justify-end gap-2 border-t p-3">
-            <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending}>
-              <IconRefresh
-                className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`}
-              />
-              {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`}
-            </Button>
-          </div>
-        </section>
-
-        {status?.lastError && (
-          <Alert variant="destructive">
-            <AlertDescription>
-              {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`}
-            </AlertDescription>
-          </Alert>
-        )}
-
-        {!status?.lastError && staleDays > STALE_DAYS && (
-          <Alert variant="destructive">
-            <AlertDescription>
-              {lastSync
-                ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.`
-                : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`}
-            </AlertDescription>
-          </Alert>
-        )}
-
         <CollapsibleFilters
           activeCount={visibility ? 1 : 0}
           onReset={() => {
             setVisibility("");
             paging.patchAndResetPage({});
           }}
-          title={t`Lọc tập`}
+          title={t`Tuỳ chọn`}
           search={(toggle) => (
             <SearchInput
               label={t`Tìm tập`}
@@ -193,8 +152,55 @@ export default function PodcastPage() {
               <option value="visible">{t`Đang hiện`}</option>
               <option value="hidden">{t`Đang ẩn`}</option>
             </Select>
+            <FacebookConnection />
+            <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
+              <div className="p-3 text-sm">
+                <p className="font-medium">
+                  {lastSync
+                    ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}`
+                    : t`Chưa đồng bộ lần nào`}
+                </p>
+                {lastSync && (
+                  <p className="text-xs text-muted-foreground">
+                    {lastSync.toLocaleString("vi-VN")}
+                  </p>
+                )}
+              </div>
+              {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */}
+              <div className="flex justify-end gap-2 border-t p-3">
+                <Button
+                  size="sm"
+                  type="button"
+                  onClick={() => syncM.mutate()}
+                  disabled={syncM.isPending}
+                >
+                  <IconRefresh
+                    className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`}
+                  />
+                  {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`}
+                </Button>
+              </div>
+            </section>
           </div>
         </CollapsibleFilters>
+
+        {status?.lastError && (
+          <Alert variant="destructive">
+            <AlertDescription>
+              {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`}
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {!status?.lastError && staleDays > STALE_DAYS && (
+          <Alert variant="destructive">
+            <AlertDescription>
+              {lastSync
+                ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.`
+                : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`}
+            </AlertDescription>
+          </Alert>
+        )}
 
         {episodesQ.isLoading && (
           <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -205,10 +211,14 @@ export default function PodcastPage() {
         {!episodesQ.isLoading && filtered.length === 0 && (
           <EmptyState
             icon={<IconSearch className="h-10 w-10" />}
-            title={episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp`}
+            title={
+              episodes.length === 0
+                ? t`Chưa có tập nào trong kho`
+                : t`Không có tập nào khớp`
+            }
             description={
               episodes.length === 0
-                ? t`Bấm "Đồng bộ ngay" để kéo về.`
+                ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.`
                 : t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
             }
           />
@@ -253,7 +263,11 @@ export default function PodcastPage() {
               readOnly={panel.mode === "view"}
               onEdit={() => setPanel({ mode: "edit", episode: panel.episode })}
               onCancel={() =>
-                setPanel(panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null)
+                setPanel(
+                  panel.mode === "edit"
+                    ? { mode: "view", episode: panel.episode }
+                    : null,
+                )
               }
               onSaved={() => setPanel(null)}
             />
@@ -267,7 +281,13 @@ export default function PodcastPage() {
 /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */
 type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null;
 
-function EpisodeRowItem({ episode, onOpen }: { episode: PodcastEpisode; onOpen: () => void }) {
+function EpisodeRowItem({
+  episode,
+  onOpen,
+}: {
+  episode: PodcastEpisode;
+  onOpen: () => void;
+}) {
   const duration = formatDuration(episode.duration_seconds);
   return (
     <li className={episode.is_visible ? "" : "bg-muted/30"}>
@@ -285,9 +305,13 @@ function EpisodeRowItem({ episode, onOpen }: { episode: PodcastEpisode; onOpen: 
           fallback={<IconTile icon={IconMicrophone} tone="violet" />}
         />
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 font-medium leading-snug">{episode.title}</p>
+          <p className="line-clamp-2 font-medium leading-snug">
+            {episode.title}
+          </p>
           <p className="mt-0.5 text-xs text-muted-foreground/80">
-            {[formatDateOnly(episode.published_at), duration].filter(Boolean).join(" · ")}
+            {[formatDateOnly(episode.published_at), duration]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           <div className="mt-2 flex flex-wrap justify-end gap-1.5">
             {episode.title_edited && (
@@ -326,7 +350,8 @@ function EpisodeForm({
   const [title, setTitle] = useState(episode.title);
   const [visible, setVisible] = useState(episode.is_visible);
 
-  const changed = title.trim() !== episode.title || visible !== episode.is_visible;
+  const changed =
+    title.trim() !== episode.title || visible !== episode.is_visible;
 
   const saveM = useMutation({
     mutationFn: () =>
@@ -341,7 +366,8 @@ function EpisodeForm({
       toast.success(t`Đã cập nhật tập`);
       onSaved();
     },
-    onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }),
+    onError: (e) =>
+      toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
   return (
@@ -452,7 +478,9 @@ function FacebookConnection() {
     onSuccess: (r) => {
       if (r.needPage) {
         setPages(r.pages ?? []);
-        toast.success(t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`);
+        toast.success(
+          t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`,
+        );
         return;
       }
       toast.success(t`Đã nối Trang ${r.pageName ?? ""}`);
@@ -489,8 +517,9 @@ function FacebookConnection() {
           {active ? (
             <>
               <p className="text-muted-foreground">
-                Trang <span className="text-foreground">{active.page_name}</span>{" "}
-                · token {active.hint} ·{" "}
+                Trang{" "}
+                <span className="text-foreground">{active.page_name}</span> ·
+                token {active.hint} ·{" "}
                 {active.token_expires_at
                   ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}`
                   : t`không hết hạn`}
@@ -498,7 +527,9 @@ function FacebookConnection() {
               {active.last_check_at && (
                 <p className="text-xs text-muted-foreground">
                   Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "}
-                  {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`}
+                  {active.last_check_ok
+                    ? t`tốt`
+                    : t`hỏng (${active.last_check_error ?? "?"})`}
                 </p>
               )}
             </>
@@ -520,13 +551,13 @@ function FacebookConnection() {
         <div className="space-y-3 border-t pt-3">
           <p className="text-xs text-muted-foreground">
             <Trans>
-            Lấy ở <span className="font-mono">developers.facebook.com</span>:
-            App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh
-            {t`ở Graph API Explorer với quyền`}{" "}
-            <span className="font-mono">pages_show_list</span>,{" "}
-            <span className="font-mono">pages_read_engagement</span>,{" "}
-            <span className="font-mono">pages_read_user_content</span>. Token
-            ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn.
+              Lấy ở <span className="font-mono">developers.facebook.com</span>:
+              App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh
+              {t`ở Graph API Explorer với quyền`}{" "}
+              <span className="font-mono">pages_show_list</span>,{" "}
+              <span className="font-mono">pages_read_engagement</span>,{" "}
+              <span className="font-mono">pages_read_user_content</span>. Token
+              ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn.
             </Trans>
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -580,7 +611,8 @@ function FacebookConnection() {
           )}
 
           {pages.length === 0 && (
-            <Button size="sm"
+            <Button
+              size="sm"
               onClick={() => connectM.mutate(undefined)}
               disabled={
                 connectM.isPending || !appId || !appSecret || !userToken
@@ -602,7 +634,11 @@ function FacebookConnection() {
             {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`}
           </Button>
         )}
-        <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)}>
+        <Button
+          size="sm"
+          variant={active ? "outline" : "default"}
+          onClick={() => setOpen((v) => !v)}
+        >
           {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`}
         </Button>
       </div>

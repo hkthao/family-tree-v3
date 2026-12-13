@@ -78,6 +78,8 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /^@\/lib\/queries\/share-view$/, // chỉ kiểu (kiểm ở trên)
       /^@\/lib\/tree\/personRoleCard$/,
       /^@\/lib\/supabase$/,
+      // Đọc file Excel / GEDCOM bằng đúng bộ đọc của dòng họ (hàm thuần, không truy vấn gì).
+      /^@\/lib\/(excel|importPersons|gedcom\/parse)$/,
       /^@\/lib\/familyChartAdapter$/, // chỉ kiểu F3Datum
       /^@\/lib\/tree\/cardColors$/,
       /^@\/lib\/tree\/tallCard$/,

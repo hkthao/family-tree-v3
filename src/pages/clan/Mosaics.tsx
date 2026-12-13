@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { MAX_SLOTS, normalizeSlots } from "@/components/mosaic/jigsaw";
 import { IconTextarea } from "@/components/mosaic/IconTextarea";
@@ -269,7 +270,7 @@ function MosaicListItem({
       >
         <Preview urls={mosaic.previews} className="h-14 w-14" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{mosaic.title}</p>
+          <p className="line-clamp-2 break-words font-medium">{mosaic.title}</p>
           <p className="text-sm text-muted-foreground">
             <Trans>
               {mosaic.tileCount}/{mosaic.slots} mảnh
@@ -283,10 +284,12 @@ function MosaicListItem({
           <RecordDates
             createdAt={mosaic.created_at}
             updatedAt={mosaic.updated_at}
-            className="mt-1 truncate text-xs text-muted-foreground/80"
+            className="mt-1 text-xs text-muted-foreground/80"
           />
+          <ChipRow>
+            <StatusChip mosaic={mosaic} />
+          </ChipRow>
         </div>
-        <StatusChip mosaic={mosaic} />
       </Link>
     </li>
   );

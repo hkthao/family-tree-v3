@@ -212,7 +212,7 @@ describe("share-links + share-view edge function", () => {
       expect(dead?.birth_date).toBe("1900-01-01");
     });
 
-    it("scope=single_person returns focal + parents + spouse + children only", async () => {
+    it("link QR một người (single_person) mở như link cả dòng họ, người còn sống vẫn được che", async () => {
       const adm = adminClient();
 
       // Build a focal with a father (deceased), a living spouse, and
@@ -242,11 +242,10 @@ describe("share-links + share-view edge function", () => {
         },
         admin.client,
       );
-      // Decorate focal with extra fields that should ride along in the
-      // single_person response.
+      // Tiểu sử không đi kèm payload cây (trang hồ sơ tải riêng theo phần).
       await adm
         .from("persons")
-        .update({ bio: "Tiểu sử", birth_place: "Hà Nội", courtesy_name: "Tự X" })
+        .update({ bio: "Tiểu sử" })
         .eq("id", focal.id);
       // Birth family — father is husband.
       const { data: birthFam } = await adm
@@ -291,7 +290,7 @@ describe("share-links + share-view edge function", () => {
         .from("persons")
         .update({ birth_family_id: marriage!.id })
         .eq("id", child.id);
-      // Sibling — should NOT appear in single_person view.
+      // Anh chị em của người được gắn QR — trang dòng họ cũng thấy.
       const sibling = await createPerson(
         {
           clan_id: clanId,
@@ -320,22 +319,14 @@ describe("share-links + share-view edge function", () => {
 
       const r = await hit(personToken);
       expect(r.status).toBe(200);
-      expect(r.body.scope).toBe("single_person");
+      expect(r.body.scope).toBe("tree_view");
+      expect(r.body.root_person_id).toBeNull();
       const ids = new Set<string>(r.body.persons.map((p: any) => p.id));
-      expect(ids.has(focal.id)).toBe(true);
-      expect(ids.has(father.id)).toBe(true);
-      expect(ids.has(spouse.id)).toBe(true);
-      expect(ids.has(child.id)).toBe(true);
-      // Sibling shares the birth_family with focal but should NOT be
-      // pulled in — single_person traverses parents + marriages, not
-      // siblings.
-      expect(ids.has(sibling.id)).toBe(false);
+      for (const x of [focal, father, spouse, child, sibling])
+        expect(ids.has(x.id)).toBe(true);
 
-      // Focal carries the extra detail fields.
       const focalRow = r.body.persons.find((p: any) => p.id === focal.id);
-      expect(focalRow.bio).toBe("Tiểu sử");
-      expect(focalRow.birth_place).toBe("Hà Nội");
-      expect(focalRow.courtesy_name).toBe("Tự X");
+      expect(focalRow.bio).toBeUndefined();
 
       // Living spouse is still masked.
       const spouseRow = r.body.persons.find((p: any) => p.id === spouse.id);

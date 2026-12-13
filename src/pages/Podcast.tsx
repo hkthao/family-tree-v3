@@ -5,17 +5,14 @@ import { useEffect, useState } from "react";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { IconMicrophone, IconPlay } from "@/components/icons";
+import { IconList, IconMicrophone, IconPlay } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { PlatformShell } from "@/components/PlatformShell";
 import { PodcastViewer } from "@/components/PodcastViewer";
 import { SearchInput } from "@/components/SearchInput";
-import {
-  SegmentedButton,
-  SegmentedControl,
-} from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
 import { useUrlPatch, useUrlState } from "@/hooks/useUrlState";
 import { formatDateOnly } from "@/lib/formatDate";
 import {
@@ -97,25 +94,16 @@ export default function Podcast() {
           />
         )}
       >
-        <section className="flex flex-col gap-2">
-          <p className="text-base font-medium">{t`Thứ tự`}</p>
-          <SegmentedControl ariaLabel={t`Thứ tự`} className="flex">
-            <SegmentedButton
-              active={!oldestFirst}
-              onClick={() => patch({ sx: null, trang: null })}
-              className="flex-1"
-            >
-              {t`Mới nhất`}
-            </SegmentedButton>
-            <SegmentedButton
-              active={oldestFirst}
-              onClick={() => patch({ sx: "cu", trang: null })}
-              className="flex-1"
-            >
-              {t`Cũ nhất`}
-            </SegmentedButton>
-          </SegmentedControl>
-        </section>
+        <Select
+          aria-label={t`Thứ tự`}
+          icon={<IconList />}
+          value={oldestFirst ? "cu" : ""}
+          onChange={(e) => patch({ sx: e.target.value || null, trang: null })}
+          className="h-11 w-full text-base"
+        >
+          <option value="">{t`Sắp: Mới nhất`}</option>
+          <option value="cu">{t`Sắp: Cũ nhất`}</option>
+        </Select>
       </CollapsibleFilters>
 
       {isLoading && <LoadingState label={t`Đang tải danh sách tập…`} />}

@@ -30,6 +30,9 @@ const buttonVariants = cva(
           "border border-destructive/40 bg-background text-destructive hover:bg-destructive/10 hover:text-destructive",
         outline:
           "border border-input bg-background hover:bg-secondary hover:text-secondary-foreground",
+        /** Nút xoá CHỈ CÓ ICON trong một dòng danh sách: không viền như các nút cạnh nó, chỉ icon đỏ. */
+        "destructive-ghost":
+          "text-destructive hover:bg-destructive/10 hover:text-destructive",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-secondary hover:text-secondary-foreground",

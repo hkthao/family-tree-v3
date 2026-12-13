@@ -2,7 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { Chip } from "@/components/Chip";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EmptyState } from "@/components/EmptyState";
@@ -12,6 +15,7 @@ import {
   IconArrowRight,
   IconCube,
   IconGlobe,
+  IconList,
   IconLink,
   IconPencil,
   IconSearch,
@@ -35,6 +39,7 @@ import {
   LIST_PAGE_SIZE_OPTIONS,
   useClientPaging,
   useSearchBox,
+  useUrlFilter,
 } from "@/hooks/useClientPaging";
 import {
   createMemoryRoom,
@@ -82,16 +87,22 @@ export default function MemoryRooms() {
     enabled: !!userId,
   });
 
+  const [sort, setSort] = useUrlFilter<"name" | "recent">("sx", "name");
   const filtered = useMemo(() => {
     const q = unaccent(search.trim()).toLowerCase();
-    return (rooms ?? []).filter(
+    const found = (rooms ?? []).filter(
       (r) =>
         !q ||
         unaccent(`${r.name} ${r.description ?? ""}`)
           .toLowerCase()
           .includes(q),
     );
-  }, [rooms, search]);
+    return [...found].sort((a, b) =>
+      sort === "recent"
+        ? b.updated_at.localeCompare(a.updated_at)
+        : a.name.localeCompare(b.name, "vi"),
+    );
+  }, [rooms, search, sort]);
   const paging = useClientPaging(filtered, 20);
 
   const invalidate = () =>
@@ -131,14 +142,33 @@ export default function MemoryRooms() {
         }
       />
 
-      <SearchInput
-        label={t`Tìm phòng`}
-        value={searchText}
-        onChange={(e) => {
-          setSearchText(e.target.value);
-        }}
-        placeholder={t`Tìm theo tên phòng…`}
-      />
+      <CollapsibleFilters
+        activeCount={sort !== "name" ? 1 : 0}
+        onReset={() => paging.patchAndResetPage({ sx: null })}
+        search={(toggle) => (
+          <SearchInput
+            label={t`Tìm phòng`}
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder={t`Tìm theo tên phòng…`}
+            rightSlot={toggle}
+          />
+        )}
+      >
+        <FilterableSelect
+          value={sort}
+          onChange={(v) => setSort(v as "name" | "recent")}
+          icon={<IconList />}
+          options={[
+            { value: "name", label: t`Tên A → Z` },
+            { value: "recent", label: t`Mới cập nhật` },
+          ]}
+          emptyLabel={t`Sắp xếp`}
+          filterLabel={t`Sắp xếp`}
+          className="h-11 text-base"
+          required
+        />
+      </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -273,7 +303,7 @@ function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
           />
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{room.name}</p>
+          <p className="line-clamp-2 break-words font-medium">{room.name}</p>
           {room.description && (
             <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
               {room.description}
@@ -284,7 +314,7 @@ function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
             updatedAt={room.updated_at}
             className="mt-0.5 text-xs text-muted-foreground/80"
           />
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             {room.is_public && (
               <Chip tone="primary" icon={<IconGlobe />}>
                 {t`Công khai`}
@@ -305,7 +335,7 @@ function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
             >
               {themeName(room.theme)}
             </Chip>
-          </div>
+          </ChipRow>
         </div>
       </button>
     </li>

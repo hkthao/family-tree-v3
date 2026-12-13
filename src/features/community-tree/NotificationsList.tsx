@@ -1,15 +1,17 @@
 import { contributorDisplayName } from "./displayText";
 import { currentIntlTag } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
-import { t } from "@lingui/core/macro";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { plural, t } from "@lingui/core/macro";
+import { useQuery } from "@tanstack/react-query";
 
 import { EmptyState } from "@/components/EmptyState";
 import { Chip } from "@/components/Chip";
 import { IconClock, IconInfo } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/Pagination";
 
-import { getNotifications, markNotificationsRead } from "./api";
+import { getNotifications } from "./api";
+import { PAGE_SIZES, useCommunityState } from "./listState";
+import { matchText } from "./matchText";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import type { CommunityNotification } from "./types";
 
@@ -34,19 +36,27 @@ function text(n: CommunityNotification): string {
   }
 }
 
-/** Thông báo trong app: bình luận / trả lời / lời cảm ơn / bình luận bị ẩn. Mở danh sách này thì chưa đánh dấu đã đọc, bấm nút mới đánh dấu. */
+/**
+ * Thông báo trong app: bình luận / trả lời / lời cảm ơn / bình luận bị ẩn. Mở danh sách này thì chưa đánh dấu đã đọc, bấm
+ * nút trong ngăn kéo Tuỳ chọn mới đánh dấu. Máy chủ trả tối đa 100 thông báo mới nhất nên tìm / lọc / chia trang tại chỗ.
+ */
 export function NotificationsList({
   onOpenPerson,
 }: {
   onOpenPerson: (personId: string) => void;
 }) {
-  const qc = useQueryClient();
-  const { data, isLoading } = useQuery({
+  const { q, filter, size, page, patch } = useCommunityState();
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: ["community", "notifications"],
     queryFn: getNotifications,
     ...COMMUNITY_QUERY,
   });
-  const unread = (data ?? []).filter((n) => !n.read).length;
+  const found = (data ?? []).filter(
+    (n) => (filter !== "chuadoc" || !n.read) && matchText(text(n), q),
+  );
+  const total = found.length;
+  const current = Math.min(page, Math.max(1, Math.ceil(total / size)));
+  const items = found.slice((current - 1) * size, current * size);
 
   if (isLoading)
     return (
@@ -63,24 +73,19 @@ export function NotificationsList({
       />
     );
 
+  if (total === 0)
+    return (
+      <EmptyState
+        icon={<IconInfo className="h-9 w-9" />}
+        title={t`Không có thông báo nào khớp`}
+        description={t`Thử từ khoá khác hoặc bỏ bộ lọc trong Tuỳ chọn.`}
+      />
+    );
+
   return (
     <div className="space-y-3">
-      {unread > 0 && (
-        <div className="flex justify-end">
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={async () => {
-              await markNotificationsRead();
-              qc.invalidateQueries({ queryKey: ["community"] });
-            }}
-          >
-            {t`Đánh dấu đã đọc (${unread})`}
-          </Button>
-        </div>
-      )}
       <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-        {data.map((n) => (
+        {items.map((n) => (
           <li key={n.id}>
             <button
               type="button"
@@ -107,6 +112,21 @@ export function NotificationsList({
           </li>
         ))}
       </ul>
+      <Pagination
+        page={current}
+        totalPages={Math.max(1, Math.ceil(total / size))}
+        total={total}
+        pageSize={size}
+        unit={plural(total, { other: "thông báo" })}
+        isFetching={isFetching}
+        onPageChange={(n) =>
+          patch({ trang: n > 1 ? String(n) : null }, { replace: false })
+        }
+        pageSizeOptions={PAGE_SIZES}
+        onPageSizeChange={(n) =>
+          patch({ tl: n === 20 ? null : String(n), trang: null })
+        }
+      />
     </div>
   );
 }

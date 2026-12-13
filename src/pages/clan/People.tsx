@@ -1,4 +1,6 @@
-import { PersonRoleChips } from "@/components/PersonRoleChip";
+import { PersonRoleChip, PersonRoleChips } from "@/components/PersonRoleChip";
+import { rootRoleText } from "@/lib/personRoleText";
+import { formatDate, formatDateTime, formatRelative } from "@/lib/formatDate";
 import {
   useMutation,
   useQuery,
@@ -15,6 +17,7 @@ import { displayGen } from "@/lib/displayGeneration";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { PanelLink } from "@/components/panel/PanelLink";
+import { usePanel } from "@/components/panel/usePanel";
 import { FabGroup } from "@/components/FabGroup";
 import { RecordDates } from "@/components/RecordDates";
 import {
@@ -39,6 +42,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   IconBook,
   IconClock,
+  IconLayers,
+  IconMale,
+  IconFemale,
+  IconCake,
+  IconStar,
   IconSend,
   IconCopy,
   IconFileTree,
@@ -406,13 +414,11 @@ export default function People() {
   const total = data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const canEdit = canEditClan(clan);
+  const { open: openPanel } = usePanel();
 
-  // Nút thao tác (refresh/phòng ký ức/thêm/nhập/AI) — render NGAY TRÊN danh
-  // sách, ngang hàng nút "Bộ lọc" (qua CollapsibleFilters) cho gần tầm tay,
-  // thay vì nằm tít trên header phải cuộn lên.
+  // Nút nổi "Thêm" (không chiếm chỗ trong trang). Các thao tác khác nằm trong ngăn kéo Tuỳ chọn của ô tìm.
   const actionButtons = (
     <>
-      {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
       {canEdit && (
         <FabGroup
           label={t`Thêm`}
@@ -526,36 +532,24 @@ export default function People() {
               setSort("generation");
             }}
             search={(toggle) => (
-              <div className="flex items-center gap-2">
-                <div className="min-w-0 flex-1">
-                  <SearchInput
-                    label={t`Tìm theo tên`}
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder={t`Tìm theo tên, biệt danh, nơi sinh, tiểu sử…`}
-                    className="pr-[4.75rem]"
-                    rightSlot={
-                      <>
-                        {toggle}
-                        <RefreshButton
-                          clanId={clan.id}
-                          cachedVersion={clan.data_version}
-                          compact
-                          className="h-8 w-8 border-0 bg-transparent hover:bg-muted"
-                        />
-                      </>
-                    }
-                  />
-                </div>
-                {/* Thao tác nằm cùng hàng với ô tìm kiếm; kiểu xem (Danh sách / Thẻ) ở ngăn kéo Tuỳ chọn. */}
-                <div className="flex shrink-0 items-center gap-2">
-                  {view === "people" && (isMember || canEdit) && (
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {actionButtons}
-                    </div>
-                  )}
-                </div>
-              </div>
+              <SearchInput
+                label={t`Tìm theo tên`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t`Tìm theo tên, biệt danh, nơi sinh, tiểu sử…`}
+                className="pr-[4.75rem]"
+                rightSlot={
+                  <>
+                    <RefreshButton
+                      clanId={clan.id}
+                      cachedVersion={clan.data_version}
+                      compact
+                      className="h-8 w-8 border-0 bg-transparent hover:bg-muted"
+                    />
+                    {toggle}
+                  </>
+                }
+              />
             )}
             activeCount={
               (branchId ? 1 : 0) +
@@ -563,80 +557,97 @@ export default function People() {
               (sort !== "generation" ? 1 : 0)
             }
           >
-            {/* sm:mt-3 — desktop CollapsibleFilters là `sm:contents` nên space-y của
-          parent bị bỏ qua; đặt margin trực tiếp để search không dính hàng lọc. */}
-            <div className="flex flex-col gap-3">
-              <ViewModeSelect
-                value={viewMode}
-                onChange={setViewMode}
-                options={[
-                  { value: "list", label: t`Danh sách` },
-                  { value: "grid", label: t`Thẻ` },
-                ]}
-              />
-              {isMember && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-11 w-full justify-start"
-                  onClick={() => patch({ view: "kinship" })}
+            {(close) => (
+              <div className="flex flex-col gap-3">
+                <ViewModeSelect
+                  value={viewMode}
+                  onChange={setViewMode}
+                  options={[
+                    { value: "list", label: t`Danh sách` },
+                    { value: "grid", label: t`Thẻ` },
+                  ]}
+                />
+                {isMember && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-11 w-full justify-start"
+                    onClick={() => patch({ view: "kinship" })}
+                  >
+                    <IconUsers className="mr-2 h-4 w-4" /> {t`Tra cứu xưng hô`}
+                  </Button>
+                )}
+                {isMember && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-11 w-full justify-start"
+                  >
+                    <Link to={`/clans/${clan.id}/relations`}>
+                      <IconTree className="mr-2 h-4 w-4" /> {t`Tra cứu quan hệ`}
+                    </Link>
+                  </Button>
+                )}
+                <FilterableSelect
+                  icon={<IconGrid />}
+                  value={branchId}
+                  onChange={setBranchId}
+                  aria-label={t`Lọc theo chi`}
+                  options={(branches ?? []).map((b) => ({
+                    value: b.id,
+                    label: b.name,
+                  }))}
+                  emptyLabel={t`Tất cả chi`}
+                  filterLabel={t`Lọc theo chi`}
+                />
+                <Select
+                  icon={<IconUsers />}
+                  value={generation}
+                  onChange={(e) => setGeneration(e.target.value)}
+                  aria-label={t`Lọc theo đời`}
+                  className="w-full disabled:opacity-50"
+                  disabled={!maxGen}
                 >
-                  <IconUsers className="mr-2 h-4 w-4" /> {t`Tra cứu xưng hô`}
-                </Button>
-              )}
-              {isMember && (
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-11 w-full justify-start"
+                  <option value="">{t`Tất cả đời`}</option>
+                  {maxGen
+                    ? Array.from({ length: maxGen }, (_, i) => i + 1).map(
+                        (g) => (
+                          <option key={g} value={g}>
+                            <Trans>Đời {g - clan.generation_offset}</Trans>
+                          </option>
+                        ),
+                      )
+                    : null}
+                </Select>
+                <Select
+                  icon={<IconList />}
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as typeof sort)}
+                  aria-label={t`Sắp xếp`}
+                  className="w-full"
                 >
-                  <Link to={`/clans/${clan.id}/relations`}>
-                    <IconTree className="mr-2 h-4 w-4" /> {t`Tra cứu quan hệ`}
-                  </Link>
-                </Button>
-              )}
-              <FilterableSelect
-                icon={<IconGrid />}
-                value={branchId}
-                onChange={setBranchId}
-                aria-label={t`Lọc theo chi`}
-                options={(branches ?? []).map((b) => ({
-                  value: b.id,
-                  label: b.name,
-                }))}
-                emptyLabel={t`Tất cả chi`}
-                filterLabel={t`Lọc theo chi`}
-              />
-              <Select
-                icon={<IconUsers />}
-                value={generation}
-                onChange={(e) => setGeneration(e.target.value)}
-                aria-label={t`Lọc theo đời`}
-                className="w-full disabled:opacity-50"
-                disabled={!maxGen}
-              >
-                <option value="">{t`Tất cả đời`}</option>
-                {maxGen
-                  ? Array.from({ length: maxGen }, (_, i) => i + 1).map((g) => (
-                      <option key={g} value={g}>
-                        <Trans>Đời {g - clan.generation_offset}</Trans>
-                      </option>
-                    ))
-                  : null}
-              </Select>
-              <Select
-                icon={<IconList />}
-                value={sort}
-                onChange={(e) => setSort(e.target.value as typeof sort)}
-                aria-label={t`Sắp xếp`}
-                className="w-full"
-              >
-                <option value="generation">{t`Sắp: Đời`}</option>
-                <option value="name">{t`Sắp: Tên`}</option>
-                <option value="birth">{t`Sắp: Năm sinh`}</option>
-              </Select>
-            </div>
+                  <option value="generation">{t`Sắp: Đời`}</option>
+                  <option value="name">{t`Sắp: Tên`}</option>
+                  <option value="birth">{t`Sắp: Năm sinh`}</option>
+                </Select>
+                {canEdit && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-11 w-full justify-start"
+                    onClick={() => {
+                      close();
+                      openPanel("merge-persons");
+                    }}
+                  >
+                    <IconCopy className="mr-2 h-4 w-4" /> {t`Gộp người trùng`}
+                  </Button>
+                )}
+                {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
+              </div>
+            )}
           </CollapsibleFilters>
+          {actionButtons}
 
           {/* Results — guard against the (rare but real) state where the
           query is briefly disabled (e.g. while a sibling useAuth() is
@@ -654,7 +665,7 @@ export default function People() {
               <div className="flex items-center gap-1.5">
                 <Button
                   size="icon-sm"
-                  variant="outline"
+                  variant="ghost"
                   onClick={() => setBranchOpen(true)}
                   aria-label={t`Đổi chi / quản lý chi`}
                   title={t`Đổi chi / quản lý chi`}
@@ -663,7 +674,7 @@ export default function People() {
                 </Button>
                 <Button
                   size="icon-sm"
-                  variant="outline"
+                  variant="ghost"
                   onClick={() => setAddrOpen(true)}
                   aria-label={t`Đặt nơi ở`}
                   title={t`Đặt nơi ở`}
@@ -672,7 +683,7 @@ export default function People() {
                 </Button>
                 <Button
                   size="icon-sm"
-                  variant="destructive-outline"
+                  variant="destructive-ghost"
                   disabled={bulkDeleteM.isPending}
                   aria-label={t`Xoá`}
                   title={t`Xoá`}
@@ -1093,20 +1104,16 @@ function PersonListItem({
           .map((f) => f.label)
       : [];
   const life = lifespan(person);
-  const metaBits = [genderLabel(person.gender)];
-  if (life) metaBits.push(life);
   const dispGen = displayGen(person.generation, genOffset);
-  if (dispGen !== null) metaBits.push(t`Đời ${dispGen}`);
-
+  const created = formatDate(person.created_at);
+  const updated = formatRelative(person.updated_at);
+  const createdFull = formatDateTime(person.created_at) ?? "";
+  const updatedFull = formatDateTime(person.updated_at) ?? "";
   return (
-    <li className="relative transition-colors hover:bg-muted/40 sm:flex sm:items-center">
-      {/* Số đóng góp (+ chờ duyệt): góc TRÊN BÊN PHẢI của cả mục, một dòng, không đẩy layout. */}
-      <div className="pointer-events-none absolute right-3 top-2 z-10">
-        <CommunityBadges info={community} showPending={showPending} />
-      </div>
-      <div className="flex items-start gap-2 sm:min-w-0 sm:flex-1">
+    <li className="relative transition-colors hover:bg-muted/40">
+      <div className="flex items-start gap-2">
         {selectable && (
-          <label className="pl-3 pt-4 cursor-pointer">
+          <label className="pl-3 pt-[26px] cursor-pointer">
             <input
               type="checkbox"
               checked={!!selected}
@@ -1120,7 +1127,7 @@ function PersonListItem({
           to={`/clans/${clanId}/people/${person.id}`}
           panel="person-view"
           panelParams={{ pid: person.id }}
-          className="flex flex-1 min-w-0 items-start gap-3 p-3"
+          className="flex flex-1 min-w-0 flex-wrap items-start gap-x-3 gap-y-1.5 p-3"
         >
           <PersonAvatar
             gender={person.gender}
@@ -1128,61 +1135,94 @@ function PersonListItem({
             size={44}
             className={person.is_living ? "" : "opacity-80"}
           />
-          <div className="min-w-0 flex-1">
-            {/* Name line: các nút hành động nằm ở hàng riêng dưới đáy, không đè lên tên.
-              Các dòng meta + cha/mẹ/vợ phía dưới full width → hiển thị
-              được nhiều hơn vì copy button ko còn chiếm 1 cột bên phải. */}
-            <p
-              className={`truncate font-medium ${community && community.total > 0 ? "pr-28" : ""}`}
+          {/* Avatar, ô chọn và các nút cùng một đường ngang với tên; hàng chip ở dòng dưới, rộng hết mục. */}
+          <div className="contents">
+            <div
+              className={`flex min-h-11 min-w-0 flex-1 basis-0 flex-col justify-center ${canCopy || showKhoe || missing.length > 0 ? "sm:pr-36" : ""}`}
             >
-              {person.full_name}
-            </p>
-            <PersonRoleChips isRoot={person.is_root} role={person.role} />
-            <p className="text-sm text-muted-foreground">
-              {metaBits.join(" · ")}
-            </p>
-            {(rel.father || rel.mother || rel.spouses.length > 0) && (
-              <div className="text-xs text-muted-foreground mt-1 space-y-0.5">
-                {(rel.father || rel.mother) && (
-                  <p className="truncate">
-                    {rel.father && (
-                      <>
-                        <span className="font-medium">{t`Cha:`}</span>{" "}
-                        {rel.father}
-                      </>
-                    )}
-                    {rel.father && rel.mother && (
-                      <span className="mx-1.5 text-muted-foreground/60">·</span>
-                    )}
-                    {rel.mother && (
-                      <>
-                        <span className="font-medium">{t`Mẹ:`}</span>{" "}
-                        {rel.mother}
-                      </>
-                    )}
-                  </p>
-                )}
-                {rel.spouses.length > 0 && (
-                  <p className="truncate">
-                    <span className="font-medium">
-                      {spouseLabel(person.gender)}:
-                    </span>{" "}
-                    {rel.spouses.join(", ")}
-                  </p>
-                )}
-              </div>
-            )}
-            <PersonDates
-              person={person}
-              className="text-xs text-muted-foreground/80 mt-1 truncate"
-            />
+              <p className="break-words font-medium">{person.full_name}</p>
+              {(rel.father || rel.mother || rel.spouses.length > 0) && (
+                <div className="text-xs text-muted-foreground mt-0.5 space-y-0.5">
+                  {(rel.father || rel.mother) && (
+                    <p className="break-words">
+                      {rel.father && (
+                        <>
+                          <span className="font-medium">{t`Cha:`}</span>{" "}
+                          {rel.father}
+                        </>
+                      )}
+                      {rel.father && rel.mother && (
+                        <span className="mx-1.5 text-muted-foreground/60">
+                          ·
+                        </span>
+                      )}
+                      {rel.mother && (
+                        <>
+                          <span className="font-medium">{t`Mẹ:`}</span>{" "}
+                          {rel.mother}
+                        </>
+                      )}
+                    </p>
+                  )}
+                  {rel.spouses.length > 0 && (
+                    <p className="break-words">
+                      <span className="font-medium">
+                        {spouseLabel(person.gender)}:
+                      </span>{" "}
+                      {rel.spouses.join(", ")}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+            {/* Hàng chip LUÔN ở dưới cùng, căn phải, một dòng (chật thì vuốt ngang) — tên cha mẹ có trọn bề ngang, không bị cắt. */}
+            <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&>:first-child]:ml-auto [&>*]:shrink-0 [&::-webkit-scrollbar]:hidden">
+              {person.is_root && (
+                <Chip tone="violet" icon={<IconStar />}>
+                  {rootRoleText()}
+                </Chip>
+              )}
+              <PersonRoleChip role={person.role} />
+              <Chip
+                tone={person.gender === "M" ? "info" : "rose"}
+                icon={person.gender === "M" ? <IconMale /> : <IconFemale />}
+              >
+                {person.gender === "M" ? t`Nam` : t`Nữ`}
+              </Chip>
+              {life && (
+                <Chip tone="neutral" icon={<IconCake />}>
+                  {life}
+                </Chip>
+              )}
+              {dispGen !== null && (
+                <Chip tone="indigo" icon={<IconLayers />}>
+                  {t`Đời ${dispGen}`}
+                </Chip>
+              )}
+              <CommunityBadges info={community} showPending={showPending} />
+              {/* Chỉ hiện ngày tạo cho gọn; rê chuột thấy cả ngày giờ cập nhật. */}
+              {(created || updated) && (
+                <span
+                  title={[
+                    created && t`Tạo ${createdFull}`,
+                    updated && t`Cập nhật ${updatedFull}`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                >
+                  <Chip tone="neutral" icon={<IconClock />}>
+                    {created || updated}
+                  </Chip>
+                </span>
+              )}
+            </div>
           </div>
         </PanelLink>
       </div>
-      {/* Hành động của người: MỘT hàng ngang (quan hệ · khoe · sao chép). Điện thoại: ở đáy hàng, căn phải;
-          từ sm: nằm bên phải, giữa chiều cao mục — khỏi tốn thêm một dòng. */}
+      {/* Hành động của người: MỘT hàng ngang. Máy tính: góc trên bên phải, ngang dòng tên, để hàng chip dưới cùng rộng hết
+          mục; điện thoại: dòng riêng ở đáy. Không bao giờ đè lên chip. */}
       {(canCopy || showKhoe || missing.length > 0) && (
-        <div className="-mt-1 flex items-center justify-end gap-0.5 px-3 pb-2 sm:mt-0 sm:shrink-0 sm:pb-0">
+        <div className="-mt-1 flex items-center justify-end gap-0.5 px-3 pb-2 sm:absolute sm:right-2 sm:top-[18px] sm:m-0 sm:p-0">
           {missing.length > 0 && (
             <button
               type="button"

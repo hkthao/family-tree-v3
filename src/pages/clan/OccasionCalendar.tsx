@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
@@ -588,6 +589,9 @@ export default function OccasionCalendar() {
                     <IconCopy className="mr-1.5 h-4 w-4" />
                     {t`Sao chép link chia sẻ`}
                   </Button>
+                  <OpenLinkButton url={publicUrl} className="mt-2 w-full px-3 text-sm">
+                    {t`Mở link chia sẻ`}
+                  </OpenLinkButton>
                 </>
               )}
             </div>

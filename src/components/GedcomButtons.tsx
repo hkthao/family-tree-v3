@@ -5,7 +5,6 @@ import { useToast } from "@/components/Toast";
 import { IconDownload } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { useGedcomImport } from "@/components/GedcomImport";
 import { track } from "@/lib/analytics";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 
@@ -16,14 +15,12 @@ interface Props {
 }
 
 /**
- * Export + Import GEDCOM controls. Both branches dynamic-import the
- * gedcom module so the bundle isn't carried for users who never use
- * either.
+ * Export GEDCOM controls. The gedcom modules are dynamic-imported so the
+ * bundle isn't carried for users who never export.
  */
 export function GedcomButtons({ clan }: Props) {
   const toast = useToast();
   const [hideLiving, setHideLiving] = useState(false);
-  const imp = useGedcomImport(clan);
   const exportM = useMutation({
     mutationFn: async () => {
       const { downloadClanGedcom } = await import("@/lib/gedcom/exportClan");
@@ -111,9 +108,7 @@ export function GedcomButtons({ clan }: Props) {
           <IconDownload className="h-4 w-4 mr-1.5" />
           {exportGpvnM.isPending ? t`Đang xuất…` : t`Xuất gói .gpvn`}
         </Button>
-        {imp.pickButton}
       </div>
-      {imp.panel}
       <label className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
         <input
           type="checkbox"
@@ -135,17 +130,6 @@ export function GedcomButtons({ clan }: Props) {
           </AlertDescription>
         </Alert>
       )}
-      <p className="text-xs text-muted-foreground">
-        <Trans>
-          <Trans>
-            <Trans>
-              GEDCOM là chuẩn trao đổi dữ liệu phả hệ (đọc được cả 5.5.1 và
-              7.0). Người đã có trong dòng họ (cùng mã định danh) được bỏ qua,
-              không ghi đè.
-            </Trans>
-          </Trans>
-        </Trans>
-      </p>
     </div>
   );
 }

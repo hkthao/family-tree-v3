@@ -1629,6 +1629,12 @@ export default function Tree() {
                 className="h-10 pr-[6.25rem] text-sm"
                 rightSlot={
                   <>
+                    <RefreshButton
+                      clanId={clan.id}
+                      cachedVersion={clan.data_version}
+                      compact
+                      className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
+                    />
                     <button
                       type="button"
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${showOpts ? "text-primary" : "text-muted-foreground"}`}
@@ -1640,12 +1646,6 @@ export default function Tree() {
                     >
                       <IconSliders className="h-4 w-4" />
                     </button>
-                    <RefreshButton
-                      clanId={clan.id}
-                      cachedVersion={clan.data_version}
-                      compact
-                      className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
-                    />
                   </>
                 }
               />

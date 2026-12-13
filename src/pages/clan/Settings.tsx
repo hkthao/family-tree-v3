@@ -1,13 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ClanThemeFields, type ClanThemeValue } from "@/components/ClanThemeFields";
+import {
+  ClanThemeFields,
+  type ClanThemeValue,
+} from "@/components/ClanThemeFields";
 import { PublicSharingCard } from "@/components/PublicSharingCard";
 import { PageHeader } from "@/components/PageHeader";
-import { CsvExportButton } from "@/components/CsvExportButton";
-import { GedcomButtons } from "@/components/GedcomButtons";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import {
@@ -38,14 +39,7 @@ import { queryKeys } from "@/lib/queries/keys";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
-export default function Settings({
-  part,
-}: {
-  /** Trong mục gộp "Cài đặt dòng họ": `hien-thi` (tính năng, quyền xem, viền avatar) hoặc `chung` (loại dòng họ, xuất/nhập, giới hạn). Không truyền = cả hai. */
-  part?: "hien-thi" | "chung";
-}) {
-  const showDisplay = !part || part === "hien-thi";
-  const showGeneral = !part || part === "chung";
+export default function Settings() {
   const { clan } = useClanContext();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -59,20 +53,6 @@ export default function Settings({
   useEffect(() => {
     setValues(clanFormFromClan(clan));
   }, [clan.id]);
-
-  // Mở từ hub / tìm kiếm với #xuat-du-lieu: cuộn tới thẻ Xuất / nhập dữ liệu.
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (!hash) return;
-    const t = window.setTimeout(
-      () =>
-        document
-          .getElementById(hash.slice(1))
-          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      150,
-    );
-    return () => window.clearTimeout(t);
-  }, [hash]);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -122,16 +102,12 @@ export default function Settings({
         description={t`Cấu hình, share links, xuất dữ liệu, xoá dòng họ.`}
       />
 
-      {showDisplay && (
-        <>
-          <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
+      <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
-          <PublicSharingCard clan={clan} userId={userId} />
-        </>
-      )}
+      <PublicSharingCard clan={clan} userId={userId} />
 
       {/* Chỉ quản trị hệ thống: loại dòng họ (thường / lịch sử). Người khác không thấy và DB cũng chặn. */}
-      {showGeneral && clan.isPlatformAdmin && (
+      {clan.isPlatformAdmin && (
         <HistoricalKindCard
           clan={clan}
           userId={userId}
@@ -139,117 +115,63 @@ export default function Settings({
         />
       )}
 
-      {showDisplay && (
-        <>
-          <ThemeCard clan={clan} userId={userId} queryClient={queryClient} />
+      <ThemeCard clan={clan} userId={userId} queryClient={queryClient} />
 
-          <form
-            className="space-y-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              mutation.mutate();
-            }}
-          >
-            <ClanDisplayGroup
-              value={values}
-              onChange={setValues}
-              internalOnly
-              defaultOpen
-              desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
-              footer={
-                <>
-                  {mutation.error && (
-                    <p
-                      role="alert"
-                      className="text-sm text-destructive sm:mr-auto"
-                    >
-                      {(mutation.error as Error).message}
-                    </p>
-                  )}
-                  {mutation.isSuccess && !mutation.error && (
-                    <p
-                      role="status"
-                      className="text-sm text-muted-foreground sm:mr-auto"
-                    >
-                      {t`Đã lưu.`}
-                    </p>
-                  )}
-                  <Button type="submit" disabled={mutation.isPending}>
-                    {mutation.isPending ? (
-                      t`Đang lưu…`
-                    ) : (
-                      <>
-                        <IconCheck className="h-4 w-4 mr-1.5" />
-                        {t`Lưu thay đổi`}
-                      </>
-                    )}
-                  </Button>
-                </>
-              }
-            ></ClanDisplayGroup>
-          </form>
-        </>
-      )}
+      <form
+        className="space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          mutation.mutate();
+        }}
+      >
+        <ClanDisplayGroup
+          value={values}
+          onChange={setValues}
+          internalOnly
+          defaultOpen
+          desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+          footer={
+            <>
+              {mutation.error && (
+                <p role="alert" className="text-sm text-destructive sm:mr-auto">
+                  {(mutation.error as Error).message}
+                </p>
+              )}
+              {mutation.isSuccess && !mutation.error && (
+                <p
+                  role="status"
+                  className="text-sm text-muted-foreground sm:mr-auto"
+                >
+                  {t`Đã lưu.`}
+                </p>
+              )}
+              <Button type="submit" disabled={mutation.isPending}>
+                {mutation.isPending ? (
+                  t`Đang lưu…`
+                ) : (
+                  <>
+                    <IconCheck className="h-4 w-4 mr-1.5" />
+                    {t`Lưu thay đổi`}
+                  </>
+                )}
+              </Button>
+            </>
+          }
+        ></ClanDisplayGroup>
+      </form>
 
-      {/* Lối tắt Sổ gia phả / Thành viên / Nhật ký / Xuất QR đã ra trang hub "Tính năng" và tìm kiếm toàn cục;
-          ở đây chỉ còn các nút xuất/nhập (mục "Xuất / nhập dữ liệu" của hub trỏ tới #xuat-du-lieu). */}
-      {showGeneral && (
-        <>
-          <Card id="xuat-du-lieu" className="scroll-mt-20">
-            <CardHeader>
-              <CardTitle>{t`Xuất / nhập dữ liệu`}</CardTitle>
-              <CardDescription>
-                {t`Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác.`}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="divide-y">
-              <div className="flex flex-col gap-2 pb-3">
-                <div className="min-w-0">
-                  <p className="font-medium">{t`Xuất / nhập GEDCOM`}</p>
-                  <p className="text-sm text-muted-foreground">
-                    Chuẩn trao đổi dữ liệu phả hệ (5.5.1) — đem dữ liệu đi nơi
-                    khác hoặc nạp từ phần mềm khác. Giữ được cả các trường tiếng
-                    Việt (tên tự / húy / thụy, ngày âm, ngày giỗ, chi).
-                  </p>
-                </div>
-                <GedcomButtons clan={clan} />
-              </div>
-              <div className="flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="font-medium">{t`Xuất CSV`}</p>
-                  <p className="text-sm text-muted-foreground">
-                    <Trans>
-                      <Trans>
-                        <Trans>
-                          Cùng 9 cột với mẫu Nhập từ Excel — xuất ra để chỉnh
-                          hàng loạt rồi nhập lại. Các trường ngoài 9 cột (ngày
-                          âm, tên tự, ảnh, nơi sinh…) không được mang theo.
-                        </Trans>
-                      </Trans>
-                    </Trans>
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <CsvExportButton clan={clan} />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>{t`Giới hạn`}</CardTitle>
-              <CardDescription>
-                {t`Do quản trị nền tảng đặt, không sửa được ở đây.`}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-1 text-sm">
-              <p>{t`Số người tối đa trong cây: ${clan.max_persons}`}</p>
-              <p>{t`Số tài khoản tối đa: ${clan.max_users}`}</p>
-            </CardContent>
-          </Card>
-        </>
-      )}
+      <Card>
+        <CardHeader>
+          <CardTitle>{t`Giới hạn`}</CardTitle>
+          <CardDescription>
+            {t`Do quản trị nền tảng đặt, không sửa được ở đây.`}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-1 text-sm">
+          <p>{t`Số người tối đa trong cây: ${clan.max_persons}`}</p>
+          <p>{t`Số tài khoản tối đa: ${clan.max_users}`}</p>
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -365,13 +287,22 @@ function ThemeCard({
   userId,
   queryClient,
 }: {
-  clan: { id: string; theme_mode: ClanThemeValue["mode"]; theme_id: string | null; theme_background: string | null };
+  clan: {
+    id: string;
+    theme_mode: ClanThemeValue["mode"];
+    theme_id: string | null;
+    theme_background: string | null;
+  };
   userId: string;
   queryClient: ReturnType<typeof useQueryClient>;
 }) {
   const toast = useToast();
   const saved = useMemo<ClanThemeValue>(
-    () => ({ mode: clan.theme_mode, themeId: clan.theme_id, background: clan.theme_background }),
+    () => ({
+      mode: clan.theme_mode,
+      themeId: clan.theme_id,
+      background: clan.theme_background,
+    }),
     [clan.theme_mode, clan.theme_id, clan.theme_background],
   );
   const [draft, setDraft] = useState<ClanThemeValue>(saved);

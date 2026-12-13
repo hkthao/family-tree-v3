@@ -124,16 +124,6 @@ export interface ShareTreeProps {
    * Không có thì bấm thẻ chỉ đưa người đó vào giữa cây như cũ.
    */
   onOpenProfile?: (personId: string) => void;
-  /**
-   * Cây chỉ nạp một phần (Đại gia phả): ô chọn người tìm ở máy chủ thay vì chỉ trong `data`; `onPick` nạp phần cây
-   * quanh người đó rồi đặt lại `initialFocal`.
-   */
-  personSearch?: {
-    options: { value: string; label: string }[];
-    current: { value: string; label: string } | null;
-    onQueryChange: (query: string) => void;
-    onPick: (personId: string) => void;
-  };
 }
 
 /**
@@ -149,7 +139,6 @@ export function ShareTree({
   initialFocal,
   toolbarExtra,
   onOpenProfile,
-  personSearch,
 }: ShareTreeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shareWrapRef = useRef<HTMLDivElement>(null);
@@ -823,23 +812,8 @@ export function ShareTree({
             id="share-focal"
             icon={<IconUser />}
             value={focal ?? ""}
-            onChange={(v) =>
-              v && (personSearch ? personSearch.onPick(v) : setFocal(v))
-            }
-            options={
-              personSearch
-                ? [
-                    ...(personSearch.current &&
-                    !personSearch.options.some(
-                      (o) => o.value === personSearch.current?.value,
-                    )
-                      ? [personSearch.current]
-                      : []),
-                    ...personSearch.options,
-                  ]
-                : personOptions
-            }
-            onQueryChange={personSearch?.onQueryChange}
+            onChange={(v) => v && setFocal(v)}
+            options={personOptions}
             emptyLabel={t`Chọn thuỷ tổ làm trung tâm`}
             filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
             filterLabel={t`Tìm người làm trung tâm`}

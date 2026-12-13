@@ -908,3 +908,28 @@ export function IconAlertTriangle(p: IconProps) {
     </Svg>
   );
 }
+
+/** Mở ở tab mới — lucide external-link. */
+export function IconHeart({
+  filled = false,
+  ...p
+}: IconProps & { filled?: boolean }) {
+  return (
+    <Svg {...p}>
+      <path
+        fill={filled ? "currentColor" : "none"}
+        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+      />
+    </Svg>
+  );
+}
+
+export function IconExternalLink(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </Svg>
+  );
+}

@@ -4,12 +4,15 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconCalendar,
+  IconClock,
+  IconList,
   IconTrash,
   IconTree,
   IconUser,
@@ -26,6 +29,7 @@ import {
   LIST_PAGE_SIZE_OPTIONS,
   useClientPaging,
   useSearchBox,
+  useUrlFilter,
 } from "@/hooks/useClientPaging";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 import { queryKeys } from "@/lib/queries/keys";
@@ -52,7 +56,8 @@ interface TimelineItem {
  * cho một thành viên bằng nút nổi; xoá cả dòng thời gian của một người. Mốc được thêm / sửa ở trang chi tiết.
  */
 export default function TimelineList() {
-  const { clan, userId, persons, milestones, isLoading, canEdit } = useClanTimeline({ all: true });
+  const { clan, userId, persons, milestones, isLoading, canEdit } =
+    useClanTimeline({ all: true });
   const confirm = useConfirm();
   const toast = useToast();
   const qc = useQueryClient();
@@ -60,18 +65,32 @@ export default function TimelineList() {
   const { q: query, text: queryText, setText: setQueryText } = useSearchBox();
   const [creating, setCreating] = useState(false);
   const [pick, setPick] = useState("");
+  const [sort, setSort] = useUrlFilter<"name" | "count">("sx", "name");
 
-  const nameOf = useMemo(() => new Map(persons.map((p) => [p.id, p.full_name])), [persons]);
+  const nameOf = useMemo(
+    () => new Map(persons.map((p) => [p.id, p.full_name])),
+    [persons],
+  );
 
   const items = useMemo(() => {
     const years = (ms: typeof milestones) => {
       const ys = ms.map((m) => m.year);
-      return ys.length ? ([Math.min(...ys), Math.max(...ys)] as const) : ([null, null] as const);
+      return ys.length
+        ? ([Math.min(...ys), Math.max(...ys)] as const)
+        : ([null, null] as const);
     };
     const clanMs = milestones.filter((m) => m.onClan);
     const [cf, ct] = years(clanMs);
     const out: TimelineItem[] = [
-      { key: "clan", personId: null, title: clan.name, count: clanMs.length, from: cf, to: ct, onClanCount: clanMs.length },
+      {
+        key: "clan",
+        personId: null,
+        title: clan.name,
+        count: clanMs.length,
+        from: cf,
+        to: ct,
+        onClanCount: clanMs.length,
+      },
     ];
     const byPerson = new Map<string, typeof milestones>();
     for (const m of milestones) {
@@ -96,12 +115,23 @@ export default function TimelineList() {
 
   const filtered = useMemo(() => {
     const needle = unaccent(query.trim()).toLowerCase();
-    return needle ? items.filter((i) => unaccent(i.title).toLowerCase().includes(needle)) : items;
-  }, [items, query]);
+    const found = needle
+      ? items.filter((i) => unaccent(i.title).toLowerCase().includes(needle))
+      : items;
+    if (sort !== "count") return found; // `items` đã xếp: cả dòng họ rồi theo tên
+    // Cả dòng họ luôn đứng đầu; còn lại nhiều mốc trước.
+    return [...found].sort(
+      (a, b) =>
+        Number(!!a.personId) - Number(!!b.personId) || b.count - a.count,
+    );
+  }, [items, query, sort]);
   const paging = useClientPaging(filtered, 20);
 
   // Người chưa có dòng thời gian riêng → có thể tạo.
-  const withTimeline = useMemo(() => new Set(items.map((i) => i.personId).filter(Boolean) as string[]), [items]);
+  const withTimeline = useMemo(
+    () => new Set(items.map((i) => i.personId).filter(Boolean) as string[]),
+    [items],
+  );
   const createOptions = useMemo(
     () =>
       persons
@@ -123,9 +153,12 @@ export default function TimelineList() {
     mutationFn: (personId: string) => deletePersonTimeline(clan.id, personId),
     onSuccess: () => {
       toast.success(t`Đã xoá dòng thời gian`);
-      qc.invalidateQueries({ queryKey: queryKeys.timelineRows(clan.id, userId) });
+      qc.invalidateQueries({
+        queryKey: queryKeys.timelineRows(clan.id, userId),
+      });
     },
-    onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
+    onError: (e) =>
+      toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
   async function onDelete(i: TimelineItem) {
@@ -147,19 +180,45 @@ export default function TimelineList() {
 
   return (
     <div className="space-y-4">
-      <Breadcrumb items={[{ label: clan.name, to: `/clans/${clan.id}` }, { label: t`Dòng thời gian` }]} />
+      <Breadcrumb
+        items={[
+          { label: clan.name, to: `/clans/${clan.id}` },
+          { label: t`Dòng thời gian` },
+        ]}
+      />
       <PageHeader
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Dòng thời gian`}
         description={t`Mỗi dòng thời gian là một poster: của cả dòng họ hoặc của từng thành viên. Bấm vào một dòng để xem poster.`}
       />
 
-      <SearchInput
-        label={t`Tìm dòng thời gian`}
-        value={queryText}
-        onChange={(e) => setQueryText(e.target.value)}
-        placeholder={t`Tìm theo tên thành viên…`}
-      />
+      <CollapsibleFilters
+        activeCount={sort !== "name" ? 1 : 0}
+        onReset={() => paging.patchAndResetPage({ sx: null })}
+        search={(toggle) => (
+          <SearchInput
+            label={t`Tìm dòng thời gian`}
+            value={queryText}
+            onChange={(e) => setQueryText(e.target.value)}
+            placeholder={t`Tìm theo tên thành viên…`}
+            rightSlot={toggle}
+          />
+        )}
+      >
+        <FilterableSelect
+          value={sort}
+          onChange={(v) => setSort(v as "name" | "count")}
+          icon={<IconList />}
+          options={[
+            { value: "name", label: t`Tên A → Z` },
+            { value: "count", label: t`Nhiều mốc nhất` },
+          ]}
+          emptyLabel={t`Sắp xếp`}
+          filterLabel={t`Sắp xếp`}
+          className="h-11 text-base"
+          required
+        />
+      </CollapsibleFilters>
 
       {isLoading ? (
         <p className="text-muted-foreground">{t`Đang tải…`}</p>
@@ -171,41 +230,59 @@ export default function TimelineList() {
         />
       ) : (
         <>
-          <ul className="space-y-2">
+          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
             {paging.paged.map((i) => (
               <li
                 key={i.key}
-                className="flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm transition-colors hover:border-primary sm:flex-row sm:items-center sm:p-4"
+                className="relative transition-colors hover:bg-muted/40"
               >
-                <Link to={href(i)} className="flex min-w-0 flex-1 items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {i.personId ? <IconUser className="h-6 w-6" /> : <IconTree className="h-6 w-6" />}
+                <Link to={href(i)} className="flex items-start gap-3 p-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    {i.personId ? (
+                      <IconUser className="h-5 w-5" />
+                    ) : (
+                      <IconTree className="h-5 w-5" />
+                    )}
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-lg font-semibold leading-snug">
+                  <span className="min-w-0 flex-1">
+                    {/* chừa chỗ cho nút xoá ở góc; hàng chip bên dưới dùng trọn bề ngang */}
+                    <span
+                      className={`flex min-h-11 items-center break-words font-semibold ${canEdit && i.personId ? "pr-11" : ""}`}
+                    >
                       {i.personId ? i.title : t`Cả dòng họ ${i.title}`}
                     </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <Chip tone={i.count > 0 ? "success" : "neutral"}>{t`${i.count} mốc`}</Chip>
+                    <span className="mt-1.5 flex flex-wrap justify-end gap-1.5">
+                      <Chip
+                        tone={i.count > 0 ? "success" : "neutral"}
+                        icon={<IconClock />}
+                      >{t`${i.count} mốc`}</Chip>
                       {i.from !== null && (
-                        <Chip tone="neutral">{i.from === i.to ? `${i.from}` : `${i.from} – ${i.to}`}</Chip>
+                        <Chip tone="neutral" icon={<IconCalendar />}>
+                          {i.from === i.to
+                            ? `${i.from}`
+                            : `${i.from} – ${i.to}`}
+                        </Chip>
                       )}
                       {i.personId && i.onClanCount > 0 && (
-                        <Chip tone="neutral">{t`${i.onClanCount} mốc trên poster dòng họ`}</Chip>
+                        <Chip
+                          tone="info"
+                          icon={<IconTree />}
+                        >{t`${i.onClanCount} mốc trên poster dòng họ`}</Chip>
                       )}
                     </span>
                   </span>
                 </Link>
                 {canEdit && i.personId && (
                   <Button
-                    size="sm"
-                    variant="destructive-outline"
-                    className="w-full shrink-0 sm:w-auto"
+                    size="icon-sm"
+                    variant="destructive-ghost"
+                    className="absolute right-2 top-3"
+                    aria-label={t`Xoá dòng thời gian của ${i.title}`}
+                    title={t`Xoá`}
                     disabled={remove.isPending}
                     onClick={() => onDelete(i)}
                   >
                     <IconTrash className="h-4 w-4" />
-                    {t`Xoá`}
                   </Button>
                 )}
               </li>
@@ -224,7 +301,9 @@ export default function TimelineList() {
         </>
       )}
 
-      {canEdit && <Fab label={t`Thêm dòng thời gian`} onClick={() => setCreating(true)} />}
+      {canEdit && (
+        <Fab label={t`Thêm dòng thời gian`} onClick={() => setCreating(true)} />
+      )}
       <SidePanel
         open={creating}
         title={t`Thêm dòng thời gian`}
@@ -253,7 +332,12 @@ export default function TimelineList() {
             </p>
           </div>
           <FormActions>
-            <Button type="button" size="sm" variant="outline" onClick={() => setCreating(false)}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setCreating(false)}
+            >
               {t`Hủy`}
             </Button>
             <Button

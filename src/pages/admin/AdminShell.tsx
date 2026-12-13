@@ -31,7 +31,7 @@ export function AdminShell({
   children,
 }: {
   title: string;
-  description?: string;
+  description?: ReactNode;
   icon: ReactNode;
   /** Nút phụ ở tiêu đề trang (nút Thêm vẫn là `Fab`). */
   actions?: ReactNode;

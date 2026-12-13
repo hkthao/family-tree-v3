@@ -463,7 +463,7 @@ msgstr "{0, plural, other {{0} đóng góp}}"
 msgid "{0, plural, other {{0} kết quả}}"
 msgstr "{0, plural, other {{0} kết quả}}"
 
-#. placeholder {0}: i.thanks
+#. placeholder {0}: item.thanks
 #: src/features/community-tree/ActivityFeed.tsx
 msgid "{0, plural, other {{0} lời cảm ơn}}"
 msgstr "{0, plural, other {{0} lời cảm ơn}}"
@@ -741,6 +741,11 @@ msgstr "{0} người đã mất từ đời {1} trở lên đã quá 4 đời so
 #: src/pages/clan/People.tsx
 msgid "{0} người ở lại sẽ mất cha mẹ trên cây (con của {1} người trong nhóm xoá)."
 msgstr "{0} người ở lại sẽ mất cha mẹ trên cây (con của {1} người trong nhóm xoá)."
+
+#. placeholder {0}: check.possible_duplicates
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "{0} người trùng tên và năm sinh với người đã có trong cây. Nên bỏ họ khỏi file trước khi thêm."
+msgstr "{0} người trùng tên và năm sinh với người đã có trong cây. Nên bỏ họ khỏi file trước khi thêm."
 
 #. placeholder {0}: res.imported_persons
 #. placeholder {1}: res.imported_families
@@ -1054,10 +1059,18 @@ msgstr "{solar} (dương lịch)"
 msgid "{tho} tuổi"
 msgstr "{tho} tuổi"
 
+#: src/features/community-tree/ActivityFeed.tsx
+msgid "{total, plural, other {hoạt động}}"
+msgstr "{total, plural, other {hoạt động}}"
+
 #: src/features/community-tree/CommunityPeople.tsx
 #: src/features/community-tree/ModQueueList.tsx
 msgid "{total, plural, other {người}}"
 msgstr "{total, plural, other {người}}"
+
+#: src/features/community-tree/NotificationsList.tsx
+msgid "{total, plural, other {thông báo}}"
+msgstr "{total, plural, other {thông báo}}"
 
 #: src/components/community/PersonMemoriesSection.tsx
 msgid "{visibleCount} đóng góp"
@@ -1286,8 +1299,8 @@ msgid "1. Chọn dịp"
 msgstr "1. Chọn dịp"
 
 #: src/pages/clan/Import.tsx
-msgid "1. Chọn file"
-msgstr "1. Chọn file"
+msgid "1. Chọn file Excel / CSV"
+msgstr "1. Chọn file Excel / CSV"
 
 #: src/lib/festivals.ts
 msgid "1/5 — ngày nghỉ lễ."
@@ -1552,6 +1565,7 @@ msgid "Ẩn nhật ký thay đổi"
 msgstr "Ẩn nhật ký thay đổi"
 
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem."
@@ -1950,10 +1964,6 @@ msgstr "Bấm \"+\" ở góc dưới bên trái ô chat (hoặc gõ \"/\"), ch�
 #: src/pages/clan/Inlaws.tsx
 msgid "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
 msgstr "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
-
-#: src/pages/admin/PodcastPage.tsx
-msgid "Bấm \"Đồng bộ ngay\" để kéo về."
-msgstr "Bấm \"Đồng bộ ngay\" để kéo về."
 
 #: src/pages/clan/TetCardList.tsx
 msgid "Bấm “Tạo thiệp” để chọn người nhận, chỉnh lời chúc và mẫu, rồi sao chép link gửi qua Zalo, Facebook."
@@ -2808,6 +2818,11 @@ msgstr "Bỏ màu này"
 msgid "Bỏ qua"
 msgstr "Bỏ qua"
 
+#. placeholder {0}: view.skipped
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Bỏ qua {0} người còn sống hoặc chưa ghi năm mất."
+msgstr "Bỏ qua {0} người còn sống hoặc chưa ghi năm mất."
+
 #: src/components/GedcomImport.tsx
 msgid "Bỏ qua người đã có (an toàn nhất)"
 msgstr "Bỏ qua người đã có (an toàn nhất)"
@@ -3351,6 +3366,7 @@ msgid "Cập nhật {updated}"
 msgstr "Cập nhật {updated}"
 
 #: src/components/RecordDates.tsx
+#: src/pages/clan/People.tsx
 msgid "Cập nhật {updatedFull}"
 msgstr "Cập nhật {updatedFull}"
 
@@ -3385,6 +3401,13 @@ msgstr "Cập nhật theo tệp: tệp thắng khi có giá trị, không xoá g
 #: src/pages/admin/PodcastPage.tsx
 msgid "Cập nhật token"
 msgstr "Cập nhật token"
+
+#: src/lib/navModel.tsx
+#: src/lib/pageTitle.ts
+#: src/pages/clan/Members.tsx
+#: src/pages/clan/Members.tsx
+msgid "Cấp quyền gia phả"
+msgstr "Cấp quyền gia phả"
 
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
@@ -3554,6 +3577,7 @@ msgstr "Cây gia phả tương tác"
 msgid "Cây gia phả tương tác (chỉ xem)"
 msgstr "Cây gia phả tương tác (chỉ xem)"
 
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Cây rất lớn nên chỉ hiện một phần."
 msgstr "Cây rất lớn nên chỉ hiện một phần."
@@ -4088,6 +4112,7 @@ msgstr "Chia cắt ở vĩ tuyến 17"
 #: src/components/community/InviteCardDialog.tsx
 #: src/components/ShareTreeButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
+#: src/features/community-tree/ShareLinkButton.tsx
 #: src/lib/quickCatalog.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -4102,8 +4127,8 @@ msgid "Chia sẻ"
 msgstr "Chia sẻ"
 
 #: src/lib/clanHubs.ts
-msgid "Chia sẻ & xuất"
-msgstr "Chia sẻ & xuất"
+msgid "Chia sẻ & Mã QR"
+msgstr "Chia sẻ & Mã QR"
 
 #: src/pages/site/SitePost.tsx
 msgid "Chia sẻ bài này"
@@ -4236,8 +4261,8 @@ msgid "Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng
 msgstr "Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ."
 
 #: src/lib/clanHubs.ts
-msgid "Chỗ còn thiếu cần bổ sung, nhập từ Excel hoặc GEDCOM, gộp người trùng và nhật ký thay đổi."
-msgstr "Chỗ còn thiếu cần bổ sung, nhập từ Excel hoặc GEDCOM, gộp người trùng và nhật ký thay đổi."
+msgid "Chỗ còn thiếu cần bổ sung, nhập xuất Excel và GEDCOM, nhật ký thay đổi."
+msgstr "Chỗ còn thiếu cần bổ sung, nhập xuất Excel và GEDCOM, nhật ký thay đổi."
 
 #: src/components/community/PersonMemoriesSection.tsx
 #: src/pages/clan/Board.tsx
@@ -4382,6 +4407,10 @@ msgstr "Chọn dòng họ…"
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn đủ hai người để xem kết quả."
 msgstr "Chọn đủ hai người để xem kết quả."
+
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Chọn file Excel, CSV hoặc GEDCOM"
+msgstr "Chọn file Excel, CSV hoặc GEDCOM"
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn gia phả, sự kiện, mộ phần hoặc di sản (không bắt buộc)"
@@ -4580,6 +4609,10 @@ msgstr "Chọn người cần xem"
 msgid "Chọn người đã có"
 msgstr "Chọn người đã có"
 
+#: src/pages/clan/Merge.tsx
+msgid "Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký)."
+msgstr "Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký)."
+
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế."
 msgstr "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế."
@@ -4587,6 +4620,10 @@ msgstr "Chọn người gửi và người nhận, app suy ra cách xưng hô v�
 #: src/pages/clan/TetCardPage.tsx
 msgid "Chọn người gửi, người nhận, chỉnh lời chúc và mẫu; thiệp xem trước cập nhật ngay."
 msgstr "Chọn người gửi, người nhận, chỉnh lời chúc và mẫu; thiệp xem trước cập nhật ngay."
+
+#: src/features/community-tree/CommunityShareRoot.tsx
+msgid "Chọn người làm trung tâm"
+msgstr "Chọn người làm trung tâm"
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn người nhận để tạo link thiệp (tải ảnh thì không cần)."
@@ -4638,10 +4675,6 @@ msgstr "Chọn quan hệ với người này:"
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Chọn tất cả {0} dòng họ"
 msgstr "Chọn tất cả {0} dòng họ"
-
-#: src/pages/clan/ImportGedcom.tsx
-msgid "Chọn tệp"
-msgstr "Chọn tệp"
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn tháng"
@@ -5143,6 +5176,7 @@ msgstr "Chưa đánh dấu Thuỷ tổ"
 
 #: src/components/NotificationBell.tsx
 #: src/components/NotificationBell.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/Announcements.tsx
 msgid "Chưa đọc"
 msgstr "Chưa đọc"
@@ -5302,6 +5336,10 @@ msgstr "Chưa từng đăng nhập"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
 msgstr "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
+
+#: src/pages/clan/DataTransfer.tsx
+msgid "Chuẩn trao đổi dữ liệu phả hệ. Giữ được cả các trường tiếng Việt (tên tự / húy / thụy, ngày âm, ngày giỗ, chi)."
+msgstr "Chuẩn trao đổi dữ liệu phả hệ. Giữ được cả các trường tiếng Việt (tên tự / húy / thụy, ngày âm, ngày giỗ, chi)."
 
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/site/TetSections.tsx
@@ -5844,10 +5882,6 @@ msgstr "Cong nét đứt"
 msgid "Cụ"
 msgstr "Cụ"
 
-#: src/pages/Podcast.tsx
-msgid "Cũ nhất"
-msgstr "Cũ nhất"
-
 #: src/components/ContributeDialog.tsx
 msgid "Cụ từng làm hương trưởng làng X từ 1932 đến 1945…"
 msgstr "Cụ từng làm hương trưởng làng X từ 1932 đến 1945…"
@@ -5868,7 +5902,7 @@ msgstr "của Google."
 msgid "Của tôi"
 msgstr "Của tôi"
 
-#: src/pages/clan/Settings.tsx
+#: src/pages/clan/DataTransfer.tsx
 msgid "Cùng 9 cột với mẫu Nhập từ Excel — xuất ra để chỉnh hàng loạt rồi nhập lại. Các trường ngoài 9 cột (ngày âm, tên tự, ảnh, nơi sinh…) không được mang theo."
 msgstr "Cùng 9 cột với mẫu Nhập từ Excel — xuất ra để chỉnh hàng loạt rồi nhập lại. Các trường ngoài 9 cột (ngày âm, tên tự, ảnh, nơi sinh…) không được mang theo."
 
@@ -6125,7 +6159,6 @@ msgstr "Đã chọn {count} {unit}"
 msgid "Đã chọn <0>{0}</0> người"
 msgstr "Đã chọn <0>{0}</0> người"
 
-#: src/components/QuickActionsCard.tsx
 #: src/components/RefreshButton.tsx
 msgid "Đã có dữ liệu mới"
 msgstr "Đã có dữ liệu mới"
@@ -6162,6 +6195,10 @@ msgstr "Đã đăng"
 #: src/components/BoardPostForm.tsx
 msgid "Đã đăng bài"
 msgstr "Đã đăng bài"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Đã đánh dấu đã đọc."
+msgstr "Đã đánh dấu đã đọc."
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Đã đạt giới hạn số phòng ký ức của dòng họ này."
@@ -6462,7 +6499,6 @@ msgstr "Đã khoá dữ kiện."
 msgid "Đã khôi phục"
 msgstr "Đã khôi phục"
 
-#: src/components/QuickActionsCard.tsx
 #: src/components/RefreshButton.tsx
 msgid "Đã là mới nhất"
 msgstr "Đã là mới nhất"
@@ -6831,8 +6867,10 @@ msgstr "Đã thêm"
 msgid "Đã thêm {0} người của “{1}” vào Đại gia phả."
 msgstr "Đã thêm {0} người của “{1}” vào Đại gia phả."
 
+#. placeholder {0}: r.imported
 #. placeholder {0}: result.imported
 #: src/features/community-tree/CommunityOnboardingPage.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 msgid "Đã thêm {0} người vào Đại gia phả."
 msgstr "Đã thêm {0} người vào Đại gia phả."
 
@@ -7205,7 +7243,6 @@ msgstr "Đại dịch Covid-19 (2020)"
 
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
-#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/lib/globalSearchStatic.ts
@@ -7307,6 +7344,7 @@ msgstr "Đăng"
 msgid "Đăng {0}"
 msgstr "Đăng {0}"
 
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ModQueueList.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/PodcastPage.tsx
@@ -7476,11 +7514,16 @@ msgstr "Đang gộp…"
 msgid "Đang gửi…"
 msgstr "Đang gửi…"
 
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ModQueueList.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang hiện"
 msgstr "Đang hiện"
+
+#: src/features/community-tree/ModQueueList.tsx
+msgid "Đang hiện 100 mục cần xử lý trước nhất."
+msgstr "Đang hiện 100 mục cần xử lý trước nhất."
 
 #: src/pages/clan/Tree.tsx
 msgid "Đang hiển thị {depth} đời quanh người làm tâm."
@@ -7528,7 +7571,6 @@ msgstr "Đang kiểm tra yêu cầu…"
 
 #: src/components/CheckUpdateButton.tsx
 #: src/components/CheckUpdateButton.tsx
-#: src/components/QuickActionsCard.tsx
 #: src/components/RefreshButton.tsx
 #: src/components/RefreshButton.tsx
 #: src/components/RefreshButton.tsx
@@ -7852,7 +7894,6 @@ msgstr "đang tải…"
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/features/community-tree/ActivityFeed.tsx
-#: src/features/community-tree/ActivityFeed.tsx
 #: src/features/community-tree/CommunityPeople.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
@@ -7992,6 +8033,7 @@ msgid "Đang tham gia…"
 msgstr "Đang tham gia…"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 msgid "Đang thêm vào…"
 msgstr "Đang thêm vào…"
 
@@ -8140,10 +8182,6 @@ msgstr "Dành cho người dùng Claude Code (công cụ dòng lệnh)"
 msgid "Đánh dấu đã đọc"
 msgstr "Đánh dấu đã đọc"
 
-#: src/features/community-tree/NotificationsList.tsx
-msgid "Đánh dấu đã đọc ({unread})"
-msgstr "Đánh dấu đã đọc ({unread})"
-
 #: src/components/PersonFormFields.tsx
 msgid "Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập."
 msgstr "Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập."
@@ -8151,6 +8189,10 @@ msgstr "Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể 
 #: src/pages/clan/QrExport.tsx
 msgid "Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF."
 msgstr "Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF."
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Đánh dấu tất cả đã đọc"
+msgstr "Đánh dấu tất cả đã đọc"
 
 #: src/pages/Announcements.tsx
 msgid "Đánh dấu tất cả đã đọc ({unreadCount})"
@@ -8278,6 +8320,7 @@ msgstr "Đặt lịch họp họ, giỗ Tổ"
 msgid "Đặt ngày âm lịch (vd mùng 10 tháng Chạp) — cả họ theo dõi sẽ được nhắc trước qua email/thông báo hằng năm."
 msgstr "Đặt ngày âm lịch (vd mùng 10 tháng Chạp) — cả họ theo dõi sẽ được nhắc trước qua email/thông báo hằng năm."
 
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Đặt người này làm trung tâm và tải các đời quanh họ."
 msgstr "Đặt người này làm trung tâm và tải các đời quanh họ."
@@ -8435,9 +8478,9 @@ msgstr "đề xuất sửa thông tin"
 msgid "Đề xuất sửa thông tin"
 msgstr "Đề xuất sửa thông tin"
 
-#: src/pages/clan/Settings.tsx
-msgid "Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác."
-msgstr "Đem dữ liệu đi nơi khác hoặc nạp từ phần mềm khác."
+#: src/pages/clan/DataTransfer.tsx
+msgid "Đem dữ liệu đi nơi khác."
+msgstr "Đem dữ liệu đi nơi khác."
 
 #: src/components/TetCountdown.tsx
 msgid "Đếm ngược đến Giao thừa"
@@ -9337,7 +9380,6 @@ msgid "Dữ kiện này đã được khoá: chỉ bậc Tin cậy trở lên s�
 msgstr "Dữ kiện này đã được khoá: chỉ bậc Tin cậy trở lên sửa được."
 
 #: src/lib/clanHubs.ts
-#: src/pages/clan/Events.tsx
 msgid "Dữ liệu"
 msgstr "Dữ liệu"
 
@@ -9349,6 +9391,10 @@ msgstr "Dữ liệu cần xem lại"
 msgid "Dữ liệu đã tồn tại (trùng lặp)."
 msgstr "Dữ liệu đã tồn tại (trùng lặp)."
 
+#: src/features/community-tree/api.ts
+msgid "Dữ liệu trong file chưa hợp lệ (tên quá dài, năm ngoài khoảng 1–2100 hoặc trùng ID)."
+msgstr "Dữ liệu trong file chưa hợp lệ (tên quá dài, năm ngoài khoảng 1–2100 hoặc trùng ID)."
+
 #. placeholder {0}: r.full_name
 #: src/components/RelationshipGroup.tsx
 msgid "Đưa {0} lên"
@@ -9358,6 +9404,10 @@ msgstr "Đưa {0} lên"
 #: src/components/RelationshipGroup.tsx
 msgid "Đưa {0} xuống"
 msgstr "Đưa {0} xuống"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Đưa cả một nhánh từ bảng tính hoặc file gia phả của phần mềm khác vào cây."
+msgstr "Đưa cả một nhánh từ bảng tính hoặc file gia phả của phần mềm khác vào cây."
 
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/Tree.tsx
@@ -9630,10 +9680,6 @@ msgstr "Gặp lỗi? Nói cho biết."
 msgid "Gây dựng cơ nghiệp, làm ăn"
 msgstr "Gây dựng cơ nghiệp, làm ăn"
 
-#: src/components/GedcomButtons.tsx
-msgid "GEDCOM là chuẩn trao đổi dữ liệu phả hệ (đọc được cả 5.5.1 và 7.0). Người đã có trong dòng họ (cùng mã định danh) được bỏ qua, không ghi đè."
-msgstr "GEDCOM là chuẩn trao đổi dữ liệu phả hệ (đọc được cả 5.5.1 và 7.0). Người đã có trong dòng họ (cùng mã định danh) được bỏ qua, không ghi đè."
-
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Ghi âm"
@@ -9703,6 +9749,10 @@ msgstr "Ghi giao dịch"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Ghi lại"
 msgstr "Ghi lại"
+
+#: src/features/community-tree/api.ts
+msgid "Ghi nguồn của dữ liệu (tối đa 500 ký tự)."
+msgstr "Ghi nguồn của dữ liệu (tối đa 500 ký tự)."
 
 #: src/pages/clan/HonorBook.tsx
 msgid "ghi nhận"
@@ -9823,6 +9873,10 @@ msgstr "Gia phả dòng họ"
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Gia phả giấy, bia mộ, lời kể của ai…"
 msgstr "Gia phả giấy, bia mộ, lời kể của ai…"
+
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…"
+msgstr "Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…"
 
 #: src/pages/admin/GiaPha.tsx
 msgid "Gia phả lớn có thể mất vài phút. Có thể tạm dừng rồi tiếp tục sau — tiến độ được lưu trên máy chủ."
@@ -10078,10 +10132,6 @@ msgid "Giữ bản nào"
 msgstr "Giữ bản nào"
 
 #: src/pages/clan/Merge.tsx
-msgid "giữ lại"
-msgstr "giữ lại"
-
-#: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
 msgid "Giữ lại"
 msgstr "Giữ lại"
@@ -10239,6 +10289,7 @@ msgstr "Gõ tên để lọc (không cần dấu)"
 #: src/components/community/QuestionPanel.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Relations.tsx
@@ -10368,6 +10419,7 @@ msgstr "Gộp chuyển quan hệ và bình luận của bản bị gộp sang b�
 
 #: src/features/community-tree/MergePanel.tsx
 #: src/features/community-tree/MergePanel.tsx
+#: src/pages/clan/Merge.tsx
 msgid "Gộp hai người"
 msgstr "Gộp hai người"
 
@@ -10383,8 +10435,10 @@ msgstr "góp một đoạn ghi âm"
 msgid "góp một tấm ảnh"
 msgstr "góp một tấm ảnh"
 
+#: src/components/panel/PanelHost.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
+#: src/pages/clan/People.tsx
 msgid "Gộp người trùng"
 msgstr "Gộp người trùng"
 
@@ -10392,14 +10446,9 @@ msgstr "Gộp người trùng"
 msgid "Góp thông tin cho cây chung"
 msgstr "Góp thông tin cho cây chung"
 
-#: src/lib/clanHubs.ts
 #: src/lib/pageTitle.ts
 msgid "Gộp trùng"
 msgstr "Gộp trùng"
-
-#: src/pages/clan/Merge.tsx
-msgid "gộp vào"
-msgstr "gộp vào"
 
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
@@ -10697,6 +10746,11 @@ msgstr "Hết hạn {0}"
 msgid "Hết hạn / thu hồi"
 msgstr "Hết hạn / thu hồi"
 
+#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Hiện"
+msgstr "Hiện"
+
 #: src/components/ExistingPersonPicker.tsx
 msgid "Hiện {cap} / {totalMatched} kết quả — gõ thêm để thu hẹp."
 msgstr "Hiện {cap} / {totalMatched} kết quả — gõ thêm để thu hẹp."
@@ -10790,6 +10844,7 @@ msgstr "Hiện tại"
 msgid "Hiện thêm ({0})"
 msgstr "Hiện thêm ({0})"
 
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem (không đổi người trung tâm)."
 msgstr "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem (không đổi người trung tâm)."
@@ -10798,10 +10853,6 @@ msgstr "Hiện thêm cha mẹ và con cháu của người này ngay trên cây 
 #: src/pages/clan/Tree.tsx
 msgid "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm."
 msgstr "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm."
-
-#: src/lib/clanHubs.ts
-msgid "Hiển thị"
-msgstr "Hiển thị"
 
 #: src/components/ClanFormGroups.tsx
 msgid "Hiển thị & quyền xem"
@@ -10819,10 +10870,6 @@ msgstr "Hiển thị trên trang chủ"
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Hiển thị trong (ngày)"
 msgstr "Hiển thị trong (ngày)"
-
-#: src/lib/clanHubs.ts
-msgid "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
-msgstr "Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh)."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Hiện trên dòng thời gian dòng họ"
@@ -10915,7 +10962,6 @@ msgstr "Họ này chưa công khai thông tin người sống."
 msgid "Họ sẽ không hiện trong Việc cần làm nữa và không tính vào % hoàn thành. Có thể đổi lại từng người ở trang sửa."
 msgstr "Họ sẽ không hiện trong Việc cần làm nữa và không tính vào % hoàn thành. Có thể đổi lại từng người ở trang sửa."
 
-#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteTree.tsx
@@ -11014,6 +11060,7 @@ msgstr "Họ tên đầy đủ, có dấu — vd: Nguyễn Văn Tư"
 msgid "Họ tên những người biên soạn"
 msgstr "Họ tên những người biên soạn"
 
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Họ tên, năm sinh – mất, nơi sinh và nguồn."
 msgstr "Họ tên, năm sinh – mất, nơi sinh và nguồn."
@@ -11232,6 +11279,11 @@ msgstr "Hôm nay — {label}"
 msgid "Hôm nay {0}/{1}"
 msgstr "Hôm nay {0}/{1}"
 
+#. placeholder {0}: check.quota_left
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Hôm nay bạn còn thêm được {0} người. Chia nhỏ file hoặc quay lại ngày mai."
+msgstr "Hôm nay bạn còn thêm được {0} người. Chia nhỏ file hoặc quay lại ngày mai."
+
 #: src/features/community-tree/api.ts
 msgid "Hôm nay bạn đã thêm đủ số lượng cho phép. Mai quay lại nhé."
 msgstr "Hôm nay bạn đã thêm đủ số lượng cho phép. Mai quay lại nhé."
@@ -11344,8 +11396,7 @@ msgstr "Hướng dẫn dùng Dòng Họ Việt: tạo dòng họ, thêm người
 msgid "Hướng dẫn dùng từng tính năng."
 msgstr "Hướng dẫn dùng từng tính năng."
 
-#: src/pages/admin/KetNoiAiPage.tsx
-#: src/pages/clan/AiConnect.tsx
+#: src/components/GuideLink.tsx
 msgid "Hướng dẫn kết nối"
 msgstr "Hướng dẫn kết nối"
 
@@ -12051,6 +12102,10 @@ msgstr "Không có giỗ hay sự kiện nào trong ngày"
 msgid "Không có góp ý nào khớp"
 msgstr "Không có góp ý nào khớp"
 
+#: src/features/community-tree/ActivityFeed.tsx
+msgid "Không có hoạt động nào khớp"
+msgstr "Không có hoạt động nào khớp"
+
 #: src/components/FilterableSelect.tsx
 msgid "Không có kết quả"
 msgstr "Không có kết quả"
@@ -12092,6 +12147,7 @@ msgstr "Không có lượt gửi nào thất bại. 👌"
 msgid "Không có mục lịch sử nào khớp \"{search}\""
 msgstr "Không có mục lịch sử nào khớp \"{search}\""
 
+#: src/features/community-tree/ModQueueList.tsx
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/RestingPlaces.tsx
 msgid "Không có mục nào khớp"
@@ -12176,6 +12232,7 @@ msgstr "Không có thẻ nào; kéo thành viên hoặc thẻ thiết kế sẵn
 msgid "Không có thiệp nào khớp"
 msgstr "Không có thiệp nào khớp"
 
+#: src/features/community-tree/NotificationsList.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/Announcements.tsx
 msgid "Không có thông báo nào khớp"
@@ -12237,6 +12294,10 @@ msgstr "Không di chuyển được mảnh"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Không đọc được ảnh"
 msgstr "Không đọc được ảnh"
+
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Không đọc được file. Kiểm tra lại định dạng .xlsx, .csv hoặc .ged."
+msgstr "Không đọc được file. Kiểm tra lại định dạng .xlsx, .csv hoặc .ged."
 
 #: src/components/GedcomImport.tsx
 msgid "Không đọc được tệp"
@@ -13045,7 +13106,6 @@ msgstr "Làm bằng Dòng Họ Việt"
 msgid "Làm lại (Ctrl+Shift+Z)"
 msgstr "Làm lại (Ctrl+Shift+Z)"
 
-#: src/components/QuickActionsCard.tsx
 #: src/components/RefreshButton.tsx
 #: src/components/RefreshButton.tsx
 #: src/components/RefreshButton.tsx
@@ -13127,7 +13187,7 @@ msgstr "Lập Văn Miếu (1070), Quốc Tử Giám (1076)"
 msgid "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 msgstr "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 
-#. placeholder {0}: import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending}> <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Lọc tập`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="h-11 w-full text-base" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> </div> </CollapsibleFilters> {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp`} description={ episodes.length === 0 ? t`Bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel(panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen }: { episode: PodcastEpisode; onOpen: () => void }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug">{episode.title}</p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration].filter(Boolean).join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success(t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang <span className="text-foreground">{active.page_name}</span>{" "} · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)}> {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
+#. placeholder {0}: import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="h-11 w-full text-base" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
 msgstr "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
@@ -13659,6 +13719,10 @@ msgstr "Lọc dòng họ"
 msgid "Lọc góp ý"
 msgstr "Lọc góp ý"
 
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Lọc hàng chờ"
+msgstr "Lọc hàng chờ"
+
 #: src/pages/clan/QrExport.tsx
 msgid "Lọc người cần xuất QR"
 msgstr "Lọc người cần xuất QR"
@@ -13670,10 +13734,6 @@ msgstr "Lọc người dùng"
 #: src/pages/clan/Audit.tsx
 msgid "Lọc nhật ký"
 msgstr "Lọc nhật ký"
-
-#: src/pages/admin/PodcastPage.tsx
-msgid "Lọc tập"
-msgstr "Lọc tập"
 
 #: src/pages/clan/Members.tsx
 msgid "Lọc thành viên"
@@ -13793,6 +13853,7 @@ msgid "Lọc theo vùng"
 msgstr "Lọc theo vùng"
 
 #: src/components/NotificationBell.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/Announcements.tsx
 msgid "Lọc thông báo"
@@ -14292,7 +14353,7 @@ msgstr "Màu da bò sẫm, như gia phả xưa"
 msgid "Màu đường nối trên cây"
 msgstr "Màu đường nối trên cây"
 
-#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/EraLegendList.tsx
 msgid "Màu góc thẻ = thời đại. Bấm để nhảy tới nhánh đầu của thời đó."
 msgstr "Màu góc thẻ = thời đại. Bấm để nhảy tới nhánh đầu của thời đó."
 
@@ -14380,11 +14441,6 @@ msgstr "Mẹ:"
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Menu dòng họ"
 msgstr "Menu dòng họ"
-
-#. placeholder {0}: title === "Giữ lại" ? "winner" : "loser"
-#: src/pages/clan/Merge.tsx
-msgid "merge-picker-{0}-input"
-msgstr "merge-picker-{0}-input"
 
 #: src/lib/queries/vnDivisions.ts
 msgid "Miền Bắc"
@@ -14496,6 +14552,18 @@ msgstr "Mở lại nhận đóng góp (link tự tạm dừng vì nhận quá nh
 msgid "Mở lịch & xem chi tiết ngày này"
 msgstr "Mở lịch & xem chi tiết ngày này"
 
+#: src/components/OpenLinkButton.tsx
+msgid "Mở link"
+msgstr "Mở link"
+
+#: src/pages/clan/OccasionCalendar.tsx
+msgid "Mở link chia sẻ"
+msgstr "Mở link chia sẻ"
+
+#: src/components/OpenLinkButton.tsx
+msgid "Mở link trong tab mới"
+msgstr "Mở link trong tab mới"
+
 #: src/components/AppHeader.tsx
 #: src/components/ClanLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
@@ -14584,6 +14652,7 @@ msgid "Mở rộng lịch"
 msgstr "Mở rộng lịch"
 
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Mở rộng nhánh này"
@@ -14670,6 +14739,10 @@ msgstr "Mở trên Facebook →"
 msgid "Mở trong trang Hướng dẫn đầy đủ →"
 msgstr "Mở trong trang Hướng dẫn đầy đủ →"
 
+#: src/pages/admin/PodcastPage.tsx
+msgid "Mở Tuỳ chọn trong ô tìm rồi bấm \"Đồng bộ ngay\" để kéo về."
+msgstr "Mở Tuỳ chọn trong ô tìm rồi bấm \"Đồng bộ ngay\" để kéo về."
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Mốc của"
 msgstr "Mốc của"
@@ -14703,6 +14776,7 @@ msgstr "Mời bằng link"
 msgid "Mời cả nhà góp"
 msgstr "Mời cả nhà góp"
 
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Mới cập nhật"
 msgstr "Mới cập nhật"
@@ -14759,6 +14833,14 @@ msgstr "Mỗi dòng một ý, tối đa {MAX_BULLETS} ý (cần ít nhất 1). v
 #: src/pages/clan/TimelineList.tsx
 msgid "Mỗi dòng thời gian là một poster: của cả dòng họ hoặc của từng thành viên. Bấm vào một dòng để xem poster."
 msgstr "Mỗi dòng thời gian là một poster: của cả dòng họ hoặc của từng thành viên. Bấm vào một dòng để xem poster."
+
+#: src/features/community-tree/api.ts
+msgid "Mỗi file thêm được từ 1 đến 500 người."
+msgstr "Mỗi file thêm được từ 1 đến 500 người."
+
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Mỗi file tối đa {MAX_FILE_PEOPLE} người, hãy chia nhỏ."
+msgstr "Mỗi file tối đa {MAX_FILE_PEOPLE} người, hãy chia nhỏ."
 
 #: src/components/community/PersonMemoriesSection.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -14877,6 +14959,10 @@ msgstr "Mời người thân góp thông tin về {0}"
 msgid "Mọi người trong Đại gia phả, tìm theo tên."
 msgstr "Mọi người trong Đại gia phả, tìm theo tên."
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)"
+msgstr "Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)"
+
 #: src/pages/clan/Members.tsx
 msgid "Mời người, đổi vai trò, gỡ thành viên."
 msgstr "Mời người, đổi vai trò, gỡ thành viên."
@@ -14901,10 +14987,6 @@ msgstr "Mỗi nhánh bắt đầu từ một người chưa rõ cha mẹ. Tìm t
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Mọi nhánh trong cây đều bắt đầu từ đây"
 msgstr "Mọi nhánh trong cây đều bắt đầu từ đây"
-
-#: src/pages/Podcast.tsx
-msgid "Mới nhất"
-msgstr "Mới nhất"
 
 #: src/pages/MyFeedback.tsx
 msgid "Mọi phản hồi đều giúp app tốt hơn. Viết ngắn cũng được."
@@ -15175,6 +15257,7 @@ msgstr "nam"
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/QrExport.tsx
@@ -16252,6 +16335,10 @@ msgstr "Nguồn / tác giả (tuỳ chọn)"
 msgid "Nguồn ảnh"
 msgstr "Nguồn ảnh"
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Nguồn của dữ liệu"
+msgstr "Nguồn của dữ liệu"
+
 #: src/pages/clan/Branches.tsx
 msgid "Nguồn gốc, đời tách chi…"
 msgstr "Nguồn gốc, đời tách chi…"
@@ -16366,6 +16453,10 @@ msgstr "Nhân bản {0}"
 msgid "Nhãn dán link (Story)"
 msgstr "Nhãn dán link (Story)"
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Nhận file .xlsx, .csv theo mẫu và file GEDCOM (.ged). Người còn sống không được đưa vào cây chung. Người thêm vào thành nhánh riêng, sau đó bạn nối vào nhánh đã có."
+msgstr "Nhận file .xlsx, .csv theo mẫu và file GEDCOM (.ged). Người còn sống không được đưa vào cây chung. Người thêm vào thành nhánh riêng, sau đó bạn nối vào nhánh đã có."
+
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Nhận hồ sơ"
 msgstr "Nhận hồ sơ"
@@ -16419,6 +16510,10 @@ msgstr "Nhánh nghi sót"
 msgid "Nháp"
 msgstr "Nháp"
 
+#: src/lib/clanHubs.ts
+msgid "Nhập / xuất"
+msgstr "Nhập / xuất"
+
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Nhập bản thân và các tổ tiên bạn biết; nhánh sẽ nằm dưới gốc chung."
 msgstr "Nhập bản thân và các tổ tiên bạn biết; nhánh sẽ nằm dưới gốc chung."
@@ -16445,13 +16540,11 @@ msgstr "Nhập dữ liệu từ nguồn ngoài vào một dòng họ."
 msgid "Nhập email để nhận liên kết đặt lại mật khẩu"
 msgstr "Nhập email để nhận liên kết đặt lại mật khẩu"
 
-#: src/lib/clanHubs.ts
 #: src/lib/tipCatalogue.ts
 msgid "Nhập Excel"
 msgstr "Nhập Excel"
 
 #: src/components/GedcomImport.tsx
-#: src/lib/clanHubs.ts
 msgid "Nhập GEDCOM"
 msgstr "Nhập GEDCOM"
 
@@ -16510,6 +16603,7 @@ msgstr "Nhập từ Excel"
 
 #: src/pages/clan/ImportGedcom.tsx
 #: src/pages/clan/ImportGedcom.tsx
+#: src/pages/clan/ImportGedcom.tsx
 #: src/pages/clan/People.tsx
 msgid "Nhập từ GEDCOM"
 msgstr "Nhập từ GEDCOM"
@@ -16548,6 +16642,10 @@ msgstr "Nhị thập bát tú (28 sao)"
 #: src/lib/queries/historical.ts
 msgid "Nhiếp chính"
 msgstr "Nhiếp chính"
+
+#: src/pages/clan/TimelineList.tsx
+msgid "Nhiều mốc nhất"
+msgstr "Nhiều mốc nhất"
 
 #: src/components/QuickAddSheet.tsx
 msgid "Nhiều người"
@@ -16920,6 +17018,7 @@ msgstr "nữ"
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/QrExport.tsx
@@ -17254,6 +17353,10 @@ msgstr "Qua link"
 #: src/pages/site/SitePerson.tsx
 msgid "Quan hệ"
 msgstr "Quan hệ"
+
+#: src/features/community-tree/api.ts
+msgid "Quan hệ cha mẹ trong file bị vòng (một người là tổ tiên của chính mình)."
+msgstr "Quan hệ cha mẹ trong file bị vòng (một người là tổ tiên của chính mình)."
 
 #. placeholder {0}: focalPerson.full_name
 #: src/components/ContributeDialog.tsx
@@ -17674,9 +17777,13 @@ msgstr "Sắp tới trong họ"
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
+#: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/TetCardList.tsx
+#: src/pages/clan/TimelineList.tsx
+#: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/TreeCanvases.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
@@ -17688,6 +17795,7 @@ msgid "Sắp xếp danh sách"
 msgstr "Sắp xếp danh sách"
 
 #: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
 msgid "Sắp: Cũ nhất"
 msgstr "Sắp: Cũ nhất"
 
@@ -17696,6 +17804,7 @@ msgid "Sắp: Đời"
 msgstr "Sắp: Đời"
 
 #: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
 msgid "Sắp: Mới nhất"
 msgstr "Sắp: Mới nhất"
 
@@ -17732,6 +17841,12 @@ msgstr "Sau khi thu hồi, không bên nào còn thấy link này. Có thể t�
 #: src/pages/admin/Health.tsx
 msgid "Sau khi xoá, lần cron tới (mặc định mỗi tối) sẽ thử gửi lại sự kiện này."
 msgstr "Sau khi xoá, lần cron tới (mặc định mỗi tối) sẽ thử gửi lại sự kiện này."
+
+#. placeholder {0}: view.tree.parents.length
+#. placeholder {1}: view.tree.spouses.length
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Sẽ thêm {count} người · {0} quan hệ cha mẹ · {1} cặp vợ chồng"
+msgstr "Sẽ thêm {count} người · {0} quan hệ cha mẹ · {1} cặp vợ chồng"
 
 #: src/pages/Account.tsx
 msgid "Sẽ xoá cache cục bộ trên máy này (an toàn khi dùng chung máy)."
@@ -18352,6 +18467,10 @@ msgstr "Tải ảnh thiệp"
 msgid "Tải file .ics để nhập vào lịch"
 msgstr "Tải file .ics để nhập vào lịch"
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Tải file Excel mẫu"
+msgstr "Tải file Excel mẫu"
+
 #. placeholder {0}: plan.issues.length
 #: src/pages/clan/Import.tsx
 msgid "Tải file lỗi ({0})"
@@ -18508,6 +18627,7 @@ msgid "Tạo {created}"
 msgstr "Tạo {created}"
 
 #: src/components/RecordDates.tsx
+#: src/pages/clan/People.tsx
 msgid "Tạo {createdFull}"
 msgstr "Tạo {createdFull}"
 
@@ -18791,6 +18911,8 @@ msgstr "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này.
 #: src/components/HistoricalClansSection.tsx
 #: src/components/NotificationBell.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -18943,6 +19065,8 @@ msgstr "Tên / tiêu đề"
 #: src/components/HistoricalClansSection.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
+#: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Tên A → Z"
 msgstr "Tên A → Z"
@@ -19316,10 +19440,7 @@ msgstr "thành viên"
 
 #: src/components/ClanStatsPanel.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
-#: src/lib/navModel.tsx
 #: src/pages/clan/Contributions.tsx
-#: src/pages/clan/Members.tsx
-#: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/TimelineList.tsx
@@ -19351,10 +19472,6 @@ msgstr "Thành viên dòng họ hoạt động 30 ngày"
 #: src/features/community-tree/types.ts
 msgid "Thành viên mới"
 msgstr "Thành viên mới"
-
-#: src/lib/pageTitle.ts
-msgid "Thành viên tài khoản"
-msgstr "Thành viên tài khoản"
 
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Thao tác khác"
@@ -19488,6 +19605,10 @@ msgstr "Thêm"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Thêm {0} mốc từ tiểu sử"
 msgstr "Thêm {0} mốc từ tiểu sử"
+
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Thêm {count} người"
+msgstr "Thêm {count} người"
 
 #: src/components/ClanBadges.tsx
 msgid "Thêm {grow} người trong 30 ngày qua"
@@ -19758,6 +19879,12 @@ msgstr "Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ h�
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Thêm tỉnh/thành"
 msgstr "Thêm tỉnh/thành"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Thêm từ file Excel / GEDCOM"
+msgstr "Thêm từ file Excel / GEDCOM"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
@@ -20050,8 +20177,8 @@ msgstr "Thời chiến loạn, tản cư"
 msgid "Thời chuyển đổi số"
 msgstr "Thời chuyển đổi số"
 
-#: src/features/community-tree/CommunityTreePage.tsx
-#: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/EraLegendList.tsx
+#: src/features/community-tree/EraLegendList.tsx
 msgid "Thời đại"
 msgstr "Thời đại"
 
@@ -20366,6 +20493,7 @@ msgid "Thu gọn lịch"
 msgstr "Thu gọn lịch"
 
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Thu gọn nhánh này"
@@ -20455,9 +20583,14 @@ msgstr "Thủ quỹ/trưởng họ sẽ cập nhật thu chi tại đây."
 
 #: src/components/tree/TreeGuide.tsx
 #: src/pages/Podcast.tsx
-#: src/pages/Podcast.tsx
 msgid "Thứ tự"
 msgstr "Thứ tự"
+
+#: src/features/community-tree/ActivityFeed.tsx
+#: src/features/community-tree/ModQueueList.tsx
+#: src/features/community-tree/NotificationsList.tsx
+msgid "Thử từ khoá khác hoặc bỏ bộ lọc trong Tuỳ chọn."
+msgstr "Thử từ khoá khác hoặc bỏ bộ lọc trong Tuỳ chọn."
 
 #: src/pages/Podcast.tsx
 msgid "Thử từ khoá khác."
@@ -20845,6 +20978,7 @@ msgid "Tìm người dùng theo tên hoặc email"
 msgstr "Tìm người dùng theo tên hoặc email"
 
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Tìm người làm trung tâm"
 msgstr "Tìm người làm trung tâm"
@@ -21123,6 +21257,10 @@ msgstr "Tìm trong danh sách này…"
 msgid "Tìm trong dữ liệu dòng họ"
 msgstr "Tìm trong dữ liệu dòng họ"
 
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Tìm trong hàng chờ"
+msgstr "Tìm trong hàng chờ"
+
 #: src/components/AppDrawer.tsx
 msgid "Tìm trong menu"
 msgstr "Tìm trong menu"
@@ -21142,6 +21280,14 @@ msgstr "Tìm trong nội dung / liên hệ / ghi chú"
 #: src/pages/MyFeedback.tsx
 msgid "Tìm trong nội dung góp ý và phản hồi…"
 msgstr "Tìm trong nội dung góp ý và phản hồi…"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Tìm trong thông báo"
+msgstr "Tìm trong thông báo"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Tìm trong thông báo…"
+msgstr "Tìm trong thông báo…"
 
 #: src/components/ClanPicker.tsx
 msgid "Tìm và chọn dòng họ…"
@@ -21264,6 +21410,10 @@ msgstr "Tính năng mới, bảo trì, sửa lỗi quan trọng."
 #: src/pages/Contact.tsx
 msgid "Tính năng muốn có, chỗ chưa tiện…"
 msgstr "Tính năng muốn có, chỗ chưa tiện…"
+
+#: src/lib/clanHubs.ts
+msgid "Tính năng, trang chia sẻ, giao diện; thông tin và sổ gia phả; các chi (nhánh)."
+msgstr "Tính năng, trang chia sẻ, giao diện; thông tin và sổ gia phả; các chi (nhánh)."
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tỉnh này còn xã/phường hoặc đang được dùng trong địa chỉ thành viên."
@@ -22117,6 +22267,8 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/components/HeaderActions.tsx
 #: src/components/PersonAddressCard.tsx
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -22155,6 +22307,8 @@ msgstr "Tuỳ chọn canvas"
 
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Tuỳ chọn cây"
 msgstr "Tuỳ chọn cây"
@@ -22747,6 +22901,9 @@ msgid "Về danh sách nơi an nghỉ →"
 msgstr "Về danh sách nơi an nghỉ →"
 
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 msgid "Về đầu cây"
 msgstr "Về đầu cây"
 
@@ -23272,6 +23429,7 @@ msgid "Xem cây quanh {0}"
 msgstr "Xem cây quanh {0}"
 
 #: src/features/community-tree/CommunityPeople.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Xem cây quanh người này"
 msgstr "Xem cây quanh người này"
@@ -23458,7 +23616,6 @@ msgstr "Xem tất cả thông báo"
 #: src/components/BioText.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/timeline/TimelinePoster.tsx
-#: src/features/community-tree/ActivityFeed.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/GoodDays.tsx
@@ -23713,6 +23870,11 @@ msgstr "Xoá đóng góp này?"
 
 #. placeholder {0}: i.title
 #: src/pages/clan/TimelineList.tsx
+msgid "Xoá dòng thời gian của {0}"
+msgstr "Xoá dòng thời gian của {0}"
+
+#. placeholder {0}: i.title
+#: src/pages/clan/TimelineList.tsx
 msgid "Xoá dòng thời gian của {0}?"
 msgstr "Xoá dòng thời gian của {0}?"
 
@@ -23905,14 +24067,6 @@ msgstr "Xử lý góp ý"
 msgid "Xuân Đinh Mùi · 2027"
 msgstr "Xuân Đinh Mùi · 2027"
 
-#: src/pages/clan/Settings.tsx
-msgid "Xuất / nhập dữ liệu"
-msgstr "Xuất / nhập dữ liệu"
-
-#: src/pages/clan/Settings.tsx
-msgid "Xuất / nhập GEDCOM"
-msgstr "Xuất / nhập GEDCOM"
-
 #: src/pages/clan/Tree.tsx
 msgid "Xuất ảnh cây (PNG / SVG)"
 msgstr "Xuất ảnh cây (PNG / SVG)"
@@ -23930,9 +24084,13 @@ msgid "Xuất ảnh cây gia phả"
 msgstr "Xuất ảnh cây gia phả"
 
 #: src/components/CsvExportButton.tsx
-#: src/pages/clan/Settings.tsx
+#: src/pages/clan/DataTransfer.tsx
 msgid "Xuất CSV"
 msgstr "Xuất CSV"
+
+#: src/pages/clan/DataTransfer.tsx
+msgid "Xuất dữ liệu"
+msgstr "Xuất dữ liệu"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang."
@@ -23943,6 +24101,7 @@ msgid "Xuất file"
 msgstr "Xuất file"
 
 #: src/components/GedcomButtons.tsx
+#: src/pages/clan/DataTransfer.tsx
 msgid "Xuất GEDCOM"
 msgstr "Xuất GEDCOM"
 

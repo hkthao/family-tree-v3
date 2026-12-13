@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { OptionSelect } from "@/components/ui/select";
 import { useMemo, useState } from "react";
@@ -842,6 +843,7 @@ function CreatedTokenView({
           className="font-mono text-xs"
           onFocus={(e) => e.currentTarget.select()}
           action={
+            <span className="flex items-center">
             <Button size="icon-sm"
               type="button"
               variant="ghost"
@@ -855,6 +857,8 @@ function CreatedTokenView({
                 <IconCopy className="h-4 w-4" />
               )}
             </Button>
+            <OpenLinkButton url={confirmUrl} variant="ghost" />
+            </span>
           }
         />
         <p className="text-xs text-muted-foreground">

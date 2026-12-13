@@ -1,3 +1,4 @@
+import type { FileTree } from "./fileImport";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { msg, t } from "@lingui/core/macro";
 import type { PersonRole } from "@/lib/personRoles";
@@ -53,6 +54,10 @@ const ERROR_TEXT: Record<string, string> = lazyMessages({
   community_bad_name:
     msg`Tên không hợp lệ (không chứa liên kết, không giả danh người điều hành).`,
   community_bad_gender: msg`Chọn giới tính.`,
+  community_import_bad: msg`Dữ liệu trong file chưa hợp lệ (tên quá dài, năm ngoài khoảng 1–2100 hoặc trùng ID).`,
+  community_import_size: msg`Mỗi file thêm được từ 1 đến 500 người.`,
+  community_import_source: msg`Ghi nguồn của dữ liệu (tối đa 500 ký tự).`,
+  community_import_cycle: msg`Quan hệ cha mẹ trong file bị vòng (một người là tổ tiên của chính mình).`,
   community_bad_years: msg`Năm mất không thể trước năm sinh.`,
   community_bad_relation: msg`Quan hệ không hợp lệ.`,
   community_anchor_missing: msg`Không tìm thấy người được chọn.`,
@@ -265,12 +270,14 @@ export const getFeed = (
   offset: number,
   actor: string | null,
   branch: string | null,
+  query = "",
 ) =>
-  call<{ items: FeedItem[] }>("community_feed", {
+  call<{ total?: number; items: FeedItem[] }>("community_feed", {
     p_limit: limit,
     p_offset: offset,
     p_actor: actor,
     p_branch: branch,
+    p_query: query.trim() || null,
   });
 
 export const getContributor = (publicId: string) =>
@@ -328,6 +335,36 @@ export interface ImportResult {
 /** Đưa một dòng họ CÔNG KHAI vào Đại gia phả (sao chép người với id mới; chạy lại chỉ thêm người mới). */
 export const importClan = (clan: string) =>
   call<ImportResult>("community_import_clan", { p_clan: clan });
+
+export interface FileImportResult {
+  imported: number;
+  parent_links: number;
+  spouse_links: number;
+  possible_duplicates: number;
+}
+
+/** Thêm cả nhánh đọc từ file Excel / GEDCOM. `dryRun`: chỉ kiểm, trả số người có thể trùng và hạn mức còn lại. */
+export const importFile = (
+  tree: Pick<FileTree, "persons" | "parents" | "spouses">,
+  source: string,
+) =>
+  call<FileImportResult>("community_import_file", {
+    p_persons: tree.persons,
+    p_parents: tree.parents,
+    p_spouses: tree.spouses,
+    p_source: source,
+  });
+
+export const checkImportFile = (tree: FileTree) =>
+  call<{ count: number; possible_duplicates: number; quota_left: number }>(
+    "community_import_file",
+    {
+      p_persons: tree.persons,
+      p_parents: tree.parents,
+      p_spouses: tree.spouses,
+      p_dry_run: true,
+    },
+  );
 
 /** Cập nhật thông tin các bản sao từ danh bạ dòng họ. */
 export const syncClan = (clan: string) =>

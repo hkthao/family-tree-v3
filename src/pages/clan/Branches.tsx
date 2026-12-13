@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -233,14 +234,14 @@ export default function Branches() {
                 className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{b.name}</span>
+                  <span className="block break-words font-semibold">{b.name}</span>
                   {b.ancestral_house && (
                     <span className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
                       <IconBuildings className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       <span className="line-clamp-2">{b.ancestral_house}</span>
                     </span>
                   )}
-                  <span className="mt-2 flex flex-wrap justify-end gap-1.5">
+                  <ChipRow>
                     {b.head_person_id && nameById.get(b.head_person_id) && (
                       <Chip tone="info" icon={<IconUser />}>
                         {nameById.get(b.head_person_id)}
@@ -249,7 +250,7 @@ export default function Branches() {
                     <Chip tone="neutral" icon={<IconUsers />}>
                       {t`${countByBranch.get(b.id) ?? 0} người`}
                     </Chip>
-                  </span>
+                  </ChipRow>
                 </span>
               </button>
             </li>

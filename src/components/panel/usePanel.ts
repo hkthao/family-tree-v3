@@ -12,6 +12,7 @@ export type PanelId =
   | "person-new"
   | "person-edit"
   | "person-add"
+  | "merge-persons"
   | "notifications"
   | "features"
   | "grave-view"

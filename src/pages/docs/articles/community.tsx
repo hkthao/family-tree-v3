@@ -160,7 +160,7 @@ export function Lineage() {
       <H2>Bước 3 — Admin xác nhận</H2>
       <P>
         Trong{" "}
-        <Code>Thành viên</Code>, admin thấy dòng "Tự xưng: …" dưới mỗi member
+        <Code>Cấp quyền gia phả</Code>, admin thấy dòng "Tự xưng: …" dưới mỗi member
         và bấm <Strong>Xác nhận</Strong>. Trước khi xác nhận, lineage vẫn hiển
         thị cho chính người đó (xem riêng), chỉ chưa public.
       </P>

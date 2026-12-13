@@ -330,7 +330,6 @@ export default function Clans() {
                   className="pr-[4.75rem]"
                   rightSlot={
                     <>
-                      {toggle}
                       <button
                         type="button"
                         onClick={() => void refreshAll()}
@@ -343,6 +342,7 @@ export default function Clans() {
                           className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
                         />
                       </button>
+                      {toggle}
                     </>
                   }
                 />

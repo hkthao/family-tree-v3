@@ -172,8 +172,8 @@ export function FeedbackTab() {
             className="pr-[4.75rem]"
             rightSlot={
               <>
-                {toggle}
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />
+                {toggle}
               </>
             }
           />

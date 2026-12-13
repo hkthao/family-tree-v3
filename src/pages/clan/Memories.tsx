@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -619,7 +620,7 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
           />
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">
+          <p className="line-clamp-2 break-words font-medium">
             {m.person_name ?? t`Chuyện chung của họ`}
           </p>
           {excerpt && (
@@ -632,7 +633,7 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
             {m.author_relation ? ` · ${m.author_relation}` : ""} ·{" "}
             {new Date(m.created_at).toLocaleDateString("vi-VN")}
           </p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             {m.is_guest && (
               <Chip tone="orange" icon={<IconLink />}>
                 {t`Qua link`}
@@ -659,7 +660,7 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
             <Chip tone={st.tone} icon={<StatusIcon />}>
               {st.label}
             </Chip>
-          </div>
+          </ChipRow>
         </div>
       </button>
     </li>
@@ -796,7 +797,7 @@ function LinksPanel({
     return (
       <li key={l.id} className="flex items-start gap-2 p-3">
         <div className="min-w-0 flex-1">
-          <p className={`truncate font-medium ${off ? "text-muted-foreground" : ""}`}>
+          <p className={`line-clamp-2 break-words font-medium ${off ? "text-muted-foreground" : ""}`}>
             {l.recipient_label || t`Link chung`}
           </p>
           <p className="truncate text-xs text-muted-foreground">

@@ -48,6 +48,8 @@ export interface ClanHubTab {
   label: string;
   /** Địa chỉ con cũ (tương đối theo dòng họ) của trang này, để chuyển hướng. */
   legacyPath: string;
+  /** Các địa chỉ cũ khác cũng dẫn về tab này (tab gộp từ nhiều trang). */
+  moreLegacyPaths?: string[];
   /** Tên cũ / từ khoá phụ cho tìm kiếm toàn cục. */
   aliases: string[];
   /** Không đưa ra ô "Thao tác nhanh". */
@@ -254,13 +256,12 @@ export function clanHubs(): ClanHubDef[] {
       key: "du-lieu",
       path: "du-lieu",
       label: t`Dữ liệu`,
-      hint: t`Chỗ còn thiếu cần bổ sung, nhập từ Excel hoặc GEDCOM, gộp người trùng và nhật ký thay đổi.`,
+      hint: t`Chỗ còn thiếu cần bổ sung, nhập xuất Excel và GEDCOM, nhật ký thay đổi.`,
       alsoActive: [
         "du-lieu",
         "todo",
         "import",
         "import-gedcom",
-        "merge",
         "audit",
       ],
       tabs: [
@@ -286,17 +287,15 @@ export function clanHubs(): ClanHubDef[] {
           visible: (a) => a.isMember,
         },
         {
-          id: "nhap-excel",
-          label: t`Nhập Excel`,
+          id: "nhap-xuat",
+          label: t`Nhập / xuất`,
           legacyPath: "import",
-          aliases: ["nhập từ excel", "nhập hàng loạt", "csv"],
-          visible: (a) => a.canEditData,
-        },
-        {
-          id: "nhap-gedcom",
-          label: t`Nhập GEDCOM`,
-          legacyPath: "import-gedcom",
+          moreLegacyPaths: ["import-gedcom"],
           aliases: [
+            "nhập excel",
+            "nhập từ excel",
+            "nhập hàng loạt",
+            "csv",
             "gedcom",
             "nhập gedcom",
             "ged",
@@ -304,15 +303,12 @@ export function clanHubs(): ClanHubDef[] {
             "chuyển từ phần mềm khác",
             "gramps",
             "myheritage",
+            "nhập dữ liệu",
+            "xuất dữ liệu",
+            "xuất gedcom",
+            "sao lưu",
           ],
-          visible: (a) => a.canEditData,
-        },
-        {
-          id: "gop-trung",
-          label: t`Gộp trùng`,
-          legacyPath: "merge",
-          aliases: ["gộp người trùng", "người trùng"],
-          visible: (a) => a.canEditData,
+          visible: (a) => a.canEditData || a.isAdmin,
         },
         {
           id: "nhat-ky",
@@ -326,7 +322,7 @@ export function clanHubs(): ClanHubDef[] {
     {
       key: "chia-se",
       path: "chia-se",
-      label: t`Chia sẻ & xuất`,
+      label: t`Chia sẻ & Mã QR`,
       hint: t`Mọi liên kết và mã QR của dòng họ; mã QR từng người để in, khắc.`,
       alsoActive: ["chia-se", "qr-export"],
       tabs: [
@@ -378,14 +374,15 @@ export function clanHubs(): ClanHubDef[] {
       key: "cai-dat",
       path: "settings",
       label: t`Cài đặt dòng họ`,
-      hint: t`Hiển thị và quyền xem; xuất nhập GEDCOM; thông tin và sổ gia phả; các chi (nhánh).`,
+      hint: t`Tính năng, trang chia sẻ, giao diện; thông tin và sổ gia phả; các chi (nhánh).`,
       alsoActive: ["settings", "so-gia-pha", "branches"],
       tabs: [
         {
-          id: "hien-thi",
-          label: t`Hiển thị`,
+          id: "chung",
+          label: t`Chung`,
           legacyPath: "settings",
           aliases: [
+            "hiển thị",
             "quyền xem",
             "riêng tư",
             "công khai",
@@ -393,19 +390,6 @@ export function clanHubs(): ClanHubDef[] {
             "tính năng hiển thị",
             "tắt tính năng",
             "giao diện",
-          ],
-          visible: (a) => a.isAdmin,
-        },
-        {
-          id: "chung",
-          label: t`Chung`,
-          legacyPath: "cai-dat-chung",
-          noQuick: true,
-          aliases: [
-            "xuất dữ liệu",
-            "nhập dữ liệu",
-            "gedcom",
-            "csv",
             "giới hạn",
             "loại dòng họ",
           ],
@@ -446,7 +430,8 @@ export function findHubByLegacyPath(
 ): { hub: ClanHubDef; tab: ClanHubTab } | null {
   for (const hub of clanHubs()) {
     for (const tab of hub.tabs) {
-      if (tab.legacyPath === relPath) return { hub, tab };
+      if (tab.legacyPath === relPath || tab.moreLegacyPaths?.includes(relPath))
+        return { hub, tab };
     }
   }
   return null;

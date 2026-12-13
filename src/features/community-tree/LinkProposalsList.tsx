@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 
 import { communityErrorText, getLinkProposals, linkResolve } from "./api";
+import { matchText } from "./matchText";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import type { LinkProposal } from "./types";
 
@@ -23,18 +24,22 @@ function sentence(p: LinkProposal): string {
 export function LinkProposalsList({
   onOpenPerson,
   hideWhenEmpty = false,
+  q = "",
 }: {
   onOpenPerson: (personId: string) => void;
   /** Không có đề xuất nào thì không vẽ gì (dùng khi nằm trong màn Thông báo). */
   hideWhenEmpty?: boolean;
+  /** Từ khoá ở ô tìm của màn Thông báo. */
+  q?: string;
 }) {
   const qc = useQueryClient();
   const toast = useToast();
-  const { data, isLoading } = useQuery({
+  const { data: all, isLoading } = useQuery({
     queryKey: ["community", "linkprops"],
     queryFn: getLinkProposals,
     ...COMMUNITY_QUERY,
   });
+  const data = all?.filter((p) => matchText(sentence(p), q));
 
   async function resolve(p: LinkProposal, accept: boolean) {
     try {

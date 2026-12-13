@@ -226,7 +226,7 @@ export function FirstClan() {
 
       <H2>Mời thành viên</H2>
       <P>
-        Vào <Code>Cài đặt</Code> → <Code>Thành viên</Code>. Gõ email của
+        Vào <Code>Cấp quyền gia phả</Code>. Gõ email của
         người bạn muốn mời, chọn vai trò (Xem / Biên tập / Quản trị).
       </P>
       <Callout kind="warn">

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useMemo } from "react";
 
+import { HubEmbedContext } from "@/components/hubEmbed";
 import { QuickAddSheet } from "@/components/QuickAddSheet";
 import { SidePanel } from "@/components/SidePanel";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,6 +25,7 @@ const EditPersonForm = lazy(() =>
   })),
 );
 
+const Merge = lazy(() => import("@/pages/clan/Merge"));
 const InlawsNew = lazy(() => import("@/pages/clan/InlawsNew"));
 const RestingPlaceForm = lazy(() => import("@/pages/clan/RestingPlaceForm"));
 // Ngăn kéo XEM dùng trang đọc (không phải form khoá ô): dễ đọc trên điện thoại hơn.
@@ -94,6 +96,18 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
         <Suspense fallback={<Loading />}>
           <PersonDetail embedded={{ id: pid, onClose: close }} />
         </Suspense>
+      </SidePanel>
+    );
+  }
+
+  if (current === "merge-persons") {
+    return (
+      <SidePanel open title={t`Gộp người trùng`} onClose={close} size="lg">
+        <HubEmbedContext.Provider value>
+          <Suspense fallback={<Loading />}>
+            <Merge />
+          </Suspense>
+        </HubEmbedContext.Provider>
       </SidePanel>
     );
   }

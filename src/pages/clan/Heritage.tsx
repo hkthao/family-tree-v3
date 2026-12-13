@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
@@ -254,7 +255,7 @@ export default function Heritage() {
                       className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-muted/40"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium truncate">{i.title}</p>
+                        <p className="line-clamp-2 break-words font-medium">{i.title}</p>
                         {i.summary && (
                           <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
                             {i.summary}
@@ -265,7 +266,7 @@ export default function Heritage() {
                           updatedAt={i.updated_at}
                           className="text-xs text-muted-foreground/80 mt-0.5 truncate"
                         />
-                        <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+                        <ChipRow>
                           {(() => {
                             const CatIcon = HERITAGE_CATEGORY_ICON[i.category];
                             return (
@@ -302,7 +303,7 @@ export default function Heritage() {
                               {t`${i.people_count} người`}
                             </Chip>
                           )}
-                        </div>
+                        </ChipRow>
                       </div>
                     </PanelLink>
                   </li>

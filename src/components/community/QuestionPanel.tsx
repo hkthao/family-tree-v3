@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -218,7 +219,7 @@ export function QuestionPanel({
         <div className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="q-url">{t`Link trả lời`}</Label>
-            <Input id="q-url" icon={<IconLink />} readOnly value={result.url} onFocus={(e) => e.target.select()} />
+            <Input id="q-url" icon={<IconLink />} readOnly value={result.url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={result.url} variant="ghost" />} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="q-msg">{t`Tin nhắn soạn sẵn (sửa thoải mái)`}</Label>

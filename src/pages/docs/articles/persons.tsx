@@ -288,7 +288,7 @@ export function Merge() {
 
       <H2>Tự tìm cặp trùng</H2>
       <P>
-        Vào <Code>Dữ liệu → Gộp trùng</Code> (Drawer trái). App quét dòng họ, đưa
+        Vào <Code>Danh bạ → Tuỳ chọn → Gộp người trùng</Code>. App quét dòng họ, đưa
         ra danh sách cặp có khả năng trùng theo:
       </P>
       <UL>

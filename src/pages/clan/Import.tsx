@@ -129,7 +129,7 @@ export default function Import() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t`1. Chọn file`}</CardTitle>
+          <CardTitle>{t`1. Chọn file Excel / CSV`}</CardTitle>
           <CardDescription>
             {t`Định dạng .xlsx hoặc .csv. Các cột:`}
             <code className="block mt-2 p-2 bg-muted rounded text-sm overflow-x-auto">

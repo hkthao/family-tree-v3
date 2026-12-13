@@ -638,7 +638,7 @@ export function buildSections(
     if (isAdmin) {
       workItems.push({
         to: `/clans/${clanId}/members`,
-        label: t`Thành viên`,
+        label: t`Cấp quyền gia phả`,
         hint: t`Mời người, đổi vai trò.`,
         icon: <IconUserPlus className={ic} />,
       });
@@ -651,7 +651,7 @@ export function buildSections(
           badge: pendingInlawCount > 0 ? pendingInlawCount : undefined,
         });
       }
-      // Chia sẻ & xuất: Liên kết & QR · QR cá nhân. (GEDCOM/CSV nằm trong Cài đặt dòng họ › Chung.)
+      // Chia sẻ & Mã QR: Liên kết & QR · QR cá nhân. (GEDCOM/CSV nằm trong Dữ liệu › Nhập / xuất.)
       const chiaSe = hubItem("chia-se");
       if (chiaSe) workItems.push(chiaSe);
       // Cài đặt dòng họ: Chung (hiển thị, quyền xem, xuất nhập) + Sổ gia phả (thông tin, lời nói đầu…).

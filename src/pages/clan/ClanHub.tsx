@@ -49,22 +49,13 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "quy:bang-vang": lazy(() => import("@/pages/clan/HonorBook")),
   "du-lieu:can-bo-sung": lazy(() => import("@/pages/clan/Todo")),
   "du-lieu:thong-ke": lazy(() => import("@/pages/clan/DataCheck")),
-  "du-lieu:nhap-excel": lazy(() => import("@/pages/clan/Import")),
-  "du-lieu:nhap-gedcom": lazy(() => import("@/pages/clan/ImportGedcom")),
-  "du-lieu:gop-trung": lazy(() => import("@/pages/clan/Merge")),
+  "du-lieu:nhap-xuat": lazy(() => import("@/pages/clan/DataTransfer")),
   "du-lieu:nhat-ky": lazy(() => import("@/pages/clan/Audit")),
   "chia-se:lien-ket": lazy(() => import("@/pages/clan/ShareHub")),
   "chia-se:qr-ca-nhan": lazy(() => import("@/pages/clan/QrExport")),
   "ban-do:ban-do": lazy(() => import("@/pages/clan/MapStats")),
   "ban-do:dong-thoi-gian": lazy(() => import("@/pages/clan/TimelineList")),
-  "cai-dat:hien-thi": lazy(async () => {
-    const { default: Settings } = await import("@/pages/clan/Settings");
-    return { default: () => <Settings part="hien-thi" /> };
-  }),
-  "cai-dat:chung": lazy(async () => {
-    const { default: Settings } = await import("@/pages/clan/Settings");
-    return { default: () => <Settings part="chung" /> };
-  }),
+  "cai-dat:chung": lazy(() => import("@/pages/clan/Settings")),
   "cai-dat:so-gia-pha": lazy(() => import("@/pages/clan/BookInfo")),
   "cai-dat:chi": lazy(() => import("@/pages/clan/Branches")),
 };
@@ -75,7 +66,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const [sp] = useSearchParams();
   const { hash } = useLocation();
 
-  // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & xuất) → danh sách thiệp, lọc loại "Thiệp khoe".
+  // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & Mã QR) → danh sách thiệp, lọc loại "Thiệp khoe".
   if (key === "chia-se" && sp.get(HUB_PARAM) === "thiep-khoe") {
     return <Navigate to={`/clans/${clan.id}/thiep?kind=khoe`} replace />;
   }
@@ -87,8 +78,19 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   // Không còn tab nào xem được (không đủ quyền / tính năng đã tắt): về Tổng quan như FeatureGuard cũ.
   if (tabs.length === 0) return <Navigate to={`/clans/${clan.id}`} replace />;
 
-  // Link cũ `settings#xuat-du-lieu` → tab Chung (nơi có thẻ xuất / nhập).
-  const want = sp.get(HUB_PARAM) ?? (hash === "#xuat-du-lieu" ? "chung" : null);
+  // Link cũ `settings#xuat-du-lieu` → mục Dữ liệu, tab Nhập / xuất.
+  if (key === "cai-dat" && hash === "#xuat-du-lieu") {
+    return <Navigate to={`/clans/${clan.id}/du-lieu?muc=nhap-xuat`} replace />;
+  }
+  // Gộp trùng nay là ngăn kéo của Danh bạ.
+  if (key === "du-lieu" && sp.get(HUB_PARAM) === "gop-trung") {
+    return (
+      <Navigate to={`/clans/${clan.id}/people?panel=merge-persons`} replace />
+    );
+  }
+  // Hai tab nhập cũ đã gộp.
+  const muc = sp.get(HUB_PARAM);
+  const want = muc === "nhap-excel" || muc === "nhap-gedcom" ? "nhap-xuat" : muc;
   const active = tabs.find((x) => x.id === want) ?? tabs[0];
   const Page = TAB_PAGES[`${key}:${active.id}`];
 

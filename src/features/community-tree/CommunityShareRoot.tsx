@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import {
   Link,
   Navigate,
@@ -12,40 +12,40 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import { IconTree, IconUser } from "@/components/icons";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { IconPlus, IconSliders, IconTree, IconUser } from "@/components/icons";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
-import { ShareTree } from "@/components/share/ShareTree";
+import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
+import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { Button } from "@/components/ui/button";
-import { currentLocale } from "@/lib/i18n";
 import { SITE_PAGE_PATH, sitePagePath } from "@/lib/siteSections";
 import { ClanSiteLayout } from "@/pages/site/ClanSiteLayout";
 import { SiteProvider, type SiteCtx } from "@/pages/site/siteContext";
+import { useTreeOrientation } from "@/lib/tree/useTreeOrientation";
+import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 
-import {
-  communityErrorText,
-  getRoles,
-  getRoot,
-  getWindow,
-  searchPeople,
-} from "./api";
+import { communityErrorText, getRoles, getWindow, searchPeople } from "./api";
+import { CommunityChart } from "./CommunityChart";
 import { personDisplayName } from "./displayText";
+import { EraLegendList } from "./EraLegendList";
+import { DEFAULT_TREE_DEPTH, useCommunityState } from "./listState";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import { ShareLinkButton } from "./ShareLinkButton";
 import { COMMUNITY_SHARE_PATH as BASE } from "./shareLink";
-import { toSharePayload } from "./sharePayload";
-import type { CommunityPerson, CommunityWindow } from "./types";
+import {
+  hiddenChildren,
+  hiddenParents,
+  isEraId,
+  VIRTUAL_ROOT_ID,
+} from "./toF3";
+import type { CommunityPerson } from "./types";
+import { useCommunityTree } from "./useCommunityTree";
 
 const NOTE = "p-8 text-center text-muted-foreground";
-const EMPTY: CommunityWindow = {
-  center: "",
-  truncated: false,
-  persons: [],
-  parents: [],
-  spouses: [],
-};
 
 /**
- * `/xem/dai-gia-pha/*`: bản CHỈ XEM của Đại gia phả, dùng đúng khung và khối cây của trang chia sẻ dòng họ. Không đăng
+ * `/xem/dai-gia-pha/*`: bản CHỈ XEM của Đại gia phả, dùng khung của trang chia sẻ dòng họ, còn cây vẽ y như trong app. Không đăng
  * nhập, không thêm sửa; mở cho mọi người kể cả khi trang Đại gia phả còn giới hạn.
  */
 export default function CommunityShareRoot() {
@@ -53,7 +53,16 @@ export default function CommunityShareRoot() {
   const ctx: SiteCtx = {
     base: BASE,
     access: { clanId: "" },
-    data: toSharePayload(EMPTY, {}, title),
+    // Khung trang chỉ cần tên; cây và hồ sơ tự tải dữ liệu riêng của Đại gia phả.
+    data: {
+      clan_id: "",
+      clan_name: title,
+      root_person_id: null,
+      scope: "tree_view",
+      generation_offset: 0,
+      persons: [],
+      families: [],
+    },
     sections: [],
     canContribute: false,
     focus: "tree",
@@ -93,26 +102,33 @@ function Failed({ message }: { message: string }) {
 function ShareTreePage() {
   const [sp, setSp] = useSearchParams();
   const navigate = useNavigate();
-  const p = sp.get("p");
-  const root = useQuery({
-    queryKey: ["community", "root"],
-    queryFn: getRoot,
-    ...COMMUNITY_QUERY,
-  });
-  const center = p ?? root.data ?? null;
-  const win = useQuery({
-    queryKey: ["community", "window", center, "share"],
-    queryFn: () => getWindow(center!, 5, 5, 300),
-    enabled: !!center,
-    // Giữ cây cũ trong lúc tải quanh người mới → khối cây không bị dựng lại từ đầu, giữ tuỳ chọn người xem.
-    placeholderData: keepPreviousData,
-    ...COMMUNITY_QUERY,
+  const { center, depth, patch } = useCommunityState();
+  const prefs = useTreeViewPrefs();
+  const [orientation, setOrientation] = useTreeOrientation();
+  const tiers = depth === 0 ? 8 : Math.min(8, depth - 1);
+  const {
+    rootQ,
+    rootId,
+    rootWin,
+    win,
+    viewWin,
+    legend,
+    f3,
+    rootData,
+    expanded,
+    toggleExpand,
+  } = useCommunityTree({
+    center,
+    view: "cay",
+    onRootView: !center,
+    tiers,
+    enabled: true,
   });
   const roles = useQuery({
     queryKey: ["community", "roles"],
     queryFn: getRoles,
     ...COMMUNITY_QUERY,
-  });
+  }).data;
 
   const [query, setQuery] = useState("");
   const found = useQuery({
@@ -124,74 +140,189 @@ function ShareTreePage() {
     ...COMMUNITY_QUERY,
   });
 
-  const locale = currentLocale();
-  const data = useMemo(
-    () =>
-      win.data
-        ? toSharePayload(win.data, roles.data ?? {}, t`Đại gia phả`)
-        : null,
-    [win.data, roles.data, locale],
-  );
+  const [showOpts, setShowOpts] = useState(false);
+  const [menuId, setMenuId] = useState<string | null>(null);
 
-  // ShareTree gọi lại mỗi khi hàm này đổi → giữ cố định, đọc URL hiện tại qua ref.
-  const nav = useRef({ p, setSp });
-  nav.current = { p, setSp };
-  const onFocalChange = useCallback((id: string) => {
-    if (nav.current.p === id) return;
-    const next = new URLSearchParams(window.location.search);
+  const failed = center ? win : rootQ.isError ? rootQ : rootWin;
+  if (failed.isError)
+    return <Failed message={(failed.error as Error).message} />;
+  if (center ? !win.data : rootQ.isLoading || (!!rootId && !viewWin))
+    return <p className={NOTE}>{t`Đang tải…`}</p>;
+
+  const go = (id: string) => {
+    const next = new URLSearchParams(sp);
     next.set("p", id);
-    nav.current.setSp(next, { replace: true });
-  }, []);
-
-  if (win.isError || root.isError)
-    return <Failed message={((win.error ?? root.error) as Error).message} />;
-  if (!data) return <p className={NOTE}>{t`Đang tải…`}</p>;
-
+    setSp(next);
+  };
   const options = (query.trim() ? (found.data?.items ?? []) : []).map((x) => ({
     value: x.id,
     label: [personDisplayName(x), x.birth_year ? t`sinh ${x.birth_year}` : null]
       .filter(Boolean)
       .join(" · "),
   }));
-  const focal = data.persons.find((x) => x.id === center);
+  const focalId = center ?? rootId;
+  const focal = viewWin?.persons.find((x) => x.id === focalId);
+  const current = focal
+    ? { value: focal.id, label: personDisplayName(focal) }
+    : null;
+  const menuPerson = viewWin?.persons.find((x) => x.id === menuId);
+  const canExpand =
+    !!menuPerson &&
+    !!viewWin &&
+    (expanded.includes(menuPerson.id) ||
+      hiddenChildren(viewWin, menuPerson) + hiddenParents(viewWin, menuPerson) >
+        0);
+  const profile = (id: string) => navigate(sitePagePath(BASE, "person", id));
+  // Thẻ không có trên cây đang tải (đầu nhánh treo dưới gốc) thì không có việc mở rộng: đi thẳng tới cây quanh họ.
+  const pick = (id: string) => {
+    if (isEraId(id) || id === VIRTUAL_ROOT_ID) return;
+    if (viewWin?.persons.some((x) => x.id === id)) setMenuId(id);
+    else go(id);
+  };
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] min-h-[34rem] flex-col">
-      <ShareTree
-        data={data}
-        initialFocal={center}
-        onFocalChange={onFocalChange}
-        onOpenProfile={(id) => navigate(sitePagePath(BASE, "person", id))}
-        personSearch={{
-          options,
-          current: focal ? { value: focal.id, label: focal.full_name } : null,
-          onQueryChange: setQuery,
-          onPick: (id) => {
-            const next = new URLSearchParams(sp);
-            next.set("p", id);
-            setSp(next, { replace: true });
-          },
-        }}
-        toolbarExtra={
-          focal ? (
-            <>
-              <Button
-                asChild
-                size="sm"
-                variant="outline"
-                className="shrink-0 px-3 text-sm"
+    <div className="flex flex-col">
+      <div className="container flex max-w-6xl items-center gap-2 py-3">
+        <div className="min-w-0 flex-1">
+          <FilterableSelect
+            id="share-focal"
+            icon={<IconUser />}
+            value={current?.value ?? ""}
+            onChange={(v) => v && go(v)}
+            options={
+              current && !options.some((o) => o.value === current.value)
+                ? [current, ...options]
+                : options
+            }
+            onQueryChange={setQuery}
+            emptyLabel={t`Chọn người làm trung tâm`}
+            filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+            filterLabel={t`Tìm người làm trung tâm`}
+            className="h-10 pr-[4.25rem] text-sm"
+            rightSlot={
+              <button
+                type="button"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                onClick={() => setShowOpts(true)}
+                aria-haspopup="dialog"
+                aria-expanded={showOpts}
+                aria-label={t`Tuỳ chọn cây`}
+                title={t`Tuỳ chọn`}
               >
-                <Link to={sitePagePath(BASE, "person", focal.id)}>
-                  <IconUser className="mr-1.5 h-4 w-4" />
-                  <span className="hidden sm:inline">{t`Xem hồ sơ`}</span>
-                  <span className="sm:hidden">{t`Hồ sơ`}</span>
-                </Link>
-              </Button>
-              <ShareLinkButton personId={focal.id} name={focal.full_name} compact />
-            </>
-          ) : null
+                <IconSliders className="h-4 w-4" />
+              </button>
+            }
+          />
+        </div>
+        {center && (
+          <Button asChild size="sm" variant="outline" className="shrink-0 px-3">
+            <Link to={BASE} aria-label={t`Về đầu cây`} title={t`Về đầu cây`}>
+              <IconTree className="h-4 w-4 sm:mr-1.5" />
+              <span className="hidden sm:inline">
+                <Trans>Về đầu cây</Trans>
+              </span>
+            </Link>
+          </Button>
+        )}
+        <ShareLinkButton
+          personId={center}
+          name={center && focal ? personDisplayName(focal) : undefined}
+          compact
+        />
+      </div>
+
+      <div className="container max-w-6xl pb-3">
+        <CommunityChart
+          prefs={prefs}
+          orientation={orientation}
+          roles={roles}
+          data={center ? f3 : rootData}
+          legend={center ? undefined : legend}
+          focal={center ?? (rootId && viewWin ? rootId : VIRTUAL_ROOT_ID)}
+          onPick={pick}
+          heightClass="h-[calc(100dvh-9.5rem)] min-h-[28rem]"
+        />
+        {center && win.data?.truncated && (
+          <p className="pt-2 text-xs text-muted-foreground">
+            <Trans>Cây rất lớn nên chỉ hiện một phần.</Trans>
+          </p>
+        )}
+      </div>
+
+      <PersonActionDialog
+        open={!!menuPerson}
+        name={menuPerson ? personDisplayName(menuPerson) : ""}
+        subtitle={
+          menuPerson
+            ? `${menuPerson.birth_year ?? "?"} – ${menuPerson.death_year ?? "?"}`
+            : null
+        }
+        onClose={() => setMenuId(null)}
+        actions={
+          menuPerson
+            ? [
+                {
+                  key: "profile",
+                  icon: <IconUser />,
+                  title: t`Xem hồ sơ`,
+                  desc: t`Họ tên, năm sinh – mất, nơi sinh và nguồn.`,
+                  onSelect: () => profile(menuPerson.id),
+                },
+                {
+                  key: "focus",
+                  icon: <IconTree />,
+                  title: t`Xem cây quanh người này`,
+                  desc: t`Đặt người này làm trung tâm và tải các đời quanh họ.`,
+                  onSelect: () => go(menuPerson.id),
+                },
+                ...(canExpand
+                  ? [
+                      {
+                        key: "expand",
+                        icon: <IconPlus />,
+                        title: expanded.includes(menuPerson.id)
+                          ? t`Thu gọn nhánh này`
+                          : t`Mở rộng nhánh này`,
+                        desc: expanded.includes(menuPerson.id)
+                          ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
+                          : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem (không đổi người trung tâm).`,
+                        onSelect: () => toggleExpand(menuPerson.id),
+                      },
+                    ]
+                  : []),
+              ]
+            : []
         }
       />
+
+      <FilterDrawer
+        open={showOpts}
+        onClose={() => setShowOpts(false)}
+        title={t`Tuỳ chọn cây`}
+      >
+        <div className="flex flex-col gap-4">
+          <TreeOptionsPanel
+            hideMode
+            prefs={prefs}
+            mode="2d"
+            modes={["2d"]}
+            onModeChange={() => {}}
+            depth={depth}
+            onDepthChange={(d) =>
+              patch({ doi: d === DEFAULT_TREE_DEPTH ? null : String(d) })
+            }
+            orientation={orientation}
+            onOrientationChange={setOrientation}
+          />
+          <EraLegendList
+            legend={center ? undefined : legend}
+            onPick={(id) => {
+              setShowOpts(false);
+              go(id);
+            }}
+          />
+        </div>
+      </FilterDrawer>
     </div>
   );
 }

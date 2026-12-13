@@ -408,7 +408,7 @@ export default function App() {
                 />
                 <Route
                   path="merge"
-                  element={<LegacyHubRedirect legacyPath="merge" />}
+                  element={<Navigate to="../people?panel=merge-persons" replace />}
                 />
                 <Route
                   path="audit"

@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { ClanOgPanel } from "@/components/ClanOgPanel";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -126,7 +127,7 @@ function StatusChip({ status, days }: { status: HubStatus; days: number }) {
 export default function ShareHub({
   presetKind,
 }: {
-  /** Tab "Thiệp khoe" của mục Chia sẻ & xuất: khoá loại liên kết (không hiện ô chọn loại, không nút tạo link). */
+  /** Tab "Thiệp khoe" của mục Chia sẻ & Mã QR: khoá loại liên kết (không hiện ô chọn loại, không nút tạo link). */
   presetKind?: HubKind;
 } = {}) {
   const { clan } = useClanContext();
@@ -387,16 +388,17 @@ export default function ShareHub({
                 <span className="ml-auto flex gap-1.5">
                   <Button
                     size="icon-sm"
-                    variant="outline"
+                    variant="ghost"
                     aria-label={t`Sao chép liên kết`}
                     title={t`Sao chép liên kết`}
                     onClick={() => void copy(i)}
                   >
                     <IconCopy className="h-4 w-4" />
                   </Button>
+                  <OpenLinkButton url={hubItemUrl(origin, i)} />
                   <Button
                     size="icon-sm"
-                    variant="outline"
+                    variant="ghost"
                     aria-label={t`Mở chi tiết và mã QR`}
                     title={t`Mã QR`}
                     onClick={() => setOpenKey(i.key)}
@@ -577,12 +579,13 @@ function Detail({
           </code>
           <Button
             size="icon-sm"
-            variant="outline"
+            variant="ghost"
             aria-label={t`Sao chép liên kết`}
             onClick={onCopy}
           >
             <IconCopy className="h-4 w-4" />
           </Button>
+          <OpenLinkButton url={url} />
         </div>
       </div>
 

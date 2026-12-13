@@ -153,7 +153,7 @@ export const ROUTE_META: RouteMeta[] = lazyMessages([
   { pattern: "/clans/:clanId/people/:personId", title: msg`Hồ sơ thành viên` },
   { pattern: "/clans/:clanId/people", title: msg`Danh sách thành viên` },
   { pattern: "/clans/:clanId/tree", title: msg`Cây gia phả` },
-  { pattern: "/clans/:clanId/members", title: msg`Thành viên tài khoản` },
+  { pattern: "/clans/:clanId/members", title: msg`Cấp quyền gia phả` },
   { pattern: "/clans/:clanId/map", title: msg`Bản đồ dòng họ` },
   {
     pattern: "/clans/:clanId/memory-room/:roomId",

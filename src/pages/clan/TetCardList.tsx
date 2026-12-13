@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -343,7 +344,7 @@ export default function TetCardList() {
                 <div className="flex shrink-0 items-center gap-1.5 px-3 pb-3 sm:pb-0">
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="ghost"
                     size="icon-sm"
                     className="shrink-0"
                     disabled={expired}
@@ -353,10 +354,13 @@ export default function TetCardList() {
                   >
                     <IconCopy className="h-4 w-4" />
                   </Button>
+                  <OpenLinkButton
+                    url={`${window.location.origin}/khoe/${r.token}`}
+                  />
                   {!khoe && (
                     <Button
                       asChild
-                      variant="outline"
+                      variant="ghost"
                       size="icon-sm"
                       className="shrink-0"
                     >
@@ -371,9 +375,9 @@ export default function TetCardList() {
                   )}
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="destructive-ghost"
                     size="icon-sm"
-                    className="shrink-0 text-destructive"
+                    className="shrink-0"
                     aria-label={khoe ? t`Gỡ thiệp khoe` : t`Xoá thiệp`}
                     title={khoe ? t`Gỡ thiệp khoe` : t`Xoá thiệp`}
                     disabled={del.isPending}

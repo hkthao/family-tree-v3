@@ -180,9 +180,9 @@ describe("buildSections — nhóm của dòng họ", () => {
     ]);
     const work = s.find((x) => x.id === "clan-work")!;
     expect(work.items.map((i) => i.label)).toEqual([
-      "Thành viên",
+      "Cấp quyền gia phả",
       "Liên kết dòng họ",
-      "Chia sẻ & xuất",
+      "Chia sẻ & Mã QR",
       "Cài đặt dòng họ",
       "Kết nối AI",
       "Dữ liệu",
@@ -200,9 +200,9 @@ describe("buildSections — nhóm của dòng họ", () => {
     const work = s.find((x) => x.id === "clan-work")!;
     // Mục QUẢN TRỊ (chỉ admin) đứng trước, rồi tới việc cần làm và các công cụ.
     expect(work.items.map((i) => i.label)).toEqual([
-      "Thành viên",
+      "Cấp quyền gia phả",
       "Liên kết dòng họ",
-      "Chia sẻ & xuất",
+      "Chia sẻ & Mã QR",
       "Cài đặt dòng họ",
       "Kết nối AI",
       "Dữ liệu",
@@ -235,9 +235,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     expect(du.tabs!.map((tab) => tab.id)).toEqual([
       "can-bo-sung",
       "thong-ke",
-      "nhap-excel",
-      "nhap-gedcom",
-      "gop-trung",
+      "nhap-xuat",
       "nhat-ky",
     ]);
     expect(items.map((i) => i.label)).not.toContain("Cài đặt dòng họ");
@@ -335,7 +333,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     const work = build({ clan: viewer }).find((x) => x.id === "clan-work")!;
     const labels = work.items.map((i) => i.label);
     for (const adminOnly of [
-      "Thành viên",
+      "Cấp quyền gia phả",
       "Liên kết dòng họ",
       "Xuất QR cá nhân",
       "Xuất / nhập dữ liệu",

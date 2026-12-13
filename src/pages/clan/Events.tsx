@@ -237,7 +237,18 @@ export default function Events() {
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder={t`Tìm theo tên người, ngày giỗ, sự kiện…`}
-            rightSlot={toggle}
+            className="pr-[4.75rem]"
+            rightSlot={
+              <>
+                <RefreshButton
+                  clanId={clan.id}
+                  cachedVersion={clan.data_version}
+                  compact
+                  className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
+                />
+                {toggle}
+              </>
+            }
           />
         )}
       >
@@ -306,15 +317,6 @@ export default function Events() {
                 </Button>
               </section>
             )}
-
-            <section className="flex flex-col gap-2">
-              <p className="text-base font-medium">{t`Dữ liệu`}</p>
-              <RefreshButton
-                clanId={clan.id}
-                cachedVersion={clan.data_version}
-                block
-              />
-            </section>
           </div>
         )}
       </CollapsibleFilters>

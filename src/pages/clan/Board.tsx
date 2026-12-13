@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { ChipRow } from "@/components/ChipRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { formatRelative } from "@/components/ClanPostCard";
@@ -273,7 +274,7 @@ function PostRow({
         className="block p-3 transition-colors hover:bg-muted/40"
       >
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{post.title || postDisplayTitle(null, post.body)}</p>
+          <p className="line-clamp-2 break-words font-medium">{post.title || postDisplayTitle(null, post.body)}</p>
           {post.title && (
             <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
               {postExcerpt(post.body, 240)}
@@ -284,7 +285,7 @@ function PostRow({
             {(isAuthor || admin) &&
               t` · ${isAuthor ? t`bạn` : post.author_id.slice(0, 8)}`}
           </p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             {post.pinned && (
               <Chip tone="primary" icon={<IconAward />}>
                 {t`Đã ghim`}
@@ -303,7 +304,7 @@ function PostRow({
             <Chip tone={style.tone} icon={<TypeIcon />}>
               {TYPE_LABEL[post.type]}
             </Chip>
-          </div>
+          </ChipRow>
         </div>
       </PanelLink>
     </li>

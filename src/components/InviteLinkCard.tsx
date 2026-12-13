@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -156,7 +157,7 @@ export function InviteLinkCard({
               </div>
               <Button size="icon-sm"
                 type="button"
-                variant="outline"
+                variant="ghost"
                 className="shrink-0"
                 aria-label={t`Chép link`}
                 title={t`Chép link`}
@@ -164,9 +165,10 @@ export function InviteLinkCard({
               >
                 <IconLink className="h-4 w-4" />
               </Button>
+              <OpenLinkButton url={urlFor(inv.token)} className="shrink-0" />
               <Button size="icon-sm"
                 type="button"
-                variant="outline"
+                variant="ghost"
                 className="shrink-0"
                 aria-label={t`Chia sẻ link`}
                 title={t`Chia sẻ link`}
@@ -176,7 +178,7 @@ export function InviteLinkCard({
               </Button>
               <Button size="icon-sm"
                 type="button"
-                variant="destructive-outline"
+                variant="destructive-ghost"
                 className="shrink-0"
                 aria-label={t`Thu hồi link`}
                 title={t`Thu hồi link`}

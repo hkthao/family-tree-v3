@@ -167,13 +167,13 @@ export default function Members() {
       <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clanId}` },
-          { label: t`Thành viên` },
+          { label: t`Cấp quyền gia phả` },
         ]}
       />
 
       <PageHeader
         icon={<IconUserPlus className="h-7 w-7" />}
-        title={t`Thành viên`}
+        title={t`Cấp quyền gia phả`}
         description={t`Mời người, đổi vai trò, gỡ thành viên.`}
         actionsBelow
         actions={

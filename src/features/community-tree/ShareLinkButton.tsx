@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
 import { IconShare2 } from "@/components/icons";
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 
@@ -42,13 +43,13 @@ export function ShareLinkButton({
     }
   }
 
-  return (
+  const button = (
     <Button
       size={wide ? "default" : "sm"}
       variant="outline"
       className={
         wide
-          ? "h-11 w-full"
+          ? "h-11 flex-1"
           : compact
             ? "shrink-0 px-3 text-sm"
             : "shrink-0 px-3"
@@ -63,5 +64,13 @@ export function ShareLinkButton({
         <Trans>Chia sẻ</Trans>
       </span>
     </Button>
+  );
+  // Trong ngăn Tuỳ chọn có đủ chỗ: thêm nút mở để xem trước trang người nhận sẽ thấy.
+  if (!wide) return button;
+  return (
+    <div className="flex gap-2">
+      {button}
+      <OpenLinkButton url={communityShareUrl(personId)} variant="outline" size="default" className="h-11 shrink-0" />
+    </div>
   );
 }

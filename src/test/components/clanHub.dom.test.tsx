@@ -99,7 +99,7 @@ describe("clanHubs: quyền xem theo tab", () => {
   });
 
   it("cài đặt chỉ admin", () => {
-    expect(tabsOf("cai-dat", mk())).toEqual(["hien-thi", "chung", "so-gia-pha", "chi"]);
+    expect(tabsOf("cai-dat", mk())).toEqual(["chung", "so-gia-pha", "chi"]);
     expect(tabsOf("cai-dat", mk({ myRole: "editor" }))).toEqual([]);
   });
 });
@@ -149,13 +149,12 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
     const top = (q: string) => filterEntries(entries, q, 3).map((e) => `${e.title} → ${e.to}`);
 
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");
-    expect(top("gop nguoi trung")[0]).toBe("Dữ liệu › Gộp trùng → /clans/c1/du-lieu?muc=gop-trung");
     expect(top("viec can lam")[0]).toBe("Dữ liệu › Cần bổ sung → /clans/c1/du-lieu?muc=can-bo-sung");
     expect(top("xem ngay")[0]).toBe("Lịch › Lịch âm dương → /clans/c1/events?muc=am-duong");
     expect(top("tro cot")[0]).toBe("Di sản & mộ phần › Mộ phần → /clans/c1/heritage?muc=mo-phan");
     expect(top("bang vang")[0]).toBe("Quỹ & công đức › Bảng vàng → /clans/c1/fund?muc=bang-vang");
-    expect(top("qr ca nhan")[0]).toBe("Chia sẻ & xuất › QR cá nhân → /clans/c1/chia-se?muc=qr-ca-nhan");
-    expect(top("trung tam chia se")[0]).toBe("Chia sẻ & xuất › Liên kết & QR → /clans/c1/chia-se?muc=lien-ket");
+    expect(top("qr ca nhan")[0]).toBe("Chia sẻ & Mã QR › QR cá nhân → /clans/c1/chia-se?muc=qr-ca-nhan");
+    expect(top("trung tam chia se")[0]).toBe("Chia sẻ & Mã QR › Liên kết & QR → /clans/c1/chia-se?muc=lien-ket");
     expect(top("dong thoi gian")[0]).toBe("Bản đồ & dòng thời gian › Dòng thời gian → /clans/c1/map?muc=dong-thoi-gian");
     // Không còn kết quả nào trỏ tới địa chỉ cũ đã chuyển hướng.
     for (const e of entries) {

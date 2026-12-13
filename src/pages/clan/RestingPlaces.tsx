@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
+import { ChipRow } from "@/components/ChipRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { FabGroup } from "@/components/FabGroup";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -229,7 +230,7 @@ export default function RestingPlaces() {
                   className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-muted/40"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium truncate">
+                    <p className="line-clamp-2 break-words font-medium">
                       {p.name ||
                         p.location_name ||
                         RESTING_PLACE_KIND_LABEL[p.kind]}
@@ -247,7 +248,7 @@ export default function RestingPlaces() {
                       updatedAt={p.updated_at}
                       className="text-xs text-muted-foreground/80 mt-1 truncate"
                     />
-                    <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+                    <ChipRow>
                       {(() => {
                         const KindIcon = KIND_STYLE[p.kind].icon;
                         const StatusIcon = STATUS_STYLE[p.status].icon;
@@ -276,7 +277,7 @@ export default function RestingPlaces() {
                           {t`Có vị trí`}
                         </Chip>
                       )}
-                    </div>
+                    </ChipRow>
                   </div>
                 </PanelLink>
               </li>

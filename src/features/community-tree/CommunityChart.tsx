@@ -87,7 +87,10 @@ export function CommunityChart({
   orientation = "vertical",
   prefs,
   legend,
+  heightClass = "h-[70vh] max-h-[820px] min-h-[420px]",
 }: {
+  /** Chiều cao khung cây khi không toàn màn hình. */
+  heightClass?: string;
   /** Chú giải thời đại (chỉ cây mặc định có trục thời đại): bấm để nhảy tới nhánh đầu của thời đó. */
   legend?: EraLegendItem[];
   data: F3Datum[];
@@ -512,7 +515,7 @@ export function CommunityChart({
           className={`f3 relative overflow-hidden rounded-lg border bg-transparent text-foreground ${
             full
               ? "h-full max-h-none min-h-0"
-              : "h-[70vh] max-h-[820px] min-h-[420px]"
+              : heightClass
           }`}
           style={
             {

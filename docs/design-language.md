@@ -163,13 +163,21 @@ là bình thường.
 
 | Việc | Kiểu |
 |------|------|
-| Xoá một mục, có hộp xác nhận, khôi phục được | `variant="destructive-outline"` |
+| Xoá một mục (nút **có chữ**, hoặc đứng cạnh các nút có viền), có hộp xác nhận, khôi phục được | `variant="destructive-outline"` |
+| Xoá một mục bằng nút **chỉ có icon trong dòng danh sách** | `variant="destructive-ghost"` |
 | Không hoàn tác được (xoá tài khoản, xoá sạch danh bạ) | `variant="destructive"` |
 
 Trước đây mỗi nơi ghép một kiểu (`outline` + `text-destructive`, `outline`
 trơn, `destructive` nền đặc) nên cùng một hành động lại trông khác nhau tuỳ
 màn. Nền đỏ đặc để dành cho điểm dừng cuối — dùng khắp nơi thì nó hết sức
 cảnh báo.
+
+### Nút icon trong dòng danh sách: không viền
+
+Mọi nút chỉ có icon thao tác trên **một dòng** (sao chép, mở link, QR, sửa, nhân bản, xoá; kể cả thanh thao tác hàng
+loạt) dùng `size="icon-sm"` + `variant="ghost"`, nút xoá dùng `destructive-ghost`. Viền quanh từng nút làm dòng
+rối và nút tranh chỗ với nội dung. `OpenLinkButton` chỉ có icon tự dùng `ghost`; khi đứng cặp với một nút chữ có viền
+(vd "Chép") thì truyền `variant="outline"`. Nút phân trang và công cụ vẽ (bảng cây tự do) giữ viền.
 
 ### Nút của một dòng, không phải của cả thẻ
 
@@ -428,6 +436,22 @@ chuẩn chỉ khi dữ liệu không phải "danh sách để duyệt" (xem Ngo�
   chữ có icon dưới tên (cho xuống dòng, `line-clamp-2`). Chip chỉ cho giá trị
   *ngắn, rời rạc*: loại, trạng thái, số lượng.
 
+### Bố cục một dòng người (Danh bạ dòng họ và Đại gia phả, 12/2026)
+
+Mẫu: `PersonListItem` (`src/pages/clan/People.tsx`), `src/features/community-tree/CommunityPeople.tsx`.
+
+- Hàng trên: ảnh đại diện + khối tên (cao tối thiểu bằng ảnh, canh giữa theo ảnh). Ô chọn và nút thao tác canh ngang
+  với ảnh, không trôi theo chiều cao của dòng.
+- **Hàng chip luôn là dòng riêng, nằm dưới cùng, dồn phải.** Trên điện thoại giữ **một dòng, cuộn ngang** (ẩn thanh
+  cuộn; phần tử đầu `ml-auto` để vẫn dồn phải khi còn chỗ). Không để chip rớt dòng lung tung.
+- **Nút thao tác không đè và không ăn chỗ của hàng chip**: máy tính đặt tuyệt đối ở góc trên phải (khối tên chừa
+  `pr-*`); điện thoại cho một hàng riêng dưới cùng (hoặc góc trên nếu chỉ có một nút).
+- **Tên và quan hệ không cắt "…"** (`break-words`): tên người Việt dài, cắt là mất nghĩa.
+- Chip ngày chỉ một cái (ngày tạo); ngày cập nhật nằm trong tooltip.
+- Nút phản ứng (vd "Cảm ơn") là **nút tim nhỏ cùng cỡ chip**, nằm chung hàng chip: rỗng = bấm được, đặc = đã bấm,
+  kèm số. Vùng chạm nới bằng `after:absolute after:-inset-2`, có `aria-label` và `title` (mẫu: `ThankButton` trong
+  `ActivityFeed.tsx`). Không dùng nút chữ to chiếm một hàng.
+
 ## Chip (`src/components/Chip.tsx`)
 
 - **Mọi chip đều có icon** và mỗi nhóm một màu — chip có icon xen chip không icon
@@ -454,6 +478,15 @@ Danh sách tải đủ rồi cắt trang ở client dùng `useClientPaging`
 params của lần render, không phải bản mới nhất). Đổi bộ lọc *và* về trang 1 phải
 là một lần ghi: `patchAndResetPage({ loai: "story" })`. Đừng viết
 `setLoai(x); setPage("")`.
+
+Danh sách **phân trang phía máy chủ** (Đại gia phả: Danh bạ, Bảng hoạt động):
+
+- Hàm trả `{ total, items }`; `total` đếm có chặn trên (vd 2000) để không quét cả lịch sử.
+- Ô tìm và bộ lọc phải vào **truy vấn**, không lọc trên trang đang xem.
+- Trang vượt số trang (đổi bộ lọc, sửa URL) → tự về trang 1.
+
+Danh sách **máy chủ chỉ trả tối đa N mục** (Thông báo, Hàng chờ xử lý): tải N mục rồi tìm / lọc / chia trang tại chỗ
+(`matchText` — không phân biệt dấu); khi còn nhiều hơn N thì ghi rõ "Đang hiện N mục…".
 
 ## Ngoại lệ hợp lệ
 
@@ -576,6 +609,17 @@ Chốt qua đợt rà giao diện điện thoại (2026-11). Màn mới làm the
 
 ## Nút "Tuỳ chọn" luôn là icon trong ô
 
+**Một ô tìm + ngăn Tuỳ chọn** là đầu trang chuẩn của mọi màn danh sách, kể cả Thông báo, Bảng hoạt động, Hàng chờ:
+một ô duy nhất, không có hàng nút hay bộ lọc hiện sẵn bên cạnh.
+
+- **Làm mới nằm TRONG ô**, và **chỉ ở đó**: không thêm nút Làm mới ở header trang, trong ngăn kéo hay ở "Thao tác
+  nhanh". Màn không có ô tìm thì dựa vào "Tải lại dữ liệu" ở menu đầu app.
+- **Thứ tự cố định: Làm mới → Tuỳ chọn** (Tuỳ chọn luôn sát mép phải). Nút xoá lựa chọn, nếu có, đứng trước cả hai.
+- Cỡ nút trong ô `h-8 w-8`, không viền, không nền (`RefreshButton compact` +
+  `h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted`); hai nút thì ô chừa
+  `pr-[4.75rem]`.
+- Ô tìm ở Tổng quan nhận nút qua `OverviewSearch rightSlot`.
+
 - Màn có ô tìm kiếm: icon thanh trượt (`IconSliders`) nằm **trong** ô (`CollapsibleFilters` +
   `SearchInput rightSlot={toggle}`). Không còn biến thể nút chữ "Tuỳ chọn" đứng cạnh ô.
 - Màn mà ô đầu trang là **ô chọn** (Cây: chọn người trung tâm, trang Chia sẻ cây):
@@ -596,6 +640,7 @@ font-medium`), mục quản trị cách bằng `border-t pt-4`:
 - Cách xem (Danh sách / Thẻ / Lưới / Lịch / Puzzle…) — **`ViewModeSelect`** (ô chọn có nhãn "Cách xem", đứng đầu
   ngăn kéo). Không để nhóm nút cách xem cạnh ô tìm hay nhóm nút trong ngăn kéo.
 - Bộ lọc, thứ tự, khoảng thời gian.
+- Thao tác trên cả danh sách (vd "Đánh dấu tất cả đã đọc"). **Không** đặt nút Làm mới ở đây.
 - **Thao tác phụ**: Xuất PDF, Xuất sổ, Chia sẻ, Sửa/Hoàn tất/Xoá của một bức ảnh ghép… — nút
   `outline` full chiều ngang, `justify-start`, có icon; Xoá dùng `destructive-outline`.
 - Nút từng rớt dòng trên điện thoại thì đưa vào ngăn kéo **chỉ trên điện thoại**
@@ -615,6 +660,25 @@ trên.
   trên cùng là `SegmentedControl` chia tab, mỗi tab một form có thanh nút dính đáy riêng.
   Component vốn là thẻ (`InviteLinkCard`) thêm chế độ `bare` (bỏ khung thẻ, nút qua
   `FormActions`) để dùng trong ngăn kéo.
+
+## Link chia sẻ: Sao chép đi kèm Mở
+
+Chỗ nào có nút sao chép một link công khai thì đặt cạnh nó `OpenLinkButton`
+(`src/components/OpenLinkButton.tsx`, mở tab mới) để người dùng xem trước thứ mình sắp gửi. Không thêm khi link chỉ
+có hiệu lực sau lúc bấm sao chép (chưa xuất bản), khi link là tệp (`.ics`), hay khi đang đứng ngay trên trang đó.
+
+Trang chia sẻ chỉ xem **dùng lại đúng component của app** (cùng hook dữ liệu, vd `useCommunityTree`), không dựng một
+bản hiển thị riêng — bản riêng sẽ lệch.
+
+## Thêm hàng loạt từ file
+
+Mẫu: `ImportFilePanel` (Đại gia phả).
+
+1. Ngăn kéo: giải thích ngắn → nút tải file mẫu → nút chọn file.
+2. **Không hiện ô `<input type="file">` của trình duyệt** (chữ tiếng Anh, khó bấm): ẩn đi, bấm nút của app.
+3. Xem trước ngay: sẽ thêm bao nhiêu, bỏ qua bao nhiêu và vì sao, lỗi từng dòng, cảnh báo trùng, hạn mức còn lại.
+4. Nút xác nhận ghi rõ số lượng ("Thêm 12 người"), khoá khi chưa đủ điều kiện.
+5. Máy chủ kiểm lại toàn bộ và ghi trong **một giao dịch** (lỗi thì không ghi gì); có chế độ chạy thử (`dry run`).
 
 ## Ô chọn: hơn 5 lựa chọn thì có ô gõ để lọc
 

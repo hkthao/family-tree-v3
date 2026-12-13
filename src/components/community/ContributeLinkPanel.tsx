@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -150,7 +151,7 @@ export function ContributeLinkPanel({
         <div className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="contrib-url">{t`Link mời góp`}</Label>
-            <Input id="contrib-url" icon={<IconLink />} readOnly value={url} onFocus={(e) => e.target.select()} />
+            <Input id="contrib-url" icon={<IconLink />} readOnly value={url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={url} variant="ghost" />} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="contrib-msg">{t`Tin nhắn soạn sẵn (sửa thoải mái)`}</Label>

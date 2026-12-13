@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { currentIntlTag } from "@/lib/i18n";
 import { shareLinkUrl } from "@/lib/shareUrls";
 import { useMutation } from "@tanstack/react-query";
@@ -169,6 +170,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
                     </>
                   )}
                 </Button>
+                <OpenLinkButton url={shareUrl} variant="outline" className="shrink-0" />
               </div>
 
               {hasNativeShare && (

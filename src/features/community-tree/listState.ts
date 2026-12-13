@@ -31,6 +31,8 @@ export function useCommunityState() {
     q: sp.get("q") ?? "",
     gender: (sp.get("gt") ?? "") as ListGender,
     sort,
+    /** Bộ lọc của Thông báo / Hàng chờ (?loc). */
+    filter: sp.get("loc") ?? "",
     depth: (TREE_DEPTHS as readonly number[]).includes(
       Number(sp.get("doi")) || -1,
     )

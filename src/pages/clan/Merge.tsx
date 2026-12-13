@@ -113,13 +113,6 @@ export default function Merge() {
       <PageHeader
         icon={<IconCopy className="h-7 w-7" />}
         title={t`Gộp người trùng`}
-        description={
-          <>
-            Chọn người <strong>{t`giữ lại`}</strong> bên trái và{" "}
-            <strong>{t`gộp vào`}</strong> bên phải. Mọi quan hệ trỏ về người giữ
-            lại; người còn lại xoá mềm (khôi phục từ nhật ký).
-          </>
-        }
       />
 
       {candidates.length > 0 && (
@@ -133,54 +126,64 @@ export default function Merge() {
         />
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <PersonPicker
-          clanId={clan.id}
-          genOffset={clan.generation_offset}
-          title={t`Giữ lại`}
-          person={winner ?? null}
-          selectedId={winnerId}
-          onSelect={setWinnerId}
-          onClear={() => setWinnerId(null)}
-          excludeId={loserId}
-        />
-        <PersonPicker
-          clanId={clan.id}
-          genOffset={clan.generation_offset}
-          title={t`Gộp vào`}
-          person={loser ?? null}
-          selectedId={loserId}
-          onSelect={setLoserId}
-          onClear={() => setLoserId(null)}
-          excludeId={winnerId}
-        />
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t`Gộp hai người`}</CardTitle>
+          <CardDescription>
+            {t`Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký).`}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-4">
+            <PersonPicker
+              slot="winner"
+              clanId={clan.id}
+              genOffset={clan.generation_offset}
+              title={t`Giữ lại`}
+              person={winner ?? null}
+              selectedId={winnerId}
+              onSelect={setWinnerId}
+              onClear={() => setWinnerId(null)}
+              excludeId={loserId}
+            />
+            <PersonPicker
+              slot="loser"
+              clanId={clan.id}
+              genOffset={clan.generation_offset}
+              title={t`Gộp vào`}
+              person={loser ?? null}
+              selectedId={loserId}
+              onSelect={setLoserId}
+              onClear={() => setLoserId(null)}
+              excludeId={winnerId}
+            />
+          </div>
 
-      {winner && loser && <Comparison winner={winner} loser={loser} />}
+          {winner && loser && <Comparison winner={winner} loser={loser} />}
 
-      {m.error && (
-        <Alert variant="destructive">
-          <AlertDescription>{(m.error as Error).message}</AlertDescription>
-        </Alert>
-      )}
-
-      <div className="flex gap-3">
-        <Button
-          className="flex-1 sm:flex-none"
-          disabled={!winnerId || !loserId || m.isPending}
-          onClick={async () => {
-            const ok = await confirm({
-              title: t`Gộp "${loser?.full_name ?? ""}" vào "${winner?.full_name ?? ""}"?`,
-              description: t`Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký.`,
-              confirmLabel: t`Gộp`,
-            });
-            if (ok) m.mutate();
-          }}
-        >
-          <IconCheck className="h-4 w-4 mr-1.5" />
-          {m.isPending ? t`Đang gộp…` : t`Gộp`}
-        </Button>
-      </div>
+          {m.error && (
+            <Alert variant="destructive">
+              <AlertDescription>{(m.error as Error).message}</AlertDescription>
+            </Alert>
+          )}
+        </CardContent>
+        <CardFooter className="justify-end gap-2 border-t pt-4">
+          <Button
+            disabled={!winnerId || !loserId || m.isPending}
+            onClick={async () => {
+              const ok = await confirm({
+                title: t`Gộp "${loser?.full_name ?? ""}" vào "${winner?.full_name ?? ""}"?`,
+                description: t`Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký.`,
+                confirmLabel: t`Gộp`,
+              });
+              if (ok) m.mutate();
+            }}
+          >
+            <IconCheck className="h-4 w-4 mr-1.5" />
+            {m.isPending ? t`Đang gộp…` : t`Gộp`}
+          </Button>
+        </CardFooter>
+      </Card>
     </div>
   );
 }
@@ -291,6 +294,7 @@ function PersonChip({
 // ─── Person picker (search + result list) ─────────────────────────
 
 function PersonPicker({
+  slot,
   clanId,
   genOffset,
   title,
@@ -300,6 +304,7 @@ function PersonPicker({
   onClear,
   excludeId,
 }: {
+  slot: "winner" | "loser";
   clanId: string;
   genOffset: number;
   title: string;
@@ -331,85 +336,83 @@ function PersonPicker({
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>
+    <div className="min-w-0 space-y-2">
+      <div>
+        <p className="font-medium">{title}</p>
+        <p className="text-sm text-muted-foreground">
           {person
             ? t`Bấm × để chọn lại.`
             : t`Gõ ít nhất 2 ký tự để tìm theo tên.`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {person ? (
-          <div className="flex items-start justify-between gap-3 rounded-xl border bg-card shadow-sm p-3">
-            <div className="min-w-0">
-              <p className="font-medium truncate">{person.full_name}</p>
-              <p className="text-xs text-muted-foreground">
-                {person.gender === "M" ? t`Nam` : t`Nữ`}
-                {person.birth_date
-                  ? t` · sinh ${person.birth_date.slice(0, 4)}`
-                  : ""}
-                {person.generation !== null
-                  ? t` · Đời ${person.generation - genOffset}`
-                  : ""}
-                {!person.is_living ? t` · đã mất` : ""}
-              </p>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={onClear}
-              aria-label={t`Chọn lại`}
-            >
-              <IconX className="h-4 w-4" />
-            </Button>
+        </p>
+      </div>
+      {person ? (
+        <div className="flex items-start justify-between gap-3 rounded-xl border bg-card shadow-sm p-3">
+          <div className="min-w-0">
+            <p className="font-medium truncate">{person.full_name}</p>
+            <p className="text-xs text-muted-foreground">
+              {person.gender === "M" ? t`Nam` : t`Nữ`}
+              {person.birth_date
+                ? t` · sinh ${person.birth_date.slice(0, 4)}`
+                : ""}
+              {person.generation !== null
+                ? t` · Đời ${person.generation - genOffset}`
+                : ""}
+              {!person.is_living ? t` · đã mất` : ""}
+            </p>
           </div>
-        ) : (
-          <>
-            <Input
-              data-testid={t`merge-picker-${title === "Giữ lại" ? "winner" : "loser"}-input`}
-              icon={<IconSearch />}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t`Tên người…`}
-            />
-            {data && data.rows.length > 0 && (
-              <ul className="divide-y rounded-md border bg-card max-h-72 overflow-y-auto">
-                {data.rows
-                  .filter((p) => p.id !== excludeId)
-                  .map((p) => (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        onClick={() => onSelect(p.id)}
-                        className="w-full text-left px-3 py-2 hover:bg-muted/40"
-                      >
-                        <p className="font-medium truncate">{p.full_name}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {p.gender === "M" ? t`Nam` : t`Nữ`}
-                          {p.birth_date
-                            ? t` · sinh ${p.birth_date.slice(0, 4)}`
-                            : ""}
-                          {p.generation !== null
-                            ? t` · Đời ${p.generation - genOffset}`
-                            : ""}
-                          {!p.is_living ? t` · đã mất` : ""}
-                        </p>
-                      </button>
-                    </li>
-                  ))}
-              </ul>
-            )}
-            {debounced.length >= 2 && data && data.rows.length === 0 && (
-              <p className="text-sm text-muted-foreground">
-                {t`Không tìm thấy ai khớp.`}
-              </p>
-            )}
-          </>
-        )}
-      </CardContent>
-    </Card>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={onClear}
+            aria-label={t`Chọn lại`}
+          >
+            <IconX className="h-4 w-4" />
+          </Button>
+        </div>
+      ) : (
+        <>
+          <Input
+            data-testid={`merge-picker-${slot}-input`}
+            icon={<IconSearch />}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t`Tên người…`}
+          />
+          {data && data.rows.length > 0 && (
+            <ul className="divide-y rounded-md border bg-card max-h-72 overflow-y-auto">
+              {data.rows
+                .filter((p) => p.id !== excludeId)
+                .map((p) => (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(p.id)}
+                      className="w-full text-left px-3 py-2 hover:bg-muted/40"
+                    >
+                      <p className="font-medium truncate">{p.full_name}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {p.gender === "M" ? t`Nam` : t`Nữ`}
+                        {p.birth_date
+                          ? t` · sinh ${p.birth_date.slice(0, 4)}`
+                          : ""}
+                        {p.generation !== null
+                          ? t` · Đời ${p.generation - genOffset}`
+                          : ""}
+                        {!p.is_living ? t` · đã mất` : ""}
+                      </p>
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          )}
+          {debounced.length >= 2 && data && data.rows.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              {t`Không tìm thấy ai khớp.`}
+            </p>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -448,10 +451,10 @@ function Comparison({
   ];
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`So sánh dữ liệu`}</CardTitle>
-        <CardDescription>
+    <div className="space-y-2 border-t pt-4">
+      <div>
+        <p className="font-medium">{t`So sánh dữ liệu`}</p>
+        <p className="text-sm text-muted-foreground">
           <Trans>
             <Trans>
               <Trans>
@@ -461,69 +464,65 @@ function Comparison({
               </Trans>
             </Trans>
           </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b text-left">
-                <th className="py-2 pr-3 font-medium text-muted-foreground">
-                  {t`Trường`}
-                </th>
-                <th className="py-2 pr-3 font-medium">{t`Giữ lại`}</th>
-                <th className="py-2 font-medium">{t`Gộp vào`}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const conflict =
-                  !!r.w && !!r.l && r.w !== r.l && r.label !== "Họ và tên";
-                const willFill = !r.w && !!r.l;
-                return (
-                  <tr key={r.label} className="border-b last:border-b-0">
-                    <td className="py-2 pr-3 text-muted-foreground">
-                      {r.label}
-                    </td>
-                    <td className="py-2 pr-3">
-                      {r.w || (
-                        <span className="text-muted-foreground italic">
-                          {t`(trống)`}
-                        </span>
-                      )}
-                    </td>
-                    <td
-                      className={`py-2 ${
-                        conflict
-                          ? "text-destructive"
-                          : willFill
-                            ? "text-primary"
-                            : ""
-                      }`}
-                    >
-                      {r.l || (
-                        <span className="text-muted-foreground italic">
-                          {t`(trống)`}
-                        </span>
-                      )}
-                      {willFill && (
-                        <span className="ml-2 text-xs text-primary">
-                          {t`→ sẽ lấp`}
-                        </span>
-                      )}
-                      {conflict && (
-                        <span className="ml-2 text-xs text-destructive">
-                          {t`≠ xung đột`}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
-    </Card>
+        </p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b text-left">
+              <th className="py-2 pr-3 font-medium text-muted-foreground">
+                {t`Trường`}
+              </th>
+              <th className="py-2 pr-3 font-medium">{t`Giữ lại`}</th>
+              <th className="py-2 font-medium">{t`Gộp vào`}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const conflict =
+                !!r.w && !!r.l && r.w !== r.l && r.label !== "Họ và tên";
+              const willFill = !r.w && !!r.l;
+              return (
+                <tr key={r.label} className="border-b last:border-b-0">
+                  <td className="py-2 pr-3 text-muted-foreground">{r.label}</td>
+                  <td className="py-2 pr-3">
+                    {r.w || (
+                      <span className="text-muted-foreground italic">
+                        {t`(trống)`}
+                      </span>
+                    )}
+                  </td>
+                  <td
+                    className={`py-2 ${
+                      conflict
+                        ? "text-destructive"
+                        : willFill
+                          ? "text-primary"
+                          : ""
+                    }`}
+                  >
+                    {r.l || (
+                      <span className="text-muted-foreground italic">
+                        {t`(trống)`}
+                      </span>
+                    )}
+                    {willFill && (
+                      <span className="ml-2 text-xs text-primary">
+                        {t`→ sẽ lấp`}
+                      </span>
+                    )}
+                    {conflict && (
+                      <span className="ml-2 text-xs text-destructive">
+                        {t`≠ xung đột`}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

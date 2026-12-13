@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChipRow } from "@/components/ChipRow";
 import { DatePicker } from "@/components/ui/date-picker";
 import { OptionSelect } from "@/components/ui/select";
 import { useMemo, useState } from "react";
@@ -435,7 +436,7 @@ function FundRow({ tx, onOpen }: { tx: FundTransaction; onOpen: () => void }) {
           <p className="mt-0.5 text-xs text-muted-foreground">
             {tx.occurred_on.split("-").reverse().join("/")}
           </p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             <Chip
               tone={isIn ? "success" : "danger"}
               icon={isIn ? <IconDownload /> : <IconUpload />}
@@ -450,7 +451,7 @@ function FundRow({ tx, onOpen }: { tx: FundTransaction; onOpen: () => void }) {
                 {tx.category}
               </Chip>
             )}
-          </div>
+          </ChipRow>
         </div>
       </button>
     </li>

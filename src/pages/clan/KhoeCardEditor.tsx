@@ -1,3 +1,4 @@
+import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -304,6 +305,9 @@ export default function KhoeCardEditor({
           <IconCopy className="mr-1.5 h-4 w-4 shrink-0" />
           {busy ? t`Đang tạo…` : t`Sao chép link`}
         </Button>
+      )}
+      {!publish && effectiveShareUrl && (
+        <OpenLinkButton url={effectiveShareUrl} variant="outline" />
       )}
       <Button
         type="button"

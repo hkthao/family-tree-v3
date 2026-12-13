@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChipRow } from "@/components/ChipRow";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
 
@@ -161,6 +162,45 @@ export default function HonorBook() {
         }
       />
 
+      {/* Loại ghi nhận nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm) — như Danh bạ. */}
+      <CollapsibleFilters
+        activeCount={catFilter ? 1 : 0}
+        onReset={() => {
+          paging.patchAndResetPage({ loai: null });
+        }}
+        title={t`Lọc công đức`}
+        search={(toggle) => (
+          <SearchInput
+            label={t`Tìm công đức`}
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
+            placeholder={t`Tìm theo tên người, ghi chú…`}
+            rightSlot={toggle}
+          />
+        )}
+      >
+        <div className="flex flex-col gap-3">
+          <Select
+            value={catFilter}
+            onChange={(e) => {
+              setCatFilter(e.target.value as HonorCategory | "");
+            }}
+            aria-label={t`Lọc theo loại`}
+            icon={<IconTag />}
+            className="h-11 w-full text-base"
+          >
+            <option value="">{t`Mọi loại`}</option>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {HONOR_CATEGORY_LABEL[c]}
+              </option>
+            ))}
+          </Select>
+        </div>
+      </CollapsibleFilters>
+
       {/* Tổng công đức bằng tiền */}
       {totalMoney > 0 && (
         <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
@@ -229,45 +269,6 @@ export default function HonorBook() {
           />
         )}
       </SidePanel>
-
-      {/* Loại ghi nhận nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm) — như Danh bạ. */}
-      <CollapsibleFilters
-        activeCount={catFilter ? 1 : 0}
-        onReset={() => {
-          paging.patchAndResetPage({ loai: null });
-        }}
-        title={t`Lọc công đức`}
-        search={(toggle) => (
-          <SearchInput
-            label={t`Tìm công đức`}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-            }}
-            placeholder={t`Tìm theo tên người, ghi chú…`}
-            rightSlot={toggle}
-          />
-        )}
-      >
-        <div className="flex flex-col gap-3">
-          <Select
-            value={catFilter}
-            onChange={(e) => {
-              setCatFilter(e.target.value as HonorCategory | "");
-            }}
-            aria-label={t`Lọc theo loại`}
-            icon={<IconTag />}
-            className="h-11 w-full text-base"
-          >
-            <option value="">{t`Mọi loại`}</option>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {HONOR_CATEGORY_LABEL[c]}
-              </option>
-            ))}
-          </Select>
-        </div>
-      </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -349,7 +350,7 @@ function HonorRow({
               {entry.occurred_on.split("-").reverse().join("/")}
             </p>
           )}
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          <ChipRow>
             <Chip tone={style.tone} icon={<CatIcon />}>
               {HONOR_CATEGORY_LABEL[entry.category]}
             </Chip>
@@ -358,7 +359,7 @@ function HonorRow({
                 {formatVnd(entry.amount)}
               </Chip>
             )}
-          </div>
+          </ChipRow>
         </div>
       </button>
     </li>
