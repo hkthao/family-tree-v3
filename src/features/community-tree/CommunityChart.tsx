@@ -347,21 +347,18 @@ export function CommunityChart({
               corners.setAttribute("pointer-events", "none");
               line.parentNode?.insertBefore(corners, line.nextSibling);
             }
-            // Vạch màu bên trái thẻ theo thời đại (cây có trục thời đại).
+            // Góc chéo màu ở góc thẻ theo thời đại (cây có trục thời đại).
             this.querySelector(".era-stripe")?.remove();
             const ei = fields["era_idx"];
             const cardG = this.querySelector(".card-body");
             if (typeof ei === "number" && cardG) {
               const bar = document.createElementNS(
                 "http://www.w3.org/2000/svg",
-                "rect",
+                "path",
               );
               bar.setAttribute("class", "era-stripe");
-              bar.setAttribute("x", "0");
-              bar.setAttribute("y", "6");
-              bar.setAttribute("width", "5");
-              bar.setAttribute("height", String(CARD_H - 12));
-              bar.setAttribute("rx", "2.5");
+              // Góc chéo nhỏ ở góc trên bên trái, tô màu thời đại.
+              bar.setAttribute("d", "M0 0H20L0 20Z");
               bar.setAttribute("fill", eraColor(ei));
               bar.setAttribute("pointer-events", "none");
               cardG.appendChild(bar);
@@ -531,10 +528,13 @@ export function CommunityChart({
               <>
                 <div className="flex items-center gap-1">
                   <span
-                    className="h-3 w-1 rounded"
-                    style={{ background: eraColor(0) }}
+                    className="h-3 w-3"
+                    style={{
+                      background: eraColor(0),
+                      clipPath: "polygon(0 0, 100% 0, 0 100%)",
+                    }}
                   />
-                  Vạch màu bên trái thẻ = thời đại của người đó
+                  Góc chéo màu trên thẻ = thời đại của người đó
                 </div>
                 <div>
                   Thẻ nhỏ viền đứt ghi tên thời đại (ví dụ Nhà Trần) chỉ là mốc
