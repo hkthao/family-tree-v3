@@ -1,24 +1,14 @@
+import { Link } from "react-router-dom";
+
 import { IconHelp } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 
-export function ReplayLink({
-  start,
-  iconOnly = false,
-}: {
-  start: () => void;
-  iconOnly?: boolean;
-}) {
+export function ReplayLink({ to }: { to: string }) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size={iconOnly ? "icon" : "default"}
-      onClick={start}
-      aria-label="Xem lại hướng dẫn"
-      title="Xem lại hướng dẫn"
-    >
-      <IconHelp className="size-5" aria-hidden="true" />
-      {!iconOnly && "Xem lại hướng dẫn"}
+    <Button variant="outline" size="icon" asChild>
+      <Link to={to} aria-label="Xem lại hướng dẫn" title="Xem lại hướng dẫn">
+        <IconHelp className="size-5" aria-hidden="true" />
+      </Link>
     </Button>
   );
 }

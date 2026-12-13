@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
-export type Action = { to: string } | (() => void | Promise<void>);
+export interface Destination {
+  to: string;
+}
+
+export type Action =
+  Destination | (() => void | Destination | Promise<void | Destination>);
 
 export interface StepInput<Answer> {
   answer: Answer | undefined;

@@ -1,10 +1,14 @@
 /**
  * @vitest-environment jsdom
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook, screen } from "@testing-library/react";
 
+import { MemoryRouter } from "react-router-dom";
+
+import { AppDrawer } from "@/components/AppDrawer";
+import { useNavSections } from "@/hooks/useNavSections";
 import {
   buildSections,
   isItemActive,
@@ -19,6 +23,11 @@ import {
 import { ADMIN_SCREENS, adminPath, pathForLegacyTab } from "@/lib/adminScreens";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { MyProfile } from "@/lib/queries/profile";
+
+vi.mock("@/components/AppVersion", () => ({ AppVersion: () => null }));
+vi.mock("@/hooks/useNavSections", () => ({ useNavSections: vi.fn() }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: null }) }));
+vi.mock("@/lib/auth-actions", () => ({ signOutAndClearCache: vi.fn() }));
 
 /**
  * Menu là thứ người dùng gặp mọi lúc, và nó vỡ theo kiểu im lặng: một
@@ -57,6 +66,25 @@ const build = (
     opts.inlaw ?? 0,
     opts.todo ?? 0,
   );
+
+it("menu Đại gia phả hiển thị link Xem lại hướng dẫn", () => {
+  const sections = build({ profile: admin });
+  vi.mocked(useNavSections).mockReturnValue({
+    profile: admin,
+    sections,
+    drawerSections: toDrawerSections(sections),
+    clanId: undefined,
+    clan: undefined,
+  });
+  render(
+    <MemoryRouter initialEntries={["/dai-gia-pha"]}>
+      <AppDrawer open={false} onClose={() => {}} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "Xem lại hướng dẫn" }),
+  ).toHaveAttribute("href", "/dai-gia-pha/bat-dau");
+});
 
 const ids = (sections: DrawerSection[]) => sections.map((s) => s.id);
 
@@ -259,7 +287,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Hàng chờ xử lý",
       "Xem lại hướng dẫn",
     ]);
-    // mỗi mục con là một cách xem (?xem=…); "Cây" là mặc định
+    // Các cách xem dùng ?xem=… và hướng dẫn có route riêng.
     expect(g.items.map((i) => i.to)).toEqual([
       "/dai-gia-pha?xem=cay",
       "/dai-gia-pha?xem=danhba",
@@ -267,7 +295,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "/dai-gia-pha?xem=hoatdong",
       "/dai-gia-pha?xem=thongbao",
       "/dai-gia-pha?xem=xuly",
-      "/dai-gia-pha?huong-dan=1",
+      "/dai-gia-pha/bat-dau",
     ]);
     // không còn mục "Đại gia phả" lẻ trong nhóm Chung
     expect(

@@ -19,11 +19,10 @@ import { PersonSearchStep } from "@/components/onboarding/steps/PersonSearchStep
 import { SelectStep } from "@/components/onboarding/steps/SelectStep";
 import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
-import { COMMUNITY_REPLAY_PATH } from "@/lib/daiGiaPhaAccess";
+import { COMMUNITY_ONBOARDING_PATH } from "@/lib/daiGiaPhaAccess";
 import type { OnboardingFlow, StepInput } from "@/lib/onboarding/types";
 
 import { searchPeople } from "./api";
-import type { ViewMode } from "./listState";
 import { importableClansQuery } from "./queryOptions";
 
 type PlaceAnswer = { surname: string; hometown: string };
@@ -34,12 +33,10 @@ interface Context {
   signedIn: boolean;
   mayWrite: boolean;
   importClan: (id: string) => Promise<void>;
-  go: (next: { p?: string | null; xem?: ViewMode; q?: string | null }) => void;
-  openAdd: () => void;
 }
 
 const LOGIN = {
-  to: `/login?next=${encodeURIComponent(COMMUNITY_REPLAY_PATH)}`,
+  to: `/login?next=${encodeURIComponent(COMMUNITY_ONBOARDING_PATH)}`,
 };
 
 const choices: Choice[] = [
@@ -196,9 +193,9 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
           value: textAnswer(answer),
           onChange: onAnswer,
         }),
-      next: (answer, context) =>
+      next: (answer) =>
         answer === "lich-su"
-          ? { done: () => context.go({ p: null, xem: "cay", q: null }) }
+          ? { done: { to: "/dai-gia-pha?xem=cay" } }
           : textAnswer(answer),
     },
     {
@@ -230,7 +227,7 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
           : {
               done: async () => {
                 await context.importClan(textAnswer(answer));
-                context.go({ p: null, xem: "nhanh", q: null });
+                return { to: "/dai-gia-pha?xem=nhanh" };
               },
             },
     },
@@ -245,8 +242,10 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
           onChange: onAnswer,
         }),
       canContinue: (answer) => !!textAnswer(answer),
-      next: (answer, context) => ({
-        done: () => context.go({ p: textAnswer(answer), xem: "cay", q: null }),
+      next: (answer) => ({
+        done: {
+          to: `/dai-gia-pha?${new URLSearchParams({ xem: "cay", p: textAnswer(answer) })}`,
+        },
       }),
     },
     {
@@ -259,10 +258,14 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
         const { surname, hometown } = placeAnswer(answer);
         return !!(surname.trim() || hometown.trim());
       },
-      next: (answer, context) => {
+      next: (answer) => {
         const { surname, hometown } = placeAnswer(answer);
         const q = [surname.trim(), hometown.trim()].filter(Boolean).join(" ");
-        return { done: () => context.go({ p: null, xem: "danhba", q }) };
+        return {
+          done: {
+            to: `/dai-gia-pha?${new URLSearchParams({ xem: "danhba", q })}`,
+          },
+        };
       },
     },
     {
@@ -302,8 +305,9 @@ export const communityOnboarding: OnboardingFlow<Answer, Context> = {
               ),
           ),
         }),
-      next: (_answer, context) =>
-        context.signedIn ? { done: context.openAdd } : { done: LOGIN },
+      next: (_answer, context) => ({
+        done: context.signedIn ? { to: "/dai-gia-pha?xem=cay&them=1" } : LOGIN,
+      }),
     },
   ],
 };

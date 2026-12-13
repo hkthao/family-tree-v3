@@ -1,10 +1,19 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
 
 import { ClanLayout } from "@/components/ClanLayout";
 import { DaiGiaPhaGate } from "@/components/DaiGiaPhaGate";
 import { PlatformShell } from "@/components/PlatformShell";
-import ClanHub, { LegacyHubRedirect, MovedPathRedirect } from "@/pages/clan/ClanHub";
+import ClanHub, {
+  LegacyHubRedirect,
+  MovedPathRedirect,
+} from "@/pages/clan/ClanHub";
 import { TodayRedirect } from "@/pages/clan/TodayRedirect";
 import { ToolsRedirect } from "@/pages/clan/ToolsRedirect";
 import { FeatureGuard } from "@/components/FeatureGuard";
@@ -29,6 +38,9 @@ const Account = lazy(() => import("@/pages/Account"));
 // Đại gia phả (cây gia phả chung của người Việt): tách riêng khỏi chức năng dòng họ, nạp lười.
 const CommunityTree = lazy(
   () => import("@/features/community-tree/CommunityTreePage"),
+);
+const CommunityOnboardingPage = lazy(
+  () => import("@/features/community-tree/CommunityOnboardingPage"),
 );
 const AdminHub = lazy(() => import("@/pages/admin/AdminHub"));
 const AdminHeThong = lazy(() => import("@/pages/admin/HeThongPage"));
@@ -336,7 +348,10 @@ export default function App() {
                 <Route path="thiep/new" element={<TetCardPage />} />
                 <Route path="thiep/khoe/new" element={<KhoeCardPage />} />
                 <Route path="thiep/:cardId/edit" element={<TetCardPage />} />
-                <Route path="dip-le" element={<MovedPathRedirect to="thiep" />} />
+                <Route
+                  path="dip-le"
+                  element={<MovedPathRedirect to="thiep" />}
+                />
                 <Route
                   path="honor"
                   element={<LegacyHubRedirect legacyPath="honor" />}
@@ -486,11 +501,14 @@ export default function App() {
                 element={
                   <PlatformShell>
                     <DaiGiaPhaGate>
-                      <CommunityTree />
+                      <Outlet />
                     </DaiGiaPhaGate>
                   </PlatformShell>
                 }
-              />
+              >
+                <Route index element={<CommunityTree />} />
+                <Route path="bat-dau" element={<CommunityOnboardingPage />} />
+              </Route>
               <Route
                 path="/cay-cong-dong"
                 element={<Navigate to="/dai-gia-pha" replace />}

@@ -12,8 +12,12 @@ export interface OnboardingStore {
 
 const key = (flowId: string) => `onboarding:${flowId}`;
 
+// Giữ kết quả qua các route khi trình duyệt chặn ghi bộ nhớ.
+const fallback = new Map<string, State | null>();
+
 export const localStorageStore: OnboardingStore = {
   get(flowId) {
+    if (fallback.has(flowId)) return fallback.get(flowId) ?? null;
     try {
       const value = JSON.parse(localStorage.getItem(key(flowId)) ?? "null");
       if (
@@ -31,15 +35,17 @@ export const localStorageStore: OnboardingStore = {
   set(flowId, state) {
     try {
       localStorage.setItem(key(flowId), JSON.stringify(state));
+      fallback.delete(flowId);
     } catch {
-      // Vẫn cho phép hoàn thành trong lần sử dụng hiện tại.
+      fallback.set(flowId, state);
     }
   },
   reset(flowId) {
     try {
       localStorage.removeItem(key(flowId));
+      fallback.delete(flowId);
     } catch {
-      // Bộ nhớ có thể bị chặn.
+      fallback.set(flowId, null);
     }
   },
 };

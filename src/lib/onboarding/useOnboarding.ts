@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { track } from "@/lib/analytics";
 
@@ -8,7 +8,6 @@ export function useOnboarding(
   flow: { id: string; version: number },
   { store = localStorageStore }: { store?: OnboardingStore } = {},
 ) {
-  const [openedFlow, setOpenedFlow] = useState<string | null>(null);
   // Ghi nhớ trong phiên ngay cả khi localStorage bị chặn.
   const [session, setSession] = useState<{
     id: string;
@@ -20,8 +19,6 @@ export function useOnboarding(
       ? session.value
       : store.get(flow.id);
 
-  const close = useCallback(() => setOpenedFlow(null), []);
-  const start = useCallback(() => setOpenedFlow(flow.id), [flow.id]);
   function record(status: State["status"], step: string) {
     const value = { version: flow.version, status, at: Date.now() };
     store.set(flow.id, value);
@@ -29,19 +26,14 @@ export function useOnboarding(
     track(`onboarding_${flow.id}_${status === "done" ? "finish" : "skip"}`, {
       step,
     });
-    close();
   }
 
   return {
-    open: openedFlow === flow.id,
-    start,
-    close,
     skip: (step = "") => record("skipped", step),
     finish: (step = "") => record("done", step),
     reset: () => {
       store.reset(flow.id);
       setSession({ id: flow.id, store, value: null });
-      close();
     },
     shouldAutoOpen: !state || state.version < flow.version,
   };

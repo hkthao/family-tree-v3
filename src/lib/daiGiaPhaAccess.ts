@@ -6,5 +6,4 @@
  */
 export const DAI_GIA_PHA_OPEN = false;
 
-export const COMMUNITY_REPLAY_PARAM = "huong-dan";
-export const COMMUNITY_REPLAY_PATH = `/dai-gia-pha?${COMMUNITY_REPLAY_PARAM}=1`;
+export const COMMUNITY_ONBOARDING_PATH = "/dai-gia-pha/bat-dau";

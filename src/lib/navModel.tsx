@@ -36,7 +36,10 @@ import {
 } from "@/lib/clanHubs";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import { COMMUNITY_REPLAY_PATH, DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
+import {
+  COMMUNITY_ONBOARDING_PATH,
+  DAI_GIA_PHA_OPEN,
+} from "@/lib/daiGiaPhaAccess";
 import type { MyProfile } from "@/lib/queries/profile";
 
 import { t } from "@lingui/core/macro";
@@ -451,7 +454,7 @@ export function buildSections(
   });
 
   // ─── Đại gia phả ─────────────────────────────────────────────────
-  // Nhóm lớn riêng, gập / mở như nhóm "Chung". Mỗi mục con là một CÁCH XEM của trang /dai-gia-pha (tham số ?xem=…); ngăn kéo
+  // Nhóm lớn riêng, gập / mở như nhóm "Chung". Các mục cây và danh sách là CÁCH XEM của trang /dai-gia-pha (tham số ?xem=…); ngăn kéo
   // "Tuỳ chọn" trong trang chỉ hiện tuỳ chọn của mục con đang xem. Đang dựng cây cơ bản: chỉ admin hệ thống thấy nhóm này
   // (xem lib/daiGiaPhaAccess.ts).
   if (DAI_GIA_PHA_OPEN || profile?.is_platform_admin) {
@@ -496,7 +499,7 @@ export function buildSections(
       });
     }
     dgpItems.push({
-      to: COMMUNITY_REPLAY_PATH,
+      to: COMMUNITY_ONBOARDING_PATH,
       label: t`Xem lại hướng dẫn`,
       icon: <IconHelp className={ic} />,
     });

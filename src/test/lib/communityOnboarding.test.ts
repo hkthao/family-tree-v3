@@ -10,17 +10,15 @@ function context(signedIn = true) {
   return {
     signedIn,
     mayWrite: signedIn,
-    go: vi.fn(),
-    openAdd: vi.fn(),
     importClan: vi.fn(async () => {}),
   };
 }
 
 async function run(result: ReturnType<typeof start.next>) {
-  if (typeof result === "string" || typeof result.done !== "function") {
+  if (typeof result === "string") {
     throw new Error("Cần hành động kết thúc");
   }
-  await result.done();
+  return typeof result.done === "function" ? result.done() : result.done;
 }
 
 describe("Hướng dẫn Đại gia phả", () => {
@@ -29,8 +27,9 @@ describe("Hướng dẫn Đại gia phả", () => {
     for (const step of [clan, person, place, contribution]) {
       expect(start.next(step.id, ctx)).toBe(step.id);
     }
-    await run(start.next("lich-su", ctx));
-    expect(ctx.go).toHaveBeenCalledWith({ p: null, xem: "cay", q: null });
+    await expect(run(start.next("lich-su", ctx))).resolves.toEqual({
+      to: "/dai-gia-pha?xem=cay",
+    });
   });
 
   it("chỉ mở Các nhánh khi đã thêm dòng họ thành công", async () => {
@@ -40,10 +39,10 @@ describe("Hướng dẫn Đại gia phả", () => {
     await expect(run(clan.next("clan-id", ctx))).rejects.toThrow(
       "Thêm thất bại",
     );
-    expect(ctx.go).not.toHaveBeenCalled();
-    await run(clan.next("clan-id", ctx));
+    await expect(run(clan.next("clan-id", ctx))).resolves.toEqual({
+      to: "/dai-gia-pha?xem=nhanh",
+    });
     expect(ctx.importClan).toHaveBeenLastCalledWith("clan-id");
-    expect(ctx.go).toHaveBeenCalledWith({ p: null, xem: "nhanh", q: null });
   });
 
   it("mở cây quanh người đã chọn và tìm từ khoá họ, quê trong Danh bạ", async () => {
@@ -52,24 +51,27 @@ describe("Hướng dẫn Đại gia phả", () => {
     expect(place.canContinue?.({ surname: "", hometown: " " }, ctx)).toBe(
       false,
     );
-    await run(person.next("person-id", ctx));
-    await run(place.next({ surname: " Huỳnh ", hometown: "Quảng Nam " }, ctx));
-    expect(ctx.go.mock.calls).toEqual([
-      [{ p: "person-id", xem: "cay", q: null }],
-      [{ p: null, xem: "danhba", q: "Huỳnh Quảng Nam" }],
-    ]);
+    await expect(run(person.next("person-id", ctx))).resolves.toEqual({
+      to: "/dai-gia-pha?xem=cay&p=person-id",
+    });
+    await expect(
+      run(place.next({ surname: " Huỳnh ", hometown: "Quảng Nam " }, ctx)),
+    ).resolves.toEqual({
+      to: "/dai-gia-pha?xem=danhba&q=Hu%E1%BB%B3nh+Qu%E1%BA%A3ng+Nam",
+    });
   });
 
   it("mời khách đăng nhập khi muốn thêm và mở nhóm nút Thêm cho người đã đăng nhập", async () => {
     const guest = context(false);
     const login = {
-      done: { to: "/login?next=%2Fdai-gia-pha%3Fhuong-dan%3D1" },
+      done: { to: "/login?next=%2Fdai-gia-pha%2Fbat-dau" },
     };
     expect(clan.next(undefined, guest)).toEqual(login);
     expect(contribution.next(undefined, guest)).toEqual(login);
     expect(guest.importClan).not.toHaveBeenCalled();
     const member = context();
-    await run(contribution.next(undefined, member));
-    expect(member.openAdd).toHaveBeenCalledOnce();
+    await expect(run(contribution.next(undefined, member))).resolves.toEqual({
+      to: "/dai-gia-pha?xem=cay&them=1",
+    });
   });
 });
