@@ -32,7 +32,7 @@ export function drawPersonRole(
     const labelNode = document.createElementNS(ns, "text");
     const badgeWidth = widths[index];
     const x = tall ? (width - badgeWidth) / 2 : rightX;
-    const y = (tall && avatar ? 58 : 6 + topOffset) + (tall ? index * 17 : 0);
+    const y = (tall && avatar ? 58 : 6 + topOffset) + (tall ? index * 21 : 0);
     rightX += badgeWidth + 4;
 
     group.setAttribute("class", `person-role-chip ${CHIP_TONE_CLASS[tone]}`);

@@ -787,7 +787,7 @@ export default function Tree() {
           ({ data: { is_root, role } }) => is_root || isPersonRole(role),
         );
         // Thẻ dọc không ảnh: hàng chip nằm DƯỚI con dấu đời (góc trên phải), nên cao thêm một hàng 20px.
-        const chipSpace = hasChips ? (tall ? (cardAvatar ? 17 : 37) : 10) : 0;
+        const chipSpace = hasChips ? (tall ? (cardAvatar ? 17 : 43) : 10) : 0;
         const cardH =
           (tall ? tallH : showDeceasedDetails ? 74 : 64) + chipSpace;
         const imgX = tall ? (cardW - 50) / 2 : 8;
@@ -1161,7 +1161,7 @@ export default function Tree() {
               tall,
               cardAvatar,
               fields["is_root"] === true,
-              tall && !cardAvatar ? 20 : 0,
+              tall && !cardAvatar ? 26 : 0,
             );
             const textGroup = this.querySelector<SVGGElement>(".card-text");
             const doubleChip =
@@ -1169,7 +1169,7 @@ export default function Tree() {
             if (textGroup)
               textGroup.style.translate = hasRoleChips
                 ? tall
-                  ? `0 ${(doubleChip ? 17 : 0) + (cardAvatar ? 0 : 20)}px`
+                  ? `0 ${(doubleChip ? 21 : 0) + (cardAvatar ? 0 : 26)}px`
                   : "0 10px"
                 : "";
             const moveBadges = hasRoleChips && !tall;
