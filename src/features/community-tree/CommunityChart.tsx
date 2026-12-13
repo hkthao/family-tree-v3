@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconMaximize, IconMinimize } from "@/components/icons";
 
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
+import { eraColor, type EraLegendItem } from "./toF3";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import type { TreeViewPrefs } from "@/lib/tree/viewPrefs";
 import type { F3Datum } from "@/lib/familyChartAdapter";
@@ -62,7 +63,12 @@ export function CommunityChart({
   onPick,
   orientation = "vertical",
   prefs,
+  legend,
+  onLegend,
 }: {
+  /** Chú giải thời đại (chỉ cây mặc định có trục thời đại): bấm để nhảy tới nhánh đầu của thời đó. */
+  legend?: EraLegendItem[];
+  onLegend?: (headId: string) => void;
   data: F3Datum[];
   focal: string;
   onPick: (id: string) => void;
@@ -218,6 +224,46 @@ export function CommunityChart({
             const tspans = Array.from(
               this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );
+            const isEra = fields["is_era"] === true;
+            if (isEra) {
+              // Nút thời đại: dải nhãn ngang một dòng (không phải thẻ người) — "Nhà Nguyễn · từ năm 1558".
+              const cw = tall ? tm.w : CARD_W;
+              const ch = tall ? tm.h : CARD_H;
+              const BAND_W = 220;
+              const BAND_H = 30;
+              this.querySelector(".card_image")?.remove();
+              this.querySelector(".card-inner-line")?.remove();
+              this.querySelector(".card-corners")?.remove();
+              const r = this.querySelector(".card-body rect");
+              if (r) {
+                r.setAttribute("x", String(cw / 2 - BAND_W / 2));
+                r.setAttribute("y", String(ch / 2 - BAND_H / 2));
+                r.setAttribute("width", String(BAND_W));
+                r.setAttribute("height", String(BAND_H));
+                r.setAttribute("rx", String(BAND_H / 2));
+                r.setAttribute("ry", String(BAND_H / 2));
+                r.setAttribute("fill", "none");
+                r.setAttribute("stroke", "#B8862A");
+                r.setAttribute("stroke-width", "1");
+                r.setAttribute("stroke-dasharray", "4 4");
+              }
+              const label = [
+                String(fields["full name"] ?? ""),
+                String(fields["birthday"] ?? "").toLowerCase(),
+              ]
+                .filter(Boolean)
+                .join(" · ");
+              tspans.forEach((t, i) => {
+                t.textContent = i === 0 ? label : "";
+                t.setAttribute("x", String(cw / 2));
+                t.setAttribute("y", String(ch / 2 + 4));
+                t.setAttribute("text-anchor", "middle");
+                t.style.fontSize = "12px";
+                t.style.fontStyle = "italic";
+              });
+              this.querySelector(".community-more")?.remove();
+              return;
+            }
             if (tall) {
               // Thẻ dọc: mỗi tiếng tên một dòng, năm ở đáy (dùng chung bố cục với cây 2D).
               if (!cardAvatar) this.querySelector(".card_image")?.remove();
@@ -273,6 +319,25 @@ export function CommunityChart({
               corners.setAttribute("stroke-linecap", "round");
               corners.setAttribute("pointer-events", "none");
               line.parentNode?.insertBefore(corners, line.nextSibling);
+            }
+            // Vạch màu bên trái thẻ theo thời đại (cây có trục thời đại).
+            this.querySelector(".era-stripe")?.remove();
+            const ei = fields["era_idx"];
+            const cardG = this.querySelector(".card-body");
+            if (typeof ei === "number" && cardG) {
+              const bar = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "rect",
+              );
+              bar.setAttribute("class", "era-stripe");
+              bar.setAttribute("x", "0");
+              bar.setAttribute("y", "6");
+              bar.setAttribute("width", "5");
+              bar.setAttribute("height", String(CARD_H - 12));
+              bar.setAttribute("rx", "2.5");
+              bar.setAttribute("fill", eraColor(ei));
+              bar.setAttribute("pointer-events", "none");
+              cardG.appendChild(bar);
             }
             // Nút "+N": còn con / cha mẹ chưa tải (bấm thẻ để xem sâu hơn).
             this.querySelector(".community-more")?.remove();
@@ -343,10 +408,21 @@ export function CommunityChart({
               const cd = (
                 child as
                   | {
-                      data?: { data?: { unlinked?: boolean; gender?: string } };
+                      data?: {
+                        data?: {
+                          unlinked?: boolean;
+                          gender?: string;
+                          is_era?: boolean;
+                        };
+                      };
                     }
                   | undefined
               )?.data?.data;
+              // Nối giữa các nút thời đại / từ gốc xuống thời đại đầu: chỉ là thứ tự thời gian, không vẽ.
+              if (cd?.is_era) {
+                p.style.stroke = "none";
+                return;
+              }
               p.style.stroke = linkColor({
                 mode: linkMode,
                 dark,
@@ -423,7 +499,46 @@ export function CommunityChart({
           cardColors={cardColors}
           linkMode={linkMode}
           clickAction="menu"
+          extra={
+            legend && legend.length > 0 ? (
+              <>
+                <div className="flex items-center gap-1">
+                  <span
+                    className="h-3 w-1 rounded"
+                    style={{ background: eraColor(0) }}
+                  />
+                  Vạch màu bên trái thẻ = thời đại của người đó
+                </div>
+                <div>
+                  Dải “Nhà … · từ năm …” chỉ là mốc thời gian, không phải quan
+                  hệ cha–con. Bấm chip thời đại ở trên cùng để nhảy tới.
+                </div>
+              </>
+            ) : undefined
+          }
         />
+        {legend && legend.length > 0 && (
+          <div
+            className="absolute left-2 right-14 top-2 z-10 flex gap-1 overflow-x-auto pb-1 print-hide"
+            aria-label="Các thời đại"
+          >
+            {legend.map((e) => (
+              <button
+                key={e.idx}
+                type="button"
+                onClick={() => (onLegend ?? pickRef.current)(e.headId)}
+                title={`Nhảy tới ${e.name}`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-card/90 px-2.5 py-1 text-xs text-foreground shadow-sm backdrop-blur-sm hover:border-primary"
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ background: eraColor(e.idx) }}
+                />
+                {e.name}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="absolute right-2 top-2 z-10 flex flex-col items-end gap-1">
           <button
             type="button"

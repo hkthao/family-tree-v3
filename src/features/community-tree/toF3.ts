@@ -272,6 +272,29 @@ function eraSubtitle(year: number): string {
   return year < 0 ? `Từ năm ${-year} TCN` : `Từ năm ${year}`;
 }
 
+export interface EraLegendItem {
+  idx: number;
+  name: string;
+  start: number;
+  /** Đầu nhánh đầu tiên — bấm chú giải để nhảy tới đây. */
+  headId: string;
+}
+
+/** Chú giải thời đại, cùng thứ tự / chỉ số với rootEraData. */
+export function eraLegend(eras: CommunityEra[]): EraLegendItem[] {
+  return [...eras]
+    .filter((e) => e.heads.length > 0)
+    .sort((a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name))
+    .map((e, idx) => ({
+      idx,
+      name: e.name,
+      start: e.start_year,
+      headId: e.heads[0].id,
+    }));
+}
+
+export const eraColor = (idx: number) => `hsl(${(idx * 47) % 360} 62% 52%)`;
+
 /**
  * Cây mặc định có TRỤC THỜI GIAN: cặp gốc → các thời đại xếp từ cổ tới kim (mỗi triều / dòng họ một nút thời đại, nút ảo nét đứt) →
  * các đầu nhánh của triều đó. Nhờ vậy nhân vật thế kỷ XIX không còn nằm cùng hàng với Hùng Vương. Quan hệ qua nút thời đại KHÔNG phải
@@ -354,6 +377,23 @@ export function rootEraData(
         children: [...(nextId ? [nextId] : []), ...headIds],
       },
     });
+  });
+
+  // Mỗi người mang chỉ số thời đại của đầu nhánh gốc (con cháu và người hôn phối kế thừa) để thẻ tô màu theo thời kỳ.
+  sorted.forEach((e, i) => {
+    const queue = e.heads.map((h) => h.id);
+    const seen = new Set<string>();
+    while (queue.length) {
+      const id = queue.shift()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const d = out.get(id);
+      if (!d) continue;
+      const cur = (d.data as Record<string, unknown>)["era_idx"];
+      if (cur !== undefined && cur !== i) continue; // thuộc thời đại khác (đã nối từ đó)
+      out.set(id, { ...d, data: { ...d.data, era_idx: i } as F3Datum["data"] });
+      queue.push(...(d.rels.children ?? []), ...(d.rels.spouses ?? []));
+    }
   });
 
   // Cặp gốc: con thêm nút thời đại đầu tiên

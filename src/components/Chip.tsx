@@ -41,18 +41,29 @@ export const CHIP_TONE_CLASS: Record<ChipTone, string> = {
 export function Chip({
   tone = "neutral",
   icon,
+  iconOnly = false,
   children,
 }: {
   tone?: ChipTone;
   icon?: ReactNode;
+  /** Chỉ hiện icon cho gọn; chữ (children) thành chú thích khi rê chuột và nhãn cho trình đọc màn hình. Cần có `icon`. */
+  iconOnly?: boolean;
   children: ReactNode;
 }) {
+  const compact = iconOnly && !!icon;
   return (
     <span
       className={`inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium [&_svg]:h-3 [&_svg]:w-3 [&_svg]:shrink-0 ${CHIP_TONE_CLASS[tone]}`}
+      {...(compact
+        ? {
+            title: typeof children === "string" ? children : undefined,
+            role: "img",
+            "aria-label": typeof children === "string" ? children : undefined,
+          }
+        : {})}
     >
       {icon}
-      <span className="truncate">{children}</span>
+      {!compact && <span className="truncate">{children}</span>}
     </span>
   );
 }

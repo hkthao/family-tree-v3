@@ -8,6 +8,7 @@ import {
   IconClock,
   IconMapPin,
   IconTree,
+  IconUser,
   IconUsers,
 } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -110,7 +111,7 @@ export function CommunityPeople({
                       {meta}
                     </span>
                     {/* MỘT hàng chip dồn sang phải: nơi sinh · số con · trạng thái · ngày tạo (mọi thông tin phụ; như các danh sách khác của Đại gia phả). */}
-                    <span className="mt-1.5 flex flex-nowrap items-center justify-end gap-1.5 overflow-hidden">
+                    <span className="mt-1.5 flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                       {p.birth_place && (
                         <Chip
                           tone="neutral"
@@ -124,13 +125,22 @@ export function CommunityPeople({
                           tone="teal"
                           icon={<IconTree className="h-3 w-3" />}
                         >
-                          {p.children_count} con
+                          {p.children_count}
                         </Chip>
                       )}
-                      {p.is_living && <Chip tone="violet">Còn sống</Chip>}
+                      {p.is_living && (
+                        <Chip
+                          tone="violet"
+                          iconOnly
+                          icon={<IconUser className="h-3 w-3" />}
+                        >
+                          Còn sống
+                        </Chip>
+                      )}
                       {p.hidden && (
                         <Chip
                           tone="danger"
+                          iconOnly
                           icon={<IconAlertTriangle className="h-3 w-3" />}
                         >
                           Đã ẩn
@@ -139,6 +149,7 @@ export function CommunityPeople({
                       {!p.source && (
                         <Chip
                           tone="warning"
+                          iconOnly
                           icon={<IconAlertTriangle className="h-3 w-3" />}
                         >
                           Chưa kiểm chứng

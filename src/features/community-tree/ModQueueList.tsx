@@ -55,7 +55,7 @@ export function ModQueueList({
                   <span className="block truncate text-sm text-muted-foreground">
                     {p.reasons.map((r) => REPORT_REASON_LABEL[r]).join(" · ")}
                   </span>
-                  <span className="flex flex-nowrap justify-end gap-1.5 overflow-hidden pt-1">
+                  <span className="flex flex-wrap justify-end gap-1.5 pt-1 [&>*]:shrink-0">
                     <Chip
                       tone="danger"
                       icon={<IconAlertTriangle className="h-3 w-3" />}

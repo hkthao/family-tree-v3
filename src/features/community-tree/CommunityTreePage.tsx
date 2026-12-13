@@ -79,6 +79,7 @@ import {
   isEraId,
   mergeWindows,
   rootEraData,
+  eraLegend,
   rootViewData,
   toF3,
   VIRTUAL_ROOT_ID,
@@ -244,6 +245,10 @@ export default function CommunityTreePage() {
   const f3 = useMemo(
     () => (viewWin && win.data ? toF3(viewWin) : []),
     [viewWin, win.data],
+  );
+  const legend = useMemo(
+    () => (eras.data && !win.data ? eraLegend(eras.data) : undefined),
+    [eras.data, win.data],
   );
   const rootData = useMemo(() => {
     if (rootId && viewWin && !win.data) {
@@ -583,6 +588,8 @@ export default function CommunityTreePage() {
                 prefs={prefs}
                 orientation={orientation}
                 data={rootData}
+                legend={legend}
+                onLegend={(id) => go({ p: id })}
                 focal={rootId && viewWin ? rootId : VIRTUAL_ROOT_ID}
                 onPick={(id) => {
                   // Nút thời đại là nút ảo (trục thời gian): không phải người, không có menu.

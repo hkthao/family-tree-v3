@@ -91,7 +91,7 @@ export function LinkProposalsList({
                   </>
                 )}
               </span>
-              <span className="ml-auto flex flex-nowrap items-center justify-end gap-1.5 overflow-hidden">
+              <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                 {p.mine && <Chip tone="neutral">Bạn đề xuất · đang chờ</Chip>}
                 <Chip tone="neutral">
                   {p.a_birth ?? "?"} → {p.b_birth ?? "?"}

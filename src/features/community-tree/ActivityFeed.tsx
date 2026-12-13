@@ -160,7 +160,7 @@ export function ActivityFeed({
                         </Button>
                       )}
                   </span>
-                  <span className="ml-auto flex flex-nowrap items-center justify-end gap-1.5 overflow-hidden">
+                  <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                     {i.thanks > 0 && (
                       <Chip tone="rose">{i.thanks} lời cảm ơn</Chip>
                     )}

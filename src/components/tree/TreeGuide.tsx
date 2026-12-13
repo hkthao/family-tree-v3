@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { branchColor, type CardColors, type LinkMode } from "@/lib/tree/cardColors";
 
@@ -16,6 +16,7 @@ export function TreeGuide({
   variant = "tree",
   fanDirection = "ancestors",
   storageKey: storageKeyProp,
+  extra,
 }: {
   defaultOpen?: boolean;
   /** Màu thẻ người xem đã chọn (trống = màu mặc định của giao diện). */
@@ -30,6 +31,8 @@ export function TreeGuide({
   fanDirection?: "ancestors" | "descendants";
   /** Khoá localStorage nhớ ẩn / hiện. Mặc định dùng CHUNG cho mọi cây (2D, Chia sẻ, cộng đồng): tắt một lần thì không tự hiện lại ở đâu, đến khi người dùng bấm "Cách xem". */
   storageKey?: string;
+  /** Dòng hướng dẫn thêm riêng của từng trang (ví dụ chú giải vạch màu thời đại). */
+  extra?: ReactNode;
 }) {
   const storageKey = storageKeyProp ?? `family-tree:tree-guide:${variant}`;
   const [showGuide, setShowGuideState] = useState<boolean>(() => {
@@ -130,6 +133,11 @@ export function TreeGuide({
               </span>
             </div>
           </div>
+          {extra && (
+            <div className="mt-1.5 space-y-1 border-t border-border pt-1.5 text-foreground">
+              {extra}
+            </div>
+          )}
             </>
           )}
         </div>
