@@ -25,7 +25,9 @@ import type { HonorCategory } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
 import { displayGenLabel } from "@/lib/displayGeneration";
 import { formatPartialDate } from "@/lib/partialDate";
-import { computeLifespanYears, lifespanLabel } from "@/lib/lifespan";
+import { computeLifespanYears, lifespanLabel, lifespanPhrase } from "@/lib/lifespan";
+import { roleLabel } from "@/lib/personRoles";
+import { wrapTallExtra } from "@/lib/tree/tallCard";
 import {
   formatLunarAnniversary,
   formatLunarDate,
@@ -742,7 +744,22 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       name: p.full_name,
       gender: p.gender,
       generation: p.generation === null ? null : p.generation - genOffset,
-      years: b || d ? `${b ?? "?"}–${d ?? (p.is_living ? "nay" : "?")}` : "",
+      // Dòng phụ dưới tên: năm, rồi "Thuỷ tổ"/vai trò, tuổi thọ, ngày giỗ (như thẻ cây trong app).
+      years: [
+        b || d ? `${b ?? "?"}–${d ?? (p.is_living ? "nay" : "?")}` : "",
+        p.is_root ? "Thuỷ tổ" : "",
+        roleLabel(p.role) ?? "",
+        ...(clan.display_death_details && !p.is_living
+          ? [
+              lifespanPhrase(p.lifespan_years, p.birth_date, p.death_date),
+              p.death_anniv_lunar_month && p.death_anniv_lunar_day
+                ? `Giỗ ${p.death_anniv_lunar_day}/${p.death_anniv_lunar_month} ÂL`
+                : "",
+            ]
+          : []),
+      ]
+        .filter(Boolean)
+        .join(" · "),
       photo: photoByPersonId?.get(p.id) ?? avatarSrc(p.gender),
     };
     folderPersonCache.set(id, out);
@@ -1062,6 +1079,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           budget: include?.treePerPage,
           singlePage: include?.treeSinglePage,
           showLivingFullDob: clan.display_living_full_dob,
+          showDeathDetails: clan.display_death_details,
           photoByPersonId,
         })}
 
@@ -1381,6 +1399,7 @@ function CardFrameDeco() {
 interface CardModel {
   name: string;
   isRoot: boolean;
+  role?: string;
   meta: string;
   photoUri?: string;
   gender: "M" | "F";
@@ -1481,6 +1500,7 @@ function personCardModel(
   return {
     name: p.full_name,
     isRoot: p.is_root,
+    role: roleLabel(p.role),
     meta: metaParts.join(" · "),
     photoUri: photoByPersonId?.get(p.id),
     gender: p.gender,
@@ -1493,9 +1513,9 @@ function renderCardModel(m: CardModel): React.ReactNode {
     <>
       <Image src={m.photoUri ?? avatarSrc(m.gender)} style={styles.avatarImg} />
       <Text style={[styles.personName, serifStyle()]}>{m.name}</Text>
-      {m.isRoot && (
+      {(m.isRoot || m.role) && (
         <Text style={{ fontSize: 8, color: COLORS.accent, marginBottom: 2, textAlign: "center" }}>
-          Thuỷ tổ
+          {[m.isRoot ? "Thuỷ tổ" : null, m.role].filter(Boolean).join(" · ")}
         </Text>
       )}
       <Text style={styles.personMeta}>{m.meta}</Text>
@@ -1579,7 +1599,7 @@ function estimateCardHeight(m: CardModel): number {
   const lines = (text: string, perLine: number) =>
     Math.max(1, Math.ceil(text.length / perLine));
   const nameLines = lines(m.name, 21);
-  const rootLine = m.isRoot ? 11 : 0;
+  const rootLine = m.isRoot || m.role ? 11 : 0;
   const metaLines = lines(m.meta, 33);
   // Giá trị có xuống dòng (vd tiểu sử có dòng "Theo: …") tính từng dòng một.
   const fieldLines = m.fields.reduce(
@@ -1711,6 +1731,7 @@ export function renderTreePages({
   budget: budgetOpt,
   singlePage = false,
   showLivingFullDob = false,
+  showDeathDetails = false,
   photoByPersonId,
 }: {
   roots: PersonDetail[];
@@ -1722,6 +1743,8 @@ export function renderTreePages({
   /** true → một trang khổ tự tính chứa toàn bộ cây, không tách theo đời. */
   singlePage?: boolean;
   showLivingFullDob?: boolean;
+  /** Ghi thêm ngày giỗ + tuổi thọ ("Thọ …" / "Hưởng dương …") trên ô người đã mất. */
+  showDeathDetails?: boolean;
   /** personId → ảnh (data URI) để vẽ avatar trên ô; thiếu thì dùng ảnh mặc định theo giới tính. */
   photoByPersonId?: Map<string, string>;
 }): React.ReactNode {
@@ -1738,6 +1761,7 @@ export function renderTreePages({
         personById={personById}
         spousesByPerson={spousesByPerson}
         showLivingFullDob={showLivingFullDob}
+        showDeathDetails={showDeathDetails}
         photoByPersonId={photoByPersonId}
       />
     );
@@ -1790,6 +1814,7 @@ export function renderTreePages({
           spousesByPerson={spousesByPerson}
           memberFilter={mf}
           showLivingFullDob={showLivingFullDob}
+          showDeathDetails={showDeathDetails}
           photoByPersonId={photoByPersonId}
         />
       ),
@@ -1936,6 +1961,7 @@ function TreeDiagramPage({
   spousesByPerson,
   memberFilter,
   showLivingFullDob = false,
+  showDeathDetails = false,
   fitPage = false,
   photoByPersonId,
 }: {
@@ -1949,6 +1975,7 @@ function TreeDiagramPage({
   spousesByPerson: Map<string, string[]>;
   memberFilter?: Set<string>;
   showLivingFullDob?: boolean;
+  showDeathDetails?: boolean;
   photoByPersonId?: Map<string, string>;
 }): React.ReactNode {
   const PAGE_W_LS = 842;
@@ -2022,13 +2049,58 @@ function TreeDiagramPage({
   const PAD_B = 3;
   // Rộng tối thiểu đủ cho dòng năm "1900-1970" (9 ký tự cỡ YEAR_FS) — trước đây ô hẹp làm năm bị cắt thành "900-1970".
   const YEAR_MIN_W = Math.ceil(YEAR_FS * 0.6 * 9 + 4);
+  // Chữ thêm như thẻ cây trong app: "Thuỷ tổ"/vai trò ở trên tên; giỗ + tuổi thọ dưới dòng năm.
+  const CHIP_FS = 4.2;
+  const CHIP_H = 6.4;
+  const EXTRA_FS = 4.2;
+  const EXTRA_H = 5.4;
+  const chipsOf = (p: PersonDetail): string[] =>
+    [p.is_root ? "Thuỷ tổ" : null, roleLabel(p.role)].filter(
+      (label): label is string => !!label,
+    );
+  const extraOf = (p: PersonDetail): string => {
+    if (!showDeathDetails || p.is_living) return "";
+    const parts = [
+      lifespanPhrase(p.lifespan_years, p.birth_date, p.death_date),
+      p.death_anniv_lunar_month && p.death_anniv_lunar_day
+        ? `Giỗ ${p.death_anniv_lunar_day}/${p.death_anniv_lunar_month} ÂL`
+        : "",
+    ];
+    return parts.filter(Boolean).join(" · ");
+  };
+  const hasChips = rendered.some((p) => chipsOf(p).length > 0);
+  const hasExtra = rendered.some((p) => extraOf(p) !== "");
+  // Ô nới vừa đủ cho chữ thêm ("Vua khai quốc", "Giỗ 12/3 ÂL").
+  const EXTRA_MIN_W = hasChips ? 34 : hasExtra ? 30 : 0;
   const CARD_W = Math.round(
-    Math.min(36, Math.max(YEAR_MIN_W, maxSylLen * NAME_FS * 0.62 + 5)),
+    Math.min(
+      36,
+      Math.max(YEAR_MIN_W, EXTRA_MIN_W, maxSylLen * NAME_FS * 0.62 + 5),
+    ),
   );
+  const extraLinesOf = (p: PersonDetail): string[] => {
+    const text = extraOf(p);
+    return text
+      ? wrapTallExtra(text, Math.floor((CARD_W - 4) / (EXTRA_FS * 0.56)))
+      : [];
+  };
   // Avatar tròn ở ĐẦU ô (như thẻ trên cây trong app): ảnh thật nếu có, không thì ảnh mặc định theo giới tính.
   const AVATAR = Math.max(10, Math.min(22, CARD_W - 6));
   const AV_BLOCK = AVATAR + 3; // chỗ avatar chiếm trong ô (kể cả khe trước tên)
-  const CARD_H = Math.round(PAD_T + AV_BLOCK + maxSyl * LINE_H + YEAR_FS + 2 + PAD_B);
+  // Cao ô = người cần nhiều chỗ nhất (chip + tên tính CHUNG theo từng người, không cộng dồn cái dài nhất của mỗi thứ).
+  const headH = Math.max(
+    maxSyl * LINE_H,
+    ...rendered.map(
+      (p) =>
+        chipsOf(p).length * CHIP_H +
+        Math.min(nameSyllables(p.full_name).length, maxSyl) * LINE_H,
+    ),
+  );
+  const EXTRA_BLOCK =
+    Math.max(0, ...rendered.map((p) => extraLinesOf(p).length)) * EXTRA_H;
+  const CARD_H = Math.round(
+    PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B,
+  );
   const MARRIAGE_GAP = 6;
   const SIBLING_GAP = 12;
   const ROW_GAP = 26;
@@ -2306,6 +2378,9 @@ function TreeDiagramPage({
               ? [...sylls.slice(0, maxSyl - 1), sylls[maxSyl - 1] + "…"]
               : sylls;
           const yr = yearOf(p);
+          const chips = chipsOf(p);
+          const extras = extraLinesOf(p);
+          const nameY = c.y + PAD_T + AV_BLOCK + chips.length * CHIP_H;
           return (
             <G key={`${p.id}-${i}`}>
               <Rect
@@ -2332,11 +2407,27 @@ function TreeDiagramPage({
                 strokeWidth={0.3}
                 opacity={0.6}
               />
+              {chips.map((chip, ci) => (
+                <Text
+                  key={`chip${ci}`}
+                  x={c.cx}
+                  y={c.y + PAD_T + AV_BLOCK + (ci + 1) * CHIP_H - 1.6}
+                  style={{
+                    fontFamily: pdfSerifFamily(),
+                    fontSize: CHIP_FS,
+                    fontWeight: 600,
+                    fill: COLORS.primary,
+                    textAnchor: "middle",
+                  }}
+                >
+                  {chip}
+                </Text>
+              ))}
               {lines.map((ln, li) => (
                 <Text
                   key={li}
                   x={c.cx}
-                  y={c.y + PAD_T + AV_BLOCK + (li + 1) * LINE_H - 1.8}
+                  y={nameY + (li + 1) * LINE_H - 1.8}
                   style={{
                     fontFamily: pdfSerifFamily(),
                     fontSize: NAME_FS,
@@ -2351,7 +2442,7 @@ function TreeDiagramPage({
               {yr ? (
                 <Text
                   x={c.cx}
-                  y={c.y + CARD_H - PAD_B - 1}
+                  y={c.y + CARD_H - PAD_B - EXTRA_BLOCK - 1}
                   style={{
                     fontFamily: pdfSerifFamily(),
                     fontSize: YEAR_FS,
@@ -2362,6 +2453,21 @@ function TreeDiagramPage({
                   {yr}
                 </Text>
               ) : null}
+              {extras.map((line, ei) => (
+                <Text
+                  key={`extra${ei}`}
+                  x={c.cx}
+                  y={c.y + CARD_H - PAD_B - EXTRA_BLOCK + (ei + 1) * EXTRA_H - 1}
+                  style={{
+                    fontFamily: pdfSerifFamily(),
+                    fontSize: EXTRA_FS,
+                    fill: COLORS.muted,
+                    textAnchor: "middle",
+                  }}
+                >
+                  {line}
+                </Text>
+              ))}
             </G>
           );
         })}
