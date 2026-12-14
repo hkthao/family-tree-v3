@@ -374,17 +374,20 @@ describe("eraAxis — gia phả thời nay chung một hàng", () => {
       heads: [],
     }) as unknown as CommunityEra;
 
-  it("dòng họ không mốc năm và nhánh thành viên cùng treo dưới triều cuối", () => {
+  it("dòng họ không mốc năm và nhánh thành viên chung một hàng, dưới nút Thời nay", () => {
     const { parentOf } = eraAxis([
       e("ly", 1009, "royal"),
       e("nguyen", 1558, "royal"),
+      e("phan-huy", 1501, "official"),
       e("huynh", 9998, null),
       e("tran-nay", 9998, null),
       e("members", 9999, null),
     ]);
     expect(
       ["huynh", "tran-nay", "members"].map((k) => parentOf.get(k)),
-    ).toEqual(["nguyen", "nguyen", "nguyen"]);
+    ).toEqual(["__now", "__now", "__now"]);
+    // nút nhóm ngang hàng họ lịch sử, nên gia phả thời nay thấp hơn chúng một hàng
+    expect(parentOf.get("__now")).toBe("nguyen");
   });
 
   it("chỉ có gia phả thời nay thì không họ nào là cha họ nào", () => {

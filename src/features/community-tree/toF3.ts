@@ -274,12 +274,15 @@ function eraSubtitle(year: number): string {
   return year < 0 ? t`Từ năm ${-year} TCN` : t`Từ năm ${year}`;
 }
 
+/** Khoá của nút nhóm "Thời nay" (không phải một thời đại trong DB). */
+export const ERA_NOW_KEY = "__now";
+
 /**
  * Trục thời đại: chỉ các triều đại NỐI TIẾP nhau xếp dọc. Triều cùng thời (bắt đầu trước khi triều trên trục kết thúc) đứng
  * CẠNH nhau bên dưới triều đó; dòng họ không phải hoàng tộc đứng cạnh dưới triều đang trị vì vào lúc họ khởi đầu. Nhờ vậy
  * hai họ cùng thời không bị hiểu là trước – sau. `sorted` đã xếp theo năm bắt đầu; mốc chỉ biết thế kỷ thì so bằng giữa thế kỷ.
- * Gia phả THỜI NAY (không có mốc năm: dòng họ của người dùng, "Nhánh của thành viên") cùng treo dưới nút cuối của trục nên
- * nằm chung MỘT hàng.
+ * Gia phả THỜI NAY (không có mốc năm: dòng họ của người dùng, "Nhánh của thành viên") treo dưới một nút nhóm "Thời nay" ở
+ * cuối trục: chung MỘT hàng, THẤP hơn mọi dòng họ lịch sử.
  */
 export function eraAxis(sorted: CommunityEra[]) {
   const at = (e: CommunityEra) =>
@@ -302,13 +305,18 @@ export function eraAxis(sorted: CommunityEra[]) {
   }
   // Không có nút nào trên trục thì chúng không có cha: cùng treo thẳng dưới cặp gốc.
   const last = spine[spine.length - 1];
-  if (last)
-    for (const e of sorted.filter(present)) parentOf.set(e.key, last.key);
+  const nowKeys = last ? sorted.filter(present).map((e) => e.key) : [];
+  if (last && nowKeys.length) {
+    for (const k of nowKeys) parentOf.set(k, ERA_NOW_KEY);
+    parentOf.set(ERA_NOW_KEY, last.key);
+  }
   const childrenOf = new Map<string, string[]>();
-  for (const e of sorted) {
-    const parent = parentOf.get(e.key);
+  // Nút nhóm thêm sau cùng để đứng cuối hàng của nó.
+  const keys = [...sorted.map((e) => e.key), ERA_NOW_KEY];
+  for (const key of keys) {
+    const parent = parentOf.get(key);
     if (parent)
-      childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), e.key]);
+      childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), key]);
   }
   return { parentOf, childrenOf };
 }
@@ -457,6 +465,30 @@ export function rootEraData(
       },
     });
   });
+
+  const nowChildren = childrenOf.get(ERA_NOW_KEY);
+  if (nowChildren) {
+    eraDatums.push({
+      id: ERA_PREFIX + ERA_NOW_KEY,
+      data: {
+        gender: "" as unknown as "M",
+        "full name": t`Thời nay`,
+        birthday: "",
+        death_year: "",
+        is_era: true,
+        era_key: ERA_NOW_KEY,
+        era_category: null,
+        unlinked: true,
+        hidden_children: 0,
+        avatar: "/avatars/male-royal.svg",
+      } as F3Datum["data"],
+      rels: {
+        parents: [ERA_PREFIX + parentOf.get(ERA_NOW_KEY)!],
+        spouses: [],
+        children: nowChildren.map((k) => ERA_PREFIX + k),
+      },
+    });
+  }
 
   // Mỗi người mang chỉ số thời đại của đầu nhánh gốc (con cháu và người hôn phối kế thừa) để thẻ tô màu theo thời kỳ.
   sorted.forEach((e, i) => {
