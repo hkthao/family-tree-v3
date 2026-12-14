@@ -1238,7 +1238,7 @@ export default function Tree() {
                 <rect class="seal-in" x="${gx + 2}" y="${badgeY + 2}" width="20" height="14"
                       rx="1" fill="none" stroke="#F2D68A" stroke-width="0.8"
                       opacity="0.75" />
-                <text x="${gx + 12}" y="${badgeY + 12.5}" text-anchor="middle"
+                <text x="${gx + 12}" y="${badgeY + 9}" text-anchor="middle" dominant-baseline="central"
                       fill="#FFFFFF" font-size="10" font-weight="700"
                       style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
                   ${gen - clan.generation_offset}
@@ -1264,8 +1264,9 @@ export default function Tree() {
               inlaw.innerHTML = `
                 <circle cx="${ix}" cy="${badgeY + 9}" r="9" fill="#B8862A"
                         stroke="#FBF7F0" stroke-width="1" />
-                <text x="${ix}" y="${badgeY + 13}" text-anchor="middle"
-                      fill="#FFFFFF" font-size="12" font-weight="700">↔</text>
+                <path d="M${ix - 5} ${badgeY + 9}h10M${ix - 2} ${badgeY + 6}l-3 3 3 3M${ix + 2} ${badgeY + 6}l3 3-3 3"
+                      fill="none" stroke="#FFFFFF" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
                 <title>${t`Liên kết — bấm để xem`}</title>`;
               inlaw.style.cursor = "pointer";
               inlaw.addEventListener("click", (e) => {

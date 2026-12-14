@@ -599,7 +599,7 @@ export function ShareTree({
                 <rect class="seal-in" x="${CW - 28}" y="${badgeY + 2}" width="20" height="14"
                       rx="1" fill="none" stroke="#F2D68A" stroke-width="0.8"
                       opacity="0.75" />
-                <text x="${CW - 18}" y="${badgeY + 12.5}" text-anchor="middle"
+                <text x="${CW - 18}" y="${badgeY + 9}" text-anchor="middle" dominant-baseline="central"
                       fill="#FFFFFF" font-size="10" font-weight="700"
                       style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
                   ${gen - (data?.generation_offset ?? 0)}

@@ -50,7 +50,7 @@ export function computeVisible(
       const next: string[] = [];
       for (const id of layer)
         for (const c of relsOf(byId.get(id)).children)
-          if (byId.has(c) && !visible.has(c)) {
+          if (byId.has(c)) {
             addWithSpouses(c);
             next.push(c);
           }
@@ -63,7 +63,7 @@ export function computeVisible(
       const next: string[] = [];
       for (const id of layer)
         for (const p of relsOf(byId.get(id)).parents)
-          if (byId.has(p) && !visible.has(p)) {
+          if (byId.has(p)) {
             addWithSpouses(p);
             next.push(p);
           }
@@ -79,19 +79,49 @@ export function computeVisible(
     for (const c of relsOf(byId.get(p)).children)
       if (byId.has(c)) visible.add(c);
 
-  for (const e of expanded) {
-    if (!byId.has(e)) continue;
-    visible.add(e);
+  // Chỉ áp phần mở rộng của người ĐANG hiện: thu gọn nhánh cha thì nhánh đã mở bên trong không còn treo lại.
+  const pending = expanded.filter((e) => byId.has(e));
+  for (let i = 0; i < pending.length; ) {
+    const e = pending[i];
+    if (!visible.has(e)) {
+      i++;
+      continue;
+    }
     down(e, EXPAND_DOWN);
     up(e, EXPAND_UP);
+    pending.splice(i, 1);
+    i = 0;
   }
+
+  // 3) "+N" chỉ đếm người thư viện VẼ ĐƯỢC: con cháu ở nhánh dưới người trung tâm, cha mẹ ở dòng trực hệ bên trên.
+  // Cha mẹ của dâu / rể, hay cô bác (anh em của tổ tiên) không vẽ được, đếm vào thì bấm chẳng thấy gì.
+  const reach = (rel: "parents" | "children") => {
+    const seen = new Set([focal]);
+    const stack = [focal];
+    while (stack.length)
+      for (const n of relsOf(byId.get(stack.pop()!))[rel])
+        if (byId.has(n) && !seen.has(n)) {
+          seen.add(n);
+          stack.push(n);
+        }
+    return seen;
+  };
+  const below = reach("children");
+  for (const id of [...below])
+    for (const sp of relsOf(byId.get(id)).spouses)
+      if (id !== focal) below.add(sp);
+  const above = reach("parents");
 
   const hidden = new Map<string, number>();
   for (const id of visible) {
     const r = relsOf(byId.get(id));
     const n =
-      r.children.filter((c) => byId.has(c) && !visible.has(c)).length +
-      r.parents.filter((p) => byId.has(p) && !visible.has(p)).length;
+      (below.has(id)
+        ? r.children.filter((c) => byId.has(c) && !visible.has(c)).length
+        : 0) +
+      (above.has(id)
+        ? r.parents.filter((p) => byId.has(p) && !visible.has(p)).length
+        : 0);
     hidden.set(id, n);
   }
   return { visible, hidden };
@@ -152,10 +182,14 @@ export function useTreeExpansion(
 
   const toggle = useCallback(
     (id: string) =>
-      setExpanded((cur) =>
-        cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id],
-      ),
-    [],
+      setExpanded((cur) => {
+        if (!cur.includes(id)) return [...cur, id];
+        const rest = cur.filter((x) => x !== id);
+        if (!data || !focal) return rest;
+        const { visible } = computeVisible(data, focal, tiers, rest);
+        return rest.filter((x) => visible.has(x));
+      }),
+    [data, focal, tiers],
   );
   const reset = useCallback(() => setExpanded([]), []);
   /** Dùng khi người trung tâm sắp đổi (cây dựng lại): nút này sẽ được mở rộng ngay sau đó thay vì bị xoá cùng danh sách cũ. */

@@ -59,3 +59,44 @@ describe("mở rộng nhánh tại chỗ (dùng chung cây 2D / Chia sẻ)", () 
     expect(visible.size).toBe(6);
   });
 });
+
+describe("lỗi mở / thu nhánh trên cây dòng họ", () => {
+  const mk = (
+    id: string,
+    parents: string[],
+    children: string[],
+    spouses: string[] = [],
+  ): F3Datum => ({
+    id,
+    data: { gender: "M", "full name": id },
+    rels: { parents, children, spouses },
+  });
+  // g → (t, u); t → x; x có vợ w (cha mẹ w là m); u là chú của người trung tâm x.
+  const family = () => [
+    mk("g", [], ["t", "u"]),
+    mk("t", ["g"], ["x"]),
+    mk("u", ["g"], ["v"]),
+    mk("v", ["u"], []),
+    mk("x", ["t"], [], ["w"]),
+    mk("w", ["m"], [], ["x"]),
+    mk("m", [], ["w"]),
+  ];
+
+  it("không hiện +N cho người thư viện không vẽ được (cha mẹ dâu, chú bác)", () => {
+    const { hidden } = computeVisible(family(), "x", 2, []);
+    expect(hidden.get("w")).toBe(0);
+    expect(hidden.get("g")).toBe(0);
+  });
+
+  it("thu gọn nhánh cha thì nhánh con đã mở bên trong cũng đóng", () => {
+    const open = computeVisible(chain(), "a", 1, ["b", "d"]);
+    expect(open.visible.has("e")).toBe(true);
+    const closed = computeVisible(chain(), "a", 1, ["d"]);
+    expect([...closed.visible].sort()).toEqual(["a", "b"]);
+  });
+
+  it("mở nhánh đi xuyên qua con đã hiện sẵn", () => {
+    const { visible } = computeVisible(chain(), "a", 2, ["b"]);
+    expect(visible.has("d")).toBe(true);
+  });
+});
