@@ -280,7 +280,8 @@ function eraSubtitle(year: number): string {
  * hai họ cùng thời không bị hiểu là trước – sau. `sorted` đã xếp theo năm bắt đầu; mốc chỉ biết thế kỷ thì so bằng giữa thế kỷ.
  */
 export function eraAxis(sorted: CommunityEra[]) {
-  const at = (e: CommunityEra) => (e.century ? e.start_year + 50 : e.start_year);
+  const at = (e: CommunityEra) =>
+    e.century ? e.start_year + 50 : e.start_year;
   const royal = (e: CommunityEra) => !e.category || e.category === "royal";
   const parentOf = new Map<string, string>();
   const spine: CommunityEra[] = [];
@@ -290,16 +291,33 @@ export function eraAxis(sorted: CommunityEra[]) {
     if (!(top && top.end_year != null && at(e) < top.end_year)) spine.push(e);
   }
   for (const e of sorted.filter((x) => !royal(x))) {
-    const host = [...spine].reverse().find((s) => s.start_year <= at(e)) ?? spine[0];
+    const host =
+      [...spine].reverse().find((s) => s.start_year <= at(e)) ?? spine[0];
     if (host) parentOf.set(e.key, host.key);
     else spine.push(e); // không có triều nào trong dữ liệu: dòng họ đầu tiên làm trục
   }
   const childrenOf = new Map<string, string[]>();
   for (const e of sorted) {
     const parent = parentOf.get(e.key);
-    if (parent) childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), e.key]);
+    if (parent)
+      childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), e.key]);
   }
   return { parentOf, childrenOf };
+}
+
+/** Số đầu nhánh của mỗi triều hiện sẵn trên cây; bấm "+N" trên thẻ triều để hiện hết. */
+export const ERA_HEADS_SHOWN = 12;
+
+/** Cắt bớt đầu nhánh của những triều chưa được mở (`expanded` chứa id nút thời đại đã mở). */
+export function capEraHeads(
+  eras: CommunityEra[],
+  expanded: string[],
+): CommunityEra[] {
+  return eras.map((e) =>
+    expanded.includes(ERA_PREFIX + e.key) || e.heads.length <= ERA_HEADS_SHOWN
+      ? e
+      : { ...e, heads: e.heads.slice(0, ERA_HEADS_SHOWN) },
+  );
 }
 
 export interface EraLegendItem {
@@ -394,7 +412,9 @@ export function rootEraData(
       data: {
         gender: "" as unknown as "M",
         "full name": eraDisplayName(e),
-        birthday: e.century ? t`Thế kỷ ${e.century}` : eraSubtitle(e.start_year),
+        birthday: e.century
+          ? t`Thế kỷ ${e.century}`
+          : eraSubtitle(e.start_year),
         death_year: "",
         is_era: true,
         era_key: e.key,
@@ -406,7 +426,10 @@ export function rootEraData(
       rels: {
         parents: prevId ? [ERA_PREFIX + prevId] : couple,
         spouses: [],
-        children: [...(childrenOf.get(e.key) ?? []).map((k) => ERA_PREFIX + k), ...headIds],
+        children: [
+          ...(childrenOf.get(e.key) ?? []).map((k) => ERA_PREFIX + k),
+          ...headIds,
+        ],
       },
     });
   });

@@ -419,10 +419,9 @@ export function CommunityChart({
             }
             // "+N ▾": còn con / cha mẹ chưa tải — bấm để mở ngay trên cây; đã mở thì "Thu gọn ▴".
             const id = d.data?.id;
-            // Nút ảo (thời đại, gốc chung) không tải thêm được: chỉ báo số, không bấm.
+            // Thẻ triều: "+N" hiện thêm đầu nhánh. Gốc chung ảo không mở được: chỉ báo số, không bấm.
             const canToggle =
               !!id &&
-              !isEra &&
               fields["is_virtual_root"] !== true &&
               !!expandRef.current;
             applyMoreBadge(this, {

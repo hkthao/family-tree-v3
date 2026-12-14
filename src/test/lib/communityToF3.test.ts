@@ -5,6 +5,7 @@ import {
   mergeF3,
   isEraId,
   mergeWindows,
+  capEraHeads,
   eraAxis,
   rootEraData,
   rootViewData,
@@ -308,8 +309,24 @@ describe("rootViewData — cặp gốc + nhánh độc lập treo nét đứt", 
 });
 
 describe("eraAxis — họ cùng thời đứng cạnh nhau", () => {
-  const item = (key: string, start_year: number, end_year: number | null, category = "royal", century: string | null = null) =>
-    ({ key, clan_id: key, name: key, category, start_year, end_year, century, total: 1, heads: [] }) as CommunityEra;
+  const item = (
+    key: string,
+    start_year: number,
+    end_year: number | null,
+    category = "royal",
+    century: string | null = null,
+  ) =>
+    ({
+      key,
+      clan_id: key,
+      name: key,
+      category,
+      start_year,
+      end_year,
+      century,
+      total: 1,
+      heads: [],
+    }) as CommunityEra;
 
   it("triều nối tiếp xếp dọc; triều và dòng họ cùng thời đứng cạnh dưới triều đang trị vì", () => {
     const { parentOf } = eraAxis([
@@ -321,12 +338,40 @@ describe("eraAxis — họ cùng thời đứng cạnh nhau", () => {
       item("ngo-thi", 1601, null, "official", "XVII"),
       item("tayson", 1771, 1802),
     ]);
-    expect(Object.fromEntries(parentOf)).toEqual({ tran: "ly", ho: "tran", le: "ho", mac: "le", "ngo-thi": "le", tayson: "le" });
+    expect(Object.fromEntries(parentOf)).toEqual({
+      tran: "ly",
+      ho: "tran",
+      le: "ho",
+      mac: "le",
+      "ngo-thi": "le",
+      tayson: "le",
+    });
   });
 
   it("mốc chỉ biết thế kỷ so bằng giữa thế kỷ; họ không phải hoàng tộc đứng cạnh, không nằm trên trục", () => {
-    const { parentOf } = eraAxis([item("ho", 1400, 1407), item("nguyen-huy", 1401, null, "official", "XV"), item("le", 1428, 1789)]);
-    expect(Object.fromEntries(parentOf)).toEqual({ "nguyen-huy": "le", le: "ho" });
+    const { parentOf } = eraAxis([
+      item("ho", 1400, 1407),
+      item("nguyen-huy", 1401, null, "official", "XV"),
+      item("le", 1428, 1789),
+    ]);
+    expect(Object.fromEntries(parentOf)).toEqual({
+      "nguyen-huy": "le",
+      le: "ho",
+    });
+  });
+});
+
+describe("capEraHeads — thẻ triều mở được hết đầu nhánh", () => {
+  const big = {
+    key: "trinh",
+    total: 30,
+    heads: Array.from({ length: 30 }, (_, i) => ({ id: `h${i}` })),
+  } as unknown as CommunityEra;
+
+  it("chưa mở thì chỉ 12 nhánh đầu; mở thẻ triều thì đủ, triều khác không đổi", () => {
+    expect(capEraHeads([big], [])[0].heads).toHaveLength(12);
+    expect(capEraHeads([big], ["era:khac"])[0].heads).toHaveLength(12);
+    expect(capEraHeads([big], ["era:trinh"])[0].heads).toHaveLength(30);
   });
 });
 

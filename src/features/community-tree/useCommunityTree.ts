@@ -6,7 +6,9 @@ import { currentLocale } from "@/lib/i18n";
 import { getBranchHeads, getEras, getRoot, getWindow } from "./api";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import {
+  capEraHeads,
   eraLegend,
+  isEraId,
   mergeF3,
   mergeWindows,
   rootEraData,
@@ -68,7 +70,8 @@ export function useCommunityTree({
   // Trục thời đại của cây mặc định: mỗi triều / dòng họ một hàng, theo thứ tự thời gian.
   const eras = useQuery({
     queryKey: ["community", "eras"],
-    queryFn: () => getEras(12),
+    // Lấy đủ đầu nhánh một lần; cây chỉ vẽ một phần cho tới khi bấm "+N" trên thẻ triều.
+    queryFn: () => getEras(200),
     enabled: enabled && !!rootId && onRootView,
     ...COMMUNITY_QUERY,
   });
@@ -83,12 +86,15 @@ export function useCommunityTree({
   const [expanded, setExpanded] = useState<string[]>([]);
   useEffect(() => setExpanded([]), [center, view]);
   const expandQs = useQueries({
-    queries: expanded.map((id) => ({
-      queryKey: ["community", "window", id, "expand"],
-      queryFn: () => getWindow(id, 1, 2, 300),
-      enabled,
-      ...COMMUNITY_QUERY,
-    })),
+    // Nút thời đại không phải người: mở nó chỉ là hiện thêm đầu nhánh đã tải sẵn.
+    queries: expanded
+      .filter((id) => !isEraId(id))
+      .map((id) => ({
+        queryKey: ["community", "window", id, "expand"],
+        queryFn: () => getWindow(id, 1, 2, 300),
+        enabled,
+        ...COMMUNITY_QUERY,
+      })),
   });
   const expandKey = expandQs.map((x) => x.dataUpdatedAt).join(",");
   const extraWins = useMemo(
@@ -116,7 +122,7 @@ export function useCommunityTree({
     if (rootId && viewWin && !win.data) {
       // Có người gốc + dữ liệu thời đại: các nhánh độc lập xếp theo trục thời gian (không còn cùng hàng với Hùng Vương).
       if (eras.data && eras.data.length > 0)
-        return rootEraData(viewWin, rootId, eras.data);
+        return rootEraData(viewWin, rootId, capEraHeads(eras.data, expanded));
       if (eras.isLoading) return toF3(viewWin);
       return rootViewData(
         viewWin,
@@ -130,7 +136,16 @@ export function useCommunityTree({
       heads.data?.total ?? 0,
     );
     return viewWin && !win.data ? mergeF3(base, toF3(viewWin)) : base;
-  }, [rootId, heads.data, eras.data, eras.isLoading, viewWin, win.data, locale]);
+  }, [
+    rootId,
+    heads.data,
+    eras.data,
+    eras.isLoading,
+    viewWin,
+    win.data,
+    expanded,
+    locale,
+  ]);
 
   const toggleExpand = useCallback(
     (id: string) =>
