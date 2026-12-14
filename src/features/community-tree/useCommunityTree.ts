@@ -1,5 +1,6 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 import { currentLocale } from "@/lib/i18n";
 
@@ -7,6 +8,7 @@ import { getBranchHeads, getEras, getRoot, getWindow } from "./api";
 import { COMMUNITY_QUERY } from "./queryOptions";
 import {
   capEraHeads,
+  ERA_HEADS_SHOWN,
   eraLegend,
   isEraId,
   mergeF3,
@@ -110,6 +112,9 @@ export function useCommunityTree({
     return extraWins.length ? mergeWindows(extraWins) : undefined;
   }, [win.data, rootWin.data, extraWins]);
   const locale = currentLocale();
+  // Điện thoại vẽ hàng trăm thẻ là giật: các dòng họ thu gọn sẵn, bấm "+N" mới hiện người.
+  const isPhone = !useMediaQuery("(min-width: 640px)");
+  const eraHeadsShown = isPhone ? 0 : ERA_HEADS_SHOWN;
   const f3 = useMemo(
     () => (viewWin && win.data ? toF3(viewWin) : []),
     [viewWin, win.data, locale],
@@ -122,7 +127,11 @@ export function useCommunityTree({
     if (rootId && viewWin && !win.data) {
       // Có người gốc + dữ liệu thời đại: các nhánh độc lập xếp theo trục thời gian (không còn cùng hàng với Hùng Vương).
       if (eras.data && eras.data.length > 0)
-        return rootEraData(viewWin, rootId, capEraHeads(eras.data, expanded));
+        return rootEraData(
+          viewWin,
+          rootId,
+          capEraHeads(eras.data, expanded, eraHeadsShown),
+        );
       if (eras.isLoading) return toF3(viewWin);
       return rootViewData(
         viewWin,
@@ -144,6 +153,7 @@ export function useCommunityTree({
     viewWin,
     win.data,
     expanded,
+    eraHeadsShown,
     locale,
   ]);
 

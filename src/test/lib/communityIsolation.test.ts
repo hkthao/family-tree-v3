@@ -73,6 +73,7 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
     const ALLOWED = [
       /^@\/components\//,
       /^@\/hooks\/useUrlState$/,
+      /^@\/hooks\/useMediaQuery$/, // chỉ hỏi kích thước màn hình (thu gọn cây trên điện thoại).
       /^@\/hooks\/useAuth$/, // Phân vùng bộ nhớ đệm vai trò theo phiên.
       /^@\/lib\/daiGiaPhaAccess$/, // Cổng truy cập và đường dẫn xem lại hướng dẫn.
       /^@\/lib\/onboarding\/(types|useOnboarding)$/, // Kho trạng thái riêng theo mã luồng.

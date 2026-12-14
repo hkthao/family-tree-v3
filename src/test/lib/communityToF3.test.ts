@@ -502,6 +502,32 @@ describe("rootEraData — trục thời đại", () => {
     expect(e.data["hidden_children" as never]).toBe(39);
   });
 
+  it("thẻ thời nay nằm thấp hơn mọi người của các dòng họ lịch sử", () => {
+    const d = rootEraData(win, "llq", [
+      era("nguyen", 1558, ["a"]),
+      { ...era("huynh", 9998, ["b"]), category: null },
+    ]);
+    const byId = new Map(d.map((x) => [x.id, x]));
+    const depth = (id: string): number => {
+      const p = byId.get(id)!.rels.parents?.[0];
+      return p ? depth(p) + 1 : 0;
+    };
+    expect(depth("era:huynh")).toBeGreaterThan(depth("a"));
+    expect(byId.get("era:huynh")!.rels.parents).toEqual(["era:__now"]);
+  });
+
+  it("thu gọn hẳn (điện thoại): vẫn còn thẻ dòng họ kèm số người, không vẽ người", () => {
+    const d = rootEraData(
+      win,
+      "llq",
+      capEraHeads([era("tran", 1225, ["a", "b"])], [], 0),
+    );
+    const e = d.find((x) => x.id === "era:tran")!;
+    expect(e.data["hidden_children" as never]).toBe(2);
+    expect(e.rels.children).toEqual([]);
+    expect(d.some((x) => x.id === "a")).toBe(false);
+  });
+
   it("không có thời đại nào thì giữ nguyên cây của cặp gốc", () => {
     expect(
       rootEraData(win, "llq", [])

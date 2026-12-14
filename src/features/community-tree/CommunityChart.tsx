@@ -302,6 +302,9 @@ export function CommunityChart({
             );
             // Người bị ẩn: thẻ mờ đi (nội dung đã được che từ server).
             this.style.opacity = fields["hidden"] === true ? "0.5" : "";
+            // Nút đệm chỉ để giữ chỗ cho hàng (đẩy phần thời nay xuống dưới phần lịch sử).
+            this.style.visibility =
+              fields["is_spacer"] === true ? "hidden" : "";
             const tspans = Array.from(
               this.querySelectorAll<SVGTSpanElement>(".card-text text tspan"),
             );

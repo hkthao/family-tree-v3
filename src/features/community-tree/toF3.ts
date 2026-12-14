@@ -274,6 +274,60 @@ function eraSubtitle(year: number): string {
   return year < 0 ? t`Từ năm ${-year} TCN` : t`Từ năm ${year}`;
 }
 
+/**
+ * Đẩy nút "Thời nay" xuống dưới MỌI hàng của phần lịch sử (thẻ dòng họ, đầu nhánh, con cháu đã mở) bằng một chuỗi nút đệm
+ * tàng hình giữa nó và nút cuối trục `anchorId`. Cây xếp hàng theo độ sâu nên đây là cách duy nhất ép được hàng.
+ */
+function pushNowBelow(
+  eraDatums: F3Datum[],
+  persons: Map<string, F3Datum>,
+  anchorId: string,
+): void {
+  const nowId = ERA_PREFIX + ERA_NOW_KEY;
+  const all = new Map([...persons, ...eraDatums.map((d) => [d.id, d] as const)]);
+  const depth = new Map<string, number>();
+  const path = new Set<string>();
+  // Độ sâu lớn nhất của mỗi nút tính từ nút thời đại đầu tiên; không đi vào phần thời nay.
+  const walk = (id: string, level: number) => {
+    if (id === nowId || path.has(id) || (depth.get(id) ?? -1) >= level) return;
+    depth.set(id, level);
+    path.add(id);
+    for (const c of all.get(id)?.rels.children ?? []) walk(c, level + 1);
+    path.delete(id);
+  };
+  for (const d of eraDatums)
+    if (!d.rels.parents?.some((p) => isEraId(p))) walk(d.id, 0);
+  const gap = Math.max(0, ...depth.values()) - (depth.get(anchorId) ?? 0);
+  if (gap <= 0) return;
+
+  const anchor = eraDatums.find((d) => d.id === anchorId)!;
+  const now = eraDatums.find((d) => d.id === nowId)!;
+  const ids = Array.from({ length: gap }, (_, i) => `${nowId}:gap${i}`);
+  anchor.rels.children = anchor.rels.children.map((c) =>
+    c === nowId ? ids[0] : c,
+  );
+  ids.forEach((id, i) =>
+    eraDatums.push({
+      id,
+      data: {
+        gender: "" as unknown as "M",
+        "full name": "",
+        birthday: "",
+        death_year: "",
+        is_era: true,
+        is_spacer: true,
+        unlinked: true,
+      } as F3Datum["data"],
+      rels: {
+        parents: [i ? ids[i - 1] : anchorId],
+        spouses: [],
+        children: [ids[i + 1] ?? nowId],
+      },
+    }),
+  );
+  now.rels.parents = [ids[gap - 1]];
+}
+
 /** Khoá của nút nhóm "Thời nay" (không phải một thời đại trong DB). */
 export const ERA_NOW_KEY = "__now";
 
@@ -282,7 +336,7 @@ export const ERA_NOW_KEY = "__now";
  * CẠNH nhau bên dưới triều đó; dòng họ không phải hoàng tộc đứng cạnh dưới triều đang trị vì vào lúc họ khởi đầu. Nhờ vậy
  * hai họ cùng thời không bị hiểu là trước – sau. `sorted` đã xếp theo năm bắt đầu; mốc chỉ biết thế kỷ thì so bằng giữa thế kỷ.
  * Gia phả THỜI NAY (không có mốc năm: dòng họ của người dùng, "Nhánh của thành viên") treo dưới một nút nhóm "Thời nay" ở
- * cuối trục: chung MỘT hàng, THẤP hơn mọi dòng họ lịch sử.
+ * cuối trục: chung MỘT hàng, THẤP hơn mọi thẻ lịch sử đang hiện, kể cả người (xem chỗ chèn nút đệm trong rootEraData).
  */
 export function eraAxis(sorted: CommunityEra[]) {
   const at = (e: CommunityEra) =>
@@ -324,15 +378,19 @@ export function eraAxis(sorted: CommunityEra[]) {
 /** Số đầu nhánh của mỗi triều hiện sẵn trên cây; bấm "+N" trên thẻ triều để hiện hết. */
 export const ERA_HEADS_SHOWN = 12;
 
-/** Cắt bớt đầu nhánh của những triều chưa được mở (`expanded` chứa id nút thời đại đã mở). */
+/**
+ * Cắt bớt đầu nhánh của những triều chưa được mở (`expanded` chứa id nút thời đại đã mở). `shown = 0` (điện thoại): thu gọn
+ * hẳn, chỉ còn thẻ dòng họ kèm "+N" để cây không phải vẽ hàng trăm thẻ.
+ */
 export function capEraHeads(
   eras: CommunityEra[],
   expanded: string[],
+  shown = ERA_HEADS_SHOWN,
 ): CommunityEra[] {
   return eras.map((e) =>
-    expanded.includes(ERA_PREFIX + e.key) || e.heads.length <= ERA_HEADS_SHOWN
+    expanded.includes(ERA_PREFIX + e.key) || e.heads.length <= shown
       ? e
-      : { ...e, heads: e.heads.slice(0, ERA_HEADS_SHOWN) },
+      : { ...e, heads: e.heads.slice(0, shown) },
   );
 }
 
@@ -376,8 +434,9 @@ export function rootEraData(
   const spouse = (rootDatum.rels.spouses ?? [])[0];
   const couple = spouse ? [rootId, spouse] : [rootId];
 
+  // Triều đang thu gọn không còn đầu nhánh nào nhưng vẫn phải có thẻ (total > 0).
   const sorted = [...eras]
-    .filter((e) => e.heads.length > 0)
+    .filter((e) => e.heads.length > 0 || e.total > 0)
     .sort(
       (a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name),
     );
@@ -488,6 +547,7 @@ export function rootEraData(
         children: nowChildren.map((k) => ERA_PREFIX + k),
       },
     });
+    pushNowBelow(eraDatums, out, ERA_PREFIX + parentOf.get(ERA_NOW_KEY)!);
   }
 
   // Mỗi người mang chỉ số thời đại của đầu nhánh gốc (con cháu và người hôn phối kế thừa) để thẻ tô màu theo thời kỳ.
