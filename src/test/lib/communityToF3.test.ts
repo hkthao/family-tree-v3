@@ -361,6 +361,41 @@ describe("eraAxis — họ cùng thời đứng cạnh nhau", () => {
   });
 });
 
+describe("eraAxis — gia phả thời nay chung một hàng", () => {
+  const e = (key: string, start_year: number, category: string | null) =>
+    ({
+      key,
+      clan_id: key,
+      name: key,
+      start_year,
+      end_year: null,
+      category,
+      total: 1,
+      heads: [],
+    }) as unknown as CommunityEra;
+
+  it("dòng họ không mốc năm và nhánh thành viên cùng treo dưới triều cuối", () => {
+    const { parentOf } = eraAxis([
+      e("ly", 1009, "royal"),
+      e("nguyen", 1558, "royal"),
+      e("huynh", 9998, null),
+      e("tran-nay", 9998, null),
+      e("members", 9999, null),
+    ]);
+    expect(
+      ["huynh", "tran-nay", "members"].map((k) => parentOf.get(k)),
+    ).toEqual(["nguyen", "nguyen", "nguyen"]);
+  });
+
+  it("chỉ có gia phả thời nay thì không họ nào là cha họ nào", () => {
+    const { parentOf } = eraAxis([
+      e("huynh", 9998, null),
+      e("members", 9999, null),
+    ]);
+    expect(parentOf.size).toBe(0);
+  });
+});
+
 describe("capEraHeads — thẻ triều mở được hết đầu nhánh", () => {
   const big = {
     key: "trinh",

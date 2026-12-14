@@ -278,11 +278,15 @@ function eraSubtitle(year: number): string {
  * Trục thời đại: chỉ các triều đại NỐI TIẾP nhau xếp dọc. Triều cùng thời (bắt đầu trước khi triều trên trục kết thúc) đứng
  * CẠNH nhau bên dưới triều đó; dòng họ không phải hoàng tộc đứng cạnh dưới triều đang trị vì vào lúc họ khởi đầu. Nhờ vậy
  * hai họ cùng thời không bị hiểu là trước – sau. `sorted` đã xếp theo năm bắt đầu; mốc chỉ biết thế kỷ thì so bằng giữa thế kỷ.
+ * Gia phả THỜI NAY (không có mốc năm: dòng họ của người dùng, "Nhánh của thành viên") cùng treo dưới nút cuối của trục nên
+ * nằm chung MỘT hàng.
  */
 export function eraAxis(sorted: CommunityEra[]) {
   const at = (e: CommunityEra) =>
     e.century ? e.start_year + 50 : e.start_year;
-  const royal = (e: CommunityEra) => !e.category || e.category === "royal";
+  const present = (e: CommunityEra) => e.start_year >= 9000;
+  const royal = (e: CommunityEra) =>
+    !present(e) && (!e.category || e.category === "royal");
   const parentOf = new Map<string, string>();
   const spine: CommunityEra[] = [];
   for (const e of sorted.filter(royal)) {
@@ -290,12 +294,16 @@ export function eraAxis(sorted: CommunityEra[]) {
     if (top) parentOf.set(e.key, top.key);
     if (!(top && top.end_year != null && at(e) < top.end_year)) spine.push(e);
   }
-  for (const e of sorted.filter((x) => !royal(x))) {
+  for (const e of sorted.filter((x) => !royal(x) && !present(x))) {
     const host =
       [...spine].reverse().find((s) => s.start_year <= at(e)) ?? spine[0];
     if (host) parentOf.set(e.key, host.key);
     else spine.push(e); // không có triều nào trong dữ liệu: dòng họ đầu tiên làm trục
   }
+  // Không có nút nào trên trục thì chúng không có cha: cùng treo thẳng dưới cặp gốc.
+  const last = spine[spine.length - 1];
+  if (last)
+    for (const e of sorted.filter(present)) parentOf.set(e.key, last.key);
   const childrenOf = new Map<string, string[]>();
   for (const e of sorted) {
     const parent = parentOf.get(e.key);
@@ -467,16 +475,18 @@ export function rootEraData(
     }
   });
 
-  // Cặp gốc: con thêm nút thời đại đầu tiên
+  // Cặp gốc: con thêm các nút thời đại đứng đầu (không có thời đại cha)
   if (eraDatums.length) {
-    const first = eraDatums[0].id;
+    const tops = sorted
+      .filter((e) => !parentOf.has(e.key))
+      .map((e) => ERA_PREFIX + e.key);
     for (const id of couple) {
       const d = out.get(id)!;
       out.set(id, {
         ...d,
         rels: {
           ...d.rels,
-          children: [...new Set([...(d.rels.children ?? []), first])],
+          children: [...new Set([...(d.rels.children ?? []), ...tops])],
         },
       });
     }
