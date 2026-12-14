@@ -3,6 +3,7 @@ import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { useTreeExpansion } from "@/lib/tree/expandView";
+import { redrawInPlace, toggledId } from "@/lib/tree/inPlace";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import {
   fitTspan,
@@ -134,6 +135,7 @@ interface F3Chart {
     scale?: number;
     transition_time?: number;
   }) => void;
+  updateData: (data: unknown) => unknown;
   updateMainId?: (id: string) => void;
   // setCardSvg / setCardHtml return a NEW Card instance (CardSvg /
   // CardHtml), not the Chart. Configuration like setCardDisplay,
@@ -578,7 +580,26 @@ export default function Tree() {
   const expansion = useTreeExpansion(f3Data, focal, depth);
   // Người đang là trung tâm THẬT của biểu đồ: "Xem nhánh người này" đổi nó mà không đổi `focal` trên URL.
   const mainRef = useRef<string | null>(null);
-  const { chartData, chartDepth, showMore } = expansion;
+  const { chartData, chartDepth } = expansion;
+  // Mở / thu nhánh KHÔNG dựng lại cây: hiệu ứng dựng cây đọc dữ liệu qua ref, còn thay đổi về sau đi qua redrawRef.
+  const expansionRef = useRef(expansion);
+  expansionRef.current = expansion;
+  const redrawRef = useRef<(() => void) | null>(null);
+  const anchorRef = useRef<string | null>(null);
+  const prevExpandedRef = useRef(expansion.expanded);
+
+  const toggleBranch = (id: string) => {
+    // Người trung tâm đã đổi bằng "Xem nhánh người này": dựng lại quanh họ rồi mới mở rộng.
+    const main = mainRef.current;
+    if (!expansion.isExpanded(id) && main && main !== focal) {
+      expansion.queueExpand(id);
+      setFocal(main);
+      return;
+    }
+    expansion.toggle(id);
+  };
+  const toggleBranchRef = useRef(toggleBranch);
+  toggleBranchRef.current = toggleBranch;
 
   // Human-readable name of the current focal — used in the "Về mặc
   // định" hint so the user knows what they're switching away from.
@@ -636,7 +657,8 @@ export default function Tree() {
   useEffect(() => {
     // Ở chế độ 3D thì khung 2D KHÔNG được mount, nên không có gì để dựng.
     if (mode !== "2d") return;
-    if (!containerRef.current || !chartData || !focal) return;
+    if (!containerRef.current || !expansionRef.current.chartData || !focal)
+      return;
 
     // Tập huyết thống (thuỷ tổ + hậu duệ) để đánh dấu dâu/rể chính xác — kể cả
     // khi dâu/rể có cha/mẹ được ghi.
@@ -668,11 +690,13 @@ export default function Tree() {
       node.innerHTML = "";
 
       try {
+        let drawn = expansionRef.current.chartData!;
+        let drawnDepth = expansionRef.current.chartDepth;
         const built = (
           f3 as unknown as {
             createChart: (el: HTMLElement | string, data: unknown) => F3Chart;
           }
-        ).createChart(node, chartData);
+        ).createChart(node, structuredClone(drawn));
 
         // Vietnamese gia phả routinely don't record wives — the lib's
         // default "?" placeholder makes the tree look broken on those
@@ -756,9 +780,8 @@ export default function Tree() {
               ),
             )
           : 1;
-        // Người sửa được thấy hai nút +/sửa ở đáy thẻ dọc: dành hẳn một hàng cho chúng
-        // (không đè lên dòng năm sinh – mất).
-        const tallActionRow = 0;
+        // Đáy thẻ dọc dành một hàng cho nút mở / thu nhánh (không đè lên dòng năm sinh – mất).
+        const tallActionRow = 20; // hàng cho nút "+N" / "Thu gọn"
         // Dòng giỗ / tuổi thọ có thể ngắt thành nhiều dòng (thẻ dọc hẹp): chừa chỗ cho số dòng nhiều nhất.
         const tallExtraLines =
           tall && showDeceasedDetails
@@ -783,7 +806,7 @@ export default function Tree() {
         // phần dôi ra chia đều quanh khối tên, năm vẫn nằm đáy thẻ.
         const tallH = Math.max(tallContentH, Math.round(cardW * 1.55));
         const tallSlack = tallH - tallContentH;
-        const hasChips = chartData.some(
+        const hasChips = (f3Data as unknown as typeof drawn).some(
           ({ data: { is_root, role } }) => is_root || isPersonRole(role),
         );
         // Thẻ dọc: khoảng phải đẩy chữ xuống để nhường hàng chip, tính riêng theo độ dài tên từng người.
@@ -799,7 +822,7 @@ export default function Tree() {
           : tall
             ? Math.max(
                 0,
-                ...chartData
+                ...(f3Data as unknown as typeof drawn)
                   .filter(
                     ({ data: { is_root, role } }) =>
                       is_root || isPersonRole(role),
@@ -851,13 +874,6 @@ export default function Tree() {
             }
             const personId = datum?.id;
             const isGhost = fields["is_ghost"] === true;
-            // "+N": còn N người thân chưa hiện (chỉ khi đang dùng "Mở rộng nhánh").
-            applyMoreBadge(
-              this,
-              showMore ? Number(fields["hidden_more"] ?? 0) : 0,
-              cardW,
-              cardH,
-            );
 
             // Viền avatar của dòng họ: vẽ lại mỗi lần cập nhật thẻ (xoá bản cũ
             // trước). Khung 100×100 thu 0.5 → đúng avatar 50px, đè lên mép ảnh.
@@ -1190,6 +1206,20 @@ export default function Tree() {
                   : "";
             const moveBadges = hasRoleChips && !tall;
             const badgeY = moveBadges ? cardH - 23 : 6;
+            // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
+            const branchId =
+              fields["is_ghost"] === true ? undefined : datum?.id;
+            applyMoreBadge(this, {
+              count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
+              open: !!branchId && expansionRef.current.isExpanded(branchId),
+              w: cardW,
+              h: cardH,
+              // Thẻ ngang có chip vai vế: huy hiệu "Đời" nằm ở góc dưới-phải, lùi nút sang trái.
+              right: moveBadges ? 46 : 5,
+              onToggle: branchId
+                ? () => toggleBranchRef.current(branchId)
+                : undefined,
+            });
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
               this.querySelector(".gen-badge")?.remove();
@@ -1392,6 +1422,22 @@ export default function Tree() {
         built.updateTree({ initial: true });
         chart = built;
         chartRef.current = built;
+        redrawRef.current = () => {
+          const { chartData: next, chartDepth: nextDepth } =
+            expansionRef.current;
+          if (!next || (next === drawn && nextDepth === drawnDepth)) return;
+          drawn = next;
+          drawnDepth = nextDepth;
+          const limit = nextDepth === 0 ? 999 : nextDepth - 1;
+          built.setProgenyDepth?.(limit);
+          built.setAncestryDepth?.(limit);
+          const anchor = anchorRef.current;
+          anchorRef.current = null;
+          redrawInPlace(node, built, next, anchor);
+          requestAnimationFrame(colorLinks);
+        };
+        // Dữ liệu đã đổi trong lúc cây đang được dựng.
+        redrawRef.current();
 
         // Cây đông người thì "vừa khít" làm chữ nhỏ không đọc được: nếu tỉ lệ vừa
         // khít dưới ngưỡng đọc được thì phóng lên ngưỡng đó và đặt người làm tâm
@@ -1456,6 +1502,7 @@ export default function Tree() {
 
     return () => {
       disposed = true;
+      redrawRef.current = null;
       resizeObserver?.disconnect();
       linkObserver?.disconnect();
       if (linkRaf) cancelAnimationFrame(linkRaf);
@@ -1463,9 +1510,8 @@ export default function Tree() {
       node.innerHTML = "";
     };
   }, [
-    chartData,
-    chartDepth,
-    showMore,
+    f3Data,
+    !!chartData,
     focal,
     myPersonId,
     orientation,
@@ -1492,6 +1538,13 @@ export default function Tree() {
     // báo gì, chỉ là khoảng trắng. Đúng lỗi đã gặp trên production.
     mode,
   ]);
+
+  useEffect(() => {
+    const toggled = toggledId(prevExpandedRef.current, expansion.expanded);
+    prevExpandedRef.current = expansion.expanded;
+    if (toggled) anchorRef.current = toggled;
+    redrawRef.current?.();
+  }, [chartData, chartDepth, expansion.expanded]);
 
   // Before the OS print dialog opens (either via our "In" button or
   // OS-level Cmd/Ctrl+P), refit the tree to the printable area.
@@ -2149,20 +2202,7 @@ export default function Tree() {
                             desc: expansion.isExpanded(menuPersonId)
                               ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
                               : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm.`,
-                            onSelect: () => {
-                              // Người trung tâm đã đổi bằng "Xem nhánh người này": dựng lại quanh họ rồi mới mở rộng.
-                              const main = mainRef.current;
-                              if (
-                                !expansion.isExpanded(menuPersonId) &&
-                                main &&
-                                main !== focal
-                              ) {
-                                expansion.queueExpand(menuPersonId);
-                                setFocal(main);
-                                return;
-                              }
-                              expansion.toggle(menuPersonId);
-                            },
+                            onSelect: () => toggleBranch(menuPersonId),
                           },
                         ]
                       : []),

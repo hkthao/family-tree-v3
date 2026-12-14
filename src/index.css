@@ -281,7 +281,12 @@
   stroke: #E26B6B;
   opacity: 1;
 }
-.dark .f3 svg.main_svg .gen-badge rect {
+.dark /* Chữ trên nút mở / thu nhánh: thắng `fill: currentColor` mà family-chart đặt cho mọi <text>. */
+.f3 svg.main_svg .more-badge text {
+  fill: #1d1608;
+}
+
+.f3 svg.main_svg .gen-badge rect {
   fill: #D24545;
 }
 
@@ -342,6 +347,13 @@
    mobile users could never see / tap the icons.
    The `.card_cont` group is family-chart's per-card wrapper;
    hovering or focusing it reveals the action cluster on desktop. */
+/* Nút mở / thu nhánh không đi vào bản in. */
+@media print {
+  .f3 svg.main_svg .more-badge {
+    display: none;
+  }
+}
+
 .f3 svg.main_svg .card-actions {
   transition: opacity 0.15s;
 }

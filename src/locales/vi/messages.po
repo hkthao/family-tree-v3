@@ -14522,9 +14522,9 @@ msgid "Mở rộng lịch"
 msgstr "Mở rộng lịch"
 
 #: src/components/share/ShareTree.tsx
-#: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/clan/Tree.tsx
 msgid "Mở rộng nhánh này"
 msgstr "Mở rộng nhánh này"
@@ -20296,7 +20296,7 @@ msgstr "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 #: src/components/FormGroup.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/card.tsx
-#: src/features/community-tree/CommunityChart.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
@@ -20319,9 +20319,9 @@ msgid "Thu gọn lịch"
 msgstr "Thu gọn lịch"
 
 #: src/components/share/ShareTree.tsx
-#: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/clan/Tree.tsx
 msgid "Thu gọn nhánh này"
 msgstr "Thu gọn nhánh này"

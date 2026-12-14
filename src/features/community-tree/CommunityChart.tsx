@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { IconMaximize, IconMinimize } from "@/components/icons";
 
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
+import { cardPosition, panBy, toggledId } from "@/lib/tree/inPlace";
+import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import { eraColor, type EraLegendItem } from "./toF3";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import type { TreeViewPrefs } from "@/lib/tree/viewPrefs";
@@ -174,21 +176,6 @@ export function CommunityChart({
       .transition()
       .duration(200)
       .call(zoomObj.scaleBy, factor);
-  }
-  /** Dời khung nhìn theo toạ độ cây (dùng để thẻ vừa mở rộng đứng yên tại chỗ). */
-  async function panBy(dx: number, dy: number) {
-    const svg = ref.current?.querySelector<ZoomHost>("svg.main_svg");
-    const zoomObj = (svg?.__zoomObj ??
-      (svg?.parentElement as ZoomHost | null)?.__zoomObj) as
-      { translateBy: unknown } | undefined;
-    if (!svg || !zoomObj || (!dx && !dy)) return;
-    const { select } = await import("d3-selection");
-    await import("d3-transition");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (select(svg as Element) as any)
-      .transition()
-      .duration(200)
-      .call(zoomObj.translateBy, dx, dy);
   }
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
@@ -430,59 +417,23 @@ export function CommunityChart({
               bar.setAttribute("pointer-events", "none");
               cardG.appendChild(bar);
             }
-            // Nút "+N": còn con / cha mẹ chưa tải — bấm để mở ngay trên cây; đã mở thì bấm để thu gọn.
-            this.querySelector(".community-more")?.remove();
-            const more =
-              Number(fields["hidden_children"] ?? 0) +
-              Number(fields["hidden_parents"] ?? 0);
-            const cardEl = this.querySelector(".card");
+            // "+N ▾": còn con / cha mẹ chưa tải — bấm để mở ngay trên cây; đã mở thì "Thu gọn ▴".
             const id = d.data?.id;
             // Nút ảo (thời đại, gốc chung) không tải thêm được: chỉ báo số, không bấm.
-            const person = !!id && !isEra && fields["is_virtual_root"] !== true;
-            const canToggle = person && !!expandRef.current;
-            const open = canToggle && expandedRef.current.includes(id);
-            if ((more > 0 || open) && cardEl) {
-              const NS = "http://www.w3.org/2000/svg";
-              const g = document.createElementNS(NS, "g");
-              g.setAttribute("class", "community-more");
-              const label = open
-                ? `${t`Thu gọn`} ▴`
-                : canToggle
-                  ? `+${more} ▾`
-                  : `+${more}`;
-              const pw = 18 + label.length * 5.8;
-              const pr = document.createElementNS(NS, "rect");
-              pr.setAttribute("x", String(CARD_W - pw - 5));
-              pr.setAttribute("y", String(CARD_H - 25));
-              pr.setAttribute("width", String(pw));
-              pr.setAttribute("height", "20");
-              pr.setAttribute("rx", "10");
-              pr.setAttribute("fill", "rgba(184,134,42,0.95)");
-              const pt = document.createElementNS(NS, "text");
-              pt.setAttribute("x", String(CARD_W - pw / 2 - 5));
-              pt.setAttribute("y", String(CARD_H - 11.5));
-              pt.setAttribute("text-anchor", "middle");
-              pt.style.fontSize = "10.5px";
-              pt.style.fontWeight = "700";
-              pt.style.fill = "#1d1608";
-              pt.textContent = label;
-              g.append(pr, pt);
-              if (canToggle) {
-                g.style.cursor = "pointer";
-                g.setAttribute("role", "button");
-                g.setAttribute(
-                  "aria-label",
-                  open ? t`Thu gọn nhánh này` : t`Mở rộng nhánh này`,
-                );
-                // Không để cú bấm lan xuống thẻ (mở hộp thoại) hay bị hiểu là phóng to.
-                g.addEventListener("click", (e) => {
-                  e.stopPropagation();
-                  expandRef.current?.(id);
-                });
-                g.addEventListener("dblclick", (e) => e.stopPropagation());
-              } else g.setAttribute("pointer-events", "none");
-              cardEl.appendChild(g);
-            }
+            const canToggle =
+              !!id &&
+              !isEra &&
+              fields["is_virtual_root"] !== true &&
+              !!expandRef.current;
+            applyMoreBadge(this, {
+              count:
+                Number(fields["hidden_children"] ?? 0) +
+                Number(fields["hidden_parents"] ?? 0),
+              open: canToggle && expandedRef.current.includes(id),
+              w: CARD_W,
+              h: CARD_H,
+              onToggle: canToggle ? () => expandRef.current?.(id) : undefined,
+            });
           });
 
         chart.setTransitionTime(200);
@@ -572,24 +523,13 @@ export function CommunityChart({
             .map((d) => d.id)
             .sort()
             .join();
-        const positionOf = (id: string) => {
-          for (const el of node.querySelectorAll("g.card_cont")) {
-            const d = (
-              el as unknown as {
-                __data__?: { data?: { id?: string }; x: number; y: number };
-              }
-            ).__data__;
-            if (d?.data?.id === id) return { x: d.x, y: d.y };
-          }
-          return null;
-        };
         const redraw = () => {
           const next = dataRef.current;
           if (next.length === 0) return;
           const changed = next !== drawn && ids(next) !== ids(drawn);
           drawn = next;
           const anchor = anchorRef.current;
-          const before = anchor ? positionOf(anchor) : null;
+          const before = anchor ? cardPosition(node, anchor) : null;
           chart.updateData(prepare(next));
           card?.setCardDim(cardDim());
           // Người dùng mở / thu nhánh (hoặc chỉ đổi vai vế): giữ khung nhìn. Dữ liệu đổi vì lý do khác (vd trục thời đại
@@ -600,9 +540,9 @@ export function CommunityChart({
           });
           if (anchor && changed) {
             anchorRef.current = null;
-            const after = positionOf(anchor);
+            const after = cardPosition(node, anchor);
             if (before && after)
-              void panBy(before.x - after.x, before.y - after.y);
+              void panBy(node, before.x - after.x, before.y - after.y);
           }
           requestAnimationFrame(styleLinks);
         };
@@ -635,9 +575,7 @@ export function CommunityChart({
 
   useEffect(() => {
     const prev = prevExpandedRef.current;
-    const toggled =
-      expanded.find((x) => !prev.includes(x)) ??
-      prev.find((x) => !expanded.includes(x));
+    const toggled = toggledId(prev, expanded);
     prevExpandedRef.current = expanded;
     if (toggled) anchorRef.current = toggled;
     redrawRef.current?.();

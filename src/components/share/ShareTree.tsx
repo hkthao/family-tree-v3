@@ -34,6 +34,7 @@ import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { useTreeExpansion } from "@/lib/tree/expandView";
+import { redrawInPlace, toggledId } from "@/lib/tree/inPlace";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
@@ -95,6 +96,7 @@ interface F3Chart {
     scale?: number;
     transition_time?: number;
   }) => void;
+  updateData: (data: unknown) => unknown;
   updateMainId?: (id: string) => void;
 }
 
@@ -315,10 +317,16 @@ export function ShareTree({
   // smoothly pans/zooms to the new centre.
   // "Mở rộng nhánh" tại chỗ (dùng chung với trang Cây): chưa mở nút nào thì chartData / chartDepth chính là f3Data / depth.
   const expansion = useTreeExpansion(f3Data, focal, depth);
-  const { chartData, chartDepth, showMore } = expansion;
+  const { chartData, chartDepth } = expansion;
+  // Mở / thu nhánh KHÔNG dựng lại cây: hiệu ứng dựng cây đọc dữ liệu qua ref, còn thay đổi về sau đi qua redrawRef.
+  const expansionRef = useRef(expansion);
+  expansionRef.current = expansion;
+  const redrawRef = useRef<(() => void) | null>(null);
+  const anchorRef = useRef<string | null>(null);
+  const prevExpandedRef = useRef(expansion.expanded);
 
   useEffect(() => {
-    if (!containerRef.current || !chartData) return;
+    if (!containerRef.current || !expansionRef.current.chartData) return;
     // Tập huyết thống để đánh dấu dâu/rể (viền đứt) chính xác.
     const blood = data
       ? bloodlineIds(
@@ -345,11 +353,13 @@ export function ShareTree({
       if (disposed) return;
       node.innerHTML = "";
       try {
+        let drawn = expansionRef.current.chartData!;
+        let drawnDepth = expansionRef.current.chartDepth;
         const built = (
           f3 as unknown as {
             createChart: (el: HTMLElement, data: unknown) => F3Chart;
           }
-        ).createChart(node, chartData);
+        ).createChart(node, structuredClone(drawn));
 
         // Gia phả Việt thường không ghi vợ: ô "?" mặc định của thư viện cho gia đình chỉ có một người cha / mẹ làm cây trông như
         // thiếu dữ liệu. Cây 2D, "Dòng họ của tôi" và cây thông gia đều đã tắt; trang Chia sẻ trước đây quên nên khách xem
@@ -387,10 +397,11 @@ export function ShareTree({
           (f3Data as { data?: Record<string, unknown> }[]).map((n) =>
             String(n.data?.["full name"] ?? ""),
           ),
-          { showAvatar: cardAvatar },
+          // Chừa một hàng ở đáy thẻ dọc cho nút mở / thu nhánh.
+          { showAvatar: cardAvatar, extraLine: true },
         );
         const CW = tall ? tm.w : 220;
-        const hasChips = chartData.some(
+        const hasChips = (f3Data as unknown as typeof drawn).some(
           ({ data: { is_root, role } }) => is_root || isPersonRole(role),
         );
         // Thẻ dọc: khoảng phải đẩy chữ xuống để nhường hàng chip, tính riêng theo độ dài tên từng người.
@@ -408,7 +419,7 @@ export function ShareTree({
           : tall
             ? Math.max(
                 0,
-                ...chartData
+                ...(f3Data as unknown as typeof drawn)
                   .filter(
                     ({ data: { is_root, role } }) =>
                       is_root || isPersonRole(role),
@@ -461,13 +472,6 @@ export function ShareTree({
                 ),
               );
             }
-            // "+N": còn N người thân chưa hiện (chỉ khi đang dùng "Mở rộng nhánh").
-            applyMoreBadge(
-              this,
-              showMore ? Number(fields["hidden_more"] ?? 0) : 0,
-              CW,
-              CH,
-            );
 
             const tspans = this.querySelectorAll<SVGTSpanElement>(
               ".card-text text tspan",
@@ -567,6 +571,20 @@ export function ShareTree({
                   : "";
             const moveBadges = hasRoleChips && !tall;
             const badgeY = moveBadges ? CH - 23 : 6;
+            // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
+            const branchId =
+              fields["is_ghost"] === true ? undefined : datum?.id;
+            applyMoreBadge(this, {
+              count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
+              open: !!branchId && expansionRef.current.isExpanded(branchId),
+              w: CW,
+              h: CH,
+              // Thẻ ngang có chip vai vế: huy hiệu "Đời" nằm ở góc dưới-phải, lùi nút sang trái.
+              right: moveBadges ? 34 : 5,
+              onToggle: branchId
+                ? () => expansionRef.current.toggle(branchId)
+                : undefined,
+            });
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
               this.querySelector(".gen-badge")?.remove();
@@ -673,6 +691,22 @@ export function ShareTree({
 
         built.updateTree({ initial: true });
         chartRef.current = built;
+        redrawRef.current = () => {
+          const { chartData: next, chartDepth: nextDepth } =
+            expansionRef.current;
+          if (!next || (next === drawn && nextDepth === drawnDepth)) return;
+          drawn = next;
+          drawnDepth = nextDepth;
+          const limit = nextDepth === 0 ? 999 : nextDepth - 1;
+          built.setProgenyDepth?.(limit);
+          built.setAncestryDepth?.(limit);
+          const anchor = anchorRef.current;
+          anchorRef.current = null;
+          redrawInPlace(node, built, next, anchor);
+          requestAnimationFrame(colorLinks);
+        };
+        // Dữ liệu đã đổi trong lúc cây đang được dựng.
+        redrawRef.current();
         // Cây đông người: không "vừa khít" làm chữ nhỏ — phóng lên mức đọc được.
         const currentK = async (): Promise<number> => {
           const svgEl = node.querySelector("svg.main_svg") as
@@ -724,6 +758,7 @@ export function ShareTree({
 
     return () => {
       disposed = true;
+      redrawRef.current = null;
       chartRef.current = null;
       resizeObserver?.disconnect();
       linkObserver?.disconnect();
@@ -731,9 +766,8 @@ export function ShareTree({
       node.innerHTML = "";
     };
   }, [
-    chartData,
-    chartDepth,
-    showMore,
+    f3Data,
+    !!chartData,
     orientation,
     data?.generation_offset,
     depth,
@@ -758,6 +792,13 @@ export function ShareTree({
     chartRef.current?.updateMainId?.(focal);
     chartRef.current?.updateTree({ initial: false });
   }, [focal]);
+
+  useEffect(() => {
+    const toggled = toggledId(prevExpandedRef.current, expansion.expanded);
+    prevExpandedRef.current = expansion.expanded;
+    if (toggled) anchorRef.current = toggled;
+    redrawRef.current?.();
+  }, [chartData, chartDepth, expansion.expanded]);
 
   // Danh sách chọn người trung tâm: theo đời rồi theo tên; nhãn kèm đời + năm sinh để phân biệt trùng tên.
   const personOptions = useMemo(() => {

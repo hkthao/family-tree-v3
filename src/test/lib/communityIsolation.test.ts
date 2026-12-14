@@ -83,6 +83,8 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
       /^@\/lib\/familyChartAdapter$/, // chỉ kiểu F3Datum
       /^@\/lib\/tree\/cardColors$/,
       /^@\/lib\/tree\/tallCard$/,
+      // Nút "+N / Thu gọn" và cập nhật cây tại chỗ: chỉ thao tác SVG, dùng chung với cây dòng họ.
+      /^@\/lib\/tree\/(moreBadge|inPlace)$/,
       /^@\/lib\/tree\/viewPrefs$/,
       /^@\/lib\/tree\/nameFonts$/,
       /^@\/lib\/tree\/useTreeOrientation$/, // chỉ ĐỌC tuỳ chọn nền cây (phượng / rồng), dùng chung với cây 2D

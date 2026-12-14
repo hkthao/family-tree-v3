@@ -89,6 +89,8 @@ async function buildExportSvg(
       if (v) s.setProperty(p, v);
     }
   }
+  // Nút mở / thu nhánh chỉ để bấm trên màn hình: gỡ sau khi đã nội tuyến style (hai cây phải cùng thứ tự phần tử).
+  clone.querySelectorAll(".more-badge").forEach((e) => e.remove());
 
   // Ẩn nút +/bút chì cho ảnh gọn.
   clone

@@ -14522,9 +14522,9 @@ msgid "Mở rộng lịch"
 msgstr "Expand the calendar"
 
 #: src/components/share/ShareTree.tsx
-#: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/clan/Tree.tsx
 msgid "Mở rộng nhánh này"
 msgstr "Expand this branch"
@@ -20296,7 +20296,7 @@ msgstr "Try a shorter search or remove a filter."
 #: src/components/FormGroup.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/card.tsx
-#: src/features/community-tree/CommunityChart.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
@@ -20319,9 +20319,9 @@ msgid "Thu gọn lịch"
 msgstr "Collapse the calendar"
 
 #: src/components/share/ShareTree.tsx
-#: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/tree/moreBadge.ts
 #: src/pages/clan/Tree.tsx
 msgid "Thu gọn nhánh này"
 msgstr "Collapse this branch"

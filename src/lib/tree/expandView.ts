@@ -170,6 +170,8 @@ export function useTreeExpansion(
     reset,
     queueExpand,
     isExpanded: (id: string) => expanded.includes(id),
+    /** Số người thân còn chưa hiện của một người (nút "+N" trên thẻ). */
+    hiddenCount: (id: string) => pruned?.hidden.get(id) ?? 0,
     canExpand: (id: string) =>
       expanded.includes(id) || (pruned?.hidden.get(id) ?? 0) > 0,
     chartData: active ? pruned!.data : data,
