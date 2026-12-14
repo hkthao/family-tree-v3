@@ -240,6 +240,8 @@ function ShareTreePage() {
           legend={center ? undefined : legend}
           focal={center ?? (rootId && viewWin ? rootId : VIRTUAL_ROOT_ID)}
           onPick={pick}
+          expanded={expanded}
+          onExpand={toggleExpand}
           heightClass="h-[calc(100dvh-9.5rem)] min-h-[28rem]"
         />
         {center && win.data?.truncated && (

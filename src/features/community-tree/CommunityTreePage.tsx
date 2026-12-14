@@ -611,6 +611,8 @@ export default function CommunityTreePage() {
               <CommunityChart
                 prefs={prefs}
                 orientation={orientation}
+                expanded={expanded}
+                onExpand={toggleExpand}
                 roles={roles}
                 data={rootData}
                 legend={legend}
@@ -641,6 +643,8 @@ export default function CommunityTreePage() {
               <CommunityChart
                 prefs={prefs}
                 orientation={orientation}
+                expanded={expanded}
+                onExpand={toggleExpand}
                 roles={roles}
                 data={f3}
                 focal={win.data.center}

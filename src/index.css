@@ -304,6 +304,15 @@
   font-weight: 400;
 }
 
+/* Thẻ DỌC căn chữ giữa (text-anchor="middle"): lớp làm mờ mép phải và khung cắt chữ của family-chart được thiết kế cho chữ
+   canh trái ở thẻ ngang, nên che / cắt mất nửa phải của tên và năm. Tắt cả hai cho riêng thẻ dọc. */
+.f3 .card-text:has(tspan[text-anchor="middle"]) {
+  clip-path: none;
+}
+.f3 .card-text:has(tspan[text-anchor="middle"]) ~ .text-overflow-mask {
+  display: none;
+}
+
 /* Circular avatar — clip the rectangular image into a circle that
    fills the card's img_w/h box. !important beats the library's
    `clip-path="url(#card_image_clip)"` presentation attribute. */

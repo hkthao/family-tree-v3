@@ -36,6 +36,7 @@ interface F3Like {
   setCardSvg?: () => F3CardLike;
   updateTree: (o: { initial?: boolean; tree_position?: string }) => void;
   updateMainId?: (id: string) => void;
+  updateData: (data: unknown) => void;
 }
 interface ZoomHost extends SVGSVGElement {
   __zoomObj?: unknown;
@@ -92,6 +93,8 @@ function eraRange(f: Record<string, unknown>): string {
   return m ? m[2] : String(f["birthday"] ?? "");
 }
 
+const NONE_EXPANDED: string[] = [];
+
 /** Cỡ thẻ ngang; thẻ dọc lấy từ tallMetrics (cùng bố cục với cây 2D). */
 const WIDE_W = 248;
 const WIDE_H = 64;
@@ -101,11 +104,17 @@ export function CommunityChart({
   roles,
   focal,
   onPick,
+  expanded = NONE_EXPANDED,
+  onExpand,
   orientation = "vertical",
   prefs,
   legend,
   heightClass = "h-[70vh] max-h-[820px] min-h-[420px]",
 }: {
+  /** Các người đã mở rộng nhánh tại chỗ (thẻ của họ hiện nút "Thu gọn"). */
+  expanded?: string[];
+  /** Có thì thẻ còn nhánh chưa tải hiện nút "+N" bấm được để mở / thu nhánh ngay trên cây. */
+  onExpand?: (id: string) => void;
   /** Chiều cao khung cây khi không toàn màn hình. */
   heightClass?: string;
   /** Chú giải thời đại (chỉ cây mặc định có trục thời đại): bấm để nhảy tới nhánh đầu của thời đó. */
@@ -166,43 +175,106 @@ export function CommunityChart({
       .duration(200)
       .call(zoomObj.scaleBy, factor);
   }
+  /** Dời khung nhìn theo toạ độ cây (dùng để thẻ vừa mở rộng đứng yên tại chỗ). */
+  async function panBy(dx: number, dy: number) {
+    const svg = ref.current?.querySelector<ZoomHost>("svg.main_svg");
+    const zoomObj = (svg?.__zoomObj ??
+      (svg?.parentElement as ZoomHost | null)?.__zoomObj) as
+      { translateBy: unknown } | undefined;
+    if (!svg || !zoomObj || (!dx && !dy)) return;
+    const { select } = await import("d3-selection");
+    await import("d3-transition");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (select(svg as Element) as any)
+      .transition()
+      .duration(200)
+      .call(zoomObj.translateBy, dx, dy);
+  }
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
+  const expandRef = useRef(onExpand);
+  expandRef.current = onExpand;
+  const dataRef = useRef(data);
+  dataRef.current = data;
+  const rolesRef = useRef(roles);
+  rolesRef.current = roles;
+  const expandedRef = useRef(expanded);
+  const prevExpandedRef = useRef(expanded);
+  expandedRef.current = expanded;
+  /** Thẻ vừa mở / thu: giữ nguyên chỗ trên màn hình khi cây xếp lại. */
+  const anchorRef = useRef<string | null>(null);
+  const redrawRef = useRef<(() => void) | null>(null);
+  const hasData = data.length > 0;
 
+  // Dựng cây MỘT lần cho mỗi người làm tâm / kiểu hiển thị. Dữ liệu đổi (mở rộng nhánh, tải thêm) thì chỉ cập nhật bằng
+  // redrawRef ở hiệu ứng bên dưới, không dựng lại cả cây.
   useEffect(() => {
     const node = ref.current;
-    if (!node || data.length === 0) return;
+    if (!node || !hasData) return;
     let disposed = false;
     let linkObserver: MutationObserver | null = null;
     let linkRaf = 0;
 
     const tall = cardLayout === "tall";
-    const tm = tallMetrics(
-      data.map((d) => String(d.data["full name"] ?? "")),
-      { showAvatar: cardAvatar },
-    );
-    const CARD_W = tall ? tm.w : WIDE_W;
-    const CARD_H = tall ? tm.h : WIDE_H;
-    // Avatar theo kiểu đã chọn (Hoàng gia / Cổ điển); nút gốc ảo giữ ảnh riêng.
-    const shown: F3Datum[] = data.map((d) => {
-      const g = d.data.gender as string;
-      if (g !== "M" && g !== "F") return d;
-      const avatar =
-        avatarStyle === "classic"
-          ? g === "M"
-            ? "/avatars/male.png"
-            : "/avatars/female.png"
-          : g === "M"
-            ? "/avatars/male-royal.svg"
-            : "/avatars/female-royal.svg";
-      return { ...d, data: { ...d.data, avatar } as F3Datum["data"] };
-    });
+    let tm = tallMetrics([], { showAvatar: cardAvatar, extraLine: true });
+    let CARD_W = WIDE_W;
+    let CARD_H = WIDE_H;
+    // Thẻ dọc luôn chừa một hàng ở đáy cho nút "+N" / "Thu gọn": nút nằm trong thẻ, không đè lên năm sinh – mất.
+    const prepare = (rows: F3Datum[]): F3Datum[] => {
+      tm = tallMetrics(
+        rows.map((d) => String(d.data["full name"] ?? "")),
+        { showAvatar: cardAvatar, extraLine: true },
+      );
+      CARD_W = tall ? tm.w : WIDE_W;
+      CARD_H = tall ? tm.h : WIDE_H;
+      // Avatar theo kiểu đã chọn (Hoàng gia / Cổ điển); nút gốc ảo giữ ảnh riêng. Trả bản sao vì thư viện sửa thẳng dữ liệu.
+      return rows.map((d) => {
+        const g = d.data.gender as string;
+        if (g !== "M" && g !== "F") return structuredClone(d);
+        const avatar =
+          avatarStyle === "classic"
+            ? g === "M"
+              ? "/avatars/male.png"
+              : "/avatars/female.png"
+            : g === "M"
+              ? "/avatars/male-royal.svg"
+              : "/avatars/female-royal.svg";
+        return structuredClone({
+          ...d,
+          data: { ...d.data, avatar } as F3Datum["data"],
+        });
+      });
+    };
+    const cardDim = () =>
+      tall
+        ? {
+            w: tm.w,
+            h: tm.h,
+            text_x: tm.textX,
+            text_y: tm.nameTop,
+            img_w: 50,
+            img_h: 50,
+            img_x: tm.imgX,
+            img_y: tm.imgY,
+          }
+        : {
+            w: CARD_W,
+            h: CARD_H,
+            text_x: 64,
+            text_y: 18,
+            img_w: 50,
+            img_h: 50,
+            img_x: 8,
+            img_y: 7,
+          };
 
     (async () => {
       const f3 = await loadF3();
       if (disposed) return;
       node.innerHTML = "";
       try {
+        let drawn = dataRef.current;
+        const shown = prepare(drawn);
         const chart = (
           f3 as unknown as {
             createChart: (el: HTMLElement, d: unknown) => F3Like;
@@ -230,29 +302,7 @@ export function CommunityChart({
               return `${b || "?"} - ${dd || "?"}`;
             },
           ])
-          .setCardDim(
-            tall
-              ? {
-                  w: tm.w,
-                  h: tm.h,
-                  text_x: tm.textX,
-                  text_y: tm.nameTop,
-                  img_w: 50,
-                  img_h: 50,
-                  img_x: tm.imgX,
-                  img_y: tm.imgY,
-                }
-              : {
-                  w: CARD_W,
-                  h: CARD_H,
-                  text_x: 64,
-                  text_y: 18,
-                  img_w: 50,
-                  img_h: 50,
-                  img_x: 8,
-                  img_y: 7,
-                },
-          )
+          .setCardDim(cardDim())
           .setOnCardClick((_e, d) => {
             if (d.data?.id) pickRef.current(d.data.id);
           })
@@ -271,7 +321,7 @@ export function CommunityChart({
             const role =
               fields["hidden"] === true || !d.data?.id
                 ? undefined
-                : roles?.[d.data.id];
+                : rolesRef.current?.[d.data.id];
             drawPersonRole(this, role, tall ? tm.w : CARD_W, tall, cardAvatar);
             const text = this.querySelector<SVGGElement>(".card-text");
             if (text) text.style.translate = !tall && role ? "0 10px" : "";
@@ -380,35 +430,57 @@ export function CommunityChart({
               bar.setAttribute("pointer-events", "none");
               cardG.appendChild(bar);
             }
-            // Nút "+N": còn con / cha mẹ chưa tải (bấm thẻ để xem sâu hơn).
+            // Nút "+N": còn con / cha mẹ chưa tải — bấm để mở ngay trên cây; đã mở thì bấm để thu gọn.
             this.querySelector(".community-more")?.remove();
-            const hc = Number(fields["hidden_children"] ?? 0);
-            const hp = Number(fields["hidden_parents"] ?? 0);
-            const more = hc + hp;
+            const more =
+              Number(fields["hidden_children"] ?? 0) +
+              Number(fields["hidden_parents"] ?? 0);
             const cardEl = this.querySelector(".card");
-            if (more > 0 && cardEl) {
+            const id = d.data?.id;
+            // Nút ảo (thời đại, gốc chung) không tải thêm được: chỉ báo số, không bấm.
+            const person = !!id && !isEra && fields["is_virtual_root"] !== true;
+            const canToggle = person && !!expandRef.current;
+            const open = canToggle && expandedRef.current.includes(id);
+            if ((more > 0 || open) && cardEl) {
               const NS = "http://www.w3.org/2000/svg";
               const g = document.createElementNS(NS, "g");
               g.setAttribute("class", "community-more");
-              g.setAttribute("pointer-events", "none");
-              const label = `+${more} ▾`;
-              const pw = 14 + label.length * 5.6;
+              const label = open
+                ? `${t`Thu gọn`} ▴`
+                : canToggle
+                  ? `+${more} ▾`
+                  : `+${more}`;
+              const pw = 18 + label.length * 5.8;
               const pr = document.createElementNS(NS, "rect");
-              pr.setAttribute("x", String(CARD_W - pw - 6));
-              pr.setAttribute("y", String(CARD_H - 23));
+              pr.setAttribute("x", String(CARD_W - pw - 5));
+              pr.setAttribute("y", String(CARD_H - 25));
               pr.setAttribute("width", String(pw));
-              pr.setAttribute("height", "17");
-              pr.setAttribute("rx", "8.5");
-              pr.setAttribute("fill", "rgba(184,134,42,0.9)");
+              pr.setAttribute("height", "20");
+              pr.setAttribute("rx", "10");
+              pr.setAttribute("fill", "rgba(184,134,42,0.95)");
               const pt = document.createElementNS(NS, "text");
-              pt.setAttribute("x", String(CARD_W - pw / 2 - 6));
-              pt.setAttribute("y", String(CARD_H - 11));
+              pt.setAttribute("x", String(CARD_W - pw / 2 - 5));
+              pt.setAttribute("y", String(CARD_H - 11.5));
               pt.setAttribute("text-anchor", "middle");
               pt.style.fontSize = "10.5px";
               pt.style.fontWeight = "700";
               pt.style.fill = "#1d1608";
               pt.textContent = label;
               g.append(pr, pt);
+              if (canToggle) {
+                g.style.cursor = "pointer";
+                g.setAttribute("role", "button");
+                g.setAttribute(
+                  "aria-label",
+                  open ? t`Thu gọn nhánh này` : t`Mở rộng nhánh này`,
+                );
+                // Không để cú bấm lan xuống thẻ (mở hộp thoại) hay bị hiểu là phóng to.
+                g.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  expandRef.current?.(id);
+                });
+                g.addEventListener("dblclick", (e) => e.stopPropagation());
+              } else g.setAttribute("pointer-events", "none");
               cardEl.appendChild(g);
             }
           });
@@ -494,20 +566,63 @@ export function CommunityChart({
         }
         if (chart.updateMainId) chart.updateMainId(focal);
         chart.updateTree({ initial: true });
+
+        const ids = (rows: F3Datum[]) =>
+          rows
+            .map((d) => d.id)
+            .sort()
+            .join();
+        const positionOf = (id: string) => {
+          for (const el of node.querySelectorAll("g.card_cont")) {
+            const d = (
+              el as unknown as {
+                __data__?: { data?: { id?: string }; x: number; y: number };
+              }
+            ).__data__;
+            if (d?.data?.id === id) return { x: d.x, y: d.y };
+          }
+          return null;
+        };
+        const redraw = () => {
+          const next = dataRef.current;
+          if (next.length === 0) return;
+          const changed = next !== drawn && ids(next) !== ids(drawn);
+          drawn = next;
+          const anchor = anchorRef.current;
+          const before = anchor ? positionOf(anchor) : null;
+          chart.updateData(prepare(next));
+          card?.setCardDim(cardDim());
+          // Người dùng mở / thu nhánh (hoặc chỉ đổi vai vế): giữ khung nhìn. Dữ liệu đổi vì lý do khác (vd trục thời đại
+          // vừa tải xong): căn lại cho vừa khung.
+          chart.updateTree({
+            initial: false,
+            tree_position: before || !changed ? "inherit" : "fit",
+          });
+          if (anchor && changed) {
+            anchorRef.current = null;
+            const after = positionOf(anchor);
+            if (before && after)
+              void panBy(before.x - after.x, before.y - after.y);
+          }
+          requestAnimationFrame(styleLinks);
+        };
+        redrawRef.current = redraw;
+        // Dữ liệu đã đổi trong lúc đang tải thư viện.
+        if (dataRef.current !== drawn) redraw();
       } catch (err) {
         console.error("community chart init failed:", err);
       }
     })();
 
     return () => {
+      redrawRef.current = null;
       disposed = true;
       linkObserver?.disconnect();
       if (linkRaf) cancelAnimationFrame(linkRaf);
       node.innerHTML = "";
     };
   }, [
-    data,
-    roles,
+    hasData,
     focal,
     orientation,
     cardLayout,
@@ -517,6 +632,16 @@ export function CommunityChart({
     cardColors,
     linkMode,
   ]);
+
+  useEffect(() => {
+    const prev = prevExpandedRef.current;
+    const toggled =
+      expanded.find((x) => !prev.includes(x)) ??
+      prev.find((x) => !expanded.includes(x));
+    prevExpandedRef.current = expanded;
+    if (toggled) anchorRef.current = toggled;
+    redrawRef.current?.();
+  }, [data, roles, expanded]);
 
   const btn =
     "inline-flex h-9 w-9 items-center justify-center rounded-md border bg-card/90 text-lg font-medium text-foreground shadow-sm backdrop-blur-sm hover:border-primary hover:bg-card";
@@ -531,9 +656,7 @@ export function CommunityChart({
           ref={ref}
           // Lớp `f3` bắt buộc: stylesheet của family-chart gắn kích thước svg theo lớp này.
           className={`f3 relative overflow-hidden rounded-lg border bg-transparent text-foreground ${
-            full
-              ? "h-full max-h-none min-h-0"
-              : heightClass
+            full ? "h-full max-h-none min-h-0" : heightClass
           }`}
           style={
             {
@@ -564,9 +687,9 @@ export function CommunityChart({
                 </div>
                 <div>
                   <Trans>
-                    Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc thời
-                    gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời đại để
-                    nhảy tới.
+                    Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc
+                    thời gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời
+                    đại để nhảy tới.
                   </Trans>
                 </div>
               </>
