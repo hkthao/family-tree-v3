@@ -6,9 +6,9 @@ import { Trans } from "@lingui/react/macro";
 import { msg, t } from "@lingui/core/macro";
 import { useAuth } from "@/hooks/useAuth";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { COMMUNITY_QUERY } from "./queryOptions";
+import { COMMUNITY_QUERY, communityStatusQuery } from "./queryOptions";
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
 import { FabGroup } from "@/components/FabGroup";
@@ -49,7 +49,6 @@ import {
   acceptRules,
   communityErrorText,
   createClaimCode,
-  getStatus,
   getWindow,
   ownerHide,
   setLock,
@@ -130,6 +129,7 @@ export default function CommunityTreePage() {
   const { user } = useAuth();
   const toast = useToast();
   const [sp, setSp] = useSearchParams();
+  const { hash } = useLocation();
   const { view, center, q, gender, sort, activeCount, filter, depth, patch } =
     useCommunityState();
   // Tuỳ chọn hiển thị của cây (giống cây 2D): MỘT bản ở đây, dùng chung cho ngăn kéo Tuỳ chọn và biểu đồ.
@@ -162,11 +162,7 @@ export default function CommunityTreePage() {
   } | null>(null);
   const [modItem, setModItem] = useState<ModQueueItem | null>(null);
 
-  const status = useQuery({
-    queryKey: ["community", "status"],
-    queryFn: getStatus,
-    ...COMMUNITY_QUERY,
-  });
+  const status = useQuery(communityStatusQuery(user?.id));
   // XEM: ai cũng được (kể cả khách chưa đăng nhập). GHI (thêm / sửa / xoá / báo cáo / bình luận): cần tài khoản đã được
   // mở, đã đồng ý luật và không bị giới hạn — server vẫn là nơi quyết định, đây chỉ là gợi ý cho giao diện.
   const ready = !!status.data;
@@ -176,6 +172,12 @@ export default function CommunityTreePage() {
     !!status.data?.allowed &&
     !!status.data?.rules_accepted &&
     !status.data?.restricted_until;
+
+  useEffect(() => {
+    if (hash === "#dgp-write-notice" && ready && !mayWrite) {
+      document.getElementById("dgp-write-notice")?.focus();
+    }
+  }, [hash, mayWrite, ready]);
 
   const openAddFromGuide = sp.get("them") === "1";
   useEffect(() => {
@@ -517,7 +519,7 @@ export default function CommunityTreePage() {
         >
           <Trans>
             Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập.
-            Người còn sống và nội dung bị ẩn không hiện với khách.
+            Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai.
           </Trans>
         </Callout>
       )}

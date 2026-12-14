@@ -17,6 +17,7 @@ export interface CommunityPerson {
   birth_place: string | null;
   source: string | null;
   created_by: string;
+  origin_clan?: string | null;
   /** Số con THẬT trong dữ liệu (để biết nhánh còn chưa tải). */
   children_count: number;
   parent_count: number;
@@ -313,3 +314,12 @@ export interface CommunityEra {
     children_count: number;
   }>;
 }
+export interface ClanImportPreferences {
+  include_living: boolean;
+  abbreviate_name: boolean;
+  hide_birth_year: boolean;
+  hide_birth_place: boolean;
+}
+
+export type ClanImportOptions = Omit<ClanImportPreferences, "include_living"> &
+  ({ include_living: false } | { include_living: true; living_consent: true });

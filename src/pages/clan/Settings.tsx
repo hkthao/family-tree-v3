@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import {
@@ -39,9 +39,17 @@ import { queryKeys } from "@/lib/queries/keys";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
+// Ngoại lệ có chủ ý của quy tắc tách Đại gia phả: chủ dòng họ tự quyết việc công khai ngay trong Cài đặt. Nạp lười.
+const ClanCommunitySettingsCard = lazy(() =>
+  import("@/features/community-tree/ClanCommunitySettingsCard").then((m) => ({
+    default: m.ClanCommunitySettingsCard,
+  })),
+);
+
 export default function Settings() {
   const { clan } = useClanContext();
   const { user } = useAuth();
+  const { hash } = useLocation();
   const queryClient = useQueryClient();
   const toast = useToast();
   const userId = user?.id ?? "";
@@ -53,6 +61,12 @@ export default function Settings() {
   useEffect(() => {
     setValues(clanFormFromClan(clan));
   }, [clan.id]);
+
+  useEffect(() => {
+    if (hash === "#dai-gia-pha" || hash === "#trang-chia-se") {
+      document.getElementById(hash.slice(1))?.focus();
+    }
+  }, [clan.id, hash]);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -105,6 +119,10 @@ export default function Settings() {
       <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
       <PublicSharingCard clan={clan} userId={userId} />
+
+      <Suspense fallback={null}>
+        <ClanCommunitySettingsCard clan={clan} userId={userId} />
+      </Suspense>
 
       {/* Chỉ quản trị hệ thống: loại dòng họ (thường / lịch sử). Người khác không thấy và DB cũng chặn. */}
       {clan.isPlatformAdmin && (

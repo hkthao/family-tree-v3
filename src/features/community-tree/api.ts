@@ -7,6 +7,8 @@ import { supabase } from "@/lib/supabase";
 
 import type {
   AddPersonInput,
+  ClanImportOptions,
+  ClanImportPreferences,
   CommunityEra,
   CommunityList,
   CommunityStatus,
@@ -104,6 +106,8 @@ const ERROR_TEXT: Record<string, string> = lazyMessages({
   community_rate_limited:
     msg`Bạn xem quá nhanh. Đợi một phút rồi thử lại, hoặc đăng nhập để xem thoải mái hơn.`,
   community_clan_missing: msg`Không tìm thấy dòng họ này.`,
+  community_living_consent_required: msg`Hãy xác nhận bạn đã được người thân đồng ý.`,
+  community_origin_managed: msg`Hồ sơ này được quản lý trong danh bạ dòng họ.`,
   community_clan_owner_only:
     msg`Chỉ chủ dòng họ (hoặc admin hệ thống) mới thêm dòng họ vào Đại gia phả.`,
   community_clan_not_public:
@@ -332,9 +336,22 @@ export interface ImportResult {
   skipped_other: number;
 }
 
-/** Đưa một dòng họ CÔNG KHAI vào Đại gia phả (sao chép người với id mới; chạy lại chỉ thêm người mới). */
-export const importClan = (clan: string) =>
-  call<ImportResult>("community_import_clan", { p_clan: clan });
+export const getClanImportPreferences = (clan: string) =>
+  call<ClanImportPreferences & { has_imported_people: boolean }>(
+    "community_clan_import_preferences",
+    { p_clan: clan },
+  );
+
+/** Bỏ qua tuỳ chọn để dùng cài đặt đã lưu của dòng họ. */
+export const importClan = (clan: string, options?: ClanImportOptions) =>
+  call<ImportResult>("community_import_clan", options ? {
+    p_clan: clan,
+    p_include_living: options.include_living,
+    p_abbreviate_name: options.abbreviate_name,
+    p_hide_birth_year: options.hide_birth_year,
+    p_hide_birth_place: options.hide_birth_place,
+    p_living_consent: options.include_living && options.living_consent,
+  } : { p_clan: clan });
 
 export interface FileImportResult {
   imported: number;

@@ -1,27 +1,34 @@
-import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Trans } from "@lingui/react/macro";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconBuildings, IconTree } from "@/components/icons";
-import { Label } from "@/components/ui/label";
+import { IconBuildings, IconRefresh, IconTree } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-
+import { PANEL_ACTIONS_CLASS } from "@/components/ui/form-actions";
+import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 
+import { ClanShareHelp } from "./ClanShareHelp";
 import { communityErrorText, importClan, syncClan } from "./api";
+import { clanCommunitySettingsPath, clanImportPreferencesQuery, importableClansQuery } from "./queryOptions";
+import type { ClanImportPreferences } from "./types";
 
-import { importableClansQuery, type ImportableClan } from "./queryOptions";
+function savedSummary(preferences: ClanImportPreferences) {
+  if (!preferences.include_living) return t`Chỉ thêm người đã mất.`;
+  return [
+    t`Có thêm người còn sống`,
+    preferences.abbreviate_name ? t`Viết tắt tên` : t`Hiện đầy đủ tên`,
+    preferences.hide_birth_year ? t`Ẩn năm sinh` : t`Hiện năm sinh`,
+    preferences.hide_birth_place ? t`Ẩn nơi sinh` : t`Hiện nơi sinh`,
+  ].join(" · ");
+}
 
-/**
- * Ngăn kéo "Thêm dòng họ vào Đại gia phả". Một người chỉ có vài dòng họ công khai nên dùng ô CHỌN (không phải ô tìm kiếm).
- * Việc sao chép và kiểm quyền do server làm (community_import_clan); đây chỉ là giao diện. Admin hệ thống muốn thêm dòng họ
- * của người khác thì dùng công cụ MCP admin_dgp_import_clan.
- */
 export function ImportClanPanel({
   open,
   onClose,
@@ -29,70 +36,53 @@ export function ImportClanPanel({
 }: {
   open: boolean;
   onClose: () => void;
-  onDone: () => void;
+  onDone: () => void | Promise<void>;
 }) {
   const { user } = useAuth();
   const toast = useToast();
-  const qc = useQueryClient();
   const [picked, setPicked] = useState("");
-  const [busy, setBusy] = useState<string | null>(null);
 
   const clans = useQuery({
     ...importableClansQuery(user?.id),
     enabled: open && !!user,
   });
   const list = clans.data ?? [];
-  // Chỉ có một dòng họ thì chọn sẵn.
-  const current =
-    list.find((c) => c.id === picked) ??
-    (list.length === 1 ? list[0] : undefined);
+  const current = list.find((clan) => clan.id === picked) ?? (list.length === 1 ? list[0] : undefined);
+  const preferences = useQuery(clanImportPreferencesQuery(user?.id, open ? current?.id : undefined));
 
-  async function run(clan: ImportableClan, kind: "import" | "sync") {
-    setBusy(clan.id + kind);
-    try {
+  const action = useMutation({
+    mutationFn: async ({ id, kind }: { id: string; kind: "import" | "sync" }) => {
       if (kind === "import") {
-        const r = await importClan(clan.id);
-        toast.success(
-          r.imported > 0
-            ? t`Đã thêm ${r.imported} người của “${clan.name}” vào Đại gia phả.`
-            : t`Không có người mới để thêm.`,
-        );
+        const { imported } = await importClan(id);
+        toast.success(imported > 0
+          ? t`Đã thêm ${imported} người vào Đại gia phả.`
+          : t`Không có người mới để thêm.`);
       } else {
-        const r = await syncClan(clan.id);
-        toast.success(
-          t`Đã đồng bộ: ${r.updated} cập nhật, ${r.retired} đã rút khỏi danh bạ.`,
-        );
+        const { updated, retired, hidden } = await syncClan(id);
+        toast.success(t`Đã đồng bộ: ${updated} cập nhật, ${retired} đã rút khỏi danh bạ, ${hidden} đã ẩn.`);
       }
-      qc.invalidateQueries({ queryKey: ["community"] });
-      onDone();
-    } catch (err) {
-      toast.error(communityErrorText((err as Error).message));
-    } finally {
-      setBusy(null);
-    }
-  }
+    },
+    onSuccess: onDone,
+    onError: (err) => toast.error(communityErrorText(err.message)),
+  });
 
   return (
-    <SidePanel
-      open={open}
-      onClose={onClose}
-      guard={false}
-      title={t`Thêm dòng họ vào Đại gia phả`}
-    >
+    <SidePanel open={open} onClose={onClose} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
       <div className="flex flex-1 flex-col space-y-4">
-        <Callout tone="info">
-          <Trans>Chỉ dòng họ công khai (đang hiện cây ở trang công khai) mới thêm vào
-          được. Người được sao chép sang Đại gia phả với mã mới; người còn sống
-          không được đưa sang. Tên, năm sinh – mất và nơi sinh được cập nhật
-          theo danh bạ dòng họ mỗi đêm. Quan hệ cha mẹ, vợ chồng được chụp một
-          lần; dòng họ thêm người mới thì bấm “Thêm vào” lại để thêm.</Trans>
-        </Callout>
-
+        <p className="text-sm text-muted-foreground">
+          <Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>
+        </p>
+        <ClanShareHelp addLabel={t`Thêm vào`} />
         {clans.isLoading && <p className="text-muted-foreground"><Trans>Đang tải…</Trans></p>}
-        {clans.data && list.length === 0 && (
+        {clans.isError && (
+          <Callout tone="warning">
+            {t`Không tải được danh sách dòng họ.`}{" "}
+            <Button size="sm" variant="outline" onClick={() => void clans.refetch()}>{t`Thử lại`}</Button>
+          </Callout>
+        )}
+        {clans.isSuccess && list.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            <Trans>Bạn chưa có dòng họ công khai nào. Bật công khai và hiện cây ở phần
-            Chia sẻ của dòng họ trước.</Trans>
+            <Trans>Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai.</Trans>
           </p>
         )}
         {list.length > 0 && (
@@ -103,9 +93,10 @@ export function ImportClanPanel({
               icon={<IconBuildings className="h-4 w-4" />}
               value={current?.id ?? ""}
               onChange={setPicked}
-              options={list.map((c) => ({
-                value: c.id,
-                label: t`${c.name} (${c.person_count ?? 0} người)`,
+              disabled={action.isPending}
+              options={list.map((clan) => ({
+                value: clan.id,
+                label: t`${clan.name} (${clan.person_count ?? 0} người)`,
               }))}
               emptyLabel={t`Chọn dòng họ…`}
               filterPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
@@ -116,24 +107,37 @@ export function ImportClanPanel({
           </div>
         )}
         {current && (
-          <div className="flex flex-wrap gap-2">
-            <Button
-              disabled={busy !== null}
-              onClick={() => run(current, "import")}
-            >
-              <IconTree className="mr-1.5 h-4 w-4" />
-              {busy === current.id + "import" ? t`Đang thêm vào…` : t`Thêm vào`}
-            </Button>
-            <Button
-              variant="outline"
-              disabled={busy !== null}
-              onClick={() => run(current, "sync")}
-            >
-              {busy === current.id + "sync"
-                ? t`Đang đồng bộ…`
-                : t`Đồng bộ thông tin`}
-            </Button>
-          </div>
+          <>
+            <p className="text-sm text-muted-foreground">
+              {preferences.isError ? t`Không tải được lựa chọn công khai.` :
+                preferences.data ? savedSummary(preferences.data) : t`Đang tải lựa chọn công khai…`}{" "}
+              <Link to={clanCommunitySettingsPath(current.id)} onClick={onClose} className="font-medium text-primary underline">
+                {t`Cài đặt dòng họ › Đại gia phả`}
+              </Link>
+              {preferences.isError && (
+                <Button size="sm" variant="link" onClick={() => void preferences.refetch()}>{t`Thử lại`}</Button>
+              )}
+            </p>
+            <div className={PANEL_ACTIONS_CLASS}>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={action.isPending}
+                onClick={() => action.mutate({ id: current.id, kind: "sync" })}
+              >
+                <IconRefresh className="mr-1.5 h-4 w-4" />
+                {action.isPending && action.variables.kind === "sync" ? t`Đang đồng bộ…` : t`Đồng bộ thông tin`}
+              </Button>
+              <Button
+                size="sm"
+                disabled={action.isPending || preferences.isFetching || !preferences.isSuccess}
+                onClick={() => action.mutate({ id: current.id, kind: "import" })}
+              >
+                <IconTree className="mr-1.5 h-4 w-4" />
+                {action.isPending && action.variables.kind === "import" ? t`Đang thêm vào…` : t`Thêm vào`}
+              </Button>
+            </div>
+          </>
         )}
       </div>
     </SidePanel>

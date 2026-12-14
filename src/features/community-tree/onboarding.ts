@@ -115,7 +115,7 @@ function ClanPicker({
     h(
       "p",
       { className: "mb-3 text-muted-foreground" },
-      t`Chỉ thêm được dòng họ công khai đang hiện cây. Người còn sống sẽ được giữ lại trong gia phả của bạn.`,
+      t`Bước này dùng lựa chọn trong Cài đặt dòng họ › Đại gia phả. Mặc định chỉ thêm người đã mất.`,
     ),
     h(SelectStep, {
       label: t`Dòng họ của bạn`,
@@ -305,7 +305,7 @@ export const communityOnboarding = lazyAs<OnboardingFlow<Answer, Context>>({
             h(
               "p",
               null,
-              t`Thông tin người còn sống chỉ người nhà có quyền mới xem được.`,
+              t`Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành.`,
             ),
             !context.signedIn &&
               h("p", null, t`Đăng nhập để góp thông tin nhé.`),

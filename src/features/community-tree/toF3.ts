@@ -371,12 +371,28 @@ export function rootEraData(
 
   const { parentOf, childrenOf } = eraAxis(sorted);
 
+  // Vợ chồng cùng là đầu nhánh thì chỉ treo MỘT người, người kia đứng cạnh: treo cả hai sẽ vẽ cặp đó và toàn bộ con cháu
+  // hai lần. Ưu tiên người có nhiều hôn phối để mọi người vợ / chồng đều đứng quanh họ.
+  const spousesOf = (id: string) => byId.get(id)?.rels.spouses ?? [];
+  const placed = new Set<string>();
+  const besideSpouse = new Set<string>();
+  for (const h of sorted
+    .flatMap((e) => e.heads)
+    .sort((a, b) => spousesOf(b.id).length - spousesOf(a.id).length)) {
+    if (placed.has(h.id)) {
+      besideSpouse.add(h.id);
+      continue;
+    }
+    placed.add(h.id);
+    for (const sp of spousesOf(h.id)) placed.add(sp);
+  }
+
   sorted.forEach((e) => {
     const id = ERA_PREFIX + e.key;
     const prevId = parentOf.get(e.key);
     const headIds: string[] = [];
     for (const h of e.heads) {
-      if (attached.has(h.id)) continue;
+      if (attached.has(h.id) || besideSpouse.has(h.id)) continue;
       attached.add(h.id);
       headIds.push(h.id);
       const existing = out.get(h.id);

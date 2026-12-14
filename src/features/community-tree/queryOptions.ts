@@ -1,5 +1,7 @@
 import { supabase } from "@/lib/supabase";
 
+import { getClanImportPreferences, getStatus } from "./api";
+
 /**
  * Tuỳ chọn riêng cho mọi truy vấn của cây cộng đồng. Cây này là dữ liệu CHUNG, nhiều người sửa liên tục, nên khác với mặc định của app
  * (làm tươi 4 giờ, không tải lại khi mở lại): ở đây dữ liệu coi là cũ sau 15 giây và được tải lại mỗi khi màn hình mở lại.
@@ -9,6 +11,27 @@ export const COMMUNITY_QUERY = {
   staleTime: 15_000,
   refetchOnMount: true,
 } as const;
+
+export function communityStatusQuery(userId: string | undefined) {
+  return {
+    queryKey: ["community", "status", userId],
+    queryFn: getStatus,
+    ...COMMUNITY_QUERY,
+  };
+}
+
+export function clanImportPreferencesQuery(userId: string | undefined, clanId: string | undefined) {
+  return {
+    queryKey: ["community", "clan-import-preferences", userId, clanId],
+    queryFn: () => getClanImportPreferences(clanId!),
+    enabled: !!userId && !!clanId,
+    staleTime: 0,
+    refetchOnMount: "always",
+  } as const;
+}
+
+export const clanCommunitySettingsPath = (clanId: string) =>
+  `/clans/${clanId}/settings?muc=chung#dai-gia-pha`;
 
 export interface ImportableClan {
   id: string;

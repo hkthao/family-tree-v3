@@ -25,13 +25,18 @@ const rel = (p: string) => relative(ROOT, p);
 const featureFiles = walk(FEATURE);
 
 describe("cây cộng đồng — một chiều, không ảnh hưởng chức năng dòng họ", () => {
-  it("không file nào ngoài thư mục riêng import cây cộng đồng, trừ App.tsx (nạp lười sau cờ)", () => {
+  it("không file nào ngoài thư mục riêng import cây cộng đồng, trừ App.tsx và mục Đại gia phả trong Cài đặt (đều nạp lười)", () => {
     const offenders = walk(SRC)
       .filter((f) => !f.startsWith(FEATURE))
       .filter((f) => !f.includes(`${join("src", "test")}`))
       .filter((f) => /features\/community-tree/.test(read(f)))
       .map(rel);
-    expect(offenders).toEqual([join("src", "App.tsx")]);
+    // Settings.tsx: ngoại lệ có chủ ý — chủ dòng họ bật / che việc công khai ngay trong Cài đặt của dòng họ.
+    const settings = join("src", "pages", "clan", "Settings.tsx");
+    expect(offenders.sort()).toEqual([join("src", "App.tsx"), settings]);
+    expect(read(join(ROOT, settings))).not.toMatch(
+      /^import .* from "@\/features\/community-tree/m,
+    );
 
     const app = read(join(SRC, "App.tsx"));
     // chỉ có dạng import() lười, không import tĩnh

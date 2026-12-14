@@ -316,6 +316,10 @@ msgstr "\"Cho tôi xem thông tin dòng họ.\""
 msgid "“Cúng quanh năm không bằng rằm tháng Giêng.”"
 msgstr "“Cúng quanh năm không bằng rằm tháng Giêng.”"
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "“Đồng bộ thông tin” là gì"
+msgstr "“Đồng bộ thông tin” là gì"
+
 #: src/lib/festivals.ts
 msgid "“Dù ai đi ngược về xuôi…” — ngày nghỉ lễ."
 msgstr "“Dù ai đi ngược về xuôi…” — ngày nghỉ lễ."
@@ -491,7 +495,6 @@ msgstr "{0} · video hướng dẫn"
 #. placeholder {0}: c.name
 #. placeholder {0}: clan.name
 #. placeholder {1}: c.person_count
-#. placeholder {1}: c.person_count ?? 0
 #. placeholder {1}: clan.person_count ?? 0
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
@@ -1384,8 +1387,8 @@ msgid "AI chỉ làm việc trong dòng họ này, không vượt quá vai trò 
 msgstr "AI chỉ làm việc trong dòng họ này, không vượt quá vai trò của bạn. Bạn thu hồi được bất cứ lúc nào ở Công cụ & Quản trị → Kết nối AI."
 
 #: src/features/community-tree/CommunityTreePage.tsx
-msgid "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Người còn sống và nội dung bị ẩn không hiện với khách."
-msgstr "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Người còn sống và nội dung bị ẩn không hiện với khách."
+msgid "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai."
+msgstr "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai."
 
 #: src/components/ApiTokenPanels.tsx
 msgid "AI đang dùng token này sẽ bị chặn ngay."
@@ -1398,6 +1401,10 @@ msgstr "Ai đó"
 #: src/components/apiTokenMeta.ts
 msgid "AI gửi thêm/sửa/ghi chú vào hàng chờ Đóng góp. Chỉ ghi vào gia phả khi admin dòng họ duyệt."
 msgstr "AI gửi thêm/sửa/ghi chú vào hàng chờ Đóng góp. Chỉ ghi vào gia phả khi admin dòng họ duyệt."
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Ai hiện, ai ẩn"
+msgstr "Ai hiện, ai ẩn"
 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "AI làm việc trên mọi dòng họ và các chức năng quản trị, chỉ khi bạn còn là admin hệ thống. Lệnh nguy hiểm buộc xác nhận kèm lý do, mọi lệnh được ghi nhật ký. Thu hồi ở Quản trị → Kết nối AI."
@@ -1527,6 +1534,11 @@ msgstr "Ẩn mảnh"
 msgid "Ẩn menu"
 msgstr "Ẩn menu"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Ẩn năm sinh"
+msgstr "Ẩn năm sinh"
+
 #: src/components/GedcomButtons.tsx
 msgid "Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho người ngoài dòng họ)"
 msgstr "Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho người ngoài dòng họ)"
@@ -1534,6 +1546,11 @@ msgstr "Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi g
 #: src/pages/clan/ClanFund.tsx
 msgid "Ẩn nhật ký thay đổi"
 msgstr "Ẩn nhật ký thay đổi"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Ẩn nơi sinh"
+msgstr "Ẩn nơi sinh"
 
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
@@ -2133,11 +2150,16 @@ msgstr "Bạn cần có quyền thêm và đồng ý quy định ở đầu tran
 msgid "Bạn cần đăng nhập (với tài khoản admin của dòng họ bên này) để xác nhận liên kết."
 msgstr "Bạn cần đăng nhập (với tài khoản admin của dòng họ bên này) để xác nhận liên kết."
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Bạn cần đăng nhập để đóng góp."
+msgstr "Bạn cần đăng nhập để đóng góp."
+
 #: src/features/community-tree/api.ts
 msgid "Bạn cần đăng nhập."
 msgstr "Bạn cần đăng nhập."
 
 #: src/features/community-tree/api.ts
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 msgstr "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 
@@ -2175,8 +2197,8 @@ msgid "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể 
 msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ."
 
 #: src/features/community-tree/ImportClanPanel.tsx
-msgid "Bạn chưa có dòng họ công khai nào. Bật công khai và hiện cây ở phần Chia sẻ của dòng họ trước."
-msgstr "Bạn chưa có dòng họ công khai nào. Bật công khai và hiện cây ở phần Chia sẻ của dòng họ trước."
+msgid "Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai."
+msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai."
 
 #: src/pages/MyFeedback.tsx
 msgid "Bạn chưa gửi góp ý nào"
@@ -2881,6 +2903,10 @@ msgstr "Bước {0} trên {total}"
 msgid "Bước 1: tick chọn những người cần in thẻ QR ở danh sách bên dưới. Bước 2: bấm “Xuất PDF” khi nút hiện ra."
 msgstr "Bước 1: tick chọn những người cần in thẻ QR ở danh sách bên dưới. Bước 2: bấm “Xuất PDF” khi nút hiện ra."
 
+#: src/features/community-tree/onboarding.ts
+msgid "Bước này dùng lựa chọn trong Cài đặt dòng họ › Đại gia phả. Mặc định chỉ thêm người đã mất."
+msgstr "Bước này dùng lựa chọn trong Cài đặt dòng họ › Đại gia phả. Mặc định chỉ thêm người đã mất."
+
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Cả cây"
 msgstr "Cả cây"
@@ -3102,6 +3128,10 @@ msgstr "Cách góp"
 msgid "Cách hiển thị"
 msgstr "Cách hiển thị"
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Cách hoạt động: thêm, ẩn / hiện, đồng bộ"
+msgstr "Cách hoạt động: thêm, ẩn / hiện, đồng bộ"
+
 #: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Cách liên lạc lại (tuỳ chọn)"
@@ -3172,6 +3202,10 @@ msgstr "Cài đặt & nội dung"
 #: src/pages/clan/Settings.tsx
 msgid "Cài đặt dòng họ"
 msgstr "Cài đặt dòng họ"
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Cài đặt dòng họ › Đại gia phả"
+msgstr "Cài đặt dòng họ › Đại gia phả"
 
 #: src/lib/pageTitle.ts
 msgid "Cài đặt nền tảng"
@@ -3343,6 +3377,10 @@ msgstr "Cập nhật lúc {0}"
 #: src/pages/Changelog.tsx
 msgid "Cập nhật mới"
 msgstr "Cập nhật mới"
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Cập nhật những hồ sơ đã đưa lên theo danh bạ mới nhất (tên, năm, nơi sinh). Không thêm người mới."
+msgstr "Cập nhật những hồ sơ đã đưa lên theo danh bạ mới nhất (tên, năm, nơi sinh). Không thêm người mới."
 
 #: src/components/GedcomImport.tsx
 msgid "Cập nhật theo tệp: tệp thắng khi có giá trị, không xoá gì"
@@ -3877,10 +3915,6 @@ msgstr "Chỉ đọc"
 msgid "Chỉ dòng họ công khai (đang bật hiện cây ở trang công khai) mới thêm vào được."
 msgstr "Chỉ dòng họ công khai (đang bật hiện cây ở trang công khai) mới thêm vào được."
 
-#: src/features/community-tree/ImportClanPanel.tsx
-msgid "Chỉ dòng họ công khai (đang hiện cây ở trang công khai) mới thêm vào được. Người được sao chép sang Đại gia phả với mã mới; người còn sống không được đưa sang. Tên, năm sinh – mất và nơi sinh được cập nhật theo danh bạ dòng họ mỗi đêm. Quan hệ cha mẹ, vợ chồng được chụp một lần; dòng họ thêm người mới thì bấm “Thêm vào” lại để thêm."
-msgstr "Chỉ dòng họ công khai (đang hiện cây ở trang công khai) mới thêm vào được. Người được sao chép sang Đại gia phả với mã mới; người còn sống không được đưa sang. Tên, năm sinh – mất và nơi sinh được cập nhật theo danh bạ dòng họ mỗi đêm. Quan hệ cha mẹ, vợ chồng được chụp một lần; dòng họ thêm người mới thì bấm “Thêm vào” lại để thêm."
-
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 msgid "Chỉ đường"
@@ -4015,13 +4049,17 @@ msgstr "Chỉ số người theo tỉnh — không lộ địa chỉ hay tên."
 msgid "Chỉ thành viên được mời xem được."
 msgstr "Chỉ thành viên được mời xem được."
 
-#: src/features/community-tree/onboarding.ts
-msgid "Chỉ thêm được dòng họ công khai đang hiện cây. Người còn sống sẽ được giữ lại trong gia phả của bạn."
-msgstr "Chỉ thêm được dòng họ công khai đang hiện cây. Người còn sống sẽ được giữ lại trong gia phả của bạn."
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Chỉ thêm được dòng họ công khai đang hiện cây."
+msgstr "Chỉ thêm được dòng họ công khai đang hiện cây."
 
 #: src/features/community-tree/onboarding.ts
 msgid "Chỉ thêm người có nguồn rõ ràng, ví dụ gia phả giấy, bia mộ hoặc lời kể của người thân."
 msgstr "Chỉ thêm người có nguồn rõ ràng, ví dụ gia phả giấy, bia mộ hoặc lời kể của người thân."
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Chỉ thêm người đã mất."
+msgstr "Chỉ thêm người đã mất."
 
 #: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
@@ -5552,6 +5590,10 @@ msgstr "Có thể khôi phục từ nhật ký."
 msgid "Có thể là cùng một người"
 msgstr "Có thể là cùng một người"
 
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Có thêm người còn sống"
+msgstr "Có thêm người còn sống"
+
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaces.tsx
 msgid "Có vị trí"
@@ -6182,21 +6224,24 @@ msgstr "Đã đổi tên hiển thị"
 msgid "Đã đóng"
 msgstr "Đã đóng"
 
-#. placeholder {0}: r.updated
-#. placeholder {1}: r.retired
-#: src/features/community-tree/ImportClanPanel.tsx
-msgid "Đã đồng bộ: {0} cập nhật, {1} đã rút khỏi danh bạ."
-msgstr "Đã đồng bộ: {0} cập nhật, {1} đã rút khỏi danh bạ."
-
 #. placeholder {0}: r.inserted
 #. placeholder {1}: r.updated
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đã đồng bộ: {0} tập mới, {1} tập cập nhật"
 msgstr "Đã đồng bộ: {0} tập mới, {1} tập cập nhật"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Đã đồng bộ: {updated} cập nhật, {retired} đã rút khỏi danh bạ, {hidden} đã ẩn."
+msgstr "Đã đồng bộ: {updated} cập nhật, {retired} đã rút khỏi danh bạ, {hidden} đã ẩn."
+
 #: src/pages/clan/Memories.tsx
 msgid "Đã đóng câu hỏi"
 msgstr "Đã đóng câu hỏi"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đã đưa hồ sơ của dòng họ lên Đại gia phả."
+msgstr "Đã đưa hồ sơ của dòng họ lên Đại gia phả."
 
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/pages/clan/Memories.tsx
@@ -6521,6 +6566,14 @@ msgstr "Đã lưu dòng họ demo."
 msgid "Đã lưu loại dòng họ"
 msgstr "Đã lưu loại dòng họ"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đã lưu lựa chọn công khai và thêm {imported} người vào Đại gia phả."
+msgstr "Đã lưu lựa chọn công khai và thêm {imported} người vào Đại gia phả."
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đã lưu lựa chọn công khai."
+msgstr "Đã lưu lựa chọn công khai."
+
 #: src/pages/clan/EditPerson.tsx
 msgid "Đã lưu nhưng chưa gắn được một số quan hệ"
 msgstr "Đã lưu nhưng chưa gắn được một số quan hệ"
@@ -6786,12 +6839,6 @@ msgid "Đã thêm"
 msgstr "Đã thêm"
 
 #. placeholder {0}: r.imported
-#. placeholder {1}: clan.name
-#: src/features/community-tree/ImportClanPanel.tsx
-msgid "Đã thêm {0} người của “{1}” vào Đại gia phả."
-msgstr "Đã thêm {0} người của “{1}” vào Đại gia phả."
-
-#. placeholder {0}: r.imported
 #. placeholder {0}: result.imported
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
@@ -6802,6 +6849,10 @@ msgstr "Đã thêm {0} người vào Đại gia phả."
 #: src/features/community-tree/ActivityFeed.tsx
 msgid "đã thêm {0} vào cây"
 msgstr "đã thêm {0} vào cây"
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Đã thêm {imported} người vào Đại gia phả."
+msgstr "Đã thêm {imported} người vào Đại gia phả."
 
 #. placeholder {0}: ROLE_LABEL[inviteRole]
 #: src/pages/clan/Members.tsx
@@ -7165,6 +7216,7 @@ msgstr "Đặc khu"
 msgid "Đại dịch Covid-19 (2020)"
 msgstr "Đại dịch Covid-19 (2020)"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
@@ -7367,6 +7419,7 @@ msgstr "Đang đọc…"
 msgid "Đang đổi…"
 msgstr "Đang đổi…"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang đồng bộ…"
@@ -7538,6 +7591,7 @@ msgstr "Đang loại…"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/view-edit-actions.tsx
 #: src/features/community-tree/AccountPanel.tsx
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/EditPersonPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Config.tsx
@@ -7774,6 +7828,10 @@ msgstr "Đang tải lên…"
 msgid "Đang tải lịch sử…"
 msgstr "Đang tải lịch sử…"
 
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Đang tải lựa chọn công khai…"
+msgstr "Đang tải lựa chọn công khai…"
+
 #: src/components/Pagination.tsx
 msgid "đang tải…"
 msgstr "đang tải…"
@@ -7804,6 +7862,7 @@ msgstr "đang tải…"
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/features/community-tree/ActivityFeed.tsx
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/CommunityPeople.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
@@ -8720,6 +8779,10 @@ msgstr "Đọc thông tin của người này: tiểu sử, quan hệ, ngày gi�
 msgid "Đọc tiếp"
 msgstr "Đọc tiếp"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đọc và đồng ý luật"
+msgstr "Đọc và đồng ý luật"
+
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -8941,6 +9004,7 @@ msgstr "Đồng bộ hỏng"
 msgid "Đồng bộ ngay"
 msgstr "Đồng bộ ngay"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Đồng bộ thông tin"
 msgstr "Đồng bộ thông tin"
@@ -9104,6 +9168,10 @@ msgstr "Dòng họ cho phép AI làm việc"
 msgid "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
 msgstr "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Dòng họ chưa có hồ sơ trên Đại gia phả."
+msgstr "Dòng họ chưa có hồ sơ trên Đại gia phả."
+
 #: src/components/TimelineOverviewCard.tsx
 msgid "Dòng họ chưa có mốc nào trên dòng thời gian."
 msgstr "Dòng họ chưa có mốc nào trên dòng thời gian."
@@ -9122,6 +9190,10 @@ msgstr "Dòng họ của bạn"
 #: src/lib/pageTitle.ts
 msgid "Dòng họ của tôi"
 msgstr "Dòng họ của tôi"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Dòng họ đã công khai. Hãy bật Cây gia phả & Danh bạ ở trang chia sẻ."
+msgstr "Dòng họ đã công khai. Hãy bật Cây gia phả & Danh bạ ở trang chia sẻ."
 
 #. placeholder {0}: formatBytes(HERITAGE_CLAN_QUOTA_BYTES)
 #: src/pages/clan/HeritageDetail.tsx
@@ -9298,6 +9370,10 @@ msgstr "Đưa {0} xuống"
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Đưa cả một nhánh từ bảng tính hoặc file gia phả của phần mềm khác vào cây."
 msgstr "Đưa cả một nhánh từ bảng tính hoặc file gia phả của phần mềm khác vào cây."
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đưa cả người còn sống vào Đại gia phả"
+msgstr "Đưa cả người còn sống vào Đại gia phả"
 
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/Tree.tsx
@@ -10568,6 +10644,10 @@ msgstr "Hành động: {0}"
 msgid "Hậu duệ – tổ tiên"
 msgstr "Hậu duệ – tổ tiên"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
+msgstr "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hãy đặt tên cho bố cục"
 msgstr "Hãy đặt tên cho bố cục"
@@ -10604,6 +10684,10 @@ msgstr "Hãy nhập tên / tiêu đề cho mục này."
 msgid "Hãy nhập tiêu đề cho mốc."
 msgstr "Hãy nhập tiêu đề cho mốc."
 
+#: src/features/community-tree/api.ts
+msgid "Hãy xác nhận bạn đã được người thân đồng ý."
+msgstr "Hãy xác nhận bạn đã được người thân đồng ý."
+
 #: src/components/ThemeToggle.tsx
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/HeThongPage.tsx
@@ -10615,6 +10699,10 @@ msgstr "Hệ thống"
 #: src/pages/InlawsConfirm.tsx
 msgid "Hệ thống chưa có dòng họ nào để gắn liên kết."
 msgstr "Hệ thống chưa có dòng họ nào để gắn liên kết."
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Hệ thống cũng tự đồng bộ mỗi đêm."
+msgstr "Hệ thống cũng tự đồng bộ mỗi đêm."
 
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha mẹ phải sinh trước con và không tạo vòng."
@@ -10671,6 +10759,10 @@ msgstr "Hiện {totalMatched} kết quả."
 msgid "Hiện có"
 msgstr "Hiện có"
 
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Hiện đầy đủ tên"
+msgstr "Hiện đầy đủ tên"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hiện đường nối cha–con, vợ–chồng tự động"
 msgstr "Hiện đường nối cha–con, vợ–chồng tự động"
@@ -10725,6 +10817,14 @@ msgstr "Hiện mảnh"
 #: src/components/ClanLayout.tsx
 msgid "Hiện menu"
 msgstr "Hiện menu"
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Hiện năm sinh"
+msgstr "Hiện năm sinh"
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Hiện nơi sinh"
+msgstr "Hiện nơi sinh"
 
 #: src/pages/clan/Memories.tsx
 msgid "Hiện ở trang chia sẻ"
@@ -10890,6 +10990,10 @@ msgstr "Hồ sơ đầy đủ"
 msgid "Hồ sơ đầy đủ {percent}%, {withGaps} người còn thiếu thông tin. Mở việc cần làm"
 msgstr "Hồ sơ đầy đủ {percent}%, {withGaps} người còn thiếu thông tin. Mở việc cần làm"
 
+#: src/features/community-tree/PersonViewPanel.tsx
+msgid "Hồ sơ được đồng bộ theo lựa chọn công khai của chủ dòng họ."
+msgstr "Hồ sơ được đồng bộ theo lựa chọn công khai của chủ dòng họ."
+
 #: src/pages/clan/Import.tsx
 msgid "Hồ sơ mới có chỗ chưa đầy đủ — bấm <0>Việc cần làm</0> để bổ sung dần."
 msgstr "Hồ sơ mới có chỗ chưa đầy đủ — bấm <0>Việc cần làm</0> để bổ sung dần."
@@ -10905,6 +11009,10 @@ msgstr "Hồ sơ này đang được ẩn (bạn có thể hiện lại trong �
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Hồ sơ này đang được ẩn."
 msgstr "Hồ sơ này đang được ẩn."
+
+#: src/features/community-tree/api.ts
+msgid "Hồ sơ này được quản lý trong danh bạ dòng họ."
+msgstr "Hồ sơ này được quản lý trong danh bạ dòng họ."
 
 #: src/components/ShareSectionsCard.tsx
 msgid "Hồ sơ người đã mất"
@@ -11649,6 +11757,10 @@ msgstr "Kháng chiến chống Mỹ"
 msgid "Khi ai đó đề xuất nối một người với người trong cây của bạn, bạn sẽ thấy ở đây để chấp nhận hoặc từ chối."
 msgstr "Khi ai đó đề xuất nối một người với người trong cây của bạn, bạn sẽ thấy ở đây để chấp nhận hoặc từ chối."
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Khi bấm “{addLabel}”"
+msgstr "Khi bấm “{addLabel}”"
+
 #: src/pages/Account.tsx
 msgid "Khi bật, app sẽ hỏi quyền hiện thông báo. Mỗi sáng đúng ngày giỗ / sinh nhật sẽ có nhắc xuất hiện trên điện thoại — kể cả khi app đang đóng. Bạn có thể tắt bất cứ lúc nào."
 msgstr "Khi bật, app sẽ hỏi quyền hiện thông báo. Mỗi sáng đúng ngày giỗ / sinh nhật sẽ có nhắc xuất hiện trên điện thoại — kể cả khi app đang đóng. Bạn có thể tắt bất cứ lúc nào."
@@ -11672,6 +11784,10 @@ msgstr "Khi có người thêm, sửa hoặc bình luận, bạn sẽ thấy ở
 #: src/lib/tipCatalogue.ts
 msgid "Khi nhập ngày sinh / mất, có thể bấm 'Nhập theo can-chi' để gõ 'Bính Thìn' — app sẽ tự đổi sang năm dương."
 msgstr "Khi nhập ngày sinh / mất, có thể bấm 'Nhập theo can-chi' để gõ 'Bính Thìn' — app sẽ tự đổi sang năm dương."
+
+#: src/features/community-tree/onboarding.ts
+msgid "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
+msgstr "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Khổ ảnh"
@@ -12487,9 +12603,17 @@ msgstr "Không tải được bài viết."
 msgid "Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google."
 msgstr "Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google."
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Không tải được cài đặt Đại gia phả."
+msgstr "Không tải được cài đặt Đại gia phả."
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Không tải được danh sách chia sẻ."
 msgstr "Không tải được danh sách chia sẻ."
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Không tải được danh sách dòng họ."
+msgstr "Không tải được danh sách dòng họ."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Không tải được danh sách:"
@@ -12498,6 +12622,10 @@ msgstr "Không tải được danh sách:"
 #: src/components/ErrorState.tsx
 msgid "Không tải được dữ liệu"
 msgstr "Không tải được dữ liệu"
+
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Không tải được lựa chọn công khai."
+msgstr "Không tải được lựa chọn công khai."
 
 #: src/pages/site/SiteHeritageItem.tsx
 msgid "Không tải được mục di sản."
@@ -13961,6 +14089,11 @@ msgstr "Lưu trữ"
 msgid "Lưu từ đường, tục lệ"
 msgstr "Lưu từ đường, tục lệ"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Lưu và đưa lên"
+msgstr "Lưu và đưa lên"
+
 #: src/components/McpGuidePanel.tsx
 msgid "Lưu ý an toàn"
 msgstr "Lưu ý an toàn"
@@ -14347,6 +14480,10 @@ msgstr "Mở {0}"
 #: src/lib/queries/restingPlaces.ts
 msgid "Mộ / chôn cất"
 msgstr "Mộ / chôn cất"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Mở cài đặt chia sẻ"
+msgstr "Mở cài đặt chia sẻ"
 
 #: src/components/HeaderActions.tsx
 msgid "Mở camera điện thoại, hướng vào mã QR để mở app."
@@ -15368,6 +15505,10 @@ msgstr "Nền: Rồng"
 msgid "Nét đứt"
 msgstr "Nét đứt"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người."
+msgstr "Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người."
+
 #: src/lib/tipCatalogue.ts
 msgid "Nếu đã có danh sách trong Excel, có thể nhập hàng loạt thay vì gõ từng người."
 msgstr "Nếu đã có danh sách trong Excel, có thể nhập hàng loạt thay vì gõ từng người."
@@ -15853,6 +15994,7 @@ msgstr "Người con của gia đình lên đường làm nghĩa vụ với đ�
 #: src/components/InlawFamilyCard.tsx
 #: src/components/InlawFamilyCard.tsx
 #: src/components/InlawMiniTree.tsx
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/displayText.ts
 #: src/features/community-tree/types.ts
 #: src/pages/clan/PersonDetail.tsx
@@ -15871,6 +16013,10 @@ msgstr "Người còn sống cần bậc Thành viên (đủ số đóng góp kh
 msgid "Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em."
 msgstr "Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em."
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Người còn sống: chỉ đưa lên khi dòng họ bật trong Cài đặt, và được che theo các mục đã chọn."
+msgstr "Người còn sống: chỉ đưa lên khi dòng họ bật trong Cài đặt, và được che theo các mục đã chọn."
+
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi."
 msgstr "Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi."
@@ -15887,6 +16033,10 @@ msgstr "Người còn sống: đã nhận hồ sơ. Chỉ người tạo, chính
 msgid "người còn thiếu thông tin"
 msgstr "người còn thiếu thông tin"
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Người đã có trên Đại gia phả không bị tạo trùng. Danh bạ dòng họ của bạn không thay đổi."
+msgstr "Người đã có trên Đại gia phả không bị tạo trùng. Danh bạ dòng họ của bạn không thay đổi."
+
 #: src/pages/clan/ImportGedcom.tsx
 msgid "Người đã có trong dòng họ (cùng mã định danh) mặc định được bỏ qua, không bị ghi đè. Bạn có thể chọn bổ sung ô còn trống hoặc cập nhật theo tệp."
 msgstr "Người đã có trong dòng họ (cùng mã định danh) mặc định được bỏ qua, không bị ghi đè. Bạn có thể chọn bổ sung ô còn trống hoặc cập nhật theo tệp."
@@ -15894,6 +16044,10 @@ msgstr "Người đã có trong dòng họ (cùng mã định danh) mặc địn
 #: src/components/GedcomImport.tsx
 msgid "người đã có trong dòng họ."
 msgstr "người đã có trong dòng họ."
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Người đã mất: hiện đầy đủ cho mọi người, kể cả khách."
+msgstr "Người đã mất: hiện đầy đủ cho mọi người, kể cả khách."
 
 #: src/components/ClanFormFields.tsx
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
@@ -16148,6 +16302,10 @@ msgstr "Người thân"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Người trẻ"
 msgstr "Người trẻ"
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Người trong danh bạ (đủ họ tên và giới tính) được sao lên Đại gia phả, kèm quan hệ cha mẹ, vợ chồng."
+msgstr "Người trong danh bạ (đủ họ tên và giới tính) được sao lên Đại gia phả, kèm quan hệ cha mẹ, vợ chồng."
 
 #: src/components/ClanFormFields.tsx
 #: src/components/PublicSharingCard.tsx
@@ -17695,6 +17853,10 @@ msgstr "Sau khi thu hồi, không bên nào còn thấy link này. Có thể t�
 msgid "Sau khi xoá, lần cron tới (mặc định mỗi tối) sẽ thử gửi lại sự kiện này."
 msgstr "Sau khi xoá, lần cron tới (mặc định mỗi tối) sẽ thử gửi lại sự kiện này."
 
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Sau này danh bạ có người mới, bấm lại nút này để đưa họ lên."
+msgstr "Sau này danh bạ có người mới, bấm lại nút này để đưa họ lên."
+
 #. placeholder {0}: view.tree.parents.length
 #. placeholder {1}: view.tree.spouses.length
 #: src/features/community-tree/ImportFilePanel.tsx
@@ -18347,12 +18509,17 @@ msgid "Tài khoản của bạn chỉ được xem"
 msgstr "Tài khoản của bạn chỉ được xem"
 
 #: src/features/community-tree/api.ts
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Tài khoản của bạn đang bị chặn đóng góp vào Đại gia phả."
 msgstr "Tài khoản của bạn đang bị chặn đóng góp vào Đại gia phả."
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Tài khoản của bạn đang bị giới hạn"
 msgstr "Tài khoản của bạn đang bị giới hạn"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Tài khoản của bạn đang bị giới hạn quyền đóng góp vào Đại gia phả."
+msgstr "Tài khoản của bạn đang bị giới hạn quyền đóng góp vào Đại gia phả."
 
 #: src/features/community-tree/api.ts
 msgid "Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được."
@@ -18849,6 +19016,10 @@ msgstr "Tắt linh vật"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Tắt nền"
 msgstr "Tắt nền"
+
+#: src/features/community-tree/ClanShareHelp.tsx
+msgid "Tắt người còn sống rồi lưu: hồ sơ của họ bị ẩn. Chuyển dòng họ sang riêng tư hoặc tắt hiện cây: ẩn toàn bộ."
+msgstr "Tắt người còn sống rồi lưu: hồ sơ của họ bị ẩn. Chuyển dòng họ sang riêng tư hoặc tắt hiện cây: ẩn toàn bộ."
 
 #: src/lib/festivals.ts
 msgid "Tất niên · Giao thừa"
@@ -19716,6 +19887,7 @@ msgid "Thêm từ gia phả của tôi"
 msgstr "Thêm từ gia phả của tôi"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
 msgid "Thêm vào"
 msgstr "Thêm vào"
 
@@ -20187,10 +20359,6 @@ msgstr "Thông tin mốc"
 msgid "Thông tin người"
 msgstr "Thông tin người"
 
-#: src/features/community-tree/onboarding.ts
-msgid "Thông tin người còn sống chỉ người nhà có quyền mới xem được."
-msgstr "Thông tin người còn sống chỉ người nhà có quyền mới xem được."
-
 #: src/pages/site/SiteNotices.tsx
 msgid "Thông tin nhạy cảm đã được ẩn"
 msgstr "Thông tin nhạy cảm đã được ẩn"
@@ -20373,6 +20541,9 @@ msgid "Thu hồi token \"{0}\"?"
 msgstr "Thu hồi token \"{0}\"?"
 
 #: src/components/ErrorState.tsx
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"
 msgstr "Thử lại"
@@ -21400,6 +21571,10 @@ msgstr "Tôi đã đọc và đồng ý"
 #: src/pages/Signup.tsx
 msgid "Tôi đã đọc và đồng ý với"
 msgstr "Tôi đã đọc và đồng ý với"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Tôi đã được người thân đồng ý công khai thông tin trên Đại gia phả."
+msgstr "Tôi đã được người thân đồng ý công khai thông tin trên Đại gia phả."
 
 #: src/lib/tree/canvasModel.ts
 msgid "Tối giản"
@@ -22883,6 +23058,14 @@ msgstr "Viết bình luận…"
 msgid "Viết câu trả lời bên dưới. Trên điện thoại: bấm biểu tượng 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ."
 msgstr "Viết câu trả lời bên dưới. Trên điện thoại: bấm biểu tượng 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ."
 
+#: src/features/community-tree/ImportClanPanel.tsx
+msgid "Viết tắt tên"
+msgstr "Viết tắt tên"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Viết tắt tên (ví dụ: Huỳnh V. H.)"
+msgstr "Viết tắt tên (ví dụ: Huỳnh V. H.)"
+
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/ThongBaoPage.tsx
 msgid "Viết thông báo hiện cho toàn bộ người dùng."
@@ -23429,6 +23612,10 @@ msgstr "Xem thêm {0} cặp"
 #: src/components/TodayHubCard.tsx
 msgid "Xem thêm {0} sự kiện →"
 msgstr "Xem thêm {0} sự kiện →"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Xem thông báo trên Đại gia phả"
+msgstr "Xem thông báo trên Đại gia phả"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Xem thống kê và kiểm tra dữ liệu"

@@ -110,6 +110,7 @@ export function PublicSharingCard({
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: queryKeys.clan(clan.id, userId) });
       await qc.invalidateQueries({ queryKey: ["share-sections", clan.id] });
+      await qc.invalidateQueries({ queryKey: ["community", "importable-clans"] });
       // Đổi chế độ Riêng tư / Công khai phải làm mới mọi danh sách dòng họ (Của tôi, Cộng đồng, Quản trị).
       await qc.invalidateQueries({
         predicate: (q) =>
@@ -123,7 +124,7 @@ export function PublicSharingCard({
   });
 
   return (
-    <Card>
+    <Card id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
       <CardHeader>
         <CardTitle>{t`Trang chia sẻ & người xem công khai`}</CardTitle>
         <CardDescription>

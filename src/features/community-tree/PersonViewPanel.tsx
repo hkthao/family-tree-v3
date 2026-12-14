@@ -83,9 +83,11 @@ export function PersonViewPanel({
   const trustedUp = myTier === "trusted" || myTier === "moderator";
   const memberUp = myTier !== "new";
   const mine = person?.mine === true;
+  const livingFromClan = !!person?.is_living && !!person.origin_clan;
   const canEdit =
     !restricted &&
     !!person &&
+    !livingFromClan &&
     !person.hidden &&
     (person.locked ? trustedUp : mine || memberUp);
 
@@ -123,9 +125,11 @@ export function PersonViewPanel({
 
           {person.is_living && (
             <Callout tone="info">
-              {person.claimed
-                ? t`Người còn sống: đã nhận hồ sơ. Chỉ người tạo, chính họ và người điều hành thấy đầy đủ.`
-                : t`Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi.`}
+              {livingFromClan
+                ? t`Hồ sơ được đồng bộ theo lựa chọn công khai của chủ dòng họ.`
+                : person.claimed
+                  ? t`Người còn sống: đã nhận hồ sơ. Chỉ người tạo, chính họ và người điều hành thấy đầy đủ.`
+                  : t`Người còn sống: chỉ người tạo và người điều hành thấy đầy đủ. Người này có thể nhận hồ sơ bằng mã do người tạo gửi.`}
             </Callout>
           )}
           {person.hidden && (
@@ -141,7 +145,7 @@ export function PersonViewPanel({
             </Callout>
           )}
 
-          {!person.hidden && !restricted && (
+          {!person.hidden && !restricted && !livingFromClan && (
             <DuplicatesSection
               person={person}
               canMerge={trustedUp}
@@ -150,11 +154,13 @@ export function PersonViewPanel({
             />
           )}
 
-          <PersonHistory
-            personId={person.id}
-            myTier={myTier}
-            locked={person.locked === true}
-          />
+          {!livingFromClan && (
+            <PersonHistory
+              personId={person.id}
+              myTier={myTier}
+              locked={person.locked === true}
+            />
+          )}
 
           <PersonComments
             personId={person.id}
@@ -229,7 +235,7 @@ export function PersonViewPanel({
                       : t`Khoá dữ kiện (cần có nguồn)`}
                   </Button>
                 )}
-                {mine && person.is_living && !person.claimed && (
+                {mine && person.is_living && !livingFromClan && !person.claimed && (
                   <Button
                     variant="outline"
                     className="h-11 w-full justify-start"

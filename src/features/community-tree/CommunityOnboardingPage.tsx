@@ -8,9 +8,9 @@ import { useToast } from "@/components/Toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useOnboarding } from "@/lib/onboarding/useOnboarding";
 
-import { communityErrorText, getStatus, importClan } from "./api";
+import { communityErrorText, importClan } from "./api";
 import { communityOnboarding } from "./onboarding";
-import { COMMUNITY_QUERY } from "./queryOptions";
+import { communityStatusQuery } from "./queryOptions";
 
 const TREE_PATH = "/dai-gia-pha";
 
@@ -20,11 +20,7 @@ export default function CommunityOnboardingPage() {
   const qc = useQueryClient();
   const toast = useToast();
   const { finish, skip } = useOnboarding(communityOnboarding);
-  const status = useQuery({
-    queryKey: ["community", "status"],
-    queryFn: getStatus,
-    ...COMMUNITY_QUERY,
-  });
+  const status = useQuery(communityStatusQuery(user?.id));
   const signedIn = !!status.data?.signed_in || !!user;
   const mayWrite =
     !!status.data?.signed_in &&

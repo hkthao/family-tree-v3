@@ -445,6 +445,17 @@ describe("rootEraData — trục thời đại", () => {
     expect(isEraId("llq")).toBe(false);
   });
 
+  it("vợ chồng cùng là đầu nhánh chỉ treo một người, kẻo cả nhánh bị vẽ hai lần", () => {
+    const couple = {
+      ...win,
+      persons: [...win.persons, person("cha"), person("me", "F")],
+      spouses: [...win.spouses, { a_id: "cha", b_id: "me" }],
+    };
+    const d = rootEraData(couple, "llq", [era("trinh", 1545, ["cha", "me"])]);
+    expect(d.find((x) => x.id === "era:trinh")!.rels.children).toEqual(["cha"]);
+    expect(d.find((x) => x.id === "me")!.rels.parents).toEqual([]);
+  });
+
   it("nút thời đại đánh dấu is_era + unlinked và ghi số đầu nhánh chưa hiện", () => {
     const d = rootEraData(win, "llq", [era("tran", 1225, ["a"], 40)]);
     const e = d.find((x) => x.id === "era:tran")!;
