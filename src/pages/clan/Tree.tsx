@@ -508,12 +508,13 @@ export default function Tree() {
     const svg = root.querySelector("svg.main_svg") as SVGSVGElement | null;
     if (!svg) return;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const zoomObj =
-      (svg as any).__zoomObj || (svg.parentElement as any | null)?.__zoomObj;
-    if (!zoomObj) return;
+    // Gọi trên đúng phần tử đang giữ trạng thái zoom (svg hoặc khung bao), kẻo mức phóng bị reset về 1.
+    const zoomHost = (svg as any).__zoomObj ? svg : svg.parentElement;
+    const zoomObj = (zoomHost as any | null)?.__zoomObj;
+    if (!zoomHost || !zoomObj) return;
     const { select } = await import("d3-selection");
     await import("d3-transition");
-    select(svg as Element)
+    select(zoomHost as Element)
       .transition()
       .duration(200)
       .call(zoomObj.scaleBy, factor);

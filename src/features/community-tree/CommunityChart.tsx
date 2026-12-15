@@ -172,14 +172,14 @@ export function CommunityChart({
   async function zoomBy(factor: number) {
     userMovedRef.current = true;
     const svg = ref.current?.querySelector<ZoomHost>("svg.main_svg");
-    const zoomObj = (svg?.__zoomObj ??
-      (svg?.parentElement as ZoomHost | null)?.__zoomObj) as
-      { scaleBy: unknown } | undefined;
-    if (!svg || !zoomObj) return;
+    // Trạng thái zoom nằm trên phần tử giữ __zoomObj (svg hoặc khung bao); gọi nhầm phần tử thì mức phóng bị reset về 1.
+    const host = svg?.__zoomObj ? svg : (svg?.parentElement as ZoomHost | null);
+    const zoomObj = host?.__zoomObj as { scaleBy: unknown } | undefined;
+    if (!host || !zoomObj) return;
     const { select } = await import("d3-selection");
     await import("d3-transition");
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (select(svg as Element) as any)
+    (select(host as Element) as any)
       .transition()
       .duration(200)
       .call(zoomObj.scaleBy, factor);

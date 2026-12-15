@@ -34,14 +34,17 @@ export async function disableDoubleTapZoom(node: HTMLElement) {
 /** Dời khung nhìn một đoạn theo toạ độ cây (không đổi mức phóng). */
 export async function panBy(node: HTMLElement, dx: number, dy: number) {
   const svg = node.querySelector<ZoomHost>("svg.main_svg");
-  const zoomObj = (svg?.__zoomObj ??
-    (svg?.parentElement as ZoomHost | null)?.__zoomObj) as
-    { translateBy: unknown } | undefined;
-  if (!svg || !zoomObj || (!dx && !dy)) return;
+  // Hành vi zoom gắn trên svg (cây dòng họ) hoặc trên khung bao svg (cây Đại gia phả). PHẢI gọi translateBy trên đúng phần tử
+  // đang giữ trạng thái zoom: gọi nhầm trên svg trong khi trạng thái nằm ở khung bao thì d3 coi như chưa phóng gì (k = 1) và
+  // cây nhảy về mức phóng gốc mỗi lần mở / thu nhánh.
+  const parent = svg?.parentElement as ZoomHost | null;
+  const host = svg?.__zoomObj ? svg : parent;
+  const zoomObj = (host?.__zoomObj) as { translateBy: unknown } | undefined;
+  if (!host || !zoomObj || (!dx && !dy)) return;
   const { select } = await import("d3-selection");
   await import("d3-transition");
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (select(svg) as any)
+  (select(host) as any)
     .transition()
     .duration(200)
     .call(zoomObj.translateBy, dx, dy);
