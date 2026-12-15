@@ -76,11 +76,8 @@ export function HistoricalClansSection({
   });
   const [page, setPage] = useState(1);
   useEffect(() => setPage(1), [search, sort, category]);
-  if (isLoading) return <LoadingState />;
-  if (!data) return null;
-
   const needle = unaccent(search.trim());
-  const rows = data
+  const rows = (data ?? [])
     .filter(
       (d) =>
         (!category || d.historical_category === category) &&
@@ -118,6 +115,9 @@ export function HistoricalClansSection({
     staleTime: 5 * 60_000,
   });
   const stats = statsQ.data;
+  // Hook ở trên phải chạy ở MỌI lần vẽ, nên chỉ trả sớm sau khi đã gọi hết.
+  if (isLoading) return <LoadingState />;
+  if (!data) return null;
 
   return (
     <section aria-label={t`Lịch sử`} className="space-y-3">
