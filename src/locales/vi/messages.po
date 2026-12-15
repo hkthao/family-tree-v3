@@ -2192,6 +2192,10 @@ msgstr "Bạn chưa chọn ảnh"
 msgid "Bạn chưa có ảnh avatar"
 msgstr "Bạn chưa có ảnh avatar"
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Bạn chưa có dòng họ công khai đang hiện cây."
+msgstr "Bạn chưa có dòng họ công khai đang hiện cây."
+
 #: src/features/community-tree/onboarding.ts
 msgid "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ."
 msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ."
@@ -3262,6 +3266,10 @@ msgstr "Căn chỉnh: dồn thẻ cùng hàng, bám lưới"
 #: src/pages/admin/Health.tsx
 msgid "Cần chú ý"
 msgstr "Cần chú ý"
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Căn cứ lời khai"
+msgstr "Căn cứ lời khai"
 
 #: src/components/ContributeDialog.tsx
 msgid "Cần email/sđt liên hệ hoặc ghi chú"
@@ -4378,6 +4386,7 @@ msgid "Chọn dòng họ muốn thêm vào"
 msgstr "Chọn dòng họ muốn thêm vào"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 msgid "Chọn dòng họ…"
 msgstr "Chọn dòng họ…"
 
@@ -5844,6 +5853,10 @@ msgstr "công khai"
 msgid "Công khai"
 msgstr "Công khai"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Công khai lời khai"
+msgstr "Công khai lời khai"
+
 #: src/lib/tree/canvasModel.ts
 msgid "Cong nét đứt"
 msgstr "Cong nét đứt"
@@ -6166,6 +6179,12 @@ msgstr "Đã có trên canvas — thả để dời tới chỗ mới"
 msgid "Đã có vợ/chồng và đủ tuổi (30+) nhưng chưa ghi con — nhiều khả năng còn thiếu."
 msgstr "Đã có vợ/chồng và đủ tuổi (30+) nhưng chưa ghi con — nhiều khả năng còn thiếu."
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Đã công khai lời khai hậu duệ."
+msgstr "Đã công khai lời khai hậu duệ."
+
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Đã đăng"
 msgstr "Đã đăng"
@@ -6314,6 +6333,10 @@ msgstr "Đã giới hạn tài khoản 7 ngày."
 #: src/components/PersonRelationsPanel.tsx
 msgid "Đã gỡ liên kết"
 msgstr "Đã gỡ liên kết"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đã gỡ lời khai hậu duệ."
+msgstr "Đã gỡ lời khai hậu duệ."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Đã gỡ thiệp"
@@ -7868,6 +7891,7 @@ msgstr "đang tải…"
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ContributorPanel.tsx
+#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/LinkProposalsList.tsx
 #: src/features/community-tree/ModerationPanel.tsx
@@ -9180,6 +9204,10 @@ msgstr "Dòng họ chưa có mốc nào trên dòng thời gian."
 msgid "Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn sống được ẩn."
 msgstr "Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn sống được ẩn."
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Dòng họ công khai nhận lời khai"
+msgstr "Dòng họ công khai nhận lời khai"
+
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
 #: src/pages/InlawsConfirm.tsx
@@ -9254,6 +9282,10 @@ msgstr "Dòng họ thường"
 #: src/lib/timeline/templates.ts
 msgid "Dòng họ tổ chức lễ lớn, con cháu về dự đông đủ."
 msgstr "Dòng họ tổ chức lễ lớn, con cháu về dự đông đủ."
+
+#: src/features/community-tree/DescentClaimDetails.tsx
+msgid "Dòng họ tự khai là hậu duệ"
+msgstr "Dòng họ tự khai là hậu duệ"
 
 #: src/components/AppDrawer.tsx
 #: src/components/AppHeader.tsx
@@ -9660,6 +9692,10 @@ msgstr "Ghi âm"
 msgid "Ghi âm kể chuyện"
 msgstr "Ghi âm kể chuyện"
 
+#: src/features/community-tree/api.ts
+msgid "Ghi căn cứ (tối đa 500 ký tự) và số đời thất truyền từ 1 đến 999 nếu biết."
+msgstr "Ghi căn cứ (tối đa 500 ký tự) và số đời thất truyền từ 1 đến 999 nếu biết."
+
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
 #: src/components/PersonFactsCard.tsx
@@ -9842,6 +9878,10 @@ msgstr "Gia phả dòng họ"
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Gia phả giấy, bia mộ, lời kể của ai…"
 msgstr "Gia phả giấy, bia mộ, lời kể của ai…"
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Gia phả giấy, bia, sắc phong hoặc truyền khẩu…"
+msgstr "Gia phả giấy, bia, sắc phong hoặc truyền khẩu…"
 
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…"
@@ -10205,6 +10245,10 @@ msgstr "Gõ ít nhất 2 ký tự để tìm người trong cây, bài viết, d
 msgid "Gõ ít nhất 2 ký tự để tìm theo tên."
 msgstr "Gõ ít nhất 2 ký tự để tìm theo tên."
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Gõ ít nhất 2 ký tự để tìm vị tổ"
+msgstr "Gõ ít nhất 2 ký tự để tìm vị tổ"
+
 #: src/components/GlobalSearch.tsx
 msgid "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
 msgstr "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
@@ -10226,6 +10270,10 @@ msgstr "Gỡ liên kết vợ/chồng với {0}?"
 #: src/components/RelationshipGroup.tsx
 msgid "Gỡ liên kết với {0}"
 msgstr "Gỡ liên kết với {0}"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Gỡ lời khai"
+msgstr "Gỡ lời khai"
 
 #: src/components/ui/date-picker.tsx
 msgid "Gõ năm"
@@ -10643,6 +10691,10 @@ msgstr "Hành động: {0}"
 #: src/lib/queries/person-links.ts
 msgid "Hậu duệ – tổ tiên"
 msgstr "Hậu duệ – tổ tiên"
+
+#: src/features/community-tree/descentClaims.ts
+msgid "Hậu duệ cụ {ancestorName}"
+msgstr "Hậu duệ cụ {ancestorName}"
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
@@ -11744,6 +11796,10 @@ msgstr "Khách gửi qua link luôn chờ duyệt cho tới khi đã được du
 msgid "Khách qua link"
 msgstr "Khách qua link"
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Khai hậu duệ của một vị tổ (không bắt buộc)"
+msgstr "Khai hậu duệ của một vị tổ (không bắt buộc)"
+
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Khám phá"
@@ -12623,6 +12679,10 @@ msgstr "Không tải được danh sách:"
 msgid "Không tải được dữ liệu"
 msgstr "Không tải được dữ liệu"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Không tải được lời khai hậu duệ."
+msgstr "Không tải được lời khai hậu duệ."
+
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Không tải được lựa chọn công khai."
 msgstr "Không tải được lựa chọn công khai."
@@ -12864,6 +12924,10 @@ msgstr "Không tìm thấy thiệp này (có thể đã bị xoá hoặc hết h
 #: src/pages/AnnouncementDetail.tsx
 msgid "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
 msgstr "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Không tìm thấy vị tổ phù hợp."
+msgstr "Không tìm thấy vị tổ phù hợp."
 
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -13899,6 +13963,15 @@ msgstr "Lời chúc gợi ý"
 msgid "Lời kêu gọi"
 msgstr "Lời kêu gọi"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Lời khai đang ẩn trên cây."
+msgstr "Lời khai đang ẩn trên cây."
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/DescentClaimDetails.tsx
+msgid "Lời khai hậu duệ"
+msgstr "Lời khai hậu duệ"
+
 #: src/pages/Account.tsx
 msgid "Lỗi khi test"
 msgstr "Lỗi khi test"
@@ -14093,6 +14166,12 @@ msgstr "Lưu từ đường, tục lệ"
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Lưu và đưa lên"
 msgstr "Lưu và đưa lên"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Lưu vị tổ sẽ thay thế lời khai hiện tại."
+msgstr "Lưu vị tổ sẽ thay thế lời khai hiện tại."
 
 #: src/components/McpGuidePanel.tsx
 msgid "Lưu ý an toàn"
@@ -15504,6 +15583,10 @@ msgstr "Nền: Rồng"
 #: src/lib/tree/canvasModel.ts
 msgid "Nét đứt"
 msgstr "Nét đứt"
+
+#: src/features/community-tree/CommunityChart.tsx
+msgid "Nét đứt tím là lời tự khai của dòng họ về vị tổ, chưa được kiểm chứng."
+msgstr "Nét đứt tím là lời tự khai của dòng họ về vị tổ, chưa được kiểm chứng."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người."
@@ -17999,6 +18082,10 @@ msgstr "Số đời hiển thị mặc định trên Cây gia phả"
 msgid "Số đời hiển thị quanh người làm tâm"
 msgstr "Số đời hiển thị quanh người làm tâm"
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Số đời thất truyền (nếu biết)"
+msgstr "Số đời thất truyền (nếu biết)"
+
 #: src/pages/clan/Relations.tsx
 msgid "Số đời tổ tiên trong biểu đồ quạt"
 msgstr "Số đời tổ tiên trong biểu đồ quạt"
@@ -20212,6 +20299,7 @@ msgid "Thời lượng"
 msgstr "Thời lượng"
 
 #: src/features/community-tree/toF3.ts
+#: src/features/community-tree/toF3.ts
 msgid "Thời nay"
 msgstr "Thời nay"
 
@@ -20841,6 +20929,7 @@ msgstr "Tìm đóng góp…"
 
 #: src/components/ClanPicker.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/Clans.tsx
@@ -22153,6 +22242,14 @@ msgstr "Từ đường, tục lệ, giai thoại, tư liệu — gìn giữ giá
 msgid "Từ đường, tục lệ, kỷ vật; nơi an nghỉ của các cụ."
 msgstr "Từ đường, tục lệ, kỷ vật; nơi an nghỉ của các cụ."
 
+#: src/features/community-tree/descentClaims.ts
+msgid "Tự khai"
+msgstr "Tự khai"
+
+#: src/features/community-tree/descentClaims.ts
+msgid "Tự khai · thất truyền {gap} đời"
+msgstr "Tự khai · thất truyền {gap} đời"
+
 #: src/components/GlobalSearch.tsx
 #: src/pages/site/SiteSearch.tsx
 msgid "Từ khoá tìm kiếm"
@@ -22988,6 +23085,14 @@ msgstr "Vì sao là ngày tốt?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
+
+#: src/features/community-tree/api.ts
+msgid "Vị tổ này không còn hiển thị trong dòng họ lịch sử."
+msgstr "Vị tổ này không còn hiển thị trong dòng họ lịch sử."
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Vị tổ trong dòng họ lịch sử"
+msgstr "Vị tổ trong dòng họ lịch sử"
 
 #: src/components/RestingPlaceArticle.tsx
 msgid "Vị trí chi tiết"

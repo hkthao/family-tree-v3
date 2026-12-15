@@ -56,6 +56,8 @@ import {
   setRole,
   markNotificationsRead,
 } from "./api";
+import { DescentClaimDetails, DescentClaimList } from "./DescentClaimDetails";
+import { descentProfilePath } from "./descentClaims";
 import { CommunityChart } from "./CommunityChart";
 import { CommunityPeople } from "./CommunityPeople";
 import { EraLegendList } from "./EraLegendList";
@@ -81,6 +83,7 @@ import { MergePanel } from "./MergePanel";
 import { NotificationsList } from "./NotificationsList";
 import { ReportPanel, type ReportTarget } from "./ReportPanel";
 import {
+  ERA_PREFIX,
   hiddenChildren,
   hiddenParents,
   isEraId,
@@ -191,8 +194,14 @@ export default function CommunityTreePage() {
 
   // Dữ liệu cây: dùng CHUNG với trang chỉ xem (useCommunityTree) để hai nơi luôn vẽ giống nhau.
   const onRootView = !center && view === "cay" && !q.trim();
-  const { rootId, win, viewWin, legend, f3, rootData, expanded, toggleExpand } =
+  const { claims, rootId, win, viewWin, legend, f3, rootData, expanded, toggleExpand } =
     useCommunityTree({ center, view, onRootView, tiers, enabled: ready });
+  const selectedClaim = claims?.find((claim) => claim.clan_id === sp.get("dong-ho"));
+  const closeClaim = () => {
+    const next = new URLSearchParams(sp);
+    next.delete("dong-ho");
+    setSp(next, { replace: true });
+  };
   const roles = useQuery({
     queryKey: ["community", "roles", user?.id ?? null],
     queryFn: getRoles,
@@ -618,10 +627,15 @@ export default function CommunityTreePage() {
                 roles={roles}
                 data={rootData}
                 legend={legend}
+                claims={claims}
                 focal={rootId && viewWin ? rootId : VIRTUAL_ROOT_ID}
                 onPick={(id) => {
                   // Nút thời đại là nút ảo (trục thời gian): không phải người, không có menu.
-                  if (isEraId(id)) return;
+                  if (isEraId(id)) {
+                    const claim = claims?.find((item) => id === ERA_PREFIX + item.clan_id);
+                    if (claim) setSp(descentProfilePath(claim.clan_id).slice(1));
+                    return;
+                  }
                   if (id === VIRTUAL_ROOT_ID) setRootMenu(true);
                   else setMenuId(id);
                 }}
@@ -880,7 +894,13 @@ export default function CommunityTreePage() {
         }
       />
 
+      <DescentClaimDetails claim={selectedClaim} onClose={closeClaim}
+        ancestorPath={(id) => `/dai-gia-pha?p=${id}&ct=${id}`} />
       <PersonViewPanel
+        descentClaims={viewPerson && !viewPerson.hidden ? (
+          <DescentClaimList claims={claims?.filter((claim) => claim.ancestor_id === viewPerson.id) ?? []}
+            treePath="/dai-gia-pha" onOpen={() => setViewId(null)} />
+        ) : undefined}
         person={
           viewPerson ? { ...viewPerson, role: roles?.[viewPerson.id] } : null
         }

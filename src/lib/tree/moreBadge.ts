@@ -49,6 +49,19 @@ export function applyMoreBadge(
   text.textContent = label;
   g.append(pill, text);
   if (onToggle) {
+    // Vùng bấm rộng hơn hình vẽ: trên điện thoại nút rất nhỏ khi cây thu nhỏ.
+    const hit = document.createElementNS(NS, "rect");
+    hit.setAttribute("x", String(w - pw - right - 12));
+    hit.setAttribute("y", String(h - 42));
+    hit.setAttribute("width", String(pw + 12 + right));
+    hit.setAttribute("height", "46");
+    hit.setAttribute("fill", "transparent");
+    g.prepend(hit);
+    // Cử chỉ kéo / chạm đúp của cây (d3-zoom) không được giành cú chạm vào nút.
+    g.addEventListener("touchstart", (e) => e.stopPropagation(), {
+      passive: true,
+    });
+    g.addEventListener("mousedown", (e) => e.stopPropagation());
     g.style.cursor = "pointer";
     g.setAttribute("role", "button");
     g.setAttribute(

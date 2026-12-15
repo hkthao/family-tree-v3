@@ -15,9 +15,11 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 
 import { ClanShareHelp } from "./ClanShareHelp";
-import { communityErrorText, importClan, syncClan } from "./api";
+import { communityErrorText, importClan, importClanWithDescent, syncClan } from "./api";
 import { clanCommunitySettingsPath, clanImportPreferencesQuery, importableClansQuery } from "./queryOptions";
-import type { ClanImportPreferences } from "./types";
+import { DescentClaimFields, DescentClaimToggle } from "./DescentClaimFields";
+import { descentInput, EMPTY_DESCENT_DRAFT, type DescentDraft } from "./descentClaims";
+import type { ClanImportPreferences, DescentClaimInput } from "./types";
 
 function savedSummary(preferences: ClanImportPreferences) {
   if (!preferences.include_living) return t`Chỉ thêm người đã mất.`;
@@ -40,6 +42,8 @@ export function ImportClanPanel({
 }) {
   const { user } = useAuth();
   const toast = useToast();
+  const [descent, setDescent] = useState<DescentDraft>();
+  const claimInput = descent && descentInput(descent);
   const [picked, setPicked] = useState("");
 
   const clans = useQuery({
@@ -51,23 +55,27 @@ export function ImportClanPanel({
   const preferences = useQuery(clanImportPreferencesQuery(user?.id, open ? current?.id : undefined));
 
   const action = useMutation({
-    mutationFn: async ({ id, kind }: { id: string; kind: "import" | "sync" }) => {
+    mutationFn: async ({ id, kind, claim }: { id: string; kind: "import" | "sync"; claim?: DescentClaimInput }) => {
       if (kind === "import") {
-        const { imported } = await importClan(id);
+        const { imported } = await (claim ? importClanWithDescent(id, claim) : importClan(id));
         toast.success(imported > 0
           ? t`Đã thêm ${imported} người vào Đại gia phả.`
           : t`Không có người mới để thêm.`);
+        if (claim) toast.success(t`Đã công khai lời khai hậu duệ.`);
       } else {
         const { updated, retired, hidden } = await syncClan(id);
         toast.success(t`Đã đồng bộ: ${updated} cập nhật, ${retired} đã rút khỏi danh bạ, ${hidden} đã ẩn.`);
       }
     },
-    onSuccess: onDone,
+    onSuccess: async () => {
+      setDescent(undefined);
+      await onDone();
+    },
     onError: (err) => toast.error(communityErrorText(err.message)),
   });
 
   return (
-    <SidePanel open={open} onClose={onClose} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
+    <SidePanel open={open} onClose={() => { setDescent(undefined); onClose(); }} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
       <div className="flex flex-1 flex-col space-y-4">
         <p className="text-sm text-muted-foreground">
           <Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>
@@ -92,7 +100,7 @@ export function ImportClanPanel({
               id="ct-import-clan"
               icon={<IconBuildings className="h-4 w-4" />}
               value={current?.id ?? ""}
-              onChange={setPicked}
+              onChange={(value) => { setPicked(value); setDescent(undefined); }}
               disabled={action.isPending}
               options={list.map((clan) => ({
                 value: clan.id,
@@ -111,13 +119,23 @@ export function ImportClanPanel({
             <p className="text-sm text-muted-foreground">
               {preferences.isError ? t`Không tải được lựa chọn công khai.` :
                 preferences.data ? savedSummary(preferences.data) : t`Đang tải lựa chọn công khai…`}{" "}
-              <Link to={clanCommunitySettingsPath(current.id)} onClick={onClose} className="font-medium text-primary underline">
+              <Link to={clanCommunitySettingsPath(current.id)} onClick={() => { setDescent(undefined); onClose(); }} className="font-medium text-primary underline">
                 {t`Cài đặt dòng họ › Đại gia phả`}
               </Link>
               {preferences.isError && (
                 <Button size="sm" variant="link" onClick={() => void preferences.refetch()}>{t`Thử lại`}</Button>
               )}
             </p>
+            {current.kind === "family" && (
+              <DescentClaimToggle checked={!!descent} disabled={action.isPending}
+                onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
+            )}
+            {descent && (
+              <>
+                <p className="text-sm text-muted-foreground">{t`Lưu vị tổ sẽ thay thế lời khai hiện tại.`}</p>
+                <DescentClaimFields draft={descent} onChange={setDescent} disabled={action.isPending} />
+              </>
+            )}
             <div className={PANEL_ACTIONS_CLASS}>
               <Button
                 size="sm"
@@ -130,8 +148,8 @@ export function ImportClanPanel({
               </Button>
               <Button
                 size="sm"
-                disabled={action.isPending || preferences.isFetching || !preferences.isSuccess}
-                onClick={() => action.mutate({ id: current.id, kind: "import" })}
+                disabled={action.isPending || preferences.isFetching || !preferences.isSuccess || (!!descent && !claimInput)}
+                onClick={() => action.mutate({ id: current.id, kind: "import", claim: claimInput })}
               >
                 <IconTree className="mr-1.5 h-4 w-4" />
                 {action.isPending && action.variables.kind === "import" ? t`Đang thêm vào…` : t`Thêm vào`}

@@ -20,6 +20,17 @@ export function cardPosition(
   return null;
 }
 
+/**
+ * Tắt chạm đúp / nhấp đúp để phóng to của cây (d3-zoom gắn trên khung bao svg): trên điện thoại bấm liên tiếp vào thẻ hay
+ * nút mở rộng là cây phóng to ngoài ý muốn. Vẫn phóng bằng hai ngón và nút +/−.
+ */
+export async function disableDoubleTapZoom(node: HTMLElement) {
+  const host = node.querySelector("svg.main_svg")?.parentElement;
+  if (!host) return;
+  const { select } = await import("d3-selection");
+  select(host).on("dblclick.zoom", null);
+}
+
 /** Dời khung nhìn một đoạn theo toạ độ cây (không đổi mức phóng). */
 export async function panBy(node: HTMLElement, dx: number, dy: number) {
   const svg = node.querySelector<ZoomHost>("svg.main_svg");

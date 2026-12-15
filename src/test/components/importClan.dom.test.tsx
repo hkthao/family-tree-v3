@@ -40,6 +40,10 @@ function mockCommunity({
         return { data: { include_living: includeLiving, ...masks, has_imported_people: hasImported }, error: null };
       case "community_sync_origin":
         return { data: { updated: 1, retired: 0, hidden: 0 }, error: null };
+      case "community_descent_claims_list":
+        return { data: [], error: null };
+      case "community_descent_claim_exists":
+        return { data: false, error: null };
       default:
         return { data: { imported: 1 }, error: null };
     }

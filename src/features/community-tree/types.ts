@@ -301,6 +301,8 @@ export interface CommunityEra {
   century?: string | null;
   /** Năm bắt đầu (âm = TCN); 9999 = thời nay. */
   start_year: number;
+  descent_ancestor_name?: string;
+  descent_anchor?: boolean;
   /** Tổng số đầu nhánh của thời đại (heads chỉ là một phần). */
   total: number;
   heads: Array<{
@@ -323,3 +325,26 @@ export interface ClanImportPreferences {
 
 export type ClanImportOptions = Omit<ClanImportPreferences, "include_living"> &
   ({ include_living: false } | { include_living: true; living_consent: true });
+
+export interface DescentClaimInput {
+  ancestor_id: string;
+  gap: number | null;
+  evidence: string;
+}
+
+export interface DescentClaim extends DescentClaimInput {
+  clan_id: string;
+  clan_name: string;
+  ancestor_name: string;
+  ancestor_clan_id: string;
+  ancestor_clan_name: string;
+  ancestor_clan_category: string | null;
+  ancestor_birth_year: number | null;
+}
+
+export interface DescentAncestor {
+  id: string;
+  full_name: string;
+  clan_name: string;
+  birth_year: number | null;
+}

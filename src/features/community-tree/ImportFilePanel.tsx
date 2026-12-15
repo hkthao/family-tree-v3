@@ -1,10 +1,11 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { FileDropzone } from "@/components/FileDropzone";
-import { IconDownload, IconUpload } from "@/components/icons";
+import { IconBuildings, IconDownload, IconUpload } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,11 @@ import { PanelActionBar } from "@/components/ui/form-actions";
 import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAuth } from "@/hooks/useAuth";
 
+import { DescentClaimFields, DescentClaimToggle } from "./DescentClaimFields";
+import { descentInput, EMPTY_DESCENT_DRAFT, type DescentDraft } from "./descentClaims";
+import { claimableClansQuery } from "./queryOptions";
 import { checkImportFile, communityErrorText, importFile } from "./api";
 import {
   MAX_FILE_PEOPLE,
@@ -36,6 +41,15 @@ export function ImportFilePanel({
 }) {
   const toast = useToast();
   const qc = useQueryClient();
+  const { user } = useAuth();
+  const [descent, setDescent] = useState<DescentDraft>();
+  const [clanId, setClanId] = useState("");
+  const clans = useQuery({
+    ...claimableClansQuery(user?.id),
+    enabled: open && !!descent && !!user,
+  });
+  const selectedClan = clans.data?.find((clan) => clan.id === clanId);
+  const claimInput = descent && descentInput(descent);
   const [raw, setRaw] = useState<FileTree | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -74,6 +88,8 @@ export function ImportFilePanel({
     setErrors([]);
     setAllDeceased(false);
     setSource("");
+    setDescent(undefined);
+    setClanId("");
   }
 
   async function pick(file: File) {
@@ -92,11 +108,13 @@ export function ImportFilePanel({
   }
 
   async function submit() {
-    if (!view) return;
+    if (!view || (descent && (!selectedClan || !claimInput))) return;
     setBusy(true);
     try {
-      const r = await importFile(view.tree, source.trim());
+      const r = await importFile(view.tree, source.trim(),
+        selectedClan && claimInput ? { clanId: selectedClan.id, claim: claimInput } : undefined);
       toast.success(t`Đã thêm ${r.imported} người vào Đại gia phả.`);
+      if (claimInput) toast.success(t`Đã công khai lời khai hậu duệ.`);
       qc.invalidateQueries({ queryKey: ["community"] });
       reset();
       onClose();
@@ -206,6 +224,27 @@ export function ImportFilePanel({
                 placeholder={t`Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…`}
               />
             </div>
+            <DescentClaimToggle checked={!!descent} disabled={busy}
+              onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
+            {descent && (
+              <div className="space-y-3">
+                <Label htmlFor="ct-file-clan">{t`Dòng họ công khai nhận lời khai`}</Label>
+                <FilterableSelect id="ct-file-clan" icon={<IconBuildings className="h-4 w-4" />}
+                  value={clanId} onChange={(id) => { setClanId(id); setDescent(EMPTY_DESCENT_DRAFT); }} disabled={busy || !clans.data?.length}
+                  options={(clans.data ?? []).map((clan) => ({ value: clan.id, label: clan.name }))}
+                  emptyLabel={t`Chọn dòng họ…`} filterLabel={t`Tìm dòng họ`} />
+                {clans.isError && <Callout tone="warning">{communityErrorText(clans.error.message)}</Callout>}
+                {clans.isSuccess && clans.data.length === 0 && (
+                  <p className="text-sm text-muted-foreground">{t`Bạn chưa có dòng họ công khai đang hiện cây.`}</p>
+                )}
+                {selectedClan && (
+                  <>
+                    <p className="text-sm text-muted-foreground">{t`Lưu vị tổ sẽ thay thế lời khai hiện tại.`}</p>
+                    <DescentClaimFields key={selectedClan.id} draft={descent} onChange={setDescent} disabled={busy} />
+                  </>
+                )}
+              </div>
+            )}
           </>
         )}
         <PanelActionBar>
@@ -225,7 +264,8 @@ export function ImportFilePanel({
               type="button"
               size="sm"
               disabled={
-                busy || !check || count === 0 || overQuota || !source.trim()
+                busy || !check || count === 0 || overQuota || !source.trim() ||
+                (!!descent && (!selectedClan || !claimInput))
               }
               onClick={() => void submit()}
             >

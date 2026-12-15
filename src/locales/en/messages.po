@@ -2192,6 +2192,10 @@ msgstr "You haven't chosen a photo"
 msgid "Bạn chưa có ảnh avatar"
 msgstr "You don't have an avatar photo yet"
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Bạn chưa có dòng họ công khai đang hiện cây."
+msgstr "You don't have a public clan with its family tree enabled yet."
+
 #: src/features/community-tree/onboarding.ts
 msgid "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể bật cả hai trong phần Chia sẻ của dòng họ."
 msgstr "You have no public clans with a visible tree. You can enable both in your clan’s Sharing settings."
@@ -3262,6 +3266,10 @@ msgstr "Align: snap cards to the same row and to the grid"
 #: src/pages/admin/Health.tsx
 msgid "Cần chú ý"
 msgstr "Needs attention"
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Căn cứ lời khai"
+msgstr "Evidence for the claim"
 
 #: src/components/ContributeDialog.tsx
 msgid "Cần email/sđt liên hệ hoặc ghi chú"
@@ -4378,6 +4386,7 @@ msgid "Chọn dòng họ muốn thêm vào"
 msgstr "Select the clan to add"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 msgid "Chọn dòng họ…"
 msgstr "Select a clan…"
 
@@ -5844,6 +5853,10 @@ msgstr "public"
 msgid "Công khai"
 msgstr "Public"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Công khai lời khai"
+msgstr "Publish claim"
+
 #: src/lib/tree/canvasModel.ts
 msgid "Cong nét đứt"
 msgstr "Curved dashed"
@@ -6166,6 +6179,12 @@ msgstr "Already on the canvas — drop to move it to a new place"
 msgid "Đã có vợ/chồng và đủ tuổi (30+) nhưng chưa ghi con — nhiều khả năng còn thiếu."
 msgstr "Married and old enough (30+) but no children recorded — likely something is missing."
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Đã công khai lời khai hậu duệ."
+msgstr "The descent claim is now public."
+
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Đã đăng"
 msgstr "Published"
@@ -6314,6 +6333,10 @@ msgstr "Account restricted for 7 days."
 #: src/components/PersonRelationsPanel.tsx
 msgid "Đã gỡ liên kết"
 msgstr "Unlinked"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Đã gỡ lời khai hậu duệ."
+msgstr "The descent claim was removed."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Đã gỡ thiệp"
@@ -7868,6 +7891,7 @@ msgstr "loading…"
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ContributorPanel.tsx
+#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/LinkProposalsList.tsx
 #: src/features/community-tree/ModerationPanel.tsx
@@ -9180,6 +9204,10 @@ msgstr "The clan has no milestones on its timeline yet."
 msgid "Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn sống được ẩn."
 msgstr "Public clans you haven't joined — you can view the tree only, with living people hidden."
 
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Dòng họ công khai nhận lời khai"
+msgstr "Public clan making the claim"
+
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
 #: src/pages/InlawsConfirm.tsx
@@ -9254,6 +9282,10 @@ msgstr "Regular clan"
 #: src/lib/timeline/templates.ts
 msgid "Dòng họ tổ chức lễ lớn, con cháu về dự đông đủ."
 msgstr "The clan holds a grand ceremony and descendants come in numbers."
+
+#: src/features/community-tree/DescentClaimDetails.tsx
+msgid "Dòng họ tự khai là hậu duệ"
+msgstr "Clans claiming descent"
 
 #: src/components/AppDrawer.tsx
 #: src/components/AppHeader.tsx
@@ -9660,6 +9692,10 @@ msgstr "Recording"
 msgid "Ghi âm kể chuyện"
 msgstr "Recorded stories"
 
+#: src/features/community-tree/api.ts
+msgid "Ghi căn cứ (tối đa 500 ký tự) và số đời thất truyền từ 1 đến 999 nếu biết."
+msgstr "Enter the evidence (up to 500 characters) and, if known, the number of missing generations from 1 to 999."
+
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributionDiffView.tsx
 #: src/components/PersonFactsCard.tsx
@@ -9842,6 +9878,10 @@ msgstr "Clan family tree"
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Gia phả giấy, bia mộ, lời kể của ai…"
 msgstr "Printed family tree book, gravestone, a relative’s account…"
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Gia phả giấy, bia, sắc phong hoặc truyền khẩu…"
+msgstr "Paper genealogy, stone inscription, royal decree, or oral tradition…"
 
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…"
@@ -10205,6 +10245,10 @@ msgstr "Type at least 2 characters to search people in the tree, posts, heritage
 msgid "Gõ ít nhất 2 ký tự để tìm theo tên."
 msgstr "Type at least 2 characters to search by name."
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Gõ ít nhất 2 ký tự để tìm vị tổ"
+msgstr "Type at least 2 characters to find an ancestor"
+
 #: src/components/GlobalSearch.tsx
 msgid "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
 msgstr "Type at least 2 characters. Searches every clan you can view: people, clans, graves, heritage, events, news feed, contributions, in-law links, Handbook — plus the user guide and privacy policies."
@@ -10226,6 +10270,10 @@ msgstr "Unlink the spouse from {0}?"
 #: src/components/RelationshipGroup.tsx
 msgid "Gỡ liên kết với {0}"
 msgstr "Unlink from {0}"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Gỡ lời khai"
+msgstr "Remove claim"
 
 #: src/components/ui/date-picker.tsx
 msgid "Gõ năm"
@@ -10643,6 +10691,10 @@ msgstr "Action: {0}"
 #: src/lib/queries/person-links.ts
 msgid "Hậu duệ – tổ tiên"
 msgstr "Descendant – ancestor"
+
+#: src/features/community-tree/descentClaims.ts
+msgid "Hậu duệ cụ {ancestorName}"
+msgstr "Descendants of {ancestorName}"
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
@@ -11744,6 +11796,10 @@ msgstr "Guests contributing via a link are always reviewed until they have been 
 msgid "Khách qua link"
 msgstr "Guests via link"
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Khai hậu duệ của một vị tổ (không bắt buộc)"
+msgstr "Claim descent from an ancestor (optional)"
+
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Khám phá"
@@ -12623,6 +12679,10 @@ msgstr "Could not load the list:"
 msgid "Không tải được dữ liệu"
 msgstr "Could not load the data"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Không tải được lời khai hậu duệ."
+msgstr "Could not load the descent claim."
+
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Không tải được lựa chọn công khai."
 msgstr "Could not load the publishing choices."
@@ -12864,6 +12924,10 @@ msgstr ""
 #: src/pages/AnnouncementDetail.tsx
 msgid "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
 msgstr "This announcement was not found. It may have expired or been deleted."
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Không tìm thấy vị tổ phù hợp."
+msgstr "No matching ancestors found."
 
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -13899,6 +13963,15 @@ msgstr "Suggested wishes"
 msgid "Lời kêu gọi"
 msgstr "Call to action"
 
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+msgid "Lời khai đang ẩn trên cây."
+msgstr "The claim is currently hidden on the tree."
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/DescentClaimDetails.tsx
+msgid "Lời khai hậu duệ"
+msgstr "Descent claim"
+
 #: src/pages/Account.tsx
 msgid "Lỗi khi test"
 msgstr "Error during the test"
@@ -14093,6 +14166,12 @@ msgstr "Save the ancestral hall, customs"
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Lưu và đưa lên"
 msgstr "Save and publish"
+
+#: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+msgid "Lưu vị tổ sẽ thay thế lời khai hiện tại."
+msgstr "Saving an ancestor will replace any existing claim."
 
 #: src/components/McpGuidePanel.tsx
 msgid "Lưu ý an toàn"
@@ -15504,6 +15583,10 @@ msgstr "Background: Dragon"
 #: src/lib/tree/canvasModel.ts
 msgid "Nét đứt"
 msgstr "Dashed"
+
+#: src/features/community-tree/CommunityChart.tsx
+msgid "Nét đứt tím là lời tự khai của dòng họ về vị tổ, chưa được kiểm chứng."
+msgstr "A purple dashed line shows a clan's unverified claim of descent."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người."
@@ -17999,6 +18082,10 @@ msgstr "Default number of generations shown on the family tree"
 msgid "Số đời hiển thị quanh người làm tâm"
 msgstr "Generations shown around the center person"
 
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Số đời thất truyền (nếu biết)"
+msgstr "Missing generations (if known)"
+
 #: src/pages/clan/Relations.tsx
 msgid "Số đời tổ tiên trong biểu đồ quạt"
 msgstr ""
@@ -20212,6 +20299,7 @@ msgid "Thời lượng"
 msgstr "Duration"
 
 #: src/features/community-tree/toF3.ts
+#: src/features/community-tree/toF3.ts
 msgid "Thời nay"
 msgstr "Present day"
 
@@ -20841,6 +20929,7 @@ msgstr "Search contributions…"
 
 #: src/components/ClanPicker.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/admin/GiaPha.tsx
 #: src/pages/Clans.tsx
@@ -22153,6 +22242,14 @@ msgstr "Ancestral halls (từ đường), customs, tales, documents — preservi
 msgid "Từ đường, tục lệ, kỷ vật; nơi an nghỉ của các cụ."
 msgstr "Ancestral hall, customs, keepsakes; the resting places of the elders."
 
+#: src/features/community-tree/descentClaims.ts
+msgid "Tự khai"
+msgstr "Self-reported"
+
+#: src/features/community-tree/descentClaims.ts
+msgid "Tự khai · thất truyền {gap} đời"
+msgstr "Self-reported · {gap} missing generations"
+
 #: src/components/GlobalSearch.tsx
 #: src/pages/site/SiteSearch.tsx
 msgid "Từ khoá tìm kiếm"
@@ -22988,6 +23085,14 @@ msgstr "Why is it a good day?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Why the family book was made, who made it and how; a call for descendants to add to it; thanks, the date written, who presided…"
+
+#: src/features/community-tree/api.ts
+msgid "Vị tổ này không còn hiển thị trong dòng họ lịch sử."
+msgstr "This ancestor is no longer visible in the historical clan."
+
+#: src/features/community-tree/DescentClaimFields.tsx
+msgid "Vị tổ trong dòng họ lịch sử"
+msgstr "Ancestor in a historical clan"
 
 #: src/components/RestingPlaceArticle.tsx
 msgid "Vị trí chi tiết"

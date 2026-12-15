@@ -1,14 +1,18 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 import { currentLocale } from "@/lib/i18n";
 
 import { getBranchHeads, getEras, getRoot, getWindow } from "./api";
-import { COMMUNITY_QUERY } from "./queryOptions";
+import { withDescentEras } from "./descentClaims";
+import { COMMUNITY_QUERY, descentClaimsQuery } from "./queryOptions";
 import {
+  attachEraCards,
   capEraHeads,
   ERA_HEADS_SHOWN,
+  ERA_HEADS_SHOWN_PHONE,
   eraLegend,
   isEraId,
   mergeF3,
@@ -17,6 +21,7 @@ import {
   rootViewData,
   toF3,
   virtualRootData,
+  VIRTUAL_ROOT_ID,
 } from "./toF3";
 import type { CommunityWindow } from "./types";
 
@@ -39,6 +44,8 @@ export function useCommunityTree({
   tiers: number;
   enabled: boolean;
 }) {
+  const { user } = useAuth();
+  const claims = useQuery({ ...descentClaimsQuery(user?.id), enabled });
   // Cây mặc định: gốc chung + các nhánh nối vào gốc (một trang đầu; còn lại xem ở danh sách).
   const heads = useQuery({
     queryKey: ["community", "root-heads"],
@@ -112,25 +119,29 @@ export function useCommunityTree({
     return extraWins.length ? mergeWindows(extraWins) : undefined;
   }, [win.data, rootWin.data, extraWins]);
   const locale = currentLocale();
-  // Điện thoại vẽ hàng trăm thẻ là giật: các dòng họ thu gọn sẵn, bấm "+N" mới hiện người.
+  // Điện thoại vẽ hàng trăm thẻ là giật: mỗi dòng họ chỉ hiện sẵn vài người, bấm "+N" mới hiện hết.
   const isPhone = !useMediaQuery("(min-width: 640px)");
-  const eraHeadsShown = isPhone ? 0 : ERA_HEADS_SHOWN;
+  const eraHeadsShown = isPhone ? ERA_HEADS_SHOWN_PHONE : ERA_HEADS_SHOWN;
   const f3 = useMemo(
     () => (viewWin && win.data ? toF3(viewWin) : []),
     [viewWin, win.data, locale],
   );
+  const visibleEras = useMemo(
+    () => eras.data && withDescentEras(eras.data, claims.data ?? []),
+    [eras.data, claims.data],
+  );
   const legend = useMemo(
-    () => (eras.data && !win.data ? eraLegend(eras.data) : undefined),
-    [eras.data, win.data, locale],
+    () => (visibleEras && !win.data ? eraLegend(visibleEras) : undefined),
+    [visibleEras, win.data, locale],
   );
   const rootData = useMemo(() => {
     if (rootId && viewWin && !win.data) {
       // Có người gốc + dữ liệu thời đại: các nhánh độc lập xếp theo trục thời gian (không còn cùng hàng với Hùng Vương).
-      if (eras.data && eras.data.length > 0)
+      if (visibleEras?.length)
         return rootEraData(
           viewWin,
           rootId,
-          capEraHeads(eras.data, expanded, eraHeadsShown),
+          capEraHeads(visibleEras, expanded, eraHeadsShown),
         );
       if (eras.isLoading) return toF3(viewWin);
       return rootViewData(
@@ -144,11 +155,17 @@ export function useCommunityTree({
       heads.data?.items ?? [],
       heads.data?.total ?? 0,
     );
-    return viewWin && !win.data ? mergeF3(base, toF3(viewWin)) : base;
+    const virtual = viewWin && !win.data ? mergeF3(base, toF3(viewWin)) : base;
+    if (onRootView && claims.data?.length) {
+      return attachEraCards(virtual, VIRTUAL_ROOT_ID, withDescentEras([], claims.data));
+    }
+    return virtual;
   }, [
     rootId,
+    onRootView,
+    claims.data,
     heads.data,
-    eras.data,
+    visibleEras,
     eras.isLoading,
     viewWin,
     win.data,
@@ -166,6 +183,7 @@ export function useCommunityTree({
   );
 
   return {
+    claims: claims.data,
     rootQ,
     rootId,
     rootWin,

@@ -377,6 +377,8 @@ export function eraAxis(sorted: CommunityEra[]) {
 
 /** Số đầu nhánh của mỗi triều hiện sẵn trên cây; bấm "+N" trên thẻ triều để hiện hết. */
 export const ERA_HEADS_SHOWN = 12;
+/** Điện thoại hiện ít hơn cho đỡ giật. */
+export const ERA_HEADS_SHOWN_PHONE = 5;
 
 /**
  * Cắt bớt đầu nhánh của những triều chưa được mở (`expanded` chứa id nút thời đại đã mở). `shown = 0` (điện thoại): thu gọn
@@ -405,14 +407,14 @@ export interface EraLegendItem {
 /** Chú giải thời đại, cùng thứ tự / chỉ số với rootEraData. */
 export function eraLegend(eras: CommunityEra[]): EraLegendItem[] {
   return [...eras]
-    .filter((e) => e.heads.length > 0)
+    .filter((e) => e.heads.length > 0 || e.total > 0 || e.descent_ancestor_name || e.descent_anchor)
     .sort((a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name))
-    .map((e, idx) => ({
+    .flatMap((e, idx) => e.heads[0] ? [{
       idx,
       name: eraDisplayName(e),
       start: e.start_year,
       headId: e.heads[0].id,
-    }));
+    }] : []);
 }
 
 export const eraColor = (idx: number) => `hsl(${(idx * 47) % 360} 62% 52%)`;
@@ -427,7 +429,10 @@ export function rootEraData(
   rootId: string,
   eras: CommunityEra[],
 ): F3Datum[] {
-  const base = toF3(win);
+  return attachEraCards(toF3(win), rootId, eras);
+}
+
+export function attachEraCards(base: F3Datum[], rootId: string, eras: CommunityEra[]): F3Datum[] {
   const byId = new Map(base.map((d) => [d.id, d]));
   const rootDatum = byId.get(rootId);
   if (!rootDatum) return base;
@@ -436,7 +441,7 @@ export function rootEraData(
 
   // Triều đang thu gọn không còn đầu nhánh nào nhưng vẫn phải có thẻ (total > 0).
   const sorted = [...eras]
-    .filter((e) => e.heads.length > 0 || e.total > 0)
+    .filter((e) => e.heads.length > 0 || e.total > 0 || e.descent_ancestor_name || e.descent_anchor)
     .sort(
       (a, b) => a.start_year - b.start_year || a.name.localeCompare(b.name),
     );
@@ -510,6 +515,7 @@ export function rootEraData(
         is_era: true,
         era_key: e.key,
         era_category: e.category ?? null,
+        descent_ancestor_name: e.descent_ancestor_name,
         unlinked: true,
         hidden_children: Math.max(0, e.total - e.heads.length),
         avatar: "/avatars/male-royal.svg",

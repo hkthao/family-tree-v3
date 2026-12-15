@@ -131,7 +131,7 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
   it("migration chỉ đụng tới đối tượng community_*; không sửa bảng, RLS, trigger hay hàm của hệ thống cũ", () => {
     const dir = join(ROOT, "supabase", "migrations");
     const files = readdirSync(dir).filter((n) =>
-      /community_tree_(p\d|perf)/.test(n),
+      /community_tree_(p\d|perf)|community_descent_claims/.test(n),
     );
     expect(files.length).toBeGreaterThanOrEqual(2);
     const sql = files
@@ -154,6 +154,7 @@ describe("cây cộng đồng — một chiều, không ảnh hưởng chức n�
     expect(sql).not.toMatch(
       /create\s+policy|create\s+(?:or\s+replace\s+)?trigger|alter\s+table\s+public\.(?!community_)/i,
     );
+    expect(sql).not.toMatch(/create\s+or\s+replace\s+function\s+public\.community_eras\s*\(/i);
     // chỉ ĐỌC bảng ngoài khối qua hàm kiểm quyền có sẵn
     expect(sql).not.toMatch(
       /\b(?:insert\s+into|update|delete\s+from)\s+public\.(?!community_)/i,

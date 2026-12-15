@@ -19,6 +19,7 @@ import { PersonRoleChip } from "@/components/PersonRoleChip";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import { SITE_PAGE_PATH, sitePagePath } from "@/lib/siteSections";
 import { ClanSiteLayout } from "@/pages/site/ClanSiteLayout";
 import { SiteProvider, type SiteCtx } from "@/pages/site/siteContext";
@@ -26,14 +27,17 @@ import { useTreeOrientation } from "@/lib/tree/useTreeOrientation";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 
 import { communityErrorText, getRoles, getWindow, searchPeople } from "./api";
+import { DescentClaimDetails, DescentClaimList } from "./DescentClaimDetails";
+import { descentProfilePath } from "./descentClaims";
 import { CommunityChart } from "./CommunityChart";
 import { personDisplayName } from "./displayText";
 import { EraLegendList } from "./EraLegendList";
 import { DEFAULT_TREE_DEPTH, useCommunityState } from "./listState";
-import { COMMUNITY_QUERY } from "./queryOptions";
+import { COMMUNITY_QUERY, descentClaimsQuery } from "./queryOptions";
 import { ShareLinkButton } from "./ShareLinkButton";
 import { COMMUNITY_SHARE_PATH as BASE } from "./shareLink";
 import {
+  ERA_PREFIX,
   hiddenChildren,
   hiddenParents,
   isEraId,
@@ -107,6 +111,7 @@ function ShareTreePage() {
   const [orientation, setOrientation] = useTreeOrientation();
   const tiers = depth === 0 ? 8 : Math.min(8, depth - 1);
   const {
+    claims,
     rootQ,
     rootId,
     rootWin,
@@ -238,8 +243,13 @@ function ShareTreePage() {
           roles={roles}
           data={center ? f3 : rootData}
           legend={center ? undefined : legend}
+          claims={center ? undefined : claims}
           focal={center ?? (rootId && viewWin ? rootId : VIRTUAL_ROOT_ID)}
-          onPick={pick}
+          onPick={(id) => {
+            const claim = claims?.find((item) => id === ERA_PREFIX + item.clan_id);
+            if (claim) setSp(descentProfilePath(claim.clan_id).slice(1));
+            else pick(id);
+          }}
           expanded={expanded}
           onExpand={toggleExpand}
           heightClass="h-[calc(100dvh-9.5rem)] min-h-[28rem]"
@@ -251,6 +261,15 @@ function ShareTreePage() {
         )}
       </div>
 
+      <DescentClaimDetails
+        claim={claims?.find((claim) => claim.clan_id === sp.get("dong-ho"))}
+        ancestorPath={(id) => sitePagePath(BASE, "person", id)}
+        onClose={() => {
+          const next = new URLSearchParams(sp);
+          next.delete("dong-ho");
+          setSp(next, { replace: true });
+        }}
+      />
       <PersonActionDialog
         open={!!menuPerson}
         name={menuPerson ? personDisplayName(menuPerson) : ""}
@@ -331,6 +350,8 @@ function ShareTreePage() {
 
 function SharePersonPage() {
   const { personId = "" } = useParams();
+  const { user } = useAuth();
+  const claims = useQuery(descentClaimsQuery(user?.id));
   const win = useQuery({
     queryKey: ["community", "window", personId, "share-person"],
     queryFn: () => getWindow(personId, 1, 1, 300),
@@ -413,6 +434,9 @@ function SharePersonPage() {
           </div>
         ))}
       </dl>
+      {!person.hidden && (
+        <DescentClaimList claims={claims.data?.filter((claim) => claim.ancestor_id === personId) ?? []} treePath={BASE} />
+      )}
       {groups
         .filter((g) => g.people.length > 0)
         .map((g) => (

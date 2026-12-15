@@ -1,13 +1,16 @@
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
-import type { CommunityRoles } from "./types";
+import { descentAncestorLabel } from "./descentClaims";
+import { DESCENT_COLOR, observeDescentOverlay } from "./descentOverlay";
+import type { CommunityRoles, DescentClaim } from "./types";
 import { useEffect, useRef, useState } from "react";
 
 import { IconMaximize, IconMinimize } from "@/components/icons";
 
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
-import { cardPosition, panBy, toggledId } from "@/lib/tree/inPlace";
+import {
+  disableDoubleTapZoom, cardPosition, panBy, toggledId } from "@/lib/tree/inPlace";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
 import { eraColor, type EraLegendItem } from "./toF3";
 import { TreeGuide } from "@/components/tree/TreeGuide";
@@ -96,6 +99,7 @@ function eraRange(f: Record<string, unknown>): string {
 }
 
 const NONE_EXPANDED: string[] = [];
+const NO_CLAIMS: DescentClaim[] = [];
 
 /** Cỡ thẻ ngang; thẻ dọc lấy từ tallMetrics (cùng bố cục với cây 2D). */
 const WIDE_W = 248;
@@ -111,6 +115,7 @@ export function CommunityChart({
   orientation = "vertical",
   prefs,
   legend,
+  claims = NO_CLAIMS,
   heightClass = "h-[70vh] max-h-[820px] min-h-[420px]",
 }: {
   /** Các người đã mở rộng nhánh tại chỗ (thẻ của họ hiện nút "Thu gọn"). */
@@ -121,6 +126,7 @@ export function CommunityChart({
   heightClass?: string;
   /** Chú giải thời đại (chỉ cây mặc định có trục thời đại): bấm để nhảy tới nhánh đầu của thời đó. */
   legend?: EraLegendItem[];
+  claims?: DescentClaim[];
   data: F3Datum[];
   roles?: CommunityRoles;
   focal: string;
@@ -164,6 +170,7 @@ export function CommunityChart({
 
   // Zoom qua đối tượng d3.zoom mà family-chart giữ trên svg chính (cùng cách với cây 2D).
   async function zoomBy(factor: number) {
+    userMovedRef.current = true;
     const svg = ref.current?.querySelector<ZoomHost>("svg.main_svg");
     const zoomObj = (svg?.__zoomObj ??
       (svg?.parentElement as ZoomHost | null)?.__zoomObj) as
@@ -177,6 +184,8 @@ export function CommunityChart({
       .duration(200)
       .call(zoomObj.scaleBy, factor);
   }
+  const claimsRef = useRef(claims);
+  claimsRef.current = claims;
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
   const expandRef = useRef(onExpand);
@@ -191,16 +200,26 @@ export function CommunityChart({
   /** Thẻ vừa mở / thu: giữ nguyên chỗ trên màn hình khi cây xếp lại. */
   const anchorRef = useRef<string | null>(null);
   const redrawRef = useRef<(() => void) | null>(null);
+  const userMovedRef = useRef(false);
   const hasData = data.length > 0;
 
   // Dựng cây MỘT lần cho mỗi người làm tâm / kiểu hiển thị. Dữ liệu đổi (mở rộng nhánh, tải thêm) thì chỉ cập nhật bằng
   // redrawRef ở hiệu ứng bên dưới, không dựng lại cả cây.
   useEffect(() => {
+    let stopOverlay: (() => void) | undefined;
     const node = ref.current;
     if (!node || !hasData) return;
     let disposed = false;
     let linkObserver: MutationObserver | null = null;
     let linkRaf = 0;
+    // Người dùng đã tự kéo / phóng thì dữ liệu làm mới ngầm KHÔNG được căn lại khung nhìn.
+    userMovedRef.current = false;
+    const markMoved = () => {
+      userMovedRef.current = true;
+    };
+    const moveEvents = ["pointerdown", "touchstart", "wheel"] as const;
+    for (const type of moveEvents)
+      node.addEventListener(type, markMoved, { capture: true, passive: true });
 
     const tall = cardLayout === "tall";
     let tm = tallMetrics([], { showAvatar: cardAvatar, extraLine: true });
@@ -281,6 +300,8 @@ export function CommunityChart({
               const f = d.data ?? {};
               if (f["is_virtual_root"]) return t`Mọi nhánh bắt đầu từ đây`;
               // Nút thời đại: chỉ hiện "Từ năm …", không có cặp năm sinh – mất.
+              const ancestorName = f["descent_ancestor_name"];
+              if (typeof ancestorName === "string") return descentAncestorLabel(ancestorName);
               if (f["is_era"]) return eraRange(f);
               const b = (f["birthday"] as string) || "";
               const dd = (f["death_year"] as string) || "";
@@ -295,6 +316,8 @@ export function CommunityChart({
           })
           .setOnCardUpdate(function (d) {
             const fields = (d.data?.data ?? {}) as Record<string, unknown>;
+            if (d.data?.id) this.dataset.communityCard = d.data.id;
+            this.dataset.communityHidden = String(fields["hidden"] === true);
             applyCardColor(
               this,
               colors,
@@ -517,8 +540,10 @@ export function CommunityChart({
           });
           linkObserver.observe(linksView, { childList: true });
         }
+        stopOverlay = observeDescentOverlay(node, () => claimsRef.current, cardDim, orientation);
         if (chart.updateMainId) chart.updateMainId(focal);
         chart.updateTree({ initial: true });
+        void disableDoubleTapZoom(node);
 
         const ids = (rows: F3Datum[]) =>
           rows
@@ -538,7 +563,7 @@ export function CommunityChart({
           // vừa tải xong): căn lại cho vừa khung.
           chart.updateTree({
             initial: false,
-            tree_position: before || !changed ? "inherit" : "fit",
+            tree_position: before || !changed || userMovedRef.current ? "inherit" : "fit",
           });
           if (anchor && changed) {
             anchorRef.current = null;
@@ -559,7 +584,10 @@ export function CommunityChart({
     return () => {
       redrawRef.current = null;
       disposed = true;
+      for (const type of moveEvents)
+        node.removeEventListener(type, markMoved, { capture: true });
       linkObserver?.disconnect();
+      stopOverlay?.();
       if (linkRaf) cancelAnimationFrame(linkRaf);
       node.innerHTML = "";
     };
@@ -613,25 +641,35 @@ export function CommunityChart({
           linkMode={linkMode}
           clickAction="menu"
           extra={
-            legend && legend.length > 0 ? (
+            (legend?.length || claims.length > 0) ? (
               <>
-                <div className="flex items-center gap-1">
-                  <span
-                    className="h-3 w-3"
-                    style={{
-                      background: eraColor(0),
-                      clipPath: "polygon(0 0, 100% 0, 0 100%)",
-                    }}
-                  />
-                  <Trans>Góc chéo màu trên thẻ = thời đại của người đó</Trans>
-                </div>
-                <div>
-                  <Trans>
-                    Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc
-                    thời gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời
-                    đại để nhảy tới.
-                  </Trans>
-                </div>
+                {!!legend?.length && (
+                  <>
+                    <div className="flex items-center gap-1">
+                      <span
+                        className="h-3 w-3"
+                        style={{
+                          background: eraColor(0),
+                          clipPath: "polygon(0 0, 100% 0, 0 100%)",
+                        }}
+                      />
+                      <Trans>Góc chéo màu trên thẻ = thời đại của người đó</Trans>
+                    </div>
+                    <div>
+                      <Trans>
+                        Thẻ có chip (Triều đại, Khoa bảng, Võ tướng…) chỉ là mốc
+                        thời gian, không phải quan hệ cha–con. Mở Tuỳ chọn › Thời
+                        đại để nhảy tới.
+                      </Trans>
+                    </div>
+                  </>
+                )}
+                {claims.length > 0 && (
+                  <div className="flex items-start gap-2">
+                    <span className="mt-2 w-5 shrink-0 border-t-2 border-dashed" style={{ borderColor: DESCENT_COLOR }} />
+                    <Trans>Nét đứt tím là lời tự khai của dòng họ về vị tổ, chưa được kiểm chứng.</Trans>
+                  </div>
+                )}
               </>
             ) : undefined
           }

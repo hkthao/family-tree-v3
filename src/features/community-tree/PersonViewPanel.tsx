@@ -2,7 +2,7 @@ import { roleText } from "@/lib/personRoleText";
 import { personDisplayName } from "./displayText";
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
 import {
   isPersonRole,
@@ -41,6 +41,7 @@ import type {
  */
 export function PersonViewPanel({
   person,
+  descentClaims,
   myTier,
   restricted,
   onClose,
@@ -60,6 +61,7 @@ export function PersonViewPanel({
   onOpenPerson,
 }: {
   person: CommunityPerson | null;
+  descentClaims?: ReactNode;
   myTier: Tier;
   /** Tài khoản bị giới hạn: chỉ xem. */
   restricted: boolean;
@@ -144,6 +146,8 @@ export function PersonViewPanel({
               <Trans>Chưa kiểm chứng: người này chưa có nguồn thông tin.</Trans>
             </Callout>
           )}
+
+          {descentClaims}
 
           {!person.hidden && !restricted && !livingFromClan && (
             <DuplicatesSection

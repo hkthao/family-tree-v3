@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 
-import { getClanImportPreferences, getStatus } from "./api";
+import { getClanImportPreferences, getStatus, listDescentClaims, listDescentClans } from "./api";
 
 /**
  * Tuỳ chọn riêng cho mọi truy vấn của cây cộng đồng. Cây này là dữ liệu CHUNG, nhiều người sửa liên tục, nên khác với mặc định của app
@@ -37,6 +37,7 @@ export interface ImportableClan {
   id: string;
   name: string;
   person_count: number | null;
+  kind: string;
 }
 
 export function importableClansQuery(ownerId: string | undefined) {
@@ -46,7 +47,7 @@ export function importableClansQuery(ownerId: string | undefined) {
       if (!ownerId) return [];
       const { data, error } = await supabase
         .from("clans")
-        .select("id, name, person_count")
+        .select("id, name, person_count, kind")
         .eq("owner_id", ownerId)
         .eq("visibility", "public")
         .eq("public_show_tree", true)
@@ -55,6 +56,23 @@ export function importableClansQuery(ownerId: string | undefined) {
       if (error) throw new Error(error.message);
       return data ?? [];
     },
+    ...COMMUNITY_QUERY,
+  };
+}
+
+
+export function descentClaimsQuery(userId: string | undefined) {
+  return {
+    queryKey: ["community", "descent-claims", userId],
+    queryFn: listDescentClaims,
+    ...COMMUNITY_QUERY,
+  };
+}
+
+export function claimableClansQuery(userId: string | undefined) {
+  return {
+    queryKey: ["community", "descent-clans", userId],
+    queryFn: listDescentClans,
     ...COMMUNITY_QUERY,
   };
 }

@@ -3,15 +3,17 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconCheck, IconRefresh } from "@/components/icons";
+import { IconCheck, IconRefresh, IconTrash } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { ClanShareHelp } from "./ClanShareHelp";
-import { communityErrorText, importClan, syncClan } from "./api";
-import { clanImportPreferencesQuery, communityStatusQuery } from "./queryOptions";
+import { communityErrorText, hasDescentClaim, importClan, removeDescentClaim, setDescentClaim, syncClan } from "./api";
+import { clanImportPreferencesQuery, communityStatusQuery, descentClaimsQuery } from "./queryOptions";
+import { DescentClaimFields, DescentClaimToggle } from "./DescentClaimFields";
+import { descentAncestorLabel, descentInput, descentLabel, EMPTY_DESCENT_DRAFT, type DescentDraft } from "./descentClaims";
 import type { ClanImportOptions, ClanImportPreferences } from "./types";
 
 /** Chỉ các trường cần dùng: khối Đại gia phả không phụ thuộc truy vấn của dòng họ. */
@@ -19,6 +21,7 @@ type Clan = {
   id: string;
   owner_id: string | null;
   visibility: string;
+  kind?: string;
   public_show_tree: boolean | null;
   isPlatformAdmin?: boolean;
 };
@@ -34,6 +37,26 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
   const qc = useQueryClient();
   const status = useQuery(communityStatusQuery(userId));
   const saved = useQuery(clanImportPreferencesQuery(userId, clan.id));
+  const [descent, setDescent] = useState<DescentDraft>();
+  const claims = useQuery(descentClaimsQuery(userId));
+  const claimExists = useQuery({
+    queryKey: ["community", "descent-claim-exists", userId, clan.id],
+    queryFn: () => hasDescentClaim(clan.id),
+    refetchOnMount: "always",
+    staleTime: 0,
+  });
+  const currentClaim = claims.data?.find((claim) => claim.clan_id === clan.id);
+  const claimInput = descent && descentInput(descent);
+  const claimAction = useMutation({
+    mutationFn: (action: { claim: NonNullable<typeof claimInput> } | "remove") =>
+      action === "remove" ? removeDescentClaim(clan.id) : setDescentClaim(clan.id, action.claim),
+    onSuccess: async (_, action) => {
+      setDescent(undefined);
+      toast.success(action !== "remove" ? t`Đã công khai lời khai hậu duệ.` : t`Đã gỡ lời khai hậu duệ.`);
+      await qc.invalidateQueries({ queryKey: ["community"] });
+    },
+    onError: (err) => toast.error(communityErrorText(err.message)),
+  });
   const [draft, setDraft] = useState<ClanImportPreferences>();
   // Chưa đụng vào thì theo lựa chọn đã lưu: đã lưu "đưa người còn sống" nghĩa là đã xác nhận đồng ý.
   const [consentDraft, setConsent] = useState<boolean>();
@@ -43,6 +66,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
 
   const isPublic = clan.visibility === "public";
   const sourceReady = isPublic && clan.public_show_tree;
+  const canClaim = sourceReady && clan.kind !== "historical";
   const account = status.data;
   const mayWrite = !!account?.signed_in && account.allowed && account.rules_accepted && !account.restricted_until;
   const accountIssue = account && (
@@ -74,7 +98,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
     },
     onError: (err) => toast.error(communityErrorText(err.message)),
   });
-  const busy = mutation.isPending;
+  const busy = mutation.isPending || claimAction.isPending;
   const canSave = !!preferences && mayWrite && sourceReady && !status.isError && !saved.isError &&
     !saved.isFetching && !busy && (!preferences.include_living || consent);
 
@@ -162,8 +186,45 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
             )}
           </fieldset>
         )}
+        {(clan.kind !== "historical" || claimExists.data) && (
+          <div className="space-y-3 border-t pt-4">
+            <h3 className="font-medium">{t`Lời khai hậu duệ`}</h3>
+            {currentClaim && (
+              <div className="space-y-1 text-sm">
+                <p>{descentAncestorLabel(currentClaim.ancestor_name)} · {descentLabel(currentClaim.gap)}</p>
+                <p className="whitespace-pre-wrap break-words text-muted-foreground">{currentClaim.evidence}</p>
+              </div>
+            )}
+            {claimExists.data && !currentClaim && claims.isSuccess && (
+              <p className="text-sm text-muted-foreground">{t`Lời khai đang ẩn trên cây.`}</p>
+            )}
+            {(claimExists.isError || claims.isError) && (
+              <Callout tone="warning">{t`Không tải được lời khai hậu duệ.`}</Callout>
+            )}
+            {canClaim && claimExists.isSuccess && (
+              <DescentClaimToggle checked={!!descent} disabled={busy}
+                onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
+            )}
+            {canClaim && descent && (
+              <>
+                {claimExists.data && <p className="text-sm text-muted-foreground">{t`Lưu vị tổ sẽ thay thế lời khai hiện tại.`}</p>}
+                <DescentClaimFields draft={descent} onChange={setDescent} disabled={busy} />
+              </>
+            )}
+          </div>
+        )}
       </CardContent>
       <CardFooter className="flex-wrap justify-end gap-2">
+        {claimExists.data && (
+          <Button variant="outline" disabled={busy} onClick={() => claimAction.mutate("remove")}>
+            <IconTrash className="mr-1.5 h-4 w-4" />{t`Gỡ lời khai`}
+          </Button>
+        )}
+        {canClaim && descent && (
+          <Button variant="outline" disabled={busy || !claimInput} onClick={() => claimInput && claimAction.mutate({ claim: claimInput })}>
+            <IconCheck className="mr-1.5 h-4 w-4" />{t`Công khai lời khai`}
+          </Button>
+        )}
         <Button
           variant="outline"
           disabled={busy || !mayWrite || status.isError || saved.isError || !saved.data?.has_imported_people}

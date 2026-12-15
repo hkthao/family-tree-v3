@@ -16,6 +16,9 @@ import type {
   CommunityNotification,
   CommunityWindow,
   Contributor,
+  DescentAncestor,
+  DescentClaim,
+  DescentClaimInput,
   DuplicateCandidate,
   FeedItem,
   HistoryEntry,
@@ -105,6 +108,8 @@ const ERROR_TEXT: Record<string, string> = lazyMessages({
   community_bad_field: msg`Không có gì để sửa.`,
   community_rate_limited:
     msg`Bạn xem quá nhanh. Đợi một phút rồi thử lại, hoặc đăng nhập để xem thoải mái hơn.`,
+  community_descent_ancestor_unavailable: msg`Vị tổ này không còn hiển thị trong dòng họ lịch sử.`,
+  community_descent_bad_details: msg`Ghi căn cứ (tối đa 500 ký tự) và số đời thất truyền từ 1 đến 999 nếu biết.`,
   community_clan_missing: msg`Không tìm thấy dòng họ này.`,
   community_living_consent_required: msg`Hãy xác nhận bạn đã được người thân đồng ý.`,
   community_origin_managed: msg`Hồ sơ này được quản lý trong danh bạ dòng họ.`,
@@ -364,8 +369,10 @@ export interface FileImportResult {
 export const importFile = (
   tree: Pick<FileTree, "persons" | "parents" | "spouses">,
   source: string,
+  descent?: { clanId: string; claim: DescentClaimInput },
 ) =>
-  call<FileImportResult>("community_import_file", {
+  call<FileImportResult>(descent ? "community_descent_import_file" : "community_import_file", {
+    ...(descent && descentArgs(descent.clanId, descent.claim)),
     p_persons: tree.persons,
     p_parents: tree.parents,
     p_spouses: tree.spouses,
@@ -389,3 +396,31 @@ export const syncClan = (clan: string) =>
     "community_sync_origin",
     { p_clan: clan },
   );
+
+const descentArgs = (clanId: string, claim: DescentClaimInput) => ({
+  p_clan: clanId,
+  p_ancestor: claim.ancestor_id,
+  p_gap: claim.gap,
+  p_evidence: claim.evidence,
+});
+
+export const listDescentClaims = () =>
+  call<DescentClaim[]>("community_descent_claims_list");
+
+export const searchDescentAncestors = (query: string) =>
+  call<DescentAncestor[]>("community_descent_ancestors", { p_query: query });
+
+export const hasDescentClaim = (clanId: string) =>
+  call<boolean>("community_descent_claim_exists", { p_clan: clanId });
+
+export const setDescentClaim = (clanId: string, claim: DescentClaimInput) =>
+  call<void>("community_descent_claim_set", descentArgs(clanId, claim));
+
+export const removeDescentClaim = (clanId: string) =>
+  call<void>("community_descent_claim_remove", { p_clan: clanId });
+
+export const importClanWithDescent = (clanId: string, claim: DescentClaimInput) =>
+  call<ImportResult>("community_descent_import_clan", descentArgs(clanId, claim));
+
+export const listDescentClans = () =>
+  call<Array<{ id: string; name: string }>>("community_descent_clans");
