@@ -918,6 +918,7 @@ msgid "{diffMin} phút trước"
 msgstr "{diffMin} minutes ago"
 
 #: src/components/ClanBadges.tsx
+#: src/components/HistoricalClansSection.tsx
 msgid "{doi} đời"
 msgstr "{doi} generations"
 
@@ -1001,6 +1002,10 @@ msgstr "{noParents} people without parents"
 #: src/components/TodayHubCard.tsx
 msgid "{offset} ngày nữa"
 msgstr "in {offset} days"
+
+#: src/components/HistoricalClansSection.tsx
+msgid "{pct}% thành viên đã có năm sinh"
+msgstr "{pct}% of members have a birth year"
 
 #: src/components/ClanBadges.tsx
 msgid "{pctBirth}% thành viên đã có năm sinh"
@@ -3582,6 +3587,7 @@ msgid "Cây rất lớn nên chỉ hiện một phần."
 msgstr "The tree is large, so only part of it is shown."
 
 #: src/components/ClanBadges.tsx
+#: src/components/HistoricalClansSection.tsx
 msgid "Cây sâu {doi} đời"
 msgstr "Tree {doi} generations deep"
 
@@ -8350,6 +8356,10 @@ msgstr "In-law (married in)"
 #: src/components/TreeFolderView.tsx
 msgid "Dâu/rể bên {0}"
 msgstr "In-laws on the {0} side"
+
+#: src/components/HistoricalClansSection.tsx
+msgid "Đầy đủ {pct}%"
+msgstr "{pct}% complete"
 
 #: src/components/ClanBadges.tsx
 msgid "Đầy đủ {pctBirth}%"

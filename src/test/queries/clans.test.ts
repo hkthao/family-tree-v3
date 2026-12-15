@@ -7,7 +7,7 @@ import {
   listMyClans,
 } from "@/lib/queries/clans";
 
-import { createTestUser, deleteUser } from "../supabase-helpers";
+import { adminClient, createTestUser, deleteUser } from "../supabase-helpers";
 
 const DEFAULT_PARAMS = { page: 1, pageSize: 50 } as const;
 
@@ -48,6 +48,19 @@ describe("queries: clans", () => {
     expect(r.rows[0].id).toBe(clanId);
     expect(r.rows[0].role).toBe("admin");
     expect(r.rows[0].visibility).toBe("private");
+  });
+
+  it("listMyClans không liệt kê gia phả lịch sử dù người dùng là thành viên", async () => {
+    const user = await createTestUser({ displayName: "Quản trị" });
+    cleanup.push(user.id);
+    const { id } = await createClan({ name: "Họ Thử Lịch Sử", description: "", visibility: "private" }, user.id, user.client);
+    expect((await listMyClans(user.id, DEFAULT_PARAMS, user.client)).total).toBe(1);
+
+    const { error } = await adminClient().from("clans").update({ kind: "historical" }).eq("id", id);
+    expect(error).toBeNull();
+    const r = await listMyClans(user.id, DEFAULT_PARAMS, user.client);
+    expect(r.rows).toEqual([]);
+    expect(r.total).toBe(0);
   });
 
   it("listMyClans lọc theo chế độ hiển thị và xếp mặc định theo điểm chất lượng", async () => {

@@ -140,6 +140,7 @@ export interface HistoricalClanSummary {
   name: string;
   description: string | null;
   person_count: number;
+  generation_offset: number;
   historical_category: HistoricalCategory | null;
   updated_at: string;
 }
@@ -150,7 +151,7 @@ export async function listHistoricalClans(
 ): Promise<HistoricalClanSummary[]> {
   const { data, error } = await client
     .from("clans")
-    .select("id, name, description, person_count, historical_category, updated_at")
+    .select("id, name, description, person_count, generation_offset, historical_category, updated_at")
     .eq("kind", "historical")
     .eq("visibility", "public")
     .order("name");

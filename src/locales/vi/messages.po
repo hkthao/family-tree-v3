@@ -918,6 +918,7 @@ msgid "{diffMin} phút trước"
 msgstr "{diffMin} phút trước"
 
 #: src/components/ClanBadges.tsx
+#: src/components/HistoricalClansSection.tsx
 msgid "{doi} đời"
 msgstr "{doi} đời"
 
@@ -1001,6 +1002,10 @@ msgstr "{noParents} người chưa có cha/mẹ"
 #: src/components/TodayHubCard.tsx
 msgid "{offset} ngày nữa"
 msgstr "{offset} ngày nữa"
+
+#: src/components/HistoricalClansSection.tsx
+msgid "{pct}% thành viên đã có năm sinh"
+msgstr "{pct}% thành viên đã có năm sinh"
 
 #: src/components/ClanBadges.tsx
 msgid "{pctBirth}% thành viên đã có năm sinh"
@@ -3582,6 +3587,7 @@ msgid "Cây rất lớn nên chỉ hiện một phần."
 msgstr "Cây rất lớn nên chỉ hiện một phần."
 
 #: src/components/ClanBadges.tsx
+#: src/components/HistoricalClansSection.tsx
 msgid "Cây sâu {doi} đời"
 msgstr "Cây sâu {doi} đời"
 
@@ -8350,6 +8356,10 @@ msgstr "Dâu/rể"
 #: src/components/TreeFolderView.tsx
 msgid "Dâu/rể bên {0}"
 msgstr "Dâu/rể bên {0}"
+
+#: src/components/HistoricalClansSection.tsx
+msgid "Đầy đủ {pct}%"
+msgstr "Đầy đủ {pct}%"
 
 #: src/components/ClanBadges.tsx
 msgid "Đầy đủ {pctBirth}%"

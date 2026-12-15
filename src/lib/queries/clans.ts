@@ -147,6 +147,8 @@ export async function listMyClans(
     .from("clans")
     .select(COLS, { count: "exact" })
     .in("id", ids)
+    // Gia phả lịch sử (do quản trị viên dựng) có tab riêng; không để chúng lấn át danh sách dòng họ của chính người dùng.
+    .neq("kind", "historical")
     .order(sort.col, { ascending: sort.ascending })
     .order("person_count", { ascending: false })
     .order("name_unaccent", { ascending: true })

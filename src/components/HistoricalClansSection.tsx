@@ -14,6 +14,7 @@ import {
   type HistoricalCategory,
   type HistoricalClanSummary,
 } from "@/lib/queries/historical";
+import { getClansLeaderboardStats, type ClanLeaderboardStat } from "@/lib/queries/clans";
 import { unaccent } from "@/lib/unaccent";
 
 import { t, msg } from "@lingui/core/macro";
@@ -108,6 +109,15 @@ export function HistoricalClansSection({
   const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
   const paged = rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  // Số đời + % đầy đủ của các dòng họ đang hiện trên trang (1 lượt gọi cho cả trang).
+  const pageIds = paged.map((c) => c.id);
+  const statsQ = useQuery({
+    queryKey: ["clan-leaderboard-stats", pageIds],
+    queryFn: () => getClansLeaderboardStats(pageIds),
+    enabled: pageIds.length > 0,
+    staleTime: 5 * 60_000,
+  });
+  const stats = statsQ.data;
 
   return (
     <section aria-label={t`Lịch sử`} className="space-y-3">
@@ -124,13 +134,13 @@ export function HistoricalClansSection({
       ) : view === "grid" ? (
         <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
           {paged.map((c) => (
-            <HistoricalClanCard key={c.id} clan={c} />
+            <HistoricalClanCard key={c.id} clan={c} stat={stats?.get(c.id)} />
           ))}
         </ul>
       ) : (
         <ul className="space-y-2">
           {paged.map((c) => (
-            <HistoricalClanRow key={c.id} clan={c} />
+            <HistoricalClanRow key={c.id} clan={c} stat={stats?.get(c.id)} />
           ))}
         </ul>
       )}
@@ -168,11 +178,21 @@ const CATEGORY_CHIP: Record<HistoricalCategory, string> = {
 /** Số người + nhóm, dạng chip màu căn sát phải. */
 function ClanChips({
   clan,
+  stat,
   className,
 }: {
   clan: HistoricalClanSummary;
+  stat?: ClanLeaderboardStat;
   className?: string;
 }) {
+  const doi =
+    stat?.max_generation != null
+      ? stat.max_generation - clan.generation_offset
+      : null;
+  const pct =
+    stat && stat.persons_total > 0
+      ? Math.round((stat.persons_with_birth / stat.persons_total) * 100)
+      : null;
   const chip =
     "shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium";
   return (
@@ -185,6 +205,22 @@ function ClanChips({
         >
           {t`${clan.person_count.toLocaleString(currentIntlTag())} người`}
         </span>
+        {doi != null && doi > 0 && (
+          <span
+            title={t`Cây sâu ${doi} đời`}
+            className={`${chip} border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300`}
+          >
+            {t`${doi} đời`}
+          </span>
+        )}
+        {pct != null && (
+          <span
+            title={t`${pct}% thành viên đã có năm sinh`}
+            className={`${chip} border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-300`}
+          >
+            {t`Đầy đủ ${pct}%`}
+          </span>
+        )}
         <span
           className={`${chip} ${CATEGORY_CHIP[clan.historical_category ?? "royal"]}`}
         >
@@ -196,7 +232,7 @@ function ClanChips({
 }
 
 /** Cùng kiểu với ClanRow ở trang Dòng họ (chế độ danh sách). */
-function HistoricalClanRow({ clan }: { clan: HistoricalClanSummary }) {
+function HistoricalClanRow({ clan, stat }: { clan: HistoricalClanSummary; stat?: ClanLeaderboardStat }) {
   return (
     <li>
       <Link
@@ -214,14 +250,14 @@ function HistoricalClanRow({ clan }: { clan: HistoricalClanSummary }) {
           </p>
         )}
         <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80 mt-1" />
-        <ClanChips clan={clan} className="mt-2" />
+        <ClanChips clan={clan} stat={stat} className="mt-2" />
       </Link>
     </li>
   );
 }
 
 /** Cùng kiểu với ClanCard ở trang Dòng họ (chế độ lưới). */
-function HistoricalClanCard({ clan }: { clan: HistoricalClanSummary }) {
+function HistoricalClanCard({ clan, stat }: { clan: HistoricalClanSummary; stat?: ClanLeaderboardStat }) {
   return (
     <li>
       <Link
@@ -240,7 +276,7 @@ function HistoricalClanCard({ clan }: { clan: HistoricalClanSummary }) {
         )}
         <div className="mt-auto pt-3 space-y-1.5">
           <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80" />
-          <ClanChips clan={clan} />
+          <ClanChips clan={clan} stat={stat} />
         </div>
       </Link>
     </li>
