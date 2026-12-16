@@ -162,6 +162,20 @@ function makeStyles() {
       borderLeftWidth: 2,
       borderLeftColor: COLORS.accent,
     },
+    // Lề trái 37 = lề thẻ (8) + số thứ tự (20) + khoảng cách (9).
+    longBio: {
+      marginLeft: 37,
+      marginRight: 8,
+      marginBottom: 8,
+      paddingTop: 6,
+      paddingBottom: 1,
+      paddingHorizontal: 7,
+      backgroundColor: "#F1EAD9",
+      borderRadius: 4,
+      borderLeftWidth: 2,
+      borderLeftColor: COLORS.accent,
+    },
+    longBioPara: { fontSize: 10, lineHeight: 1.45, color: COLORS.muted, marginBottom: 5, textAlign: "justify" },
     boxName: { fontSize: 11.5, fontWeight: 700, color: COLORS.ink },
     boxLine: { fontSize: 10, color: COLORS.ink },
     boxSep: { marginTop: 4, paddingTop: 3, borderTopWidth: 0.4, borderTopColor: COLORS.divider },
@@ -873,15 +887,15 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                       .map((sp) => ({ sp, text: sp.bio ? softWrapLongTokens(bioToPlainText(sp.bio)).trim() : "" }))
                       .filter((x) => x.text);
                     const kySu = k.bio ? softWrapLongTokens(bioToPlainText(k.bio)).trim() : "";
+                    // Tiểu sử dài tách khỏi thẻ thành khung riêng (cùng nền, cùng vạch trái, thẳng lề
+                    // với nội dung thẻ) để thẻ không bị cắt đôi và chỉ khung chữ sang trang.
+                    const longBio = kySu.length + spouseBios.reduce((n, x) => n + x.text.length, 0) > 700;
                     // Người quá nhiều vợ/con (cả khối cao hơn một trang) thì không được cấm
                     // ngắt trang — khối không vừa trang sẽ bị vẽ chồng lên nhau.
                     const kidsChars = kids.reduce((n, c) => n + c.full_name.length + 12, 0);
-                    const estHeight =
-                      70 +
-                      Math.ceil(kidsChars / 80) * 13 +
-                      spouses.length * 30 +
-                      Math.ceil((kySu.length + spouseBios.reduce((n, x) => n + x.text.length, 0)) / 85) * 13;
-                    const splittable = estHeight > 440;
+                    const estHeight = 70 + Math.ceil(kidsChars / 80) * 13 + spouses.length * 30;
+                    const bigCard = estHeight > 440;
+                    const splittable = bigCard || longBio;
                     const alias = [
                       k.courtesy_name && `Tự ${k.courtesy_name}`,
                       k.nickname && `Hiệu ${k.nickname}`,
@@ -890,6 +904,8 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                     return (
                       // Dải đời + tiêu đề nhóm + người đầu tiên là MỘT khối không ngắt trang, để dải không bị bỏ lại cuối trang.
                       <View key={k.id} wrap={splittable}>
+                       {/* Dải đời, tiêu đề nhóm và thẻ đi liền nhau; chỉ tiểu sử dài được sang trang. */}
+                       <View wrap={bigCard}>
                         {i === 0 && gi === 0 ? (
                           <View style={s.genBand} wrap={false} minPresenceAhead={splittable ? 120 : 0}>
                             <Text style={[s.genBandText, serifStyle()]}>ĐỜI THỨ {toRoman2(g)}</Text>
@@ -904,7 +920,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                             <Text style={s.grpNames}>{head}</Text>
                           </View>
                         ) : null}
-                        <View style={s.entry}>
+                        <View style={[s.entry, longBio ? { marginBottom: 3 } : {}]}>
                           <View style={s.entryNo}>
                             <Text style={s.entryNoText}>{i + 1}</Text>
                           </View>
@@ -938,12 +954,12 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                                 </View>
                               </View>
                             ))}
-                            {kySu ? (
+                            {!longBio && kySu ? (
                               <View style={s.kySuBox}>
                                 <Text style={s.kySu}>{kySu}</Text>
                               </View>
                             ) : null}
-                            {spouseBios.map(({ sp, text }) => (
+                            {!longBio && spouseBios.map(({ sp, text }) => (
                               <View key={sp.id} style={s.kySuBox}>
                                 <Text style={s.kySu}>
                                   <Text style={{ fontWeight: 700 }}>{sp.full_name}: </Text>
@@ -953,6 +969,24 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                             ))}
                           </View>
                         </View>
+                       </View>
+                        {longBio ? (
+                          <View style={s.longBio}>
+                            {[{ name: "", text: kySu }, ...spouseBios.map(({ sp, text }) => ({ name: sp.full_name, text }))]
+                              .flatMap(({ name, text }) =>
+                                text
+                                  .split(/\n+/)
+                                  .filter((para) => para.trim())
+                                  .map((para, pi) => ({ name: pi === 0 ? name : "", para })),
+                              )
+                              .map(({ name, para }, pi) => (
+                                <Text key={pi} style={s.longBioPara} orphans={2} widows={2}>
+                                  {name ? <Text style={{ fontWeight: 700 }}>{name}: </Text> : null}
+                                  {para}
+                                </Text>
+                              ))}
+                          </View>
+                        ) : null}
                       </View>
                     );
                   })}
