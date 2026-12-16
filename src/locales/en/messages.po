@@ -13,12 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#. placeholder {0}: prog.scraped
-#. placeholder {1}: prog.total
-#: src/pages/admin/GiaPha.tsx
-msgid " — {0}/{1} người"
-msgstr " — {0}/{1} people"
-
 #: src/pages/clan/AddChild.tsx
 msgid " — đơn thân"
 msgstr " — single parent"
@@ -183,11 +177,6 @@ msgstr " No. {0}"
 msgid "— Chọn —"
 msgstr "— Choose —"
 
-#: src/pages/admin/GiaPha.tsx
-#: src/pages/admin/GiaPha.tsx
-msgid "— Chọn dòng họ —"
-msgstr "— Choose a clan —"
-
 #: src/components/tree/TreeGuide.tsx
 msgid "— chọn xem hồ sơ / xem nhánh"
 msgstr "— choose to view profile / view branch"
@@ -243,11 +232,6 @@ msgstr "— zoom in / out"
 #: src/components/tree/TreeGuide.tsx
 msgid "— theo từng bà vợ (vợ cả trước), rồi thứ tự con; nhánh đông chiếm góc rộng hơn"
 msgstr ""
-
-#. placeholder {0}: result.warnings.missingGender
-#: src/pages/admin/GiaPha.tsx
-msgid ", {0} thiếu giới tính"
-msgstr ", {0} missing gender"
 
 #. placeholder {0}: r.titles_created
 #. placeholder {1}: r.citations_created
@@ -492,14 +476,10 @@ msgstr "{0} · You edited this profile but didn't tap Save last time."
 msgid "{0} · video hướng dẫn"
 msgstr "{0} · tutorial videos"
 
-#. placeholder {0}: c.name
 #. placeholder {0}: clan.name
-#. placeholder {1}: c.person_count
 #. placeholder {1}: clan.person_count ?? 0
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
-#: src/pages/admin/GiaPha.tsx
-#: src/pages/admin/GiaPha.tsx
 msgid "{0} ({1} người)"
 msgstr "{0} ({1, plural, one {# person} other {# people}})"
 
@@ -698,11 +678,8 @@ msgid "{0} người"
 msgstr "{0} people"
 
 #. placeholder {0}: r.deleted_persons
-#. placeholder {0}: res.counts.persons
 #. placeholder {1}: r.deleted_families
-#. placeholder {1}: res.counts.families
-#: src/pages/admin/GiaPha.tsx
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "{0} người · {1} gia đình"
 msgstr "{0} people · {1} families"
 
@@ -1175,11 +1152,11 @@ msgstr "<0><1/> Red pin: GPS location</0><2><3/> Grey pin: province only</2>"
 msgid "<0><1/>Ngày tốt (hoàng đạo)</0><2><3/>Ngày xấu (hắc đạo)</2><4><5>•</5> Ngày kiêng</4><6><7/> Lễ, tết</6><8><9/>Có sự kiện dòng họ</8>"
 msgstr "<0><1/>Good day (Hoàng đạo)</0><2><3/>Bad day (Hắc đạo)</2><4><5>•</5> Taboo day</4><6><7/> Festivals</6><8><9/>Clan event</8>"
 
-#. placeholder {0}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useEffect, useRef, useState } from "react"; import { Link } from "react-router-dom"; import { FilterableSelect } from "@/components/FilterableSelect"; import { useToast } from "@/components/Toast"; import { IconBuildings, IconDownload, IconFlame, IconLink, IconPlay, IconTrash, IconX, } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { UnderlineTabs } from "@/components/ui/underline-tabs"; import { giaPhaImportFinalize, giaPhaImportStart, giaPhaImportStep, listAllClans, wipeClanDirectory, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; export function GiaPhaImportTab() { const qc = useQueryClient(); const toast = useToast(); const clansQ = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), }); const clans = clansQ.data ?? []; // import section const [mode, setMode] = useState<"new" | "existing">("new"); const [sourceUrl, setSourceUrl] = useState(""); const [newClanName, setNewClanName] = useState(""); const [targetClanId, setTargetClanId] = useState(""); const [replace, setReplace] = useState(false); // staged-job state: drive start → step×N → finalize, with progress. const LS_KEY = "giapha-import-job"; const [running, setRunning] = useState(false); const [prog, setProg] = useState<{ scraped: number; total: number; phase: string; } | null>(null); const [result, setResult] = useState<Awaited< ReturnType<typeof giaPhaImportFinalize> > | null>(null); const [resultClanName, setResultClanName] = useState<string | undefined>( undefined, ); const [resumeJob, setResumeJob] = useState<{ jobId: string; total: number; clanName?: string; } | null>(null); const cancelRef = useRef(false); // On mount, surface an unfinished job (e.g. tab was closed) so it can resume. useEffect(() => { try { const raw = localStorage.getItem(LS_KEY); if (raw) setResumeJob(JSON.parse(raw)); } catch { /* ignore */ } }, []); // Loop steps until 'ready', then finalize. `jobId` already exists. async function runJob(jobId: string, total: number, clanName?: string) { setRunning(true); cancelRef.current = false; try { let status = "scraping"; let scraped = prog?.scraped ?? 0; while (status === "scraping") { if (cancelRef.current) { toast.info(t`Đã tạm dừng — có thể tiếp tục sau.`); setRunning(false); return; } const r = await giaPhaImportStep(jobId); status = r.status; scraped = r.scraped; setProg({ scraped, total: r.total, phase: t`Đang tải dữ liệu` }); } setProg({ scraped, total, phase: t`Đang ghi vào dòng họ` }); const res = await giaPhaImportFinalize(jobId); setResult(res); setResultClanName(clanName); localStorage.removeItem(LS_KEY); setResumeJob(null); setProg(null); qc.invalidateQueries({ queryKey: queryKeys.adminClans() }); toast.success(t`Đã nhập gia phả`, { description: t`${res.counts.persons} người · ${res.counts.families} gia đình`, }); } catch (e) { toast.error(t`Nhập thất bại`, { description: (e as Error).message }); } finally { setRunning(false); } } async function startImport() { setResult(null); setRunning(true); cancelRef.current = false; try { const job = await giaPhaImportStart({ sourceUrl: sourceUrl.trim(), clanId: mode === "existing" ? targetClanId : undefined, clanName: mode === "new" ? newClanName.trim() || undefined : undefined, replace: mode === "existing" ? replace : undefined, }); const ls = { jobId: job.jobId, total: job.total, clanName: job.clanName }; localStorage.setItem(LS_KEY, JSON.stringify(ls)); setProg({ scraped: 0, total: job.total, phase: t`Đang tải dữ liệu` }); await runJob(job.jobId, job.total, job.clanName); } catch (e) { toast.error(t`Không bắt đầu được`, { description: (e as Error).message }); setRunning(false); } } function dismissResume() { localStorage.removeItem(LS_KEY); setResumeJob(null); } // wipe section const [wipeClanId, setWipeClanId] = useState(""); const [confirmText, setConfirmText] = useState(""); const wipeClan = clans.find((c) => c.id === wipeClanId); const canWipe = !!wipeClan && confirmText.trim() === wipeClan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(wipeClanId), onSuccess: (r) => { qc.invalidateQueries({ queryKey: queryKeys.adminClans() }); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <section className="space-y-4"> {/* ── Import ── */} <div className="space-y-4 rounded-lg border bg-card p-4 sm:p-5"> <h2 className="text-lg font-semibold">{t`Nhập từ vietnamgiapha.com`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Dán link gia phả (vd{" "} <code>https://vietnamgiapha.com/XemGiaPha/1691/giapha.html</code>) rồi bấm Tạo. Hệ thống tự tải, bóc tách và tạo danh bạ. Quá trình có thể mất 30–60 giây. </Trans> </p> <UnderlineTabs ariaLabel={t`Cách nhập`} value={mode} onChange={setMode} tabs={[ { id: "new", label: t`Tạo dòng họ mới` }, { id: "existing", label: t`Nhập vào dòng họ có sẵn` }, ]} /> <div className="space-y-1.5"> <Label htmlFor="src-url">{t`Link gia phả`}</Label> <Input id="src-url" icon={<IconLink />} value={sourceUrl} onChange={(e) => setSourceUrl(e.target.value)} placeholder="https://vietnamgiapha.com/XemGiaPha/…" /> </div> {mode === "new" ? ( <div className="space-y-1.5"> <Label htmlFor="new-name">{t`Tên dòng họ`}</Label> <Input id="new-name" icon={<IconBuildings />} value={newClanName} onChange={(e) => setNewClanName(e.target.value)} placeholder={t`vd: Chi họ Cao Minh Triết`} aria-describedby="new-name-hint" /> <p id="new-name-hint" className="text-xs text-muted-foreground"> {t`Bỏ trống để tự lấy tên từ nguồn.`} </p> </div> ) : ( <div className="space-y-2"> <div className="space-y-1.5"> <Label htmlFor="target-clan">{t`Dòng họ đích`}</Label> <FilterableSelect id="target-clan" icon={<IconBuildings />} value={targetClanId} onChange={setTargetClanId} options={clans.map((c) => ({ value: c.id, label: t`${c.name} (${c.person_count} người)`, }))} emptyLabel={t`— Chọn dòng họ —`} filterLabel={t`Tìm dòng họ`} /> </div> <label className="flex items-start gap-2 text-sm cursor-pointer"> <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> Xoá toàn bộ danh bạ hiện tại của dòng họ này{" "} <strong>{t`trước khi`}</strong> nhập (tránh trùng lặp khi nhập lại). </span> </label> </div> )} {resumeJob && !running && ( <Alert> <AlertDescription className="flex flex-wrap items-center gap-2"> <span> Có lần nhập đang dở {resumeJob.clanName ? ` (${resumeJob.clanName})` : ""} — {resumeJob.total} người. Tiếp tục? </span> <Button size="sm" variant="outline" onClick={() => runJob(resumeJob.jobId, resumeJob.total, resumeJob.clanName) } > <IconPlay className="h-4 w-4 mr-1.5" /> {t`Tiếp tục nhập`} </Button> <Button size="sm" variant="ghost" onClick={dismissResume}> {t`Bỏ qua`} </Button> </AlertDescription> </Alert> )} {!running ? ( <Button disabled={ !sourceUrl.trim() || (mode === "existing" && !targetClanId) } onClick={startImport} > <IconDownload className="h-4 w-4 mr-1.5" /> {t`Tạo`} </Button> ) : ( <div className="space-y-2"> <div className="flex items-center justify-between text-sm"> <span className="text-muted-foreground"> {prog?.phase ?? t`Đang xử lý`} {prog ? t` — ${prog.scraped}/${prog.total} người` : "…"} </span> <Button size="sm" variant="outline" onClick={() => { cancelRef.current = true; }} > <IconX className="h-4 w-4 mr-1.5" /> {t`Tạm dừng`} </Button> </div> {prog && prog.total > 0 && ( <div className="h-2 w-full overflow-hidden rounded-full bg-muted"> <div className="h-full bg-primary transition-all" style={{ width: `${Math.round((prog.scraped / prog.total) * 100)}%`, }} /> </div> )} <p className="text-xs text-muted-foreground"> <Trans> Gia phả lớn có thể mất vài phút. Có thể tạm dừng rồi tiếp tục sau — tiến độ được lưu trên máy chủ. </Trans> </p> </div> )} {result && ( <Alert variant="success"> <AlertDescription> ✓ Đã nhập <strong>{result.counts.persons}</strong> người ·{" "} <strong>{result.counts.families}</strong> gia đình vào{" "} <Link to={`/clans/${result.clanId}`} className="text-primary underline" > {resultClanName ?? t`dòng họ`} </Link> . {(result.warnings.ambiguousMothers > 0 || result.warnings.missingGender > 0) && ( <span className="block mt-1 text-muted-foreground"> Cần rà lại: {result.warnings.ambiguousMothers} con mẹ chưa chắc (mặc định vợ cả) {result.warnings.missingGender > 0 && t`, ${result.warnings.missingGender} thiếu giới tính`} . {result.warnings.note} </span> )} </AlertDescription> </Alert> )} </div> {/* ── Danger: wipe directory ── */} <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ đã chọn — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-clan">{t`Dòng họ cần xoá danh bạ`}</Label> <FilterableSelect id="wipe-clan" icon={<IconBuildings />} value={wipeClanId} onChange={(v) => { setWipeClanId(v); setConfirmText(""); }} options={clans.map((c) => ({ value: c.id, label: t`${c.name} (${c.person_count} người)`, }))} emptyLabel={t`— Chọn dòng họ —`} filterLabel={t`Tìm dòng họ`} /> </div> {wipeClan && ( <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{wipeClan.name}”</strong> để xác nhận xoá {wipeClan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={wipeClan.name} autoComplete="off" /> </div> )} <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> </section> ); } 
-#. placeholder {1}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useEffect, useRef, useState } from "react"; import { Link } from "react-router-dom"; import { FilterableSelect } from "@/components/FilterableSelect"; import { useToast } from "@/components/Toast"; import { IconBuildings, IconDownload, IconFlame, IconLink, IconPlay, IconTrash, IconX, } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { UnderlineTabs } from "@/components/ui/underline-tabs"; import { giaPhaImportFinalize, giaPhaImportStart, giaPhaImportStep, listAllClans, wipeClanDirectory, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; export function GiaPhaImportTab() { const qc = useQueryClient(); const toast = useToast(); const clansQ = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), }); const clans = clansQ.data ?? []; // import section const [mode, setMode] = useState<"new" | "existing">("new"); const [sourceUrl, setSourceUrl] = useState(""); const [newClanName, setNewClanName] = useState(""); const [targetClanId, setTargetClanId] = useState(""); const [replace, setReplace] = useState(false); // staged-job state: drive start → step×N → finalize, with progress. const LS_KEY = "giapha-import-job"; const [running, setRunning] = useState(false); const [prog, setProg] = useState<{ scraped: number; total: number; phase: string; } | null>(null); const [result, setResult] = useState<Awaited< ReturnType<typeof giaPhaImportFinalize> > | null>(null); const [resultClanName, setResultClanName] = useState<string | undefined>( undefined, ); const [resumeJob, setResumeJob] = useState<{ jobId: string; total: number; clanName?: string; } | null>(null); const cancelRef = useRef(false); // On mount, surface an unfinished job (e.g. tab was closed) so it can resume. useEffect(() => { try { const raw = localStorage.getItem(LS_KEY); if (raw) setResumeJob(JSON.parse(raw)); } catch { /* ignore */ } }, []); // Loop steps until 'ready', then finalize. `jobId` already exists. async function runJob(jobId: string, total: number, clanName?: string) { setRunning(true); cancelRef.current = false; try { let status = "scraping"; let scraped = prog?.scraped ?? 0; while (status === "scraping") { if (cancelRef.current) { toast.info(t`Đã tạm dừng — có thể tiếp tục sau.`); setRunning(false); return; } const r = await giaPhaImportStep(jobId); status = r.status; scraped = r.scraped; setProg({ scraped, total: r.total, phase: t`Đang tải dữ liệu` }); } setProg({ scraped, total, phase: t`Đang ghi vào dòng họ` }); const res = await giaPhaImportFinalize(jobId); setResult(res); setResultClanName(clanName); localStorage.removeItem(LS_KEY); setResumeJob(null); setProg(null); qc.invalidateQueries({ queryKey: queryKeys.adminClans() }); toast.success(t`Đã nhập gia phả`, { description: t`${res.counts.persons} người · ${res.counts.families} gia đình`, }); } catch (e) { toast.error(t`Nhập thất bại`, { description: (e as Error).message }); } finally { setRunning(false); } } async function startImport() { setResult(null); setRunning(true); cancelRef.current = false; try { const job = await giaPhaImportStart({ sourceUrl: sourceUrl.trim(), clanId: mode === "existing" ? targetClanId : undefined, clanName: mode === "new" ? newClanName.trim() || undefined : undefined, replace: mode === "existing" ? replace : undefined, }); const ls = { jobId: job.jobId, total: job.total, clanName: job.clanName }; localStorage.setItem(LS_KEY, JSON.stringify(ls)); setProg({ scraped: 0, total: job.total, phase: t`Đang tải dữ liệu` }); await runJob(job.jobId, job.total, job.clanName); } catch (e) { toast.error(t`Không bắt đầu được`, { description: (e as Error).message }); setRunning(false); } } function dismissResume() { localStorage.removeItem(LS_KEY); setResumeJob(null); } // wipe section const [wipeClanId, setWipeClanId] = useState(""); const [confirmText, setConfirmText] = useState(""); const wipeClan = clans.find((c) => c.id === wipeClanId); const canWipe = !!wipeClan && confirmText.trim() === wipeClan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(wipeClanId), onSuccess: (r) => { qc.invalidateQueries({ queryKey: queryKeys.adminClans() }); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <section className="space-y-4"> {/* ── Import ── */} <div className="space-y-4 rounded-lg border bg-card p-4 sm:p-5"> <h2 className="text-lg font-semibold">{t`Nhập từ vietnamgiapha.com`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Dán link gia phả (vd{" "} <code>https://vietnamgiapha.com/XemGiaPha/1691/giapha.html</code>) rồi bấm Tạo. Hệ thống tự tải, bóc tách và tạo danh bạ. Quá trình có thể mất 30–60 giây. </Trans> </p> <UnderlineTabs ariaLabel={t`Cách nhập`} value={mode} onChange={setMode} tabs={[ { id: "new", label: t`Tạo dòng họ mới` }, { id: "existing", label: t`Nhập vào dòng họ có sẵn` }, ]} /> <div className="space-y-1.5"> <Label htmlFor="src-url">{t`Link gia phả`}</Label> <Input id="src-url" icon={<IconLink />} value={sourceUrl} onChange={(e) => setSourceUrl(e.target.value)} placeholder="https://vietnamgiapha.com/XemGiaPha/…" /> </div> {mode === "new" ? ( <div className="space-y-1.5"> <Label htmlFor="new-name">{t`Tên dòng họ`}</Label> <Input id="new-name" icon={<IconBuildings />} value={newClanName} onChange={(e) => setNewClanName(e.target.value)} placeholder={t`vd: Chi họ Cao Minh Triết`} aria-describedby="new-name-hint" /> <p id="new-name-hint" className="text-xs text-muted-foreground"> {t`Bỏ trống để tự lấy tên từ nguồn.`} </p> </div> ) : ( <div className="space-y-2"> <div className="space-y-1.5"> <Label htmlFor="target-clan">{t`Dòng họ đích`}</Label> <FilterableSelect id="target-clan" icon={<IconBuildings />} value={targetClanId} onChange={setTargetClanId} options={clans.map((c) => ({ value: c.id, label: t`${c.name} (${c.person_count} người)`, }))} emptyLabel={t`— Chọn dòng họ —`} filterLabel={t`Tìm dòng họ`} /> </div> <label className="flex items-start gap-2 text-sm cursor-pointer"> <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> Xoá toàn bộ danh bạ hiện tại của dòng họ này{" "} <strong>{t`trước khi`}</strong> nhập (tránh trùng lặp khi nhập lại). </span> </label> </div> )} {resumeJob && !running && ( <Alert> <AlertDescription className="flex flex-wrap items-center gap-2"> <span> Có lần nhập đang dở {resumeJob.clanName ? ` (${resumeJob.clanName})` : ""} — {resumeJob.total} người. Tiếp tục? </span> <Button size="sm" variant="outline" onClick={() => runJob(resumeJob.jobId, resumeJob.total, resumeJob.clanName) } > <IconPlay className="h-4 w-4 mr-1.5" /> {t`Tiếp tục nhập`} </Button> <Button size="sm" variant="ghost" onClick={dismissResume}> {t`Bỏ qua`} </Button> </AlertDescription> </Alert> )} {!running ? ( <Button disabled={ !sourceUrl.trim() || (mode === "existing" && !targetClanId) } onClick={startImport} > <IconDownload className="h-4 w-4 mr-1.5" /> {t`Tạo`} </Button> ) : ( <div className="space-y-2"> <div className="flex items-center justify-between text-sm"> <span className="text-muted-foreground"> {prog?.phase ?? t`Đang xử lý`} {prog ? t` — ${prog.scraped}/${prog.total} người` : "…"} </span> <Button size="sm" variant="outline" onClick={() => { cancelRef.current = true; }} > <IconX className="h-4 w-4 mr-1.5" /> {t`Tạm dừng`} </Button> </div> {prog && prog.total > 0 && ( <div className="h-2 w-full overflow-hidden rounded-full bg-muted"> <div className="h-full bg-primary transition-all" style={{ width: `${Math.round((prog.scraped / prog.total) * 100)}%`, }} /> </div> )} <p className="text-xs text-muted-foreground"> <Trans> Gia phả lớn có thể mất vài phút. Có thể tạm dừng rồi tiếp tục sau — tiến độ được lưu trên máy chủ. </Trans> </p> </div> )} {result && ( <Alert variant="success"> <AlertDescription> ✓ Đã nhập <strong>{result.counts.persons}</strong> người ·{" "} <strong>{result.counts.families}</strong> gia đình vào{" "} <Link to={`/clans/${result.clanId}`} className="text-primary underline" > {resultClanName ?? t`dòng họ`} </Link> . {(result.warnings.ambiguousMothers > 0 || result.warnings.missingGender > 0) && ( <span className="block mt-1 text-muted-foreground"> Cần rà lại: {result.warnings.ambiguousMothers} con mẹ chưa chắc (mặc định vợ cả) {result.warnings.missingGender > 0 && t`, ${result.warnings.missingGender} thiếu giới tính`} . {result.warnings.note} </span> )} </AlertDescription> </Alert> )} </div> {/* ── Danger: wipe directory ── */} <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ đã chọn — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-clan">{t`Dòng họ cần xoá danh bạ`}</Label> <FilterableSelect id="wipe-clan" icon={<IconBuildings />} value={wipeClanId} onChange={(v) => { setWipeClanId(v); setConfirmText(""); }} options={clans.map((c) => ({ value: c.id, label: t`${c.name} (${c.person_count} người)`, }))} emptyLabel={t`— Chọn dòng họ —`} filterLabel={t`Tìm dòng họ`} /> </div> {wipeClan && ( <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{wipeClan.name}”</strong> để xác nhận xoá {wipeClan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={wipeClan.name} autoComplete="off" /> </div> )} <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> </section> ); } 
-#: src/pages/admin/GiaPha.tsx
-msgid "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ đã chọn — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
-msgstr "<0><1>{0}</1> Permanently delete <2>{1}</2> in the selected clan — it CANNOT be restored from the log. The clan, members and settings are kept. Only use this when you want to re-import from scratch.</0>"
+#. placeholder {0}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </div> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
+#. placeholder {1}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </div> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
+#: src/components/WipeDirectoryCard.tsx
+msgid "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
+msgstr "<0><1>{0}</1> Permanently delete <2>{1}</2> in this clan — this CANNOT be restored from the activity log. The clan, its members and settings are kept. Use only when you want to re-import from scratch.</0>"
 
 #. placeholder {0}: formatVnd(summary.totalIn)
 #. placeholder {1}: formatVnd(summary.totalOut)
@@ -2320,6 +2297,10 @@ msgstr "A map of Vietnam shaded by the number of descendants per province. Needs
 msgid "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
 msgstr "You can preview the number of people, families and any warnings before importing."
 
+#: src/pages/Contact.tsx
+msgid "Bạn hoặc người thân xuất hiện trong một gia phả. Không cần có tài khoản."
+msgstr "You or a relative appear in a family tree. No account needed."
+
 #: src/components/panel/PanelHost.tsx
 msgid "Bạn không có quyền sửa bài này."
 msgstr "You don't have permission to edit this post."
@@ -2803,7 +2784,6 @@ msgid "Bỏ màu này"
 msgstr "Clear this color"
 
 #: src/features/community-tree/ModerationPanel.tsx
-#: src/pages/admin/GiaPha.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Bỏ qua"
 msgstr "Skip"
@@ -2857,10 +2837,6 @@ msgstr "Chinese-script examinations abolished (1919)"
 msgid "Bỏ trả lời"
 msgstr "Cancel reply"
 
-#: src/pages/admin/GiaPha.tsx
-msgid "Bỏ trống để tự lấy tên từ nguồn."
-msgstr "Leave blank to take the name from the source automatically."
-
 #: src/components/BirthOrderPicker.tsx
 msgid "Bỏ trống nếu không rõ — app xếp theo năm sinh."
 msgstr "Leave blank if unsure — the app orders siblings by year of birth."
@@ -2883,8 +2859,8 @@ msgid "Bức ảnh đại gia đình ghép mảnh"
 msgstr "The family-photo mosaic"
 
 #: src/components/ShareSectionsCard.tsx
-msgid "Bức ảnh ghép mới nhất (ẩn nếu đã bật \"ẩn ảnh khi chia sẻ\")."
-msgstr "The latest photo mosaic (hidden if \"hide photos when sharing\" is on)."
+msgid "Bức ảnh ghép mới nhất. Chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống” và không ẩn ảnh."
+msgstr "The latest photo mosaic. Shown only when “Let outsiders see more about living people” is on and photos are not hidden."
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Bức sau"
@@ -3142,6 +3118,10 @@ msgid "Cách hoạt động: thêm, ẩn / hiện, đồng bộ"
 msgstr "How it works: adding, showing / hiding, syncing"
 
 #: src/pages/Contact.tsx
+msgid "Cách liên lạc lại"
+msgstr "How to reach you"
+
+#: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Cách liên lạc lại (tuỳ chọn)"
 msgstr "How to reach you (optional)"
@@ -3153,10 +3133,6 @@ msgstr "Invite method"
 #: src/components/McpGuidePanel.tsx
 msgid "Cách này dùng token: bấm nút \"+\" để tạo token và chép lại ngay (chỉ hiện một lần). Ở các bước dưới, {tok} là token đó."
 msgstr "This way uses a token: press \"+\" to create one and copy it right away (shown only once). In the steps below, {tok} is that token."
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Cách nhập"
-msgstr "How to import"
 
 #: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddChild.tsx
@@ -4284,6 +4260,10 @@ msgstr "Tell moderators what is wrong and provide a reliable source if you can."
 #: src/pages/admin/Feedback.tsx
 msgid "Chờ người dùng gửi."
 msgstr "Waiting for users to send some."
+
+#: src/components/PublicSharingCard.tsx
+msgid "Cho người ngoài xem thêm thông tin người còn sống"
+msgstr "Let outsiders see more about living people"
 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Cho phép"
@@ -6707,10 +6687,6 @@ msgstr "Imported <0>{0}</0> people, {1} families, {2} branches."
 msgid "Đã nhập GEDCOM-VN"
 msgstr "GEDCOM-VN imported"
 
-#: src/pages/admin/GiaPha.tsx
-msgid "Đã nhập gia phả"
-msgstr "Family tree imported"
-
 #: src/pages/clan/Import.tsx
 msgid "Đã nhập từ Excel"
 msgstr "Imported from Excel"
@@ -6806,10 +6782,6 @@ msgstr "Business-card PDF downloaded"
 #: src/pages/clan/Tree.tsx
 msgid "Đã tải sổ PDF"
 msgstr "PDF book downloaded"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Đã tạm dừng — có thể tiếp tục sau."
-msgstr "Paused — you can resume later."
 
 #: src/components/SubscriptionSettings.tsx
 #: src/components/SubscriptionSettings.tsx
@@ -7178,7 +7150,7 @@ msgstr "Announcement deleted"
 msgid "Đã xoá tỉnh/thành"
 msgstr "Province / city deleted"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "Đã xoá toàn bộ danh bạ"
 msgstr "The whole People list was deleted"
 
@@ -7301,10 +7273,6 @@ msgstr "Paste the link of a photo already online — uses no storage"
 #: src/components/CalendarFeedPanel.tsx
 msgid "Dán link dưới đây vào ứng dụng lịch <0>một lần</0>. Từ đó, khi dòng họ thêm người, sửa ngày giỗ hay tạo sự kiện mới, lịch của bạn tự cập nhật (làm mới mỗi vài giờ). Ngày giỗ đã được đổi từ âm lịch sang dương lịch."
 msgstr "Paste the link below into your calendar app <0>once</0>. From then on, when the clan adds people, edits a death anniversary or creates a new event, your calendar updates by itself (refreshed every few hours). Death anniversaries are converted from the lunar to the solar calendar."
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Dán link gia phả (vd <0>https://vietnamgiapha.com/XemGiaPha/1691/giapha.html</0>) rồi bấm Tạo. Hệ thống tự tải, bóc tách và tạo danh bạ. Quá trình có thể mất 30–60 giây."
-msgstr "Paste the family tree link (e.g. <0>https://vietnamgiapha.com/XemGiaPha/1691/giapha.html</0>) then tap Create. The system downloads it, parses it and builds the People list. This may take 30–60 seconds."
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Dán link https://… vào đây"
@@ -7485,10 +7453,6 @@ msgstr "Building the 3D room…"
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Đang duyệt…"
 msgstr "Approving…"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Đang ghi vào dòng họ"
-msgstr "Writing into the clan"
 
 #: src/pages/admin/Feedback.tsx
 msgid "Đang giới hạn 500 góp ý mới nhất."
@@ -7815,11 +7779,6 @@ msgstr "Loading the list…"
 msgid "Đang tải dòng họ của bạn…"
 msgstr "Loading your clans…"
 
-#: src/pages/admin/GiaPha.tsx
-#: src/pages/admin/GiaPha.tsx
-msgid "Đang tải dữ liệu"
-msgstr "Loading data"
-
 #: src/components/InlawFamilyCard.tsx
 msgid "Đang tải gia đình bên đó…"
 msgstr "Loading the family on the other side…"
@@ -8097,16 +8056,12 @@ msgstr ""
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
 #: src/components/BranchesSection.tsx
+#: src/components/WipeDirectoryCard.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/GiaPha.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Đang xoá…"
 msgstr "Deleting…"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Đang xử lý"
-msgstr "Processing"
 
 #: src/components/onboarding/OnboardingCard.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -9150,7 +9105,6 @@ msgid "Đóng góp về người này"
 msgstr "Contribute about this person"
 
 #: src/pages/admin/Clans.tsx
-#: src/pages/admin/GiaPha.tsx
 #: src/pages/Clans.tsx
 msgid "dòng họ"
 msgstr "clans"
@@ -9185,10 +9139,6 @@ msgstr "The {shortName} clan"
 #: src/pages/Clans.tsx
 msgid "Dòng họ bạn tham gia hoặc theo dõi."
 msgstr "Clans you have joined or follow."
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Dòng họ cần xoá danh bạ"
-msgstr "Clan whose People list is to be deleted"
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Dòng họ chỉ cần tổng quan nên mốc chi tiết của một người mặc định chỉ hiện ở trang người đó."
@@ -9252,10 +9202,6 @@ msgstr "Clans you follow"
 #: src/pages/admin/Config.tsx
 msgid "Dòng họ demo"
 msgstr "Demo clan"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Dòng họ đích"
-msgstr "Target clan"
 
 #: src/lib/timeline/templates.ts
 msgid "Dòng họ ghi chép lại cội nguồn và các đời để con cháu nhớ."
@@ -9610,6 +9556,10 @@ msgid "Em bé"
 msgstr "Baby"
 
 #: src/pages/Contact.tsx
+msgid "Email / số điện thoại / Zalo"
+msgstr "Email / phone number / Zalo"
+
+#: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Email / số điện thoại / Zalo — để trống cũng được"
 msgstr "Email / phone number / Zalo — you can leave it blank"
@@ -9781,6 +9731,10 @@ msgstr "Record merit and contributions."
 msgid "Ghi nơi an nghỉ của các cụ"
 msgstr "Record the ancestors' resting places"
 
+#: src/pages/Contact.tsx
+msgid "Ghi rõ tên người, tên dòng họ hoặc link bạn thấy thông tin, và bạn muốn sửa, ẩn hay xoá. Để lại email hoặc số điện thoại để chúng tôi xác minh. Chúng tôi phản hồi trong 2 ngày làm việc; xem, sửa trong 10 ngày, hạn chế hoặc rút đồng ý trong 15 ngày, xoá trong 20 ngày."
+msgstr "Tell us the person's name, the clan or the link where you saw the information, and whether you want it corrected, hidden or deleted. Leave an email or phone number so we can verify you. We respond within 2 working days; access and correction within 10 days, restriction or consent withdrawal within 15 days, deletion within 20 days."
+
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Ghi tên của bạn để bắt đầu khoanh mặt."
 msgstr "Enter your name to start marking faces."
@@ -9896,10 +9850,6 @@ msgstr "Paper genealogy, stone inscription, royal decree, or oral tradition…"
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…"
 msgstr "Nguyễn family genealogy, branch 2, handwritten copy from 1998…"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Gia phả lớn có thể mất vài phút. Có thể tạm dừng rồi tiếp tục sau — tiến độ được lưu trên máy chủ."
-msgstr "A large family tree can take several minutes. You can pause and resume later — progress is saved on the server."
 
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về."
@@ -10237,9 +10187,9 @@ msgstr "Type to find a period"
 msgid "Gõ để tìm…"
 msgstr "Type to search…"
 
-#. placeholder {0}: wipeClan.name
-#. placeholder {1}: wipeClan.person_count
-#: src/pages/admin/GiaPha.tsx
+#. placeholder {0}: clan.name
+#. placeholder {1}: clan.person_count
+#: src/components/WipeDirectoryCard.tsx
 msgid "Gõ đúng tên dòng họ <0>“{0}”</0> để xác nhận xoá {1} người:"
 msgstr "Type the exact clan name <0>“{0}”</0> to confirm deleting {1} people:"
 
@@ -10408,6 +10358,11 @@ msgstr "Suggested person on the other side: {0}"
 #: src/pages/InlawsConfirm.tsx
 msgid "Gợi ý: ai trong dòng họ của bạn?"
 msgstr "Suggestion: who in your clan?"
+
+#: src/components/TermsConsentGate.tsx
+#: src/pages/Signup.tsx
+msgid "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
+msgstr "including storing data on servers outside Vietnam and processing sensitive data (beliefs, health, private life) if I enter it."
 
 #: src/pages/clan/Tree.tsx
 msgid "Gọn — thẻ to, dễ đọc"
@@ -10676,7 +10631,7 @@ msgstr "Rank {rank} by number of members"
 msgid "Hàng chờ xử lý"
 msgstr "Moderation queue"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "Hành động không thể hoàn tác."
 msgstr "This action cannot be undone."
 
@@ -11981,10 +11936,6 @@ msgstr "Could not apply"
 #: src/components/PersonAddressCard.tsx
 msgid "Không bắt buộc. Nếu bạn nhập thông tin ở đây,<0>tỉnh/thành sẽ được hiển thị trên Bản đồ</0> của dòng họ (chỉ thành viên dòng họ xem được). Không nhập thì người này sẽ không xuất hiện trên bản đồ."
 msgstr "Optional. If you enter information here, <0>the province / city will be shown on the clan's Map</0> (visible only to clan members). If you leave it empty, this person won't appear on the map."
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Không bắt đầu được"
-msgstr "Could not start"
 
 #: src/components/EnablePushPrompt.tsx
 msgid "Không bật được thông báo"
@@ -13569,7 +13520,6 @@ msgid "Link chỉ xem, không cần đăng nhập"
 msgstr "View-only link, no sign-in needed"
 
 #: src/components/ClanFormFields.tsx
-#: src/components/PublicSharingCard.tsx
 msgid "Link chia sẻ: cho xem thông tin người còn sống"
 msgstr "Share links: show details of living people"
 
@@ -13596,10 +13546,6 @@ msgstr ""
 #: src/pages/clan/ShareHub.tsx
 msgid "Link đang hoạt động"
 msgstr "Active links"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Link gia phả"
-msgstr "Family tree link"
 
 #. placeholder {0}: expiresAt.toLocaleDateString(currentIntlTag())
 #: src/components/ShareTreeButton.tsx
@@ -14328,10 +14274,13 @@ msgstr "With members by default"
 msgid "Mặc định của app"
 msgstr "App default"
 
-#: src/components/ClanFormFields.tsx
 #: src/components/PublicSharingCard.tsx
-msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý."
-msgstr "By default living people show only name and generation. Turn on to let people viewing via a share link also see birth date and photo (photos still follow the “Hide real photos” option below). Only turn on when the whole clan agrees."
+msgid "Mặc định người còn sống chỉ hiện tên và đời; ảnh ghép, ảnh trong bài viết và ký ức, vinh danh người còn sống đều ẩn. Bật để hiện các phần đó và ngày sinh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Ảnh và ngày sinh của người dưới 16 tuổi hoặc chưa ghi năm sinh trong gia phả không bao giờ hiện trên cây. Chỉ bật khi cả họ đã đồng ý."
+msgstr "By default living people show only name and generation; the photo mosaic, photos in posts and memories, and honours of living people are hidden. Turn on to show those and birth dates (photos still follow “Hide real photos” below). Photos and birth dates of people under 16, or with no birth year recorded, never appear on the tree. Turn on only if the whole family has agreed."
+
+#: src/components/ClanFormFields.tsx
+msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
+msgstr "By default living people show only name and generation. Turn on to let share-link viewers also see birth dates and photos (photos still follow “Hide real photos” below). People under 16 or with no birth year never show photos or birth dates. Turn on only if the whole family has agreed."
 
 #: src/components/ClanFormFields.tsx
 msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
@@ -15072,6 +15021,10 @@ msgstr "Browse everyone in the National Family Tree by name."
 msgid "Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)"
 msgstr "Everyone in the file has passed away (including those without a death year)"
 
+#: src/components/PublicSharingCard.tsx
+msgid "Mọi người xem được, kể cả khách chưa đăng nhập; người còn sống bị ẩn thông tin nhạy cảm."
+msgstr "Anyone can view, including visitors who are not signed in; sensitive information of living people is hidden."
+
 #: src/pages/clan/Members.tsx
 msgid "Mời người, đổi vai trò, gỡ thành viên."
 msgstr "Invite people, change roles, remove members."
@@ -15110,7 +15063,6 @@ msgid "Mọi tài khoản"
 msgstr "All accounts"
 
 #: src/components/ClanFormFields.tsx
-#: src/components/PublicSharingCard.tsx
 msgid "Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm."
 msgstr "Any signed-in account can view it; sensitive information about living people is hidden."
 
@@ -16204,8 +16156,8 @@ msgid "Người được vinh danh"
 msgstr "Honoree"
 
 #: src/components/ShareSectionsCard.tsx
-msgid "Người được vinh danh, loại, số tiền (nếu có)."
-msgstr "Honorees, type, amount (if any)."
+msgid "Người được vinh danh, loại, số tiền (nếu có). Người còn sống chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống”."
+msgstr "Honourees, category, amount (if any). Living people appear only when “Let outsiders see more about living people” is on."
 
 #: src/pages/clan/AddSpouse.tsx
 msgid "người gốc"
@@ -16637,11 +16589,6 @@ msgstr "Click to edit the text"
 msgid "Nhập dữ liệu"
 msgstr "Import data"
 
-#: src/lib/adminScreens.tsx
-#: src/pages/admin/NhapGiaPhaPage.tsx
-msgid "Nhập dữ liệu từ nguồn ngoài vào một dòng họ."
-msgstr "Import data from an outside source into a clan."
-
 #: src/pages/ForgotPassword.tsx
 msgid "Nhập email để nhận liên kết đặt lại mật khẩu"
 msgstr "Enter your email to receive a password reset link"
@@ -16653,11 +16600,6 @@ msgstr "Import from Excel"
 #: src/components/GedcomImport.tsx
 msgid "Nhập GEDCOM"
 msgstr "Import GEDCOM"
-
-#: src/lib/adminScreens.tsx
-#: src/pages/admin/NhapGiaPhaPage.tsx
-msgid "Nhập gia phả"
-msgstr "Import a family tree"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Nhập họ hoặc quê"
@@ -16691,10 +16633,6 @@ msgstr "Enter a number (≥ 7)"
 msgid "Nhập tên, dán địa chỉ kết nối vào ô Server URL"
 msgstr "Enter a name and paste the connection address into Server URL"
 
-#: src/pages/admin/GiaPha.tsx
-msgid "Nhập thất bại"
-msgstr "Import failed"
-
 #: src/components/PersonFormFields.tsx
 msgid "Nhập thì người này hiện trên Bản đồ của dòng họ."
 msgstr "If filled in, this person appears on the clan's Map."
@@ -16713,18 +16651,10 @@ msgstr "Import from Excel"
 msgid "Nhập từ GEDCOM"
 msgstr "Import from GEDCOM"
 
-#: src/pages/admin/GiaPha.tsx
-msgid "Nhập từ vietnamgiapha.com"
-msgstr "Import from vietnamgiapha.com"
-
 #: src/components/GedcomImport.tsx
 #: src/pages/clan/Import.tsx
 msgid "Nhập vào dòng họ"
 msgstr "Import into the clan"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "Nhập vào dòng họ có sẵn"
-msgstr "Import into an existing clan"
 
 #: src/components/panel/PanelHost.tsx
 msgid "Nhập xong bấm Lưu — danh sách phía sau tự cập nhật."
@@ -18339,6 +18269,10 @@ msgstr "Edit"
 msgid "Sửa {0}: {1} → {2}"
 msgstr "Edit {0}: {1} → {2}"
 
+#: src/pages/Contact.tsx
+msgid "Sửa / ẩn / xoá thông tin của tôi"
+msgstr "Correct / hide / delete my information"
+
 #: src/components/panel/PanelHost.tsx
 #: src/lib/pageTitle.ts
 #: src/pages/clan/BoardPostEdit.tsx
@@ -18699,10 +18633,6 @@ msgstr "Property"
 msgid "Tải toàn bộ lỗi và cảnh báo về CSV để mở trong Excel cùng file gốc và sửa hàng loạt"
 msgstr "Download all errors and warnings as a CSV to open in Excel next to the original file and fix in bulk"
 
-#: src/pages/admin/GiaPha.tsx
-msgid "Tạm dừng"
-msgstr "Pause"
-
 #: src/pages/clan/Memories.tsx
 msgid "Tạm dừng — nhận quá nhiều"
 msgstr "Paused — too many submissions"
@@ -18717,7 +18647,6 @@ msgstr ""
 
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/admin/Announcements.tsx
-#: src/pages/admin/GiaPha.tsx
 msgid "Tạo"
 msgstr "Create"
 
@@ -18795,7 +18724,6 @@ msgstr "Create your first clan — you'll be the admin and can invite relatives 
 
 #: src/components/panel/GlobalPanelHost.tsx
 #: src/lib/pageTitle.ts
-#: src/pages/admin/GiaPha.tsx
 #: src/pages/NewClan.tsx
 #: src/pages/NewClan.tsx
 msgid "Tạo dòng họ mới"
@@ -19051,7 +18979,7 @@ msgstr "Everyone"
 msgid "Tất cả ngày tốt"
 msgstr "All good days"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "tất cả người và quan hệ gia đình"
 msgstr "all people and family relationships"
 
@@ -19222,7 +19150,6 @@ msgstr "Occasion name"
 
 #: src/components/ClanFormFields.tsx
 #: src/pages/admin/Clans.tsx
-#: src/pages/admin/GiaPha.tsx
 msgid "Tên dòng họ"
 msgstr "Clan name"
 
@@ -20804,7 +20731,6 @@ msgid "Tiếp tục nghĩa là bạn đồng ý với"
 msgstr ""
 
 #: src/components/SidePanel.tsx
-#: src/pages/admin/GiaPha.tsx
 msgid "Tiếp tục nhập"
 msgstr "Keep editing"
 
@@ -20940,8 +20866,6 @@ msgstr "Search contributions…"
 #: src/components/ClanPicker.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
-#: src/pages/admin/GiaPha.tsx
-#: src/pages/admin/GiaPha.tsx
 #: src/pages/Clans.tsx
 #: src/pages/InlawsConfirm.tsx
 msgid "Tìm dòng họ"
@@ -21700,6 +21624,10 @@ msgstr "At least {minSlots} (there is a piece in the farthest slot)."
 msgid "Tối thiểu 8 ký tự."
 msgstr "At least 8 characters."
 
+#: src/components/PublicSharingCard.tsx
+msgid "Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ)."
+msgstr "I confirm that the living people whose information becomes visible have agreed (for children: a parent or guardian)."
+
 #: src/components/ApiTokenPanels.tsx
 msgid "Token"
 msgstr "Token"
@@ -22137,10 +22065,6 @@ msgstr "Previous"
 #: src/lib/timeline/computeClanTimeline.ts
 msgid "Trước Công nguyên"
 msgstr "Before the Common Era"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "trước khi"
-msgstr "before"
 
 #: src/components/TermsConsentGate.tsx
 msgid "Trước khi tiếp tục"
@@ -22675,10 +22599,6 @@ msgstr "E.g. Eldest branch"
 #: src/pages/clan/Branches.tsx
 msgid "Vd: Chi Giáp, Chi trưởng"
 msgstr "E.g. Giáp branch, Senior branch"
-
-#: src/pages/admin/GiaPha.tsx
-msgid "vd: Chi họ Cao Minh Triết"
-msgstr "e.g. Cao Minh Triết branch"
 
 #: src/components/PersonFactsCard.tsx
 msgid "Vd: Chi nhất"
@@ -24082,7 +24002,7 @@ msgstr "Delete account"
 msgid "Xoá tài khoản vĩnh viễn"
 msgstr "Permanently delete account"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "Xoá thất bại"
 msgstr "Deletion failed"
 
@@ -24100,11 +24020,11 @@ msgstr ""
 msgid "Xoá tìm kiếm"
 msgstr "Clear search"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "Xoá toàn bộ danh bạ"
 msgstr "Delete the whole People list"
 
-#: src/pages/admin/GiaPha.tsx
+#: src/components/WipeDirectoryCard.tsx
 msgid "Xoá toàn bộ danh bạ (nguy hiểm)"
 msgstr "Delete the whole People list (dangerous)"
 

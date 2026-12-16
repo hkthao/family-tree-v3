@@ -420,11 +420,6 @@ verify_jwt = true
 # Platform-admin only: commit bài Sổ tay vào repo qua GitHub API + chạy deploy. JWT bắt buộc, quyền kiểm lại trong hàm.
 verify_jwt = true
 
-[functions.giapha-import]
-# Platform-admin only: scrapes vietnamgiapha.com + imports into a clan.
-# JWT required (we re-check is_platform_admin inside via auth.getUser).
-verify_jwt = true
-
 [functions.notify-events]
 # Cron-triggered. We don't use Supabase JWTs here because pg_cron's
 # http call sends the service-role bearer or a shared CRON_TOKEN

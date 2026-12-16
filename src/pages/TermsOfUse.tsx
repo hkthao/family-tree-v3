@@ -15,7 +15,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * để mọi tài khoản được hỏi đồng ý lại.
  */
 
-const UPDATED = "13/12/2026";
+const UPDATED = "16/12/2026";
 
 export default function TermsOfUse() {
   usePageTitle("Điều khoản sử dụng");
@@ -65,12 +65,20 @@ export default function TermsOfUse() {
         <Section title="Dữ liệu gia phả và quyền trong dòng họ">
           <p>
             Gia phả thuộc về dòng họ đã nhập nó. Ai xem được, ai sửa được là do quản trị dòng họ
-            đặt (vai trò xem, biên tập, quản trị) và chế độ riêng tư/công khai của họ.{" "}
-            <b>Người còn sống luôn được ẩn</b> với người ngoài.
+            đặt (vai trò xem, biên tập, quản trị) và chế độ riêng tư/công khai của họ. Mức hiển thị
+            người còn sống được nói rõ trong Chính sách riêng tư.
           </p>
           <p>
-            Bạn chỉ nhập thông tin mà bạn có quyền chia sẻ, và tôn trọng mong muốn của người trong
-            họ về thông tin của chính họ.
+            Trước khi nhập, chia sẻ hoặc công khai thông tin của người còn sống, bạn phải được họ
+            đồng ý (với trẻ em: cha mẹ hoặc người giám hộ; công khai đời sống riêng tư của trẻ từ
+            đủ 7 tuổi cần thêm đồng ý của trẻ). Họ rút lại đồng ý hoặc yêu cầu gỡ thì bạn phải làm
+            theo. Không ghi dữ liệu nhạy cảm (sức khoẻ, tôn giáo, số giấy tờ…) khi chưa có đồng ý
+            riêng.
+          </p>
+          <p>
+            Quản trị dòng họ chịu trách nhiệm về việc đã xin đồng ý, chế độ công khai, link chia sẻ,
+            tệp xuất ra và quyền cấp cho công cụ AI; phối hợp xử lý yêu cầu về dữ liệu trong thời hạn
+            chúng tôi thông báo.
           </p>
         </Section>
 
@@ -103,7 +111,8 @@ export default function TermsOfUse() {
             <li>
               Chỉ ghi điều bạn biết hoặc có nguồn. Không bịa quan hệ, không tự nhận dòng dõi để nổi.
               Chỉ thêm người còn sống khi bạn là người thân và họ có thể nhận hồ sơ của mình; không
-              đăng thông tin hay ảnh của trẻ em.
+              đăng thông tin hay ảnh của trẻ em. Chủ dòng họ chỉ được đưa người còn sống lên công
+              khai khi đã được từng người đồng ý, và phải gỡ khi họ rút lại.
             </li>
             <li>
               Dữ kiện lịch sử và truyền thuyết (ví dụ Kinh Dương Vương, Lạc Long Quân – Âu Cơ,
@@ -117,8 +126,8 @@ export default function TermsOfUse() {
             </li>
             <li>
               Khi thêm dòng họ của bạn vào Đại gia phả, bạn xác nhận mình có quyền công khai các
-              thông tin đó và chịu trách nhiệm về nội dung dòng họ; người đã mất mới được sao
-              chép, thông tin được cập nhật theo danh bạ dòng họ của bạn.
+              thông tin đó và chịu trách nhiệm về nội dung dòng họ; người còn sống chỉ được sao chép
+              khi bạn bật tuỳ chọn này và đã có đồng ý của họ; thông tin được cập nhật theo danh bạ dòng họ của bạn.
             </li>
             <li>
               Không thu thập dữ liệu Đại gia phả hàng loạt; việc xem quá nhanh có thể bị tạm chặn.
@@ -130,6 +139,8 @@ export default function TermsOfUse() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Đăng nội dung vi phạm pháp luật, xúc phạm, kỳ thị, hoặc thông tin sai về người khác.</li>
             <li>Đăng thông tin cá nhân của người còn sống khi chưa được họ cho phép.</li>
+            <li>Mua bán dữ liệu cá nhân, hoặc dùng dữ liệu gia phả để quảng cáo, chào hàng, quấy rối, lừa đảo.</li>
+            <li>Sao chép gia phả, ảnh, bài viết từ trang khác khi không có quyền sử dụng.</li>
             <li>Truy cập dòng họ, tài khoản mà bạn không được mời hoặc không có quyền.</li>
             <li>Làm quá tải, dò lỗi, thu thập dữ liệu hàng loạt hoặc can thiệp vào hệ thống.</li>
           </ul>

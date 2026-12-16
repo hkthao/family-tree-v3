@@ -72,7 +72,7 @@ export function TermsConsentGate({
             className="mt-1 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
           />
           <span>
-            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />.
+            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />, {t`gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập.`}
           </span>
         </label>
 

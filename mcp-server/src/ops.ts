@@ -848,7 +848,7 @@ export async function getClanInfo(c: Ctx): Promise<string> {
   const { data, error } = await c.db
     .from("clans")
     .select(
-      "id, name, description, visibility, public_show_tree, share_sections, person_count, generation_offset, created_at, updated_at, display_death_details, display_living_full_dob, hide_living_for_nonmembers, kind, historical_category",
+      "id, name, description, visibility, public_show_tree, share_sections, share_show_living, hide_photos_in_share, person_count, generation_offset, created_at, updated_at, display_death_details, display_living_full_dob, hide_living_for_nonmembers, kind, historical_category",
     )
     .eq("id", c.clanId)
     .maybeSingle();

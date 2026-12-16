@@ -9,6 +9,7 @@
  *  - Token băm SHA-256 trong `api_tokens`, gắn 1 người + 1 dòng họ, có hạn, thu hồi được.
  *    Chỉ admin dòng họ / admin hệ thống tạo được.
  *  - Mỗi lượt gọi kiểm lại: token còn hiệu lực, chủ token chưa bị khoá và vẫn còn quyền.
+ *  - Chủ token chưa đồng ý bản Điều khoản + Chính sách hiện hành thì không công cụ nào chạy.
  *  - Mọi truy vấn dữ liệu chạy bằng JWT NGẮN HẠN của chính chủ token (ký bằng JWT_SECRET,
  *    sống 2 phút) → RLS, trigger audit, quyền xoá y như người đó tự thao tác trong app.
  *    Service role CHỈ dùng để tra token/vai trò. Vẫn lọc clan_id ở mọi truy vấn vì token
@@ -19,6 +20,7 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+import { TERMS_VERSION } from "../../src/lib/termsVersion.ts";
 import { CORS, json } from "../../supabase/functions/_shared/cors.ts";
 import { admin, sha256Hex } from "./db.ts";
 import { challenge, resolveAccessToken } from "./oauth.ts";
@@ -78,6 +80,8 @@ interface Auth {
   clanId: string;
   scope: Scope;
   tokenName: string;
+  /** Chủ token đã đồng ý phiên bản điều khoản hiện hành chưa. */
+  termsAccepted: boolean;
   /** JWT ngắn hạn mới của chủ token — chỉ dùng để gọi edge function (admin-action). */
   mintJwt: () => Promise<string>;
   /** Client mang danh tính chủ token — mọi dữ liệu gia phả đi qua đây (RLS áp dụng). */
@@ -122,11 +126,12 @@ async function authenticate(req: Request): Promise<Auth | Response> {
   const extra = ((row.api_token_clans as Array<{ clan_id: string }> | null) ?? []).map((x) => x.clan_id);
   const allowed = isAdminToken ? [] : [...new Set([row.clan_id as string, ...extra].filter(Boolean))];
   const multi = allowed.length > 1;
-  const [{ data: members }, { data: profile }] = await Promise.all([
+  const [{ data: members }, { data: profile }, { data: consent }] = await Promise.all([
     isAdminToken || !allowed.length
       ? Promise.resolve({ data: [] as Array<{ clan_id: string; role: string }> })
       : admin.from("clan_members").select("clan_id, role").eq("user_id", row.user_id).in("clan_id", allowed),
     admin.from("profiles").select("is_suspended, is_platform_admin").eq("id", row.user_id).maybeSingle(),
+    admin.from("terms_consents").select("id").eq("user_id", row.user_id).eq("version", TERMS_VERSION).maybeSingle(),
   ]);
   const sysAdmin = !!profile?.is_platform_admin;
   if (profile?.is_suspended) return unauthorized("Tài khoản của người tạo token đang bị khoá.", req);
@@ -181,6 +186,7 @@ async function authenticate(req: Request): Promise<Auth | Response> {
     clanId: multi ? "" : ((row.clan_id as string | null) ?? ""), // token admin / nhiều họ: mỗi lệnh tự truyền clan
     scope,
     tokenName: row.name as string,
+    termsAccepted: !!consent,
     db,
     fresh,
     mintJwt: () => mintUserJwt(row.user_id as string),
@@ -557,7 +563,13 @@ async function handle(a: Auth, r: RpcReq): Promise<unknown | null> {
     case "tools/call": {
       const name = String(r.params?.name ?? "");
       const args = (r.params?.arguments ?? {}) as Record<string, unknown>;
-      const res = await callTool(a, name, args);
+      // Chặn trước mọi công cụ (đọc lẫn ghi). Trả dưới dạng kết quả lỗi để AI nói lại được cho người dùng.
+      const res = a.termsAccepted
+        ? await callTool(a, name, args)
+        : {
+            text: `Chưa thực hiện được: chủ kết nối chưa đồng ý Điều khoản sử dụng và Chính sách riêng tư bản ${TERMS_VERSION}. Hãy mở https://giapha.thaohk.com, đăng nhập, bấm "Đồng ý và tiếp tục" rồi thử lại.`,
+            isError: true,
+          };
       return ok({ content: [{ type: "text", text: res.text }], isError: !!res.isError });
     }
     default:

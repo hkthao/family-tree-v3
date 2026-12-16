@@ -167,7 +167,7 @@ const DISPLAY_OPTIONS = lazyMessages([
   {
     key: "share_show_living" as const,
     label: msg`Link chia sẻ: cho xem thông tin người còn sống`,
-    desc: msg`Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý.`,
+    desc: msg`Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý.`,
   },
   {
     key: "hide_photos_in_share" as const,

@@ -2,6 +2,7 @@ import { Navigate } from "react-router-dom";
 
 import { CsvExportButton } from "@/components/CsvExportButton";
 import { GedcomButtons } from "@/components/GedcomButtons";
+import { WipeDirectoryCard } from "@/components/WipeDirectoryCard";
 import {
   Card,
   CardContent,
@@ -69,6 +70,8 @@ export default function DataTransfer() {
           </CardContent>
         </Card>
       )}
+
+      {clan.isPlatformAdmin && <WipeDirectoryCard clan={clan} />}
     </div>
   );
 }

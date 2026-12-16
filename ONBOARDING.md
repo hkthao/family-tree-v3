@@ -34,7 +34,7 @@ Cấu hình `verify_jwt` ở `supabase/config.toml`. Nhóm chính:
 | Chia sẻ / QR | `share-view`, `auth-qr`, `cleanup-card-shares` |
 | Đóng góp / thông gia | `submit-contribution`, `notify-contribution`, `notify-inlaw` |
 | Thông báo | `notify-events`, `weekly-digest`, `push-action`, `send-test-push`, `calendar-feed` |
-| Quản trị / nhập | `admin-action`, `giapha-import` |
+| Quản trị / nhập | `admin-action` |
 | Podcast | `sync-podcast` |
 
 Function không đăng nhập (`verify_jwt = false`) phải tự kiểm quyền bên trong. Thêm function mới thì thêm cả mục vào

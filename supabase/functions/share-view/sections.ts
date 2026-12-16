@@ -3,12 +3,15 @@
  * Chỉ dựng phần được bật; mỗi phần giới hạn số dòng và bỏ dữ liệu nhạy cảm:
  *   - map: CHỈ số đếm theo tỉnh (không địa chỉ, không tên người);
  *   - graves: tên, loại, khu vực, người an nghỉ ĐÃ MẤT — không toạ độ / địa chỉ chi tiết;
- *   - người còn sống không bao giờ hiện tên trong mộ phần / bảng vàng (bảng vàng ghi tên người được
- *     vinh danh do admin nhập, giữ nguyên).
+ *   - người còn sống không hiện tên trong mộ phần; bảng vàng, ảnh ghép, ảnh bài viết chỉ hiện khi dòng họ bật
+ *     share_show_living (privacy.ts).
  */
 
 // deno-lint-ignore no-explicit-any
 type Sb = any;
+
+import { canShowPerson, stripMedia } from "./privacy.ts";
+import { HONOR_COLS, visibleHonor } from "./parts.ts";
 
 export const SHARE_SECTION_KEYS = ["info", "board", "events", "map", "heritage", "graves", "honor", "mosaic", "profiles", "timeline"] as const;
 export type ShareSectionKey = (typeof SHARE_SECTION_KEYS)[number];
@@ -17,6 +20,7 @@ interface Ctx {
   sb: Sb;
   clanId: string;
   hidePhotos: boolean;
+  showLiving: boolean;
   sign: (paths: string[]) => Promise<Map<string, string>>;
 }
 
@@ -75,7 +79,7 @@ export async function buildShareSections(
           id: p.id,
           type: p.type,
           title: p.title,
-          excerpt: String(p.body ?? "").slice(0, 400),
+          excerpt: (ctx.showLiving ? String(p.body ?? "") : stripMedia(p.body as string | null)).slice(0, 400),
           pinned: !!p.pinned,
           created_at: p.created_at,
         }));
@@ -110,14 +114,16 @@ export async function buildShareSections(
       (async () => {
         const { data } = await sb
           .from("heritage_items")
-          .select("id, category, title, summary, location_name, built_year, cover:heritage_media!heritage_items_cover_fk(path, external_url)")
+          .select("id, category, title, summary, location_name, built_year, cover:heritage_media!heritage_items_cover_fk(path, external_url), heritage_people(person:persons(is_living))")
           .eq("clan_id", clanId)
           .is("deleted_at", null)
           .order("sort", { ascending: true })
           .limit(12);
         // deno-lint-ignore no-explicit-any
         const rows = (data ?? []) as any[];
-        const paths = ctx.hidePhotos ? [] : rows.map((r) => r.cover?.path).filter((p: string | null) => p && !isExternal(p));
+        // deno-lint-ignore no-explicit-any
+        const hideCover = (r: any) => ctx.hidePhotos || (!ctx.showLiving && !!r.heritage_people?.some((h: any) => h.person?.is_living));
+        const paths = ctx.hidePhotos ? [] : rows.filter((r) => !hideCover(r)).map((r) => r.cover?.path).filter((p: string | null) => p && !isExternal(p));
         const signed = paths.length ? await ctx.sign(paths) : new Map<string, string>();
         out.heritage = rows.map((r) => ({
           id: r.id,
@@ -126,7 +132,7 @@ export async function buildShareSections(
           summary: r.summary,
           location_name: r.location_name,
           built_year: r.built_year,
-          photo_url: ctx.hidePhotos
+          photo_url: hideCover(r)
             ? null
             : r.cover?.external_url?.startsWith("https://")
               ? r.cover.external_url
@@ -173,18 +179,18 @@ export async function buildShareSections(
       (async () => {
         const { data } = await sb
           .from("honor_entries")
-          .select("id, honoree_name, category, amount, note, occurred_on")
+          .select(HONOR_COLS)
           .eq("clan_id", clanId)
           .is("deleted_at", null)
           .order("occurred_on", { ascending: false, nullsFirst: false })
           .order("sort", { ascending: true })
-          .limit(30);
-        out.honor = data ?? [];
+          .limit(1000);
+        out.honor = visibleHonor(data ?? [], ctx.showLiving).slice(0, 30);
       })(),
     );
   }
 
-  if (on.has("mosaic") && !ctx.hidePhotos) {
+  if (on.has("mosaic") && !ctx.hidePhotos && ctx.showLiving) {
     jobs.push(
       (async () => {
         const { data: m } = await sb
@@ -197,13 +203,13 @@ export async function buildShareSections(
         if (!m) return;
         const { data: tiles } = await sb
           .from("clan_mosaic_tiles")
-          .select("position, photo_path, caption")
+          .select("position, photo_path, caption, person:persons(is_living, birth_date, birth_lunar_year)")
           .eq("mosaic_id", m.id)
           .eq("status", "approved")
           .order("position", { ascending: true })
           .limit(150);
         // deno-lint-ignore no-explicit-any
-        const rows = (tiles ?? []) as any[];
+        const rows = ((tiles ?? []) as any[]).filter((t) => !t.person || canShowPerson(t.person, ctx.showLiving));
         const paths = rows.map((t) => t.photo_path).filter((p: string) => p && !isExternal(p));
         const signed = paths.length ? await ctx.sign(paths) : new Map<string, string>();
         out.mosaic = {

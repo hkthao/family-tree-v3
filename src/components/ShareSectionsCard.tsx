@@ -75,12 +75,12 @@ export function sectionLabel(k: ShareSection): { title: string; hint: string } {
     case "honor":
       return {
         title: t`Bảng vàng công đức`,
-        hint: t`Người được vinh danh, loại, số tiền (nếu có).`,
+        hint: t`Người được vinh danh, loại, số tiền (nếu có). Người còn sống chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống”.`,
       };
     case "mosaic":
       return {
         title: t`Ảnh ghép đại gia đình`,
-        hint: t`Bức ảnh ghép mới nhất (ẩn nếu đã bật "ẩn ảnh khi chia sẻ").`,
+        hint: t`Bức ảnh ghép mới nhất. Chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống” và không ẩn ảnh.`,
       };
   }
 }

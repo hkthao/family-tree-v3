@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -30,8 +30,12 @@ import { lazyMessages } from "@/lib/i18n/lazy";
  * Bám đúng RLS feedback: anon được insert, owner được đọc lại của
  * chính mình (xem queries/feedback.ts + migration §32.4).
  */
+/** "data" = yêu cầu về dữ liệu cá nhân: gửi như loại "other" kèm nhãn đầu dòng, bắt buộc để lại liên lạc. */
+type ContactCategory = FeedbackCategory | "data";
+const DATA_PREFIX = "[YÊU CẦU DỮ LIỆU CÁ NHÂN] ";
+
 const CATEGORIES: Array<{
-  value: FeedbackCategory;
+  value: ContactCategory;
   label: string;
   hint: string;
 }> = lazyMessages([
@@ -51,8 +55,13 @@ const CATEGORIES: Array<{
     hint: msg`Hỏi cách dùng, hỏi về dữ liệu…`,
   },
   { value: "other", label: msg`Khác`, hint: msg`Mọi thứ khác.` },
+  {
+    value: "data",
+    label: msg`Sửa / ẩn / xoá thông tin của tôi`,
+    hint: msg`Bạn hoặc người thân xuất hiện trong một gia phả. Không cần có tài khoản.`,
+  },
 ]) as unknown as Array<{
-  value: FeedbackCategory;
+  value: ContactCategory;
   label: string;
   hint: string;
 }>;
@@ -61,7 +70,11 @@ export default function Contact() {
   const toast = useToast();
   const [message, setMessage] = useState("");
   const [contact, setContact] = useState("");
-  const [category, setCategory] = useState<FeedbackCategory>("idea");
+  const [params] = useSearchParams();
+  const [category, setCategory] = useState<ContactCategory>(
+    params.get("loai") === "du-lieu" ? "data" : "idea",
+  );
+  const isData = category === "data";
   const [sent, setSent] = useState(false);
   // Chống bot cho khách chưa đăng nhập: ô bẫy (người thật không thấy) + thời gian điền form.
   const [trap, setTrap] = useState("");
@@ -70,8 +83,8 @@ export default function Contact() {
   const mutation = useMutation({
     mutationFn: () =>
       submitFeedback({
-        message: message.trim(),
-        category,
+        message: isData ? DATA_PREFIX + message.trim() : message.trim(),
+        category: isData ? "other" : category,
         contact: contact.trim() || null,
         pageUrl: typeof window === "undefined" ? null : window.location.href,
         website: trap,
@@ -93,6 +106,7 @@ export default function Contact() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!message.trim() || mutation.isPending) return;
+    if (isData && !contact.trim()) return;
     setSent(false);
     mutation.mutate();
   }
@@ -178,6 +192,14 @@ export default function Contact() {
             </div>
           </fieldset>
 
+          {isData && (
+            <Alert>
+              <AlertDescription>
+                {t`Ghi rõ tên người, tên dòng họ hoặc link bạn thấy thông tin, và bạn muốn sửa, ẩn hay xoá. Để lại email hoặc số điện thoại để chúng tôi xác minh. Chúng tôi phản hồi trong 2 ngày làm việc; xem, sửa trong 10 ngày, hạn chế hoặc rút đồng ý trong 15 ngày, xoá trong 20 ngày.`}
+              </AlertDescription>
+            </Alert>
+          )}
+
           <div className="space-y-2">
             <Label htmlFor="contact-message" required>
               {t`Bạn muốn nói gì?`}
@@ -185,7 +207,7 @@ export default function Contact() {
             <Textarea
               id="contact-message"
               required
-              maxLength={5000}
+              maxLength={5000 - DATA_PREFIX.length}
               rows={6}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -195,16 +217,17 @@ export default function Contact() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="contact-handle">
-              {t`Cách liên lạc lại (tuỳ chọn)`}
+            <Label htmlFor="contact-handle" required={isData}>
+              {isData ? t`Cách liên lạc lại` : t`Cách liên lạc lại (tuỳ chọn)`}
             </Label>
             <Input
               id="contact-handle"
+              required={isData}
               icon={<IconMail />}
               maxLength={200}
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              placeholder={t`Email / số điện thoại / Zalo — để trống cũng được`}
+              placeholder={category === "data" ? t`Email / số điện thoại / Zalo` : t`Email / số điện thoại / Zalo — để trống cũng được`}
             />
             <p className="text-xs text-muted-foreground">
               {t`Chỉ ban quản trị xem; không hiện cho người khác.`}

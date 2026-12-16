@@ -6,6 +6,7 @@ import { IconLock, IconMail, IconUser, IconUserPlus } from "@/components/icons";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useTurnstile } from "@/hooks/useTurnstile";
 import { LegalLinks } from "@/components/LegalLinks";
+import { TERMS_VERSION } from "@/lib/terms";
 import { SocialAuthButtons } from "@/components/SocialAuthButtons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -45,8 +46,9 @@ export default function Signup() {
           ...captcha.options,
           data: {
             display_name: displayName || email.split("@")[0],
-            // Bằng chứng đã đồng ý điều khoản + chính sách (Nghị định 13/2023).
+            // Bằng chứng đã đồng ý điều khoản + chính sách (Nghị định 356/2025).
             terms_accepted_at: new Date().toISOString(),
+            terms_version: TERMS_VERSION,
           },
           emailRedirectTo: `${window.location.origin}${next ?? "/clans"}`,
         },
@@ -123,7 +125,7 @@ export default function Signup() {
             className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
           />
           <span>
-            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />.
+            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />, {t`gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập.`}
           </span>
         </label>
 

@@ -94,10 +94,10 @@ async function renderOgPerson(sb: Sb, params: OgParams, env: OgEnv): Promise<OgR
   const access = await resolveShareAccess(sb, token, clan);
   if (!access.ok || !SITE_SCOPES.includes(access.link.scope)) return { status: 404 };
   const clanId = access.link.clan_id;
-  const { data: clanRow } = await sb.from("clans").select("name, hide_photos_in_share, share_sections").eq("id", clanId).maybeSingle();
+  const { data: clanRow } = await sb.from("clans").select("name, hide_photos_in_share, share_show_living, kind, share_sections").eq("id", clanId).maybeSingle();
   const sections = (clanRow?.share_sections as string[] | null) ?? [];
   const r = await handlePart(
-    { sb, clanId, hidePhotos: !!clanRow?.hide_photos_in_share, sections, publicChannel: !token, rootPersonId: access.link.root_person_id ?? null, sign: async () => new Map() },
+    { sb, clanId, hidePhotos: !!clanRow?.hide_photos_in_share, showLiving: !!clanRow?.share_show_living || clanRow?.kind === "historical", sections, publicChannel: !token, rootPersonId: access.link.root_person_id ?? null, sign: async () => new Map() },
     "person",
     new URLSearchParams({ id: id! }),
   );
@@ -184,16 +184,16 @@ export async function renderOgPost(sb: Sb, params: OgParams, env: OgEnv): Promis
   if (!access.ok || !SITE_SCOPES.includes(access.link.scope)) return { status: 404 };
   const clanId = access.link.clan_id;
 
-  const { data: clanRow } = await sb.from("clans").select("name, hide_photos_in_share, share_sections").eq("id", clanId).maybeSingle();
+  const { data: clanRow } = await sb.from("clans").select("name, hide_photos_in_share, share_show_living, kind, share_sections").eq("id", clanId).maybeSingle();
   const sections = (clanRow?.share_sections as string[] | null) ?? [];
   if (!sections.includes("board")) return { status: 404 };
 
-  const r = await handlePart({ sb, clanId, hidePhotos: !!clanRow?.hide_photos_in_share, sections, sign: async () => new Map() }, "post", new URLSearchParams({ id }));
+  const r = await handlePart({ sb, clanId, hidePhotos: !!clanRow?.hide_photos_in_share, showLiving: !!clanRow?.share_show_living || clanRow?.kind === "historical", sections, sign: async () => new Map() }, "post", new URLSearchParams({ id }));
   if (r.status !== 200) return { status: 404 };
   const post = r.body as { title: string; body: string };
 
   const clanName = (clanRow?.name as string | null) ?? env.siteName;
-  const cover = clanRow?.hide_photos_in_share ? null : firstImageUrl(post.body);
+  const cover = clanRow?.hide_photos_in_share || !(clanRow?.share_show_living || clanRow?.kind === "historical") ? null : firstImageUrl(post.body);
   return {
     status: 200,
     noindex: !!token, // link riêng tư: URL là mật khẩu → không cho công cụ tìm kiếm lập chỉ mục

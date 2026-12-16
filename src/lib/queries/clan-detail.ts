@@ -8,6 +8,8 @@ type Client = SupabaseClient<Database>;
 export interface ClanDetail {
   id: string;
   name: string;
+  /** Số người trong danh bạ. */
+  person_count: number;
   description: string | null;
   visibility: "private" | "public";
   /** 'historical' = dòng họ lịch sử (gia phả vua chúa, quý tộc, quan lại…) có trích dẫn nguồn. */
@@ -74,7 +76,7 @@ export async function getClanDetail(
     client
       .from("clans")
       .select(
-        "id, name, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, share_show_living, theme_mode, theme_id, theme_background, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
+        "id, name, person_count, description, visibility, kind, historical_category, avatar_frame, hide_living_for_nonmembers, hide_photos_in_share, display_death_details, display_living_full_dob, tree_default_depth, share_show_living, theme_mode, theme_id, theme_background, generation_offset, public_show_tree, share_sections, max_persons, max_users, data_version, owner_id, disabled_features",
       )
       .eq("id", clanId)
       .maybeSingle(),

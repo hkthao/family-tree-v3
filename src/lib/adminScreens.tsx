@@ -6,7 +6,6 @@ import {
   IconMail,
   IconMapPin,
   IconMicrophone,
-  IconScroll,
   IconSettings,
   IconShield,
   IconSparkles,
@@ -134,14 +133,6 @@ export const ADMIN_SCREENS: AdminScreen[] = lazyMessages([
     icon: <IconMapPin className={ic} />,
     area: "settings",
     legacyTab: "divisions",
-  },
-  {
-    slug: "nhap-gia-pha",
-    label: msg`Nhập gia phả`,
-    description: msg`Nhập dữ liệu từ nguồn ngoài vào một dòng họ.`,
-    icon: <IconScroll className={ic} />,
-    area: "settings",
-    legacyTab: "giapha",
   },
 ]) as unknown as AdminScreen[];
 

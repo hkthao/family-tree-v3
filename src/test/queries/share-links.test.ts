@@ -333,5 +333,40 @@ describe("share-links + share-view edge function", () => {
       expect(spouseRow.is_living).toBe(true);
       expect(spouseRow.birth_date).toBeNull();
     });
+
+    it("ảnh người còn sống: ẩn mặc định; bật thì người lớn hiện, người dưới 16 tuổi vẫn ẩn", async () => {
+      const adm = adminClient();
+      const year = new Date().getFullYear();
+      const photo = "https://upload.wikimedia.org/anh-thu.jpg";
+      const make = async (name: string, isLiving: boolean, birthYear: number) => {
+        const p = await createPerson(
+          { clan_id: clanId, full_name: name, gender: "M", is_living: isLiving, birth_date: `${birthYear}-01-01`, birth_date_precision: "year" },
+          admin.client,
+        );
+        await adm.from("persons").update({ photo_path: photo }).eq("id", p.id);
+        return p.id;
+      };
+      const adult = await make("Người lớn", true, year - 40);
+      const child = await make("Trẻ em", true, year - 8);
+      const gone = await make("Cụ đã mất", false, 1900);
+      const rows = async () => {
+        const r = await hit(activeToken);
+        expect(r.status).toBe(200);
+        const by = new Map<string, any>(r.body.persons.map((p: any) => [p.id, p]));
+        return { adult: by.get(adult), child: by.get(child), gone: by.get(gone) };
+      };
+
+      let v = await rows();
+      expect(v.adult.photo_url).toBeNull();
+      expect(v.child.photo_url).toBeNull();
+      expect(v.gone.photo_url).toBe(photo);
+
+      await adm.from("clans").update({ share_show_living: true }).eq("id", clanId);
+      v = await rows();
+      expect(v.adult.photo_url).toBe(photo);
+      expect(v.child.photo_url).toBeNull();
+      expect(v.child.birth_date).toBeNull();
+      await adm.from("clans").update({ share_show_living: false }).eq("id", clanId);
+    });
   });
 });

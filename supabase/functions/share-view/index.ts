@@ -22,6 +22,7 @@ import { fetchAllRows } from "./paging.ts";
 import { clientIp, isPrivateIp } from "../_shared/clientIp.ts";
 import { handlePart, loadHeritageItem } from "./parts.ts";
 import { buildShareSections, SHARE_SECTION_KEYS } from "./sections.ts";
+import { canShowPerson } from "./privacy.ts";
 import { buildShareCard } from "./shareCard.ts";
 
 /**
@@ -202,13 +203,14 @@ Deno.serve(async (req) => {
   const { data: clanRow } = await sb
     .from("clans")
     .select(
-      "name, description, hide_photos_in_share, share_show_living, season_theme, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at",
+      "name, description, hide_photos_in_share, share_show_living, kind, season_theme, theme_mode, theme_id, generation_offset, share_sections, share_og_path, share_og_updated_at",
     )
     .eq("id", link.clan_id)
     .maybeSingle();
   const hidePhotos = !!clanRow?.hide_photos_in_share;
   // Quản trị dòng họ cho phép link chia sẻ xem thêm thông tin người còn sống (ngày sinh). Mặc định tắt: chỉ tên + đời.
-  const showLiving = !!clanRow?.share_show_living;
+  // Gia phả lịch sử không có người còn sống nên không có gì phải ẩn.
+  const showLiving = !!clanRow?.share_show_living || clanRow?.kind === "historical";
   const generationOffset = clanRow?.generation_offset ?? 0;
   const clanName = (clanRow?.name as string | null) ?? null;
 
@@ -222,6 +224,7 @@ Deno.serve(async (req) => {
         sb,
         clanId: link.clan_id,
         hidePhotos,
+        showLiving,
         sections: (clanRow?.share_sections as string[] | null) ?? [],
         publicChannel: !token,
         rootPersonId: link.root_person_id,
@@ -336,13 +339,8 @@ Deno.serve(async (req) => {
   }
 
   // ---- 5. Sign photo URLs for everyone with an upload ----
-  // Per clan owner preference, share view shows portraits for both
-  // living and deceased members. Dates / places / bio remain masked
-  // for the living — only the photo itself is treated as
-  // family-approved-public when uploaded. The hide_photos_in_share
-  // clan toggle short-circuits this path entirely so the response
-  // carries no photo_url for anyone — useful for clans with
-  // children or members who prefer not to appear publicly.
+  // Người đã mất: kèm ảnh. Người còn sống: CHỈ khi quản trị dòng họ bật share_show_living, và không bao giờ với người dưới
+  // 16 tuổi (ảnh, ngày sinh). hide_photos_in_share tắt toàn bộ ảnh.
   //
   // We strip the absolute origin from each signed URL because inside
   // Supabase Local the storage helper bakes Docker-internal hostnames
@@ -350,10 +348,12 @@ Deno.serve(async (req) => {
   // never resolve. The client knows its own Supabase URL via
   // VITE_SUPABASE_URL and prepends it back. Works in cloud + local
   // without needing forwarded-host headers.
+  // Người còn sống: chỉ khi dòng họ cho phép VÀ chắc chắn đã đủ 16 tuổi (không rõ năm sinh thì ẩn).
+  const showPrivateOf = (p: PersonRow) => showLiving && canShowPerson(p, true);
   const allPhotoPaths = hidePhotos
     ? []
     : scopedPersons
-        .filter((p) => p.photo_path)
+        .filter((p) => p.photo_path && (!p.is_living || showPrivateOf(p)))
         .map((p) => p.photo_path as string);
   const photoUrlByPath = new Map<string, string>();
   for (const p of allPhotoPaths)
@@ -376,7 +376,8 @@ Deno.serve(async (req) => {
   // them and we'd rather not leak them in a generic anonymous payload.
   const includeExtras = link.scope === "single_person";
   const masked = scopedPersons.map((p) => {
-    const photo_url = p.photo_path
+    // Tra theo người (không chỉ theo đường dẫn): hai người có thể dùng chung một ảnh.
+    const photo_url = p.photo_path && (!p.is_living || showPrivateOf(p))
       ? (photoUrlByPath.get(p.photo_path) ?? null)
       : null;
     if (p.is_living) {
@@ -390,8 +391,8 @@ Deno.serve(async (req) => {
         branch_id: p.branch_id,
         birth_family_id: p.birth_family_id,
         birth_order: p.birth_order,
-        birth_date: showLiving ? p.birth_date : null,
-        birth_date_precision: showLiving ? p.birth_date_precision : null,
+        birth_date: showPrivateOf(p) ? p.birth_date : null,
+        birth_date_precision: showPrivateOf(p) ? p.birth_date_precision : null,
         death_date: null,
         death_date_precision: null,
         photo_url,
@@ -555,6 +556,8 @@ Deno.serve(async (req) => {
   const memAllowed = ((memRows ?? []) as any[])
     .filter((m) => m.person_id === null || deceasedInScope.has(m.person_id))
     .filter((m) => !(hidePhotos && m.kind === "photo"))
+    // Ảnh, video ký ức có thể có người còn sống / trẻ em: chỉ hiện khi dòng họ cho phép.
+    .filter((m) => showLiving || !(m.kind === "photo" || m.identify || /^(image|video)\//.test(m.media_mime ?? "")))
     .slice(0, 40);
   const memPaths = memAllowed
     .map((m) => m.media_path as string | null)
@@ -647,6 +650,7 @@ Deno.serve(async (req) => {
             sb,
             clanId: link.clan_id,
             hidePhotos,
+            showLiving,
             sign: async (paths) => {
               const m = new Map<string, string>();
               const { data: signed } = await sb.storage

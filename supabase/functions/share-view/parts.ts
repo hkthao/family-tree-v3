@@ -14,6 +14,7 @@ import {
 } from "../_shared/vendor/postMarkdown.ts";
 import { genealogyCounts, type RawFamily, type RawPerson } from "./genealogy.ts";
 import { fetchAllRows } from "./paging.ts";
+import { canShowPerson, stripMedia, type LivingFields } from "./privacy.ts";
 import { subtreeScope } from "./scope.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -23,6 +24,8 @@ export interface PartCtx {
   sb: Sb;
   clanId: string;
   hidePhotos: boolean;
+  /** clans.share_show_living: tắt = không ảnh ghép, không ảnh bài viết, không vinh danh người còn sống. */
+  showLiving: boolean;
   /** clans.share_sections */
   sections: string[];
   /** Ký URL ảnh trong bucket → đường dẫn không kèm origin. */
@@ -344,7 +347,7 @@ async function mapCounts(ctx: PartCtx): Promise<PartResult> {
 // ─── Ảnh ghép đại gia đình: bức mới nhất + các mảnh đã duyệt (ẩn hết khi dòng họ bật "ẩn ảnh") ─────
 
 async function mosaic(ctx: PartCtx): Promise<PartResult> {
-  if (ctx.hidePhotos) return ok({ mosaic: null });
+  if (ctx.hidePhotos || !ctx.showLiving) return ok({ mosaic: null });
   const { data: m } = await ctx.sb
     .from("clan_mosaics")
     .select("id, title, description, cols, slots")
@@ -355,13 +358,13 @@ async function mosaic(ctx: PartCtx): Promise<PartResult> {
   if (!m) return ok({ mosaic: null });
   const { data: tiles } = await ctx.sb
     .from("clan_mosaic_tiles")
-    .select("position, photo_path, caption")
+    .select("position, photo_path, caption, person:persons(is_living, birth_date, birth_lunar_year)")
     .eq("mosaic_id", m.id)
     .eq("status", "approved")
     .order("position", { ascending: true })
     .limit(150);
   // deno-lint-ignore no-explicit-any
-  const rows = (tiles ?? []) as any[];
+  const rows = ((tiles ?? []) as any[]).filter((t) => !t.person || canShowPerson(t.person, ctx.showLiving));
   const paths = rows
     .map((t) => t.photo_path)
     .filter((p: string) => p && !isExternal(p));
@@ -527,7 +530,7 @@ async function posts(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
     type: p.type,
     title: postDisplayTitle(p.title, p.body),
     excerpt: postExcerpt(p.body),
-    cover: ctx.hidePhotos ? null : firstImageUrl(p.body),
+    cover: ctx.hidePhotos || !ctx.showLiving ? null : firstImageUrl(p.body),
     pinned: !!p.pinned,
     created_at: p.created_at,
     read_minutes: readMinutes(p.body),
@@ -576,7 +579,7 @@ async function post(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
     id: p.id,
     type: p.type,
     title: postDisplayTitle(p.title, p.body),
-    body: p.body,
+    body: ctx.showLiving ? p.body : stripMedia(p.body),
     pinned: !!p.pinned,
     created_at: p.created_at,
     updated_at: p.updated_at,
@@ -602,6 +605,9 @@ async function events(ctx: PartCtx): Promise<PartResult> {
 
 // ─── Di sản ────────────────────────────────────────────────────────
 
+const hasLiving = (people?: { person: { is_living: boolean } | null }[] | null) =>
+  !!people?.some((h) => h.person?.is_living);
+
 async function heritageList(
   ctx: PartCtx,
   q: URLSearchParams,
@@ -614,7 +620,7 @@ async function heritageList(
   let query = ctx.sb
     .from("heritage_items")
     .select(
-      "id, category, title, summary, location_name, built_year, cover:heritage_media!heritage_items_cover_fk(path, external_url)",
+      "id, category, title, summary, location_name, built_year, cover:heritage_media!heritage_items_cover_fk(path, external_url), heritage_people(person:persons(is_living))",
       { count: "exact" },
     )
     .eq("clan_id", ctx.clanId)
@@ -639,9 +645,12 @@ async function heritageList(
   }
   // deno-lint-ignore no-explicit-any
   const rows = (data ?? []) as any[];
+  const hideCover = (r: { heritage_people?: { person: { is_living: boolean } | null }[] }) =>
+    ctx.hidePhotos || (!ctx.showLiving && hasLiving(r.heritage_people));
   const paths = ctx.hidePhotos
     ? []
     : rows
+        .filter((r) => !hideCover(r))
         .map((r) => r.cover?.path)
         .filter((p: string | null) => p && !isExternal(p));
   const signed = paths.length
@@ -654,7 +663,7 @@ async function heritageList(
     summary: r.summary,
     location_name: r.location_name,
     built_year: r.built_year,
-    photo_url: ctx.hidePhotos
+    photo_url: hideCover(r)
       ? null
       : isExternal(r.cover?.external_url)
         ? r.cover.external_url
@@ -678,6 +687,7 @@ export async function loadHeritageItem(
   hidePhotos: boolean,
   /** true: chỉ mục đang hoạt động (trang dòng họ); false: như link QR từ trước tới nay. */
   activeOnly = false,
+  showLiving = false,
 ): Promise<PartResult> {
   const { data: hi } = await sb
     .from("heritage_items")
@@ -702,6 +712,8 @@ export async function loadHeritageItem(
     duration_sec: number | null;
     sort: number;
   };
+  // Di sản có gắn người còn sống: ẩn ảnh, video trừ khi dòng họ cho xem thông tin người còn sống.
+  const hideMedia = !showLiving && hasLiving(hi.heritage_people);
   const media = [...(hi.heritage_media ?? [])].sort(
     (a: MediaRow, b: MediaRow) => a.sort - b.sort,
   ) as MediaRow[];
@@ -709,7 +721,7 @@ export async function loadHeritageItem(
   const audioItems = media.filter((m) => m.kind === "audio");
   const videoItems = media.filter((m) => m.kind === "video");
   // Chỉ ký URL cho file trong bucket; link ngoài dùng thẳng. Ảnh chịu cờ ẩn ảnh; audio/video luôn cho phép.
-  const toSign = [...(hidePhotos ? [] : photoItems), ...audioItems].filter(
+  const toSign = [...(hidePhotos || hideMedia ? [] : photoItems), ...audioItems].filter(
     (m) => !!m.path,
   );
   const signedMap = new Map<string, string>();
@@ -736,11 +748,11 @@ export async function loadHeritageItem(
   };
   const srcOf = (m: MediaRow): string | undefined =>
     safeExt(m.external_url) ?? (m.path ? signedMap.get(m.path) : undefined);
-  const photo_urls = hidePhotos ? [] : photoItems.map(srcOf).filter(Boolean);
+  const photo_urls = hidePhotos || hideMedia ? [] : photoItems.map(srcOf).filter(Boolean);
   const audios = audioItems
     .map((m) => ({ url: srcOf(m), duration_sec: m.duration_sec }))
     .filter((a) => !!a.url);
-  const videos = videoItems
+  const videos = (hideMedia ? [] : videoItems)
     .map((m) => ({ url: safeExt(m.external_url) }))
     .filter((v) => !!v.url);
   const people = (hi.heritage_people ?? [])
@@ -777,7 +789,9 @@ export async function loadHeritageItem(
     status: _st,
     ...fields
   } = hi;
-  return ok({ ...fields, photo_urls, audios, videos, people });
+  // Ảnh / video nhúng trong chữ cũng ẩn theo.
+  const text = hideMedia ? JSON.parse(stripMedia(JSON.stringify({ body: fields.body, sections: fields.sections }))) : {};
+  return ok({ ...fields, ...text, photo_urls, audios, videos, people });
 }
 
 async function heritageOne(
@@ -792,6 +806,7 @@ async function heritageOne(
     ctx.clanId,
     ctx.hidePhotos,
     true,
+    ctx.showLiving,
   );
   if (r.status !== 200) return r;
   // Trang dòng họ không trả toạ độ / địa chỉ chi tiết (khác link QR di sản).
@@ -931,6 +946,16 @@ async function graveOne(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
 
 // ─── Bảng vàng công đức ────────────────────────────────────────────
 
+export const HONOR_COLS =
+  "id, honoree_name, category, amount, note, occurred_on, person:persons(is_living, birth_date, birth_lunar_year)";
+
+/** Mục vinh danh được hiện: gắn người trong gia phả thì theo người đó; chỉ ghi tên tự do thì coi như người còn sống. */
+export function visibleHonor<T extends { person?: LivingFields | null }>(rows: T[], showLiving: boolean) {
+  return rows
+    .filter((r) => (r.person ? canShowPerson(r.person, showLiving) : showLiving))
+    .map(({ person: _p, ...rest }) => rest);
+}
+
 async function honor(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
   const { page, per, from, to } = parsePaging(q, 12, 30);
   const category = q.get("category");
@@ -938,23 +963,18 @@ async function honor(ctx: PartCtx, q: URLSearchParams): Promise<PartResult> {
     return fail(400, "category không hợp lệ.");
   let query = ctx.sb
     .from("honor_entries")
-    .select("id, honoree_name, category, amount, note, occurred_on", {
-      count: "exact",
-    })
+    .select(HONOR_COLS)
     .eq("clan_id", ctx.clanId)
     .is("deleted_at", null);
   if (category) query = query.eq("category", category);
-  const { data, count, error } = await query
+  const { data, error } = await query
     .order("occurred_on", { ascending: false, nullsFirst: false })
     .order("sort", { ascending: true })
-    .range(from, to);
+    .limit(1000);
   if (error) return fail(500, error.message);
-  return ok({
-    items: data ?? [],
-    page,
-    per,
-    total: count ?? (data ?? []).length,
-  });
+  // Lọc trước rồi mới phân trang (tổng số không được tính cả mục bị ẩn).
+  const items = visibleHonor(data ?? [], ctx.showLiving);
+  return ok({ items: items.slice(from, to + 1), page, per, total: items.length });
 }
 
 // ─── Chỉ mục tìm kiếm (gọn, tải lười) ──────────────────────────────
@@ -1037,12 +1057,12 @@ async function searchIndex(ctx: PartCtx): Promise<PartResult> {
       (async () => {
         const { data } = await ctx.sb
           .from("honor_entries")
-          .select("id, honoree_name")
+          .select(HONOR_COLS)
           .eq("clan_id", ctx.clanId)
           .is("deleted_at", null)
           .limit(SEARCH_CAP);
         // deno-lint-ignore no-explicit-any
-        for (const h of (data ?? []) as any[])
+        for (const h of visibleHonor((data ?? []) as any[], ctx.showLiving) as any[])
           out.push({ kind: "honor", id: h.id, title: h.honoree_name });
       })(),
     );

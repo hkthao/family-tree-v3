@@ -5,9 +5,11 @@ import path from "node:path";
 export default defineConfig({
   plugins: [...reactWithLingui()],
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+    alias: [
+      { find: /^@\//, replacement: path.resolve(__dirname, "./src") + "/" },
+      // Bản vendor dùng chung với edge function ghi `npm:pkg@x.y.z`; test nạp cả máy chủ MCP nên cần đổi như build.mjs.
+      { find: /^npm:(@?[^@]+)@[\w.-]+$/, replacement: "$1" },
+    ],
   },
   test: {
     globals: true,

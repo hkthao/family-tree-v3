@@ -25,7 +25,7 @@ function fakeSb(tables: Tables) {
 }
 
 const live = { clan_id: "c1", scope: "tree_view", is_revoked: false, expires_at: "2999-01-01" };
-const clan = { name: "Nhà Trần", hide_photos_in_share: false, share_sections: ["board"] };
+const clan = { name: "Nhà Trần", hide_photos_in_share: false, share_show_living: true, share_sections: ["board"] };
 const post = (over: Record<string, unknown> = {}) => ({
   id: ID, type: "news", title: "Họp họ cuối năm", pinned: false, created_at: "2026-11-20T00:00:00Z", updated_at: "2026-11-20T00:00:00Z",
   body: "![bìa](https://img.example/a.jpg)\n\nMời cả nhà **về** dự họp.", ...over,
@@ -53,6 +53,12 @@ describe("escapeHtml / postPageUrl / buildOgHtml", () => {
 });
 
 describe("renderOgPost", () => {
+  it("ảnh bìa bài viết: ẩn khi dòng họ không cho xem người còn sống, trừ gia phả lịch sử", async () => {
+    const tables = (extra: Record<string, unknown>) => ({ share_links: { single: live }, clans: { single: { ...clan, share_show_living: false, ...extra } }, clan_posts: { single: post() } });
+    expect(JSON.stringify(await run(tables({})))).not.toContain("img.example/a.jpg");
+    expect(JSON.stringify(await run(tables({ kind: "historical" })))).toContain("img.example/a.jpg");
+  });
+
   it("bài hợp lệ: tiêu đề kèm tên họ, đoạn trích thuần chữ, ảnh bìa là ảnh https đầu tiên, link token → noindex", async () => {
     const r = await run({ share_links: { single: live }, clans: { single: clan }, clan_posts: { single: post() } });
     expect(r.status).toBe(200);

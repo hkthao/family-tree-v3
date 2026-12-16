@@ -67,6 +67,7 @@ const ctx = (sb: unknown, sections: string[], over: Partial<PartCtx> = {}): Part
   sb,
   clanId: "clan-1",
   hidePhotos: false,
+  showLiving: true,
   sections,
   sign: async () => new Map(),
   ...over,

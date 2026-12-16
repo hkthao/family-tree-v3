@@ -328,7 +328,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
     name: "get_clan_info",
     needs: "read",
     description:
-      "Clan name, description, visibility, headcount and display settings, plus what is shown publicly: public_show_tree (the public page shows the tree) and share_sections (info, board, events, map, heritage, graves, honor, mosaic, profiles — the sections visible to outsiders; profiles = biographies of deceased people). Read-only: change these in the app.",
+      "Clan name, description, visibility, headcount and display settings, plus what is shown publicly: public_show_tree (the public page shows the tree) and share_sections (info, board, events, map, heritage, graves, honor, mosaic, profiles — the sections visible to outsiders; profiles = biographies of deceased people), share_show_living and hide_photos_in_share. Privacy rules: unless share_show_living is on (historical clans are exempt), outsiders see only name, gender, generation and relations of living people — no birth date, photo, photo mosaic, media in posts or memories, or honour entries for them; people under 16 or with no birth year never show photo or birth date. Board posts, events and questions are shown as written, so do not put private details of living people or children in them. Read-only: change these in the app, where widening what is public needs a consent confirmation.",
     inputSchema: obj({}),
   },
   {
@@ -1440,7 +1440,7 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     name: "admin_dgp_import_clan",
     needs: "admin",
     description:
-      "Copy a PUBLIC clan (visibility public + tree shown) into the Dai gia pha with NEW ids, linked to the clan directory (origin). Living people are skipped. Re-running only adds new people/links. Info is refreshed from the clan by admin_dgp_sync_clan (also nightly).",
+      "Copy a PUBLIC clan (visibility public + tree shown) into the Dai gia pha with NEW ids, linked to the clan directory (origin). Living people are skipped unless the clan owner turned on the living opt-in in the app (which needs their consent). Re-running only adds new people/links. Info is refreshed from the clan by admin_dgp_sync_clan (also nightly).",
     inputSchema: obj({ clan_id: uuidProp("Clan id from admin_list_clans") }, [
       "clan_id",
     ]),

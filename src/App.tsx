@@ -55,7 +55,6 @@ const AdminDanhMucDiaGioi = lazy(
   () => import("@/pages/admin/DanhMucDiaGioiPage"),
 );
 const AdminPodcast = lazy(() => import("@/pages/admin/PodcastPage"));
-const AdminNhapGiaPha = lazy(() => import("@/pages/admin/NhapGiaPhaPage"));
 const AdminLegacyRedirect = lazy(() => import("@/pages/admin/LegacyRedirect"));
 const AnnouncementDetail = lazy(() => import("@/pages/AnnouncementDetail"));
 const Announcements = lazy(() => import("@/pages/Announcements"));
@@ -605,14 +604,6 @@ export default function App() {
                 element={
                   <RequireAuth>
                     <AdminPodcast />
-                  </RequireAuth>
-                }
-              />
-              <Route
-                path="/admin/nhap-gia-pha"
-                element={
-                  <RequireAuth>
-                    <AdminNhapGiaPha />
                   </RequireAuth>
                 }
               />

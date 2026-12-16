@@ -81,6 +81,7 @@ export function PublicSharingCard({
   const [picked, setPicked] = useState<Set<ShareSection>>(
     new Set(clan.share_sections as ShareSection[]),
   );
+  const [consent, setConsent] = useState(false);
   // Nạp lại khi dữ liệu dòng họ đổi từ nơi khác (đổi dòng họ, lưu xong).
   useEffect(() => {
     setVisibility(clan.visibility);
@@ -88,6 +89,7 @@ export function PublicSharingCard({
     setShowLiving(clan.share_show_living);
     setHidePhotos(clan.hide_photos_in_share);
     setPicked(new Set(clan.share_sections as ShareSection[]));
+    setConsent(false);
   }, [
     clan.id,
     clan.visibility,
@@ -98,6 +100,13 @@ export function PublicSharingCard({
   ]);
 
   const isPrivate = visibility === "private";
+  // Mở rộng những gì người ngoài thấy thì phải xác nhận đã được đồng ý; thu hẹp thì không.
+  const widens =
+    (!isPrivate && clan.visibility === "private") ||
+    (!isPrivate && showTree && !clan.public_show_tree) ||
+    (showLiving && !clan.share_show_living) ||
+    SHARE_SECTIONS.some((k) => picked.has(k) && !clan.share_sections.includes(k));
+  const needsConsent = widens && !consent;
   const m = useMutation({
     mutationFn: () =>
       updateClan(clan.id, {
@@ -144,7 +153,7 @@ export function PublicSharingCard({
               {
                 v: "public",
                 label: t`Công khai`,
-                desc: t`Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm.`,
+                desc: t`Mọi người xem được, kể cả khách chưa đăng nhập; người còn sống bị ẩn thông tin nhạy cảm.`,
               },
             ] as const
           ).map((o) => (
@@ -208,8 +217,8 @@ export function PublicSharingCard({
             <Check
               checked={showLiving}
               onChange={setShowLiving}
-              title={t`Link chia sẻ: cho xem thông tin người còn sống`}
-              hint={t`Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Chỉ bật khi cả họ đã đồng ý.`}
+              title={t`Cho người ngoài xem thêm thông tin người còn sống`}
+              hint={t`Mặc định người còn sống chỉ hiện tên và đời; ảnh ghép, ảnh trong bài viết và ký ức, vinh danh người còn sống đều ẩn. Bật để hiện các phần đó và ngày sinh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Ảnh và ngày sinh của người dưới 16 tuổi hoặc chưa ghi năm sinh trong gia phả không bao giờ hiện trên cây. Chỉ bật khi cả họ đã đồng ý.`}
             />
             <Check
               checked={hidePhotos}
@@ -219,9 +228,20 @@ export function PublicSharingCard({
             />
           </div>
         </fieldset>
+        {widens && (
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border p-3">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-1.5 h-4 w-4 shrink-0 accent-primary"
+            />
+            <span>{t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`}</span>
+          </label>
+        )}
       </CardContent>
       <CardFooter className="justify-end">
-        <Button disabled={m.isPending} onClick={() => m.mutate()}>
+        <Button disabled={m.isPending || needsConsent} onClick={() => m.mutate()}>
           <IconCheck className="mr-1.5 h-4 w-4" />
           {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
         </Button>
