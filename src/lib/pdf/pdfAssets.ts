@@ -1,3 +1,4 @@
+import type { BookBannerId } from "./bookBanners";
 import type { BookWatermarkId } from "./bookWatermarks";
 
 /**
@@ -22,6 +23,8 @@ export interface PdfAssets {
   avatarF: string;
   /** Ghi đè địa chỉ hình nền mờ theo id; thiếu thì dùng địa chỉ mặc định. */
   watermarks: Partial<Record<BookWatermarkId, string>>;
+  /** Ghi đè địa chỉ ảnh hoành phi theo id (dùng khi không có máy chủ web, vd test). */
+  banners: Partial<Record<BookBannerId, string>>;
 }
 
 export const pdfAssets: PdfAssets = {
@@ -37,6 +40,7 @@ export const pdfAssets: PdfAssets = {
   avatarM: "/avatars/male-royal.png",
   avatarF: "/avatars/female-royal.png",
   watermarks: {},
+  banners: {},
 };
 
 /** Gọi TRƯỚC khi dựng sổ lần đầu (phông chỉ đăng ký một lần). */

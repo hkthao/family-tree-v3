@@ -22,7 +22,9 @@ import { useSearchParams } from "react-router-dom";
 import {
   IconDownload,
   IconSliders,
+  IconChevronDown,
   IconGrid,
+  IconList,
   IconLayers,
   IconMaximize,
   IconMinimize,
@@ -56,6 +58,7 @@ import {
   BOOK_WATERMARKS,
   type BookWatermarkId,
 } from "@/lib/pdf/bookWatermarks";
+import { BOOK_BANNERS, bannerSrc, type BookBannerId } from "@/lib/pdf/bookBanners";
 
 // Lazy — kéo cả three.js + 3d-force-graph ra chunk riêng, chỉ tải khi bật 3D.
 // Cây thư mục nhẹ (không kéo three.js) nhưng vẫn tách chunk cho đồng bộ.
@@ -1649,7 +1652,7 @@ export default function Tree() {
       {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
       {effectiveRole(clan) !== null && (
         <>
-          <ExportBookButton clan={clan} />
+          <ExportBookButton key={clan.id} clan={clan} />
           <ShareTreeButton clanId={clan.id} clanName={clan.name} />
         </>
       )}
@@ -2367,29 +2370,120 @@ const EXPORT_DENSITY: { v: number; label: string }[] = lazyMessages([
   { v: 80, label: msg`Tối đa — thẻ nhỏ, ít trang` },
 ]) as unknown as { v: number; label: string }[];
 
+/** Lựa chọn của lần xuất sổ gần nhất, nhớ riêng từng dòng họ trên trình duyệt này. */
+const exportPrefsKey = (clanId: string) => `book-export:${clanId}`;
+
+function loadExportPrefs(clanId: string) {
+  const fallback = {
+    perPage: 24,
+    folderTree: true,
+    treeUnlinked: false,
+    directoryOrder: "generation" as "generation" | "branch" | "combined",
+    inLaws: true,
+    timeline: false,
+    stats: false,
+    mapPage: false,
+    singlePage: false,
+    watermark: "phoenix" as BookWatermarkId | "",
+    border: "vine" as "vine" | "fret",
+    banner: "" as BookBannerId | "",
+    bannerText: "",
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(exportPrefsKey(clanId)) ?? "{}");
+    const prefs = { ...fallback, ...saved };
+    // Mẫu hình có thể đã bị gỡ ở bản sau: quay về mặc định.
+    if (prefs.watermark && !(prefs.watermark in BOOK_WATERMARKS)) prefs.watermark = fallback.watermark;
+    if (prefs.banner && !(prefs.banner in BOOK_BANNERS)) prefs.banner = fallback.banner;
+    return prefs as typeof fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/** Một nhóm cấu hình trong hộp Xuất sổ; bấm tiêu đề để thu gọn / mở rộng. */
+function ExportCard({
+  title,
+  hint,
+  defaultOpen,
+  children,
+}: {
+  title: string;
+  hint: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <details open={defaultOpen} className="group rounded-xl border border-border bg-card">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          {title}
+          <span className="mt-0.5 block text-[11px] font-normal leading-relaxed text-muted-foreground">
+            {hint}
+          </span>
+        </span>
+        <IconChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="space-y-4 border-t border-border p-3">{children}</div>
+    </details>
+  );
+}
+
+/** Một ô trong hộp Xuất sổ: nhãn, điều khiển, mô tả nhỏ bên dưới. */
+function ExportField({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <p className="text-sm font-medium">{label}</p>
+      {children}
+      <p className="text-[11px] leading-relaxed text-muted-foreground">{hint}</p>
+    </div>
+  );
+}
+
 function ExportBookButton({ clan }: { clan: ClanDetail }) {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [stage, setStage] =
     useState<Parameters<typeof exportStageLabel>[0]>(null);
   const [open, setOpen] = useState(false);
-  const [perPage, setPerPage] = useState(24);
-  const [folderTree, setFolderTree] = useState(true);
-  const [treeUnlinked, setTreeUnlinked] = useState(false);
-  const [directoryOrder, setDirectoryOrder] = useState<
-    "generation" | "branch" | "combined"
-  >("generation");
-  const [inLaws, setInLaws] = useState(true);
-  const [timeline, setTimeline] = useState(false);
-  const [stats, setStats] = useState(false);
-  const [mapPage, setMapPage] = useState(false);
-  const [singlePage, setSinglePage] = useState(true);
-  const [watermark, setWatermark] = useState<BookWatermarkId | "">("phoenix");
+  const [saved] = useState(() => loadExportPrefs(clan.id));
+  const [perPage, setPerPage] = useState(saved.perPage);
+  const [folderTree, setFolderTree] = useState(saved.folderTree);
+  const [treeUnlinked, setTreeUnlinked] = useState(saved.treeUnlinked);
+  const [directoryOrder, setDirectoryOrder] = useState(saved.directoryOrder);
+  const [inLaws, setInLaws] = useState(saved.inLaws);
+  const [timeline, setTimeline] = useState(saved.timeline);
+  const [stats, setStats] = useState(saved.stats);
+  const [mapPage, setMapPage] = useState(saved.mapPage);
+  const [singlePage, setSinglePage] = useState(saved.singlePage);
+  const [watermark, setWatermark] = useState(saved.watermark);
+  const [border, setBorder] = useState(saved.border);
+  const [banner, setBanner] = useState(saved.banner);
+  const [bannerText, setBannerText] = useState(saved.bannerText);
 
   async function doExport() {
     if (busy) return;
     setOpen(false);
     setBusy(true);
+    try {
+      localStorage.setItem(
+        exportPrefsKey(clan.id),
+        JSON.stringify({
+          perPage, folderTree, treeUnlinked, directoryOrder, inLaws, timeline,
+          stats, mapPage, singlePage, watermark, border, banner, bannerText,
+        }),
+      );
+    } catch {
+      // Trình duyệt chặn bộ nhớ: vẫn xuất bình thường, chỉ không nhớ.
+    }
     try {
       const { downloadClanBookPdf } = await import("@/lib/pdf/exportClanBook");
       await downloadClanBookPdf(clan, {
@@ -2405,6 +2499,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
         stats,
         map: mapPage,
         watermark: watermark || null,
+        border,
+        banner: banner || null,
+        bannerText,
         onProgress: setStage,
       });
       track("export", { kind: "clan_book_pdf", from: "tree" });
@@ -2442,188 +2539,241 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-3">
-          <p className="text-sm font-medium">{t`Trang sơ đồ cây`}</p>
-          <Select
-            value={singlePage ? "single" : "paged"}
-            onChange={(e) => setSinglePage(e.target.value === "single")}
-            icon={<IconGrid />}
-            aria-label={t`Cách trình bày sơ đồ cây`}
-            className="h-9 text-sm"
-          >
-            <option value="single">{t`Một trang lớn chứa cả cây (mặc định)`}</option>
-            <option value="paged">{t`Tách nhiều trang A4 theo đời`}</option>
-          </Select>
-          {singlePage && (
-            <p className="text-[11px] leading-relaxed text-muted-foreground">
-              <Trans>
-                Cả sơ đồ liền trên một trang, khổ giấy tự tính theo cây (họ lớn
-                thì trang rất rộng) — hợp để xem trên máy hoặc in khổ lớn.
-              </Trans>
-            </p>
-          )}
-          {!singlePage && (
-            <>
-              <p className="text-sm font-medium">{t`Số người mỗi trang sơ đồ`}</p>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Dòng họ nhỏ (ít người mỗi đời) chọn “Gọn” để thẻ to, nhiều đời
-                  vẫn đẹp trên một trang. Họ đông chọn mức cao để gói nhiều
-                  người/trang.
-                </Trans>
-              </p>
+          <ExportCard title={t`Bìa và trang trí`} hint={t`Hoành phi, khung viền và hình nền của sổ.`} defaultOpen>
+            <ExportField label={t`Hoành phi trang bìa`} hint={t`Tên dòng họ in uốn cong trên tấm hoành phi ở bìa.`}>
               <Select
-                value={perPage}
-                onChange={(e) => setPerPage(Number(e.target.value))}
+                value={banner}
+                onChange={(e) => setBanner(e.target.value as BookBannerId | "")}
                 icon={<IconGrid />}
-                aria-label={t`Số người mỗi trang sơ đồ`}
+                aria-label={t`Hoành phi trang bìa`}
                 className="h-9 text-sm"
               >
-                {EXPORT_DENSITY.map((o) => (
-                  <option key={o.v} value={o.v}>
-                    {o.label}
+                <option value="">{t`Không có`}</option>
+                {Object.entries(BOOK_BANNERS).map(([id, b]) => (
+                  <option key={id} value={id}>
+                    {b.label}
                   </option>
                 ))}
               </Select>
-            </>
-          )}
-          <div className="space-y-1 pt-1">
-            <Select
-              aria-label={t`Thứ tự liệt kê trong danh bạ`}
-              value={directoryOrder}
-              onChange={(e) =>
-                setDirectoryOrder(e.target.value as typeof directoryOrder)
+              {banner && (
+                <img
+                  src={bannerSrc(banner)}
+                  alt={BOOK_BANNERS[banner].label}
+                  className="mx-auto max-h-28 w-auto max-w-full"
+                />
+              )}
+            </ExportField>
+            {banner && (
+              <ExportField
+                label={t`Chữ trên hoành phi`}
+                hint={t`Để trống là tên dòng họ. Tên dài nên gõ bản ngắn cho dễ đọc.`}
+              >
+                <input
+                  value={bannerText}
+                  onChange={(e) => setBannerText(e.target.value)}
+                  maxLength={60}
+                  aria-label={t`Chữ trên hoành phi`}
+                  placeholder={t`Ví dụ: ${clan.name}`}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"
+                />
+              </ExportField>
+            )}
+            <ExportField label={t`Khung viền trang`} hint={t`Đường viền trang trí quanh mọi trang.`}>
+              <Select
+                value={border}
+                onChange={(e) => setBorder(e.target.value as "vine" | "fret")}
+                icon={<IconGrid />}
+                aria-label={t`Khung viền trang`}
+                className="h-9 text-sm"
+              >
+                <option value="vine">{t`Hoa dây (mặc định)`}</option>
+                <option value="fret">{t`Hồi văn`}</option>
+              </Select>
+            </ExportField>
+            <ExportField label={t`Hình nền mờ`} hint={t`In chìm, rất nhạt, dưới mọi trang của sổ.`}>
+              <Select
+                value={watermark}
+                onChange={(e) =>
+                  setWatermark(e.target.value as BookWatermarkId | "")
+                }
+                icon={<IconGrid />}
+                aria-label={t`Hình nền mờ của sổ`}
+                className="h-9 text-sm"
+              >
+                <option value="">{t`Không có`}</option>
+                {Object.entries(BOOK_WATERMARKS).map(([id, w]) => (
+                  <option key={id} value={id}>
+                    {w.label}
+                  </option>
+                ))}
+              </Select>
+            </ExportField>
+          </ExportCard>
+          <ExportCard title={t`Sơ đồ cây`} hint={t`Cách vẽ cây gia phả và chia trang để in.`}>
+            <ExportField
+              label={t`Trang sơ đồ cây`}
+              hint={
+                singlePage
+                  ? t`Cả sơ đồ liền trên một trang, khổ giấy tự tính theo cây — hợp để xem trên máy hoặc in khổ lớn.`
+                  : t`Sơ đồ được chia thành nhiều trang A4, đóng được thành sách.`
               }
-              className="w-full h-11 text-base"
             >
-              <option value="generation">{t`Danh bạ: theo đời (hợp dựng)`}</option>
-              <option value="branch">{t`Danh bạ: theo chi (đơn dựng)`}</option>
-              <option value="combined">{t`Danh bạ: theo chi, trong chi theo đời`}</option>
-            </Select>
-            <p className="text-[11px] leading-relaxed text-muted-foreground">
-              {t`Theo đời: hết đời 1 sang đời 2, dễ nhận vai vế. Theo chi: đi hết một chi rồi sang chi khác, dễ nắm từng nhánh. Dòng họ lớn nên chọn kiểu kết hợp.`}
-            </p>
-          </div>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={treeUnlinked}
-              onChange={(e) => setTreeUnlinked(e.target.checked)}
-            />
-            <span>
-              {t`Kèm cả thành viên chưa gắn vào cây`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Những người chưa nối được tới Thuỷ tổ (chưa có cha mẹ trong
-                  cây) sẽ xếp rời ở cuối sơ đồ. Mặc định tắt cho cây gọn đẹp;
-                  danh bạ trong sổ vẫn có đủ mọi người.
-                </Trans>
+              <Select
+                value={singlePage ? "single" : "paged"}
+                onChange={(e) => setSinglePage(e.target.value === "single")}
+                icon={<IconGrid />}
+                aria-label={t`Cách trình bày sơ đồ cây`}
+                className="h-9 text-sm"
+              >
+                <option value="paged">{t`Mọi trang khổ A4, để in thành sách (mặc định)`}</option>
+                <option value="single">{t`Một trang lớn chứa cả cây`}</option>
+              </Select>
+            </ExportField>
+            {!singlePage && (
+              <ExportField
+                label={t`Số người mỗi trang sơ đồ`}
+                hint={t`Dòng họ nhỏ (ít người mỗi đời) chọn “Gọn” để thẻ to, nhiều đời vẫn đẹp trên một trang. Họ đông chọn mức cao để gói nhiều người/trang.`}
+              >
+                <Select
+                  value={perPage}
+                  onChange={(e) => setPerPage(Number(e.target.value))}
+                  icon={<IconGrid />}
+                  aria-label={t`Số người mỗi trang sơ đồ`}
+                  className="h-9 text-sm"
+                >
+                  {EXPORT_DENSITY.map((o) => (
+                    <option key={o.v} value={o.v}>
+                      {o.label}
+                    </option>
+                  ))}
+                </Select>
+              </ExportField>
+            )}
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={folderTree}
+                onChange={(e) => setFolderTree(e.target.checked)}
+              />
+              <span>
+                {t`Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Cả dòng họ liền một cột, mỗi người một dòng; chia trang A4
+                    khi chọn in thành sách.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={folderTree}
-              onChange={(e) => setFolderTree(e.target.checked)}
-            />
-            <span>
-              {t`Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Cả dòng họ liền một cột trên một trang; trang dài ra theo số
-                  người (họ lớn thì dài hơn A4).
-                </Trans>
+            </label>
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={treeUnlinked}
+                onChange={(e) => setTreeUnlinked(e.target.checked)}
+              />
+              <span>
+                {t`Kèm cả thành viên chưa gắn vào cây`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Những người chưa nối được tới Thuỷ tổ (chưa có cha mẹ trong
+                    cây) sẽ xếp rời ở cuối sơ đồ. Mặc định tắt cho cây gọn đẹp;
+                    danh bạ trong sổ vẫn có đủ mọi người.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={inLaws}
-              onChange={(e) => setInLaws(e.target.checked)}
-            />
-            <span>
-              {t`Kèm mục “Dâu / rể kết hôn vào họ”`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên
-                  vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn.
-                </Trans>
+            </label>
+          </ExportCard>
+          <ExportCard title={t`Nội dung trong sổ`} hint={t`Thứ tự danh bạ và các trang kèm thêm.`}>
+            <ExportField
+              label={t`Thứ tự liệt kê trong danh bạ`}
+              hint={t`Theo đời: hết đời 1 sang đời 2, dễ nhận vai vế. Theo chi: đi hết một chi rồi sang chi khác, dễ nắm từng nhánh. Dòng họ lớn nên chọn kiểu kết hợp.`}
+            >
+              <Select
+                icon={<IconList />}
+                aria-label={t`Thứ tự liệt kê trong danh bạ`}
+                value={directoryOrder}
+                onChange={(e) =>
+                  setDirectoryOrder(e.target.value as typeof directoryOrder)
+                }
+                className="h-9 text-sm"
+              >
+                <option value="generation">{t`Theo đời (hợp dựng)`}</option>
+                <option value="branch">{t`Theo chi (đơn dựng)`}</option>
+                <option value="combined">{t`Theo chi, trong chi theo đời`}</option>
+              </Select>
+            </ExportField>
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={inLaws}
+                onChange={(e) => setInLaws(e.target.checked)}
+              />
+              <span>
+                {t`Kèm mục “Dâu / rể kết hôn vào họ”`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên
+                    vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={timeline}
-              onChange={(e) => setTimeline(e.target.checked)}
-            />
-            <span>
-              {t`Kèm trang “Dòng thời gian”`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm
-                  — cùng kiểu với dòng thời gian trên trang chia sẻ.
-                </Trans>
+            </label>
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={timeline}
+                onChange={(e) => setTimeline(e.target.checked)}
+              />
+              <span>
+                {t`Kèm trang “Dòng thời gian”`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm
+                    — cùng kiểu với dòng thời gian trên trang chia sẻ.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={stats}
-              onChange={(e) => setStats(e.target.checked)}
-            />
-            <span>
-              {t`Kèm trang “Số liệu dòng họ”`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số
-                  người theo từng đời — giống phần Số liệu ở Tổng quan.
-                </Trans>
+            </label>
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={stats}
+                onChange={(e) => setStats(e.target.checked)}
+              />
+              <span>
+                {t`Kèm trang “Số liệu dòng họ”`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số
+                    người theo từng đời — giống phần Số liệu ở Tổng quan.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-2 pt-1 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
-              checked={mapPage}
-              onChange={(e) => setMapPage(e.target.checked)}
-            />
-            <span>
-              {t`Kèm trang “Bản đồ dòng họ”`}
-              <span className="block text-[11px] leading-relaxed text-muted-foreground">
-                <Trans>
-                  Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập
-                  “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang
-                  này không xuất hiện.
-                </Trans>
+            </label>
+            <label className="flex items-start gap-2 pt-1 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={mapPage}
+                onChange={(e) => setMapPage(e.target.checked)}
+              />
+              <span>
+                {t`Kèm trang “Bản đồ dòng họ”`}
+                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <Trans>
+                    Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập
+                    “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang
+                    này không xuất hiện.
+                  </Trans>
+                </span>
               </span>
-            </span>
-          </label>
-          <p className="pt-1 text-sm font-medium">{t`Hình nền mờ`}</p>
-          <Select
-            value={watermark}
-            onChange={(e) =>
-              setWatermark(e.target.value as BookWatermarkId | "")
-            }
-            icon={<IconGrid />}
-            aria-label={t`Hình nền mờ của sổ`}
-            className="h-9 text-sm"
-          >
-            <option value="">{t`Không có`}</option>
-            {Object.entries(BOOK_WATERMARKS).map(([id, w]) => (
-              <option key={id} value={id}>
-                {w.label}
-              </option>
-            ))}
-          </Select>
+            </label>
+          </ExportCard>
           <PanelActionBar>
             <Button
               type="button"

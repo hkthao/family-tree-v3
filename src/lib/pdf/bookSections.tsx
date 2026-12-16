@@ -8,6 +8,7 @@ import { formatLunarAnniversary } from "@/lib/lunarDate";
 
 import { COLORS, VineBorder, styles as bookStyles } from "./ClanBookPdf";
 import { PageNumber, SectionTitle } from "./bookPages";
+import { joinPlaces } from "./bookData";
 import { familyRankMap, groupFamilyRank } from "./childOrder";
 import { serifStyle } from "./registerFont";
 
@@ -32,7 +33,6 @@ function makeStyles() {
       marginBottom: 2,
     },
     underline: {
-      width: 60,
       height: 1.5,
       backgroundColor: COLORS.accent,
       marginBottom: 14,
@@ -287,8 +287,11 @@ function TextPage({
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      {id ? <SectionTitle id={id} style={[s.h1]}>{title}</SectionTitle> : <Text style={[s.h1, serifStyle()]}>{title}</Text>}
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        {id ? <SectionTitle id={id} style={[s.h1]}>{title}</SectionTitle> : <Text style={[s.h1, serifStyle()]}>{title}</Text>}
+        <View style={s.underline} />
+      </View>
       {intro ? <Text style={s.intro}>{intro}</Text> : null}
       {text
         ? parseBookBlocks(text).map((b, i) => {
@@ -372,8 +375,11 @@ export function TocPage({
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      <Text style={[s.h1, serifStyle()]}>Mục lục</Text>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <Text style={[s.h1, serifStyle()]}>Mục lục</Text>
+        <View style={s.underline} />
+      </View>
       {items.map((it, i) => {
         const n = it.id ? pages?.[it.id] : undefined;
         const row = (
@@ -568,8 +574,11 @@ export function ClanIntroPage({
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      <SectionTitle id="sec-intro" style={[s.h1, serifStyle()]}>Giới thiệu dòng họ</SectionTitle>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id="sec-intro" style={[s.h1, serifStyle()]}>Giới thiệu dòng họ</SectionTitle>
+        <View style={s.underline} />
+      </View>
       <Text style={s.intro}>{clanName}</Text>
       <DataTable
         cols={[{ label: "Mục", width: 160 }, { label: "Nội dung" }]}
@@ -772,7 +781,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
   const familyRank = familyRankMap(input.data.families);
   const burialByName = new Map<string, string>();
   for (const rp of input.data.restingPlaces) {
-    const where = [rp.name, rp.location_name].filter(Boolean).join(", ");
+    const where = joinPlaces([rp.name, rp.location_name], ", ");
     if (!where) continue;
     for (const n of rp.occupant_names) burialByName.set(n, where);
   }
@@ -829,11 +838,14 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      <SectionTitle id="sec-phahe" style={[s.h1, serifStyle()]}>Phả hệ</SectionTitle>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id="sec-phahe" style={[s.h1, serifStyle()]}>Phả hệ</SectionTitle>
+        <View style={s.underline} />
+      </View>
       <Text style={s.intro}>
-        Trình bày theo từng đời; trong mỗi đời, các con của cùng một cặp cha mẹ
-        xếp theo thứ tự trưởng – thứ, kèm vợ/chồng. Ngày giỗ tính theo âm lịch.
+        Quan hệ cha mẹ – con – vợ/chồng theo từng đời: con của cùng một cặp đứng
+        chung nhóm, xếp trưởng – thứ, kèm tiểu sử. Ngày giỗ tính theo âm lịch.
       </Text>
       {genList.map((g) => {
         // Cùng một cha thì các nhóm con có cùng số thứ tự → so tiếp theo thứ bậc bà vợ (vợ cả → vợ hai), như cây trong app.
@@ -857,6 +869,9 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                       .map((id) => personById.get(id))
                       .filter((x): x is PersonDetail => !!x);
                     const kids = (childrenOf.get(k.id) ?? []);
+                    const spouseBios = spouses
+                      .map((sp) => ({ sp, text: sp.bio ? softWrapLongTokens(bioToPlainText(sp.bio)).trim() : "" }))
+                      .filter((x) => x.text);
                     const kySu = k.bio ? softWrapLongTokens(bioToPlainText(k.bio)).trim() : "";
                     // Người quá nhiều vợ/con (cả khối cao hơn một trang) thì không được cấm
                     // ngắt trang — khối không vừa trang sẽ bị vẽ chồng lên nhau.
@@ -865,7 +880,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                       70 +
                       Math.ceil(kidsChars / 80) * 13 +
                       spouses.length * 30 +
-                      Math.ceil((kySu ? Math.min(kySu.length, 500) : 0) / 85) * 13;
+                      Math.ceil((kySu.length + spouseBios.reduce((n, x) => n + x.text.length, 0)) / 85) * 13;
                     const splittable = estHeight > 440;
                     const alias = [
                       k.courtesy_name && `Tự ${k.courtesy_name}`,
@@ -925,11 +940,17 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                             ))}
                             {kySu ? (
                               <View style={s.kySuBox}>
-                                <Text style={s.kySu}>
-                                  {kySu.length > 500 ? `${kySu.slice(0, 500).trimEnd()}…` : kySu}
-                                </Text>
+                                <Text style={s.kySu}>{kySu}</Text>
                               </View>
                             ) : null}
+                            {spouseBios.map(({ sp, text }) => (
+                              <View key={sp.id} style={s.kySuBox}>
+                                <Text style={s.kySu}>
+                                  <Text style={{ fontWeight: 700 }}>{sp.full_name}: </Text>
+                                  {text}
+                                </Text>
+                              </View>
+                            ))}
                           </View>
                         </View>
                       </View>
@@ -984,8 +1005,11 @@ export function DeathAnniversaryPages({
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      <SectionTitle id="sec-gio" style={[s.h1, serifStyle()]}>Danh sách ngày giỗ</SectionTitle>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id="sec-gio" style={[s.h1, serifStyle()]}>Danh sách ngày giỗ</SectionTitle>
+        <View style={s.underline} />
+      </View>
       <Text style={s.intro}>Ngày giỗ tính theo âm lịch.</Text>
       <ChunkedTable
         cols={[
@@ -1033,8 +1057,11 @@ export function MarriageTablePages({
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      <SectionTitle id="sec-cuoiga" style={[s.h1, serifStyle()]}>Quan hệ cưới gả</SectionTitle>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id="sec-cuoiga" style={[s.h1, serifStyle()]}>Quan hệ cưới gả</SectionTitle>
+        <View style={s.underline} />
+      </View>
       <Text style={s.intro}>
         Con trai cưới vợ, con gái gả chồng; ghi theo đời của người trong họ.
       </Text>
@@ -1053,6 +1080,54 @@ export function MarriageTablePages({
         ])}
       />
     </Page>
+  );
+}
+
+// ─── Thân quyến bên dâu / rể ───────────────────────────────────────
+
+export function KinTablePages({ rows }: { rows: string[][] }) {
+  const s = S();
+  return (
+    <Page size="A4" style={BOOK_PAGE()}>
+      <VineBorder />
+      <PageNumber />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id="sec-thanquyen" style={[s.h1, serifStyle()]}>Thân quyến bên dâu / rể</SectionTitle>
+        <View style={s.underline} />
+      </View>
+      <Text style={s.intro}>Cha mẹ, anh chị em và con cháu của dâu/rể, không thuộc dòng con cháu của Thuỷ tổ.</Text>
+      <ChunkedTable cols={[{ label: "Họ tên" }, { label: "Cha, mẹ" }, { label: "Vợ / chồng" }]} rows={rows} />
+    </Page>
+  );
+}
+
+// ─── Trang ghi chép ────────────────────────────────────────────────
+
+/** Trang kẻ dòng ở cuối sách để gia đình ghi tay người mới, ngày giỗ, đính chính. */
+export function NotesPages({ count = 3 }: { count?: number }) {
+  const s = S();
+  return (
+    <>
+      {Array.from({ length: count }, (_, page) => (
+        <Page key={page} size="A4" style={BOOK_PAGE()}>
+          <VineBorder />
+          <PageNumber />
+          {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+          <View style={{ alignSelf: "flex-start" }}>
+            {page === 0 ? (
+              <SectionTitle id="sec-ghichep" style={[s.h1, serifStyle()]}>Trang ghi chép bổ sung</SectionTitle>
+            ) : (
+              <Text style={[s.h1, serifStyle()]}>Ghi chép bổ sung</Text>
+            )}
+            <View style={s.underline} />
+          </View>
+          {Array.from({ length: 22 }, (_, i) => (
+            <View key={i} style={{ height: 27, borderBottomWidth: 0.5, borderBottomColor: COLORS.muted }} />
+          ))}
+        </Page>
+      ))}
+    </>
   );
 }
 

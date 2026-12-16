@@ -286,13 +286,13 @@ function Row({ row }: { row: FolderPdfRow }) {
   );
 }
 
-export function renderFolderTreePages(rows: FolderPdfRow[]) {
+export function renderFolderTreePages(rows: FolderPdfRow[], a4 = false) {
   const pages = paginateFolderRows(rows, {
     padX: PAD_X,
     padTop: PAD_TOP,
     padBottom: PAD_BOTTOM,
     header: HEADER_H,
-  });
+  }, a4);
 
   return pages.map((pg, i) => (
     <Page
@@ -313,21 +313,22 @@ export function renderFolderTreePages(rows: FolderPdfRow[]) {
       <VineBorder width={pg.width} height={pg.height} />
       <PageNumber pageHeight={pg.height} />
       <View style={{ height: HEADER_H }}>
-        <SectionTitle
-          id="sec-tree-folder"
-          style={[{ fontSize: 22, fontWeight: 600, color: COLORS.primary }]}
-        >
-          {`Sơ đồ cây gia phả${pages.length > 1 ? ` (${i + 1}/${pages.length})` : ""}`}
-        </SectionTitle>
-        <View
-          style={{
-            width: 60,
-            height: 1.5,
-            backgroundColor: COLORS.accent,
-            marginTop: 2,
-            marginBottom: 10,
-          }}
-        />
+        <View style={{ alignSelf: "flex-start" }}>
+          <SectionTitle
+            id="sec-tree-folder"
+            style={[{ fontSize: 22, fontWeight: 600, color: COLORS.primary }]}
+          >
+            {`Sơ đồ cây gia phả${pages.length > 1 ? ` (${i + 1}/${pages.length})` : ""}`}
+          </SectionTitle>
+          <View
+            style={{
+              height: 1.5,
+              backgroundColor: COLORS.accent,
+              marginTop: 2,
+              marginBottom: 10,
+            }}
+          />
+        </View>
         <Text style={{ fontSize: 10, lineHeight: 1.4, color: COLORS.muted }}>
           Cả dòng họ in liền một mạch, mỗi người một dòng; con cháu thụt vào
           dưới cha mẹ. Màu huy hiệu ứng với từng đời.

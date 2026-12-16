@@ -80,6 +80,8 @@ export default defineConfig({
         importScripts: ["/push-handler.js"],
         // Precache the built app shell.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
+        // Ảnh hoành phi chỉ tải khi xuất sổ, không nhét vào bộ tải sẵn.
+        globIgnores: ["**/node_modules/**", "hoanh-phi/**"],
         // Don't ship Workbox debug files in prod.
         cleanupOutdatedCaches: true,
         // When the user accepts "Cập nhật" in the banner, the new SW

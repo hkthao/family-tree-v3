@@ -115,15 +115,18 @@ function RelationsFanPage({
     <Page size={custom ? [pageW, pageH] : "A4"} style={bookStyles.page}>
       <VineBorder width={pageW} height={pageH} />
       <PageNumber pageHeight={pageH} />
-      <SectionTitle
-        id={direction === "ancestors" ? "rel-quat-to" : "rel-quat-con"}
-        style={[s.h1]}
-      >
-        {direction === "ancestors"
-          ? "Biểu đồ quạt tổ tiên"
-          : "Biểu đồ quạt con cháu"}
-      </SectionTitle>
-      <View style={s.underline} />
+      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle
+          id={direction === "ancestors" ? "rel-quat-to" : "rel-quat-con"}
+          style={[s.h1]}
+        >
+          {direction === "ancestors"
+            ? "Biểu đồ quạt tổ tiên"
+            : "Biểu đồ quạt con cháu"}
+        </SectionTitle>
+        <View style={s.underline} />
+      </View>
       {/* Chỉ thông tin người: quanh ai, bao nhiêu đời, bao nhiêu người. Phần giải thích nằm ở khối "Cách xem" dưới hình. */}
       <Text style={s.intro}>
         {`${focalName} · ${gens} đời (tính cả người gốc) · ${total} người`}
@@ -336,10 +339,13 @@ export function RelationsPdf({
         <Page size="A4" style={bookStyles.page}>
           <VineBorder />
           <PageNumber />
-          <SectionTitle id="rel-title" style={[s.h1]}>
-            Tra cứu quan hệ
-          </SectionTitle>
-          <View style={s.underline} />
+          {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
+          <View style={{ alignSelf: "flex-start" }}>
+            <SectionTitle id="rel-title" style={[s.h1]}>
+              Tra cứu quan hệ
+            </SectionTitle>
+            <View style={s.underline} />
+          </View>
           <Text style={s.intro}>
             {focal.full_name} · {clanLabel} · Lập ngày {dmy(generatedAt)}
           </Text>

@@ -40,7 +40,7 @@ export async function tryServerExport(
     folderTree: options.folderTree,
     detail: options.detail,
     treePerPage: options.treePerPage,
-    treeSinglePage: options.treeSinglePage ?? true,
+    treeSinglePage: options.treeSinglePage ?? false,
     treeUnlinked: options.treeUnlinked ?? false,
     directoryOrder: options.directoryOrder ?? "generation",
     inLaws: options.inLaws ?? true,

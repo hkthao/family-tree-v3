@@ -1,5 +1,6 @@
 import type { ClanBookDocProps } from "@/lib/pdf/clanBook.worker";
 
+import type { BookBannerId } from "./bookBanners";
 import type { BookWatermarkId } from "@/lib/pdf/bookWatermarks";
 import { bookFilename } from "@/lib/pdf/bookFilename";
 import { makeCoverQr } from "@/lib/pdf/coverQr";
@@ -18,8 +19,8 @@ export interface ExportClanBookOptions {
   /** Số thành viên ("lá") tối đa mỗi trang sơ đồ cây. Ít → thẻ to, dễ đọc;
    *  nhiều → gói được nhiều đời/người trên một trang. */
   treePerPage?: number;
-  /** Vẽ cả sơ đồ trên MỘT trang khổ tự tính (mặc định); false = tách
-   *  nhiều trang A4 theo đời. */
+  /** Vẽ cả sơ đồ trên MỘT trang khổ tự tính; mặc định false = mọi trang
+   *  khổ A4 (để in thành sách). */
   treeSinglePage?: boolean;
   /** Kèm thành viên chưa gắn vào cây ở cuối sơ đồ (mặc định false). */
   treeUnlinked?: boolean;
@@ -36,6 +37,12 @@ export interface ExportClanBookOptions {
   /** Hình nền mờ in chìm dưới mọi trang. Bỏ trống = phượng (mặc định);
    *  null = không có hình nền. */
   watermark?: BookWatermarkId | null;
+  /** Khung viền trang: "vine" hoa dây (mặc định) hoặc "fret" hồi văn. */
+  border?: "vine" | "fret";
+  /** Hoành phi in ở trang bìa; bỏ trống = bìa chữ. */
+  banner?: BookBannerId | null;
+  /** Chữ in trên hoành phi; bỏ trống = tên dòng họ. */
+  bannerText?: string;
   /**
    * Gốc địa chỉ cho mã QR ở trang bìa (link xem gia phả công khai). Mặc định
    * là trang đang mở; Zalo Mini App chạy dưới địa chỉ của Zalo nên phải
@@ -91,7 +98,9 @@ export async function buildClanBookPdf(
     data,
     include: {
       ...includeOptions,
-      treeSinglePage: options.treeSinglePage ?? true,
+      banner: options.banner ?? undefined,
+      bannerText: options.bannerText,
+      treeSinglePage: options.treeSinglePage ?? false,
       treeUnlinked: options.treeUnlinked ?? false,
       directoryOrder: options.directoryOrder ?? "generation",
       inLaws: options.inLaws ?? true,

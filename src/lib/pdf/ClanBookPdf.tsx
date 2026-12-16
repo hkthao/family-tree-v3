@@ -34,6 +34,7 @@ import {
 } from "@/lib/lunarDate";
 
 import { BOOK_WATERMARKS, type BookWatermarkId } from "./bookWatermarks";
+import { BOOK_BANNERS, bannerSrc, layoutTitle, type BookBannerId } from "./bookBanners";
 import {
   ClanIntroPage,
   DeathAnniversaryPages,
@@ -48,7 +49,10 @@ import {
   PrefacePage,
   TocPage,
   type TocEntry,
+  KinTablePages,
+  NotesPages,
 } from "./bookSections";
+import { cleanBookStrings, joinPlaces, splitLineage } from "./bookData";
 import { PageNumber, SectionTitle } from "./bookPages";
 import { renderFolderTreePages } from "./FolderTreePdf";
 import { pdfAssets } from "./pdfAssets";
@@ -90,8 +94,10 @@ export const styles = StyleSheet.create({
   },
 
   // Cover
-  coverWrap: { marginTop: 100, alignItems: "center" },
-  coverLogo: { width: 96, height: 96, marginBottom: 22 },
+  coverWrap: { marginTop: 48, alignItems: "center", flexGrow: 1 },
+  // Số liệu, ngày biên soạn và mã QR luôn nằm sát đáy bìa.
+  coverFooter: { marginTop: "auto", alignItems: "center" },
+  coverLogo: { width: 80, height: 80, marginBottom: 18 },
   coverEyebrow: {
     fontSize: 10,
     color: COLORS.muted,
@@ -121,11 +127,11 @@ export const styles = StyleSheet.create({
   coverSubtitle: {
     fontSize: 11,
     color: COLORS.muted,
-    marginBottom: 32,
+    marginBottom: 18,
     textAlign: "center",
   },
   coverStat: { fontSize: 12, color: COLORS.ink, marginBottom: 4, textAlign: "center" },
-  coverDateline: { fontSize: 11, color: COLORS.muted, marginTop: 36 },
+  coverDateline: { fontSize: 11, color: COLORS.muted, marginTop: 18 },
 
   // Section heading. h1 has its own lineHeight (1.2) so descenders
   // ("ạ", "ậ") stay inside the Text box; the underline sits just
@@ -370,6 +376,99 @@ function watermarkBox(
   return { left: (width - w) / 2, top: (height - h) / 2, w, h };
 }
 
+/** Bề ngang tấm hoành phi trên bìa A4 (pt). */
+const BANNER_W = 480;
+
+/** Tấm hoành phi với tên dòng họ in đè; cỡ chữ tự co theo độ dài tên. */
+function CoverBanner({ id, title }: { id: BookBannerId; title: string }) {
+  const banner = BOOK_BANNERS[id];
+  const height = BANNER_W / banner.ratio;
+  const [x0, y0, x1, y1] = banner.box;
+  const lines = layoutTitle(
+    title.toLocaleUpperCase("vi"),
+    banner.arc * BANNER_W,
+    (x1 - x0) * BANNER_W,
+    (y1 - y0) * height,
+  );
+  const cx = ((x0 + x1) / 2) * BANNER_W;
+  // Hai đầu cung võng xuống: nhấc đỉnh lên nửa độ võng để cả khối chữ nằm giữa vùng trống.
+  const sag = Math.max(0, ...lines.flatMap((line) => line.letters.map((l) => l.y)));
+  const cy = ((y0 + y1) / 2) * height - sag / 2;
+  return (
+    <View style={{ width: BANNER_W, height, marginVertical: 14, flexShrink: 0 }} wrap={false}>
+      <Image src={pdfAssets.banners[id] ?? bannerSrc(id)} style={{ width: BANNER_W, height }} />
+      {lines.flatMap(({ fontSize, letters, dy }, n) =>
+        letters.map((l, i) => {
+          const cell = fontSize * 1.6;
+          return (
+            <View
+              key={`${n}-${i}`}
+              style={{
+                position: "absolute",
+                left: cx + l.x - cell / 2,
+                top: cy + dy + l.y - cell / 2,
+                width: cell,
+                height: cell,
+                justifyContent: "center",
+                alignItems: "center",
+                transform: `rotate(${l.deg}deg)`,
+              }}
+            >
+              <Text style={[serifStyle(), { fontSize, lineHeight: 1.2, color: banner.color }]}>{l.ch}</Text>
+            </View>
+          );
+        }),
+      )}
+    </View>
+  );
+}
+
+export type BookBorderId = "vine" | "fret";
+export const BorderContext = createContext<BookBorderId>("vine");
+
+const FRET_UNIT = 12;
+const FRET_H = 9;
+/** Một mắt hồi văn trong toạ độ (dọc cạnh, ngang cạnh), kèm đoạn chân nối sang mắt kế. */
+const FRET_STEPS: [number, number][] = [[0, FRET_H], [0, 0], [9, 0], [9, 6], [4, 6], [4, 3], [6.5, 3]];
+
+/** Đường hồi văn chạy dọc bốn cạnh của khung cách mép `m`, chừa bốn góc cho ô vuông. */
+export function fretPath(width: number, height: number, m: number): string {
+  const corner = FRET_H + 3;
+  const sides: { len: number; at: (a: number, b: number) => [number, number] }[] = [
+    { len: width - 2 * (m + corner), at: (a, b) => [m + corner + a, m + b] },
+    { len: width - 2 * (m + corner), at: (a, b) => [m + corner + a, height - m - b] },
+    { len: height - 2 * (m + corner), at: (a, b) => [m + b, m + corner + a] },
+    { len: height - 2 * (m + corner), at: (a, b) => [width - m - b, m + corner + a] },
+  ];
+  const d: string[] = [];
+  const line = (pts: [number, number][]) =>
+    d.push(pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" "));
+  for (const side of sides) {
+    const n = Math.max(1, Math.floor(side.len / FRET_UNIT));
+    const step = side.len / n; // giãn đều để mắt cuối khít vào góc
+    const k = step / FRET_UNIT;
+    for (let i = 0; i < n; i++) line(FRET_STEPS.map(([a, b]) => side.at(i * step + a * k, b)));
+    line([side.at(0, FRET_H), side.at(side.len, FRET_H)]);
+  }
+  for (const [x, y] of [[m, m], [width - m - FRET_H, m], [m, height - m - FRET_H], [width - m - FRET_H, height - m - FRET_H]]) {
+    for (const inset of [0, 3]) {
+      const a = x + inset, b = y + inset, s = FRET_H - 2 * inset;
+      line([[a, b], [a + s, b], [a + s, b + s], [a, b + s], [a, b]]);
+    }
+  }
+  return d.join(" ");
+}
+
+function FretFrame({ width, height }: { width: number; height: number }) {
+  return (
+    <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <Rect x={14} y={14} width={width - 28} height={height - 28} stroke={COLORS.accent} strokeWidth={1.4} fill="none" />
+      <Path d={fretPath(width, height, 18)} stroke={COLORS.primary} strokeWidth={1.1} fill="none" />
+      <Rect x={30} y={30} width={width - 60} height={height - 60} stroke={COLORS.accent} strokeWidth={0.6} fill="none" />
+    </Svg>
+  );
+}
+
 export function VineBorder({
   width = PAGE_W,
   height = PAGE_H,
@@ -378,6 +477,7 @@ export function VineBorder({
   height?: number;
 } = {}) {
   const watermark = useContext(WatermarkContext);
+  const border = useContext(BorderContext);
   return (
     <View
       style={{
@@ -406,6 +506,9 @@ export function VineBorder({
             />
           );
         })()}
+      {border === "fret" ? (
+        <FretFrame width={width} height={height} />
+      ) : (
       <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         {/* Outer red rectangle */}
         <Rect
@@ -438,6 +541,7 @@ export function VineBorder({
         {midOrnament(FRAME_OUT_M, height / 2, true)}
         {midOrnament(width - FRAME_OUT_M, height / 2, true)}
       </Svg>
+      )}
     </View>
   );
 }
@@ -493,6 +597,12 @@ interface Props {
     treeUnlinked?: boolean;
     /** Hình nền mờ in chìm dưới mọi trang; bỏ trống = không có. */
     watermark?: BookWatermarkId;
+    /** Kiểu khung viền trang: hoa dây (mặc định) hoặc hồi văn. */
+    border?: BookBorderId;
+    /** Hoành phi trang bìa; bỏ trống = bìa chữ như thường. */
+    banner?: BookBannerId;
+    /** Chữ in trên hoành phi; bỏ trống = tên dòng họ. */
+    bannerText?: string;
     /** In mục "Dâu / rể kết hôn vào họ" (mặc định có). Dâu rể đã ghi kèm tên vợ/chồng ở phần Phả hệ nên có thể tắt cho gọn. */
     inLaws?: boolean;
     /** In trang "Số liệu dòng họ" (số thành viên, số đời, tỉ lệ nam/nữ, còn sống/đã mất, số người theo từng đời). Mặc định tắt. */
@@ -527,8 +637,9 @@ interface Props {
   honorLabels?: Record<HonorCategory, string>;
 }
 
-export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemId, coverQrDataUri, tocPages, tocOnly, honorLabels }: Props) {
+export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, coverByItemId, coverQrDataUri, tocPages, tocOnly, honorLabels }: Props) {
   ensurePdfFontRegistered();
+  const data = cleanBookStrings(rawData);
   // Toàn bộ sổ dùng MỘT font — font đã chọn ở cây (không còn trộn với Be Vietnam Pro).
   styles.page.fontFamily = pdfSerifFamily();
 
@@ -575,10 +686,11 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   // generation (= đời của người bạn đời). Vì vậy generation != null KHÔNG
   // đồng nghĩa huyết thống. Dòng máu = Thuỷ tổ, hoặc sinh ra trong họ (có
   // mặt trong childToFamily).
-  const isLineage = (pid: string): boolean =>
-    personById.get(pid)?.is_root === true || data.childToFamily[pid] != null;
-  const bloodline = persons.filter((p) => isLineage(p.id));
-  const inLaws = persons.filter((p) => !isLineage(p.id));
+  const split = splitLineage(persons, families, data.childToFamily);
+  const isLineage = (pid: string): boolean => split.lineage.has(pid);
+  const bloodline = persons.filter((p) => split.lineage.has(p.id));
+  const inLaws = persons.filter((p) => split.inLaws.has(p.id));
+  const kin = persons.filter((p) => split.kin.has(p.id));
 
   const spousesByPerson = new Map<string, string[]>();
   const childrenByParent = new Map<string, string[]>();
@@ -811,6 +923,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           clan.generation_offset,
           photoByPersonId,
           clan.display_death_details,
+          clan.display_living_full_dob,
         )),
       );
     }
@@ -836,9 +949,25 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     return ka.gen - kb.gen || compareStt(ka.stt, kb.stt) || a.full_name.localeCompare(b.full_name, "vi");
   });
   const inLawModels = new Map(
-    inLawsSorted.map((p) => [p.id, fitCardModel(inLawCardModel(p, spousesByPerson, personById, photoByPersonId))] as const),
+    inLawsSorted.map((p) => [p.id, fitCardModel(inLawCardModel(
+      p,
+      spousesByPerson,
+      personById,
+      photoByPersonId,
+      [fatherOf.get(p.id), motherOf.get(p.id)].flatMap((id) => (id ? (personById.get(id)?.full_name ?? []) : [])),
+      showGenealogy && inLawSpouseKey(p).gen !== Number.MAX_SAFE_INTEGER,
+    ))] as const),
   );
   const inLawCardH = Math.max(0, ...[...inLawModels.values()].map(estimateCardHeight));
+
+  const nameOf = (id: string | undefined) => (id ? (personById.get(id)?.full_name ?? "") : "");
+  const kinRows = [...kin]
+    .sort((a, b) => a.full_name.localeCompare(b.full_name, "vi"))
+    .map((p) => [
+      p.full_name,
+      [nameOf(fatherOf.get(p.id)), nameOf(motherOf.get(p.id))].filter(Boolean).join(", "),
+      (spousesByPerson.get(p.id) ?? []).map(nameOf).filter(Boolean).join(", "),
+    ]);
 
   // Thẻ Mộ phần / Di sản: chữ cắt ngắn để vừa thẻ, rồi mọi thẻ cùng chiều cao (thẻ cao nhất).
   type RP = (typeof data.restingPlaces)[number];
@@ -846,8 +975,8 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   const restingText = (rp: RP) => ({
     title: clip(rp.name || rp.location_name || RP_KIND_LABEL[rp.kind], 44),
     meta: `${RP_KIND_LABEL[rp.kind]}${rp.status !== "existing" ? ` · ${RP_STATUS_LABEL[rp.status]}` : ""}`,
-    loc: clip([rp.location_name, rp.location_detail].filter(Boolean).join(" · "), 70),
-    address: rp.address ? clip(rp.address, 70) : "",
+    loc: clip(joinPlaces([rp.location_name, rp.location_detail]), 120),
+    address: rp.address ? clip(rp.address, 120) : "",
     who: rp.occupant_names.length > 0 ? clip(`An nghỉ: ${rp.occupant_names.join(", ")}`, 80) : "",
   });
   const heritageText = (h: HR) => ({
@@ -896,26 +1025,25 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   // tiêu đề y như tiêu đề trang. Điều kiện ở đây phải khớp điều kiện dựng
   // từng trang bên dưới.
   const tocItems: TocEntry[] = [
+    ...(texts?.preface ? [{ title: "Lời nói đầu", id: "sec-preface" }] : []),
     { title: "Phàm lệ", id: "sec-phamle" },
     ...(hasClanIntro(texts) ? [{ title: "Giới thiệu dòng họ", id: "sec-intro" }] : []),
-    ...(texts?.preface ? [{ title: "Lời nói đầu", id: "sec-preface" }] : []),
     { title: "Phả ký", id: "sec-phaky" },
     ...(showStats && persons.length > 0 ? [{ title: "Số liệu dòng họ", id: "sec-solieu" }] : []),
     ...(showMap ? [{ title: "Bản đồ dòng họ", id: "sec-bando" }] : []),
-    ...(bloodline.length > 0 ? [{ title: "Phả hệ", id: "sec-phahe" }] : []),
     ...((showTree && bloodline.length > 0) || folderRows.length > 0
       ? [{ title: "Sơ đồ cây gia phả", id: showTree && bloodline.length > 0 ? "sec-tree" : "sec-tree-folder" }]
       : []),
+    ...(bloodline.length > 0 ? [{ title: "Phả hệ", id: "sec-phahe" }] : []),
     ...(showDetail && bloodlineSorted.length > 0
       ? [{ title: "Danh bạ chi tiết", id: "sec-danhba" }]
       : []),
     ...(showInLaws && inLaws.length > 0 ? [{ title: "Dâu / rể kết hôn vào họ", id: "sec-dauree" }] : []),
-    ...(showTimeline && (data.timeline?.length ?? 0) > 0 ? [{ title: "Dòng thời gian", id: "sec-thoigian" }] : []),
-    ...(texts?.ngoai_pha ? [{ title: "Ngoại phả", id: "sec-ngoaipha" }] : []),
-    ...(hasAnniversaries(persons) ? [{ title: "Danh sách ngày giỗ", id: "sec-gio" }] : []),
     ...(hasMarriages(bloodlineSorted, spousesByPerson, personById)
       ? [{ title: "Quan hệ cưới gả", id: "sec-cuoiga" }]
       : []),
+    ...(showInLaws && kin.length > 0 ? [{ title: "Thân quyến bên dâu / rể", id: "sec-thanquyen" }] : []),
+    ...(texts?.ngoai_pha ? [{ title: "Ngoại phả", id: "sec-ngoaipha" }] : []),
     ...(showHonor && data.honor.length > 0
       ? [{ title: "Bảng vàng công đức", id: "sec-bangvang" }]
       : []),
@@ -925,7 +1053,10 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
     ...(showHeritage && data.heritage.length > 0
       ? [{ title: "Di sản & Văn hoá", id: "sec-disan" }]
       : []),
+    ...(showTimeline && (data.timeline?.length ?? 0) > 0 ? [{ title: "Dòng thời gian", id: "sec-thoigian" }] : []),
+    ...(hasAnniversaries(persons) ? [{ title: "Danh sách ngày giỗ", id: "sec-gio" }] : []),
     ...(texts?.phu_khao ? [{ title: "Phụ khảo", id: "sec-phukhao" }] : []),
+    ...(showGenealogy ? [{ title: "Trang ghi chép bổ sung", id: "sec-ghichep" }] : []),
   ];
 
   const watermarkValue = include?.watermark
@@ -938,10 +1069,12 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
   if (tocOnly) {
     return (
       <Document title={`Gia phả - ${cleanName}`} author="Dòng Họ Việt" subject={`Sổ gia phả dòng họ ${cleanName}`}>
+        <BorderContext.Provider value={include?.border ?? "vine"}>
         <WatermarkContext.Provider value={watermarkValue}>
           <Page size="A4" style={styles.page} />
           {showGenealogy && <TocPage items={tocItems} pages={tocPages} />}
         </WatermarkContext.Provider>
+        </BorderContext.Provider>
       </Document>
     );
   }
@@ -952,44 +1085,58 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       author="Dòng Họ Việt"
       subject={`Sổ gia phả dòng họ ${cleanName}`}
     >
-      <WatermarkContext.Provider value={watermarkValue}>
+      <BorderContext.Provider value={include?.border ?? "vine"}>
+        <WatermarkContext.Provider value={watermarkValue}>
       {/* ─── Cover ──────────────────────────────────────────────── */}
       <Page size="A4" style={styles.page}>
         <VineBorder />
         <View style={styles.coverWrap}>
-          <Image src={pdfAssets.logo} style={styles.coverLogo} />
-          <Text style={[styles.coverEyebrow, serifStyle()]}>GIA PHẢ</Text>
-          <Text style={[styles.coverTitle, serifStyle()]}>{withHoPrefix(cleanName)}</Text>
+          {include?.banner ? (
+            <>
+              <Text style={[styles.coverEyebrow, serifStyle()]}>GIA PHẢ</Text>
+              <CoverBanner id={include.banner} title={include.bannerText?.trim() || withHoPrefix(cleanName)} />
+            </>
+          ) : (
+            <>
+              <Image src={pdfAssets.logo} style={styles.coverLogo} />
+              <Text style={[styles.coverEyebrow, serifStyle()]}>GIA PHẢ</Text>
+              <Text style={[styles.coverTitle, serifStyle()]}>{withHoPrefix(cleanName)}</Text>
+            </>
+          )}
           {texts?.place_line ? (
             <Text style={[styles.coverTagline, serifStyle(), { marginBottom: 10 }]}>{texts.place_line}</Text>
           ) : null}
           <View style={styles.coverDivider} />
           <Text style={[styles.coverTagline, serifStyle()]}>Phả hệ chính thức</Text>
           {clan.description && !looksLikeDebug(clan.description) ? (
-            <Text style={styles.coverSubtitle}>{clan.description}</Text>
+            <Text style={styles.coverSubtitle}>{clip(clan.description, 600)}</Text>
           ) : null}
-          <Text style={styles.coverStat}>
-            Tổng {stats.bloodlineCount} con cháu, {stats.maxGen} đời
-            {stats.branches > 0 ? `, ${stats.branches} chi` : ""}
-          </Text>
-          {stats.inLawCount > 0 ? (
+          <View style={styles.coverFooter} wrap={false}>
             <Text style={styles.coverStat}>
-              Kèm {stats.inLawCount} dâu/rể kết hôn vào họ
+              Tổng {stats.bloodlineCount} con cháu, {stats.maxGen} đời
+              {stats.branches > 0 ? `, ${stats.branches} chi` : ""}
             </Text>
-          ) : null}
-          <Text style={styles.coverDateline}>Biên soạn ngày {todayLabel}</Text>
-          {coverQrDataUri ? (
-            <View style={{ alignItems: "center", marginTop: 18 }}>
-              <Image src={coverQrDataUri} style={{ width: 94, height: 94 }} />
-              <Text style={{ fontSize: 9, color: COLORS.muted, marginTop: 4 }}>
-                Quét để xem gia phả online
+            {stats.inLawCount > 0 ? (
+              <Text style={styles.coverStat}>
+                Kèm {stats.inLawCount} dâu/rể kết hôn vào họ
               </Text>
-            </View>
-          ) : null}
+            ) : null}
+            <Text style={styles.coverDateline}>Biên soạn ngày {todayLabel}</Text>
+            {coverQrDataUri ? (
+              <View style={{ alignItems: "center", marginTop: 12 }} wrap={false}>
+                <Image src={coverQrDataUri} style={{ width: 80, height: 80 }} />
+                <Text style={{ fontSize: 9, color: COLORS.muted, marginTop: 4 }}>
+                  Quét để xem gia phả online
+                </Text>
+              </View>
+            ) : null}
+          </View>
         </View>
       </Page>
 
       {showGenealogy && <TocPage items={tocItems} pages={tocPages} />}
+
+      {showGenealogy && texts?.preface && <PrefacePage text={texts.preface} />}
 
       {/* ─── Phàm lệ ─────────────────────────────────────────── */}
       <Page size="A4" style={styles.page}>
@@ -1000,9 +1147,9 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           Một vài quy ước sử dụng trong cuốn gia phả này.
         </Text>
         <Text style={styles.prefaceItem}>
-          - Cuốn sách gồm các phần: Phả đồ (sơ đồ cây), Danh bạ chi tiết
-          {" "}từng người, Dâu/rể, Mộ phần &amp; tro cốt, và Di sản &amp; Văn
-          {" "}hoá (từ đường, tục lệ, giai thoại, tư liệu của dòng họ).
+          - Cuốn sách đi từ tổng quan (phả ký, số liệu) tới sơ đồ cây, phả hệ,
+          {" "}danh bạ, dâu/rể và cưới gả, rồi mộ phần, di sản, dòng thời gian và
+          {" "}ngày giỗ. Cuối sách có trang trống để gia đình ghi thêm.
         </Text>
         <Text style={styles.prefaceItem}>
           - Mỗi người trong huyết thống ghi kèm "Đời N" — số đời tính từ
@@ -1012,7 +1159,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         <Text style={styles.prefaceItem}>
           - Danh bạ bắt đầu từ Thuỷ tổ, lần lượt theo từng đời; trong mỗi
           {" "}đời xếp theo thứ tự anh - chị - em (con trưởng trước). Người
-          {" "}ngoài huyết thống (dâu/rể) liệt kê ở mục riêng cuối sách.
+          {" "}ngoài huyết thống (dâu/rể và thân quyến của họ) liệt kê ở mục riêng sau danh bạ.
         </Text>
         <Text style={styles.prefaceItem}>
           - Năm sinh - năm mất ghi theo dương lịch. Khi có thông tin
@@ -1037,7 +1184,7 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
       {showGenealogy && texts && hasClanIntro(texts) && (
         <ClanIntroPage clanName={withHoPrefix(cleanName)} texts={texts} />
       )}
-      {showGenealogy && texts?.preface && <PrefacePage text={texts.preface} />}
+
       {showGenealogy && (
         <PhaKyPages
           text={texts?.phaky ?? null}
@@ -1051,22 +1198,15 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           }}
         />
       )}
-      {showStats && persons.length > 0 && <ClanStatsPage persons={persons} families={families} genOffset={clan.generation_offset ?? 0} />}
+
+      {showStats && persons.length > 0 && <ClanStatsPage
+          persons={persons}
+          families={families}
+          genOffset={clan.generation_offset ?? 0}
+          breakdown={`Gồm ${bloodline.length} con cháu, ${inLaws.length} dâu/rể${kin.length > 0 ? ` và ${kin.length} thân quyến bên dâu/rể` : ""}.`}
+        />}
+
       {showMap && <ClanMapPage counts={mapPeople} />}
-      {showGenealogy && bloodline.length > 0 && (
-        <PhaHePages
-          input={{
-            data,
-            bloodline: bloodlineSorted,
-            personById,
-            spousesByPerson,
-            fatherOf,
-            motherOf,
-            sttById,
-            genOffset: clan.generation_offset ?? 0,
-          }}
-        />
-      )}
 
       {/* ─── Cây phả hệ (SVG diagram, paginated) ─────────────── */}
       {showTree && bloodline.length > 0 &&
@@ -1084,7 +1224,22 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         })}
 
       {/* ─── Cây thư mục (khổ giấy tự tính theo cây) ─────────── */}
-      {folderRows.length > 0 && renderFolderTreePages(folderRows)}
+      {folderRows.length > 0 && renderFolderTreePages(folderRows, !include?.treeSinglePage)}
+
+      {showGenealogy && bloodline.length > 0 && (
+        <PhaHePages
+          input={{
+            data,
+            bloodline: bloodlineSorted,
+            personById,
+            spousesByPerson,
+            fatherOf,
+            motherOf,
+            sttById,
+            genOffset: clan.generation_offset ?? 0,
+          }}
+        />
+      )}
 
       {/* ─── Danh bạ chi tiết (3-card grid) ─────────────────── */}
       {showDetail && bloodlineSorted.length > 0 && (
@@ -1093,9 +1248,9 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
 <PageNumber />
           <H1Rule id="sec-danhba">Danh bạ chi tiết</H1Rule>
           <Text style={styles.intro}>
-            Bắt đầu từ Thuỷ tổ, lần lượt theo từng đời; trong mỗi đời
-            xếp theo thứ tự anh - chị - em (con trưởng trước). Mỗi hàng
-            ba thẻ.
+            Hồ sơ tra cứu từng người (năm sinh – mất, cha mẹ, vợ/chồng,
+            nơi chốn). Muốn xem ai là con của ai thì xem mục Phả hệ. Xếp
+            theo đời, trong đời theo thứ tự anh - chị - em.
           </Text>
 
           {chunk(bloodlineSorted, 3).map((row, i) => (
@@ -1149,15 +1304,6 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         </Page>
       )}
 
-      {showTimeline && (data.timeline?.length ?? 0) > 0 && <TimelinePages items={data.timeline ?? []} />}
-
-      {showGenealogy && texts?.ngoai_pha && <NgoaiPhaTextPage text={texts.ngoai_pha} />}
-      {showGenealogy && (
-        <DeathAnniversaryPages
-          persons={persons}
-          genOffset={clan.generation_offset ?? 0}
-        />
-      )}
       {showGenealogy && (
         <MarriageTablePages
           bloodline={bloodlineSorted}
@@ -1166,6 +1312,10 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
           genOffset={clan.generation_offset ?? 0}
         />
       )}
+
+      {showInLaws && kin.length > 0 && <KinTablePages rows={kinRows} />}
+
+      {showGenealogy && texts?.ngoai_pha && <NgoaiPhaTextPage text={texts.ngoai_pha} />}
 
       {/* ─── Bảng vàng công đức (nhóm theo loại, dạng hàng) ─── */}
       {showHonor && data.honor.length > 0 && (
@@ -1312,8 +1462,20 @@ export function ClanBookPdf({ clan, data, include, photoByPersonId, coverByItemI
         </Page>
       )}
 
+      {showTimeline && (data.timeline?.length ?? 0) > 0 && <TimelinePages items={data.timeline ?? []} />}
+
+      {showGenealogy && (
+        <DeathAnniversaryPages
+          persons={persons}
+          genOffset={clan.generation_offset ?? 0}
+        />
+      )}
+
       {showGenealogy && texts?.phu_khao && <PhuKhaoPage text={texts.phu_khao} />}
+
+      {showGenealogy && <NotesPages />}
       </WatermarkContext.Provider>
+        </BorderContext.Provider>
     </Document>
   );
 }
@@ -1431,11 +1593,12 @@ function personCardModel(
   genOffset: number,
   photoByPersonId?: Map<string, string>,
   showDeathDetails = false,
+  showLivingFullDob = false,
 ): CardModel {
-  const birthSolar = formatPartialDate({
-    date: p.birth_date,
-    precision: p.birth_date_precision ?? null,
-  });
+  const yearOnly = p.is_living && !showLivingFullDob;
+  const birthSolar = yearOnly
+    ? (p.birth_date?.slice(0, 4) ?? (p.birth_lunar_year ? String(p.birth_lunar_year) : ""))
+    : formatPartialDate({ date: p.birth_date, precision: p.birth_date_precision ?? null });
   const deathSolar = formatPartialDate({
     date: p.death_date,
     precision: p.death_date_precision ?? null,
@@ -1475,7 +1638,7 @@ function personCardModel(
     if (value) fields.push({ label, value, items });
   };
   add("Sinh", birthSolar || null);
-  add("Sinh ÂL", birthLunar || null);
+  add("Sinh ÂL", yearOnly ? null : birthLunar || null);
   if (!p.is_living) {
     add("Mất", deathSolar || null);
     add("Giỗ", gioRow || null);
@@ -1646,6 +1809,8 @@ function inLawCardModel(
   spousesByPerson: Map<string, string[]>,
   personById: Map<string, PersonDetail>,
   photoByPersonId?: Map<string, string>,
+  parents: string[] = [],
+  bioElsewhere = false,
 ): CardModel {
   const ls = lifespanText(p);
   const spouseList = (spousesByPerson.get(p.id) ?? [])
@@ -1665,13 +1830,15 @@ function inLawCardModel(
     spouseList.length > 0 ? spouseList.map((x) => x.full_name).join(", ") : null,
     spouseList.map((x) => x.full_name),
   );
+  add("Cha mẹ", parents.length > 0 ? parents.join(", ") : null, parents);
   add("Học vị", p.education?.trim());
   add("Nghề nghiệp", p.occupation?.trim());
   add("Nơi sinh", p.birth_place);
   add("Nơi an táng", p.burial_place);
   // Tiểu sử dài làm cả trang thẻ cao theo (mọi thẻ cùng chiều cao), nên cắt gọn.
   const bio = softWrapLongTokens(bioToPlainText(p.bio));
-  add("Tiểu sử", bio.length > 200 ? `${bio.slice(0, 200).trimEnd()}…` : bio);
+  if (bioElsewhere && bio) add("Tiểu sử", "xem mục Phả hệ");
+  else add("Tiểu sử", bio.length > 200 ? `${bio.slice(0, 200).trimEnd()}…` : bio);
 
   return {
     name: p.full_name,
@@ -2531,7 +2698,7 @@ function stripParenthetical(s: string): string {
 
 /** Add "Họ " prefix unless the clan name already starts with "Họ". */
 function withHoPrefix(s: string): string {
-  return /^h[ọo]\s/i.test(s) ? s : `Họ ${s}`;
+  return /^(dòng\s+h[ọo]|gia\s+tộc|h[ọo]|tộc)\s/i.test(s) ? s : `Họ ${s}`;
 }
 
 function looksLikeDebug(s: string): boolean {
@@ -2708,10 +2875,12 @@ export function ClanStatsPage({
   persons,
   families,
   genOffset,
+  breakdown,
 }: {
   persons: StatsPerson[];
   families?: { id: string; husband_id: string | null; wife_id: string | null; union_type?: string | null }[];
   genOffset: number;
+  breakdown?: string;
 }) {
   const genealogy = families
     ? computeStats(
@@ -2751,7 +2920,7 @@ export function ClanStatsPage({
       <VineBorder />
       <PageNumber />
       <H1Rule id="sec-solieu">Số liệu dòng họ</H1Rule>
-      <Text style={[styles.intro, { marginTop: 12 }]}>Tổng hợp từ toàn bộ thành viên đã nhập trong gia phả.</Text>
+      <Text style={[styles.intro, { marginTop: 12 }]}>Tổng hợp từ toàn bộ người đã nhập trong gia phả. {breakdown}</Text>
       <View style={{ flexDirection: "row", gap: 8 }}>
         <StatKpi value={String(total)} label="Thành viên" />
         <StatKpi value={maxGen != null ? String(maxGen) : "—"} label="Số đời" />

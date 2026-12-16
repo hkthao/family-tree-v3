@@ -219,9 +219,23 @@ export const A4_LANDSCAPE = { width: 842, height: 595 };
 export function paginateFolderRows(
   rows: FolderPdfRow[],
   chrome: { padX: number; padTop: number; padBottom: number; header: number },
+  /** true → mọi trang khổ A4 (đứng; ngang khi dòng quá rộng) để in được thành sách. */
+  a4 = false,
 ): FolderPdfPageSpec[] {
   if (rows.length === 0) return [];
   const widest = rows.reduce((m, r) => Math.max(m, folderRowWidth(r)), 0);
+  if (a4) {
+    const portrait = widest + chrome.padX * 2 <= A4_LANDSCAPE.height;
+    const size = portrait
+      ? { width: A4_LANDSCAPE.height, height: A4_LANDSCAPE.width }
+      : A4_LANDSCAPE;
+    const room = size.height - chrome.padTop - chrome.padBottom - chrome.header;
+    const n = Math.max(1, Math.floor(room / FOLDER_ROW_H));
+    return Array.from({ length: Math.ceil(rows.length / n) }, (_, i) => ({
+      ...size,
+      rows: rows.slice(i * n, (i + 1) * n),
+    }));
+  }
   const width = Math.min(
     PDF_MAX_SIDE,
     Math.max(A4_LANDSCAPE.width, Math.ceil(widest + chrome.padX * 2)),
