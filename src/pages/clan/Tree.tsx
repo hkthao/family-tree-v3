@@ -793,7 +793,7 @@ export default function Tree() {
             )
           : 1;
         // Đáy thẻ dọc dành một hàng cho nút mở / thu nhánh (không đè lên dòng năm sinh – mất).
-        const tallActionRow = 20; // hàng cho nút "+N" / "Thu gọn"
+        const tallActionRow = 10; // hàng cho nút "+N" / "Thu gọn"
         // Dòng giỗ / tuổi thọ có thể ngắt thành nhiều dòng (thẻ dọc hẹp): chừa chỗ cho số dòng nhiều nhất.
         const tallExtraLines =
           tall && showDeceasedDetails
@@ -812,7 +812,7 @@ export default function Tree() {
           (showDeceasedDetails
             ? 20 + (tallExtraLines - 1) * TALL_EXTRA_LINE
             : 0) +
-          8 +
+          6 +
           tallActionRow;
         // Thẻ dọc luôn là hình chữ nhật đứng cân đối (cao ≥ ~1,55 × rộng);
         // phần dôi ra chia đều quanh khối tên, năm vẫn nằm đáy thẻ.
