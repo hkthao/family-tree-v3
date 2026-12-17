@@ -483,6 +483,19 @@ describe("rootEraData — trục thời đại", () => {
     expect(isEraId("llq")).toBe(false);
   });
 
+  it("đầu nhánh cùng họ trong một thời đại gom dưới một thẻ Chưa rõ; họ chỉ có một người treo thẳng", () => {
+    const d = rootEraData(win, "llq", [
+      era("vu", 1600, ["Vũ A", "Vũ B", "Lê C"]),
+    ]);
+    const get = (id: string) => d.find((x) => x.id === id)!;
+    const gid = "unknown:vu:Vũ";
+    expect(get(gid).rels.parents).toEqual(["era:vu"]);
+    expect(get(gid).rels.children).toEqual(["Vũ A", "Vũ B"]);
+    expect(get("Vũ A").rels.parents).toEqual([gid]);
+    expect(get("Lê C").rels.parents).toEqual(["era:vu"]);
+    expect(get("era:vu").rels.children).toEqual([gid, "Lê C"]);
+  });
+
   it("vợ chồng cùng là đầu nhánh chỉ treo một người, kẻo cả nhánh bị vẽ hai lần", () => {
     const couple = {
       ...win,

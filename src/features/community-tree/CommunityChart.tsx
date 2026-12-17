@@ -515,9 +515,12 @@ export function CommunityChart({
                     }
                   | undefined
               )?.data?.data;
-              // Nối giữa các nút thời đại / từ gốc xuống thời đại đầu: chỉ là thứ tự thời gian, không vẽ.
+              // Nối giữa các nút thời đại / từ gốc xuống thời đại đầu: chỉ là thứ tự thời gian, không phải cha–con thật.
+              // Vẫn vẽ (nét đứt, mờ) để cây liền một mạch từ thuỷ tổ.
               if (cd?.is_era) {
-                p.style.stroke = "none";
+                p.style.stroke = dark ? "#8C7A5A" : "#9A8660";
+                p.style.strokeDasharray = "3 7";
+                p.style.opacity = "0.7";
                 return;
               }
               p.style.stroke = linkColor({

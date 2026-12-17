@@ -637,6 +637,7 @@ export default function CommunityTreePage() {
                     if (claim) setSp(descentProfilePath(claim.clan_id).slice(1));
                     return;
                   }
+                  if (isUnknownId(id)) return;
                   if (id === VIRTUAL_ROOT_ID) setRootMenu(true);
                   else setMenuId(id);
                 }}

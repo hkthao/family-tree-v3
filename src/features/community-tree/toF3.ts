@@ -563,6 +563,36 @@ export function attachEraCards(base: F3Datum[], rootId: string, eras: CommunityE
         });
       }
     }
+    // Đầu nhánh cùng họ trong một thời đại gom dưới một thẻ "Chưa rõ" để cây liền mạch (chỉ vẽ, không ghi dữ liệu).
+    const bySurname = new Map<string, string[]>();
+    for (const h of e.heads) {
+      if (!headIds.includes(h.id)) continue;
+      const sn = personDisplayName(h).trim().split(/\s+/)[0] ?? "";
+      bySurname.set(sn, [...(bySurname.get(sn) ?? []), h.id]);
+    }
+    for (const [sn, ids] of bySurname) {
+      if (ids.length < 2) continue;
+      const gid = `${UNKNOWN_PREFIX}${e.key}:${sn}`;
+      for (const hid of ids) {
+        const d = out.get(hid)!;
+        out.set(hid, { ...d, rels: { ...d.rels, parents: [gid] } });
+      }
+      eraDatums.push({
+        id: gid,
+        data: {
+          gender: "" as unknown as "M",
+          "full name": t`Chưa rõ`,
+          birthday: sn,
+          death_year: "",
+          unlinked: true,
+          avatar: "/avatars/male-royal.svg",
+        } as F3Datum["data"],
+        rels: { parents: [id], spouses: [], children: ids },
+      });
+      const first = headIds.indexOf(ids[0]);
+      for (const hid of ids) headIds.splice(headIds.indexOf(hid), 1);
+      headIds.splice(first, 0, gid);
+    }
     eraDatums.push({
       id,
       data: {
