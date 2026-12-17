@@ -92,6 +92,8 @@ import {
 } from "@/hooks/useClanContext";
 import {
   addInlawGhosts,
+  addUnknownBranch,
+  genderAvatar,
   pickDefaultFocal,
   toFamilyChart,
 } from "@/lib/familyChartAdapter";
@@ -451,6 +453,12 @@ export default function Tree() {
     if (ghostSpouses && ghostSpouses.length > 0) {
       addInlawGhosts(base, ghostSpouses, avatarStyle);
     }
+    addUnknownBranch(
+      base,
+      chartSource.persons.find((p) => p.is_root)?.id,
+      t`Chưa rõ`,
+      genderAvatar("M", avatarStyle),
+    );
     return base;
   }, [chartSource, photoUrls, ghostSpouses, avatarStyle]);
 
@@ -860,7 +868,7 @@ export default function Tree() {
           })
           // Bấm thẻ → hộp thoại chọn việc (xem chi tiết / xem nhanh / thêm / sửa) thay cho các nút tròn nhỏ trên thẻ.
           .setOnCardClick((_e, d) => {
-            if (d.data?.data?.["is_ghost"] === true) return;
+            if (d.data?.data?.["is_ghost"] === true || d.data?.data?.["is_unknown"] === true) return;
             if (d.data?.id) openCardMenuRef.current(d.data.id);
           })
           .setOnCardUpdate(function (d) {
@@ -1212,7 +1220,7 @@ export default function Tree() {
             const badgeY = moveBadges ? cardH - 23 : 6;
             // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
             const branchId =
-              fields["is_ghost"] === true ? undefined : datum?.id;
+              fields["is_ghost"] === true || fields["is_unknown"] === true ? undefined : datum?.id;
             applyMoreBadge(this, {
               count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
               open: !!branchId && expansionRef.current.isExpanded(branchId),

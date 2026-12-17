@@ -46,6 +46,8 @@ export interface F3Datum {
      *  spouse who lives in a peer clan via a confirmed inlaw link. The
      *  tree's onCardUpdate hook styles these with a dashed border + a
      *  "Họ X" tag and routes clicks to the inlaw badge dialog. */
+    /** Thẻ ảo "Chưa rõ": nối các nhánh chưa gắn được vào thuỷ tổ. Không phải người, không bấm được. */
+    is_unknown?: boolean;
     is_ghost?: boolean;
     ghost_link_id?: string;
     ghost_peer_clan_name?: string;
@@ -80,7 +82,7 @@ export function readAvatarStyle(): AvatarStyle {
   }
 }
 
-function genderAvatar(gender: "M" | "F", style: AvatarStyle = "royal"): string {
+export function genderAvatar(gender: "M" | "F", style: AvatarStyle = "royal"): string {
   if (style === "classic") {
     return gender === "M" ? "/avatars/male.png" : "/avatars/female.png";
   }
@@ -333,6 +335,58 @@ export function addInlawGhosts(
       local.rels.spouses.push(id);
     }
   }
+  return data;
+}
+
+/** Id thẻ ảo "Chưa rõ" (không có trong DB). */
+export const UNKNOWN_BRANCH_ID = "unknown:branches";
+
+/**
+ * Nhánh chưa gắn được với thuỷ tổ (người không có cha mẹ, không phải tổ tiên / vợ chồng của thuỷ tổ) thì treo dưới MỘT thẻ
+ * "Chưa rõ" nét đứt, thẻ này là con của thuỷ tổ, để cây hiện đủ mọi người từ thuỷ tổ xuống. Chỉ vẽ trên giao diện, không ghi
+ * vào dữ liệu. Không có thuỷ tổ thì giữ nguyên. Sửa trực tiếp mảng `data` và trả lại chính nó.
+ */
+export function addUnknownBranch(
+  data: F3Datum[],
+  rootId: string | null | undefined,
+  label: string,
+  avatar?: string,
+): F3Datum[] {
+  const byId = new Map(data.map((d) => [d.id, d]));
+  const root = rootId ? byId.get(rootId) : undefined;
+  if (!root || byId.has(UNKNOWN_BRANCH_ID)) return data;
+  const ancestors = new Set<string>();
+  const stack = [...root.rels.parents];
+  while (stack.length) {
+    const id = stack.pop()!;
+    if (ancestors.has(id)) continue;
+    ancestors.add(id);
+    stack.push(...(byId.get(id)?.rels.parents ?? []));
+  }
+  const taken = new Set<string>([root.id, ...root.rels.spouses, ...ancestors]);
+  const heads: F3Datum[] = [];
+  for (const d of data) {
+    if (taken.has(d.id) || d.rels.parents.length > 0) continue;
+    // vợ / chồng của người đã có cha mẹ, hoặc của người đã được chọn làm đầu nhánh, đi theo người đó
+    if (d.rels.spouses.some((sp) => (byId.get(sp)?.rels.parents.length ?? 0) > 0 || heads.some((h) => h.id === sp)))
+      continue;
+    heads.push(d);
+  }
+  if (!heads.length) return data;
+  data.push({
+    id: UNKNOWN_BRANCH_ID,
+    data: {
+      gender: "M",
+      "full name": label,
+      is_unknown: true,
+      is_living: false,
+      generation: null,
+      avatar,
+    },
+    rels: { parents: [root.id], spouses: [], children: heads.map((h) => h.id) },
+  } as F3Datum);
+  root.rels.children.push(UNKNOWN_BRANCH_ID);
+  for (const h of heads) h.rels.parents = [UNKNOWN_BRANCH_ID];
   return data;
 }
 

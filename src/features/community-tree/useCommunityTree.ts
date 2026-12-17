@@ -22,6 +22,7 @@ import {
   toF3,
   virtualRootData,
   VIRTUAL_ROOT_ID,
+  withUnknownAncestors,
 } from "./toF3";
 import type { CommunityWindow } from "./types";
 
@@ -123,8 +124,9 @@ export function useCommunityTree({
   const isPhone = !useMediaQuery("(min-width: 640px)");
   const eraHeadsShown = isPhone ? ERA_HEADS_SHOWN_PHONE : ERA_HEADS_SHOWN;
   const f3 = useMemo(
-    () => (viewWin && win.data ? toF3(viewWin) : []),
-    [viewWin, win.data, locale],
+    () =>
+      viewWin && win.data ? withUnknownAncestors(toF3(viewWin), rootId) : [],
+    [viewWin, win.data, locale, rootId],
   );
   const visibleEras = useMemo(
     () => eras.data && withDescentEras(eras.data, claims.data ?? []),

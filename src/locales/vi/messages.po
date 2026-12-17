@@ -5273,7 +5273,10 @@ msgstr "Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi n�
 msgid "Chưa phân loại"
 msgstr "Chưa phân loại"
 
+#: src/components/share/ShareTree.tsx
 #: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/toF3.ts
+#: src/pages/clan/Tree.tsx
 msgid "Chưa rõ"
 msgstr "Chưa rõ"
 
@@ -10335,6 +10338,7 @@ msgid "Góc chéo màu trên thẻ = thời đại của người đó"
 msgstr "Góc chéo màu trên thẻ = thời đại của người đó"
 
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/toF3.ts
 #: src/features/community-tree/toF3.ts
 msgid "Gốc chung của cây"
 msgstr "Gốc chung của cây"

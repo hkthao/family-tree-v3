@@ -5273,7 +5273,10 @@ msgstr "No Page connected yet. Syncing won't run until one is connected."
 msgid "Chưa phân loại"
 msgstr "Uncategorized"
 
+#: src/components/share/ShareTree.tsx
 #: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/toF3.ts
+#: src/pages/clan/Tree.tsx
 msgid "Chưa rõ"
 msgstr "Unknown"
 
@@ -10335,6 +10338,7 @@ msgid "Góc chéo màu trên thẻ = thời đại của người đó"
 msgstr "The colored corner shows the person’s era"
 
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/features/community-tree/toF3.ts
 #: src/features/community-tree/toF3.ts
 msgid "Gốc chung của cây"
 msgstr "Shared tree root"

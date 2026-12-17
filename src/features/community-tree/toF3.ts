@@ -124,6 +124,66 @@ export function virtualRootData(
   ];
 }
 
+/** Tiền tố id của thẻ "Chưa rõ" (nút ảo, không phải người, không có trong DB). */
+export const UNKNOWN_PREFIX = "unknown:";
+export const isUnknownId = (id: string) => id.startsWith(UNKNOWN_PREFIX);
+
+/**
+ * Cây xem theo một người: thuỷ tổ chưa nối được với ai (không có cha mẹ) thì thêm thẻ "Chưa rõ" nét đứt phía trên, rồi nối
+ * lên "Gốc chung của cây" để xem được đủ đường từ gốc. Chỉ vẽ trên giao diện, không ghi vào dữ liệu. Cây đã chứa người gốc
+ * (tổ tiên nối thật) thì giữ nguyên.
+ */
+export function withUnknownAncestors(
+  data: F3Datum[],
+  rootId: string | null,
+): F3Datum[] {
+  if (!data.length || (rootId && data.some((d) => d.id === rootId))) return data;
+  const byId = new Map(data.map((d) => [d.id, d]));
+  const heads = data.filter(
+    (d) =>
+      (d.rels.parents ?? []).length === 0 &&
+      // vợ / chồng của người đã có cha mẹ thì không phải thuỷ tổ
+      !(d.rels.spouses ?? []).some(
+        (sp) => (byId.get(sp)?.rels.parents ?? []).length > 0,
+      ),
+  );
+  if (!heads.length) return data;
+  const virt = (id: string, name: string, extra: Record<string, unknown>) =>
+    ({
+      id,
+      data: {
+        gender: "" as unknown as "M",
+        "full name": name,
+        birthday: "",
+        death_year: "",
+        unlinked: true,
+        avatar: "/avatars/male-royal.svg",
+        ...extra,
+      } as F3Datum["data"],
+      rels: { parents: [], spouses: [], children: [] },
+    }) as F3Datum;
+  const root = virt(VIRTUAL_ROOT_ID, t`Gốc chung của cây`, {
+    is_virtual_root: true,
+    unlinked: false,
+  });
+  const unknowns = heads.map((h) => {
+    const u = virt(UNKNOWN_PREFIX + h.id, t`Chưa rõ`, {});
+    u.rels = { parents: [VIRTUAL_ROOT_ID], spouses: [], children: [h.id] };
+    return u;
+  });
+  root.rels.children = unknowns.map((u) => u.id);
+  const headIds = new Set(heads.map((h) => h.id));
+  return [
+    root,
+    ...unknowns,
+    ...data.map((d) =>
+      headIds.has(d.id)
+        ? { ...d, rels: { ...d.rels, parents: [UNKNOWN_PREFIX + d.id] } }
+        : d,
+    ),
+  ];
+}
+
 /** Gộp nhiều cửa sổ thành một (người / quan hệ trùng chỉ giữ một): dùng cho "Mở rộng nhánh" trên cây đang xem. */
 export function mergeWindows(
   wins: CommunityWindow[],

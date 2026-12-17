@@ -88,6 +88,7 @@ import {
   hiddenParents,
   isEraId,
   VIRTUAL_ROOT_ID,
+  isUnknownId,
 } from "./toF3";
 import {
   type CommunityPerson,
@@ -664,7 +665,11 @@ export default function CommunityTreePage() {
                 roles={roles}
                 data={f3}
                 focal={win.data.center}
-                onPick={(id) => setMenuId(id)}
+                onPick={(id) => {
+                  // Thẻ "Chưa rõ" và gốc chung là nút ảo: không phải người, không có menu.
+                  if (isUnknownId(id) || id === VIRTUAL_ROOT_ID) return;
+                  setMenuId(id);
+                }}
               />
               {win.data.truncated && (
                 <p className="text-xs text-muted-foreground">

@@ -40,7 +40,7 @@ import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
-import { pickDefaultFocal, toFamilyChart } from "@/lib/familyChartAdapter";
+import { addUnknownBranch, genderAvatar, pickDefaultFocal, toFamilyChart } from "@/lib/familyChartAdapter";
 import { type ShareViewPayload } from "@/lib/queries/share-view";
 
 import "family-chart/styles/family-chart.css";
@@ -273,7 +273,12 @@ export function ShareTree({
         photo_path: synthetic,
       };
     });
-    return toFamilyChart(adapted, data.families, photoByPath, avatarStyle);
+    return addUnknownBranch(
+      toFamilyChart(adapted, data.families, photoByPath, avatarStyle),
+      adapted.find((p) => p.is_root)?.id,
+      t`Chưa rõ`,
+      genderAvatar("M", avatarStyle),
+    );
   }, [data, avatarStyle]);
 
   // Dữ liệu cho cây 3D (Tree3DView nhận qua props vì khách chưa đăng nhập không
@@ -389,7 +394,7 @@ export function ShareTree({
             return;
           }
           card.onCardClickDefault?.(e, d);
-          if (d.data?.id) setFocal(d.data.id);
+          if (d.data?.id && !(d.data as { data?: { is_unknown?: boolean } }).data?.is_unknown) setFocal(d.data.id);
         });
 
         const tall = cardLayout === "tall";
@@ -573,7 +578,7 @@ export function ShareTree({
             const badgeY = moveBadges ? CH - 23 : 6;
             // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
             const branchId =
-              fields["is_ghost"] === true ? undefined : datum?.id;
+              fields["is_ghost"] === true || fields["is_unknown"] === true ? undefined : datum?.id;
             applyMoreBadge(this, {
               count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
               open: !!branchId && expansionRef.current.isExpanded(branchId),
