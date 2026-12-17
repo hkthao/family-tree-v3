@@ -5,6 +5,7 @@ import {
   estimateBirthYears,
   monotoneNonIncreasing,
   pickSprite,
+  spriteKind,
 } from "@/lib/ladder/ladder";
 import {
   buildRelationsIndex,
@@ -125,5 +126,30 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("F", 8, 1700, 2)).toBe("cong-chua-be");
     expect(pickSprite("F", 8, 1700, 1)).toBe("chau-nu");
     expect(pickSprite("M", 8, 1980, 0)).toBe("chau-nam");
+  });
+
+  it("nhóm hình theo vai trò / nghề nghiệp", () => {
+    expect(spriteKind("vua", null)).toBe("hoang");
+    expect(spriteKind(null, "Tri huyện")).toBe("quan");
+    expect(spriteKind(null, "Phan Quang")).toBeNull(); // "quan" không khớp "Quang"
+    expect(spriteKind(null, "Thầy giáo")).toBeNull();
+    expect(spriteKind(null, "Đại tướng")).toBe("vo");
+    expect(spriteKind("danh_tuong", "")).toBe("vo");
+  });
+
+  it("người thời cổ có vai trò: mặc đúng trang phục, bất kể tuổi", () => {
+    expect(pickSprite("M", 70, 1500, 0, { role: "danh_tuong" })).toBe(
+      "vo-tuong-nam",
+    );
+    expect(pickSprite("F", 30, 1700, 0, { occupation: "Hoàng hậu" })).toBe(
+      "hoang-toc-nu",
+    );
+    expect(pickSprite("M", 50, 1700, 0, { occupation: "Quan tri phủ" })).toBe(
+      "quan-lai-nam",
+    );
+    // người hiện đại không có hình nghề nghiệp: vẫn theo tuổi
+    expect(pickSprite("M", 40, 1980, 0, { occupation: "Đại tướng" })).toBe(
+      "ban-than-nam",
+    );
   });
 });

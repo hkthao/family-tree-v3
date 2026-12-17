@@ -319,6 +319,8 @@ export function ShareTree({
       birth_place: null,
       burial_place: null,
       lifespan_years: null,
+      role: p.role,
+      occupation: null,
     }));
     const families: RelFamily[] = data.families.map((f) => ({
       id: f.id,

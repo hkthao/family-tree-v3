@@ -130,6 +130,86 @@ const BY_AGE: Record<"M" | "F", [number, string][]> = {
   ],
 };
 
+/** Nhóm hình theo vai trò / nghề nghiệp (chỉ các nhóm đã có hình cổ trang). */
+export type SpriteKind = "vo" | "quan" | "hoang";
+
+const noDiacritics = (x: string) =>
+  x
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .toLowerCase();
+
+/**
+ * Suy nhóm hình từ vai trò (ưu tiên) rồi nghề nghiệp ghi tay. Từ khoá so không dấu, theo từ nguyên vẹn để "quan" không
+ * khớp nhầm "quang". Không khớp → null (chọn theo tuổi như thường).
+ */
+export function spriteKind(
+  role?: string | null,
+  occupation?: string | null,
+): SpriteKind | null {
+  if (role === "vua" || role === "vua_khai_quoc" || role === "hoang_hau")
+    return "hoang";
+  if (role === "danh_tuong") return "vo";
+  if (role === "thua_tuong" || role === "danh_nhan") return "quan";
+  if (!occupation) return null;
+  const words = ` ${noDiacritics(occupation).replace(/[^a-z0-9]+/g, " ")} `;
+  const has = (list: string[]) => list.some((w) => words.includes(` ${w} `));
+  if (
+    has([
+      "hoang",
+      "cong chua",
+      "hoang tu",
+      "vua",
+      "hoang hau",
+      "phi",
+      "thai tu",
+    ])
+  )
+    return "hoang";
+  if (
+    has([
+      "tuong",
+      "linh",
+      "quan nhan",
+      "vo quan",
+      "vo tuong",
+      "bo doi",
+      "chien si",
+      "si quan",
+      "thong che",
+      "dinh than vo",
+    ])
+  )
+    return "vo";
+  if (
+    has([
+      "quan",
+      "tri huyen",
+      "tri phu",
+      "tong doc",
+      "thuong thu",
+      "tien si",
+      "cu nhan",
+      "dinh nguyen",
+      "thai thu",
+      "tuan phu",
+      "bo chinh",
+      "an sat",
+      "van quan",
+      "tham tri",
+    ])
+  )
+    return "quan";
+  return null;
+}
+
+const KIND_SPRITE: Record<SpriteKind, { M: string; F: string }> = {
+  vo: { M: "vo-tuong-nam", F: "vo-tuong-nu" },
+  quan: { M: "quan-lai-nam", F: "quan-lai-nu" },
+  hoang: { M: "hoang-toc-nam", F: "hoang-toc-nu" },
+};
+
 /**
  * Hình (không đuôi) cho một người. Người sinh trước 1900 và đã trưởng thành (từ 18 tuổi) luôn mặc trang phục cổ theo
  * năm sinh, dù mất sớm (không thể hiện là thanh niên áo sơ mi): dưới 60 tuổi xoay vòng các hình trung niên cổ trang.
@@ -140,8 +220,12 @@ export function pickSprite(
   birthYear: number | null,
   /** Số xoay vòng (vd. số bậc) để các bậc cạnh nhau không cùng một hình khi nhiều hình hợp thời đại. */
   rotate = 0,
+  /** Vai trò / nghề nghiệp: người thời cổ có vai trò rõ (quan, võ tướng, vua chúa) mặc đúng trang phục đó. */
+  hint?: { role?: string | null; occupation?: string | null },
 ): string {
   if (birthYear !== null && birthYear < 1900 && age >= 18) {
+    const kind = spriteKind(hint?.role, hint?.occupation);
+    if (kind) return KIND_SPRITE[kind][gender];
     // 18–29 tuổi: xen kẽ hoàng tử / công chúa với hình trung niên cổ trang.
     if (age < 30)
       return Math.abs(rotate) % 2 === 0
@@ -387,7 +471,10 @@ export function buildLadder(
       birthYear: b?.year ?? null,
       estimated: !!b?.estimated || !b,
       age: age,
-      sprite: pickSprite(person.gender, a, b?.year ?? null, index),
+      sprite: pickSprite(person.gender, a, b?.year ?? null, index, {
+        role: person.role,
+        occupation: person.occupation,
+      }),
       scale: spriteScale(a),
       empty: false,
     };

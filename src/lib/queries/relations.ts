@@ -5,7 +5,7 @@ import type { RelFamily, RelPerson } from "@/lib/relations";
 const FETCH_MAX = 9999;
 
 const PERSON_COLS =
-  "id, full_name, gender, is_living, is_root, birth_date, death_date, generation, birth_family_id, birth_order, birth_place, burial_place, lifespan_years";
+  "id, full_name, gender, is_living, is_root, birth_date, death_date, generation, birth_family_id, birth_order, birth_place, burial_place, lifespan_years, role, occupation";
 
 /** Toàn bộ người + gia đình của dòng họ để dựng bảng quan hệ (chỉ thành viên đọc được). */
 export async function getRelationsData(

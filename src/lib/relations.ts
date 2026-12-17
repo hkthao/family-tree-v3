@@ -19,6 +19,9 @@ export interface RelPerson {
   birth_place: string | null;
   burial_place: string | null;
   lifespan_years: number | null;
+  /** Vai trò nổi bật (vua, danh tướng…) và nghề nghiệp ghi tay — chỉ dùng để chọn hình bậc thang. */
+  role?: string | null;
+  occupation?: string | null;
 }
 
 export interface RelFamily {
