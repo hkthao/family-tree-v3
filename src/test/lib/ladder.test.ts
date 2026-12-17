@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildLadder,
+  estimateBirthYears,
+  monotoneNonIncreasing,
+  pickSprite,
+} from "@/lib/ladder/ladder";
+import {
+  buildRelationsIndex,
+  type RelFamily,
+  type RelPerson,
+} from "@/lib/relations";
+
+const P = (
+  id: string,
+  gender: "M" | "F",
+  birth: string | null,
+  fam: string | null,
+  extra: Partial<RelPerson> = {},
+): RelPerson => ({
+  id,
+  full_name: id,
+  gender,
+  is_living: false,
+  is_root: false,
+  birth_date: birth,
+  death_date: null,
+  generation: null,
+  birth_family_id: fam,
+  birth_order: null,
+  birth_place: null,
+  burial_place: null,
+  lifespan_years: null,
+  ...extra,
+});
+const F = (id: string, h: string | null, w: string | null): RelFamily => ({
+  id,
+  husband_id: h,
+  wife_id: w,
+  spouse_order: 1,
+  created_at: null,
+});
+
+describe("bậc thang tổ tông", () => {
+  // ông(1900) → cha(không năm) → tôi(1990, còn sống) → con(không năm)
+  const persons = [
+    P("ong", "M", "1900", null),
+    P("ba", "F", null, null),
+    P("cha", "M", null, "f1"),
+    P("me", "F", null, null),
+    P("toi", "M", "1990", "f2", { is_living: true }),
+    P("con", "F", null, "f3", { is_living: true }),
+  ];
+  const families = [
+    F("f1", "ong", "ba"),
+    F("f2", "cha", "me"),
+    F("f3", "toi", null),
+  ];
+  const idx = buildRelationsIndex(persons, families);
+
+  it("ước tính năm sinh thiếu từ người thân", () => {
+    const m = estimateBirthYears(idx, 2026);
+    expect(m.get("toi")).toEqual({ year: 1990, estimated: false });
+    expect(m.get("cha")).toMatchObject({ estimated: true });
+    expect(m.get("cha")!.year).toBeGreaterThan(1920);
+    expect(m.get("cha")!.year).toBeLessThan(1970);
+    expect(m.get("con")!.year).toBeGreaterThan(1990);
+  });
+
+  it("dựng 18 bậc: bản thân ở bậc 10, tổ tiên bên trên, con bên dưới", () => {
+    const s = buildLadder(idx, "toi", "noi", 2026);
+    expect(s).toHaveLength(18);
+    expect(s[9].person?.id).toBe("toi");
+    expect(s[8].person?.id).toBe("cha");
+    expect(s[7].person?.id).toBe("ong");
+    expect(s[6].empty).toBe(true);
+    expect(s[10].person?.id).toBe("con");
+    expect(s[11].empty).toBe(true);
+  });
+
+  it("chọn hình theo tuổi + giới, trang phục cổ chỉ từ 45 tuổi", () => {
+    expect(pickSprite("M", 1, 2025)).toBe("nhi-ton-nam");
+    expect(pickSprite("F", 10, 2016)).toBe("chau-nu");
+    expect(pickSprite("M", 22, 2004)).toBe("thanh-nien-nam");
+    expect(pickSprite("F", 36, 1990)).toBe("ban-than-nu");
+    expect(pickSprite("M", 70, 1890)).toBe("to-nam-3");
+    expect(pickSprite("M", 70, 1500)).toBe("to-nam-1");
+    expect(pickSprite("M", 30, 1500)).toBe("trung-nien-nam-co"); // mất sớm vẫn mặc cổ trang, không thành áo sơ mi
+    expect(pickSprite("M", 10, 1500)).toBe("chau-nam");
+    expect(pickSprite("F", 80, 1960)).toBe("to-nu-3");
+  });
+
+  it("tuổi dùng chọn hình không tăng khi đi xuống: cha không trẻ hơn con", () => {
+    expect(monotoneNonIncreasing([70, 30, 60, 10])).toEqual([70, 45, 45, 10]);
+    expect(monotoneNonIncreasing([null, 40, null, 50])).toEqual([
+      null,
+      45,
+      null,
+      45,
+    ]);
+  });
+});

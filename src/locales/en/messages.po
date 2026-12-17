@@ -198,6 +198,14 @@ msgstr "— set as center"
 msgid "— di chuyển"
 msgstr "— pan"
 
+#: src/pages/clan/BacThang.tsx
+msgid "— đi lên theo cha hoặc theo mẹ"
+msgstr "— go up through the father or the mother"
+
+#: src/pages/clan/BacThang.tsx
+msgid "— đổi người đang chọn"
+msgstr "— change the selected person"
+
 #: src/components/tree/TreeGuide.tsx
 msgid "— kể cả con của con gái; không có vợ/chồng"
 msgstr ""
@@ -207,6 +215,10 @@ msgstr ""
 msgid "— Không gắn —"
 msgstr "— None —"
 
+#: src/pages/clan/BacThang.tsx
+msgid "— làm nổi người đó và biển tên"
+msgstr "— highlight that person and their name plaque"
+
 #: src/components/tree/TreeGuide.tsx
 msgid "— một đời con cháu"
 msgstr ""
@@ -214,6 +226,14 @@ msgstr ""
 #: src/components/tree/TreeGuide.tsx
 msgid "— một đời tổ tiên, càng ra ngoài càng xa"
 msgstr ""
+
+#: src/pages/clan/BacThang.tsx
+msgid "— một đời, từ Thuỷ tổ xuống Nhĩ tôn"
+msgstr "— one generation, from the founding ancestor down to the 8th descendant"
+
+#: src/pages/clan/BacThang.tsx
+msgid "— người đang chọn ở ô phía trên"
+msgstr "— the person selected in the box above"
 
 #: src/components/tree/TreeGuide.tsx
 msgid "— người gốc"
@@ -1495,6 +1515,8 @@ msgstr "Hide my profile from others"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Ẩn hướng dẫn"
 msgstr "Hide guide"
 
@@ -1869,6 +1891,11 @@ msgstr "Reject suggestion"
 #: src/features/community-tree/api.ts
 msgid "Bậc hiện tại của bạn chưa làm được việc này."
 msgstr "Your current tier does not allow this action."
+
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
+msgid "Bậc thang tổ tông"
+msgstr "Ancestral staircase"
 
 #. placeholder {0}: fatherSiblings.length + motherSiblings.length
 #: src/pages/clan/Relations.tsx
@@ -2618,9 +2645,25 @@ msgstr "Mother's side"
 msgid "Bên ngoại"
 msgstr "Maternal side"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Bên ngoại (theo mẹ)"
+msgstr "Maternal side (through the mother)"
+
 #: src/pages/clan/MyLineage.tsx
 msgid "Bên nội"
 msgstr "Paternal side"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Bên nội (theo cha)"
+msgstr "Paternal side (through the father)"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Bên nội / Bên ngoại"
+msgstr "Paternal / Maternal side"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ."
+msgstr "Paternal: father, grandfather, great-grandfather… along the father's line. Maternal: mother, maternal grandfather, great-grandfather… going up through the mother."
 
 #: src/features/community-tree/PersonHistory.tsx
 msgid "Bị ẩn"
@@ -3158,6 +3201,8 @@ msgstr "How the family tree is drawn and split into pages for printing."
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/ViewModeSelect.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Cách xem"
 msgstr "How to view"
 
@@ -3322,6 +3367,10 @@ msgstr "Pedigree canvas"
 #: src/pages/clan/PersonDetail.tsx
 msgid "Cáo phó"
 msgstr "Obituary"
+
+#: src/lib/ladder/ladder.ts
+msgid "Cao tổ"
+msgstr "Ancestor, 5 generations up"
 
 #: src/components/BoardPostForm.tsx
 #: src/components/UpdateBanner.tsx
@@ -3585,6 +3634,7 @@ msgstr "Auto-arranged tree"
 
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
+#: src/lib/ladder/ladder.ts
 #: src/lib/relations.ts
 #: src/pages/clan/Import.tsx
 msgid "Cha"
@@ -3714,6 +3764,10 @@ msgstr "Accept"
 msgid "chắt"
 msgstr "great-grandchild (chắt)"
 
+#: src/lib/ladder/ladder.ts
+msgid "Chắt"
+msgstr "Great-grandchild"
+
 #: src/lib/queries/clans.ts
 msgid "Chất lượng hồ sơ (cao → thấp)"
 msgstr ""
@@ -3725,6 +3779,10 @@ msgstr "ChatGPT opens a page of this system: choose the clan, choose the AI's pe
 #: src/lib/relations.ts
 msgid "cháu"
 msgstr "grandchild (cháu)"
+
+#: src/lib/ladder/ladder.ts
+msgid "Cháu nội"
+msgstr "Grandchild"
 
 #: src/components/community/MemoryForm.tsx
 msgid "Cháu nội, con dâu, hàng xóm…"
@@ -4594,6 +4652,10 @@ msgstr "Choose a person"
 msgid "Chọn người đã có"
 msgstr "Choose an existing person"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Chọn người để xem"
+msgstr "Choose a person to view"
+
 #: src/pages/clan/Merge.tsx
 msgid "Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký)."
 msgstr "Choose the person to keep and the person to merge into them. All relationships move to the kept person; the other is soft-deleted (restorable from the change log)."
@@ -5277,6 +5339,7 @@ msgstr "Uncategorized"
 #: src/features/community-tree/PersonFormFields.tsx
 #: src/features/community-tree/toF3.ts
 #: src/features/community-tree/toF3.ts
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chưa rõ"
 msgstr "Unknown"
@@ -5365,6 +5428,10 @@ msgstr "Left mouse button"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Chụp ảnh"
 msgstr "Take a photo"
+
+#: src/lib/ladder/ladder.ts
+msgid "Chút"
+msgstr "Great-great-grandchild"
 
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Chuyện chung của {clanName}"
@@ -5625,6 +5692,7 @@ msgstr "child (con)"
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/lib/ladder/ladder.ts
 msgid "Con"
 msgstr "Child"
 
@@ -5733,6 +5801,7 @@ msgstr "daughter"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/Tree3DView.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Con gái"
 msgstr "Daughter"
 
@@ -5809,6 +5878,7 @@ msgstr "son"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/Tree3DView.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Con trai"
 msgstr "Son"
 
@@ -5875,6 +5945,14 @@ msgstr "The “B calls A” column is the word person B uses back."
 #: src/lib/relations.ts
 msgid "Cụ"
 msgstr "Great-grandfather (Cụ)"
+
+#: src/lib/ladder/ladder.ts
+msgid "Cụ ngoại"
+msgstr "Maternal great-grandfather"
+
+#: src/lib/ladder/ladder.ts
+msgid "Cụ nội"
+msgstr "Paternal great-grandfather"
 
 #: src/components/ContributeDialog.tsx
 msgid "Cụ từng làm hương trưởng làng X từ 1932 đến 1945…"
@@ -7895,6 +7973,7 @@ msgstr "loading…"
 #: src/pages/Announcements.tsx
 #: src/pages/Changelog.tsx
 #: src/pages/clan/Audit.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/BoardModeration.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -8502,6 +8581,10 @@ msgstr "Emigration"
 msgid "Di cư, lập nghiệp nơi mới"
 msgstr "Migrating and starting anew"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Đi lên theo"
+msgstr "Go up through"
+
 #: src/components/GedcomImport.tsx
 msgid "di sản"
 msgstr "heritage items"
@@ -8811,6 +8894,7 @@ msgstr "Gen."
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/lib/personMeta.ts
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
@@ -10279,6 +10363,7 @@ msgstr "Type a name to filter (no accents needed)"
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Relations.tsx
@@ -10806,6 +10891,8 @@ msgstr "Show activity by"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Hiện hướng dẫn"
 msgstr "Show guide"
 
@@ -12676,6 +12763,10 @@ msgstr "Could not load the list:"
 msgid "Không tải được dữ liệu"
 msgstr "Could not load the data"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Không tải được dữ liệu."
+msgstr "Could not load the data."
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Không tải được lời khai hậu duệ."
 msgstr "Could not load the descent claim."
@@ -13159,6 +13250,14 @@ msgstr "longitude"
 msgid "Kỵ"
 msgstr "Great-great-grandfather (Kỵ)"
 
+#: src/lib/ladder/ladder.ts
+msgid "Kỵ ngoại"
+msgstr "Maternal great-great-grandfather"
+
+#: src/lib/ladder/ladder.ts
+msgid "Kỵ nội"
+msgstr "Paternal great-great-grandfather"
+
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Ký tên"
 msgstr "Signature"
@@ -13175,6 +13274,10 @@ msgstr "Child of {0}"
 #: src/components/ContributeDialog.tsx
 msgid "Là vợ / chồng"
 msgstr "Is the spouse"
+
+#: src/lib/ladder/ladder.ts
+msgid "Lai tôn"
+msgstr "Descendant, 5 generations down"
 
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Làm bằng Dòng Họ Việt"
@@ -14491,6 +14594,7 @@ msgstr "mother"
 
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
+#: src/lib/ladder/ladder.ts
 #: src/pages/clan/Import.tsx
 #: src/pages/clan/Relations.tsx
 msgid "Mẹ"
@@ -14850,6 +14954,10 @@ msgstr "New"
 #: src/pages/clan/Members.tsx
 msgid "Mời"
 msgstr "Invite"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Mỗi bậc"
+msgstr "Each step"
 
 #: src/components/InviteLinkCard.tsx
 msgid "Mời bạn tham gia gia phả dòng họ {clanName}"
@@ -16143,6 +16251,11 @@ msgstr "Deceased people: shown in full to everyone, including guests."
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
 msgstr "Deceased people: show death anniversary and lifespan"
 
+#: src/lib/ladder/ladder.ts
+#: src/pages/clan/BacThang.tsx
+msgid "Người đang chọn"
+msgstr "Selected person"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Người đang giữ link sẽ không mở được nữa."
 msgstr "Anyone holding the link will no longer be able to open it."
@@ -16719,6 +16832,10 @@ msgstr "Change log"
 msgid "Nhị thập bát tú (28 sao)"
 msgstr "The 28 lunar mansions (Nhị thập bát tú)"
 
+#: src/lib/ladder/ladder.ts
+msgid "Nhĩ tôn"
+msgstr "Descendant, 8 generations down"
+
 #: src/lib/queries/historical.ts
 msgid "Nhiếp chính"
 msgstr "Regent"
@@ -16814,6 +16931,10 @@ msgstr "People not connected to the founding ancestor (no parents in the tree) a
 #: src/components/TreeFolderView.tsx
 msgid "Những người này chưa có cha/mẹ trong gia phả nên chưa nối được vào nhánh nào."
 msgstr "These people have no parents in the family tree yet, so they can't be attached to any branch."
+
+#: src/lib/ladder/ladder.ts
+msgid "Nhưng tôn"
+msgstr "Descendant, 6 generations down"
 
 #: src/components/HistoricalPersonSections.tsx
 msgid "Niên hiệu"
@@ -17135,6 +17256,10 @@ msgstr "The Export book button on the Family tree page"
 msgid "Ở Authentication chọn \"OAuth\""
 msgstr "Under Authentication choose \"OAuth\""
 
+#: src/pages/clan/BacThang.tsx
+msgid "Ô chọn người"
+msgstr "Person box"
+
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Ô chữ"
@@ -17185,6 +17310,14 @@ msgstr "Grandparents, parents and children gather under one roof."
 #: src/lib/festivals.ts
 msgid "Ông Công Ông Táo"
 msgstr "Kitchen Gods Day (Ông Công Ông Táo)"
+
+#: src/lib/ladder/ladder.ts
+msgid "Ông ngoại"
+msgstr "Maternal grandfather"
+
+#: src/lib/ladder/ladder.ts
+msgid "Ông nội"
+msgstr "Paternal grandfather"
 
 #: src/pages/admin/Health.tsx
 msgid "pg_cron chưa cài hoặc chưa có job nào — local dev là bình thường."
@@ -17738,6 +17871,10 @@ msgstr "Full moon of the 8th lunar month — the family reunion festival, admiri
 msgid "Rằm tháng Tư — ngày Đức Phật đản sinh."
 msgstr "Full moon of the 4th lunar month — the Buddha's birthday."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Rê chuột / chạm"
+msgstr "Hover / tap"
+
 #: src/components/ClanFormFields.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
@@ -17986,6 +18123,7 @@ msgstr "b. {0}"
 msgid "sinh {b}"
 msgstr "b. {b}"
 
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Relations.tsx
 msgid "sinh {born}"
 msgstr "b. {born}"
@@ -19387,6 +19525,10 @@ msgstr "Drop onto the canvas"
 msgid "Thái thượng hoàng"
 msgstr "Retired emperor (Thái thượng hoàng)"
 
+#: src/lib/ladder/ladder.ts
+msgid "Thái tổ"
+msgstr "Ancestor, 7 generations up"
+
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Tham gia"
@@ -20090,6 +20232,10 @@ msgstr "By region"
 msgid "Thích bài gốc"
 msgstr "Like the original post"
 
+#: src/lib/ladder/ladder.ts
+msgid "Thiên tổ"
+msgstr "Ancestor, 6 generations up"
+
 #: src/pages/clan/TetCardList.tsx
 msgid "thiệp"
 msgstr ""
@@ -20242,6 +20388,7 @@ msgstr "Exit"
 #: src/components/Tree3DView.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Thoát toàn màn hình"
@@ -20736,6 +20883,7 @@ msgstr "founding ancestor"
 
 #: src/components/PersonFormFields.tsx
 #: src/components/Tree3DView.tsx
+#: src/lib/ladder/ladder.ts
 #: src/lib/personMeta.ts
 #: src/lib/personRoleText.ts
 #: src/pages/clan/Import.tsx
@@ -21032,6 +21180,7 @@ msgstr "Search dates, events, festivals"
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/QrExport.tsx
@@ -21581,6 +21730,7 @@ msgstr "All of the clan's information in one PDF book."
 msgid "toàn cảnh"
 msgstr "reset view"
 
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Toàn màn hình"
 msgstr "Full screen"
@@ -22284,6 +22434,10 @@ msgstr "From {0} BCE"
 msgid "Từ năm {year}"
 msgstr "From {year}"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Từ Thuỷ tổ đến Nhĩ tôn, mỗi bậc một thế hệ. Hình người theo tuổi, giới tính và thời đại."
+msgstr "From the founding ancestor to the 8th descendant, one generation per step. Figures follow age, gender and era."
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tự xếp lại theo đời"
 msgstr "Re-arrange automatically by generation"
@@ -22367,6 +22521,8 @@ msgstr "Customize the home page"
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/admin/PodcastPage.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -22390,6 +22546,10 @@ msgstr "Custom"
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Tuỳ chọn · {0}"
 msgstr "Options · {0}"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tuỳ chọn bậc thang"
+msgstr "Staircase options"
 
 #: src/pages/clan/MapStats.tsx
 msgid "Tuỳ chọn bản đồ"
@@ -22555,6 +22715,10 @@ msgstr "Prayers & funeral eulogies (văn khấn & văn tế)"
 #: src/components/timeline/TimelineIcon.tsx
 msgid "Văn thư"
 msgstr "Document"
+
+#: src/lib/ladder/ladder.ts
+msgid "Vân tôn"
+msgstr "Descendant, 7 generations down"
 
 #: src/components/ClanBadges.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -23159,6 +23323,14 @@ msgstr "Avatar frame for the whole clan"
 #: src/pages/clan/Settings.tsx
 msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
 msgstr "Avatar frame, generation numbering, death anniversaries, default tree depth. Who can see what is chosen in the “Share page & public viewers” card. Name, description and the genealogy book are edited on the “Info & Genealogy book” page."
+
+#: src/pages/clan/BacThang.tsx
+msgid "Viền đỏ"
+msgstr "Red outline"
+
+#: src/lib/ladder/ladder.ts
+msgid "Viễn tổ"
+msgstr "Ancestor, 8 generations up"
 
 #: src/lib/pageTitle.ts
 msgid "Viết bài"
