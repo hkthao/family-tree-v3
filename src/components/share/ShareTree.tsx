@@ -7,6 +7,8 @@ import { createPortal } from "react-dom";
 
 import {
   IconDownload,
+  IconLayers,
+  IconX,
   IconMaximize,
   IconMinimize,
   IconSliders,
@@ -40,8 +42,20 @@ import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
-import { addUnknownBranch, genderAvatar, pickDefaultFocal, toFamilyChart } from "@/lib/familyChartAdapter";
+import {
+  addUnknownBranch,
+  genderAvatar,
+  pickDefaultFocal,
+  toFamilyChart,
+} from "@/lib/familyChartAdapter";
 import { type ShareViewPayload } from "@/lib/queries/share-view";
+import {
+  buildRelationsIndex,
+  yearOf,
+  type RelFamily,
+  type RelPerson,
+} from "@/lib/relations";
+import type { LadderSide } from "@/lib/ladder/ladder";
 
 import "family-chart/styles/family-chart.css";
 import {
@@ -128,6 +142,11 @@ export interface ShareTreeProps {
   onOpenProfile?: (personId: string) => void;
 }
 
+/** Bậc thang dòng dõi (nạp lười: kéo theo hình nền và danh sách hình nhân vật). */
+const LadderView = lazy(() =>
+  import("@/pages/clan/BacThang").then((m) => ({ default: m.LadderView })),
+);
+
 /**
  * Khối cây gia phả chỉ-xem dùng chung cho màn Share (tab Cây) và trang dòng họ: thanh chọn người trung tâm + ngăn
  * Tuỳ chọn cây, khung cây 2D (family-chart) / 3D, hướng dẫn, xuất ảnh, toàn màn hình. Tách nguyên văn khỏi Share.tsx.
@@ -148,6 +167,9 @@ export function ShareTree({
   // Cầu nối ref: closure d3 của thẻ luôn gọi bản mới nhất mà không buộc dựng lại cây.
   const hasProfileMenu = !!onOpenProfile;
   const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
+  // Bậc thang dòng dõi của một người (dựng từ chính dữ liệu share, nên khách chưa đăng nhập cũng xem được).
+  const [ladderId, setLadderId] = useState<string | null>(null);
+  const [ladderSide, setLadderSide] = useState<LadderSide>("noi");
   const openMenuRef = useRef(setMenuPersonId);
   openMenuRef.current = setMenuPersonId;
   // Toàn màn hình bằng OVERLAY CSS (fixed inset-0) — KHÔNG dùng Fullscreen
@@ -281,6 +303,56 @@ export function ShareTree({
     );
   }, [data, avatarStyle]);
 
+  const ladderIdx = useMemo(() => {
+    if (!data) return null;
+    const persons: RelPerson[] = data.persons.map((p) => ({
+      id: p.id,
+      full_name: p.full_name,
+      gender: p.gender,
+      is_living: p.is_living,
+      is_root: p.is_root,
+      birth_date: p.birth_date,
+      death_date: p.death_date,
+      generation: p.generation,
+      birth_family_id: p.birth_family_id,
+      birth_order: null,
+      birth_place: null,
+      burial_place: null,
+      lifespan_years: null,
+    }));
+    const families: RelFamily[] = data.families.map((f) => ({
+      id: f.id,
+      husband_id: f.husband_id,
+      wife_id: f.wife_id,
+      spouse_order: f.spouse_order,
+      created_at: f.created_at,
+    }));
+    return buildRelationsIndex(persons, families);
+  }, [data]);
+  const ladderOptions = useMemo(() => {
+    if (!data) return [];
+    const off = data.generation_offset ?? 0;
+    return [...data.persons]
+      .sort(
+        (x, y) =>
+          (x.generation ?? 999) - (y.generation ?? 999) ||
+          x.full_name.localeCompare(y.full_name, "vi"),
+      )
+      .map((p) => {
+        const born = yearOf(p.birth_date);
+        return {
+          value: p.id,
+          label: [
+            p.full_name,
+            p.generation !== null ? t`Đời ${p.generation - off}` : null,
+            born ? t`sinh ${born}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        };
+      });
+  }, [data]);
+
   // Dữ liệu cho cây 3D (Tree3DView nhận qua props vì khách chưa đăng nhập không
   // fetch DB được). Ảnh dùng key tổng hợp "share/<id>" → map sang URL đã ký.
   const tree3dData: TreeData | null = useMemo(() => {
@@ -394,7 +466,11 @@ export function ShareTree({
             return;
           }
           card.onCardClickDefault?.(e, d);
-          if (d.data?.id && !(d.data as { data?: { is_unknown?: boolean } }).data?.is_unknown) setFocal(d.data.id);
+          if (
+            d.data?.id &&
+            !(d.data as { data?: { is_unknown?: boolean } }).data?.is_unknown
+          )
+            setFocal(d.data.id);
         });
 
         const tall = cardLayout === "tall";
@@ -578,7 +654,9 @@ export function ShareTree({
             const badgeY = moveBadges ? CH - 23 : 6;
             // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
             const branchId =
-              fields["is_ghost"] === true || fields["is_unknown"] === true ? undefined : datum?.id;
+              fields["is_ghost"] === true || fields["is_unknown"] === true
+                ? undefined
+                : datum?.id;
             applyMoreBadge(this, {
               count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
               open: !!branchId && expansionRef.current.isExpanded(branchId),
@@ -908,6 +986,16 @@ export function ShareTree({
                     chartRef.current?.updateTree({});
                   },
                 },
+                {
+                  key: "ladder",
+                  icon: <IconLayers />,
+                  title: t`Quan hệ và dòng dõi`,
+                  desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
+                  onSelect: () => {
+                    setLadderSide("noi");
+                    setLadderId(menuPersonId);
+                  },
+                },
                 ...(expansion.canExpand(menuPersonId)
                   ? [
                       {
@@ -927,6 +1015,30 @@ export function ShareTree({
             : []
         }
       />
+
+      {ladderId && ladderIdx && (
+        <LadderDialog
+          onClose={() => setLadderId(null)}
+          title={data.persons.find((p) => p.id === ladderId)?.full_name ?? ""}
+        >
+          <Suspense
+            fallback={
+              <p className="p-4 text-sm text-muted-foreground">{t`Đang tải…`}</p>
+            }
+          >
+            {ladderIdx.byId.get(ladderId) && (
+              <LadderView
+                idx={ladderIdx}
+                focal={ladderIdx.byId.get(ladderId)!}
+                options={ladderOptions}
+                side={ladderSide}
+                onPick={setLadderId}
+                onSide={setLadderSide}
+              />
+            )}
+          </Suspense>
+        </LadderDialog>
+      )}
 
       <FilterDrawer
         open={showOpts}
@@ -1061,5 +1173,57 @@ export function ShareTree({
         )}
       </div>
     </div>
+  );
+}
+
+/** Hộp thoại phủ toàn màn hình chứa bậc thang (z thấp hơn ngăn kéo Tuỳ chọn để ngăn kéo hiện đè lên). */
+function LadderDialog({
+  title,
+  onClose,
+  children,
+}: {
+  title: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const release = lockBodyScroll();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      release();
+    };
+  }, [onClose]);
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t`Quan hệ và dòng dõi`}
+      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/60 p-2 sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-5xl rounded-lg border bg-background p-3 shadow-xl sm:p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold">{t`Quan hệ và dòng dõi`}</h2>
+            <p className="truncate text-xs text-muted-foreground">{title}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t`Đóng`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+          >
+            <IconX className="h-5 w-5" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body,
   );
 }

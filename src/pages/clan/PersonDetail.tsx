@@ -28,6 +28,7 @@ import {
   IconScroll,
   IconTrash,
   IconUser,
+  IconLayers,
   IconUsers,
 } from "@/components/icons";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -494,6 +495,22 @@ export default function PersonDetail({
                   canEdit={canEdit}
                   LinkComponent={PersonLink}
                 />
+                {effectiveRole(clan) !== null && (
+                  <Link
+                    to={`/clans/${clanId}/people?view=ladder&p=${personId}`}
+                    className="flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-primary"
+                  >
+                    <IconLayers className="h-5 w-5 shrink-0 text-primary" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium">
+                        {t`Quan hệ và dòng dõi`}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">
+                        {t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`}
+                      </span>
+                    </span>
+                  </Link>
+                )}
               </CollapsibleCard>
             )}
 

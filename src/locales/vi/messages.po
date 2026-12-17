@@ -1892,10 +1892,14 @@ msgstr "Bác gợi ý"
 msgid "Bậc hiện tại của bạn chưa làm được việc này."
 msgstr "Bậc hiện tại của bạn chưa làm được việc này."
 
+#: src/pages/clan/People.tsx
+msgid "Bậc thang"
+msgstr "Bậc thang"
+
+#. placeholder {0}: focal.full_name
 #: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
-msgid "Bậc thang tổ tông"
-msgstr "Bậc thang tổ tông"
+msgid "Bậc thang tổ tông của {0}"
+msgstr "Bậc thang tổ tông của {0}"
 
 #. placeholder {0}: fatherSiblings.length + motherSiblings.length
 #: src/pages/clan/Relations.tsx
@@ -4160,6 +4164,7 @@ msgstr "Chia cắt ở vĩ tuyến 17"
 #: src/components/ShareTreeButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -4642,17 +4647,13 @@ msgstr "Chọn ngày cho việc lớn"
 msgid "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 msgstr "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 
-#: src/pages/clan/Relations.tsx
-msgid "Chọn người cần xem"
-msgstr "Chọn người cần xem"
-
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 msgid "Chọn người đã có"
 msgstr "Chọn người đã có"
 
-#: src/pages/clan/BacThang.tsx
+#: src/components/PersonSelect.tsx
 msgid "Chọn người để xem"
 msgstr "Chọn người để xem"
 
@@ -5048,6 +5049,10 @@ msgstr "Chưa có gợi ý nào: cần có người thân đã biết năm sinh.
 #: src/pages/admin/Feedback.tsx
 msgid "Chưa có góp ý nào"
 msgstr "Chưa có góp ý nào"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Chưa có hình để xuất"
+msgstr "Chưa có hình để xuất"
 
 #: src/pages/admin/ThemeImages.tsx
 msgid "Chưa có hình nào."
@@ -6865,6 +6870,14 @@ msgstr "Đã tải ảnh và sao chép tin nhắn — dán vào bài đăng nhé
 msgid "Đã tải file lịch"
 msgstr "Đã tải file lịch"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Đã tải hình"
+msgstr "Đã tải hình"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Đã tải hình về máy"
+msgstr "Đã tải hình về máy"
+
 #. placeholder {0}: Math.round(stats.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
 msgid "Đã tải lên — {0} KB."
@@ -7938,6 +7951,7 @@ msgstr "đang tải…"
 #: src/components/panel/PanelHost.tsx
 #: src/components/RequireAuth.tsx
 #: src/components/RestingPlacePhotosSection.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/TermsConsentGate.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/TimelineOverviewCard.tsx
@@ -8043,6 +8057,11 @@ msgstr "Đang tải…"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Đang tạo ảnh…"
 msgstr "Đang tạo ảnh…"
+
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
+msgid "Đang tạo hình…"
+msgstr "Đang tạo hình…"
 
 #: src/components/ShareTreeButton.tsx
 #: src/components/ShareTreeButton.tsx
@@ -8888,18 +8907,18 @@ msgstr "Đời"
 #: src/components/InlawFamilyCard.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
+#: src/hooks/usePersonFocus.ts
 #: src/lib/personMeta.ts
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
-#: src/pages/clan/Relations.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Todo.tsx
 #: src/pages/clan/Tree.tsx
@@ -9054,6 +9073,7 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/QrScannerModal.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/SidePanel.tsx
 #: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
@@ -10360,13 +10380,12 @@ msgstr "Gõ tên để lọc (không cần dấu)"
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
+#: src/components/PersonSelect.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
-#: src/pages/clan/Relations.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Tree.tsx
@@ -10995,6 +11014,7 @@ msgstr "Hiện trên trang Podcast"
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/site/SiteHeritageView.tsx
 msgid "Hình ảnh"
@@ -12800,6 +12820,7 @@ msgstr "Không tạo được"
 
 #: src/components/community/InviteCardDialog.tsx
 #: src/components/community/InviteCardDialog.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Không tạo được ảnh"
 msgstr "Không tạo được ảnh"
 
@@ -13120,6 +13141,10 @@ msgstr "Không xuất được ảnh. Thử lại sau."
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Không xuất được file"
 msgstr "Không xuất được file"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Không xuất được hình"
+msgstr "Không xuất được hình"
 
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/QrExport.tsx
@@ -14652,6 +14677,12 @@ msgstr "Mini cây gia đình của {0}"
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Mở"
 msgstr "Mở"
+
+#: src/components/share/ShareTree.tsx
+#: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Tree.tsx
+msgid "Mở \"bậc thang\" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ."
+msgstr "Mở \"bậc thang\" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ."
 
 #. placeholder {0}: c.name
 #. placeholder {0}: person.name
@@ -17594,6 +17625,22 @@ msgstr "Quan hệ gia đình"
 msgid "Quan hệ không hợp lệ."
 msgstr "Quan hệ không hợp lệ."
 
+#: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
+#: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
+#: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Tree.tsx
+msgid "Quan hệ và dòng dõi"
+msgstr "Quan hệ và dòng dõi"
+
+#. placeholder {0}: person.full_name
+#: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
+msgid "Quan hệ và dòng dõi của {0}"
+msgstr "Quan hệ và dòng dõi của {0}"
+
 #: src/pages/clan/Merge.tsx
 msgid "Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký."
 msgstr "Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký."
@@ -18123,8 +18170,8 @@ msgstr "sinh {0}"
 msgid "sinh {b}"
 msgstr "sinh {b}"
 
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/Relations.tsx
+#: src/components/share/ShareTree.tsx
+#: src/hooks/usePersonFocus.ts
 msgid "sinh {born}"
 msgstr "sinh {born}"
 
@@ -18707,6 +18754,10 @@ msgstr "Tải file mẫu (.xlsx)"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Tải file PDF"
 msgstr "Tải file PDF"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tải hình"
+msgstr "Tải hình"
 
 #: src/pages/admin/Users.tsx
 msgid "tài khoản"
@@ -20290,6 +20341,10 @@ msgstr "Thiệp này đã hết hạn hoặc đã được người chia sẻ g�
 msgid "Thiết bị không hỗ trợ 3D. Thêm ảnh cho phòng để xem ở dạng danh sách."
 msgstr "Thiết bị không hỗ trợ 3D. Thêm ảnh cho phòng để xem ở dạng danh sách."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Thiết bị này chưa hỗ trợ chia sẻ trực tiếp — gửi hình bạn vừa tải."
+msgstr "Thiết bị này chưa hỗ trợ chia sẻ trực tiếp — gửi hình bạn vừa tải."
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Thiết bị/trình duyệt này không hỗ trợ ghi âm."
 msgstr "Thiết bị/trình duyệt này không hỗ trợ ghi âm."
@@ -21180,16 +21235,12 @@ msgstr "Tìm ngày, sự kiện, lễ tết"
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
-#: src/pages/clan/BacThang.tsx
+#: src/components/PersonSelect.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/QrExport.tsx
 msgid "Tìm người"
 msgstr "Tìm người"
-
-#: src/pages/clan/Relations.tsx
-msgid "Tìm người cần xem quan hệ"
-msgstr "Tìm người cần xem quan hệ"
 
 #: src/components/TreeFolderView.tsx
 msgid "Tìm người chưa gắn vào cây"
@@ -22433,10 +22484,6 @@ msgstr "Từ năm {0} TCN"
 #: src/features/community-tree/toF3.ts
 msgid "Từ năm {year}"
 msgstr "Từ năm {year}"
-
-#: src/pages/clan/BacThang.tsx
-msgid "Từ Thuỷ tổ đến Nhĩ tôn, mỗi bậc một thế hệ. Hình người theo tuổi, giới tính và thời đại."
-msgstr "Từ Thuỷ tổ đến Nhĩ tôn, mỗi bậc một thế hệ. Hình người theo tuổi, giới tính và thời đại."
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tự xếp lại theo đời"

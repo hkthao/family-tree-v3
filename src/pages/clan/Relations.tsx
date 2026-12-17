@@ -1,10 +1,12 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+
+import { usePersonFocus } from "@/hooks/usePersonFocus";
+import { PersonSelect } from "@/components/PersonSelect";
+import { Link, Navigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EmptyState } from "@/components/EmptyState";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconDownload,
   IconLayers,
@@ -20,13 +22,10 @@ import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { Select } from "@/components/ui/select";
 import { useToast } from "@/components/Toast";
-import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
-import { getRelationsData } from "@/lib/queries/relations";
 import { clampFanGens, fanGenChoices, readFanPrefs } from "@/lib/tree/fanModel";
 import {
   ancestorLabel,
-  buildRelationsIndex,
   buildRelationsReport,
   deathLabel,
   levelName,
@@ -44,7 +43,8 @@ import { Trans } from "@lingui/react/macro";
  */
 export default function Relations() {
   const { clan } = useClanContext();
-  if (effectiveRole(clan) === null) return <Navigate to={`/clans/${clan.id}`} replace />;
+  if (effectiveRole(clan) === null)
+    return <Navigate to={`/clans/${clan.id}`} replace />;
 
   return (
     <div className="space-y-3">
@@ -69,60 +69,24 @@ function relationsDescription() {
   return t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu.`;
 }
 
-export function RelationsContent({ showDescription = true }: { showDescription?: boolean }) {
-  const { clan } = useClanContext();
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-  const isMember = effectiveRole(clan) !== null;
-  const [params, setParams] = useSearchParams();
-  const off = clan.generation_offset ?? 0;
-
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["relations-data", clan.id, userId],
-    queryFn: () => getRelationsData(clan.id),
-    enabled: !!userId && isMember,
-    staleTime: 60_000,
-  });
-
-  const idx = useMemo(
-    () => (data ? buildRelationsIndex(data.persons, data.families) : null),
-    [data],
-  );
-
-  const options = useMemo(() => {
-    if (!data) return [];
-    return [...data.persons]
-      .sort(
-        (x, y) =>
-          (x.generation ?? 999) - (y.generation ?? 999) ||
-          x.full_name.localeCompare(y.full_name, "vi"),
-      )
-      .map((p) => {
-        const born = yearOf(p.birth_date);
-        return {
-          value: p.id,
-          label: [
-            p.full_name,
-            p.generation !== null ? t`Đời ${p.generation - off}` : null,
-            born ? t`sinh ${born}` : null,
-          ]
-            .filter(Boolean)
-            .join(" · "),
-        };
-      });
-  }, [data, off]);
-
-  const wanted = params.get("p");
-  const focal: RelPerson | null =
-    (wanted && idx?.byId.get(wanted)) ||
-    data?.persons.find((p) => p.is_root) ||
-    data?.persons.find(
-      (p) =>
-        p.generation ===
-        Math.min(...data.persons.map((x) => x.generation ?? 999)),
-    ) ||
-    data?.persons[0] ||
-    null;
+export function RelationsContent({
+  showDescription = true,
+}: {
+  showDescription?: boolean;
+}) {
+  const {
+    clan,
+    off,
+    isMember,
+    data,
+    idx,
+    options,
+    focal,
+    isLoading,
+    error,
+    params,
+    setParams,
+  } = usePersonFocus("root");
 
   const report = useMemo(
     () => (idx && focal ? buildRelationsReport(idx, focal, off) : null),
@@ -197,7 +161,9 @@ export function RelationsContent({ showDescription = true }: { showDescription?:
   return (
     <div className="space-y-3">
       {showDescription && (
-        <p className="text-sm text-muted-foreground">{relationsDescription()}</p>
+        <p className="text-sm text-muted-foreground">
+          {relationsDescription()}
+        </p>
       )}
 
       {error && (
@@ -218,16 +184,11 @@ export function RelationsContent({ showDescription = true }: { showDescription?:
           {/* Chọn người + xuất PDF cùng một hàng. */}
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
-              <FilterableSelect
+              <PersonSelect
                 id="relations-person"
-                icon={<IconUser />}
                 value={focal.id}
-                onChange={(v) => v && select(v)}
                 options={options}
-                emptyLabel={t`Chọn người cần xem`}
-                filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-                filterLabel={t`Tìm người cần xem quan hệ`}
-                className="h-10 text-sm"
+                onChange={select}
               />
             </div>
             <Button

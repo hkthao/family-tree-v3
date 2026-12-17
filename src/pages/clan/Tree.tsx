@@ -17,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { avatarFrameSvg } from "@/components/PersonAvatar";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   IconDownload,
@@ -243,6 +243,7 @@ export default function Tree() {
   // Lưu ở URL (?view=lineage) để chia sẻ được + route cũ /my-lineage
   // chuyển hướng sang đây. Chỉ thành viên mới có chế độ trực hệ.
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const isMember = effectiveRole(clan) !== null;
   const view: "tree" | "lineage" =
     isMember && searchParams.get("view") === "lineage" ? "lineage" : "tree";
@@ -2203,6 +2204,16 @@ export default function Tree() {
                         mainRef.current = menuPersonId;
                         chartRef.current?.updateTree({});
                       },
+                    },
+                    {
+                      key: "ladder",
+                      icon: <IconLayers />,
+                      title: t`Quan hệ và dòng dõi`,
+                      desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
+                      onSelect: () =>
+                        navigate(
+                          `/clans/${clan.id}/people?view=ladder&p=${menuPersonId}`,
+                        ),
                     },
                     ...(expansion.canExpand(menuPersonId)
                       ? [

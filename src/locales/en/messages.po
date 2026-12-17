@@ -1892,10 +1892,14 @@ msgstr "Reject suggestion"
 msgid "Bậc hiện tại của bạn chưa làm được việc này."
 msgstr "Your current tier does not allow this action."
 
+#: src/pages/clan/People.tsx
+msgid "Bậc thang"
+msgstr "Staircase"
+
+#. placeholder {0}: focal.full_name
 #: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
-msgid "Bậc thang tổ tông"
-msgstr "Ancestral staircase"
+msgid "Bậc thang tổ tông của {0}"
+msgstr "Ancestral staircase of {0}"
 
 #. placeholder {0}: fatherSiblings.length + motherSiblings.length
 #: src/pages/clan/Relations.tsx
@@ -4160,6 +4164,7 @@ msgstr "Partition at the 17th parallel"
 #: src/components/ShareTreeButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -4642,17 +4647,13 @@ msgstr "Pick a day for a big occasion"
 msgid "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 msgstr "Choose a person · write or add an old photo · tap Send. No sign-up needed."
 
-#: src/pages/clan/Relations.tsx
-msgid "Chọn người cần xem"
-msgstr "Choose a person"
-
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 msgid "Chọn người đã có"
 msgstr "Choose an existing person"
 
-#: src/pages/clan/BacThang.tsx
+#: src/components/PersonSelect.tsx
 msgid "Chọn người để xem"
 msgstr "Choose a person to view"
 
@@ -5048,6 +5049,10 @@ msgstr ""
 #: src/pages/admin/Feedback.tsx
 msgid "Chưa có góp ý nào"
 msgstr "No feedback yet"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Chưa có hình để xuất"
+msgstr "No image to export"
 
 #: src/pages/admin/ThemeImages.tsx
 msgid "Chưa có hình nào."
@@ -6865,6 +6870,14 @@ msgstr "Image downloaded and message copied — paste it into your post"
 msgid "Đã tải file lịch"
 msgstr "Calendar file downloaded"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Đã tải hình"
+msgstr "Image downloaded"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Đã tải hình về máy"
+msgstr "Image saved to your device"
+
 #. placeholder {0}: Math.round(stats.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
 msgid "Đã tải lên — {0} KB."
@@ -7938,6 +7951,7 @@ msgstr "loading…"
 #: src/components/panel/PanelHost.tsx
 #: src/components/RequireAuth.tsx
 #: src/components/RestingPlacePhotosSection.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/TermsConsentGate.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/TimelineOverviewCard.tsx
@@ -8042,6 +8056,11 @@ msgstr "Loading…"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Đang tạo ảnh…"
+msgstr "Creating image…"
+
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
+msgid "Đang tạo hình…"
 msgstr "Creating image…"
 
 #: src/components/ShareTreeButton.tsx
@@ -8888,18 +8907,18 @@ msgstr "Gen."
 #: src/components/InlawFamilyCard.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
+#: src/hooks/usePersonFocus.ts
 #: src/lib/personMeta.ts
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
-#: src/pages/clan/Relations.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Todo.tsx
 #: src/pages/clan/Tree.tsx
@@ -9054,6 +9073,7 @@ msgstr "This unit is used in member addresses."
 #: src/components/QrScannerModal.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
+#: src/components/share/ShareTree.tsx
 #: src/components/SidePanel.tsx
 #: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
@@ -10360,13 +10380,12 @@ msgstr "Type a name to filter (no accents needed)"
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
+#: src/components/PersonSelect.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
-#: src/pages/clan/Relations.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Tree.tsx
@@ -10995,6 +11014,7 @@ msgstr "Shown on the Podcast page"
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/site/SiteHeritageView.tsx
 msgid "Hình ảnh"
@@ -12800,6 +12820,7 @@ msgstr "Could not create"
 
 #: src/components/community/InviteCardDialog.tsx
 #: src/components/community/InviteCardDialog.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Không tạo được ảnh"
 msgstr "Couldn't create the image"
 
@@ -13120,6 +13141,10 @@ msgstr "Could not export the image. Please try again later."
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Không xuất được file"
 msgstr "Could not export the file"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Không xuất được hình"
+msgstr "Could not export the image"
 
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/QrExport.tsx
@@ -14652,6 +14677,12 @@ msgstr "Mini family tree of {0}"
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Mở"
 msgstr "Open"
+
+#: src/components/share/ShareTree.tsx
+#: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Tree.tsx
+msgid "Mở \"bậc thang\" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ."
+msgstr "Open the generation \"staircase\": this person's ancestors going up and descendants going down, one generation per step."
 
 #. placeholder {0}: c.name
 #. placeholder {0}: person.name
@@ -17594,6 +17625,22 @@ msgstr "Family relationships"
 msgid "Quan hệ không hợp lệ."
 msgstr "Invalid relationship."
 
+#: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
+#: src/components/share/ShareTree.tsx
+#: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
+#: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Tree.tsx
+msgid "Quan hệ và dòng dõi"
+msgstr "Relationships and lineage"
+
+#. placeholder {0}: person.full_name
+#: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
+msgid "Quan hệ và dòng dõi của {0}"
+msgstr "Relationships and lineage of {0}"
+
 #: src/pages/clan/Merge.tsx
 msgid "Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký."
 msgstr "Relationships and empty fields of the person kept are taken from the person merged in. The merged person is soft-deleted — can be restored from the log."
@@ -18123,8 +18170,8 @@ msgstr "b. {0}"
 msgid "sinh {b}"
 msgstr "b. {b}"
 
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/Relations.tsx
+#: src/components/share/ShareTree.tsx
+#: src/hooks/usePersonFocus.ts
 msgid "sinh {born}"
 msgstr "b. {born}"
 
@@ -18707,6 +18754,10 @@ msgstr "Download the template (.xlsx)"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Tải file PDF"
 msgstr "Download PDF file"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tải hình"
+msgstr "Download image"
 
 #: src/pages/admin/Users.tsx
 msgid "tài khoản"
@@ -20290,6 +20341,10 @@ msgstr "This card has expired or was removed by whoever shared it. Ask them to s
 msgid "Thiết bị không hỗ trợ 3D. Thêm ảnh cho phòng để xem ở dạng danh sách."
 msgstr "This device doesn't support 3D. Add photos to the room to view them as a list."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Thiết bị này chưa hỗ trợ chia sẻ trực tiếp — gửi hình bạn vừa tải."
+msgstr "This device can't share directly — send the image you just downloaded."
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Thiết bị/trình duyệt này không hỗ trợ ghi âm."
 msgstr "This device / browser doesn't support recording."
@@ -21180,16 +21235,12 @@ msgstr "Search dates, events, festivals"
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
-#: src/pages/clan/BacThang.tsx
+#: src/components/PersonSelect.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/QrExport.tsx
 msgid "Tìm người"
 msgstr "Find a person"
-
-#: src/pages/clan/Relations.tsx
-msgid "Tìm người cần xem quan hệ"
-msgstr "Find the person whose relationships you want to see"
 
 #: src/components/TreeFolderView.tsx
 msgid "Tìm người chưa gắn vào cây"
@@ -22433,10 +22484,6 @@ msgstr "From {0} BCE"
 #: src/features/community-tree/toF3.ts
 msgid "Từ năm {year}"
 msgstr "From {year}"
-
-#: src/pages/clan/BacThang.tsx
-msgid "Từ Thuỷ tổ đến Nhĩ tôn, mỗi bậc một thế hệ. Hình người theo tuổi, giới tính và thời đại."
-msgstr "From the founding ancestor to the 8th descendant, one generation per step. Figures follow age, gender and era."
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tự xếp lại theo đời"

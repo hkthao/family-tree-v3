@@ -64,7 +64,7 @@ it("mở trang Tra cứu quan hệ riêng và giữ ?p", async () => {
 
 it("giữ người được chọn từ Danh bạ khi quay lại tab Quan hệ", async () => {
   renderAt("people?view=relations&p=person-1");
-  expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual(["Danh sách", "Quan hệ", "Xưng hô"]);
+  expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual(["Danh sách", "Quan hệ", "Bậc thang", "Xưng hô"]);
   expect(screen.getByRole("tab", { name: "Quan hệ" })).toHaveAttribute("aria-selected", "true");
   expect(screen.getByRole("status")).toHaveTextContent("/clans/c1/people?view=relations&p=person-1");
   fireEvent.click(screen.getByRole("tab", { name: "Xưng hô" }));

@@ -1,4 +1,9 @@
-import { TAB_BAR_IN_FRAME, TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
+import {
+  TAB_BAR_IN_FRAME,
+  TabFrame,
+  UnderlineTabs,
+} from "@/components/ui/underline-tabs";
+import { BacThangContent } from "@/pages/clan/BacThang";
 import { RelationsContent } from "@/pages/clan/Relations";
 import { PersonRoleChip, PersonRoleChips } from "@/components/PersonRoleChip";
 import { rootRoleText } from "@/lib/personRoleText";
@@ -123,12 +128,17 @@ export default function People() {
   const [sp, setParams] = useSearchParams();
   const isMember = effectiveRole(clan) !== null;
   const requested = sp.get("view");
-  const view = isMember && (requested === "kinship" || requested === "relations")
-    ? requested
-    : "people";
+  const view =
+    isMember &&
+    (requested === "kinship" ||
+      requested === "relations" ||
+      requested === "ladder")
+      ? requested
+      : "people";
   const tabs = [
     { id: "people", label: t`Danh sách` },
     { id: "relations", label: t`Quan hệ` },
+    { id: "ladder", label: t`Bậc thang` },
     { id: "kinship", label: t`Xưng hô` },
   ];
 
@@ -141,23 +151,26 @@ export default function People() {
         description={t`Danh sách thành viên với lọc, tìm kiếm và import hàng loạt.`}
       />
       <TabFrame
-        bar={isMember && (
-          <UnderlineTabs
-            ariaLabel={t`Danh bạ`}
-            className={TAB_BAR_IN_FRAME}
-            tabs={tabs}
-            value={view}
-            onChange={(id) => {
-              if (id === view) return;
-              const next = new URLSearchParams(sp);
-              if (id === "people") next.delete("view");
-              else next.set("view", id);
-              setParams(next);
-            }}
-          />
-        )}
+        bar={
+          isMember && (
+            <UnderlineTabs
+              ariaLabel={t`Danh bạ`}
+              className={TAB_BAR_IN_FRAME}
+              tabs={tabs}
+              value={view}
+              onChange={(id) => {
+                if (id === view) return;
+                const next = new URLSearchParams(sp);
+                if (id === "people") next.delete("view");
+                else next.set("view", id);
+                setParams(next);
+              }}
+            />
+          )
+        }
       >
         {view === "relations" && <RelationsContent />}
+        {view === "ladder" && <BacThangContent />}
         {view === "kinship" && (
           <KinshipContent clanId={clan.id} userId={user?.id ?? ""} />
         )}
@@ -602,13 +615,11 @@ function PeopleList() {
             >
               <option value="">{t`Tất cả đời`}</option>
               {maxGen
-                ? Array.from({ length: maxGen }, (_, i) => i + 1).map(
-                    (g) => (
-                      <option key={g} value={g}>
-                        <Trans>Đời {g - clan.generation_offset}</Trans>
-                      </option>
-                    ),
-                  )
+                ? Array.from({ length: maxGen }, (_, i) => i + 1).map((g) => (
+                    <option key={g} value={g}>
+                      <Trans>Đời {g - clan.generation_offset}</Trans>
+                    </option>
+                  ))
                 : null}
             </Select>
             <Select
@@ -671,9 +682,7 @@ function PeopleList() {
                 let impact = "";
                 let severe = false;
                 try {
-                  const p = await previewDeletePersons(clan.id, [
-                    ...selected,
-                  ]);
+                  const p = await previewDeletePersons(clan.id, [...selected]);
                   const lines: string[] = [];
                   if (p.includes_root) {
                     severe = true;
@@ -801,10 +810,7 @@ function PeopleList() {
       {(bulkChangeBranchM.error || bulkDeleteM.error) && (
         <Alert variant="destructive">
           <AlertDescription>
-            {
-              ((bulkChangeBranchM.error ?? bulkDeleteM.error) as Error)
-                .message
-            }
+            {((bulkChangeBranchM.error ?? bulkDeleteM.error) as Error).message}
           </AlertDescription>
         </Alert>
       )}
@@ -864,9 +870,7 @@ function PeopleList() {
                     data.rows.length > 0 &&
                     data.rows.every((r) => selected.has(r.id))
                   }
-                  onChange={(e) =>
-                    toggleAllOnPage(data.rows, e.target.checked)
-                  }
+                  onChange={(e) => toggleAllOnPage(data.rows, e.target.checked)}
                   className="h-4 w-4 accent-primary"
                 />
                 {t`Chọn cả trang (${data.rows.length})`}
@@ -946,32 +950,32 @@ function PeopleList() {
         pageSizeOptions={PAGE_SIZE_OPTIONS}
         onPageSizeChange={setPageSize}
       />
-  {invitePerson && (
-    <ContributeLinkPanel
-      open
-      onClose={() => setInvitePerson(null)}
-      clanId={clan.id}
-      clanName={clan.name}
-      personId={invitePerson.id}
-      personName={invitePerson.full_name}
-      invite={{
-        variants: ["hoso", "chung"],
-        context: {
-          personYears: [
-            invitePerson.birth_date?.slice(0, 4) ?? "?",
-            invitePerson.death_date?.slice(0, 4) ?? "?",
-          ].join(" – "),
-          facts: [
-            ...personFacts(invitePerson),
-            {
-              label: t`Một kỷ niệm về cụ`,
-              done: (communityInfo?.get(invitePerson.id)?.total ?? 0) > 0,
+      {invitePerson && (
+        <ContributeLinkPanel
+          open
+          onClose={() => setInvitePerson(null)}
+          clanId={clan.id}
+          clanName={clan.name}
+          personId={invitePerson.id}
+          personName={invitePerson.full_name}
+          invite={{
+            variants: ["hoso", "chung"],
+            context: {
+              personYears: [
+                invitePerson.birth_date?.slice(0, 4) ?? "?",
+                invitePerson.death_date?.slice(0, 4) ?? "?",
+              ].join(" – "),
+              facts: [
+                ...personFacts(invitePerson),
+                {
+                  label: t`Một kỷ niệm về cụ`,
+                  done: (communityInfo?.get(invitePerson.id)?.total ?? 0) > 0,
+                },
+              ],
             },
-          ],
-        },
-      }}
-    />
-  )}
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -1222,6 +1226,16 @@ function PersonListItem({
             </Link>
           )}
           {showKhoe && (
+            <Link
+              to={`/clans/${clanId}/people?view=ladder&p=${person.id}`}
+              aria-label={t`Quan hệ và dòng dõi của ${person.full_name}`}
+              title={t`Quan hệ và dòng dõi`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
+            >
+              <IconLayers className="h-4 w-4" />
+            </Link>
+          )}
+          {showKhoe && (
             <KhoeButton
               iconOnly
               variant="ghost"
@@ -1375,6 +1389,18 @@ function PersonGridCard({
           }`}
         >
           <IconTree className="h-4 w-4" />
+        </Link>
+      )}
+      {canRelate && (
+        <Link
+          to={`/clans/${clanId}/people?view=ladder&p=${person.id}`}
+          aria-label={t`Quan hệ và dòng dõi của ${person.full_name}`}
+          title={t`Quan hệ và dòng dõi`}
+          className={`absolute right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/80 text-muted-foreground backdrop-blur hover:text-primary ${
+            canCopy ? "top-[5.5rem]" : "top-12"
+          }`}
+        >
+          <IconLayers className="h-4 w-4" />
         </Link>
       )}
       <PanelLink

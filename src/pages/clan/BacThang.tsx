@@ -1,16 +1,17 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconSliders, IconTree, IconUser } from "@/components/icons";
+import { IconDownload, IconShare2, IconSliders } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/Toast";
+import { downloadBlob, sharePngBlob } from "@/lib/cards/exportCard";
+import { PersonSelect } from "@/components/PersonSelect";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { Select } from "@/components/ui/select";
-import { PageHeader } from "@/components/PageHeader";
-import { useAuth } from "@/hooks/useAuth";
+import { usePersonFocus } from "@/hooks/usePersonFocus";
+import type { RelationsIndex, RelPerson } from "@/lib/relations";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -21,8 +22,6 @@ import {
   type LadderSide,
   type LadderSlot,
 } from "@/lib/ladder/ladder";
-import { getRelationsData } from "@/lib/queries/relations";
-import { buildRelationsIndex, yearOf } from "@/lib/relations";
 
 /**
  * Bố cục hai phông nền. Toạ độ đo trên ảnh gốc (px): tâm vòng tròn của bậc thứ 1, 11 và 18 (bậc nào cũng có vòng tròn
@@ -98,94 +97,15 @@ function stepPoint(
   return [(at(0) + dx) / L.size[0], (at(1) + dy) / L.size[1]];
 }
 
-/** Bậc thang tổ tông: dựng từ một người, hình nhân vật chọn theo tuổi + giới + thời đại. */
-export default function BacThang() {
-  const { clan } = useClanContext();
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-  const isMember = effectiveRole(clan) !== null;
-  const [params, setParams] = useSearchParams();
-  const [optionsOpen, setOptionsOpen] = useState(false);
-  const wide = useMediaQuery("(min-width: 900px)");
-  const L = wide ? LAYOUT.wide : LAYOUT.tall;
-  const off = clan.generation_offset ?? 0;
-
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["relations-data", clan.id, userId],
-    queryFn: () => getRelationsData(clan.id),
-    enabled: !!userId && isMember,
-    staleTime: 60_000,
-  });
-  const idx = useMemo(
-    () => (data ? buildRelationsIndex(data.persons, data.families) : null),
-    [data],
-  );
-  const options = useMemo(
-    () =>
-      data
-        ? [...data.persons]
-            .sort(
-              (x, y) =>
-                (x.generation ?? 999) - (y.generation ?? 999) ||
-                x.full_name.localeCompare(y.full_name, "vi"),
-            )
-            .map((p) => {
-              const born = yearOf(p.birth_date);
-              return {
-                value: p.id,
-                label: [
-                  p.full_name,
-                  p.generation !== null ? t`Đời ${p.generation - off}` : null,
-                  born ? t`sinh ${born}` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · "),
-              };
-            })
-        : [],
-    [data, off],
-  );
-
-  const wanted = params.get("p");
-  const focal =
-    (wanted && idx?.byId.get(wanted)) ||
-    // Mặc định: người đời thấp nhất có đủ tổ tiên nhiều nhất không tính được — lấy người có nhiều đời trên.
-    (data
-      ? [...data.persons].sort(
-          (a, b) => (b.generation ?? 0) - (a.generation ?? 0),
-        )[0]
-      : null) ||
-    null;
+/** Tab Bậc thang: dựng từ người đang chọn (ô chọn người dùng chung với tab Quan hệ), hình theo tuổi + giới + thời đại. */
+export function BacThangContent() {
+  const { clan, idx, options, focal, isLoading, error, params, setParam } =
+    usePersonFocus("youngest");
   const side: LadderSide = params.get("s") === "ngoai" ? "ngoai" : "noi";
-
-  const slots = useMemo(
-    () => (idx && focal ? buildLadder(idx, focal.id, side) : null),
-    [idx, focal, side],
-  );
-
-  if (!isMember) return <Navigate to={`/clans/${clan.id}`} replace />;
-
-  const setParam = (k: string, v: string | null) => {
-    const next = new URLSearchParams(params);
-    if (v) next.set(k, v);
-    else next.delete(k);
-    setParams(next, { replace: true });
-  };
-
+  if (effectiveRole(clan) === null)
+    return <Navigate to={`/clans/${clan.id}`} replace />;
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        visible
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Bậc thang tổ tông` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconTree className="h-7 w-7" />}
-        title={t`Bậc thang tổ tông`}
-        description={t`Từ Thuỷ tổ đến Nhĩ tôn, mỗi bậc một thế hệ. Hình người theo tuổi, giới tính và thời đại.`}
-      />
       {isLoading && (
         <p className="text-sm text-muted-foreground">
           <Trans>Đang tải…</Trans>
@@ -196,77 +116,184 @@ export default function BacThang() {
           <Trans>Không tải được dữ liệu.</Trans>
         </p>
       )}
-      {idx && focal && slots && (
-        <>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="min-w-0 flex-1">
-              {/* Tuỳ chọn: icon trong ô chọn người, cùng kiểu màn Cây (docs/design-language.md). */}
-              <FilterableSelect
-                id="bac-thang-person"
-                icon={<IconUser />}
-                value={focal.id}
-                onChange={(v) => v && setParam("p", v)}
-                options={options}
-                emptyLabel={t`Chọn người để xem`}
-                filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-                filterLabel={t`Tìm người`}
-                className="h-10 pr-12 text-sm"
-                rightSlot={
-                  <button
-                    type="button"
-                    className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
-                    onClick={() => setOptionsOpen(true)}
-                    aria-haspopup="dialog"
-                    aria-expanded={optionsOpen}
-                    aria-label={t`Tuỳ chọn`}
-                    title={t`Tuỳ chọn`}
-                  >
-                    <IconSliders className="h-4 w-4" />
-                  </button>
-                }
-              />
-            </div>
-          </div>
-          <Scene slots={slots} side={side} L={L} />
-          <FilterDrawer
-            open={optionsOpen}
-            onClose={() => setOptionsOpen(false)}
-            title={t`Tuỳ chọn bậc thang`}
-          >
-            <div className="space-y-2">
-              <label className="text-base font-medium" htmlFor="bac-thang-side">
-                {t`Đi lên theo`}
-              </label>
-              <Select
-                id="bac-thang-side"
-                value={side}
-                onChange={(e) =>
-                  setParam(
-                    "s",
-                    e.target.value === "noi" ? null : e.target.value,
-                  )
-                }
-                className="h-10 text-sm"
-              >
-                <option value="noi">{t`Bên nội (theo cha)`}</option>
-                <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
-              </Select>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
-                {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
-              </p>
-            </div>
-          </FilterDrawer>
-        </>
+      {idx && focal && (
+        <LadderView
+          idx={idx}
+          focal={focal}
+          options={options}
+          side={side}
+          onPick={(id) => setParam("p", id)}
+          onSide={(sd) => setParam("s", sd === "noi" ? null : sd)}
+        />
       )}
     </div>
   );
+}
+
+/**
+ * Khung bậc thang thuần dữ liệu (không phụ thuộc đăng nhập): ô chọn người, hình, ngăn Tuỳ chọn (bên nội/ngoại,
+ * tải hình, chia sẻ). Dùng cho tab Bậc thang trong Danh bạ và cho cây share công khai.
+ */
+export function LadderView({
+  idx,
+  focal,
+  options,
+  side,
+  onPick,
+  onSide,
+}: {
+  idx: RelationsIndex;
+  focal: RelPerson;
+  options: { value: string; label: string }[];
+  side: LadderSide;
+  onPick: (id: string) => void;
+  onSide: (side: LadderSide) => void;
+}) {
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const toast = useToast();
+  const [busy, setBusy] = useState<null | "save" | "share">(null);
+  const wide = useMediaQuery("(min-width: 900px)");
+  const L = wide ? LAYOUT.wide : LAYOUT.tall;
+  const slots = useMemo(
+    () => buildLadder(idx, focal.id, side),
+    [idx, focal, side],
+  );
+  /** Chụp khung bậc thang thành PNG (bỏ bảng Cách xem), độ rộng theo ảnh gốc để nét. */
+  const makePng = async () => {
+    const node = sceneRef.current;
+    if (!node) throw new Error(t`Chưa có hình để xuất`);
+    const { toBlob } = await import("html-to-image");
+    const blob = await toBlob(node, {
+      pixelRatio: Math.min(3, L.size[0] / node.offsetWidth),
+      cacheBust: true,
+      filter: (n) => !(n instanceof HTMLElement && "noExport" in n.dataset),
+    });
+    if (!blob) throw new Error(t`Không tạo được ảnh`);
+    return blob;
+  };
+  const fileName = `bac-thang-${focal.full_name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .toLowerCase()}.png`;
+  const run = async (kind: "save" | "share") => {
+    setBusy(kind);
+    try {
+      const blob = await makePng();
+      if (kind === "save") {
+        downloadBlob(blob, fileName);
+        toast.success(t`Đã tải hình`, { description: fileName });
+      } else {
+        const r = await sharePngBlob(
+          blob,
+          fileName,
+          t`Bậc thang tổ tông của ${focal.full_name}`,
+        );
+        if (r === "downloaded")
+          toast.success(t`Đã tải hình về máy`, {
+            description: t`Thiết bị này chưa hỗ trợ chia sẻ trực tiếp — gửi hình bạn vừa tải.`,
+          });
+      }
+    } catch (e) {
+      toast.error(t`Không xuất được hình`, {
+        description: (e as Error).message,
+      });
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="space-y-3">
+      <PersonSelect
+        id="bac-thang-person"
+        value={focal.id}
+        options={options}
+        onChange={(v) => onPick(v)}
+        rightSlot={
+          <button
+            type="button"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
+            onClick={() => setOptionsOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={optionsOpen}
+            aria-label={t`Tuỳ chọn`}
+            title={t`Tuỳ chọn`}
+          >
+            <IconSliders className="h-4 w-4" />
+          </button>
+        }
+      />
+      <Scene slots={slots} side={side} L={L} exportRef={sceneRef} />
+      <FilterDrawer
+        open={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        title={t`Tuỳ chọn bậc thang`}
+      >
+        <div className="space-y-2">
+          <label className="text-base font-medium" htmlFor="bac-thang-side">
+            {t`Đi lên theo`}
+          </label>
+          <Select
+            id="bac-thang-side"
+            value={side}
+            onChange={(e) =>
+              onSide(e.target.value === "ngoai" ? "ngoai" : "noi")
+            }
+            className="h-10 text-sm"
+          >
+            <option value="noi">{t`Bên nội (theo cha)`}</option>
+            <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
+          </Select>
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
+            {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
+          </p>
+        </div>
+        <div className="mt-4 space-y-2 border-t pt-4">
+          <p className="text-base font-medium">{t`Hình ảnh`}</p>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full justify-start"
+            disabled={busy !== null}
+            onClick={() => run("save")}
+          >
+            <IconDownload className="mr-1.5 h-4 w-4" />
+            {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full justify-start"
+            disabled={busy !== null}
+            onClick={() => run("share")}
+          >
+            <IconShare2 className="mr-1.5 h-4 w-4" />
+            {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
+          </Button>
+        </div>
+      </FilterDrawer>
+    </div>
+  );
+}
+
+/** Đường cũ /bac-thang: chuyển sang tab Bậc thang trong Danh bạ, giữ ?p / ?s. */
+export default function BacThangRedirect() {
+  const { clan } = useClanContext();
+  const [params] = useSearchParams();
+  const next = new URLSearchParams(params);
+  next.set("view", "ladder");
+  return <Navigate to={`/clans/${clan.id}/people?${next}`} replace />;
 }
 
 function Scene({
   slots,
   side,
   L,
+  exportRef,
 }: {
+  exportRef: React.RefObject<HTMLDivElement>;
   slots: LadderSlot[];
   side: LadderSide;
   L: (typeof LAYOUT)[keyof typeof LAYOUT];
@@ -302,6 +329,7 @@ function Scene({
         {full ? t`Thoát toàn màn hình` : t`Toàn màn hình`}
       </button>
       <div
+        ref={exportRef}
         className="relative overflow-hidden rounded-md"
         style={{
           aspectRatio: L.ratio,
@@ -416,7 +444,9 @@ function LadderGuide() {
   const [open, setOpen] = useState<boolean>(() => {
     try {
       const v = localStorage.getItem(GUIDE_KEY);
-      return v === null ? true : v === "1";
+      // Chưa từng chọn: máy tính mở sẵn, điện thoại thu gọn (bảng che nửa hình).
+      if (v === null) return window.matchMedia("(min-width: 640px)").matches;
+      return v === "1";
     } catch {
       return true;
     }
@@ -432,6 +462,7 @@ function LadderGuide() {
   if (!open)
     return (
       <button
+        data-no-export
         type="button"
         onClick={() => set(true)}
         className="pointer-events-auto absolute bottom-3 left-3 z-[60] inline-flex items-center gap-1 rounded-lg border border-border bg-background/85 px-2.5 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur hover:text-foreground"
@@ -445,7 +476,10 @@ function LadderGuide() {
       </button>
     );
   return (
-    <div className="pointer-events-none absolute bottom-3 left-3 z-[60] max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur">
+    <div
+      data-no-export
+      className="pointer-events-none absolute bottom-3 left-3 z-[60] max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur"
+    >
       <div className="mb-1 flex items-center justify-between gap-2">
         <span className="font-medium text-foreground">{t`Cách xem`}</span>
         <button
@@ -506,12 +540,14 @@ function plaqueGeom(L: (typeof LAYOUT)[keyof typeof LAYOUT], s: Placed) {
       above,
       hx,
       hy,
-      px: hx + dx,
+      // Kẹp vào khung: biển (rộng tối đa plaqueW %) không tràn mép phải.
+      px: Math.min(hx + dx, 99 - L.plaqueW),
       py: hy - dy,
     };
   }
   const hy = y * 100;
-  return { above, hx, hy, px: hx - dx, py: hy + dy };
+  // Biển nằm bên trái điểm gắn: không tràn mép trái.
+  return { above, hx, hy, px: Math.max(hx - dx, 1 + L.plaqueW), py: hy + dy };
 }
 
 /** Biển gỗ khắc: nền gỗ nâu, viền vàng đồng; một dòng "Bậc  Tên · năm sinh". */
