@@ -87,7 +87,8 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("M", 70, 1890)).toBe("to-nam-3");
     expect(pickSprite("M", 70, 1500)).toBe("to-nam-1");
     expect(pickSprite("M", 30, 1500)).toBe("trung-nien-nam-co"); // mất sớm vẫn mặc cổ trang, không thành áo sơ mi
-    expect(pickSprite("M", 10, 1500)).toBe("chau-nam");
+    expect(pickSprite("M", 10, 1500)).toBe("hoang-tu-be"); // trẻ thời cổ: hình hoàng tử nhỏ
+    expect(pickSprite("M", 10, 1500, 1)).toBe("chau-nam");
     expect(pickSprite("F", 80, 1960)).toBe("to-nu-3");
   });
 
@@ -114,5 +115,15 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("M", 40, 1980, 1)).toBe("hien-dai-nam");
     expect(pickSprite("F", 50, 1970, 1)).toBe("hien-dai-nu");
     expect(pickSprite("M", 10, 2010, 1)).toBe("chau-nam");
+  });
+
+  it("trẻ và người trẻ thời cổ dùng hình hoàng tử / công chúa", () => {
+    expect(pickSprite("M", 20, 1700, 0)).toBe("hoang-tu");
+    expect(pickSprite("F", 20, 1700, 1)).toBe("trung-nien-nu-co");
+    expect(pickSprite("F", 15, 1700, 1)).toBe("cong-chua");
+    expect(pickSprite("M", 8, 1700, 0)).toBe("hoang-tu-be");
+    expect(pickSprite("F", 8, 1700, 2)).toBe("cong-chua-be");
+    expect(pickSprite("F", 8, 1700, 1)).toBe("chau-nu");
+    expect(pickSprite("M", 8, 1980, 0)).toBe("chau-nam");
   });
 });

@@ -142,6 +142,15 @@ export function pickSprite(
   rotate = 0,
 ): string {
   if (birthYear !== null && birthYear < 1900 && age >= 18) {
+    // 18–29 tuổi: xen kẽ hoàng tử / công chúa với hình trung niên cổ trang.
+    if (age < 30)
+      return Math.abs(rotate) % 2 === 0
+        ? gender === "M"
+          ? "hoang-tu"
+          : "cong-chua"
+        : gender === "M"
+          ? "trung-nien-nam-co"
+          : "trung-nien-nu-co";
     // Dưới 60 tuổi: xoay vòng các hình trung niên cổ trang (áo dài thường, quan lại, hoàng tộc, võ tướng).
     if (age < 60) {
       const pool =
@@ -164,6 +173,12 @@ export function pickSprite(
           ? ["to-nu-1", "to-nu-2", "to-nu-4", "to-nu-3"]
           : ["to-nu-2", "to-nu-3", "to-nu-4", "to-nu-1"];
     return pool[Math.abs(rotate) % pool.length];
+  }
+  // Trẻ em thời cổ (sinh trước 1900): 13–17 tuổi dùng hoàng tử / công chúa trẻ; 3–12 tuổi xen kẽ bản nhỏ.
+  if (birthYear !== null && birthYear < 1900 && age >= 3 && age < 18) {
+    if (age >= 13) return gender === "M" ? "hoang-tu" : "cong-chua";
+    if (Math.abs(rotate) % 2 === 0)
+      return gender === "M" ? "hoang-tu-be" : "cong-chua-be";
   }
   const base = (BY_AGE[gender].find(([max]) => age <= max) ??
     BY_AGE[gender][0])[1];
