@@ -132,7 +132,8 @@ describe("bậc thang tổ tông", () => {
     expect(spriteKind("vua", null)).toBe("hoang");
     expect(spriteKind(null, "Tri huyện")).toBe("quan");
     expect(spriteKind(null, "Phan Quang")).toBeNull(); // "quan" không khớp "Quang"
-    expect(spriteKind(null, "Thầy giáo")).toBeNull();
+    expect(spriteKind(null, "Thầy giáo")).toBe("nho");
+    expect(spriteKind(null, "Kế toán")).toBeNull();
     expect(spriteKind(null, "Đại tướng")).toBe("vo");
     expect(spriteKind("danh_tuong", "")).toBe("vo");
   });
@@ -147,9 +148,44 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("M", 50, 1700, 0, { occupation: "Quan tri phủ" })).toBe(
       "quan-lai-nam",
     );
-    // người hiện đại không có hình nghề nghiệp: vẫn theo tuổi
-    expect(pickSprite("M", 40, 1980, 0, { occupation: "Đại tướng" })).toBe(
+  });
+
+  it("hình theo nghề: đúng thời đại và giới tính", () => {
+    expect(pickSprite("M", 30, 1980, 0, { occupation: "Bộ đội" })).toBe(
+      "bo-doi-nam",
+    );
+    expect(pickSprite("F", 40, 1975, 0, { occupation: "Bác sĩ" })).toBe(
+      "bac-si-nu",
+    );
+    expect(pickSprite("F", 45, 1970, 0, { occupation: "Cô giáo" })).toBe(
+      "giao-vien-nu",
+    );
+    expect(pickSprite("M", 50, 1700, 0, { occupation: "Thầy đồ" })).toBe(
+      "nho-si-nam",
+    );
+    expect(pickSprite("M", 50, 1700, 0, { occupation: "Làm ruộng" })).toBe(
+      "nong-dan-nam",
+    );
+    expect(pickSprite("F", 50, 1990, 0, { occupation: "Nông dân" })).toBe(
+      "nong-dan-nu",
+    );
+    expect(pickSprite("F", 30, 1700, 0, { occupation: "Nữ quan" })).toBe(
+      "nu-quan",
+    );
+    // nhóm chỉ có hình nam: nữ rơi về cách chọn theo tuổi
+    expect(pickSprite("F", 30, 1700, 0, { occupation: "Thầy cúng" })).not.toBe(
+      "thay-cung",
+    );
+    // nghề chưa có hình thời hiện đại (quan lại): chọn theo tuổi
+    expect(pickSprite("M", 40, 1980, 0, { occupation: "Tri huyện" })).toBe(
       "ban-than-nam",
     );
+  });
+
+  it("hình xen kẽ cho người hiện đại lớn tuổi, thiếu nữ và bé gái thời cổ", () => {
+    expect(pickSprite("M", 80, 1940, 1)).toBe("cu-ong-hien-dai");
+    expect(pickSprite("F", 80, 1940, 0)).toBe("to-nu-3");
+    expect(pickSprite("F", 22, 2000, 1)).toBe("thanh-nien-nu-hai");
+    expect(pickSprite("F", 1, 1700, 0)).toBe("be-gai-co");
   });
 });

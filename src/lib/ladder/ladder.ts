@@ -130,8 +130,18 @@ const BY_AGE: Record<"M" | "F", [number, string][]> = {
   ],
 };
 
-/** Nhóm hình theo vai trò / nghề nghiệp (chỉ các nhóm đã có hình cổ trang). */
-export type SpriteKind = "vo" | "quan" | "hoang";
+/** Nhóm hình theo vai trò / nghề nghiệp. */
+export type SpriteKind =
+  | "vo"
+  | "quan"
+  | "hoang"
+  | "nho"
+  | "nong"
+  | "bacsi"
+  | "thuongnhan"
+  | "nuquan"
+  | "thaycung"
+  | "nhasu";
 
 const noDiacritics = (x: string) =>
   x
@@ -140,50 +150,14 @@ const noDiacritics = (x: string) =>
     .replace(/đ/gi, "d")
     .toLowerCase();
 
-/**
- * Suy nhóm hình từ vai trò (ưu tiên) rồi nghề nghiệp ghi tay. Từ khoá so không dấu, theo từ nguyên vẹn để "quan" không
- * khớp nhầm "quang". Không khớp → null (chọn theo tuổi như thường).
- */
-export function spriteKind(
-  role?: string | null,
-  occupation?: string | null,
-): SpriteKind | null {
-  if (role === "vua" || role === "vua_khai_quoc" || role === "hoang_hau")
-    return "hoang";
-  if (role === "danh_tuong") return "vo";
-  if (role === "thua_tuong" || role === "danh_nhan") return "quan";
-  if (!occupation) return null;
-  const words = ` ${noDiacritics(occupation).replace(/[^a-z0-9]+/g, " ")} `;
-  const has = (list: string[]) => list.some((w) => words.includes(` ${w} `));
-  if (
-    has([
-      "hoang",
-      "cong chua",
-      "hoang tu",
-      "vua",
-      "hoang hau",
-      "phi",
-      "thai tu",
-    ])
-  )
-    return "hoang";
-  if (
-    has([
-      "tuong",
-      "linh",
-      "quan nhan",
-      "vo quan",
-      "vo tuong",
-      "bo doi",
-      "chien si",
-      "si quan",
-      "thong che",
-      "dinh than vo",
-    ])
-  )
-    return "vo";
-  if (
-    has([
+/** Từ khoá nghề nghiệp (không dấu, khớp nguyên từ) theo thứ tự ưu tiên: nhóm đứng trước thắng. */
+const OCCUPATION_WORDS: [SpriteKind, string[]][] = [
+  ["hoang", ["hoang", "cong chua", "hoang tu", "vua", "hoang hau", "thai tu"]],
+  ["nuquan", ["nu quan", "cung nhan", "cung tan"]],
+  [
+    "quan",
+    [
+      "thua tuong",
       "quan",
       "tri huyen",
       "tri phu",
@@ -198,17 +172,127 @@ export function spriteKind(
       "an sat",
       "van quan",
       "tham tri",
-    ])
-  )
-    return "quan";
+    ],
+  ],
+  [
+    "vo",
+    [
+      "tuong",
+      "linh",
+      "quan nhan",
+      "vo quan",
+      "vo tuong",
+      "bo doi",
+      "chien si",
+      "si quan",
+      "thong che",
+    ],
+  ],
+  ["thaycung", ["thay cung", "phap su", "dong bong", "thay phap"]],
+  ["nhasu", ["nha su", "hoa thuong", "su thay", "tu si"]],
+  [
+    "bacsi",
+    ["bac si", "thay thuoc", "y si", "duoc si", "y ta", "ho ly", "doctor"],
+  ],
+  [
+    "thuongnhan",
+    [
+      "thuong nhan",
+      "buon ban",
+      "kinh doanh",
+      "chu cua hang",
+      "doanh nhan",
+      "lai buon",
+    ],
+  ],
+  [
+    "nho",
+    [
+      "thay do",
+      "nho",
+      "nho si",
+      "huong su",
+      "hoc gia",
+      "giao vien",
+      "thay giao",
+      "co giao",
+      "giang vien",
+      "giao su",
+      "ky su",
+      "nha giao",
+    ],
+  ],
+  [
+    "nong",
+    [
+      "nong dan",
+      "nong",
+      "lam ruong",
+      "tho",
+      "tho thu cong",
+      "tho ren",
+      "tho moc",
+      "ngu dan",
+      "lam vuon",
+      "dan cay",
+    ],
+  ],
+];
+
+/**
+ * Suy nhóm hình từ vai trò (ưu tiên) rồi nghề nghiệp ghi tay. Từ khoá so không dấu, theo từ nguyên vẹn để "quan"
+ * không khớp nhầm "quang". Không khớp → null (chọn theo tuổi như thường).
+ */
+export function spriteKind(
+  role?: string | null,
+  occupation?: string | null,
+): SpriteKind | null {
+  if (role === "vua" || role === "vua_khai_quoc" || role === "hoang_hau")
+    return "hoang";
+  if (role === "danh_tuong") return "vo";
+  if (role === "thua_tuong" || role === "danh_nhan") return "quan";
+  if (!occupation) return null;
+  const words = ` ${noDiacritics(occupation).replace(/[^a-z0-9]+/g, " ")} `;
+  for (const [kind, list] of OCCUPATION_WORDS)
+    if (list.some((w) => words.includes(` ${w} `))) return kind;
   return null;
 }
 
-const KIND_SPRITE: Record<SpriteKind, { M: string; F: string }> = {
-  vo: { M: "vo-tuong-nam", F: "vo-tuong-nu" },
-  quan: { M: "quan-lai-nam", F: "quan-lai-nu" },
-  hoang: { M: "hoang-toc-nam", F: "hoang-toc-nu" },
+type ByGender = { M?: string; F?: string };
+/** Hình theo nhóm: `co` = trước 1900 (trang phục cổ), `moi` = từ 1900, `any` = mọi thời. */
+const KIND_SPRITE: Record<
+  SpriteKind,
+  { co?: ByGender; moi?: ByGender; any?: ByGender }
+> = {
+  vo: {
+    co: { M: "vo-tuong-nam", F: "vo-tuong-nu" },
+    moi: { M: "bo-doi-nam", F: "bo-doi-nu" },
+  },
+  quan: { co: { M: "quan-lai-nam", F: "quan-lai-nu" } },
+  hoang: { co: { M: "hoang-toc-nam", F: "hoang-toc-nu" } },
+  nho: {
+    co: { M: "nho-si-nam", F: "nho-si-nu" },
+    moi: { M: "giao-vien-nam", F: "giao-vien-nu" },
+  },
+  nong: { any: { M: "nong-dan-nam", F: "nong-dan-nu" } },
+  bacsi: { moi: { M: "bac-si-nam", F: "bac-si-nu" } },
+  thuongnhan: { moi: { M: "thuong-nhan-nam", F: "thuong-nhan-nu" } },
+  nuquan: { co: { F: "nu-quan" } },
+  thaycung: { any: { M: "thay-cung" } },
+  nhasu: { any: { M: "nha-su" } },
 };
+
+/** Hình theo nhóm nghề cho người này (đã trưởng thành), hoặc null nếu chưa có hình hợp thời đại / giới tính. */
+function kindSprite(
+  kind: SpriteKind | null,
+  gender: "M" | "F",
+  birthYear: number | null,
+): string | null {
+  if (!kind) return null;
+  const e = KIND_SPRITE[kind];
+  const era = birthYear === null ? null : birthYear < 1900 ? e.co : e.moi;
+  return era?.[gender] ?? e.any?.[gender] ?? null;
+}
 
 /**
  * Hình (không đuôi) cho một người. Người sinh trước 1900 và đã trưởng thành (từ 18 tuổi) luôn mặc trang phục cổ theo
@@ -224,8 +308,12 @@ export function pickSprite(
   hint?: { role?: string | null; occupation?: string | null },
 ): string {
   if (birthYear !== null && birthYear < 1900 && age >= 18) {
-    const kind = spriteKind(hint?.role, hint?.occupation);
-    if (kind) return KIND_SPRITE[kind][gender];
+    const byKind = kindSprite(
+      spriteKind(hint?.role, hint?.occupation),
+      gender,
+      birthYear,
+    );
+    if (byKind) return byKind;
     // 18–29 tuổi: xen kẽ hoàng tử / công chúa với hình trung niên cổ trang.
     if (age < 30)
       return Math.abs(rotate) % 2 === 0
@@ -259,16 +347,32 @@ export function pickSprite(
     return pool[Math.abs(rotate) % pool.length];
   }
   // Trẻ em thời cổ (sinh trước 1900): 13–17 tuổi dùng hoàng tử / công chúa trẻ; 3–12 tuổi xen kẽ bản nhỏ.
+  if (birthYear !== null && birthYear < 1900 && gender === "F" && age <= 2)
+    return "be-gai-co";
   if (birthYear !== null && birthYear < 1900 && age >= 3 && age < 18) {
     if (age >= 13) return gender === "M" ? "hoang-tu" : "cong-chua";
     if (Math.abs(rotate) % 2 === 0)
       return gender === "M" ? "hoang-tu-be" : "cong-chua-be";
+  }
+  // Người hiện đại có nghề đã có hình (bộ đội, bác sĩ, giáo viên, thương nhân…) hoặc nghề mọi thời (nông dân, nhà sư…).
+  if (age >= 18) {
+    const byKind = kindSprite(
+      spriteKind(hint?.role, hint?.occupation),
+      gender,
+      birthYear,
+    );
+    if (byKind) return byKind;
   }
   const base = (BY_AGE[gender].find(([max]) => age <= max) ??
     BY_AGE[gender][0])[1];
   // 30–54 tuổi (hiện đại): bậc lẻ dùng hình "hiện đại" để các bậc cạnh nhau không giống nhau.
   if (age >= 30 && age <= 54 && Math.abs(rotate) % 2 === 1)
     return gender === "M" ? "hien-dai-nam" : "hien-dai-nu";
+  // Cụ ông / cụ bà hiện đại (từ 70 tuổi) và thiếu nữ (18–29): bậc lẻ dùng hình thứ hai để đỡ lặp.
+  if (age >= 70 && Math.abs(rotate) % 2 === 1)
+    return gender === "M" ? "cu-ong-hien-dai" : "cu-ba-hien-dai";
+  if (gender === "F" && age >= 18 && age <= 29 && Math.abs(rotate) % 2 === 1)
+    return "thanh-nien-nu-hai";
   return base;
 }
 

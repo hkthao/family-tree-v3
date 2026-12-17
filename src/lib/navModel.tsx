@@ -592,10 +592,18 @@ export function buildSections(
     if (isMember) {
       topItems.push({
         to: `/clans/${clanId}/relations`,
-        label: t`Tra cứu quan hệ`,
-        hint: t`Tổ tiên, anh em, con cháu một người.`,
+        label: t`Quan hệ và dòng dõi`,
+        hint: t`Tổ tiên, anh em, con cháu một người — dạng bảng hoặc bậc thang.`,
         icon: <IconTree className={ic} />,
-        aliases: ["tra cứu quan hệ", "tổ tiên", "anh em", "con cháu"],
+        aliases: [
+          "quan hệ",
+          "dòng dõi",
+          "tra cứu quan hệ",
+          "bậc thang",
+          "tổ tiên",
+          "anh em",
+          "con cháu",
+        ],
       });
     }
     const lichItem = hubItem("lich");
@@ -693,7 +701,9 @@ export function buildSections(
         items: workItems,
       },
     ];
-    sections.push(...featureSections.filter((section) => section.items.length > 0));
+    sections.push(
+      ...featureSections.filter((section) => section.items.length > 0),
+    );
   }
 
   // ─── Quản trị hệ thống (chỉ platform admin) ──────────────────────
@@ -727,7 +737,7 @@ export function menuHubPath(clanId: string): string {
 }
 
 /**
- * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Tra cứu quan hệ, Lịch, Thiệp)
+ * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Quan hệ và dòng dõi, Lịch, Thiệp)
  * + một mục "Tất cả tính năng" mở trang hub chứa các mục còn lại. Thứ tự menu trái: Gia phả → Chung → Quản trị
  * hệ thống (hai nhóm sau ở lại menu trái, không đưa vào hub). Menu trước đây dài ~25 mục, trên điện thoại
  * phải cuộn mới thấy cuối; trang hub thì nhóm theo việc, mỗi ô một icon, dễ nhìn và dễ tìm hơn.

@@ -25,7 +25,11 @@ export interface NextStep {
 export interface NextStepInput {
   persons: Pick<
     PersonForTree,
-    "is_root" | "is_living" | "death_date" | "photo_path" | "death_anniv_lunar_month"
+    | "is_root"
+    | "is_living"
+    | "death_date"
+    | "photo_path"
+    | "death_anniv_lunar_month"
   >[];
   todo: TodoSummaryRow[] | undefined;
   counts: { resting_places: number; heritage_items: number } | undefined;
@@ -94,7 +98,10 @@ function isTetSeason(now: Date): boolean {
 }
 
 /** Hệ số nhân theo NGỮ CẢNH thời điểm (mùa Tết, giỗ sắp tới) — 1 = không đổi. */
-function contextMultiplier(id: string, ctx: { tet: boolean; soon: boolean }): number {
+function contextMultiplier(
+  id: string,
+  ctx: { tet: boolean; soon: boolean },
+): number {
   let m = 1;
   if (ctx.tet) {
     if (id === "goodday") m *= 3;
@@ -114,7 +121,10 @@ function contextMultiplier(id: string, ctx: { tet: boolean; soon: boolean }): nu
  * hơn thì hay đứng đầu hơn nhưng không chắc chắn, nên mỗi lần vào trang vẫn gặp gợi ý khác. Không có `rng`: xếp
  * theo trọng số giảm dần (ổn định), dùng cho test và chỗ cần kết quả cố định.
  */
-function weightedOrder(items: { step: NextStep; w: number }[], rng?: () => number): NextStep[] {
+function weightedOrder(
+  items: { step: NextStep; w: number }[],
+  rng?: () => number,
+): NextStep[] {
   if (!rng) {
     return items
       .map((x, i) => ({ ...x, i }))
@@ -136,7 +146,16 @@ export function computeNextSteps(
   input: NextStepInput,
   rng?: () => number,
 ): NextStep[] {
-  const { persons, todo, counts, customEvents, canEdit, isEnabled, soonEvents, now } = input;
+  const {
+    persons,
+    todo,
+    counts,
+    customEvents,
+    canEdit,
+    isEnabled,
+    soonEvents,
+    now,
+  } = input;
   const out: NextStep[] = [];
   const total = persons.length;
   if (total === 0) return out;
@@ -165,7 +184,8 @@ export function computeNextSteps(
     });
   }
 
-  const noParents = todo?.find((r) => r.category === "missing_parents")?.count ?? 0;
+  const noParents =
+    todo?.find((r) => r.category === "missing_parents")?.count ?? 0;
   if (noParents > 1) {
     gaps.push({
       kind: "gap",
@@ -229,23 +249,104 @@ export function computeNextSteps(
     if (ok) discover.push({ id, kind: "discover", title, hint, to });
   };
   const some = total >= 5;
-  add("tree", t`Xem cây gia phả`, t`Kéo, phóng to, chọn người làm tâm`, "tree", some);
-  add("share", t`Chia sẻ cây cho họ hàng`, t`Link chỉ xem, không cần đăng nhập`, "tree", canEdit && some);
-  add("relations", t`Tra cứu quan hệ`, t`Tổ tiên, anh em, con cháu một người`, "relations", some);
-  add("lineage", t`Đường về Thuỷ tổ của bạn`, t`Từ bạn ngược lên các đời`, "my-lineage", some);
+  add(
+    "tree",
+    t`Xem cây gia phả`,
+    t`Kéo, phóng to, chọn người làm tâm`,
+    "tree",
+    some,
+  );
+  add(
+    "share",
+    t`Chia sẻ cây cho họ hàng`,
+    t`Link chỉ xem, không cần đăng nhập`,
+    "tree",
+    canEdit && some,
+  );
+  add(
+    "relations",
+    t`Quan hệ và dòng dõi`,
+    t`Tổ tiên, anh em, con cháu một người`,
+    "relations",
+    some,
+  );
+  add(
+    "lineage",
+    t`Đường về Thuỷ tổ của bạn`,
+    t`Từ bạn ngược lên các đời`,
+    "my-lineage",
+    some,
+  );
   add("map", t`Bản đồ dòng họ`, t`Con cháu ở tỉnh nào`, "map", some);
-  add("memory", t`Phòng ký ức 3D`, t`Dạo xem ảnh như triển lãm`, "memory-room", isEnabled("memory_room"));
-  add("mosaic", t`Ảnh ghép đại gia đình`, t`Mỗi người góp một mảnh ảnh`, "mosaics", isEnabled("mosaic"));
-  add("calendar", t`Lịch giỗ trên điện thoại`, t`Google/Apple Calendar tự cập nhật`, "events", true);
-  add("goodday", t`Xem ngày tốt, lịch âm`, t`Chọn ngày cho việc lớn`, "xem-ngay", true);
-  add("kinship", t`Cách xưng hô`, t`Gọi nhau là gì theo truyền thống`, "kinship", some);
-  add("book", t`Xuất sổ gia phả PDF`, t`In thành cuốn sổ có bìa`, "settings", canEdit && total >= 10);
-  add("qr", t`Mã QR cho từng người`, t`In lên bia mộ, danh thiếp`, "qr-export", canEdit && total >= 10);
-  add("board", t`Bảng tin dòng họ`, t`Đăng tin vui, tin buồn`, "board", isEnabled("board"));
-  add("fund", t`Sổ quỹ họ minh bạch`, t`Ghi thu chi, ai cũng xem được`, "fund", canEdit && isEnabled("fund"));
+  add(
+    "memory",
+    t`Phòng ký ức 3D`,
+    t`Dạo xem ảnh như triển lãm`,
+    "memory-room",
+    isEnabled("memory_room"),
+  );
+  add(
+    "mosaic",
+    t`Ảnh ghép đại gia đình`,
+    t`Mỗi người góp một mảnh ảnh`,
+    "mosaics",
+    isEnabled("mosaic"),
+  );
+  add(
+    "calendar",
+    t`Lịch giỗ trên điện thoại`,
+    t`Google/Apple Calendar tự cập nhật`,
+    "events",
+    true,
+  );
+  add(
+    "goodday",
+    t`Xem ngày tốt, lịch âm`,
+    t`Chọn ngày cho việc lớn`,
+    "xem-ngay",
+    true,
+  );
+  add(
+    "kinship",
+    t`Cách xưng hô`,
+    t`Gọi nhau là gì theo truyền thống`,
+    "kinship",
+    some,
+  );
+  add(
+    "book",
+    t`Xuất sổ gia phả PDF`,
+    t`In thành cuốn sổ có bìa`,
+    "settings",
+    canEdit && total >= 10,
+  );
+  add(
+    "qr",
+    t`Mã QR cho từng người`,
+    t`In lên bia mộ, danh thiếp`,
+    "qr-export",
+    canEdit && total >= 10,
+  );
+  add(
+    "board",
+    t`Bảng tin dòng họ`,
+    t`Đăng tin vui, tin buồn`,
+    "board",
+    isEnabled("board"),
+  );
+  add(
+    "fund",
+    t`Sổ quỹ họ minh bạch`,
+    t`Ghi thu chi, ai cũng xem được`,
+    "fund",
+    canEdit && isEnabled("fund"),
+  );
 
   // Chọn theo trọng số (gap nặng hơn khám phá; mùa Tết / giỗ sắp tới nâng gợi ý liên quan).
-  const ctx = { tet: isTetSeason(now ?? new Date()), soon: (soonEvents ?? 0) > 0 };
+  const ctx = {
+    tet: isTetSeason(now ?? new Date()),
+    soon: (soonEvents ?? 0) > 0,
+  };
   return weightedOrder(
     [...(canEdit ? gaps : []), ...discover].map((step) => ({
       step,
@@ -269,13 +370,22 @@ function read(): SnoozeMap {
 }
 
 /** Gợi ý `id` của dòng họ `clanId` đang được ẩn (đã bấm "Để sau", hoặc đã mở tính năng đó)? */
-export function isSnoozed(clanId: string, id: string, now = Date.now()): boolean {
+export function isSnoozed(
+  clanId: string,
+  id: string,
+  now = Date.now(),
+): boolean {
   const until = read()[`${clanId}:${id}`];
   return typeof until === "number" && now < until;
 }
 
 /** Ẩn gợi ý `days` ngày (mặc định 14 = "Để sau"; 365 = đã dùng/đã xem, coi như xong). */
-export function snooze(clanId: string, id: string, days = 14, now = Date.now()): void {
+export function snooze(
+  clanId: string,
+  id: string,
+  days = 14,
+  now = Date.now(),
+): void {
   try {
     const m = read();
     m[`${clanId}:${id}`] = now + days * DAY;

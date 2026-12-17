@@ -157,7 +157,7 @@ describe("buildSections — nhóm của dòng họ", () => {
       "Tổng quan",
       "Cây gia phả",
       "Danh bạ",
-      "Tra cứu quan hệ",
+      "Quan hệ và dòng dõi",
       "Lịch",
       "Thiệp",
     ]); // "Hôm nay" đã gộp thành thẻ ở đầu Tổng quan
@@ -176,14 +176,14 @@ describe("buildSections — nhóm của dòng họ", () => {
     const { result } = renderHook(useHubGroups);
     expect(filterHubGroups(result.current, "to tien").flatMap((s) => s.tiles.map((i) => i.to))).toEqual([to]);
     expect(menuSearchEntries(sections).filter((i) => i.keywords?.includes("tổ tiên")))
-      .toEqual([expect.objectContaining({ to, title: "Tra cứu quan hệ" })]);
+      .toEqual([expect.objectContaining({ to, title: "Quan hệ và dòng dõi" })]);
     expect(buildQuickCatalog(sections, { clan, canEdit: true, isMember: true }).filter((i) => i.key === "relations"))
-      .toEqual([expect.objectContaining({ to, label: "Tra cứu quan hệ", core: true })]);
+      .toEqual([expect.objectContaining({ to, label: "Quan hệ và dòng dõi", core: true })]);
   });
 
   it.each([
-    ["relations?p=person-1", "Tra cứu quan hệ", "Danh bạ"],
-    ["people?view=relations&p=person-1", "Danh bạ", "Tra cứu quan hệ"],
+    ["relations?p=person-1", "Quan hệ và dòng dõi", "Danh bạ"],
+    ["people?view=relations&p=person-1", "Danh bạ", "Quan hệ và dòng dõi"],
   ])("menu sáng đúng khi mở %s", (path, active, inactive) => {
     const sections = build();
     vi.mocked(useNavSections).mockReturnValue({

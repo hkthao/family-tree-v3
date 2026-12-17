@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 
 import { usePersonFocus } from "@/hooks/usePersonFocus";
 import { PersonSelect } from "@/components/PersonSelect";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EmptyState } from "@/components/EmptyState";
@@ -16,6 +16,12 @@ import {
   IconX,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import {
+  TAB_BAR_IN_FRAME,
+  TabFrame,
+  UnderlineTabs,
+} from "@/components/ui/underline-tabs";
+import { BacThangContent } from "@/pages/clan/BacThang";
 import { SectionCard } from "@/components/SectionCard";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
@@ -43,8 +49,14 @@ import { Trans } from "@lingui/react/macro";
  */
 export default function Relations() {
   const { clan } = useClanContext();
+  const [params, setParams] = useSearchParams();
   if (effectiveRole(clan) === null)
     return <Navigate to={`/clans/${clan.id}`} replace />;
+  const view = params.get("view") === "ladder" ? "ladder" : "table";
+  const tabs = [
+    { id: "table", label: t`Quan hệ` },
+    { id: "ladder", label: t`Bậc thang` },
+  ];
 
   return (
     <div className="space-y-3">
@@ -52,21 +64,44 @@ export default function Relations() {
         visible
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Tra cứu quan hệ` },
+          { label: t`Quan hệ và dòng dõi` },
         ]}
       />
       <PageHeader
         icon={<IconTree className="h-7 w-7" />}
-        title={t`Tra cứu quan hệ`}
+        title={t`Quan hệ và dòng dõi`}
         description={relationsDescription()}
       />
-      <RelationsContent showDescription={false} />
+      {/* Hai cách xem cùng một người (ô chọn người dùng chung, ?p= giữ nguyên khi đổi tab), giống Danh bạ. */}
+      <TabFrame
+        bar={
+          <UnderlineTabs
+            ariaLabel={t`Quan hệ và dòng dõi`}
+            className={TAB_BAR_IN_FRAME}
+            tabs={tabs}
+            value={view}
+            onChange={(id) => {
+              if (id === view) return;
+              const next = new URLSearchParams(params);
+              if (id === "table") next.delete("view");
+              else next.set("view", id);
+              setParams(next);
+            }}
+          />
+        }
+      >
+        {view === "ladder" ? (
+          <BacThangContent />
+        ) : (
+          <RelationsContent showDescription={false} />
+        )}
+      </TabFrame>
     </div>
   );
 }
 
 function relationsDescription() {
-  return t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu.`;
+  return t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và con cháu — dạng bảng hoặc bậc thang các đời.`;
 }
 
 export function RelationsContent({

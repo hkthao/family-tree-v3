@@ -170,7 +170,7 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
     const entries = menuSearchEntries(buildSections("c1", mk(), null, 0, 0, 0));
     const top = (q: string) => filterEntries(entries, q, 3).map((e) => `${e.title} → ${e.to}`);
 
-    expect(top("tra cuu quan he")[0]).toBe("Tra cứu quan hệ → /clans/c1/relations");
+    expect(top("quan he")[0]).toBe("Quan hệ và dòng dõi → /clans/c1/relations");
     expect(top("tra cuu xung ho")[0]).toBe("Danh bạ › Xưng hô → /clans/c1/people?view=kinship");
     expect(top("thiep khoe")).toContain("Thiệp → /clans/c1/thiep");
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");

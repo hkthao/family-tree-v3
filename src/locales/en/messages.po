@@ -1893,6 +1893,7 @@ msgid "Bậc hiện tại của bạn chưa làm được việc này."
 msgstr "Your current tier does not allow this action."
 
 #: src/pages/clan/People.tsx
+#: src/pages/clan/Relations.tsx
 msgid "Bậc thang"
 msgstr "Staircase"
 
@@ -4616,8 +4617,8 @@ msgid "Chọn một người"
 msgstr "Select a person"
 
 #: src/pages/clan/Relations.tsx
-msgid "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và toàn bộ con cháu."
-msgstr "Choose a person to see their ancestors, spouses, siblings and all descendants."
+msgid "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và con cháu — dạng bảng hoặc bậc thang các đời."
+msgstr "Choose a person to see their ancestors, spouses, siblings and descendants — as a table or as a generation staircase."
 
 #: src/components/tree/FanChartView.tsx
 msgid "Chọn một người làm tâm để vẽ biểu đồ quạt."
@@ -17464,6 +17465,8 @@ msgstr "3D memory room"
 #: src/components/tree/FanChartView.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -17604,6 +17607,7 @@ msgstr "Via link"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/Relations.tsx
+#: src/pages/clan/Relations.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Quan hệ"
 msgstr "Relationship"
@@ -17628,9 +17632,14 @@ msgstr "Invalid relationship."
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
+#: src/lib/navModel.tsx
+#: src/lib/nextSteps.ts
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Relations.tsx
+#: src/pages/clan/Relations.tsx
+#: src/pages/clan/Relations.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Quan hệ và dòng dõi"
 msgstr "Relationships and lineage"
@@ -20857,6 +20866,8 @@ msgstr "Folders"
 #: src/components/tree/FanChartView.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -21756,8 +21767,8 @@ msgid "Tổ tiên, anh em, con cháu một người"
 msgstr "Ancestors and descendants of anyone"
 
 #: src/lib/navModel.tsx
-msgid "Tổ tiên, anh em, con cháu một người."
-msgstr "A person’s ancestors, siblings and descendants."
+msgid "Tổ tiên, anh em, con cháu một người — dạng bảng hoặc bậc thang."
+msgstr "A person's ancestors, siblings and descendants — as a table or a staircase."
 
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -22019,12 +22030,8 @@ msgstr "Quickly look up how to use the app. Choose a topic below, or search by k
 msgid "Tra cứu phong tục, nghi lễ, tín ngưỡng các vùng miền Việt Nam."
 msgstr "Look up customs, rituals and beliefs of the regions of Vietnam."
 
-#: src/lib/navModel.tsx
-#: src/lib/nextSteps.ts
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
-#: src/pages/clan/Relations.tsx
-#: src/pages/clan/Relations.tsx
 msgid "Tra cứu quan hệ"
 msgstr "Relationship lookup"
 

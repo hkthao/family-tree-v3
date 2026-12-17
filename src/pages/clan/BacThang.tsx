@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 
 import { IconDownload, IconShare2, IconSliders } from "@/components/icons";
@@ -55,8 +55,8 @@ const LAYOUT = {
     ],
     adultH: 0.13,
     offset: [4, 2.5],
-    plaqueW: 13,
-    twoLine: false,
+    plaqueW: 24,
+    twoLine: true,
   },
 } as const;
 
@@ -313,6 +313,64 @@ function Scene({
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
   const [rw, rh] = L.ratio.split("/").map((n) => Number(n.trim()));
+  // Phóng to / thu nhỏ để xem rõ trên điện thoại: khung cuộn được, hình nở theo `zoom` (các cỡ trong hình đều theo
+  // đơn vị khung nên co giãn cùng nhau). Hai ngón chụm/mở; hai nút +/−; kéo một ngón để di chuyển.
+  const [zoom, setZoom] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+  /** Điểm cần giữ nguyên dưới ngón tay / tâm khung khi đổi cỡ (tỉ lệ trong nội dung + vị trí trong khung nhìn). */
+  const pending = useRef<{
+    fx: number;
+    fy: number;
+    cx: number;
+    cy: number;
+  } | null>(null);
+  const pinch = useRef<{ d: number; z: number } | null>(null);
+  /** Trọng tâm nhóm nhân vật (tỉ lệ khung): nút +/− phóng quanh đây để nhân vật luôn nằm giữa khung nhìn. */
+  const crowd = shown.length
+    ? shown
+        .map((x) => stepPoint(L, x.pos))
+        .reduce<[number, number]>(
+          (a, [x, y]) => [a[0] + x / shown.length, a[1] + y / shown.length],
+          [0, 0],
+        )
+    : ([0.5, 0.5] as [number, number]);
+  const applyZoom = (z: number, cx?: number, cy?: number) => {
+    const el = scrollRef.current;
+    const nz = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
+    if (!el || nz === zoomRef.current) return;
+    if (cx === undefined || cy === undefined) {
+      // Nút +/−: đặt trọng tâm nhóm nhân vật vào giữa khung nhìn.
+      pending.current = {
+        fx: crowd[0],
+        fy: crowd[1],
+        cx: el.clientWidth / 2,
+        cy: el.clientHeight / 2,
+      };
+    } else {
+      pending.current = {
+        fx: (el.scrollLeft + cx) / el.scrollWidth,
+        fy: (el.scrollTop + cy) / el.scrollHeight,
+        cx,
+        cy,
+      };
+    }
+    setZoom(nz);
+  };
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    const p = pending.current;
+    if (!el || !p) return;
+    el.scrollLeft = p.fx * el.scrollWidth - p.cx;
+    el.scrollTop = p.fy * el.scrollHeight - p.cy;
+    pending.current = null;
+  }, [zoom]);
+  const touchDist = (e: React.TouchEvent) =>
+    Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY,
+    );
   return (
     <div
       ref={wrap}
@@ -329,110 +387,163 @@ function Scene({
         {full ? t`Thoát toàn màn hình` : t`Toàn màn hình`}
       </button>
       <div
-        ref={exportRef}
-        className="relative overflow-hidden rounded-md"
+        data-no-export
+        className="absolute right-2 top-10 z-[100] inline-flex overflow-hidden rounded-md border bg-background/90 text-sm shadow"
+      >
+        <button
+          type="button"
+          aria-label={t`Thu nhỏ`}
+          title={t`Thu nhỏ`}
+          disabled={zoom <= 1}
+          onClick={() => applyZoom(zoom - 0.5)}
+          className="h-8 w-8 hover:bg-muted disabled:opacity-40"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label={t`Phóng to`}
+          title={t`Phóng to`}
+          disabled={zoom >= 4}
+          onClick={() => applyZoom(zoom + 0.5)}
+          className="h-8 w-8 border-l hover:bg-muted disabled:opacity-40"
+        >
+          +
+        </button>
+      </div>
+      <div
+        ref={scrollRef}
+        className="overflow-auto rounded-md"
         style={{
           aspectRatio: L.ratio,
-          containerType: "size",
           width: full ? `min(100vw, calc(100vh * ${rw / rh}))` : "100%",
+          touchAction: "pan-x pan-y",
+        }}
+        onTouchStart={(e) => {
+          if (e.touches.length === 2)
+            pinch.current = { d: touchDist(e), z: zoomRef.current };
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length !== 2 || !pinch.current) return;
+          const el = scrollRef.current;
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          applyZoom(
+            pinch.current.z * (touchDist(e) / pinch.current.d),
+            (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left,
+            (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top,
+          );
+        }}
+        onTouchEnd={() => {
+          pinch.current = null;
         }}
       >
-        <img
-          src={L.src}
-          alt=""
-          className="absolute inset-0 h-full w-full select-none"
-          draggable={false}
-        />
-        {shown.map((s) => {
-          const [x, y] = stepPoint(L, s.pos);
-          return (
-            <div
-              key={s.index}
-              className="absolute"
-              style={{
-                left: `${x * 100}%`,
-                top: `${y * 100}%`,
-                zIndex: s.pos + 1,
-              }}
-            >
-              <img
-                src={`/bac-thang/s/${s.sprite}.webp`}
-                alt=""
-                draggable={false}
-                className="absolute max-w-none select-none"
-                style={{
-                  height: `${L.adultH * s.scale * 100}cqh`,
-                  transform: `translate(-50%, -92%)${FACES_LEFT.has(s.sprite) ? " scaleX(-1)" : ""}`,
-                  opacity: s.empty ? 0.4 : 1,
-                  filter:
-                    hot === s.index
-                      ? OUTLINE
-                      : s.index === 9
-                        ? OUTLINE_SELF
-                        : s.empty
-                          ? "grayscale(1)"
-                          : undefined,
-                }}
-                onMouseEnter={() => s.index !== 9 && setHot(s.index)}
-                onMouseLeave={() => setHot(null)}
-                onClick={() =>
-                  s.index !== 9 &&
-                  setHot((h) => (h === s.index ? null : s.index))
-                }
-              />
-            </div>
-          );
-        })}
-        <svg
-          className="pointer-events-none absolute inset-0 z-[49] h-full w-full"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden
+        <div
+          ref={exportRef}
+          className="relative overflow-hidden rounded-md"
+          style={{
+            aspectRatio: L.ratio,
+            containerType: "size",
+            width: `${zoom * 100}%`,
+          }}
         >
+          <img
+            src={L.src}
+            alt=""
+            className="absolute inset-0 h-full w-full select-none"
+            draggable={false}
+          />
+          {shown.map((s) => {
+            const [x, y] = stepPoint(L, s.pos);
+            return (
+              <div
+                key={s.index}
+                className="absolute"
+                style={{
+                  left: `${x * 100}%`,
+                  top: `${y * 100}%`,
+                  zIndex: s.pos + 1,
+                }}
+              >
+                <img
+                  src={`/bac-thang/s/${s.sprite}.webp`}
+                  alt=""
+                  draggable={false}
+                  className="absolute max-w-none select-none"
+                  style={{
+                    height: `${L.adultH * s.scale * 100}cqh`,
+                    transform: `translate(-50%, -92%)${FACES_LEFT.has(s.sprite) ? " scaleX(-1)" : ""}`,
+                    opacity: s.empty ? 0.4 : 1,
+                    filter:
+                      hot === s.index
+                        ? OUTLINE
+                        : s.index === 9
+                          ? OUTLINE_SELF
+                          : s.empty
+                            ? "grayscale(1)"
+                            : undefined,
+                  }}
+                  onMouseEnter={() => s.index !== 9 && setHot(s.index)}
+                  onMouseLeave={() => setHot(null)}
+                  onClick={() =>
+                    s.index !== 9 &&
+                    setHot((h) => (h === s.index ? null : s.index))
+                  }
+                />
+              </div>
+            );
+          })}
+          <svg
+            className="pointer-events-none absolute inset-0 z-[49] h-full w-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden
+          >
+            {shown.map((s) => {
+              const g = plaqueGeom(L, s);
+              return (
+                <path
+                  key={s.index}
+                  // Đường cong mềm: rời đầu/chân người theo chiều dọc rồi uốn ngang vào biển.
+                  d={`M ${g.hx} ${g.hy} C ${g.hx} ${g.hy + (g.py - g.hy) * 0.85}, ${g.hx + (g.px - g.hx) * 0.5} ${g.py}, ${g.px} ${g.py}`}
+                  fill="none"
+                  stroke={hot === s.index ? "#e0b84f" : "#8c1624"}
+                  strokeWidth={hot === s.index ? 3.5 : 2}
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  opacity={s.person ? 0.95 : 0.5}
+                />
+              );
+            })}
+          </svg>
           {shown.map((s) => {
             const g = plaqueGeom(L, s);
             return (
-              <path
-                key={s.index}
-                // Đường cong mềm: rời đầu/chân người theo chiều dọc rồi uốn ngang vào biển.
-                d={`M ${g.hx} ${g.hy} C ${g.hx} ${g.hy + (g.py - g.hy) * 0.85}, ${g.hx + (g.px - g.hx) * 0.5} ${g.py}, ${g.px} ${g.py}`}
-                fill="none"
-                stroke={hot === s.index ? "#e0b84f" : "#8c1624"}
-                strokeWidth={hot === s.index ? 3.5 : 2}
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-                opacity={s.person ? 0.95 : 0.5}
-              />
+              <div
+                key={`l${s.index}`}
+                className="absolute"
+                style={{
+                  left: `${g.px}%`,
+                  top: `${g.py}%`,
+                  transform: g.above
+                    ? "translateY(-50%)"
+                    : "translate(-100%, -50%)",
+                  zIndex: 50,
+                }}
+              >
+                <Plaque
+                  slot={s}
+                  side={side}
+                  twoLine={L.twoLine}
+                  plaqueW={L.plaqueW}
+                  hot={hot === s.index}
+                />
+              </div>
             );
           })}
-        </svg>
-        {shown.map((s) => {
-          const g = plaqueGeom(L, s);
-          return (
-            <div
-              key={`l${s.index}`}
-              className="absolute"
-              style={{
-                left: `${g.px}%`,
-                top: `${g.py}%`,
-                transform: g.above
-                  ? "translateY(-50%)"
-                  : "translate(-100%, -50%)",
-                zIndex: 50,
-              }}
-            >
-              <Plaque
-                slot={s}
-                side={side}
-                twoLine={L.twoLine}
-                plaqueW={L.plaqueW}
-                hot={hot === s.index}
-              />
-            </div>
-          );
-        })}
-        <LadderGuide />
+        </div>
       </div>
+      <LadderGuide />
     </div>
   );
 }
