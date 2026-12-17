@@ -100,4 +100,19 @@ describe("bậc thang tổ tông", () => {
       45,
     ]);
   });
+
+  it("người cổ trang dưới 60 tuổi xoay vòng quan lại / võ tướng / hoàng tộc", () => {
+    const m = [0, 1, 2, 3].map((r) => pickSprite("M", 40, 1700, r));
+    expect(new Set(m).size).toBe(4);
+    expect(m).toContain("vo-tuong-nam");
+    const f = [0, 1, 2, 3].map((r) => pickSprite("F", 40, 1700, r));
+    expect(f).toContain("hoang-toc-nu");
+  });
+
+  it("người hiện đại 30–54 tuổi xen kẽ hình hiện đại theo bậc", () => {
+    expect(pickSprite("M", 40, 1980, 0)).toBe("ban-than-nam");
+    expect(pickSprite("M", 40, 1980, 1)).toBe("hien-dai-nam");
+    expect(pickSprite("F", 50, 1970, 1)).toBe("hien-dai-nu");
+    expect(pickSprite("M", 10, 2010, 1)).toBe("chau-nam");
+  });
 });

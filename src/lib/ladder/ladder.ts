@@ -132,7 +132,7 @@ const BY_AGE: Record<"M" | "F", [number, string][]> = {
 
 /**
  * Hình (không đuôi) cho một người. Người sinh trước 1900 và đã trưởng thành (từ 18 tuổi) luôn mặc trang phục cổ theo
- * năm sinh, dù mất sớm (không thể hiện là thanh niên áo sơ mi): dưới 45 tuổi dùng hình trung niên (nam áo dài xanh).
+ * năm sinh, dù mất sớm (không thể hiện là thanh niên áo sơ mi): dưới 60 tuổi xoay vòng các hình trung niên cổ trang.
  */
 export function pickSprite(
   gender: "M" | "F",
@@ -142,8 +142,19 @@ export function pickSprite(
   rotate = 0,
 ): string {
   if (birthYear !== null && birthYear < 1900 && age >= 18) {
-    if (age < 45)
-      return gender === "M" ? "trung-nien-nam-co" : "trung-nien-nu-co";
+    // Dưới 60 tuổi: xoay vòng các hình trung niên cổ trang (áo dài thường, quan lại, hoàng tộc, võ tướng).
+    if (age < 60) {
+      const pool =
+        gender === "M"
+          ? [
+              "trung-nien-nam-co",
+              "quan-lai-nam",
+              "vo-tuong-nam",
+              "hoang-toc-nam",
+            ]
+          : ["trung-nien-nu-co", "quan-lai-nu", "hoang-toc-nu", "vo-tuong-nu"];
+      return pool[Math.abs(rotate) % pool.length];
+    }
     const pool =
       gender === "M"
         ? birthYear < 1800
@@ -154,7 +165,12 @@ export function pickSprite(
           : ["to-nu-2", "to-nu-3", "to-nu-4", "to-nu-1"];
     return pool[Math.abs(rotate) % pool.length];
   }
-  return (BY_AGE[gender].find(([max]) => age <= max) ?? BY_AGE[gender][0])[1];
+  const base = (BY_AGE[gender].find(([max]) => age <= max) ??
+    BY_AGE[gender][0])[1];
+  // 30–54 tuổi (hiện đại): bậc lẻ dùng hình "hiện đại" để các bậc cạnh nhau không giống nhau.
+  if (age >= 30 && age <= 54 && Math.abs(rotate) % 2 === 1)
+    return gender === "M" ? "hien-dai-nam" : "hien-dai-nu";
+  return base;
 }
 
 /** Chiều cao hình so với người lớn (hình đã cắt sát, người lớn = 1). */
