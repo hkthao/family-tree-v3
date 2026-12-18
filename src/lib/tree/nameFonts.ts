@@ -15,7 +15,7 @@ export const NAME_FONT_KEY = "family-tree:tree-name-font";
 export function readNameFontId(): string {
   try {
     const v = localStorage.getItem(NAME_FONT_KEY);
-    return NAME_FONTS.some((f) => f.id === v) ? (v as string) : "playfair";
+    return NAME_FONTS.some((f) => f.id === v) ? (v as string) : "default";
   } catch {
     return "playfair";
   }

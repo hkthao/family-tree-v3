@@ -886,7 +886,7 @@ export default function Tree() {
             )
           : 1;
         // Đáy thẻ dọc dành một hàng cho nút mở / thu nhánh (không đè lên dòng năm sinh – mất).
-        const tallActionRow = 10; // hàng cho nút "+N" / "Thu gọn"
+        const tallActionRow = 22; // hàng cho nút "+N" / "Thu gọn" (nút cao 25 tính từ đáy thẻ)
         // Dòng giỗ / tuổi thọ có thể ngắt thành nhiều dòng (thẻ dọc hẹp): chừa chỗ cho số dòng nhiều nhất.
         const tallExtraLines =
           tall && showDeceasedDetails
@@ -1024,7 +1024,7 @@ export default function Tree() {
                 tallSlack / 2 + ((nameLines - lines.length) * NAME_LINE) / 2;
               nameTspan.setAttribute("dy", String(24 + padTop));
               nameTspan.style.fontWeight = "700";
-              fitTspan(nameTspan, cardW - 8, 17);
+              fitTspan(nameTspan, cardW - 8, 18);
               let anchor: Element = nameTspan;
               nameLinesUsed = lines.length;
               for (const ln of lines.slice(1)) {
@@ -1038,7 +1038,7 @@ export default function Tree() {
                 t.style.opacity = "1";
                 t.style.fontWeight = "700";
                 anchor.after(t);
-                fitTspan(t, cardW - 8, 17);
+                fitTspan(t, cardW - 8, 18);
                 anchor = t;
               }
             } else if (
@@ -1082,7 +1082,7 @@ export default function Tree() {
                 meta.textContent = (meta.textContent ?? "").trim();
                 meta.style.opacity = "0.7";
                 meta.style.fontWeight = "400";
-                fitTspan(meta, cardW - 10, 13);
+                fitTspan(meta, cardW - 10, 14);
               }
               meta.setAttribute("x", "0");
               // Thẻ dọc: năm luôn nằm đáy thẻ — bù số dòng tên còn thiếu.
@@ -1110,8 +1110,7 @@ export default function Tree() {
               if (tall) extra.textContent = extraLines[0] ?? "";
               extra.setAttribute("x", "0");
               extra.setAttribute("dy", tall ? "20" : "16");
-              // Thẻ dọc chỉ rộng 108px, chữ serif rộng: dòng phụ 9px để "Hưởng dương 31 tuổi" nằm gọn.
-              extra.setAttribute("font-size", tall ? "9" : "10");
+              extra.setAttribute("font-size", tall ? "10.5" : "11");
               // Chữ đỏ = người đã mất (dòng này chỉ có ở người đã mất); chú giải ở góc dưới cây.
               extra.setAttribute("fill", "#B3261E");
               extra.style.fill = "var(--tree-death-note, #B3261E)";
@@ -1124,7 +1123,10 @@ export default function Tree() {
                 c.textContent = ln;
                 prev.after(c);
                 prev = c;
+                fitTspan(c, cardW - 8, 10.5);
               }
+              // Thẻ dọc chỉ rộng 108px: thu nhỏ dòng nào còn dài.
+              if (tall) fitTspan(extra as SVGTSpanElement, cardW - 8, 10.5);
             }
 
             // Ghost-spouse styling: dashed bronze border + "Họ X" tag
@@ -1190,7 +1192,7 @@ export default function Tree() {
                 txt.setAttribute("font-size", "9");
                 txt.setAttribute("font-weight", "600");
                 txt.style.fontFamily =
-                  "var(--tree-name-font, 'Playfair Display'), Georgia, serif";
+                  "var(--tree-name-font, 'Be Vietnam Pro'), system-ui, sans-serif";
                 txt.textContent = clanName;
                 tag.appendChild(bg);
                 tag.appendChild(txt);

@@ -661,13 +661,3 @@ export function buildLadder(
   }
   return slots;
 }
-
-/** Hình vẽ quay mặt về bên trái — lật ngang để mọi người cùng nhìn về phía dưới bậc thang (bên phải). */
-/** Hình gốc quay mặt sang trái: lật lại để nhìn xuống bậc thang (như bản đầu). Các hình khác giữ nguyên. */
-export const FACES_LEFT = new Set([
-  "to-nu-2",
-  "to-nu-3",
-  "ban-than-nu",
-  "con-nu",
-  "thanh-nien-nu",
-]);

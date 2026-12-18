@@ -21,3 +21,16 @@ describe("thẻ dọc", () => {
     expect(tallChipShift(0, true)).toBe(0);
   });
 });
+
+describe("chừa chỗ cho nút +N ở đáy thẻ dọc", () => {
+  it("dòng cuối nằm trên nút (nút chiếm 25 tính từ đáy)", () => {
+    for (const names of [["Trần Anh Tông"], ["Chiêu Hiến Hoàng Thái Hậu"]])
+      for (const extraLine of [false, true]) {
+        const m = tallMetrics(names, { showAvatar: false, extraLine });
+        // Toạ độ dòng năm của người có tên dài nhất, theo layoutTallText.
+        const year = m.nameTop + 24 + m.slack + (m.nameLines - 1) * 26 + 28;
+        const last = year + (extraLine ? 20 : 0);
+        expect(last).toBeLessThanOrEqual(m.h - 29);
+      }
+  });
+});

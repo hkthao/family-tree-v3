@@ -686,7 +686,7 @@ export function ShareTree({
                       opacity="0.75" />
                 <text x="${CW - 18}" y="${badgeY + 9}" text-anchor="middle" dominant-baseline="central"
                       fill="#FFFFFF" font-size="10" font-weight="700"
-                      style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
+                      style="font-family: var(--tree-name-font, 'Be Vietnam Pro'), system-ui, sans-serif">
                   ${gen - (data?.generation_offset ?? 0)}
                 </text>
                 <title>${t`Đời ${gen - (data?.generation_offset ?? 0)}`}</title>`;

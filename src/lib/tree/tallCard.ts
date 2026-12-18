@@ -47,6 +47,9 @@ export function fitTspan(el: SVGTSpanElement, maxWidth: number, size: number) {
     el.style.fontSize = `${Math.max(9, Math.floor(((size * maxWidth) / width) * 10) / 10)}px`;
 }
 
+/** Phần đáy thẻ dọc chừa cho nút "+N" / "Thu gọn", để không đè lên dòng năm. */
+const TALL_ACTION_ROW = 28;
+
 export type TallMetrics = {
   w: number;
   h: number;
@@ -73,7 +76,7 @@ export function tallMetrics(
     (nameLines - 1) * TALL_NAME_LINE +
     30 +
     (opts.extraLine ? 20 : 0) +
-    8;
+    TALL_ACTION_ROW;
   // Hình chữ nhật đứng cân đối: cao ≥ 1,55 × rộng.
   const h = Math.max(content, Math.round(w * 1.55));
   return {
@@ -90,7 +93,7 @@ export function tallMetrics(
 }
 
 /**
- * Bố cục chữ trong thẻ dọc: mỗi tiếng tên một dòng (căn giữa, đậm, 17px), năm
+ * Bố cục chữ trong thẻ dọc: mỗi tiếng tên một dòng (căn giữa, đậm, 18px), năm
  * nằm đáy thẻ. `tspans` là [tên, năm, (giỗ/thọ)] do family-chart dựng.
  */
 export function layoutTallText(
@@ -109,7 +112,7 @@ export function layoutTallText(
   nameTspan.setAttribute("dy", String(24 + m.slack / 2 + diff / 2));
   nameTspan.setAttribute("text-anchor", "middle");
   nameTspan.style.fontWeight = "700";
-  fitTspan(nameTspan, m.w - 8, 17);
+  fitTspan(nameTspan, m.w - 8, 18);
   let anchor: Element = nameTspan;
   for (const ln of lines.slice(1)) {
     const t = nameTspan.cloneNode(false) as SVGTSpanElement;
@@ -122,7 +125,7 @@ export function layoutTallText(
     t.style.opacity = "1";
     t.style.fontWeight = "700";
     anchor.after(t);
-    fitTspan(t, m.w - 8, 17);
+    fitTspan(t, m.w - 8, 18);
     anchor = t;
   }
   const meta = tspans[1];
@@ -133,7 +136,7 @@ export function layoutTallText(
     meta.setAttribute("dy", String(28 + m.slack / 2 + diff / 2));
     meta.style.opacity = "0.7";
     meta.style.fontWeight = "400";
-    fitTspan(meta, m.w - 10, 13);
+    fitTspan(meta, m.w - 10, 14);
   }
   const extra = tspans[2];
   if (extra) {
@@ -141,7 +144,7 @@ export function layoutTallText(
     extra.setAttribute("text-anchor", "middle");
     extra.setAttribute("x", "0");
     extra.setAttribute("dy", "20");
-    extra.setAttribute("font-size", "10");
+    extra.setAttribute("font-size", "11");
     extra.setAttribute("fill", "#8A7A66");
   }
 }

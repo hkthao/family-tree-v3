@@ -26,9 +26,9 @@ import {
 } from "@/lib/ladder/themeLayout";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { sceneToPng } from "@/lib/ladder/exportScene";
 import {
   buildLadder,
-  FACES_LEFT,
   defaultLadderSide,
   isMidLineTop,
   ladderLabel,
@@ -223,11 +223,10 @@ export function LadderView({
   const makePng = async () => {
     const node = sceneRef.current;
     if (!node) throw new Error(t`Chưa có hình để xuất`);
-    const { toBlob } = await import("html-to-image");
-    const blob = await toBlob(node, {
-      pixelRatio: Math.min(3, L.size[0] / node.offsetWidth),
-      cacheBust: true,
-      filter: (n) => !(n instanceof HTMLElement && "noExport" in n.dataset),
+    const blob = await sceneToPng(node, {
+      width: L.size[0],
+      glow: (img) =>
+        img.dataset.self !== undefined ? { color: "#d6222f", blur: 4 } : null,
     });
     if (!blob) throw new Error(t`Không tạo được ảnh`);
     return blob;
@@ -565,10 +564,11 @@ function Scene({
                   src={`/bac-thang/s/${s.sprite}.webp`}
                   alt=""
                   draggable={false}
+                  data-self={s.index === 9 ? "" : undefined}
                   className="absolute max-w-none select-none"
                   style={{
                     height: `${L.adultH * s.scale * 100}cqh`,
-                    transform: `translate(-50%, -92%)${FACES_LEFT.has(s.sprite) ? " scaleX(-1)" : ""}`,
+                    transform: "translate(-50%, -92%)",
                     opacity: s.empty ? 0.4 : 1,
                     filter:
                       hot === s.index
@@ -623,7 +623,7 @@ function Scene({
                   top: `${g.py}%`,
                   transform: g.above
                     ? "translateY(-50%)"
-                    : "translate(-100%, -50%)",
+                    : `translate(max(-100%, ${1 - g.px}cqw), -50%)`,
                   zIndex: 50,
                 }}
               >
@@ -790,12 +790,13 @@ function plaqueGeom(L: Layout, s: Placed, zoom: number) {
     };
   }
   const hy = y * 100;
-  // Biển nằm bên trái điểm gắn: không tràn mép trái.
+  // Biển nằm bên trái điểm gắn. Không kẹp theo bề rộng tối đa (biển tên ngắn sẽ bị đẩy xa mép trái); việc giữ biển
+  // không tràn mép làm ở CSS theo đúng bề rộng thật của nó (xem `transform` của biển).
   return {
     above,
     hx,
     hy,
-    px: Math.max(hx - dx, 1 + plaqueW),
+    px: Math.max(hx - dx, 3),
     py: hy + dy + L.belowExtra / zoom, // thêm khoảng cách để biển dưới chân không đè lên hình
   };
 }
