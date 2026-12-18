@@ -12,6 +12,11 @@ import { FilterDrawer } from "@/components/FilterDrawer";
 import { Select } from "@/components/ui/select";
 import { usePersonFocus } from "@/hooks/usePersonFocus";
 import type { RelationsIndex, RelPerson } from "@/lib/relations";
+import {
+  customStepPx,
+  stepPointsFor,
+  type StepPoints,
+} from "@/lib/ladder/themeLayout";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -28,6 +33,20 @@ import {
  * riêng); các bậc giữa nội suy bậc hai vì khoảng cách bậc thang tăng dần về phía dưới (phối cảnh). `adultH` = chiều cao
  * người lớn (% khung).
  */
+type Layout = {
+  src: string;
+  ratio: string;
+  size: readonly [number, number];
+  pads: readonly (readonly [number, number])[];
+  adultH: number;
+  offset: readonly [number, number];
+  belowExtra: number;
+  plaqueW: number;
+  twoLine: boolean;
+  /** Bảng toạ độ bậc riêng của hình nền chủ đề (nếu có), xem lib/ladder/themeLayout. */
+  custom?: StepPoints;
+};
+
 const LAYOUT = {
   wide: {
     src: "/bac-thang/phong-nen-ngang.webp",
@@ -60,14 +79,15 @@ const LAYOUT = {
     plaqueW: 24,
     twoLine: true,
   },
-} as const;
+} satisfies Record<string, Layout>;
 
 /** Tâm vòng tròn của bậc `slot` (0 = bậc đầu), dạng tỉ lệ khung. Nội suy Newton qua ba mốc đo. */
-function stepPoint(
-  L: (typeof LAYOUT)[keyof typeof LAYOUT],
-  slot: number,
-): [number, number] {
+function stepPoint(L: Layout, slot: number): [number, number] {
   // Số thứ tự bậc trong phép đo. Phông ngang: bậc đầu có vòng tròn là bậc 1; phông dọc còn thêm một bậc vòng tròn phía trên (bậc 0).
+  if (L.custom) {
+    const c = customStepPx(L.custom, slot);
+    if (c) return [c[0] / L.custom.size[0], c[1] / L.custom.size[1]];
+  }
   const n = slot + (L.src.includes("doc") ? 0 : 1);
   const [p1, p11, p18] = L.pads;
   const at = (i: 0 | 1) => {
@@ -174,7 +194,7 @@ export function LadderView({
   const toast = useToast();
   const [busy, setBusy] = useState<null | "save" | "share">(null);
   const wide = useMediaQuery("(min-width: 900px)");
-  const L = wide ? LAYOUT.wide : LAYOUT.tall;
+  const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme);
   const slots = useMemo(
     () => buildLadder(idx, focal.id, side),
     [idx, focal, side],
@@ -259,7 +279,7 @@ export function LadderView({
         L={L}
         exportRef={sceneRef}
         genOffset={genOffset}
-        bgSrc={themeSrc(L, theme)}
+        bgSrc={L.src}
       />
       <FilterDrawer
         open={optionsOpen}
@@ -352,7 +372,7 @@ function Scene({
   exportRef: React.RefObject<HTMLDivElement>;
   slots: LadderSlot[];
   side: LadderSide;
-  L: (typeof LAYOUT)[keyof typeof LAYOUT];
+  L: Layout;
 }) {
   // Người có tên xếp liền nhau từ bậc số 1 (bậc nào chưa có người thì bỏ qua, không chừa chỗ trống).
   // Người đang rê chuột (hoặc chạm): hình được tô viền, biển và đường nối sáng lên.
@@ -693,7 +713,7 @@ const OUTLINE_SELF =
   "drop-shadow(1.5px 0 0 #d6222f) drop-shadow(-1.5px 0 0 #d6222f) drop-shadow(0 1.5px 0 #d6222f) drop-shadow(0 -1.5px 0 #d6222f) drop-shadow(0 0 4px #d6222f)";
 
 /** Phông nền chủ đề: cùng bậc thang với phông gốc, đổi khung cảnh hai bên (ghép bằng scripts/bac-thang-compose.mjs, file ở public/bac-thang/nen). */
-const THEMES: { id: string; label: () => string }[] = [
+export const THEMES: { id: string; label: () => string }[] = [
   { id: "mac-dinh", label: () => t`Mặc định (làng quê Bắc Bộ)` },
   { id: "muagat", label: () => t`Đồng quê mùa gặt` },
   { id: "mientay", label: () => t`Miền Tây sông nước` },
@@ -704,18 +724,23 @@ const THEMES: { id: string; label: () => string }[] = [
   { id: "tet", label: () => t`Làng quê ngày Tết` },
 ];
 const THEME_KEY = "family-tree:bac-thang:nen";
-const themeSrc = (
-  L: (typeof LAYOUT)[keyof typeof LAYOUT],
-  theme: string,
-): string =>
-  theme === "mac-dinh" || !THEMES.some((x) => x.id === theme)
-    ? L.src
-    : `/bac-thang/nen/${theme}-${L.src.includes("doc") ? "doc" : "ngang"}.webp`;
+/** Layout đã áp chủ đề: đổi ảnh nền và (nếu ảnh có bảng toạ độ bậc riêng) dùng bảng đó thay cho cách tính của phông gốc. */
+const themedLayout = (L: Layout, theme: string): Layout => {
+  if (theme === "mac-dinh" || !THEMES.some((x) => x.id === theme)) return L;
+  const kind = L.src.includes("doc") ? "doc" : "ngang";
+  const custom = stepPointsFor(theme, kind);
+  return {
+    ...L,
+    src: `/bac-thang/nen/${theme}-${kind}.webp`,
+    adultH: custom?.adultH ?? L.adultH,
+    custom,
+  };
+};
 
 type Placed = LadderSlot & { pos: number };
 
 /** Điểm đầu người (hx, hy) và điểm gắn biển gỗ (px, py), đều theo % khung. Biển nằm phía trên bên phải, chừa chỗ cho chữ. */
-function plaqueGeom(L: (typeof LAYOUT)[keyof typeof LAYOUT], s: Placed) {
+function plaqueGeom(L: Layout, s: Placed) {
   const [x, y] = stepPoint(L, s.pos);
   const above = s.pos % 2 === 0;
   const hx = x * 100;

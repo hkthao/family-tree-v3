@@ -1867,6 +1867,11 @@ msgstr "Ba lần kháng chiến chống quân Nguyên Mông"
 msgid "Bạc"
 msgstr "Bạc"
 
+#. placeholder {0}: i + 1
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bậc {0}"
+msgstr "Bậc {0}"
+
 #: src/components/community/ContributeLinkPanel.tsx
 msgid "Bác Ba, cô Hoa, nhóm Zalo họ…"
 msgstr "Bác Ba, cô Hoa, nhóm Zalo họ…"
@@ -1999,6 +2004,18 @@ msgstr "bấm Chia sẻ để gửi thẳng tấm thiệp (ảnh) sang Zalo/Face
 #: src/components/OtherParentPicker.tsx
 msgid "Bấm chọn người còn lại là cha hoặc mẹ của con (cùng với {focalName})."
 msgstr "Bấm chọn người còn lại là cha hoặc mẹ của con (cùng với {focalName})."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bấm để thêm điểm (tối đa 18), kéo điểm để chỉnh. Đặt điểm vào chỗ bàn chân người đứng."
+msgstr "Bấm để thêm điểm (tối đa 18), kéo điểm để chỉnh. Đặt điểm vào chỗ bàn chân người đứng."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ."
+msgstr "Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ."
+
+#: src/lib/adminScreens.tsx
+msgid "Bấm lên hình nền chủ đề để đánh dấu chỗ từng người đứng trên bậc thang."
+msgstr "Bấm lên hình nền chủ đề để đánh dấu chỗ từng người đứng trên bậc thang."
 
 #: src/pages/Account.tsx
 msgid "Bấm link trong email để hoàn tất."
@@ -2322,6 +2339,10 @@ msgstr "Bản đồ Việt Nam theo tỉnh"
 msgid "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
 msgstr "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bản dọc (điện thoại)"
+msgstr "Bản dọc (điện thoại)"
+
 #: src/pages/clan/ImportGedcom.tsx
 msgid "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
 msgstr "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
@@ -2373,6 +2394,10 @@ msgstr "Bạn muốn nói gì?"
 #: src/features/community-tree/onboarding.ts
 msgid "Bạn muốn tìm ai?"
 msgstr "Bạn muốn tìm ai?"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bản ngang (máy tính)"
+msgstr "Bản ngang (máy tính)"
 
 #: src/pages/KhoeCard.tsx
 msgid "Bạn nhận được một tấm thiệp chúc Tết"
@@ -2766,6 +2791,10 @@ msgstr "Bố / Mẹ"
 msgid "Bỏ ảnh nền"
 msgstr "Bỏ ảnh nền"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bỏ bản lưu thử"
+msgstr "Bỏ bản lưu thử"
+
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/EditPerson.tsx
 msgid "Bỏ bản nháp"
@@ -2802,6 +2831,10 @@ msgstr "Bố cục đã lưu sẽ bị xoá vĩnh viễn."
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Bố cục lưu theo dòng họ, mọi thành viên đều xem được."
 msgstr "Bố cục lưu theo dòng họ, mọi thành viên đều xem được."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bỏ điểm cuối"
+msgstr "Bỏ điểm cuối"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Bỏ điểm uốn"
@@ -5625,6 +5658,10 @@ msgstr "Có một dòng họ đề nghị nối với người trong dòng họ 
 msgid "Có ngày âm?"
 msgstr "Có ngày âm?"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Cỡ người"
+msgstr "Cỡ người"
+
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
 msgstr "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
@@ -6102,6 +6139,10 @@ msgstr "Đã bật thông báo — bạn sẽ nhận nhắc giỗ, sinh nhật, 
 msgid "đã bình luận về {0}"
 msgstr "đã bình luận về {0}"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã bỏ bản lưu thử."
+msgstr "Đã bỏ bản lưu thử."
+
 #: src/pages/clan/MyLineage.tsx
 msgid "Đã bỏ chọn người đại diện"
 msgstr "Đã bỏ chọn người đại diện"
@@ -6290,6 +6331,11 @@ msgstr "Đã đăng"
 #: src/components/BoardPostForm.tsx
 msgid "Đã đăng bài"
 msgstr "Đã đăng bài"
+
+#. placeholder {0}: pts.length
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã đánh dấu {0}/{MAX_STEPS} bậc."
+msgstr "Đã đánh dấu {0}/{MAX_STEPS} bậc."
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Đã đánh dấu đã đọc."
@@ -6719,6 +6765,10 @@ msgstr "Đã lưu thay đổi."
 msgid "Đã lưu thông tin dòng họ"
 msgstr "Đã lưu thông tin dòng họ"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã lưu thử trên máy này. Mở tab Bậc thang, chọn hình nền này để xem."
+msgstr "Đã lưu thử trên máy này. Mở tab Bậc thang, chọn hình nền này để xem."
+
 #: src/pages/Account.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Đã lưu."
@@ -6841,6 +6891,10 @@ msgstr "Đã sao chép link thiệp."
 #: src/components/community/InviteCardDialog.tsx
 msgid "Đã sao chép tin nhắn"
 msgstr "Đã sao chép tin nhắn"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người."
+msgstr "Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người."
 
 #. placeholder {0}: FIELD_LABEL[i.field ?? ""] ?? i.field
 #. placeholder {1}: i.person_name
@@ -8727,6 +8781,11 @@ msgstr "Địa chí xóm ấp từ xưa đến nay, đình làng, chợ, bến �
 #: src/components/BookMetaFields.tsx
 msgid "Địa danh dưới tựa sách"
 msgstr "Địa danh dưới tựa sách"
+
+#: src/lib/adminScreens.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Điểm đặt người trên bậc thang"
+msgstr "Điểm đặt người trên bậc thang"
 
 #: src/lib/clanFeatures.ts
 msgid "Diễn đàn/bảng tin nội bộ dòng họ."
@@ -11058,6 +11117,7 @@ msgid "Hình minh hoạ"
 msgstr "Hình minh hoạ"
 
 #: src/components/ClanThemeFields.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/ThemeImages.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Hình nền"
@@ -11983,6 +12043,7 @@ msgid "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy
 msgstr "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
 
 #: src/components/community/InviteCardDialog.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 msgid "Khổ ảnh"
 msgstr "Khổ ảnh"
 
@@ -14317,6 +14378,10 @@ msgstr "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
 #: src/pages/clan/Settings.tsx
 msgid "Lưu thay đổi"
 msgstr "Lưu thay đổi"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Lưu thử trên máy này"
+msgstr "Lưu thử trên máy này"
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Lưu trữ"
@@ -18076,6 +18141,10 @@ msgstr "Sao chép thành người mới"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Sao chép tin nhắn"
 msgstr "Sao chép tin nhắn"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Sao chép toạ độ"
+msgstr "Sao chép toạ độ"
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Sắp hết hạn"
@@ -22626,6 +22695,7 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
@@ -22678,6 +22748,10 @@ msgstr "Tuỳ chọn cây"
 #: src/pages/clan/Branches.tsx
 msgid "Tuỳ chọn chi"
 msgstr "Tuỳ chọn chi"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Tuỳ chọn điểm đặt người"
+msgstr "Tuỳ chọn điểm đặt người"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Tuỳ chọn dòng thời gian"

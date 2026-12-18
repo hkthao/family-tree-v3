@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import {
   IconBell,
   IconBuildings,
+  IconLayers,
   IconMail,
   IconMapPin,
   IconMicrophone,
@@ -125,6 +126,14 @@ export const ADMIN_SCREENS: AdminScreen[] = lazyMessages([
     icon: <IconSparkles className={ic} />,
     area: "settings",
     legacyTab: "themes",
+  },
+  {
+    slug: "diem-bac-thang",
+    label: msg`Điểm đặt người trên bậc thang`,
+    description: msg`Bấm lên hình nền chủ đề để đánh dấu chỗ từng người đứng trên bậc thang.`,
+    icon: <IconLayers className={ic} />,
+    area: "settings",
+    legacyTab: "ladder_points",
   },
   {
     slug: "danh-muc-dia-gioi",

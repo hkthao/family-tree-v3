@@ -55,6 +55,7 @@ const AdminDanhMucDiaGioi = lazy(
   () => import("@/pages/admin/DanhMucDiaGioiPage"),
 );
 const AdminPodcast = lazy(() => import("@/pages/admin/PodcastPage"));
+const AdminDiemBacThang = lazy(() => import("@/pages/admin/BacThangDiemPage"));
 const AdminLegacyRedirect = lazy(() => import("@/pages/admin/LegacyRedirect"));
 const AnnouncementDetail = lazy(() => import("@/pages/AnnouncementDetail"));
 const Announcements = lazy(() => import("@/pages/Announcements"));
@@ -155,7 +156,10 @@ export default function App() {
             khách chưa đăng nhập từ /clans/:id sang đây. */}
               <Route path="/xem/clans/:clanId/*" element={<ClanSiteRoot />} />
               {/* Đại gia phả bản CHỈ XEM: mở cho mọi người, không qua cổng DaiGiaPhaGate. */}
-              <Route path="/xem/dai-gia-pha/*" element={<CommunityShareRoot />} />
+              <Route
+                path="/xem/dai-gia-pha/*"
+                element={<CommunityShareRoot />}
+              />
               {/* Đích của nút "Xem thử" bên landing — tự phân giải dòng họ mẫu
             để trang tĩnh không phải hard-code UUID. */}
               <Route path="/xem/demo" element={<DemoRedirect />} />
@@ -400,7 +404,9 @@ export default function App() {
                 />
                 <Route
                   path="merge"
-                  element={<Navigate to="../people?panel=merge-persons" replace />}
+                  element={
+                    <Navigate to="../people?panel=merge-persons" replace />
+                  }
                 />
                 <Route
                   path="audit"
@@ -598,6 +604,14 @@ export default function App() {
                 element={
                   <RequireAuth>
                     <AdminDanhMucDiaGioi />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/admin/diem-bac-thang"
+                element={
+                  <RequireAuth>
+                    <AdminDiemBacThang />
                   </RequireAuth>
                 }
               />
