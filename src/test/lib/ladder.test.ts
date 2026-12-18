@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildLadder,
+  defaultLadderSide,
   isMidLineTop,
   estimateBirthYears,
   monotoneNonIncreasing,
@@ -191,18 +192,77 @@ describe("bậc thang tổ tông", () => {
   });
 });
 
-describe("isMidLineTop — bậc trên cùng không phải lúc nào cũng là Thuỷ tổ", () => {
+describe("isMidLineTop — chỉ người đầu dòng mới là Thuỷ tổ", () => {
   const p = (generation: number | null) =>
     ({ generation }) as Parameters<typeof isMidLineTop>[0]["person"];
 
-  it("còn tổ tiên phía trên hoặc đời lớn hơn 1 thì không gọi là Thuỷ tổ", () => {
-    expect(isMidLineTop({ index: 0, person: p(8), moreAbove: true }, 0)).toBe(true);
-    expect(isMidLineTop({ index: 0, person: p(8) }, 0)).toBe(true);
+  it("còn tổ tiên phía trên, hoặc đời lớn hơn 1, thì gọi là Tiên tổ", () => {
+    expect(isMidLineTop({ index: 0, person: p(8), moreAbove: true }, 0)).toBe(
+      true,
+    );
+    expect(isMidLineTop({ index: 0, person: p(8), top: true }, 0)).toBe(true);
+    expect(isMidLineTop({ index: -3, person: p(5) }, 0)).toBe(true);
   });
 
-  it("đời 1, chưa ghi đời, hoặc bậc khác thì giữ nhãn cũ", () => {
-    expect(isMidLineTop({ index: 0, person: p(1) }, 0)).toBe(false);
-    expect(isMidLineTop({ index: 0, person: p(null) }, 0)).toBe(false);
+  it("người đầu dòng đời 1 hoặc chưa ghi đời, và bậc dưới, giữ nhãn cũ", () => {
+    expect(isMidLineTop({ index: -7, person: p(1), top: true }, 0)).toBe(false);
+    expect(isMidLineTop({ index: 0, person: p(null), top: true }, 0)).toBe(
+      false,
+    );
     expect(isMidLineTop({ index: 1, person: p(8) }, 0)).toBe(false);
+  });
+});
+
+describe("bậc thang lấy hết đời lên trên", () => {
+  // d1 → d2 → … → d20, mỗi đời một con trai.
+  const persons = Array.from({ length: 20 }, (_, i) =>
+    P(`d${i + 1}`, "M", null, i ? `f${i}` : null, { generation: i + 1 }),
+  );
+  const idx = buildRelationsIndex(
+    persons,
+    Array.from({ length: 19 }, (_, i) => F(`f${i + 1}`, `d${i + 1}`, null)),
+  );
+  const people = (id: string) =>
+    buildLadder(idx, id, "noi").filter((x) => x.person);
+
+  it("đời 17 thấy tới đời 1, phần con cháu nhường chỗ", () => {
+    const l = people("d17");
+    expect(l[0].person?.id).toBe("d1");
+    expect(l[0].top).toBe(true);
+    expect(l).toHaveLength(18); // 16 tổ tiên + bản thân + 1 con
+  });
+
+  it("quá 17 đời thì giữ 17 đời gần nhất và đánh dấu còn nữa", () => {
+    const l = people("d20");
+    expect(l[0].person?.id).toBe("d3");
+    expect(l[0].moreAbove).toBe(true);
+    expect(l).toHaveLength(18);
+  });
+});
+
+describe("cha mẹ theo giới tính, không theo ô chồng / vợ", () => {
+  const persons = [
+    P("ongngoai", "M", "1949", null),
+    P("me", "F", "1979", "f1"),
+    P("cha", "M", null, null),
+    P("con", "F", "2012", "f2", { is_living: true }),
+  ];
+  // Mẹ bị lưu ở ô chồng, cha ở ô vợ.
+  const idx = buildRelationsIndex(persons, [
+    F("f1", "ongngoai", null),
+    F("f2", "me", "cha"),
+  ]);
+  const at = (side: "noi" | "ngoai", i: number) =>
+    buildLadder(idx, "con", side)[i].person?.id;
+
+  it("bên nội lấy người nam làm cha, bên ngoại lấy người nữ làm mẹ", () => {
+    expect(at("noi", 8)).toBe("cha");
+    expect(at("ngoai", 8)).toBe("me");
+    expect(at("ngoai", 7)).toBe("ongngoai");
+  });
+
+  it("phía cha không có ông bà thì mặc định xem theo mẹ", () => {
+    expect(defaultLadderSide(idx, "con")).toBe("ngoai");
+    expect(defaultLadderSide(idx, "me")).toBe("noi");
   });
 });

@@ -29,6 +29,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   buildLadder,
   FACES_LEFT,
+  defaultLadderSide,
   isMidLineTop,
   ladderLabel,
   LADDER_SIZE,
@@ -131,7 +132,13 @@ function stepPoint(L: Layout, slot: number): [number, number] {
 export function BacThangContent() {
   const { clan, idx, options, focal, isLoading, error, params, setParam } =
     usePersonFocus("youngest");
-  const side: LadderSide = params.get("s") === "ngoai" ? "ngoai" : "noi";
+  const picked = params.get("s");
+  const side: LadderSide =
+    picked === "ngoai" || picked === "noi"
+      ? picked
+      : idx && focal
+        ? defaultLadderSide(idx, focal.id)
+        : "noi";
   if (effectiveRole(clan) === null)
     return <Navigate to={`/clans/${clan.id}`} replace />;
   return (
@@ -153,7 +160,7 @@ export function BacThangContent() {
           options={options}
           side={side}
           onPick={(id) => setParam("p", id)}
-          onSide={(sd) => setParam("s", sd === "noi" ? null : sd)}
+          onSide={(sd) => setParam("s", sd)}
           genOffset={clan.generation_offset ?? 0}
         />
       )}
@@ -281,7 +288,7 @@ export function LadderView({
       {slots.some((x) => x.moreAbove) && (
         <p className="text-xs text-muted-foreground">
           <Trans>
-            Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ
+            Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ
             tiên cao hơn nữa — chọn người đó để xem tiếp lên trên.
           </Trans>
         </p>
@@ -391,8 +398,8 @@ function Scene({
   // Người đang rê chuột (hoặc chạm): hình được tô viền, biển và đường nối sáng lên.
   const [hot, setHot] = useState<number | null>(null);
   const shown: Placed[] = slots
-    .slice(0, LADDER_SIZE)
     .filter((x) => !x.empty)
+    .slice(0, LADDER_SIZE)
     .map((x, pos) => ({ ...x, pos }));
   const wrap = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);

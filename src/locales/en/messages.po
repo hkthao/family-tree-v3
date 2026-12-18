@@ -1896,8 +1896,8 @@ msgid "Bậc thang các đời từ người đang chọn — xem tổ tiên đi
 msgstr "Generation ladder from the selected person — ancestors going up, descendants going down."
 
 #: src/pages/clan/BacThang.tsx
-msgid "Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
-msgstr "The ladder shows only the 9 nearest generations of ancestors. A ▲ marks someone with more ancestors above — select that person to continue upward."
+msgid "Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
+msgstr "The ladder shows up to 17 generations of ancestors. ▲ marks a person with even older ancestors — select them to continue upwards."
 
 #. placeholder {0}: focal.full_name
 #: src/pages/clan/BacThang.tsx

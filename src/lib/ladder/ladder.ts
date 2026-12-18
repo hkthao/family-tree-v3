@@ -400,14 +400,17 @@ export interface LadderSlot {
   empty: boolean;
   /** Người này còn tổ tiên cao hơn nhưng bậc thang không đủ chỗ (chỉ đặt ở người trên cùng). */
   moreAbove?: boolean;
+  /** Người trên cùng và không còn cha / mẹ nào ghi phía trên. */
+  top?: boolean;
 }
 
-const UP_KEYS = 9; // thuỷ tổ … cha
+/** Số đời tổ tiên tối đa trên bậc thang: cả 18 bậc trừ bậc của chính người đang chọn. */
+const UP_KEYS = LADDER_SIZE - 1;
 
 /** Nhãn bậc: index 0 = Thuỷ tổ … 8 = Cha / Mẹ, 9 = Bản thân, 10 = Con … 17 = Nhĩ tôn. */
 export function ladderLabel(index: number, side: LadderSide): string {
   const ngoai = side === "ngoai";
-  switch (index) {
+  switch (Math.max(0, index)) {
     case 0:
       return t`Thuỷ tổ`;
     case 1:
@@ -448,16 +451,41 @@ export function ladderLabel(index: number, side: LadderSide): string {
 }
 
 /**
- * Bậc trên cùng chỉ là "Thuỷ tổ" khi người đó thật sự ở đầu dòng: không còn cha ghi phía trên và đang là đời 1
- * (hoặc chưa ghi số đời). Họ nhiều đời thì bậc trên cùng chỉ là đời thứ 9 tính ngược lên, gọi là "Tiên tổ".
+ * Từ đời tổ tiên thứ 9 trở lên (chỉ số ≤ 0) chỉ người thật sự ở đầu dòng mới là "Thuỷ tổ": không còn cha ghi phía trên
+ * và đang là đời 1 (hoặc chưa ghi số đời). Những người còn lại gọi là "Tiên tổ".
  */
 export function isMidLineTop(
-  slot: Pick<LadderSlot, "index" | "person" | "moreAbove">,
+  slot: Pick<LadderSlot, "index" | "person" | "moreAbove" | "top">,
   genOffset: number,
 ): boolean {
-  if (slot.index !== 0 || !slot.person) return false;
+  if (slot.index > 0 || !slot.person) return false;
   const gen = slot.person.generation;
-  return !!slot.moreAbove || (gen != null && gen - genOffset > 1);
+  return !slot.top || (gen != null && gen - genOffset > 1);
+}
+
+/**
+ * Cha, mẹ theo GIỚI TÍNH chứ không theo ô "chồng / vợ" của gia đình: dữ liệu nhập tay đôi khi để con gái dòng họ ở ô chồng
+ * (chồng ở ô vợ), lấy theo ô thì mẹ bị gọi là "Cha".
+ */
+function bloodParents(idx: RelationsIndex, id: string) {
+  const { father, mother } = parentsOf(idx, id);
+  const swapped =
+    (father?.gender === "F" && mother?.gender !== "F") ||
+    (mother?.gender === "M" && father?.gender !== "M");
+  return swapped ? { father: mother, mother: father } : { father, mother };
+}
+
+/**
+ * Bên mặc định khi người xem chưa chọn: theo cha; nhưng nếu phía cha không ghi ông bà mà phía mẹ có (con gái dòng họ,
+ * con mang họ mẹ) thì theo mẹ, để thấy được dòng tổ tiên của họ.
+ */
+export function defaultLadderSide(
+  idx: RelationsIndex,
+  selfId: string,
+): LadderSide {
+  const { father, mother } = bloodParents(idx, selfId);
+  if (father && bloodParents(idx, father.id).father) return "noi";
+  return mother && bloodParents(idx, mother.id).father ? "ngoai" : "noi";
 }
 
 /** Hình bóng mờ mặc định cho bậc chưa có người. */
@@ -489,13 +517,13 @@ function ancestorChain(
 ): RelPerson[] {
   const chain: RelPerson[] = [];
   const seen = new Set([selfId]);
-  const { father, mother } = parentsOf(idx, selfId);
+  const { father, mother } = bloodParents(idx, selfId);
   let cur: RelPerson | null = side === "ngoai" ? mother : father;
   while (cur && chain.length < UP_KEYS && !seen.has(cur.id)) {
     chain.push(cur);
     seen.add(cur.id);
     // ngoại: mẹ → ông ngoại (cha của mẹ) → dòng cha; nội: dòng cha
-    cur = parentsOf(idx, cur.id).father;
+    cur = bloodParents(idx, cur.id).father;
   }
   return chain;
 }
@@ -537,29 +565,34 @@ export function buildLadder(
   nowYear = new Date().getFullYear(),
 ): LadderSlot[] {
   const self = idx.byId.get(selfId);
-  const chain: (RelPerson | null)[] = Array(LADDER_SIZE).fill(null);
+  const up = self ? ancestorChain(idx, selfId, side) : []; // up[0] = cha (hoặc mẹ)
+  // Lấy hết đời lên trên. Quá 9 đời thì thêm bậc phía trên (chỉ số âm), phần con cháu nhường chỗ (tổng vẫn ≤ 18 người).
+  const extra = Math.max(0, up.length - LADDER_UP);
+  const chain: (RelPerson | null)[] = Array(extra + LADDER_SIZE).fill(null);
   if (self) {
-    chain[LADDER_UP] = self;
-    const up = ancestorChain(idx, selfId, side); // up[0] = cha (hoặc mẹ)
-    up.forEach((p, i) => (chain[LADDER_UP - 1 - i] = p));
+    chain[extra + LADDER_UP] = self;
+    up.forEach((p, i) => (chain[extra + LADDER_UP - 1 - i] = p));
+    const down = Math.min(LADDER_DOWN, LADDER_SIZE - 1 - up.length);
     let cur: RelPerson | null = self;
-    for (let i = 0; i < LADDER_DOWN && cur; i++) {
+    for (let i = 0; i < down && cur; i++) {
       cur = firstChild(idx, cur.id);
-      if (cur) chain[LADDER_UP + 1 + i] = cur;
+      if (cur) chain[extra + LADDER_UP + 1 + i] = cur;
     }
   }
-  const topAnc = chain.find((x, i) => i < LADDER_UP && x);
-  const moreAbove = !!topAnc && !!parentsOf(idx, topAnc.id).father;
+  const topAnc = up[up.length - 1];
+  const moreAbove = !!topAnc && !!bloodParents(idx, topAnc.id).father;
   const births = estimateBirthYears(idx, nowYear);
   // Tuổi dùng để chọn hình: không để người cha trông trẻ hơn con (vua chúa mất sớm, con sống thọ). Ép dãy tuổi theo
   // thế hệ không tăng khi đi xuống (cụ ≥ ông ≥ cha ≥ ... ) bằng cách gộp các bậc vi phạm về trung bình.
-  const rawAges = chain.map((person, index) => {
+  const rawAges = chain.map((person, at) => {
+    const index = at - extra;
     if (!person) return null;
     const age = ladderAge(person, births.get(person.id), nowYear);
     return age ?? Math.max(0, 35 + (LADDER_UP - index) * GENERATION_YEARS);
   });
   const visualAges = monotoneNonIncreasing(rawAges);
-  const slots = chain.map((person, index): LadderSlot => {
+  const slots = chain.map((person, at): LadderSlot => {
+    const index = at - extra;
     if (!person)
       return {
         index,
@@ -585,20 +618,27 @@ export function buildLadder(
     const b = births.get(person.id);
     const age = ladderAge(person, b, nowYear);
     // Không có năm sinh (cũng không ước tính được): đoán theo bậc, 27 năm mỗi đời quanh bản thân (35 tuổi).
-    const a = visualAges[index] ?? 0;
+    const a = visualAges[at] ?? 0;
     return {
       index,
       person,
       birthYear: b?.year ?? null,
       estimated: !!b?.estimated || !b,
       age: age,
-      sprite: pickSprite(person.gender, a, b?.year ?? null, index, {
-        role: person.role,
-        occupation: person.occupation,
-      }),
+      sprite: pickSprite(
+        person.gender,
+        a,
+        b?.year ?? null,
+        Math.max(0, index),
+        {
+          role: person.role,
+          occupation: person.occupation,
+        },
+      ),
       scale: spriteScale(a),
       empty: false,
       moreAbove: moreAbove && person === topAnc ? true : undefined,
+      top: !moreAbove && person === topAnc ? true : undefined,
     };
   });
   // Hai bậc liền kề không dùng cùng một hình: đổi sang hình khác cùng giới trong nhóm cụ ông / cụ bà.

@@ -1896,8 +1896,8 @@ msgid "Bậc thang các đời từ người đang chọn — xem tổ tiên đi
 msgstr "Bậc thang các đời từ người đang chọn — xem tổ tiên đi lên và con cháu đi xuống."
 
 #: src/pages/clan/BacThang.tsx
-msgid "Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
-msgstr "Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
+msgid "Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
+msgstr "Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
 
 #. placeholder {0}: focal.full_name
 #: src/pages/clan/BacThang.tsx
