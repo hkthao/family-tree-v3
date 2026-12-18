@@ -4,10 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import {
   IconCopy,
-  IconDownload,
   IconLayers,
   IconMaximize,
   IconPencil,
+  IconTrash,
   IconPlus,
   IconUpload,
   IconUser,
@@ -103,20 +103,20 @@ export default function BacThangDiemPage() {
   };
 
   const [paste, setPaste] = useState("");
-  /** Nạp toạ độ dán vào lên hình để xem trước và chỉnh; chưa ghi gì lên máy chủ cho đến khi bấm Lưu. */
-  const applyPaste = () => {
-    const r = parsePastedCoords(paste, size);
-    if (!r) {
-      toast.error(t`Không đọc được toạ độ. Dán nguyên nội dung đã sao chép.`);
-      return;
-    }
-    const th =
-      r.theme && THEMES.some((x) => x.id === r.theme) ? r.theme : theme;
+  /**
+   * Dán / sửa toạ độ là nạp ngay lên hình để xem và chỉnh; chưa ghi gì lên máy chủ cho đến khi bấm Lưu. Nội dung chưa
+   * đọc được thì giữ nguyên các điểm đang có và báo ngay dưới ô.
+   */
+  const applyPaste = (text: string) => {
+    setPaste(text);
+    const r = parsePastedCoords(text, size);
+    if (!r) return;
+    // Luôn nạp vào hình nền đang chọn: thường là mượn toạ độ của chủ đề khác làm điểm bắt đầu, nên tên chủ đề ghi
+    // trong đoạn dán không được kéo trang sang hình đó.
     const k = r.kind ?? kind;
     const target = SIZE[k];
     const fx = target[0] / r.value.size[0];
     const fy = target[1] / r.value.size[1];
-    setTheme(th);
     setKind(k);
     setSize(target);
     setPts(
@@ -293,6 +293,9 @@ export default function BacThangDiemPage() {
           >
             <IconPencil className="h-5 w-5" />
           </button>
+          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border bg-background/90 px-3 py-1 text-sm font-semibold tabular-nums shadow">
+            {t`Đã chấm ${pts.length}/${MAX_STEPS}`}
+          </span>
           <div className="absolute bottom-2 right-2 z-10 flex flex-col gap-2">
             <button
               type="button"
@@ -439,22 +442,32 @@ export default function BacThangDiemPage() {
               id="diem-paste"
               icon={<IconCopy className="h-4 w-4" />}
               value={paste}
-              onChange={(e) => setPaste(e.target.value)}
+              onChange={(e) => applyPaste(e.target.value)}
               rows={3}
               maxRows={6}
               placeholder={t`Dán toạ độ đã sao chép vào đây`}
               className="text-sm"
             />
-            <Button
-              variant="outline"
-              className="w-full"
-              disabled={!paste.trim()}
-              onClick={applyPaste}
-            >
-              <IconDownload className="h-4 w-4" />
-              {t`Xem trước`}
-            </Button>
+            {paste.trim() && !parsePastedCoords(paste, size) && (
+              <p className="text-sm text-destructive">
+                {t`Không đọc được toạ độ. Dán nguyên nội dung đã sao chép.`}
+              </p>
+            )}
           </div>
+          {/* Chỉ xoá trên màn hình; toạ độ đã lưu trên máy chủ giữ nguyên cho đến khi chấm lại và bấm Lưu. */}
+          <Button
+            variant="outline"
+            className="w-full"
+            disabled={pts.length === 0}
+            onClick={() => {
+              setPts([]);
+              setSel(null);
+              setPaste("");
+            }}
+          >
+            <IconTrash className="h-4 w-4" />
+            {t`Xoá hết chấm`}
+          </Button>
         </div>
       </FilterDrawer>
     </AdminShell>

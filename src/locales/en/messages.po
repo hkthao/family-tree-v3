@@ -6203,6 +6203,11 @@ msgstr "Role updated."
 msgid "Đã cập nhật."
 msgstr "Updated."
 
+#. placeholder {0}: pts.length
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã chấm {0}/{MAX_STEPS}"
+msgstr "Marked {0}/{MAX_STEPS}"
+
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/ShareTreeButton.tsx
@@ -24152,10 +24157,6 @@ msgstr "View the related person's page →"
 msgid "Xem trên cây"
 msgstr "View on the tree"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Xem trước"
-msgstr "Preview"
-
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."
 msgstr "View and explore the tree across generations."
@@ -24374,6 +24375,10 @@ msgstr "Delete this feedback?"
 #: src/pages/clan/ShareHub.tsx
 msgid "Xoá hẳn"
 msgstr "Delete permanently"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Xoá hết chấm"
+msgstr "Clear all dots"
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xoá hiện vật 3D này?"

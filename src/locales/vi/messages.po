@@ -6203,6 +6203,11 @@ msgstr "Đã cập nhật vai trò."
 msgid "Đã cập nhật."
 msgstr "Đã cập nhật."
 
+#. placeholder {0}: pts.length
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã chấm {0}/{MAX_STEPS}"
+msgstr "Đã chấm {0}/{MAX_STEPS}"
+
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/ShareTreeButton.tsx
@@ -24152,10 +24157,6 @@ msgstr "Xem trang người liên quan →"
 msgid "Xem trên cây"
 msgstr "Xem trên cây"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Xem trước"
-msgstr "Xem trước"
-
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."
 msgstr "Xem và khám phá cây các đời."
@@ -24374,6 +24375,10 @@ msgstr "Xoá góp ý này?"
 #: src/pages/clan/ShareHub.tsx
 msgid "Xoá hẳn"
 msgstr "Xoá hẳn"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Xoá hết chấm"
+msgstr "Xoá hết chấm"
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xoá hiện vật 3D này?"
