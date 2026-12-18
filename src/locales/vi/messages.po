@@ -21129,6 +21129,10 @@ msgstr "Tiến độ hoàn thiện"
 msgid "Tiến độ hoàn thiện gia phả"
 msgstr "Tiến độ hoàn thiện gia phả"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Tiên tổ"
+msgstr "Tiên tổ"
+
 #: src/lib/relations.ts
 msgid "Tiên tổ ({level} đời trên)"
 msgstr "Tiên tổ ({level} đời trên)"

@@ -21129,6 +21129,10 @@ msgstr "Completion progress"
 msgid "Tiến độ hoàn thiện gia phả"
 msgstr "Family tree completion progress"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Tiên tổ"
+msgstr "Ancestor"
+
 #: src/lib/relations.ts
 msgid "Tiên tổ ({level} đời trên)"
 msgstr "Ancestor ({level} generations up)"

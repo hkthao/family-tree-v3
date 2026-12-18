@@ -29,6 +29,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   buildLadder,
   FACES_LEFT,
+  isMidLineTop,
   ladderLabel,
   LADDER_SIZE,
   type LadderSide,
@@ -588,7 +589,7 @@ function Scene({
             aria-hidden
           >
             {shown.map((s) => {
-              const g = plaqueGeom(L, s);
+              const g = plaqueGeom(L, s, zoom);
               return (
                 <path
                   key={s.index}
@@ -605,7 +606,7 @@ function Scene({
             })}
           </svg>
           {shown.map((s) => {
-            const g = plaqueGeom(L, s);
+            const g = plaqueGeom(L, s, zoom);
             return (
               <div
                 key={`l${s.index}`}
@@ -759,11 +760,15 @@ const themedLayout = (
 type Placed = LadderSlot & { pos: number };
 
 /** Điểm đầu người (hx, hy) và điểm gắn biển gỗ (px, py), đều theo % khung. Biển nằm phía trên bên phải, chừa chỗ cho chữ. */
-function plaqueGeom(L: Layout, s: Placed) {
+function plaqueGeom(L: Layout, s: Placed, zoom: number) {
   const [x, y] = stepPoint(L, s.pos);
   const above = s.pos % 2 === 0;
   const hx = x * 100;
-  const [dx, dy] = L.offset;
+  // Biển tên giữ cỡ chữ gần như cố định khi phóng to, nên độ lệch (tính theo % khung) phải chia cho mức phóng;
+  // không thì khung nở ra là biển trôi xa khỏi người.
+  const dx = L.offset[0] / zoom;
+  const dy = L.offset[1] / zoom;
+  const plaqueW = L.plaqueW / zoom;
   // Xen kẽ: bậc chẵn đặt biển trên đầu (lên-phải), bậc lẻ đặt dưới chân (xuống-trái). Cả hai dùng cùng độ lệch
   // nên mọi đường nối song song, cùng một độ dốc.
   if (above) {
@@ -773,7 +778,7 @@ function plaqueGeom(L: Layout, s: Placed) {
       hx,
       hy,
       // Kẹp vào khung: biển (rộng tối đa plaqueW %) không tràn mép phải.
-      px: Math.min(hx + dx, 99 - L.plaqueW),
+      px: Math.min(hx + dx, 99 - plaqueW),
       py: hy - dy,
     };
   }
@@ -783,8 +788,8 @@ function plaqueGeom(L: Layout, s: Placed) {
     above,
     hx,
     hy,
-    px: Math.max(hx - dx, 1 + L.plaqueW),
-    py: hy + dy + L.belowExtra, // thêm khoảng cách để biển dưới chân không đè lên hình
+    px: Math.max(hx - dx, 1 + plaqueW),
+    py: hy + dy + L.belowExtra / zoom, // thêm khoảng cách để biển dưới chân không đè lên hình
   };
 }
 
@@ -812,7 +817,9 @@ function Plaque({
       ? slot.person?.gender === "F"
         ? t`Con gái`
         : t`Con trai`
-      : ladderLabel(slot.index, side);
+      : isMidLineTop(slot, genOffset)
+        ? t`Tiên tổ`
+        : ladderLabel(slot.index, side);
   const gen = slot.person?.generation;
   const name = slot.person?.full_name ?? t`Chưa rõ`;
   const genText = gen != null ? t`Đời ${gen - genOffset}` : "";

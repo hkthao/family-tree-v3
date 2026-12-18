@@ -447,6 +447,19 @@ export function ladderLabel(index: number, side: LadderSide): string {
   }
 }
 
+/**
+ * Bậc trên cùng chỉ là "Thuỷ tổ" khi người đó thật sự ở đầu dòng: không còn cha ghi phía trên và đang là đời 1
+ * (hoặc chưa ghi số đời). Họ nhiều đời thì bậc trên cùng chỉ là đời thứ 9 tính ngược lên, gọi là "Tiên tổ".
+ */
+export function isMidLineTop(
+  slot: Pick<LadderSlot, "index" | "person" | "moreAbove">,
+  genOffset: number,
+): boolean {
+  if (slot.index !== 0 || !slot.person) return false;
+  const gen = slot.person.generation;
+  return !!slot.moreAbove || (gen != null && gen - genOffset > 1);
+}
+
 /** Hình bóng mờ mặc định cho bậc chưa có người. */
 const EMPTY_SPRITE = [
   "to-nam-1",

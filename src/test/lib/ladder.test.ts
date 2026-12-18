@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildLadder,
+  isMidLineTop,
   estimateBirthYears,
   monotoneNonIncreasing,
   pickSprite,
@@ -187,5 +188,21 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("F", 80, 1940, 0)).toBe("to-nu-3");
     expect(pickSprite("F", 22, 2000, 1)).toBe("thanh-nien-nu-hai");
     expect(pickSprite("F", 1, 1700, 0)).toBe("be-gai-co");
+  });
+});
+
+describe("isMidLineTop — bậc trên cùng không phải lúc nào cũng là Thuỷ tổ", () => {
+  const p = (generation: number | null) =>
+    ({ generation }) as Parameters<typeof isMidLineTop>[0]["person"];
+
+  it("còn tổ tiên phía trên hoặc đời lớn hơn 1 thì không gọi là Thuỷ tổ", () => {
+    expect(isMidLineTop({ index: 0, person: p(8), moreAbove: true }, 0)).toBe(true);
+    expect(isMidLineTop({ index: 0, person: p(8) }, 0)).toBe(true);
+  });
+
+  it("đời 1, chưa ghi đời, hoặc bậc khác thì giữ nhãn cũ", () => {
+    expect(isMidLineTop({ index: 0, person: p(1) }, 0)).toBe(false);
+    expect(isMidLineTop({ index: 0, person: p(null) }, 0)).toBe(false);
+    expect(isMidLineTop({ index: 1, person: p(8) }, 0)).toBe(false);
   });
 });
