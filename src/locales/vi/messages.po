@@ -17080,6 +17080,10 @@ msgstr "Nhưng tôn"
 msgid "Niên hiệu"
 msgstr "Niên hiệu"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Noel"
+msgstr "Noel"
+
 #: src/components/PersonFactsCard.tsx
 #: src/components/RestingPlaceArticle.tsx
 msgid "Nơi"
@@ -17448,6 +17452,7 @@ msgid "Ông bà, cha mẹ, con cháu cùng quây quần một nhà."
 msgstr "Ông bà, cha mẹ, con cháu cùng quây quần một nhà."
 
 #: src/lib/festivals.ts
+#: src/pages/clan/BacThang.tsx
 msgid "Ông Công Ông Táo"
 msgstr "Ông Công Ông Táo"
 
@@ -23626,6 +23631,10 @@ msgstr "Vòng vàng"
 #: src/lib/festivals.ts
 msgid "Vu Lan · Rằm tháng Bảy"
 msgstr "Vu Lan · Rằm tháng Bảy"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Vu Lan báo hiếu"
+msgstr "Vu Lan báo hiếu"
 
 #: src/lib/personRoleText.ts
 msgid "Vua"

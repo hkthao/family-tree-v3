@@ -734,6 +734,9 @@ export const THEMES: { id: string; label: () => string }[] = [
   { id: "bien", label: () => t`Làng chài miền Trung` },
   { id: "hue", label: () => t`Cố đô Huế` },
   { id: "tet", label: () => t`Làng quê ngày Tết` },
+  { id: "noel", label: () => t`Noel` },
+  { id: "ongtao", label: () => t`Ông Công Ông Táo` },
+  { id: "vulan", label: () => t`Vu Lan báo hiếu` },
 ];
 const THEME_KEY = "family-tree:bac-thang:nen";
 /** Layout đã áp chủ đề: đổi ảnh nền và (nếu ảnh có bảng toạ độ bậc riêng) dùng bảng đó thay cho cách tính của phông gốc. */
