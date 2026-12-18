@@ -8,6 +8,7 @@ import {
   IconLayers,
   IconMaximize,
   IconPencil,
+  IconPlus,
   IconUpload,
   IconUser,
 } from "@/components/icons";
@@ -38,6 +39,7 @@ const SIZE: Record<Kind, [number, number]> = {
   ngang: [2000, 1125],
 };
 const MAX_STEPS = 18;
+const MAX_ZOOM = 4;
 /** Cỡ người lớn mặc định của phông gốc (% chiều cao khung). */
 const DEFAULT_ADULT: Record<Kind, number> = { doc: 13, ngang: 20 };
 
@@ -64,6 +66,9 @@ export default function BacThangDiemPage() {
   );
   const [opts, setOpts] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  /** Phóng to để chấm cho dễ (nhất là trên điện thoại). Khung ảnh to ra thật, toạ độ vẫn tính theo tỉ lệ trên khung nên không lệch. */
+  const [zoom, setZoom] = useState(1);
   const drag = useRef<number | null>(null);
   const moved = useRef(false);
   const [sel, setSel] = useState<number | null>(null);
@@ -126,6 +131,20 @@ export default function BacThangDiemPage() {
     );
   };
 
+  const changeZoom = (next: number) => {
+    const el = scroller.current;
+    const z = Math.min(MAX_ZOOM, Math.max(1, next));
+    if (!el || z === zoom) return;
+    // Giữ nguyên chỗ đang nhìn ở giữa khung.
+    const cx = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
+    const cy = (el.scrollTop + el.clientHeight / 2) / el.scrollHeight;
+    setZoom(z);
+    requestAnimationFrame(() => {
+      el.scrollLeft = cx * el.scrollWidth - el.clientWidth / 2;
+      el.scrollTop = cy * el.scrollHeight - el.clientHeight / 2;
+    });
+  };
+
   const value: StepPoints = useMemo(
     () => ({ size, points: pts, adultH: adult / 100 }),
     [size, pts, adult],
@@ -139,43 +158,126 @@ export default function BacThangDiemPage() {
       description={t`Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ.`}
     >
       <div className="space-y-2">
+        {/* Khung ngoài giữ nguyên chỗ cho các nút nổi; khung trong cuộn được khi phóng to. */}
         <div
-          ref={box}
-          className="relative mx-auto max-w-5xl cursor-crosshair touch-none select-none overflow-hidden rounded-xl border"
+          className="relative mx-auto max-w-5xl"
           // Vừa khít màn hình (không phải cuộn để đánh dấu): ảnh dọc thì hẹp lại theo chiều cao khung nhìn.
           style={{
-            aspectRatio: `${size[0]} / ${size[1]}`,
             width: `min(100%, calc((100dvh - 8rem) * ${size[0] / size[1]}))`,
           }}
-          onClick={(e) => {
-            if (moved.current) return;
-            const p = toImg(e);
-            if (!p) return;
-            if (sel !== null) {
-              setSel(null); // bấm ra ngoài: bỏ chọn
-              return;
-            }
-            if (pts.length < MAX_STEPS) setPts([...pts, p]);
-          }}
-          onPointerMove={(e) => {
-            if (drag.current === null) return;
-            const p = toImg(e);
-            if (!p) return;
-            moved.current = true;
-            const i = drag.current;
-            setPts((cur) => cur.map((q, j) => (j === i ? p : q)));
-          }}
-          onPointerUp={() => {
-            drag.current = null;
-            setTimeout(() => (moved.current = false), 0);
-          }}
         >
-          <img
-            src={`/bac-thang/nen/${theme}-${kind}.webp`}
-            alt=""
-            className="pointer-events-none block h-full w-full"
-            draggable={false}
-          />
+          <div
+            ref={scroller}
+            className="overflow-auto rounded-xl border"
+            style={{ maxHeight: "calc(100dvh - 8rem)" }}
+          >
+            <div
+              ref={box}
+              // touch-pan: vuốt để cuộn khi đã phóng to; chạm nhẹ vẫn là đặt chấm.
+              className="relative cursor-crosshair touch-pan-x touch-pan-y select-none overflow-hidden"
+              style={{
+                aspectRatio: `${size[0]} / ${size[1]}`,
+                width: `${zoom * 100}%`,
+              }}
+              onClick={(e) => {
+                if (moved.current) return;
+                const p = toImg(e);
+                if (!p) return;
+                if (sel !== null) {
+                  setSel(null); // bấm ra ngoài: bỏ chọn
+                  return;
+                }
+                if (pts.length < MAX_STEPS) setPts([...pts, p]);
+              }}
+              onPointerMove={(e) => {
+                if (drag.current === null) return;
+                const p = toImg(e);
+                if (!p) return;
+                moved.current = true;
+                const i = drag.current;
+                setPts((cur) => cur.map((q, j) => (j === i ? p : q)));
+              }}
+              onPointerCancel={() => {
+                drag.current = null;
+              }}
+              onPointerUp={() => {
+                drag.current = null;
+                setTimeout(() => (moved.current = false), 0);
+              }}
+            >
+              <img
+                src={`/bac-thang/nen/${theme}-${kind}.webp`}
+                alt=""
+                className="pointer-events-none block h-full w-full"
+                draggable={false}
+              />
+              {pts.map((p, i) => (
+                // Vùng bấm 20px (dễ kéo), nhưng chấm nhìn thấy chỉ 8px như đầu bút; số bậc rất nhỏ bên cạnh.
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={t`Bậc ${i + 1}`}
+                  className="absolute flex h-5 w-5 touch-none -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-full outline-none"
+                  style={{
+                    left: `${(p[0] / size[0]) * 100}%`,
+                    top: `${(p[1] / size[1]) * 100}%`,
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                  onFocus={() => setSel(i)}
+                  onKeyDown={(e) => {
+                    // Mũi tên: nhích 2 điểm ảnh (giữ Shift: 10). Delete/Backspace: bỏ điểm này. Esc: bỏ chọn.
+                    const step = e.shiftKey ? 10 : 2;
+                    const d: Record<string, Pt> = {
+                      ArrowLeft: [-step, 0],
+                      ArrowRight: [step, 0],
+                      ArrowUp: [0, -step],
+                      ArrowDown: [0, step],
+                    };
+                    const m = d[e.key];
+                    if (m) {
+                      e.preventDefault();
+                      setPts((cur) =>
+                        cur.map((q, j) =>
+                          j === i
+                            ? [
+                                Math.min(size[0], Math.max(0, q[0] + m[0])),
+                                Math.min(size[1], Math.max(0, q[1] + m[1])),
+                              ]
+                            : q,
+                        ),
+                      );
+                    } else if (e.key === "Delete" || e.key === "Backspace") {
+                      e.preventDefault();
+                      setPts((cur) => cur.filter((_, j) => j !== i));
+                      setSel(null);
+                    } else if (e.key === "Escape") {
+                      setSel(null);
+                      (e.currentTarget as HTMLElement).blur();
+                    }
+                  }}
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    setSel(i);
+                    (e.currentTarget as HTMLElement).focus();
+                    drag.current = i;
+                    moved.current = false;
+                    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+                  }}
+                >
+                  <span
+                    className={`pointer-events-none block rounded-full border border-white bg-red-600 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] ${
+                      sel === i
+                        ? "h-2.5 w-2.5 ring-2 ring-yellow-300 ring-offset-1 ring-offset-red-700"
+                        : "h-2 w-2"
+                    }`}
+                  />
+                  <span className="pointer-events-none absolute left-full top-0 -translate-y-1/3 text-[8px] font-semibold leading-none text-red-700 [text-shadow:0_0_2px_#fff]">
+                    {i + 1}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
           <button
             type="button"
             aria-label={t`Chỉnh sửa`}
@@ -191,71 +293,28 @@ export default function BacThangDiemPage() {
           >
             <IconPencil className="h-5 w-5" />
           </button>
-          {pts.map((p, i) => (
-            // Vùng bấm 20px (dễ kéo), nhưng chấm nhìn thấy chỉ 8px như đầu bút; số bậc rất nhỏ bên cạnh.
+          <div className="absolute bottom-2 right-2 z-10 flex flex-col gap-2">
             <button
-              key={i}
               type="button"
-              aria-label={t`Bậc ${i + 1}`}
-              className="absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-full outline-none"
-              style={{
-                left: `${(p[0] / size[0]) * 100}%`,
-                top: `${(p[1] / size[1]) * 100}%`,
-              }}
-              onClick={(e) => e.stopPropagation()}
-              onFocus={() => setSel(i)}
-              onKeyDown={(e) => {
-                // Mũi tên: nhích 2 điểm ảnh (giữ Shift: 10). Delete/Backspace: bỏ điểm này. Esc: bỏ chọn.
-                const step = e.shiftKey ? 10 : 2;
-                const d: Record<string, Pt> = {
-                  ArrowLeft: [-step, 0],
-                  ArrowRight: [step, 0],
-                  ArrowUp: [0, -step],
-                  ArrowDown: [0, step],
-                };
-                const m = d[e.key];
-                if (m) {
-                  e.preventDefault();
-                  setPts((cur) =>
-                    cur.map((q, j) =>
-                      j === i
-                        ? [
-                            Math.min(size[0], Math.max(0, q[0] + m[0])),
-                            Math.min(size[1], Math.max(0, q[1] + m[1])),
-                          ]
-                        : q,
-                    ),
-                  );
-                } else if (e.key === "Delete" || e.key === "Backspace") {
-                  e.preventDefault();
-                  setPts((cur) => cur.filter((_, j) => j !== i));
-                  setSel(null);
-                } else if (e.key === "Escape") {
-                  setSel(null);
-                  (e.currentTarget as HTMLElement).blur();
-                }
-              }}
-              onPointerDown={(e) => {
-                e.stopPropagation();
-                setSel(i);
-                (e.currentTarget as HTMLElement).focus();
-                drag.current = i;
-                moved.current = false;
-                (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-              }}
+              aria-label={t`Phóng to`}
+              title={t`Phóng to`}
+              disabled={zoom >= MAX_ZOOM}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-muted disabled:opacity-40"
+              onClick={() => changeZoom(zoom + 1)}
             >
-              <span
-                className={`pointer-events-none block rounded-full border border-white bg-red-600 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] ${
-                  sel === i
-                    ? "h-2.5 w-2.5 ring-2 ring-yellow-300 ring-offset-1 ring-offset-red-700"
-                    : "h-2 w-2"
-                }`}
-              />
-              <span className="pointer-events-none absolute left-full top-0 -translate-y-1/3 text-[8px] font-semibold leading-none text-red-700 [text-shadow:0_0_2px_#fff]">
-                {i + 1}
-              </span>
+              <IconPlus className="h-5 w-5" />
             </button>
-          ))}
+            <button
+              type="button"
+              aria-label={t`Thu nhỏ`}
+              title={t`Thu nhỏ`}
+              disabled={zoom <= 1}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-muted disabled:opacity-40"
+              onClick={() => changeZoom(zoom - 1)}
+            >
+              <span aria-hidden="true">−</span>
+            </button>
+          </div>
         </div>
       </div>
 

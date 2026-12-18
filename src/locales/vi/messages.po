@@ -17578,6 +17578,8 @@ msgstr "Phòng ký ức 3D"
 #: src/components/tree/FanChartView.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
@@ -20993,6 +20995,8 @@ msgstr "Thư mục"
 #: src/components/tree/FanChartView.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
