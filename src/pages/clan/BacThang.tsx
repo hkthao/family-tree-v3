@@ -41,6 +41,7 @@ const LAYOUT = {
     adultH: 0.2,
     // Biển gỗ chia hai làn xen kẽ (lệch phải so với đầu, % bề rộng), nâng lên so với đỉnh đầu (% chiều cao).
     offset: [4, 4],
+    belowExtra: 2.5,
     plaqueW: 15,
     twoLine: true,
   },
@@ -55,6 +56,7 @@ const LAYOUT = {
     ],
     adultH: 0.13,
     offset: [4, 2.5],
+    belowExtra: 3.5,
     plaqueW: 24,
     twoLine: true,
   },
@@ -124,6 +126,7 @@ export function BacThangContent() {
           side={side}
           onPick={(id) => setParam("p", id)}
           onSide={(sd) => setParam("s", sd === "noi" ? null : sd)}
+          genOffset={clan.generation_offset ?? 0}
         />
       )}
     </div>
@@ -141,7 +144,9 @@ export function LadderView({
   side,
   onPick,
   onSide,
+  genOffset = 0,
 }: {
+  genOffset?: number;
   idx: RelationsIndex;
   focal: RelPerson;
   options: { value: string; label: string }[];
@@ -150,6 +155,21 @@ export function LadderView({
   onSide: (side: LadderSide) => void;
 }) {
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [theme, setThemeState] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) || "mac-dinh";
+    } catch {
+      return "mac-dinh";
+    }
+  });
+  const setTheme = (v: string) => {
+    setThemeState(v);
+    try {
+      localStorage.setItem(THEME_KEY, v);
+    } catch {
+      /* bỏ qua */
+    }
+  };
   const sceneRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
   const [busy, setBusy] = useState<null | "save" | "share">(null);
@@ -225,7 +245,22 @@ export function LadderView({
           </button>
         }
       />
-      <Scene slots={slots} side={side} L={L} exportRef={sceneRef} />
+      {slots.some((x) => x.moreAbove) && (
+        <p className="text-xs text-muted-foreground">
+          <Trans>
+            Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ
+            tiên cao hơn nữa — chọn người đó để xem tiếp lên trên.
+          </Trans>
+        </p>
+      )}
+      <Scene
+        slots={slots}
+        side={side}
+        L={L}
+        exportRef={sceneRef}
+        genOffset={genOffset}
+        bgSrc={themeSrc(L, theme)}
+      />
       <FilterDrawer
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
@@ -249,6 +284,23 @@ export function LadderView({
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
           </p>
+        </div>
+        <div className="mt-4 space-y-2 border-t pt-4">
+          <label className="text-base font-medium" htmlFor="bac-thang-theme">
+            {t`Hình nền`}
+          </label>
+          <Select
+            id="bac-thang-theme"
+            value={theme}
+            onChange={(e) => setTheme(e.target.value)}
+            className="h-10 text-sm"
+          >
+            {THEMES.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.label()}
+              </option>
+            ))}
+          </Select>
         </div>
         <div className="mt-4 space-y-2 border-t pt-4">
           <p className="text-base font-medium">{t`Hình ảnh`}</p>
@@ -292,7 +344,11 @@ function Scene({
   side,
   L,
   exportRef,
+  genOffset,
+  bgSrc,
 }: {
+  bgSrc: string;
+  genOffset: number;
   exportRef: React.RefObject<HTMLDivElement>;
   slots: LadderSlot[];
   side: LadderSide;
@@ -374,7 +430,7 @@ function Scene({
   return (
     <div
       ref={wrap}
-      className="relative mx-auto flex items-center justify-center"
+      className="relative isolate mx-auto flex items-center justify-center"
       style={full ? { width: "100vw", height: "100vh" } : undefined}
     >
       <button
@@ -448,7 +504,7 @@ function Scene({
           }}
         >
           <img
-            src={L.src}
+            src={bgSrc}
             alt=""
             className="absolute inset-0 h-full w-full select-none"
             draggable={false}
@@ -537,6 +593,7 @@ function Scene({
                   twoLine={L.twoLine}
                   plaqueW={L.plaqueW}
                   hot={hot === s.index}
+                  genOffset={genOffset}
                 />
               </div>
             );
@@ -635,6 +692,26 @@ const OUTLINE =
 const OUTLINE_SELF =
   "drop-shadow(1.5px 0 0 #d6222f) drop-shadow(-1.5px 0 0 #d6222f) drop-shadow(0 1.5px 0 #d6222f) drop-shadow(0 -1.5px 0 #d6222f) drop-shadow(0 0 4px #d6222f)";
 
+/** Phông nền chủ đề: cùng bậc thang với phông gốc, đổi khung cảnh hai bên (ghép bằng scripts/bac-thang-compose.mjs, file ở public/bac-thang/nen). */
+const THEMES: { id: string; label: () => string }[] = [
+  { id: "mac-dinh", label: () => t`Mặc định (làng quê Bắc Bộ)` },
+  { id: "muagat", label: () => t`Đồng quê mùa gặt` },
+  { id: "mientay", label: () => t`Miền Tây sông nước` },
+  { id: "tayboc", label: () => t`Tây Bắc ruộng bậc thang` },
+  { id: "tayguyen", label: () => t`Tây Nguyên` },
+  { id: "bien", label: () => t`Làng chài miền Trung` },
+  { id: "hue", label: () => t`Cố đô Huế` },
+  { id: "tet", label: () => t`Làng quê ngày Tết` },
+];
+const THEME_KEY = "family-tree:bac-thang:nen";
+const themeSrc = (
+  L: (typeof LAYOUT)[keyof typeof LAYOUT],
+  theme: string,
+): string =>
+  theme === "mac-dinh" || !THEMES.some((x) => x.id === theme)
+    ? L.src
+    : `/bac-thang/nen/${theme}-${L.src.includes("doc") ? "doc" : "ngang"}.webp`;
+
 type Placed = LadderSlot & { pos: number };
 
 /** Điểm đầu người (hx, hy) và điểm gắn biển gỗ (px, py), đều theo % khung. Biển nằm phía trên bên phải, chừa chỗ cho chữ. */
@@ -658,7 +735,13 @@ function plaqueGeom(L: (typeof LAYOUT)[keyof typeof LAYOUT], s: Placed) {
   }
   const hy = y * 100;
   // Biển nằm bên trái điểm gắn: không tràn mép trái.
-  return { above, hx, hy, px: Math.max(hx - dx, 1 + L.plaqueW), py: hy + dy };
+  return {
+    above,
+    hx,
+    hy,
+    px: Math.max(hx - dx, 1 + L.plaqueW),
+    py: hy + dy + L.belowExtra, // thêm khoảng cách để biển dưới chân không đè lên hình
+  };
 }
 
 /** Biển gỗ khắc: nền gỗ nâu, viền vàng đồng; một dòng "Bậc  Tên · năm sinh". */
@@ -668,7 +751,9 @@ function Plaque({
   twoLine,
   plaqueW,
   hot,
+  genOffset,
 }: {
+  genOffset: number;
   hot: boolean;
   slot: LadderSlot;
   side: LadderSide;
@@ -678,13 +763,15 @@ function Plaque({
   const self = slot.index === 9;
   const child = slot.index === 10 && slot.person;
   const title = self
-    ? t`Người đang chọn`
+    ? t`Đang chọn`
     : child
       ? slot.person?.gender === "F"
         ? t`Con gái`
         : t`Con trai`
       : ladderLabel(slot.index, side);
+  const gen = slot.person?.generation;
   const name = slot.person?.full_name ?? t`Chưa rõ`;
+  const genText = gen != null ? t`Đời ${gen - genOffset}` : "";
   return (
     <div
       className="whitespace-nowrap text-center leading-none"
@@ -704,7 +791,11 @@ function Plaque({
         transform: hot ? "scale(1.08)" : undefined,
       }}
     >
-      <div style={{ color: "#ffd878", fontWeight: 700 }}>{title}</div>
+      <div style={{ color: "#ffd878", fontWeight: 700 }}>
+        {title}
+        {genText ? ` · ${genText}` : ""}
+        {slot.moreAbove ? " ▲" : ""}
+      </div>
       {twoLine && (
         <div
           className="overflow-hidden text-ellipsis"

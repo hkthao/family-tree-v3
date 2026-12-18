@@ -32,9 +32,15 @@ export function RichSelect<T extends string>({
   searchable,
   compact,
   searchPlaceholder,
+  icon,
+  className,
 }: {
   /** Ô nhỏ (cao h-10, chữ sm) để đặt trong popover/hàng chật — vd. chọn năm trên lịch. */
   compact?: boolean;
+  /** Icon nhỏ đầu ô (cùng kiểu icon trong các ô chọn khác). */
+  icon?: React.ReactNode;
+  /** Ghi đè lớp của nút ô chọn (vd. đổi chiều cao cho khớp ô chọn khác). */
+  className?: string;
   searchPlaceholder?: string;
   /** Hiện ô lọc đầu danh sách (gõ không cần dấu). Mặc định: tự bật khi có hơn 7 lựa chọn. */
   searchable?: boolean;
@@ -130,8 +136,17 @@ export function RichSelect<T extends string>({
           className={cn(
             "flex w-full items-center rounded-md border border-input bg-background text-left ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             compact ? "h-10 gap-1 px-2 text-sm" : "h-12 gap-3 px-3",
+            className,
           )}
         >
+          {icon && (
+            <span
+              className="shrink-0 text-muted-foreground [&>svg]:h-4 [&>svg]:w-4"
+              aria-hidden="true"
+            >
+              {icon}
+            </span>
+          )}
           {current && body(current, true)}
           <svg
             aria-hidden="true"

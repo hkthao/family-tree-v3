@@ -1,5 +1,10 @@
+import { useState } from "react";
+
 import {
   IconAward,
+  IconChevronDown,
+  IconLink,
+  IconTag,
   IconLayers,
   IconLayoutHorizontal,
   IconLayoutVertical,
@@ -215,18 +220,6 @@ export function TreeOptionsPanel({
           </Select>
           <LinkModeFields prefs={prefs} />
           <CardColorFields prefs={prefs} />
-          {prefs.cardLayout === "tall" && (
-            <Select
-              aria-label={t`Ảnh trên thẻ`}
-              icon={<IconUser />}
-              value={prefs.cardAvatar ? "on" : "off"}
-              onChange={(e) => prefs.setCardAvatar(e.target.value === "on")}
-              className={SELECT}
-            >
-              <option value="on">{t`Ảnh: Hiện`}</option>
-              <option value="off">{t`Ảnh: Ẩn`}</option>
-            </Select>
-          )}
         </>
       )}
       {paternalOption && treeView && (
@@ -262,18 +255,20 @@ export function TreeOptionsPanel({
               </option>
             ))}
           </Select>
-          <Select
-            aria-label={t`Avatar mặc định`}
-            icon={<IconUser />}
-            value={prefs.avatarStyle}
-            onChange={(e) =>
-              prefs.setAvatarStyle(e.target.value as "royal" | "classic")
-            }
-            className={SELECT}
-          >
-            <option value="royal">{t`Avatar: Hoàng gia`}</option>
-            <option value="classic">{t`Avatar: Cổ điển`}</option>
-          </Select>
+          {!(mode === "2d" && prefs.cardLayout === "tall") && (
+            <Select
+              aria-label={t`Avatar mặc định`}
+              icon={<IconUser />}
+              value={prefs.avatarStyle}
+              onChange={(e) =>
+                prefs.setAvatarStyle(e.target.value as "royal" | "classic")
+              }
+              className={SELECT}
+            >
+              <option value="royal">{t`Avatar: Hoàng gia`}</option>
+              <option value="classic">{t`Avatar: Cổ điển`}</option>
+            </Select>
+          )}
         </>
       )}
     </div>
@@ -296,65 +291,89 @@ function CardColorFields({ prefs }: { prefs: TreeViewPrefs }) {
     prefs.setCardColors(next);
   };
   const any = Object.keys(prefs.cardColors).length > 0;
+  // Mặc định thu gọn để ngăn Tuỳ chọn gọn; bấm tiêu đề để mở rộng.
+  const [open, setOpen] = useState(false);
   return (
-    <fieldset className="space-y-3 rounded-lg border p-3">
-      <legend className="px-1 text-sm font-medium">{t`Màu thẻ theo vai`}</legend>
-      {CARD_ROLES.map((role) => {
-        const { label, desc } = ROLE_LABEL[role]();
-        const cur = prefs.cardColors[role];
-        return (
-          <div key={role} className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-sm font-medium">{label}</p>
-                <p className="text-xs text-muted-foreground">{desc}</p>
+    <div className="rounded-lg border">
+      <button
+        type="button"
+        className="flex h-11 w-full items-center justify-between gap-2 px-3 text-left text-base"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="flex items-center gap-3">
+          <IconTag className="h-4 w-4 text-muted-foreground" />
+          {t`Màu thẻ theo vai`}
+          {any && (
+            <span className="ml-2 text-xs font-normal text-muted-foreground">
+              {t`đã chỉnh`}
+            </span>
+          )}
+        </span>
+        <IconChevronDown
+          className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <fieldset className="space-y-3 border-t p-3">
+          {CARD_ROLES.map((role) => {
+            const { label, desc } = ROLE_LABEL[role]();
+            const cur = prefs.cardColors[role];
+            return (
+              <div key={role} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{label}</p>
+                    <p className="text-xs text-muted-foreground">{desc}</p>
+                  </div>
+                  <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                    <input
+                      type="color"
+                      aria-label={t`Màu thẻ ${label}`}
+                      value={cur ?? "#f1e8d3"}
+                      onChange={(e) => set(role, e.target.value)}
+                      className="h-8 w-10 cursor-pointer rounded border bg-transparent p-0.5"
+                    />
+                    {cur ? (
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => set(role, null)}
+                      >
+                        {t`Mặc định`}
+                      </button>
+                    ) : (
+                      <span>{t`Mặc định`}</span>
+                    )}
+                  </label>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {CARD_COLOR_PRESETS.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={c}
+                      onClick={() => set(role, c)}
+                      className={`h-6 w-6 rounded-full border ${cur === c ? "ring-2 ring-primary ring-offset-1" : ""}`}
+                      style={{ background: c }}
+                    />
+                  ))}
+                </div>
               </div>
-              <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                <input
-                  type="color"
-                  aria-label={t`Màu thẻ ${label}`}
-                  value={cur ?? "#f1e8d3"}
-                  onChange={(e) => set(role, e.target.value)}
-                  className="h-8 w-10 cursor-pointer rounded border bg-transparent p-0.5"
-                />
-                {cur ? (
-                  <button
-                    type="button"
-                    className="underline"
-                    onClick={() => set(role, null)}
-                  >
-                    {t`Mặc định`}
-                  </button>
-                ) : (
-                  <span>{t`Mặc định`}</span>
-                )}
-              </label>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {CARD_COLOR_PRESETS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-label={c}
-                  onClick={() => set(role, c)}
-                  className={`h-6 w-6 rounded-full border ${cur === c ? "ring-2 ring-primary ring-offset-1" : ""}`}
-                  style={{ background: c }}
-                />
-              ))}
-            </div>
-          </div>
-        );
-      })}
-      {any && (
-        <button
-          type="button"
-          className="text-sm text-primary underline"
-          onClick={() => prefs.setCardColors({})}
-        >
-          {t`Đặt lại tất cả về mặc định`}
-        </button>
+            );
+          })}
+          {any && (
+            <button
+              type="button"
+              className="text-sm text-primary underline"
+              onClick={() => prefs.setCardColors({})}
+            >
+              {t`Đặt lại tất cả về mặc định`}
+            </button>
+          )}
+        </fieldset>
       )}
-    </fieldset>
+    </div>
   );
 }
 
@@ -374,7 +393,8 @@ function LinkModeFields({ prefs }: { prefs: TreeViewPrefs }) {
   );
   return (
     <RichSelect<LinkMode>
-      label={t`Màu đường nối trên cây`}
+      icon={<IconLink />}
+      className="h-11"
       ariaLabel={t`Màu đường nối trên cây`}
       searchable
       searchPlaceholder={t`Tìm kiểu màu…`}

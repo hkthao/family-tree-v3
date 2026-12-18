@@ -1736,10 +1736,6 @@ msgstr "Ảnh thường — phần đang xem"
 msgid "Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên."
 msgstr "Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên."
 
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Ảnh trên thẻ"
-msgstr "Ảnh trên thẻ"
-
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Ảnh trên thiệp"
 msgstr "Ảnh trên thiệp"
@@ -1775,14 +1771,6 @@ msgstr "Ảnh xem trước khi chia sẻ"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Ảnh:"
 msgstr "Ảnh:"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Ảnh: Ẩn"
-msgstr "Ảnh: Ẩn"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Ảnh: Hiện"
-msgstr "Ảnh: Hiện"
 
 #: src/pages/admin/Announcements.tsx
 msgid "Anon đọc được. Bật khi đây là cập nhật muốn quảng bá ra ngoài."
@@ -1894,8 +1882,17 @@ msgstr "Bậc hiện tại của bạn chưa làm được việc này."
 
 #: src/pages/clan/People.tsx
 #: src/pages/clan/Relations.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Bậc thang"
 msgstr "Bậc thang"
+
+#: src/pages/clan/Tree.tsx
+msgid "Bậc thang các đời từ người đang chọn — xem tổ tiên đi lên và con cháu đi xuống."
+msgstr "Bậc thang các đời từ người đang chọn — xem tổ tiên đi lên và con cháu đi xuống."
+
+#: src/pages/clan/BacThang.tsx
+msgid "Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
+msgstr "Bậc thang chỉ hiện 9 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
 
 #. placeholder {0}: focal.full_name
 #: src/pages/clan/BacThang.tsx
@@ -2701,6 +2698,10 @@ msgstr "Biểu đồ quạt"
 #: src/components/tree/FanChartView.tsx
 msgid "Biểu đồ quạt {gens} đời"
 msgstr "Biểu đồ quạt {gens} đời"
+
+#: src/pages/clan/Tree.tsx
+msgid "Biểu đồ quạt quanh người làm tâm — bấm một ô để đổi người làm tâm; hướng và số đời chỉnh ở Tuỳ chọn."
+msgstr "Biểu đồ quạt quanh người làm tâm — bấm một ô để đổi người làm tâm; hướng và số đời chỉnh ở Tuỳ chọn."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Biểu tượng"
@@ -3546,10 +3547,12 @@ msgid "Cây"
 msgstr "Cây"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Cây 2D"
 msgstr "Cây 2D"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Cây 3D"
 msgstr "Cây 3D"
 
@@ -5555,6 +5558,10 @@ msgstr "Cổ điển"
 msgid "Cổ điển (Cormorant)"
 msgstr "Cổ điển (Cormorant)"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Cố đô Huế"
+msgstr "Cố đô Huế"
+
 #: src/pages/clan/DataCheck.tsx
 msgid "Có ghi nghề nghiệp, chức vụ"
 msgstr "Có ghi nghề nghiệp, chức vụ"
@@ -6203,6 +6210,10 @@ msgstr "Đã chép link mời"
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Đã chép mã."
 msgstr "Đã chép mã."
+
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "đã chỉnh"
+msgstr "đã chỉnh"
 
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Đã chọn"
@@ -7484,6 +7495,11 @@ msgstr "Đang chờ ({pendingTotal})"
 msgid "Đang chờ tới lượt…"
 msgstr "Đang chờ tới lượt…"
 
+#: src/lib/ladder/ladder.ts
+#: src/pages/clan/BacThang.tsx
+msgid "Đang chọn"
+msgstr "Đang chọn"
+
 #: src/pages/clan/People.tsx
 msgid "Đang chọn…"
 msgstr "Đang chọn…"
@@ -8313,6 +8329,10 @@ msgstr "Danh sách thành viên với lọc, tìm kiếm và import hàng loạt
 msgid "Danh sách thiệp"
 msgstr "Danh sách thiệp"
 
+#: src/pages/clan/Tree.tsx
+msgid "Danh sách thụt lề từ Thuỷ tổ xuống — bấm mũi tên từng người để mở các nhánh con."
+msgstr "Danh sách thụt lề từ Thuỷ tổ xuống — bấm mũi tên từng người để mở các nhánh con."
+
 #: src/components/ClanQualityTip.tsx
 msgid "Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:"
 msgstr "Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:"
@@ -8916,6 +8936,7 @@ msgstr "Đời"
 #: src/components/TreeFolderView.tsx
 #: src/hooks/usePersonFocus.ts
 #: src/lib/personMeta.ts
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
@@ -9389,6 +9410,10 @@ msgstr "Dòng nhỏ trên cùng"
 msgid "Dòng phụ (năm sinh–mất…)"
 msgstr "Dòng phụ (năm sinh–mất…)"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Đồng quê mùa gặt"
+msgstr "Đồng quê mùa gặt"
+
 #: src/pages/clan/TimelineList.tsx
 msgid "dòng thời gian"
 msgstr "dòng thời gian"
@@ -9618,6 +9643,10 @@ msgstr "Đường trực hệ"
 #: src/pages/clan/Tree.tsx
 msgid "Đường trực hệ — từ tôi về thuỷ tổ, chọn bên nội/ngoại ở từng đời."
 msgstr "Đường trực hệ — từ tôi về thuỷ tổ, chọn bên nội/ngoại ở từng đời."
+
+#: src/pages/clan/Tree.tsx
+msgid "Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời."
+msgstr "Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời."
 
 #: src/pages/clan/MyLineage.tsx
 msgid "Đường trực hệ (chỉ xem)"
@@ -10389,7 +10418,6 @@ msgstr "Gõ tên để lọc (không cần dấu)"
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TimelineList.tsx
-#: src/pages/clan/Tree.tsx
 msgid "Gõ tên để tìm (không cần dấu)"
 msgstr "Gõ tên để tìm (không cần dấu)"
 
@@ -11031,6 +11059,7 @@ msgstr "Hình minh hoạ"
 
 #: src/components/ClanThemeFields.tsx
 #: src/pages/admin/ThemeImages.tsx
+#: src/pages/clan/BacThang.tsx
 msgid "Hình nền"
 msgstr "Hình nền"
 
@@ -13240,6 +13269,7 @@ msgid "Kiểu hiển thị"
 msgstr "Kiểu hiển thị"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Kiểu hiển thị cây"
 msgstr "Kiểu hiển thị cây"
 
@@ -13356,6 +13386,14 @@ msgstr "Lần sửa này đã được hoàn tác rồi."
 #: src/components/community/MemoryForm.tsx
 msgid "Làng / xã, huyện, tỉnh — vd: Hoằng Hoá, Thanh Hoá"
 msgstr "Làng / xã, huyện, tỉnh — vd: Hoằng Hoá, Thanh Hoá"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Làng chài miền Trung"
+msgstr "Làng chài miền Trung"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Làng quê ngày Tết"
+msgstr "Làng quê ngày Tết"
 
 #: src/lib/queries/customs.ts
 msgid "Làng xã"
@@ -14428,6 +14466,10 @@ msgstr "Mã QR xem dòng thời gian"
 msgid "Mặc định"
 msgstr "Mặc định"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Mặc định (làng quê Bắc Bộ)"
+msgstr "Mặc định (làng quê Bắc Bộ)"
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Mặc định (theo lựa chọn ở trên)"
 msgstr "Mặc định (theo lựa chọn ở trên)"
@@ -14557,7 +14599,6 @@ msgid "Màu da bò sẫm, như gia phả xưa"
 msgstr "Màu da bò sẫm, như gia phả xưa"
 
 #: src/components/tree/TreeOptionsPanel.tsx
-#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Màu đường nối trên cây"
 msgstr "Màu đường nối trên cây"
 
@@ -14664,6 +14705,10 @@ msgstr "Miền Bắc"
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Nam"
 msgstr "Miền Nam"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Miền Tây sông nước"
+msgstr "Miền Tây sông nước"
 
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
@@ -16283,11 +16328,6 @@ msgstr "Người đã mất: hiện đầy đủ cho mọi người, kể cả k
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
 msgstr "Người đã mất: hiện ngày giỗ và tuổi thọ"
 
-#: src/lib/ladder/ladder.ts
-#: src/pages/clan/BacThang.tsx
-msgid "Người đang chọn"
-msgstr "Người đang chọn"
-
 #: src/pages/clan/ShareHub.tsx
 msgid "Người đang giữ link sẽ không mở được nữa."
 msgstr "Người đang giữ link sẽ không mở được nữa."
@@ -17751,6 +17791,7 @@ msgid "Quang Trung đại phá quân Thanh (1789)"
 msgstr "Quang Trung đại phá quân Thanh (1789)"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Quạt"
 msgstr "Quạt"
 
@@ -19300,6 +19341,14 @@ msgstr "Tắt người còn sống rồi lưu: hồ sơ của họ bị ẩn. Ch
 #: src/lib/festivals.ts
 msgid "Tất niên · Giao thừa"
 msgstr "Tất niên · Giao thừa"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tây Bắc ruộng bậc thang"
+msgstr "Tây Bắc ruộng bậc thang"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tây Nguyên"
+msgstr "Tây Nguyên"
 
 #: src/lib/timeline/eras.ts
 msgid "Tem phiếu, sổ gạo"
@@ -20858,6 +20907,7 @@ msgid "Thử mở rộng khoảng thời gian hoặc chọn việc khác. Nhữn
 msgstr "Thử mở rộng khoảng thời gian hoặc chọn việc khác. Những ngày còn lại là ngày bình thường hoặc nên tránh cho việc này."
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/pages/clan/Tree.tsx
 msgid "Thư mục"
 msgstr "Thư mục"
 
@@ -22573,6 +22623,8 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/components/HeaderActions.tsx
 #: src/components/PersonAddressCard.tsx
 #: src/components/share/ShareTree.tsx
+#: src/components/TreeFolderView.tsx
+#: src/components/TreeFolderView.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/BacThang.tsx
@@ -22582,8 +22634,6 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/TimelineDetail.tsx
 #: src/pages/clan/TimelineDetail.tsx
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx

@@ -16,6 +16,8 @@ export function PersonSelect({
   onChange,
   rightSlot,
   slots = 1,
+  emptyLabel,
+  filterLabel,
 }: {
   id: string;
   value: string;
@@ -23,6 +25,9 @@ export function PersonSelect({
   onChange: (id: string) => void;
   rightSlot?: ReactNode;
   slots?: number;
+  /** Dòng đầu (giá trị rỗng); mặc định "Chọn người để xem". */
+  emptyLabel?: string;
+  filterLabel?: string;
 }) {
   return (
     <FilterableSelect
@@ -31,9 +36,9 @@ export function PersonSelect({
       value={value}
       onChange={(v) => v && onChange(v)}
       options={options}
-      emptyLabel={t`Chọn người để xem`}
+      emptyLabel={emptyLabel ?? t`Chọn người để xem`}
       filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-      filterLabel={t`Tìm người`}
+      filterLabel={filterLabel ?? t`Tìm người`}
       className={`h-10 text-sm ${slots >= 2 ? "pr-[6.25rem]" : "pr-12"}`}
       rightSlot={rightSlot}
     />

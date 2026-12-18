@@ -1036,6 +1036,7 @@ export function ShareTree({
                 side={ladderSide}
                 onPick={setLadderId}
                 onSide={setLadderSide}
+                genOffset={data?.generation_offset ?? 0}
               />
             )}
           </Suspense>

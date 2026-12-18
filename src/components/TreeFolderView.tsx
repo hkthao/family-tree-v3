@@ -16,11 +16,11 @@ import {
   IconChevronsUp,
   IconFemale,
   IconMale,
+  IconSliders,
   IconTree,
   IconUser,
   IconUsers,
 } from "@/components/icons";
-import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/SearchInput";
 import { LoadingState } from "@/components/LoadingState";
 import { ErrorState } from "@/components/ErrorState";
@@ -249,9 +249,15 @@ const FocusCtx = createContext<{
 export function TreeFolderView({
   clanId,
   source,
+  onOptions,
+  actions,
 }: {
   clanId: string;
   source: TreeSource;
+  /** Nút Tuỳ chọn đặt trong ô tìm (cùng kiểu ô chọn người ở các tab khác). */
+  onOptions?: () => void;
+  /** Hàng nút bên cạnh ô tìm (Phòng ký ức, Xuất sổ, Chia sẻ…). */
+  actions?: React.ReactNode;
 }) {
   const { user } = useAuth();
 
@@ -322,45 +328,65 @@ export function TreeFolderView({
     <GhostSpouseContext.Provider value={ghostsByPerson}>
       <ExpandCtx.Provider value={expand}>
         <FocusCtx.Provider value={focusCtx}>
+          <div className="print-hide mb-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="flex min-w-0 items-center gap-2 sm:flex-1">
+              <div className="min-w-0 flex-1">
+                <SearchInput
+                  label={t`Tìm người trong cây`}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={t`Tìm người theo tên…`}
+                  className="pr-[6.25rem] text-sm"
+                  rightSlot={
+                    <div className="flex items-center">
+                      {!searching &&
+                        (focus || roots.some((r) => r.hasChildren)) && (
+                          <>
+                            <button
+                              type="button"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                              onClick={() => bump("expand")}
+                              aria-label={t`Mở rộng tất cả`}
+                              title={t`Mở rộng tất cả (tới ${EXPAND_ALL_DEPTH} đời; sâu hơn thì bấm mũi tên từng người)`}
+                            >
+                              <IconChevronsDown className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                              onClick={() => bump("collapse")}
+                              aria-label={t`Thu gọn tất cả`}
+                              title={t`Thu gọn tất cả`}
+                            >
+                              <IconChevronsUp className="h-4 w-4" />
+                            </button>
+                          </>
+                        )}
+                      {onOptions && (
+                        <button
+                          type="button"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                          onClick={onOptions}
+                          aria-haspopup="dialog"
+                          aria-label={t`Tuỳ chọn`}
+                          title={t`Tuỳ chọn`}
+                        >
+                          <IconSliders className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  }
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 max-sm:hidden">
+              {actions}
+            </div>
+          </div>
           <div
             className="rounded-lg border border-[#B8862A]/60 bg-card p-2 sm:p-3"
             style={{ fontFamily: nameFontStack() }}
           >
-            <div className="mb-2">
-              <SearchInput
-                label={t`Tìm người trong cây`}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={t`Tìm người theo tên…`}
-                className="pr-[4.75rem]"
-                rightSlot={
-                  !searching && (focus || roots.some((r) => r.hasChildren)) ? (
-                    <div className="flex items-center">
-                      <Button size="icon-sm"
-                        type="button"
-                        variant="ghost"
-                        className="text-muted-foreground"
-                        onClick={() => bump("expand")}
-                        aria-label={t`Mở rộng tất cả`}
-                        title={t`Mở rộng tất cả (tới ${EXPAND_ALL_DEPTH} đời; sâu hơn thì bấm mũi tên từng người)`}
-                      >
-                        <IconChevronsDown className="h-4 w-4" />
-                      </Button>
-                      <Button size="icon-sm"
-                        type="button"
-                        variant="ghost"
-                        className="text-muted-foreground"
-                        onClick={() => bump("collapse")}
-                        aria-label={t`Thu gọn tất cả`}
-                        title={t`Thu gọn tất cả`}
-                      >
-                        <IconChevronsUp className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ) : undefined
-                }
-              />
-            </div>
             {focus && !searching && (
               <div className="mb-2 flex items-center gap-2 px-1 text-sm text-muted-foreground">
                 <IconTree className="h-4 w-4 shrink-0 text-primary" />

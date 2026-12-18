@@ -398,6 +398,8 @@ export interface LadderSlot {
   scale: number;
   /** Hình bóng mờ khi chưa có người. */
   empty: boolean;
+  /** Người này còn tổ tiên cao hơn nhưng bậc thang không đủ chỗ (chỉ đặt ở người trên cùng). */
+  moreAbove?: boolean;
 }
 
 const UP_KEYS = 9; // thuỷ tổ … cha
@@ -425,7 +427,7 @@ export function ladderLabel(index: number, side: LadderSide): string {
     case 8:
       return ngoai ? t`Mẹ` : t`Cha`;
     case 9:
-      return t`Người đang chọn`;
+      return t`Đang chọn`;
     case 10:
       return t`Con`;
     case 11:
@@ -533,6 +535,8 @@ export function buildLadder(
       if (cur) chain[LADDER_UP + 1 + i] = cur;
     }
   }
+  const topAnc = chain.find((x, i) => i < LADDER_UP && x);
+  const moreAbove = !!topAnc && !!parentsOf(idx, topAnc.id).father;
   const births = estimateBirthYears(idx, nowYear);
   // Tuổi dùng để chọn hình: không để người cha trông trẻ hơn con (vua chúa mất sớm, con sống thọ). Ép dãy tuổi theo
   // thế hệ không tăng khi đi xuống (cụ ≥ ông ≥ cha ≥ ... ) bằng cách gộp các bậc vi phạm về trung bình.
@@ -581,6 +585,7 @@ export function buildLadder(
       }),
       scale: spriteScale(a),
       empty: false,
+      moreAbove: moreAbove && person === topAnc ? true : undefined,
     };
   });
   // Hai bậc liền kề không dùng cùng một hình: đổi sang hình khác cùng giới trong nhóm cụ ông / cụ bà.
@@ -605,6 +610,7 @@ export function buildLadder(
 }
 
 /** Hình vẽ quay mặt về bên trái — lật ngang để mọi người cùng nhìn về phía dưới bậc thang (bên phải). */
+/** Hình gốc quay mặt sang trái: lật lại để nhìn xuống bậc thang (như bản đầu). Các hình khác giữ nguyên. */
 export const FACES_LEFT = new Set([
   "to-nu-2",
   "to-nu-3",
