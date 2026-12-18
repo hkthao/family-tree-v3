@@ -5,13 +5,16 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { AvatarControl } from "@/components/AvatarControl";
 import { AvatarCropDialog } from "@/components/AvatarCropDialog";
+import { AvatarPresetDrawer } from "@/components/AvatarPresetDrawer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queries/keys";
 import { updatePerson } from "@/lib/queries/persons";
+import { isPresetAvatar } from "@/lib/avatarPresets";
 import {
   deletePersonPhoto,
   getSignedPhotoUrl,
+  isExternalPhoto,
   uploadPersonPhoto,
   type UploadProgress,
 } from "@/lib/photoUpload";
@@ -60,6 +63,7 @@ export function PhotoUploadField({
   const [stats, setStats] = useState<{ bytes: number } | null>(null);
   const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [cropping, setCropping] = useState<File | null>(null);
+  const [choosing, setChoosing] = useState(false);
 
   const { data: signedUrl } = useQuery({
     queryKey: ["signed-photo", personId, photoPath],
@@ -101,6 +105,26 @@ export function PhotoUploadField({
     },
   });
 
+  const presetM = useMutation({
+    mutationFn: async (url: string) => {
+      await updatePerson(personId, { photo_path: url });
+      // Đổi sang ảnh mẫu thì xoá file đã tải lên trước đó (link ngoài được bỏ qua).
+      if (photoPath && !isExternalPhoto(photoPath))
+        await deletePersonPhoto(photoPath);
+      return url;
+    },
+    onSuccess: async (url) => {
+      setStats(null);
+      await qc.invalidateQueries({
+        queryKey: queryKeys.person(personId, userId),
+      });
+      onChange?.(url);
+      toast.success(t`Đã đổi ảnh đại diện`);
+    },
+    onError: (e) =>
+      toast.error(t`Đổi ảnh thất bại`, { description: (e as Error).message }),
+  });
+
   const deleteM = useMutation({
     mutationFn: async () => {
       if (photoPath) await deletePersonPhoto(photoPath);
@@ -140,12 +164,33 @@ export function PhotoUploadField({
           }}
         />
       )}
+      <AvatarPresetDrawer
+        open={choosing}
+        gender={gender}
+        current={photoPath}
+        onClose={() => setChoosing(false)}
+        onSelect={async (url) => {
+          setChoosing(false);
+          if (url === photoPath) return;
+          if (photoPath && !isExternalPhoto(photoPath)) {
+            const ok = await confirm({
+              title: t`Thay ảnh đã tải lên bằng ảnh mẫu?`,
+              description: t`Ảnh đã tải lên sẽ bị xoá.`,
+              confirmLabel: t`Thay ảnh`,
+              destructive: true,
+            });
+            if (!ok) return;
+          }
+          presetM.mutate(url);
+        }}
+      />
       <AvatarControl
         readOnly={readOnly}
         gender={gender}
         imageUrl={photoPath ? (signedUrl ?? null) : null}
         hasPhoto={!!photoPath}
-        uploading={uploadM.isPending}
+        uploading={uploadM.isPending || presetM.isPending}
+        onPreset={() => setChoosing(true)}
         uploadLabel={
           uploadM.isPending
             ? progress?.phase === "upload"
@@ -157,19 +202,23 @@ export function PhotoUploadField({
         }
         deleting={deleteM.isPending}
         onPick={setCropping}
-        onEdit={async () => {
-          if (!signedUrl) return;
-          try {
-            const blob = await (await fetch(signedUrl)).blob();
-            setCropping(
-              new File([blob], "avatar.jpg", {
-                type: blob.type || "image/jpeg",
-              }),
-            );
-          } catch {
-            toast.error(t`Không mở được ảnh để chỉnh`);
-          }
-        }}
+        onEdit={
+          isPresetAvatar(photoPath)
+            ? undefined
+            : async () => {
+                if (!signedUrl) return;
+                try {
+                  const blob = await (await fetch(signedUrl)).blob();
+                  setCropping(
+                    new File([blob], "avatar.jpg", {
+                      type: blob.type || "image/jpeg",
+                    }),
+                  );
+                } catch {
+                  toast.error(t`Không mở được ảnh để chỉnh`);
+                }
+              }
+        }
         onDelete={async () => {
           const ok = await confirm({
             title: t`Xoá ảnh của người này?`,

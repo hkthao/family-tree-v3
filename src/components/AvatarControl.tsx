@@ -1,7 +1,12 @@
 import { useRef, useState } from "react";
 
 import { ImageLightbox } from "@/components/ImageLightbox";
-import { IconPencil, IconTrash, IconUpload } from "@/components/icons";
+import {
+  IconPencil,
+  IconTrash,
+  IconUpload,
+  IconUser,
+} from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +23,9 @@ interface Props {
   /** Người dùng chọn file mới (chưa căn/nén). */
   onPick: (file: File) => void;
   /** Căn lại ảnh hiện có (kéo, phóng to). */
-  onEdit: () => void;
+  onEdit?: () => void;
+  /** Mở bộ ảnh đại diện mẫu. */
+  onPreset?: () => void;
   onDelete: () => void;
   /** Chỉ xem: không nhận kéo thả (vẫn bấm ảnh để xem lớn). */
   readOnly?: boolean;
@@ -34,6 +41,7 @@ export function AvatarControl({
   deleting,
   onPick,
   onEdit,
+  onPreset,
   onDelete,
   readOnly = false,
 }: Props) {
@@ -114,7 +122,20 @@ export function AvatarControl({
         >
           <IconUpload className="h-5 w-5" />
         </Button>
-        {hasPhoto && imageUrl && (
+        {onPreset && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            title={t`Chọn ảnh mẫu`}
+            aria-label={t`Chọn ảnh mẫu`}
+            disabled={uploading}
+            onClick={onPreset}
+          >
+            <IconUser className="h-5 w-5" />
+          </Button>
+        )}
+        {hasPhoto && imageUrl && onEdit && (
           <Button
             type="button"
             variant="outline"

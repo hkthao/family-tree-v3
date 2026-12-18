@@ -1625,6 +1625,10 @@ msgstr "Ảnh cũ"
 msgid "Ảnh đã chọn"
 msgstr "Ảnh đã chọn"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Ảnh đã tải lên sẽ bị xoá."
+msgstr "Ảnh đã tải lên sẽ bị xoá."
+
 #: src/components/MyProfileCard.tsx
 msgid "ảnh đại diện"
 msgstr "ảnh đại diện"
@@ -4420,6 +4424,12 @@ msgstr "Chọn ai xem được dòng họ và xem được những phần nào. 
 msgid "Chọn ảnh"
 msgstr "Chọn ảnh"
 
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarControl.tsx
+#: src/components/AvatarPresetDrawer.tsx
+msgid "Chọn ảnh mẫu"
+msgstr "Chọn ảnh mẫu"
+
 #. placeholder {0}: shown.length
 #: src/pages/clan/QrExport.tsx
 msgid "Chọn cả {0}"
@@ -5720,6 +5730,10 @@ msgstr "Có thể là cùng một người"
 msgid "Có thêm người còn sống"
 msgstr "Có thêm người còn sống"
 
+#: src/lib/avatarPresets.ts
+msgid "Cổ trang hoàng tộc, quan võ"
+msgstr "Cổ trang hoàng tộc, quan võ"
+
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaces.tsx
 msgid "Có vị trí"
@@ -6345,6 +6359,10 @@ msgstr "Đã đặt nhắc tảo mộ / chạp họ"
 #: src/pages/clan/People.tsx
 msgid "Đã đặt nơi ở cho {n} người"
 msgstr "Đã đặt nơi ở cho {n} người"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Đã đổi ảnh đại diện"
+msgstr "Đã đổi ảnh đại diện"
 
 #. placeholder {0}: res.updated
 #: src/pages/clan/People.tsx
@@ -9035,6 +9053,10 @@ msgstr "Đời {gen} bắt đầu"
 msgid "Đổi ảnh"
 msgstr "Đổi ảnh"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Đổi ảnh thất bại"
+msgstr "Đổi ảnh thất bại"
+
 #: src/pages/clan/ClanMenu.tsx
 msgid "Đổi chế độ màu"
 msgstr "Đổi chế độ màu"
@@ -9142,6 +9164,7 @@ msgstr "Đơn vị đang được dùng trong địa chỉ thành viên."
 msgid "Đơn vị này đang được dùng trong địa chỉ thành viên."
 msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 
+#: src/components/AvatarPresetDrawer.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/EventDetailDialog.tsx
@@ -16173,6 +16196,7 @@ msgstr "Nghe / xem ở {0}"
 msgid "Nghe gì hôm nay"
 msgstr "Nghe gì hôm nay"
 
+#: src/lib/avatarPresets.ts
 #: src/lib/queries/personFacts.ts
 msgid "Nghề nghiệp"
 msgstr "Nghề nghiệp"
@@ -16496,6 +16520,10 @@ msgstr "Người liên quan"
 #: src/pages/clan/HeritageForm.tsx
 msgid "Người liên quan trong họ (tuỳ chọn)"
 msgstr "Người liên quan trong họ (tuỳ chọn)"
+
+#: src/lib/avatarPresets.ts
+msgid "Người lớn"
+msgstr "Người lớn"
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Người lớn tuổi"
@@ -17461,6 +17489,10 @@ msgstr "Ông bà"
 #: src/lib/timeline/templates.ts
 msgid "Ông bà, cha mẹ, con cháu cùng quây quần một nhà."
 msgstr "Ông bà, cha mẹ, con cháu cùng quây quần một nhà."
+
+#: src/lib/avatarPresets.ts
+msgid "Ông bà, cụ"
+msgstr "Ông bà, cụ"
 
 #: src/lib/festivals.ts
 #: src/pages/clan/BacThang.tsx
@@ -19899,9 +19931,17 @@ msgstr "Thấp"
 msgid "Thất lạc"
 msgstr "Thất lạc"
 
+#: src/components/PhotoUploadField.tsx
+msgid "Thay ảnh"
+msgstr "Thay ảnh"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Thay ảnh / video cho khung này"
 msgstr "Thay ảnh / video cho khung này"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Thay ảnh đã tải lên bằng ảnh mẫu?"
+msgstr "Thay ảnh đã tải lên bằng ảnh mẫu?"
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Thầy cô"
@@ -22312,6 +22352,10 @@ msgstr "Trang trước"
 #: src/lib/timeline/themes.ts
 msgid "Trắng xám, nét mực đen — trang nhã"
 msgstr "Trắng xám, nét mực đen — trang nhã"
+
+#: src/lib/avatarPresets.ts
+msgid "Trẻ em"
+msgstr "Trẻ em"
 
 #: src/lib/timeline/themes.ts
 msgid "Tre xanh"
