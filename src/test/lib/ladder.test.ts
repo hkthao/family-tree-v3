@@ -299,3 +299,23 @@ describe("dòng họ lịch sử mặc theo địa vị, không lẫn nông dân
     );
   });
 });
+
+describe("đời trên không trông trẻ hơn đời dưới", () => {
+  // Nhiều đời liền cùng thọ 65 (cùng ra một hình): trước đây hình trùng bị đổi sang hình trung niên.
+  const persons = Array.from({ length: 15 }, (_, i) =>
+    P(`d${i + 1}`, "M", String(1900 + i), i ? `f${i}` : null, {
+      death_date: `${1965 + i}-01-01`,
+    }),
+  );
+  const idx = buildRelationsIndex(
+    persons,
+    Array.from({ length: 14 }, (_, i) => F(`f${i + 1}`, `d${i + 1}`, null)),
+  );
+
+  it("cụ ông chỉ dùng hình người già, hai bậc liền nhau vẫn khác hình", () => {
+    const slots = buildLadder(idx, "d15", "noi", 2026).filter((x) => x.person);
+    for (const x of slots) expect(x.sprite).not.toBe("to-nam-6");
+    for (let i = 1; i < slots.length; i++)
+      expect(slots[i].sprite).not.toBe(slots[i - 1].sprite);
+  });
+});

@@ -717,9 +717,10 @@ export function buildLadder(
     };
   });
   // Hai bậc liền kề không dùng cùng một hình: đổi sang hình khác cùng giới trong nhóm cụ ông / cụ bà.
+  // Không có to-nam-6 / to-nu-5: đó là hình trung niên, đổi sang sẽ khiến đời trên trông trẻ hơn đời dưới.
   const ELDER = {
-    M: ["to-nam-1", "to-nam-2", "to-nam-3", "to-nam-4", "to-nam-5", "to-nam-6"],
-    F: ["to-nu-1", "to-nu-2", "to-nu-3", "to-nu-4", "to-nu-5"],
+    M: ["to-nam-1", "to-nam-2", "to-nam-3", "to-nam-4", "to-nam-5"],
+    F: ["to-nu-1", "to-nu-2", "to-nu-3", "to-nu-4"],
   } as const;
   for (let i = 1; !category && i < slots.length; i++) {
     const cur = slots[i];
