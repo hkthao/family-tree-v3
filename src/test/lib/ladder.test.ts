@@ -266,3 +266,36 @@ describe("cha mẹ theo giới tính, không theo ô chồng / vợ", () => {
     expect(defaultLadderSide(idx, "me")).toBe("noi");
   });
 });
+
+describe("dòng họ lịch sử mặc theo địa vị, không lẫn nông dân", () => {
+  // 20 đời xen nam nữ theo dòng cha, con út là nữ.
+  const persons = Array.from({ length: 12 }, (_, i) =>
+    P(`v${i}`, i === 11 ? "F" : "M", null, i ? `g${i - 1}` : null),
+  );
+  const idx = buildRelationsIndex(
+    persons,
+    Array.from({ length: 11 }, (_, i) => F(`g${i}`, `v${i}`, null)),
+  );
+  const plain =
+    /^(nong-dan|to-nu-[234]|trung-nien|hien-dai|ban-than|thanh-nien)/;
+
+  it.each(["royal", "official", "military"] as const)("%s", (category) => {
+    const sprites = buildLadder(idx, "v11", "noi", 2026, category)
+      .filter((x) => x.person)
+      .map((x) => x.sprite);
+    expect(sprites).toHaveLength(12);
+    expect(sprites.filter((x) => plain.test(x))).toEqual([]);
+  });
+
+  it("ghi rõ nghề thì theo nghề; người sinh sau 1900 giữ hình hiện đại", () => {
+    expect(
+      pickSprite("M", 40, 1700, 0, {
+        category: "royal",
+        occupation: "nông dân",
+      }),
+    ).toBe("nong-dan-nam");
+    expect(pickSprite("F", 40, 1980, 0, { category: "royal" })).toBe(
+      "ban-than-nu",
+    );
+  });
+});

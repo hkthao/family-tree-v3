@@ -143,6 +143,25 @@ export const MCP_TOOLS: McpToolSpec[] = [
     inputSchema: obj({ person_id: personId }, ["person_id"]),
   },
   {
+    name: "get_ancestors",
+    needs: "read",
+    description:
+      "Direct ancestor line of one person up to the founder (like the app's ladder view). Use this instead of walking get_relatives step by step.",
+    inputSchema: obj(
+      {
+        person_id: personId,
+        side: {
+          type: "string",
+          enum: ["noi", "ngoai"],
+          description:
+            "noi = father's line, ngoai = through the mother. Omit to pick the side that has recorded grandparents.",
+        },
+        max: { type: "integer", minimum: 1, maximum: 30, description: "Default 17" },
+      },
+      ["person_id"],
+    ),
+  },
+  {
     name: "get_kinship",
     needs: "read",
     description:
@@ -1164,6 +1183,37 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
     description:
       "Platform settings (key/value). Pass key for one value, or omit to list all keys.",
     inputSchema: obj({ key: { type: "string" } }),
+  },
+  {
+    name: "admin_set_ladder_points",
+    needs: "admin",
+    description:
+      "Save the positions where people stand on a ladder theme background (read them with admin_get_settings, key bac_thang.diem.<theme>-<doc|ngang>). Overwrites what everyone sees, so confirm with the user first.",
+    inputSchema: obj(
+      {
+        theme: {
+          type: "string",
+          description:
+            "Theme id: hue, muagat, mientay, tayboc, tayguyen, bien, tet, noel, ongtao, vulan",
+        },
+        kind: {
+          type: "string",
+          enum: ["doc", "ngang"],
+          description: "doc = portrait image, ngang = landscape image",
+        },
+        coords: {
+          type: "string",
+          description:
+            'Text copied with the "Sao chép" button, JSON {"size":[w,h],"points":[[x,y],…],"adultH":0.2}, or a bare point array',
+        },
+        confirm: { type: "boolean", description: "Must be true" },
+        reason: {
+          type: "string",
+          description: "Why this change is being made (5-500 characters)",
+        },
+      },
+      ["theme", "kind", "coords", "confirm", "reason"],
+    ),
   },
   {
     name: "admin_list_failed_notifications",

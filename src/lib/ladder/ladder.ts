@@ -294,6 +294,65 @@ function kindSprite(
   return era?.[gender] ?? e.any?.[gender] ?? null;
 }
 
+/** Loại dòng họ lịch sử (cột `clans.historical_category`). */
+export type ClanCategory = "royal" | "noble" | "official" | "military";
+
+type Court = Record<"M" | "F", { adult: string[]; elder: string[] }>;
+const OFFICIAL_COURT: Court = {
+  M: {
+    adult: ["quan-lai-nam", "nho-si-nam"],
+    elder: ["to-nam-1", "to-nam-2", "to-nam-3"],
+  },
+  F: {
+    adult: ["quan-lai-nu", "nu-quan", "nho-si-nu"],
+    elder: ["to-nu-1", "quan-lai-nu", "nu-quan"],
+  },
+};
+/**
+ * Trang phục cho dòng họ lịch sử khi người đó chưa ghi vai trò / nghề: chỉ dùng hình hợp địa vị của dòng họ, để dâu và
+ * con gái hoàng tộc, nhà quan không bị vẽ thành nông dân áo nâu.
+ */
+const COURT: Record<ClanCategory, Court> = {
+  royal: {
+    M: {
+      adult: ["hoang-toc-nam", "quan-lai-nam"],
+      elder: ["hoang-toc-nam", "to-nam-1", "to-nam-2"],
+    },
+    F: {
+      adult: ["hoang-toc-nu", "quan-lai-nu", "nu-quan"],
+      elder: ["to-nu-1", "hoang-toc-nu", "quan-lai-nu"],
+    },
+  },
+  noble: OFFICIAL_COURT,
+  official: OFFICIAL_COURT,
+  military: {
+    M: {
+      adult: ["vo-tuong-nam", "quan-lai-nam"],
+      elder: ["to-nam-1", "vo-tuong-nam", "to-nam-2"],
+    },
+    F: OFFICIAL_COURT.F,
+  },
+};
+
+function courtSprite(
+  category: ClanCategory,
+  gender: "M" | "F",
+  age: number,
+  rotate: number,
+): string | null {
+  const even = Math.abs(rotate) % 2 === 0;
+  if (age <= 2) return null;
+  if (age < 13) {
+    if (category !== "royal") return null;
+    return gender === "M" ? "hoang-tu-be" : "cong-chua-be";
+  }
+  if (category === "royal" && (age < 18 || (age < 30 && even)))
+    return gender === "M" ? "hoang-tu" : "cong-chua";
+  if (age < 18) return null;
+  const pool = COURT[category][gender][age < 60 ? "adult" : "elder"];
+  return pool[Math.abs(rotate) % pool.length];
+}
+
 /**
  * Hình (không đuôi) cho một người. Người sinh trước 1900 và đã trưởng thành (từ 18 tuổi) luôn mặc trang phục cổ theo
  * năm sinh, dù mất sớm (không thể hiện là thanh niên áo sơ mi): dưới 60 tuổi xoay vòng các hình trung niên cổ trang.
@@ -305,8 +364,25 @@ export function pickSprite(
   /** Số xoay vòng (vd. số bậc) để các bậc cạnh nhau không cùng một hình khi nhiều hình hợp thời đại. */
   rotate = 0,
   /** Vai trò / nghề nghiệp: người thời cổ có vai trò rõ (quan, võ tướng, vua chúa) mặc đúng trang phục đó. */
-  hint?: { role?: string | null; occupation?: string | null },
+  hint?: {
+    role?: string | null;
+    occupation?: string | null;
+    category?: ClanCategory | null;
+  },
 ): string {
+  // Dòng họ lịch sử, người thời cổ (hoặc không rõ năm sinh): vai trò / nghề ghi rõ thắng, không thì mặc theo dòng họ.
+  if (hint?.category && (birthYear === null || birthYear < 1900)) {
+    const own =
+      age >= 18
+        ? kindSprite(
+            spriteKind(hint.role, hint.occupation),
+            gender,
+            birthYear ?? 1800,
+          )
+        : null;
+    const court = own ?? courtSprite(hint.category, gender, age, rotate);
+    if (court) return court;
+  }
   if (birthYear !== null && birthYear < 1900 && age >= 18) {
     const byKind = kindSprite(
       spriteKind(hint?.role, hint?.occupation),
@@ -563,6 +639,7 @@ export function buildLadder(
   selfId: string,
   side: LadderSide,
   nowYear = new Date().getFullYear(),
+  category: ClanCategory | null = null,
 ): LadderSlot[] {
   const self = idx.byId.get(selfId);
   const up = self ? ancestorChain(idx, selfId, side) : []; // up[0] = cha (hoặc mẹ)
@@ -629,11 +706,9 @@ export function buildLadder(
         person.gender,
         a,
         b?.year ?? null,
-        Math.max(0, index),
-        {
-          role: person.role,
-          occupation: person.occupation,
-        },
+        // Dòng họ lịch sử xoay theo vị trí thật trên thang để các bậc trên cùng (chỉ số âm) không trùng một hình.
+        category ? at : Math.max(0, index),
+        { role: person.role, occupation: person.occupation, category },
       ),
       scale: spriteScale(a),
       empty: false,
@@ -646,7 +721,7 @@ export function buildLadder(
     M: ["to-nam-1", "to-nam-2", "to-nam-3", "to-nam-4", "to-nam-5", "to-nam-6"],
     F: ["to-nu-1", "to-nu-2", "to-nu-3", "to-nu-4", "to-nu-5"],
   } as const;
-  for (let i = 1; i < slots.length; i++) {
+  for (let i = 1; !category && i < slots.length; i++) {
     const cur = slots[i];
     if (cur.empty || !cur.person || cur.sprite !== slots[i - 1].sprite)
       continue;

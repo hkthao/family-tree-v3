@@ -1430,7 +1430,50 @@ async function biographySources(c: Ctx, a: Args): Promise<string> {
   ].join("\n");
 }
 
+// ─── DÒNG TỔ TIÊN ───────────────────────────────────────────────────────
+
+/** Dòng tổ tiên trực hệ của một người (như tab Bậc thang): cha mẹ xác định theo giới tính, không theo ô chồng / vợ. */
+export async function getAncestors(c: Ctx, a: Args): Promise<string> {
+  const startId = uuid(a.person_id, "person_id");
+  const max = Math.min(30, Math.max(1, Math.trunc(Number(a.max ?? 17)) || 17));
+  const [persons, families] = await Promise.all([
+    c.db.from("persons").select("id, full_name, gender, generation, birth_date, death_date, birth_family_id").eq("clan_id", c.clanId).is("deleted_at", null).limit(10000),
+    c.db.from("families").select("id, husband_id, wife_id").eq("clan_id", c.clanId).limit(10000),
+  ]);
+  if (persons.error || families.error) throw new Error((persons.error ?? families.error)!.message);
+  const byId = new Map((persons.data ?? []).map((p) => [p.id as string, p]));
+  const fam = new Map((families.data ?? []).map((f) => [f.id as string, f]));
+  const parent = (id: string, gender: "M" | "F") => {
+    const f = fam.get(byId.get(id)?.birth_family_id as string);
+    return [f?.husband_id, f?.wife_id].map((x) => byId.get(x as string)).find((p) => p?.gender === gender);
+  };
+  const start = byId.get(startId);
+  if (!start) throw new UserError("Không tìm thấy người này trong dòng họ.");
+
+  const picked = a.side === "noi" || a.side === "ngoai" ? a.side : null;
+  const hasGrandparent = (g: "M" | "F") => {
+    const p = parent(startId, g);
+    return !!p && !!parent(p.id as string, "M");
+  };
+  const side = picked ?? (!hasGrandparent("M") && hasGrandparent("F") ? "ngoai" : "noi");
+
+  const line = (p: (typeof start), tag: string) =>
+    `${tag}${p.generation != null ? ` · đời ${p.generation}` : ""} · ${p.full_name}` +
+    ` (${String(p.birth_date ?? "").slice(0, 4) || "?"}–${String(p.death_date ?? "").slice(0, 4) || "?"}) · ${p.id}`;
+  const out = [line(start, "0. Người đang xem")];
+  const seen = new Set([startId]);
+  let cur = parent(startId, side === "ngoai" ? "F" : "M");
+  while (cur && out.length <= max && !seen.has(cur.id as string)) {
+    seen.add(cur.id as string);
+    out.push(line(cur, `${out.length}. ${cur.gender === "M" ? "Ông / cha" : "Mẹ"}`));
+    cur = parent(cur.id as string, "M");
+  }
+  if (cur) out.push(`… còn tổ tiên cao hơn: gọi lại với person_id của người trên cùng.`);
+  return `Dòng tổ tiên bên ${side === "ngoai" ? "ngoại (qua mẹ)" : "nội (theo cha)"}:\n${out.join("\n")}`;
+}
+
 export const OPS: Record<string, (c: Ctx, a: Args) => Promise<string>> = {
+  get_ancestors: getAncestors,
   get_biography_sources: biographySources,
   list_memories: listMemories,
   list_persons: listPersons,

@@ -29,6 +29,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { sceneToPng } from "@/lib/ladder/exportScene";
 import {
   buildLadder,
+  type ClanCategory,
   defaultLadderSide,
   isMidLineTop,
   ladderLabel,
@@ -162,6 +163,11 @@ export function BacThangContent() {
           onPick={(id) => setParam("p", id)}
           onSide={(sd) => setParam("s", sd)}
           genOffset={clan.generation_offset ?? 0}
+          category={
+            clan.kind === "historical"
+              ? (clan.historical_category as ClanCategory | null)
+              : null
+          }
         />
       )}
     </div>
@@ -180,7 +186,9 @@ export function LadderView({
   onPick,
   onSide,
   genOffset = 0,
+  category = null,
 }: {
+  category?: ClanCategory | null;
   genOffset?: number;
   idx: RelationsIndex;
   focal: RelPerson;
@@ -216,8 +224,8 @@ export function LadderView({
   });
   const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme, serverPts);
   const slots = useMemo(
-    () => buildLadder(idx, focal.id, side),
-    [idx, focal, side],
+    () => buildLadder(idx, focal.id, side, undefined, category),
+    [idx, focal, side, category],
   );
   /** Chụp khung bậc thang thành PNG (bỏ bảng Cách xem), độ rộng theo ảnh gốc để nét. */
   const makePng = async () => {

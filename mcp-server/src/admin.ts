@@ -15,6 +15,7 @@ import { requireConfirm, UserError, UUID_RE } from "./fields.ts";
 import { getArticle, listArticles, publishArticle } from "./articles.ts";
 import { COMMUNITY_OPS } from "./community.ts";
 import { THEME_OPS } from "./themes.ts";
+import { parsePastedCoords, stepPointsSettingKey } from "../../src/lib/ladder/themeLayout.ts";
 
 export interface AdminCtx {
   db: SupabaseClient;
@@ -354,6 +355,28 @@ export async function getSettings(c: AdminCtx, a: Args): Promise<string> {
   return data.map((r) => `${r.key} = ${r.value === null ? "(trống)" : String(r.value).length > 160 ? `${String(r.value).slice(0, 160)}…` : r.value}`).join("\n");
 }
 
+const LADDER_THEMES = ["hue", "muagat", "mientay", "tayboc", "tayguyen", "bien", "tet", "noel", "ongtao", "vulan"];
+
+/** Lưu toạ độ chỗ đặt người của một hình nền bậc thang (cùng chỗ trang /admin/diem-bac-thang ghi). */
+export async function setLadderPoints(c: AdminCtx, a: Args): Promise<string> {
+  const theme = String(a.theme ?? "");
+  if (!LADDER_THEMES.includes(theme)) throw new UserError(`theme phải là một trong: ${LADDER_THEMES.join(", ")}.`);
+  if (a.kind !== "doc" && a.kind !== "ngang") throw new UserError('kind phải là "doc" hoặc "ngang".');
+  const size: [number, number] = a.kind === "doc" ? [1500, 2000] : [2000, 1125];
+  const parsed = parsePastedCoords(String(a.coords ?? ""), size);
+  if (!parsed) throw new UserError("Không đọc được coords: cần ít nhất 2 điểm [x,y] trên ảnh.");
+  if (parsed.value.size[0] !== size[0] || parsed.value.size[1] !== size[1])
+    throw new UserError(`Toạ độ đo trên khổ ${parsed.value.size.join("×")}, hình ${a.kind} là ${size.join("×")}.`);
+  requireConfirm(a);
+  const key = stepPointsSettingKey(theme, a.kind);
+  const { data, error } = await c.db
+    .from("platform_settings")
+    .upsert({ key, value: JSON.stringify(parsed.value), updated_by: c.userId }, { onConflict: "key" })
+    .select("key");
+  if (error) throw new UserError(error.message);
+  return data?.length ? `Đã lưu ${parsed.value.points.length} điểm cho ${theme} (${a.kind}).` : "Không lưu được (thiếu quyền).";
+}
+
 // ─── Token MCP ───────────────────────────────────────────────────────────
 
 export async function listApiTokens(c: AdminCtx): Promise<string> {
@@ -415,6 +438,7 @@ export const ADMIN_OPS: Record<string, (c: AdminCtx, a: Args) => Promise<string>
   admin_get_article: getArticle,
   admin_publish_article: publishArticle,
   admin_get_settings: getSettings,
+  admin_set_ladder_points: setLadderPoints,
   admin_list_failed_notifications: (c) => listFailedNotifications(c),
   admin_clear_failed_notification: clearFailedNotification,
   admin_list_api_tokens: (c) => listApiTokens(c),
