@@ -8292,7 +8292,7 @@ msgstr "Sign out"
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/lib/pdf/exportStageLabel.ts
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/Relations.tsx
@@ -9371,8 +9371,8 @@ msgid "Dòng họ cho phép AI làm việc"
 msgstr "Clan the AI may work in"
 
 #: src/components/TreeFolderView.tsx
-msgid "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
-msgstr "The clan has no one yet. Add the founding ancestor to begin."
+msgid "Dòng họ chưa có ai."
+msgstr "This family has no one yet."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Dòng họ chưa có hồ sơ trên Đại gia phả."
@@ -17617,14 +17617,12 @@ msgstr "3D memory room"
 
 #: src/components/AvatarCropDialog.tsx
 #: src/components/ImageLightbox.tsx
-#: src/components/tree/FanChartView.tsx
-#: src/components/tree/FanChartView.tsx
+#: src/components/tree/TreeControls.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -20327,6 +20325,10 @@ msgstr "Add event"
 msgid "Thêm Thuỷ tổ"
 msgstr "Add the founding ancestor"
 
+#: src/components/TreeFolderView.tsx
+msgid "Thêm Thuỷ tổ để bắt đầu"
+msgstr "Add the first ancestor to begin"
+
 #: src/pages/clan/People.tsx
 msgid "Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ hơn. Nếu đã có dữ liệu sẵn ở file Excel, dùng nhập hàng loạt."
 msgstr "Add the founding ancestor first so later generations connect more easily. If you already have data in an Excel file, use bulk import."
@@ -20624,13 +20626,9 @@ msgstr "Exit"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/Tree3DView.tsx
-#: src/components/Tree3DView.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Thoát toàn màn hình"
@@ -21041,14 +21039,12 @@ msgid "Thư mục"
 msgstr "Folders"
 
 #: src/components/ImageLightbox.tsx
-#: src/components/tree/FanChartView.tsx
-#: src/components/tree/FanChartView.tsx
+#: src/components/tree/TreeControls.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -21977,7 +21973,6 @@ msgstr "All of the clan's information in one PDF book."
 msgid "toàn cảnh"
 msgstr "reset view"
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Toàn màn hình"
 msgstr "Full screen"
@@ -24171,10 +24166,7 @@ msgstr "View the full calendar →"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/Tree3DView.tsx
-#: src/components/Tree3DView.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/clan/Tree.tsx
@@ -24579,11 +24571,11 @@ msgstr "Spring of Đinh Mùi · 2027"
 msgid "Xuất ảnh cây (PNG / SVG)"
 msgstr "Export tree image (PNG / SVG)"
 
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 msgid "Xuất ảnh cây (PNG)"
 msgstr "Export tree image (PNG)"
 
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 msgid "Xuất ảnh cây đang hiển thị (PNG)"
 msgstr "Export the tree image as currently shown (PNG)"
 

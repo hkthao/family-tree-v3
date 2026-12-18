@@ -82,6 +82,8 @@ describe("FanChartView (canvas)", () => {
 
   it("Cách xem kiểu cây 2D: khung nổi, ẩn / hiện được, nội dung theo hướng", () => {
     const { rerender } = render(view("ancestors"));
+    // Mặc định thu gọn thành nút "Cách xem".
+    fireEvent.click(screen.getByLabelText("Hiện hướng dẫn"));
     expect(screen.getByText("Cách xem")).toBeTruthy();
     expect(screen.getByText(/bên cha \(nội\)/)).toBeTruthy();
     expect(screen.getByText("Lăn chuột")).toBeTruthy();

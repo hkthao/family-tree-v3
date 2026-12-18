@@ -6,10 +6,10 @@ import { t } from "@lingui/core/macro";
 /**
  * Bảng "Cách xem" nổi ở góc dưới-trái biểu đồ cây 2D: cách thao tác (máy tính / điện thoại) và
  * chú thích màu. Dùng CHUNG cho trang Cây và trang Chia sẻ — sửa nội dung ở đây là cả hai trang theo.
- * Đặt trong khung `relative` bọc biểu đồ. `defaultOpen=false` để bắt đầu thu gọn thành nút "Cách xem".
+ * Đặt trong khung `relative` bọc biểu đồ. Mặc định thu gọn thành nút "Cách xem".
  */
 export function TreeGuide({
-  defaultOpen = true,
+  defaultOpen = false,
   cardColors = {},
   linkMode = "gender",
   clickAction = "center",

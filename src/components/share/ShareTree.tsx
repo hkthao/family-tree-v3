@@ -6,10 +6,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import {
-  IconDownload,
   IconLayers,
-  IconMaximize,
-  IconMinimize,
   IconSliders,
   IconPlus,
   IconTree,
@@ -33,6 +30,8 @@ import { FilterDrawer } from "@/components/FilterDrawer";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
+import { TreeControls } from "@/components/tree/TreeControls";
+import { zoomF3 } from "@/lib/tree/zoomF3";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import {
   TAB_BAR_IN_FRAME,
@@ -1114,6 +1113,7 @@ export function ShareTree({
               }
             >
               <Tree3DView
+                backdrop={backdrop}
                 clanId={data.clan_id}
                 genOffset={data.generation_offset ?? 0}
                 focal={focal}
@@ -1151,40 +1151,15 @@ export function ShareTree({
                 cardColors={cardColors}
                 linkMode={linkMode}
                 clickAction={hasProfileMenu ? "menu" : "center"}
-                defaultOpen={
-                  typeof window === "undefined" ||
-                  window.matchMedia("(min-width: 640px)").matches
-                }
               />
-              <div className="absolute bottom-2 right-2 z-10 flex flex-col gap-1">
-                <button
-                  type="button"
-                  onClick={exportShareImage}
-                  disabled={savingImg}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm disabled:opacity-60"
-                  aria-label={t`Xuất ảnh cây đang hiển thị (PNG)`}
-                  title={savingImg ? t`Đang xuất…` : t`Xuất ảnh cây (PNG)`}
-                >
-                  <IconDownload className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleFullscreen}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm"
-                  aria-label={
-                    isFullscreen ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`
-                  }
-                  title={
-                    isFullscreen ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`
-                  }
-                >
-                  {isFullscreen ? (
-                    <IconMinimize className="h-4 w-4" />
-                  ) : (
-                    <IconMaximize className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
+              <TreeControls
+                onExport={exportShareImage}
+                exporting={savingImg}
+                fullscreen={isFullscreen}
+                onToggleFullscreen={toggleFullscreen}
+                onZoomIn={() => void zoomF3(containerRef.current, 1.3)}
+                onZoomOut={() => void zoomF3(containerRef.current, 1 / 1.3)}
+              />
             </div>,
           )
         )}

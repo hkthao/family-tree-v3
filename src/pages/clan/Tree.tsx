@@ -79,6 +79,7 @@ const Tree3DView = lazy(() =>
   import("@/components/Tree3DView").then((m) => ({ default: m.Tree3DView })),
 );
 import { Select } from "@/components/ui/select";
+import { zoomF3 } from "@/lib/tree/zoomF3";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -598,22 +599,8 @@ export default function Tree() {
   // library stashes its zoom object on `__zoomObj` of the listener
   // element (the main SVG); we use scaleBy via dynamic-import d3 to
   // avoid pulling d3 into the initial bundle.
-  async function zoomBy(factor: number) {
-    const root = containerRef.current;
-    if (!root) return;
-    const svg = root.querySelector("svg.main_svg") as SVGSVGElement | null;
-    if (!svg) return;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    // Gọi trên đúng phần tử đang giữ trạng thái zoom (svg hoặc khung bao), kẻo mức phóng bị reset về 1.
-    const zoomHost = (svg as any).__zoomObj ? svg : svg.parentElement;
-    const zoomObj = (zoomHost as any | null)?.__zoomObj;
-    if (!zoomHost || !zoomObj) return;
-    const { select } = await import("d3-selection");
-    await import("d3-transition");
-    select(zoomHost as Element)
-      .transition()
-      .duration(200)
-      .call(zoomObj.scaleBy, factor);
+  function zoomBy(factor: number) {
+    void zoomF3(containerRef.current, factor);
   }
 
   // Pencil-icon edit opens an inline sheet instead of navigating away
@@ -1987,6 +1974,8 @@ export default function Tree() {
                   }
                 >
                   <TreeFolderView
+                    canAdd={canEdit}
+                    backdrop={backdrop}
                     key={`${nameFont}-${avatarStyle}`}
                     clanId={clan.id}
                     source={treeSource}
@@ -2039,6 +2028,7 @@ export default function Tree() {
                 }
               >
                 <Tree3DView
+                  backdrop={backdrop}
                   key={`${nameFont}-${avatarStyle}`}
                   clanId={clan.id}
                   genOffset={clan.generation_offset}

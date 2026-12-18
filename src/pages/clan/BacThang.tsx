@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
 
+import { lockBodyScroll } from "@/lib/scrollLock";
+import { TreeControls } from "@/components/tree/TreeControls";
 import {
   fetchLadderStepPoints,
   LADDER_POINTS_QUERY_KEY,
@@ -409,12 +411,33 @@ function Scene({
     .slice(0, LADDER_SIZE)
     .map((x, pos) => ({ ...x, pos }));
   const wrap = useRef<HTMLDivElement>(null);
-  const [full, setFull] = useState(false);
+  const [nativeFull, setNativeFull] = useState(false);
+  // Safari trên iPhone không cho một khối trang vào toàn màn hình: phủ kín màn hình bằng CSS thay vào.
+  const [cssFull, setCssFull] = useState(false);
+  const full = nativeFull || cssFull;
   useEffect(() => {
-    const on = () => setFull(document.fullscreenElement === wrap.current);
+    const on = () => setNativeFull(document.fullscreenElement === wrap.current);
     document.addEventListener("fullscreenchange", on);
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
+  useEffect(() => {
+    if (!cssFull) return;
+    const releaseScroll = lockBodyScroll();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setCssFull(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      releaseScroll();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [cssFull]);
+  const toggleFull = () => {
+    if (cssFull) return setCssFull(false);
+    if (nativeFull) return void document.exitFullscreen();
+    const el = wrap.current;
+    if (el?.requestFullscreen)
+      el.requestFullscreen().catch(() => setCssFull(true));
+    else setCssFull(true);
+  };
   const [rw, rh] = L.ratio.split("/").map((n) => Number(n.trim()));
   // Phóng to / thu nhỏ để xem rõ trên điện thoại: khung cuộn được, hình nở theo `zoom` (các cỡ trong hình đều theo
   // đơn vị khung nên co giãn cùng nhau). Hai ngón chụm/mở; hai nút +/−; kéo một ngón để di chuyển.
@@ -477,49 +500,38 @@ function Scene({
   return (
     <div
       ref={wrap}
-      className="relative isolate mx-auto flex items-center justify-center"
-      style={full ? { width: "100vw", height: "100vh" } : undefined}
+      className={`isolate flex items-center justify-center ${
+        cssFull
+          ? "fixed inset-x-0 top-0 z-[200] !m-0 bg-background"
+          : "relative mx-auto"
+      }`}
+      style={
+        full
+          ? {
+              width: "100vw",
+              height: "100dvh",
+              // iPhone tai thỏ: chừa vùng trên / dưới để nút không nằm dưới thanh trạng thái.
+              borderTop: "env(safe-area-inset-top) solid transparent",
+              borderBottom: "env(safe-area-inset-bottom) solid transparent",
+            }
+          : undefined
+      }
     >
-      <button
-        type="button"
-        onClick={() =>
-          full ? document.exitFullscreen() : wrap.current?.requestFullscreen()
-        }
-        className="absolute right-2 top-2 z-[100] rounded-md border bg-background/90 px-2.5 py-1 text-xs shadow"
-      >
-        {full ? t`Thoát toàn màn hình` : t`Toàn màn hình`}
-      </button>
-      <div
-        data-no-export
-        className="absolute right-2 top-10 z-[100] inline-flex overflow-hidden rounded-md border bg-background/90 text-sm shadow"
-      >
-        <button
-          type="button"
-          aria-label={t`Thu nhỏ`}
-          title={t`Thu nhỏ`}
-          disabled={zoom <= 1}
-          onClick={() => applyZoom(zoom - 0.5)}
-          className="h-8 w-8 hover:bg-muted disabled:opacity-40"
-        >
-          −
-        </button>
-        <button
-          type="button"
-          aria-label={t`Phóng to`}
-          title={t`Phóng to`}
-          disabled={zoom >= 4}
-          onClick={() => applyZoom(zoom + 0.5)}
-          className="h-8 w-8 border-l hover:bg-muted disabled:opacity-40"
-        >
-          +
-        </button>
-      </div>
+      <TreeControls
+        className="z-[100]"
+        fullscreen={full}
+        onToggleFullscreen={toggleFull}
+        onZoomIn={() => applyZoom(zoom + 0.5)}
+        onZoomOut={() => applyZoom(zoom - 0.5)}
+        zoomInDisabled={zoom >= 4}
+        zoomOutDisabled={zoom <= 1}
+      />
       <div
         ref={scrollRef}
         className="overflow-auto rounded-md"
         style={{
           aspectRatio: L.ratio,
-          width: full ? `min(100vw, calc(100vh * ${rw / rh}))` : "100%",
+          width: full ? `min(100vw, calc(100dvh * ${rw / rh}))` : "100%",
           touchAction: "pan-x pan-y",
         }}
         onTouchStart={(e) => {
@@ -660,11 +672,10 @@ function LadderGuide() {
   const [open, setOpen] = useState<boolean>(() => {
     try {
       const v = localStorage.getItem(GUIDE_KEY);
-      // Chưa từng chọn: máy tính mở sẵn, điện thoại thu gọn (bảng che nửa hình).
-      if (v === null) return window.matchMedia("(min-width: 640px)").matches;
+      // Chưa từng chọn thì thu gọn (bảng che hình).
       return v === "1";
     } catch {
-      return true;
+      return false;
     }
   });
   const set = (v: boolean) => {

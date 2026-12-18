@@ -8292,7 +8292,7 @@ msgstr "Đăng xuất"
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/lib/pdf/exportStageLabel.ts
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/Relations.tsx
@@ -9371,8 +9371,8 @@ msgid "Dòng họ cho phép AI làm việc"
 msgstr "Dòng họ cho phép AI làm việc"
 
 #: src/components/TreeFolderView.tsx
-msgid "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
-msgstr "Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu."
+msgid "Dòng họ chưa có ai."
+msgstr "Dòng họ chưa có ai."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Dòng họ chưa có hồ sơ trên Đại gia phả."
@@ -17617,14 +17617,12 @@ msgstr "Phòng ký ức 3D"
 
 #: src/components/AvatarCropDialog.tsx
 #: src/components/ImageLightbox.tsx
-#: src/components/tree/FanChartView.tsx
-#: src/components/tree/FanChartView.tsx
+#: src/components/tree/TreeControls.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -20327,6 +20325,10 @@ msgstr "Thêm sự kiện"
 msgid "Thêm Thuỷ tổ"
 msgstr "Thêm Thuỷ tổ"
 
+#: src/components/TreeFolderView.tsx
+msgid "Thêm Thuỷ tổ để bắt đầu"
+msgstr "Thêm Thuỷ tổ để bắt đầu"
+
 #: src/pages/clan/People.tsx
 msgid "Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ hơn. Nếu đã có dữ liệu sẵn ở file Excel, dùng nhập hàng loạt."
 msgstr "Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ hơn. Nếu đã có dữ liệu sẵn ở file Excel, dùng nhập hàng loạt."
@@ -20624,13 +20626,9 @@ msgstr "Thoát"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/Tree3DView.tsx
-#: src/components/Tree3DView.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Thoát toàn màn hình"
@@ -21041,14 +21039,12 @@ msgid "Thư mục"
 msgstr "Thư mục"
 
 #: src/components/ImageLightbox.tsx
-#: src/components/tree/FanChartView.tsx
-#: src/components/tree/FanChartView.tsx
+#: src/components/tree/TreeControls.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -21977,7 +21973,6 @@ msgstr "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 msgid "toàn cảnh"
 msgstr "toàn cảnh"
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Toàn màn hình"
 msgstr "Toàn màn hình"
@@ -24171,10 +24166,7 @@ msgstr "Xem toàn bộ lịch →"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/Tree3DView.tsx
-#: src/components/Tree3DView.tsx
+#: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/pages/clan/Tree.tsx
@@ -24579,11 +24571,11 @@ msgstr "Xuân Đinh Mùi · 2027"
 msgid "Xuất ảnh cây (PNG / SVG)"
 msgstr "Xuất ảnh cây (PNG / SVG)"
 
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 msgid "Xuất ảnh cây (PNG)"
 msgstr "Xuất ảnh cây (PNG)"
 
-#: src/components/share/ShareTree.tsx
+#: src/components/tree/TreeControls.tsx
 msgid "Xuất ảnh cây đang hiển thị (PNG)"
 msgstr "Xuất ảnh cây đang hiển thị (PNG)"
 

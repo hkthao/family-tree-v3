@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
-import { IconMaximize, IconPlus } from "@/components/icons";
+import {
+  TREE_CONTROL_CLASS,
+  TreeControls,
+} from "@/components/tree/TreeControls";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
+import { lockBodyScroll } from "@/lib/scrollLock";
 import { yearOfDate } from "@/lib/genealogy/analysis";
 import type { TreeData } from "@/lib/queries/tree";
 import { readableTextOn, type CardColors } from "@/lib/tree/cardColors";
@@ -93,6 +98,19 @@ export function FanChartView({
   const tipRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [hoverId, setHoverId] = useState<string | null>(null);
+  // Toàn màn hình bằng lớp phủ CSS như cây 3D (chạy được cả trên iPhone); khung được portal ra <body> nên
+  // canvas là node mới → các effect gắn vào canvas / khung phải chạy lại theo `fs`.
+  const [fs, setFs] = useState(false);
+  useEffect(() => {
+    if (!fs) return;
+    const releaseScroll = lockBodyScroll();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFs(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      releaseScroll();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [fs]);
 
   // Nội tộc: lọc dữ liệu như cây 2D; các ô trống (cha mẹ bị cắt hoặc chưa có) không vẽ để khỏi tưởng là "chưa có người".
   const source = useMemo(
@@ -177,14 +195,15 @@ export function FanChartView({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [focal]);
+  }, [focal, fs]);
   useEffect(() => {
     const c = canvasRef.current;
     if (!c) return;
     const dpr = window.devicePixelRatio || 1;
     c.width = Math.max(1, Math.round(size.w * dpr));
     c.height = Math.max(1, Math.round(size.h * dpr));
-  }, [size]);
+    schedule();
+  }, [size, fs, schedule]);
 
   // Đổi người gốc / hướng / số đời / cỡ khung → về vừa khung.
   const fit = useCallback(() => {
@@ -235,7 +254,7 @@ export function FanChartView({
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [zoomBy, focal]);
+  }, [zoomBy, focal, fs]);
 
   // Kéo (1 ngón / chuột), chụm (2 ngón), bấm (không kéo) để chọn ô.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -335,12 +354,14 @@ export function FanChartView({
     );
   }
 
-  const btn =
-    "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/85 text-muted-foreground shadow-sm backdrop-blur hover:text-foreground";
-  return (
+  const node = (
     <div
       ref={wrapRef}
-      className={`relative overflow-hidden bg-card ${className}`}
+      className={
+        fs
+          ? "fixed inset-0 z-[60] overflow-hidden bg-card"
+          : `relative overflow-hidden bg-card ${className}`
+      }
     >
       <TreeBackdrop backdrop={backdrop} />
       <canvas
@@ -359,55 +380,41 @@ export function FanChartView({
         ref={tipRef}
         className="pointer-events-none absolute z-10 hidden max-w-[220px] rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm"
       />
-      {/* Phóng to / thu nhỏ / vừa khung — góc dưới phải; "Cách xem" nằm góc dưới trái như cây 2D. */}
-      <div className="print-hide absolute bottom-3 right-3 z-10 flex flex-col gap-1.5">
-        <button
-          type="button"
-          className={btn}
-          aria-label={t`Phóng to`}
-          title={t`Phóng to`}
-          onClick={() => zoomBy(1.5, size.w / 2, size.h / 2)}
-        >
-          <IconPlus className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          className={btn}
-          aria-label={t`Thu nhỏ`}
-          title={t`Thu nhỏ`}
-          onClick={() => zoomBy(1 / 1.5, size.w / 2, size.h / 2)}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            aria-hidden="true"
+      {/* "Cách xem" nằm góc dưới trái như cây 2D; cụm nút góc dưới phải. */}
+      <TreeControls
+        fullscreen={fs}
+        onToggleFullscreen={() => setFs((v) => !v)}
+        onZoomIn={() => zoomBy(1.5, size.w / 2, size.h / 2)}
+        onZoomOut={() => zoomBy(1 / 1.5, size.w / 2, size.h / 2)}
+        extra={
+          <button
+            type="button"
+            className={TREE_CONTROL_CLASS}
+            aria-label={t`Vừa khung`}
+            title={t`Vừa khung`}
+            onClick={fit}
           >
-            <path d="M5 12h14" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className={btn}
-          aria-label={t`Vừa khung`}
-          title={t`Vừa khung`}
-          onClick={fit}
-        >
-          <IconMaximize className="h-4 w-4" />
-        </button>
-      </div>
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="6" />
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+            </svg>
+          </button>
+        }
+      />
       <TreeGuide
         variant="fan"
         fanDirection={dir}
         cardColors={cardColors ?? {}}
-        defaultOpen={
-          typeof window === "undefined" ||
-          (window.matchMedia?.("(min-width: 640px)").matches ?? true)
-        }
       />
     </div>
   );
+  return fs ? createPortal(node, document.body) : node;
 }

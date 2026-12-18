@@ -9,7 +9,9 @@ import {
 } from "@/lib/tree/nameFonts";
 import { createPortal } from "react-dom";
 
-import { IconMaximize, IconMinimize } from "@/components/icons";
+import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
+import type { Backdrop } from "@/lib/tree/viewPrefs";
+import { TreeControls } from "@/components/tree/TreeControls";
 import type { ForceGraph3DInstance, NodeObject } from "3d-force-graph";
 import {
   CanvasTexture,
@@ -283,6 +285,7 @@ function buildGraph(
  * thư viện. Thư viện (three.js) được dynamic-import → chỉ tải khi mở 3D.
  */
 export function Tree3DView({
+  backdrop = "none",
   clanId,
   genOffset,
   focal = null,
@@ -294,6 +297,8 @@ export function Tree3DView({
     ? DEFAULT_AVATARS_CLASSIC
     : DEFAULT_AVATARS_ROYAL,
 }: {
+  /** Nền chọn ở Tuỳ chọn cây, dùng chung với cây 2D. */
+  backdrop?: Backdrop;
   clanId: string;
   genOffset: number;
   /** Người làm trung tâm (do trang cha điều khiển qua ô tìm chung với cây 2D). */
@@ -314,7 +319,9 @@ export function Tree3DView({
   // Toàn màn hình bằng overlay CSS (portal ra <body>) như cây 2D — vào/ra sẽ
   // tạo node mới nên effect dựng lại graph (fs nằm trong deps).
   const [fs, setFs] = useState(false);
-  const [showGuide, setShowGuide] = useState(true); // ẩn/hiện bảng hướng dẫn
+  const [showGuide, setShowGuide] = useState(false); // ẩn/hiện bảng hướng dẫn
+  // Nút +/− gọi vào đồ thị đang dựng (effect gán).
+  const zoomRef = useRef<(factor: number) => void>(() => {});
   // Chế độ "mở rộng dần" (bấm để bung/thu nhánh) — tăng hiệu năng cho họ lớn.
   // null = tự động (bật khi họ đông); người dùng bấm nút sẽ ghi đè.
   const [expandOverride, setExpandOverride] = useState<boolean | null>(null);
@@ -661,7 +668,8 @@ export function Tree3DView({
       // Dùng trackball mặc định (ổn định): chuột trái xoay, phải di chuyển, lăn
       // phóng to. Không dùng "orbit" vì bản này của lib crash ở onPointerUp.
       graph = new ForceGraph3D(elRef.current)
-        .backgroundColor(pal.bg)
+        // Trong suốt để thấy lớp nền (phượng / rồng) phía sau, như cây 2D.
+        .backgroundColor("rgba(0,0,0,0)")
         .showNavInfo(false)
         .graphData(getVisible())
         .nodeThreeObject(makeNode)
@@ -778,6 +786,25 @@ export function Tree3DView({
       onResize();
       window.addEventListener("resize", onResize);
 
+      // factor < 1 là lại gần (phóng to).
+      zoomRef.current = (f) => {
+        if (!graph) return;
+        const cam = graph.camera();
+        // Phóng quanh điểm đang nhìn (không phải gốc toạ độ) để cây không trôi khỏi khung.
+        const c = (
+          graph.controls() as { target?: { x: number; y: number; z: number } }
+        ).target ?? { x: 0, y: 0, z: 0 };
+        graph.cameraPosition(
+          {
+            x: c.x + (cam.position.x - c.x) * f,
+            y: c.y + (cam.position.y - c.y) * f,
+            z: c.z + (cam.position.z - c.z) * f,
+          },
+          { x: c.x, y: c.y, z: c.z },
+          200,
+        );
+      };
+
       // Phím tắt: +/- phóng to-nhỏ, R về toàn cảnh.
       onKey = (e: KeyboardEvent) => {
         if (!graph) return;
@@ -786,17 +813,7 @@ export function Tree3DView({
         if (e.key === "r" || e.key === "R") {
           graph.zoomToFit(600, 40);
         } else if (e.key === "+" || e.key === "=" || e.key === "-") {
-          const cam = graph.camera();
-          const f = e.key === "-" ? 1.25 : 0.8;
-          graph.cameraPosition(
-            {
-              x: cam.position.x * f,
-              y: cam.position.y * f,
-              z: cam.position.z * f,
-            },
-            undefined,
-            200,
-          );
+          zoomRef.current(e.key === "-" ? 1.25 : 0.8);
         }
       };
       window.addEventListener("keydown", onKey);
@@ -836,6 +853,7 @@ export function Tree3DView({
           : `relative overflow-hidden ${className ?? ""}`
       }
     >
+      <TreeBackdrop backdrop={backdrop} />
       {/* Chỉ canvas 3D mount vào đây; overlay là SIBLING phía sau nên nổi trên. */}
       <div ref={elRef} className="absolute inset-0" />
       {(isLoading || !photosReady) && (
@@ -845,7 +863,7 @@ export function Tree3DView({
       )}
 
       {/* Góc dưới phải: bật/tắt mở-rộng-dần + toàn màn hình (đồng bộ với cây 2D). */}
-      <div className="absolute right-3 bottom-3 z-10 flex items-center gap-2">
+      <div className="absolute right-12 bottom-2 z-10 flex items-center">
         <button
           type="button"
           onClick={() => setExpandOverride(!expandable)}
@@ -862,20 +880,14 @@ export function Tree3DView({
           />
           {t`Mở rộng dần`}
         </button>
-        <button
-          type="button"
-          onClick={() => setFs((v) => !v)}
-          className="pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-md border bg-card/90 text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
-          aria-label={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
-          title={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
-        >
-          {fs ? (
-            <IconMinimize className="h-4 w-4" />
-          ) : (
-            <IconMaximize className="h-4 w-4" />
-          )}
-        </button>
       </div>
+
+      <TreeControls
+        fullscreen={fs}
+        onToggleFullscreen={() => setFs((v) => !v)}
+        onZoomIn={() => zoomRef.current(0.8)}
+        onZoomOut={() => zoomRef.current(1.25)}
+      />
 
       {/* Hướng dẫn + chú thích màu — góc dưới trái, tắt được cho đỡ chiếm chỗ. */}
       {showGuide ? (
@@ -898,10 +910,12 @@ export function Tree3DView({
               <b className="text-foreground">{t`Chuột trái`}</b> {t`kéo — xoay`}
             </div>
             <div>
-              <b className="text-foreground">{t`Chuột phải`}</b> {t`kéo — di chuyển`}
+              <b className="text-foreground">{t`Chuột phải`}</b>{" "}
+              {t`kéo — di chuyển`}
             </div>
             <div>
-              <b className="text-foreground">{t`Lăn chuột`}</b> {t`— phóng to / thu nhỏ`}
+              <b className="text-foreground">{t`Lăn chuột`}</b>{" "}
+              {t`— phóng to / thu nhỏ`}
             </div>
             <div>
               <b className="text-foreground">{t`Bấm một thẻ`}</b> —{" "}
@@ -912,7 +926,8 @@ export function Tree3DView({
             )}
             <div className="flex flex-wrap items-center gap-1 pt-0.5">
               {t`Phím tắt:`}
-              <kbd className={kbd}>+</kbd>/<kbd className={kbd}>−</kbd> {t`phóng to·nhỏ`} ·<kbd className={kbd}>R</kbd> {t`toàn cảnh`}
+              <kbd className={kbd}>+</kbd>/<kbd className={kbd}>−</kbd>{" "}
+              {t`phóng to·nhỏ`} ·<kbd className={kbd}>R</kbd> {t`toàn cảnh`}
             </div>
           </div>
           {/* Điện thoại */}
@@ -920,7 +935,9 @@ export function Tree3DView({
             <div>{t`Vuốt 1 ngón để xoay, di chuyển`}</div>
             <div>{t`Kéo 2 ngón để phóng to / thu nhỏ`}</div>
             <div>
-              {expandable ? t`Chạm thẻ để bung / thu nhánh` : t`Chạm thẻ để bay tới xem`}
+              {expandable
+                ? t`Chạm thẻ để bung / thu nhánh`
+                : t`Chạm thẻ để bay tới xem`}
             </div>
           </div>
           {/* Chú thích màu: thẻ theo giới, đường theo quan hệ. */}

@@ -21,6 +21,8 @@ import {
   IconUser,
   IconUsers,
 } from "@/components/icons";
+import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
+import type { Backdrop } from "@/lib/tree/viewPrefs";
 import { SearchInput } from "@/components/SearchInput";
 import { LoadingState } from "@/components/LoadingState";
 import { ErrorState } from "@/components/ErrorState";
@@ -251,9 +253,15 @@ export function TreeFolderView({
   source,
   onOptions,
   actions,
+  backdrop = "none",
+  canAdd = false,
 }: {
+  /** Người xem được thêm người: dòng họ trống thì hiện link thêm Thuỷ tổ. */
+  canAdd?: boolean;
   clanId: string;
   source: TreeSource;
+  /** Nền chọn ở Tuỳ chọn cây, dùng chung với cây 2D. */
+  backdrop?: Backdrop;
   /** Nút Tuỳ chọn đặt trong ô tìm (cùng kiểu ô chọn người ở các tab khác). */
   onOptions?: () => void;
   /** Hàng nút bên cạnh ô tìm (Phòng ký ức, Xuất sổ, Chia sẻ…). */
@@ -384,9 +392,13 @@ export function TreeFolderView({
             </div>
           </div>
           <div
-            className="rounded-lg border border-[#B8862A]/60 bg-card p-2 sm:p-3"
+            className="relative isolate min-h-[440px] rounded-lg border border-[#B8862A]/60 p-2 sm:p-3"
             style={{ fontFamily: nameFontStack() }}
           >
+            {/* Lớp nền nằm dưới danh sách (z âm trong khung `isolate`). */}
+            <div className="absolute inset-0 -z-10">
+              <TreeBackdrop backdrop={backdrop} />
+            </div>
             {focus && !searching && (
               <div className="mb-2 flex items-center gap-2 px-1 text-sm text-muted-foreground">
                 <IconTree className="h-4 w-4 shrink-0 text-primary" />
@@ -428,9 +440,17 @@ export function TreeFolderView({
           nhánh người dùng đã bung, xoá ô tìm xong phải mở lại từ đầu. */}
             <div className={searching || focus ? "hidden" : undefined}>
               {roots.length === 0 && orphanCount === 0 && (
-                <p className="p-4 text-sm text-muted-foreground">
-                  {t`Dòng họ chưa có ai. Thêm Thuỷ tổ để bắt đầu.`}
-                </p>
+                <div className="flex min-h-[410px] flex-col items-center justify-center gap-2 p-4 text-center text-sm text-muted-foreground">
+                  <p>{t`Dòng họ chưa có ai.`}</p>
+                  {canAdd && (
+                    <Link
+                      to={`/clans/${clanId}/people/new`}
+                      className="font-medium text-primary underline underline-offset-4"
+                    >
+                      {t`Thêm Thuỷ tổ để bắt đầu`}
+                    </Link>
+                  )}
+                </div>
               )}
               <ul className="space-y-1">
                 {roots.map((r) => (
