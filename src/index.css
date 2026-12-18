@@ -72,6 +72,7 @@
     --tree-card-female: #F0D9CC;
     --tree-card-genderless: #EDE5D3;
     --tree-card-text: #2A2320;
+    --tree-death-note: #B3261E; /* chữ đỏ: ghi chú người đã mất */
 
     /* Vàng đồng — viền, đường kẻ, dấu nhấn nhỏ (lấy từ site gia phả tham khảo) */
     --gold: 43 53% 56%;                /* #CAA455 */
@@ -126,6 +127,7 @@
     --tree-card-female: #4B1E1B;
     --tree-card-genderless: #35291F;
     --tree-card-text: #EFE9DB;
+    --tree-death-note: #F28B82;
 
     --gold: 43 55% 60%;
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.35);

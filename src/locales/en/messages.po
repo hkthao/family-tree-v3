@@ -2006,10 +2006,6 @@ msgid "Bấm chọn người còn lại là cha hoặc mẹ của con (cùng v�
 msgstr "Choose the child's other parent (together with {focalName})."
 
 #: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bấm để thêm điểm (tối đa 18), kéo điểm để chỉnh. Đặt điểm vào chỗ bàn chân người đứng."
-msgstr "Click to add a point (up to 18), drag a point to adjust. Place each point where the person's feet stand."
-
-#: src/pages/admin/BacThangDiemPage.tsx
 msgid "Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ."
 msgstr "Click the picture to mark each step, from the first step (the most distant ancestor, at the top) down to the last. People will stand on the red points."
 
@@ -2791,10 +2787,6 @@ msgstr "Father / Mother"
 msgid "Bỏ ảnh nền"
 msgstr "Remove background image"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bỏ bản lưu thử"
-msgstr "Discard test save"
-
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/EditPerson.tsx
 msgid "Bỏ bản nháp"
@@ -2831,10 +2823,6 @@ msgstr "The saved layout will be permanently deleted."
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Bố cục lưu theo dòng họ, mọi thành viên đều xem được."
 msgstr "The layout is saved per clan, and every member can view it."
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bỏ điểm cuối"
-msgstr "Remove last point"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Bỏ điểm uốn"
@@ -4289,6 +4277,8 @@ msgstr "Privacy Policy"
 msgid "Chính sách riêng tư"
 msgstr "Privacy policy"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chỉnh sửa"
 msgstr "Edit"
@@ -4858,6 +4848,10 @@ msgstr "New theme"
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để \"Tự động\" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ."
 msgstr "The theme turns on from the start date to the end date (solar calendar); after the range, clans set to \"Automatic\" return to the default look. Next year, create a new range or edit the old one."
+
+#: src/pages/clan/Tree.tsx
+msgid "Chữ đỏ: người đã mất (tuổi thọ, ngày giỗ)"
+msgstr "Red text: deceased (lifespan, death anniversary)"
 
 #: src/lib/timeline/eras.ts
 msgid "Chữ Nôm phát triển"
@@ -6139,10 +6133,6 @@ msgstr "Notifications are on — you'll get death-anniversary, birthday and even
 msgid "đã bình luận về {0}"
 msgstr "commented on {0}"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã bỏ bản lưu thử."
-msgstr "Test save discarded."
-
 #: src/pages/clan/MyLineage.tsx
 msgid "Đã bỏ chọn người đại diện"
 msgstr "Representative person cleared"
@@ -6331,11 +6321,6 @@ msgstr "Published"
 #: src/components/BoardPostForm.tsx
 msgid "Đã đăng bài"
 msgstr "Post published"
-
-#. placeholder {0}: pts.length
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã đánh dấu {0}/{MAX_STEPS} bậc."
-msgstr "{0}/{MAX_STEPS} steps marked."
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Đã đánh dấu đã đọc."
@@ -6729,6 +6714,10 @@ msgstr "Contribution saved, thank you!"
 msgid "Đã lưu dòng họ demo."
 msgstr "Demo clan saved."
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã lưu lên máy chủ. Mọi người sẽ thấy ở tab Bậc thang."
+msgstr "Saved to the server. Everyone will see it in the Ladder tab."
+
 #: src/components/HistoricalKindCard.tsx
 msgid "Đã lưu loại dòng họ"
 msgstr "Clan type saved"
@@ -6764,10 +6753,6 @@ msgstr "Changes saved."
 #: src/pages/clan/BookInfo.tsx
 msgid "Đã lưu thông tin dòng họ"
 msgstr "Clan details saved"
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã lưu thử trên máy này. Mở tab Bậc thang, chọn hình nền này để xem."
-msgstr "Saved on this device. Open the Ladder tab and pick this background to see it."
 
 #: src/pages/Account.tsx
 #: src/pages/clan/Settings.tsx
@@ -6819,6 +6804,11 @@ msgstr "Link reopened"
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Đã nằm trong lịch hôm nay."
 msgstr "Already in today's schedule."
+
+#. placeholder {0}: r.value.points.length
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Đã nạp {0} điểm để xem trước. Chỉnh xong thì bấm Lưu."
+msgstr ""
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đã nhân bản"
@@ -7451,6 +7441,14 @@ msgstr "Paste the link below into your calendar app <0>once</0>. From then on, w
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Dán link https://… vào đây"
 msgstr "Paste the https://… link here"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Dán toạ độ"
+msgstr "Paste coordinates"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Dán toạ độ đã sao chép vào đây"
+msgstr "Paste the copied coordinates here"
 
 #: src/lib/queries/personFacts.ts
 msgid "Dân tộc / quốc tịch"
@@ -12558,6 +12556,10 @@ msgstr "Could not read the file. Check that it is .xlsx, .csv or .ged."
 msgid "Không đọc được tệp"
 msgstr "Could not read the file"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Không đọc được toạ độ. Dán nguyên nội dung đã sao chép."
+msgstr "Could not read the coordinates. Paste the copied text as is."
+
 #: src/components/BranchesSection.tsx
 #: src/pages/Account.tsx
 msgid "Không đổi được"
@@ -12756,6 +12758,10 @@ msgstr "Could not save the image"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Không lưu được ghi âm"
 msgstr "Could not save the recording"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Không lưu được lên máy chủ."
+msgstr "Could not save to the server."
 
 #: src/pages/clan/People.tsx
 msgid "Không lưu được nơi ở"
@@ -14278,6 +14284,7 @@ msgstr ""
 #: src/features/community-tree/EditPersonPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Announcements.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/Config.tsx
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
@@ -14378,10 +14385,6 @@ msgstr "Save, then keep adding other people (keeps the gender)"
 #: src/pages/clan/Settings.tsx
 msgid "Lưu thay đổi"
 msgstr "Save changes"
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Lưu thử trên máy này"
-msgstr "Save for testing on this device"
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Lưu trữ"
@@ -18095,6 +18098,10 @@ msgstr ""
 msgid "Sao {0} · Trực {1}"
 msgstr "Star {0} · Trực {1}"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Sao chép"
+msgstr "Copy"
+
 #. placeholder {0}: person.full_name
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
@@ -18141,10 +18148,6 @@ msgstr "Copy as a new person"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Sao chép tin nhắn"
 msgstr "Copy message"
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Sao chép toạ độ"
-msgstr "Copy coordinates"
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Sắp hết hạn"
@@ -22695,7 +22698,6 @@ msgstr "Customize the home page"
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
@@ -24132,6 +24134,10 @@ msgstr "View the related person's page →"
 #: src/pages/site/SitePerson.tsx
 msgid "Xem trên cây"
 msgstr "View on the tree"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Xem trước"
+msgstr "Preview"
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."

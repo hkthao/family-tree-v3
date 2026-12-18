@@ -217,3 +217,38 @@ Phong cách: tranh minh hoạ thuỷ mặc Việt Nam màu nước nhẹ, nét m
 Phong cách: tranh minh hoạ thuỷ mặc Việt Nam màu nước nhẹ, nét mực mảnh, tông giấy dó ấm, màu nâu đỏ, xanh lam xám, vàng đất dịu. Nhân vật dễ thương, tỉ lệ hơi hoạt hình, mặt đơn giản. Không chữ, không logo, không chữ ký. Nhân vật: người phụ nữ khoảng 35 tuổi thời xưa, tóc đen vấn khăn mỏ quạ hoặc búi thấp, áo tứ thân nâu hoặc áo dài the màu nâu đất, váy đen, yếm lụa hé ở cổ, dáng nền nã, hai tay chắp trước bụng, nét mặt hiền. Chỉ MỘT nhân vật, toàn thân từ đầu đến chân, đứng thẳng, hơi nghiêng 3/4 sang PHẢI (mặt và thân cùng nhìn về phía bên phải của người xem), KHÔNG có bục đá, KHÔNG có đế, KHÔNG có bóng đổ dưới chân. Nền trắng tinh, không cảnh vật, không bóng đổ lên nền. Khung dọc tỉ lệ 2:3, kích thước khoảng 1024x1536.
 ```
 
+
+
+---
+
+# Phông nền CÓ SẴN BẬC THANG (kiểu mới, 12/2026)
+
+Kiểu này thay cách cũ (ghép bậc thang gốc lên phong cảnh). AI vẽ luôn cả cảnh và bậc thang trong một tranh, nên cảnh và bậc thang cùng nét, cùng màu; toạ độ chỗ người đứng thì đánh dấu tay (xem bên dưới).
+
+## Prompt mẫu đã dùng
+Mỗi chủ đề có hai tệp nguyên văn (gửi nguyên cho ChatGPT, không thêm bớt) trong `docs/bac-thang-prompts/nen/`:
+`hue`, `muagat`, `mientay`, `tayboc`, `tayguyen`, `bien`, `tet` × `doc` (dọc 3:4) / `ngang` (16:9), ví dụ `muagat-ngang.txt`.
+
+Cấu trúc chung của prompt, để làm chủ đề mới chỉ cần đổi ba khối cảnh:
+1. **Mở đầu (giữ nguyên):** tranh thuỷ mặc + màu nước nhẹ trên giấy dó, phong cách minh hoạ nhỏ xinh nhìn từ trên cao, không người, không chữ, không viền.
+2. **Bậc thang (giữ nguyên):** dải bậc thang đá chéo từ trái-trên xuống phải-dưới, rộng khoảng 18–20% chiều ngang, ĐÚNG 18 bậc cách đều, mỗi bậc đủ chỗ một người đứng, mặt bậc không bị rêu hay cây che, hai bên chừa nhiều phong cảnh.
+3. **PHẦN TRÊN bậc thang (đổi theo chủ đề):** cảnh lớn phía trên.
+4. **GÓC DƯỚI-TRÁI bậc thang (đổi theo chủ đề):** một góc làng nhỏ gọn, không đè lên bậc thang.
+5. **Kết (giữ nguyên):** phong cách, tuyệt đối không người/chữ/logo, tỉ lệ khung.
+
+| Chủ đề | Phần trên | Góc dưới-trái |
+|---|---|---|
+| muagat | cánh đồng lúa chín vàng, cò trắng, trâu, đường làng, đụn rạ, núi xanh xa | cây đa, mái đình, rặng tre, vườn gà |
+| mientay | sông rạch, dừa nước, ruộng xanh, sen, ghe xuồng | nhà sàn lá bên sông, hai xuồng, vườn rau |
+| tayboc | ruộng bậc thang đầy nước, núi sương, thác, hoa đào | nhà sàn gỗ, suối, hoa |
+| tayguyen, bien, tet, hue | xem tệp tương ứng | xem tệp tương ứng |
+
+## Quy trình đưa chủ đề mới vào app
+1. **Sinh ảnh** bằng skill `tao-anh-chatgpt` (chạy `gen-raw.ts`, gửi nguyên văn từng tệp prompt, tên ảnh kết thúc `-ngang` hoặc `-doc`). ChatGPT chậm, mỗi ảnh vài phút; chạy lần lượt từng chủ đề, không chạy song song. Hoặc dán thẳng prompt vào Gemini rồi tự tải ảnh về.
+2. **Xem ảnh**: phải thấy đủ 18 bậc rõ ràng, không người, không chữ. Hỏng thì sinh lại.
+3. **Đổi sang webp đúng khổ** rồi đặt vào `public/bac-thang/nen/<chủ đề>-<doc|ngang>.webp`:
+   dọc 1500×2000, ngang 2000×1125, cắt kiểu `cover` neo phía dưới (`position: south`) bằng `sharp`, chất lượng khoảng 82.
+4. **Đánh dấu chỗ người đứng**: vào quản trị `/admin/diem-bac-thang`, chọn hình nền và khổ ảnh, bấm lần lượt từng bậc (bậc đầu = tổ tiên xa nhất, ở trên cùng), chỉnh bằng kéo hoặc phím mũi tên, chỉnh "Cỡ người", bấm **Lưu**. Lưu theo từng chủ đề và từng khổ (dọc và ngang riêng).
+   Toạ độ lưu bằng điểm ảnh trên ảnh gốc, hiển thị quy ra % khung nên đúng trên mọi cỡ màn hình.
+5. Ảnh chưa có toạ độ thì tab Bậc thang dùng cách tính cũ của phông gốc: người sẽ lệch bậc thang mới. Vì vậy đánh dấu xong rồi mới deploy.
+6. Thêm chủ đề mới vào danh sách `THEMES` trong `src/pages/clan/BacThang.tsx`.

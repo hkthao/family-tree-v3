@@ -1,15 +1,31 @@
-import { useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
-import { IconLayers, IconSliders } from "@/components/icons";
+import {
+  IconCopy,
+  IconDownload,
+  IconLayers,
+  IconMaximize,
+  IconPencil,
+  IconUpload,
+  IconUser,
+} from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import {
+  parsePastedCoords,
   saveLocalStepPoints,
   stepPointsFor,
   type StepPoints,
 } from "@/lib/ladder/themeLayout";
+import {
+  fetchLadderStepPoints,
+  LADDER_POINTS_QUERY_KEY,
+  saveLadderStepPoints,
+} from "@/lib/queries/ladderPoints";
 import { THEMES } from "@/pages/clan/BacThang";
 import { AdminShell } from "@/pages/admin/AdminShell";
 
@@ -27,10 +43,16 @@ const DEFAULT_ADULT: Record<Kind, number> = { doc: 13, ngang: 20 };
 
 /**
  * Đánh dấu chỗ đặt người trên hình nền chủ đề: bấm lần lượt từng bậc (bậc đầu = tổ tiên xa nhất, ở trên cùng) rồi lưu.
- * Lưu thử chỉ có tác dụng trên trình duyệt này; muốn dùng cho mọi người thì sao chép JSON gửi lập trình viên đưa vào mã.
+ * "Lưu lên máy chủ" ghi toạ độ cho mọi người; "Sao chép toạ độ" để đưa vào mã nguồn khi cần.
  */
 export default function BacThangDiemPage() {
   const toast = useToast();
+  const qc = useQueryClient();
+  const { data: serverPts } = useQuery({
+    queryKey: LADDER_POINTS_QUERY_KEY,
+    queryFn: () => fetchLadderStepPoints(),
+  });
+  const [saving, setSaving] = useState(false);
   const [theme, setTheme] = useState(THEMES[1].id);
   const [kind, setKind] = useState<Kind>("doc");
   const [size, setSize] = useState<[number, number]>(SIZE.doc);
@@ -44,15 +66,27 @@ export default function BacThangDiemPage() {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
   const moved = useRef(false);
+  const [sel, setSel] = useState<number | null>(null);
 
   const load = (th: string, k: Kind) => {
     setTheme(th);
     setKind(k);
     setSize(SIZE[k]);
-    const saved = stepPointsFor(th, k);
+    const saved = stepPointsFor(th, k, serverPts);
     setPts((saved?.points as Pt[]) ?? []);
+    setSel(null);
     setAdult(saved?.adultH ? saved.adultH * 100 : DEFAULT_ADULT[k]);
   };
+
+  // Bản trên máy chủ về sau khi trang đã mở: nạp lại một lần cho hình đang chọn (chưa ai chỉnh thì không mất gì).
+  const appliedServer = useRef(false);
+  useEffect(() => {
+    if (!serverPts || appliedServer.current) return;
+    appliedServer.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    load(theme, kind);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serverPts]);
 
   const toImg = (e: { clientX: number; clientY: number }): Pt | null => {
     const r = box.current?.getBoundingClientRect();
@@ -61,6 +95,35 @@ export default function BacThangDiemPage() {
       Math.round(((e.clientX - r.left) / r.width) * size[0]),
       Math.round(((e.clientY - r.top) / r.height) * size[1]),
     ];
+  };
+
+  const [paste, setPaste] = useState("");
+  /** Nạp toạ độ dán vào lên hình để xem trước và chỉnh; chưa ghi gì lên máy chủ cho đến khi bấm Lưu. */
+  const applyPaste = () => {
+    const r = parsePastedCoords(paste, size);
+    if (!r) {
+      toast.error(t`Không đọc được toạ độ. Dán nguyên nội dung đã sao chép.`);
+      return;
+    }
+    const th =
+      r.theme && THEMES.some((x) => x.id === r.theme) ? r.theme : theme;
+    const k = r.kind ?? kind;
+    const target = SIZE[k];
+    const fx = target[0] / r.value.size[0];
+    const fy = target[1] / r.value.size[1];
+    setTheme(th);
+    setKind(k);
+    setSize(target);
+    setPts(
+      r.value.points.map(
+        (q) => [Math.round(q[0] * fx), Math.round(q[1] * fy)] as Pt,
+      ),
+    );
+    if (r.value.adultH) setAdult(Math.round(r.value.adultH * 100));
+    setSel(null);
+    toast.success(
+      t`Đã nạp ${r.value.points.length} điểm để xem trước. Chỉnh xong thì bấm Lưu.`,
+    );
   };
 
   const value: StepPoints = useMemo(
@@ -74,35 +137,25 @@ export default function BacThangDiemPage() {
       icon={<IconLayers className="h-7 w-7" />}
       title={t`Điểm đặt người trên bậc thang`}
       description={t`Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ.`}
-      actions={
-        <button
-          type="button"
-          className="inline-flex h-10 items-center gap-2 rounded-md border px-3 text-sm hover:bg-muted"
-          onClick={() => setOpts(true)}
-          aria-haspopup="dialog"
-          aria-expanded={opts}
-        >
-          <IconSliders className="h-4 w-4" />
-          {t`Tuỳ chọn`}
-        </button>
-      }
     >
       <div className="space-y-2">
-        <p className="text-sm text-muted-foreground">
-          {t`Bấm để thêm điểm (tối đa 18), kéo điểm để chỉnh. Đặt điểm vào chỗ bàn chân người đứng.`}{" "}
-          <span className="tabular-nums">
-            {t`Đã đánh dấu ${pts.length}/${MAX_STEPS} bậc.`}
-          </span>
-        </p>
-
         <div
           ref={box}
-          className="relative mx-auto w-full max-w-5xl cursor-crosshair touch-none select-none overflow-hidden rounded-xl border"
-          style={{ aspectRatio: `${size[0]} / ${size[1]}` }}
+          className="relative mx-auto max-w-5xl cursor-crosshair touch-none select-none overflow-hidden rounded-xl border"
+          // Vừa khít màn hình (không phải cuộn để đánh dấu): ảnh dọc thì hẹp lại theo chiều cao khung nhìn.
+          style={{
+            aspectRatio: `${size[0]} / ${size[1]}`,
+            width: `min(100%, calc((100dvh - 8rem) * ${size[0] / size[1]}))`,
+          }}
           onClick={(e) => {
             if (moved.current) return;
             const p = toImg(e);
-            if (p && pts.length < MAX_STEPS) setPts([...pts, p]);
+            if (!p) return;
+            if (sel !== null) {
+              setSel(null); // bấm ra ngoài: bỏ chọn
+              return;
+            }
+            if (pts.length < MAX_STEPS) setPts([...pts, p]);
           }}
           onPointerMove={(e) => {
             if (drag.current === null) return;
@@ -123,26 +176,81 @@ export default function BacThangDiemPage() {
             className="pointer-events-none block h-full w-full"
             draggable={false}
           />
+          <button
+            type="button"
+            aria-label={t`Chỉnh sửa`}
+            title={t`Chỉnh sửa`}
+            aria-haspopup="dialog"
+            aria-expanded={opts}
+            className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 shadow hover:bg-muted"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpts(true);
+            }}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <IconPencil className="h-5 w-5" />
+          </button>
           {pts.map((p, i) => (
             // Vùng bấm 20px (dễ kéo), nhưng chấm nhìn thấy chỉ 8px như đầu bút; số bậc rất nhỏ bên cạnh.
             <button
               key={i}
               type="button"
               aria-label={t`Bậc ${i + 1}`}
-              className="absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center"
+              className="absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-full outline-none"
               style={{
                 left: `${(p[0] / size[0]) * 100}%`,
                 top: `${(p[1] / size[1]) * 100}%`,
               }}
               onClick={(e) => e.stopPropagation()}
+              onFocus={() => setSel(i)}
+              onKeyDown={(e) => {
+                // Mũi tên: nhích 2 điểm ảnh (giữ Shift: 10). Delete/Backspace: bỏ điểm này. Esc: bỏ chọn.
+                const step = e.shiftKey ? 10 : 2;
+                const d: Record<string, Pt> = {
+                  ArrowLeft: [-step, 0],
+                  ArrowRight: [step, 0],
+                  ArrowUp: [0, -step],
+                  ArrowDown: [0, step],
+                };
+                const m = d[e.key];
+                if (m) {
+                  e.preventDefault();
+                  setPts((cur) =>
+                    cur.map((q, j) =>
+                      j === i
+                        ? [
+                            Math.min(size[0], Math.max(0, q[0] + m[0])),
+                            Math.min(size[1], Math.max(0, q[1] + m[1])),
+                          ]
+                        : q,
+                    ),
+                  );
+                } else if (e.key === "Delete" || e.key === "Backspace") {
+                  e.preventDefault();
+                  setPts((cur) => cur.filter((_, j) => j !== i));
+                  setSel(null);
+                } else if (e.key === "Escape") {
+                  setSel(null);
+                  (e.currentTarget as HTMLElement).blur();
+                }
+              }}
               onPointerDown={(e) => {
                 e.stopPropagation();
+                setSel(i);
+                (e.currentTarget as HTMLElement).focus();
                 drag.current = i;
                 moved.current = false;
                 (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
               }}
             >
-              <span className="pointer-events-none block h-2 w-2 rounded-full border border-white bg-red-600 shadow-[0_0_0_1px_rgba(0,0,0,0.35)]" />
+              <span
+                className={`pointer-events-none block rounded-full border border-white bg-red-600 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] ${
+                  sel === i
+                    ? "h-2.5 w-2.5 ring-2 ring-yellow-300 ring-offset-1 ring-offset-red-700"
+                    : "h-2 w-2"
+                }`}
+              />
               <span className="pointer-events-none absolute left-full top-0 -translate-y-1/3 text-[8px] font-semibold leading-none text-red-700 [text-shadow:0_0_2px_#fff]">
                 {i + 1}
               </span>
@@ -155,7 +263,56 @@ export default function BacThangDiemPage() {
         open={opts}
         onClose={() => setOpts(false)}
         title={t`Tuỳ chọn điểm đặt người`}
-        onReset={() => setPts([])}
+        footer={
+          <>
+            <Button
+              disabled={pts.length < 2 || saving}
+              onClick={async () => {
+                // Không có chấm đỏ thì không lưu (nút đã bị khoá, đây là chốt phòng khi bị kích hoạt bằng phím tắt).
+                if (pts.length < 2) return;
+                setSaving(true);
+                try {
+                  await saveLadderStepPoints(theme, kind, value);
+                  // Bản thử trên máy này (nếu có) sẽ che bản máy chủ khi xem: bỏ để thấy đúng cái vừa lưu.
+                  saveLocalStepPoints(theme, kind, null);
+                  await qc.invalidateQueries({
+                    queryKey: LADDER_POINTS_QUERY_KEY,
+                  });
+                  toast.success(
+                    t`Đã lưu lên máy chủ. Mọi người sẽ thấy ở tab Bậc thang.`,
+                  );
+                } catch (err) {
+                  toast.error(
+                    err instanceof Error
+                      ? err.message
+                      : t`Không lưu được lên máy chủ.`,
+                  );
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            >
+              <IconUpload className="h-4 w-4" />
+              {t`Lưu`}
+            </Button>
+
+            <Button
+              variant="outline"
+              disabled={pts.length < 2}
+              onClick={() => {
+                navigator.clipboard?.writeText(
+                  `"${theme}": { ${kind}: ${json} }`,
+                );
+                toast.success(
+                  t`Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người.`,
+                );
+              }}
+            >
+              <IconCopy className="h-4 w-4" />
+              {t`Sao chép`}
+            </Button>
+          </>
+        }
       >
         <div className="space-y-4">
           <div className="space-y-2">
@@ -164,6 +321,7 @@ export default function BacThangDiemPage() {
             </label>
             <Select
               id="diem-theme"
+              icon={<IconLayers className="h-4 w-4" />}
               value={theme}
               onChange={(e) => load(e.target.value, kind)}
               className="h-10 text-sm"
@@ -181,6 +339,7 @@ export default function BacThangDiemPage() {
             </label>
             <Select
               id="diem-kind"
+              icon={<IconMaximize className="h-4 w-4" />}
               value={kind}
               onChange={(e) => load(theme, e.target.value as Kind)}
               className="h-10 text-sm"
@@ -190,7 +349,11 @@ export default function BacThangDiemPage() {
             </Select>
           </div>
           <div className="space-y-2">
-            <label className="text-base font-medium" htmlFor="diem-adult">
+            <label
+              className="flex items-center gap-2 text-base font-medium"
+              htmlFor="diem-adult"
+            >
+              <IconUser className="h-4 w-4" />
               {t`Cỡ người`}
             </label>
             <div className="flex items-center gap-3">
@@ -209,47 +372,28 @@ export default function BacThangDiemPage() {
               </span>
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-2 border-t pt-4">
+          <div className="space-y-2">
+            <label className="text-base font-medium" htmlFor="diem-paste">
+              {t`Dán toạ độ`}
+            </label>
+            <Textarea
+              id="diem-paste"
+              icon={<IconCopy className="h-4 w-4" />}
+              value={paste}
+              onChange={(e) => setPaste(e.target.value)}
+              rows={3}
+              maxRows={6}
+              placeholder={t`Dán toạ độ đã sao chép vào đây`}
+              className="text-sm"
+            />
             <Button
               variant="outline"
-              disabled={pts.length === 0}
-              onClick={() => setPts(pts.slice(0, -1))}
+              className="w-full"
+              disabled={!paste.trim()}
+              onClick={applyPaste}
             >
-              {t`Bỏ điểm cuối`}
-            </Button>
-            <Button
-              disabled={pts.length < 2}
-              onClick={() => {
-                saveLocalStepPoints(theme, kind, value);
-                toast.success(
-                  t`Đã lưu thử trên máy này. Mở tab Bậc thang, chọn hình nền này để xem.`,
-                );
-              }}
-            >
-              {t`Lưu thử trên máy này`}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                saveLocalStepPoints(theme, kind, null);
-                toast.success(t`Đã bỏ bản lưu thử.`);
-              }}
-            >
-              {t`Bỏ bản lưu thử`}
-            </Button>
-            <Button
-              variant="outline"
-              disabled={pts.length < 2}
-              onClick={() => {
-                navigator.clipboard?.writeText(
-                  `"${theme}": { ${kind}: ${json} }`,
-                );
-                toast.success(
-                  t`Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người.`,
-                );
-              }}
-            >
-              {t`Sao chép toạ độ`}
+              <IconDownload className="h-4 w-4" />
+              {t`Xem trước`}
             </Button>
           </div>
         </div>

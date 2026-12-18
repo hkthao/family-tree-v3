@@ -1,7 +1,13 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
+
+import {
+  fetchLadderStepPoints,
+  LADDER_POINTS_QUERY_KEY,
+} from "@/lib/queries/ladderPoints";
 
 import { IconDownload, IconShare2, IconSliders } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -15,6 +21,7 @@ import type { RelationsIndex, RelPerson } from "@/lib/relations";
 import {
   customStepPx,
   stepPointsFor,
+  type ServerStepPoints,
   type StepPoints,
 } from "@/lib/ladder/themeLayout";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
@@ -194,7 +201,12 @@ export function LadderView({
   const toast = useToast();
   const [busy, setBusy] = useState<null | "save" | "share">(null);
   const wide = useMediaQuery("(min-width: 900px)");
-  const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme);
+  const { data: serverPts } = useQuery({
+    queryKey: LADDER_POINTS_QUERY_KEY,
+    queryFn: () => fetchLadderStepPoints(),
+    staleTime: 60_000,
+  });
+  const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme, serverPts);
   const slots = useMemo(
     () => buildLadder(idx, focal.id, side),
     [idx, focal, side],
@@ -725,10 +737,14 @@ export const THEMES: { id: string; label: () => string }[] = [
 ];
 const THEME_KEY = "family-tree:bac-thang:nen";
 /** Layout đã áp chủ đề: đổi ảnh nền và (nếu ảnh có bảng toạ độ bậc riêng) dùng bảng đó thay cho cách tính của phông gốc. */
-const themedLayout = (L: Layout, theme: string): Layout => {
+const themedLayout = (
+  L: Layout,
+  theme: string,
+  server?: ServerStepPoints,
+): Layout => {
   if (theme === "mac-dinh" || !THEMES.some((x) => x.id === theme)) return L;
   const kind = L.src.includes("doc") ? "doc" : "ngang";
-  const custom = stepPointsFor(theme, kind);
+  const custom = stepPointsFor(theme, kind, server);
   return {
     ...L,
     src: `/bac-thang/nen/${theme}-${kind}.webp`,

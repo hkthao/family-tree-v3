@@ -247,6 +247,74 @@ const DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
 type TreeDepth = (typeof DEPTH_OPTIONS)[number];
 const FALLBACK_DEPTH: TreeDepth = 8;
 
+/**
+ * Vị trí chữ số trong ô "Đời" sao cho NÉT CHỮ (không phải khung chữ) nằm đúng giữa ô: các chữ số có độ cao / lề trái khác nhau
+ * nên căn giữa theo khung chữ (text-anchor middle + dominant-baseline central) vẫn lệch.
+ */
+let badgeCtx: CanvasRenderingContext2D | null | undefined;
+function badgeTextPos(
+  text: string,
+  cx: number,
+  cy: number,
+): { x: number; y: number } {
+  try {
+    if (badgeCtx === undefined)
+      badgeCtx = document.createElement("canvas").getContext("2d");
+    if (badgeCtx) {
+      badgeCtx.font = `700 11px "Be Vietnam Pro", system-ui, sans-serif`;
+      const m = badgeCtx.measureText(text);
+      return {
+        x: cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+        y: cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+      };
+    }
+  } catch {
+    /* dùng căn giữa mặc định bên dưới */
+  }
+  return { x: cx - 3, y: cy + 4 };
+}
+
+/**
+ * Nhớ vị trí đang xem trên cây (zoom + kéo) để sau khi sửa một người rồi lưu / quay lại, màn hình vẫn ở chỗ người đó
+ * thay vì nhảy về thuỷ tổ. Cây dựng lại khi dữ liệu đổi; tránh phụ thuộc vào cùng một lần gắn component nên lưu sessionStorage.
+ * `sig` gom những thứ quyết định bố cục (tâm, hướng, kiểu thẻ…): đổi một trong số đó thì không khôi phục.
+ */
+type ViewSnap = { sig: string; k: number; x: number; y: number; t: number };
+const VIEW_TTL_MS = 30 * 60 * 1000;
+const viewSnapKey = (clanId: string) => `family-tree:tree-view:${clanId}`;
+function readViewSnap(clanId: string, sig: string): ViewSnap | null {
+  try {
+    const v = JSON.parse(
+      sessionStorage.getItem(viewSnapKey(clanId)) || "null",
+    ) as ViewSnap | null;
+    if (!v || v.sig !== sig || Date.now() - v.t > VIEW_TTL_MS) return null;
+    return Number.isFinite(v.k) && Number.isFinite(v.x) && Number.isFinite(v.y)
+      ? v
+      : null;
+  } catch {
+    return null;
+  }
+}
+function writeViewSnap(clanId: string, snap: ViewSnap) {
+  try {
+    sessionStorage.setItem(viewSnapKey(clanId), JSON.stringify(snap));
+  } catch {
+    /* bỏ qua */
+  }
+}
+/** Phép biến đổi zoom hiện tại của SVG cây (d3-zoom lưu ở thuộc tính __zoom). */
+function readZoom(
+  node: HTMLElement,
+): { k: number; x: number; y: number } | null {
+  const svgEl = node.querySelector("svg.main_svg") as
+    (SVGSVGElement & { __zoomObj?: unknown }) | null;
+  if (!svgEl) return null;
+  const listener = (svgEl.__zoomObj ? svgEl : svgEl.parentElement) as
+    (Element & { __zoom?: { k: number; x: number; y: number } }) | null;
+  const z = listener?.__zoom;
+  return z ? { k: z.k, x: z.x, y: z.y } : null;
+}
+
 export default function Tree() {
   const { clan } = useClanContext();
   const canEdit = canEditClan(clan);
@@ -696,6 +764,14 @@ export default function Tree() {
       : new Set<string>();
 
     let disposed = false;
+    const viewSig = [
+      focal,
+      orientation,
+      cardLayout,
+      cardFrame,
+      cardAvatar,
+      depth,
+    ].join("|");
     const node = containerRef.current;
     let chart: F3Chart | null = null;
     let resizeObserver: ResizeObserver | null = null;
@@ -1036,7 +1112,9 @@ export default function Tree() {
               extra.setAttribute("dy", tall ? "20" : "16");
               // Thẻ dọc chỉ rộng 108px, chữ serif rộng: dòng phụ 9px để "Hưởng dương 31 tuổi" nằm gọn.
               extra.setAttribute("font-size", tall ? "9" : "10");
-              extra.setAttribute("fill", "#8A7A66");
+              // Chữ đỏ = người đã mất (dòng này chỉ có ở người đã mất); chú giải ở góc dưới cây.
+              extra.setAttribute("fill", "#B3261E");
+              extra.style.fill = "var(--tree-death-note, #B3261E)";
               // Các dòng tiếp theo: bản sao của dòng đầu, mỗi dòng thấp hơn một nấc.
               let prev: Element = extra;
               for (const ln of extraLines.slice(1)) {
@@ -1267,16 +1345,18 @@ export default function Tree() {
               // không bị mép thẻ cắt mất.
               // Dạng triện đỏ (con dấu sơn): khối vuông bo nhẹ, viền chỉ trong, chữ serif.
               const gx = tall ? cardW - 30 : cardW - 42;
+              const genText = String(gen - clan.generation_offset);
+              const gp = badgeTextPos(genText, gx + 12, badgeY + 9);
               badge.innerHTML = `
                 <rect x="${gx}" y="${badgeY}" width="24" height="18" rx="2"
                       fill="#7A2E2E" />
                 <rect class="seal-in" x="${gx + 2}" y="${badgeY + 2}" width="20" height="14"
                       rx="1" fill="none" stroke="#F2D68A" stroke-width="0.8"
                       opacity="0.75" />
-                <text x="${gx + 12}" y="${badgeY + 9}" text-anchor="middle" dominant-baseline="central"
-                      fill="#FFFFFF" font-size="10" font-weight="700"
-                      style="font-family: var(--tree-name-font, 'Playfair Display'), Georgia, serif">
-                  ${gen - clan.generation_offset}
+                <text x="${gp.x}" y="${gp.y}" text-anchor="start"
+                      fill="#FFFFFF" font-size="11" font-weight="700"
+                      style="font-family: 'Be Vietnam Pro', system-ui, sans-serif">
+                  ${genText}
                 </text>
                 <title>${t`Đời ${gen - clan.generation_offset}`}</title>`;
               this.querySelector(".card-body")?.appendChild(badge);
@@ -1500,6 +1580,27 @@ export default function Tree() {
           });
         }
 
+        // Khôi phục vị trí đang xem (sau khi sửa người rồi lưu cây dựng lại): về đúng chỗ cũ, không nhảy về thuỷ tổ.
+        const snap = readViewSnap(clanId, viewSig);
+        if (snap) {
+          const svgEl = node.querySelector("svg.main_svg") as
+            (SVGSVGElement & { __zoomObj?: { transform: unknown } }) | null;
+          const listener = (svgEl?.__zoomObj ? svgEl : svgEl?.parentElement) as
+            (Element & { __zoomObj?: { transform: unknown } }) | null;
+          const zoomObj = svgEl?.__zoomObj ?? listener?.__zoomObj;
+          if (listener && zoomObj) {
+            const [{ zoomIdentity }, { select }] = await Promise.all([
+              import("d3-zoom"),
+              import("d3-selection"),
+            ]);
+            if (disposed) return;
+            select(listener).call(
+              zoomObj.transform as never,
+              zoomIdentity.translate(snap.x, snap.y).scale(snap.k),
+            );
+          }
+        }
+
         // Tô link ngay + vài frame sau (phòng updateTree dựng path trễ trong
         // rAF/transition). Observer ở trên lo các lần cập nhật về sau.
         colorLinks();
@@ -1542,6 +1643,10 @@ export default function Tree() {
       resizeObserver?.disconnect();
       linkObserver?.disconnect();
       if (linkRaf) cancelAnimationFrame(linkRaf);
+      if (chart) {
+        const z = readZoom(node);
+        if (z) writeViewSnap(clanId, { sig: viewSig, ...z, t: Date.now() });
+      }
       chartRef.current = null;
       node.innerHTML = "";
     };
@@ -2170,6 +2275,16 @@ export default function Tree() {
                       cardColors={cardColors}
                       linkMode={linkMode}
                       clickAction="menu"
+                      extra={
+                        showDeceasedDetails ? (
+                          <span className="inline-flex items-center gap-1">
+                            <b style={{ color: "var(--tree-death-note)" }}>
+                              Aa
+                            </b>{" "}
+                            {t`Chữ đỏ: người đã mất (tuổi thọ, ngày giỗ)`}
+                          </span>
+                        ) : undefined
+                      }
                     />
                   </div>,
                 )}

@@ -22,24 +22,24 @@ export const THEME_STEP_POINTS: Record<
       size: [1500, 2000],
       adultH: 0.1,
       points: [
-        [76, 556],
-        [157, 635],
-        [235, 715],
-        [314, 794],
-        [392, 872],
-        [473, 953],
-        [552, 1032],
-        [630, 1110],
-        [711, 1191],
-        [789, 1269],
-        [868, 1348],
-        [946, 1428],
-        [1027, 1507],
-        [1105, 1585],
-        [1184, 1666],
-        [1265, 1745],
-        [1343, 1823],
-        [1422, 1904],
+        [73, 619],
+        [134, 670],
+        [193, 725],
+        [245, 775],
+        [304, 819],
+        [366, 870],
+        [425, 926],
+        [491, 982],
+        [555, 1035],
+        [617, 1093],
+        [683, 1151],
+        [748, 1204],
+        [812, 1266],
+        [867, 1323],
+        [929, 1373],
+        [987, 1432],
+        [1046, 1495],
+        [1107, 1559],
       ],
     },
     ngang: {
@@ -64,6 +64,56 @@ export const THEME_STEP_POINTS: Record<
         [1707, 983],
         [1817, 1027],
         [1928, 1074],
+      ],
+    },
+  },
+  muagat: {
+    doc: {
+      size: [1500, 2000],
+      adultH: 0.13,
+      points: [
+        [81, 565],
+        [133, 620],
+        [192, 674],
+        [251, 733],
+        [310, 789],
+        [372, 844],
+        [439, 903],
+        [504, 964],
+        [566, 1022],
+        [630, 1078],
+        [697, 1135],
+        [757, 1192],
+        [821, 1254],
+        [885, 1315],
+        [950, 1378],
+        [1017, 1441],
+        [1083, 1508],
+        [1146, 1574],
+      ],
+    },
+    ngang: {
+      size: [2000, 1125],
+      adultH: 0.2,
+      points: [
+        [114, 311],
+        [202, 341],
+        [282, 385],
+        [363, 415],
+        [450, 450],
+        [528, 487],
+        [611, 526],
+        [685, 557],
+        [772, 594],
+        [857, 631],
+        [942, 668],
+        [1027, 705],
+        [1119, 740],
+        [1204, 770],
+        [1289, 807],
+        [1376, 836],
+        [1463, 875],
+        [1552, 910],
       ],
     },
   },
@@ -125,9 +175,129 @@ export function saveLocalStepPoints(
   }
 }
 
+/** Bảng toạ độ lấy từ máy chủ, theo khoá "<chủ đề>-<doc|ngang>". */
+export type ServerStepPoints = Record<string, StepPoints>;
+
+export const MAX_LADDER_POINTS = 18;
+/** Khoá lưu ở bảng cấu hình nền tảng: một dòng cho mỗi hình nền (hai người chỉnh hai hình khác nhau không đè nhau). */
+export const stepPointsSettingKey = (theme: string, kind: Kind) =>
+  `bac_thang.diem.${theme}-${kind}`;
+export const STEP_POINTS_KEY_PREFIX = "bac_thang.diem.";
+
+/**
+ * Đọc và kiểm tra JSON toạ độ. Toạ độ đo bằng px trên ảnh gốc (`size`) và khi vẽ luôn quy về % khung, nên đúng trên mọi
+ * kích thước màn hình (laptop 14 inch, 2K, 4K, điện thoại). Dữ liệu hỏng, thiếu hay nằm ngoài ảnh thì bỏ, dùng bản mặc định.
+ */
+export function parseStepPoints(raw: unknown): StepPoints | undefined {
+  try {
+    const v = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (!v || typeof v !== "object") return undefined;
+    const { size, points, adultH } = v as StepPoints;
+    if (
+      !Array.isArray(size) ||
+      size.length !== 2 ||
+      !size.every((n) => Number.isFinite(n) && n > 0)
+    )
+      return undefined;
+    if (
+      !Array.isArray(points) ||
+      points.length < 2 ||
+      points.length > MAX_LADDER_POINTS
+    )
+      return undefined;
+    for (const q of points) {
+      if (
+        !Array.isArray(q) ||
+        q.length !== 2 ||
+        !Number.isFinite(q[0]) ||
+        !Number.isFinite(q[1]) ||
+        q[0] < 0 ||
+        q[1] < 0 ||
+        q[0] > size[0] ||
+        q[1] > size[1]
+      )
+        return undefined;
+    }
+    const ah =
+      typeof adultH === "number" && adultH >= 0.03 && adultH <= 0.4
+        ? adultH
+        : undefined;
+    return {
+      size: [size[0], size[1]],
+      points: points.map((q) => [q[0], q[1]] as const),
+      ...(ah !== undefined ? { adultH: ah } : {}),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+/** Ưu tiên: bản thử trên máy này > bản trên máy chủ > bảng trong mã nguồn. */
 export function stepPointsFor(
   theme: string,
   kind: Kind,
+  server?: ServerStepPoints,
 ): StepPoints | undefined {
-  return readLocalStepPoints(theme, kind) ?? THEME_STEP_POINTS[theme]?.[kind];
+  return (
+    readLocalStepPoints(theme, kind) ??
+    server?.[`${theme}-${kind}`] ??
+    THEME_STEP_POINTS[theme]?.[kind]
+  );
+}
+
+export type PastedCoords = {
+  value: StepPoints;
+  theme?: string;
+  kind?: "doc" | "ngang";
+};
+
+/**
+ * Đọc toạ độ người dùng dán vào: chấp nhận JSON `{"size":…,"points":…}`, dòng do nút "Sao chép" tạo
+ * (`"hue": { doc: {"size":…} }`, tự nhận chủ đề và khổ), hoặc chỉ mảng điểm `[[x,y],…]` (khi đó lấy size của khổ hiện tại).
+ */
+export function parsePastedCoords(
+  text: string,
+  fallbackSize?: readonly [number, number],
+): PastedCoords | undefined {
+  const src = text.trim();
+  if (!src) return undefined;
+  const direct = (() => {
+    try {
+      return JSON.parse(src);
+    } catch {
+      return undefined;
+    }
+  })();
+  if (Array.isArray(direct) && fallbackSize) {
+    const value = parseStepPoints({ size: fallbackSize, points: direct });
+    return value ? { value } : undefined;
+  }
+  let obj: string | undefined;
+  const k = src.search(/"?size"?\s*:/);
+  if (k >= 0) {
+    const start = src.lastIndexOf("{", k);
+    if (start >= 0) {
+      let depth = 0;
+      let inStr = false;
+      for (let i = start; i < src.length; i++) {
+        const c = src[i];
+        if (c === '"' && src[i - 1] !== "\\") inStr = !inStr;
+        if (inStr) continue;
+        if (c === "{") depth++;
+        else if (c === "}" && --depth === 0) {
+          obj = src.slice(start, i + 1);
+          break;
+        }
+      }
+      if (!obj) return undefined;
+      const head = src.slice(0, start);
+      const value = parseStepPoints(obj);
+      if (!value) return undefined;
+      const kind = /(?:^|[\s{,])"?(doc|ngang)"?\s*:\s*$/.exec(head)?.[1] as
+        "doc" | "ngang" | undefined;
+      const theme = /"([a-z0-9-]+)"\s*:\s*\{[^{}]*$/.exec(head)?.[1];
+      return { value, kind, theme };
+    }
+  }
+  return undefined;
 }
