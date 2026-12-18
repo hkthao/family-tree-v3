@@ -1885,6 +1885,7 @@ msgstr "Bác gợi ý"
 msgid "Bậc hiện tại của bạn chưa làm được việc này."
 msgstr "Bậc hiện tại của bạn chưa làm được việc này."
 
+#: src/components/share/ShareTree.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Tree.tsx
@@ -3567,11 +3568,13 @@ msgstr "cây"
 msgid "Cây"
 msgstr "Cây"
 
+#: src/components/share/ShareTree.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Cây 2D"
 msgstr "Cây 2D"
 
+#: src/components/share/ShareTree.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Cây 3D"
@@ -9157,7 +9160,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/QrScannerModal.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
-#: src/components/share/ShareTree.tsx
 #: src/components/SidePanel.tsx
 #: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
@@ -11190,7 +11192,6 @@ msgstr "Họ sẽ không hiện trong Việc cần làm nữa và không tính v
 
 #: src/pages/clan/People.tsx
 #: src/pages/site/ClanSiteLayout.tsx
-#: src/pages/site/SiteTree.tsx
 msgid "Hồ sơ"
 msgstr "Hồ sơ"
 
@@ -13340,6 +13341,7 @@ msgstr "Kiểu đường nối tự động"
 msgid "Kiểu hiển thị"
 msgstr "Kiểu hiển thị"
 
+#: src/components/share/ShareTree.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Kiểu hiển thị cây"
@@ -17037,6 +17039,10 @@ msgstr "Nhờ quản trị viên hoặc người biên tập của dòng họ b�
 msgid "Nhớ ra rồi?"
 msgstr "Nhớ ra rồi?"
 
+#: src/components/AppDrawer.tsx
+msgid "Nhóm Facebook"
+msgstr "Nhóm Facebook"
+
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Nhóm người nhận"
 msgstr "Nhóm người nhận"
@@ -17750,8 +17756,6 @@ msgid "Quan hệ không hợp lệ."
 msgstr "Quan hệ không hợp lệ."
 
 #: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
-#: src/components/share/ShareTree.tsx
 #: src/lib/navModel.tsx
 #: src/lib/nextSteps.ts
 #: src/pages/clan/People.tsx
@@ -17870,6 +17874,7 @@ msgstr "Quan trọng"
 msgid "Quang Trung đại phá quân Thanh (1789)"
 msgstr "Quang Trung đại phá quân Thanh (1789)"
 
+#: src/components/share/ShareTree.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Quạt"
@@ -23949,7 +23954,6 @@ msgstr "Xem gia phả họ {clanName} (link chỉ-đọc):"
 
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
-#: src/pages/site/SiteTree.tsx
 msgid "Xem hồ sơ"
 msgstr "Xem hồ sơ"
 

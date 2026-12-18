@@ -8,7 +8,6 @@ import { createPortal } from "react-dom";
 import {
   IconDownload,
   IconLayers,
-  IconX,
   IconMaximize,
   IconMinimize,
   IconSliders,
@@ -35,6 +34,10 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import {
+  TAB_BAR_IN_FRAME,
+  UnderlineTabs,
+} from "@/components/ui/underline-tabs";
 import { useTreeExpansion } from "@/lib/tree/expandView";
 import { redrawInPlace, toggledId } from "@/lib/tree/inPlace";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
@@ -55,7 +58,7 @@ import {
   type RelFamily,
   type RelPerson,
 } from "@/lib/relations";
-import type { LadderSide } from "@/lib/ladder/ladder";
+import { defaultLadderSide, type LadderSide } from "@/lib/ladder/ladder";
 
 import "family-chart/styles/family-chart.css";
 import {
@@ -127,13 +130,9 @@ export interface ShareTreeProps {
   /** false: ẩn bằng CSS nhưng giữ cây đã dựng (đổi tab không phải dựng lại). */
   visible?: boolean;
   className?: string;
-  /** Người đang làm tâm (đổi khi bấm thẻ / chọn trong ô). */
-  onFocalChange?: (id: string) => void;
   onFullscreenChange?: (fullscreen: boolean) => void;
   /** Người làm tâm ban đầu (vd. từ kết quả tìm kiếm `?p=`); id không có trong cây thì bỏ qua. */
   initialFocal?: string | null;
-  /** Nút phụ đặt cạnh ô chọn người (vd. "Xem hồ sơ" của trang dòng họ). */
-  toolbarExtra?: React.ReactNode;
   /**
    * Có thì bấm vào BẤT KỲ thẻ nào hiện hộp thoại chọn: "Xem hồ sơ" (gọi hàm này) hoặc "Xem nhánh người này" (đưa vào
    * giữa cây) — thông tin từng người xem được cả khi đã kéo/phóng tới đời dưới (thanh công cụ phía trên khuất tầm mắt).
@@ -155,10 +154,8 @@ export function ShareTree({
   data,
   visible = true,
   className,
-  onFocalChange,
   onFullscreenChange,
   initialFocal,
-  toolbarExtra,
   onOpenProfile,
 }: ShareTreeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -168,8 +165,8 @@ export function ShareTree({
   const hasProfileMenu = !!onOpenProfile;
   const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
   // Bậc thang dòng dõi của một người (dựng từ chính dữ liệu share, nên khách chưa đăng nhập cũng xem được).
-  const [ladderId, setLadderId] = useState<string | null>(null);
-  const [ladderSide, setLadderSide] = useState<LadderSide>("noi");
+  // null = chưa chọn: tự lấy bên có ghi ông bà.
+  const [ladderSide, setLadderSide] = useState<LadderSide | null>(null);
   const openMenuRef = useRef(setMenuPersonId);
   openMenuRef.current = setMenuPersonId;
   // Toàn màn hình bằng OVERLAY CSS (fixed inset-0) — KHÔNG dùng Fullscreen
@@ -228,7 +225,9 @@ export function ShareTree({
   };
   // Chế độ cây: 2D (family-chart) | 3D (Tree3DView). Áp cho cả share-link lẫn
   // trang xem trước công khai.
-  const [treeMode, setTreeMode] = useState<"2d" | "3d" | "fan">("2d");
+  const [treeMode, setTreeMode] = useState<"2d" | "3d" | "fan" | "ladder">(
+    "2d",
+  );
   const [orientation, setOrientation] = useState<Orientation>("vertical");
   // Số đời hiển thị quanh người làm tâm. Link chia sẻ: mặc định xem TẤT CẢ các đời (0); người xem thu hẹp được trong Tuỳ chọn cây
   // nếu họ quá lớn làm máy yếu bị chậm.
@@ -331,6 +330,9 @@ export function ShareTree({
     }));
     return buildRelationsIndex(persons, families);
   }, [data]);
+  const ladderFocal = ladderIdx
+    ? (ladderIdx.byId.get(focal ?? "") ?? ladderIdx.byId.values().next().value)
+    : undefined;
   const ladderOptions = useMemo(() => {
     if (!data) return [];
     const off = data.generation_offset ?? 0;
@@ -913,9 +915,6 @@ export function ShareTree({
       setFocal(initialFocal);
   }, [initialFocal, data.persons]);
   useEffect(() => {
-    if (focal) onFocalChange?.(focal);
-  }, [focal, onFocalChange]);
-  useEffect(() => {
     onFullscreenChange?.(isFullscreen);
   }, [isFullscreen, onFullscreenChange]);
   // Hiện lại sau khi ẩn (đổi tab) → vừa khít lại khung.
@@ -931,36 +930,53 @@ export function ShareTree({
     <div
       className={`${visible ? "flex flex-1 min-h-0 flex-col" : "hidden"} ${className ?? ""}`}
     >
-      {/* Thanh công cụ gọn: ô chọn người trung tâm (có ô tìm), icon Tuỳ chọn cây nằm trong ô. */}
-      <div className="container flex max-w-6xl shrink-0 items-center gap-2 py-3 print-hide">
-        <div className="min-w-0 flex-1">
-          <FilterableSelect
-            id="share-focal"
-            icon={<IconUser />}
-            value={focal ?? ""}
-            onChange={(v) => v && setFocal(v)}
-            options={personOptions}
-            emptyLabel={t`Chọn thuỷ tổ làm trung tâm`}
-            filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-            filterLabel={t`Tìm người làm trung tâm`}
-            className="h-10 pr-[4.25rem] text-sm"
-            rightSlot={
-              <button
-                type="button"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
-                onClick={() => setShowOpts(true)}
-                aria-haspopup="dialog"
-                aria-expanded={showOpts}
-                aria-label={t`Tuỳ chọn cây`}
-                title={t`Tuỳ chọn`}
-              >
-                <IconSliders className="h-4 w-4" />
-              </button>
-            }
-          />
-        </div>
-        {toolbarExtra}
+      {/* Các kiểu xem là tab như trong app. */}
+      <div className="container flex max-w-6xl shrink-0 items-center gap-2 print-hide">
+        <UnderlineTabs
+          ariaLabel={t`Kiểu hiển thị cây`}
+          className={`${TAB_BAR_IN_FRAME} min-w-0 flex-1`}
+          tabs={[
+            { id: "2d", label: t`Cây 2D` },
+            { id: "3d", label: t`Cây 3D` },
+            { id: "fan", label: t`Quạt` },
+            { id: "ladder", label: t`Bậc thang` },
+          ]}
+          value={treeMode}
+          onChange={setTreeMode}
+        />
       </div>
+
+      {/* Thanh công cụ gọn: ô chọn người trung tâm (có ô tìm), icon Tuỳ chọn cây nằm trong ô. */}
+      {treeMode !== "ladder" && (
+        <div className="container flex max-w-6xl shrink-0 items-center gap-2 py-3 print-hide">
+          <div className="min-w-0 flex-1">
+            <FilterableSelect
+              id="share-focal"
+              icon={<IconUser />}
+              value={focal ?? ""}
+              onChange={(v) => v && setFocal(v)}
+              options={personOptions}
+              emptyLabel={t`Chọn thuỷ tổ làm trung tâm`}
+              filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+              filterLabel={t`Tìm người làm trung tâm`}
+              className="h-10 pr-[4.25rem] text-sm"
+              rightSlot={
+                <button
+                  type="button"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                  onClick={() => setShowOpts(true)}
+                  aria-haspopup="dialog"
+                  aria-expanded={showOpts}
+                  aria-label={t`Tuỳ chọn cây`}
+                  title={t`Tuỳ chọn`}
+                >
+                  <IconSliders className="h-4 w-4" />
+                </button>
+              }
+            />
+          </div>
+          </div>
+      )}
 
       <PersonActionDialog
         open={menuPersonId !== null}
@@ -994,8 +1010,9 @@ export function ShareTree({
                   title: t`Quan hệ và dòng dõi`,
                   desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
                   onSelect: () => {
-                    setLadderSide("noi");
-                    setLadderId(menuPersonId);
+                    setLadderSide(null);
+                    setFocal(menuPersonId);
+                    setTreeMode("ladder");
                   },
                 },
                 ...(expansion.canExpand(menuPersonId)
@@ -1018,31 +1035,6 @@ export function ShareTree({
         }
       />
 
-      {ladderId && ladderIdx && (
-        <LadderDialog
-          onClose={() => setLadderId(null)}
-          title={data.persons.find((p) => p.id === ladderId)?.full_name ?? ""}
-        >
-          <Suspense
-            fallback={
-              <p className="p-4 text-sm text-muted-foreground">{t`Đang tải…`}</p>
-            }
-          >
-            {ladderIdx.byId.get(ladderId) && (
-              <LadderView
-                idx={ladderIdx}
-                focal={ladderIdx.byId.get(ladderId)!}
-                options={ladderOptions}
-                side={ladderSide}
-                onPick={setLadderId}
-                onSide={setLadderSide}
-                genOffset={data?.generation_offset ?? 0}
-              />
-            )}
-          </Suspense>
-        </LadderDialog>
-      )}
-
       <FilterDrawer
         open={showOpts}
         onClose={() => setShowOpts(false)}
@@ -1050,11 +1042,9 @@ export function ShareTree({
       >
         <TreeOptionsPanel
           prefs={prefs}
-          mode={treeMode}
-          onModeChange={(m) =>
-            setTreeMode(m === "3d" ? "3d" : m === "fan" ? "fan" : "2d")
-          }
-          modes={["2d", "3d", "fan"]}
+          mode={treeMode === "ladder" ? "2d" : treeMode}
+          onModeChange={() => {}}
+          hideMode
           fan={{
             dir: fanPrefs.dir,
             gens: fanPrefs.gens,
@@ -1069,7 +1059,31 @@ export function ShareTree({
 
       {/* Điện thoại: cây tràn mép cho rộng; từ sm: nằm trong khung có viền, cùng bề rộng với phần trên. */}
       <div className="container flex min-h-0 max-w-6xl flex-1 flex-col pb-3">
-        {treeMode === "fan" && tree3dData ? (
+        {treeMode === "ladder" && ladderIdx ? (
+          <div className="min-h-0 w-full flex-1 overflow-y-auto pt-3">
+            <Suspense
+              fallback={
+                <p className="p-8 text-center text-muted-foreground">
+                  {t`Đang tải…`}
+                </p>
+              }
+            >
+              {ladderFocal && (
+                <LadderView
+                  idx={ladderIdx}
+                  focal={ladderFocal}
+                  options={ladderOptions}
+                  side={
+                    ladderSide ?? defaultLadderSide(ladderIdx, ladderFocal.id)
+                  }
+                  onPick={setFocal}
+                  onSide={setLadderSide}
+                  genOffset={data?.generation_offset ?? 0}
+                />
+              )}
+            </Suspense>
+          </div>
+        ) : treeMode === "fan" && tree3dData ? (
           <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border">
             <Suspense
               fallback={
@@ -1176,57 +1190,5 @@ export function ShareTree({
         )}
       </div>
     </div>
-  );
-}
-
-/** Hộp thoại phủ toàn màn hình chứa bậc thang (z thấp hơn ngăn kéo Tuỳ chọn để ngăn kéo hiện đè lên). */
-function LadderDialog({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    const release = lockBodyScroll();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      release();
-    };
-  }, [onClose]);
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t`Quan hệ và dòng dõi`}
-      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/60 p-2 sm:p-6"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-5xl rounded-lg border bg-background p-3 shadow-xl sm:p-4"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold">{t`Quan hệ và dòng dõi`}</h2>
-            <p className="truncate text-xs text-muted-foreground">{title}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t`Đóng`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
-          >
-            <IconX className="h-5 w-5" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>,
-    document.body,
   );
 }

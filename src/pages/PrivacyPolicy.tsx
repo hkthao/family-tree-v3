@@ -45,8 +45,8 @@ export default function PrivacyPolicy() {
             qua <Link to="/lien-he" className="underline">trang Liên hệ</Link>, email{" "}
             <a href="mailto:support@thaohk.com" className="underline">support@thaohk.com</a>{" "}
             hoặc nhắn{" "}
-            <a href="https://www.facebook.com/donghoviet2026" target="_blank" rel="noopener noreferrer" className="underline">
-              Fanpage Dòng Họ Việt
+            <a href="https://www.facebook.com/groups/congdonglamgiaphavn" target="_blank" rel="noopener noreferrer" className="underline">
+              nhóm Facebook Dòng Họ Việt
             </a>
             .
           </p>

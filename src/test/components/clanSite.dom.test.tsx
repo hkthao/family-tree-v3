@@ -66,28 +66,22 @@ vi.mock("@/components/community/CommunitySharePanel", () => ({
   CommunityStatsLine: () => <span>STATS</span>,
 }));
 // Khối cây thật dựng family-chart (cần trình duyệt thật) — ở đây chỉ kiểm cách trang dòng họ nối dữ liệu vào.
-vi.mock("@/components/share/ShareTree", async () => {
-  const { useEffect } = await import("react");
-  return {
-    ShareTree: ({
-      data,
-      onFocalChange,
-      toolbarExtra,
-    }: {
-      data: { persons: { id: string }[] };
-      onFocalChange?: (id: string) => void;
-      toolbarExtra?: React.ReactNode;
-    }) => {
-      useEffect(() => onFocalChange?.("b"), [onFocalChange]);
-      return (
-        <div data-testid="tree">
-          TREE:{data.persons.length}
-          {toolbarExtra}
-        </div>
-      );
-    },
-  };
-});
+vi.mock("@/components/share/ShareTree", () => ({
+  ShareTree: ({
+    data,
+    onOpenProfile,
+  }: {
+    data: { persons: { id: string }[] };
+    onOpenProfile?: (id: string) => void;
+  }) => (
+    <div data-testid="tree">
+      TREE:{data.persons.length}
+      <button type="button" onClick={() => onOpenProfile?.("b")}>
+        thẻ b
+      </button>
+    </div>
+  ),
+}));
 vi.mock("@/components/HistoricalPersonSections", () => ({
   HistoricalPersonSections: () => <div data-testid="sources">NGUON</div>,
 }));
@@ -975,10 +969,14 @@ describe("tìm kiếm toàn trang (Ctrl/⌘ + K)", () => {
 });
 
 describe("hồ sơ người + đo lượt xem", () => {
-  it("cây có nút Xem hồ sơ của người đang chọn, dẫn tới /nguoi/:id", async () => {
+  it("cây không còn nút Xem hồ sơ riêng; chọn từ thẻ thì dẫn tới /nguoi/:id", async () => {
     renderAt("/share/tok/cay");
-    const link = await screen.findByRole("link", { name: /Xem hồ sơ|Hồ sơ/ });
-    expect(link).toHaveAttribute("href", "/share/tok/nguoi/b");
+    const card = await screen.findByRole("button", { name: "thẻ b" });
+    expect(
+      screen.queryByRole("link", { name: /Xem hồ sơ|^Hồ sơ$/ }),
+    ).toBeNull();
+    fireEvent.click(card);
+    expect((await screen.findAllByText(/Trần Hấp/)).length).toBeGreaterThan(0);
   });
 
   const extras = (over: Record<string, unknown> = {}) => ({

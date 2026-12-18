@@ -334,13 +334,13 @@ export function AppDrawer({ open, onClose }: Props) {
             </a>
             <span aria-hidden="true">·</span>
             <a
-              href="https://www.facebook.com/donghoviet2026"
+              href="https://www.facebook.com/groups/congdonglamgiaphavn"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-primary"
             >
               <IconFacebook className="h-3.5 w-3.5" />
-              Fanpage
+              <Trans>Nhóm Facebook</Trans>
             </a>
           </div>
           <AppVersion className="text-center" />
