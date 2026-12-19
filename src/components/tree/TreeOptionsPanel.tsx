@@ -222,6 +222,22 @@ export function TreeOptionsPanel({
           <CardColorFields prefs={prefs} />
         </>
       )}
+      {mode === "2d" && treeView && (
+        <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+            checked={prefs.showUnlinked}
+            onChange={(e) => prefs.setShowUnlinked(e.target.checked)}
+          />
+          <span className="min-w-0">
+            <span className="block font-medium">{t`Hiện nhánh chưa nối`}</span>
+            <span className="block text-sm text-muted-foreground">
+              {t`Gom những người chưa nối tới Thuỷ tổ vào thẻ "Chưa rõ", bấm +N để mở.`}
+            </span>
+          </span>
+        </label>
+      )}
       {paternalOption && treeView && (
         // Cùng kiểu ô chọn của form (checkbox h-5, tiêu đề đậm, mô tả text-sm), đặt trong khung cùng chiều cao hàng với các ô chọn.
         <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">

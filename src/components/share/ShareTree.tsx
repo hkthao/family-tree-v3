@@ -33,7 +33,10 @@ import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeControls } from "@/components/tree/TreeControls";
 import { zoomF3 } from "@/lib/tree/zoomF3";
-import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
+import {
+  TREE_DEPTH_OPTIONS,
+  TreeOptionsPanel,
+} from "@/components/tree/TreeOptionsPanel";
 import {
   TAB_BAR_IN_FRAME,
   UnderlineTabs,
@@ -41,6 +44,12 @@ import {
 import { useTreeExpansion } from "@/lib/tree/expandView";
 import { redrawInPlace, toggledId } from "@/lib/tree/inPlace";
 import { applyMoreBadge } from "@/lib/tree/moreBadge";
+import {
+  ORIENTATION_KEY,
+  readSaved,
+  readSavedDepth,
+  writeSaved,
+} from "@/lib/tree/savedTreeOptions";
 import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
@@ -124,6 +133,8 @@ async function loadF3(): Promise<typeof import("family-chart")> {
   if (!f3Module) f3Module = await import("family-chart");
   return f3Module;
 }
+
+const SHARE_DEPTH_KEY = "family-tree:share-depth";
 
 export interface ShareTreeProps {
   data: ShareViewPayload;
@@ -228,10 +239,23 @@ export function ShareTree({
   const [treeMode, setTreeMode] = useState<"2d" | "3d" | "fan" | "ladder">(
     "2d",
   );
-  const [orientation, setOrientation] = useState<Orientation>("vertical");
+  // Hướng cây và số đời: nhớ lựa chọn lần trước trên máy người xem.
+  const [orientation, setOrientationState] = useState<Orientation>(() =>
+    readSaved(ORIENTATION_KEY) === "horizontal" ? "horizontal" : "vertical",
+  );
+  const setOrientation = (o: Orientation) => {
+    writeSaved(ORIENTATION_KEY, o);
+    setOrientationState(o);
+  };
   // Số đời hiển thị quanh người làm tâm. Link chia sẻ: mặc định xem TẤT CẢ các đời (0); người xem thu hẹp được trong Tuỳ chọn cây
   // nếu họ quá lớn làm máy yếu bị chậm.
-  const [depth, setDepth] = useState<number>(0);
+  const [depth, setDepthState] = useState<number>(() =>
+    readSavedDepth(SHARE_DEPTH_KEY, TREE_DEPTH_OPTIONS, 0),
+  );
+  const setDepth = (d: number) => {
+    writeSaved(SHARE_DEPTH_KEY, d);
+    setDepthState(d);
+  };
   const [showOpts, setShowOpts] = useState(false);
   // Kiểu thẻ: dọc (hẹp, xem được nhiều người) hoặc ngang; ảnh mặc định ẩn.
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).
@@ -294,13 +318,21 @@ export function ShareTree({
         photo_path: synthetic,
       };
     });
-    return addUnknownBranch(
-      toFamilyChart(adapted, data.families, photoByPath, avatarStyle),
-      adapted.find((p) => p.is_root)?.id,
-      t`Chưa rõ`,
-      genderAvatar("M", avatarStyle),
+    const chart = toFamilyChart(
+      adapted,
+      data.families,
+      photoByPath,
+      avatarStyle,
     );
-  }, [data, avatarStyle]);
+    return prefs.showUnlinked
+      ? addUnknownBranch(
+          chart,
+          adapted.find((p) => p.is_root)?.id,
+          t`Chưa rõ`,
+          genderAvatar("M", avatarStyle),
+        )
+      : chart;
+  }, [data, avatarStyle, prefs.showUnlinked]);
 
   const ladderIdx = useMemo(() => {
     if (!data) return null;

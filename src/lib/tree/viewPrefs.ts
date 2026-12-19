@@ -77,6 +77,16 @@ export function readPaternalOnly(): boolean {
   }
 }
 
+/** Nối các nhánh chưa liên kết vào Thuỷ tổ bằng thẻ "Chưa rõ" (cây 2D). Mặc định tắt. */
+export const UNLINKED_KEY = "family-tree:show-unlinked";
+export function readShowUnlinked(): boolean {
+  try {
+    return localStorage.getItem(UNLINKED_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
 function write(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
@@ -104,6 +114,8 @@ export interface TreeViewPrefs {
   setLinkMode: (v: LinkMode) => void;
   paternalOnly: boolean;
   setPaternalOnly: (v: boolean) => void;
+  showUnlinked: boolean;
+  setShowUnlinked: (v: boolean) => void;
 }
 
 /**
@@ -122,6 +134,13 @@ export function useTreeViewPrefs(): TreeViewPrefs {
   const [linkMode, setLinkModeState] = useState<LinkMode>(readLinkMode);
   const [paternalOnly, setPaternalOnlyState] =
     useState<boolean>(readPaternalOnly);
+
+  const [showUnlinked, setShowUnlinkedState] =
+    useState<boolean>(readShowUnlinked);
+  const setShowUnlinked = useCallback((v: boolean) => {
+    write(UNLINKED_KEY, v ? "on" : "off");
+    setShowUnlinkedState(v);
+  }, []);
 
   const setBackdrop = useCallback((v: Backdrop) => {
     write(BACKDROP_KEY, v);
@@ -181,5 +200,7 @@ export function useTreeViewPrefs(): TreeViewPrefs {
     setLinkMode,
     paternalOnly,
     setPaternalOnly,
+    showUnlinked,
+    setShowUnlinked,
   };
 }

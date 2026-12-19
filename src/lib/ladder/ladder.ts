@@ -604,10 +604,48 @@ function ancestorChain(
   return chain;
 }
 
-/** Con đầu lòng (theo thứ tự con, rồi theo gia đình vợ/chồng cả trước) — dùng cho đường con cháu. */
-function firstChild(idx: RelationsIndex, id: string): RelPerson | null {
-  const kids = childrenOf(idx, id);
-  return kids.length ? kids[0].person : null;
+/**
+ * Đường con cháu dưới một người: con đầu tiên là `childId` (nếu người xem chọn), các đời sau đi theo người con có nhiều
+ * đời con cháu nhất (bằng nhau thì theo thứ tự con) để đường không cụt sớm ở người không có con.
+ */
+export function descendantLine(
+  idx: RelationsIndex,
+  selfId: string,
+  childId?: string | null,
+  max = LADDER_DOWN,
+): RelPerson[] {
+  const memo = new Map<string, number>();
+  const depth = (id: string, path: Set<string>): number => {
+    const known = memo.get(id);
+    if (known !== undefined) return known;
+    path.add(id);
+    let best = 0;
+    for (const { person } of childrenOf(idx, id))
+      if (!path.has(person.id))
+        best = Math.max(best, 1 + depth(person.id, path));
+    path.delete(id);
+    memo.set(id, best);
+    return best;
+  };
+  const line: RelPerson[] = [];
+  const seen = new Set([selfId]);
+  let cur = selfId;
+  while (line.length < max) {
+    const kids = childrenOf(idx, cur)
+      .map((c) => c.person)
+      .filter((p) => !seen.has(p.id));
+    let next =
+      line.length === 0 ? kids.find((p) => p.id === childId) : undefined;
+    if (!next)
+      for (const p of kids)
+        if (!next || depth(p.id, new Set()) > depth(next.id, new Set()))
+          next = p;
+    if (!next) break;
+    line.push(next);
+    seen.add(next.id);
+    cur = next.id;
+  }
+  return line;
 }
 
 /** Hồi quy đơn điệu (gộp cặp kề nhau): kết quả không tăng theo vị trí, gần dãy gốc nhất. Phần tử null bỏ qua. */
@@ -640,21 +678,21 @@ export function buildLadder(
   side: LadderSide,
   nowYear = new Date().getFullYear(),
   category: ClanCategory | null = null,
+  /** `only`: chỉ xem con cháu (người đang chọn đứng đầu thang). `childId`: đi theo người con này. */
+  down: { only?: boolean; childId?: string | null } = {},
 ): LadderSlot[] {
   const self = idx.byId.get(selfId);
-  const up = self ? ancestorChain(idx, selfId, side) : []; // up[0] = cha (hoặc mẹ)
+  const up = self && !down.only ? ancestorChain(idx, selfId, side) : []; // up[0] = cha (hoặc mẹ)
   // Lấy hết đời lên trên. Quá 9 đời thì thêm bậc phía trên (chỉ số âm), phần con cháu nhường chỗ (tổng vẫn ≤ 18 người).
   const extra = Math.max(0, up.length - LADDER_UP);
   const chain: (RelPerson | null)[] = Array(extra + LADDER_SIZE).fill(null);
   if (self) {
     chain[extra + LADDER_UP] = self;
     up.forEach((p, i) => (chain[extra + LADDER_UP - 1 - i] = p));
-    const down = Math.min(LADDER_DOWN, LADDER_SIZE - 1 - up.length);
-    let cur: RelPerson | null = self;
-    for (let i = 0; i < down && cur; i++) {
-      cur = firstChild(idx, cur.id);
-      if (cur) chain[extra + LADDER_UP + 1 + i] = cur;
-    }
+    const max = Math.min(LADDER_DOWN, LADDER_SIZE - 1 - up.length);
+    descendantLine(idx, selfId, down.childId, max).forEach(
+      (p, i) => (chain[extra + LADDER_UP + 1 + i] = p),
+    );
   }
   const topAnc = up[up.length - 1];
   const moreAbove = !!topAnc && !!bloodParents(idx, topAnc.id).father;

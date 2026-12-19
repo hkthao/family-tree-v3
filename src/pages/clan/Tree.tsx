@@ -47,6 +47,11 @@ import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { applyCardColor, cardRole, linkColor } from "@/lib/tree/cardColors";
+import {
+  ORIENTATION_KEY,
+  readSavedDepth,
+  writeSaved,
+} from "@/lib/tree/savedTreeOptions";
 import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
@@ -212,7 +217,6 @@ async function loadF3(): Promise<typeof import("family-chart")> {
 }
 
 type Orientation = "vertical" | "horizontal";
-const ORIENTATION_KEY = "family-tree:tree-orientation";
 
 /** Viết hoa chữ đầu mỗi tiếng của tên: "lê  thị hà" → "Lê Thị Hà" (cả sau "(" và "-"). */
 function titleCaseName(name: string): string {
@@ -237,13 +241,8 @@ function readOrientation(): Orientation {
 }
 
 /**
- * Số đời hiển thị quanh người làm tâm. 0 = "tất cả".
- *
- * **Mỗi lần vào lại về 5 đời**, KHÔNG nhớ lựa chọn cũ. Cố ý: họ lớn
- * (4000–5000 người) vẽ toàn bộ là lag nặng trên điện thoại, mà lựa chọn
- * "Tất cả" thì người ta bấm một lần rồi quên — lần sau mở cây trên máy
- * yếu lại đứng hình, và không ai đoán ra vì sao. Muốn xem sâu thì bấm
- * thêm, đó là một cú bấm; còn máy treo thì không sửa được bằng cú bấm nào.
+ * Số đời hiển thị quanh người làm tâm. 0 = "tất cả". Nhớ lựa chọn lần trước theo từng dòng họ; họ lớn không làm đứng máy
+ * vì cây còn bị trần số thẻ (lib/tree/expandView).
  */
 const DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
 type TreeDepth = (typeof DEPTH_OPTIONS)[number];
@@ -455,22 +454,25 @@ export default function Tree() {
   ).includes(clan.tree_default_depth)
     ? (clan.tree_default_depth as TreeDepth)
     : FALLBACK_DEPTH;
+  const depthKey = `family-tree:tree-depth:${clan.id}`;
+  const savedDepth = readSavedDepth(depthKey, DEPTH_OPTIONS, DEFAULT_DEPTH);
   const depthParam = searchParams.get("depth");
   const depth: TreeDepth =
     depthParam !== null &&
     (DEPTH_OPTIONS as readonly number[]).includes(Number(depthParam))
       ? (Number(depthParam) as TreeDepth)
-      : DEFAULT_DEPTH;
-  const setDepth = (d: TreeDepth) =>
+      : savedDepth;
+  const setDepth = (d: TreeDepth) => {
+    writeSaved(depthKey, d);
     setSearchParams(
       (prev) => {
         const p = new URLSearchParams(prev);
-        if (d === DEFAULT_DEPTH) p.delete("depth");
-        else p.set("depth", String(d));
+        p.delete("depth");
         return p;
       },
       { replace: true },
     );
+  };
   // Mobile: ẩn bớt tuỳ chọn hiển thị (hướng/xuất/chia sẻ/số đời) sau nút
   // gạt để tiết kiệm chỗ; desktop luôn hiện. Mặc định ẩn trên mobile.
   const [showOpts, setShowOpts] = useState(false);
@@ -540,14 +542,15 @@ export default function Tree() {
     if (ghostSpouses && ghostSpouses.length > 0) {
       addInlawGhosts(base, ghostSpouses, avatarStyle);
     }
-    addUnknownBranch(
-      base,
-      chartSource.persons.find((p) => p.is_root)?.id,
-      t`Chưa rõ`,
-      genderAvatar("M", avatarStyle),
-    );
+    if (prefs.showUnlinked)
+      addUnknownBranch(
+        base,
+        chartSource.persons.find((p) => p.is_root)?.id,
+        t`Chưa rõ`,
+        genderAvatar("M", avatarStyle),
+      );
     return base;
-  }, [chartSource, photoUrls, ghostSpouses, avatarStyle]);
+  }, [chartSource, photoUrls, ghostSpouses, avatarStyle, prefs.showUnlinked]);
 
   // Persons with an active cross-clan in-law link — used to decorate
   // their card with a "↔" badge. We only need the set of ids; the
@@ -1920,40 +1923,44 @@ export default function Tree() {
       >
         {/* Báo mặc định chỉ hiện một số đời để người dùng biết còn nữa — xem thêm ở Tuỳ chọn. */}
         {/* Mọi tab đều có đúng MỘT dòng mô tả cùng kiểu, để đổi tab không làm khung nhảy. */}
-        <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
-          <IconLayers className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="min-w-0">
-            {mode === "ladder" ? (
-              t`Bậc thang các đời từ người đang chọn — xem tổ tiên đi lên và con cháu đi xuống.`
-            ) : mode === "folder" ? (
-              t`Danh sách thụt lề từ Thuỷ tổ xuống — bấm mũi tên từng người để mở các nhánh con.`
-            ) : mode === "fan" ? (
-              t`Biểu đồ quạt quanh người làm tâm — bấm một ô để đổi người làm tâm; hướng và số đời chỉnh ở Tuỳ chọn.`
-            ) : mode === "2d" && view === "lineage" ? (
-              t`Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời.`
-            ) : (
-              <>
-                {depth === 0
-                  ? t`Đang hiển thị tất cả các đời.`
-                  : t`Đang hiển thị ${depth} đời quanh người làm tâm.`}
-                {depth !== 0 && (
-                  <>
-                    {" "}
-                    {t`Muốn xem thêm, mở`}{" "}
-                    <button
-                      type="button"
-                      onClick={() => setShowOpts(true)}
-                      className="inline font-medium text-primary underline-offset-2 hover:underline"
-                    >
-                      {t`Tuỳ chọn`}
-                    </button>
-                    .
-                  </>
-                )}
-              </>
-            )}
-          </span>
-        </p>
+        {/* Tab Bậc thang tự vẽ dòng mô tả (kèm link chọn nhánh) trong LadderView. */}
+        {mode !== "ladder" && (
+          <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
+            <IconLayers
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="min-w-0">
+              {mode === "folder" ? (
+                t`Danh sách thụt lề từ Thuỷ tổ xuống — bấm mũi tên từng người để mở các nhánh con.`
+              ) : mode === "fan" ? (
+                t`Biểu đồ quạt quanh người làm tâm — bấm một ô để đổi người làm tâm; hướng và số đời chỉnh ở Tuỳ chọn.`
+              ) : mode === "2d" && view === "lineage" ? (
+                t`Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời.`
+              ) : (
+                <>
+                  {depth === 0
+                    ? t`Đang hiển thị tất cả các đời.`
+                    : t`Đang hiển thị ${depth} đời quanh người làm tâm.`}
+                  {depth !== 0 && (
+                    <>
+                      {" "}
+                      {t`Muốn xem thêm, mở`}{" "}
+                      <button
+                        type="button"
+                        onClick={() => setShowOpts(true)}
+                        className="inline font-medium text-primary underline-offset-2 hover:underline"
+                      >
+                        {t`Tuỳ chọn`}
+                      </button>
+                      .
+                    </>
+                  )}
+                </>
+              )}
+            </span>
+          </p>
+        )}
 
         {mode === "ladder" ? (
           <BacThangContent />

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildLadder,
+  descendantLine,
   defaultLadderSide,
   isMidLineTop,
   estimateBirthYears,
@@ -317,5 +318,41 @@ describe("đời trên không trông trẻ hơn đời dưới", () => {
     for (const x of slots) expect(x.sprite).not.toBe("to-nam-6");
     for (let i = 1; i < slots.length; i++)
       expect(slots[i].sprite).not.toBe(slots[i - 1].sprite);
+  });
+});
+
+describe("đường con cháu", () => {
+  const person = (id: string, birth_family_id: string | null) =>
+    ({
+      id,
+      full_name: id,
+      gender: "M",
+      is_living: false,
+      birth_family_id,
+    }) as RelPerson;
+  // g có hai con: a (không con) và b (có con c).
+  const idx = buildRelationsIndex(
+    [
+      person("g", null),
+      person("a", "f1"),
+      person("b", "f1"),
+      person("c", "f2"),
+    ],
+    [
+      { id: "f1", husband_id: "g", wife_id: null },
+      { id: "f2", husband_id: "b", wife_id: null },
+    ] as Parameters<typeof buildRelationsIndex>[1],
+  );
+
+  it("đi theo nhánh sâu nhất, hoặc nhánh người xem chọn", () => {
+    expect(descendantLine(idx, "g").map((p) => p.id)).toEqual(["b", "c"]);
+    expect(descendantLine(idx, "g", "a").map((p) => p.id)).toEqual(["a"]);
+  });
+  it("chỉ xem con cháu thì bỏ tổ tiên", () => {
+    const slots = buildLadder(idx, "b", "noi", 2000, null, { only: true });
+    expect(slots.filter((x) => !x.empty).map((x) => x.person?.id)).toEqual([
+      "b",
+      "c",
+    ]);
   });
 });

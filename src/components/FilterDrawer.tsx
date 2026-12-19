@@ -18,6 +18,7 @@ export function FilterDrawer({
   title,
   onReset,
   footer,
+  noFooter,
   children,
 }: {
   open: boolean;
@@ -26,6 +27,8 @@ export function FilterDrawer({
   onReset?: () => void;
   /** Nút thao tác ở thanh đáy (chia đều, như Đặt lại / Xong) — có thì thay hẳn Đặt lại / Xong. */
   footer?: ReactNode;
+  /** Bỏ hẳn thanh đáy (đóng bằng ✕, Esc hoặc bấm nền mờ). */
+  noFooter?: boolean;
   children: ReactNode;
 }) {
   const heading = title ?? t`Bộ lọc & tuỳ chọn`;
@@ -84,7 +87,7 @@ export function FilterDrawer({
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
             {open ? children : null}
           </div>
-          {footer ? (
+          {noFooter ? null : footer ? (
             <footer className="flex gap-2 border-t p-3 shrink-0 overflow-x-auto [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:gap-1.5 [&>*]:px-2.5">
               {footer}
             </footer>

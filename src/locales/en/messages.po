@@ -1896,10 +1896,6 @@ msgstr "Your current tier does not allow this action."
 msgid "Bậc thang"
 msgstr "Staircase"
 
-#: src/pages/clan/Tree.tsx
-msgid "Bậc thang các đời từ người đang chọn — xem tổ tiên đi lên và con cháu đi xuống."
-msgstr "Generation ladder from the selected person — ancestors going up, descendants going down."
-
 #: src/pages/clan/BacThang.tsx
 msgid "Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ tiên cao hơn nữa — chọn người đó để xem tiếp lên trên."
 msgstr "The ladder shows up to 17 generations of ancestors. ▲ marks a person with even older ancestors — select them to continue upwards."
@@ -3836,6 +3832,10 @@ msgstr "ChatGPT opens a page of this system: choose the clan, choose the AI's pe
 msgid "cháu"
 msgstr "grandchild (cháu)"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Cháu ngoại"
+msgstr "Daughter's child"
+
 #: src/lib/ladder/ladder.ts
 msgid "Cháu nội"
 msgstr "Grandchild"
@@ -4216,6 +4216,7 @@ msgstr "Partition at the 17th parallel"
 #: src/components/ShareTreeButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -4707,6 +4708,14 @@ msgstr "Pick a day for a big occasion"
 msgid "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 msgstr "Choose a person · write or add an old photo · tap Send. No sign-up needed."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Chọn người con"
+msgstr "Pick a child"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Chọn người con để đi xuống theo con, cháu của người đó (tối đa 8 đời)."
+msgstr "Pick a child to follow their descendants (up to 8 generations)."
+
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -4770,6 +4779,10 @@ msgstr "Choose a person in this clan"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn người…"
 msgstr "Choose a person…"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Chọn nhánh con cháu"
+msgstr "Pick a descendant branch"
 
 #: src/components/PersonRelationsFields.tsx
 msgid "Chọn nhiều người theo thứ tự (vợ cả trước)."
@@ -7686,8 +7699,8 @@ msgid "Đang giới hạn 500 góp ý mới nhất."
 msgstr "Limited to the 500 newest feedback items."
 
 #: src/components/tree/CardCapNote.tsx
-msgid "Đang giới hạn số đời, hoặc có nhánh đang thu gọn, kể cả nhánh \"Chưa rõ\"."
-msgstr "Generations are limited, or some branches are collapsed, including the \"Unknown\" branch."
+msgid "Đang giới hạn số đời, hoặc có nhánh đang thu gọn."
+msgstr "Generations are limited, or some branches are collapsed."
 
 #: src/features/community-tree/MergePanel.tsx
 #: src/pages/clan/Merge.tsx
@@ -8185,6 +8198,8 @@ msgstr "Loading…"
 msgid "Đang tạo ảnh…"
 msgstr "Creating image…"
 
+#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Đang tạo hình…"
@@ -8800,6 +8815,10 @@ msgstr "Heritage, Graves, Events, News… are chosen in the \"What the clan site
 msgid "Di sản, văn hoá, hiện vật."
 msgstr "Heritage, culture and keepsakes."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Đi xuống theo"
+msgstr "Go down via"
+
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -9127,6 +9146,10 @@ msgstr "Largest generation"
 #: src/pages/Account.tsx
 msgid "Đổi email"
 msgstr "Change email"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình."
+msgstr "Changes the scenery around the ladder, including downloaded or shared images."
 
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
@@ -10537,6 +10560,7 @@ msgstr "Type a name to filter (no accents needed)"
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -10628,6 +10652,10 @@ msgstr "Suggested person on the other side: {0}"
 #: src/pages/InlawsConfirm.tsx
 msgid "Gợi ý: ai trong dòng họ của bạn?"
 msgstr "Suggestion: who in your clan?"
+
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa rõ\", bấm +N để mở."
+msgstr "Groups people not linked to the root ancestor under an \"Unknown\" card; tap +N to open."
 
 #: src/components/TermsConsentGate.tsx
 #: src/pages/Signup.tsx
@@ -11110,6 +11138,10 @@ msgstr "Show menu"
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Hiện năm sinh"
 msgstr "Show birth years"
+
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Hiện nhánh chưa nối"
+msgstr "Show unlinked branches"
 
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Hiện nơi sinh"
@@ -12608,6 +12640,10 @@ msgstr "Could not set"
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Không di chuyển được mảnh"
 msgstr "Could not move the piece"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Không đi lên (chỉ xem con cháu)"
+msgstr "Don't go up (descendants only)"
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Không đọc được ảnh"
@@ -16405,6 +16441,10 @@ msgstr "People with no parents in the tree — add them to attach them to the ri
 msgid "Người chưa được nối quan hệ với dòng họ không hiện trên cây 3D."
 msgstr "People not linked to the family are not shown in the 3D tree."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Người chưa nối tới Thuỷ tổ đang ẩn: bật \"Hiện nhánh chưa nối\" trong Tuỳ chọn cây."
+msgstr "People not linked to the root ancestor are hidden: turn on \"Show unlinked branches\" in Tree options."
+
 #: src/lib/timeline/templates.ts
 msgid "Người con của gia đình lên đường làm nghĩa vụ với đất nước."
 msgstr "A son of the family sets out to serve his country."
@@ -16644,6 +16684,10 @@ msgstr "this person"
 #: src/components/QuickAddSheet.tsx
 msgid "Người này"
 msgstr "This person"
+
+#: src/pages/clan/BacThang.tsx
+msgid "Người này chưa được ghi con."
+msgstr "No children are recorded for this person."
 
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Người này còn sống: đóng góp chỉ người trong họ xem được, không hiện ở trang chia sẻ."
@@ -18968,6 +19012,7 @@ msgstr "Download the template (.xlsx)"
 msgid "Tải file PDF"
 msgstr "Download PDF file"
 
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Tải hình"
 msgstr "Download image"
@@ -21482,6 +21527,10 @@ msgstr "Find a person"
 msgid "Tìm người chưa gắn vào cây"
 msgstr "Find people not attached to the tree"
 
+#: src/pages/clan/BacThang.tsx
+msgid "Tìm người con"
+msgstr "Search children"
+
 #. placeholder {0}: focal?.full_name ?? t`người gốc`
 #: src/pages/clan/AddSpouse.tsx
 msgid "Tìm người đã có (khác giới với {0})"
@@ -21990,6 +22039,10 @@ msgstr "Ancestor – descendant"
 #: src/pages/clan/Relations.tsx
 msgid "Tổ tiên (dòng cha) ({0})"
 msgstr ""
+
+#: src/pages/clan/BacThang.tsx
+msgid "Tổ tiên đi lên, con cháu đi xuống từ người đang chọn."
+msgstr "Ancestors go up and descendants go down from the selected person."
 
 #: src/lib/nextSteps.ts
 msgid "Tổ tiên, anh em, con cháu một người"

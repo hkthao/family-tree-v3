@@ -20,7 +20,8 @@ export function CardCapNote({
     view === "2d"
       ? [
           t`Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng.`,
-          t`Đang giới hạn số đời, hoặc có nhánh đang thu gọn, kể cả nhánh "Chưa rõ".`,
+          t`Đang giới hạn số đời, hoặc có nhánh đang thu gọn.`,
+          t`Người chưa nối tới Thuỷ tổ đang ẩn: bật "Hiện nhánh chưa nối" trong Tuỳ chọn cây.`,
           t`Cây xoay quanh người đang chọn, nên một số người bên vợ / chồng chỉ hiện khi bạn chọn họ.`,
         ]
       : [

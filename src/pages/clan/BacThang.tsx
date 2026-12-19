@@ -11,15 +11,28 @@ import {
   LADDER_POINTS_QUERY_KEY,
 } from "@/lib/queries/ladderPoints";
 
-import { IconDownload, IconShare2, IconSliders } from "@/components/icons";
+import {
+  IconChevronsDown,
+  IconChevronsUp,
+  IconSparkles,
+  IconDownload,
+  IconLayers,
+  IconShare2,
+  IconSliders,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/Toast";
 import { downloadBlob, sharePngBlob } from "@/lib/cards/exportCard";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { PersonSelect } from "@/components/PersonSelect";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { Select } from "@/components/ui/select";
 import { usePersonFocus } from "@/hooks/usePersonFocus";
-import type { RelationsIndex, RelPerson } from "@/lib/relations";
+import {
+  childrenOf,
+  type RelationsIndex,
+  type RelPerson,
+} from "@/lib/relations";
 import {
   customStepPx,
   stepPointsFor,
@@ -225,10 +238,16 @@ export function LadderView({
     staleTime: 60_000,
   });
   const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme, serverPts);
+  const [only, setOnly] = useState(false); // chỉ xem con cháu
+  const [childId, setChildId] = useState<string | null>(null);
+  const kids = useMemo(() => childrenOf(idx, focal.id), [idx, focal]);
   const slots = useMemo(
-    () => buildLadder(idx, focal.id, side, undefined, category),
-    [idx, focal, side, category],
+    () =>
+      buildLadder(idx, focal.id, side, undefined, category, { only, childId }),
+    [idx, focal, side, category, only, childId],
   );
+  // Người con đang được đi theo (mặc định hoặc do người xem chọn).
+  const branch = slots.find((x) => x.index === 10)?.person ?? null;
   /** Chụp khung bậc thang thành PNG (bỏ bảng Cách xem), độ rộng theo ảnh gốc để nét. */
   const makePng = async () => {
     const node = sceneRef.current;
@@ -275,25 +294,69 @@ export function LadderView({
   };
   return (
     <div className="space-y-3">
-      <PersonSelect
-        id="bac-thang-person"
-        value={focal.id}
-        options={options}
-        onChange={(v) => onPick(v)}
-        rightSlot={
-          <button
-            type="button"
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
-            onClick={() => setOptionsOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={optionsOpen}
-            aria-label={t`Tuỳ chọn`}
-            title={t`Tuỳ chọn`}
-          >
-            <IconSliders className="h-4 w-4" />
-          </button>
-        }
-      />
+      <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
+        <IconLayers className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="min-w-0">
+          {t`Tổ tiên đi lên, con cháu đi xuống từ người đang chọn.`}
+          {kids.length > 0 && (
+            <>
+              {" "}
+              <button
+                type="button"
+                className="text-primary underline underline-offset-2"
+                aria-haspopup="dialog"
+                onClick={() => setOptionsOpen(true)}
+              >
+                {t`Chọn nhánh con cháu`}
+              </button>
+            </>
+          )}
+        </span>
+      </p>
+      <div className="flex items-stretch gap-2">
+        <div className="min-w-0 flex-1">
+          <PersonSelect
+            id="bac-thang-person"
+            value={focal.id}
+            options={options}
+            onChange={(v) => onPick(v)}
+            rightSlot={
+              <button
+                type="button"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
+                onClick={() => setOptionsOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={optionsOpen}
+                aria-label={t`Tuỳ chọn`}
+                title={t`Tuỳ chọn`}
+              >
+                <IconSliders className="h-4 w-4" />
+              </button>
+            }
+          />
+        </div>
+        {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
+        <Button
+          type="button"
+          variant="outline"
+          className="hidden h-auto shrink-0 sm:inline-flex"
+          disabled={busy !== null}
+          onClick={() => run("save")}
+        >
+          <IconDownload className="mr-1.5 h-4 w-4" />
+          {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className="hidden h-auto shrink-0 sm:inline-flex"
+          disabled={busy !== null}
+          onClick={() => run("share")}
+        >
+          <IconShare2 className="mr-1.5 h-4 w-4" />
+          {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
+        </Button>
+      </div>
       {slots.some((x) => x.moreAbove) && (
         <p className="text-xs text-muted-foreground">
           <Trans>
@@ -314,6 +377,7 @@ export function LadderView({
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
         title={t`Tuỳ chọn bậc thang`}
+        noFooter
       >
         <div className="space-y-2">
           <label className="text-base font-medium" htmlFor="bac-thang-side">
@@ -321,25 +385,58 @@ export function LadderView({
           </label>
           <Select
             id="bac-thang-side"
-            value={side}
-            onChange={(e) =>
-              onSide(e.target.value === "ngoai" ? "ngoai" : "noi")
-            }
+            icon={<IconChevronsUp />}
+            value={only ? "none" : side}
+            onChange={(e) => {
+              const v = e.target.value;
+              setOnly(v === "none");
+              if (v !== "none") onSide(v === "ngoai" ? "ngoai" : "noi");
+            }}
             className="h-10 text-sm"
           >
             <option value="noi">{t`Bên nội (theo cha)`}</option>
             <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
+            <option value="none">{t`Không đi lên (chỉ xem con cháu)`}</option>
           </Select>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
           </p>
         </div>
-        <div className="mt-4 space-y-2 border-t pt-4">
+        <div className="mt-4 space-y-2">
+          <label className="text-base font-medium" htmlFor="bac-thang-child">
+            {t`Đi xuống theo`}
+          </label>
+          {kids.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {t`Người này chưa được ghi con.`}
+            </p>
+          ) : (
+            <FilterableSelect
+              id="bac-thang-child"
+              icon={<IconChevronsDown />}
+              value={branch?.id ?? ""}
+              onChange={(v) => v && setChildId(v)}
+              options={kids.map(({ person }) => ({
+                value: person.id,
+                label: person.full_name,
+              }))}
+              emptyLabel={t`Chọn người con`}
+              filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+              filterLabel={t`Tìm người con`}
+              className="h-10 text-sm"
+            />
+          )}
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
+            {t`Chọn người con để đi xuống theo con, cháu của người đó (tối đa 8 đời).`}
+          </p>
+        </div>
+        <div className="mt-4 space-y-2">
           <label className="text-base font-medium" htmlFor="bac-thang-theme">
             {t`Hình nền`}
           </label>
           <Select
             id="bac-thang-theme"
+            icon={<IconSparkles />}
             value={theme}
             onChange={(e) => setTheme(e.target.value)}
             className="h-10 text-sm"
@@ -350,8 +447,11 @@ export function LadderView({
               </option>
             ))}
           </Select>
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
+            {t`Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình.`}
+          </p>
         </div>
-        <div className="mt-4 space-y-2 border-t pt-4">
+        <div className="mt-4 space-y-2 sm:hidden">
           <p className="text-base font-medium">{t`Hình ảnh`}</p>
           <Button
             type="button"
@@ -654,6 +754,9 @@ function Scene({
                   plaqueW={L.plaqueW}
                   hot={hot === s.index}
                   genOffset={genOffset}
+                  viaDaughter={
+                    slots.find((x) => x.index === 10)?.person?.gender === "F"
+                  }
                 />
               </div>
             );
@@ -828,7 +931,9 @@ function Plaque({
   plaqueW,
   hot,
   genOffset,
+  viaDaughter,
 }: {
+  viaDaughter: boolean;
   genOffset: number;
   hot: boolean;
   slot: LadderSlot;
@@ -837,6 +942,7 @@ function Plaque({
   plaqueW: number;
 }) {
   const self = slot.index === 9;
+  const maternal = slot.index === 11 && viaDaughter;
   const child = slot.index === 10 && slot.person;
   const title = self
     ? t`Đang chọn`
@@ -844,9 +950,11 @@ function Plaque({
       ? slot.person?.gender === "F"
         ? t`Con gái`
         : t`Con trai`
-      : isMidLineTop(slot, genOffset)
-        ? t`Tiên tổ`
-        : ladderLabel(slot.index, side);
+      : maternal
+        ? t`Cháu ngoại`
+        : isMidLineTop(slot, genOffset)
+          ? t`Tiên tổ`
+          : ladderLabel(slot.index, side);
   const gen = slot.person?.generation;
   const name = slot.person?.full_name ?? t`Chưa rõ`;
   const genText = gen != null ? t`Đời ${gen - genOffset}` : "";
