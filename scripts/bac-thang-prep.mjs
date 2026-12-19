@@ -8,6 +8,8 @@ const sharp = createRequire(import.meta.url)("sharp");
 const SRC = "art-src/bac-thang";
 const OUT = "public/bac-thang/s";
 const MAX_H = 900;
+/** Hình cần khoét thêm mảng nền kín (hình khác giữ nguyên vì có áo quần trắng). */
+const HOLES = new Set(["ban-than-nam", "thanh-nien-nam", "cu-ong-hien-dai", "cu-ba-hien-dai", "be-gai-co", "chat", "chat-2", "chat-nu", "chut", "cong-chua-be", "hoang-tu-be", "lai-ton", "lai-ton-nu", "nhi-ton-nam"]);
 mkdirSync(OUT, { recursive: true });
 
 const isBg = (d, i) => {
@@ -32,6 +34,21 @@ for (const file of readdirSync(SRC).filter((f) => /\.(webp|png)$/i.test(f))) {
     const p = stack.pop();
     const x = p % w, y = (p / w) | 0;
     push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+  }
+  // Mảng nền bị kín giữa hai chân (loang từ mép không tới): chỉ xét nửa dưới, điểm gần trắng tinh, mảng đủ lớn.
+  const name0 = file.replace(/\.(webp|png)$/i, "");
+  if (HOLES.has(name0)) {
+    const white = (p) => Math.min(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]) >= 243;
+    const seen = new Uint8Array(w * h);
+    for (let s = ((h * 0.6) | 0) * w; s < w * h; s++) {
+      if (seen[s] || bg[s] || !white(s)) continue;
+      const comp = [s];
+      seen[s] = 1;
+      for (let i = 0; i < comp.length; i++)
+        for (const q of [comp[i] - 1, comp[i] + 1, comp[i] - w, comp[i] + w])
+          if (q >= 0 && q < w * h && !seen[q] && !bg[q] && white(q)) { seen[q] = 1; comp.push(q); }
+      if (comp.length > 250) for (const q of comp) bg[q] = 1;
+    }
   }
   const alpha = Buffer.alloc(w * h);
   for (let p = 0; p < w * h; p++) alpha[p] = bg[p] ? 0 : 255;

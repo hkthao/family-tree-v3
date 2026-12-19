@@ -1986,6 +1986,10 @@ msgstr "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị
 msgid "Bấm “Tạo thiệp” để chọn người nhận, chỉnh lời chúc và mẫu, rồi sao chép link gửi qua Zalo, Facebook."
 msgstr "Bấm “Tạo thiệp” để chọn người nhận, chỉnh lời chúc và mẫu, rồi sao chép link gửi qua Zalo, Facebook."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Bấm +N trên thẻ để mở thêm nhánh."
+msgstr "Bấm +N trên thẻ để mở thêm nhánh."
+
 #: src/pages/clan/Merge.tsx
 msgid "Bấm × để chọn lại."
 msgstr "Bấm × để chọn lại."
@@ -2122,6 +2126,10 @@ msgstr "Bấm vào một người để đề xuất bổ sung."
 #: src/pages/clan/Todo.tsx
 msgid "Bấm vào một người để sửa thẳng."
 msgstr "Bấm vào một người để sửa thẳng."
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Bấm vào thẻ để bung nhánh, hoặc tắt \"Mở rộng dần\"."
+msgstr "Bấm vào thẻ để bung nhánh, hoặc tắt \"Mở rộng dần\"."
 
 #: src/components/ClanPostCard.tsx
 #: src/features/community-tree/PersonComments.tsx
@@ -3238,6 +3246,10 @@ msgstr "Cách vẽ cây gia phả và chia trang để in."
 msgid "Cách xem"
 msgstr "Cách xem"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Cách xem và xuất"
+msgstr "Cách xem và xuất"
+
 #: src/components/GedcomImport.tsx
 msgid "Cách xử lý người đã có"
 msgstr "Cách xử lý người đã có"
@@ -3336,6 +3348,10 @@ msgstr "Cần chú ý"
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Căn cứ lời khai"
 msgstr "Căn cứ lời khai"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Cần đủ cả dòng họ: dùng \"Xuất sổ\" để tạo sổ gia phả PDF."
+msgstr "Cần đủ cả dòng họ: dùng \"Xuất sổ\" để tạo sổ gia phả PDF."
 
 #: src/components/ContributeDialog.tsx
 msgid "Cần email/sđt liên hệ hoặc ghi chú"
@@ -3667,6 +3683,10 @@ msgstr "Cây sinh động hơn"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Cây tự xếp"
 msgstr "Cây tự xếp"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Cây xoay quanh người đang chọn, nên một số người bên vợ / chồng chỉ hiện khi bạn chọn họ."
+msgstr "Cây xoay quanh người đang chọn, nên một số người bên vợ / chồng chỉ hiện khi bạn chọn họ."
 
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
@@ -5673,6 +5693,10 @@ msgstr "Cỡ người"
 msgid "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
 msgstr "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Có nhánh đang thu gọn, hoặc đang giới hạn số đời."
+msgstr "Có nhánh đang thu gọn, hoặc đang giới hạn số đời."
+
 #: src/components/PersonFactsCard.tsx
 msgid "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
 msgstr "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
@@ -7661,6 +7685,10 @@ msgstr "Đang duyệt…"
 msgid "Đang giới hạn 500 góp ý mới nhất."
 msgstr "Đang giới hạn 500 góp ý mới nhất."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Đang giới hạn số đời, hoặc có nhánh đang thu gọn, kể cả nhánh \"Chưa rõ\"."
+msgstr "Đang giới hạn số đời, hoặc có nhánh đang thu gọn, kể cả nhánh \"Chưa rõ\"."
+
 #: src/features/community-tree/MergePanel.tsx
 #: src/pages/clan/Merge.tsx
 msgid "Đang gộp…"
@@ -7685,6 +7713,10 @@ msgstr "Đang gửi…"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang hiện"
 msgstr "Đang hiện"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Đang hiện {shown}/{total} người."
+msgstr "Đang hiện {shown}/{total} người."
 
 #: src/features/community-tree/ModQueueList.tsx
 msgid "Đang hiện 100 mục cần xử lý trước nhất."
@@ -9424,6 +9456,10 @@ msgstr "Dòng họ đang theo dõi"
 #: src/pages/admin/Config.tsx
 msgid "Dòng họ demo"
 msgstr "Dòng họ demo"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng."
+msgstr "Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng."
 
 #: src/lib/timeline/templates.ts
 msgid "Dòng họ ghi chép lại cội nguồn và các đời để con cháu nhớ."
@@ -15611,6 +15647,10 @@ msgstr "Muốn đổi phần nào của dòng họ được hiện ra ngoài? V�
 msgid "Muốn lập gia phả cho họ nhà bạn?"
 msgstr "Muốn lập gia phả cho họ nhà bạn?"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Muốn thấy người chưa nối quan hệ, xem cây 2D."
+msgstr "Muốn thấy người chưa nối quan hệ, xem cây 2D."
+
 #: src/pages/clan/Tree.tsx
 msgid "Muốn xem thêm, mở"
 msgstr "Muốn xem thêm, mở"
@@ -16360,6 +16400,10 @@ msgstr "Người chưa có ảnh, hoặc đã có ngày dương nhưng chưa quy
 #: src/pages/clan/Todo.tsx
 msgid "Người chưa có bố/mẹ trong cây — bổ sung để gắn vào đúng đời và nhánh."
 msgstr "Người chưa có bố/mẹ trong cây — bổ sung để gắn vào đúng đời và nhánh."
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Người chưa được nối quan hệ với dòng họ không hiện trên cây 3D."
+msgstr "Người chưa được nối quan hệ với dòng họ không hiện trên cây 3D."
 
 #: src/lib/timeline/templates.ts
 msgid "Người con của gia đình lên đường làm nghĩa vụ với đất nước."
@@ -21603,6 +21647,10 @@ msgstr "Tìm theo tên cây…"
 msgid "Tìm theo tên chi, trưởng chi, nhà thờ…"
 msgstr "Tìm theo tên chi, trưởng chi, nhà thờ…"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Tìm theo tên để đưa người cần xem vào giữa cây."
+msgstr "Tìm theo tên để đưa người cần xem vào giữa cây."
+
 #: src/pages/clan/InlawsNew.tsx
 msgid "Tìm theo tên dòng họ"
 msgstr "Tìm theo tên dòng họ"
@@ -22479,6 +22527,10 @@ msgstr "Trống đồng"
 #: src/pages/clan/People.tsx
 msgid "Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới."
 msgstr "Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới."
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Trong Tuỳ chọn cây, chọn số đời lớn hơn."
+msgstr "Trong Tuỳ chọn cây, chọn số đời lớn hơn."
 
 #: src/lib/globalSearchStatic.ts
 msgid "Trong Tuỳ chọn của trang Lịch"
@@ -23489,6 +23541,10 @@ msgstr "Ví dụ: ông có hai đời vợ, muốn nhập con của bà hai thì
 msgid "Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt nhanh."
 msgstr "Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt nhanh."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Vì sao chưa hiện hết"
+msgstr "Vì sao chưa hiện hết"
+
 #: src/pages/clan/GoodDays.tsx
 msgid "Vì sao đẹp?"
 msgstr "Vì sao đẹp?"
@@ -23500,6 +23556,10 @@ msgstr "Vì sao là ngày tốt?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Vì sao?"
+msgstr "Vì sao?"
 
 #: src/features/community-tree/api.ts
 msgid "Vị tổ này không còn hiển thị trong dòng họ lịch sử."
@@ -24582,6 +24642,10 @@ msgstr "Xuất ảnh cây đang hiển thị (PNG)"
 #: src/pages/clan/Tree.tsx
 msgid "Xuất ảnh cây gia phả"
 msgstr "Xuất ảnh cây gia phả"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Xuất ảnh chỉ gồm phần đang hiện: hãy mở nhánh cần in trước."
+msgstr "Xuất ảnh chỉ gồm phần đang hiện: hãy mở nhánh cần in trước."
 
 #: src/components/CsvExportButton.tsx
 #: src/pages/clan/DataTransfer.tsx

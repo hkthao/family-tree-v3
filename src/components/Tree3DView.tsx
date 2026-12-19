@@ -9,6 +9,7 @@ import {
 } from "@/lib/tree/nameFonts";
 import { createPortal } from "react-dom";
 
+import { CardCapNote } from "@/components/tree/CardCapNote";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import type { Backdrop } from "@/lib/tree/viewPrefs";
 import { TreeControls } from "@/components/tree/TreeControls";
@@ -322,6 +323,9 @@ export function Tree3DView({
   const [showGuide, setShowGuide] = useState(false); // ẩn/hiện bảng hướng dẫn
   // Nút +/− gọi vào đồ thị đang dựng (effect gán).
   const zoomRef = useRef<(factor: number) => void>(() => {});
+  const [count, setCount] = useState<{ shown: number; total: number } | null>(
+    null,
+  );
   // Chế độ "mở rộng dần" (bấm để bung/thu nhánh) — tăng hiệu năng cho họ lớn.
   // null = tự động (bật khi họ đông); người dùng bấm nút sẽ ghi đè.
   const [expandOverride, setExpandOverride] = useState<boolean | null>(null);
@@ -620,6 +624,11 @@ export function Tree3DView({
       };
       if (expandable) initCollapse(focal);
 
+      const report = <T extends { nodes: GNode[] }>(g: T) => {
+        setCount({ shown: g.nodes.length, total: data.persons.length });
+        return g;
+      };
+
       // Phần đang hiển thị: full khi tắt mở-rộng-dần; khi bật thì duyệt cây huyết
       // thống rồi bổ sung dâu/rể của những người đang hiện.
       const getVisible = () => {
@@ -671,7 +680,7 @@ export function Tree3DView({
         // Trong suốt để thấy lớp nền (phượng / rồng) phía sau, như cây 2D.
         .backgroundColor("rgba(0,0,0,0)")
         .showNavInfo(false)
-        .graphData(getVisible())
+        .graphData(report(getVisible()))
         .nodeThreeObject(makeNode)
         .nodeThreeObjectExtend(false)
         .nodeLabel((n) => {
@@ -747,7 +756,7 @@ export function Tree3DView({
           const node = n as GNode & { x?: number; y?: number; z?: number };
           if (expandable && node.childCount > 0) {
             node.collapsed = !node.collapsed;
-            graph?.graphData(getVisible());
+            graph?.graphData(report(getVisible()));
           }
           flyTo(node);
         });
@@ -854,6 +863,7 @@ export function Tree3DView({
       }
     >
       <TreeBackdrop backdrop={backdrop} />
+      <CardCapNote count={count} view="3d" />
       {/* Chỉ canvas 3D mount vào đây; overlay là SIBLING phía sau nên nổi trên. */}
       <div ref={elRef} className="absolute inset-0" />
       {(isLoading || !photosReady) && (

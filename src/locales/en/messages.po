@@ -1986,6 +1986,10 @@ msgstr "Tap “New request” to send an invite code or to send a request straig
 msgid "Bấm “Tạo thiệp” để chọn người nhận, chỉnh lời chúc và mẫu, rồi sao chép link gửi qua Zalo, Facebook."
 msgstr ""
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Bấm +N trên thẻ để mở thêm nhánh."
+msgstr "Tap +N on a card to open more."
+
 #: src/pages/clan/Merge.tsx
 msgid "Bấm × để chọn lại."
 msgstr "Tap × to choose again."
@@ -2122,6 +2126,10 @@ msgstr "Tap a person to suggest an addition."
 #: src/pages/clan/Todo.tsx
 msgid "Bấm vào một người để sửa thẳng."
 msgstr "Tap a person to edit directly."
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Bấm vào thẻ để bung nhánh, hoặc tắt \"Mở rộng dần\"."
+msgstr "Tap a card to open its branch, or turn off step-by-step expanding."
 
 #: src/components/ClanPostCard.tsx
 #: src/features/community-tree/PersonComments.tsx
@@ -3238,6 +3246,10 @@ msgstr "How the family tree is drawn and split into pages for printing."
 msgid "Cách xem"
 msgstr "How to view"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Cách xem và xuất"
+msgstr "How to view and export"
+
 #: src/components/GedcomImport.tsx
 msgid "Cách xử lý người đã có"
 msgstr "How to handle people already in the clan"
@@ -3336,6 +3348,10 @@ msgstr "Needs attention"
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Căn cứ lời khai"
 msgstr "Evidence for the claim"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Cần đủ cả dòng họ: dùng \"Xuất sổ\" để tạo sổ gia phả PDF."
+msgstr "Need the whole family: use \"Export book\" to create a PDF family book."
 
 #: src/components/ContributeDialog.tsx
 msgid "Cần email/sđt liên hệ hoặc ghi chú"
@@ -3667,6 +3683,10 @@ msgstr "Makes the tree livelier"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Cây tự xếp"
 msgstr "Auto-arranged tree"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Cây xoay quanh người đang chọn, nên một số người bên vợ / chồng chỉ hiện khi bạn chọn họ."
+msgstr "The tree is centred on the selected person, so some in-laws appear only when you select them."
 
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
@@ -5673,6 +5693,10 @@ msgstr "Figure size"
 msgid "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
 msgstr "A source makes the information more reliable. Without one, it appears as “unverified.”"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Có nhánh đang thu gọn, hoặc đang giới hạn số đời."
+msgstr "Some branches are collapsed, or generations are limited."
+
 #: src/components/PersonFactsCard.tsx
 msgid "Có ô chưa hợp lệ ở phần \"Thời gian & ghi chú\" — hãy mở rộng thẻ đó để sửa."
 msgstr "Some fields in \"Time & notes\" are not valid — expand that card to fix them."
@@ -7661,6 +7685,10 @@ msgstr "Approving…"
 msgid "Đang giới hạn 500 góp ý mới nhất."
 msgstr "Limited to the 500 newest feedback items."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Đang giới hạn số đời, hoặc có nhánh đang thu gọn, kể cả nhánh \"Chưa rõ\"."
+msgstr "Generations are limited, or some branches are collapsed, including the \"Unknown\" branch."
+
 #: src/features/community-tree/MergePanel.tsx
 #: src/pages/clan/Merge.tsx
 msgid "Đang gộp…"
@@ -7685,6 +7713,10 @@ msgstr "Sending…"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang hiện"
 msgstr "Shown"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Đang hiện {shown}/{total} người."
+msgstr "Showing {shown}/{total} people."
 
 #: src/features/community-tree/ModQueueList.tsx
 msgid "Đang hiện 100 mục cần xử lý trước nhất."
@@ -9424,6 +9456,10 @@ msgstr "Clans you follow"
 #: src/pages/admin/Config.tsx
 msgid "Dòng họ demo"
 msgstr "Demo clan"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng."
+msgstr "Large family: the tree draws about 300 people (150 on phones) so your device doesn't freeze."
 
 #: src/lib/timeline/templates.ts
 msgid "Dòng họ ghi chép lại cội nguồn và các đời để con cháu nhớ."
@@ -15611,6 +15647,10 @@ msgstr "Want to change what the clan shows publicly? Go to Clan settings › Wha
 msgid "Muốn lập gia phả cho họ nhà bạn?"
 msgstr "Want to build a family tree for your clan?"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Muốn thấy người chưa nối quan hệ, xem cây 2D."
+msgstr "To see unlinked people, use the 2D tree."
+
 #: src/pages/clan/Tree.tsx
 msgid "Muốn xem thêm, mở"
 msgstr "To see more, open"
@@ -16360,6 +16400,10 @@ msgstr "People with no photo, or who have a solar date but no lunar conversion y
 #: src/pages/clan/Todo.tsx
 msgid "Người chưa có bố/mẹ trong cây — bổ sung để gắn vào đúng đời và nhánh."
 msgstr "People with no parents in the tree — add them to attach them to the right generation and branch."
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Người chưa được nối quan hệ với dòng họ không hiện trên cây 3D."
+msgstr "People not linked to the family are not shown in the 3D tree."
 
 #: src/lib/timeline/templates.ts
 msgid "Người con của gia đình lên đường làm nghĩa vụ với đất nước."
@@ -21603,6 +21647,10 @@ msgstr "Search by tree name…"
 msgid "Tìm theo tên chi, trưởng chi, nhà thờ…"
 msgstr "Search by branch name, head, hall…"
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Tìm theo tên để đưa người cần xem vào giữa cây."
+msgstr "Search by name to centre the tree on someone."
+
 #: src/pages/clan/InlawsNew.tsx
 msgid "Tìm theo tên dòng họ"
 msgstr "Search by clan name"
@@ -22479,6 +22527,10 @@ msgstr "Bronze drum"
 #: src/pages/clan/People.tsx
 msgid "Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới."
 msgstr ""
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Trong Tuỳ chọn cây, chọn số đời lớn hơn."
+msgstr "In Tree options, choose more generations."
 
 #: src/lib/globalSearchStatic.ts
 msgid "Trong Tuỳ chọn của trang Lịch"
@@ -23489,6 +23541,10 @@ msgstr "Example: if he had two wives and you are adding the second wife's child,
 msgid "Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt nhanh."
 msgstr "Why do you think these people are related? Give the other owner enough detail to review the proposal."
 
+#: src/components/tree/CardCapNote.tsx
+msgid "Vì sao chưa hiện hết"
+msgstr "Why not everyone is shown"
+
 #: src/pages/clan/GoodDays.tsx
 msgid "Vì sao đẹp?"
 msgstr "Why is it good?"
@@ -23500,6 +23556,10 @@ msgstr "Why is it a good day?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Why the family book was made, who made it and how; a call for descendants to add to it; thanks, the date written, who presided…"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Vì sao?"
+msgstr "Why?"
 
 #: src/features/community-tree/api.ts
 msgid "Vị tổ này không còn hiển thị trong dòng họ lịch sử."
@@ -24582,6 +24642,10 @@ msgstr "Export the tree image as currently shown (PNG)"
 #: src/pages/clan/Tree.tsx
 msgid "Xuất ảnh cây gia phả"
 msgstr "Export the family tree image"
+
+#: src/components/tree/CardCapNote.tsx
+msgid "Xuất ảnh chỉ gồm phần đang hiện: hãy mở nhánh cần in trước."
+msgstr "Image export includes only what is shown: open the branches you need first."
 
 #: src/components/CsvExportButton.tsx
 #: src/pages/clan/DataTransfer.tsx

@@ -28,6 +28,7 @@ const Tree3DView = lazy(() =>
 );
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { FilterableSelect } from "@/components/FilterableSelect";
+import { CardCapNote } from "@/components/tree/CardCapNote";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeControls } from "@/components/tree/TreeControls";
@@ -657,9 +658,7 @@ export function ShareTree({
             const badgeY = moveBadges ? CH - 23 : 6;
             // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
             const branchId =
-              fields["is_ghost"] === true || fields["is_unknown"] === true
-                ? undefined
-                : datum?.id;
+              fields["is_ghost"] === true ? undefined : datum?.id;
             applyMoreBadge(this, {
               count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
               open: !!branchId && expansionRef.current.isExpanded(branchId),
@@ -974,7 +973,7 @@ export function ShareTree({
               }
             />
           </div>
-          </div>
+        </div>
       )}
 
       <PersonActionDialog
@@ -1133,6 +1132,7 @@ export function ShareTree({
                   : "relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border"
               }
             >
+              <CardCapNote count={expansion.count} />
               <TreeBackdrop backdrop={backdrop} />
               <div
                 ref={containerRef}

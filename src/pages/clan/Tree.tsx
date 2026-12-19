@@ -42,6 +42,7 @@ import { SidePanel } from "@/components/SidePanel";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { PageHeader } from "@/components/PageHeader";
+import { CardCapNote } from "@/components/tree/CardCapNote";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
@@ -1308,9 +1309,7 @@ export default function Tree() {
             const badgeY = moveBadges ? cardH - 23 : 6;
             // "+N ▾" / "Thu gọn ▴": mở hoặc thu nhánh ngay trên thẻ.
             const branchId =
-              fields["is_ghost"] === true || fields["is_unknown"] === true
-                ? undefined
-                : datum?.id;
+              fields["is_ghost"] === true ? undefined : datum?.id;
             applyMoreBadge(this, {
               count: branchId ? expansionRef.current.hiddenCount(branchId) : 0,
               open: !!branchId && expansionRef.current.isExpanded(branchId),
@@ -2083,6 +2082,7 @@ export default function Tree() {
                     <div
                       className={isFullscreen ? "relative h-full" : "relative"}
                     >
+                      <CardCapNote count={expansion.count} book />
                       <TreeBackdrop backdrop={backdrop} />
                       <div
                         ref={containerRef}

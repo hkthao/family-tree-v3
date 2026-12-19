@@ -5,8 +5,8 @@ import sharp from "sharp";
 
 const SRC = "public/bac-thang/s";
 const OUT = "public/avatar-mau";
-/** Trẻ nhỏ đầu to so với người: lấy phần cao hơn. */
-const BABY = { "nhi-ton-nam": 0.8, "lai-ton": 0.6, "lai-ton-nu": 0.6, chut: 0.58, chat: 0.5, "chat-2": 0.5, "chat-nu": 0.5, "be-gai-co": 0.55 };
+/** Trẻ nhỏ: đầu lớn hơn so với người nên lấy phần cao hơn. */
+const BABY = { "nhi-ton-nam": 0.66, "lai-ton": 0.42, "lai-ton-nu": 0.42, chut: 0.42, chat: 0.4, "chat-2": 0.4, "chat-nu": 0.4, "be-gai-co": 0.42 };
 /** Không làm avatar: hai hình gần như trùng nhau. */
 const SKIP = new Set(["chat-2", "chau-nu-2"]);
 

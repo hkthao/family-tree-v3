@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import type { F3Datum } from "@/lib/familyChartAdapter";
+import { UNKNOWN_BRANCH_ID, type F3Datum } from "@/lib/familyChartAdapter";
 
 /**
  * "Mở rộng nhánh" tại chỗ — dùng chung cho cây 2D, trang Chia sẻ (và cùng ý với cây cộng đồng).
@@ -15,10 +15,25 @@ import type { F3Datum } from "@/lib/familyChartAdapter";
 export const EXPAND_DOWN = 2;
 export const EXPAND_UP = 1;
 
+/**
+ * Trần số thẻ vẽ mặc định: mỗi người là một cụm phần tử SVG, vài nghìn thẻ là trình duyệt đứng. Vượt trần thì dừng theo
+ * từng nhà (cả đàn con hoặc không ai), cha mẹ còn con bị ẩn hiện "+N".
+ */
+export const CARD_BUDGET = { phone: 150, desktop: 300 };
+
+export function cardBudget(): number {
+  return typeof window !== "undefined" &&
+    window.matchMedia?.("(max-width: 639px)").matches
+    ? CARD_BUDGET.phone
+    : CARD_BUDGET.desktop;
+}
+
 interface Hit {
   visible: Set<string>;
   /** Số người thân (cha mẹ + con) còn bị ẩn của từng người đang hiện. */
   hidden: Map<string, number>;
+  /** Có người bị bỏ lại vì chạm trần số thẻ. */
+  capped: boolean;
 }
 
 function relsOf(d: F3Datum | undefined) {
@@ -35,6 +50,7 @@ export function computeVisible(
   focal: string,
   tiers: number,
   expanded: string[],
+  budget = Number.POSITIVE_INFINITY,
 ): Hit {
   const byId = new Map(data.map((d) => [d.id, d]));
   const visible = new Set<string>();
@@ -44,51 +60,73 @@ export function computeVisible(
     for (const s of relsOf(byId.get(id)).spouses)
       if (byId.has(s)) visible.add(s);
   };
-  const down = (from: string, n: number) => {
-    let layer = [from];
-    for (let i = 0; i < n && layer.length; i++) {
-      const next: string[] = [];
-      for (const id of layer)
-        for (const c of relsOf(byId.get(id)).children)
-          if (byId.has(c)) {
-            addWithSpouses(c);
-            next.push(c);
-          }
-      layer = next;
-    }
+  // Thẻ "Chưa rõ" gom mọi nhánh chưa nối vào thuỷ tổ, có thể tới hàng trăm người: thu gọn sẵn, bấm "+N" mới mở.
+  const unknownOpen = expanded.includes(UNKNOWN_BRANCH_ID);
+  let capped = false;
+  /** Số thẻ sẽ thêm nếu hiện nhóm này (kể cả vợ / chồng). */
+  const cost = (ids: string[]) => {
+    const add = new Set<string>();
+    for (const id of ids)
+      for (const x of [id, ...relsOf(byId.get(id)).spouses])
+        if (byId.has(x) && !visible.has(x)) add.add(x);
+    return add.size;
   };
-  const up = (from: string, n: number) => {
+  // Đi theo đời (rộng trước). Đời đầu luôn hiện đủ; từ đời sau, nhà nào làm vượt `limit` thì để lại.
+  // Mỗi người chỉ duyệt MỘT lần mỗi lượt: cưới trong họ (nhiều đường tới cùng một người) hay dữ liệu vòng lặp mà không
+  // nhớ thì danh sách nhân lên theo từng đời tới tràn bộ nhớ.
+  const walk = (
+    from: string,
+    n: number,
+    rel: "parents" | "children",
+    limit: number,
+  ) => {
+    const done = new Set([from]);
     let layer = [from];
     for (let i = 0; i < n && layer.length; i++) {
       const next: string[] = [];
-      for (const id of layer)
-        for (const p of relsOf(byId.get(id)).parents)
-          if (byId.has(p)) {
-            addWithSpouses(p);
-            next.push(p);
-          }
+      for (const id of layer) {
+        if (rel === "children" && id === UNKNOWN_BRANCH_ID && !unknownOpen)
+          continue;
+        const group = relsOf(byId.get(id))[rel].filter(
+          (x) => byId.has(x) && !done.has(x),
+        );
+        if (!group.length) continue;
+        if (i > 0 && visible.size + cost(group) > limit) {
+          capped = true;
+          continue;
+        }
+        for (const x of group) {
+          done.add(x);
+          addWithSpouses(x);
+          next.push(x);
+        }
+      }
       layer = next;
     }
   };
 
   addWithSpouses(focal);
-  down(focal, tiers);
-  up(focal, tiers);
+  walk(focal, tiers, "parents", budget);
   // Anh chị em của người trung tâm (thư viện hiện họ khi đã có cha mẹ).
-  for (const p of relsOf(byId.get(focal)).parents)
+  for (const p of relsOf(byId.get(focal)).parents.filter(
+    (x) => x !== UNKNOWN_BRANCH_ID || unknownOpen,
+  ))
     for (const c of relsOf(byId.get(p)).children)
       if (byId.has(c)) visible.add(c);
+  walk(focal, tiers, "children", budget);
 
   // Chỉ áp phần mở rộng của người ĐANG hiện: thu gọn nhánh cha thì nhánh đã mở bên trong không còn treo lại.
   const pending = expanded.filter((e) => byId.has(e));
-  for (let i = 0; i < pending.length; ) {
+  for (let i = 0; i < pending.length;) {
     const e = pending[i];
     if (!visible.has(e)) {
       i++;
       continue;
     }
-    down(e, EXPAND_DOWN);
-    up(e, EXPAND_UP);
+    // Mở thẻ "Chưa rõ" là mở cả nhánh theo số đời đang chọn, không chỉ vài đời (vẫn trong trần số thẻ).
+    const limit = visible.size + budget;
+    walk(e, e === UNKNOWN_BRANCH_ID ? tiers : EXPAND_DOWN, "children", limit);
+    walk(e, EXPAND_UP, "parents", limit);
     pending.splice(i, 1);
     i = 0;
   }
@@ -124,7 +162,7 @@ export function computeVisible(
         : 0);
     hidden.set(id, n);
   }
-  return { visible, hidden };
+  return { visible, hidden, capped };
 }
 
 /** Cắt dữ liệu theo `computeVisible`; quan hệ trỏ ra ngoài bị bỏ, `hidden_more` ghi số người thân còn ẩn (hiện "+N"). */
@@ -133,11 +171,19 @@ export function pruneForExpansion(
   focal: string,
   tiers: number,
   expanded: string[],
-): { data: F3Datum[]; hidden: Map<string, number> } {
-  const { visible, hidden } = computeVisible(data, focal, tiers, expanded);
+  budget?: number,
+): { data: F3Datum[]; hidden: Map<string, number>; capped: boolean } {
+  const { visible, hidden, capped } = computeVisible(
+    data,
+    focal,
+    tiers,
+    expanded,
+    budget,
+  );
   const keep = (ids: string[]) => ids.filter((i) => visible.has(i));
   return {
     hidden,
+    capped,
     data: data
       .filter((d) => visible.has(d.id))
       .map((d) => ({
@@ -173,11 +219,14 @@ export function useTreeExpansion(
     queued.current = null;
   }, [focal, depth, data]);
   const tiers = depth === 0 ? 999 : depth - 1;
+  const [budget] = useState(cardBudget);
 
   const pruned = useMemo(
     () =>
-      data && focal ? pruneForExpansion(data, focal, tiers, expanded) : null,
-    [data, focal, tiers, expanded],
+      data && focal && data.some((d) => d.id === focal)
+        ? pruneForExpansion(data, focal, tiers, expanded, budget)
+        : null,
+    [data, focal, tiers, expanded, budget],
   );
 
   const toggle = useCallback(
@@ -186,10 +235,10 @@ export function useTreeExpansion(
         if (!cur.includes(id)) return [...cur, id];
         const rest = cur.filter((x) => x !== id);
         if (!data || !focal) return rest;
-        const { visible } = computeVisible(data, focal, tiers, rest);
+        const { visible } = computeVisible(data, focal, tiers, rest, budget);
         return rest.filter((x) => visible.has(x));
       }),
-    [data, focal, tiers],
+    [data, focal, tiers, budget],
   );
   const reset = useCallback(() => setExpanded([]), []);
   /** Dùng khi người trung tâm sắp đổi (cây dựng lại): nút này sẽ được mở rộng ngay sau đó thay vì bị xoá cùng danh sách cũ. */
@@ -197,8 +246,22 @@ export function useTreeExpansion(
     queued.current = id;
   }, []);
 
-  const active = expanded.length > 0 && !!pruned;
+  // Có thẻ "Chưa rõ" thì luôn phải cắt dữ liệu (nhánh đó thu gọn sẵn).
+  const hasUnknown = useMemo(
+    () => !!data?.some((d) => d.id === UNKNOWN_BRANCH_ID),
+    [data],
+  );
+  const active =
+    !!pruned && (expanded.length > 0 || hasUnknown || pruned.capped);
+  const real = (d: F3Datum) => d.id !== UNKNOWN_BRANCH_ID;
   return {
+    /** Số người đang vẽ / tổng số người. */
+    count: pruned
+      ? {
+          shown: pruned.data.filter(real).length,
+          total: data!.filter(real).length,
+        }
+      : null,
     expanded,
     toggle,
     reset,
