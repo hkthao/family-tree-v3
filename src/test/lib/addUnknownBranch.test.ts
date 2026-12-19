@@ -130,3 +130,19 @@ describe("trần số thẻ", () => {
     expect(computeVisible(data, "g", 999, [], 300).capped).toBe(false);
   });
 });
+
+describe("thẻ vợ / chồng", () => {
+  // Gốc → con; vợ của con có một con riêng.
+  const data = [
+    d("g", [], ["c"]),
+    d("c", ["g"], [], ["v"]),
+    d("v", [], ["x"], ["c"]),
+    d("x", ["v"]),
+  ];
+  it("con riêng không mở được dưới thẻ vợ nên +N chỉ là nhãn", () => {
+    const r = computeVisible(data, "g", 1, []);
+    expect(r.hidden.get("v")).toBe(1);
+    expect(r.labelOnly.has("v")).toBe(true);
+    expect(r.labelOnly.has("c")).toBe(false);
+  });
+});

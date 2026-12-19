@@ -32,6 +32,11 @@ interface Hit {
   visible: Set<string>;
   /** Số người thân (cha mẹ + con) còn bị ẩn của từng người đang hiện. */
   hidden: Map<string, number>;
+  /**
+   * Thẻ vợ / chồng (không thuộc dòng đang xem): thư viện không vẽ được con riêng của họ dưới thẻ này, nên "+N" chỉ là
+   * nhãn, không bấm được.
+   */
+  labelOnly: Set<string>;
   /** Có người bị bỏ lại vì chạm trần số thẻ. */
   capped: boolean;
 }
@@ -145,10 +150,15 @@ export function computeVisible(
     return seen;
   };
   const below = reach("children");
+  const blood = new Set(below);
   for (const id of [...below])
     for (const sp of relsOf(byId.get(id)).spouses)
       if (id !== focal) below.add(sp);
   const above = reach("parents");
+
+  const labelOnly = new Set(
+    [...below].filter((id) => !blood.has(id) && !above.has(id)),
+  );
 
   const hidden = new Map<string, number>();
   for (const id of visible) {
@@ -162,7 +172,7 @@ export function computeVisible(
         : 0);
     hidden.set(id, n);
   }
-  return { visible, hidden, capped };
+  return { visible, hidden, labelOnly, capped };
 }
 
 /** Cắt dữ liệu theo `computeVisible`; quan hệ trỏ ra ngoài bị bỏ, `hidden_more` ghi số người thân còn ẩn (hiện "+N"). */
@@ -172,8 +182,13 @@ export function pruneForExpansion(
   tiers: number,
   expanded: string[],
   budget?: number,
-): { data: F3Datum[]; hidden: Map<string, number>; capped: boolean } {
-  const { visible, hidden, capped } = computeVisible(
+): {
+  data: F3Datum[];
+  hidden: Map<string, number>;
+  labelOnly: Set<string>;
+  capped: boolean;
+} {
+  const { visible, hidden, labelOnly, capped } = computeVisible(
     data,
     focal,
     tiers,
@@ -183,6 +198,7 @@ export function pruneForExpansion(
   const keep = (ids: string[]) => ids.filter((i) => visible.has(i));
   return {
     hidden,
+    labelOnly,
     capped,
     data: data
       .filter((d) => visible.has(d.id))
@@ -270,7 +286,10 @@ export function useTreeExpansion(
     /** Số người thân còn chưa hiện của một người (nút "+N" trên thẻ). */
     hiddenCount: (id: string) => pruned?.hidden.get(id) ?? 0,
     canExpand: (id: string) =>
-      expanded.includes(id) || (pruned?.hidden.get(id) ?? 0) > 0,
+      expanded.includes(id) ||
+      (!pruned?.labelOnly.has(id) && (pruned?.hidden.get(id) ?? 0) > 0),
+    /** Thẻ chỉ hiện nhãn "+N", không bấm được. */
+    isLabelOnly: (id: string) => !!pruned?.labelOnly.has(id),
     chartData: active ? pruned!.data : data,
     /** 0 = không giới hạn (dữ liệu đã được cắt sẵn). */
     chartDepth: active ? 0 : depth,

@@ -666,9 +666,10 @@ export function ShareTree({
               h: CH,
               // Thẻ ngang có chip vai vế: huy hiệu "Đời" nằm ở góc dưới-phải, lùi nút sang trái.
               right: moveBadges ? 34 : 5,
-              onToggle: branchId
-                ? () => expansionRef.current.toggle(branchId)
-                : undefined,
+              onToggle:
+                branchId && !expansionRef.current.isLabelOnly(branchId)
+                  ? () => expansionRef.current.toggle(branchId)
+                  : undefined,
             });
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {

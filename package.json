@@ -21,6 +21,7 @@
     "db:types": "supabase gen types typescript --local 2>/dev/null | awk '/^export type Json =/{seen=1} seen{print} /^} as const$/{exit}' > src/lib/database.types.ts",
     "test": "vitest",
     "test:rls": "vitest run src/test/rls",
+    "test:lienquan": "vitest run --changed",
     "seed": "tsx scripts/seed-fixtures.ts",
     "seed:board": "tsx scripts/seed-board.ts",
     "seed:customs": "tsx scripts/seed-customs.ts"

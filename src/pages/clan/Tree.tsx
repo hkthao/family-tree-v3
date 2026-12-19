@@ -1317,9 +1317,10 @@ export default function Tree() {
               h: cardH,
               // Thẻ ngang có chip vai vế: huy hiệu "Đời" nằm ở góc dưới-phải, lùi nút sang trái.
               right: moveBadges ? 46 : 5,
-              onToggle: branchId
-                ? () => toggleBranchRef.current(branchId)
-                : undefined,
+              onToggle:
+                branchId && !expansionRef.current.isLabelOnly(branchId)
+                  ? () => toggleBranchRef.current(branchId)
+                  : undefined,
             });
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
