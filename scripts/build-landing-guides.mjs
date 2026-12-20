@@ -51,6 +51,14 @@ const extraCss = `
 .cards a:hover { background: hsl(var(--muted)); }
 .cards b { display: block; font-family: "Noto Serif", serif; font-size: 1.1rem; margin-bottom: .3rem; }
 .cards span { font-size: .92rem; color: hsl(var(--muted-fg)); }
+/* Điện thoại: tên và nút trên đầu trang phải vừa một hàng. */
+@media (max-width: 480px) {
+  .nav { padding: 0 1rem; gap: .5rem; }
+  .brand { font-size: 1.08rem; gap: .45rem; }
+  .brand img { width: 32px; height: 32px; }
+  .nav-actions .btn { min-height: 40px; padding: 0 .7rem; font-size: .85rem; gap: .35rem; }
+}
+@media (max-width: 350px) { .brand { font-size: .98rem; } .brand img { width: 28px; height: 28px; } }
 `;
 
 function shell({ path, title, description, ld, body }) {
@@ -75,9 +83,11 @@ function shell({ path, title, description, ld, body }) {
     <meta property="og:image" content="${SITE}/assets/og-banner.png" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/noto-serif-400-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/noto-serif-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
     ${themeScript}
     <style>${css}${extraCss}</style>
     <script type="application/ld+json">
@@ -88,7 +98,7 @@ ${JSON.stringify(ld, null, 2)}
     ${sprite}
     <header>
       <div class="wrap nav">
-        <a class="brand" href="/"><img src="/assets/app-icon.svg" alt="Dòng Họ Việt" /><span>Dòng Họ Việt</span></a>
+        <a class="brand" href="/"><img src="/assets/app-icon.svg" width="38" height="38" alt="Dòng Họ Việt" /><span>Dòng Họ Việt</span></a>
         <nav class="nav-links">
           <a href="/#cach-dung">Cách dùng</a>
           <a href="/#tinh-nang">Tính năng</a>
@@ -126,7 +136,7 @@ function guidePage(g) {
         headline: g.title,
         description: g.description,
         inLanguage: "vi",
-        datePublished: "2026-11-15",
+        datePublished: g.published ?? "2026-11-15",
         dateModified: g.updated,
         mainEntityOfPage: `${SITE}${path}`,
         image: `${SITE}/assets/og-banner.png`,
@@ -212,7 +222,7 @@ writeFileSync(join(L, "huong-dan.html"), hubPage());
 for (const g of guides) writeFileSync(join(L, "huong-dan", `${g.slug}.html`), guidePage(g));
 
 const u = (loc, d, p) => `  <url>\n    <loc>${SITE}${loc}</loc>\n    <lastmod>${d}</lastmod>\n    <priority>${p}</priority>\n  </url>`;
-writeFileSync(join(L, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u("/", hub.updated, "1.0"), u("/huong-dan.html", hub.updated, "0.8"), ...guides.map((g) => u(`/huong-dan/${g.slug}.html`, g.updated, "0.7"))].join("\n")}\n</urlset>\n`);
+writeFileSync(join(L, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u("/", hub.updated, "1.0"), u("/huong-dan.html", hub.updated, "0.8"), ...guides.map((g) => u(`/huong-dan/${g.slug}.html`, g.updated, "0.7")), u("/chinh-sach-rieng-tu.html", "2026-12-13", "0.3"), u("/dieu-khoan-su-dung.html", "2026-12-13", "0.3")].join("\n")}\n</urlset>\n`);
 
 const llms = `# Dòng Họ Việt
 
