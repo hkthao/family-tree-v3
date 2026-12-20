@@ -1,0 +1,786 @@
+[
+ {
+  "id": "xung-ho-01",
+  "topic": "xung-ho",
+  "question": "Cha của cha mình thường được gọi là gì?",
+  "options": [
+   "Cụ ông",
+   "Bác trai",
+   "Ông ngoại",
+   "Ông nội"
+  ],
+  "answer": 3,
+  "explanation": "Ông nội là cha của cha mình.",
+  "source": "cach-xung-ho-ho-hang.md"
+ },
+ {
+  "id": "xung-ho-02",
+  "topic": "xung-ho",
+  "question": "Mẹ của mẹ mình thường được gọi là gì?",
+  "options": [
+   "Bà ngoại",
+   "Cụ bà",
+   "Bà nội",
+   "Bác gái"
+  ],
+  "answer": 0,
+  "explanation": "Bà ngoại là mẹ của mẹ mình.",
+  "source": "cach-xung-ho-ho-hang.md"
+ },
+ {
+  "id": "xung-ho-03",
+  "topic": "xung-ho",
+  "question": "Vợ của chú, tức em trai của cha, thường được gọi là gì?",
+  "options": [
+   "Mợ",
+   "Chị dâu",
+   "Thím",
+   "Dì"
+  ],
+  "answer": 2,
+  "explanation": "Trong cách gọi bên nội, vợ của chú là thím.",
+  "source": "cach-xung-ho-ho-hang.md"
+ },
+ {
+  "id": "xung-ho-04",
+  "topic": "xung-ho",
+  "question": "Vợ của cậu, tức em trai của mẹ, thường được gọi là gì?",
+  "options": [
+   "Thím",
+   "Mợ",
+   "Cô",
+   "Bác gái"
+  ],
+  "answer": 1,
+  "explanation": "Trong cách gọi bên ngoại, vợ của cậu là mợ.",
+  "source": "cach-xung-ho-ho-hang.md"
+ },
+ {
+  "id": "xung-ho-05",
+  "topic": "xung-ho",
+  "question": "Con của chị gái thường gọi người em trai của mẹ mình là gì?",
+  "options": [
+   "Chú",
+   "Cậu",
+   "Anh rể",
+   "Dượng"
+  ],
+  "answer": 1,
+  "explanation": "Người em trai của mẹ là cậu của cháu.",
+  "source": "con-cua-anh-chi-goi-la-gi.md"
+ },
+ {
+  "id": "xung-ho-06",
+  "topic": "xung-ho",
+  "question": "Ở miền Bắc, chị gái của cha thường được gọi là gì?",
+  "options": [
+   "Mợ",
+   "Thím",
+   "Bác",
+   "Dì"
+  ],
+  "answer": 2,
+  "explanation": "Cách gọi nêu cho miền Bắc là bác.",
+  "source": "con-cua-anh-chi-goi-la-gi.md"
+ },
+ {
+  "id": "xung-ho-07",
+  "topic": "xung-ho",
+  "question": "Con của cháu nội mình thuộc đời nào khi tính từ mình?",
+  "options": [
+   "Chắt",
+   "Con",
+   "Chít",
+   "Cháu"
+  ],
+  "answer": 0,
+  "explanation": "Tính xuống từ mình qua con và cháu, đời kế tiếp là chắt.",
+  "source": "cach-xung-ho-ho-hang.md"
+ },
+ {
+  "id": "xung-ho-08",
+  "topic": "xung-ho",
+  "question": "Vợ của anh trai mình thường được gọi là gì?",
+  "options": [
+   "Mợ",
+   "Em dâu",
+   "Thím",
+   "Chị dâu"
+  ],
+  "answer": 3,
+  "explanation": "Vợ của người anh trai là chị dâu.",
+  "source": "xung-ho-ben-chong-ben-vo.md"
+ },
+ {
+  "id": "xung-ho-09",
+  "topic": "xung-ho",
+  "question": "Chồng của chị gái mình thường được gọi là gì?",
+  "options": [
+   "Anh rể",
+   "Cậu",
+   "Chú",
+   "Em rể"
+  ],
+  "answer": 0,
+  "explanation": "Chồng của người chị gái là anh rể.",
+  "source": "xung-ho-ben-chong-ben-vo.md"
+ },
+ {
+  "id": "xung-ho-10",
+  "topic": "xung-ho",
+  "question": "Hai người đàn ông lấy hai chị em gái ruột là gì của nhau?",
+  "options": [
+   "Anh em họ",
+   "Cha con thông gia",
+   "Anh em ruột",
+   "Anh em cột chèo"
+  ],
+  "answer": 3,
+  "explanation": "Anh em cột chèo còn gọi là đồng hao.",
+  "source": "xung-ho-ben-chong-ben-vo.md"
+ },
+ {
+  "id": "xung-ho-11",
+  "topic": "xung-ho",
+  "question": "Cha mẹ hai bên của một đôi vợ chồng là gì của nhau?",
+  "options": [
+   "Chị em dâu",
+   "Anh em đồng hao",
+   "Thông gia",
+   "Anh em kết nghĩa"
+  ],
+  "answer": 2,
+  "explanation": "Thông gia, còn gọi là sui gia, là quan hệ giữa cha mẹ hai bên.",
+  "source": "xung-ho-ben-chong-ben-vo.md"
+ },
+ {
+  "id": "xung-ho-12",
+  "topic": "xung-ho",
+  "question": "Vợ của hai anh em trai ruột là gì của nhau?",
+  "options": [
+   "Chị em ruột",
+   "Chị em dâu",
+   "Chị em họ",
+   "Thông gia"
+  ],
+  "answer": 1,
+  "explanation": "Hai người là chị em dâu vì chồng của họ là anh em trai.",
+  "source": "xung-ho-ben-chong-ben-vo.md"
+ },
+ {
+  "id": "han-viet-01",
+  "topic": "han-viet",
+  "question": "Vị tổ xa nhất mà dòng họ còn biết rõ được gọi là gì?",
+  "options": [
+   "Thuỷ tổ",
+   "Tộc trưởng",
+   "Trưởng họ",
+   "Trưởng chi"
+  ],
+  "answer": 0,
+  "explanation": "Thuỷ tổ còn được gọi là tổ khai cơ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "han-viet-02",
+  "topic": "han-viet",
+  "question": "Tên đặt khi trưởng thành để dùng ở nơi trang trọng gọi là gì?",
+  "options": [
+   "Tên thuỵ",
+   "Tên thường gọi",
+   "Tên huý",
+   "Tên tự"
+  ],
+  "answer": 3,
+  "explanation": "Tên tự là tên đặt lúc trưởng thành để dùng trong hoàn cảnh trang trọng.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "han-viet-03",
+  "topic": "han-viet",
+  "question": "Tên khai sinh của người đã khuất mà xưa kiêng gọi thẳng gọi là gì?",
+  "options": [
+   "Tên hiệu",
+   "Tên huý",
+   "Tên tự",
+   "Tên thuỵ"
+  ],
+  "answer": 1,
+  "explanation": "Tên huý là tên khai sinh của người đã mất trong cách dùng này.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "han-viet-04",
+  "topic": "han-viet",
+  "question": "Tên đặt sau khi mất để dùng trong văn cúng gọi là gì?",
+  "options": [
+   "Tên thường gọi",
+   "Tên huý",
+   "Tên thuỵ",
+   "Tên tự"
+  ],
+  "answer": 2,
+  "explanation": "Tên thuỵ là danh xưng đặt sau khi mất để dùng trong văn cúng.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "han-viet-05",
+  "topic": "han-viet",
+  "question": "Tiểu tường là tên gọi khác của lễ nào?",
+  "options": [
+   "Giỗ đầu",
+   "Giỗ hết",
+   "Giỗ thường",
+   "Lễ mãn tang"
+  ],
+  "answer": 0,
+  "explanation": "Tiểu tường là tên gọi của giỗ đầu.",
+  "source": "cach-tinh-ngay-gio-am-lich.md"
+ },
+ {
+  "id": "han-viet-06",
+  "topic": "han-viet",
+  "question": "Đại tường là tên gọi khác của lễ nào?",
+  "options": [
+   "Giỗ thường",
+   "Giỗ đầu",
+   "Lễ mãn tang",
+   "Giỗ hết"
+  ],
+  "answer": 3,
+  "explanation": "Đại tường là tên gọi của giỗ hết.",
+  "source": "cach-tinh-ngay-gio-am-lich.md"
+ },
+ {
+  "id": "gio-01",
+  "topic": "gio",
+  "question": "Việc kể lại kỷ niệm về người đã khuất trong ngày giỗ giúp con cháu điều gì?",
+  "options": [
+   "Cách lập quỹ họ",
+   "Lệ chia ngôi thứ",
+   "Cách chọn ngày cưới",
+   "Học lời dạy và gắn kết với nhau"
+  ],
+  "answer": 3,
+  "explanation": "Những câu chuyện về người đã khuất giúp truyền lại lời dạy và gắn kết con cháu.",
+  "source": "ngay-gio-gio-dau-gio-het-gio-thuong.md"
+ },
+ {
+  "id": "gio-02",
+  "topic": "gio",
+  "question": "Ngày giỗ hằng năm của một người thường lấy theo ngày nào?",
+  "options": [
+   "Ngày an táng theo âm lịch",
+   "Ngày sinh theo âm lịch",
+   "Ngày mất theo âm lịch",
+   "Ngày mất theo dương lịch"
+  ],
+  "answer": 2,
+  "explanation": "Ngày mất theo âm lịch là căn cứ để nhớ ngày giỗ hằng năm.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "gio-03",
+  "topic": "gio",
+  "question": "Sau giỗ đầu và giỗ hết, giỗ lặp lại hằng năm gọi là gì?",
+  "options": [
+   "Giỗ đầu",
+   "Giỗ thường",
+   "Cúng tất niên",
+   "Giỗ hết"
+  ],
+  "answer": 1,
+  "explanation": "Những lần giỗ hằng năm sau hai mốc đầu gọi là giỗ thường.",
+  "source": "gio-to-tien.md"
+ },
+ {
+  "id": "gio-04",
+  "topic": "gio",
+  "question": "Giỗ Tổ của một dòng họ tưởng nhớ ai?",
+  "options": [
+   "Thuỷ tổ của dòng họ",
+   "Thành hoàng của làng",
+   "Người lập làng nói chung",
+   "Các vua Hùng"
+  ],
+  "answer": 0,
+  "explanation": "Giỗ Tổ dòng họ là ngày giỗ chung của vị thuỷ tổ.",
+  "source": "chap-ho-tao-mo-gio-to.md"
+ },
+ {
+  "id": "gio-05",
+  "topic": "gio",
+  "question": "Chỉ biết ngày mất theo dương lịch, cần tra thêm gì để ghi ngày giỗ?",
+  "options": [
+   "Ngày an táng theo dương lịch",
+   "Ngày tháng mất theo âm lịch",
+   "Ngày sinh theo âm lịch",
+   "Thứ trong tuần của ngày mất"
+  ],
+  "answer": 1,
+  "explanation": "Có thể dùng lịch vạn niên để đổi ngày mất sang âm lịch rồi ghi lại ngày tháng âm.",
+  "source": "cach-tinh-ngay-gio-am-lich.md"
+ },
+ {
+  "id": "gio-06",
+  "topic": "gio",
+  "question": "Vì sao cùng một ngày giỗ âm lịch có thể rơi vào ngày dương khác ở năm sau?",
+  "options": [
+   "Vì ngày mất âm lịch đổi mỗi năm",
+   "Vì ngày giỗ luôn lùi một ngày",
+   "Vì giỗ tính theo thứ trong tuần",
+   "Vì hai lịch lệch nhau"
+  ],
+  "answer": 3,
+  "explanation": "Ngày giỗ theo lịch âm, còn ngày tương ứng trên lịch dương có thể thay đổi qua các năm.",
+  "source": "cach-tinh-ngay-gio-am-lich.md"
+ },
+ {
+  "id": "gio-07",
+  "topic": "gio",
+  "question": "Lễ cúng chính trong ngày giỗ còn được gọi là gì?",
+  "options": [
+   "Lễ Chính kỵ",
+   "Lễ Khai hạ",
+   "Lễ Trừ tịch",
+   "Lễ Nhập trạch"
+  ],
+  "answer": 0,
+  "explanation": "Chính kỵ là tên gọi của lễ cúng vào chính ngày giỗ.",
+  "source": "ngay-gio-gio-dau-gio-het-gio-thuong.md"
+ },
+ {
+  "id": "gio-08",
+  "topic": "gio",
+  "question": "Món nào phù hợp với mâm cỗ giỗ chay?",
+  "options": [
+   "Canh xương hầm",
+   "Giò lụa thịt heo",
+   "Đậu hũ kho nấm",
+   "Gà luộc"
+  ],
+  "answer": 2,
+  "explanation": "Đậu hũ và nấm là những nguyên liệu có thể dùng trong cỗ chay.",
+  "source": "ngay-gio-gio-dau-gio-het-gio-thuong.md"
+ },
+ {
+  "id": "gio-09",
+  "topic": "gio",
+  "question": "Việc nào giúp bàn thờ tươm tất trước khi cúng giỗ?",
+  "options": [
+   "Dọn cỗ sau khi hạ lễ",
+   "Lau dọn bàn thờ",
+   "Đón khách vào dùng cỗ",
+   "Chia phần cỗ cho con cháu"
+  ],
+  "answer": 1,
+  "explanation": "Lau dọn bàn thờ từ trước là một việc chuẩn bị cho ngày giỗ.",
+  "source": "ngay-gio-gio-dau-gio-het-gio-thuong.md"
+ },
+ {
+  "id": "gio-10",
+  "topic": "gio",
+  "question": "Ai xác định ngày Giỗ Tổ của một dòng họ?",
+  "options": [
+   "Ban tổ chức lễ hội làng",
+   "Ban tổ chức hội Đền Hùng",
+   "Chính dòng họ đó",
+   "Ban quản lý nghĩa trang"
+  ],
+  "answer": 2,
+  "explanation": "Dòng họ tự xác định ngày giỗ chung của thuỷ tổ mình.",
+  "source": "chap-ho-tao-mo-gio-to.md"
+ },
+ {
+  "id": "ho-toc-01",
+  "topic": "ho-toc",
+  "question": "Muốn tra nguồn gốc và quan hệ giữa các đời trong họ, nên mở sổ nào?",
+  "options": [
+   "Sổ thu chi quỹ họ",
+   "Sổ lễ vật",
+   "Gia phả",
+   "Sổ khách đến từ đường"
+  ],
+  "answer": 2,
+  "explanation": "Gia phả ghi nguồn gốc, các đời và quan hệ giữa những người trong họ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-02",
+  "topic": "ho-toc",
+  "question": "Phần nào của gia phả liệt kê thành viên theo từng đời?",
+  "options": [
+   "Phả ký",
+   "Phả hệ",
+   "Phụ khảo",
+   "Phả đồ"
+  ],
+  "answer": 1,
+  "explanation": "Phả hệ xếp thành viên theo đời và ghi quan hệ gia đình.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-03",
+  "topic": "ho-toc",
+  "question": "Muốn nhìn các nhánh của dòng họ dưới dạng cây, nên xem phần nào?",
+  "options": [
+   "Phụ khảo",
+   "Lời nói đầu",
+   "Phả ký",
+   "Phả đồ"
+  ],
+  "answer": 3,
+  "explanation": "Phả đồ dùng sơ đồ cây để thể hiện các đời và quan hệ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-04",
+  "topic": "ho-toc",
+  "question": "Phần văn xuôi kể về lịch sử và truyền thống dòng họ gọi là gì?",
+  "options": [
+   "Phả ký",
+   "Lời nói đầu",
+   "Phả hệ",
+   "Phả đồ"
+  ],
+  "answer": 0,
+  "explanation": "Phả ký là phần văn xuôi ghi lại lịch sử, nguồn gốc và truyền thống dòng họ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-05",
+  "topic": "ho-toc",
+  "question": "Tư liệu đính kèm để bổ sung cho gia phả, như ảnh hay bản di chúc, gọi chung là gì?",
+  "options": [
+   "Phả đồ",
+   "Lời nói đầu",
+   "Phụ khảo",
+   "Phả hệ"
+  ],
+  "answer": 2,
+  "explanation": "Phụ khảo tập hợp các tư liệu bổ sung cho cuốn gia phả.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-06",
+  "topic": "ho-toc",
+  "question": "Nhánh con cháu tách từ một người con của thuỷ tổ được gọi là gì?",
+  "options": [
+   "Tộc trưởng",
+   "Đời",
+   "Tổ quán",
+   "Chi"
+  ],
+  "answer": 3,
+  "explanation": "Chi là một nhánh trong dòng họ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-07",
+  "topic": "ho-toc",
+  "question": "Người đứng đầu lo việc chung của dòng họ được gọi là gì?",
+  "options": [
+   "Tộc trưởng",
+   "Chủ tế",
+   "Thuỷ tổ",
+   "Trưởng làng"
+  ],
+  "answer": 0,
+  "explanation": "Tộc trưởng, hay trưởng họ, lo các việc chung như giỗ Tổ và họp họ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-08",
+  "topic": "ho-toc",
+  "question": "Nhà dùng để thờ tổ tiên và tổ chức việc chung của dòng họ gọi là gì?",
+  "options": [
+   "Nhà văn hoá",
+   "Từ đường",
+   "Đình làng",
+   "Chùa làng"
+  ],
+  "answer": 1,
+  "explanation": "Từ đường là tên gọi khác của nhà thờ họ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-09",
+  "topic": "ho-toc",
+  "question": "Buổi họp mặt và tế lễ của cả dòng họ thường vào tháng Chạp gọi là gì?",
+  "options": [
+   "Cúng Giao thừa",
+   "Tảo mộ",
+   "Giỗ đầu",
+   "Chạp họ"
+  ],
+  "answer": 3,
+  "explanation": "Chạp họ thường diễn ra dịp cuối năm để cả họ gặp mặt và tế lễ.",
+  "source": "thuat-ngu-gia-pha.md"
+ },
+ {
+  "id": "ho-toc-10",
+  "topic": "ho-toc",
+  "question": "Khi họp họ, tin vui nào nên được ghi bổ sung vào gia phả?",
+  "options": [
+   "Một nhà vừa sắm bộ bàn ghế",
+   "Một nhà vừa mua xe mới",
+   "Trong họ có cháu mới sinh",
+   "Một nhà vừa sửa xong mái"
+  ],
+  "answer": 2,
+  "explanation": "Việc ghi thêm người mới sinh giúp gia phả phản ánh thành viên mới của dòng họ.",
+  "source": "chap-ho-tao-mo-gio-to.md"
+ },
+ {
+  "id": "ho-toc-11",
+  "topic": "ho-toc",
+  "question": "Phần nào của sổ gia phả thường nêu lý do biên soạn và mời con cháu bổ sung?",
+  "options": [
+   "Bìa sổ",
+   "Lời nói đầu",
+   "Phả hệ",
+   "Phả đồ"
+  ],
+  "answer": 1,
+  "explanation": "Lời nói đầu trình bày lý do làm gia phả và có thể mời con cháu góp thêm thông tin.",
+  "source": "mau-so-gia-pha.md"
+ },
+ {
+  "id": "mo-phan-01",
+  "topic": "mo-phan",
+  "question": "Việc dọn cỏ, sửa sang và thắp hương ở mộ tổ tiên gọi là gì?",
+  "options": [
+   "Lễ mừng thọ",
+   "Tảo mộ",
+   "Lễ nhập trạch",
+   "Cúng tất niên"
+  ],
+  "answer": 1,
+  "explanation": "Tảo mộ là dịp con cháu chăm sóc mộ và tưởng nhớ tổ tiên.",
+  "source": "chap-ho-tao-mo-gio-to.md"
+ },
+ {
+  "id": "mo-phan-02",
+  "topic": "mo-phan",
+  "question": "Việc con cháu cùng chăm sóc mộ tổ tiên dịp Thanh minh thể hiện đạo lý nào?",
+  "options": [
+   "Đi một ngày đàng, học một sàng khôn",
+   "Có công mài sắt, có ngày nên kim",
+   "Uống nước nhớ nguồn",
+   "Học thầy không tày học bạn"
+  ],
+  "answer": 2,
+  "explanation": "Tảo mộ dịp Thanh minh thể hiện lòng hiếu kính và biết ơn tổ tiên.",
+  "source": "tao-mo-tiet-thanh-minh.md"
+ },
+ {
+  "id": "mo-phan-03",
+  "topic": "mo-phan",
+  "question": "Để phát cỏ quanh mộ trong buổi tảo mộ, nên chuẩn bị gì?",
+  "options": [
+   "Bình cắm hoa",
+   "Chân đèn",
+   "Khay đựng lễ",
+   "Dụng cụ dọn cỏ"
+  ],
+  "answer": 3,
+  "explanation": "Dụng cụ dọn cỏ phục vụ việc làm sạch quanh mộ.",
+  "source": "tao-mo-tiet-thanh-minh.md"
+ },
+ {
+  "id": "mo-phan-04",
+  "topic": "mo-phan",
+  "question": "Khi đi lại trong khu mộ, việc nào cần tránh?",
+  "options": [
+   "Giẫm lên phần mộ khác",
+   "Dọn sạch khu mộ của nhà mình",
+   "Giữ yên lặng khi thắp hương",
+   "Đi nhẹ qua lối chung"
+  ],
+  "answer": 0,
+  "explanation": "Giữ trang nghiêm cũng là tôn trọng mộ phần của các gia đình khác.",
+  "source": "tao-mo-tiet-thanh-minh.md"
+ },
+ {
+  "id": "mo-phan-05",
+  "topic": "mo-phan",
+  "question": "Nên ghi gì để con cháu ở xa dễ tìm đúng mộ trong nghĩa trang?",
+  "options": [
+   "Lô, hàng và số mộ",
+   "Tên người trông coi quỹ họ",
+   "Giờ họp mặt của dòng họ",
+   "Danh sách người đi tảo mộ"
+  ],
+  "answer": 0,
+  "explanation": "Thông tin về lô, hàng và số mộ giúp chỉ rõ vị trí trong nghĩa trang.",
+  "source": "chap-ho-tao-mo-gio-to.md"
+ },
+ {
+  "id": "mo-phan-06",
+  "topic": "mo-phan",
+  "question": "Khi đọc bia mộ để bổ sung gia phả, có thể tìm thông tin nào?",
+  "options": [
+   "Danh sách đầy đủ người dự tang",
+   "Lịch họp họ của năm sau",
+   "Họ tên và năm mất",
+   "Các khoản chi cho đám tang"
+  ],
+  "answer": 2,
+  "explanation": "Bia mộ là một tư liệu có thể cho biết họ tên và năm mất của người đã khuất.",
+  "source": "cach-lap-gia-pha-dong-ho.md"
+ },
+ {
+  "id": "mo-phan-07",
+  "topic": "mo-phan",
+  "question": "Mục nào trong gia phả cho biết người đã khuất được chôn cất ở đâu?",
+  "options": [
+   "Nơi sinh",
+   "Quê quán",
+   "Nơi lập nghiệp",
+   "Nơi an táng"
+  ],
+  "answer": 3,
+  "explanation": "Nơi an táng ghi địa điểm chôn cất người đã khuất.",
+  "source": "cach-lap-gia-pha-dong-ho.md"
+ },
+ {
+  "id": "le-tet-01",
+  "topic": "le-tet",
+  "question": "Lễ nào vừa khép lại năm cũ vừa có ý mời tổ tiên về đón Tết?",
+  "options": [
+   "Cúng tất niên",
+   "Giỗ đầu",
+   "Lễ Khai hạ",
+   "Lễ mừng thọ"
+  ],
+  "answer": 0,
+  "explanation": "Cúng tất niên là dịp tạ ơn gia tiên và mời tổ tiên về sum vầy.",
+  "source": "cung-tat-nien.md"
+ },
+ {
+  "id": "le-tet-02",
+  "topic": "le-tet",
+  "question": "Mâm cúng giao thừa trong nhà hướng đến ai?",
+  "options": [
+   "Táo quân lên chầu trời",
+   "Ông bà, tổ tiên",
+   "Các vua Hùng",
+   "Các vị Hành khiển"
+  ],
+  "answer": 1,
+  "explanation": "Mâm trong nhà được dâng trên bàn thờ gia tiên để mời ông bà về ăn Tết.",
+  "source": "tet-nguyen-dan-giao-thua-hoa-vang-xong-dat.md"
+ },
+ {
+  "id": "le-tet-03",
+  "topic": "le-tet",
+  "question": "Lễ hoá vàng cuối dịp Tết có ý nghĩa gì với gia tiên?",
+  "options": [
+   "Tưởng niệm ngày mất của thuỷ tổ",
+   "Mừng thọ ông bà",
+   "Mời ông bà về đón giao thừa",
+   "Tiễn ông bà sau những ngày Tết"
+  ],
+  "answer": 3,
+  "explanation": "Lễ hoá vàng còn được gọi là lễ cúng tạ hay lễ đưa ông bà.",
+  "source": "tet-nguyen-dan-giao-thua-hoa-vang-xong-dat.md"
+ },
+ {
+  "id": "le-tet-04",
+  "topic": "le-tet",
+  "question": "Lễ vật nào trên bàn thờ ngày Tết được bày từ nhiều loại trái cây?",
+  "options": [
+   "Mâm trầu cau",
+   "Mâm xôi chè",
+   "Mâm ngũ quả",
+   "Mâm bánh mứt"
+  ],
+  "answer": 2,
+  "explanation": "Mâm ngũ quả là lễ vật trên bàn thờ ngày Tết, có thể chọn quả theo nếp từng nhà.",
+  "source": "tet-nguyen-dan.md"
+ },
+ {
+  "id": "le-tet-05",
+  "topic": "le-tet",
+  "question": "Trong tích Lang Liêu dâng bánh, bánh chưng vuông tượng trưng cho gì?",
+  "options": [
+   "Trời",
+   "Lửa",
+   "Nước",
+   "Đất"
+  ],
+  "answer": 3,
+  "explanation": "Trong câu chuyện, bánh chưng vuông tượng trưng cho đất.",
+  "source": "tet-nguyen-dan.md"
+ },
+ {
+  "id": "le-tet-06",
+  "topic": "le-tet",
+  "question": "Lễ Vu Lan báo hiếu diễn ra vào rằm tháng mấy âm lịch?",
+  "options": [
+   "Tháng Giêng",
+   "Tháng Bảy",
+   "Tháng Chạp",
+   "Tháng Tám"
+  ],
+  "answer": 1,
+  "explanation": "Vu Lan là dịp nhắc về đạo hiếu vào rằm tháng Bảy âm lịch.",
+  "source": "le-vu-lan.md"
+ },
+ {
+  "id": "le-tet-07",
+  "topic": "le-tet",
+  "question": "Trong lễ Vu Lan, nghi thức nào dành để cầu nguyện cho cha mẹ đã khuất?",
+  "options": [
+   "Xông đất",
+   "Cúng Trừ tịch",
+   "Cầu siêu",
+   "Lễ gia tiên ngày cưới"
+  ],
+  "answer": 2,
+  "explanation": "Trong lễ Vu Lan, người dự có thể dâng hương và cầu siêu cho cha mẹ đã mất.",
+  "source": "le-vu-lan.md"
+ },
+ {
+  "id": "le-tet-08",
+  "topic": "le-tet",
+  "question": "Giỗ Tổ Hùng Vương diễn ra ngày nào theo âm lịch?",
+  "options": [
+   "Mùng 10 tháng Ba",
+   "Rằm tháng Giêng",
+   "Rằm tháng Bảy",
+   "Mùng 5 tháng Năm"
+  ],
+  "answer": 0,
+  "explanation": "Ngày chính của lễ hội Đền Hùng là mùng 10 tháng Ba âm lịch.",
+  "source": "hoi-den-hung.md"
+ },
+ {
+  "id": "le-tet-09",
+  "topic": "le-tet",
+  "question": "Trong phần quốc lễ ở Đền Hùng, lễ dâng hương tưởng niệm ai?",
+  "options": [
+   "Các vị Táo quân",
+   "Các vua Hùng",
+   "Các vị Thành hoàng",
+   "Các vị Hành khiển"
+  ],
+  "answer": 1,
+  "explanation": "Lễ dâng hương tại Đền Thượng tưởng niệm các vua Hùng.",
+  "source": "hoi-den-hung.md"
+ },
+ {
+  "id": "le-tet-10",
+  "topic": "le-tet",
+  "question": "Tết Cả là tên gọi khác của dịp nào con cháu thường về sum họp, thắp hương gia tiên?",
+  "options": [
+   "Tết Nguyên Đán",
+   "Tết Trung Thu",
+   "Tết Đoan Ngọ",
+   "Rằm tháng Bảy"
+  ],
+  "answer": 0,
+  "explanation": "Tết Cả là Tết Nguyên Đán, dịp đón năm mới theo âm lịch.",
+  "source": "tet-nguyen-dan.md"
+ }
+]

@@ -28,3 +28,6 @@ export function useMediaQuery(query: string): boolean {
 
 /** Ngưỡng `lg` của Tailwind — cùng mốc mà ClanLayout dùng để ghim drawer. */
 export const DESKTOP_QUERY = "(min-width: 1024px)";
+
+/** Từ bề rộng này, phần bên phải menu đủ chỗ cho Tổng quan thêm cột phụ 300px. */
+export const HOME_SIDE_QUERY = "(min-width: 1500px)";

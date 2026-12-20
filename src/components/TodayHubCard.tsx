@@ -1,3 +1,4 @@
+import { SectionCard } from "@/components/SectionCard";
 import { Button } from "@/components/ui/button";
 import { UpcomingCompactRow } from "@/components/UpcomingCompactRow";
 import { weekdayName } from "@/lib/formatDate";
@@ -14,6 +15,7 @@ import {
 import {
   IconArrowLeft,
   IconArrowRight,
+  IconCalendar,
   IconChevronDown,
   IconChevronUp,
   IconLantern,
@@ -28,6 +30,7 @@ import { t } from "@lingui/core/macro";
 
 import { Trans } from "@lingui/react/macro";
 const COLLAPSE_KEY = "today-hub-collapsed";
+const MAX_EVENTS = 5;
 
 function readCollapsed(): boolean {
   try {
@@ -58,49 +61,28 @@ function relativeLabel(offset: number): string {
 /**
  * Thẻ "Hôm nay" trên Trang chủ — thiết kế như TỜ LỊCH VẠN NIÊN: khối số ngày
  * dương to bên trái, âm lịch + can chi + ngày hoàng đạo/hắc đạo + giờ hoàng đạo
- * bên phải; kèm việc NÊN/KIÊNG (theo trực), giỗ/sinh nhật hôm nay + "Phong tục
+ * bên phải; kèm việc NÊN/KIÊNG (theo trực), "Phong tục
  * hôm nay". Có nút ‹ ngày trước / ngày sau › để xem lịch các ngày kế tiếp.
  */
 export function TodayHubCard({
   clanId,
   events,
+  part,
+  compact = false,
 }: {
   clanId: string;
+  /** Hai thẻ tách riêng: "events" (giỗ, sinh nhật, sự kiện) luôn đứng trước "almanac" (lịch ngày). */
+  part: "events" | "almanac";
+  /** Lịch ngày nằm trong cột phụ hẹp. */
+  compact?: boolean;
   /** Sự kiện 30 ngày tới (giỗ, sinh nhật, sự kiện tuỳ chỉnh, lễ tết), đã sắp theo ngày — trang cha tính sẵn. */
   events: UpcomingEvent[];
 }) {
-  // Ba nhóm của trang "Hôm nay" cũ, giờ là ba tab trong thẻ này.
-  const todayEvents = useMemo(
-    () => events.filter((e) => e.daysUntil === 0),
+  // Một danh sách duy nhất: các dịp trong 30 ngày tới (đã xếp theo ngày), hiện tối đa 5.
+  const upcoming = useMemo(
+    () => events.filter((e) => e.daysUntil >= 0 && e.daysUntil <= 29),
     [events],
   );
-  const weekEvents = useMemo(
-    () => events.filter((e) => e.daysUntil >= 1 && e.daysUntil <= 6),
-    [events],
-  );
-  const monthEvents = useMemo(
-    () => events.filter((e) => e.daysUntil >= 7 && e.daysUntil <= 29),
-    [events],
-  );
-  const buckets = {
-    today: todayEvents,
-    week: weekEvents,
-    month: monthEvents,
-  } as const;
-  // Mở sẵn tab đầu tiên có việc (hôm nay → 7 ngày → 30 ngày) để người dùng thấy ngay thứ cần thấy.
-  const [tabPick, setTabPick] = useState<"today" | "week" | "month" | null>(
-    null,
-  );
-  const tab: "today" | "week" | "month" =
-    tabPick ??
-    (todayEvents.length
-      ? "today"
-      : weekEvents.length
-        ? "week"
-        : monthEvents.length
-          ? "month"
-          : "today");
-  const shown = buckets[tab];
   // offset = số ngày lệch so với hôm nay (0 = hôm nay). Điều khiển bằng
   // nút ‹ › để xem lịch ngày kế tiếp/trước mà không rời Trang chủ.
   const [offset, setOffset] = useState(0);
@@ -142,6 +124,41 @@ export function TodayHubCard({
   });
   const tip =
     customs && customs.length ? customs[dayOfYear % customs.length] : null;
+
+  const eventList = (
+    <>
+      {upcoming.length > 0 ? (
+        <ul className="space-y-1.5">
+          {upcoming.slice(0, MAX_EVENTS).map((e) => (
+            <UpcomingCompactRow key={e.key} event={e} clanId={clanId} />
+          ))}
+        </ul>
+      ) : (
+        <p className="px-1 py-2 text-sm text-muted-foreground">
+          {t`Không có sự kiện nào trong 30 ngày tới.`}
+        </p>
+      )}
+      <Link
+        to={`/clans/${clanId}/events`}
+        className="mt-2 block px-1 text-right text-sm text-primary hover:underline"
+      >
+        {upcoming.length > MAX_EVENTS
+          ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện →`
+          : t`Xem toàn bộ lịch →`}
+      </Link>
+    </>
+  );
+
+  if (part === "events") {
+    return (
+      <SectionCard id="home-events" icon={<IconCalendar />} title={t`Giỗ, sinh nhật & sự kiện`}>
+        {eventList}
+      </SectionCard>
+    );
+  }
+
+  // Trong cột phụ hẹp: bỏ các kiểu chỉ hợp với màn rộng (sm:).
+  const sm = (cls: string) => (compact ? "" : ` ${cls}`);
 
   return (
     <section
@@ -204,7 +221,9 @@ export function TodayHubCard({
             aria-label={collapsed ? t`Mở rộng lịch` : t`Thu gọn lịch`}
             title={collapsed ? t`Mở rộng` : t`Thu gọn`}
           >
-            {collapsed ? (
+            {compact ? (
+              <span aria-hidden="true" className="text-xl leading-none">{collapsed ? "▢" : "–"}</span>
+            ) : collapsed ? (
               <IconChevronDown className="h-5 w-5" />
             ) : (
               <IconChevronUp className="h-5 w-5" />
@@ -241,13 +260,13 @@ export function TodayHubCard({
           tốt/xấu: mobile xuống hàng riêng, desktop neo góc trên-phải. */}
           <div className="flex items-stretch">
             <div className="relative min-w-0 flex-1 p-4">
-              <div className="flex items-center gap-3 sm:gap-4">
+              <div className={`flex items-center gap-3${sm("sm:gap-4")}`}>
                 {/* DƯƠNG LỊCH — tờ lịch, số ngày to (ai cũng quen tờ lịch treo tường) */}
-                <div className="flex w-[84px] shrink-0 flex-col items-center rounded-lg border border-primary/25 bg-primary/5 py-2.5 text-primary sm:w-[96px]">
+                <div className={`flex w-[84px] shrink-0 flex-col items-center rounded-lg border border-primary/25 bg-primary/5 py-2.5 text-primary${sm("sm:w-[96px]")}`}>
                   <span className="text-xs font-semibold uppercase tracking-wide">
                     {weekdayName(view.getDay())}
                   </span>
-                  <span className="my-0.5 text-4xl font-bold leading-none tabular-nums sm:text-5xl">
+                  <span className={`my-0.5 text-4xl font-bold leading-none tabular-nums${sm("sm:text-5xl")}`}>
                     {view.getDate()}
                   </span>
                   <span className="text-[11px] text-muted-foreground">
@@ -261,7 +280,7 @@ export function TodayHubCard({
                     {t`Âm lịch`}
                   </p>
                   {info && (
-                    <p className="text-lg font-bold leading-snug sm:text-2xl">
+                    <p className={`text-lg font-bold leading-snug${sm("sm:text-2xl")}`}>
                       {t`Ngày ${info.lunar.day} tháng ${info.lunar.month}`}
                       {leap}
                     </p>
@@ -276,7 +295,7 @@ export function TodayHubCard({
 
               {info && prefs.hoangDao && (
                 <span
-                  className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium sm:absolute sm:right-4 sm:top-4 sm:mt-0 ${
+                  className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium${sm("sm:absolute sm:right-4 sm:top-4 sm:mt-0")} ${
                     info.aus.good
                       ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                       : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
@@ -389,7 +408,7 @@ export function TodayHubCard({
           {info &&
             prefs.truc &&
             (info.nen.length > 0 || info.kieng.length > 0) && (
-              <div className="grid grid-cols-1 gap-2 px-4 pb-3 sm:grid-cols-2">
+              <div className={`grid grid-cols-1 gap-2 px-4 pb-3${sm("sm:grid-cols-2")}`}>
                 {info.nen.length > 0 && (
                   <div>
                     <p className="mb-0.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
@@ -416,68 +435,6 @@ export function TodayHubCard({
           {/* Giỗ / sinh nhật + phong tục: chỉ hiển thị khi đang xem HÔM NAY. */}
           {isToday && (
             <>
-              <div className="border-t px-3 py-3">
-                <p className="mb-2 px-1 text-xs uppercase tracking-wide text-muted-foreground">
-                  {t`Sự kiện trong dòng họ`}
-                </p>
-                {/* Ba tab ngang đều nhau, nhãn ngắn một dòng: màn nhỏ không bị rớt dòng. */}
-                <div
-                  role="tablist"
-                  className="mb-2 grid grid-cols-3 gap-1 rounded-lg bg-muted/50 p-1"
-                >
-                  {(
-                    [
-                      ["today", t`Hôm nay`, todayEvents.length],
-                      ["week", t`7 ngày`, weekEvents.length],
-                      ["month", t`30 ngày`, monthEvents.length],
-                    ] as const
-                  ).map(([key, label, n]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={tab === key}
-                      onClick={() => setTabPick(key)}
-                      className={`flex min-h-9 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1 text-sm font-medium transition-colors ${
-                        tab === key
-                          ? "bg-background text-primary shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {/* Số đếm dạng "(1)" cùng màu chữ của tab — không viên tròn màu riêng. */}
-                      {label} <span className="tabular-nums">({n})</span>
-                    </button>
-                  ))}
-                </div>
-                {shown.length > 0 ? (
-                  <ul className="space-y-1.5">
-                    {shown.slice(0, 6).map((e) => (
-                      <UpcomingCompactRow
-                        key={e.key}
-                        event={e}
-                        clanId={clanId}
-                      />
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="px-1 py-2 text-sm text-muted-foreground">
-                    {tab === "today"
-                      ? t`Hôm nay không có giỗ, sinh nhật hay lễ tết nào.`
-                      : tab === "week"
-                        ? t`Không có sự kiện nào trong tuần.`
-                        : t`Không có sự kiện nào trong tháng.`}
-                  </p>
-                )}
-                <Link
-                  to={`/clans/${clanId}/events`}
-                  className="mt-2 block px-1 text-right text-sm text-primary hover:underline"
-                >
-                  {shown.length > 6
-                    ? t`Xem thêm ${shown.length - 6} sự kiện →`
-                    : t`Xem toàn bộ lịch →`}
-                </Link>
-              </div>
-
               {tip && (
                 <PanelLink
                   to={`/so-tay/${tip.id}`}

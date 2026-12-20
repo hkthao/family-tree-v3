@@ -1,4 +1,5 @@
 import { PodcastThumb } from "@/components/PodcastThumb";
+import { SectionCard } from "@/components/SectionCard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
@@ -29,12 +30,17 @@ export function PodcastTodayCard() {
   const date = formatDateOnly(ep.published_at);
 
   return (
-    <section aria-label="Podcast" className="space-y-2">
-      <h2 className="text-lg font-semibold">{t`Nghe gì hôm nay`}</h2>
-      <Link
-        to="/podcast"
-        className="flex items-center gap-3 rounded-xl border bg-card shadow-sm p-3 transition-colors hover:border-primary"
-      >
+    <SectionCard
+      id="podcast"
+      icon={<IconMicrophone />}
+      title={t`Nghe gì hôm nay`}
+      footer={
+        <Link to="/podcast" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+          {t`Xem tất cả tập`} <IconArrowRight className="h-4 w-4" />
+        </Link>
+      }
+    >
+      <Link to="/podcast" className="flex items-center gap-3 rounded-md transition-colors hover:bg-muted/40">
         <span className="relative shrink-0">
           <PodcastThumb
             src={ep.thumbnail_url}
@@ -52,9 +58,6 @@ export function PodcastTodayCard() {
           </span>
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs uppercase tracking-wide text-muted-foreground">
-            Podcast
-          </span>
           {/* `block` sẽ đè lên `display:-webkit-box` của line-clamp. */}
           <span className="line-clamp-2 font-medium leading-snug">
             {ep.title}
@@ -63,8 +66,7 @@ export function PodcastTodayCard() {
             {[date, duration].filter(Boolean).join(" · ")}
           </span>
         </span>
-        <IconArrowRight className="h-5 w-5 shrink-0 text-muted-foreground" />
       </Link>
-    </section>
+    </SectionCard>
   );
 }

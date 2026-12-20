@@ -28,6 +28,7 @@ export function SectionCard({
   action,
   footer,
   defaultOpen = true,
+  toggleStyle = "chevron",
   bodyClassName = "p-3 sm:p-4",
   children,
 }: {
@@ -39,6 +40,7 @@ export function SectionCard({
   /** Hành động của thẻ (vd link "Xem tất cả →"): hàng căn phải dưới cùng thẻ. */
   footer?: ReactNode;
   defaultOpen?: boolean;
+  toggleStyle?: "chevron" | "window";
   bodyClassName?: string;
   children: ReactNode;
 }) {
@@ -83,7 +85,9 @@ export function SectionCard({
           aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
         >
-          {open ? (
+          {toggleStyle === "window" ? (
+            <span aria-hidden="true">{open ? "–" : "□"}</span>
+          ) : open ? (
             <IconChevronUp className="h-4 w-4" />
           ) : (
             <IconChevronDown className="h-4 w-4" />

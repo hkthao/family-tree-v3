@@ -126,11 +126,12 @@ describe("buildSections — nhóm Quản trị hệ thống", () => {
     }
   });
 
-  it("nhóm quản trị chỉ có một mục nên không gập", () => {
+  it("nhóm quản trị gập được như các nhóm khác, mặc định gập", () => {
     const group = build({ profile: admin }).find(
       (x) => x.id === "platform-admin",
     )!;
-    expect(group.collapsible).toBe(false);
+    expect(group.collapsible).not.toBe(false);
+    expect(group.defaultOpen).toBe(false);
   });
 
   it("nhóm Chung gập được và mặc định mở", () => {

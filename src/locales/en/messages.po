@@ -312,6 +312,21 @@ msgstr "· Pending review"
 msgid "· Đã ẩn"
 msgstr "· Hidden"
 
+#. placeholder {0}: e.title
+#: src/lib/quiz/generate.ts
+msgid "\"{0}\" của họ vào ngày nào?"
+msgstr ""
+
+#. placeholder {0}: h.title
+#: src/lib/quiz/generate.ts
+msgid "\"{0}\" được dựng năm nào?"
+msgstr ""
+
+#. placeholder {0}: h.title
+#: src/lib/quiz/generate.ts
+msgid "\"{0}\" nằm ở đâu?"
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 msgid "\"Cập nhật nơi sinh của … là …\" (cần gói ghi trực tiếp)."
 msgstr "\"Update the birthplace of … to …\" (needs the direct-write plan)."
@@ -517,6 +532,12 @@ msgstr "{0} (copy)"
 msgid "{0} (bạn)"
 msgstr "{0} (you)"
 
+#. placeholder {0}: p.full_name
+#. placeholder {1}: p.generation
+#: src/lib/quiz/generate.ts
+msgid "{0} (đời {1})"
+msgstr ""
+
 #. placeholder {0}: formatDateOnly(event.date_solar) ?? event.date_solar
 #: src/lib/eventWhen.ts
 msgid "{0} (dương lịch)"
@@ -561,6 +582,11 @@ msgstr "{0} mosaics"
 msgid "{0} câu trả lời"
 msgstr "{0} answers"
 
+#. placeholder {0}: weekly.length
+#: src/pages/clan/Quiz.tsx
+msgid "{0} câu, mỗi câu có đếm giờ. Trả lời nhanh được thêm điểm, chỉ lượt đầu trong tuần được tính."
+msgstr ""
+
 #. placeholder {0}: x.p.full_name
 #. placeholder {1}: x.year
 #: src/lib/timeline/computeClanTimeline.ts
@@ -589,6 +615,12 @@ msgstr "{0} of {focalName}"
 msgid "{0} đã nhận hồ sơ của mình"
 msgstr "{0} claimed their profile"
 
+#. placeholder {0}: result.score
+#: src/components/quiz/quizShare.ts
+#: src/pages/clan/Quiz.tsx
+msgid "{0} điểm"
+msgstr ""
+
 #. placeholder {0}: lineage.steps.length
 #: src/pages/clan/MyLineage.tsx
 msgid "{0} đời — chưa đến thuỷ tổ"
@@ -615,6 +647,12 @@ msgstr "{0} recordings"
 #: src/components/ui/date-picker.tsx
 msgid "{0} giờ"
 msgstr "{0}h"
+
+#. placeholder {0}: name.get(a.id)!
+#. placeholder {1}: name.get(bId)!
+#: src/lib/quiz/generate.ts
+msgid "{0} gọi {1} là gì?"
+msgstr ""
 
 #. placeholder {0}: Math.round(res.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
@@ -648,6 +686,11 @@ msgstr "{0} is a spouse of {1}"
 msgid "{0} là vợ / chồng của…"
 msgstr "{0} is a spouse of…"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "{0} làm nghề gì?"
+msgstr ""
+
 #. placeholder {0}: s.visits_total
 #: src/components/community/CommunitySharePanel.tsx
 msgid "{0} lượt ghé thăm"
@@ -667,6 +710,11 @@ msgstr "{0} opens"
 #: src/pages/clan/ShareHub.tsx
 msgid "{0} lượt xem"
 msgstr "{0} views"
+
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "{0} mất năm nào?"
+msgstr ""
 
 #. placeholder {0}: i.count
 #: src/pages/clan/TimelineList.tsx
@@ -766,6 +814,16 @@ msgstr "{0} min"
 msgid "{0} phút đọc"
 msgstr "{0} min read"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "{0} sinh năm nào?"
+msgstr ""
+
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "{0} sinh ở đâu?"
+msgstr ""
+
 #. placeholder {0}: clan.person_count
 #. placeholder {0}: clan.person_count.toLocaleString("vi-VN")
 #: src/components/ClanBadges.tsx
@@ -788,6 +846,16 @@ msgstr "{0} members were born"
 #: src/pages/Account.tsx
 msgid "{0} thiết bị nhận được{1}."
 msgstr "{0} devices received it{1}."
+
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "{0} thuộc chi nào?"
+msgstr ""
+
+#. placeholder {0}: p.full_name
+#: src/lib/quiz/generate.ts
+msgid "{0} thuộc đời thứ mấy?"
+msgstr ""
 
 #. placeholder {0}: focal.lifespan_years
 #: src/pages/clan/Relations.tsx
@@ -877,6 +945,10 @@ msgstr "{count} unread"
 
 #: src/components/GenealogyStatsTiles.tsx
 msgid "{count} người"
+msgstr ""
+
+#: src/components/ClanSwitcher.tsx
+msgid "{count} thành viên"
 msgstr ""
 
 #: src/components/NotificationBell.tsx
@@ -1071,6 +1143,10 @@ msgstr "{total, plural, one {person} other {people}}"
 msgid "{total, plural, other {thông báo}}"
 msgstr "{total, plural, one {notification} other {notifications}}"
 
+#: src/components/quiz/quizShare.ts
+msgid "{total} câu hỏi · có đếm giờ"
+msgstr ""
+
 #: src/components/community/PersonMemoriesSection.tsx
 msgid "{visibleCount} đóng góp"
 msgstr "{visibleCount} contributions"
@@ -1098,6 +1174,16 @@ msgstr "{who} replied to your comment on {name}"
 #: src/features/community-tree/NotificationsList.tsx
 msgid "{who} đề xuất nối {name} với người trong cây của bạn"
 msgstr "{who} proposed linking {name} to someone in your tree"
+
+#: src/components/quiz/quizShare.ts
+msgid "{who} đúng"
+msgstr ""
+
+#. placeholder {0}: result.correct
+#. placeholder {1}: result.total
+#: src/components/quiz/quizShare.ts
+msgid "{who} đúng {0}/{1} câu về dòng họ {clanName}. Bạn hơn được không?"
+msgstr ""
 
 #: src/components/community/CommunitySharePanel.tsx
 msgid "← Chọn câu hỏi khác"
@@ -1352,7 +1438,6 @@ msgstr "3 months"
 msgid "3. Xem trước (10 dòng đầu)"
 msgstr "3. Preview (first 10 rows)"
 
-#: src/components/TodayHubCard.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "30 ngày"
@@ -1366,7 +1451,6 @@ msgstr "30 April — public holiday."
 msgid "4. Nhập vào dòng họ"
 msgstr "4. Import into the clan"
 
-#: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "7 ngày"
 msgstr "7 days"
@@ -1419,6 +1503,17 @@ msgstr "Any AI using this token will be blocked immediately."
 #: src/features/community-tree/NotificationsList.tsx
 msgid "Ai đó"
 msgstr "Someone"
+
+#. placeholder {0}: b.name
+#: src/lib/quiz/generate.ts
+msgid "Ai đứng đầu {0}?"
+msgstr ""
+
+#. placeholder {0}: h.category
+#. placeholder {1}: h.year
+#: src/lib/quiz/generate.ts
+msgid "Ai được ghi trên bảng vàng mục \"{0}\" năm {1}?"
+msgstr ""
 
 #: src/components/apiTokenMeta.ts
 msgid "AI gửi thêm/sửa/ghi chú vào hàng chờ Đóng góp. Chỉ ghi vào gia phả khi admin dòng họ duyệt."
@@ -1893,6 +1988,10 @@ msgstr "Three resistance wars against the Mongol–Yuan invaders"
 msgid "Ba miền gọi giống nhau."
 msgstr "All three regions say the same."
 
+#: src/pages/clan/Quiz.tsx
+msgid "Bắc"
+msgstr ""
+
 #: src/components/ClanBadges.tsx
 msgid "Bạc"
 msgstr "Silver"
@@ -2193,6 +2292,18 @@ msgstr "Compilation committee"
 msgid "Bạn biết chuyện này từ đâu?"
 msgstr "How do you know this story?"
 
+#: src/components/quiz/quizShare.ts
+msgid "Bạn biết gì về dòng họ {clanName}?"
+msgstr ""
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Bạn biết gì về dòng họ của mình? Chơi vài câu cho vui nhé!"
+msgstr ""
+
+#: src/pages/clan/Quiz.tsx
+msgid "Bạn biết gì về dòng họ mình?"
+msgstr ""
+
 #: src/features/community-tree/onboarding.ts
 msgid "Bạn biết họ và quê gốc nào?"
 msgstr "What family name and ancestral hometown do you know?"
@@ -2225,6 +2336,10 @@ msgstr "Please sign in."
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 msgstr "Please accept the National Family Tree rules first."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Bạn cần là thành viên dòng họ để chơi."
+msgstr ""
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Bạn cần là thành viên dòng họ để gửi thiệp."
@@ -2390,6 +2505,10 @@ msgstr "You can preview the number of people, families and any warnings before i
 msgid "Bạn hoặc người thân xuất hiện trong một gia phả. Không cần có tài khoản."
 msgstr "You or a relative appear in a family tree. No account needed."
 
+#: src/components/quiz/quizShare.ts
+msgid "Bạn hơn được không?"
+msgstr ""
+
 #: src/components/panel/PanelHost.tsx
 msgid "Bạn không có quyền sửa bài này."
 msgstr "You don't have permission to edit this post."
@@ -2526,6 +2645,7 @@ msgstr "News feed"
 msgid "Bảng tin dòng họ"
 msgstr "Clan news feed"
 
+#: src/components/quiz/domainLabel.ts
 #: src/lib/clanHubs.ts
 #: src/lib/quickCatalog.tsx
 #: src/pages/site/SiteSearch.tsx
@@ -2586,6 +2706,10 @@ msgstr "White museum"
 #: src/components/SubscriptionSettings.tsx
 msgid "Báo trước"
 msgstr "Notify in advance"
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Bật âm thanh"
+msgstr ""
 
 #: src/components/FormGroup.tsx
 #: src/components/ui/label.tsx
@@ -2739,6 +2863,7 @@ msgstr "Cover and decoration"
 msgid "Biên soạn gia phả"
 msgstr "Compiling the family book"
 
+#: src/components/ClanSwitcher.tsx
 #: src/components/InviteLinkCard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
@@ -2922,6 +3047,14 @@ msgstr "Add people who are supported by clear records."
 #: src/components/GedcomImport.tsx
 msgid "Bổ sung ô còn trống của người đã có"
 msgstr "Fill in empty fields of people already in the clan"
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Bổ sung quan hệ, ngày giỗ, mộ phần để mở đố vui cho cả họ."
+msgstr ""
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Bổ sung thông tin →"
+msgstr ""
 
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
@@ -3519,6 +3652,12 @@ msgstr "auspicious star"
 msgid "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
 msgstr "Square 512×512 crop · JPG, PNG, WebP, HEIC"
 
+#. placeholder {0}: index + 1
+#. placeholder {1}: questions.length
+#: src/components/quiz/QuizGame.tsx
+msgid "Câu {0}/{1}"
+msgstr ""
+
 #: src/components/community/MemoryForm.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
@@ -3587,6 +3726,10 @@ msgstr "The question is too short"
 msgid "Câu hỏi thường gặp"
 msgstr "Frequently asked questions"
 
+#: src/components/quiz/QuizGame.tsx
+msgid "Câu tiếp"
+msgstr ""
+
 #: src/components/community/MemoryForm.tsx
 msgid "Câu trả lời"
 msgstr "Answer"
@@ -3647,6 +3790,7 @@ msgstr "{0} family tree"
 msgid "Cây gia phả & Danh bạ"
 msgstr "Family tree & People"
 
+#: src/components/ClanSwitcher.tsx
 #: src/lib/globalSearchStatic.ts
 msgid "Cây gia phả chung của người Việt"
 msgstr "A shared family tree for Vietnamese people"
@@ -3725,6 +3869,11 @@ msgstr "Father / mother"
 #: src/features/community-tree/api.ts
 msgid "Cha / mẹ phải sinh trước con."
 msgstr "A parent must have been born before their child."
+
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Cha của {0} là ai?"
+msgstr ""
 
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Cha của {name}"
@@ -3853,6 +4002,10 @@ msgstr "grandchild (cháu)"
 #: src/pages/clan/BacThang.tsx
 msgid "Cháu ngoại"
 msgstr "Daughter's child"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Cháu ngoan đang học"
+msgstr ""
 
 #: src/lib/ladder/ladder.ts
 msgid "Cháu nội"
@@ -4225,6 +4378,10 @@ msgstr "Can only be deleted when the province has no communes / wards and nobody
 msgid "Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ. Tỉnh bị chặn sẽ được giữ lại."
 msgstr "Only provinces with no communes / wards and not used as an address can be deleted. Blocked provinces are kept."
 
+#: src/components/quiz/domainLabel.ts
+msgid "Chi, phái"
+msgstr ""
+
 #: src/lib/timeline/eras.ts
 msgid "Chia cắt ở vĩ tuyến 17"
 msgstr "Partition at the 17th parallel"
@@ -4338,6 +4495,10 @@ msgstr "Edit clan details"
 msgid "Chính tôi nhớ · nghe bố mẹ kể · giấy tờ…"
 msgstr "I remember it myself · my parents told me · documents…"
 
+#: src/components/quiz/QuizGame.tsx
+msgid "Chính xác!"
+msgstr ""
+
 #: src/lib/relations.ts
 msgid "chít"
 msgstr "great-great-grandchild (chít)"
@@ -4437,6 +4598,22 @@ msgstr "Awaiting confirmation"
 #: src/components/community/MemoryFaces.tsx
 msgid "Chờ xác nhận · {0} gợi ý"
 msgstr "Awaiting confirmation · suggested by {0}"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Chơi luyện"
+msgstr ""
+
+#: src/pages/clan/Quiz.tsx
+msgid "Chơi luyện (không đếm giờ)"
+msgstr ""
+
+#: src/pages/clan/Quiz.tsx
+msgid "Chơi ngay"
+msgstr ""
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Chơi ngay →"
+msgstr ""
 
 #. placeholder {0}: person.full_name
 #. placeholder {0}: row.full_name
@@ -4886,6 +5063,11 @@ msgstr "Choose the task and the time range, and the system lists the good days f
 #: src/pages/clan/People.tsx
 msgid "Chồng"
 msgstr "Husband"
+
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Chồng của {0} là ai?"
+msgstr ""
 
 #: src/components/ClanThemeFields.tsx
 #: src/lib/adminScreens.tsx
@@ -5657,10 +5839,12 @@ msgstr "Imperial city of Huế"
 msgid "Có ghi nghề nghiệp, chức vụ"
 msgstr ""
 
+#: src/components/home/WhatsNewCard.tsx
 #: src/lib/navModel.tsx
 #: src/lib/pageTitle.ts
 #: src/pages/Announcements.tsx
 #: src/pages/Changelog.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Có gì mới"
 msgstr "What's new"
 
@@ -5910,6 +6094,10 @@ msgstr "Daughter-in-law"
 msgid "Con đầu lòng chào đời"
 msgstr "First child born"
 
+#: src/components/ClanSwitcher.tsx
+msgid "Còn dòng họ công khai khác. Chọn “Tất cả dòng họ” để xem tiếp."
+msgstr ""
+
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/Tree3DView.tsx
@@ -6022,6 +6210,8 @@ msgstr "public"
 
 #: src/components/AnnouncementPanel.tsx
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanSwitcher.tsx
+#: src/components/ClanSwitcher.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/Clans.tsx
@@ -7458,6 +7648,7 @@ msgstr "Special zone"
 msgid "Đại dịch Covid-19 (2020)"
 msgstr "The Covid-19 pandemic (2020)"
 
+#: src/components/ClanSwitcher.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
@@ -8180,6 +8371,7 @@ msgstr "loading…"
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/QrExport.tsx
+#: src/pages/clan/Quiz.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -8285,6 +8477,7 @@ msgid "Đang theo dõi sự kiện dòng họ"
 msgstr "Following the clan's events"
 
 #: src/components/ClanPicker.tsx
+#: src/components/ClanSwitcher.tsx
 #: src/components/GlobalSearch.tsx
 #: src/components/onboarding/steps/PersonSearchStep.tsx
 #: src/components/TreeFolderView.tsx
@@ -8385,6 +8578,12 @@ msgstr "People"
 #: src/features/community-tree/onboarding.ts
 msgid "Danh bạ tìm theo từ khoá. Nếu bạn không thấy ai, hãy thử chỉ nhập họ hoặc một phần tên quê."
 msgstr "Search People by keyword. Try entering just a family name or part of a hometown name for more results."
+
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Dành cho bạn"
+msgstr ""
 
 #: src/lib/navModel.tsx
 msgid "Dành cho mọi người, không thuộc riêng dòng họ nào."
@@ -8772,6 +8971,7 @@ msgstr "Go up through"
 msgid "di sản"
 msgstr "heritage items"
 
+#: src/components/quiz/domainLabel.ts
 #: src/components/ShareSectionsCard.tsx
 #: src/lib/clanHubs.ts
 #: src/lib/queries/global-search.ts
@@ -8992,6 +9192,24 @@ msgstr ""
 msgid "Đỗ Việt Nguyễn"
 msgstr "Đỗ Việt Nguyễn"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Đố vui"
+msgstr ""
+
+#: src/components/HomeCustomizeDrawer.tsx
+#: src/components/quiz/QuizGame.tsx
+#: src/components/quiz/QuizHomeCard.tsx
+#: src/pages/clan/Quiz.tsx
+msgid "Đố vui dòng họ"
+msgstr ""
+
+#. placeholder {0}: result.correct
+#. placeholder {1}: result.total
+#. placeholder {2}: result.score
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Đố vui tuần này: đúng {0}/{1}, {2} điểm"
+msgstr ""
+
 #. placeholder {0}: i + 1
 #: src/components/HeritageArticle.tsx
 #: src/components/HeritageArticle.tsx
@@ -9153,9 +9371,15 @@ msgstr "Generation to"
 msgid "Dời đô ra Thăng Long (1010)"
 msgstr "Capital moved to Thăng Long (1010)"
 
+#: src/components/ClanSwitcher.tsx
 #: src/pages/clan/InlawsNew.tsx
 msgid "Đổi dòng họ"
 msgstr "Change clan"
+
+#. placeholder {0}: clan.name
+#: src/components/ClanSwitcher.tsx
+msgid "Đổi dòng họ (đang xem {0})"
+msgstr ""
 
 #: src/components/ClanStatsPanel.tsx
 msgid "Đời đông nhất"
@@ -9200,11 +9424,17 @@ msgid "Đổi tên cây"
 msgstr "Rename the tree"
 
 #. placeholder {0}: biggest[0]
+#. placeholder {0}: p.generation!
 #. placeholder {0}: person.generation - genOffset
 #: src/components/ClanStatsPanel.tsx
 #: src/components/KhoeButton.tsx
+#: src/lib/quiz/generate.ts
 msgid "Đời thứ {0}"
 msgstr "Generation {0}"
+
+#: src/lib/quiz/generate.ts
+msgid "Đời thứ {g}"
+msgstr ""
 
 #. placeholder {0}: pct(n, total)
 #: src/components/ClanStatsPanel.tsx
@@ -9256,6 +9486,7 @@ msgstr "This unit is used in member addresses."
 #: src/components/QrScannerModal.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
+#: src/components/quiz/QuizGame.tsx
 #: src/components/SidePanel.tsx
 #: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
@@ -9426,6 +9657,10 @@ msgstr "clans"
 #: src/pages/site/SiteHome.tsx
 msgid "Dòng họ"
 msgstr "Clans"
+
+#: src/components/quiz/quizShare.ts
+msgid "Dòng họ {clanName}"
+msgstr ""
 
 #: src/components/timeline/TimelinePoster.tsx
 msgid "Dòng họ {shortName}"
@@ -9723,6 +9958,10 @@ msgstr "If a relative added you and sent you a code, enter it to claim your prof
 #: src/pages/admin/ThemeImages.tsx
 msgid "Dùng làm"
 msgstr "Use as"
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Đúng liên tiếp {streak}"
+msgstr ""
 
 #: src/pages/admin/Health.tsx
 msgid "Dung lượng"
@@ -10150,6 +10389,14 @@ msgstr "the {0} family tree is collecting stories and old photos of our grandpar
 msgid "Gia phả {clanName}"
 msgstr "Family tree of {clanName}"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Gia phả chưa đủ dữ liệu để ra đề. Hãy bổ sung quan hệ cha mẹ, ngày giỗ, mộ phần."
+msgstr ""
+
+#: src/lib/quiz/generate.ts
+msgid "Gia phả của dòng họ được soạn năm nào?"
+msgstr ""
+
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
 #: src/pages/site/SiteHome.tsx
@@ -10171,6 +10418,10 @@ msgstr "Nguyễn family genealogy, branch 2, handwritten copy from 1998…"
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Gia phả, bảng tin và những câu chuyện của dòng họ — để con cháu ở xa vẫn biết đường về."
 msgstr "Family tree, news and stories of the clan, so descendants far away still know the way home."
+
+#: src/components/quiz/domainLabel.ts
+msgid "Gia phả, từ đường"
+msgstr ""
 
 #: src/lib/queries/heritage.ts
 msgid "Giai thoại / công trạng"
@@ -10274,6 +10525,11 @@ msgstr "You can now add photos and recorded stories."
 msgid "Giỗ chung"
 msgstr "Clan-wide anniversary"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Giỗ của {0} vào ngày nào?"
+msgstr ""
+
 #: src/components/calendar/DayCard.tsx
 msgid "Giờ hắc đạo"
 msgstr ""
@@ -10325,6 +10581,10 @@ msgstr "Auspicious hours (Hoàng đạo):"
 #: src/pages/clan/GoodDays.tsx
 msgid "Giờ tốt: {0}"
 msgstr "Auspicious hours: {0}"
+
+#: src/components/TodayHubCard.tsx
+msgid "Giỗ, sinh nhật & sự kiện"
+msgstr ""
 
 #: src/lib/clanHubs.ts
 msgid "Giỗ, sinh nhật, lễ tết, họp họ; lịch âm dương và ngày tốt xấu."
@@ -10601,6 +10861,7 @@ msgid "Gõ tên dòng họ để tìm (không cần dấu)"
 msgstr "Enter a clan name to search. Accents are optional."
 
 #: src/components/ClanPicker.tsx
+#: src/components/ClanSwitcher.tsx
 msgid "Gõ tên dòng họ…"
 msgstr "Type a clan name…"
 
@@ -11054,6 +11315,10 @@ msgstr "The system also syncs every night."
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha mẹ phải sinh trước con và không tạo vòng."
 msgstr "Links are always made by people. Incorrect links can be reported and undone. Parents must have been born before their children, and relationships cannot form a loop."
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Hết giờ rồi!"
+msgstr ""
 
 #: src/components/apiTokenMeta.ts
 #: src/components/ApiTokenPanels.tsx
@@ -11582,6 +11847,11 @@ msgstr "Recent activity"
 msgid "Học vấn"
 msgstr "Education"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Học vấn của {0} là gì?"
+msgstr ""
+
 #: src/components/PersonFormFields.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
@@ -11641,7 +11911,6 @@ msgstr "About whom? (optional)"
 
 #: src/components/EventsCalendar.tsx
 #: src/components/TodayHubCard.tsx
-#: src/components/TodayHubCard.tsx
 #: src/components/ui/date-picker.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
@@ -11678,10 +11947,6 @@ msgstr "Running today: {0}."
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định."
 msgstr "No theme runs today — the app uses the Default look."
-
-#: src/components/TodayHubCard.tsx
-msgid "Hôm nay không có giỗ, sinh nhật hay lễ tết nào."
-msgstr "No death anniversaries, birthdays or festivals today."
 
 #: src/components/ClanPostCard.tsx
 #: src/components/RecentActivityPanel.tsx
@@ -12091,6 +12356,14 @@ msgstr "Facebook connection"
 msgid "Kết quả"
 msgstr "Result"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Kết quả chơi luyện"
+msgstr ""
+
+#: src/pages/clan/Quiz.tsx
+msgid "Kết quả tuần này"
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
@@ -12260,6 +12533,10 @@ msgstr "Mark a person"
 #: src/components/KhoeButton.tsx
 msgid "Khoe — tạo thẻ cá nhân chia sẻ"
 msgstr "Show off — create a personal card to share"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Khoe điểm"
+msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 msgid "Khởi động lại Claude Code, gõ /mcp để kiểm tra"
@@ -12463,6 +12740,7 @@ msgid "Không có dòng họ nào khớp \"{debounced}\""
 msgstr "No clans match \"{debounced}\""
 
 #: src/components/ClanPicker.tsx
+#: src/components/ClanSwitcher.tsx
 msgid "Không có dòng họ nào khớp."
 msgstr "No clan matches."
 
@@ -12581,12 +12859,8 @@ msgid "Không có sự kiện nào khớp"
 msgstr "No matching events"
 
 #: src/components/TodayHubCard.tsx
-msgid "Không có sự kiện nào trong tháng."
-msgstr "No events this month."
-
-#: src/components/TodayHubCard.tsx
-msgid "Không có sự kiện nào trong tuần."
-msgstr "No events this week."
+msgid "Không có sự kiện nào trong 30 ngày tới."
+msgstr ""
 
 #: src/components/EventsCalendar.tsx
 msgid "Không có sự kiện ngày này."
@@ -13015,6 +13289,14 @@ msgstr "Could not load the clan list."
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Không tải được danh sách:"
 msgstr "Could not load the list:"
+
+#: src/components/ClanSwitcher.tsx
+msgid "Không tải được dòng họ công khai."
+msgstr ""
+
+#: src/components/ClanSwitcher.tsx
+msgid "Không tải được dòng họ của tôi."
+msgstr ""
 
 #: src/components/ErrorState.tsx
 msgid "Không tải được dữ liệu"
@@ -13742,6 +14024,10 @@ msgstr "Solar–lunar calendar"
 msgid "Lịch âm dương & xem ngày"
 msgstr "Solar–lunar calendar & day selection"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Lịch âm, ngày tốt"
+msgstr ""
+
 #: src/pages/admin/Health.tsx
 msgid "Lịch chạy nền (cron)"
 msgstr "Background schedule (cron)"
@@ -13794,6 +14080,10 @@ msgstr "History of every change to people, families and branches. Editors / admi
 #: src/features/community-tree/PersonHistory.tsx
 msgid "Lịch sử thay đổi"
 msgstr "Change history"
+
+#: src/components/quiz/domainLabel.ts
+msgid "Lịch sử, sự kiện"
+msgstr ""
 
 #. placeholder {0}: tabCount(historicalQ.data.length)
 #: src/pages/Clans.tsx
@@ -14558,6 +14848,12 @@ msgstr "notes while reading (new UIDs created, unsupported tags…)."
 msgid "Lưu ý: link phải bắt đầu bằng <0>https://</0> và để chế độ ai có link đều xem được, nếu không người trong họ sẽ không mở được."
 msgstr "Note: the link must start with <0>https://</0> and be set so that anyone with the link can view it, otherwise clan members won't be able to open it."
 
+#. placeholder {0}: available.size
+#. placeholder {1}: QUIZ_DOMAINS.length
+#: src/pages/clan/Quiz.tsx
+msgid "Luyện theo mảng ({0}/{1} mảng đã có dữ liệu)"
+msgstr ""
+
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Lý do"
 msgstr "Reason"
@@ -14702,6 +14998,10 @@ msgstr "By default living people show only name and generation. Turn on to let s
 #: src/components/ClanFormFields.tsx
 msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
 msgstr "By default the founding ancestor is Generation 1, with descendants in Generations 2, 3, 4… Turn on if your clan counts the founding ancestor as Generation 0. This only changes the display, not the underlying data."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Mảng bị mờ là chưa đủ dữ liệu. Bổ sung vào gia phả để mở thêm câu hỏi."
+msgstr ""
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh ghép"
@@ -14919,6 +15219,10 @@ msgstr "Mekong Delta waterways"
 msgid "Miền Trung"
 msgstr "Central Vietnam"
 
+#: src/components/quiz/quizShare.ts
+msgid "Mình"
+msgstr ""
+
 #. placeholder {0}: data.peer.full_name ?? t`người này`
 #: src/components/InlawMiniTree.tsx
 msgid "Mini cây gia đình của {0}"
@@ -14977,6 +15281,18 @@ msgstr "Open details and QR code"
 #: src/components/McpGuidePanel.tsx
 msgid "Mở Claude (claude.ai hoặc ứng dụng máy tính) → Customize → Connectors"
 msgstr "Open Claude (claude.ai or the desktop app) → Customize → Connectors"
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Mở cột phụ"
+msgstr ""
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Mở cột phụ: {sideItems}"
+msgstr ""
+
+#: src/pages/clan/Quiz.tsx
+msgid "Mở danh bạ"
+msgstr ""
 
 #: src/pages/clan/MapStats.tsx
 msgid "Mở Danh bạ → chọn người → \"Sửa\" và nhập thẻ \"Nơi ở hiện tại\"."
@@ -15066,6 +15382,7 @@ msgstr "Open the Add menu"
 msgid "mộ phần"
 msgstr "graves"
 
+#: src/components/quiz/domainLabel.ts
 #: src/lib/clanHubs.ts
 #: src/lib/pageTitle.ts
 #: src/lib/queries/global-search.ts
@@ -15214,6 +15531,11 @@ msgstr "Open in the full Guide →"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Mở Tuỳ chọn trong ô tìm rồi bấm \"Đồng bộ ngay\" để kéo về."
 msgstr "Open Options in the search box and press \"Sync now\" to fetch them."
+
+#. placeholder {0}: m.title
+#: src/lib/quiz/generate.ts
+msgid "Mốc \"{0}\" diễn ra năm nào?"
+msgstr ""
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Mốc của"
@@ -15758,6 +16080,7 @@ msgstr "male"
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/QrExport.tsx
+#: src/pages/clan/Quiz.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
@@ -16066,6 +16389,12 @@ msgstr "Day {0}"
 msgid "Ngày {0} tháng {1}"
 msgstr "Day {0} month {1}"
 
+#. placeholder {0}: e.lunar_day
+#. placeholder {1}: e.lunar_month
+#: src/lib/quiz/generate.ts
+msgid "Ngày {0} tháng {1} âm lịch"
+msgstr ""
+
 #. placeholder {0}: event.lunar_day ?? "?"
 #. placeholder {1}: event.lunar_month
 #. placeholder {2}: event.lunar_is_leap ? t` nhuận` : ""
@@ -16081,6 +16410,10 @@ msgstr ""
 
 #: src/components/calendar/ConvertDay.tsx
 msgid "Ngày {d}"
+msgstr ""
+
+#: src/lib/quiz/generate.ts
+msgid "Ngày {d} tháng {m} âm lịch"
 msgstr ""
 
 #: src/components/AlmanacDisplayToggles.tsx
@@ -16144,6 +16477,7 @@ msgstr "Southern Liberation Day"
 #: src/components/ContributionDiffView.tsx
 #: src/components/EventsCalendar.tsx
 #: src/components/EventsCalendar.tsx
+#: src/components/quiz/domainLabel.ts
 #: src/components/SubscriptionSettings.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
@@ -16606,6 +16940,10 @@ msgstr "Honoree"
 msgid "Người được vinh danh, loại, số tiền (nếu có). Người còn sống chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống”."
 msgstr "Honourees, category, amount (if any). Living people appear only when “Let outsiders see more about living people” is on."
 
+#: src/pages/clan/Quiz.tsx
+msgid "Người giữ gia phả"
+msgstr ""
+
 #: src/pages/clan/AddSpouse.tsx
 msgid "người gốc"
 msgstr "the original person"
@@ -16807,6 +17145,10 @@ msgstr "Young people"
 msgid "Người trong danh bạ (đủ họ tên và giới tính) được sao lên Đại gia phả, kèm quan hệ cha mẹ, vợ chồng."
 msgstr "People in the directory (with a full name and gender) are copied to the Great Family Tree, with their parent and spouse relationships."
 
+#: src/components/quiz/domainLabel.ts
+msgid "Người và đời"
+msgstr ""
+
 #: src/components/ClanFormFields.tsx
 #: src/components/PublicSharingCard.tsx
 msgid "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
@@ -16927,6 +17269,11 @@ msgstr "Tây Sơn dynasty"
 #: src/pages/clan/Branches.tsx
 msgid "Nhà thờ chi (tuỳ chọn)"
 msgstr "Branch hall (optional)"
+
+#. placeholder {0}: b.name
+#: src/lib/quiz/generate.ts
+msgid "Nhà thờ của {0} ở đâu?"
+msgstr ""
 
 #: src/components/BookMetaFields.tsx
 msgid "Nhà thờ họ"
@@ -17670,6 +18017,11 @@ msgstr "Historical clan classification"
 msgid "Phân loại lịch sử"
 msgstr "Historical classification"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Phần mộ của {0} ở đâu?"
+msgstr ""
+
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Phân trang"
@@ -17970,6 +18322,7 @@ msgstr "Clan management"
 msgid "Quản lý người dùng này ↗"
 msgstr "Manage this user ↗"
 
+#: src/components/ClanSwitcher.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/Clans.tsx
@@ -18077,6 +18430,10 @@ msgstr "Back to automatic"
 msgid "Quê gốc"
 msgstr "Hometown"
 
+#: src/lib/quiz/generate.ts
+msgid "Quê gốc của dòng họ ở đâu?"
+msgstr ""
+
 #: src/pages/clan/People.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
@@ -18108,6 +18465,10 @@ msgstr "Scan to sign in on your phone"
 #: src/pages/clan/PersonDetail.tsx
 msgid "Quét để mở trang cá nhân (chỉ-đọc). Có thể in lên bia, sổ gia phả, danh thiếp."
 msgstr "Scan to open the personal page (read-only). Can be printed on tombstones, family books and business cards."
+
+#: src/components/quiz/quizShare.ts
+msgid "Quét mã để cùng chơi"
+msgstr ""
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Quét mã để mở dòng thời gian của dòng họ trên điện thoại. Mã cũng có trong file PDF / ảnh xuất ra."
@@ -18209,6 +18570,10 @@ msgstr "Full moon of the 8th lunar month — the family reunion festival, admiri
 msgid "Rằm tháng Tư — ngày Đức Phật đản sinh."
 msgstr "Full moon of the 4th lunar month — the Buddha's birthday."
 
+#: src/pages/clan/Quiz.tsx
+msgid "Rành gia phả"
+msgstr ""
+
 #: src/pages/clan/BacThang.tsx
 msgid "Rê chuột / chạm"
 msgstr "Hover / tap"
@@ -18226,6 +18591,15 @@ msgstr "Private"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Rộng (cm)"
 msgstr "Width (cm)"
+
+#: src/pages/clan/Quiz.tsx
+#: src/pages/clan/Quiz.tsx
+msgid "Rủ người nhà"
+msgstr ""
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Rủ người nhà cùng chơi"
+msgstr ""
 
 #: src/lib/queries/heritage.ts
 msgid "Sắc phong, hoành phi, câu đối, gia phả cũ, kỷ vật quý của họ…"
@@ -18759,10 +19133,6 @@ msgstr "Other event"
 #: src/pages/site/SiteEventItem.tsx
 msgid "Sự kiện này không còn hoặc chưa tới kỳ."
 msgstr ""
-
-#: src/components/TodayHubCard.tsx
-msgid "Sự kiện trong dòng họ"
-msgstr "Clan events"
 
 #: src/components/EventsCalendar.tsx
 #: src/components/SubscriptionSettings.tsx
@@ -19451,6 +19821,10 @@ msgstr "Previous episode"
 msgid "Tắt"
 msgstr "Off"
 
+#: src/components/quiz/QuizGame.tsx
+msgid "Tắt âm thanh"
+msgstr ""
+
 #: src/pages/clan/Settings.tsx
 msgid "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện."
 msgstr "Turn off secondary features to keep this clan's menu tidy. The core (Tree, People, Events, Today) is always on. Turning one off only hides it from the menu — existing data stays, and turning it back on shows it again."
@@ -19500,6 +19874,7 @@ msgstr "All heritage"
 msgid "Tất cả đời"
 msgstr "All generations"
 
+#: src/components/ClanSwitcher.tsx
 #: src/lib/navModel.tsx
 #: src/pages/Clans.tsx
 msgid "Tất cả dòng họ"
@@ -19632,6 +20007,10 @@ msgstr "Name / title"
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Tên A → Z"
 msgstr "Name A → Z"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Tên bạn trên ảnh"
+msgstr ""
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tên bố cục"
@@ -19769,6 +20148,10 @@ msgstr "Room name"
 msgid "Tên sự kiện"
 msgstr "Event name"
 
+#: src/lib/quiz/generate.ts
+msgid "Tên thường gọi của {n} là gì?"
+msgstr ""
+
 #: src/components/ContributionDiffView.tsx
 msgid "Tên thuỵ"
 msgstr "Posthumous name (thuỵ)"
@@ -19779,6 +20162,10 @@ msgstr "Posthumous name (thuỵ)"
 #: src/pages/site/SitePerson.tsx
 msgid "Tên thụy"
 msgstr "Tên thụy (posthumous name)"
+
+#: src/lib/quiz/generate.ts
+msgid "Tên thuỵ (tên cúng cơm) của {n} là gì?"
+msgstr ""
 
 #: src/components/ApiTokenPanels.tsx
 msgid "Tên token"
@@ -19791,6 +20178,14 @@ msgstr "Token name"
 #: src/pages/site/SitePerson.tsx
 msgid "Tên tự"
 msgstr "Tên tự (courtesy name)"
+
+#: src/lib/quiz/generate.ts
+msgid "Tên tự của {n} là gì?"
+msgstr ""
+
+#: src/components/quiz/domainLabel.ts
+msgid "Tên tự, tên thuỵ"
+msgstr ""
 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Tên ứng dụng do chính ứng dụng tự khai. Chỉ cho phép nếu bạn vừa tự bấm kết nối từ Claude, ChatGPT hoặc ứng dụng bạn tin."
@@ -20748,6 +21143,7 @@ msgid "Thọ từ 60 tuổi"
 msgstr ""
 
 #: src/components/onboarding/OnboardingCard.tsx
+#: src/components/quiz/QuizGame.tsx
 msgid "Thoát"
 msgstr "Exit"
 
@@ -21091,6 +21487,10 @@ msgstr "Collapse {0}"
 msgid "Thu gọn {title}"
 msgstr "Collapse {title}"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Thu gọn cột phụ"
+msgstr ""
+
 #: src/components/TodayHubCard.tsx
 msgid "Thu gọn lịch"
 msgstr "Collapse the calendar"
@@ -21266,6 +21666,10 @@ msgstr "Founding ancestor"
 msgid "Thuỷ tổ {0}"
 msgstr "Founding ancestor {0}"
 
+#: src/lib/quiz/generate.ts
+msgid "Thuỷ tổ của dòng họ là ai?"
+msgstr ""
+
 #: src/components/ClanFormFields.tsx
 msgid "Thủy tổ là Đời 0"
 msgstr "Founding ancestor is Generation 0"
@@ -21289,6 +21693,10 @@ msgstr ""
 #: src/pages/admin/Config.tsx
 msgid "Tick <0>{0}</0> dòng họ <1>{1}</1> để dùng cho nút <2>{2}</2> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập."
 msgstr "Tick <0>{0}</0> <1>{1}</1> clans to use for the <2>{2}</2> button on the Sign-in page — helping new visitors see the product before signing in."
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Tiếc quá!"
+msgstr ""
 
 #: src/lib/timeline/templates.ts
 msgid "Tiễn biệt người đáng kính"
@@ -21403,6 +21811,7 @@ msgstr "Episode title"
 
 #: src/components/ContributionDiffView.tsx
 #: src/components/PersonFormFields.tsx
+#: src/components/quiz/domainLabel.ts
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -21473,6 +21882,7 @@ msgid "Tìm đóng góp…"
 msgstr "Search contributions…"
 
 #: src/components/ClanPicker.tsx
+#: src/components/ClanSwitcher.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
 #: src/pages/Clans.tsx
@@ -22639,6 +23049,11 @@ msgstr ""
 msgid "Trống đồng"
 msgstr "Bronze drum"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Trong gia phả, {0} có mấy người con?"
+msgstr ""
+
 #: src/pages/clan/People.tsx
 msgid "Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới."
 msgstr ""
@@ -22668,6 +23083,10 @@ msgstr "The 12 officers (Trực) & what to do / avoid"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Trực hệ"
 msgstr "Direct line"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Trung"
+msgstr ""
 
 #: src/features/community-tree/types.ts
 msgid "Trùng người đã có"
@@ -22722,6 +23141,10 @@ msgstr "Clan head / presiding elder (trưởng họ)"
 #: src/pages/clan/HonorBook.tsx
 msgid "Trưởng họ sẽ cập nhật khi có đóng góp."
 msgstr "The clan head will update this when contributions come in."
+
+#: src/lib/quiz/generate.ts
+msgid "Trưởng tộc của dòng họ là ai?"
+msgstr ""
 
 #: src/lib/queries/historical.ts
 msgid "Truyền thuyết"
@@ -22792,6 +23215,10 @@ msgstr "Ancestral hall"
 #: src/lib/queries/heritage.ts
 msgid "Từ đường / đền / chùa"
 msgstr "Ancestral hall / shrine / pagoda"
+
+#: src/lib/quiz/generate.ts
+msgid "Từ đường của dòng họ ở đâu?"
+msgstr ""
 
 #: src/pages/site/SiteHeritage.tsx
 msgid "Từ đường, tục lệ, giai thoại và kỷ vật được lưu giữ qua các đời."
@@ -23116,6 +23543,10 @@ msgstr "Parent role"
 #: src/features/community-tree/api.ts
 msgid "Vai trò không có trong danh mục."
 msgstr "This role is not in the list."
+
+#: src/components/quiz/domainLabel.ts
+msgid "Văn hoá"
+msgstr ""
 
 #: src/lib/queries/customs.ts
 msgid "Văn khấn & văn tế"
@@ -23822,6 +24253,11 @@ msgstr "Spouse of {name}"
 msgid "Vợ chồng"
 msgstr "Spouses"
 
+#. placeholder {0}: name.get(p.id)!
+#: src/lib/quiz/generate.ts
+msgid "Vợ của {0} là ai?"
+msgstr ""
+
 #: src/features/community-tree/CommunityChart.tsx
 #: src/lib/queries/historical.ts
 msgid "Võ tướng"
@@ -24013,6 +24449,7 @@ msgstr "Bicycle"
 msgid "Xe đạp là phương tiện chính"
 msgstr "Bicycles are the main transport"
 
+#: src/components/ClanSwitcher.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/Clans.tsx
@@ -24184,6 +24621,14 @@ msgstr "See the guide here"
 msgid "Xem JSON diff trước/sau"
 msgstr "View the JSON diff before / after"
 
+#: src/components/quiz/QuizGame.tsx
+msgid "Xem kết quả"
+msgstr ""
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Xem kết quả →"
+msgstr ""
+
 #: src/lib/navModel.tsx
 msgid "Xem lại hướng dẫn"
 msgstr "View the guide again"
@@ -24292,12 +24737,17 @@ msgstr "See all contributions →"
 msgid "Xem tất cả nơi an nghỉ →"
 msgstr ""
 
+#: src/components/PodcastTodayCard.tsx
+msgid "Xem tất cả tập"
+msgstr ""
+
 #: src/components/CriticalBanner.tsx
 msgid "Xem tất cả thông báo"
 msgstr "View all notifications"
 
 #: src/components/BioText.tsx
 #: src/components/community/MemoryCard.tsx
+#: src/components/home/WhatsNewCard.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx
@@ -24310,7 +24760,7 @@ msgstr "Show more"
 msgid "Xem thêm {0} cặp"
 msgstr "View {0} more pairs"
 
-#. placeholder {0}: shown.length - 6
+#. placeholder {0}: upcoming.length - MAX_EVENTS
 #: src/components/TodayHubCard.tsx
 msgid "Xem thêm {0} sự kiện →"
 msgstr "View {0} more events →"
@@ -24367,6 +24817,10 @@ msgstr "View the related person's page →"
 #: src/pages/site/SitePerson.tsx
 msgid "Xem trên cây"
 msgstr "View on the tree"
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Xem trong gia phả"
+msgstr ""
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."
@@ -24855,10 +25309,15 @@ msgid "Xúc phạm / nội dung xấu"
 msgstr "Abuse or harmful content"
 
 #: src/components/community/InviteCardDialog.tsx
+#: src/components/quiz/domainLabel.ts
 #: src/lib/navModel.tsx
 #: src/pages/clan/People.tsx
 msgid "Xưng hô"
 msgstr "Form of address"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Xưng hô theo miền"
+msgstr ""
 
 #: src/components/QuickAddSheet.tsx
 #: src/components/RelationshipGroup.tsx

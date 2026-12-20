@@ -724,7 +724,7 @@ export function buildSections(
           icon: <IconShield className={ic} />,
         },
       ],
-      collapsible: false,
+      defaultOpen: false,
     });
   }
 

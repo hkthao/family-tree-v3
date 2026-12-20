@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import type { UpcomingEvent } from "@/lib/upcomingEvents";
 
 /**
- * Một hàng sự kiện GỌN (ô ngày bên trái, tên + loại ở giữa, đếm ngược bên phải) — dùng trong thẻ "Hôm nay" ở
+ * Một hàng sự kiện GỌN (ô ngày bên trái; tên ở trên, đếm ngược + loại ở dòng phụ) — dùng trong thẻ "Hôm nay" ở
  * Tổng quan. Mỗi phần chỉ một dòng (truncate) để điện thoại màn nhỏ không bị rớt dòng.
  */
 export function UpcomingCompactRow({
@@ -61,22 +61,23 @@ export function UpcomingCompactRow({
       </div>
       <div className="min-w-0 flex-1">
         <p className="font-medium truncate">{mainText}</p>
+        {/* Đếm ngược đứng đầu dòng phụ: tên dài được trọn bề ngang, còn phần bị cắt (nếu có) là chú thích. */}
         <p className="text-xs text-muted-foreground truncate">
-          {kindLabel}
+          <span
+            className={
+              event.daysUntil === 0
+                ? "text-primary font-semibold"
+                : event.daysUntil <= 7
+                  ? "text-accent font-medium"
+                  : ""
+            }
+          >
+            {countdown}
+          </span>
+          {` · ${kindLabel}`}
           {event.subtitle ? ` · ${event.subtitle}` : ""}
         </p>
       </div>
-      <span
-        className={`text-xs whitespace-nowrap shrink-0 ${
-          event.daysUntil === 0
-            ? "text-primary font-semibold"
-            : event.daysUntil <= 7
-              ? "text-accent font-medium"
-              : "text-muted-foreground"
-        }`}
-      >
-        {countdown}
-      </span>
     </div>
   );
 

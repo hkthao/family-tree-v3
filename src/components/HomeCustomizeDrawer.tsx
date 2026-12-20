@@ -4,6 +4,7 @@ import { FilterDrawer } from "@/components/FilterDrawer";
 import { MAX_QUICK } from "@/components/QuickActionsCard";
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { useHomePrefs } from "@/hooks/useHomePrefs";
+import { track } from "@/lib/analytics";
 import { HOME_CARD_KEYS, type HomeCardKey } from "@/lib/homePrefs";
 import type { QuickEntry } from "@/lib/quickCatalog";
 
@@ -11,6 +12,8 @@ function cardLabel(k: HomeCardKey): string {
   switch (k) {
     case "today":
       return t`Lịch hôm nay`;
+    case "quiz":
+      return t`Đố vui dòng họ`;
     case "community":
       return t`Đóng góp mới`;
     case "nextstep":
@@ -173,7 +176,10 @@ export function HomeCustomizeDrawer({
                   <input
                     type="checkbox"
                     checked={show(k)}
-                    onChange={() => toggleHidden(k)}
+                    onChange={() => {
+                      track(show(k) ? "home_card_hide" : "home_card_show", { card: k });
+                      toggleHidden(k);
+                    }}
                     className="h-5 w-5 shrink-0 accent-primary"
                   />
                   <span className="text-sm">{cardLabel(k)}</span>

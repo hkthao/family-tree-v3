@@ -47,6 +47,10 @@ import { MapOverviewCard } from "@/components/MapOverviewCard";
 import { TimelineOverviewCard } from "@/components/TimelineOverviewCard";
 import { RecentActivityPanel } from "@/components/RecentActivityPanel";
 import { TodayHubCard } from "@/components/TodayHubCard";
+import { QuizHomeCard } from "@/components/quiz/QuizHomeCard";
+import { TrackedCard } from "@/components/home/TrackedCard";
+import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { useWhatsNew, WhatsNewCard } from "@/components/home/WhatsNewCard";
 import { RefreshButton } from "@/components/RefreshButton";
 import { Button } from "@/components/ui/button";
 import { VideoEmptyState } from "@/components/VideoEmptyState";
@@ -92,6 +96,8 @@ import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+const SIDE_KEY = "home:side-closed";
+
 export default function Dashboard() {
   const { clan } = useClanContext();
   const { user } = useAuth();
@@ -237,6 +243,32 @@ export default function Dashboard() {
 
   const showQuick = show("quick");
 
+  // Cột phụ chỉ có trên màn rộng; tạm ẩn khi ngăn kéo đang mở.
+  const wide = useMediaQuery(HOME_SIDE_QUERY);
+  const [sideClosed, setSideClosed] = useState(() => localStorage.getItem(SIDE_KEY) === "1");
+  const news = useWhatsNew(userId, wide);
+  const hasQuiz = tree && tree.persons.length > 0 && isMember && show("quiz");
+  const hasToday = !!tree && tree.persons.length > 0 && show("today");
+  const sideAvailable = wide && !searchParams.has("panel") && !!(hasQuiz || hasToday || news);
+  const hasSide = sideAvailable && !sideClosed;
+  const quizCard = hasQuiz && (
+    <TrackedCard card="quiz">
+      <QuizHomeCard clanId={clan.id} clanName={clan.name} userId={userId} disabled={clan.disabled_features} inSide={hasSide} />
+    </TrackedCard>
+  );
+  function toggleSide() {
+    const next = !sideClosed;
+    setSideClosed(next);
+    localStorage.setItem(SIDE_KEY, next ? "1" : "0");
+    track("home_side_toggle", { open: !next });
+  }
+
+  const sideItems = [
+    news && t`Có gì mới`,
+    hasQuiz && t`Đố vui`,
+    hasToday && t`Lịch âm, ngày tốt`,
+  ].filter(Boolean).join(" · ");
+
   return (
     <div className="space-y-3">
       <PageHeader
@@ -319,6 +351,7 @@ export default function Dashboard() {
           />
         )}
 
+      <TrackedCard card="shortcuts">
       <DashboardShortcuts
         key={clan.id}
         clan={clan}
@@ -326,6 +359,7 @@ export default function Dashboard() {
           showQuick && quick.shown.some((entry) => entry.special === "share")
         }
       />
+      </TrackedCard>
 
       {showWelcome && (
         <section
@@ -372,7 +406,7 @@ export default function Dashboard() {
         <div className="space-y-3 empty:hidden">
           <EnablePushPrompt />
           {show("nextstep") && (
-            <NextStepCard clanId={clan.id} input={nextStepInput} />
+            <TrackedCard card="nextstep"><NextStepCard clanId={clan.id} input={nextStepInput} /></TrackedCard>
           )}
         </div>
       )}
@@ -415,12 +449,21 @@ export default function Dashboard() {
       {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
           âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
       {tree && tree.persons.length > 0 && show("today") && (
-        <TodayHubCard clanId={clan.id} events={cardEvents} />
+        <TrackedCard card="today">
+          <TodayHubCard clanId={clan.id} events={cardEvents} part="events" />
+        </TrackedCard>
+      )}
+
+      {!wide && quizCard}
+
+      {/* Lịch ngày là phần phụ: đứng sau danh sách giỗ; có cột phụ thì nằm bên đó. */}
+      {hasToday && !hasSide && (
+        <TrackedCard card="almanac"><TodayHubCard clanId={clan.id} events={cardEvents} part="almanac" /></TrackedCard>
       )}
 
       {/* "Đóng góp mới" — ký ức / đóng góp cộng đồng, dưới gợi ý + Hôm nay (giữ đầu trang như cũ) (docs/plan-dong-gop-cong-dong.md). */}
       {tree && tree.persons.length > 0 && communityOn && show("community") && (
-        <CommunityCard clanId={clan.id} canModerate={canEdit} />
+        <TrackedCard card="community"><CommunityCard clanId={clan.id} canModerate={canEdit} /></TrackedCard>
       )}
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
@@ -481,6 +524,7 @@ export default function Dashboard() {
                     deceased: tree.persons.filter((p) => !p.is_living).length,
                   };
               return (
+                <TrackedCard card="stats">
                 <ClanStatsPanel
                   counts={counts}
                   persons={tree.persons}
@@ -528,34 +572,39 @@ export default function Dashboard() {
                     </div>
                   )}
                 </ClanStatsPanel>
+                </TrackedCard>
               );
             })()}
 
           {/* Bản đồ dòng họ: nơi ở của con cháu, mộ phần, di sản theo tỉnh — ngay dưới số liệu. */}
-          {isMember && show("map") && <MapOverviewCard clanId={clan.id} />}
+          {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
 
           {/* Dòng thời gian: số mốc, khoảng năm và vài mốc đầu; bấm vào poster đầy đủ. */}
           {isMember && show("timeline") && (
-            <TimelineOverviewCard clanId={clan.id} />
+            <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
           )}
 
           {/* Thao tác nhanh — tối đa 12 ô, người dùng tự ghim / tự học theo lượt bấm (xem QuickActionsCard). */}
           {showQuick && (
+            <TrackedCard card="quick">
             <QuickActionsCard
               clan={clan}
               canEdit={canEdit}
               isMember={isMember}
               onCustomize={() => setCustomizeOpen(true)}
             />
+            </TrackedCard>
           )}
 
           {/* Hồ sơ của tôi: nhận vị trí trên cây + tự cập nhật (quản trị duyệt). */}
           {isMember && userId && show("profile") && (
+            <TrackedCard card="profile">
             <MyProfileCard
               clanId={clan.id}
               userId={userId}
               persons={tree?.persons}
             />
+            </TrackedCard>
           )}
 
           {/* Ảnh gia đình: bức ảnh ghép mới nhất của họ. */}
@@ -563,23 +612,28 @@ export default function Dashboard() {
             userId &&
             show("photos") &&
             isFeatureEnabled(clan.disabled_features, "mosaic") && (
-              <FamilyPhotoCard clanId={clan.id} userId={userId} />
+              <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
             )}
 
           {/* Tiến độ hoàn thiện — nhắc bổ sung thông tin. */}
           {completion && completion.total > 0 && show("completion") && (
+            <TrackedCard card="completion">
             <CompletionTile
               clanId={clan.id}
               completion={completion}
               summary={todoSummary ?? []}
             />
+            </TrackedCard>
           )}
 
-          {show("podcast") && <PodcastTodayCard />}
+          {/* Hai khối xem thêm ở cuối trang: máy tính đứng cạnh nhau; chỉ còn một thì trải hết hàng. */}
+          <div className="grid items-start gap-3 empty:hidden lg:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))]">
+          {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
 
           {effectiveRole(clan) !== null && show("activity") && (
-            <RecentActivityPanel clanId={clan.id} />
+            <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
           )}
+          </div>
         </>
       ) : null}
 
@@ -590,12 +644,49 @@ export default function Dashboard() {
         shown={quick.shown}
         pinned={quick.pinned}
       />
+      {sideAvailable && sideClosed && (
+        <button
+          type="button"
+          onClick={toggleSide}
+          data-home-side="closed"
+          aria-label={t`Mở cột phụ: ${sideItems}`}
+          title={t`Mở cột phụ`}
+          className="!mt-0 fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center border-l bg-background text-muted-foreground hover:bg-muted/50 hover:text-primary"
+        >
+          <span className="flex h-[65px] w-full shrink-0 items-center justify-center border-b text-xl leading-none" aria-hidden="true">□</span>
+          {news && <span className="mt-3 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />}
+          <span className="mt-3 min-h-0 overflow-hidden whitespace-nowrap text-base [writing-mode:vertical-rl]">
+            <span className="font-semibold text-foreground">{t`Dành cho bạn`}</span>
+            {" — "}
+            {sideItems}
+          </span>
+        </button>
+      )}
+      {hasSide && (
+        <aside data-home-side="open" className="!mt-0 fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col border-l bg-background" aria-label={t`Dành cho bạn`}>
+          <header className="flex h-[65px] shrink-0 items-center justify-between border-b px-4">
+            <h2 className="font-semibold">{t`Dành cho bạn`}</h2>
+            <button type="button" onClick={toggleSide} aria-label={t`Thu gọn cột phụ`} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted">
+              <span aria-hidden="true">–</span>
+            </button>
+          </header>
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {news && (
+              <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>
+            )}
+            {quizCard}
+            {hasToday && (
+              <TrackedCard card="almanac"><TodayHubCard clanId={clan.id} events={cardEvents} part="almanac" compact /></TrackedCard>
+            )}
+          </div>
+        </aside>
+      )}
     </div>
   );
 }
 
 const SHORTCUT_TILE =
-  "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border bg-card px-2 py-2 text-center text-sm font-medium leading-tight shadow-sm transition-colors hover:bg-muted/40";
+  "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-xl border bg-card px-1 py-2 text-center text-[13px] font-medium leading-tight sm:px-2 sm:text-sm shadow-sm transition-colors hover:bg-muted/40";
 
 export function DashboardShortcuts({
   clan,

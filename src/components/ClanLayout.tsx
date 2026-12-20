@@ -7,8 +7,10 @@ import {
   Outlet,
   useNavigate,
   useParams,
+  useMatch,
 } from "react-router-dom";
 
+import { ClanSwitcher } from "@/components/ClanSwitcher";
 import { HeaderActions } from "@/components/HeaderActions";
 import { AppDrawer } from "@/components/AppDrawer";
 import { BottomTabBar } from "@/components/BottomTabBar";
@@ -25,7 +27,7 @@ import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
-import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { setClanThemeChoice } from "@/lib/themes/runtime";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
 import { useClanRealtime } from "@/hooks/useClanRealtime";
@@ -47,6 +49,11 @@ export function ClanLayout() {
   const userId = user?.id;
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Riêng trang Tổng quan trên màn rộng được nới khung để có cột phụ.
+  const wideScreen = useMediaQuery(HOME_SIDE_QUERY);
+  const homeWide = !!useMatch("/clans/:clanId") && wideScreen;
+  // Thanh trên và nội dung dùng chung một khung để thẳng mép nhau.
+  const frame = homeWide ? "max-w-[1440px] px-6" : "max-w-4xl px-4";
 
   // refetchOnMount: "always" — the clan-detail row is small and always
   // re-checking it on entry prevents stale persisted-IndexedDB data from
@@ -165,7 +172,7 @@ export function ClanLayout() {
   ];
 
   return (
-    <div className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 lg:pr-[var(--ai-dock-w,0px)]">
+    <div className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 lg:pr-[calc(var(--ai-dock-w,0px)_+_var(--home-side-w,0px))] [&:has([data-home-side=open])]:[--home-side-w:328px] min-[1656px]:[&:has([data-home-side=open])]:[--home-side-w:368px] [&:has([data-home-side=closed])]:[--home-side-w:48px]">
       {/* Member-only signals — non-member visitors of a public clan
           shouldn't trigger the milestone toast or the drawer badge,
           and those queries 403 for them anyway. */}
@@ -173,7 +180,7 @@ export function ClanLayout() {
         <MilestoneWatcher clanId={clan.id} />
       )}
       <header className="border-b bg-background sticky top-0 z-30">
-        <div className="container max-w-4xl flex items-center justify-between gap-3 px-4 h-[64px]">
+        <div className={`container ${frame} flex items-center justify-between gap-3 h-[64px]`}>
           <div className="flex items-center gap-1 shrink-0 xl:absolute xl:left-3 xl:top-3">
             <button
               type="button"
@@ -192,9 +199,7 @@ export function ClanLayout() {
             />
           </div>
           <div className="flex-1 min-w-0 text-center">
-            <h1 className="clan-name text-lg sm:text-xl font-semibold truncate">
-              {clan.name}
-            </h1>
+            <ClanSwitcher clan={clan} userId={userId ?? ""} />
             {clan.kind === "historical" && (
               <p className="text-xs text-muted-foreground truncate">
                 Lịch sử
@@ -211,7 +216,7 @@ export function ClanLayout() {
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main className="container max-w-4xl py-6 px-4 overflow-x-clip">
+      <main className={`container ${frame} py-6 overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>
