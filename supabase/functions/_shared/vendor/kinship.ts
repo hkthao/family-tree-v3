@@ -188,6 +188,7 @@ function descendantTerm(gender: Gender, depth: number): string {
   if (depth === 2) return `cháu ${sex}`;
   if (depth === 3) return `chắt ${sex}`;
   if (depth === 4) return `chút ${sex}`;
+  if (depth === 5) return `chít ${sex}`;
   return `cháu đời thứ ${depth}`;
 }
 
@@ -368,7 +369,7 @@ export function inLawTerm(term: string, gender: Gender): string {
     "chị/em gái": "anh/em rể",
   };
   if (fixed[base]) return fixed[base] + far;
-  const young = /^(con|cháu|chắt|chút) (trai|gái)$/.exec(base);
+  const young = /^(con|cháu|chắt|chút|chít) (trai|gái)$/.exec(base);
   if (young) return `${young[1]} ${inLaw}${far}`;
   const farYoung = /^cháu (đời thứ \d+)$/.exec(base);
   if (farYoung) return `cháu ${inLaw} ${farYoung[1]}${far}`;

@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/card";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { cn } from "@/lib/utils";
-import { computeKinship } from "@/lib/kinship";
+import { computeKinship, type KinshipKind } from "@/lib/kinship";
+import { extendedTerms, type ExtendedTerms } from "@/lib/kinshipExtended";
 import { regionalTerm, type KinshipRegion } from "@/lib/kinshipRegion";
 import { queryKeys } from "@/lib/queries/keys";
 import {
@@ -170,12 +171,13 @@ export function KinshipContent({
                 <AlertDescription>{result.reason}</AlertDescription>
               </Alert>
             ) : (
-              <ResultByRegion
+              <KinshipResult
                 nameA={nameOf(personA)}
                 nameB={nameOf(personB)}
                 aCallsB={result.aCallsB}
                 bCallsA={result.bCallsA}
                 reason={result.reason}
+                kind={result.kind}
               />
             )}
           </CardContent>
@@ -257,78 +259,112 @@ function PersonField({
   );
 }
 
-/** Kết quả in sẵn cả ba miền, kèm cách đọc bảng. */
-function ResultByRegion({
+/** Kết quả: hai thẻ "ai gọi ai là gì", mỗi thẻ gom sẵn cách nói ba miền và cách gọi khác. */
+function KinshipResult({
   nameA,
   nameB,
   aCallsB,
   bCallsA,
   reason,
+  kind,
 }: {
+  kind: KinshipKind;
   nameA: string;
   nameB: string;
   aCallsB: string;
   bCallsA: string;
   reason: string;
 }) {
+  const hasForeign = [aCallsB, bCallsA].some((term) => {
+    const x = extendedTerms(term, kind);
+    return x.tieu || x.khmer;
+  });
+  return (
+    <>
+      <div className="grid gap-3 md:grid-cols-2">
+        <CallCard from={nameA} to={nameB} term={aCallsB} kind={kind} />
+        <CallCard from={nameB} to={nameA} term={bCallsA} kind={kind} />
+      </div>
+      <p className="rounded-md bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        <Trans>Vì sao: {reason}</Trans>
+      </p>
+      {hasForeign && (
+        <p className="text-xs text-muted-foreground">
+          {t`Tiếng Tiều và Khmer là phiên âm tham khảo, mỗi nhà có thể gọi khác.`}
+        </p>
+      )}
+    </>
+  );
+}
+
+function CallCard({
+  from,
+  to,
+  term,
+  kind,
+}: {
+  from: string;
+  to: string;
+  term: string;
+  kind: KinshipKind;
+}) {
   const regions: [KinshipRegion, string][] = [
     ["bac", t`Miền Bắc`],
     ["trung", t`Miền Trung`],
     ["nam", t`Miền Nam`],
   ];
-  const example = regionalTerm(aCallsB, "bac");
+  const words = regions.map(
+    ([id, label]) => [label, regionalTerm(term, id)] as const,
+  );
+  const same = words.every(([, word]) => word === words[0][1]);
+  const other = extendedTerms(term, kind);
+  const others: [keyof ExtendedTerms, string][] = [
+    ["hanViet", t`Hán–Việt`],
+    ["khauNgu", t`Khẩu ngữ`],
+    ["tieu", t`Tiếng Hoa (Tiều)`],
+    ["khmer", t`Tiếng Khmer`],
+  ];
+  const rows = others.filter(([key]) => other[key]);
   return (
-    <>
-      <dl className="space-y-0.5">
-        <div className="flex gap-2">
-          <dt className="w-6 shrink-0 font-semibold text-primary">A</dt>
-          <dd className="font-medium">{nameA}</dd>
-        </div>
-        <div className="flex gap-2">
-          <dt className="w-6 shrink-0 font-semibold text-primary">B</dt>
-          <dd className="font-medium">{nameB}</dd>
-        </div>
-      </dl>
-      <table className="w-full border-collapse text-left">
-        <thead>
-          <tr className="border-b text-sm text-muted-foreground">
-            <th className="py-2 pr-2 font-medium">{t`Miền`}</th>
-            <th className="py-2 pr-2 font-medium">{t`A gọi B là`}</th>
-            <th className="py-2 font-medium">{t`B gọi A là`}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {regions.map(([id, label]) => (
-            <tr key={id} className="border-b last:border-0">
-              <th scope="row" className="py-2.5 pr-2 text-sm font-medium">
-                {label}
-              </th>
-              <td className="py-2.5 pr-2 text-xl font-semibold text-primary">
-                {regionalTerm(aCallsB, id)}
-              </td>
-              <td className="py-2.5 text-xl font-semibold text-primary">
-                {regionalTerm(bCallsA, id)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="space-y-1 rounded-md bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-        <p className="font-medium text-foreground">{t`Cách đọc kết quả`}</p>
-        <ol className="list-decimal space-y-0.5 pl-5">
-          <li>{t`Chọn hàng theo cách nói của gia đình bạn: Bắc, Trung hoặc Nam.`}</li>
-          <li>{t`Cột “A gọi B là” là từ người A dùng để gọi người B.`}</li>
-          <li>{t`Cột “B gọi A là” là từ người B dùng để gọi lại người A.`}</li>
-        </ol>
-        <p>
+    <section className="flex flex-col gap-3 rounded-xl border p-4">
+      <div>
+        <p className="text-sm text-muted-foreground">
           <Trans>
-            Ví dụ: {nameA} gọi {nameB} là “{example}”.
+            <strong className="text-foreground">{from}</strong> gọi{" "}
+            <strong className="text-foreground">{to}</strong> là
           </Trans>
         </p>
-        <p>
-          <Trans>Lý do: {reason}</Trans>
+        <p className="mt-1 text-3xl font-bold text-primary first-letter:uppercase">
+          {same ? words[0][1] : term}
         </p>
       </div>
-    </>
+      {same ? (
+        <p className="text-sm text-muted-foreground">{t`Ba miền gọi giống nhau.`}</p>
+      ) : (
+        <dl className="grid grid-cols-3 gap-2 text-center">
+          {words.map(([label, word]) => (
+            <div key={label} className="rounded-md bg-muted/50 px-1 py-1.5">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="font-semibold first-letter:uppercase">{word}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {rows.length > 0 && (
+        <div className="border-t pt-2">
+          <p className="text-sm font-medium">{t`Cách gọi khác`}</p>
+          <dl className="mt-1 space-y-1 text-sm">
+            {rows.map(([key, label]) => (
+              <div key={key} className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="text-right font-semibold first-letter:uppercase">
+                  {other[key]}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </section>
   );
 }

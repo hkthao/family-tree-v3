@@ -1168,6 +1168,10 @@ msgstr "<0/>Đang ghi… {0} / {1}"
 msgid "<0>{0}</0> / {1} người có đủ năm sinh và quan hệ cha/mẹ. Cùng nhau bổ sung để kéo lên 100%."
 msgstr "<0>{0}</0> / {1} người có đủ năm sinh và quan hệ cha/mẹ. Cùng nhau bổ sung để kéo lên 100%."
 
+#: src/pages/clan/Kinship.tsx
+msgid "<0>{from}</0> gọi <1>{to}</1> là"
+msgstr "<0>{from}</0> gọi <1>{to}</1> là"
+
 #: src/pages/clan/Import.tsx
 msgid "<0>• <1>ID</1>: mã tạm bạn tự đặt (vd C1, V1…) — cha/mẹ/vợ/chồng nối theo ID này, <2>không theo tên</2>.</0><3>• <4>ID Vợ/Chồng</4> <5>(mới)</5>: nối cặp vợ chồng trực tiếp — dâu/rể chỉ cần điền ID người trong họ, không cần qua con. Mẹo: vợ 2 đặt ID thêm chữ \"b\" (vd C2 → vợ V2, vợ hai V2b).</3><6>• <7>Thuỷ tổ</7> <8>(mới)</8>: đánh \"x\" cho đời 1 (khỏi phải đánh dấu sau khi nhập). Chỉ Họ tên + Giới tính là bắt buộc.</6>"
 msgstr "<0>• <1>ID</1>: mã tạm bạn tự đặt (vd C1, V1…) — cha/mẹ/vợ/chồng nối theo ID này, <2>không theo tên</2>.</0><3>• <4>ID Vợ/Chồng</4> <5>(mới)</5>: nối cặp vợ chồng trực tiếp — dâu/rể chỉ cần điền ID người trong họ, không cần qua con. Mẹo: vợ 2 đặt ID thêm chữ \"b\" (vd C2 → vợ V2, vợ hai V2b).</3><6>• <7>Thuỷ tổ</7> <8>(mới)</8>: đánh \"x\" cho đời 1 (khỏi phải đánh dấu sau khi nhập). Chỉ Họ tên + Giới tính là bắt buộc.</6>"
@@ -1366,10 +1370,6 @@ msgstr "7 ngày trước"
 #: src/pages/clan/Events.tsx
 msgid "90 ngày"
 msgstr "90 ngày"
-
-#: src/pages/clan/Kinship.tsx
-msgid "A gọi B là"
-msgstr "A gọi B là"
 
 #: src/pages/clan/MyLineage.tsx
 msgid "Admin đã xác nhận"
@@ -1877,13 +1877,13 @@ msgstr "Avatar: Cổ điển"
 msgid "Avatar: Hoàng gia"
 msgstr "Avatar: Hoàng gia"
 
-#: src/pages/clan/Kinship.tsx
-msgid "B gọi A là"
-msgstr "B gọi A là"
-
 #: src/lib/timeline/eras.ts
 msgid "Ba lần kháng chiến chống quân Nguyên Mông"
 msgstr "Ba lần kháng chiến chống quân Nguyên Mông"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Ba miền gọi giống nhau."
+msgstr "Ba miền gọi giống nhau."
 
 #: src/components/ClanBadges.tsx
 msgid "Bạc"
@@ -3187,10 +3187,6 @@ msgstr "Các ý của bối cảnh"
 msgid "Cách đề nghị"
 msgstr "Cách đề nghị"
 
-#: src/pages/clan/Kinship.tsx
-msgid "Cách đọc kết quả"
-msgstr "Cách đọc kết quả"
-
 #: src/pages/clan/Memories.tsx
 msgid "Cách duyệt"
 msgstr "Cách duyệt"
@@ -3200,6 +3196,10 @@ msgstr "Cách duyệt"
 #: src/pages/clan/Memories.tsx
 msgid "Cách duyệt đóng góp"
 msgstr "Cách duyệt đóng góp"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Cách gọi khác"
+msgstr "Cách gọi khác"
 
 #: src/components/community/MemoryForm.tsx
 msgid "Cách góp"
@@ -4546,10 +4546,6 @@ msgstr "Chọn hai người"
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn hai người trong họ để xem cách xưng hô theo truyền thống Việt."
 msgstr "Chọn hai người trong họ để xem cách xưng hô theo truyền thống Việt."
-
-#: src/pages/clan/Kinship.tsx
-msgid "Chọn hàng theo cách nói của gia đình bạn: Bắc, Trung hoặc Nam."
-msgstr "Chọn hàng theo cách nói của gia đình bạn: Bắc, Trung hoặc Nam."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn hình từ thư viện, dán link ảnh hoặc dùng biểu tượng."
@@ -6037,14 +6033,6 @@ msgstr "Công khai lời khai"
 #: src/lib/tree/canvasModel.ts
 msgid "Cong nét đứt"
 msgstr "Cong nét đứt"
-
-#: src/pages/clan/Kinship.tsx
-msgid "Cột “A gọi B là” là từ người A dùng để gọi người B."
-msgstr "Cột “A gọi B là” là từ người A dùng để gọi người B."
-
-#: src/pages/clan/Kinship.tsx
-msgid "Cột “B gọi A là” là từ người B dùng để gọi lại người A."
-msgstr "Cột “B gọi A là” là từ người B dùng để gọi lại người A."
 
 #: src/lib/relations.ts
 msgid "Cụ"
@@ -10935,6 +10923,10 @@ msgstr "Hai người nên duyên vợ chồng, bắt đầu một mái ấm mớ
 msgid "Hạn dùng"
 msgstr "Hạn dùng"
 
+#: src/pages/clan/Kinship.tsx
+msgid "Hán–Việt"
+msgstr "Hán–Việt"
+
 #: src/components/ClanBadges.tsx
 msgid "Hạng {rank} theo số thành viên"
 msgstr "Hạng {rank} theo số thành viên"
@@ -12118,6 +12110,10 @@ msgstr "Khám phá"
 #: src/lib/timeline/eras.ts
 msgid "Kháng chiến chống Mỹ"
 msgstr "Kháng chiến chống Mỹ"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Khẩu ngữ"
+msgstr "Khẩu ngữ"
 
 #: src/features/community-tree/LinkProposalsList.tsx
 msgid "Khi ai đó đề xuất nối một người với người trong cây của bạn, bạn sẽ thấy ở đây để chấp nhận hoặc từ chối."
@@ -14562,10 +14558,6 @@ msgstr "Lý do sửa"
 msgid "Lý do: {0}"
 msgstr "Lý do: {0}"
 
-#: src/pages/clan/Kinship.tsx
-msgid "Lý do: {reason}"
-msgstr "Lý do: {reason}"
-
 #: src/components/ClanPicker.tsx
 msgid "mã"
 msgstr "mã"
@@ -14880,10 +14872,6 @@ msgstr "Mẹ:"
 msgid "Menu dòng họ"
 msgstr "Menu dòng họ"
 
-#: src/pages/clan/Kinship.tsx
-msgid "Miền"
-msgstr "Miền"
-
 #: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
@@ -15021,6 +15009,10 @@ msgstr "Mở link"
 #: src/components/OpenLinkButton.tsx
 msgid "Mở link trong tab mới"
 msgstr "Mở link trong tab mới"
+
+#: src/pages/clan/Tree.tsx
+msgid "Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền."
+msgstr "Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền."
 
 #: src/components/AppHeader.tsx
 #: src/components/ClanLayout.tsx
@@ -21294,6 +21286,18 @@ msgstr "Tiên tổ"
 msgid "Tiên tổ ({level} đời trên)"
 msgstr "Tiên tổ ({level} đời trên)"
 
+#: src/pages/clan/Kinship.tsx
+msgid "Tiếng Hoa (Tiều)"
+msgstr "Tiếng Hoa (Tiều)"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Tiếng Khmer"
+msgstr "Tiếng Khmer"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Tiếng Tiều và Khmer là phiên âm tham khảo, mỗi nhà có thể gọi khác."
+msgstr "Tiếng Tiều và Khmer là phiên âm tham khảo, mỗi nhà có thể gọi khác."
+
 #: src/components/onboarding/OnboardingCard.tsx
 msgid "Tiếp"
 msgstr "Tiếp"
@@ -22198,6 +22202,10 @@ msgstr "Tôi đã được người thân đồng ý công khai thông tin trên
 #: src/lib/tree/canvasModel.ts
 msgid "Tối giản"
 msgstr "Tối giản"
+
+#: src/pages/clan/Tree.tsx
+msgid "Tôi gọi người này là gì?"
+msgstr "Tôi gọi người này là gì?"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Tôi là ai trong cây?"
@@ -23594,10 +23602,6 @@ msgstr "Ví dụ Quảng Nam"
 msgid "Ví dụ: {0}"
 msgstr "Ví dụ: {0}"
 
-#: src/pages/clan/Kinship.tsx
-msgid "Ví dụ: {nameA} gọi {nameB} là “{example}”."
-msgstr "Ví dụ: {nameA} gọi {nameB} là “{example}”."
-
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Ví dụ: Cháu Minh"
 msgstr "Ví dụ: Cháu Minh"
@@ -23638,6 +23642,10 @@ msgstr "Vì sao là ngày tốt?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
+
+#: src/pages/clan/Kinship.tsx
+msgid "Vì sao: {reason}"
+msgstr "Vì sao: {reason}"
 
 #: src/components/tree/CardCapNote.tsx
 msgid "Vì sao?"

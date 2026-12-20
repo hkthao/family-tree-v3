@@ -3,7 +3,7 @@ export type KinshipRegion = "bac" | "trung" | "nam";
 
 /**
  * Chỉ đổi những từ khác biệt phổ biến (cha/mẹ, "o" cho cô ở miền Trung, cố / sơ thay cho cụ / kỵ
- * ở miền Trung và Nam); mọi từ còn lại dùng chung. Khớp NGUYÊN nhãn (chỉ bỏ qua đuôi " họ"),
+ * ở miền Trung và Nam); mọi từ còn lại dùng chung. Khớp nguyên phần chính (xem splitTerm),
  * nên "cùng cha", "cùng mẹ" trong anh chị em không bị đổi.
  */
 const SOUTHERN: Record<string, string> = {
@@ -19,11 +19,20 @@ const REGION_TERMS: Record<KinshipRegion, Record<string, string>> = {
   nam: { ...SOUTHERN, cha: "ba", mẹ: "má" },
 };
 
+/** Tách đuôi bổ nghĩa ("họ", "ruột", "chồng"…) khỏi từ xưng hô: "anh ruột vợ" → "anh" + " ruột vợ". */
+export function splitTerm(label: string): { base: string; suffix: string } {
+  let base = label;
+  for (;;) {
+    const m = /^(.+?) (ruột|cùng cha|cùng mẹ|họ|chồng|vợ)$/.exec(base);
+    if (!m) return { base, suffix: label.slice(base.length) };
+    base = m[1];
+  }
+}
+
 export function regionalTerm(label: string, region: KinshipRegion): string {
-  const far = label.endsWith(" họ") ? " họ" : "";
-  const base = far ? label.slice(0, -far.length) : label;
+  const { base, suffix } = splitTerm(label);
   const term = REGION_TERMS[region][base];
-  return term ? term + far : label;
+  return term ? term + suffix : label;
 }
 
 /**

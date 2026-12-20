@@ -33,6 +33,7 @@ import {
   IconPlus,
   IconTree,
   IconUser,
+  IconUsers,
   IconUserPlus,
   IconX,
 } from "@/components/icons";
@@ -591,6 +592,10 @@ export default function Tree() {
       ? mine.self_person_id
       : null;
   }, [clanMembers, userId]);
+  const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
+  // Màn Xưng hô chỉ mình thấy, nên điền sẵn cả khi liên kết chưa được xác thực.
+  const selfPersonId =
+    clanMembers?.find((m) => m.user_id === userId)?.self_person_id ?? null;
   const myPersonIdRef = useRef<string | null>(myPersonId);
   useEffect(() => {
     myPersonIdRef.current = myPersonId;
@@ -638,7 +643,6 @@ export default function Tree() {
   }, [setQuickAddPersonId]);
   // Bấm thẻ → hộp thoại chọn việc: xem chi tiết (ngăn kéo) / xem nhanh (đưa vào giữa cây) / thêm người / sửa.
   const { open: openPanel } = usePanel();
-  const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
   const openCardMenuRef = useRef(setMenuPersonId);
   useEffect(() => {
     openCardMenuRef.current = setMenuPersonId;
@@ -1863,6 +1867,20 @@ export default function Tree() {
       </div>
     ) : null;
 
+  /** Mục "tôi gọi người này là gì" trong menu thẻ: bấm sang màn Xưng hô, điền sẵn người đã biết. */
+  function kinshipAction(personId: string) {
+    // Chưa nhận mình là ai trên cây thì để trống ô của "tôi" cho người dùng tự chọn.
+    const me = selfPersonId ? `&a=${selfPersonId}` : "";
+    return {
+      key: "kinship",
+      icon: <IconUsers />,
+      title: t`Tôi gọi người này là gì?`,
+      desc: t`Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền.`,
+      onSelect: () =>
+        navigate(`/clans/${clan.id}/people?view=kinship${me}&b=${personId}`),
+    };
+  }
+
   return (
     // Mobile: flex-col, tiêu đề trang đứng trên, rồi tới ô "Đặt người trung tâm".
     <div className="flex flex-col gap-4 sm:block sm:space-y-4">
@@ -2375,6 +2393,9 @@ export default function Tree() {
                     onSelect: () =>
                       openPanel("person-view", { pid: menuPersonId }),
                   },
+                  ...(isMember && menuPersonId !== selfPersonId
+                    ? [kinshipAction(menuPersonId)]
+                    : []),
                   {
                     key: "focus",
                     icon: <IconTree />,

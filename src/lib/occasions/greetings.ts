@@ -381,7 +381,7 @@ export function audienceFromTerm(term: string): GreetingAudience | null {
   if (/^(cha|mẹ|bố|ba|má)(\s|$)/.test(w)) return "cha_me";
   if (/^(chú|bác|cô|cậu|dì|thím|mợ|dượng)/.test(w)) return "co_di_chu_bac";
   if (/^(anh|chị|em)/.test(w)) return "anh_chi_em";
-  if (/^(con|cháu|chắt|chút)/.test(w)) return "nho_tuoi";
+  if (/^(con|cháu|chắt|chút|chít)/.test(w)) return "nho_tuoi";
   return null;
 }
 
@@ -393,7 +393,7 @@ export function selfTermFor(
   const w = bCallsA.trim().toLowerCase();
   if (audience === "nho_tuoi") return w.split(" ")[0];
   if (audience === "anh_chi_em") return /^(anh|chị)/.test(w) ? "anh/chị" : "em";
-  if (/^(con|cháu|chắt|chút)/.test(w)) return w.split(" ")[0];
+  if (/^(con|cháu|chắt|chút|chít)/.test(w)) return w.split(" ")[0];
   if (audience === "cha_me") return "con";
   if (audience === "ong_ba" || audience === "co_di_chu_bac") return "cháu";
   return "mình";

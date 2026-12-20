@@ -66,7 +66,7 @@ describe("màn Xưng hô", () => {
     ).toBeInTheDocument();
   });
 
-  it("đủ hai người: tên kèm đời, in sẵn ba miền, đổi chỗ", async () => {
+  it("đủ hai người: tên kèm đời, hai thẻ gọi nhau, đổi chỗ", async () => {
     renderAt("/?a=a&b=b");
     expect(
       await screen.findByRole("region", { name: "Kết quả" }),
@@ -74,15 +74,13 @@ describe("màn Xưng hô", () => {
     expect(
       screen.getByRole("combobox", { name: "1. Chọn người thứ nhất (A)" }),
     ).toHaveTextContent("Trần Cha (Đời 3)");
-    // In sẵn cả ba miền, không phải bấm chọn; có hướng dẫn đọc.
+    // In sẵn cả ba miền, không phải bấm chọn; từ giống nhau thì chỉ ghi một lần.
     for (const term of ["bố", "ba"])
       expect(screen.getAllByText(term).length).toBeGreaterThan(0);
     for (const region of ["Miền Bắc", "Miền Trung", "Miền Nam"])
-      expect(
-        screen.getByRole("rowheader", { name: region }),
-      ).toBeInTheDocument();
+      expect(screen.getAllByText(region).length).toBeGreaterThan(0);
+    expect(screen.getByText("Ba miền gọi giống nhau.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Miền Nam" })).toBeNull();
-    expect(screen.getByText("Cách đọc kết quả")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Đổi chỗ" }));
     expect(screen.getByRole("status")).toHaveTextContent("?a=b&b=a");
   });
