@@ -8,8 +8,6 @@ import {
 import { t } from "@lingui/core/macro";
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY ?? "";
 
-type PermissionState = NotificationPermission | "unsupported";
-
 export type PushState =
   | "unsupported" // browser missing PushManager/Notification
   | "ios-not-standalone" // iOS Safari outside A2HS — cannot subscribe
@@ -24,7 +22,7 @@ export interface UsePushSubscriptionResult {
   endpoint: string | null;
   error: string | null;
   /** Drive the full opt-in flow: prompt → subscribe → upsert DB row. */
-  enable: () => Promise<void>;
+  enable: () => Promise<{ ok: true } | { ok: false; error: string }>;
   /** Unsubscribe locally + delete DB row. */
   disable: () => Promise<void>;
 }
@@ -52,7 +50,8 @@ export function usePushSubscription(): UsePushSubscriptionResult {
       return;
     }
 
-    const perm: PermissionState = Notification.permission;
+    const perm = Notification.permission;
+    if (perm === "denied") setState("denied");
     const reg = await navigator.serviceWorker.ready;
     const existing = await reg.pushManager.getSubscription();
 
@@ -77,30 +76,32 @@ export function usePushSubscription(): UsePushSubscriptionResult {
       setState("subscribed");
     } else {
       setEndpoint(null);
-      setState(perm === "granted" ? "default" : "default");
+      setState("default");
     }
   }, []);
 
   useEffect(() => {
-    void sync();
+    void sync().catch((e: Error) => {
+      setError(e.message);
+      setState(Notification.permission === "denied" ? "denied" : "default");
+    });
   }, [sync]);
 
-  const enable = useCallback(async () => {
+  const enable = useCallback<UsePushSubscriptionResult["enable"]>(async () => {
     setError(null);
-    if (!VAPID_PUBLIC_KEY) {
-      setError(t`VITE_VAPID_PUBLIC_KEY chưa cấu hình`);
-      return;
-    }
     try {
       const support = detectSupport();
       if (support !== "supported") {
         setState(support);
-        return;
+        throw new Error(t`Thiết bị này chưa thể bật thông báo đẩy`);
       }
-      const perm = await Notification.requestPermission();
+      if (!VAPID_PUBLIC_KEY) throw new Error(t`VITE_VAPID_PUBLIC_KEY chưa cấu hình`);
+      const perm = Notification.permission === "default"
+        ? await Notification.requestPermission()
+        : Notification.permission;
       if (perm !== "granted") {
         setState(perm === "denied" ? "denied" : "default");
-        return;
+        throw new Error(t`Bạn chưa cấp quyền thông báo`);
       }
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.subscribe({
@@ -129,8 +130,11 @@ export function usePushSubscription(): UsePushSubscriptionResult {
       });
       setEndpoint(sub.endpoint);
       setState("subscribed");
+      return { ok: true };
     } catch (e) {
-      setError((e as Error).message);
+      const error = e instanceof Error ? e.message : t`Không đăng ký được thông báo`;
+      setError(error);
+      return { ok: false, error };
     }
   }, []);
 
@@ -157,24 +161,24 @@ export function usePushSubscription(): UsePushSubscriptionResult {
 
 function detectSupport(): "supported" | "unsupported" | "ios-not-standalone" {
   if (typeof window === "undefined") return "unsupported";
-  if (!("serviceWorker" in navigator)) return "unsupported";
-  if (!("PushManager" in window)) return "unsupported";
-  if (!("Notification" in window)) return "unsupported";
 
   // iOS detection: Web Push only works when launched from a home-
   // screen icon (PWA standalone mode), and only from iOS 16.4+.
-  // Detection uses standalone matchMedia + Safari-specific
-  // navigator.standalone — no UA sniff.
+  // iPadOS may use a desktop user agent.
   const isIOS =
-    /iPad|iPhone|iPod/.test(navigator.userAgent) && !("MSStream" in window);
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (isIOS) {
     const isStandalone =
       ("standalone" in navigator &&
         (navigator as unknown as { standalone?: boolean }).standalone ===
           true) ||
-      window.matchMedia("(display-mode: standalone)").matches;
+      window.matchMedia?.("(display-mode: standalone)").matches;
     if (!isStandalone) return "ios-not-standalone";
   }
+  if (!("serviceWorker" in navigator)) return "unsupported";
+  if (!("PushManager" in window)) return "unsupported";
+  if (!("Notification" in window)) return "unsupported";
   return "supported";
 }
 

@@ -746,8 +746,8 @@ function PushNotifyCard({
 
   async function handleEnable() {
     setShowPrePrompt(false);
-    await push.enable();
-    if (push.error) return;
+    const result = await push.enable();
+    if (!result.ok) return;
     // Only flip the DB toggle if browser-level subscribe succeeded —
     // otherwise the cron has no endpoint to push to.
     updatePref.mutate(true);

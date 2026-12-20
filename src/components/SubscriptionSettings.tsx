@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { SectionCard } from "@/components/SectionCard";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
 import { useToast } from "@/components/Toast";
 import {
@@ -46,16 +47,19 @@ const TYPE_OPTIONS: { value: SubEventType; label: string }[] = lazyMessages([
   { value: "custom", label: msg`Sự kiện tuỳ chỉnh` },
 ]) as unknown as { value: SubEventType; label: string }[];
 
+const FOOTER_LINK = "px-0 text-sm font-normal";
+
 interface Props {
   clanId: string;
+  variant?: "calendar" | "home";
 }
 
 /**
  * Full editor for the user's clan-scope subscription: channels, event
- * types, lead days, on/off toggle, and a delete button. Lives on the
- * Events page so members can self-serve their notification prefs.
+ * types, lead days, on/off toggle, and a delete button.
  */
-export function SubscriptionSettings({ clanId }: Props) {
+export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
+  const isHome = variant === "home";
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const qc = useQueryClient();
@@ -143,171 +147,214 @@ export function SubscriptionSettings({ clanId }: Props) {
       toast.error(t`Không huỷ được`, { description: (e as Error).message }),
   });
 
-  if (!userId) return null;
+  if (!userId || (isHome && subs === undefined)) return null;
 
   const hasValid =
     types.length > 0 && channels.length > 0 && leadDays.length > 0;
 
-  return (
+  const manageActions = current && (
     <>
-      <CardContent className="space-y-4">
-        {current && (
-          <div className="flex items-center gap-3 flex-wrap">
-            <span
-              className={`text-sm font-medium ${
-                current.is_enabled ? "text-primary" : "text-muted-foreground"
-              }`}
-            >
-              {current.is_enabled
-                ? t`Đang theo dõi sự kiện dòng họ`
-                : t`Đã tạm tắt theo dõi`}
-            </span>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={toggleM.isPending}
-              onClick={() => toggleM.mutate(!current.is_enabled)}
-            >
-              {current.is_enabled ? (
-                <>
-                  <IconBellOff className="h-4 w-4 mr-1.5" />
-                  {t`Tạm tắt`}
-                </>
-              ) : (
-                <>
-                  <IconBell className="h-4 w-4 mr-1.5" />
-                  {t`Bật lại`}
-                </>
-              )}
-            </Button>
-            <Button
-              size="sm"
-              variant="destructive-outline"
-              disabled={deleteM.isPending}
-              onClick={async () => {
-                const ok = await confirm({
-                  title: t`Huỷ theo dõi sự kiện dòng họ này?`,
-                  description: t`Bạn sẽ không nhận email nhắc nữa.`,
-                  confirmLabel: t`Huỷ theo dõi`,
-                  destructive: true,
-                });
-                if (ok) deleteM.mutate();
-              }}
-            >
-              <IconTrash className="h-4 w-4 mr-1" />
-              {t`Huỷ theo dõi`}
-            </Button>
-          </div>
+      <Button
+        size="sm"
+        type="button"
+        variant={isHome ? "link" : "outline"}
+        className={isHome ? FOOTER_LINK : undefined}
+        disabled={toggleM.isPending}
+        onClick={() => toggleM.mutate(!current.is_enabled)}
+      >
+        {current.is_enabled ? (
+          <>
+            {!isHome && <IconBellOff className="h-4 w-4 mr-1.5" />}
+            {t`Tạm tắt`}
+          </>
+        ) : (
+          <>
+            {!isHome && <IconBell className="h-4 w-4 mr-1.5" />}
+            {t`Bật lại`}
+          </>
         )}
+      </Button>
+      <Button
+        size="sm"
+        type="button"
+        variant={isHome ? "link" : "destructive-outline"}
+        className={isHome ? FOOTER_LINK : undefined}
+        disabled={deleteM.isPending}
+        onClick={async () => {
+          const ok = await confirm({
+            title: t`Huỷ theo dõi sự kiện dòng họ này?`,
+            description: t`Bạn sẽ không nhận email nhắc nữa.`,
+            confirmLabel: t`Huỷ theo dõi`,
+            destructive: true,
+          });
+          if (ok) deleteM.mutate();
+        }}
+      >
+        {!isHome && <IconTrash className="h-4 w-4 mr-1" />}
+        {t`Huỷ theo dõi`}
+      </Button>
+    </>
+  );
 
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">{t`Loại sự kiện`}</legend>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            {TYPE_OPTIONS.map((opt) => (
-              <label
-                key={opt.value}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  checked={types.includes(opt.value)}
-                  onChange={(e) =>
-                    setTypes((prev) =>
-                      e.target.checked
-                        ? [...prev, opt.value]
-                        : prev.filter((t) => t !== opt.value),
-                    )
-                  }
-                  className="h-5 w-5 accent-primary shrink-0"
-                />
-                {opt.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+  const fields = (
+    <CardContent className={isHome ? "space-y-4 p-0 sm:p-0" : "space-y-4"}>
+      {isHome && (
+        <p className="text-sm text-muted-foreground">
+          {t`Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
+        </p>
+      )}
+      {current && (
+        <div className="flex items-center gap-3 flex-wrap">
+          <span
+            className={`text-sm font-medium ${
+              current.is_enabled ? "text-primary" : "text-muted-foreground"
+            }`}
+          >
+            {current.is_enabled
+              ? t`Đang theo dõi sự kiện dòng họ`
+              : t`Đã tạm tắt theo dõi`}
+          </span>
+          {!isHome && manageActions}
+        </div>
+      )}
 
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">{t`Báo trước`}</legend>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            {LEAD_OPTIONS.map((opt) => (
-              <label
-                key={opt.value}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  checked={leadDays.includes(opt.value)}
-                  onChange={(e) =>
-                    setLeadDays((prev) =>
-                      e.target.checked
-                        ? [...prev, opt.value]
-                        : prev.filter((d) => d !== opt.value),
-                    )
-                  }
-                  className="h-5 w-5 accent-primary shrink-0"
-                />
-                {opt.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">{t`Kênh nhận`}</legend>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            <label className="flex items-center gap-2 cursor-pointer text-sm">
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium">{t`Loại sự kiện`}</legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {TYPE_OPTIONS.map((opt) => (
+            <label
+              key={opt.value}
+              className="flex items-center gap-2 cursor-pointer text-sm"
+            >
               <input
                 type="checkbox"
-                checked={channels.includes("email")}
+                checked={types.includes(opt.value)}
                 onChange={(e) =>
-                  setChannels((prev) =>
+                  setTypes((prev) =>
                     e.target.checked
-                      ? Array.from(new Set([...prev, "email" as SubChannel]))
-                      : prev.filter((c) => c !== "email"),
+                      ? [...prev, opt.value]
+                      : prev.filter((t) => t !== opt.value),
                   )
                 }
                 className="h-5 w-5 accent-primary shrink-0"
               />
-              Email
+              {opt.label}
             </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium">{t`Báo trước`}</legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {LEAD_OPTIONS.map((opt) => (
             <label
-              className="flex items-center gap-2 cursor-not-allowed text-sm text-muted-foreground"
-              title={t`SMS sẽ thêm sau`}
+              key={opt.value}
+              className="flex items-center gap-2 cursor-pointer text-sm"
             >
               <input
                 type="checkbox"
-                disabled
-                checked={false}
-                className="h-5 w-5 shrink-0"
+                checked={leadDays.includes(opt.value)}
+                onChange={(e) =>
+                  setLeadDays((prev) =>
+                    e.target.checked
+                      ? [...prev, opt.value]
+                      : prev.filter((d) => d !== opt.value),
+                  )
+                }
+                className="h-5 w-5 accent-primary shrink-0"
               />
-              {t`SMS (sắp có)`}
+              {opt.label}
             </label>
-          </div>
-        </fieldset>
+          ))}
+        </div>
+      </fieldset>
 
-        {saveM.error && (
-          <Alert variant="destructive">
-            <AlertDescription>
-              {(saveM.error as Error).message}
-            </AlertDescription>
-          </Alert>
-        )}
-      </CardContent>
-      <CardFooter className="justify-end">
-        <Button
-          disabled={!hasValid || saveM.isPending}
-          onClick={() => saveM.mutate()}
-        >
-          <IconCheck className="h-4 w-4 mr-1.5" />
-          {current
-            ? saveM.isPending
-              ? t`Đang lưu…`
-              : t`Lưu thay đổi`
-            : saveM.isPending
-              ? t`Đang bật…`
-              : t`Bật theo dõi`}
-        </Button>
-      </CardFooter>
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium">{t`Kênh nhận`}</legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <label className="flex items-center gap-2 cursor-pointer text-sm">
+            <input
+              type="checkbox"
+              checked={channels.includes("email")}
+              onChange={(e) =>
+                setChannels((prev) =>
+                  e.target.checked
+                    ? Array.from(new Set([...prev, "email" as SubChannel]))
+                    : prev.filter((c) => c !== "email"),
+                )
+              }
+              className="h-5 w-5 accent-primary shrink-0"
+            />
+            Email
+          </label>
+          <label
+            className="flex items-center gap-2 cursor-not-allowed text-sm text-muted-foreground"
+            title={t`SMS sẽ thêm sau`}
+          >
+            <input
+              type="checkbox"
+              disabled
+              checked={false}
+              className="h-5 w-5 shrink-0"
+            />
+            {t`SMS (sắp có)`}
+          </label>
+        </div>
+      </fieldset>
+
+      {saveM.error && (
+        <Alert variant="destructive">
+          <AlertDescription>
+            {(saveM.error as Error).message}
+          </AlertDescription>
+        </Alert>
+      )}
+    </CardContent>
+  );
+
+  const saveAction = (
+    <Button
+      type="button"
+      variant={isHome ? "link" : "default"}
+      className={isHome ? FOOTER_LINK : undefined}
+      disabled={!hasValid || saveM.isPending}
+      onClick={() => saveM.mutate()}
+    >
+      {!isHome && <IconCheck className="h-4 w-4 mr-1.5" />}
+      {current
+        ? saveM.isPending
+          ? t`Đang lưu…`
+          : t`Lưu thay đổi`
+        : saveM.isPending
+          ? t`Đang bật…`
+          : t`Bật theo dõi`}
+    </Button>
+  );
+
+  if (isHome) {
+    return (
+      <SectionCard
+        id={`home:follow:${clanId}:${userId}`}
+        icon={<IconBell />}
+        title={t`Theo dõi sự kiện`}
+        defaultOpen={!current}
+        footer={
+          <>
+            {manageActions}
+            {saveAction}
+          </>
+        }
+      >
+        {fields}
+      </SectionCard>
+    );
+  }
+
+  return (
+    <>
+      {fields}
+      <CardFooter className="justify-end">{saveAction}</CardFooter>
       <BranchSubsSection clanId={clanId} />
     </>
   );

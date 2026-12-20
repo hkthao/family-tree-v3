@@ -7,6 +7,7 @@ import App from "./App";
 import { activateLocale, detectLocale } from "./lib/i18n";
 import { I18nRoot } from "./lib/i18n/I18nRoot";
 import { initAnalytics } from "./lib/analytics";
+import { isReloadingForUpdate, reloadOnStaleChunk } from "./lib/chunkReload";
 import { initPwa } from "./lib/pwa";
 import { hasSignedUrls, persister, queryClient } from "./lib/queryClient";
 import { isStaticCustomsQuery } from "./lib/queries/customs";
@@ -18,6 +19,7 @@ import "./index.css";
 import { t } from "@lingui/core/macro";
 // Sentry first — captures any error in subsequent boot steps too.
 initSentry();
+reloadOnStaleChunk();
 initTheme();
 initThemes();
 initPwa();
@@ -38,7 +40,8 @@ function render() {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <Sentry.ErrorBoundary
-        fallback={
+        // Đang tự tải lại để lấy bản mới thì không nháy màn báo lỗi.
+        fallback={() => (isReloadingForUpdate() ? <></> : (
           <div
             role="alert"
             style={{
@@ -82,7 +85,7 @@ function render() {
               </button>
             </div>
           </div>
-        }
+        ))}
       >
         <PersistQueryClientProvider
           client={queryClient}

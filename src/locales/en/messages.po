@@ -1375,6 +1375,10 @@ msgstr "1 month"
 msgid "1 tuần"
 msgstr "1 week"
 
+#: src/components/ReminderCard.tsx
+msgid "1. Bấm nút Chia sẻ của Safari (hình ô vuông có mũi tên đi lên)."
+msgstr ""
+
 #: src/pages/clan/GoodDays.tsx
 msgid "1. Bạn muốn xem ngày cho việc gì?"
 msgstr "1. What do you want to check a day for?"
@@ -1403,6 +1407,10 @@ msgstr "14 days before"
 #: src/components/Tree3DView.tsx
 msgid "2 ngón để phóng to / thu nhỏ và di chuyển"
 msgstr "2 fingers to zoom and move"
+
+#: src/components/ReminderCard.tsx
+msgid "2. Chọn “Thêm vào Màn hình chính”."
+msgstr ""
 
 #: src/pages/clan/Kinship.tsx
 msgid "2. Chọn người thứ hai (B)"
@@ -1433,6 +1441,10 @@ msgstr "3 days before"
 #: src/pages/clan/ShareHub.tsx
 msgid "3 tháng"
 msgstr "3 months"
+
+#: src/components/ReminderCard.tsx
+msgid "3. Mở Dòng Họ Việt bằng biểu tượng vừa thêm, rồi bật nhắc."
+msgstr ""
 
 #: src/pages/clan/Import.tsx
 msgid "3. Xem trước (10 dòng đầu)"
@@ -1596,9 +1608,6 @@ msgstr ""
 msgid "Âm thanh"
 msgstr "Audio"
 
-#: src/components/EnablePushPrompt.tsx
-#: src/components/EnablePushPrompt.tsx
-#: src/components/EnablePushPrompt.tsx
 #: src/features/community-tree/ModerationPanel.tsx
 #: src/features/community-tree/PersonComments.tsx
 #: src/pages/clan/Memories.tsx
@@ -2099,6 +2108,10 @@ msgstr "Tap 'Add' to record the first resting place."
 msgid "Bấm \"+\" ở góc dưới bên trái ô chat (hoặc gõ \"/\"), chọn Connectors rồi bật kết nối vừa thêm."
 msgstr "Click \"+\" at the bottom left of the chat box (or type \"/\"), choose Connectors, then turn on the connector you added."
 
+#: src/components/ReminderCard.tsx
+msgid "Bấm “Bật nhắc trên máy này”. Khi máy hỏi, chọn “Cho phép”."
+msgstr ""
+
 #: src/pages/clan/Inlaws.tsx
 msgid "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
 msgstr "Tap “New request” to send an invite code or to send a request straight to a public clan."
@@ -2227,10 +2240,6 @@ msgstr "Tap + to add the first milestone, or pick from the clan's data in the ad
 #: src/components/InstallAppButton.tsx
 msgid "Bấm nút Chia sẻ ở thanh dưới Safari (biểu tượng ☐ có mũi tên lên), kéo xuống chọn \"Thêm vào Màn hình Chính\". App sẽ mở như ứng dụng riêng, không có thanh URL."
 msgstr "Tap the Share button at the bottom of Safari (the ☐ icon with an arrow pointing up), then scroll down and choose \"Add to Home Screen\". The app will open like a standalone app, without the URL bar."
-
-#: src/components/EnablePushPrompt.tsx
-msgid "Bấm nút Chia sẻ trong Safari → \"Thêm vào Màn hình chính\", rồi mở app từ biểu tượng để bật nhắc giỗ, sinh nhật."
-msgstr "Tap the Share button in Safari → \"Add to Home Screen\", then open the app from its icon to turn on death-anniversary and birthday reminders."
 
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "bấm Tải ảnh rồi đăng lên Facebook như đăng ảnh thường (Facebook không cho gắn ảnh qua nút chia sẻ nhanh)."
@@ -2361,6 +2370,10 @@ msgstr ""
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Bạn chỉ xem được cây, chưa thêm hoặc báo cáo được đến {0}."
 msgstr "You can view the tree, but adding records and reporting are restricted until {0}."
+
+#: src/hooks/usePushSubscription.ts
+msgid "Bạn chưa cấp quyền thông báo"
+msgstr ""
 
 #: src/components/community/MemoryForm.tsx
 msgid "Bạn chưa chọn ảnh"
@@ -2787,17 +2800,13 @@ msgstr "Turn back on"
 msgid "Bật linh vật"
 msgstr "Turn on the mascot"
 
+#: src/components/ReminderCard.tsx
+msgid "Bật nhắc trên máy này"
+msgstr ""
+
 #: src/components/SubscriptionSettings.tsx
 msgid "Bật theo dõi"
 msgstr "Turn on following"
-
-#: src/components/EnablePushPrompt.tsx
-msgid "Bật thông báo"
-msgstr "Turn on notifications"
-
-#: src/components/EnablePushPrompt.tsx
-msgid "Bật thông báo trên iPhone/iPad"
-msgstr "Turn on notifications on iPhone/iPad"
 
 #: src/pages/clan/Relations.tsx
 msgid "Bên"
@@ -4686,6 +4695,10 @@ msgstr "Pick father, mother, spouse and children from existing people."
 msgid "Chọn để xử lý hàng loạt"
 msgstr "Select for bulk actions"
 
+#: src/components/SubscriptionSettings.tsx
+msgid "Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
+msgstr ""
+
 #: src/features/community-tree/onboarding.ts
 msgid "Chọn dòng họ"
 msgstr "Select a clan"
@@ -4991,6 +5004,10 @@ msgstr "Choose the relationship to this person:"
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Chọn tất cả {0} dòng họ"
 msgstr "Select all {0} clans"
+
+#: src/components/ReminderCard.tsx
+msgid "Chọn tên của tôi"
+msgstr ""
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn tháng"
@@ -5973,6 +5990,10 @@ msgstr "Includes living people"
 msgid "Cổ trang hoàng tộc, quan võ"
 msgstr "Royal and court attire"
 
+#: src/components/ReminderCard.tsx
+msgid "Có vậy máy mới biết ông bà, tổ tiên của bạn là ai để nhắc ngày giỗ."
+msgstr ""
+
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaces.tsx
 msgid "Có vị trí"
@@ -6112,6 +6133,10 @@ msgstr "Also known as: {0}"
 
 #: src/pages/clan/TetCardList.tsx
 msgid "Còn hạn"
+msgstr ""
+
+#: src/components/ReminderCard.tsx
+msgid "Còn một bước nữa: hãy chọn tên của bạn trong cây gia phả."
 msgstr ""
 
 #: src/components/OtherParentPicker.tsx
@@ -6377,14 +6402,14 @@ msgstr "Rejected · suggested by {0}"
 msgid "Đã bật linh vật"
 msgstr "Mascot turned on"
 
+#: src/components/ReminderCard.tsx
+msgid "Đã bật nhắc trên máy này"
+msgstr ""
+
 #: src/components/SubscribeToggle.tsx
 #: src/components/SubscriptionSettings.tsx
 msgid "Đã bật theo dõi"
 msgstr "Following turned on"
-
-#: src/components/EnablePushPrompt.tsx
-msgid "Đã bật thông báo — bạn sẽ nhận nhắc giỗ, sinh nhật, sự kiện."
-msgstr "Notifications are on — you'll get death-anniversary, birthday and event reminders."
 
 #. placeholder {0}: i.person_name
 #: src/features/community-tree/ActivityFeed.tsx
@@ -8841,6 +8866,7 @@ msgstr "Requests I sent ({0})"
 #: src/components/NextStepCard.tsx
 #: src/components/NextStepCard.tsx
 #: src/components/onboarding/OnboardingCard.tsx
+#: src/components/ReminderCard.tsx
 #: src/components/UpdateBanner.tsx
 #: src/features/community-tree/CommunityOnboardingInvite.tsx
 #: src/pages/clan/Dashboard.tsx
@@ -12211,6 +12237,14 @@ msgstr "Printed as a book with a cover"
 msgid "Internet vào Việt Nam (1997)"
 msgstr "The internet arrives in Vietnam (1997)"
 
+#: src/components/ReminderCard.tsx
+msgid "iPhone cần thêm app ra màn hình chính thì mới nhắc được:"
+msgstr ""
+
+#: src/components/ReminderCard.tsx
+msgid "iPhone: vào Cài đặt → Thông báo → Dòng Họ Việt, rồi bật “Cho phép thông báo”."
+msgstr ""
+
 #: src/components/HistoricalClansSection.tsx
 msgid "Ít người nhất"
 msgstr "Fewest people"
@@ -12581,7 +12615,7 @@ msgstr "Could not apply"
 msgid "Không bắt buộc. Nếu bạn nhập thông tin ở đây,<0>tỉnh/thành sẽ được hiển thị trên Bản đồ</0> của dòng họ (chỉ thành viên dòng họ xem được). Không nhập thì người này sẽ không xuất hiện trên bản đồ."
 msgstr "Optional. If you enter information here, <0>the province / city will be shown on the clan's Map</0> (visible only to clan members). If you leave it empty, this person won't appear on the map."
 
-#: src/components/EnablePushPrompt.tsx
+#: src/components/ReminderCard.tsx
 msgid "Không bật được thông báo"
 msgstr "Could not turn on notifications"
 
@@ -12945,6 +12979,10 @@ msgstr "No unread notifications left."
 #: src/features/community-tree/api.ts
 msgid "Không dán liên kết trong bình luận. Hãy ghi nguồn bằng chữ (tên sách, bia mộ, lời kể của ai)."
 msgstr "Comments cannot contain links. Describe your source in words, such as a book title, gravestone, or someone’s account."
+
+#: src/hooks/usePushSubscription.ts
+msgid "Không đăng ký được thông báo"
+msgstr ""
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Không đặt được"
@@ -15156,6 +15194,18 @@ msgstr "Template: {0}"
 msgid "Máy chủ phản hồi chậm. Vui lòng thử lại."
 msgstr "The server is responding slowly. Please try again."
 
+#: src/components/ReminderCard.tsx
+msgid "Máy khác: bấm biểu tượng bên cạnh địa chỉ trang web, chọn Thông báo → Cho phép."
+msgstr ""
+
+#: src/components/ReminderCard.tsx
+msgid "Máy này đang chặn thông báo nên chưa nhắc được."
+msgstr ""
+
+#: src/components/ReminderCard.tsx
+msgid "Máy sẽ báo ngày giỗ ông bà, tổ tiên: trước 3 ngày và đúng ngày giỗ."
+msgstr ""
+
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Máy tính:"
 msgstr "Computer:"
@@ -15342,6 +15392,10 @@ msgstr "Reopen contributions (the link paused itself after receiving too many in
 #: src/components/TodayHubCard.tsx
 msgid "Mở lịch & xem chi tiết ngày này"
 msgstr "Open the calendar and see this day in detail"
+
+#: src/components/ReminderCard.tsx
+msgid "Mở lịch sự kiện"
+msgstr ""
 
 #: src/components/OpenLinkButton.tsx
 msgid "Mở link"
@@ -17287,13 +17341,13 @@ msgstr "Clan ancestral hall and family council; main ritual offerings and prayer
 msgid "Nhà Trần"
 msgstr "Trần dynasty"
 
-#: src/components/EnablePushPrompt.tsx
-msgid "Nhắc giỗ, sinh nhật, sự kiện ngay trên máy"
-msgstr "Anniversary, birthday and event reminders on this device"
-
 #: src/pages/Account.tsx
 msgid "Nhắc mùng 1 / rằm âm lịch"
 msgstr "1st / 15th lunar-month reminders"
+
+#: src/components/ReminderCard.tsx
+msgid "Nhắc ngày giỗ"
+msgstr ""
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nhắc tảo mộ / chạp họ"
@@ -20958,6 +21012,8 @@ msgstr "Follow by branch"
 msgid "Theo dõi riêng theo chi"
 msgstr "Follow separately by branch"
 
+#: src/components/HomeCustomizeDrawer.tsx
+#: src/components/SubscriptionSettings.tsx
 #: src/pages/clan/Events.tsx
 msgid "Theo dõi sự kiện"
 msgstr "Follow events"
@@ -21055,6 +21111,10 @@ msgstr "This device doesn't support 3D. Add photos to the room to view them as a
 #: src/pages/clan/BacThang.tsx
 msgid "Thiết bị này chưa hỗ trợ chia sẻ trực tiếp — gửi hình bạn vừa tải."
 msgstr "This device can't share directly — send the image you just downloaded."
+
+#: src/hooks/usePushSubscription.ts
+msgid "Thiết bị này chưa thể bật thông báo đẩy"
+msgstr ""
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Thiết bị/trình duyệt này không hỗ trợ ghi âm."
@@ -23000,6 +23060,10 @@ msgstr "This browser doesn't support geolocation"
 #: src/components/CheckUpdateButton.tsx
 msgid "Trình duyệt không hỗ trợ kiểm tra cập nhật"
 msgstr "This browser doesn't support checking for updates"
+
+#: src/components/ReminderCard.tsx
+msgid "Trình duyệt này không gửi được lời nhắc. Bạn mở Lịch để xem ngày giỗ sắp tới."
+msgstr ""
 
 #: src/pages/Account.tsx
 msgid "Trình duyệt này không hỗ trợ thông báo đẩy. Hãy dùng Xuất lịch (.ics) ở trang Sự kiện để nhận nhắc qua lịch điện thoại quen thuộc."

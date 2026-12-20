@@ -42,10 +42,11 @@ import { MyProfileCard } from "@/components/MyProfileCard";
 import { FamilyPhotoCard } from "@/components/mosaic/FamilyPhotoCard";
 import { SectionCard } from "@/components/SectionCard";
 import { PageHeader } from "@/components/PageHeader";
-import { EnablePushPrompt } from "@/components/EnablePushPrompt";
+import { ReminderCard } from "@/components/ReminderCard";
 import { MapOverviewCard } from "@/components/MapOverviewCard";
 import { TimelineOverviewCard } from "@/components/TimelineOverviewCard";
 import { RecentActivityPanel } from "@/components/RecentActivityPanel";
+import { SubscriptionSettings } from "@/components/SubscriptionSettings";
 import { TodayHubCard } from "@/components/TodayHubCard";
 import { QuizHomeCard } from "@/components/quiz/QuizHomeCard";
 import { TrackedCard } from "@/components/home/TrackedCard";
@@ -401,10 +402,8 @@ export default function Dashboard() {
         </section>
       )}
 
-      {/* Mọi lời nhắc gom một chỗ, ngay dưới lối tắt, cùng một dáng thẻ. */}
       {tree && tree.persons.length > 0 && isMember && (
         <div className="space-y-3 empty:hidden">
-          <EnablePushPrompt />
           {show("nextstep") && (
             <TrackedCard card="nextstep"><NextStepCard clanId={clan.id} input={nextStepInput} /></TrackedCard>
           )}
@@ -446,11 +445,21 @@ export default function Dashboard() {
         </section>
       )}
 
+      {userId && isMember && tree && tree.persons.length > 0 && (
+        <ReminderCard clanId={clan.id} userId={userId} />
+      )}
+
       {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
           âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
       {tree && tree.persons.length > 0 && show("today") && (
         <TrackedCard card="today">
           <TodayHubCard clanId={clan.id} events={cardEvents} part="events" />
+        </TrackedCard>
+      )}
+
+      {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
+        <TrackedCard card="follow">
+          <SubscriptionSettings key={`${clan.id}:${userId}`} clanId={clan.id} variant="home" />
         </TrackedCard>
       )}
 

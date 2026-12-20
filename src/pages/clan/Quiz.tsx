@@ -90,15 +90,15 @@ export default function Quiz() {
                 {playable ? (
                   <>
                     <p className="text-sm">{t`${weekly.length} câu, mỗi câu có đếm giờ. Trả lời nhanh được thêm điểm, chỉ lượt đầu trong tuần được tính.`}</p>
-                    <div className="flex flex-wrap items-center gap-2 text-sm">
-                      <span className="text-muted-foreground">{t`Xưng hô theo miền`}</span>
+                    <div className="grid grid-cols-3 gap-2 text-sm sm:flex sm:items-center">
+                      <span className="col-span-3 text-muted-foreground">{t`Xưng hô theo miền`}</span>
                       {([["bac", t`Bắc`], ["trung", t`Trung`], ["nam", t`Nam`]] as const).map(([v, label]) => (
                         <Button key={v} size="sm" variant={region === v ? "default" : "outline"} onClick={() => { setRegion(v); localStorage.setItem(REGION_KEY, v); }}>
                           {label}
                         </Button>
                       ))}
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                       {!saved && <Button onClick={() => start(false)}>{t`Chơi ngay`}</Button>}
                       <Button variant="outline" onClick={() => start(true)}>{t`Chơi luyện (không đếm giờ)`}</Button>
                       <Button variant="outline" onClick={() => void shareInvite(clan.name, weekly.find((q) => q.safe), url, weekly.length)}>
@@ -112,9 +112,9 @@ export default function Quiz() {
                 )}
                 <div className="space-y-1.5 border-t pt-3">
                   <p className="text-sm text-muted-foreground">{t`Luyện theo mảng (${available.size}/${QUIZ_DOMAINS.length} mảng đã có dữ liệu)`}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                     {QUIZ_DOMAINS.map((d) => (
-                      <Button key={d} size="sm" variant="outline" disabled={!available.has(d)} onClick={() => start(true, d)}>
+                      <Button key={d} size="sm" variant="outline" className="px-1 text-[13px] sm:text-sm" disabled={!available.has(d)} onClick={() => start(true, d)}>
                         {domainLabel(d)}
                       </Button>
                     ))}

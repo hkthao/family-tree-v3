@@ -12,6 +12,8 @@ function cardLabel(k: HomeCardKey): string {
   switch (k) {
     case "today":
       return t`Lịch hôm nay`;
+    case "follow":
+      return t`Theo dõi sự kiện`;
     case "quiz":
       return t`Đố vui dòng họ`;
     case "community":
