@@ -377,9 +377,9 @@ export function greetingsFor(
 export function audienceFromTerm(term: string): GreetingAudience | null {
   const w = term.trim().toLowerCase();
   if (!w || w === "—") return null;
-  if (/^(ông|bà|cụ|kỵ)/.test(w)) return "ong_ba";
+  if (/^(ông|bà|cụ|kỵ|tổ)/.test(w)) return "ong_ba";
   if (/^(cha|mẹ|bố|ba|má)(\s|$)/.test(w)) return "cha_me";
-  if (/^(chú|bác|cô|cậu|dì|thím|mợ)/.test(w)) return "co_di_chu_bac";
+  if (/^(chú|bác|cô|cậu|dì|thím|mợ|dượng)/.test(w)) return "co_di_chu_bac";
   if (/^(anh|chị|em)/.test(w)) return "anh_chi_em";
   if (/^(con|cháu|chắt|chút)/.test(w)) return "nho_tuoi";
   return null;

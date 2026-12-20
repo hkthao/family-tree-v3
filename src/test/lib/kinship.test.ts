@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  computeKinship,
-  type KinshipPerson,
-} from "@/lib/kinship";
+import { computeKinship, type KinshipPerson } from "@/lib/kinship";
 
 /**
  * Build a small fixture clan. IDs are mnemonic:
@@ -27,7 +24,14 @@ function buildClan(): Map<string, KinshipPerson> {
     birth_year: number | null,
     father_id: string | null,
     mother_id: string | null,
-  ): KinshipPerson => ({ id, full_name, gender, birth_year, father_id, mother_id });
+  ): KinshipPerson => ({
+    id,
+    full_name,
+    gender,
+    birth_year,
+    father_id,
+    mother_id,
+  });
 
   const arr: KinshipPerson[] = [
     p("ON", "Ông nội", "M", 1920, null, null),
@@ -204,5 +208,136 @@ describe("computeKinship — edges", () => {
     partial.set("F", { ...fatherNoYear, birth_year: null });
     const r = computeKinship("ME", "BR_F_OLDER", partial);
     expect(r.aCallsB).toBe("bác/chú");
+  });
+});
+
+describe("computeKinship — nhiều đời, hai chi", () => {
+  type Extra = Partial<KinshipPerson>;
+  const m = new Map<string, KinshipPerson>();
+  const p = (
+    id: string,
+    gender: "M" | "F",
+    year: number,
+    father_id: string | null = null,
+    extra: Extra = {},
+  ) =>
+    m.set(id, {
+      id,
+      full_name: id,
+      gender,
+      birth_year: year,
+      father_id,
+      mother_id: null,
+      ...extra,
+    });
+  p("to", "M", 1880);
+  p("ong", "M", 1900, "to");
+  p("ongEm", "M", 1905, "to");
+  p("baCo", "F", 1910, "to");
+  p("bo", "M", 1930, "ong");
+  p("chuRuot", "M", 1935, "ong");
+  p("conChu", "M", 1955, "chuRuot");
+  p("chuHo", "M", 1925, "ongEm"); // chi dưới nhưng nhiều tuổi hơn bố
+  p("toi", "M", 1960, "bo");
+  p("con", "M", 1990, "toi");
+  let prev = "to";
+  for (let i = 1; i <= 12; i++) {
+    p(`d${i}`, "M", 1880 + i * 25, prev);
+    prev = `d${i}`;
+  }
+  const terms = (a: string, b: string) => {
+    const r = computeKinship(a, b, m);
+    return [r.aCallsB, r.bCallsA];
+  };
+
+  it("em của ông nội là ông chú / bà cô, không phải ông bà nội", () => {
+    expect(terms("toi", "ongEm")).toEqual(["ông chú", "cháu trai"]);
+    expect(terms("toi", "baCo")).toEqual(["bà cô", "cháu trai"]);
+    expect(terms("ongEm", "toi")).toEqual(["cháu trai", "ông chú"]);
+  });
+
+  it("con của chú là em dù nhiều tuổi hơn (trọng chi)", () => {
+    expect(terms("toi", "conChu")).toEqual(["em trai họ", "anh họ"]);
+  });
+
+  it("anh em họ của bố: chú họ theo chi, không theo tuổi", () => {
+    expect(terms("toi", "chuHo")).toEqual(["chú họ", "cháu trai họ"]);
+    expect(terms("con", "chuHo")).toEqual(["ông chú họ", "cháu trai họ"]);
+    expect(computeKinship("toi", "chuHo", m).reason).toContain("tạm tính");
+  });
+
+  it("thứ tự con trong nhà thắng năm sinh", () => {
+    const n = new Map(m);
+    n.set("ong", { ...m.get("ong")!, birth_order: 2 });
+    n.set("ongEm", { ...m.get("ongEm")!, birth_order: 1 });
+    expect(computeKinship("toi", "ongEm", n).aCallsB).toBe("ông bác");
+  });
+
+  it("tổ tiên xa hơn 8 đời vẫn nhận ra", () => {
+    expect(terms("d3", "to")).toEqual(["cụ ông", "chắt trai"]);
+    expect(terms("d12", "to")).toEqual([
+      "tổ đời trên thứ 12",
+      "cháu đời thứ 12",
+    ]);
+  });
+});
+
+describe("computeKinship — qua hôn nhân", () => {
+  const m = new Map<string, KinshipPerson>();
+  const p = (
+    id: string,
+    gender: "M" | "F",
+    year: number,
+    father_id: string | null = null,
+    spouse_ids: string[] = [],
+  ) =>
+    m.set(id, {
+      id,
+      full_name: id,
+      gender,
+      birth_year: year,
+      father_id,
+      mother_id: null,
+      spouse_ids,
+    });
+  p("ong", "M", 1900);
+  p("bo", "M", 1930, "ong", ["me"]);
+  p("me", "F", 1932, null, ["bo"]);
+  p("chu", "M", 1935, "ong", ["thim"]);
+  p("thim", "F", 1938, null, ["chu"]);
+  p("toi", "M", 1960, "bo", ["vo"]);
+  p("vo", "F", 1962, null, ["toi"]);
+  p("em", "F", 1965, "bo", ["emRe"]);
+  p("emRe", "M", 1960, null, ["em"]);
+  p("conChu", "M", 1955, "chu", ["vanBe"]);
+  p("vanBe", "F", 1958, null, ["conChu"]);
+  const terms = (a: string, b: string) => {
+    const r = computeKinship(a, b, m);
+    return [r.aCallsB, r.bCallsA];
+  };
+
+  it("vợ chồng", () => {
+    expect(terms("toi", "vo")).toEqual(["vợ", "chồng"]);
+  });
+
+  it("vợ của chú là thím, em rể theo vai em gái", () => {
+    expect(terms("toi", "thim")).toEqual(["thím", "cháu trai"]);
+    expect(terms("toi", "emRe")).toEqual(["em rể", "anh vợ"]);
+    expect(terms("toi", "vanBe")).toEqual(["em dâu họ", "anh họ"]);
+  });
+
+  it("dâu gọi theo chồng", () => {
+    expect(terms("vo", "bo")).toEqual(["cha chồng", "con dâu"]);
+    expect(terms("vo", "chu")).toEqual(["chú", "cháu dâu"]);
+  });
+
+  it("cả hai đều là dâu / rể", () => {
+    expect(terms("vo", "thim")).toEqual(["thím", "cháu dâu"]);
+    expect(terms("vo", "emRe")).toEqual(["em rể", "chị dâu"]);
+  });
+
+  it("người ngoài vẫn không liên hệ", () => {
+    p("la", "M", 1970);
+    expect(computeKinship("toi", "la", m).kind).toBe("unrelated");
   });
 });

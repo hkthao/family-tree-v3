@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { supabase as defaultClient } from "@/lib/supabase";
 import type { Database } from "@/lib/database.types";
-import type { KinshipPerson } from "@/lib/kinship";
+import { spouseIndex, type KinshipPerson } from "@/lib/kinship";
 
 /** Thêm đời để hiện kèm tên; computeKinship không dùng tới. */
 export type KinshipIndexPerson = KinshipPerson & { generation?: number | null };
@@ -28,7 +28,7 @@ export async function getKinshipIndex(
   const [pq, fq] = await Promise.all([
     client
       .from("persons")
-      .select("id, full_name, gender, birth_date, birth_family_id, generation")
+      .select("id, full_name, gender, birth_date, birth_family_id, birth_order, generation")
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .order("full_name", { ascending: true })
@@ -49,6 +49,7 @@ export async function getKinshipIndex(
     gender: "M" | "F";
     birth_date: string | null;
     birth_family_id: string | null;
+    birth_order: number | null;
     generation: number | null;
   }[];
   const families = (fq.data ?? []) as {
@@ -59,6 +60,8 @@ export async function getKinshipIndex(
 
   const familyById = new Map(families.map((f) => [f.id, f]));
 
+  const spouses = spouseIndex(families);
+
   const ordered: KinshipIndexPerson[] = rawPersons.map((p) => {
     const fam = p.birth_family_id ? familyById.get(p.birth_family_id) : null;
     return {
@@ -66,8 +69,10 @@ export async function getKinshipIndex(
       full_name: p.full_name,
       gender: p.gender,
       birth_year: p.birth_date ? Number(p.birth_date.slice(0, 4)) : null,
+      birth_order: p.birth_order,
       father_id: fam?.husband_id ?? null,
       mother_id: fam?.wife_id ?? null,
+      spouse_ids: spouses.get(p.id),
       generation: p.generation,
     };
   });

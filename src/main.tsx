@@ -126,7 +126,9 @@ function render() {
             //     dehydrateOptions) vì dữ liệu tĩnh, đã có cache HTTP.
             // v12: dữ liệu trang dòng họ / link chia sẻ có URL ảnh ký 1h mà cache bền giữ 24h → mở lại sau 1 giờ ảnh vỡ
             //     (InvalidJWT). Bust để bỏ bản cũ; từ nay các truy vấn này KHÔNG lưu bền (hasSignedUrls) và hết hạn sau 30 phút.
-            buster: "v12",
+            // v13: chỉ mục xưng hô (kinship-index) thêm spouse_ids + birth_order. Cache cũ thiếu vợ / chồng nên dâu rể
+            //     vẫn báo "không tìm thấy liên hệ".
+            buster: "v13",
             dehydrateOptions: {
               shouldDehydrateQuery: (q) =>
                 q.state.status === "success" &&

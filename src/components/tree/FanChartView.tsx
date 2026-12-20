@@ -8,9 +8,10 @@ import {
 } from "@/components/tree/TreeControls";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
-import { computeKinship, type KinshipPerson } from "@/lib/kinship";
+import { computeKinship, spouseIndex, type KinshipPerson } from "@/lib/kinship";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { yearOfDate } from "@/lib/genealogy/analysis";
+import { termWithRegions } from "@/lib/kinshipRegion";
 import type { TreeData } from "@/lib/queries/tree";
 import { readableTextOn, type CardColors } from "@/lib/tree/cardColors";
 import { paternalTreeData } from "@/lib/tree/paternal";
@@ -136,6 +137,7 @@ export function FanChartView({
   // Để tooltip nói luôn xưng hô giữa người làm tâm và người đang rê chuột. Tính trên cả dòng họ, không chỉ phần đang vẽ.
   const kin = useMemo(() => {
     const families = new Map(data.families.map((f) => [f.id, f]));
+    const spouses = spouseIndex(data.families);
     return new Map<string, KinshipPerson>(
       data.persons.map((p) => {
         const f = p.birth_family_id ? families.get(p.birth_family_id) : null;
@@ -146,8 +148,10 @@ export function FanChartView({
             full_name: p.full_name,
             gender: p.gender,
             birth_year: yearOfDate(p.birth_date),
+            birth_order: p.birth_order,
             father_id: f?.husband_id ?? null,
             mother_id: f?.wife_id ?? null,
+            spouse_ids: spouses.get(p.id),
           },
         ];
       }),
@@ -315,9 +319,16 @@ export function FanChartView({
     if (id && center && id !== center.id) {
       const { aCallsB, bCallsA } = computeKinship(center.id, id, kin);
       const name = center.full_name;
-      // "—": không có tổ tiên chung trong gia phả (vd dâu / rể), thì thôi không ghi.
-      if (aCallsB !== "—") lines.push(t`${name} gọi là: ${aCallsB}`);
-      if (bCallsA !== "—") lines.push(t`Gọi ${name} là: ${bCallsA}`);
+      const regions = {
+        bac: t`Miền Bắc`,
+        trung: t`Miền Trung`,
+        nam: t`Miền Nam`,
+      };
+      // "—": không có liên hệ nào trong gia phả, thì thôi không ghi.
+      const theirs = termWithRegions(aCallsB, regions);
+      const mine = termWithRegions(bCallsA, regions);
+      if (aCallsB !== "—") lines.push(t`${name} gọi là: ${theirs}`);
+      if (bCallsA !== "—") lines.push(t`Gọi ${name} là: ${mine}`);
     }
     tip.textContent = lines.join("\n");
     tip.style.display = "block";

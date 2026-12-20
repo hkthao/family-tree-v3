@@ -989,8 +989,8 @@ msgid "{n}/trang"
 msgstr "{n}/page"
 
 #: src/components/tree/FanChartView.tsx
-msgid "{name} gọi là: {aCallsB}"
-msgstr "{name} calls them: {aCallsB}"
+msgid "{name} gọi là: {theirs}"
+msgstr ""
 
 #: src/features/community-tree/ShareLinkButton.tsx
 msgid "{name} trong Đại gia phả"
@@ -10640,8 +10640,8 @@ msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
 msgstr "A .gpvn package contains the family tree, graves, events and heritage"
 
 #: src/components/tree/FanChartView.tsx
-msgid "Gọi {name} là: {bCallsA}"
-msgstr "They call {name}: {bCallsA}"
+msgid "Gọi {name} là: {mine}"
+msgstr ""
 
 #: src/lib/nextSteps.ts
 msgid "Gọi nhau là gì theo truyền thống"
@@ -14884,11 +14884,13 @@ msgstr "Clan menu"
 msgid "Miền"
 msgstr "Region"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Bắc"
 msgstr "Northern Vietnam"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Nam"
@@ -14898,6 +14900,7 @@ msgstr "Southern Vietnam"
 msgid "Miền Tây sông nước"
 msgstr "Mekong Delta waterways"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Trung"

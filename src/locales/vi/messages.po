@@ -989,8 +989,8 @@ msgid "{n}/trang"
 msgstr "{n}/trang"
 
 #: src/components/tree/FanChartView.tsx
-msgid "{name} gọi là: {aCallsB}"
-msgstr "{name} gọi là: {aCallsB}"
+msgid "{name} gọi là: {theirs}"
+msgstr "{name} gọi là: {theirs}"
 
 #: src/features/community-tree/ShareLinkButton.tsx
 msgid "{name} trong Đại gia phả"
@@ -10640,8 +10640,8 @@ msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
 msgstr "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
 
 #: src/components/tree/FanChartView.tsx
-msgid "Gọi {name} là: {bCallsA}"
-msgstr "Gọi {name} là: {bCallsA}"
+msgid "Gọi {name} là: {mine}"
+msgstr "Gọi {name} là: {mine}"
 
 #: src/lib/nextSteps.ts
 msgid "Gọi nhau là gì theo truyền thống"
@@ -14884,11 +14884,13 @@ msgstr "Menu dòng họ"
 msgid "Miền"
 msgstr "Miền"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Bắc"
 msgstr "Miền Bắc"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Nam"
@@ -14898,6 +14900,7 @@ msgstr "Miền Nam"
 msgid "Miền Tây sông nước"
 msgstr "Miền Tây sông nước"
 
+#: src/components/tree/FanChartView.tsx
 #: src/lib/queries/vnDivisions.ts
 #: src/pages/clan/Kinship.tsx
 msgid "Miền Trung"

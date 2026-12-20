@@ -18,7 +18,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { computeKinship, type KinshipPerson } from "../../supabase/functions/_shared/vendor/kinship.ts";
+import { computeKinship, spouseIndex, type KinshipPerson } from "../../supabase/functions/_shared/vendor/kinship.ts";
 import { lunarAnniversaryInSolarYear } from "../../supabase/functions/_shared/vendor/lunarDate.ts";
 import { formatPassages, keywords, rankPassages, splitPassages, type Passage } from "./bookSearch.ts";
 
@@ -43,7 +43,7 @@ async function loadKinshipIndex(
   const [{ data: persons }, { data: families }] = await Promise.all([
     sb
       .from("persons")
-      .select("id, full_name, gender, birth_date, birth_family_id")
+      .select("id, full_name, gender, birth_date, birth_family_id, birth_order")
       .eq("clan_id", clanId)
       .is("deleted_at", null),
     sb.from("families").select("id, husband_id, wife_id").eq("clan_id", clanId),
@@ -56,6 +56,9 @@ async function loadKinshipIndex(
     ]),
   );
 
+  const spouses = spouseIndex(
+    (families ?? []) as { husband_id: string | null; wife_id: string | null }[],
+  );
   const map = new Map<string, KinshipPerson>();
   for (const p of persons ?? []) {
     const f = p.birth_family_id ? fam.get(p.birth_family_id as string) : null;
@@ -64,8 +67,10 @@ async function loadKinshipIndex(
       full_name: p.full_name as string,
       gender: p.gender as "M" | "F",
       birth_year: year(p.birth_date as string | null),
+      birth_order: p.birth_order as number | null,
       father_id: f?.father ?? null,
       mother_id: f?.mother ?? null,
+      spouse_ids: spouses.get(p.id as string),
     });
   }
   return map;
