@@ -22,8 +22,9 @@ faq:
   - q: Chồng của cô gọi là gì?
     a: Thường gọi là dượng; một số vùng gọi là chú. Chồng của dì cũng gọi tương tự.
 related:
+  - con-cua-anh-chi-goi-la-gi
+  - xung-ho-ben-chong-ben-vo
   - thuat-ngu-gia-pha
-  - cach-lap-gia-pha-dong-ho
   - cach-tinh-ngay-gio-am-lich
 ---
 

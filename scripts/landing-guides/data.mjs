@@ -19,7 +19,7 @@ export const guides = [
     short: "Cách lập gia phả dòng họ",
     description:
       "Hướng dẫn lập gia phả dòng họ từng bước: xác định thuỷ tổ, thu thập thông tin, đánh số đời, nối quan hệ, ghi ngày giỗ âm lịch, vẽ phả đồ và cập nhật cùng cả họ.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 7,
     lead:
       "<strong>Để lập gia phả dòng họ, hãy bắt đầu từ những người còn sống nhớ được nhiều nhất, ghi ngược lên thuỷ tổ (vị tổ xa nhất còn biết), đánh số đời từ thuỷ tổ rồi nối từng nhánh.</strong> Làm theo 7 bước dưới đây, không cần giỏi chữ Hán hay phần mềm phức tạp; điều quan trọng là ghi đúng, ghi nguồn và cho cả họ cùng bổ sung.",
@@ -107,7 +107,7 @@ export const guides = [
     short: "Cách tính ngày giỗ âm lịch",
     description:
       "Cách tính ngày giỗ theo âm lịch: giỗ đầu, giỗ hết, mãn tang, xử lý tháng nhuận và tháng thiếu ngày 30, đổi ngày mất dương lịch sang âm lịch và cách nhớ giỗ cho cả dòng họ.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 6,
     lead:
       "<strong>Ngày giỗ là ngày mất theo âm lịch, lặp lại mỗi năm vào đúng ngày và tháng âm đó.</strong> Nếu chỉ biết ngày mất theo dương lịch, hãy đổi sang âm lịch một lần rồi dùng ngày âm ấy cho mọi năm sau. Giỗ đầu tính khi tròn một năm kể từ ngày mất, giỗ hết khi tròn hai năm; các mốc cụ thể có khác nhau đôi chút theo vùng và gia đình.",
@@ -169,7 +169,7 @@ export const guides = [
     short: "Cách xưng hô họ hàng",
     description:
       "Bảng cách xưng hô họ hàng của người Việt: bác, chú, cô, cậu, dì, thím, mợ, dượng, anh chị em họ, và các đời trên dưới như ông bà, cụ, kỵ, cháu, chắt, chít; khác biệt giữa miền Bắc, Trung, Nam.",
-    updated: "2026-12-20",
+    updated: "2026-11-15",
     minutes: 6,
     lead:
       "<strong>Xưng hô họ hàng người Việt phụ thuộc vào ba điều: bên nội hay bên ngoại, người đó hơn hay kém tuổi so với cha mẹ mình, và là nam hay nữ.</strong> Anh chị của cha là bác, em trai của cha là chú, em gái của cha là cô; anh trai hoặc em trai của mẹ là cậu, chị hoặc em gái của mẹ là dì. Cách gọi có khác nhau theo vùng, nhất là với anh chị của mẹ.",
@@ -249,127 +249,7 @@ export const guides = [
         a: "Thường gọi là dượng; một số vùng gọi là chú. Chồng của dì cũng gọi tương tự.",
       },
     ],
-    related: ["con-cua-anh-chi-goi-la-gi", "xung-ho-ben-chong-ben-vo", "thuat-ngu-gia-pha", "cach-tinh-ngay-gio-am-lich"],
-  },
-
-  {
-    slug: "con-cua-anh-chi-goi-la-gi",
-    published: "2026-12-20",
-    title: "Con của anh, chị, em gọi là gì? Vai vế tính theo tuổi hay theo chi",
-    short: "Vai vế theo tuổi hay theo chi",
-    description:
-      "Con của anh chị em gọi mình là bác, chú, cô, cậu hay dì; con bác và con chú ai làm anh chị; vai vế trong họ tính theo chi trên chi dưới chứ không theo tuổi, kèm ví dụ dễ nhớ.",
-    updated: "2026-12-20",
-    minutes: 5,
-    lead:
-      "<strong>Con của anh, chị, em ruột đều là cháu của mình. Còn trong anh em họ, vai vế tính theo chi (cha mẹ ai là anh, chị) chứ không theo tuổi.</strong> Con của bác là anh, chị; con của chú là em, dù con chú có thể lớn tuổi hơn.",
-    sections: [
-      {
-        h2: "Con của anh, chị, em gọi mình là gì?",
-        html: `<p>Mình gọi các con là <strong>cháu</strong>. Các cháu gọi mình tuỳ theo hai điều: mình là em hay anh chị của cha mẹ các cháu, và nối qua người cha hay người mẹ.</p>
-<table>
-<thead><tr><th>Mình là</th><th>Con gọi mình là</th></tr></thead>
-<tbody>
-<tr><td>Anh trai của cha cháu</td><td>Bác</td></tr>
-<tr><td>Em trai của cha cháu</td><td>Chú</td></tr>
-<tr><td>Chị gái của cha cháu</td><td>Bác (miền Bắc); nhiều nơi miền Trung, Nam gọi là cô (miền Trung có nơi gọi là o)</td></tr>
-<tr><td>Em gái của cha cháu</td><td>Cô (hoặc o)</td></tr>
-<tr><td>Anh trai của mẹ cháu</td><td>Cậu; nhiều nơi miền Bắc gọi là bác</td></tr>
-<tr><td>Em trai của mẹ cháu</td><td>Cậu</td></tr>
-<tr><td>Chị gái của mẹ cháu</td><td>Dì; nhiều nơi miền Bắc gọi là bác</td></tr>
-<tr><td>Em gái của mẹ cháu</td><td>Dì</td></tr>
-</tbody></table>`,
-      },
-      {
-        h2: "Con bác và con chú: ai làm anh, chị?",
-        html: `<p>Người Việt có câu <em>“Xanh đầu con nhà bác, bạc đầu con nhà chú”</em>: con của người anh (chị) giữ vai trên, cho dù còn trẻ.</p>
-<p><strong>Ví dụ:</strong> ông Cả và ông Hai là anh em ruột. Con ông Cả mới 20 tuổi, con ông Hai đã 40 tuổi. Người 40 tuổi vẫn gọi người 20 tuổi là <strong>anh</strong> (hoặc chị), và xưng em.</p>
-<p>Quy tắc này nối tiếp xuống các đời sau: khi so hai người trong họ, ta lần ngược lên tổ tiên chung gần nhất, rồi xem hai người con của vị ấy, mỗi người đứng đầu một nhánh, ai là anh, chị. Nhánh của người anh, chị là chi trên.</p>`,
-      },
-      {
-        h2: "Ba bước xác định vai vế",
-        html: `<ol>
-<li><strong>Tìm tổ tiên chung gần nhất</strong> của hai người (ông bà, cụ hay kỵ).</li>
-<li><strong>Đếm đời</strong> từ vị ấy xuống mỗi người. Người ít đời hơn ở vai trên: chú, bác, cô, cậu, dì, ông, bà của người kia, dù nhỏ tuổi hơn.</li>
-<li><strong>Nếu ngang đời</strong>, xét thứ tự anh em ở chỗ hai nhánh tách ra: nhánh anh, chị là vai trên.</li>
-</ol>
-<p>Thói quen mỗi nhà, mỗi vùng có thể khác, nhất là giữa họ nội và họ ngoại hoặc khi chênh tuổi quá lớn. Khi ngoài đời gọi khác sách, hãy theo nếp của gia đình.</p>`,
-      },
-      {
-        h2: "Để app tính giúp",
-        html: `<p>Với dòng họ nhiều đời, khó nhất là nhớ ai thuộc chi trên. Trong <strong>Dòng Họ Việt</strong>, bạn chọn hai người, app cho biết hai bên gọi nhau là gì theo ba miền và chỉ ra đường đi quan hệ từng bước. Muốn kết quả đúng, hãy nhập thứ tự sinh của các con trong mỗi gia đình. Xem thêm <a href="/huong-dan/cach-xung-ho-ho-hang.html">bảng xưng hô nội ngoại</a>.</p>`,
-      },
-    ],
-    faq: [
-      { q: "Con của chú lớn tuổi hơn mình thì gọi là gì?", a: "Nếu cha mình là anh của chú thì mình vẫn ở vai trên: người đó gọi mình là anh hoặc chị, mình gọi người đó là em. Ngoài đời nhiều người lịch sự gọi nhẹ đi vì chênh tuổi, tuỳ nếp nhà." },
-      { q: "Con của anh trai gọi em gái của anh là gì?", a: "Gọi là cô, ở một số vùng miền Trung gọi là o." },
-      { q: "Con của chị gái gọi em trai của chị là gì?", a: "Gọi là cậu." },
-      { q: "Người ít tuổi hơn có thể là ông của mình không?", a: "Có. Vai vế tính theo đời trong họ, nên một em bé vẫn có thể ở vai ông, bà, chú hay bác của người lớn tuổi hơn." },
-    ],
-    related: ["cach-xung-ho-ho-hang", "xung-ho-ben-chong-ben-vo", "thuat-ngu-gia-pha"],
-  },
-
-  {
-    slug: "xung-ho-ben-chong-ben-vo",
-    published: "2026-12-20",
-    title: "Cách xưng hô bên chồng, bên vợ: thím, mợ, dượng, anh em cột chèo",
-    short: "Xưng hô bên chồng, bên vợ",
-    description:
-      "Dâu, rể gọi người nhà chồng, nhà vợ thế nào; người trong họ gọi dâu rể là gì; thím, mợ, dượng, chị em dâu, anh em cột chèo và thông gia nghĩa là gì.",
-    updated: "2026-12-20",
-    minutes: 5,
-    lead:
-      "<strong>Dâu, rể thường gọi theo đúng cách vợ hoặc chồng mình gọi.</strong> Người trong họ thì gọi dâu, rể theo vai của người bạn đời: vợ của chú là thím, vợ của cậu là mợ, chồng của cô hoặc dì là dượng.",
-    sections: [
-      {
-        h2: "Dâu, rể gọi người nhà chồng, nhà vợ",
-        html: `<table>
-<thead><tr><th>Người đó là</th><th>Khi nói chuyện</th><th>Khi giới thiệu</th></tr></thead>
-<tbody>
-<tr><td>Cha, mẹ của chồng hoặc vợ</td><td>Cha mẹ (bố mẹ, ba má)</td><td>Cha chồng, mẹ vợ…</td></tr>
-<tr><td>Anh, chị của chồng hoặc vợ</td><td>Anh, chị</td><td>Anh chồng, chị vợ…</td></tr>
-<tr><td>Em của chồng hoặc vợ</td><td>Em (nhiều nhà gọi cô, chú, cậu, dì thay con)</td><td>Em chồng, em vợ</td></tr>
-<tr><td>Ông bà, chú bác, cô cậu, dì</td><td>Gọi như chồng hoặc vợ mình gọi</td><td>Thêm “bên chồng”, “bên vợ”</td></tr>
-</tbody></table>`,
-      },
-      {
-        h2: "Người trong họ gọi dâu, rể là gì",
-        html: `<table>
-<thead><tr><th>Là vợ hoặc chồng của</th><th>Gọi là</th></tr></thead>
-<tbody>
-<tr><td>Bác trai (anh của cha mẹ)</td><td>Bác gái</td></tr>
-<tr><td>Bác gái (chị của cha mẹ)</td><td>Bác trai (nhiều nơi gọi là dượng)</td></tr>
-<tr><td>Chú</td><td>Thím</td></tr>
-<tr><td>Cậu</td><td>Mợ</td></tr>
-<tr><td>Cô, dì</td><td>Dượng (một số vùng gọi là chú)</td></tr>
-<tr><td>Anh trai</td><td>Chị dâu</td></tr>
-<tr><td>Chị gái</td><td>Anh rể</td></tr>
-<tr><td>Em trai</td><td>Em dâu</td></tr>
-<tr><td>Em gái</td><td>Em rể</td></tr>
-<tr><td>Con</td><td>Con dâu, con rể</td></tr>
-<tr><td>Cháu</td><td>Cháu dâu, cháu rể</td></tr>
-</tbody></table>`,
-      },
-      {
-        h2: "Chị em dâu, anh em cột chèo, thông gia",
-        html: `<dl>
-<dt>Chị em dâu</dt><dd>Vợ của các anh em trai trong một nhà. Vai thường theo vai chồng: vợ của anh là chị, dù ít tuổi hơn.</dd>
-<dt>Anh em cột chèo (đồng hao)</dt><dd>Chồng của các chị em gái trong một nhà. Vai thường theo vai vợ.</dd>
-<dt>Thông gia (sui gia)</dt><dd>Cha mẹ hai bên của đôi vợ chồng. Hai bên thường gọi nhau là ông bà thông gia, hoặc anh chị sui.</dd>
-</dl>`,
-      },
-      {
-        h2: "Để app tính giúp",
-        html: `<p>Trong <strong>Dòng Họ Việt</strong>, khi gia phả đã ghi vợ chồng, bạn chọn hai người là thấy cách gọi, kể cả dâu, rể, kèm đường đi quan hệ từng bước. Xem thêm <a href="/huong-dan/con-cua-anh-chi-goi-la-gi.html">cách tính vai vế theo chi</a>.</p>`,
-      },
-    ],
-    faq: [
-      { q: "Vợ của cậu gọi là gì?", a: "Gọi là mợ." },
-      { q: "Vợ của chú gọi là gì?", a: "Gọi là thím." },
-      { q: "Anh em cột chèo là gì?", a: "Là cách gọi những người đàn ông lấy các chị em gái trong cùng một nhà, còn gọi là đồng hao." },
-      { q: "Chị dâu ít tuổi hơn mình thì gọi thế nào?", a: "Theo vai vế vẫn gọi là chị, vì vai của chị dâu theo vai của anh mình." },
-    ],
-    related: ["cach-xung-ho-ho-hang", "con-cua-anh-chi-goi-la-gi", "thuat-ngu-gia-pha"],
+    related: ["thuat-ngu-gia-pha", "cach-lap-gia-pha-dong-ho", "cach-tinh-ngay-gio-am-lich"],
   },
 
   {
@@ -378,7 +258,7 @@ export const guides = [
     short: "Chọn phần mềm gia phả tiếng Việt",
     description:
       "Cách chọn phần mềm gia phả tiếng Việt cho dòng họ: 8 tiêu chí (âm lịch và ngày giỗ, xưng hô, nhiều người cùng sửa, quyền riêng tư, dễ dùng cho người lớn tuổi, xuất sổ, nhập dữ liệu) và Dòng Họ Việt đáp ứng thế nào.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 6,
     lead:
       "<strong>Phần mềm gia phả tốt cho dòng họ Việt phải hiểu cách tổ chức gia phả Việt (thuỷ tổ, đời, chi), tính được ngày giỗ âm lịch và nhắc giỗ, cho nhiều người cùng bổ sung, kiểm soát quyền riêng tư và dễ dùng với người lớn tuổi.</strong> Dưới đây là 8 tiêu chí để so sánh mọi phần mềm, kèm cách Dòng Họ Việt đáp ứng từng tiêu chí.",
@@ -451,7 +331,7 @@ export const guides = [
     short: "Thuật ngữ gia phả",
     description:
       "Giải nghĩa ngắn gọn các thuật ngữ gia phả Việt Nam: gia phả, phả hệ, phả đồ, phả ký, ngoại phả, thuỷ tổ, đời, chi, tộc trưởng, từ đường, tên tự, tên huý, tên thuỵ, chạp họ, tảo mộ.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 5,
     lead:
       "<strong>Gia phả là sổ ghi chép nguồn gốc, các đời và quan hệ huyết thống của một dòng họ.</strong> Trong đó phả hệ là danh sách các đời, phả đồ là sơ đồ cây, phả ký là phần văn xuôi kể lịch sử dòng họ, ngoại phả ghi bên mẹ và các nhánh liên quan. Dưới đây là bảng giải nghĩa các thuật ngữ thường gặp.",
@@ -527,7 +407,7 @@ export const guides = [
     short: "Mẫu sổ gia phả",
     description:
       "Mẫu sổ gia phả đầy đủ: bìa và trang đầu, lời nói đầu, phả ký, phả hệ, phả đồ, ngoại phả, phụ khảo; gợi ý cách viết từng phần và cách xuất sổ gia phả PDF.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 6,
     lead:
       "<strong>Một cuốn sổ gia phả đầy đủ thường gồm: bìa và trang giới thiệu, lời nói đầu, phả ký, phả hệ, phả đồ, ngoại phả và phụ khảo.</strong> Phả hệ và phả đồ được dựng từ dữ liệu từng người; phần còn lại là văn bản do người giữ gia phả viết. Dưới đây là mục đích và cách viết gọn cho từng phần.",
@@ -588,7 +468,7 @@ export const guides = [
     short: "Chạp họ, tảo mộ, giỗ Tổ",
     description:
       "Chạp họ, tảo mộ và giỗ Tổ dòng họ là gì, thường tổ chức vào lúc nào, cần chuẩn bị gì và khác Giỗ Tổ Hùng Vương ra sao; gợi ý tổ chức để cả họ nhớ và cùng tham gia.",
-    updated: "2026-11-23",
+    updated: "2026-11-15",
     minutes: 5,
     lead:
       "<strong>Chạp họ là buổi họp mặt, cúng lễ của cả dòng họ thường vào cuối năm (tháng Chạp); tảo mộ là dọn dẹp, thắp hương mộ phần tổ tiên; giỗ Tổ dòng họ là ngày giỗ chung của thuỷ tổ.</strong> Ngày cụ thể khác nhau theo từng dòng họ và vùng, nên điều quan trọng là thống nhất và ghi rõ trong gia phả để các đời sau tiếp tục.",
@@ -648,5 +528,5 @@ export const hub = {
     "Hướng dẫn gia phả cho dòng họ Việt: cách lập gia phả, cách tính ngày giỗ âm lịch, xưng hô họ hàng, thuật ngữ gia phả, mẫu sổ gia phả, chạp họ – tảo mộ – giỗ Tổ và cách chọn phần mềm gia phả tiếng Việt.",
   lead:
     "Những bài hướng dẫn ngắn, trả lời thẳng vào câu hỏi thường gặp khi lập gia phả cho dòng họ Việt. Mỗi bài mở đầu bằng câu trả lời chính, sau đó là các bước, bảng và hỏi đáp.",
-  updated: "2026-12-20",
+  updated: "2026-11-15",
 };
