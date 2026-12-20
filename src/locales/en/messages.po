@@ -867,6 +867,10 @@ msgstr "{clanName} wishes all descendants a peaceful, prosperous New Year and a 
 msgid "{contributors} người góp"
 msgstr ""
 
+#: src/components/KinshipPathCard.tsx
+msgid "{count, plural, other {# bước}}"
+msgstr "{count, plural, one {# step} other {# steps}}"
+
 #: src/components/NotificationBell.tsx
 msgid "{count} chưa đọc"
 msgstr "{count} unread"
@@ -1171,6 +1175,10 @@ msgstr "<0>{0}</0> / {1} people have a complete birth year and parent relationsh
 #: src/pages/clan/Kinship.tsx
 msgid "<0>{from}</0> gọi <1>{to}</1> là"
 msgstr "<0>{from}</0> calls <1>{to}</1>"
+
+#: src/components/KinshipPathCard.tsx
+msgid "<0>{from}</0> là {term} của <1>{to}</1>"
+msgstr "<0>{from}</0> is the “{term}” of <1>{to}</1>"
 
 #: src/pages/clan/Import.tsx
 msgid "<0>• <1>ID</1>: mã tạm bạn tự đặt (vd C1, V1…) — cha/mẹ/vợ/chồng nối theo ID này, <2>không theo tên</2>.</0><3>• <4>ID Vợ/Chồng</4> <5>(mới)</5>: nối cặp vợ chồng trực tiếp — dâu/rể chỉ cần điền ID người trong họ, không cần qua con. Mẹo: vợ 2 đặt ID thêm chữ \"b\" (vd C2 → vợ V2, vợ hai V2b).</3><6>• <7>Thuỷ tổ</7> <8>(mới)</8>: đánh \"x\" cho đời 1 (khỏi phải đánh dấu sau khi nhập). Chỉ Họ tên + Giới tính là bắt buộc.</6>"
@@ -6070,6 +6078,14 @@ msgstr "My clans"
 msgid "Cùng 9 cột với mẫu Nhập từ Excel — xuất ra để chỉnh hàng loạt rồi nhập lại. Các trường ngoài 9 cột (ngày âm, tên tự, ảnh, nơi sinh…) không được mang theo."
 msgstr "The same 9 columns as the Import from Excel template — export it to edit in bulk, then import it back. Fields outside these 9 columns (lunar dates, courtesy name, photos, place of birth…) are not carried over."
 
+#: src/components/KinshipPathCard.tsx
+msgid "cùng cha là {father}"
+msgstr "same father: {father}"
+
+#: src/components/KinshipPathCard.tsx
+msgid "cùng cha mẹ là {father} và {mother}"
+msgstr "same parents: {father} and {mother}"
+
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Cùng đóng góp"
 msgstr "Contribute together"
@@ -6084,6 +6100,10 @@ msgstr "Share your family's stories together"
 #: src/pages/site/SiteContribute.tsx
 msgid "Cùng góp"
 msgstr "Contribute"
+
+#: src/components/KinshipPathCard.tsx
+msgid "cùng mẹ là {mother}"
+msgstr "same mother: {mother}"
 
 #: src/features/community-tree/MergePanel.tsx
 msgid "Cùng một người trong hai nơi"
@@ -9759,6 +9779,11 @@ msgstr "Curved"
 #: src/pages/site/SiteListParts.tsx
 msgid "Đường dẫn"
 msgstr "Breadcrumb"
+
+#: src/components/KinshipPathCard.tsx
+#: src/components/KinshipPathCard.tsx
+msgid "Đường đi quan hệ"
+msgstr "How they are related"
 
 #: src/components/CalendarDateInput.tsx
 #: src/pages/clan/Events.tsx

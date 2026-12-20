@@ -4,6 +4,7 @@ import { Navigate, useSearchParams } from "react-router-dom";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { IconSwap, IconUser, IconX } from "@/components/icons";
+import { KinshipPathCard } from "@/components/KinshipPathCard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +18,7 @@ import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { cn } from "@/lib/utils";
 import { computeKinship, type KinshipKind } from "@/lib/kinship";
 import { extendedTerms, type ExtendedTerms } from "@/lib/kinshipExtended";
+import { kinshipPath } from "@/lib/kinshipPath";
 import { regionalTerm, type KinshipRegion } from "@/lib/kinshipRegion";
 import { queryKeys } from "@/lib/queries/keys";
 import {
@@ -65,6 +67,11 @@ export function KinshipContent({
   const result = useMemo(() => {
     if (!data || !aId || !bId) return null;
     return computeKinship(aId, bId, data.byId);
+  }, [data, aId, bId]);
+
+  const path = useMemo(() => {
+    if (!data || !aId || !bId) return null;
+    return kinshipPath(aId, bId, data.byId);
   }, [data, aId, bId]);
 
   const personA = aId ? (data?.byId.get(aId) ?? null) : null;
@@ -189,6 +196,8 @@ export function KinshipContent({
           </p>
         )
       )}
+
+      {result && path && <KinshipPathCard steps={path} />}
     </div>
   );
 }
