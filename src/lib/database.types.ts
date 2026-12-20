@@ -945,6 +945,47 @@ export type Database = {
           },
         ]
       }
+      clan_public_consent_log: {
+        Row: {
+          at: string
+          clan_id: string
+          id: number
+          public_show_tree: boolean
+          share_sections: string[]
+          share_show_living: boolean
+          user_id: string | null
+          visibility: string
+        }
+        Insert: {
+          at?: string
+          clan_id: string
+          id?: never
+          public_show_tree: boolean
+          share_sections: string[]
+          share_show_living: boolean
+          user_id?: string | null
+          visibility: string
+        }
+        Update: {
+          at?: string
+          clan_id?: string
+          id?: never
+          public_show_tree?: boolean
+          share_sections?: string[]
+          share_show_living?: boolean
+          user_id?: string | null
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clan_public_consent_log_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clan_timeline_milestones: {
         Row: {
           body: string | null
@@ -1283,6 +1324,38 @@ export type Database = {
           },
         ]
       }
+      community_clan_import_settings: {
+        Row: {
+          abbreviate_name: boolean
+          clan_id: string
+          hide_birth_place: boolean
+          hide_birth_year: boolean
+          include_living: boolean
+        }
+        Insert: {
+          abbreviate_name?: boolean
+          clan_id: string
+          hide_birth_place?: boolean
+          hide_birth_year?: boolean
+          include_living?: boolean
+        }
+        Update: {
+          abbreviate_name?: boolean
+          clan_id?: string
+          hide_birth_place?: boolean
+          hide_birth_year?: boolean
+          include_living?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_clan_import_settings_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: true
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       community_comment_reports: {
         Row: {
           comment_id: number
@@ -1368,6 +1441,45 @@ export type Database = {
             columns: ["person_id"]
             isOneToOne: false
             referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_descent_claims: {
+        Row: {
+          ancestor_id: string
+          claimed_by: string | null
+          clan_id: string
+          evidence: string
+          gap: number | null
+        }
+        Insert: {
+          ancestor_id: string
+          claimed_by?: string | null
+          clan_id: string
+          evidence: string
+          gap?: number | null
+        }
+        Update: {
+          ancestor_id?: string
+          claimed_by?: string | null
+          clan_id?: string
+          evidence?: string
+          gap?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_descent_claims_ancestor_id_fkey"
+            columns: ["ancestor_id"]
+            isOneToOne: false
+            referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_descent_claims_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: true
+            referencedRelation: "clans"
             referencedColumns: ["id"]
           },
         ]
@@ -1494,6 +1606,38 @@ export type Database = {
             columns: ["b_id"]
             isOneToOne: false
             referencedRelation: "community_persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_living_consent_log: {
+        Row: {
+          at: string
+          clan_id: string
+          id: number
+          include_living: boolean
+          user_id: string | null
+        }
+        Insert: {
+          at?: string
+          clan_id: string
+          id?: never
+          include_living: boolean
+          user_id?: string | null
+        }
+        Update: {
+          at?: string
+          clan_id?: string
+          id?: never
+          include_living?: boolean
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_living_consent_log_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
             referencedColumns: ["id"]
           },
         ]
@@ -1710,6 +1854,7 @@ export type Database = {
           locked_by: string | null
           merged_into: string | null
           origin_clan_id: string | null
+          origin_living_public: boolean
           origin_person_id: string | null
           origin_retired_at: string | null
           origin_synced_at: string | null
@@ -1739,6 +1884,7 @@ export type Database = {
           locked_by?: string | null
           merged_into?: string | null
           origin_clan_id?: string | null
+          origin_living_public?: boolean
           origin_person_id?: string | null
           origin_retired_at?: string | null
           origin_synced_at?: string | null
@@ -1768,6 +1914,7 @@ export type Database = {
           locked_by?: string | null
           merged_into?: string | null
           origin_clan_id?: string | null
+          origin_living_public?: boolean
           origin_person_id?: string | null
           origin_retired_at?: string | null
           origin_synced_at?: string | null
@@ -6026,10 +6173,112 @@ export type Database = {
       }
       community_claim_code_create: { Args: { p_id: string }; Returns: string }
       community_claim_redeem: { Args: { p_code: string }; Returns: string }
+      community_clan_import_preferences: {
+        Args: { p_clan: string }
+        Returns: Json
+      }
       community_comments: { Args: { p_person: string }; Returns: Json }
       community_contributor: { Args: { p_public: string }; Returns: Json }
       community_daily_cap: { Args: { p_tier: string }; Returns: number }
       community_delete_comment: { Args: { p_id: number }; Returns: undefined }
+      community_descent_ancestors: { Args: { p_query: string }; Returns: Json }
+      community_descent_claim_access: {
+        Args: { p_clan: string }
+        Returns: {
+          avatar_frame: string | null
+          created_at: string
+          data_version: number
+          description: string | null
+          disabled_features: string[]
+          display_death_details: boolean
+          display_living_full_dob: boolean
+          external_key: string | null
+          generation_offset: number
+          hide_living_for_nonmembers: boolean
+          hide_photos_in_share: boolean
+          historical_category: string | null
+          id: string
+          kind: string
+          max_memory_rooms: number
+          max_persons: number
+          max_users: number
+          memory_moderation: string
+          name: string
+          name_unaccent: string | null
+          owner_id: string | null
+          person_count: number
+          public_show_events: boolean
+          public_show_graves: boolean
+          public_show_heritage: boolean
+          public_show_tree: boolean
+          quality_detail: Json | null
+          quality_score: number
+          quality_scored_at: string | null
+          season_theme: string
+          share_og_path: string | null
+          share_og_style: string | null
+          share_og_updated_at: string | null
+          share_sections: string[]
+          share_show_living: boolean
+          theme_background: string | null
+          theme_id: string | null
+          theme_mode: string
+          tree_default_depth: number
+          updated_at: string
+          visibility: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "clans"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      community_descent_claim_exists: {
+        Args: { p_clan: string }
+        Returns: boolean
+      }
+      community_descent_claim_remove: {
+        Args: { p_clan: string }
+        Returns: undefined
+      }
+      community_descent_claim_set: {
+        Args: {
+          p_ancestor: string
+          p_clan: string
+          p_evidence: string
+          p_gap: number
+        }
+        Returns: undefined
+      }
+      community_descent_claims_list: { Args: never; Returns: Json }
+      community_descent_clans: { Args: never; Returns: Json }
+      community_descent_eligible: {
+        Args: { p: Database["public"]["Tables"]["community_persons"]["Row"] }
+        Returns: boolean
+      }
+      community_descent_import_clan: {
+        Args: {
+          p_ancestor: string
+          p_clan: string
+          p_evidence: string
+          p_gap: number
+        }
+        Returns: Json
+      }
+      community_descent_import_file: {
+        Args: {
+          p_ancestor: string
+          p_clan: string
+          p_evidence: string
+          p_gap: number
+          p_parents: Json
+          p_persons: Json
+          p_source: string
+          p_spouses: Json
+        }
+        Returns: Json
+      }
       community_edit_person: {
         Args: { p_id: string; p_patch: Json; p_reason?: string }
         Returns: undefined
@@ -6042,11 +6291,32 @@ export type Database = {
           p_branch?: string
           p_limit?: number
           p_offset?: number
+          p_query?: string
         }
         Returns: Json
       }
       community_guest_take: { Args: { p_cost?: number }; Returns: undefined }
-      community_import_clan: { Args: { p_clan: string }; Returns: Json }
+      community_import_clan: {
+        Args: {
+          p_abbreviate_name?: boolean
+          p_clan: string
+          p_hide_birth_place?: boolean
+          p_hide_birth_year?: boolean
+          p_include_living?: boolean
+          p_living_consent?: boolean
+        }
+        Returns: Json
+      }
+      community_import_file: {
+        Args: {
+          p_dry_run?: boolean
+          p_parents?: Json
+          p_persons: Json
+          p_source?: string
+          p_spouses?: Json
+        }
+        Returns: Json
+      }
       community_is_ancestor: {
         Args: { p_anc: string; p_desc: string }
         Returns: boolean
@@ -6099,6 +6369,21 @@ export type Database = {
         }
         Returns: undefined
       }
+      community_origin_fields: {
+        Args: {
+          p: Database["public"]["Tables"]["persons"]["Row"]
+          p_abbreviate: boolean
+          p_hide_place: boolean
+          p_hide_year: boolean
+        }
+        Returns: {
+          birth_place: string
+          birth_year: number
+          death_year: number
+          full_name: string
+        }[]
+      }
+      community_origin_short_name: { Args: { p_name: string }; Returns: string }
       community_owner_hide: {
         Args: { p_hide: boolean; p_id: string }
         Returns: undefined
