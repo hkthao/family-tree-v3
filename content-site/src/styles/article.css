@@ -1,0 +1,27 @@
+
+.article { max-width: 760px; margin: 0 auto; padding: 2.6rem 1.4rem 1rem; }
+.crumbs { font-size: .85rem; color: hsl(var(--muted-fg)); margin-bottom: 1rem; }
+.crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+.article h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); margin-bottom: .8rem; }
+.article .meta { font-size: .85rem; color: hsl(var(--muted-fg)); margin-bottom: 1.4rem; }
+.article .lead { font-size: 1.1rem; padding: 1.1rem 1.2rem; background: hsl(var(--bg2)); border-left: 4px solid hsl(var(--primary)); border-radius: .6rem; margin-bottom: 1.8rem; }
+.article h2 { font-size: 1.4rem; margin: 2.2rem 0 .7rem; }
+.article p, .article li, .article dd { margin-bottom: .75rem; }
+.article ul, .article ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+.article dt { font-weight: 700; margin-top: .9rem; }
+.article dd { margin-left: 0; color: hsl(var(--muted-fg)); }
+.article a:not(.btn) { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+.article table { width: 100%; border-collapse: collapse; margin: .6rem 0 1.2rem; font-size: .95rem; }
+.article th, .article td { text-align: left; padding: .6rem .7rem; border: 1px solid hsl(var(--border)); vertical-align: top; }
+.article th { background: hsl(var(--bg2)); }
+.article .faq { padding: 0; }
+.article .cta-box { margin: 2.4rem 0 1rem; padding: 1.4rem; border: 1.5px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); }
+.article .cta-box h2 { margin-top: 0; }
+.article .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.article .related a { display: block; padding: .6rem 0; border-bottom: 1px solid hsl(var(--border)); }
+.cards { display: grid; gap: 1rem; margin-top: 1.4rem; }
+@media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+.cards a { display: block; padding: 1.1rem 1.2rem; border: 1.5px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); text-decoration: none !important; color: inherit !important; }
+.cards a:hover { background: hsl(var(--muted)); }
+.cards b { display: block; font-family: "Noto Serif", serif; font-size: 1.1rem; margin-bottom: .3rem; }
+.cards span { font-size: .92rem; color: hsl(var(--muted-fg)); }

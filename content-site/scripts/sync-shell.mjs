@@ -14,10 +14,9 @@ const gen = join(root, "src/generated");
 mkdirSync(gen, { recursive: true });
 
 const index = readFileSync(join(landing, "index.html"), "utf8");
-const build = readFileSync(join(root, "..", "scripts/build-landing-guides.mjs"), "utf8");
+const extra = readFileSync(join(root, "src/styles/article.css"), "utf8");
 
 const css = index.match(/<style>([\s\S]*?)<\/style>/)[1];
-const extra = build.match(/const extraCss = `([\s\S]*?)`;/)[1];
 writeFileSync(join(gen, "style.css"), css + extra);
 writeFileSync(join(gen, "theme.html"), index.match(/<script>\s*\(function \(\) \{\s*try \{\s*var v = localStorage[\s\S]*?<\/script>/)[0]);
 writeFileSync(join(gen, "sprite.html"), index.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0]);

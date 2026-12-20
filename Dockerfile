@@ -16,7 +16,6 @@ COPY content-site/package*.json ./
 RUN npm ci
 COPY content-site/ ./
 COPY landing/ /app/landing/
-COPY scripts/build-landing-guides.mjs /app/scripts/build-landing-guides.mjs
 RUN npm run build
 
 FROM node:22-alpine AS build
