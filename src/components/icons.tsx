@@ -188,6 +188,16 @@ export function IconMapPin(p: IconProps) {
   );
 }
 
+/** Bản đồ thu nhỏ của cây — lucide map. */
+export function IconMap(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" />
+      <path d="M9 3v15M15 6v15" />
+    </Svg>
+  );
+}
+
 export function IconChevronDown(p: IconProps) {
   return (
     <Svg {...p}>
@@ -745,6 +755,16 @@ export function IconMaximize(p: IconProps) {
       <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
       <path d="M3 16v3a2 2 0 0 0 2 2h3" />
       <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </Svg>
+  );
+}
+
+/** Thu cả cây vào giữa khung — tâm ngắm, dùng chung cho mọi kiểu cây. */
+export function IconOverview(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="6" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
     </Svg>
   );
 }

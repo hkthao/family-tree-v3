@@ -582,8 +582,50 @@ function Scene({
         cy,
       };
     }
+    // Con lăn bắn nhiều nhịp trước khi kịp vẽ lại: nhịp sau phải tính tiếp từ mức vừa đặt.
+    zoomRef.current = nz;
     setZoom(nz);
   };
+  const applyZoomRef = useRef(applyZoom);
+  applyZoomRef.current = applyZoom;
+  // Máy tính: bấm vào hình để "cầm" lấy nó, khi đó con lăn phóng to / thu nhỏ quanh con trỏ. Chưa bấm thì con lăn vẫn
+  // cuộn trang như thường; bấm ra ngoài hoặc Esc để thả.
+  const [focused, setFocused] = useState(false);
+  const wheelZooms = focused || full;
+  useEffect(() => {
+    if (!focused) return;
+    const onDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setFocused(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFocused(false);
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [focused]);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || !wheelZooms) return;
+    // Gắn tay với passive: false, vì onWheel của React không chặn được trang cuộn.
+    const onWheel = (e: WheelEvent) => {
+      // Đã thu hết cỡ mà còn lăn xuống: trả con lăn lại cho trang.
+      if (e.deltaY > 0 && zoomRef.current <= 1) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      applyZoomRef.current(
+        zoomRef.current * Math.exp(-delta * 0.0015),
+        e.clientX - r.left,
+        e.clientY - r.top,
+      );
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [wheelZooms]);
+  // Kéo chuột để di chuyển khi đã phóng to (cảm ứng thì trình duyệt tự cuộn).
+  const pan = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   useLayoutEffect(() => {
     const el = scrollRef.current;
     const p = pending.current;
@@ -628,7 +670,32 @@ function Scene({
       />
       <div
         ref={scrollRef}
-        className="overflow-auto rounded-md"
+        className={`overflow-auto rounded-md ${
+          focused && !full ? "ring-2 ring-primary" : ""
+        } ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          setFocused(true);
+          pan.current = { x: e.clientX, y: e.clientY, moved: false };
+        }}
+        onPointerMove={(e) => {
+          const p = pan.current;
+          const el = scrollRef.current;
+          if (!p || !el || !(e.buttons & 1)) return;
+          const dx = e.clientX - p.x;
+          const dy = e.clientY - p.y;
+          // Run tay vài px vẫn là bấm, không phải kéo.
+          if (!p.moved && Math.hypot(dx, dy) < 4) return;
+          if (!p.moved) e.currentTarget.setPointerCapture(e.pointerId);
+          el.scrollLeft -= dx;
+          el.scrollTop -= dy;
+          pan.current = { x: e.clientX, y: e.clientY, moved: true };
+        }}
+        onClickCapture={(e) => {
+          // Vừa kéo xong thì không tính là bấm vào người.
+          if (pan.current?.moved) e.stopPropagation();
+          pan.current = null;
+        }}
         style={{
           aspectRatio: L.ratio,
           width: full ? `min(100vw, calc(100dvh * ${rw / rh}))` : "100%",
@@ -833,6 +900,10 @@ function LadderGuide() {
       <div>
         <b className="text-foreground">{t`Rê chuột / chạm`}</b>{" "}
         {t`— làm nổi người đó và biển tên`}
+      </div>
+      <div className="hidden sm:block">
+        <b className="text-foreground">{t`Bấm vào hình rồi lăn chuột`}</b>{" "}
+        {t`— phóng to / thu nhỏ, kéo để di chuyển`}
       </div>
       <div>
         <b className="text-foreground">{t`Ô chọn người`}</b>{" "}

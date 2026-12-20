@@ -27,6 +27,7 @@ import {
   IconList,
   IconLayers,
   IconMaximize,
+  IconOverview,
   IconMinimize,
   IconPencil,
   IconPlus,
@@ -35,14 +36,19 @@ import {
   IconUserPlus,
   IconX,
 } from "@/components/icons";
+import { FullscreenHint } from "@/components/tree/FullscreenHint";
+import { MiniMapToggle } from "@/components/tree/MiniMapToggle";
+import { SHOW_2D_IMAGE_EXPORT } from "@/components/tree/TreeControls";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { usePanel } from "@/components/panel/usePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
+import type { Tree3DApi } from "@/components/Tree3DView";
 import { SidePanel } from "@/components/SidePanel";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { PageHeader } from "@/components/PageHeader";
 import { CardCapNote } from "@/components/tree/CardCapNote";
+import { F3MiniMap } from "@/components/tree/F3MiniMap";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
@@ -593,6 +599,11 @@ export default function Tree() {
   // Badge dialog state. The card-update closure runs inside
   // family-chart's d3 render — refs let it read the latest values
   // without rebuilding the whole chart whenever a new link confirms.
+  // Số người cây 3D đang vẽ, để viết chung vào dòng mô tả phía trên khung.
+  const [count3d, setCount3d] = useState<{
+    shown: number;
+    total: number;
+  } | null>(null);
   const [badgePersonId, setBadgePersonId] = useState<string | null>(null);
   const setBadgePersonRef = useRef(setBadgePersonId);
   useEffect(() => {
@@ -611,6 +622,7 @@ export default function Tree() {
   // — the d3 card closure reads `setEditPersonRef.current` so it can
   // call the latest setter without forcing a chart rebuild.
   const [editPersonId, setEditPersonId] = useState<string | null>(null);
+  const api3dRef = useRef<Tree3DApi | null>(null);
   const setEditPersonRef = useRef(setEditPersonId);
   useEffect(() => {
     setEditPersonRef.current = setEditPersonId;
@@ -688,6 +700,14 @@ export default function Tree() {
   };
   const toggleBranchRef = useRef(toggleBranch);
   toggleBranchRef.current = toggleBranch;
+  const branch =
+    mode === "3d" && api3dRef.current
+      ? api3dRef.current
+      : {
+          canExpand: expansion.canExpand,
+          isExpanded: expansion.isExpanded,
+          toggle: toggleBranch,
+        };
 
   // Human-readable name of the current focal — used in the "Về mặc
   // định" hint so the user knows what they're switching away from.
@@ -1925,7 +1945,7 @@ export default function Tree() {
         {/* Mọi tab đều có đúng MỘT dòng mô tả cùng kiểu, để đổi tab không làm khung nhảy. */}
         {/* Tab Bậc thang tự vẽ dòng mô tả (kèm link chọn nhánh) trong LadderView. */}
         {mode !== "ladder" && (
-          <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
+          <div className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
             <IconLayers
               className="mt-0.5 h-4 w-4 shrink-0"
               aria-hidden="true"
@@ -1938,28 +1958,16 @@ export default function Tree() {
               ) : mode === "2d" && view === "lineage" ? (
                 t`Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời.`
               ) : (
-                <>
-                  {depth === 0
-                    ? t`Đang hiển thị tất cả các đời.`
-                    : t`Đang hiển thị ${depth} đời quanh người làm tâm.`}
-                  {depth !== 0 && (
-                    <>
-                      {" "}
-                      {t`Muốn xem thêm, mở`}{" "}
-                      <button
-                        type="button"
-                        onClick={() => setShowOpts(true)}
-                        className="inline font-medium text-primary underline-offset-2 hover:underline"
-                      >
-                        {t`Tuỳ chọn`}
-                      </button>
-                      .
-                    </>
-                  )}
-                </>
+                <CardCapNote
+                  view={mode === "3d" ? "3d" : "2d"}
+                  count={mode === "3d" ? count3d : expansion.count}
+                  depth={depth}
+                  onOptions={() => setShowOpts(true)}
+                  book
+                />
               )}
             </span>
-          </p>
+          </div>
         )}
 
         {mode === "ladder" ? (
@@ -2041,6 +2049,9 @@ export default function Tree() {
                   genOffset={clan.generation_offset}
                   focal={focal}
                   depth={depth}
+                  onCount={setCount3d}
+                  onPersonClick={setMenuPersonId}
+                  apiRef={api3dRef}
                   className="h-[calc(100dvh-260px)] min-h-[440px] rounded-xl border"
                 />
               </Suspense>
@@ -2090,7 +2101,6 @@ export default function Tree() {
                     <div
                       className={isFullscreen ? "relative h-full" : "relative"}
                     >
-                      <CardCapNote count={expansion.count} book />
                       <TreeBackdrop backdrop={backdrop} />
                       <div
                         ref={containerRef}
@@ -2137,84 +2147,104 @@ export default function Tree() {
                         </span>
                       </button>
                     )}
+                    {isFullscreen && (
+                      <FullscreenHint onExit={toggleFullscreen} />
+                    )}
                     {chartActive && (
                       <div
                         className="absolute bottom-2 right-2 z-10 flex flex-col items-end gap-1 print-hide"
                         aria-label={t`Phóng to / thu nhỏ cây`}
                       >
-                        <div className="relative mb-1">
-                          <button
-                            type="button"
-                            onClick={() => setExportMenuOpen((v) => !v)}
-                            disabled={savingImg || savingSvg}
-                            aria-haspopup="menu"
-                            aria-expanded={exportMenuOpen}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm disabled:opacity-60"
-                            aria-label={t`Xuất ảnh cây gia phả`}
-                            title={
-                              savingImg || savingSvg
-                                ? t`Đang xuất…`
-                                : t`Xuất ảnh cây (PNG / SVG)`
-                            }
-                          >
-                            <IconDownload className="h-4 w-4" />
-                          </button>
-                          {exportMenuOpen && (
-                            <>
-                              {/* Nền bắt click ra ngoài để đóng popup. */}
-                              <button
-                                type="button"
-                                aria-hidden="true"
-                                tabIndex={-1}
-                                onClick={() => setExportMenuOpen(false)}
-                                className="fixed inset-0 z-10 cursor-default"
-                              />
-                              <div
-                                role="menu"
-                                className="absolute right-full top-0 z-20 mr-2 w-56 overflow-hidden rounded-lg border bg-card shadow-lg"
-                              >
+                        {SHOW_2D_IMAGE_EXPORT && (
+                          <div className="relative mb-1">
+                            <button
+                              type="button"
+                              onClick={() => setExportMenuOpen((v) => !v)}
+                              disabled={savingImg || savingSvg}
+                              aria-haspopup="menu"
+                              aria-expanded={exportMenuOpen}
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm disabled:opacity-60"
+                              aria-label={t`Xuất ảnh cây gia phả`}
+                              title={
+                                savingImg || savingSvg
+                                  ? t`Đang xuất…`
+                                  : t`Xuất ảnh cây (PNG / SVG)`
+                              }
+                            >
+                              <IconDownload className="h-4 w-4" />
+                            </button>
+                            {exportMenuOpen && (
+                              <>
+                                {/* Nền bắt click ra ngoài để đóng popup. */}
                                 <button
                                   type="button"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    setExportMenuOpen(false);
-                                    exportTreeImage();
-                                  }}
-                                  className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-muted"
+                                  aria-hidden="true"
+                                  tabIndex={-1}
+                                  onClick={() => setExportMenuOpen(false)}
+                                  className="fixed inset-0 z-10 cursor-default"
+                                />
+                                <div
+                                  role="menu"
+                                  className="absolute right-full top-0 z-20 mr-2 w-56 overflow-hidden rounded-lg border bg-card shadow-lg"
                                 >
-                                  <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                                  <span className="min-w-0">
-                                    <span className="block text-sm font-medium">
-                                      {t`Ảnh PNG`}
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setExportMenuOpen(false);
+                                      exportTreeImage();
+                                    }}
+                                    className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-muted"
+                                  >
+                                    <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                                    <span className="min-w-0">
+                                      <span className="block text-sm font-medium">
+                                        {t`Ảnh PNG`}
+                                      </span>
+                                      <span className="block text-xs text-muted-foreground">
+                                        {t`Ảnh thường — phần đang xem`}
+                                      </span>
                                     </span>
-                                    <span className="block text-xs text-muted-foreground">
-                                      {t`Ảnh thường — phần đang xem`}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setExportMenuOpen(false);
+                                      exportTreeSvg();
+                                    }}
+                                    className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-muted"
+                                  >
+                                    <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                                    <span className="min-w-0">
+                                      <span className="block text-sm font-medium">
+                                        {t`Ảnh vector (SVG)`}
+                                      </span>
+                                      <span className="block text-xs text-muted-foreground">
+                                        {t`Cả cây — in khổ lớn, phóng to không vỡ`}
+                                      </span>
                                     </span>
-                                  </span>
-                                </button>
-                                <button
-                                  type="button"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    setExportMenuOpen(false);
-                                    exportTreeSvg();
-                                  }}
-                                  className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-muted"
-                                >
-                                  <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                                  <span className="min-w-0">
-                                    <span className="block text-sm font-medium">
-                                      {t`Ảnh vector (SVG)`}
-                                    </span>
-                                    <span className="block text-xs text-muted-foreground">
-                                      {t`Cả cây — in khổ lớn, phóng to không vỡ`}
-                                    </span>
-                                  </span>
-                                </button>
-                              </div>
-                            </>
-                          )}
-                        </div>
+                                  </button>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        )}
+                        <MiniMapToggle className="mb-1 inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm" />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            chartRef.current?.updateTree({
+                              initial: false,
+                              tree_position: "fit",
+                            })
+                          }
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm mb-1"
+                          aria-label={t`Toàn cảnh`}
+                          title={t`Toàn cảnh`}
+                        >
+                          <IconOverview className="h-4 w-4" />
+                        </button>
                         <button
                           type="button"
                           data-testid="tree-fullscreen"
@@ -2260,6 +2290,13 @@ export default function Tree() {
                       </div>
                     )}
                     {chartActive && (
+                      // Màn cảm ứng: chừa chỗ cho nút "Khoá để cuộn trang" ở góc trên.
+                      <F3MiniMap
+                        rootRef={containerRef}
+                        className="right-2 top-2 [@media(hover:none)]:top-12"
+                      />
+                    )}
+                    {chartActive && (
                       <button
                         type="button"
                         onClick={() => setChartActive(false)}
@@ -2302,114 +2339,115 @@ export default function Tree() {
               viewingClanId={clan.id}
               onClose={() => setBadgePersonId(null)}
             />
-
-            <RelationSheet
-              open={editPersonId !== null}
-              title={t`Sửa thông tin`}
-              onClose={() => setEditPersonId(null)}
-            >
-              {editPersonId && (
-                <EditPersonForm
-                  clanId={clan.id}
-                  personId={editPersonId}
-                  onSaved={() => setEditPersonId(null)}
-                  onCancel={() => setEditPersonId(null)}
-                />
-              )}
-            </RelationSheet>
-
-            <PersonActionDialog
-              open={menuPersonId !== null}
-              name={
-                data?.persons.find((p) => p.id === menuPersonId)?.full_name ??
-                ""
-              }
-              subtitle={t`Cây gia phả ${clan.name}`}
-              onClose={() => setMenuPersonId(null)}
-              actions={
-                menuPersonId
-                  ? [
-                      {
-                        key: "detail",
-                        icon: <IconUser />,
-                        title: t`Xem chi tiết`,
-                        desc: t`Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây.`,
-                        onSelect: () =>
-                          openPanel("person-view", { pid: menuPersonId }),
-                      },
-                      {
-                        key: "focus",
-                        icon: <IconTree />,
-                        title: t`Xem nhánh người này trên cây`,
-                        desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
-                        onSelect: () => {
-                          // Đang mở rộng: dữ liệu đã cắt quanh người trung tâm cũ → dựng lại quanh người mới.
-                          if (expansion.expanded.length > 0) {
-                            expansion.reset();
-                            setFocal(menuPersonId);
-                            return;
-                          }
-                          chartRef.current?.updateMainId?.(menuPersonId);
-                          mainRef.current = menuPersonId;
-                          chartRef.current?.updateTree({});
-                        },
-                      },
-                      {
-                        key: "ladder",
-                        icon: <IconLayers />,
-                        title: t`Quan hệ và dòng dõi`,
-                        desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
-                        onSelect: () =>
-                          navigate(
-                            `/clans/${clan.id}/people?view=ladder&p=${menuPersonId}`,
-                          ),
-                      },
-                      ...(expansion.canExpand(menuPersonId)
-                        ? [
-                            {
-                              key: "expand",
-                              icon: <IconPlus />,
-                              title: expansion.isExpanded(menuPersonId)
-                                ? t`Thu gọn nhánh này`
-                                : t`Mở rộng nhánh này`,
-                              desc: expansion.isExpanded(menuPersonId)
-                                ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
-                                : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm.`,
-                              onSelect: () => toggleBranch(menuPersonId),
-                            },
-                          ]
-                        : []),
-                      ...(canEdit
-                        ? [
-                            {
-                              key: "add",
-                              icon: <IconUserPlus />,
-                              title: t`Thêm người`,
-                              desc: t`Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin.`,
-                              onSelect: () => setQuickAddPersonId(menuPersonId),
-                            },
-                            {
-                              key: "edit",
-                              icon: <IconPencil />,
-                              title: t`Chỉnh sửa`,
-                              desc: t`Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này.`,
-                              onSelect: () => setEditPersonId(menuPersonId),
-                            },
-                          ]
-                        : []),
-                    ]
-                  : []
-              }
-            />
-
-            <QuickAddSheet
-              open={quickAddPersonId !== null}
-              onClose={() => setQuickAddPersonId(null)}
-              clanId={clan.id}
-              personId={quickAddPersonId ?? ""}
-            />
           </>
         )}
+
+        <RelationSheet
+          open={editPersonId !== null}
+          title={t`Sửa thông tin`}
+          onClose={() => setEditPersonId(null)}
+        >
+          {editPersonId && (
+            <EditPersonForm
+              clanId={clan.id}
+              personId={editPersonId}
+              onSaved={() => setEditPersonId(null)}
+              onCancel={() => setEditPersonId(null)}
+            />
+          )}
+        </RelationSheet>
+
+        <PersonActionDialog
+          open={menuPersonId !== null}
+          name={
+            data?.persons.find((p) => p.id === menuPersonId)?.full_name ?? ""
+          }
+          subtitle={t`Cây gia phả ${clan.name}`}
+          onClose={() => setMenuPersonId(null)}
+          actions={
+            menuPersonId
+              ? [
+                  {
+                    key: "detail",
+                    icon: <IconUser />,
+                    title: t`Xem chi tiết`,
+                    desc: t`Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây.`,
+                    onSelect: () =>
+                      openPanel("person-view", { pid: menuPersonId }),
+                  },
+                  {
+                    key: "focus",
+                    icon: <IconTree />,
+                    title: t`Xem nhánh người này trên cây`,
+                    desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
+                    onSelect: () => {
+                      if (mode === "3d")
+                        return api3dRef.current?.focus(menuPersonId);
+                      // Đang mở rộng: dữ liệu đã cắt quanh người trung tâm cũ → dựng lại quanh người mới.
+                      if (expansion.expanded.length > 0) {
+                        expansion.reset();
+                        setFocal(menuPersonId);
+                        return;
+                      }
+                      chartRef.current?.updateMainId?.(menuPersonId);
+                      mainRef.current = menuPersonId;
+                      chartRef.current?.updateTree({});
+                    },
+                  },
+                  {
+                    key: "ladder",
+                    icon: <IconLayers />,
+                    title: t`Quan hệ và dòng dõi`,
+                    desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
+                    onSelect: () =>
+                      navigate(
+                        `/clans/${clan.id}/people?view=ladder&p=${menuPersonId}`,
+                      ),
+                  },
+                  ...(branch.canExpand(menuPersonId)
+                    ? [
+                        {
+                          key: "expand",
+                          icon: <IconPlus />,
+                          title: branch.isExpanded(menuPersonId)
+                            ? t`Thu gọn nhánh này`
+                            : t`Mở rộng nhánh này`,
+                          desc: branch.isExpanded(menuPersonId)
+                            ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
+                            : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm.`,
+                          onSelect: () => branch.toggle(menuPersonId),
+                        },
+                      ]
+                    : []),
+                  ...(canEdit
+                    ? [
+                        {
+                          key: "add",
+                          icon: <IconUserPlus />,
+                          title: t`Thêm người`,
+                          desc: t`Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin.`,
+                          onSelect: () => setQuickAddPersonId(menuPersonId),
+                        },
+                        {
+                          key: "edit",
+                          icon: <IconPencil />,
+                          title: t`Chỉnh sửa`,
+                          desc: t`Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này.`,
+                          onSelect: () => setEditPersonId(menuPersonId),
+                        },
+                      ]
+                    : []),
+                ]
+              : []
+          }
+        />
+
+        <QuickAddSheet
+          open={quickAddPersonId !== null}
+          onClose={() => setQuickAddPersonId(null)}
+          clanId={clan.id}
+          personId={quickAddPersonId ?? ""}
+        />
       </TabFrame>
     </div>
   );

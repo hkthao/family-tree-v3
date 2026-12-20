@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { IconOverview } from "@/components/icons";
 import {
   TREE_CONTROL_CLASS,
   TreeControls,
 } from "@/components/tree/TreeControls";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
+import { computeKinship, type KinshipPerson } from "@/lib/kinship";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { yearOfDate } from "@/lib/genealogy/analysis";
 import type { TreeData } from "@/lib/queries/tree";
@@ -130,6 +132,27 @@ export function FanChartView({
     }
     return m;
   }, [source]);
+
+  // Để tooltip nói luôn xưng hô giữa người làm tâm và người đang rê chuột. Tính trên cả dòng họ, không chỉ phần đang vẽ.
+  const kin = useMemo(() => {
+    const families = new Map(data.families.map((f) => [f.id, f]));
+    return new Map<string, KinshipPerson>(
+      data.persons.map((p) => {
+        const f = p.birth_family_id ? families.get(p.birth_family_id) : null;
+        return [
+          p.id,
+          {
+            id: p.id,
+            full_name: p.full_name,
+            gender: p.gender,
+            birth_year: yearOfDate(p.birth_date),
+            father_id: f?.husband_id ?? null,
+            mother_id: f?.wife_id ?? null,
+          },
+        ];
+      }),
+    );
+  }, [data]);
 
   const slots = useMemo(() => {
     if (!focal) return [];
@@ -287,9 +310,18 @@ export function FanChartView({
       tip.style.display = "none";
       return;
     }
-    tip.textContent = p.years ? `${p.name} · ${p.years}` : p.name;
+    const lines = [p.years ? `${p.name} · ${p.years}` : p.name];
+    const center = focal ? kin.get(focal) : undefined;
+    if (id && center && id !== center.id) {
+      const { aCallsB, bCallsA } = computeKinship(center.id, id, kin);
+      const name = center.full_name;
+      // "—": không có tổ tiên chung trong gia phả (vd dâu / rể), thì thôi không ghi.
+      if (aCallsB !== "—") lines.push(t`${name} gọi là: ${aCallsB}`);
+      if (bCallsA !== "—") lines.push(t`Gọi ${name} là: ${bCallsA}`);
+    }
+    tip.textContent = lines.join("\n");
     tip.style.display = "block";
-    tip.style.left = `${Math.min(x + 12, Math.max(0, size.w - 220))}px`;
+    tip.style.left = `${Math.min(x + 12, Math.max(0, size.w - 280))}px`;
     tip.style.top = `${y + 14}px`;
   };
   const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -378,7 +410,7 @@ export function FanChartView({
       />
       <div
         ref={tipRef}
-        className="pointer-events-none absolute z-10 hidden max-w-[220px] rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm"
+        className="pointer-events-none absolute z-10 hidden max-w-[280px] whitespace-pre-line rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm"
       />
       {/* "Cách xem" nằm góc dưới trái như cây 2D; cụm nút góc dưới phải. */}
       <TreeControls
@@ -394,18 +426,7 @@ export function FanChartView({
             title={t`Vừa khung`}
             onClick={fit}
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="6" />
-              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-            </svg>
+            <IconOverview className="h-4 w-4" />
           </button>
         }
       />

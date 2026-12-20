@@ -1,7 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { idsWithinDepth } from "@/lib/tree/depthFilter";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import { readAvatarStyle } from "@/lib/familyChartAdapter";
 import {
   nameFontFamily as fontFamilyOf,
@@ -9,31 +15,42 @@ import {
 } from "@/lib/tree/nameFonts";
 import { createPortal } from "react-dom";
 
-import { CardCapNote } from "@/components/tree/CardCapNote";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import type { Backdrop } from "@/lib/tree/viewPrefs";
 import { TreeControls } from "@/components/tree/TreeControls";
+import { TreeMiniMap } from "@/components/tree/TreeMiniMap";
+import type { MiniPoint, MiniScene } from "@/lib/tree/miniMap";
 import type { ForceGraph3DInstance, NodeObject } from "3d-force-graph";
 import {
   CanvasTexture,
+  Fog,
   LinearFilter,
-  Object3D,
+  MOUSE,
   Sprite,
   SpriteMaterial,
   SRGBColorSpace,
+  TOUCH,
+  Vector3,
+  type PerspectiveCamera,
 } from "three";
-import SpriteText from "three-spritetext";
 
 import { bloodlineIds } from "@/lib/bloodline";
 import { displayGen } from "@/lib/displayGeneration";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
+import { CARD_BUDGET } from "@/lib/tree/expandView";
+import { layoutFamilyTree } from "@/lib/tree/layout3d";
 import { getTreeData, type TreeData } from "@/lib/queries/tree";
 import { subscribeTheme } from "@/lib/theme";
 
 import { t } from "@lingui/core/macro";
-/** Số node tối đa dựng cùng lúc (giữ mượt trên điện thoại). Phần còn lại
- *  ẩn dưới các thẻ có badge số con — bấm để bung thêm. */
-const RENDER_CAP = 500;
+/** Việc trang cha nhờ cây 3D làm từ menu của một người. */
+export type Tree3DApi = {
+  /** Đưa người này vào giữa, làm nổi người thân trực tiếp. */
+  focus: (id: string) => void;
+  canExpand: (id: string) => boolean;
+  isExpanded: (id: string) => boolean;
+  toggle: (id: string) => void;
+};
 
 type GraphInstance = ForceGraph3DInstance;
 
@@ -72,7 +89,7 @@ function palette(dark: boolean) {
         root: "#E26B6B", // đỏ son sáng — thuỷ tổ
         male: "#D4A94A", // vàng kim
         female: "#D99A8C", // vàng hồng
-        particle: "#D4A045",
+        faint: "#3A3228", // đường nối ngoài người đang chọn
       }
     : {
         bg: "#E4E1DA", // --background
@@ -86,7 +103,7 @@ function palette(dark: boolean) {
         root: "#9B3535", // đỏ son — thuỷ tổ
         male: "#B8862A", // vàng kim
         female: "#C27B6A", // vàng hồng
-        particle: "#B8862A",
+        faint: "#CFC9BC", // đường nối ngoài người đang chọn
       };
 }
 
@@ -105,6 +122,18 @@ const DEFAULT_AVATARS_CLASSIC = {
   M: "/avatars/male.png",
   F: "/avatars/female.png",
 };
+
+/** Khoảng cách máy quay đọc được tên trên thẻ. */
+const READ_DIST = 135;
+/** Góc nhìn chếch từ trên xuống (radian) để thấy được độ sâu của tháp. */
+const TILT = 0.38;
+/** Cây từ chừng này người trở xuống thì mở ra thấy trọn. */
+const SMALL_TREE = 20;
+/** Chừa lề (đơn vị thế giới) để thẻ ở mép không bị cắt khi xem toàn cảnh. */
+const CARD_PAD = 60;
+
+/** Độ đậm của thẻ không liên quan tới người đang chọn. */
+const DIM = 0.18;
 
 /** Kích thước canvas (px logic) của thẻ node. */
 const CARD_W = 260;
@@ -292,6 +321,9 @@ export function Tree3DView({
   focal = null,
   depth = 0,
   className,
+  onCount,
+  onPersonClick,
+  apiRef,
   data: injectedData,
   photoUrls: injectedPhotoUrls,
   avatars = readAvatarStyle() === "classic"
@@ -307,6 +339,12 @@ export function Tree3DView({
   /** Số đời quanh người làm tâm; 0 = tất cả. Cùng nghĩa với cây 2D. */
   depth?: number;
   className?: string;
+  /** Trang cha tự viết dòng "Đang hiện X/Y người" phía trên khung cây. */
+  onCount?: (count: { shown: number; total: number } | null) => void;
+  /** Bấm một thẻ thì mở menu việc cần làm (giống cây 2D). Không truyền thì bấm
+   *  thẻ là đưa người đó vào giữa khung. */
+  onPersonClick?: (id: string) => void;
+  apiRef?: MutableRefObject<Tree3DApi | null>;
   /** Nạp sẵn dữ liệu cây + map ảnh (dùng cho trang xem công khai/share — khách
    *  chưa đăng nhập không truy vấn DB được). Khi có, bỏ qua truy vấn nội bộ. */
   data?: TreeData;
@@ -323,12 +361,22 @@ export function Tree3DView({
   const [showGuide, setShowGuide] = useState(false); // ẩn/hiện bảng hướng dẫn
   // Nút +/− gọi vào đồ thị đang dựng (effect gán).
   const zoomRef = useRef<(factor: number) => void>(() => {});
+  // Người đang được làm nổi (kèm người thân trực tiếp).
+  const selectedRef = useRef<string | null>(null);
+  // Giữ bản mới nhất để khỏi dựng lại đồ thị khi trang cha vẽ lại.
+  const clickRef = useRef(onPersonClick);
+  clickRef.current = onPersonClick;
+  // Nút "Toàn cảnh" gọi vào đồ thị đang dựng.
+  const fitRef = useRef<() => void>(() => {});
+  // Bản đồ thu nhỏ đọc / điều khiển camera của đồ thị đang dựng.
+  const miniRef = useRef<{
+    scene: () => MiniScene;
+    jump: (p: MiniPoint) => void;
+  } | null>(null);
   const [count, setCount] = useState<{ shown: number; total: number } | null>(
     null,
   );
-  // Chế độ "mở rộng dần" (bấm để bung/thu nhánh) — tăng hiệu năng cho họ lớn.
-  // null = tự động (bật khi họ đông); người dùng bấm nút sẽ ghi đè.
-  const [expandOverride, setExpandOverride] = useState<boolean | null>(null);
+  useEffect(() => onCount?.(count), [count, onCount]);
   useEffect(() => {
     if (!fs) return;
     const onEsc = (e: KeyboardEvent) => {
@@ -393,18 +441,24 @@ export function Tree3DView({
     [],
   );
   // Số node dựng cùng lúc — mobile ít hơn nhiều (bộ nhớ texture là thủ phạm crash).
-  const cap = isMobile ? 180 : RENDER_CAP;
-  // Tự bật mở-rộng-dần khi họ đông (> cap người); người dùng ghi đè được.
+  const cap = isMobile ? CARD_BUDGET.phone : CARD_BUDGET.desktop;
+  // Họ đông (> cap người) thì chỉ dựng một phần, mở thêm nhánh từ menu trên thẻ.
   const nodeCount = data?.persons?.length ?? 0;
-  const expandable = expandOverride ?? nodeCount > cap;
+  const expandable = nodeCount > cap;
 
   useEffect(() => {
     const el = elRef.current;
     if (!data || !photosReady || !el) return;
     let cancelled = false;
     let graph: GraphInstance | null = null;
+    let frameTimer = 0;
     let onResize: (() => void) | null = null;
     let onKey: ((e: KeyboardEvent) => void) | null = null;
+
+    const materials = new Map<string, SpriteMaterial>();
+    /** Người thân trực tiếp của người đang chọn (và chính họ). */
+    let lit: Set<string> | null = null;
+    const isLit = (id: string) => !lit || lit.has(id);
 
     // Mỗi người = một THẺ bo tròn (ảnh tròn + tên + năm sinh–mất) vẽ trên canvas.
     const nameFam = fontFamilyOf(readNameFontId());
@@ -423,8 +477,12 @@ export function Tree3DView({
         map: texture,
         transparent: true,
         depthWrite: false,
+        // Thẻ vẽ sau và đè lên đường nối; giữa các thẻ thì xa vẽ trước, gần vẽ sau.
+        depthTest: false,
       });
       const sprite = new Sprite(material);
+      materials.set(g.id as string, material);
+      material.opacity = isLit(g.id as string) ? 1 : DIM;
       const worldH = g.isRoot ? 24 : 18;
       sprite.scale.set((CARD_W / CARD_H) * worldH, worldH, 1);
 
@@ -516,6 +574,8 @@ export function Tree3DView({
         }
       })();
 
+      // Thư viện vẽ đường nối ở thứ tự 10, thẻ phải vẽ sau đó.
+      sprite.renderOrder = 11;
       return sprite;
     };
 
@@ -527,7 +587,6 @@ export function Tree3DView({
         await Promise.all([
           document.fonts?.load(`700 30px ${nameFam}`, "Đỗ Việt Nguyễn"),
           document.fonts?.load(`500 22px ${nameFam}`, "1218 - 1277"),
-          document.fonts?.load(`500 24px ${nameFam}`, "vợ chồng con trai"),
         ]);
       } catch {
         /* bỏ qua */
@@ -548,13 +607,6 @@ export function Tree3DView({
         typeof v === "object" ? ((v as GNode).id as string) : (v as string);
       const srcId = (l: GLink) => endId(l.source);
       const targetId = (l: GLink) => endId(l.target);
-
-      // Ghim đời: thay cho dagMode, mỗi node cố định toạ độ DỌC theo `tier` (đời)
-      // → dâu/rể + cạnh hôn nhân không làm hỏng cách xếp tầng.
-      const LEVEL = 50;
-      nodes.forEach((n) => {
-        n.fy = n.tier != null ? -n.tier * LEVEL : undefined;
-      });
 
       // Cạnh cha→con (childLinks) để mở-rộng-dần; cạnh hôn nhân (spouseLinks) để
       // kéo dâu/rể hiện ra cạnh vợ/chồng.
@@ -583,13 +635,56 @@ export function Tree3DView({
       const childIdsOf = (n: GNode) =>
         (n.childLinks ?? []).map((l) => targetId(l));
 
-      // Khởi tạo thu gọn: BUNG quanh NGƯỜI TRUNG TÂM, tối đa RENDER_CAP node —
+      // Ghim mọi toạ độ theo bố cục đời; người không rõ đời thì theo độ sâu nhánh.
+      const LEVEL = 50;
+      const born = new Map(
+        data.persons.map((p) => [p.id, p.birth_date ?? "9"]),
+      );
+      const arrange = (g: { nodes: GNode[]; links: GLink[] }) => {
+        const sorted = [...g.nodes].sort((a, b) =>
+          (born.get(a.id as string) ?? "9").localeCompare(
+            born.get(b.id as string) ?? "9",
+          ),
+        );
+        const at = layoutFamilyTree(
+          sorted.map((n) => ({ id: n.id as string, inLaw: n.inLaw })),
+          g.links.map((l) => ({
+            source: srcId(l),
+            target: targetId(l),
+            kind: l.kind,
+          })),
+        );
+        const top = Math.min(
+          ...g.nodes.map((n) => n.tier ?? Infinity),
+          Number.MAX_SAFE_INTEGER,
+        );
+        for (const n of g.nodes) {
+          const p = at.get(n.id as string)!;
+          const tier =
+            n.tier ?? (top === Number.MAX_SAFE_INTEGER ? 0 : top) + p.depth;
+          n.fx = n.x = p.x;
+          n.fy = n.y = -tier * LEVEL;
+          n.fz = n.z = p.z;
+        }
+        return g;
+      };
+
+      // Khởi tạo thu gọn: BUNG quanh NGƯỜI TRUNG TÂM, tối đa `cap` thẻ (cùng trần với cây 2D) —
       // ưu tiên đường từ gốc xuống người đó rồi lan ra con cháu; phần còn lại
       // để thu gọn (bấm để bung). Giữ mượt cho họ vài nghìn người trên điện thoại.
       const initCollapse = (focalId: string | null) => {
         nodes.forEach((n) => (n.collapsed = true));
         const shown = new Set<string>();
-        rootSet.forEach((r) => shown.add(r.id as string));
+        // Trần tính theo số thẻ, nên vợ / chồng cũng được đếm (như cây 2D).
+        const withSpouses = (id: string) => [
+          id,
+          ...(nodeById.get(id)?.spouseLinks ?? []).map((l) =>
+            srcId(l) === id ? targetId(l) : srcId(l),
+          ),
+        ];
+        const show = (id: string) =>
+          withSpouses(id).forEach((x) => shown.add(x));
+        rootSet.forEach((r) => show(r.id as string));
         const order: string[] = [];
         if (focalId && nodeById.has(focalId)) {
           const chain: string[] = [];
@@ -602,29 +697,42 @@ export function Tree3DView({
           }
           chain.reverse().forEach((id) => {
             order.push(id);
-            shown.add(id);
+            show(id);
           });
         }
         const start =
           focalId && nodeById.has(focalId)
             ? [focalId]
             : rootSet.map((n) => n.id as string);
-        const queue = [...order, ...start];
+        // Còn chỗ thì bung tiếp các nhánh gốc khác (người làm tâm có thể chưa nối).
+        const queue = [
+          ...order,
+          ...start,
+          ...rootSet.map((n) => n.id as string),
+        ];
+        const queued = new Set(queue);
         for (let i = 0; i < queue.length && shown.size < cap; i++) {
           const n = nodeById.get(queue[i]);
           if (!n) continue;
-          const kids = childIdsOf(n).filter((c) => !shown.has(c));
-          if (shown.size + kids.length > cap) continue; // bung sẽ vượt → giữ gọn
+          const kids = childIdsOf(n);
+          const added = new Set(
+            kids.flatMap(withSpouses).filter((x) => !shown.has(x)),
+          );
+          if (shown.size + added.size > cap) continue; // bung sẽ vượt → giữ gọn
           n.collapsed = false;
           for (const c of kids) {
-            shown.add(c);
-            queue.push(c);
+            show(c);
+            if (!queued.has(c)) {
+              queued.add(c);
+              queue.push(c);
+            }
           }
         }
       };
       if (expandable) initCollapse(focal);
 
-      const report = <T extends { nodes: GNode[] }>(g: T) => {
+      const report = (g: { nodes: GNode[]; links: GLink[] }) => {
+        arrange(g);
         setCount({ shown: g.nodes.length, total: data.persons.length });
         return g;
       };
@@ -664,19 +772,133 @@ export function Tree3DView({
         return { nodes: vN, links: [...vL] };
       };
 
-      const flyTo = (node: GNode & { x?: number; y?: number; z?: number }) => {
-        const { x = 0, y = 0, z = 0 } = node;
-        const ratio = 1 + 90 / (Math.hypot(x, y, z) || 1);
-        const newPos =
-          x || y || z
-            ? { x: x * ratio, y: y * ratio, z: z * ratio }
-            : { x: 0, y: 0, z: 90 };
-        graph?.cameraPosition(newPos, { x, y, z }, 2500);
+      type At = GNode & { x?: number; y?: number; z?: number };
+      /** Nhìn vào `at` từ phía ngoài tháp, hơi từ trên xuống, cách `dist`. */
+      const lookAt = (
+        at: { x: number; y: number; z: number },
+        dist: number,
+        ms: number,
+      ) => {
+        const angle = Math.atan2(at.x, at.z);
+        const flat = Math.cos(TILT) * dist;
+        graph?.cameraPosition(
+          {
+            x: at.x + Math.sin(angle) * flat,
+            y: at.y + Math.sin(TILT) * dist,
+            z: at.z + Math.cos(angle) * flat,
+          },
+          at,
+          ms,
+        );
+      };
+      /** Toàn cảnh: lùi vừa đủ để thấy hết cả tháp. */
+      const fitAll = (ms: number) => {
+        if (!graph) return;
+        const box = graph.getGraphBbox();
+        if (!box) return;
+        const cam = graph.camera() as PerspectiveCamera;
+        const tan = Math.tan((cam.fov * Math.PI) / 360);
+        const [y0, y1] = box.y;
+        const radius = Math.max(...box.x.map(Math.abs), ...box.z.map(Math.abs));
+        const tall = (y1 - y0) * Math.cos(TILT) + 2 * radius * Math.sin(TILT);
+        const dist =
+          Math.max(
+            (tall + CARD_PAD) / 2 / tan,
+            (2 * radius + CARD_PAD) / 2 / (tan * cam.aspect),
+          ) +
+          radius * 0.2;
+        // Họ vài người thì đừng bay sát quá, thẻ to tràn khung.
+        lookAt(
+          { x: 0, y: (y0 + y1) / 2, z: 0 },
+          Math.max(dist, READ_DIST * 1.05),
+          ms,
+        );
+      };
+      /** Đưa người này vào giữa khung, đủ gần để đọc được tên. */
+      const pointOf = (node: At, down = 0) => ({
+        x: node.x ?? 0,
+        y: (node.y ?? 0) - down,
+        z: node.z ?? 0,
+      });
+      const flyTo = (node: At) => lookAt(pointOf(node), READ_DIST, 700);
+      /** Cha mẹ, vợ chồng, con của một người (theo những đường đang vẽ). */
+      const around = (id: string) => {
+        const ids = new Set([id]);
+        for (const l of (graph?.graphData().links ??
+          []) as unknown as GLink[]) {
+          if (srcId(l) === id) ids.add(targetId(l));
+          if (targetId(l) === id) ids.add(srcId(l));
+        }
+        return ids;
+      };
+      const linkColorOf = (l: unknown) => {
+        const link = l as GLink;
+        const sel = selectedRef.current;
+        if (sel && srcId(link) !== sel && targetId(link) !== sel)
+          return pal.faint;
+        if (link.kind === "marriage") return pal.marriage;
+        const t = link.target as unknown;
+        return t && typeof t === "object" && (t as GNode).gender === "F"
+          ? pal.female
+          : pal.male;
+      };
+      const highlight = (id: string | null) => {
+        selectedRef.current = id;
+        lit = id ? around(id) : null;
+        for (const [key, m] of materials) m.opacity = isLit(key) ? 1 : DIM;
+        // Gán lại để thư viện tô màu đường nối theo lựa chọn mới.
+        graph?.linkColor((l) => linkColorOf(l));
+      };
+      const setOpen = (node: GNode, open: boolean) => {
+        node.collapsed = !open;
+        graph?.graphData(report(getVisible()));
+      };
+      if (apiRef)
+        apiRef.current = {
+          focus: (id) => {
+            const node = nodeById.get(id) as At | undefined;
+            if (!node) return;
+            highlight(id);
+            flyTo(node);
+          },
+          canExpand: (id) =>
+            expandable && (nodeById.get(id)?.childCount ?? 0) > 0,
+          isExpanded: (id) => !nodeById.get(id)?.collapsed,
+          toggle: (id) => {
+            const node = nodeById.get(id) as At | undefined;
+            if (!node) return;
+            setOpen(node, !!node.collapsed);
+            highlight(id);
+            flyTo(node);
+          },
+        };
+      /** Lúc mở: cây nhỏ thì thấy trọn; cây lớn thì đứng ở người làm tâm cho đọc
+       *  được chữ (người ở đời đầu nằm phía trên, con cháu trải xuống dưới). */
+      const frameStart = () => {
+        if (!graph) return;
+        const shown = graph.graphData().nodes as At[];
+        let at = (focal ? nodeById.get(focal) : rootSet[0]) as At | undefined;
+        // Người làm tâm chưa nối với ai thì đứng ở đỉnh nhánh lớn nhất.
+        if (!at || around(at.id as string).size === 1) {
+          at = shown
+            .filter((n) => around(n.id as string).size > 1)
+            .sort(
+              (a, b) => (b.y ?? 0) - (a.y ?? 0) || (a.x ?? 0) - (b.x ?? 0),
+            )[0];
+        }
+        if (shown.length <= SMALL_TREE || !at || at.x == null) return fitAll(0);
+        // Đứng xa hơn lúc bấm vào người, để thấy được đời kế bên dưới.
+        const down = at.isRoot ? READ_DIST * 0.3 : 0;
+        lookAt(pointOf(at, down), READ_DIST * 1.6, 0);
       };
 
-      // Dùng trackball mặc định (ổn định): chuột trái xoay, phải di chuyển, lăn
-      // phóng to. Không dùng "orbit" vì bản này của lib crash ở onPointerUp.
-      graph = new ForceGraph3D(elRef.current)
+      // "orbit": cây luôn đứng thẳng. Phải tắt kéo thẻ (bản này của lib crash ở
+      // onPointerUp khi bật cả hai, và kéo trúng thẻ làm người bị lôi đi).
+      graph = new ForceGraph3D(elRef.current, { controlType: "orbit" })
+        .enableNodeDrag(false)
+        // Tính bố cục trước khi vẽ để khung hình không trôi lúc mới mở.
+        // Toạ độ đã ghim sẵn nên không cần mô phỏng.
+        .cooldownTicks(1)
         // Trong suốt để thấy lớp nền (phượng / rồng) phía sau, như cây 2D.
         .backgroundColor("rgba(0,0,0,0)")
         .showNavInfo(false)
@@ -694,98 +916,57 @@ export function Tree3DView({
           return `<div style="text-align:center"><b>${g.name}</b>${sub}</div>`;
         })
         // Màu cạnh cho biết quan hệ: hôn nhân = đỏ rượu; cha→con = màu theo giới
-        // của người con (trai xanh, gái hồng).
-        .linkColor((l) => {
-          const link = l as GLink;
-          if (link.kind === "marriage") return pal.marriage;
-          const t = link.target as unknown;
-          const gender =
-            t && typeof t === "object" ? (t as GNode).gender : undefined;
-          return gender === "F" ? pal.female : pal.male;
-        })
-        .linkWidth((l) => ((l as GLink).kind === "marriage" ? 1.2 : 0.8))
-        .linkOpacity(0.55)
-        // Hạt chạy chỉ trên cạnh cha→con (hôn nhân là quan hệ ngang, không hạt).
-        .linkDirectionalParticles((l) =>
-          (l as GLink).kind === "marriage" ? 0 : 2,
-        )
-        .linkDirectionalParticleWidth(0.9)
-        .linkDirectionalParticleSpeed(0.006)
-        .linkDirectionalParticleColor((l) => {
-          const t = (l as GLink).target as unknown;
-          const gender =
-            t && typeof t === "object" ? (t as GNode).gender : undefined;
-          return gender === "F" ? pal.female : pal.male;
-        })
-        // Chữ giữa mỗi cạnh: "con trai/con gái" (cha→con) hoặc "vợ chồng".
-        .linkThreeObjectExtend(true)
-        .linkThreeObject((l) => {
-          // Mobile: bỏ nhãn cạnh (con trai/vợ chồng) — trả object rỗng, không
-          // tạo canvas texture, cho nhẹ.
-          if (isMobile) return new Object3D();
-          const link = l as GLink;
-          let label: string;
-          if (link.kind === "marriage") {
-            label = t`vợ chồng`;
-          } else {
-            const tgt = (l as { target: unknown }).target;
-            const gender =
-              tgt && typeof tgt === "object"
-                ? (tgt as GNode).gender
-                : undefined;
-            label = gender === "F" ? t`con gái` : t`con trai`;
-          }
-          const s = new SpriteText(label);
-          s.color = link.kind === "marriage" ? pal.marriage : pal.linkText;
-          s.textHeight = 2.4;
-          s.fontWeight = "500";
-          s.fontFace = `${nameFam}, "Noto Serif", Georgia, serif`;
-          return s;
-        })
-        .linkPositionUpdate((sprite, { start, end }) => {
-          if (sprite)
-            sprite.position.set(
-              start.x + (end.x - start.x) / 2,
-              start.y + (end.y - start.y) / 2,
-              start.z + (end.z - start.z) / 2,
-            );
-          return false;
-        })
-        // Bấm 1 thẻ: mở/thu nhánh con (nếu bật mở-rộng-dần) rồi bay camera tới.
+        // của người con (khớp chú thích ở bảng Cách xem).
+        .linkColor((l) => linkColorOf(l))
+        .linkWidth((l) => ((l as GLink).kind === "marriage" ? 1.2 : 0.6))
+        .linkOpacity(0.6)
+        // Bấm 1 thẻ: mở menu như cây 2D.
         .onNodeClick((n) => {
-          const node = n as GNode & { x?: number; y?: number; z?: number };
-          if (expandable && node.childCount > 0) {
-            node.collapsed = !node.collapsed;
-            graph?.graphData(report(getVisible()));
-          }
+          const node = n as At;
+          const id = node.id as string;
+          if (clickRef.current) return clickRef.current(id);
+          if (expandable && node.collapsed && node.childCount > 0)
+            setOpen(node, true);
+          highlight(id);
           flyTo(node);
-        });
-      // Xếp sát lại (~1/2 khoảng cách cũ) cho đỡ trống trải mà không quá chật.
-      graph.d3Force("charge")?.strength(-180);
-      graph.d3Force("link")?.distance(14);
+        })
+        .onBackgroundClick(() => highlight(null));
 
-      // Hiệu suất mobile: hạ pixel ratio (retina 3x → nặng ~9×), tắt hạt chạy +
-      // nhãn cạnh (hàng trăm sprite động mỗi frame), dừng mô phỏng sớm hơn.
+      // Kéo = xoay tháp (chuột trái, một ngón); chuột phải / hai ngón = di chuyển.
+      const controls = graph.controls() as {
+        mouseButtons: { LEFT: number; MIDDLE: number; RIGHT: number };
+        touches: { ONE: number; TWO: number };
+        minPolarAngle: number;
+        maxPolarAngle: number;
+        target: Vector3;
+        addEventListener: (type: "change", fn: () => void) => void;
+      };
+      controls.mouseButtons = {
+        LEFT: MOUSE.ROTATE,
+        MIDDLE: MOUSE.DOLLY,
+        RIGHT: MOUSE.PAN,
+      };
+      controls.touches = { ONE: TOUCH.ROTATE, TWO: TOUCH.DOLLY_PAN };
+      controls.minPolarAngle = Math.PI * 0.15;
+      controls.maxPolarAngle = Math.PI * 0.6;
+
+      // Sương theo khoảng cách: người ở mặt sau tháp mờ đi, khỏi rối với mặt trước.
+      const fog = new Fog(pal.bg, 1000, 5000);
+      graph.scene().fog = fog;
+      const updateFog = () => {
+        if (!graph) return;
+        const dist = graph.camera().position.distanceTo(controls.target);
+        fog.near = dist;
+        fog.far = dist * 2 + 150;
+      };
+      controls.addEventListener("change", updateFog);
+
+      // Hiệu suất mobile: hạ pixel ratio (retina 3x → nặng ~9×).
       graph
         .renderer()
         .setPixelRatio(
           Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2),
         );
-      if (isMobile) {
-        graph.linkDirectionalParticles(0).cooldownTime(6000);
-      }
-
-      // Khi layout ổn định lần đầu → bay tới người trung tâm cho vào giữa khung.
-      let flew = false;
-      graph.onEngineStop(() => {
-        if (flew) return;
-        const fn = focal ? nodeById.get(focal) : null;
-        if (fn && (fn as { x?: number }).x != null) {
-          flew = true;
-          flyTo(fn as GNode & { x?: number; y?: number; z?: number });
-        }
-      });
-
       onResize = () => {
         if (!elRef.current || !graph) return;
         graph
@@ -794,6 +975,17 @@ export function Tree3DView({
       };
       onResize();
       window.addEventListener("resize", onResize);
+      // Đợi một nhịp để thư viện gán toạ độ sau phần tính trước.
+      frameTimer = window.setTimeout(() => {
+        frameStart();
+        updateFog();
+      }, 250);
+      fitRef.current = () => {
+        highlight(null);
+        fitAll(600);
+      };
+      // Dựng lại (đổi theme, toàn màn hình…) thì giữ nguyên người đang chọn.
+      if (selectedRef.current) highlight(selectedRef.current);
 
       // factor < 1 là lại gần (phóng to).
       zoomRef.current = (f) => {
@@ -814,13 +1006,64 @@ export function Tree3DView({
         );
       };
 
+      // Bản đồ thu nhỏ chiếu cây lên mặt phẳng đang nhìn: xoay cây thì bản đồ xoay theo.
+      const look = () => {
+        const cam = graph!.camera() as PerspectiveCamera;
+        const target =
+          (graph!.controls() as { target?: Vector3 }).target ?? new Vector3();
+        const right = new Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+        const up = new Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+        const flat = (p: { x?: number; y?: number; z?: number }) => {
+          const v = new Vector3(p.x ?? 0, p.y ?? 0, p.z ?? 0);
+          return { x: v.dot(right), y: -v.dot(up) };
+        };
+        return { cam, target, right, up, flat };
+      };
+      miniRef.current = {
+        scene: () => {
+          const { cam, target, flat } = look();
+          const shown = graph!.graphData();
+          const h =
+            2 *
+            cam.position.distanceTo(target) *
+            Math.tan((cam.fov * Math.PI) / 360);
+          const w = h * cam.aspect;
+          const c = flat(target);
+          return {
+            nodes: shown.nodes.map(flat),
+            links: shown.links.flatMap((l) => {
+              const { source, target: to } = l as {
+                source: unknown;
+                target: unknown;
+              };
+              return typeof source === "object" && typeof to === "object"
+                ? [[flat(source as GNode), flat(to as GNode)]]
+                : [];
+            }),
+            view: { x: c.x - w / 2, y: c.y - h / 2, w, h },
+          };
+        },
+        jump: (p) => {
+          const { cam, target, right, up, flat } = look();
+          const c = flat(target);
+          const move = right
+            .multiplyScalar(p.x - c.x)
+            .add(up.multiplyScalar(c.y - p.y));
+          graph!.cameraPosition(
+            cam.position.clone().add(move),
+            target.clone().add(move),
+            0,
+          );
+        },
+      };
+
       // Phím tắt: +/- phóng to-nhỏ, R về toàn cảnh.
       onKey = (e: KeyboardEvent) => {
         if (!graph) return;
         const tag = (e.target as HTMLElement | null)?.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA") return;
         if (e.key === "r" || e.key === "R") {
-          graph.zoomToFit(600, 40);
+          fitAll(600);
         } else if (e.key === "+" || e.key === "=" || e.key === "-") {
           zoomRef.current(e.key === "-" ? 1.25 : 0.8);
         }
@@ -830,6 +1073,9 @@ export function Tree3DView({
 
     return () => {
       cancelled = true;
+      window.clearTimeout(frameTimer);
+      miniRef.current = null;
+      if (apiRef) apiRef.current = null;
       if (onResize) window.removeEventListener("resize", onResize);
       if (onKey) window.removeEventListener("keydown", onKey);
       graph?._destructor?.();
@@ -863,7 +1109,11 @@ export function Tree3DView({
       }
     >
       <TreeBackdrop backdrop={backdrop} />
-      <CardCapNote count={count} view="3d" />
+      <TreeMiniMap
+        className="right-2 top-2"
+        getScene={() => miniRef.current?.scene() ?? null}
+        onJump={(p) => miniRef.current?.jump(p)}
+      />
       {/* Chỉ canvas 3D mount vào đây; overlay là SIBLING phía sau nên nổi trên. */}
       <div ref={elRef} className="absolute inset-0" />
       {(isLoading || !photosReady) && (
@@ -872,31 +1122,13 @@ export function Tree3DView({
         </p>
       )}
 
-      {/* Góc dưới phải: bật/tắt mở-rộng-dần + toàn màn hình (đồng bộ với cây 2D). */}
-      <div className="absolute right-12 bottom-2 z-10 flex items-center">
-        <button
-          type="button"
-          onClick={() => setExpandOverride(!expandable)}
-          className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-md border bg-card/90 px-2.5 text-xs text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
-          aria-pressed={expandable}
-          title={
-            expandable
-              ? t`Đang bật: bấm thẻ để bung/thu nhánh (nhẹ với họ lớn)`
-              : t`Bật mở rộng dần: chỉ hiện gốc, bấm để bung từng nhánh`
-          }
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${expandable ? "bg-primary" : "bg-muted-foreground/50"}`}
-          />
-          {t`Mở rộng dần`}
-        </button>
-      </div>
-
       <TreeControls
         fullscreen={fs}
         onToggleFullscreen={() => setFs((v) => !v)}
         onZoomIn={() => zoomRef.current(0.8)}
         onZoomOut={() => zoomRef.current(1.25)}
+        onOverview={() => fitRef.current()}
+        miniMap
       />
 
       {/* Hướng dẫn + chú thích màu — góc dưới trái, tắt được cho đỡ chiếm chỗ. */}
@@ -929,7 +1161,7 @@ export function Tree3DView({
             </div>
             <div>
               <b className="text-foreground">{t`Bấm một thẻ`}</b> —{" "}
-              {expandable ? t`bung / thu nhánh con` : t`bay tới xem`}
+              {t`chọn việc muốn làm`}
             </div>
             {expandable && (
               <div>{t`Số trong vòng tròn = số con có thể bung.`}</div>
@@ -942,13 +1174,9 @@ export function Tree3DView({
           </div>
           {/* Điện thoại */}
           <div className="space-y-1 sm:hidden">
-            <div>{t`Vuốt 1 ngón để xoay, di chuyển`}</div>
-            <div>{t`Kéo 2 ngón để phóng to / thu nhỏ`}</div>
-            <div>
-              {expandable
-                ? t`Chạm thẻ để bung / thu nhánh`
-                : t`Chạm thẻ để bay tới xem`}
-            </div>
+            <div>{t`Vuốt 1 ngón để xoay`}</div>
+            <div>{t`2 ngón để phóng to / thu nhỏ và di chuyển`}</div>
+            <div>{t`Chạm thẻ để chọn việc muốn làm`}</div>
           </div>
           {/* Chú thích màu: thẻ theo giới, đường theo quan hệ. */}
           <div className="mt-1.5 space-y-1 border-t border-border pt-1.5 text-foreground">
@@ -1015,7 +1243,7 @@ export function Tree3DView({
           <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-[10px] font-bold">
             ?
           </span>
-          {t`Cách xem`}
+          <span className="hidden sm:inline">{t`Cách xem`}</span>
         </button>
       )}
     </div>

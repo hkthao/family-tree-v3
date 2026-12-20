@@ -20,6 +20,10 @@ const isBg = (d, i) => {
 for (const file of readdirSync(SRC).filter((f) => /\.(webp|png)$/i.test(f))) {
   const { data, info } = await sharp(path.join(SRC, file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info;
+  // Hình đã vẽ sẵn nền trong suốt (hơn 5% điểm trống) thì giữ nguyên kênh alpha, không tách nền nữa.
+  let clear = 0;
+  for (let p = 0; p < w * h; p++) if (data[p * 4 + 3] < 8) clear++;
+  const transparent = clear > w * h * 0.05;
   const bg = new Uint8Array(w * h);
   const stack = [];
   const push = (x, y) => {
@@ -28,8 +32,10 @@ for (const file of readdirSync(SRC).filter((f) => /\.(webp|png)$/i.test(f))) {
     bg[p] = 1;
     stack.push(p);
   };
-  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
-  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+  if (!transparent) {
+    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+  }
   while (stack.length) {
     const p = stack.pop();
     const x = p % w, y = (p / w) | 0;
@@ -37,7 +43,7 @@ for (const file of readdirSync(SRC).filter((f) => /\.(webp|png)$/i.test(f))) {
   }
   // Mảng nền bị kín giữa hai chân (loang từ mép không tới): chỉ xét nửa dưới, điểm gần trắng tinh, mảng đủ lớn.
   const name0 = file.replace(/\.(webp|png)$/i, "");
-  if (HOLES.has(name0)) {
+  if (!transparent && HOLES.has(name0)) {
     const white = (p) => Math.min(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]) >= 243;
     const seen = new Uint8Array(w * h);
     for (let s = ((h * 0.6) | 0) * w; s < w * h; s++) {
@@ -54,7 +60,8 @@ for (const file of readdirSync(SRC).filter((f) => /\.(webp|png)$/i.test(f))) {
   for (let p = 0; p < w * h; p++) alpha[p] = bg[p] ? 0 : 255;
   // làm mềm viền: trung bình 3x3, hai lượt
   let soft = alpha;
-  for (let pass = 0; pass < 2; pass++) {
+  if (transparent) soft = Buffer.from(Array.from({ length: w * h }, (_, p) => data[p * 4 + 3]));
+  for (let pass = 0; !transparent && pass < 2; pass++) {
     const nxt = Buffer.alloc(w * h);
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {

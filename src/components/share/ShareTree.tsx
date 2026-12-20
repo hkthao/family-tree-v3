@@ -2,6 +2,7 @@ import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
+import type { Tree3DApi } from "@/components/Tree3DView";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -29,9 +30,13 @@ const Tree3DView = lazy(() =>
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { CardCapNote } from "@/components/tree/CardCapNote";
+import { F3MiniMap } from "@/components/tree/F3MiniMap";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeGuide } from "@/components/tree/TreeGuide";
-import { TreeControls } from "@/components/tree/TreeControls";
+import {
+  SHOW_2D_IMAGE_EXPORT,
+  TreeControls,
+} from "@/components/tree/TreeControls";
 import { zoomF3 } from "@/lib/tree/zoomF3";
 import {
   TREE_DEPTH_OPTIONS,
@@ -175,6 +180,7 @@ export function ShareTree({
   // Cầu nối ref: closure d3 của thẻ luôn gọi bản mới nhất mà không buộc dựng lại cây.
   const hasProfileMenu = !!onOpenProfile;
   const [menuPersonId, setMenuPersonId] = useState<string | null>(null);
+  const api3dRef = useRef<Tree3DApi | null>(null);
   // Bậc thang dòng dõi của một người (dựng từ chính dữ liệu share, nên khách chưa đăng nhập cũng xem được).
   // null = chưa chọn: tự lấy bên có ghi ông bà.
   const [ladderSide, setLadderSide] = useState<LadderSide | null>(null);
@@ -257,6 +263,11 @@ export function ShareTree({
     setDepthState(d);
   };
   const [showOpts, setShowOpts] = useState(false);
+  // Số người cây 3D đang vẽ, để viết dòng mô tả phía trên khung.
+  const [count3d, setCount3d] = useState<{
+    shown: number;
+    total: number;
+  } | null>(null);
   // Kiểu thẻ: dọc (hẹp, xem được nhiều người) hoặc ngang; ảnh mặc định ẩn.
   // Nền / khung / kiểu thẻ / ảnh / font / avatar: dùng CHUNG với trang Cây (lib/tree/viewPrefs).
   const prefs = useTreeViewPrefs();
@@ -431,6 +442,8 @@ export function ShareTree({
   // "Mở rộng nhánh" tại chỗ (dùng chung với trang Cây): chưa mở nút nào thì chartData / chartDepth chính là f3Data / depth.
   const expansion = useTreeExpansion(f3Data, focal, depth);
   const { chartData, chartDepth } = expansion;
+  const branch3d =
+    treeMode === "3d" && api3dRef.current ? api3dRef.current : expansion;
   // Mở / thu nhánh KHÔNG dựng lại cây: hiệu ứng dựng cây đọc dữ liệu qua ref, còn thay đổi về sau đi qua redrawRef.
   const expansionRef = useRef(expansion);
   expansionRef.current = expansion;
@@ -979,7 +992,7 @@ export function ShareTree({
 
       {/* Thanh công cụ gọn: ô chọn người trung tâm (có ô tìm), icon Tuỳ chọn cây nằm trong ô. */}
       {treeMode !== "ladder" && (
-        <div className="container flex max-w-6xl shrink-0 items-center gap-2 py-3 print-hide">
+        <div className="container flex max-w-6xl shrink-0 items-center gap-2 pb-2 pt-3 print-hide">
           <div className="min-w-0 flex-1">
             <FilterableSelect
               id="share-focal"
@@ -1030,6 +1043,8 @@ export function ShareTree({
                   title: t`Xem nhánh người này trên cây`,
                   desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
                   onSelect: () => {
+                    if (treeMode === "3d")
+                      return api3dRef.current?.focus(menuPersonId);
                     setFocal(menuPersonId);
                     chartRef.current?.updateMainId?.(menuPersonId);
                     chartRef.current?.updateTree({});
@@ -1046,18 +1061,18 @@ export function ShareTree({
                     setTreeMode("ladder");
                   },
                 },
-                ...(expansion.canExpand(menuPersonId)
+                ...(branch3d.canExpand(menuPersonId)
                   ? [
                       {
                         key: "expand",
                         icon: <IconPlus />,
-                        title: expansion.isExpanded(menuPersonId)
+                        title: branch3d.isExpanded(menuPersonId)
                           ? t`Thu gọn nhánh này`
                           : t`Mở rộng nhánh này`,
-                        desc: expansion.isExpanded(menuPersonId)
+                        desc: branch3d.isExpanded(menuPersonId)
                           ? t`Ẩn phần đã mở thêm của người này, giữ nguyên cây đang xem.`
                           : t`Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm.`,
-                        onSelect: () => expansion.toggle(menuPersonId),
+                        onSelect: () => branch3d.toggle(menuPersonId),
                       },
                     ]
                   : []),
@@ -1090,6 +1105,16 @@ export function ShareTree({
 
       {/* Điện thoại: cây tràn mép cho rộng; từ sm: nằm trong khung có viền, cùng bề rộng với phần trên. */}
       <div className="container flex min-h-0 max-w-6xl flex-1 flex-col pb-3">
+        {(treeMode === "2d" || treeMode === "3d") && (
+          <div className="pb-2 text-sm text-muted-foreground">
+            <CardCapNote
+              view={treeMode}
+              count={treeMode === "3d" ? count3d : expansion.count}
+              depth={treeMode === "3d" ? 0 : depth}
+              onOptions={() => setShowOpts(true)}
+            />
+          </div>
+        )}
         {treeMode === "ladder" && ladderIdx ? (
           <div className="min-h-0 w-full flex-1 overflow-y-auto pt-3">
             <Suspense
@@ -1151,6 +1176,9 @@ export function ShareTree({
                 focal={focal}
                 data={tree3dData}
                 photoUrls={tree3dPhotos}
+                onCount={setCount3d}
+                onPersonClick={hasProfileMenu ? setMenuPersonId : undefined}
+                apiRef={api3dRef}
                 className="h-full w-full"
               />
             </Suspense>
@@ -1165,7 +1193,6 @@ export function ShareTree({
                   : "relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border"
               }
             >
-              <CardCapNote count={expansion.count} />
               <TreeBackdrop backdrop={backdrop} />
               <div
                 ref={containerRef}
@@ -1185,9 +1212,17 @@ export function ShareTree({
                 linkMode={linkMode}
                 clickAction={hasProfileMenu ? "menu" : "center"}
               />
+              <F3MiniMap rootRef={containerRef} className="right-2 top-2" />
               <TreeControls
-                onExport={exportShareImage}
+                onExport={SHOW_2D_IMAGE_EXPORT ? exportShareImage : undefined}
                 exporting={savingImg}
+                miniMap
+                onOverview={() =>
+                  chartRef.current?.updateTree({
+                    initial: false,
+                    tree_position: "fit",
+                  })
+                }
                 fullscreen={isFullscreen}
                 onToggleFullscreen={toggleFullscreen}
                 onZoomIn={() => void zoomF3(containerRef.current, 1.3)}

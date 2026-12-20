@@ -1,20 +1,27 @@
 import { useState } from "react";
 import { t } from "@lingui/core/macro";
 
-/** "Đang hiện X/Y người" ở góc trên trái khung cây, kèm "Vì sao?" khi chưa hiện hết. */
+/**
+ * Một dòng nằm TRÊN khung cây (không đè lên cây): đang hiện bao nhiêu người, trong mấy đời, kèm "Vì sao?" khi chưa hiện hết.
+ */
 export function CardCapNote({
   count,
   view = "2d",
   book,
+  depth = 0,
+  onOptions,
 }: {
   count: { shown: number; total: number } | null;
   view?: "2d" | "3d";
   /** Trong app (thành viên) mới có nút "Xuất sổ". */
   book?: boolean;
+  /** Số đời quanh người làm tâm; 0 = tất cả. */
+  depth?: number;
+  onOptions?: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  if (!count) return null;
-  const { shown, total } = count;
+  const shown = count?.shown ?? 0;
+  const total = count?.total ?? 0;
   const partial = shown < total;
   const reasons =
     view === "2d"
@@ -25,6 +32,7 @@ export function CardCapNote({
           t`Cây xoay quanh người đang chọn, nên một số người bên vợ / chồng chỉ hiện khi bạn chọn họ.`,
         ]
       : [
+          t`Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng.`,
           t`Có nhánh đang thu gọn, hoặc đang giới hạn số đời.`,
           t`Người chưa được nối quan hệ với dòng họ không hiện trên cây 3D.`,
         ];
@@ -37,16 +45,22 @@ export function CardCapNote({
           t`Xuất ảnh chỉ gồm phần đang hiện: hãy mở nhánh cần in trước.`,
         ]
       : [
-          t`Bấm vào thẻ để bung nhánh, hoặc tắt "Mở rộng dần".`,
+          t`Bấm vào thẻ, chọn mở thêm nhánh.`,
           t`Muốn thấy người chưa nối quan hệ, xem cây 2D.`,
         ];
+  const summary = !count
+    ? depth === 0
+      ? t`Đang hiển thị tất cả các đời.`
+      : t`Đang hiển thị ${depth} đời quanh người làm tâm.`
+    : !partial
+      ? t`Đang hiện đủ ${total} người.`
+      : depth === 0
+        ? t`Đang hiện ${shown}/${total} người.`
+        : t`Đang hiện ${shown}/${total} người, trong ${depth} đời quanh người làm tâm.`;
   return (
-    <div
-      data-no-export
-      className="print-hide pointer-events-none absolute left-2 top-2 z-20 flex max-w-[min(85%,22rem)] flex-col items-start gap-1 text-xs text-muted-foreground"
-    >
-      <p className="pointer-events-auto rounded-md border bg-background/90 px-2.5 py-1 shadow-sm">
-        {t`Đang hiện ${shown}/${total} người.`}
+    <div data-no-export className="print-hide min-w-0">
+      <p>
+        {summary}
         {partial && (
           <button
             type="button"
@@ -57,9 +71,23 @@ export function CardCapNote({
             {t`Vì sao?`}
           </button>
         )}
+        {depth !== 0 && onOptions && (partial || !count) && (
+          <>
+            {" "}
+            {t`Muốn xem thêm, mở`}{" "}
+            <button
+              type="button"
+              onClick={onOptions}
+              className="inline font-medium text-primary underline-offset-2 hover:underline"
+            >
+              {t`Tuỳ chọn`}
+            </button>
+            .
+          </>
+        )}
       </p>
       {partial && open && (
-        <div className="pointer-events-auto space-y-1.5 rounded-md border bg-background px-3 py-2 shadow-md">
+        <div className="mt-1 max-w-md space-y-1.5 rounded-md border bg-background px-3 py-2 text-xs shadow-sm">
           <p className="font-medium text-foreground">{t`Vì sao chưa hiện hết`}</p>
           <ul className="list-disc space-y-0.5 pl-4">
             {reasons.map((r) => (

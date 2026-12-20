@@ -249,6 +249,10 @@ msgstr "— nửa phải bên cha (nội), nửa trái bên mẹ (ngoại); cha 
 msgid "— phóng to / thu nhỏ"
 msgstr "— phóng to / thu nhỏ"
 
+#: src/pages/clan/BacThang.tsx
+msgid "— phóng to / thu nhỏ, kéo để di chuyển"
+msgstr "— phóng to / thu nhỏ, kéo để di chuyển"
+
 #: src/components/tree/TreeGuide.tsx
 msgid "— theo từng bà vợ (vợ cả trước), rồi thứ tự con; nhánh đông chiếm góc rộng hơn"
 msgstr "— theo từng bà vợ (vợ cả trước), rồi thứ tự con; nhánh đông chiếm góc rộng hơn"
@@ -984,6 +988,10 @@ msgstr "{n} người"
 msgid "{n}/trang"
 msgstr "{n}/trang"
 
+#: src/components/tree/FanChartView.tsx
+msgid "{name} gọi là: {aCallsB}"
+msgstr "{name} gọi là: {aCallsB}"
+
 #: src/features/community-tree/ShareLinkButton.tsx
 msgid "{name} trong Đại gia phả"
 msgstr "{name} trong Đại gia phả"
@@ -1294,6 +1302,10 @@ msgstr "10 lần gần nhất trong tổng {0} lượt"
 msgid "14 ngày trước"
 msgstr "14 ngày trước"
 
+#: src/components/Tree3DView.tsx
+msgid "2 ngón để phóng to / thu nhỏ và di chuyển"
+msgstr "2 ngón để phóng to / thu nhỏ và di chuyển"
+
 #: src/pages/clan/Kinship.tsx
 msgid "2. Chọn người thứ hai (B)"
 msgstr "2. Chọn người thứ hai (B)"
@@ -1498,6 +1510,12 @@ msgstr "Ẩn ảnh thật khi xem qua link công khai"
 #: src/pages/clan/BoardPostDetail.tsx
 msgid "Ẩn bài"
 msgstr "Ẩn bài"
+
+#: src/components/tree/MiniMapToggle.tsx
+#: src/components/tree/TreeMiniMap.tsx
+#: src/components/tree/TreeMiniMap.tsx
+msgid "Ẩn bản đồ"
+msgstr "Ẩn bản đồ"
 
 #: src/pages/Announcements.tsx
 msgid "Ẩn các thông báo bạn đã đọc."
@@ -2111,6 +2129,10 @@ msgstr "Bấm nút Chia sẻ trong Safari → \"Thêm vào Màn hình chính\", 
 msgid "bấm Tải ảnh rồi đăng lên Facebook như đăng ảnh thường (Facebook không cho gắn ảnh qua nút chia sẻ nhanh)."
 msgstr "bấm Tải ảnh rồi đăng lên Facebook như đăng ảnh thường (Facebook không cho gắn ảnh qua nút chia sẻ nhanh)."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Bấm vào hình rồi lăn chuột"
+msgstr "Bấm vào hình rồi lăn chuột"
+
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Bấm vào một mốc để sửa, hoặc dùng nút + để thêm mốc."
 msgstr "Bấm vào một mốc để sửa, hoặc dùng nút + để thêm mốc."
@@ -2124,8 +2146,8 @@ msgid "Bấm vào một người để sửa thẳng."
 msgstr "Bấm vào một người để sửa thẳng."
 
 #: src/components/tree/CardCapNote.tsx
-msgid "Bấm vào thẻ để bung nhánh, hoặc tắt \"Mở rộng dần\"."
-msgstr "Bấm vào thẻ để bung nhánh, hoặc tắt \"Mở rộng dần\"."
+msgid "Bấm vào thẻ, chọn mở thêm nhánh."
+msgstr "Bấm vào thẻ, chọn mở thêm nhánh."
 
 #: src/components/ClanPostCard.tsx
 #: src/features/community-tree/PersonComments.tsx
@@ -2335,6 +2357,10 @@ msgstr "Bản đồ dòng họ"
 #: src/pages/clan/People.tsx
 msgid "Bản đồ sẽ cập nhật ngay."
 msgstr "Bản đồ sẽ cập nhật ngay."
+
+#: src/components/tree/TreeMiniMap.tsx
+msgid "Bản đồ thu nhỏ: bấm hoặc kéo để di chuyển trên cây"
+msgstr "Bản đồ thu nhỏ: bấm hoặc kéo để di chuyển trên cây"
 
 #: src/components/ProvinceMap.tsx
 msgid "Bản đồ Việt Nam theo tỉnh"
@@ -2629,10 +2655,6 @@ msgstr "Bật lại"
 msgid "Bật linh vật"
 msgstr "Bật linh vật"
 
-#: src/components/Tree3DView.tsx
-msgid "Bật mở rộng dần: chỉ hiện gốc, bấm để bung từng nhánh"
-msgstr "Bật mở rộng dần: chỉ hiện gốc, bấm để bung từng nhánh"
-
 #: src/components/SubscriptionSettings.tsx
 msgid "Bật theo dõi"
 msgstr "Bật theo dõi"
@@ -2644,10 +2666,6 @@ msgstr "Bật thông báo"
 #: src/components/EnablePushPrompt.tsx
 msgid "Bật thông báo trên iPhone/iPad"
 msgstr "Bật thông báo trên iPhone/iPad"
-
-#: src/components/Tree3DView.tsx
-msgid "bay tới xem"
-msgstr "bay tới xem"
 
 #: src/pages/clan/Relations.tsx
 msgid "Bên"
@@ -2952,10 +2970,6 @@ msgstr "Bức sau"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Bức trước"
 msgstr "Bức trước"
-
-#: src/components/Tree3DView.tsx
-msgid "bung / thu nhánh con"
-msgstr "bung / thu nhánh con"
 
 #. placeholder {0}: i + 1
 #: src/components/community/InviteCardDialog.tsx
@@ -3758,12 +3772,8 @@ msgid "Chạm sàn để đặt…"
 msgstr "Chạm sàn để đặt…"
 
 #: src/components/Tree3DView.tsx
-msgid "Chạm thẻ để bay tới xem"
-msgstr "Chạm thẻ để bay tới xem"
-
-#: src/components/Tree3DView.tsx
-msgid "Chạm thẻ để bung / thu nhánh"
-msgstr "Chạm thẻ để bung / thu nhánh"
+msgid "Chạm thẻ để chọn việc muốn làm"
+msgstr "Chạm thẻ để chọn việc muốn làm"
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Chạm thẻ để đặt trung tâm"
@@ -4854,6 +4864,10 @@ msgstr "Chọn vị trí của bạn trên cây và có ảnh avatar để dùng
 msgid "Chọn vị trí của tôi trên cây →"
 msgstr "Chọn vị trí của tôi trên cây →"
 
+#: src/components/Tree3DView.tsx
+msgid "chọn việc muốn làm"
+msgstr "chọn việc muốn làm"
+
 #: src/components/tree/PersonActionDialog.tsx
 msgid "Chọn việc muốn làm với người này"
 msgstr "Chọn việc muốn làm với người này"
@@ -5892,10 +5906,6 @@ msgstr "Con dâu"
 msgid "Con đầu lòng chào đời"
 msgstr "Con đầu lòng chào đời"
 
-#: src/components/Tree3DView.tsx
-msgid "con gái"
-msgstr "con gái"
-
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/Tree3DView.tsx
@@ -5968,10 +5978,6 @@ msgstr "Còn thiếu nhiều"
 #: src/components/BirthOrderPicker.tsx
 msgid "Con thứ mấy"
 msgstr "Con thứ mấy"
-
-#: src/components/Tree3DView.tsx
-msgid "con trai"
-msgstr "con trai"
 
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
@@ -7582,10 +7588,6 @@ msgstr "Đang bật — nhận email mùng 1 và rằm"
 msgid "Đang bật trên thiết bị này"
 msgstr "Đang bật trên thiết bị này"
 
-#: src/components/Tree3DView.tsx
-msgid "Đang bật: bấm thẻ để bung/thu nhánh (nhẹ với họ lớn)"
-msgstr "Đang bật: bấm thẻ để bung/thu nhánh (nhẹ với họ lớn)"
-
 #: src/components/SubscriptionSettings.tsx
 msgid "Đang bật…"
 msgstr "Đang bật…"
@@ -7728,6 +7730,10 @@ msgid "Đang hiện"
 msgstr "Đang hiện"
 
 #: src/components/tree/CardCapNote.tsx
+msgid "Đang hiện {shown}/{total} người, trong {depth} đời quanh người làm tâm."
+msgstr "Đang hiện {shown}/{total} người, trong {depth} đời quanh người làm tâm."
+
+#: src/components/tree/CardCapNote.tsx
 msgid "Đang hiện {shown}/{total} người."
 msgstr "Đang hiện {shown}/{total} người."
 
@@ -7735,11 +7741,15 @@ msgstr "Đang hiện {shown}/{total} người."
 msgid "Đang hiện 100 mục cần xử lý trước nhất."
 msgstr "Đang hiện 100 mục cần xử lý trước nhất."
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/CardCapNote.tsx
+msgid "Đang hiện đủ {total} người."
+msgstr "Đang hiện đủ {total} người."
+
+#: src/components/tree/CardCapNote.tsx
 msgid "Đang hiển thị {depth} đời quanh người làm tâm."
 msgstr "Đang hiển thị {depth} đời quanh người làm tâm."
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/CardCapNote.tsx
 msgid "Đang hiển thị tất cả các đời."
 msgstr "Đang hiển thị tất cả các đời."
 
@@ -9481,6 +9491,7 @@ msgid "Dòng họ demo"
 msgstr "Dòng họ demo"
 
 #: src/components/tree/CardCapNote.tsx
+#: src/components/tree/CardCapNote.tsx
 msgid "Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng."
 msgstr "Dòng họ đông: cây chỉ tự vẽ khoảng 300 người (điện thoại 150) để máy không bị đứng."
 
@@ -10628,6 +10639,10 @@ msgstr "Gốc chung của cây"
 msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
 msgstr "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
 
+#: src/components/tree/FanChartView.tsx
+msgid "Gọi {name} là: {bCallsA}"
+msgstr "Gọi {name} là: {bCallsA}"
+
 #: src/lib/nextSteps.ts
 msgid "Gọi nhau là gì theo truyền thống"
 msgstr "Gọi nhau là gì theo truyền thống"
@@ -11069,6 +11084,10 @@ msgstr "Hiện {LIMIT} kết quả đầu — gõ thêm để thu hẹp."
 #: src/components/ExistingPersonPicker.tsx
 msgid "Hiện {totalMatched} kết quả."
 msgstr "Hiện {totalMatched} kết quả."
+
+#: src/components/tree/MiniMapToggle.tsx
+msgid "Hiện bản đồ"
+msgstr "Hiện bản đồ"
 
 #: src/components/PersonRelationsFields.tsx
 msgid "Hiện có"
@@ -11985,7 +12004,6 @@ msgstr "kéo — xoay"
 
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeGuide.tsx
-#: src/components/Tree3DView.tsx
 msgid "Kéo 2 ngón để phóng to / thu nhỏ"
 msgstr "Kéo 2 ngón để phóng to / thu nhỏ"
 
@@ -15080,10 +15098,6 @@ msgstr "Mở rộng"
 msgid "Mở rộng {title}"
 msgstr "Mở rộng {title}"
 
-#: src/components/Tree3DView.tsx
-msgid "Mở rộng dần"
-msgstr "Mở rộng dần"
-
 #: src/components/TodayHubCard.tsx
 msgid "Mở rộng lịch"
 msgstr "Mở rộng lịch"
@@ -15687,7 +15701,7 @@ msgstr "Muốn lập gia phả cho họ nhà bạn?"
 msgid "Muốn thấy người chưa nối quan hệ, xem cây 2D."
 msgstr "Muốn thấy người chưa nối quan hệ, xem cây 2D."
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/CardCapNote.tsx
 msgid "Muốn xem thêm, mở"
 msgstr "Muốn xem thêm, mở"
 
@@ -16934,6 +16948,10 @@ msgstr "Nhân bản {0}"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Nhãn dán link (Story)"
 msgstr "Nhãn dán link (Story)"
+
+#: src/components/tree/FullscreenHint.tsx
+msgid "Nhấn Esc để thoát toàn màn hình"
+msgstr "Nhấn Esc để thoát toàn màn hình"
 
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Nhận file .xlsx, .csv theo mẫu và file GEDCOM (.ged). Người còn sống không được đưa vào cây chung. Người thêm vào thành nhánh riêng, sau đó bạn nối vào nhánh đã có."
@@ -20715,6 +20733,7 @@ msgstr "Thoát"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/tree/FullscreenHint.tsx
 #: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
@@ -22074,6 +22093,13 @@ msgstr "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 msgid "toàn cảnh"
 msgstr "toàn cảnh"
 
+#: src/components/tree/TreeControls.tsx
+#: src/components/tree/TreeControls.tsx
+#: src/pages/clan/Tree.tsx
+#: src/pages/clan/Tree.tsx
+msgid "Toàn cảnh"
+msgstr "Toàn cảnh"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Toàn màn hình"
 msgstr "Toàn màn hình"
@@ -22862,6 +22888,7 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/components/HeaderActions.tsx
 #: src/components/PersonAddressCard.tsx
 #: src/components/share/ShareTree.tsx
+#: src/components/tree/CardCapNote.tsx
 #: src/components/TreeFolderView.tsx
 #: src/components/TreeFolderView.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
@@ -22873,7 +22900,6 @@ msgstr "Tuỳ chỉnh trang chủ"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/TimelineDetail.tsx
 #: src/pages/clan/TimelineDetail.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -23755,10 +23781,6 @@ msgstr "Vợ / chồng ({0})"
 msgid "Vợ / chồng của {name}"
 msgstr "Vợ / chồng của {name}"
 
-#: src/components/Tree3DView.tsx
-msgid "vợ chồng"
-msgstr "vợ chồng"
-
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 msgid "Vợ chồng"
@@ -23874,8 +23896,8 @@ msgid "Vuốt 1 ngón để di chuyển"
 msgstr "Vuốt 1 ngón để di chuyển"
 
 #: src/components/Tree3DView.tsx
-msgid "Vuốt 1 ngón để xoay, di chuyển"
-msgstr "Vuốt 1 ngón để xoay, di chuyển"
+msgid "Vuốt 1 ngón để xoay"
+msgstr "Vuốt 1 ngón để xoay"
 
 #: src/pages/clan/Tree.tsx
 msgid "Vuốt để di chuyển, kéo 2 ngón để phóng to/thu nhỏ. Chạm vào thẻ người để mở rộng nhánh."
