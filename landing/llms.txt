@@ -1,6 +1,6 @@
 # Dòng Họ Việt
 
-> Dòng Họ Việt là ứng dụng gia phả online bằng tiếng Việt cho dòng họ và gia đình Việt Nam: cả họ cùng dựng cây gia phả nhiều đời, được nhắc ngày giỗ theo âm lịch, lưu giữ giọng kể và di sản của ông bà. Bắt đầu miễn phí; chạy trên web, Android, iOS (cài như ứng dụng, không cần cửa hàng).
+> Dòng Họ Việt là ứng dụng gia phả online bằng tiếng Việt cho dòng họ và gia đình Việt Nam: cả họ cùng dựng cây gia phả nhiều đời, được nhắc ngày giỗ theo âm lịch, lưu giữ giọng kể và di sản của ông bà. Miễn phí hoàn toàn; chạy trên web, Android, iOS (cài như ứng dụng, không cần cửa hàng).
 
 ## Dành cho ai
 - Dòng họ, gia đình Việt Nam muốn lập và giữ gia phả số, kể cả họ có người ở nhiều tỉnh và nước ngoài.
@@ -18,6 +18,14 @@
 - [Xem thử gia phả mẫu, không cần đăng nhập](https://giapha.thaohk.com/xem/demo)
 - [Tạo gia phả miễn phí](https://giapha.thaohk.com/signup)
 - [Hướng dẫn sử dụng app](https://giapha.thaohk.com/docs)
+
+## Giới thiệu và cách dùng
+- [Dòng Họ Việt là gì?](https://donghoviet.thaohk.com/phan-mem/dong-ho-viet-la-gi.html)
+- [Làm gia phả online cùng cả họ thế nào?](https://donghoviet.thaohk.com/phan-mem/lam-gia-pha-online-cung-ca-ho.html)
+- [App nào nhắc ngày giỗ theo âm lịch?](https://donghoviet.thaohk.com/phan-mem/nhac-ngay-gio-am-lich.html)
+- [Chuyển gia phả giấy, Excel hoặc GEDCOM sang online](https://donghoviet.thaohk.com/phan-mem/chuyen-gia-pha-giay-excel-gedcom-len-online.html)
+- [Gia phả online có an toàn không, ai xem được người còn sống?](https://donghoviet.thaohk.com/phan-mem/quyen-rieng-tu-gia-pha-online.html)
+- [Lễ hội và phong tục Việt Nam](https://donghoviet.thaohk.com/le-hoi)
 
 ## Kiến thức gia phả
 - [Cách lập gia phả dòng họ: hướng dẫn 7 bước cho người mới](https://donghoviet.thaohk.com/huong-dan/cach-lap-gia-pha-dong-ho.html): Hướng dẫn lập gia phả dòng họ từng bước: xác định thuỷ tổ, thu thập thông tin, đánh số đời, nối quan hệ, ghi ngày giỗ âm lịch, vẽ phả đồ và cập nhật cùng cả họ.
