@@ -77,7 +77,7 @@ describe("MCP admin: viết và đăng bài thay admin", () => {
     const out = await publishArticle(ctx, { ...GOOD, status: "published", confirm: true, reason: "Người dùng yêu cầu đăng bài này" });
     expect(out).toMatch(/Đã đăng bài/);
     expect(repo["content-site/content/so-tay/cung-ram-thang-gieng.md"]).toMatch(/^---\nstatus: published\n/);
-    expect(calls.some((c) => c.method === "POST" && c.url.includes("/actions/workflows/deploy-vps.yml/dispatches"))).toBe(true);
+    expect(calls.some((c) => c.method === "POST" && c.url.includes("/actions/workflows/deploy-content.yml/dispatches"))).toBe(true);
   });
 
   it("không ghi đè bài có sẵn nếu thiếu overwrite; bài giàu nội dung không bao giờ bị ghi đè", async () => {

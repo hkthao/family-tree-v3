@@ -81,7 +81,8 @@ export default defineConfig({
         // Precache the built app shell.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
         // Ảnh hoành phi chỉ tải khi xuất sổ, không nhét vào bộ tải sẵn.
-        globIgnores: ["**/node_modules/**", "hoanh-phi/**"],
+        // Dữ liệu và ảnh Sổ tay được cập nhật qua bind mount sau khi build app.
+        globIgnores: ["**/node_modules/**", "hoanh-phi/**", "so-tay-data/**"],
         // Don't ship Workbox debug files in prod.
         cleanupOutdatedCaches: true,
         // When the user accepts "Cập nhật" in the banner, the new SW
@@ -107,6 +108,7 @@ export default defineConfig({
           /^\/storage\//,
           /^\/functions\//,
           /^\/realtime\//,
+          /^\/so-tay-data\//,
         ],
         runtimeCaching: [
           // App fonts (served from /public) — cache aggressively.

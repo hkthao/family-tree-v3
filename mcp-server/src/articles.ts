@@ -9,7 +9,7 @@
  *   GITHUB_TOKEN            fine-grained token chỉ cho repo này: Contents = Read and write, Actions = Read and write
  *   GITHUB_REPO             "chủ/tên-repo"
  *   GITHUB_BRANCH           mặc định main
- *   GITHUB_DEPLOY_WORKFLOW  mặc định deploy-vps.yml
+ *   GITHUB_DEPLOY_WORKFLOW  mặc định deploy-content.yml
  * Chưa cấu hình thì các tool này trả thông báo rõ ràng, không đụng gì khác của MCP.
  *
  * An toàn: chỉ ghi được vào đúng thư mục CONTENT_DIR (slug được kiểm chặt), nội dung bị chặn script/iframe/onclick; đăng CÔNG KHAI
@@ -37,7 +37,7 @@ export function githubConfig(env: Record<string, string | undefined> = process.e
     token: env.GITHUB_TOKEN ?? "",
     repo: env.GITHUB_REPO ?? "",
     branch: env.GITHUB_BRANCH || "main",
-    workflow: env.GITHUB_DEPLOY_WORKFLOW || "deploy-vps.yml",
+    workflow: env.GITHUB_DEPLOY_WORKFLOW || "deploy-content.yml",
   };
   if (!cfg.token || !/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) {
     throw new UserError("Máy chủ MCP chưa được cấu hình đăng bài (thiếu GITHUB_TOKEN hoặc GITHUB_REPO). Báo người quản trị hệ thống.");
@@ -102,6 +102,6 @@ export async function publishArticle(c: AdminCtx, a: Args): Promise<string> {
     await dispatchDeploy(cfg);
     return `Đã đăng bài "${art.title}" (slug ${art.slug}) — đang deploy, hiện ra web và app sau vài phút. Commit: ${commitUrl}`;
   } catch (e) {
-    return `Đã commit bài "${art.title}" (slug ${art.slug}) nhưng CHƯA chạy được deploy: ${(e as Error).message}. Chạy deploy-vps thủ công. Commit: ${commitUrl}`;
+    return `Đã commit bài "${art.title}" (slug ${art.slug}) nhưng CHƯA chạy được deploy: ${(e as Error).message}. Chạy deploy-content thủ công. Commit: ${commitUrl}`;
   }
 }

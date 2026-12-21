@@ -1,0 +1,83 @@
+# Chỉ đăng BÀI VIẾT (Sổ tay Văn hoá + trang giới thiệu): dựng content-site rồi chép tệp lên máy chủ.
+# Dùng chung secrets với deploy-vps. App đọc dữ liệu mới qua bind mount.
+# App đọc dữ liệu Sổ tay từ /opt/gia-pha/so-tay-data (gắn vào container, xem deploy/docker-compose.yml).
+
+name: deploy-content
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  queue: max
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Khi rời hàng đợi, lấy bài mới nhất trên nhánh được chọn.
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: content-site/package-lock.json
+
+      - name: Build content site
+        run: |
+          cd content-site
+          npm ci
+          npm run build
+
+      - name: Assemble landing + app data
+        run: |
+          mkdir -p out/landing out/so-tay-data
+          cp -R landing/. out/landing/
+          rsync -a --exclude so-tay-data content-site/dist/ out/landing/
+          cp -R content-site/dist/so-tay-data/. out/so-tay-data/
+          test -s out/so-tay-data/index.json
+
+      # Xoá staging trước khi giải nén để bỏ các tệp đã bị xoá ở nguồn.
+      - name: Upload to staging dir
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "out"
+          target: "/opt/content-staging/"
+          strip_components: 1
+          rm: true
+
+      # rsync vào thư mục CÓ SẴN (không xoá thư mục đang được gắn vào container).
+      - name: Publish
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            test -s /opt/content-staging/landing/index.html
+            test -s /opt/content-staging/so-tay-data/index.json
+            app_mount=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/usr/share/nginx/html/so-tay-data"}}{{.Source}}{{end}}{{end}}' family-tree-v3 2>/dev/null || true)
+            if [ "$app_mount" != /opt/gia-pha/so-tay-data ] || [ ! -d "$app_mount" ]; then
+              echo "Cần chạy deploy-vps để gắn dữ liệu Sổ tay vào app."
+              exit 1
+            fi
+            mkdir -p /opt/landing
+            rsync -a --delete /opt/content-staging/landing/ /opt/landing/
+            rsync -a --delete /opt/content-staging/so-tay-data/ /opt/gia-pha/so-tay-data/
+            chmod -R a+rX /opt/landing /opt/gia-pha/so-tay-data
+
+            # Nginx giữ inode cũ nếu thư mục landing từng bị xoá trên host.
+            if [ "$(docker inspect -f '{{.State.Running}}' genealogy-app-nginx-1 2>/dev/null)" = true ] &&
+               ! docker exec genealogy-app-nginx-1 test -s /usr/share/nginx/donghoviet/index.html; then
+              docker restart genealogy-app-nginx-1
+              docker exec genealogy-app-nginx-1 test -s /usr/share/nginx/donghoviet/index.html
+            fi

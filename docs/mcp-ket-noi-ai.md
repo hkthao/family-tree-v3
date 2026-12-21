@@ -127,8 +127,8 @@ dòng họ (`api_tokens.clan_id` null): mỗi lệnh theo dòng họ truyền th
   `clear_failed_notification`, `list_api_tokens` / `revoke_api_token`, `audit_log`.
 - **Viết & đăng bài Sổ tay/Blog (`admin_publish_article`):** AI soạn bài Markdown rồi đăng thay admin. Bài nằm ở kho tệp
   `content-site/content/so-tay/*.md` nên tool commit tệp qua GitHub API (chung lõi với hàm `publish-so-tay`), và chỉ khi đăng công
-  khai mới chạy workflow `deploy-vps`.
-  - `status` mặc định `needs_review`: chỉ lưu, KHÔNG hiện ra web/app, KHÔNG deploy. `status: "published"` = công khai + deploy đầy đủ,
+  khai mới chạy workflow `deploy-content.yml` theo mặc định. Xem [cách chuyển sang workflow đăng bài](dang-bai-so-tay.md).
+  - `status` mặc định `needs_review` chỉ lưu bài. `status: "published"` đăng bài lên trang giới thiệu và app,
     bắt buộc `confirm: true` + `reason` (ghi vào `mcp_admin_log`) — chỉ đặt sau khi người dùng đã bảo đăng đúng bài đó.
   - Chỉ ghi vào đúng thư mục bài; slug kiểm chặt; chặn `<script>`/`<iframe>`/`onclick`/`javascript:`. Bài đã có cần `overwrite: true`;
     bài có infobox/ảnh/FAQ/nguồn/bài liên quan không bao giờ bị ghi đè (sửa trực tiếp trong tệp).

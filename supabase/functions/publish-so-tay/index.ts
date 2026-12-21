@@ -7,7 +7,7 @@
  *   GITHUB_TOKEN            fine-grained token cho đúng repo: Contents = Read and write, Actions = Read and write
  *   GITHUB_REPO             "chủ/tên-repo"
  *   GITHUB_BRANCH           mặc định main
- *   GITHUB_DEPLOY_WORKFLOW  mặc định deploy-vps.yml
+ *   GITHUB_DEPLOY_WORKFLOW  mặc định deploy-content.yml
  *
  * Request: POST JSON { title, description, category, tags?, aliases?, regions?, timing?, body, status, overwrite? }
  *   status "needs_review" → chỉ lưu, không deploy; "published" → lưu rồi chạy deploy.
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     token: Deno.env.get("GITHUB_TOKEN") ?? "",
     repo: Deno.env.get("GITHUB_REPO") ?? "",
     branch: Deno.env.get("GITHUB_BRANCH") || "main",
-    workflow: Deno.env.get("GITHUB_DEPLOY_WORKFLOW") || "deploy-vps.yml",
+    workflow: Deno.env.get("GITHUB_DEPLOY_WORKFLOW") || "deploy-content.yml",
   };
   if (!cfg.token || !/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) {
     return err("Máy chủ chưa được cấu hình để đăng bài (thiếu GITHUB_TOKEN hoặc GITHUB_REPO). Hãy báo người quản trị hệ thống.", 503);

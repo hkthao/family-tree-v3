@@ -19,6 +19,9 @@ services:
       # mà không phải bake vào Docker image (mỗi lần update video sẽ
       # phải rebuild image). Upload bằng scripts/upload-videos.sh.
       - /opt/gia-pha/videos:/usr/share/nginx/html/static/videos:ro
+      # Dữ liệu Sổ tay Văn hoá: workflow deploy-content cập nhật thư mục này mà không cần dựng lại image.
+      # deploy-vps cũng đồng bộ nó TRƯỚC khi khởi động container.
+      - /opt/gia-pha/so-tay-data:/usr/share/nginx/html/so-tay-data:ro
     networks:
       # Join genealogy's docker network so nginx can reach us
       # via the alias `family-tree-v3`.

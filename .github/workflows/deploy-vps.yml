@@ -35,7 +35,7 @@ on:
 
 concurrency:
   group: deploy-vps
-  cancel-in-progress: false
+  queue: max
 
 env:
   IMAGE: ghcr.io/hkthao/family-tree-v3
@@ -115,13 +115,21 @@ jobs:
           source: "deploy/docker-compose.yml"
           target: "/opt/gia-pha/"
           strip_components: 1
+          overwrite: true
 
       # Sổ tay Văn hoá: content-site (Astro) sinh trang SEO /so-tay/*, tìm kiếm (pagefind) và sitemap. Gộp vào landing để
-      # đi cùng một lần đồng bộ bên dưới. KHÔNG đưa so-tay-data/ (dữ liệu của app, đã nằm trong
-      # image app) lên landing công khai.
+      # đi cùng một lần đồng bộ bên dưới. Dữ liệu so-tay-data/ được đồng bộ riêng cho app.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # Bài viết luôn lấy bản MỚI NHẤT của main: lần deploy đầy đủ chạy lâu không được ghi đè lùi bài vừa đăng
+      # bằng deploy-content.
+      - name: Use latest articles from main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git fetch --depth=1 origin main
+          git restore --source=FETCH_HEAD -- content-site landing
 
       - name: Build content site
         run: |
@@ -134,8 +142,11 @@ jobs:
           mkdir -p landing-merged
           cp -R landing/. landing-merged/
           rsync -a --exclude so-tay-data content-site/dist/ landing-merged/
+          mkdir -p so-tay-upload/so-tay-data
+          cp -R content-site/dist/so-tay-data/. so-tay-upload/so-tay-data/
+          test -s so-tay-upload/so-tay-data/index.json
 
-      # Landing page tĩnh (donghoviet.thaohk.com).
+      # Landing page tĩnh.
       #
       # Đẩy vào thư mục TRUNG GIAN rồi mới đồng bộ sang chỗ thật. Lý do:
       # /opt/landing được bind-mount vào container nginx, mà XOÁ thư mục
@@ -151,11 +162,10 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: "landing-merged/*"
+          source: "landing-merged"
           target: "/opt/landing-staging/"
           strip_components: 1
           rm: true
-          overwrite: true
 
       - name: Publish landing page
         uses: appleboy/ssh-action@v1.2.0
@@ -165,19 +175,44 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
             set -euo pipefail
+            test -s /opt/landing-staging/index.html
             mkdir -p /opt/landing
             # Thay nội dung, KHÔNG đụng vào chính thư mục /opt/landing.
             rsync -a --delete /opt/landing-staging/ /opt/landing/
             chmod -R a+rX /opt/landing
 
-            # Chỉ khởi động lại nginx khi mount đang treo — kiểm bằng cách
-            # đọc index.html TỪ TRONG container. Bình thường bỏ qua, nên
-            # deploy không gây gián đoạn vô cớ.
-            if ! docker exec genealogy-app-nginx-1 \
-                 test -s /usr/share/nginx/donghoviet/index.html 2>/dev/null; then
+            # Lần đầu có thể chưa có nginx. Nếu đang chạy, kiểm tra bind mount từ bên trong.
+            if [ "$(docker inspect -f '{{.State.Running}}' genealogy-app-nginx-1 2>/dev/null)" = true ] &&
+               ! docker exec genealogy-app-nginx-1 test -s /usr/share/nginx/donghoviet/index.html; then
               echo "mount /opt/landing đang treo — khởi động lại nginx"
               docker restart genealogy-app-nginx-1
+              docker exec genealogy-app-nginx-1 test -s /usr/share/nginx/donghoviet/index.html
             fi
+
+      # Dữ liệu Sổ tay mà app đọc: phải có SẴN trên máy chủ trước khi container gắn thư mục này, nếu không Sổ tay trống.
+      - name: Upload app article data
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "so-tay-upload/so-tay-data"
+          target: "/opt/so-tay-staging/"
+          strip_components: 2
+          rm: true
+
+      - name: Publish app article data
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            test -s /opt/so-tay-staging/index.json
+            mkdir -p /opt/gia-pha/so-tay-data
+            rsync -a --delete /opt/so-tay-staging/ /opt/gia-pha/so-tay-data/
+            chmod -R a+rX /opt/gia-pha/so-tay-data
 
       - name: Deploy app container on VPS
         uses: appleboy/ssh-action@v1.2.0

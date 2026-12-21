@@ -73,7 +73,7 @@ describe("publish-so-tay: dựng tệp", () => {
   });
 });
 
-const CFG: GithubConfig = { token: "tok", repo: "owner/repo", branch: "main", workflow: "deploy-vps.yml" };
+const CFG: GithubConfig = { token: "tok", repo: "owner/repo", branch: "main", workflow: "deploy-content.yml" };
 const res = (status: number, body: unknown = {}) => new Response(status === 204 ? null : JSON.stringify(body), { status });
 
 describe("publish-so-tay: GitHub", () => {

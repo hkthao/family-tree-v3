@@ -136,9 +136,12 @@ Workflow trong `.github/workflows/`:
 | Workflow | Việc |
 |---|---|
 | `test.yml` | Chạy test khi push lên `main` và trên pull request |
-| `deploy-vps.yml` | Build và đưa frontend lên máy chủ web (chạy tay) |
+| `deploy-vps.yml` | Triển khai đầy đủ frontend và cập nhật sitemap của app. Chạy một lần trước khi dùng `deploy-content.yml`. |
+| `deploy-content.yml` | Cập nhật bài Sổ tay/Blog trên trang giới thiệu và trong app qua bind mount. |
 | `deploy-functions.yml` | Đưa Edge Functions (chạy tay) |
 | `deploy-mcp.yml` | Build image và thay container máy chủ MCP (chạy tay) |
+
+Nếu máy chủ đã đặt `GITHUB_DEPLOY_WORKFLOW`, đổi giá trị thành `deploy-content.yml` và nạp lại biến môi trường cho dịch vụ.
 
 ## Dữ liệu tách khỏi code
 
