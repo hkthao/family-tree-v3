@@ -11,11 +11,20 @@ faq:
     a: Có. Khi xem công khai hoặc qua link chia sẻ, tên, giới tính, đời và quan hệ gia đình vẫn hiện.
   - q: Người có tên trong cây có thể yêu cầu gỡ thông tin không?
     a: Có. Họ có thể gửi yêu cầu về dữ liệu ngay cả khi chưa có tài khoản.
+images:
+  - file: app-chiase.webp
+    alt: "Trang Chia sẻ & Mã QR"
+    caption: "Trang Chia sẻ & Mã QR (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
 ---
 
 **Mức riêng tư của gia phả online phụ thuộc vào quyền xem và cách bạn chia sẻ cây.** Trong Dòng Họ Việt, thành viên được mời có thể vào cây riêng tư, còn người ngoài xem cây công khai hoặc qua link chia sẻ vẫn có thể thấy tên, giới tính, đời và quan hệ của người còn sống.
 
 ## Xem lại cài đặt trước khi gửi link
+
+<figure><img src="/assets/le-hoi/app-chiase.webp" alt="Trang Chia sẻ &amp; Mã QR" width="794" height="704" loading="lazy" /><figcaption>Trang Chia sẻ &amp; Mã QR (dòng họ mẫu).</figcaption></figure>
 
 Trong **Cài đặt dòng họ**, mở **Trang chia sẻ & người xem công khai**. Ở đây, quản trị chọn chế độ của cây và phần nào người ngoài được xem. Nếu cây chỉ dành cho gia đình, hãy giữ chế độ riêng tư và mời những người cần vào xem. Trước khi gửi một link chia sẻ, hãy nhớ người nhận có thể chuyển tiếp và bất kỳ ai có link đều mở được.
 

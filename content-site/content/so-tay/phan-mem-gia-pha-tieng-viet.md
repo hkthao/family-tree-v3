@@ -14,17 +14,34 @@ faq:
 related:
   - cach-lap-gia-pha-dong-ho
   - mau-so-gia-pha
+images:
+  - file: app-cay.webp
+    alt: "Màn hình Cây gia phả"
+    caption: "Màn hình Cây gia phả (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
+  - file: app-xungho.webp
+    alt: "Chọn hai người để xem cách xưng hô"
+    caption: "Chọn hai người để xem cách xưng hô (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
 ---
 
 **Dòng Họ Việt là một lựa chọn phù hợp nếu bạn cần phần mềm gia phả tiếng Việt để nhiều người trong họ cùng góp dữ liệu, có người duyệt và có lịch giỗ âm.** Bạn nên thử cùng một chi nhỏ để xem cách phân quyền, nhập liệu và chia sẻ có hợp với việc của dòng họ mình.
 
 ## Thử bằng ba người trong họ
 
+<figure><img src="/assets/le-hoi/app-cay.webp" alt="Màn hình Cây gia phả" width="794" height="704" loading="lazy" /><figcaption>Màn hình Cây gia phả (dòng họ mẫu).</figcaption></figure>
+
 Bạn có thể nhờ một người giữ sổ, một người nhập liệu và một người chủ yếu muốn xem cùng thử. Giao cho mỗi người một việc cụ thể. Người giữ sổ đối chiếu quan hệ giữa hai đời. Người nhập liệu bổ sung một hồ sơ đã được phép ghi. Người xem tìm một nhánh hoặc gửi một đề xuất sửa. Cuối buổi, hỏi từng người họ đã phải nhờ ai giúp ở bước nào.
 
 Dòng Họ Việt có vai trò xem, biên tập và quản trị. Người xem có thể gửi đề xuất để quản trị duyệt trước khi áp dụng. Nếu dòng họ muốn mọi sửa đổi đều qua cùng một người giữ sổ, bạn có thể dùng luồng đề xuất trong buổi thử và cân nhắc kỹ trước khi cấp quyền biên tập.
 
 ## Kiểm tra lịch giỗ và cách xem trên điện thoại
+
+<figure><img src="/assets/le-hoi/app-xungho.webp" alt="Chọn hai người để xem cách xưng hô" width="794" height="704" loading="lazy" /><figcaption>Chọn hai người để xem cách xưng hô (dòng họ mẫu).</figcaption></figure>
 
 Chọn một ngày giỗ âm mà họ đã đối chiếu với sổ. Nhập ngày vào hồ sơ rồi tìm trong mục Sự kiện. Dòng Họ Việt quy đổi ngày giỗ âm sang ngày dương tương ứng. Nếu gia đình cần lời nhắc trên điện thoại, hãy thử trên chính thiết bị người nhà dùng. Thông báo cần trình duyệt hỗ trợ và cần được người dùng cho phép.
 

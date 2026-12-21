@@ -11,11 +11,20 @@ faq:
     a: Vào mục Sự kiện của dòng họ và tìm thẻ Theo dõi sự kiện.
   - q: Trình duyệt không hỗ trợ thông báo thì xem ngày giỗ ở đâu?
     a: Bạn có thể mở mục Sự kiện để xem những ngày giỗ sắp tới.
+images:
+  - file: app-lich.webp
+    alt: "Màn hình Lịch với các ngày giỗ sắp tới"
+    caption: "Màn hình Lịch với các ngày giỗ sắp tới (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
 ---
 
 **Dòng Họ Việt có thể nhắc ngày giỗ theo âm lịch khi hồ sơ đã có ngày giỗ và bạn bật lời nhắc.** Bạn có thể xem ngày quy đổi trong mục Sự kiện, theo dõi qua email hoặc bật thông báo trên thiết bị hỗ trợ.
 
 ## Ghi ngày giỗ bằng âm lịch
+
+<figure><img src="/assets/le-hoi/app-lich.webp" alt="Màn hình Lịch với các ngày giỗ sắp tới" width="794" height="704" loading="lazy" /><figcaption>Màn hình Lịch với các ngày giỗ sắp tới (dòng họ mẫu).</figcaption></figure>
 
 Mở hồ sơ người đã mất và kiểm tra phần ngày mất hoặc ngày giỗ. Nếu sổ của họ ghi ngày âm, chọn **Âm lịch** rồi điền đúng ngày và tháng trên sổ. Bạn có thể để trống năm nếu chỉ biết ngày giỗ hằng năm. Nếu sổ chỉ ghi một dòng mà bạn chưa rõ đó là ngày âm hay ngày dương, hãy hỏi người giữ sổ trước khi chọn loại lịch.
 

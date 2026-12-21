@@ -11,11 +11,20 @@ faq:
     a: Mở Nhập từ Excel và chọn Tải file mẫu.
   - q: Tệp GEDCOM có ghi đè người đã có không?
     a: Mặc định bỏ qua hồ sơ trùng mã định danh. Bạn có thể chọn điền ô trống hoặc cập nhật theo tệp.
+images:
+  - file: app-nhapxuat.webp
+    alt: "Mục Nhập / xuất dữ liệu"
+    caption: "Mục Nhập / xuất dữ liệu (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
 ---
 
 **Để chuyển gia phả lên Dòng Họ Việt, bạn chép sổ giấy vào bảng mẫu hoặc nhập từng hồ sơ, rồi dùng chức năng nhập tương ứng nếu đã có Excel, CSV hoặc GEDCOM.** Trước khi nhập cả họ, hãy thử một phần nhỏ và đối chiếu quan hệ với bản gốc.
 
 ## Với sổ giấy, chép theo từng nhánh
+
+<figure><img src="/assets/le-hoi/app-nhapxuat.webp" alt="Mục Nhập / xuất dữ liệu" width="794" height="704" loading="lazy" /><figcaption>Mục Nhập / xuất dữ liệu (dòng họ mẫu).</figcaption></figure>
 
 Đánh dấu trang bắt đầu của một chi, rồi chép mỗi người vào một dòng nếu bạn dùng bảng mẫu. Với vài hồ sơ đầu, bạn cũng có thể thêm trực tiếp trên cây. Hãy để riêng những chỗ chữ mờ hoặc có hai cách đọc. Sau khi hỏi lại người giữ sổ, bạn mới điền các chỗ đó. Quy trình này cần người đọc và đối chiếu bản giấy.
 

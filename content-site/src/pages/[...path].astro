@@ -32,7 +32,8 @@ export async function getStaticPaths() {
   );
 
   for (const ch of CHANNELS) {
-    const items = all.filter((a) => channelOf(a).slug === ch.slug);
+    // Bài ghim (pinned) đứng đầu danh sách; còn lại giữ thứ tự theo tiêu đề.
+    const items = all.filter((a) => channelOf(a).slug === ch.slug).sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned));
     if (items.length === 0) continue; // chuyên mục chưa có bài thì chưa dựng trang (tránh trang rỗng)
     paginate(items).forEach((slice, i, arr) =>
       out.push({ params: { path: pageParam(ch.base, i) }, props: { kind: "channel", ch, items, slice, page: i + 1, pages: arr.length, all } }),

@@ -15,6 +15,8 @@ const soTay = defineCollection({
     short: z.string().optional(),
     description: z.string().min(20).max(320),
     updated: z.coerce.date(),
+    /** Ghim lên đầu danh sách chuyên mục/danh mục của bài. */
+    pinned: z.boolean().default(false),
     category: z.enum(CATEGORY_SLUGS),
     tags: z.array(z.string()).default([]),
     aliases: z.array(z.string()).default([]),

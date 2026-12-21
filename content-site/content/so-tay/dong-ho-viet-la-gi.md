@@ -1,5 +1,6 @@
 ---
 status: published
+pinned: true
 title: Dòng Họ Việt là gì?
 description: Dòng Họ Việt là ứng dụng gia phả online bằng tiếng Việt. Tìm hiểu cách dùng, chi phí và quyền xem gia phả.
 updated: 2026-12-21
@@ -11,17 +12,34 @@ faq:
     a: "Không. Dòng Họ Việt miễn phí hoàn toàn: mọi tính năng, kể cả xuất sổ gia phả và phả đồ để in, đều không thu phí."
   - q: Bạn có thể giữ một bản gia phả riêng không?
     a: Điều khoản sử dụng nêu hai lựa chọn là xuất sổ PDF và xuất tệp GEDCOM.
+images:
+  - file: app-cay.webp
+    alt: "Màn hình Cây gia phả"
+    caption: "Màn hình Cây gia phả (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
+  - file: app-nguoi.webp
+    alt: "Hồ sơ một người trong họ"
+    caption: "Hồ sơ một người trong họ (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
 ---
 
 **Dòng Họ Việt là ứng dụng gia phả online bằng tiếng Việt, dùng để lập cây dòng họ và lưu hồ sơ người trong họ.** Ứng dụng miễn phí hoàn toàn, chạy trên trình duyệt điện thoại hoặc máy tính.
 
 ## Bạn dùng ứng dụng để làm gì?
 
+<figure><img src="/assets/le-hoi/app-cay.webp" alt="Màn hình Cây gia phả" width="794" height="704" loading="lazy" /><figcaption>Màn hình Cây gia phả (dòng họ mẫu).</figcaption></figure>
+
 Cây gia phả giúp bạn nhìn các mối quan hệ giữa những người trong họ. Hồ sơ từng người là chỗ để ghi thêm thông tin cần thiết. Ứng dụng cũng có ngày giỗ âm lịch và mục mộ phần. Nếu bạn đang giữ một cuốn sổ cũ, hãy chọn một đoạn trong sổ mà người nhà có thể đối chiếu để thử trước.
 
 Bạn có thể mở ứng dụng trên máy tính khi cần đọc sổ và rà lại nhiều thế hệ. Điện thoại tiện hơn khi bạn đang ngồi cùng người thân và muốn mở cây để hỏi về một nhánh. Cả hai đều dùng qua web. Bạn có thể đăng ký bằng email hoặc đăng nhập bằng Google.
 
 ## Chi phí và người vận hành
+
+<figure><img src="/assets/le-hoi/app-nguoi.webp" alt="Hồ sơ một người trong họ" width="794" height="704" loading="lazy" /><figcaption>Hồ sơ một người trong họ (dòng họ mẫu).</figcaption></figure>
 
 **Dòng Họ Việt miễn phí hoàn toàn: mọi tính năng, kể cả xuất sổ gia phả và phả đồ để in, đều không thu phí.** Nếu bạn đem sổ hoặc phả đồ ra tiệm in, tiền in trả cho tiệm in, không trả cho ứng dụng.
 
