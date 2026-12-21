@@ -14,6 +14,7 @@ import {
   IconSearch,
   IconTag,
 } from "@/components/icons";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -76,11 +77,12 @@ export default function Customs() {
   const paged = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <CustomsShell>
+    <CustomsShell pageGuide>
       <PageHeader
         icon={<IconBook className="h-7 w-7" />}
         title={t`Sổ tay Văn hoá`}
         description={t`Tra cứu phong tục, nghi lễ, tín ngưỡng các vùng miền Việt Nam.`}
+        helpLink={<PageGuide page="so-tay" />}
       />
       {/* Chủ đề + vùng nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm). */}
       <div className="space-y-2">

@@ -31,6 +31,8 @@ export interface SidePanelProps {
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
   guard?: boolean;
   trapFocus?: boolean;
+  /** Dạng bảng trượt dưới trên điện thoại. */
+  mobileBottom?: boolean;
   children: ReactNode;
 }
 
@@ -52,6 +54,7 @@ export function SidePanel({
   bare = false,
   guard = true,
   trapFocus = false,
+  mobileBottom = false,
   children,
 }: SidePanelProps) {
   const confirm = useConfirm();
@@ -148,7 +151,7 @@ export function SidePanel({
     <div
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
       // công cụ đã thu) nên khi thanh công cụ dưới đang hiện nó che mất đáy ngăn kéo (thanh nút, nội dung cuối).
-      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] justify-end bg-black/40 ${
+      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] justify-end bg-black/40 ${mobileBottom ? "max-sm:items-end" : ""} ${
         closing
           ? "animate-out fade-out duration-200 fill-mode-forwards"
           : "animate-in fade-in"
@@ -200,17 +203,23 @@ export function SidePanel({
               }
             : undefined
         }
-        className={`relative flex h-full min-h-0 w-full flex-col border-l bg-background shadow-xl outline-none duration-200 sm:w-[32rem] ${
+        className={`relative flex min-h-0 w-full flex-col border-l bg-background shadow-xl outline-none duration-200 sm:w-[32rem] ${
+          mobileBottom ? "h-[60dvh] rounded-t-xl sm:h-full sm:rounded-none sm:pt-[env(safe-area-inset-top)]" : "h-full"
+        } ${
           closing
-            ? "animate-out slide-out-to-right fill-mode-forwards"
-            : "animate-in slide-in-from-right"
+            ? mobileBottom
+              ? "animate-out max-sm:slide-out-to-bottom sm:slide-out-to-right fill-mode-forwards"
+              : "animate-out slide-out-to-right fill-mode-forwards"
+            : mobileBottom
+              ? "animate-in max-sm:slide-in-from-bottom sm:slide-in-from-right"
+              : "animate-in slide-in-from-right"
         } ${
           size === "lg"
             ? "sm:w-[40rem] lg:w-[max(40rem,45vw)]"
             : "lg:w-[max(32rem,45vw)]"
         }`}
         style={{
-          paddingTop: "env(safe-area-inset-top)",
+          paddingTop: mobileBottom ? undefined : "env(safe-area-inset-top)",
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >

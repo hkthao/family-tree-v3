@@ -18,6 +18,8 @@ import {
   IconSparkles,
   IconTag,
 } from "@/components/icons";
+import { PageGuide } from "@/components/PageGuide";
+import { announcementGuideTabs } from "@/lib/pageGuide/general";
 import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
 import { PlatformShell } from "@/components/PlatformShell";
@@ -72,8 +74,10 @@ export default function Changelog() {
   }, [rows, search, level]);
   const filtering = !!search.trim() || !!level;
 
+  const tabs = announcementGuideTabs();
+
   return (
-    <PlatformShell>
+    <PlatformShell pageGuide>
       {user && (
         <Breadcrumb
           items={[
@@ -86,13 +90,17 @@ export default function Changelog() {
         icon={<IconBell className="h-7 w-7" />}
         title={t`Thông báo & cập nhật`}
         description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
+        helpLink={
+          <PageGuide
+            page="thong-bao-cap-nhat"
+            tab="changelog"
+            tabs={user ? tabs : tabs.slice(1)}
+          />
+        }
       />
       <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
-          tabs={[
-            { to: "/announcements", label: t`Thông báo` },
-            { to: "/changelog", label: t`Có gì mới` },
-          ]}
+          tabs={tabs}
          hidden={!user}>
         <p className="text-sm text-muted-foreground">{t`Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app.`}</p>
 

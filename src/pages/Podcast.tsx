@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { IconList, IconMicrophone, IconPlay } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { PlatformShell } from "@/components/PlatformShell";
@@ -72,11 +73,12 @@ export default function Podcast() {
   const totalPages = Math.max(1, Math.ceil(total / PODCAST_PAGE_SIZE));
 
   return (
-    <PlatformShell homeTo="/podcast">
+    <PlatformShell homeTo="/podcast" pageGuide>
       <PageHeader
         icon={<IconMicrophone className="h-7 w-7" />}
         title="Podcast"
         description={t`Những câu chuyện ngắn để nghe lúc rảnh — mỗi tập một câu hỏi đáng nghĩ.`}
+        helpLink={<PageGuide page="podcast" />}
       />
 
       {/* Ô tìm + icon Tuỳ chọn (thứ tự) — kiểu chung các màn danh sách. */}

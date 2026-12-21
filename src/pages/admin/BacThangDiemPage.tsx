@@ -153,6 +153,7 @@ export default function BacThangDiemPage() {
 
   return (
     <AdminShell
+      guide="admin-diem-bac-thang"
       icon={<IconLayers className="h-7 w-7" />}
       title={t`Điểm đặt người trên bậc thang`}
       description={t`Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ.`}

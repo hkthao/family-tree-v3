@@ -6,6 +6,7 @@ import { t } from "@lingui/core/macro";
 export default function HeThongPage() {
   return (
     <AdminShell
+      guide="admin-he-thong"
       icon={<IconShield className="h-7 w-7" />}
       title={t`Hệ thống`}
       description={t`Sức khoẻ database, cron, thông báo gửi hỏng.`}

@@ -71,6 +71,7 @@ import { Chip } from "@/components/Chip";
 import { ContributeLinkPanel } from "@/components/community/ContributeLinkPanel";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -126,6 +127,7 @@ export default function People() {
   const { clan } = useClanContext();
   const { user } = useAuth();
   const [sp, setParams] = useSearchParams();
+  const [hasSelection, setHasSelection] = useState(false);
   const isMember = effectiveRole(clan) !== null;
   const requested = sp.get("view");
   const view =
@@ -147,6 +149,14 @@ export default function People() {
       <PageHeader
         icon={<IconUsers className="h-7 w-7" />}
         title={t`Danh bạ`}
+        helpLink={
+          <PageGuide
+            page="people"
+            tab={view}
+            tabs={isMember ? tabs : tabs.slice(0, 1)}
+            options={{ canEdit: canEditClan(clan), hasSelection }}
+          />
+        }
         // Cùng tiêu đề + phụ đề cho cả ba tab, cả trên điện thoại: đổi tab không làm khung tab nhảy.
         description={t`Danh sách thành viên với lọc, tìm kiếm và import hàng loạt.`}
       />
@@ -174,13 +184,19 @@ export default function People() {
         {view === "kinship" && (
           <KinshipContent clanId={clan.id} userId={user?.id ?? ""} />
         )}
-        {view === "people" && <PeopleList />}
+        {view === "people" && (
+          <PeopleList onSelectionChange={setHasSelection} />
+        )}
       </TabFrame>
     </div>
   );
 }
 
-function PeopleList() {
+function PeopleList({
+  onSelectionChange,
+}: {
+  onSelectionChange: (hasSelection: boolean) => void;
+}) {
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -214,6 +230,11 @@ function PeopleList() {
   const [search, setSearch] = useState(debounced);
   const [viewMode, setViewMode] = useState<ViewMode>(() => readViewMode());
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const hasSelection = selected.size > 0;
+  useEffect(() => {
+    onSelectionChange(hasSelection);
+    return () => onSelectionChange(false);
+  }, [hasSelection, onSelectionChange]);
   const [bulkBranch, setBulkBranch] = useState<string>("");
   const [branchOpen, setBranchOpen] = useState(false);
 

@@ -1,3 +1,5 @@
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
+import { PageGuide } from "@/components/PageGuide";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
@@ -60,12 +62,13 @@ export default function AdminHub() {
   if (!profile?.is_platform_admin) return <Navigate to="/clans" replace />;
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-5">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-5 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader
           icon={<IconShield className="h-7 w-7" />}
           title={t`Quản trị nền tảng`}
+          helpLink={<PageGuide page="admin-home" />}
           description={t`Chọn một mục để mở. Mỗi mục là một trang riêng.`}
         />
         {(["report", "settings"] as AdminArea[]).map((area) => (

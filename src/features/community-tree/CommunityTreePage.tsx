@@ -1,3 +1,4 @@
+import { PageGuide } from "@/components/PageGuide";
 import { ShareLinkButton } from "./ShareLinkButton";
 import { personDisplayName } from "./displayText";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -312,14 +313,26 @@ export default function CommunityTreePage() {
     thongbao: t`Thông báo riêng của bạn và các đề xuất nối đang chờ duyệt.`,
     xuly: t`Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành xử lý.`,
   };
+  const guideTabs = (Object.keys(VIEW_LABEL) as ViewMode[])
+    .filter((id) =>
+      id === "thongbao" ? signedIn :
+      id === "xuly" ? !!status.data?.moderator : true,
+    )
+    .map((id) => ({ id, label: VIEW_LABEL[id] }));
+  const guideTab = guideTabs.some(({ id }) => id === view) ? view : "cay";
   const header = (
     <PageHeader
       icon={VIEW_ICON[view]}
       title={view === "cay" ? t`Đại gia phả` : VIEW_LABEL[view]}
-      description={
-        <>
-          {VIEW_DESC[view]} <ReplayLink to={COMMUNITY_ONBOARDING_PATH} />
-        </>
+      description={VIEW_DESC[view]}
+      helpLink={
+        <PageGuide
+          page="community"
+          tab={guideTab}
+          tabs={guideTabs}
+          options={{ canEdit: mayWrite }}
+          related={<ReplayLink to={COMMUNITY_ONBOARDING_PATH} />}
+        />
       }
     />
   );

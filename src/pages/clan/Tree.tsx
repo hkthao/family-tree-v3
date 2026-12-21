@@ -47,6 +47,7 @@ import type { Tree3DApi } from "@/components/Tree3DView";
 import { SidePanel } from "@/components/SidePanel";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PanelActionBar } from "@/components/ui/form-actions";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import { CardCapNote } from "@/components/tree/CardCapNote";
 import { F3MiniMap } from "@/components/tree/F3MiniMap";
@@ -1881,9 +1882,20 @@ export default function Tree() {
     };
   }
 
+  const tabs = [
+    { id: "2d", label: t`Cây 2D` },
+    { id: "3d", label: t`Cây 3D` },
+    { id: "folder", label: t`Thư mục` },
+    { id: "fan", label: t`Quạt` },
+    ...(isMember ? [{ id: "ladder", label: t`Bậc thang` }] : []),
+  ];
+
+  const showChartControls =
+    chartActive && view !== "lineage" && !!data?.persons.length;
+
   return (
     // Mobile: flex-col, tiêu đề trang đứng trên, rồi tới ô "Đặt người trung tâm".
-    <div className="flex flex-col gap-4 sm:block sm:space-y-4">
+    <div className="flex flex-col gap-1 sm:block sm:space-y-2">
       {/* Print-only title strip — shows "Họ Nguyễn — Cây gia phả · 2026-06-01"
           at the top of the printed page. The on-screen flow ignores it. */}
       <div className="print-only" aria-hidden="true">
@@ -1901,13 +1913,23 @@ export default function Tree() {
         <PageHeader
           icon={<IconTree className="h-7 w-7" />}
           title={t`Cây gia phả`}
+          helpLink={
+            <PageGuide
+              page="tree"
+              tab={mode}
+              tabs={tabs}
+              hidden={isFullscreen}
+              options={{
+                showLineage: view === "lineage",
+                showOverview: showChartControls,
+                showImageExport: showChartControls && SHOW_2D_IMAGE_EXPORT,
+              }}
+            />
+          }
           description={
-            // Ẩn dòng mô tả trên mobile để tiết kiệm chỗ (hint, không thiết yếu).
-            <span className="hidden sm:inline">
-              {view === "lineage"
-                ? t`Đường trực hệ — từ tôi về thuỷ tổ, chọn bên nội/ngoại ở từng đời.`
-                : t`Sơ đồ phả hệ — zoom/pan, đặt người làm tâm, đổi hướng.`}
-            </span>
+            view === "lineage"
+              ? t`Đường trực hệ — từ tôi về thuỷ tổ, chọn bên nội/ngoại ở từng đời.`
+              : t`Sơ đồ phả hệ — zoom/pan, đặt người làm tâm, đổi hướng.`
           }
         />
         <FilterDrawer
@@ -1947,13 +1969,7 @@ export default function Tree() {
           <UnderlineTabs
             ariaLabel={t`Kiểu hiển thị cây`}
             className={TAB_BAR_IN_FRAME}
-            tabs={[
-              { id: "2d", label: t`Cây 2D` },
-              { id: "3d", label: t`Cây 3D` },
-              { id: "folder", label: t`Thư mục` },
-              { id: "fan", label: t`Quạt` },
-              ...(isMember ? [{ id: "ladder", label: t`Bậc thang` }] : []),
-            ]}
+            tabs={tabs}
             value={mode}
             onChange={(id) => setMode(id as PageMode)}
           />

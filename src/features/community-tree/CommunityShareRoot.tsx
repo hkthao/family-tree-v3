@@ -1,3 +1,6 @@
+import { PAGE_GUIDE_FRAME } from "@/components/pageGuideLayout";
+import { PageHeader } from "@/components/PageHeader";
+import { PageGuide } from "@/components/PageGuide";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -75,7 +78,7 @@ export default function CommunityShareRoot() {
   };
   return (
     <SiteProvider value={ctx}>
-      <ClanSiteLayout>
+      <ClanSiteLayout pageGuide>
         <Routes>
           <Route index element={<ShareTreePage />} />
           <Route path={SITE_PAGE_PATH.tree} element={<ShareTreePage />} />
@@ -187,7 +190,15 @@ function ShareTreePage() {
 
   return (
     <div className="flex flex-col">
-      <div className="container flex max-w-6xl items-center gap-2 py-3">
+      <div className={`container max-w-6xl pt-3 ${PAGE_GUIDE_FRAME}`}>
+        <PageHeader
+          icon={<IconTree />}
+          title={t`Đại gia phả`}
+          description={t`Xem cây gia phả chung và các hồ sơ được chia sẻ.`}
+          helpLink={<PageGuide page="community-share" />}
+        />
+      </div>
+      <div className={`container flex max-w-6xl items-center gap-2 py-3 ${PAGE_GUIDE_FRAME}`}>
         <div className="min-w-0 flex-1">
           <FilterableSelect
             id="share-focal"
@@ -236,7 +247,7 @@ function ShareTreePage() {
         />
       </div>
 
-      <div className="container max-w-6xl pb-3">
+      <div className={`container max-w-6xl pb-3 ${PAGE_GUIDE_FRAME}`}>
         <CommunityChart
           prefs={prefs}
           orientation={orientation}
@@ -409,9 +420,14 @@ function SharePersonPage() {
   ].filter((f) => f.value != null && f.value !== "");
 
   return (
-    <div className="container max-w-3xl space-y-5 py-6">
+    <div className={`container max-w-3xl space-y-5 py-6 ${PAGE_GUIDE_FRAME}`}>
       <div className="space-y-2">
-        <h1 className="clan-name break-words text-2xl font-bold">{name}</h1>
+        <PageHeader
+          icon={<IconUser />}
+          title={name}
+          description={t`Hồ sơ trong Đại gia phả.`}
+          helpLink={<PageGuide page="community-person" />}
+        />
         <PersonRoleChip role={roles.data?.[personId] ?? person.role} />
         <div className="flex flex-wrap gap-2">
           <Button asChild size="sm">

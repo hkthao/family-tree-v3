@@ -3,6 +3,8 @@ import { lazy, Suspense, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import {
   Article,
   ArticleFooter,
@@ -81,9 +83,9 @@ export default function AnnouncementDetail() {
   }, [user?.id, id]);
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-3">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         <Breadcrumb
           items={[
             { label: t`Thông báo`, to: "/announcements" },
@@ -117,6 +119,7 @@ export default function AnnouncementDetail() {
               <ArticleHeader
                 kicker={LEVEL_LABEL[row.level]}
                 title={row.title}
+                helpLink={<PageGuide page="thong-bao-chi-tiet" />}
                 meta={[
                   row.published_at && (
                     <time className="tabular-nums" dateTime={row.published_at}>

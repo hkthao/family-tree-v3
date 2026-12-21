@@ -8,6 +8,7 @@ export default function NguoiDungPage() {
   const { user } = useAuth();
   return (
     <AdminShell
+      guide="admin-nguoi-dung"
       icon={<IconUsers className="h-7 w-7" />}
       title={t`Người dùng`}
       description={t`Tìm người, xem dòng họ của họ, chỉnh giới hạn.`}

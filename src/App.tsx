@@ -505,7 +505,7 @@ export default function App() {
               <Route
                 path="/dai-gia-pha"
                 element={
-                  <PlatformShell>
+                  <PlatformShell pageGuide>
                     <DaiGiaPhaGate>
                       <Outlet />
                     </DaiGiaPhaGate>

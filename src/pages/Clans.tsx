@@ -6,6 +6,8 @@ import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { GlobalPanelHost } from "@/components/panel/GlobalPanelHost";
 import { Fab } from "@/components/Fab";
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import {
   IconBuildings,
   IconGlobe,
@@ -252,10 +254,21 @@ export default function Clans() {
   const rankBase = (page - 1) * PAGE_SIZE;
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-3">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader
+          helpLink={
+            <PageGuide
+              page="clans"
+              tab={tab}
+              tabs={[
+                { id: "mine", label: t`Của tôi` },
+                { id: "community", label: t`Cộng đồng` },
+                ...(historicalQ.data?.length ? [{ id: "historical", label: t`Lịch sử` }] : []),
+              ]}
+            />
+          }
           icon={<IconBuildings className="h-7 w-7" />}
           title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`}
           description={

@@ -1,3 +1,4 @@
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -148,7 +149,13 @@ function GroupMenu({
 }
 
 /** Khung chung: header + menu (máy tính: tab gạch chân; điện thoại: nút ba gạch) + footer + nút lên đầu trang. */
-export function ClanSiteLayout({ children }: { children: ReactNode }) {
+export function ClanSiteLayout({
+  children,
+  pageGuide = false,
+}: {
+  children: ReactNode;
+  pageGuide?: boolean;
+}) {
   const { base, data, sections, canContribute, focus, cardPage, pageTitle } =
     useSite();
   const tet = useTetSeason();
@@ -181,9 +188,9 @@ export function ClanSiteLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+    <div className={`flex min-h-dvh flex-col bg-background text-foreground ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
       <header className="sticky top-0 z-30 border-b bg-background print-hide">
-        <div className="container max-w-6xl">
+        <div className={`container max-w-6xl ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className="flex min-h-16 items-center gap-x-6">
             <Link
               to={base}

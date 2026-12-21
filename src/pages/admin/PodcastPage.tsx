@@ -112,6 +112,7 @@ export default function PodcastPage() {
 
   return (
     <AdminShell
+      guide="admin-podcast"
       icon={<IconMicrophone className="h-7 w-7" />}
       title="Podcast"
       description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`}

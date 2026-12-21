@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { helpGuideTabs } from "@/lib/pageGuide/general";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { VideoModal } from "@/components/HelpVideoButton";
 import { IconPlay } from "@/components/icons";
@@ -52,9 +55,9 @@ export default function Videos() {
   }, [query, activeGroup]);
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-4">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-4 ${PAGE_GUIDE_FRAME}`}>
         <Breadcrumb
           items={[{ label: t`Hướng dẫn`, to: "/docs" }, { label: "Video" }]}
         />
@@ -63,6 +66,7 @@ export default function Videos() {
           icon={<IconPlay className="h-7 w-7" />}
           title={t`Trợ giúp`}
           description={t`${VIDEO_TUTORIALS.length} video ngắn (~30-70 giây). Bấm card để xem.`}
+          helpLink={<PageGuide page="tro-giup" tab="videos" tabs={helpGuideTabs()} />}
         />
 
         <div className="flex gap-2">

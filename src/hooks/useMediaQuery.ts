@@ -12,10 +12,11 @@ import { useEffect, useState } from "react";
  */
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() =>
-    typeof window === "undefined" ? false : window.matchMedia(query).matches,
+    typeof window === "undefined" || !window.matchMedia ? false : window.matchMedia(query).matches,
   );
 
   useEffect(() => {
+    if (!window.matchMedia) return; // jsdom và trình duyệt rất cũ
     const mq = window.matchMedia(query);
     const onChange = () => setMatches(mq.matches);
     onChange(); // query đổi giữa chừng thì đồng bộ lại ngay

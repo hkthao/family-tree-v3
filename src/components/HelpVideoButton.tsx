@@ -1,5 +1,5 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { IconHelp, IconX } from "@/components/icons";
 import { VideoPlayer } from "@/components/VideoPlayer";
@@ -70,10 +70,17 @@ export function HelpVideoButton({
 export function VideoModal({
   tutorial,
   onClose,
+  focusOnOpen = false,
 }: {
   tutorial: VideoTutorial;
   onClose: () => void;
+  focusOnOpen?: boolean;
 }) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (focusOnOpen) closeButton.current?.focus();
+  }, [focusOnOpen]);
+
   // ESC để đóng + lock body scroll.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -111,6 +118,7 @@ export function VideoModal({
           </div>
           <button
             type="button"
+            ref={closeButton}
             onClick={onClose}
             aria-label={t`Đóng`}
             className="shrink-0 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-muted"

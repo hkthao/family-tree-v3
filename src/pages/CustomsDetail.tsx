@@ -13,6 +13,7 @@ import {
   ArticleList,
   ArticleSection,
 } from "@/components/Article";
+import { PageGuide } from "@/components/PageGuide";
 import { CustomsShell } from "@/components/CustomsShell";
 import { DrawerViewActions } from "@/components/ui/form-actions";
 import { PanelLink } from "@/components/panel/PanelLink";
@@ -177,7 +178,7 @@ export default function CustomsDetail({
     .join("  ·  ");
 
   return (
-    <Shell>
+    <Shell {...(!embedded ? { pageGuide: true } : {})}>
       {/* Thanh trên: chỉ còn liên kết quay lại — nút thao tác ở thanh dính đáy (ArticleActionBar). */}
       {!embedded && (
         <div className="flex items-center gap-3">
@@ -200,6 +201,9 @@ export default function CustomsDetail({
           kicker={CUSTOM_CATEGORY_LABEL[entry.category]}
           title={entry.title}
           deck={entry.short_description}
+          helpLink={
+            !embedded && <PageGuide page="so-tay-bai-viet" options={{ isMember: !!user }} />
+          }
           meta={[
             entry.aliases.length > 0
               ? t`Còn gọi: ${entry.aliases.join(", ")}`

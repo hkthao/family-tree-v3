@@ -1,3 +1,5 @@
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
+import { PageGuide } from "@/components/PageGuide";
 import type { ReactNode } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -10,6 +12,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
+
+import type { GuidePage } from "@/lib/pageGuide";
 
 import { t } from "@lingui/core/macro";
 /**
@@ -24,12 +28,20 @@ import { t } from "@lingui/core/macro";
  * có màn mới quên kiểm.
  */
 export function AdminShell({
+  guide,
+  guideTab,
+  guideTabs,
+  onConnectionHelp,
   title,
   description,
   icon,
   actions,
   children,
 }: {
+  guide: Extract<GuidePage, `admin-${string}`>;
+  guideTab?: string;
+  guideTabs?: readonly { id: string; label: string }[];
+  onConnectionHelp?: () => void;
   title: string;
   description?: ReactNode;
   icon: ReactNode;
@@ -61,9 +73,9 @@ export function AdminShell({
   if (!profile?.is_platform_admin) return <Navigate to="/clans" replace />;
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-3">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         {/* Đường lui rõ ràng: trên điện thoại menu trái đang đóng, không
             có dòng này thì phải mở menu mới quay về được. */}
         <Link
@@ -77,6 +89,14 @@ export function AdminShell({
           icon={icon}
           title={title}
           description={description}
+          helpLink={
+            <PageGuide
+              page={guide}
+              tab={guideTab}
+              tabs={guideTabs}
+              onConnectionHelp={onConnectionHelp}
+            />
+          }
           actions={actions}
           actionsBelow="mobile"
         />

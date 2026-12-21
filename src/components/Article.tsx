@@ -17,11 +17,13 @@ export function ArticleHeader({
   kicker,
   title,
   deck,
+  helpLink,
   meta,
 }: {
   kicker?: ReactNode;
   title: ReactNode;
   deck?: ReactNode;
+  helpLink?: ReactNode;
   meta?: ReactNode[];
 }) {
   const metaItems = (meta ?? []).filter(
@@ -37,7 +39,11 @@ export function ArticleHeader({
       <h1 className="clan-name mt-1.5 text-[1.75rem] font-semibold leading-tight sm:text-4xl">
         {title}
       </h1>
-      {deck && (
+      {helpLink ? (
+        <div className="mt-3 text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
+          {deck} <div className="inline font-sans text-sm text-muted-foreground">{helpLink}</div>
+        </div>
+      ) : deck && (
         <p className="mt-3 text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
           {deck}
         </p>

@@ -3,12 +3,13 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { HeaderActions } from "@/components/HeaderActions";
 import { AppDrawer } from "@/components/AppDrawer";
+import { PAGE_GUIDE_FRAME } from "@/components/pageGuideLayout";
 import { AppLogo } from "@/components/AppLogo";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
 
 import { t } from "@lingui/core/macro";
-export function AppHeader() {
+export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [sidebarHidden, toggleSidebar] = useSidebarHidden();
@@ -21,7 +22,7 @@ export function AppHeader() {
   return (
     <>
       <header className="border-b bg-background sticky top-0 z-30">
-        <div className="container max-w-4xl flex items-center justify-between gap-2 px-4 h-[64px]">
+        <div className={`container max-w-4xl flex items-center justify-between gap-2 px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className="flex items-center gap-1 shrink-0 xl:absolute xl:left-3 xl:top-3">
             {!isHome && (
               <button

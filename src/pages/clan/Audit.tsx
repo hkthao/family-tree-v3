@@ -62,7 +62,11 @@ const ACTION_LABEL: Record<AuditAction, string> = lazyMessages({
   delete: msg`Xoá`,
 }) as Record<AuditAction, string>;
 
-export default function Audit() {
+export default function Audit({
+  onRestoreAvailabilityChange,
+}: {
+  onRestoreAvailabilityChange?: (available: boolean) => void;
+}) {
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -107,6 +111,13 @@ export default function Audit() {
     enabled: !!userId,
     placeholderData: keepPreviousData,
   });
+
+  const canRestore =
+    canEdit && Boolean(data?.rows.some((row) => isRestorableEntity(row.entity_type)));
+  useEffect(() => {
+    onRestoreAvailabilityChange?.(canRestore);
+    return () => onRestoreAvailabilityChange?.(false);
+  }, [canRestore, onRestoreAvailabilityChange]);
 
   const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / PAGE_SIZE));
 

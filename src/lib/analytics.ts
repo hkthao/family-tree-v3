@@ -199,7 +199,11 @@ export function initAnalytics(): void {
  * "edit_person" | "add_note" | "add_person"), counts, or booleans.
  * No names, no person ids, no emails.
  */
-export function track(name: string, props?: Record<string, unknown>): void {
+export function track(
+  name: string,
+  props?: Record<string, unknown>,
+  { omitPageContext = false } = {},
+): void {
   if (!ENABLED) return;
   // Cùng lý do với pageview: thao tác của admin trong khu quản trị không
   // phải hành vi người dùng. Đọc location ở đây thay vì bắt mọi nơi gọi
@@ -208,7 +212,16 @@ export function track(name: string, props?: Record<string, unknown>): void {
   const u = umami();
   if (!u) return;
   try {
-    if (props) u.track(name, props);
+    if (omitPageContext) {
+      u.track((payload) => ({
+        ...payload,
+        name,
+        data: props,
+        url: "/",
+        title: "",
+        referrer: "",
+      }));
+    } else if (props) u.track(name, props);
     else u.track(name);
   } catch {
     /* fail silently — analytics must never break the app */

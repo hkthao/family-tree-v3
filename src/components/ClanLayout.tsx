@@ -1,5 +1,6 @@
+import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { useQuery } from "@tanstack/react-query";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, type CSSProperties } from "react";
 import { ClanAvatarFrameProvider } from "@/components/PersonAvatar";
 import {
   Link,
@@ -49,9 +50,17 @@ export function ClanLayout() {
   const userId = user?.id;
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // Riêng trang Tổng quan trên màn rộng được nới khung để có cột phụ.
+  // Trang có cột phụ được nới khung trên màn rộng.
   const wideScreen = useMediaQuery(HOME_SIDE_QUERY);
-  const homeWide = !!useMatch("/clans/:clanId") && wideScreen;
+  const isHome = !!useMatch("/clans/:clanId");
+  const sidePage = useMatch("/clans/:clanId/:page")?.params.page;
+  const homeWide =
+    wideScreen &&
+    (isHome || [
+      "tree", "people", "du-lieu", "relations", "events", "thiep",
+      "board", "dong-gop", "memory-room", "heritage", "map", "fund",
+      "members", "inlaws", "chia-se", "settings", "ket-noi-ai", "menu",
+    ].includes(sidePage ?? ""));
   // Thanh trên và nội dung dùng chung một khung để thẳng mép nhau.
   const frame = homeWide ? "max-w-[1440px] px-6" : "max-w-4xl px-4";
 
@@ -172,7 +181,7 @@ export function ClanLayout() {
   ];
 
   return (
-    <div className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 lg:pr-[calc(var(--ai-dock-w,0px)_+_var(--home-side-w,0px))] [&:has([data-home-side=open])]:[--home-side-w:328px] min-[1656px]:[&:has([data-home-side=open])]:[--home-side-w:368px] [&:has([data-home-side=closed])]:[--home-side-w:48px]">
+    <div className={`min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>
       {/* Member-only signals — non-member visitors of a public clan
           shouldn't trigger the milestone toast or the drawer badge,
           and those queries 403 for them anyway. */}

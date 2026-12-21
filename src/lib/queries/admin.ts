@@ -69,6 +69,48 @@ export async function listAllClans(
   return (data ?? []) as AdminClanRow[];
 }
 
+export interface ClanManager {
+  user_id: string;
+  name: string | null;
+  email: string | null;
+}
+
+/** Người có vai trò quản trị của các dòng họ, gom theo dòng họ (một lượt cho cả trang đang xem). */
+export async function listClanManagers(
+  clanIds: string[],
+  client: Client = defaultClient,
+): Promise<Record<string, ClanManager[]>> {
+  if (clanIds.length === 0) return {};
+  const { data, error } = await client
+    .from("clan_members")
+    .select("clan_id, user_id")
+    .eq("role", "admin")
+    .in("clan_id", clanIds);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as { clan_id: string; user_id: string }[];
+  const userIds = [...new Set(rows.map((r) => r.user_id))];
+  if (userIds.length === 0) return {};
+  const [profiles, emails] = await Promise.all([
+    client.from("profiles").select("id, display_name").in("id", userIds),
+    client.rpc("get_profile_emails", { user_ids: userIds }),
+  ]);
+  if (profiles.error) throw new Error(profiles.error.message);
+  if (emails.error) throw new Error(emails.error.message);
+  const nameById = new Map((profiles.data ?? []).map((p) => [p.id, p.display_name]));
+  const emailById = new Map(
+    (emails.data as { id: string; email: string }[] | null)?.map((e) => [e.id, e.email]) ?? [],
+  );
+  const out: Record<string, ClanManager[]> = {};
+  for (const r of rows) {
+    (out[r.clan_id] ??= []).push({
+      user_id: r.user_id,
+      name: nameById.get(r.user_id) ?? null,
+      email: emailById.get(r.user_id) ?? null,
+    });
+  }
+  return out;
+}
+
 /** List clan_members for a single user — used to show "what clans is X in". */
 export async function listClansForUser(
   userId: string,

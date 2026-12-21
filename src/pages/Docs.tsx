@@ -10,6 +10,9 @@ import {
 
 import { Select } from "@/components/ui/select";
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { helpGuideTabs } from "@/lib/pageGuide/general";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { Article, ArticleHeader } from "@/components/Article";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -45,9 +48,9 @@ export default function Docs() {
   const article = slug ? DOCS_BY_SLUG[slug] : null;
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-3">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         {article ? <ArticleView article={article} /> : <Index />}
       </main>
     </div>
@@ -97,6 +100,7 @@ function Index() {
         icon={<IconBook className="h-7 w-7" />}
         title={t`Trợ giúp`}
         description={t`Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được).`}
+        helpLink={<PageGuide page="tro-giup" tab="docs" tabs={helpGuideTabs()} />}
       />
 
       {/* Ô tìm + icon Tuỳ chọn (Bài viết / Video) — kiểu chung các màn danh sách. */}
@@ -172,12 +176,20 @@ function Index() {
 }
 
 /** Thân một bài hướng dẫn dạng bài báo — dùng chung cho trang /docs/:slug và ngăn kéo đọc ở danh sách. */
-function DocArticleContent({ article }: { article: DocArticle }) {
+function DocArticleContent({
+  article,
+  standalone = false,
+}: {
+  article: DocArticle;
+  standalone?: boolean;
+}) {
   return (
     <Article>
       <ArticleHeader
         kicker={sectionLabelOf(article.slug)}
         title={article.title}
+        deck={standalone ? article.summary : undefined}
+        helpLink={standalone ? <PageGuide page="tro-giup-bai-viet" /> : undefined}
       />
       <div className="mt-5 text-[17px] leading-8 sm:text-lg">
         <article.Body />
@@ -214,7 +226,7 @@ function ArticleView({ article }: { article: DocArticle }) {
 
         {/* Dạng bài báo (components/Article): chuyên mục → tít → thân bài, chữ serif to, không bọc thẻ. */}
         <div className="max-w-2xl">
-          <DocArticleContent article={article} />
+          <DocArticleContent article={article} standalone />
         </div>
 
         {(prev || next) && (

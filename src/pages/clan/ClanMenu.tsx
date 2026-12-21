@@ -1,3 +1,4 @@
+import { PageGuide } from "@/components/PageGuide";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
@@ -61,6 +62,7 @@ export default function ClanMenu() {
   return (
     <div className="space-y-5">
       <PageHeader
+        helpLink={<PageGuide page="menu" />}
         icon={<IconGrid className="h-7 w-7" />}
         title={t`Tất cả tính năng`}
         description={t`Chọn một mục để mở.`}

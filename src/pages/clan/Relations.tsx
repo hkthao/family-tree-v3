@@ -15,6 +15,7 @@ import {
   IconUsers,
   IconX,
 } from "@/components/icons";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import {
   TAB_BAR_IN_FRAME,
@@ -71,6 +72,7 @@ export default function Relations() {
         icon={<IconTree className="h-7 w-7" />}
         title={t`Quan hệ và dòng dõi`}
         description={relationsDescription()}
+        helpLink={<PageGuide page="relations" tab={view} tabs={tabs} />}
       />
       {/* Hai cách xem cùng một người (ô chọn người dùng chung, ?p= giữ nguyên khi đổi tab), giống Danh bạ. */}
       <TabFrame

@@ -64,10 +64,17 @@ export default function DanhMucDiaGioiPage() {
   const [provinceCode, setProvinceCode] = useState("");
   const [kind, setKind] = useState<VnWardKind | "">("");
   const provinces = useProvinces().data ?? [];
+  const guideTabs = [
+    { id: "provinces", label: t`Tỉnh / Thành` },
+    { id: "wards", label: t`Xã / Phường` },
+  ] as const;
   const isProvinces = tab === "provinces";
 
   return (
     <AdminShell
+      guide="admin-danh-muc-dia-gioi"
+      guideTab={tab}
+      guideTabs={guideTabs}
       icon={<IconMapPin className="h-7 w-7" />}
       title={t`Danh mục địa giới`}
       description={t`Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ của thành viên.`}
@@ -102,12 +109,7 @@ export default function DanhMucDiaGioiPage() {
           <fieldset className="space-y-2">
             <legend className="text-base font-medium">{t`Danh mục`}</legend>
             <div role="tablist" className="flex gap-2">
-              {(
-                [
-                  ["provinces", t`Tỉnh / Thành`],
-                  ["wards", t`Xã / Phường`],
-                ] as const
-              ).map(([value, label]) => (
+              {guideTabs.map(({ id: value, label }) => (
                 <button
                   key={value}
                   role="tab"

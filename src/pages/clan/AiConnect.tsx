@@ -1,10 +1,10 @@
+import { PageGuide } from "@/components/PageGuide";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ClanApiTokensTab } from "@/components/ClanApiTokensTab";
 import { IconSparkles } from "@/components/icons";
-import { GuideLink } from "@/components/GuideLink";
 import { McpGuidePanel } from "@/components/McpGuidePanel";
 import { PageHeader } from "@/components/PageHeader";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
@@ -30,14 +30,10 @@ export default function AiConnect() {
         ]}
       />
       <PageHeader
+        helpLink={<PageGuide page="ket-noi-ai" onConnectionHelp={() => setGuide(true)} />}
         icon={<IconSparkles className="h-7 w-7" />}
         title={t`Kết nối AI`}
-        description={
-          <>
-            {t`Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ.`}{" "}
-            <GuideLink onClick={() => setGuide(true)} />
-          </>
-        }
+        description={t`Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ.`}
       />
       <ClanApiTokensTab clanId={clan.id} />
       <McpGuidePanel open={guide} onClose={() => setGuide(false)} />

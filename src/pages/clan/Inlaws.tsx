@@ -1,3 +1,4 @@
+import { PageGuide } from "@/components/PageGuide";
 import { Select } from "@/components/ui/select";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -103,6 +104,10 @@ export default function Inlaws() {
     [links, clan.id],
   );
   const pendingTotal = pendingOutgoing.length + pendingIncoming.length;
+  const guideTabs = [
+    { id: "confirmed", label: t`Đã liên kết (${confirmed.length})` },
+    { id: "pending", label: t`Đang chờ (${pendingTotal})` },
+  ];
 
   const revokeM = useMutation({
     mutationFn: (id: string) => revokeLink(id),
@@ -163,6 +168,7 @@ export default function Inlaws() {
       />
 
       <PageHeader
+        helpLink={<PageGuide page="inlaws" tab={tab} tabs={guideTabs} />}
         icon={<IconLink className="h-7 w-7" />}
         title={t`Liên kết dòng họ`}
         description={t`Nối dòng họ này với dòng họ khác qua một thành viên: thông gia, tổ tiên – hậu duệ, họ hàng. Quyền sở hữu mỗi bên không đổi — link chỉ là chú thích, có thể thu hồi.`}
@@ -183,8 +189,9 @@ export default function Inlaws() {
         onChange={(e) => setTab(e.target.value as typeof tab)}
         className="w-full"
       >
-        <option value="confirmed">{t`Đã liên kết (${confirmed.length})`}</option>
-        <option value="pending">{t`Đang chờ (${pendingTotal})`}</option>
+        {guideTabs.map(({ id, label }) => (
+          <option key={id} value={id}>{label}</option>
+        ))}
       </Select>
 
       {isLoading && (

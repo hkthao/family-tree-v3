@@ -1,4 +1,6 @@
-import { Trans } from "@lingui/react/macro";
+import { PageHeader } from "@/components/PageHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { IconTree } from "@/components/icons";
 import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -30,9 +32,12 @@ export default function CommunityOnboardingPage() {
 
   return (
     <div className="flex min-h-[calc(100dvh-7rem)] flex-col items-center justify-center gap-3">
-      <h1 className="text-sm font-semibold text-muted-foreground">
-        <Trans>Đại gia phả</Trans>
-      </h1>
+      <PageHeader
+        icon={<IconTree />}
+        title={t`Đại gia phả`}
+        description={t`Chọn việc bạn muốn làm để bắt đầu.`}
+        helpLink={<PageGuide page="community-start" />}
+      />
       <OnboardingCard
         flow={communityOnboarding}
         context={{

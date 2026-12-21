@@ -155,6 +155,11 @@ export function CommunityChart({
       chartRef.current?.updateTree({ initial: false }),
     );
     if (!full) return () => cancelAnimationFrame(refit);
+    const canvas = ref.current;
+    const observer = typeof ResizeObserver !== "undefined" && canvas
+      ? new ResizeObserver(() => chartRef.current?.updateTree({ initial: false }))
+      : undefined;
+    if (canvas) observer?.observe(canvas);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -163,6 +168,7 @@ export function CommunityChart({
     window.addEventListener("keydown", onKey);
     return () => {
       cancelAnimationFrame(refit);
+      observer?.disconnect();
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
@@ -619,7 +625,7 @@ export function CommunityChart({
   return (
     // Cùng nền với cây 2D của dòng họ (phượng / rồng, hoa văn mây) theo Tuỳ chọn hiển thị.
     <div
-      className={full ? "fixed inset-0 z-[60] bg-background p-2" : "relative"}
+      className={full ? "fixed inset-y-0 left-0 right-[var(--home-side-w,0px)] z-[60] bg-background p-2" : "relative"}
     >
       <div className={full ? "relative h-full" : "relative"}>
         <TreeBackdrop backdrop={backdrop} />

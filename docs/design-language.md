@@ -13,6 +13,9 @@ phả PDF** (bố cục, bảng, thẻ, số trang và các bẫy của react-pd
 - [Ngăn kéo xem / sửa](#ngăn-kéo-xem--sửa)
 - [Cỡ ô nhập, nút, ô nhiều dòng và form](#cỡ-ô-nhập-nút-ô-nhiều-dòng-và-form)
 - [Sổ gia phả PDF](#sổ-gia-phả-pdf)
+- [Thẻ và trang Tổng quan](#thẻ-và-trang-tổng-quan)
+- [Cột phụ và hướng dẫn trang](#cột-phụ-và-hướng-dẫn-trang)
+- [Điện thoại: lỗi đã gặp](#điện-thoại-lỗi-đã-gặp)
 
 ---
 
@@ -1009,9 +1012,10 @@ Màn nhập sở hữu file đã chọn và tiếp tục đọc, kiểm tra nộ
 và nhập theo luồng hiện có.
 
 ## Đầu trang Tổng quan
-Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắt** → **lời nhắc** → các thẻ.
-- Lối tắt là các ô đều nhau trên MỘT hàng (icon trên, chữ dưới, `bg-card` viền), không dùng dãy nút rời dễ rớt hàng.
-- Mọi lời nhắc (bật thông báo, bước tiếp theo…) gom một chỗ, cùng một dáng: một dòng bấm được nền đỏ nhạt + nút × tách cột.
+Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắt + dòng họ liên kết** → các hàng thẻ.
+- Lối tắt là các ô đều nhau trên MỘT hàng (icon trên, chữ dưới, `bg-card` viền), không dùng dãy nút rời dễ rớt hàng. Dòng họ liên kết nằm cùng dòng khi đủ chỗ; chỉ hiện sẵn 2 họ, còn lại gộp vào "+n dòng họ nữa".
+- Lời nhắc bước tiếp theo: một dòng bấm được nền đỏ nhạt + nút × tách cột; màn rộng nằm đầu cột phụ.
+- Nhắc ngày giỗ trên máy nằm TRONG thẻ "Theo dõi sự kiện", không làm thẻ riêng.
 
 ## Viền
 Thẻ, ô nhập, ô chọn và nút viền dùng CÙNG một màu viền: `--input` luôn bằng `--border` (cả sáng và tối).
@@ -1020,3 +1024,52 @@ Bo góc cũng một cỡ, lấy theo ô nhập: thẻ, nút, ô nhập, ô chọ
 ## Trang có tab
 
 - Tiêu đề và phụ đề trang giữ NGUYÊN ở mọi tab, hiện cả trên điện thoại (không `max-sm:hidden`), để đổi tab không làm khung nhảy. Hướng dẫn riêng của một tab đặt bên trong nội dung tab.
+
+---
+
+# Thẻ và trang Tổng quan
+
+- **Hành động của thẻ là liên kết chữ** (`CARD_TEXT_ACTION` trong `SectionCard.tsx`), không phải nút lớn: rê chuột đổi nền như nút, không gạch chân. Đặt ở `footer` của thẻ, không để trôi trong thân hay ở đầu thẻ.
+- **Thẻ thu gọn được phải có `description`** nói bên trong có gì (chỉ hiện khi đóng, tối đa 2 dòng). Mũi tên canh theo mép trên.
+- **Xếp theo hàng cùng ý nghĩa** (`.home-row` trong `index.css`), thẻ cùng hàng cao bằng nhau, `footer` dính đáy. Thẻ cần bề rộng (Dòng thời gian, Thao tác nhanh) đứng một hàng. Không dùng cột kiểu CSS `columns`: hở và lộn xộn.
+- **Phần chính là việc của dòng họ** (giỗ, sự kiện, theo dõi); thứ phụ (tin mới, đố vui, lịch ngày) vào cột phụ trên màn rộng, về lại phần chính trên màn hẹp.
+- **Lịch ngày** dùng một kiểu tờ lịch gọn (`calendar/DayCard.tsx`) ở cả cột phụ và trang Lịch.
+
+# Cột phụ và hướng dẫn trang
+
+## Khung cột phụ
+
+- Chỉ hiện từ `HOME_SIDE_QUERY` (1500px). Rộng 328px, từ 1656px là 368px, thu gọn còn 48px.
+- `ClanLayout` chừa chỗ theo thuộc tính `data-home-side="open" | "closed"` trên cột, và nới khung trang (`homeWide`) cho các trang có cột. **Thêm cột cho trang mới phải thêm tên đường dẫn vào `homeWide`**, nếu không sẽ hở khoảng trống cạnh cột.
+- Đầu cột cao 65px cho thẳng đường kẻ với thanh trên; thu gọn bằng nút "–"; nhớ lựa chọn trong `localStorage`; ẩn khi ngăn kéo `?panel=` đang mở; `print-hide`.
+- Ẩn thanh cuộn của cột. Nút nổi (`Fab`) phải né `--home-side-w`, không đè lên cột.
+- Trong cột không lồng khung và đường kẻ cho từng mục: phân nhóm bằng khoảng cách và chữ đậm.
+
+## Hướng dẫn trang (`PageGuide`)
+
+Đang có ở Cây gia phả, Danh bạ, Dữ liệu. Màn rộng là cột mở sẵn; màn hẹp là liên kết chữ "Xem hướng dẫn" (không icon) nối ngay sau câu mô tả dưới tiêu đề, mở bảng trượt từ dưới. **Không thêm nút riêng** cạnh tiêu đề: liên kết này thay cho liên kết video mặc định (`PageHeader` prop `helpLink`), video nằm bên trong.
+
+Thêm cho trang mới:
+
+1. `src/lib/pageGuide.ts`: thêm trang vào `pageGuides` và `pageGuideIntro`; mỗi tab có `summary` + `tasks`, thêm `article` / `video` nếu có. Việc cần quyền thì lọc qua `GuideOptions`.
+2. Ở trang: `helpLink={<PageGuide page=… tab={tab đang xem} tabs={các tab người dùng thấy} options={…} />}`.
+3. Thêm đường dẫn vào `homeWide` trong `ClanLayout`.
+4. Sửa test `src/test/components/pageGuide.dom.test.tsx`, chạy `npm run i18n:extract`.
+
+## Cách viết lời hướng dẫn
+
+Viết cho người lớn tuổi, ít rành công nghệ. Giới thiệu trang dùng để làm gì, rồi mô tả ngắn từng mục và hướng dẫn từng việc.
+
+- Gọi người đọc là “bạn”. Dùng từ đời thường như “người phụ trách”, “khung viết”, “khung chọn” và “ô tìm có hình kính lúp”. Khi nhắc tới nhãn trên màn hình, chép đúng chữ đang hiện.
+- Đánh số từng bước. Mỗi bước nói một việc, chỉ rõ chỗ bấm và giải thích ngắn kết quả khi cần. Đặt các lựa chọn dưới bước đó bằng danh sách gạch đầu dòng. Nói riêng cách dùng chuột và cách chạm khi thao tác khác nhau.
+- Giải thích trạng thái theo cách phần mềm xử lý. Ví dụ, góp ý “Chờ xem” vẫn sửa hoặc xoá được. Khi người phụ trách đã đổi trạng thái, quyền sửa và xoá của người gửi hết.
+- Chỉ đúng dấu X, nút “Đóng” hoặc nút huỷ đang có. Nói rõ cách tiếp tục nếu lỡ mở khung hoặc gõ nhầm. Nếu đóng làm mất phần đang viết, chỉ cách giữ lại khi màn hình hỏi xác nhận.
+- Với thao tác ghi ngay như lưu, gửi, xoá, gộp hoặc nhập dữ liệu, nói rõ điều sẽ xảy ra trước khi người dùng bấm. Chỉ nhắc đến khôi phục khi mã có lối khôi phục và nêu đúng phần có thể lấy lại.
+- Hiển thị lời hướng dẫn từ 16 px, dòng thoáng. Đặt nhãn trong dấu “…” ở chuỗi dịch. Component hiển thị các nhãn này bằng chữ đậm, nền nhạt. Chuỗi dịch chỉ chứa chữ.
+- Đối chiếu nhãn, biểu tượng, vị trí, quyền và kết quả với mã. Khi đổi nút hoặc đường đi, sửa hướng dẫn trong cùng thay đổi. Trước khi phát hành, làm theo từng bước trên điện thoại thật.
+
+# Điện thoại: lỗi đã gặp
+
+- Nút chữ dài (vd kèm ngày âm) phải cho xuống dòng: `h-auto max-w-full whitespace-normal`.
+- Danh sách dài không giới hạn (dòng họ liên kết) phải cắt bớt và có nút "+n"; tên dài dùng `truncate`.
+- Không để hai lối vào cùng một thứ: nút "Tính năng" trên thanh đầu ẩn ở trang dòng họ vì thanh tab dưới đã có.

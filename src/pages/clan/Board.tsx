@@ -1,3 +1,4 @@
+import { PageGuide } from "@/components/PageGuide";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -118,6 +119,7 @@ export default function Board() {
   return (
     <div className="space-y-3">
       <PageHeader
+        helpLink={<PageGuide page="board" options={{ isMember: isMember && !!user, canModerate: admin && !!pendingQ.data?.length }} />}
         icon={<IconScroll className="h-7 w-7" />}
         title={t`Bảng tin`}
         description={t`Tin tức, sự kiện, sinh, mất, thông báo — cho cả họ cùng đọc.`}

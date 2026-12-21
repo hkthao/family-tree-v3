@@ -1,3 +1,4 @@
+import { PageGuide } from "@/components/PageGuide";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -169,6 +170,7 @@ export default function Members() {
       />
 
       <PageHeader
+        helpLink={<PageGuide page="members" />}
         icon={<IconUserPlus className="h-7 w-7" />}
         title={t`Cấp quyền gia phả`}
         description={t`Mời người, đổi vai trò, gỡ thành viên.`}

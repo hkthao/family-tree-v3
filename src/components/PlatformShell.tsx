@@ -1,3 +1,4 @@
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
@@ -19,18 +20,20 @@ import { t } from "@lingui/core/macro";
 export function PlatformShell({
   children,
   homeTo = "/",
+  pageGuide = false,
 }: {
   children: React.ReactNode;
   /** Logo ở header của khách bấm về đâu. */
   homeTo?: string;
+  pageGuide?: boolean;
 }) {
   const { user } = useAuth();
 
   if (user) {
     return (
-      <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-        <AppHeader />
-        <main className="container max-w-4xl space-y-3 px-4 py-6">
+      <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
+        <AppHeader pageGuide={pageGuide} />
+        <main className={`container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           {children}
         </main>
       </div>
@@ -38,9 +41,9 @@ export function PlatformShell({
   }
 
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)]">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
       <header className="sticky top-0 z-30 border-b bg-background">
-        <div className="container flex h-[64px] max-w-4xl items-center justify-between gap-2 px-4">
+        <div className={`container flex h-[64px] max-w-4xl items-center justify-between gap-2 px-4 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <Link
             to={homeTo}
             className="clan-name inline-flex items-center gap-2 text-xl font-semibold text-primary"
@@ -56,7 +59,7 @@ export function PlatformShell({
           </Button>
         </div>
       </header>
-      <main className="container max-w-4xl space-y-3 px-4 py-6">
+      <main className={`container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
         {children}
       </main>
     </div>

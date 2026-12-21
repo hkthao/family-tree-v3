@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
 import {
   Navigate,
   useLocation,
@@ -9,6 +9,7 @@ import {
 
 import { HubEmbedContext } from "@/components/hubEmbed";
 import { LoadingState } from "@/components/LoadingState";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import {
   TAB_BAR_IN_FRAME,
@@ -35,6 +36,8 @@ import { t } from "@lingui/core/macro";
  * của tab trước (bộ lọc thuộc về từng trang).
  */
 
+const Audit = lazy(() => import("@/pages/clan/Audit"));
+
 const TAB_PAGES: Record<string, ComponentType> = {
   "lich:su-kien": lazy(() => import("@/pages/clan/Events")),
   "lich:am-duong": lazy(() => import("@/pages/clan/GoodDays")),
@@ -51,7 +54,6 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "du-lieu:can-bo-sung": lazy(() => import("@/pages/clan/Todo")),
   "du-lieu:thong-ke": lazy(() => import("@/pages/clan/DataCheck")),
   "du-lieu:nhap-xuat": lazy(() => import("@/pages/clan/DataTransfer")),
-  "du-lieu:nhat-ky": lazy(() => import("@/pages/clan/Audit")),
   "chia-se:lien-ket": lazy(() => import("@/pages/clan/ShareHub")),
   "chia-se:qr-ca-nhan": lazy(() => import("@/pages/clan/QrExport")),
   "ban-do:ban-do": lazy(() => import("@/pages/clan/MapStats")),
@@ -66,6 +68,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const navigate = useNavigate();
   const [sp] = useSearchParams();
   const { hash } = useLocation();
+  const [canRestore, setCanRestore] = useState(false);
 
   // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & Mã QR) → danh sách thiệp, lọc loại "Thiệp khoe".
   if (key === "chia-se" && sp.get(HUB_PARAM) === "thiep-khoe") {
@@ -75,7 +78,8 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const def = clanHubs().find((h) => h.key === key);
   if (!def) return <Navigate to={`/clans/${clan.id}`} replace />;
 
-  const tabs = visibleHubTabs(def, clanAccess(clan));
+  const access = clanAccess(clan);
+  const tabs = visibleHubTabs(def, access);
   // Không còn tab nào xem được (không đủ quyền / tính năng đã tắt): về Tổng quan như FeatureGuard cũ.
   if (tabs.length === 0) return <Navigate to={`/clans/${clan.id}`} replace />;
 
@@ -91,9 +95,26 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   }
   // Hai tab nhập cũ đã gộp.
   const muc = sp.get(HUB_PARAM);
-  const want = muc === "nhap-excel" || muc === "nhap-gedcom" ? "nhap-xuat" : muc;
+  const want =
+    muc === "nhap-excel" || muc === "nhap-gedcom" ? "nhap-xuat" : muc;
   const active = tabs.find((x) => x.id === want) ?? tabs[0];
   const Page = TAB_PAGES[`${key}:${active.id}`];
+
+  const helpLink = (
+    <PageGuide
+      page={key}
+      tab={active.id}
+      tabs={tabs}
+      options={{
+        canEdit: access.canEditData,
+        isMember: access.isMember,
+        isAdmin: access.isAdmin,
+        showCultureHandbook: key === "di-san" && active.id === "di-san" && sp.get("tab") === "sotay",
+        canExport: access.isAdmin,
+        canRestore: access.canEditData && canRestore,
+      }}
+    />
+  );
 
   // Mục một trang: như Danh bạ — tiêu đề rồi nội dung, không khung tab.
   if (def.bare) {
@@ -103,6 +124,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}
           description={def.hint}
+          helpLink={helpLink}
         />
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
@@ -113,31 +135,35 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
     );
   }
 
+  const tabBar =
+    tabs.length > 1 ? (
+      <UnderlineTabs
+        ariaLabel={t`Chọn mục`}
+        className={TAB_BAR_IN_FRAME}
+        tabs={tabs}
+        value={active.id}
+        onChange={(id) =>
+          navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)
+        }
+      />
+    ) : undefined;
+
   return (
     <div className="space-y-3">
       <PageHeader
         icon={hubIcon(key, "h-7 w-7")}
         title={def.label}
         description={def.hint}
+        helpLink={helpLink}
       />
-      <TabFrame
-        bar={
-          tabs.length > 1 ? (
-            <UnderlineTabs
-              ariaLabel={t`Chọn mục`}
-              className={TAB_BAR_IN_FRAME}
-              tabs={tabs}
-              value={active.id}
-              onChange={(id) =>
-                navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)
-              }
-            />
-          ) : undefined
-        }
-      >
+      <TabFrame bar={tabBar}>
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
-            <Page key={active.id} />
+            {key === "du-lieu" && active.id === "nhat-ky" ? (
+              <Audit onRestoreAvailabilityChange={setCanRestore} />
+            ) : (
+              <Page key={active.id} />
+            )}
           </Suspense>
         </HubEmbedContext.Provider>
       </TabFrame>

@@ -327,9 +327,21 @@ msgstr ""
 msgid "\"{0}\" nằm ở đâu?"
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "“Bằng email” để thêm người đã có tài khoản."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "“Bằng link” để chuẩn bị đường dẫn gửi đi."
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 msgid "\"Cập nhật nơi sinh của … là …\" (cần gói ghi trực tiếp)."
 msgstr "\"Update the birthplace of … to …\" (needs the direct-write plan)."
+
+#: src/lib/pageGuide/general.ts
+msgid "“Câu hỏi” khi cần hỏi về cách dùng."
+msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 msgid "\"Cho tôi xem thông tin dòng họ.\""
@@ -339,6 +351,18 @@ msgstr "\"Show me the clan information.\""
 msgid "“Cúng quanh năm không bằng rằm tháng Giêng.”"
 msgstr "“Offerings all year round are not worth the full moon of the first month.”"
 
+#: src/lib/pageGuide/clan.ts
+msgid "“Đăng” để đưa bài lên bảng tin ngay."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Danh sách” để xem từng dòng."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "“Đề xuất / ý kiến” khi muốn góp ý."
+msgstr ""
+
 #: src/features/community-tree/ClanShareHelp.tsx
 msgid "“Đồng bộ thông tin” là gì"
 msgstr "What “Sync information” does"
@@ -347,17 +371,57 @@ msgstr "What “Sync information” does"
 msgid "“Dù ai đi ngược về xuôi…” — ngày nghỉ lễ."
 msgstr "“Wherever you wander, remember where you came from…” — public holiday."
 
+#: src/lib/pageGuide/clan.ts
+msgid "“Gửi duyệt” để chuyển bài cho người phụ trách xem trước khi đăng."
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 msgid "\"Họ Huỳnh có bao nhiêu người?\" (kết nối nhiều họ: cứ nói tên họ)"
 msgstr "\"How many people are in the Huỳnh clan?\" (multi-clan connection: just say the clan name)"
+
+#: src/lib/pageGuide/general.ts
+msgid "“Khác” khi lời nhắn thuộc chuyện khác."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Lịch” để xem theo ngày."
+msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 msgid "\"Liệt kê các đóng góp đang chờ duyệt trên toàn hệ thống.\""
 msgstr "\"List the contributions awaiting review across the whole system.\""
 
+#: src/lib/pageGuide/general.ts
+msgid "“Lỗi / sự cố” khi dùng phần mềm bị trục trặc."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Lưới” để xem từng thẻ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Nhập từ Excel” nếu đã có bảng tên người."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Nhập từ GEDCOM” nếu đã có tệp từ phần mềm gia phả."
+msgstr ""
+
 #: src/components/QuickDateFixSheet.tsx
 msgid "\"Sửa đầy đủ\""
 msgstr "\"Full edit\""
+
+#: src/lib/pageGuide.ts
+msgid "“Thêm người” để mở khung viết hồ sơ. Nếu mở nhầm, bấm dấu X ở góc trên bên phải."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Thiệp chúc” để gửi lời chúc."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "“Thiệp giới thiệu gia phả” để mời người thân góp thông tin."
+msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 msgid "\"Tìm ông Huỳnh Văn A và cho biết con cháu.\""
@@ -388,6 +452,10 @@ msgstr "(hidden)"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "(chia sẻ công khai) rồi dán link; hoặc dùng link file"
 msgstr "(shared publicly) then paste the link; or use the file link"
+
+#: src/pages/admin/Clans.tsx
+msgid "(chưa có tên)"
+msgstr ""
 
 #: src/pages/clan/Members.tsx
 msgid "(chưa đặt tên)"
@@ -861,6 +929,12 @@ msgstr ""
 #: src/pages/clan/Relations.tsx
 msgid "{0} tuổi"
 msgstr "{0} years old"
+
+#. placeholder {0}: managerLabel(managers[0])
+#. placeholder {1}: managers.length - 1
+#: src/pages/admin/Clans.tsx
+msgid "{0} và {1} người nữa"
+msgstr ""
 
 #. placeholder {0}: shown.join(", ")
 #: src/lib/timeline/computeClanTimeline.ts
@@ -2079,6 +2153,7 @@ msgid "Bài vị"
 msgstr "Ancestral tablet (bài vị)"
 
 #: src/components/panel/PanelHost.tsx
+#: src/lib/pageGuide/general.ts
 #: src/lib/pageTitle.ts
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/BoardPostEdit.tsx
@@ -2108,16 +2183,64 @@ msgstr "Tap 'Add' to record the first resting place."
 msgid "Bấm \"+\" ở góc dưới bên trái ô chat (hoặc gõ \"/\"), chọn Connectors rồi bật kết nối vừa thêm."
 msgstr "Click \"+\" at the bottom left of the chat box (or type \"/\"), choose Connectors, then turn on the connector you added."
 
+#: src/lib/pageGuide.ts
+msgid "Bấm “Ảnh PNG” để lưu phần đang xem hoặc “Ảnh vector (SVG)” để lưu cả cây và in khổ lớn."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm “Bắt đầu nhánh mới” khi đang xem cây chung mà chưa chọn người ở giữa. Nếu đã chọn người ở giữa, nút hiện “Thêm người”."
+msgstr ""
+
 #: src/components/ReminderCard.tsx
 msgid "Bấm “Bật nhắc trên máy này”. Khi máy hỏi, chọn “Cho phép”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Chọn file” rồi chọn bảng vừa lưu."
 msgstr ""
 
 #: src/pages/clan/Inlaws.tsx
 msgid "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
 msgstr "Tap “New request” to send an invite code or to send a request straight to a public clan."
 
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm “Đóng góp về một người” có hình dấu cộng để mở khung viết thông tin và gửi ảnh hoặc ghi âm."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm “Hủy” để trở về phần xem góp ý."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch vào quỹ. Trang không có nút hoàn tác ngay sau khi lưu."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Nhập GEDCOM” rồi chọn tệp trên máy."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Nhập vào dòng họ” khi chắc chắn muốn ghi dữ liệu. Trang nhập không có nút hoàn tác toàn bộ. Khi nhập xong, bạn sẽ thấy “Xem danh bạ”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Tải PDF” ở cuối khung. Máy sẽ lưu bản để đọc hoặc in."
+msgstr ""
+
 #: src/pages/clan/TetCardList.tsx
 msgid "Bấm “Tạo thiệp” để chọn người nhận, chỉnh lời chúc và mẫu, rồi sao chép link gửi qua Zalo, Facebook."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm “Tiếp” để mở cây quanh người đó."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm “Vào phòng” có mũi tên sang phải ở cuối khung để mở phòng trưng bày."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Xem chi tiết” để mở hồ sơ người đó. Khung hồ sơ sẽ mở bên cạnh cây."
 msgstr ""
 
 #: src/components/tree/CardCapNote.tsx
@@ -2148,6 +2271,229 @@ msgstr ""
 msgid "Bấm chọn người còn lại là cha hoặc mẹ của con (cùng với {focalName})."
 msgstr "Choose the child's other parent (together with {focalName})."
 
+#: src/lib/pageGuide/general.ts
+msgid "Bấm chữ “Chính sách riêng tư” trong hàng ngay dưới phần giới thiệu để mở chính sách. Ngày cập nhật nằm ở đầu nội dung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm chữ “Điều khoản sử dụng” trong hàng ngay dưới phần giới thiệu để mở điều khoản. Ngày cập nhật nằm ở đầu nội dung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm chữ “Thông báo” trên đường dẫn phía trên tiêu đề để về danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm chữ có gạch chân “trang Liên hệ” để mở trang gửi câu hỏi."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dấu cộng “Chủ đề mới” ở góc dưới bên phải để mở khung thêm chủ đề."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Đăng bài mới” ở góc dưới bên phải để mở khung viết bài."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Đề nghị mới” ở góc dưới bên phải. Khung vừa mở cho bạn chọn kiểu liên kết và người làm mối nối."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Ghi công đức” ở góc dưới bên phải để mở khung viết người và nội dung công đức."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Ghi giao dịch” ở góc dưới bên phải."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Mời thành viên” ở góc dưới bên phải. Khung mời sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Tạo bức ghép” ở góc dưới bên phải để mở khung chọn tên và kích thước bức ghép."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Tạo liên kết mới” ở góc dưới bên phải để mở khung chọn loại thông tin và thời hạn chia sẻ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Tạo phòng” ở góc dưới bên phải."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Thêm chi” ở góc dưới bên phải để mở khung viết tên chi và thông tin đi kèm."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Thêm cơ sở” ở góc dưới bên phải để mở khung viết tên và địa chỉ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Thêm dòng thời gian” ở góc dưới bên phải. Khung vừa mở cho bạn chọn người cần tạo."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Thêm mộ phần” ở góc dưới bên phải để mở khung viết nơi an nghỉ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dấu cộng “Thêm vào Đại gia phả” ở góc dưới bên phải."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu cộng “Thêm” ở góc dưới bên phải. Các việc bạn có thể làm sẽ hiện phía trên nút."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dấu cộng “Tin mới” ở góc dưới bên phải. Khung viết tin sẽ mở, có chỗ điền tiêu đề và nội dung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dấu X ở góc trên bên phải của khung để về danh sách."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu X ở góc trên bên phải để đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dấu X ở góc trên bên phải để đóng khung."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dấu X ở góc trên bên phải khung danh sách để quay lại bản đồ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm dấu X ở góc trên bên phải khung để quay lại lịch."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm dấu X phía trên bên phải để đóng khung và xem kết quả."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng cần xem để mở nội dung và các lựa chọn xử lý."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dòng có tên bài và hình cuộn giấy để mở nội dung trong khung đọc."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dòng có tên bản cập nhật để đọc toàn bộ nội dung trong khung bên cạnh."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dòng có tên tin cần đọc để mở toàn bộ nội dung."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng đó để xem đầy đủ ở mục “Người quản trị”."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm dòng góp ý để mở nội dung, tình trạng xử lý và phản hồi nếu có."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng góp ý trong kết quả để mở nội dung."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dòng phù hợp trong kết quả để mở thông tin nơi an nghỉ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng tài khoản trong kết quả để mở khung thông tin."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng tập trong kết quả để mở thông tin."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dòng tên chi để xem thông tin."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm dòng tên có mũi tên ở mép phải để mở hồ sơ và kiểm tra thông tin đang có."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng tên trong kết quả để mở khung thông tin và xem các hạn mức."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dòng thành viên trong kết quả để mở khung xem vai trò của họ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng thông báo có hồ sơ đi kèm để mở hồ sơ đó."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dòng trong kết quả để đọc chi tiết."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng trong kết quả để mở chi tiết địa phương."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng trong kết quả để mở thông báo."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng trong kết quả để mở thông tin."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm dòng trong kết quả để xem chi tiết kết nối đó."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dòng trong kết quả để xem chủ đề và lịch hiển thị."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm đúng tên trong kết quả để vẽ cây quanh người đó."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm đúng tên trong kết quả. Nếu có người trùng tên, xem thêm đời và năm sinh. Hình sẽ vẽ lại quanh người vừa chọn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm hình có nút tam giác của video cần xem. Khung phát video sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm hoặc chạm vào một ô có tên trên quạt để đưa người ấy vào giữa."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm hoặc chạm vào thẻ tên trên cây. Khung chọn việc sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm lại mũi tên để gấp nhánh."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm lại nút này nếu muốn bỏ lưu."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm lại nút ở đó để trở về."
+msgstr ""
+
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ."
 msgstr "Click the picture to mark each step, from the first step (the most distant ancestor, at the top) down to the last. People will stand on the red points."
@@ -2159,6 +2505,10 @@ msgstr "Click a themed background to mark where each person stands on the ladder
 #: src/pages/Account.tsx
 msgid "Bấm link trong email để hoàn tất."
 msgstr "Click the link in the email to finish."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm một nhóm ở hàng trên danh sách, như “Thiếu cha/mẹ” hoặc “Thiếu năm sinh/mất”. Trên điện thoại, vuốt hàng này sang trái để thấy các nhóm phía sau."
+msgstr ""
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Bấm một ô"
@@ -2172,6 +2522,14 @@ msgstr "Tap a card"
 #: src/pages/clan/MapStats.tsx
 msgid "Bấm một tỉnh hoặc ghim để xem số lượng."
 msgstr "Tap a province or a pin to see the numbers."
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm một tỉnh hoặc ghim trên bản đồ. Khung bên cạnh sẽ hiện danh sách của tỉnh đó."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm mũi tên nhỏ bên trái tên người có con. Tên các con sẽ hiện bên dưới, lùi vào một chút."
+msgstr ""
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Bấm nút '+' để dựng phòng trưng bày ảnh đầu tiên."
@@ -2229,6 +2587,10 @@ msgstr "Click \"+\" → Add custom MCP server"
 msgid "Bấm nút \"+\" để thêm tỉnh/thành."
 msgstr "Tap the \"+\" button to add a province / city."
 
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút “Chia sẻ” có hình chia sẻ ở thanh dưới màn hình."
+msgstr ""
+
 #: src/pages/clan/Memories.tsx
 msgid "Bấm nút + để đóng góp về một người, hoặc \"Mời người thân góp\" để gửi link cho người thân chưa có tài khoản."
 msgstr "Tap + to contribute about a person, or \"Invite relatives\" to send a link to relatives without an account."
@@ -2241,8 +2603,272 @@ msgstr "Tap + to add the first milestone, or pick from the clan's data in the ad
 msgid "Bấm nút Chia sẻ ở thanh dưới Safari (biểu tượng ☐ có mũi tên lên), kéo xuống chọn \"Thêm vào Màn hình Chính\". App sẽ mở như ứng dụng riêng, không có thanh URL."
 msgstr "Tap the Share button at the bottom of Safari (the ☐ icon with an arrow pointing up), then scroll down and choose \"Add to Home Screen\". The app will open like a standalone app, without the URL bar."
 
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút chữ “Bài viết” ở bên trái “Video”, ngay trên ô tìm. Danh sách bài hướng dẫn sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút có hình đồng hồ cát và số bài chờ duyệt dưới tiêu đề. Trang duyệt bài sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút có hình ngôi sao “Lưu” ở thanh dưới màn hình, cạnh “Chia sẻ”. Khi đã lưu, nút hiện “Đã lưu”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút có mũi tên xuống “Xuất GEDCOM” để lưu tệp trao đổi với phần mềm gia phả khác. Ở cùng hàng có các lựa chọn GEDCOM-VN và gói .gpvn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút dấu cộng “Gửi góp ý” ở góc dưới bên phải màn hình để mở khung viết."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút dấu cộng “Tạo thiệp” ở góc dưới bên phải màn hình. Hai lựa chọn sẽ hiện phía trên nút."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút dấu cộng “Thêm sự kiện” ở góc dưới bên phải khung “Giỗ sắp tới”. Khung viết sự kiện sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút đó để đánh dấu các tin cùng lúc."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút đó để tải tệp về máy."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hai mũi tên lên ở cùng chỗ để thu gọn các nhánh."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình bốn góc “Xem toàn màn hình” ở góc trên bên phải hình để mở rộng cây."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình bút “Chỉnh sửa” ở góc trên bên phải hình để mở “Tuỳ chọn điểm đặt người”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình các thanh trượt ở bên phải ô chọn người, ngay trên hình quạt. Khung “Tuỳ chọn cây” sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình các thanh trượt ở bên phải ô chọn người. Khung “Tuỳ chọn bậc thang” sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm để chọn loại thiệp hoặc chọn “Còn hạn”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm để mở “Tuỳ chọn hiển thị”. Ở “Chế độ xem”, chọn “Lịch ngày” hoặc “Lịch tháng”, rồi đóng khung."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm. Khung chọn sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm. Trong phần “Loại hướng dẫn”, bấm ô “Bài viết” rồi chọn “Video” để mở danh sách video."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút hình hai tờ giấy “Sao chép liên kết” ở cuối dòng rồi dán vào tin nhắn."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình lịch “Đăng ký lịch Google / Apple (tự cập nhật)” để mở khung đăng ký, hoặc bấm nút mũi tên xuống “Tải file .ics để nhập vào lịch” để lưu tệp về máy."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình lịch “Xem ngày này trên lịch” dưới kết quả để mở tờ lịch của ngày vừa đổi."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút hình ô vuông nhỏ “Đổi chi / quản lý chi” hoặc nút hình ghim “Đặt nơi ở”. Khung vừa mở cho bạn chọn chi hoặc nhập nơi ở cho những người đã chọn."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô nếu muốn chọn loại bài trong ô “Mọi loại”."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô nếu muốn chọn quỹ hoặc chọn loại thu, chi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô tìm. Trong khung “Tuỳ chọn”, bấm “Đồng bộ ngay” nếu nút dùng được. Khi xong, trang báo số tập mới và số tập đã cập nhật."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô tìm. Trong phần “Danh mục”, bấm “Tỉnh / Thành” rồi đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút hình thanh trượt ở mép phải ô tìm. Trong phần “Danh mục”, bấm “Xã / Phường” rồi đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút mũi tên vòng “Làm mới” ở hàng đầu bảng số liệu."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút nổi hình dấu cộng “Thêm” ở góc dưới bên phải màn hình."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm nút tròn dấu cộng “Tạo dòng họ” ở góc dưới bên phải. Nếu nút tạm ẩn khi cuộn xuống trên điện thoại, bạn cuộn lên để thấy lại."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm ô “Loại phản hồi” và chọn một dòng."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm ô “Mọi chủ đề” hoặc “Mọi vùng”, chọn dòng cần xem rồi đóng khung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm ô “Mọi mức độ” có hình thẻ, rồi chọn mức cần xem và đóng khung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm ô “Mọi mức độ” rồi chọn mức cần xem."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm ô cạnh số 2."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm ô chọn cách mời ở đầu khung."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm ô có hình danh sách dưới tiêu đề rồi chọn dòng “Đã liên kết” có số lượng đi kèm."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm ô có hình danh sách dưới tiêu đề rồi chọn dòng “Đang chờ” có số lượng đi kèm. Các đề nghị đang chờ sẽ hiện bên dưới."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm ô có hình người “Chọn người làm trung tâm” ngay trên hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm ô có hình người ngay trên hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm ô có hình người phía trên bậc thang."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm ô có hình quyển sách “Chỉ muốn xem lịch sử” trong khung chọn, rồi bấm “Tiếp” ở cuối khung để mở cây."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm ô có hình và tên công cụ, chẳng hạn “Người dùng”, để mở trang tương ứng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm ô có hình và tên công việc cần làm để mở trang tương ứng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm ô dưới chữ “Lớp bản đồ” và chọn loại thông tin cần xem trong các lựa chọn đang có."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm ô tên có hình người ở phía trên."
+msgstr ""
+
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "bấm Tải ảnh rồi đăng lên Facebook như đăng ảnh thường (Facebook không cho gắn ảnh qua nút chia sẻ nhanh)."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm tên khung nếu đang thu gọn để xem công tắc cạnh từng tính năng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm tên người cần bổ sung. Nhóm thiếu cha mẹ hoặc năm sinh/mất mở khung sửa nhanh. Các nhóm còn lại mở khung sửa hồ sơ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm tên người có hồ sơ được nhắc trong một dòng để mở hồ sơ đó."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm tên người thân trong bảng để chuyển sang xem quan hệ của người đó. Muốn mở hồ sơ, bấm “Mở hồ sơ →” ở cuối khung thông tin đầu tiên."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm tên người trong kết quả để mở hồ sơ. Nếu chưa thấy đúng người, thử gõ ít chữ hơn."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm tên trong danh sách để mở hồ sơ người đầu nhánh."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm tên trong kết quả để mở hồ sơ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm tên trong kết quả để mở thông tin cơ sở."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm tên trong kết quả để mở trang ghi các mốc."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm thẻ ảnh trong kết quả để mở trang của bức ghép."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm thẻ phòng cần xem để mở khung giới thiệu phòng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm tiêu đề trong kết quả để mở bài về di sản của họ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Bấm tiêu đề trong kết quả. Bài viết sẽ mở trong khung bên cạnh."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm trực tiếp lên hình, lần lượt từ bậc tổ tiên trên cùng xuống các bậc dưới. Mỗi điểm được đánh dấu bằng một chấm đỏ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm vào dòng họ trong kết quả để mở trang của họ đó. Muốn về lại danh sách, bấm mũi tên “Quay lại” của trình duyệt."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm vào hình hoặc tên tập trong danh sách để mở khung phát. Nếu không phát được, bấm “Video không phát được? Xem trên Facebook” bên dưới khung."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm vào hình rồi lăn bánh xe chuột để nhìn gần hơn."
 msgstr ""
 
 #: src/pages/clan/BacThang.tsx
@@ -2265,9 +2891,29 @@ msgstr "Tap a person to edit directly."
 msgid "Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu {unit} ở đó."
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Bấm vào ô ngày cần xem rồi đọc chi tiết bên dưới."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm vào ô ngày trên lịch để mở khung sự kiện của ngày đó."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Bấm vào tên bài trong danh sách để mở nội dung trong khung đọc."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh người này trên cây” để xem nhánh của người đó."
+msgstr ""
+
 #: src/components/tree/CardCapNote.tsx
 msgid "Bấm vào thẻ, chọn mở thêm nhánh."
 msgstr "Tap a card and choose to open more of its branch."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm vào việc cần xem rồi chọn khoảng thời gian bên dưới. Danh sách ngày phù hợp sẽ hiện ở cuối khung."
+msgstr ""
 
 #: src/components/ClanPostCard.tsx
 #: src/features/community-tree/PersonComments.tsx
@@ -2426,6 +3072,10 @@ msgstr "You haven't written anything"
 #: src/pages/Account.tsx
 msgid "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
 msgstr "You have platform admin rights: adjust user/clan limits, lock accounts, assign roles."
+
+#: src/components/PageGuide.tsx
+msgid "Bạn có thể bấm dấu trừ ở góc trên bên phải cột “Hướng dẫn” để thu gọn. Bấm “Xem hướng dẫn” để mở lại."
+msgstr ""
 
 #: src/lib/tipCatalogue.ts
 msgid "Bạn có thể tắt linh vật ở /account — chúng tôi sẽ ngừng nhắc."
@@ -3290,6 +3940,14 @@ msgstr ""
 msgid "Các đóng góp"
 msgstr "All contributions"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Các dòng họ bạn tham gia."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Các dòng họ công khai bạn có thể xem."
+msgstr ""
+
 #: src/pages/MyFeedback.tsx
 msgid "Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi của quản trị."
 msgstr "The feedback you've sent, its processing status and the admins' replies."
@@ -3305,6 +3963,10 @@ msgstr "Graves linked to this site will be unlinked (the graves are not deleted)
 #: src/pages/clan/Tree.tsx
 msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
 msgstr "The clan’s milestones on a vertical axis, each with a year seal — in the same style as the timeline on the share page."
+
+#: src/components/PageGuide.tsx
+msgid "Các mục trong trang"
+msgstr ""
 
 #: src/components/BranchesSection.tsx
 #: src/pages/clan/Branches.tsx
@@ -3331,6 +3993,10 @@ msgstr "Episodes pulled from a Facebook Page. Hide unsuitable episodes, edit tit
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Các trường đã đổi sẽ ghi đè dữ liệu hiện tại. Tiếp tục?"
 msgstr "The changed fields will overwrite the current data. Continue?"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Các vai trò và quyền trong dòng họ"
+msgstr ""
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Các ý của bối cảnh"
@@ -4167,6 +4833,18 @@ msgstr "Branch applies to the selection"
 msgid "Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó."
 msgstr "Only applies to clans on the other side that are public. The app emails that side's admin automatically."
 
+#: src/lib/pageGuide/clan.ts
+msgid "Chỉ bấm “Duyệt” khi đã đối chiếu. Nội dung được ghi vào gia phả và trang đề xuất không có nút hoàn tác."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chỉ bấm “Gộp” và xác nhận khi chắc hai hồ sơ là cùng một người. Quan hệ sẽ chuyển sang hồ sơ giữ lại. Khôi phục hồ sơ bị xoá từ nhật ký không đồng nghĩa với việc tách lại các quan hệ đã chuyển."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chỉ bấm “Nhập vào dòng họ” khi đã kiểm tra xong. Tuỳ cách đã chọn, dữ liệu có thể được ghi vào hồ sơ đang có. Trang nhập không có nút hoàn tác toàn bộ."
+msgstr ""
+
 #: src/pages/Contact.tsx
 msgid "Chỉ ban quản trị xem; không hiện cho người khác."
 msgstr "Visible only to the administrators; not shown to anyone else."
@@ -4263,6 +4941,10 @@ msgstr "Shown only on this person's profile, not drawn on the map."
 #: src/pages/clan/People.tsx
 msgid "Chi họ"
 msgstr "Clan branch"
+
+#: src/lib/pageGuide/general.ts
+msgid "Chỉ khi chắc chắn muốn bỏ hẳn, bấm “Xoá” rồi xác nhận “Xoá”. Góp ý đã xoá không lấy lại được trên trang này."
+msgstr ""
 
 #: src/features/community-tree/api.ts
 msgid "Chỉ khoá được khi dữ kiện đã có nguồn."
@@ -4508,6 +5190,10 @@ msgstr "Edit"
 msgid "Chỉnh sửa thông tin dòng họ"
 msgstr "Edit clan details"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Chỉnh thông tin dòng họ và soạn nội dung cho sổ gia phả."
+msgstr ""
+
 #: src/components/community/MemoryForm.tsx
 msgid "Chính tôi nhớ · nghe bố mẹ kể · giấy tờ…"
 msgstr "I remember it myself · my parents told me · documents…"
@@ -4540,6 +5226,10 @@ msgstr "Tell us how you are related to {who}"
 #: src/components/community/MemoryForm.tsx
 msgid "Cho biết tên của bạn nhé"
 msgstr "Please tell us your name"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Chờ các con số tải lại rồi đọc tên dưới từng số để biết số đó đếm việc gì."
+msgstr ""
 
 #: src/components/GenealogyStatsTiles.tsx
 msgid "Chỗ cần xem lại"
@@ -4632,6 +5322,26 @@ msgstr ""
 msgid "Chơi ngay →"
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Chọn “Của dòng họ” trong phần “Nguồn” rồi đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chọn “Danh sách” hoặc “Thẻ”. Nếu chỉ muốn xem một chi hay một đời, bấm ô “Tất cả chi” hoặc “Tất cả đời” rồi chọn dòng cần xem."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chọn “Đổi ngày” trong “Chế độ xem”, rồi đóng khung."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chọn “Quạt tổ tiên” hoặc “Quạt con cháu”, rồi chọn dòng “Số đời” theo ý bạn. Mỗi vòng của quạt là một đời."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Chọn “Sổ tay Văn hoá” trong phần “Nguồn” rồi đóng khung chọn để xem danh sách bài."
+msgstr ""
+
 #. placeholder {0}: person.full_name
 #. placeholder {0}: row.full_name
 #: src/pages/clan/People.tsx
@@ -4686,6 +5396,22 @@ msgstr "Select page ({0})"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chọn cả trang này ({count})"
 msgstr "Select this whole page ({count})"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Chọn các dòng họ mẫu"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Chọn cách mời bạn cần dùng."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Chọn cách sắp xếp, hoặc chọn “Danh sách” hay “Lưới” để đổi cách xem."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chọn cách thêm người."
+msgstr ""
 
 #: src/components/CalendarDateInput.tsx
 msgid "Chọn Can Chi…"
@@ -4753,6 +5479,10 @@ msgstr "Pick the smallest permission plan that works; the AI never exceeds the t
 msgid "Chọn hai người"
 msgstr "Choose two people"
 
+#: src/lib/pageGuide.ts
+msgid "Chọn hai người để biết người thứ nhất gọi người thứ hai là gì."
+msgstr ""
+
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn hai người trong họ để xem cách xưng hô theo truyền thống Việt."
 msgstr "Choose two people in the clan to see how they traditionally address each other."
@@ -4761,6 +5491,14 @@ msgstr "Choose two people in the clan to see how they traditionally address each
 msgid "Chọn hình từ thư viện, dán link ảnh hoặc dùng biểu tượng."
 msgstr "Pick an image from the library, paste an image link, or use an icon."
 
+#: src/lib/pageGuide.ts
+msgid "Chọn hồ sơ chính ở ô “Giữ lại”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Chọn hồ sơ trùng ở ô “Gộp vào”."
+msgstr ""
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Chọn khổ giấy"
 msgstr "Choose paper size"
@@ -4768,6 +5506,10 @@ msgstr "Choose paper size"
 #: src/components/cards/CardSteps.tsx
 msgid "Chọn kiểu"
 msgstr "Choose a style"
+
+#: src/lib/pageGuide.ts
+msgid "Chọn kiểu quạt và số đời"
+msgstr ""
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Chọn kiểu rồi rê chuột vào thẻ/đường, kéo chấm xanh sang nơi cần nối. Chọn sẵn một đường để đổi kiểu của nó."
@@ -4793,6 +5535,10 @@ msgstr "Choose calendar"
 #: src/components/BoardPostForm.tsx
 msgid "Chọn loại bài"
 msgstr "Choose post type"
+
+#: src/lib/pageGuide.ts
+msgid "Chọn loại thiệp bạn muốn làm."
+msgstr ""
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn loại thông tin hiện ở chi tiết ngày."
@@ -4884,6 +5630,10 @@ msgstr "Choose an item to open."
 msgid "Chọn một mục để mở. Mỗi mục là một trang riêng."
 msgstr "Choose an item to open. Each item is a separate page."
 
+#: src/lib/pageGuide.ts
+msgid "Chọn một mục trong “Cách xem”."
+msgstr ""
+
 #: src/components/onboarding/steps/SelectStep.tsx
 msgid "Chọn một mục…"
 msgstr "Select an option…"
@@ -4970,6 +5720,10 @@ msgstr "Choose a recipient to create the card link."
 msgid "Chọn người nhận hoặc nhóm người nhận để có gợi ý lời chúc."
 msgstr "Choose a recipient or recipient group to get suggested wishes."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Chọn người ở giữa cây"
+msgstr ""
+
 #: src/pages/clan/Kinship.tsx
 msgid "Chọn người thứ hai"
 msgstr "Choose the second person"
@@ -4992,6 +5746,10 @@ msgstr "Choose a person from the list to link as a child"
 msgid "Chọn người trong dòng họ này"
 msgstr "Choose a person in this clan"
 
+#: src/lib/pageGuide.ts
+msgid "Chọn người và xem từng đời"
+msgstr ""
+
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn người…"
 msgstr "Choose a person…"
@@ -5011,6 +5769,10 @@ msgstr "Choose which parts people outside the clan (signed in, but not members) 
 #: src/components/QuickAddSheet.tsx
 msgid "Chọn quan hệ với người này:"
 msgstr "Choose the relationship to this person:"
+
+#: src/lib/pageGuide.ts
+msgid "Chọn số đời cho biểu đồ đã đánh dấu."
+msgstr ""
 
 #. placeholder {0}: clans.length
 #: src/pages/ConnectAiAuthorize.tsx
@@ -5037,6 +5799,10 @@ msgstr "Choose a member"
 msgid "Chọn thời kỳ"
 msgstr "Choose a period"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Chọn thu hay chi, điền số tiền và các thông tin trong bảng."
+msgstr ""
+
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chọn thuỷ tổ làm trung tâm"
@@ -5045,6 +5811,10 @@ msgstr "Choose the founding ancestor as the center"
 #: src/components/AddressPicker.tsx
 msgid "Chọn tỉnh / thành trước"
 msgstr "Choose a province / city first"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Chọn tính năng, quyền xem công khai và cách trình bày gia phả."
+msgstr ""
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chọn tỉnh/thành"
@@ -5077,6 +5847,10 @@ msgstr "Choose your place on the tree and have an avatar photo to use it as your
 #: src/components/MyProfileCard.tsx
 msgid "Chọn vị trí của tôi trên cây →"
 msgstr "Choose my place on the tree →"
+
+#: src/features/community-tree/CommunityOnboardingPage.tsx
+msgid "Chọn việc bạn muốn làm để bắt đầu."
+msgstr ""
 
 #: src/components/Tree3DView.tsx
 msgid "chọn việc muốn làm"
@@ -5431,6 +6205,11 @@ msgstr "No entries yet. Occupation, residence, religion… are visible to clan m
 
 #: src/pages/clan/DataCheck.tsx
 msgid "Chưa có người nào để thống kê"
+msgstr ""
+
+#: src/pages/admin/Clans.tsx
+#: src/pages/admin/Clans.tsx
+msgid "Chưa có người quản trị"
 msgstr ""
 
 #: src/features/community-tree/CommunityPeople.tsx
@@ -5796,6 +6575,10 @@ msgstr "Switch to light mode"
 msgid "Chuyển sang giao diện tối"
 msgstr "Switch to dark mode"
 
+#: src/lib/pageGuide/general.ts
+msgid "Chuyển sang xem video"
+msgstr ""
+
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Chuyển xuống"
 msgstr "Move down"
@@ -5878,9 +6661,8 @@ msgstr ""
 
 #: src/components/home/WhatsNewCard.tsx
 #: src/lib/navModel.tsx
+#: src/lib/pageGuide/general.ts
 #: src/lib/pageTitle.ts
-#: src/pages/Announcements.tsx
-#: src/pages/Changelog.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Có gì mới"
 msgstr "What's new"
@@ -6237,6 +7019,7 @@ msgid "Công cụ thiết kế"
 msgstr "Design tools"
 
 #: src/pages/Clans.tsx
+#: src/pages/Clans.tsx
 msgid "Cộng đồng"
 msgstr "Community"
 
@@ -6306,6 +7089,7 @@ msgid "của Google."
 msgstr "apply."
 
 #: src/pages/Clans.tsx
+#: src/pages/Clans.tsx
 msgid "Của tôi"
 msgstr "My clans"
 
@@ -6364,6 +7148,26 @@ msgstr "Modern life"
 msgid "Cuộc sống nhiều khó khăn"
 msgstr "Life was hard"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Cuộn danh sách dưới ô tìm để đọc ai đã thêm hoặc sửa gì."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Cuộn đến “Chúng tôi thu thập gì, để làm gì” để đọc cách dữ liệu được dùng. Phần “Quyền của bạn” gần cuối trang giải thích cách yêu cầu xem, sửa hoặc xoá dữ liệu."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Cuộn đến “Dữ liệu gia phả và quyền trong dòng họ” để đọc về quyền trong gia phả, hoặc “Những điều không được làm” để xem các quy định khi sử dụng."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Cuộn đến cuối bài. Nếu thấy ô “← Trước” bên trái hoặc “Tiếp →” bên phải, bấm vào ô có tên bài bạn muốn đọc."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Cuộn đến cuối phần sổ gia phả rồi bấm “Lưu thay đổi” có dấu kiểm để lưu."
+msgstr ""
+
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Cuộn dọc"
 msgstr "Vertical scroll"
@@ -6371,6 +7175,58 @@ msgstr "Vertical scroll"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Cuộn ngang"
 msgstr "Horizontal scroll"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Cuộn qua các nhóm trên trang."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Cuộn tới “4. Nhập vào dòng họ” khi đã kiểm tra tệp."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Cuộn tới “Đăng ký và tải lịch”."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Cuộn tới “Dòng họ demo”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Cuộn xuống “Dữ liệu cần xem lại”."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Cuộn xuống “Gợi ý năm sinh”."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Cuộn xuống các nhóm người thân, rồi bấm tên một người để mở hồ sơ của họ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Cuộn xuống các nhóm tính năng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Cuộn xuống để xem từng nhóm, như “Vợ / chồng”, “Anh chị em” và “Con cháu”."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Cuộn xuống đọc nội dung. Nếu tin có hạn, ngày hết hạn nằm ở cuối bài."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Cuộn xuống dưới tiêu đề để đọc từng phần. Nếu có khung “Tóm lược”, xem nhanh thời điểm và người áp dụng ở đó."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Cuộn xuống phần có các lựa chọn về viền ảnh và cách đánh số đời. Chỉnh mục cần đổi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Cuộn xuống phần soạn sổ bên dưới thông tin dòng họ."
+msgstr ""
 
 #. placeholder {0}: Math.floor(staleDays)
 #: src/pages/admin/PodcastPage.tsx
@@ -7697,6 +8553,7 @@ msgstr "The Covid-19 pandemic (2020)"
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/lib/globalSearchStatic.ts
@@ -7808,6 +8665,10 @@ msgstr "Hidden"
 #: src/features/community-tree/ModerationPanel.tsx
 msgid "Đang ẩn với người dùng thường"
 msgstr "Hidden from regular users"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đăng bài"
+msgstr ""
 
 #: src/components/panel/PanelHost.tsx
 #: src/pages/clan/Board.tsx
@@ -8638,6 +9499,10 @@ msgstr "For everyone, not tied to any one clan."
 msgid "Dành cho người dùng Claude Code (công cụ dòng lệnh)"
 msgstr "For Claude Code users (command-line tool)"
 
+#: src/lib/pageGuide.ts
+msgid "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
+msgstr ""
+
 #: src/components/NotificationBell.tsx
 msgid "Đánh dấu đã đọc"
 msgstr "Mark as read"
@@ -8649,6 +9514,18 @@ msgstr "Tick when this person is the root of the clan (generation 1). There can 
 #: src/pages/clan/QrExport.tsx
 msgid "Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF."
 msgstr "Tick the people to print in the list, then tap Export PDF."
+
+#: src/lib/pageGuide/general.ts
+msgid "Đánh dấu ô “Chỉ chưa đọc” để danh sách chỉ hiện các tin chưa đọc."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đánh dấu ô cạnh tên các dòng họ công khai muốn giới thiệu."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đánh dấu ô cạnh tên từng người cần in mã."
+msgstr ""
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Đánh dấu tất cả đã đọc"
@@ -8745,6 +9622,14 @@ msgstr "Set <0>one shared residence</0> for the {0} selected people (e.g. a whol
 #: src/pages/clan/People.tsx
 msgid "Đặt chi cho {0} người đã chọn"
 msgstr "Set the branch for {0} selected people"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đặt điểm trên hình"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đặt hai ngón lên hình, kéo xa nhau để phóng to hoặc chụm lại để thu nhỏ."
+msgstr ""
 
 #: src/components/FilterDrawer.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -8906,6 +9791,10 @@ msgstr "Leave empty to use the clan name. For long names, type a shorter version
 msgid "Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị \"hưởng thọ\", dưới 60 là \"hưởng dương\"."
 msgstr "If left blank it is calculated from the birth and death years (when both are known). From age 60 it shows \"hưởng thọ\" (lived a long life), under 60 \"hưởng dương\"."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Để về gốc, bấm nút hình cây “Về đầu cây” ở bên phải ô chọn người."
+msgstr ""
+
 #: src/components/ContributionDiffView.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Đề xuất"
@@ -9000,6 +9889,11 @@ msgstr "Will"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Di chuyển"
 msgstr "Move"
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Di chuyển và nhìn gần hình cây"
+msgstr ""
 
 #: src/lib/queries/personFacts.ts
 msgid "Di cư đi"
@@ -9134,6 +10028,22 @@ msgstr "The clan's internal forum / news feed."
 msgid "Điền năm sinh, năm mất; viết vài dòng tiểu sử và thêm ảnh chân dung."
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Điền nội dung cần đổi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Điền tên bài vào ô “Tiêu đề”."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Điền tên trong khung vừa mở. Nếu mở nhầm, bấm dấu X ở góc trên bên phải."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Điền tên, chọn loại sự kiện và chọn “Dương lịch” hoặc “Âm lịch” trước khi nhập ngày."
+msgstr ""
+
 #: src/components/timeline/TimelineIcon.tsx
 msgid "Điện thoại"
 msgstr "Phone"
@@ -9149,6 +10059,14 @@ msgstr "Phones and social media keep far-away descendants close."
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Điện thoại:"
 msgstr "Phone:"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Điền thông tin trong khung vừa mở."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Điền vào bảng mẫu rồi lưu trên máy."
+msgstr ""
 
 #: src/features/community-tree/types.ts
 msgid "Điều hành"
@@ -9295,6 +10213,26 @@ msgstr "Read + propose"
 msgid "Đọc + ghi trực tiếp"
 msgstr "Read + write directly"
 
+#: src/lib/pageGuide/general.ts
+msgid "Đọc bài đang mở hoặc chuyển sang bài khác trong mục lục."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc bài và tìm bài liên quan"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc bài, xem nguồn tham khảo và gửi bài cho người khác."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc các ghi nhận công đức và thành tích."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đọc các thay đổi"
+msgstr ""
+
 #: src/pages/clan/PersonDetail.tsx
 msgid "Đọc các tin của dòng họ có nhắc đến người này."
 msgstr ""
@@ -9303,16 +10241,100 @@ msgstr ""
 msgid "Đọc cảnh báo rủi ro, chọn \"I understand and want to continue\" rồi \"Create as a plugin\"."
 msgstr "Read the risk warning, choose \"I understand and want to continue\", then \"Create as a plugin\"."
 
+#: src/lib/pageGuide.ts
+msgid "Đọc câu hỏi xác nhận rồi bấm “Khôi phục” một lần nữa nếu đúng. Dòng đó sẽ báo “Đã khôi phục”."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc câu hỏi xác nhận. Nếu mở nhầm, bấm “Huỷ”."
+msgstr ""
+
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đọc danh sách Trang"
 msgstr "Read the list of Pages"
+
+#: src/lib/pageGuide.ts
+msgid "Đọc dòng chữ dưới từng tên để biết còn thiếu gì."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đọc hồ sơ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc lại bài trước khi bấm nút gửi ở cuối khung. Nút hiện theo quyền của bạn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc lại trước khi bấm “Gửi” ở cuối khung. Khi gửi thành công, khung tự đóng và góp ý hiện trong danh sách. Góp ý chỉ sửa hoặc xoá được khi còn “Chờ xem”."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc lại trước khi bấm “Lưu thay đổi” ở cuối khung. Nội dung mới sẽ thay nội dung sổ đang dùng."
+msgstr ""
 
 #: src/lib/timeline/eras.ts
 msgid "Độc lập và kháng chiến chống Pháp"
 msgstr "Independence and the war against the French"
 
+#: src/lib/pageGuide.ts
+msgid "Đọc lời nhắc bên dưới tên rồi bấm tên để mở hồ sơ đối chiếu."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc một bài viết"
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đọc một mục đang chờ"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc năm được gợi ý và dòng giải thích bên dưới tên người."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc phần “2. Kiểm tra dữ liệu” và “3. Xem trước (10 dòng đầu)”. Nếu có lỗi, sửa bảng trên máy rồi chọn lại tệp."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc phần “So sánh dữ liệu”. Nếu chọn nhầm, bấm dấu X để đóng khung trước khi gộp."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc phần xem trước. Nếu có lựa chọn xử lý hồ sơ đã có, đọc kỹ trước khi chọn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc quy định và tìm nơi liên hệ"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc quy định về tài khoản, gia phả và nội dung bạn đăng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc số liệu và kiểm tra một hồ sơ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc tên dòng họ và người làm mối nối ở các dòng bên dưới."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đọc tên và thông tin bên cạnh trong kết quả. Xoá chữ trong ô tìm để trở lại danh sách cây."
+msgstr ""
+
 #: src/components/home/WhatsNewCard.tsx
 msgid "Đọc thông báo mới và xem thêm các thông báo trước."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Đọc thông báo riêng và xem đề xuất nối đang chờ."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc thông báo từ hệ thống và xem tin nào còn chưa đọc."
 msgstr ""
 
 #: src/components/share/ShareTree.tsx
@@ -9324,9 +10346,29 @@ msgstr "Read this person's details: biography, relationships, death anniversary,
 msgid "Đọc tiếp"
 msgstr "Keep reading"
 
+#: src/lib/pageGuide/general.ts
+msgid "Đọc tiếp hoặc chọn bài khác"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc tin và về danh sách"
+msgstr ""
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Đọc và đồng ý luật"
 msgstr "Read and accept the rules"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc và xem xét những chỗ người thân đề nghị sửa trong gia phả."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đọc về di sản của dòng họ hoặc tra Sổ tay Văn hoá."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đọc về dữ liệu và quyền của mình"
+msgstr ""
 
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -9412,6 +10454,10 @@ msgstr "Change branch / manage branches"
 msgid "Đổi chi cho {0} người"
 msgstr "Change branch for {0} people"
 
+#: src/lib/pageGuide.ts
+msgid "Đổi chi hoặc đặt nơi ở cho người đã chọn"
+msgstr ""
+
 #: src/pages/clan/Kinship.tsx
 msgid "Đổi chỗ"
 msgstr "Swap"
@@ -9460,9 +10506,17 @@ msgstr "Đổi Mới (1986) and a growing economy"
 msgid "Đổi ngày"
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Đổi ngày âm và ngày dương"
+msgstr ""
+
 #: src/pages/clan/MyLineage.tsx
 msgid "Đổi người"
 msgstr "Change person"
+
+#: src/lib/pageGuide/general.ts
+msgid "Đổi tập hoặc đóng khung phát"
+msgstr ""
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đổi tên"
@@ -9839,6 +10893,30 @@ msgstr "Clans claiming descent"
 msgid "Dòng Họ Việt"
 msgstr "Dòng Họ Việt"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Đóng khung chọn rồi bấm dòng giao dịch để xem chi tiết."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Đóng khung chọn và bấm một dòng trong kết quả để đọc chi tiết."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đóng khung để xem các dòng khớp với lựa chọn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Đóng khung để xem danh sách đã đổi."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đóng khung để xem kết quả."
+msgstr ""
+
 #: src/components/AppDrawer.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Đóng menu"
@@ -9956,10 +11034,30 @@ msgstr "Bring a whole branch from a spreadsheet or another genealogy program int
 msgid "Đưa cả người còn sống vào Đại gia phả"
 msgstr "Also add living people to the Great Family Tree"
 
+#: src/lib/pageGuide.ts
+msgid "Đưa một người vào giữa hình"
+msgstr ""
+
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ."
 msgstr "Center the tree on this person to see their ancestors and descendants at once."
+
+#: src/lib/pageGuide.ts
+msgid "Đưa quạt về giữa khung"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đưa sự kiện vào lịch riêng"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đưa thông tin từ tệp có sẵn vào gia phả."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Đưa thông tin từ tệp vào gia phả hoặc tải dữ liệu đang có về máy."
+msgstr ""
 
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Đưa vào đâu"
@@ -9993,6 +11091,10 @@ msgstr "Use original photo"
 msgid "Dùng ảnh này"
 msgstr "Use this photo"
 
+#: src/lib/pageGuide.ts
+msgid "Dùng các nút dấu cộng và dấu trừ ở góc dưới bên phải của hình nếu khó dùng hai ngón."
+msgstr ""
+
 #: src/pages/clan/Merge.tsx
 msgid "Dùng cặp này"
 msgstr "Use this pair"
@@ -10004,6 +11106,19 @@ msgstr "Set up the family tree"
 #: src/components/ApiTokenPanels.tsx
 msgid "Dùng gần nhất"
 msgstr "Last used"
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Dùng hai ngón kéo ra để phóng to hoặc chụm lại để thu nhỏ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Dùng hai ngón kéo ra hoặc chụm lại để đổi cỡ hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Dùng hai ngón kéo ra hoặc chụm lại để đổi cỡ hình. Kéo cả hai ngón cùng chiều để dịch cây."
+msgstr ""
 
 #: src/features/community-tree/AccountPanel.tsx
 msgid "Dùng khi người thân đã thêm bạn vào cây và gửi mã cho bạn. Nhập mã để nhận hồ sơ đó làm của mình: bạn tự sửa, tự ẩn hoặc hiện hồ sơ."
@@ -10041,6 +11156,14 @@ msgstr "On the day"
 #: src/lib/timeline/templates.ts
 msgid "Dựng nhà mới"
 msgstr "Building a new house"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Dùng ô có hình kính lúp đầu trang để tìm trong hàng chờ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Dùng ô có hình kính lúp trên thẻ số dư để tìm."
+msgstr ""
 
 #: src/pages/clan/Members.tsx
 msgid "Dùng ô email phía trên để mời thành viên — họ cần đăng ký tài khoản trước."
@@ -10111,6 +11234,10 @@ msgstr "Direct line — from me back to the founding ancestor, choose the patern
 msgid "Đường trực hệ — từ tôi về Thuỷ tổ, chọn bên nội/ngoại ở từng đời."
 msgstr "Direct line — from me back to the founder, pick paternal/maternal side at each generation."
 
+#: src/lib/pageGuide.ts
+msgid "Đường trực hệ “từ tôi về thuỷ tổ”"
+msgstr ""
+
 #: src/pages/clan/MyLineage.tsx
 msgid "Đường trực hệ (chỉ xem)"
 msgstr "Direct line (view only)"
@@ -10152,6 +11279,10 @@ msgstr "Approve and publish"
 #: src/components/PersonNavButtons.tsx
 msgid "Duyệt danh bạ"
 msgstr "Browse the People list"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Duyệt đề xuất sau khi đối chiếu"
+msgstr ""
 
 #: src/components/community/PersonMemoriesSection.tsx
 msgid "Duyệt đóng góp chờ →"
@@ -10321,9 +11452,17 @@ msgstr "Record a merit"
 msgid "Ghi giao dịch"
 msgstr "Record a transaction"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Ghi khoản thu hoặc chi"
+msgstr ""
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Ghi lại"
 msgstr "Record"
+
+#: src/lib/pageGuide.ts
+msgid "Ghi năm sinh ước chừng"
+msgstr ""
 
 #: src/features/community-tree/api.ts
 msgid "Ghi nguồn của dữ liệu (tối đa 500 ký tự)."
@@ -10348,6 +11487,18 @@ msgstr "Tell us the person's name, the clan or the link where you saw the inform
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Ghi tên của bạn để bắt đầu khoanh mặt."
 msgstr "Enter your name to start marking faces."
+
+#: src/lib/pageGuide/clan.ts
+msgid "Ghi thêm cơ sở"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Ghi thêm di sản của họ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Ghi thêm mộ phần"
+msgstr ""
 
 #: src/lib/nextSteps.ts
 msgid "Ghi thu chi, ai cũng xem được"
@@ -10442,6 +11593,10 @@ msgstr "the {0} family tree is collecting stories and old photos of our grandpar
 #: src/components/ShareTreeButton.tsx
 msgid "Gia phả {clanName}"
 msgstr "Family tree of {clanName}"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gia phả các triều đại và dòng họ trong lịch sử."
+msgstr ""
 
 #: src/pages/clan/Quiz.tsx
 msgid "Gia phả chưa đủ dữ liệu để ra đề. Hãy bổ sung quan hệ cha mẹ, ngày giỗ, mộ phần."
@@ -10732,6 +11887,14 @@ msgstr "Keep record 2 and merge record 1 into it"
 msgid "Giữ bản nào"
 msgstr "Record to keep"
 
+#: src/lib/pageGuide.ts
+msgid "Giữ chuột phải rồi kéo để dịch cây."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Giữ chuột trái và kéo khi hình đã phóng to."
+msgstr ""
+
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/Merge.tsx
 msgid "Giữ lại"
@@ -10867,6 +12030,10 @@ msgstr "Unlink from {0}"
 msgid "Gỡ lời khai"
 msgstr "Remove claim"
 
+#: src/lib/pageGuide/general.ts
+msgid "Gõ lời nhắn vào ô “Nội dung”. Gõ nhầm thì bạn sửa ngay trong ô."
+msgstr ""
+
 #: src/components/ui/date-picker.tsx
 msgid "Gõ năm"
 msgstr "Type a year"
@@ -10874,6 +12041,14 @@ msgstr "Type a year"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Gõ năm, tên hoặc nguồn (sự kiện, mộ, di sản…) để tìm"
 msgstr "Type a year, name or source (events, graves, heritage…) to search"
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên cần tra rồi bấm đúng tên trong kết quả."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên chi, trưởng chi hoặc nhà thờ vào ô có hình kính lúp phía trên."
+msgstr ""
 
 #: src/pages/clan/MyLineage.tsx
 msgid "Gõ tên của bạn trong gia phả…"
@@ -10915,10 +12090,42 @@ msgstr "Type a name to find a member…"
 msgid "Gõ tên dòng họ để tìm (không cần dấu)"
 msgstr "Enter a clan name to search. Accents are optional."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên dòng họ vào ô có hình kính lúp phía trên."
+msgstr ""
+
 #: src/components/ClanPicker.tsx
 #: src/components/ClanSwitcher.tsx
 msgid "Gõ tên dòng họ…"
 msgstr "Type a clan name…"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên hoặc địa chỉ vào ô có hình kính lúp trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên hoặc email vào ô có hình kính lúp phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên hoặc mã chủ đề vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên hoặc vài chữ trong ghi chú vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên hoặc vài chữ trong mô tả vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên kết nối hoặc người tạo vào ô có hình kính lúp ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên kết nối, tên người tạo hoặc dòng họ vào ô có hình kính lúp phía trên."
+msgstr ""
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Gõ tên mẫu để tìm"
@@ -10927,6 +12134,88 @@ msgstr "Type a template name to find it"
 #: src/components/onboarding/steps/PersonSearchStep.tsx
 msgid "Gõ tên người bạn muốn tìm"
 msgstr "Enter the name of the person you’re looking for"
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên người được gọi rồi bấm tên trong kết quả. Khi đủ hai người, đọc cách gọi ở phần “Kết quả” bên dưới. Xem “Cách gọi khác” nếu có."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên người gửi vào ô có hình kính lúp phía trên danh sách. Trang mở sẵn mục “Chờ duyệt”, gồm các đề xuất đang đợi người phụ trách quyết định."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên người nhận, người gửi hoặc lời chúc vào ô có kính lúp ở đầu danh sách. Kết quả sẽ đổi theo chữ bạn gõ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên người sẽ xưng rồi bấm tên trong kết quả."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên người, gia đình hoặc chi vào ô tìm phía trên danh sách. Nếu cần tìm theo loại việc, bấm nút hình thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên người, nghĩa trang hoặc chùa vào ô có hình kính lúp ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ tên phong tục hoặc tình huống bạn quan tâm, như nhà mới, vào ô có hình kính lúp phía trên. Các bài khớp sẽ hiện bên dưới."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên phòng vào ô có hình kính lúp phía trên các thẻ phòng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên rồi bấm người cần xem. Người vừa chọn có viền đỏ trên hình."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên rồi bấm người trong kết quả. Cây sẽ vẽ lại quanh tên bạn chọn."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên thành viên vào ô có hình kính lúp phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô “Tìm dòng họ” có hình kính lúp. Bạn có thể gõ không dấu."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên vào ô “Tìm người làm trung tâm” trong khung chọn. Bạn có thể gõ tên không dấu."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô có hình kính lúp ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ tên vào ô có hình kính lúp phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô có hình kính lúp phía trên hình."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên vào ô tìm có hình kính lúp phía trên danh sách. Kết quả sẽ đổi theo chữ bạn gõ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên vào ô tìm phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô tìm và bấm đúng người trong kết quả."
+msgstr ""
 
 #: src/components/ui/date-picker.tsx
 msgid "Gõ tháng"
@@ -10953,6 +12242,58 @@ msgstr "Remove this card now?"
 #: src/pages/Customs.tsx
 msgid "Gõ tình huống cũng được — vd \"nhà mới\", \"có em bé\"…"
 msgstr "You can type a situation too — e.g. \"new house\", \"new baby\"…"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ từ cần tìm vào ô có hình kính lúp phía trên danh sách, rồi bấm tiêu đề trong kết quả để đọc bài."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ từ cần tìm vào ô có hình kính lúp phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ từ cần tìm vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ vài chữ trong nội dung, thông tin liên hệ hoặc ghi chú vào ô có hình kính lúp trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ vài chữ trong tên tập vào ô có hình kính lúp ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gõ vài chữ trong tiêu đề hoặc nội dung vào ô có hình kính lúp ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ trong tiêu đề hoặc nội dung vào ô có hình kính lúp phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ vài chữ trong tiêu đề hoặc nội dung vào ô có hình kính lúp phía trên."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ vào ô “Tìm theo từ khoá…” dưới hàng “Bài viết” và “Video”. Bạn cũng có thể bấm một nút tên chủ đề ngay dưới ô tìm để chỉ xem video về chủ đề đó."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách nếu cần tìm."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Bạn có thể gõ không dấu. Danh sách bên dưới sẽ đổi theo chữ bạn gõ."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Kết quả sẽ đổi theo tiêu đề và nội dung khớp với chữ bạn gõ."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung."
+msgstr ""
 
 #: src/features/community-tree/CommunityChart.tsx
 msgid "Góc chéo màu trên thẻ = thời đại của người đó"
@@ -11131,6 +12472,10 @@ msgstr "Send"
 msgid "Gửi {0}"
 msgstr "To {0}"
 
+#: src/lib/pageGuide/general.ts
+msgid "Gửi bài cho người khác"
+msgstr ""
+
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Gửi báo cáo"
 msgstr "Submit report"
@@ -11150,6 +12495,10 @@ msgstr "Who is it for (your private note)"
 #: src/components/community/ContributeLinkPanel.tsx
 msgid "Gửi cho ai? (không bắt buộc)"
 msgstr "Who is it for? (optional)"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gửi chuyện hoặc ảnh về một người"
+msgstr ""
 
 #: src/pages/clan/InlawsNew.tsx
 msgid "Gửi đề nghị"
@@ -11171,6 +12520,18 @@ msgstr "Submit for review"
 #: src/pages/MyFeedback.tsx
 msgid "Gửi góp ý"
 msgstr "Send feedback"
+
+#: src/lib/pageGuide/general.ts
+msgid "Gửi góp ý hoặc báo lỗi"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Gửi góp ý mới hoặc xem tình trạng của những góp ý đã gửi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Gửi lại một đường dẫn"
+msgstr ""
 
 #: src/pages/ForgotPassword.tsx
 msgid "Gửi liên kết đặt lại"
@@ -11705,6 +13066,10 @@ msgstr "Contributor profile"
 msgid "Hồ sơ thành viên"
 msgstr "Member profile"
 
+#: src/features/community-tree/CommunityShareRoot.tsx
+msgid "Hồ sơ trong Đại gia phả."
+msgstr ""
+
 #: src/features/community-tree/NotificationsList.tsx
 msgid "Hồ sơ trùng của bạn đã được gộp vào {name}"
 msgstr "Your duplicate profile was merged into {name}"
@@ -12075,15 +13440,36 @@ msgstr "Tree direction"
 #: src/components/HelpButton.tsx
 #: src/components/HelpButton.tsx
 #: src/components/HelpVideoButton.tsx
+#: src/components/PageGuide.tsx
+#: src/components/PageGuide.tsx
+#: src/components/PageGuide.tsx
+#: src/components/PageGuide.tsx
 #: src/pages/Docs.tsx
 #: src/pages/Docs.tsx
 #: src/pages/Videos.tsx
 msgid "Hướng dẫn"
 msgstr "Guide"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn Bản đồ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn Bảng tin"
+msgstr ""
+
 #: src/components/HelpButton.tsx
 msgid "Hướng dẫn cho trang này"
 msgstr "Guide for this page"
+
+#: src/lib/pageGuide/clan.ts
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn di sản, quỹ và công đức"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn đóng góp"
+msgstr ""
 
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
@@ -12105,6 +13491,26 @@ msgstr "AI connection guide"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Hướng dẫn lấy link (bấm để xem)"
 msgstr "How to get a link (tap to view)"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn liên kết dòng họ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn mộ phần"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn Phòng ký ức"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn QR cá nhân"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Hướng dẫn sổ gia phả"
+msgstr ""
 
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
@@ -12504,9 +13910,29 @@ msgstr "When someone sends a suggestion, the list will appear here."
 msgid "Khi có người thêm, sửa hoặc bình luận, bạn sẽ thấy ở đây."
 msgstr "Additions, edits, and comments will appear here."
 
+#: src/lib/pageGuide.ts
+msgid "Khi đã có kết quả, bấm nút mũi tên xuống “Xuất PDF” ở bên phải ô chọn người. Trên màn hình hẹp, nút chỉ hiện hình mũi tên."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Khi đang xem “Của dòng họ”, bấm dấu cộng “Thêm di sản” ở góc dưới bên phải để mở khung viết di sản."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Khi đang xem “Lịch ngày” hoặc “Lịch tháng”, cuộn xuống “Tìm ngày đẹp cho việc lớn”."
+msgstr ""
+
+#: src/components/PageGuide.tsx
+msgid "Khi đọc xong, bạn bấm dấu X ở góc trên bên phải khung “Hướng dẫn” để quay lại trang. Trên máy tính, bạn cũng có thể bấm phím Esc."
+msgstr ""
+
 #: src/lib/tipCatalogue.ts
 msgid "Khi nhập ngày sinh / mất, có thể bấm 'Nhập theo can-chi' để gõ 'Bính Thìn' — app sẽ tự đổi sang năm dương."
 msgstr "When entering a date of birth / death, you can tap 'Enter by Stem-Branch' to type 'Bính Thìn' — the app converts it to a solar year automatically."
+
+#: src/lib/pageGuide.ts
+msgid "Khi ô tìm đang trống, bấm nút hai mũi tên xuống ở bên phải ô tìm nếu nút này hiện. Nút “Mở rộng tất cả” mở một số đời đầu. Muốn xem sâu hơn, bấm mũi tên cạnh từng tên."
+msgstr ""
 
 #: src/features/community-tree/onboarding.ts
 msgid "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
@@ -12616,6 +14042,10 @@ msgstr "Restore"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Khôi phục chữ gốc"
 msgstr "Restore original text"
+
+#: src/lib/pageGuide.ts
+msgid "Khôi phục một thay đổi"
+msgstr ""
 
 #: src/pages/clan/Audit.tsx
 msgid "Khôi phục về trạng thái trước"
@@ -13785,12 +15215,56 @@ msgstr "Encouraged"
 msgid "Kiểm duyệt bài"
 msgstr "Review posts"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Kiểm tra các chấm trước khi bấm “Lưu”. Cần ít nhất hai chấm để lưu. Các điểm mới thay cho các điểm đang dùng và sẽ hiện với mọi người."
+msgstr ""
+
 #: src/components/CheckUpdateButton.tsx
 #: src/components/CheckUpdateButton.tsx
 #: src/components/CheckUpdateButton.tsx
 #: src/components/CheckUpdateButton.tsx
 msgid "Kiểm tra cập nhật"
 msgstr "Check for updates"
+
+#: src/lib/pageGuide.ts
+msgid "Kiểm tra kỹ trước khi bấm “Áp dụng” ở bên phải dòng. Nút này ghi ngay năm sinh ước chừng vào hồ sơ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Kiểm tra lại danh sách rồi bấm “Lưu” ở cuối khung. Lựa chọn mới thay cho danh sách đang dùng. Khi lưu xong, trang báo “Đã lưu dòng họ demo.”"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Kiểm tra lại ngày rồi bấm “Thêm” ở cuối khung. Sự kiện được ghi ngay khi thêm thành công."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Kiểm tra lại rồi bấm “Lưu thay đổi” ở cuối phần đó để áp dụng cho dòng họ. Khi lưu xong, trang báo “Đã lưu.”"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Kiểm tra lại số tiền và loại thu hoặc chi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Kiểm tra nội dung trước khi ghi vào gia phả."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Kiểm tra số người trên nút có hình mũi tên xuống “Xuất PDF” ở đầu danh sách."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Kiểm tra số người trước khi làm tiếp."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Kiểm tra tên dòng họ rồi bấm “Tạo dòng họ” ở cuối khung. Nút này tạo dòng họ ngay khi lưu thành công."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Kiểm tra tên rồi bấm “Tạo phòng” ở cuối khung để lưu phòng vào dòng họ."
+msgstr ""
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Kiểm tra token"
@@ -13920,6 +15394,20 @@ msgstr "Occupation / note (if known)"
 msgid "Làm thiệp mời họ hàng vào xem"
 msgstr "Make a card inviting relatives to view"
 
+#: src/lib/pageGuide/general.ts
+msgid "Làm tiếp theo thông báo trên máy."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Lăn bánh xe chuột để đổi cỡ hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide.ts
+msgid "Lăn bánh xe chuột để phóng to hoặc thu nhỏ."
+msgstr ""
+
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
@@ -13993,10 +15481,14 @@ msgstr "Temple of Literature (1070) and Imperial Academy (1076) founded"
 msgid "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 msgstr "Take photos from the member list (only people who have a photo)."
 
-#. placeholder {0}: import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="h-11 w-full text-base" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
+#. placeholder {0}: import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell guide="admin-podcast" icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="h-11 w-full text-base" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
 msgstr "Get these at <0>developers.facebook.com</0>: the App ID and App Secret under Settings › Basic; a user token generated{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. A short-lived token is fine — the server will swap it for a long-lived one."
+
+#: src/lib/pageGuide/platform.ts
+msgid "Lấy tập mới"
+msgstr ""
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Lấy từ gia phả, sự kiện, mộ phần, di sản của dòng họ. Chọn xong thì sao chép vào đây — sau đó bạn sửa tự do, dữ liệu gốc đổi cũng không ảnh hưởng."
@@ -14130,6 +15622,7 @@ msgstr ""
 
 #: src/components/HistoricalClansSection.tsx
 #: src/components/HistoricalClansSection.tsx
+#: src/pages/Clans.tsx
 msgid "Lịch sử"
 msgstr "History"
 
@@ -14665,6 +16158,10 @@ msgstr "Filter tokens"
 msgid "Lọc xã / phường"
 msgstr "Filter wards / communes"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Lọc, sắp xếp hoặc đổi cách xem"
+msgstr ""
+
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Import.tsx
 msgid "Lỗi"
@@ -14837,6 +16334,10 @@ msgstr "Save QR image"
 msgid "Lưu bài"
 msgstr "Save article"
 
+#: src/lib/pageGuide/general.ts
+msgid "Lưu bài đang đọc"
+msgstr ""
+
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Lưu bố cục"
@@ -14859,6 +16360,10 @@ msgstr "Save for {0} people"
 msgid "Lưu đoạn này"
 msgstr "Save this clip"
 
+#: src/lib/pageGuide.ts
+msgid "Lưu hình cây"
+msgstr ""
+
 #: src/components/HistoricalKindCard.tsx
 msgid "Lưu loại dòng họ"
 msgstr "Save clan type"
@@ -14870,6 +16375,10 @@ msgstr "Save reminder"
 #: src/components/BookTextsSection.tsx
 msgid "Lưu nội dung sổ"
 msgstr "Save book text"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Lưu nội dung sổ gia phả"
+msgstr ""
 
 #: src/pages/clan/NewPerson.tsx
 msgid "Lưu rồi tiếp tục thêm người khác (giữ giới tính)"
@@ -14884,6 +16393,10 @@ msgstr "Save, then keep adding other people (keeps the gender)"
 #: src/pages/clan/Settings.tsx
 msgid "Lưu thay đổi"
 msgstr "Save changes"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Lưu thay đổi cách hiển thị trong dòng họ"
+msgstr ""
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Lưu trữ"
@@ -15329,6 +16842,14 @@ msgstr "Open {0}"
 msgid "Mộ / chôn cất"
 msgstr "Grave / burial"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Mở bức ảnh đã ghép"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Mở các bức ảnh ghép từ nhiều ảnh của gia đình."
+msgstr ""
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Mở cài đặt chia sẻ"
 msgstr "Open sharing settings"
@@ -15362,6 +16883,15 @@ msgstr "Open details and QR code"
 msgid "Mở Claude (claude.ai hoặc ứng dụng máy tính) → Customize → Connectors"
 msgstr "Open Claude (claude.ai or the desktop app) → Customize → Connectors"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Mở công cụ quản trị"
+msgstr ""
+
+#: src/components/PageGuide.tsx
+#: src/components/PageGuide.tsx
+msgid "Mở cột hướng dẫn"
+msgstr ""
+
 #: src/pages/clan/Dashboard.tsx
 msgid "Mở cột phụ"
 msgstr ""
@@ -15377,6 +16907,10 @@ msgstr ""
 #: src/pages/clan/MapStats.tsx
 msgid "Mở Danh bạ → chọn người → \"Sửa\" và nhập thẻ \"Nơi ở hiện tại\"."
 msgstr "Open People → choose a person → \"Edit\" and fill in the \"Current residence\" card."
+
+#: src/lib/pageGuide/clan.ts
+msgid "Mở đề xuất còn chờ duyệt rồi đọc phần “So sánh”."
+msgstr ""
 
 #: src/pages/clan/MapStats.tsx
 msgid "Mở Di sản dòng họ → sửa mục kiểu nơi chốn và chọn Tỉnh / Xã ở mục Khu vực."
@@ -15402,14 +16936,26 @@ msgstr "Open profile →"
 msgid "Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây."
 msgstr "Open the full profile in the side panel: biography, relationships, death anniversary, photos… You stay on the tree page."
 
+#: src/lib/pageGuide.ts
+msgid "Mở hồ sơ hoặc xem một nhánh"
+msgstr ""
+
 #: src/features/community-tree/PersonHistory.tsx
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Mở khoá dữ kiện"
 msgstr "Unlock information"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Mở khung đề nghị nối hai họ"
+msgstr ""
+
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mở lại"
 msgstr "Reopen"
+
+#: src/lib/pageGuide.ts
+msgid "Mở lại khung bằng nút hình các thanh trượt ở mép phải ô tìm."
+msgstr ""
 
 #: src/pages/clan/Memories.tsx
 msgid "Mở lại nhận đóng góp"
@@ -15454,9 +17000,21 @@ msgstr "Open menu — {0} tasks to do"
 msgid "Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / Xã ở mục Khu vực."
 msgstr "Open Graves & ashes → edit each place and choose the Province / Commune in the Area section."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Mở một dòng họ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Mở một dòng thời gian"
+msgstr ""
+
 #: src/features/community-tree/ActivityFeed.tsx
 msgid "Mở một người trên cây rồi chọn lại “Nhánh đang xem”."
 msgstr "Open a person in the tree, then select “Current branch” again."
+
+#: src/lib/pageGuide/clan.ts
+msgid "Mở một tính năng theo tên hoặc theo nhóm."
+msgstr ""
 
 #: src/components/QuickActionsCard.tsx
 msgid "Mở nhanh những mục thường dùng của dòng họ."
@@ -15507,6 +17065,10 @@ msgstr "Graves & ashes"
 #: src/lib/nextSteps.ts
 msgid "Mộ phần, chỉ đường, ảnh mộ"
 msgstr "Graves, directions, grave photos"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Mở phòng trưng bày ảnh của dòng họ."
+msgstr ""
 
 #: src/lib/adminScreens.tsx
 msgid "Mở ra xem, hầu như chỉ đọc."
@@ -15586,6 +17148,10 @@ msgstr "Description, founding ancestor, generations / people, hometown, ancestra
 msgid "Mở terminal và chạy một lần:"
 msgstr "Open a terminal and run once:"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Mở tính năng cần dùng"
+msgstr ""
+
 #: src/pages/clan/Members.tsx
 msgid "Mở trang người này →"
 msgstr "Open this person's page →"
@@ -15616,9 +17182,17 @@ msgstr "Open on Facebook →"
 msgid "Mở trong trang Hướng dẫn đầy đủ →"
 msgstr "Open in the full Guide →"
 
+#: src/lib/pageGuide.ts
+msgid "Mở từng dòng tên để lần theo con cháu như mở từng nhánh trong một danh sách."
+msgstr ""
+
 #: src/pages/admin/PodcastPage.tsx
 msgid "Mở Tuỳ chọn trong ô tìm rồi bấm \"Đồng bộ ngay\" để kéo về."
 msgstr "Open Options in the search box and press \"Sync now\" to fetch them."
+
+#: src/lib/pageGuide.ts
+msgid "Mở và thu các nhánh"
+msgstr ""
 
 #. placeholder {0}: m.title
 #: src/lib/quiz/generate.ts
@@ -15853,6 +17427,10 @@ msgstr ""
 msgid "Mời người thân góp thông tin về {0}"
 msgstr "Invite relatives to contribute information about {0}"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Mời người thân gửi thông tin"
+msgstr ""
+
 #: src/lib/navModel.tsx
 msgid "Mọi người trong Đại gia phả, tìm theo tên."
 msgstr "Browse everyone in the National Family Tree by name."
@@ -15911,6 +17489,7 @@ msgid "Mới tạo"
 msgstr "Newest"
 
 #: src/lib/globalSearchStatic.ts
+#: src/lib/pageGuide/clan.ts
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
@@ -16131,9 +17710,38 @@ msgstr "Want to build a family tree for your clan?"
 msgid "Muốn thấy người chưa nối quan hệ, xem cây 2D."
 msgstr "To see unlinked people, use the 2D tree."
 
+#: src/lib/pageGuide/clan.ts
+msgid "Muốn tìm bài về phong tục, bấm nút hình thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Muốn tra chiều ngược lại, bấm “Đổi chỗ”, nút có hai mũi tên dưới hai ô. Muốn bỏ cả hai tên và bắt đầu lại, bấm “Chọn lại” có dấu X cạnh đó."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Muốn trở về danh sách di sản, bấm nút hình thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Muốn về gốc cây, mở lại ô này và chọn dòng đầu “Chọn thuỷ tổ làm trung tâm”."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Muốn xem đề xuất đã xử lý, bấm nút hình thanh trượt ở mép phải ô tìm rồi chọn trạng thái."
+msgstr ""
+
 #: src/components/tree/CardCapNote.tsx
 msgid "Muốn xem thêm, mở"
 msgstr "To see more, open"
+
+#: src/lib/pageGuide/general.ts
+msgid "Muốn xem theo chủ đề hoặc vùng, bấm nút hình các thanh trượt ở mép phải ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+#: src/lib/pageGuide/general.ts
+msgid "Muốn xem theo mức độ, bấm nút hình các thanh trượt ở mép phải ô tìm."
+msgstr ""
 
 #: src/pages/site/SiteHome.tsx
 msgid "nam"
@@ -16403,21 +18011,113 @@ msgstr "A purple dashed line shows a clan's unverified claim of descent."
 msgid "Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người."
 msgstr "If turned on, the selected information and family relationships of living people become public."
 
+#: src/lib/pageGuide.ts
+msgid "Nếu cần bảng để mở trong Excel, bấm “Xuất CSV” ở phần bên dưới. Tệp này chỉ có chín cột thông tin cơ bản, như họ tên, năm sinh và chi."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu cần hỏi về dữ liệu, bấm chữ có gạch chân “trang Liên hệ” trong phần “Ai xử lý dữ liệu của bạn” gần đầu bài. Trang liên hệ sẽ mở ra."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu chọn danh sách hoặc lưới, bạn có thể đổi “Khoảng thời gian” ngay bên dưới."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Nếu chưa thấy, tìm nhóm “Hệ thống” và bấm “Tìm kiếm” có hình kính lúp để mở ô tìm."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu có câu hỏi hoặc khiếu nại, cuộn tới “Liên hệ và thay đổi” gần cuối trang."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu có dòng “Chạm để di chuyển / phóng to cây” giữa hình, chạm vào đó trước."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu còn tin chưa đọc, cuối khung có nút hình dấu kiểm với chữ “Đánh dấu tất cả đã đọc” và số tin."
+msgstr ""
+
 #: src/lib/tipCatalogue.ts
 msgid "Nếu đã có danh sách trong Excel, có thể nhập hàng loạt thay vì gõ từng người."
 msgstr "If you already have a list in Excel, you can import it in bulk instead of typing each person."
+
+#: src/lib/pageGuide.ts
+msgid "Nếu đang xem lịch, bấm mũi tên hai bên tên tháng để đổi tháng."
+msgstr ""
 
 #: src/pages/ForgotPassword.tsx
 msgid "Nếu email có trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu. Kiểm tra hộp thư (cả thư mục spam) và bấm vào liên kết để đặt mật khẩu mới."
 msgstr "If that email is in our system, we've sent a password reset link. Check your inbox (and your spam folder) and click the link to set a new password."
 
+#: src/lib/pageGuide.ts
+msgid "Nếu lạc hướng, trên máy tính bấm phím R để về toàn cảnh. Muốn xem lại cách dùng, tìm ô “Cách xem” hoặc dấu hỏi ở góc dưới bên trái cây."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Nếu lỡ đổi công tắc, bạn có thể bấm lại. Trang chỉ ghi lựa chọn khi bạn bấm “Lưu thay đổi”."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu máy báo đã chép liên kết, dán đường dẫn vào tin nhắn."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu máy mở khung chia sẻ, chọn nơi muốn gửi."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Nếu mở khung thêm nhầm, bấm dấu X ở góc trên bên phải."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Nếu mở nhầm, bấm dấu X ở góc trên bên phải khung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu mở nhầm, bấm dấu X ở góc trên bên phải. Nếu có câu hỏi xác nhận, chọn “Bỏ thay đổi” để đóng hoặc “Tiếp tục nhập” để giữ phần đang viết."
+msgstr ""
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Nếu một năm có nhiều mốc, số nhỏ hiện trước."
 msgstr "If a year has several milestones, lower numbers come first."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Nếu muốn tìm theo tình trạng xử lý, bấm nút hình thanh trượt ở mép phải ô tìm, chọn trạng thái rồi đóng khung chọn."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu muốn vuốt để cuộn trang trên điện thoại, bấm “Khoá để cuộn trang” ở góc trên bên phải của cây khi nút này hiện."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Nếu muốn xem mã để quét, bấm nút hình ô vuông “Mã QR” bên cạnh. Mã mở trong khung chi tiết."
+msgstr ""
+
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Nếu người thân đã thêm bạn vào cây, họ sẽ gửi cho bạn một mã. Nhập mã để xác nhận đó là bạn: bạn sẽ tự sửa, ẩn hoặc hiện hồ sơ của mình."
 msgstr "If a relative added you to the tree, they can send you a code. Enter it to claim your profile, then edit it or change its visibility."
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu thấy “Chờ xem”, hệ thống vẫn ghi nhận là người phụ trách chưa xem."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu thấy câu “Bạn là ai trong gia phả này?”, gõ tên mình vào ô tìm rồi bấm đúng tên trong kết quả."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Nếu thấy ít người quá, mở lại khung rồi chọn “Tất cả chi” và “Tất cả đời”."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Nếu thấy phần “Bài liên quan” gần cuối bài, bấm vào tên bài để đọc tiếp. Các nguồn tham khảo, nếu có, nằm ở cuối bài."
+msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 msgid "Nếu ứng dụng hỗ trợ đăng nhập OAuth, chỉ cần nhập địa chỉ kết nối rồi làm theo màn hình \"Cho phép\"."
@@ -17210,6 +18910,10 @@ msgstr "The clan admins will review it and add it to the family tree. You are cr
 msgid "Người quản lý dòng họ sẽ xem trước khi đăng; tên bạn được ghi là người đóng góp."
 msgstr "The clan manager reviews it before it is published; your name is credited as the contributor."
 
+#: src/pages/admin/Clans.tsx
+msgid "Người quản trị"
+msgstr ""
+
 #: src/components/PersonNavButtons.tsx
 msgid "Người sau →"
 msgstr "Next person →"
@@ -17518,6 +19222,10 @@ msgstr "Enter my profile claim code"
 msgid "Nhập mật khẩu mới cho tài khoản"
 msgstr "Enter a new password for your account"
 
+#: src/lib/pageGuide.ts
+msgid "Nhập người từ bảng Excel"
+msgstr ""
+
 #: src/lib/queries/personFacts.ts
 msgid "Nhập quốc tịch"
 msgstr "Naturalisation"
@@ -17529,6 +19237,10 @@ msgstr "Enter a number (≥ 7)"
 #: src/components/McpGuidePanel.tsx
 msgid "Nhập tên, dán địa chỉ kết nối vào ô Server URL"
 msgstr "Enter a name and paste the connection address into Server URL"
+
+#: src/lib/pageGuide.ts
+msgid "Nhập tệp từ phần mềm gia phả khác"
+msgstr ""
 
 #: src/components/PersonFormFields.tsx
 msgid "Nhập thì người này hiện trên Bản đồ của dòng họ."
@@ -17598,6 +19310,10 @@ msgstr "Most people"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Nhiều tầng"
 msgstr "Tiered"
+
+#: src/lib/pageGuide.ts
+msgid "Nhìn gần hoặc dịch hình"
+msgstr ""
 
 #: src/lib/queries/clans.ts
 msgid "Nhỏ (5–19)"
@@ -17995,6 +19711,10 @@ msgstr "Button at the top of the Overview page"
 msgid "Nút Xuất sổ ở trang Cây gia phả"
 msgstr "The Export book button on the Family tree page"
 
+#: src/lib/pageGuide.ts
+msgid "Ở “Đi lên theo”, chọn “Bên nội (theo cha)” hoặc “Bên ngoại (theo mẹ)”. Ở “Đi xuống theo”, nếu có ô “Chọn người con”, chọn một người để xem các đời tiếp theo của nhánh đó."
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 msgid "Ở Authentication chọn \"OAuth\""
 msgstr "Under Authentication choose \"OAuth\""
@@ -18012,6 +19732,18 @@ msgstr "Text box"
 msgid "Ở cuối"
 msgstr "At the end"
 
+#: src/lib/pageGuide/general.ts
+msgid "Ở cuối khung, nếu thấy “Tập trước” hoặc “Tập sau” có hình mũi tên, bấm để chuyển tập."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở cuối một dòng, bấm nút hình chữ V để mở phần “Trước” và “Sau” nếu có. Nếu thấy nút mũi tên sang phải “Xem trang chi tiết”, bấm để mở hồ sơ liên quan."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Ở cuối phần “Xử lý”, bấm “Duyệt + áp dụng” có dấu kiểm."
+msgstr ""
+
 #: src/components/HeritageArticle.tsx
 #: src/pages/clan/HeritageForm.tsx
 msgid "Ở đâu"
@@ -18021,13 +19753,45 @@ msgstr "Where"
 msgid "Ở đâu (nếu nhớ)"
 msgstr "Where (if you remember)"
 
+#: src/lib/pageGuide.ts
+msgid "Ở đầu mục “Thống kê gia phả”, đọc các ô như “Tổng số người” và “Còn sống / đã mất”. Các số này dựa trên hồ sơ đã ghi."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở dòng có nút hình cây bên phải, bấm nút đó để xem từ người ấy trở xuống. Muốn trở lại, bấm “Xem cả cây” ở dòng báo tên nhánh phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở dòng thiệp còn hạn, bấm nút hình hai tờ giấy “Sao chép link”, nằm bên phải trên máy tính hoặc dưới thông tin thiệp trên điện thoại. Sau đó dán đường dẫn vào tin nhắn để gửi."
+msgstr ""
+
 #: src/components/tree/TreeGuide.tsx
 msgid "Ô giữa"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở góc dưới bên phải của cây, bấm nút hình mũi tên xuống để mở khung chọn ảnh."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở góc dưới bên phải của cây, bấm nút hình vòng tròn có bốn vạch ngắn bên ngoài, tên “Toàn cảnh”. Phần cây đang mở sẽ thu lại vừa khung."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Ở góc dưới bên phải của hình, bấm nút “Vừa khung”, hình vòng tròn có bốn vạch ngắn bên ngoài. Hình quạt sẽ hiện vừa trong khung."
 msgstr ""
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "ở Graph API Explorer với quyền"
 msgstr "in Graph API Explorer with the permissions"
+
+#: src/lib/pageGuide.ts
+msgid "Ở khung trên “Dương lịch → Âm lịch”, chọn ngày dương để xem ngày âm ngay bên dưới. Ở khung dưới “Âm lịch → Dương lịch”, chọn ngày, tháng và điền năm âm. Nếu là tháng nhuận, đánh dấu “Tháng nhuận”. Ngày dương hiện bên dưới khi ngày đã nhập hợp lệ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Ở mỗi dòng trong danh sách, xem phần có hình người dưới tên dòng họ để biết ai phụ trách."
+msgstr ""
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Ô nét đứt"
@@ -18037,6 +19801,14 @@ msgstr ""
 #: src/components/HistoricalPersonSections.tsx
 msgid "Ở ngôi {0}"
 msgstr "In the {0} person"
+
+#: src/lib/pageGuide.ts
+msgid "Ở phần “1. Chọn file Excel / CSV”, bấm “Tải file mẫu (.xlsx)” bên dưới chỗ chọn tệp."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Ở trang vừa mở, bấm “Quản trị nền tảng” có mũi tên sang trái phía trên tiêu đề để về lại lưới."
+msgstr ""
 
 #: src/lib/relations.ts
 msgid "Ông"
@@ -18499,6 +20271,10 @@ msgstr "Back"
 #: src/components/ClanLayout.tsx
 msgid "Quay lại danh sách dòng họ"
 msgstr "Back to the list of clans"
+
+#: src/lib/pageGuide.ts
+msgid "Quay lên khung viền đứt có mũi tên hướng lên."
+msgstr ""
 
 #: src/components/ClanOgPanel.tsx
 msgid "Quay về ảnh mặc định"
@@ -18976,6 +20752,10 @@ msgstr "SMS (coming soon)"
 msgid "SMS sẽ thêm sau"
 msgstr "SMS will be added later"
 
+#: src/lib/pageGuide.ts
+msgid "Số cạnh tên nhóm cho biết có bao nhiêu người trong nhóm."
+msgstr ""
+
 #: src/lib/queries/personFacts.ts
 msgid "Số con"
 msgstr "Number of children"
@@ -19177,6 +20957,10 @@ msgstr "The number in the circle = how many children can be expanded."
 msgid "Sổ vàng"
 msgstr "Honor roll"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Soạn thông báo"
+msgstr ""
+
 #: src/components/GedcomImport.tsx
 #: src/pages/clan/Events.tsx
 msgid "sự kiện"
@@ -19321,6 +21105,10 @@ msgstr "Edit feedback"
 msgid "Sửa hạn mức dòng họ"
 msgstr "Edit the clan's quotas"
 
+#: src/lib/pageGuide/general.ts
+msgid "Sửa hoặc xoá góp ý còn chờ xem"
+msgstr ""
+
 #: src/lib/pageTitle.ts
 msgid "Sửa mộ phần"
 msgstr "Edit grave"
@@ -19359,6 +21147,14 @@ msgstr "Edit room"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Sửa tập"
 msgstr "Edit episode"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Sửa tên hoặc mô tả dòng họ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Sửa tên hoặc mô tả trong khung thông tin ở đầu trang."
+msgstr ""
 
 #: src/pages/clan/Tree.tsx
 msgid "Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này."
@@ -19486,6 +21282,18 @@ msgstr "Photo upload failed"
 msgid "Tải ảnh thiệp"
 msgstr "Download card image"
 
+#: src/lib/pageGuide.ts
+msgid "Tải bản để đọc hoặc in"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tải dữ liệu gia phả về máy"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tải dữ liệu gia phả về máy để lưu hoặc chuyển sang nơi khác."
+msgstr ""
+
 #: src/pages/clan/Events.tsx
 msgid "Tải file .ics để nhập vào lịch"
 msgstr "Download .ics file to import"
@@ -19607,9 +21415,17 @@ msgstr "Reload the page to continue. If the error repeats, tell the administrato
 msgid "Tài liệu dài nên chia thành từng đoạn có tiêu đề (vd \"Lời nói đầu\", \"Chúc thư\", \"Phụ lục\"…) — người đọc sẽ thấy mục lục và gập/mở từng đoạn, đỡ ngợp. Để trống nếu chỉ dùng ô Nội dung ở trên."
 msgstr "A long document is best split into sections with titles (e.g. \"Foreword\", \"Will\", \"Appendix\"…) — readers will see a table of contents and can collapse / expand each section, so it's less overwhelming. Leave blank if you only use the Content box above."
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tải mã để in"
+msgstr ""
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Tải mã QR"
 msgstr "Download QR code"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tải một tệp để in mã QR của những người đã chọn."
+msgstr ""
 
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Tree.tsx
@@ -19692,6 +21508,7 @@ msgstr "Create a photo mosaic →"
 msgid "Tạo bức ảnh ghép"
 msgstr "Create a photo mosaic"
 
+#: src/lib/pageGuide/clan.ts
 #: src/pages/clan/Mosaics.tsx
 msgid "Tạo bức ghép"
 msgstr "Create mosaic"
@@ -19718,6 +21535,7 @@ msgid "Tạo dòng họ đầu tiên — bạn sẽ là quản trị, có thể 
 msgstr "Create your first clan — you'll be the admin and can invite relatives later. Or browse public clans in the Community tab."
 
 #: src/components/panel/GlobalPanelHost.tsx
+#: src/lib/pageGuide/platform.ts
 #: src/lib/pageTitle.ts
 #: src/pages/NewClan.tsx
 #: src/pages/NewClan.tsx
@@ -19728,9 +21546,21 @@ msgstr "Create a new clan"
 msgid "Tạo dòng thời gian"
 msgstr "Create timeline"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tạo dòng thời gian cho một người"
+msgstr ""
+
 #: src/pages/clan/TimelineList.tsx
 msgid "Tạo dòng thời gian riêng cho một thành viên. Sau đó thêm các mốc trong đời người đó."
 msgstr "Create a timeline for one member, then add milestones from that person's life."
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tạo đường dẫn mới"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tạo đường dẫn và xem mã QR của đường dẫn đã có."
+msgstr ""
 
 #: src/pages/KhoeCard.tsx
 #: src/pages/KhoeCard.tsx
@@ -19819,6 +21649,7 @@ msgstr ""
 msgid "Tạo một link riêng gửi qua Zalo / Facebook. Người nhận bấm vào là đóng góp được ngay, không cần tài khoản. Link dùng được {CONTRIBUTE_LINK_TTL_DAYS} ngày, bạn thu hồi được bất cứ lúc nào."
 msgstr "Create a personal link to send via Zalo / Facebook. Recipients can contribute right away, no account needed. The link works for {CONTRIBUTE_LINK_TTL_DAYS} days and you can revoke it any time."
 
+#: src/lib/pageGuide/clan.ts
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Tạo phòng"
@@ -19865,6 +21696,7 @@ msgstr "Create a share card"
 msgid "Tạo thiệp chúc"
 msgstr ""
 
+#: src/lib/pageGuide.ts
 #: src/pages/clan/TetCardPage.tsx
 msgid "Tạo thiệp mới"
 msgstr ""
@@ -20722,6 +22554,7 @@ msgid "Thêm cha/mẹ"
 msgstr "Add a parent"
 
 #: src/components/BranchesSection.tsx
+#: src/lib/pageGuide/clan.ts
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Thêm chi"
@@ -20730,6 +22563,10 @@ msgstr "Add branch"
 #: src/components/BranchesSection.tsx
 msgid "Thêm chi đầu tiên ở form bên dưới — chi giúp lọc danh bạ và đăng ký thông báo riêng."
 msgstr "Add the first branch in the form below — branches help filter the People list and set up separate notifications."
+
+#: src/lib/pageGuide/platform.ts
+msgid "Thêm chủ đề"
+msgstr ""
 
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -20802,6 +22639,10 @@ msgstr "Add timeline"
 msgid "Thêm đủ thành viên các đời."
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Thêm ghi nhận"
+msgstr ""
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Thêm hiện vật 3D"
 msgstr "Add a 3D object"
@@ -20872,6 +22713,10 @@ msgstr "Add one or more children"
 msgid "Thêm một người vào gia phả"
 msgstr "Add someone to the family tree"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Thêm một nhánh"
+msgstr ""
+
 #: src/components/PersonFactsCard.tsx
 msgid "Thêm mục"
 msgstr "Add entry"
@@ -20927,6 +22772,10 @@ msgstr "Add people to the family tree, then come back here to look them up."
 msgid "Thêm người vào cây rồi quay lại đây."
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Thêm người vào danh bạ"
+msgstr ""
+
 #: src/pages/clan/Events.tsx
 msgid "Thêm nhanh lễ tiết truyền thống"
 msgstr "Quickly add traditional festivals"
@@ -20940,6 +22789,10 @@ msgstr "Add resting place"
 #: src/pages/clan/Events.tsx
 msgid "Thêm sự kiện"
 msgstr "Add event"
+
+#: src/lib/pageGuide.ts
+msgid "Thêm sự kiện của dòng họ"
+msgstr ""
 
 #: src/components/EmptyTreeActions.tsx
 #: src/components/panel/PanelHost.tsx
@@ -21012,6 +22865,10 @@ msgstr "Add spouse / child"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Thêm xã/phường"
 msgstr "Add commune / ward"
+
+#: src/lib/pageGuide.ts
+msgid "Thêm, sửa, xoá người"
+msgstr ""
 
 #: src/pages/clan/DataCheck.tsx
 msgid "theo anh/chị/em {n} (lệch 2 năm mỗi thứ tự)"
@@ -21342,13 +23199,12 @@ msgstr "announcements"
 #: src/lib/adminScreens.tsx
 #: src/lib/navModel.tsx
 #: src/lib/navModel.tsx
+#: src/lib/pageGuide/general.ts
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/ThongBaoPage.tsx
 #: src/pages/AnnouncementDetail.tsx
-#: src/pages/Announcements.tsx
-#: src/pages/Changelog.tsx
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/site/postUi.tsx
@@ -21593,6 +23449,10 @@ msgstr "Collapse {0}"
 #: src/components/SectionCard.tsx
 msgid "Thu gọn {title}"
 msgstr "Collapse {title}"
+
+#: src/components/PageGuide.tsx
+msgid "Thu gọn cột hướng dẫn"
+msgstr ""
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Thu gọn cột phụ"
@@ -21938,9 +23798,29 @@ msgstr "Biography after approval"
 msgid "Tiểu sử, tên hiệu, ngày âm, nơi sinh / an táng và dấu mốc cuộc đời của người đã mất (người còn sống luôn được ẩn)."
 msgstr "Biography, aliases, lunar dates, birth / burial place and life milestones of the deceased (living people are always hidden)."
 
+#: src/lib/pageGuide/general.ts
+msgid "Tìm bài hướng dẫn theo tên hoặc theo chủ đề."
+msgstr ""
+
 #: src/pages/clan/Heritage.tsx
 msgid "Tìm bài phong tục"
 msgstr "Find a customs article"
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm bài theo từ khoá, chủ đề hoặc vùng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm bài trong Sổ tay Văn hoá"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm bài về di sản hoặc phong tục"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm bài về một phong tục"
+msgstr ""
 
 #: src/pages/clan/Board.tsx
 msgid "Tìm bài viết"
@@ -21949,6 +23829,14 @@ msgstr "Find posts"
 #: src/pages/clan/Mosaics.tsx
 msgid "Tìm bức ảnh"
 msgstr "Find mosaics"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm các chi và xem thông tin như trưởng chi hoặc nhà thờ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm các hồ sơ còn thiếu thông tin, chẳng hạn cha mẹ, năm sinh hoặc ảnh."
+msgstr ""
 
 #: src/pages/Changelog.tsx
 msgid "Tìm cập nhật"
@@ -21974,6 +23862,10 @@ msgstr "Find sites"
 msgid "Tìm công đức"
 msgstr "Find merits"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm đề xuất cần xem"
+msgstr ""
+
 #: src/pages/clan/Heritage.tsx
 #: src/pages/site/SiteHeritage.tsx
 msgid "Tìm di sản"
@@ -21996,6 +23888,7 @@ msgstr "Search contributions…"
 #: src/components/ClanSwitcher.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
+#: src/lib/pageGuide/platform.ts
 #: src/pages/Clans.tsx
 #: src/pages/InlawsConfirm.tsx
 msgid "Tìm dòng họ"
@@ -22018,9 +23911,17 @@ msgstr "Find clans by name"
 msgid "Tìm dòng họ theo tên — gõ không dấu cũng được"
 msgstr "Find clans by name — accents not required"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm dòng liên kết cần gửi."
+msgstr ""
+
 #: src/pages/clan/TimelineList.tsx
 msgid "Tìm dòng thời gian"
 msgstr "Find a timeline"
+
+#: src/lib/pageGuide.ts
+msgid "Tìm đúng dòng và kiểm tra tên, thời điểm cùng nội dung thay đổi. Nếu dòng đó có nút mũi tên cong quay lại, bấm “Khôi phục”."
+msgstr ""
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Tìm giao dịch"
@@ -22029,6 +23930,30 @@ msgstr "Find transactions"
 #: src/pages/MyFeedback.tsx
 msgid "Tìm góp ý"
 msgstr "Find feedback"
+
+#: src/lib/pageGuide.ts
+msgid "Tìm hàng có chữ “Đã chọn” phía trên danh sách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm hồ sơ trong danh sách người của Đại gia phả."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm kết nối"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm khoản thu hoặc chi"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm khung “Tính năng hiển thị” gần đầu trang."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm khung “Xuất dữ liệu”."
+msgstr ""
 
 #: src/components/GlobalSearch.tsx
 #: src/components/GlobalSearch.tsx
@@ -22052,6 +23977,10 @@ msgstr "Search, language, light / dark mode."
 msgid "Tìm kiểu màu…"
 msgstr "Find a color style…"
 
+#: src/lib/pageGuide.ts
+msgid "Tìm lại toàn cảnh"
+msgstr ""
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Tìm mẫu bối cảnh thời đại"
 msgstr "Find an era template"
@@ -22068,13 +23997,37 @@ msgstr "Find a poster background"
 msgid "Tìm mộ phần"
 msgstr "Find graves"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm một chi"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm một cơ sở"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm một ghi nhận"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm một kết nối"
+msgstr ""
+
 #: src/features/community-tree/onboarding.ts
 msgid "Tìm một người theo tên."
 msgstr "Search for a person by name."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm một tập"
+msgstr ""
+
 #: src/components/McpGuidePanel.tsx
 msgid "Tìm mục thêm máy chủ / connector MCP tuỳ chỉnh và nhập hai thông tin:"
 msgstr "Find the option to add a custom MCP server / connector and enter two things:"
+
+#: src/lib/pageGuide.ts
+msgid "Tìm ngày đẹp cho một việc"
+msgstr ""
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Tìm ngày đẹp cho việc lớn"
@@ -22112,6 +24065,10 @@ msgstr "Find an existing person (opposite gender to {0})"
 msgid "Tìm người đã có trong dòng họ"
 msgstr "Find an existing person in the clan"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm người đầu nhánh"
+msgstr ""
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Tìm người để gắn mốc"
 msgstr "Find a person to link"
@@ -22119,6 +24076,10 @@ msgstr "Find a person to link"
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Tìm người để nối"
 msgstr "Find a person to link"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm người để xem cây"
+msgstr ""
 
 #: src/pages/admin/Users.tsx
 msgid "Tìm người dùng theo tên hoặc email"
@@ -22133,6 +24094,14 @@ msgstr "Find the center person"
 #: src/features/community-tree/onboarding.ts
 msgid "Tìm người thân / cụ tổ"
 msgstr "Find a relative or ancestor"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm người thân hoặc cụ tổ"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm người theo tên hoặc xem các hồ sơ theo chi và đời."
+msgstr ""
 
 #: src/components/TreeFolderView.tsx
 msgid "Tìm người theo tên…"
@@ -22165,8 +24134,13 @@ msgstr "Search people, graves, heritage, guides, policies…"
 msgid "Tìm người, xem dòng họ của họ, chỉnh giới hạn."
 msgstr "Find people, see their clans, adjust limits."
 
+#: src/lib/pageGuide/clan.ts
 #: src/pages/site/SiteGraves.tsx
 msgid "Tìm nơi an nghỉ"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm phần “Nhập từ GEDCOM” bên dưới phần Excel."
 msgstr ""
 
 #: src/pages/clan/MemoryRooms.tsx
@@ -22181,6 +24155,10 @@ msgstr "Find customs"
 msgid "Tìm sự kiện"
 msgstr "Search events"
 
+#: src/lib/pageGuide.ts
+msgid "Tìm sự kiện và đổi cách xem"
+msgstr ""
+
 #: src/pages/site/SiteEvents.tsx
 msgid "Tìm sự kiện và ngày giỗ"
 msgstr ""
@@ -22189,6 +24167,10 @@ msgstr ""
 msgid "Tìm sự kiện, lễ tết, hoặc gõ ngày 20/11…"
 msgstr "Search events, festivals, or type a date like 20/11…"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm tài khoản"
+msgstr ""
+
 #: src/pages/admin/PodcastPage.tsx
 msgid "Tìm tập"
 msgstr "Find episodes"
@@ -22196,6 +24178,18 @@ msgstr "Find episodes"
 #: src/pages/Podcast.tsx
 msgid "Tìm tập podcast"
 msgstr "Search episodes"
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm tập theo tên hoặc nội dung, rồi mở tập nghe."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm tên bằng ô có hình kính lúp ở đầu trang."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm tên hoặc xem riêng một nhánh"
+msgstr ""
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Tìm tên…"
@@ -22363,6 +24357,10 @@ msgstr "Search by keyword…"
 msgid "Tìm thiệp"
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Tìm thiệp đã tạo và lấy đường dẫn"
+msgstr ""
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Tìm thời kỳ của ảnh"
 msgstr "Find the photo's period"
@@ -22371,6 +24369,14 @@ msgstr "Find the photo's period"
 #: src/pages/Announcements.tsx
 msgid "Tìm thông báo"
 msgstr "Find announcements"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm thông báo riêng"
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm tỉnh hoặc thành phố"
+msgstr ""
 
 #: src/components/HubView.tsx
 msgid "Tìm tính năng"
@@ -22452,13 +24458,66 @@ msgstr "Find and choose the person who represents you. An admin will confirm bef
 msgid "Tìm và chọn người trong Đại gia phả"
 msgstr "Find and select a person in the National Family Tree"
 
+#: src/lib/pageGuide/general.ts
+msgid "Tìm và đọc bài hướng dẫn"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm và đọc bài viết của dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm và đọc góp ý"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm và đọc một cập nhật"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tìm và đọc một thay đổi"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm và đọc một thông báo"
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm và đọc thông báo"
+msgstr ""
+
 #: src/lib/globalSearchStatic.ts
 msgid "Tìm và gộp hồ sơ bị nhập hai lần"
 msgstr "Find and merge records entered twice"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Tìm và kiểm tra các kết nối của dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm và mở hồ sơ"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm và mở một tập"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Tìm và mở video"
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm xã hoặc phường"
+msgstr ""
+
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tìm xã/phường"
 msgstr "Find communes / wards"
+
+#: src/lib/pageGuide.ts
+msgid "Tìm, gửi lại hoặc tạo thiệp của dòng họ."
+msgstr ""
 
 #: src/lib/navModel.tsx
 msgid "Tìm, thêm, sửa người trong họ."
@@ -22886,6 +24945,10 @@ msgstr "good"
 msgid "Tốt nghiệp"
 msgstr "Graduation"
 
+#: src/lib/pageGuide.ts
+msgid "Tra cách gọi nhau"
+msgstr ""
+
 #: src/pages/Docs.tsx
 msgid "Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được)."
 msgstr "Quickly look up how to use the app. Choose a topic below, or search by keyword (typing without accents works too)."
@@ -22908,6 +24971,18 @@ msgstr "Relationship lookup for {0}"
 #. placeholder {0}: focal.full_name
 #: src/pages/clan/Relations.tsx
 msgid "Tra cứu quan hệ của {0}."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tra cứu và quản lý tỉnh hoặc thành phố."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tra cứu và quản lý xã hoặc phường."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Tra cứu xưng hô"
 msgstr ""
 
 #: src/components/community/CommunitySharePanel.tsx
@@ -22934,6 +25009,10 @@ msgstr "Answer to: “{0}”"
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Trả lời câu khác"
 msgstr "Answer another question"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Tra nơi đặt mộ hoặc nơi gửi tro cốt."
+msgstr ""
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Trần"
@@ -22978,9 +25057,207 @@ msgstr "What the clan site shows"
 msgid "Trang này chỉ hiện thông tin công khai của người đã mất. Người còn sống chỉ hiện tên và đời, các thông tin khác được ẩn."
 msgstr "This page only shows public information of the deceased. Living people only show name and generation; everything else is hidden."
 
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này cho bạn đọc thông tin về một người trong bản chia sẻ Đại gia phả."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này cho bạn đọc trọn một thông báo của Dòng Họ Việt."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này cho bạn xem cây Đại gia phả và các hồ sơ được chia sẻ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này cho biết mức độ hoạt động và các việc đang chờ của nền tảng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này dành cho người phụ trách nối hai dòng họ qua một thành viên."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này đặt vị trí người trên hình bậc thang."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này điều chỉnh linh vật và chọn gia phả mẫu cho người mới."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này đưa bạn đến phần phù hợp với việc bạn muốn làm trong Đại gia phả."
+msgstr ""
+
+#: src/components/PageGuide.tsx
+msgid "Trang này dùng để làm gì?"
+msgstr ""
+
 #: src/components/CaptchaNotice.tsx
 msgid "Trang này được bảo vệ bởi reCAPTCHA; áp dụng"
 msgstr "This site is protected by reCAPTCHA; the Google"
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giải thích cách Dòng Họ Việt dùng dữ liệu và các quy định khi dùng dịch vụ."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giải thích một phong tục và cách thực hiện theo từng nơi hoặc gia đình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn biết gia phả còn thiếu gì và chỗ nào cần đối chiếu. Bạn cũng có thể xem lại những thay đổi đã ghi."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn chọn một người để xem tổ tiên, người thân và các đời con cháu của người đó."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giúp bạn đọc tin từ Dòng Họ Việt về tính năng mới, bảo trì và sửa lỗi."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giúp bạn gửi góp ý, báo lỗi và đọc phản hồi của người phụ trách."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn kiểm tra và cập nhật các tập lấy từ Trang Facebook."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giúp bạn tìm bài viết và video chỉ cách dùng Dòng Họ Việt."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn tìm hoặc soạn thông báo của nền tảng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn tìm lại thiệp đã tạo, lấy đường dẫn để gửi và tạo thiệp mới."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn tìm người và xem những nhánh đã được ghi vào cây gia phả chung."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn tìm tên và mở hồ sơ trong dòng họ. Tuỳ mục đang có, bạn còn có thể tra quan hệ và cách gọi nhau."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn tra các dòng họ và kiểm tra hạn mức của từng họ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp bạn tra cứu di sản và nơi an nghỉ đã được ghi lại."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này giúp bạn tra cứu phong tục, nghi lễ và tín ngưỡng ở các vùng Việt Nam."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn tra tài khoản, vai trò và giới hạn của từng người dùng."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn xem các ngày giỗ, sinh nhật và sự kiện của dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn xem các ngày giỗ, sinh nhật và sự kiện của dòng họ. Bạn cũng có thể tra ngày âm và ngày dương."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp bạn xem dòng họ theo nơi chốn và theo các mốc trong đời."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp cả họ xem lại ảnh gia đình theo phòng trưng bày hoặc theo bức ghép."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp người phụ trách chọn cách hiển thị, soạn sổ gia phả và quản lý các chi."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp người phụ trách gửi đường dẫn hoặc mã QR để người khác mở thông tin của dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp người phụ trách kiểm tra các kết nối AI trên toàn nền tảng."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp người phụ trách mời thành viên và xem ai đang có quyền vào gia phả."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp người phụ trách xem và quản lý quyền kết nối gia phả của ứng dụng AI."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này giúp thành viên theo dõi tiền quỹ và những đóng góp được ghi nhận."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này là danh sách các dòng họ. Từ đây bạn mở dòng họ của mình, xem họ khác hoặc tạo dòng họ mới."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này mở các công cụ quản trị của toàn nền tảng."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này quản lý chủ đề màu sắc và hình ảnh của nền tảng."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này quản lý tên địa phương dùng trong các ô chọn địa chỉ."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này tập hợp các tập kể chuyện ngắn để bạn mở nghe khi rảnh."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này tập hợp các tính năng bạn được dùng trong dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này tập hợp góp ý người dùng gửi cho người phụ trách."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này tập hợp những điều người thân gửi để bổ sung cho dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Trang này tập hợp tin tức và thông báo để cả họ cùng đọc."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trang này trình bày trọn một bài hướng dẫn dùng Dòng Họ Việt."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trang này vẽ các đời trong dòng họ. Bạn có thể chọn một người để xem tổ tiên hoặc con cháu của người đó."
+msgstr ""
 
 #: src/lib/tree/nameFonts.ts
 msgid "Trang nhã (Playfair)"
@@ -23053,6 +25330,23 @@ msgstr "On the family tree, the first person to add is the founding ancestor (ge
 msgid "Trên cây, bấm dấu + ở góc card — sheet thêm người mở ngay không phải rời cây."
 msgstr "On the tree, tap the + on a card's corner — the add-person sheet opens right away without leaving the tree."
 
+#: src/lib/pageGuide.ts
+msgid "Trên điện thoại, chạm vào người để làm nổi tên."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trên điện thoại, dùng một ngón kéo để dịch hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên điện thoại, vuốt một ngón để dịch hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên điện thoại, vuốt một ngón để xoay."
+msgstr ""
+
 #: src/components/community/MemoryForm.tsx
 msgid "Trên điện thoại: bấm 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ."
 msgstr "On a phone: tap 🎤 on the keyboard and speak — it turns into text automatically."
@@ -23060,6 +25354,31 @@ msgstr "On a phone: tap 🎤 on the keyboard and speak — it turns into text au
 #: src/pages/Account.tsx
 msgid "Trên iOS, để nhận thông báo đẩy, cần"
 msgstr "On iOS, to receive push notifications you need to"
+
+#: src/lib/pageGuide/general.ts
+msgid "Trên màn hình rộng, bấm tên một bài ở cột mục lục bên trái để mở bài đó. Trên điện thoại, bấm chữ “Hướng dẫn” phía trên tiêu đề để về danh sách bài."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên máy tính, bấm “Tải hình” có mũi tên xuống, bên phải ô chọn người. Trên điện thoại, mở “Tuỳ chọn” rồi tìm nút này dưới “Hình ảnh”. Hình sẽ được lưu về máy."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên máy tính, giữ chuột trái rồi kéo để dịch hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên máy tính, giữ chuột trái rồi kéo để xoay."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+#: src/lib/pageGuide/platform.ts
+msgid "Trên máy tính, giữ chuột trái và kéo để dịch hình."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trên máy tính, rê chuột lên người trong hình để làm nổi tên."
+msgstr ""
 
 #: src/lib/tipCatalogue.ts
 msgid "Trên trang cây, bấm 'Chia sẻ' để tạo link người trong họ xem được."
@@ -23126,6 +25445,10 @@ msgstr "This browser doesn't support push notifications. Use Export calendar (.i
 msgid "Trợ giúp"
 msgstr "Help"
 
+#: src/lib/pageGuide/general.ts
+msgid "Trở về bài viết hướng dẫn"
+msgstr ""
+
 #: src/lib/timeline/templates.ts
 msgid "Trở về quê cũ"
 msgstr "Returning to the home village"
@@ -23133,6 +25456,14 @@ msgstr "Returning to the home village"
 #: src/components/TreeFolderView.tsx
 msgid "trở xuống"
 msgstr "and below"
+
+#: src/lib/pageGuide.ts
+msgid "Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trong “Lịch tháng”, bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng."
+msgstr ""
 
 #. placeholder {0}: s.lifespanKnown
 #: src/pages/clan/DataCheck.tsx
@@ -23155,6 +25486,10 @@ msgstr "For 7 days they can view the tree with adding and reporting disabled. Yo
 msgid "Trong bài này"
 msgstr "In this article"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Trong các lựa chọn phía trên dấu cộng “Thêm”, bấm “Mời người thân góp” có hình máy bay giấy để mở khung mời."
+msgstr ""
+
 #. placeholder {0}: s.multipleWives
 #: src/pages/clan/DataCheck.tsx
 msgid "Trong đó nam có từ 2 vợ: {0}"
@@ -23169,8 +25504,32 @@ msgstr "Bronze drum"
 msgid "Trong gia phả, {0} có mấy người con?"
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Trong khung “Lọc nhật ký”, chọn đối tượng hoặc hành động, chẳng hạn “Người” hoặc “Sửa”."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Trong khung giữa trang, bấm ô có kính lúp “Tìm người thân / cụ tổ”, rồi bấm “Tiếp” ở cuối khung."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Trong khung sửa, chọn việc bạn muốn làm."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trong khung vừa mở, đánh dấu ô cạnh dòng biểu đồ quạt tổ tiên hoặc con cháu nếu muốn in kèm."
+msgstr ""
+
 #: src/pages/clan/People.tsx
 msgid "Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trong phần “Chọn hai người”, bấm ô có hình người cạnh số 1."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Trong phần “Dữ liệu cần xem lại”, bấm “Gộp người trùng”."
 msgstr ""
 
 #: src/components/tree/CardCapNote.tsx
@@ -23683,6 +26042,10 @@ msgstr "Gold"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Vàng đồng"
 msgstr "Bronze gold"
+
+#: src/lib/pageGuide/clan.ts
+msgid "Vào một phòng xem ảnh"
+msgstr ""
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Vào phòng"
@@ -24267,6 +26630,7 @@ msgstr "Video won't play? Watch on Facebook"
 msgid "Video nên dùng <0>link .mp4 trực tiếp</0> (chuột phải video đang phát → “Copy video address”). Link trang chia sẻ có thể không hiện trên tường."
 msgstr "For video, use a <0>direct .mp4 link</0> (right-click the playing video → “Copy video address”). A share page link may not appear on the wall."
 
+#: src/lib/pageGuide.ts
 #: src/lib/pageTitle.ts
 #: src/pages/clan/Todo.tsx
 #: src/pages/clan/Todo.tsx
@@ -24299,6 +26663,10 @@ msgstr "Ancestor, 8 generations up"
 msgid "Viết bài"
 msgstr "Write a post"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Viết bài vào ô “Nội dung”. Nếu mở nhầm, bấm “Huỷ” ở cuối khung."
+msgstr ""
+
 #: src/pages/clan/BoardPostDetail.tsx
 msgid "Viết bình luận…"
 msgstr "Write a comment…"
@@ -24306,6 +26674,10 @@ msgstr "Write a comment…"
 #: src/components/community/MemoryForm.tsx
 msgid "Viết câu trả lời bên dưới. Trên điện thoại: bấm biểu tượng 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ."
 msgstr "Write the answer below. On a phone: tap 🎤 on the keyboard and speak — it turns into text automatically."
+
+#: src/lib/pageGuide/general.ts
+msgid "Viết lại phần cần sửa. Kiểm tra nội dung rồi bấm “Lưu”."
+msgstr ""
 
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Viết tắt tên"
@@ -24390,6 +26762,10 @@ msgstr "Spouse"
 #: src/components/QuickAddSheet.tsx
 msgid "Với {0}"
 msgstr "With {0}"
+
+#: src/lib/pageGuide/general.ts
+msgid "Với góp ý còn chờ xem, bấm nút hình bút “Sửa” ở cuối khung."
+msgstr ""
 
 #: src/pages/clan/DataCheck.tsx
 msgid "Với người chưa có năm sinh, suy ra từ người thân đã biết năm: hai anh em liền nhau cách khoảng 2 năm, cha và con trưởng cách khoảng 25 năm. Chỉ là ước chừng, khi áp dụng sẽ ghi dấu \"khoảng\"."
@@ -24591,6 +26967,10 @@ msgstr "View {0} graves at this site →"
 msgid "Xem & góp ý"
 msgstr "View & suggest"
 
+#: src/lib/pageGuide.ts
+msgid "Xem ai đã thay đổi dữ liệu của dòng họ và thay đổi vào lúc nào."
+msgstr ""
+
 #: src/components/RecentActivityPanel.tsx
 msgid "Xem ai vừa thêm hoặc sửa thông tin trong gia phả."
 msgstr ""
@@ -24637,6 +27017,10 @@ msgstr ""
 msgid "Xem ảnh, chuyện kể, lời ghi âm và đề nghị sửa thông tin người thân mới gửi."
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Xem bài chờ duyệt"
+msgstr ""
+
 #: src/components/BoardPostForm.tsx
 msgid "Xem bình luận →"
 msgstr "View comments →"
@@ -24648,6 +27032,42 @@ msgstr "View the mosaic →"
 #: src/components/TreeFolderView.tsx
 msgid "Xem cả cây"
 msgstr "View the whole tree"
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem các cập nhật đã công bố về tính năng, sửa lỗi và bảo trì."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem các đoạn phim ngắn chỉ từng thao tác."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem các đời hiện trên hình. Ở chỗ có hai lựa chọn, bấm “Bên nội” hoặc “Bên ngoại” để xem tiếp theo cha hoặc mẹ."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem các dòng họ đã nối"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem các liên kết đã được xác nhận."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem các mốc của cả họ hoặc của từng người."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Xem các nhánh nối vào cây chung hoặc xem cây quanh một người."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem các thẻ tên nối với nhau bằng đường chỉ quan hệ gia đình."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem các tính năng đang bật"
+msgstr ""
 
 #: src/components/ReminderCard.tsx
 msgid "Xem cách để máy này nhắc ngày giỗ ông bà, tổ tiên."
@@ -24665,6 +27085,10 @@ msgstr "View tree"
 msgid "Xem cây + đề xuất bổ sung (bạn duyệt mới vào cây). An toàn nhất."
 msgstr "View the tree + suggest additions (you approve before they enter the tree). The safest option."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Xem cây chung"
+msgstr ""
+
 #: src/lib/nextSteps.ts
 #: src/pages/KhoeCard.tsx
 #: src/pages/KhoeCard.tsx
@@ -24673,6 +27097,10 @@ msgstr "View the tree + suggest additions (you approve before they enter the tre
 #: src/pages/site/TetSections.tsx
 msgid "Xem cây gia phả"
 msgstr "Explore the family tree"
+
+#: src/features/community-tree/CommunityShareRoot.tsx
+msgid "Xem cây gia phả chung và các hồ sơ được chia sẻ."
+msgstr ""
 
 #: src/lib/pageTitle.ts
 msgid "Xem cây gia phả công khai của dòng họ: các đời, ngày giỗ và thông tin thành viên."
@@ -24738,6 +27166,10 @@ msgstr ""
 msgid "Xem con cháu theo từng đời và biết cha mẹ của từng người."
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Xem con cháu, mộ phần hoặc di sản theo tỉnh thành."
+msgstr ""
+
 #: src/pages/Clans.tsx
 msgid "Xem cộng đồng"
 msgstr "Browse the community"
@@ -24754,6 +27186,14 @@ msgstr "View the People list"
 msgid "Xem danh sách các nhánh"
 msgstr "Browse the branches"
 
+#: src/lib/pageGuide/clan.ts
+msgid "Xem đề nghị đã gửi hoặc nhận mà còn chờ xử lý."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem đề nghị đang chờ"
+msgstr ""
+
 #: src/pages/clan/Settings.tsx
 msgid "Xem dòng họ được thêm tối đa bao nhiêu người và bao nhiêu tài khoản."
 msgstr ""
@@ -24761,6 +27201,18 @@ msgstr ""
 #: src/components/TimelineOverviewCard.tsx
 msgid "Xem dòng thời gian"
 msgstr "View timeline"
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem dữ liệu nào được thu thập, dùng vào việc gì và bạn có những quyền gì."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem đường từ người đại diện của bạn lên các đời tổ tiên."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem đường về Thuỷ tổ"
+msgstr ""
 
 #: src/components/ShareTreeButton.tsx
 msgid "Xem gia phả họ {clanName} (link chỉ-đọc):"
@@ -24785,6 +27237,14 @@ msgstr ""
 
 #: src/pages/site/SiteEventView.tsx
 msgid "Xem hồ sơ người được giỗ"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem hoặc gửi câu chuyện, ảnh cũ và ghi âm."
+msgstr ""
+
+#: src/components/PageGuide.tsx
+msgid "Xem hướng dẫn"
 msgstr ""
 
 #. placeholder {0}: formatDuration(tutorial.duration)
@@ -24812,6 +27272,10 @@ msgstr ""
 msgid "Xem kết quả đố vui của bạn tuần này."
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Xem khung “Giỗ sắp tới” ở đầu mục để biết ngày giỗ trong 30 ngày tới. Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp bên dưới khung."
+msgstr ""
+
 #: src/lib/navModel.tsx
 msgid "Xem lại hướng dẫn"
 msgstr "View the guide again"
@@ -24819,6 +27283,10 @@ msgstr "View the guide again"
 #: src/pages/site/SiteHome.tsx
 msgid "Xem lịch"
 msgstr "View calendar"
+
+#: src/lib/pageGuide.ts
+msgid "Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc."
+msgstr ""
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, và tìm ngày đẹp cho việc lớn."
@@ -24832,6 +27300,22 @@ msgstr "View memorial calendar"
 msgid "Xem mẹ và các đời bên cha, cùng năm sinh, năm mất và quê quán."
 msgstr ""
 
+#: src/lib/pageGuide/platform.ts
+msgid "Xem một chủ đề"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem một tỉnh"
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem mức độ của tin trên tiêu đề và ngày đăng bên dưới tiêu đề."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Xem năm sinh, năm mất và nguồn nếu có."
+msgstr ""
+
 #: src/components/UpcomingEventRow.tsx
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày →"
@@ -24839,6 +27323,10 @@ msgstr "See the day →"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Xem ngày âm, ngày dương và các dịp trong ngày."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem ngày giỗ, sinh nhật và các sự kiện của dòng họ."
 msgstr ""
 
 #: src/components/TodayHubCard.tsx
@@ -24887,6 +27375,14 @@ msgstr ""
 msgid "Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào."
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Xem người thân của một người"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem người thân của một người, từ các đời tổ tiên đến các đời con cháu."
+msgstr ""
+
 #: src/components/MapOverviewCard.tsx
 msgid "Xem người trong họ sống ở những tỉnh nào."
 msgstr ""
@@ -24920,8 +27416,28 @@ msgstr ""
 msgid "Xem những ngày giỗ trong 30 ngày tới."
 msgstr ""
 
+#: src/lib/pageGuide/platform.ts
+msgid "Xem những người đứng đầu các nhánh chưa rõ cha mẹ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Xem những thay đổi gần đây trên cây chung."
+msgstr ""
+
 #: src/pages/clan/MapStats.tsx
 msgid "Xem những tỉnh có nhiều {unit} nhất và số lượng ở từng tỉnh."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Xem nội dung được báo cáo hoặc bị ẩn đang chờ xử lý."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem nội dung, ngày đăng và hạn của thông báo nếu có."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem quyền của một thành viên"
 msgstr ""
 
 #. placeholder {0}: person.name
@@ -24933,12 +27449,28 @@ msgstr "View only the branch of {0}"
 msgid "Xem riêng nhánh này trở xuống"
 msgstr "View only this branch and below"
 
+#: src/lib/pageGuide.ts
+msgid "Xem rõ tên hoặc lưu hình"
+msgstr ""
+
 #: src/pages/clan/GoodDays.tsx
 msgid "Xem sao này hợp với việc gì và nên tránh việc gì."
 msgstr ""
 
 #: src/pages/clan/MapStats.tsx
 msgid "Xem số {unit} ở miền Bắc, miền Trung và miền Nam."
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem số dư và từng khoản thu, chi."
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem số liệu của dòng họ và tìm những thông tin có thể đã ghi nhầm."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Xem số liệu mới"
 msgstr ""
 
 #: src/components/ClanStatsPanel.tsx
@@ -25000,6 +27532,10 @@ msgstr ""
 msgid "Xem tên, năm sinh, năm mất và quê quán của vợ hoặc chồng."
 msgstr ""
 
+#: src/lib/pageGuide/clan.ts
+msgid "Xem thành viên và mời người mới."
+msgstr ""
+
 #: src/components/BioText.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/home/WhatsNewCard.tsx
@@ -25019,6 +27555,14 @@ msgstr "View {0} more pairs"
 msgid "Xem thêm {0} sự kiện →"
 msgstr "View {0} more events →"
 
+#: src/lib/pageGuide.ts
+msgid "Xem theo chi, theo đời hoặc đổi cách trình bày"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem theo ngày hoặc theo tháng"
+msgstr ""
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Xem thông báo trên Đại gia phả"
 msgstr "View the notice on the National Family Tree"
@@ -25031,9 +27575,25 @@ msgstr ""
 msgid "Xem thông tin"
 msgstr "View details"
 
+#: src/lib/pageGuide.ts
+msgid "Xem thông tin còn thiếu"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xem thông tin một người"
+msgstr ""
+
+#: src/lib/pageGuide/clan.ts
+msgid "Xem thông tin về nghĩa trang, chùa và các nơi an táng đã ghi."
+msgstr ""
+
 #: src/lib/pageTitle.ts
 msgid "Xem thử gia phả mẫu"
 msgstr "Try the sample family tree"
+
+#: src/lib/pageGuide.ts
+msgid "Xem tổ tiên hoặc con cháu theo từng vòng quanh một người."
+msgstr ""
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem toàn bộ lịch →"
@@ -25066,6 +27626,10 @@ msgstr "View the updated person's page →"
 msgid "Xem trang người liên quan →"
 msgstr "View the related person's page →"
 
+#: src/lib/pageGuide/general.ts
+msgid "Xem trạng thái và đọc phản hồi"
+msgstr ""
+
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePerson.tsx
@@ -25076,13 +27640,26 @@ msgstr "View on the tree"
 msgid "Xem trong gia phả"
 msgstr ""
 
+#: src/lib/pageGuide.ts
+msgid "Xem từng đời tổ tiên hoặc con cháu trên hình bậc thang."
+msgstr ""
+
 #: src/components/HistoricalPersonSections.tsx
 msgid "Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ nuôi nếu có."
+msgstr ""
+
+#: src/lib/pageGuide/general.ts
+msgid "Xem và đánh dấu các tin chưa đọc"
 msgstr ""
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."
 msgstr "View and explore the tree across generations."
+
+#. placeholder {0}: formatDuration(tutorial.duration)
+#: src/components/PageGuide.tsx
+msgid "Xem video hướng dẫn {0}"
+msgstr ""
 
 #: src/lib/tipCatalogue.ts
 msgid "Xem việc"
@@ -25422,6 +27999,14 @@ msgstr "Delete video"
 msgid "Xoá vĩnh viễn {0}?"
 msgstr "Permanently delete {0}?"
 
+#: src/lib/pageGuide.ts
+msgid "Xoay cây và nhìn gần hơn"
+msgstr ""
+
+#: src/lib/pageGuide.ts
+msgid "Xoay hình cây để xem các nhánh từ nhiều phía."
+msgstr ""
+
 #. placeholder {0}: Math.round((editModel.rotY * 180) / Math.PI)
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xoay hướng: {0}°"
@@ -25444,6 +28029,10 @@ msgstr "Review reports"
 #: src/pages/admin/Feedback.tsx
 msgid "Xử lý góp ý"
 msgstr "Handle feedback"
+
+#: src/lib/pageGuide.ts
+msgid "Xử lý hai hồ sơ ghi cùng một người"
+msgstr ""
 
 #: src/pages/site/TetSections.tsx
 #: src/pages/site/TetSections.tsx

@@ -3,6 +3,9 @@ import { useMemo, useState } from "react";
 
 import { AnnouncementPanel } from "@/components/AnnouncementPanel";
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { announcementGuideTabs } from "@/lib/pageGuide/general";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { FeedRow, TONE_TEXT } from "@/components/FeedRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip, type ChipTone } from "@/components/Chip";
@@ -108,10 +111,12 @@ export default function Announcements() {
   const paging = useClientPaging(filtered, 20);
   const filtering = !!search.trim() || !!levelFilter || unreadOnly;
 
+  const tabs = announcementGuideTabs();
+
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-4xl py-6 px-4 space-y-3">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         <Breadcrumb
           items={[
             { label: t`Dòng họ`, to: "/clans" },
@@ -123,14 +128,19 @@ export default function Announcements() {
           icon={<IconBell className="h-7 w-7" />}
           title={t`Thông báo & cập nhật`}
           description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
+          helpLink={
+            <PageGuide
+              page="thong-bao-cap-nhat"
+              tab="announcements"
+              tabs={tabs}
+              options={{ isMember: !!user }}
+            />
+          }
         />
 
         <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
-          tabs={[
-            { to: "/announcements", label: t`Thông báo` },
-            { to: "/changelog", label: t`Có gì mới` },
-          ]}
+          tabs={tabs}
         >
           <p className="text-sm text-muted-foreground">{t`Tính năng mới, bảo trì, sửa lỗi quan trọng.`}</p>
 

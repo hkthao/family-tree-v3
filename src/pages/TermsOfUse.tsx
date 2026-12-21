@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
+import { PageGuide } from "@/components/PageGuide";
+import { legalGuideTabs } from "@/lib/pageGuide/general";
+import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { IconLock } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
@@ -20,21 +23,21 @@ const UPDATED = "16/12/2026";
 export default function TermsOfUse() {
   usePageTitle("Điều khoản sử dụng");
 
+  const tabs = legalGuideTabs();
+
   return (
-    <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="container max-w-3xl space-y-6 px-4 py-6">
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`container max-w-3xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader
           icon={<IconLock className="h-7 w-7" />}
           title="Chính sách & điều khoản"
           description="Dữ liệu của bạn được dùng ra sao và quy định khi dùng Dòng Họ Việt."
+          helpLink={<PageGuide page="chinh-sach-dieu-khoan" tab="terms" tabs={tabs} />}
         />
         <RouteTabs
           ariaLabel="Chính sách và điều khoản"
-          tabs={[
-            { to: "/chinh-sach-rieng-tu", label: "Chính sách riêng tư" },
-            { to: "/dieu-khoan-su-dung", label: "Điều khoản sử dụng" },
-          ]}
+          tabs={tabs}
         >
           <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Áp dụng cho Dòng Họ Việt.`}</p>
 

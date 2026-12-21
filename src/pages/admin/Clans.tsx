@@ -30,8 +30,10 @@ import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, useSearchBox } from "@/hooks/useClientPaging";
 import {
   listAllClans,
+  listClanManagers,
   updateClanLimits,
   type AdminClanRow,
+  type ClanManager,
 } from "@/lib/queries/admin";
 import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
@@ -66,6 +68,12 @@ export function ClansTab() {
     );
   }, [clans, q, visibility]);
   const paging = useClientPaging(filtered, 20);
+  const pageIds = paging.paged.map((c) => c.id);
+  const { data: managers } = useQuery({
+    queryKey: [...queryKeys.adminClans(), "managers", pageIds],
+    queryFn: () => listClanManagers(pageIds),
+    enabled: pageIds.length > 0,
+  });
 
   return (
     <div className="space-y-3">
@@ -127,7 +135,7 @@ export function ClansTab() {
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {paging.paged.map((c) => (
-            <ClanRow key={c.id} clan={c} onOpen={() => setPanel({ mode: "view", clan: c })} />
+            <ClanRow key={c.id} clan={c} managers={managers ? (managers[c.id] ?? []) : undefined} onOpen={() => setPanel({ mode: "view", clan: c })} />
           ))}
         </ul>
       )}
@@ -156,6 +164,7 @@ export function ClansTab() {
           <ClanForm
             key={`${panel.mode}-${panel.clan.id}`}
             clan={panel.clan}
+            managers={managers ? (managers[panel.clan.id] ?? []) : undefined}
             readOnly={panel.mode === "view"}
             onEdit={() => setPanel({ mode: "edit", clan: panel.clan })}
             onCancel={() =>
@@ -172,8 +181,20 @@ export function ClansTab() {
   );
 }
 
+const managerLabel = (m: ClanManager) =>
+  [m.name, m.email].filter(Boolean).join(" · ") || t`(chưa có tên)`;
+
 /** Số → ô nhập. `null` (chưa đặt) và `undefined` (dữ liệu cũ) đều thành rỗng. */
-function ClanRow({ clan, onOpen }: { clan: AdminClanRow; onOpen: () => void }) {
+function ClanRow({
+  clan,
+  managers,
+  onOpen,
+}: {
+  clan: AdminClanRow;
+  /** undefined = đang tải. */
+  managers?: ClanManager[];
+  onOpen: () => void;
+}) {
   const isPublic = clan.visibility === "public";
   return (
     <li>
@@ -186,6 +207,18 @@ function ClanRow({ clan, onOpen }: { clan: AdminClanRow; onOpen: () => void }) {
           <p className="truncate font-medium">{clan.name}</p>
           {clan.description && (
             <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{clan.description}</p>
+          )}
+          {managers && (
+            <p className="mt-0.5 flex items-start gap-1.5 text-sm">
+              <IconUser className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 break-words">
+                {managers.length === 0
+                  ? t`Chưa có người quản trị`
+                  : managers.length === 1
+                    ? managerLabel(managers[0])
+                    : t`${managerLabel(managers[0])} và ${managers.length - 1} người nữa`}
+              </span>
+            </p>
           )}
           <RecordDates
             createdAt={clan.created_at}
@@ -208,12 +241,14 @@ function ClanRow({ clan, onOpen }: { clan: AdminClanRow; onOpen: () => void }) {
 
 function ClanForm({
   clan,
+  managers,
   readOnly,
   onEdit,
   onCancel,
   onSaved,
 }: {
   clan: AdminClanRow;
+  managers?: ClanManager[];
   readOnly: boolean;
   onEdit: () => void;
   onCancel: () => void;
@@ -259,6 +294,21 @@ function ClanForm({
           <div className="space-y-1.5">
             <Label htmlFor="c-desc">{t`Mô tả`}</Label>
             <Textarea id="c-desc" value={clan.description} readOnly />
+          </div>
+        )}
+
+        {managers && (
+          <div className="space-y-1.5">
+            <p className="text-sm font-medium">{t`Người quản trị`}</p>
+            {managers.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t`Chưa có người quản trị`}</p>
+            ) : (
+              <ul className="space-y-1 text-sm">
+                {managers.map((m) => (
+                  <li key={m.user_id} className="break-words">{managerLabel(m)}</li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
