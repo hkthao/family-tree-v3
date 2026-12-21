@@ -12,9 +12,15 @@ faq:
   - q: Tệp GEDCOM có ghi đè người đã có không?
     a: Mặc định bỏ qua hồ sơ trùng mã định danh. Bạn có thể chọn điền ô trống hoặc cập nhật theo tệp.
 images:
-  - file: app-nhapxuat.webp
-    alt: "Mục Nhập / xuất dữ liệu"
-    caption: "Mục Nhập / xuất dữ liệu (dòng họ mẫu)."
+  - file: app-them.webp
+    alt: "Màn hình Thêm người: điền họ tên, giới tính, ngày sinh"
+    caption: "Màn hình Thêm người: điền họ tên, giới tính, ngày sinh (dòng họ mẫu)."
+    credit: "Dòng Họ Việt"
+    w: 794
+    h: 704
+  - file: app-dulieu-nhap.webp
+    alt: "Mục Nhập / xuất: chọn tệp Excel hoặc GEDCOM"
+    caption: "Mục Nhập / xuất: chọn tệp Excel hoặc GEDCOM (dòng họ mẫu)."
     credit: "Dòng Họ Việt"
     w: 794
     h: 704
@@ -24,15 +30,17 @@ images:
 
 ## Với sổ giấy, chép theo từng nhánh
 
-<figure><img src="/assets/le-hoi/app-nhapxuat.webp" alt="Mục Nhập / xuất dữ liệu" width="794" height="704" loading="lazy" /><figcaption>Mục Nhập / xuất dữ liệu (dòng họ mẫu).</figcaption></figure>
-
 Đánh dấu trang bắt đầu của một chi, rồi chép mỗi người vào một dòng nếu bạn dùng bảng mẫu. Với vài hồ sơ đầu, bạn cũng có thể thêm trực tiếp trên cây. Hãy để riêng những chỗ chữ mờ hoặc có hai cách đọc. Sau khi hỏi lại người giữ sổ, bạn mới điền các chỗ đó. Quy trình này cần người đọc và đối chiếu bản giấy.
+
+<figure><img src="/assets/le-hoi/app-them.webp" alt="Màn hình Thêm người: điền họ tên, giới tính, ngày sinh" width="794" height="704" loading="lazy" /><figcaption>Màn hình Thêm người: điền họ tên, giới tính, ngày sinh (dòng họ mẫu).</figcaption></figure>
 
 Nếu sổ có cả lịch sử dòng họ và cây, bạn có thể làm cây trước. Chọn những thông tin đủ để nhận ra một người và nối đúng quan hệ. Giữ bản giấy hoặc bản chụp để tra lại câu chuyện, ảnh và cách ghi ngày trên bản gốc.
 
 ## Với Excel hoặc CSV, dùng đúng mẫu
 
 Mở **Dữ liệu**, vào tab **Nhập / xuất** rồi chọn **Nhập từ Excel**. Tải file mẫu trước khi chuyển dữ liệu sang. Màn hình hướng dẫn dùng tệp `.xlsx` hoặc `.csv`. Hai cột bắt buộc là **Họ tên** và **Giới tính**. Các cột nối cha, mẹ và vợ hoặc chồng dùng mã ID do bạn đặt. Bạn nên kiểm tra mã ở cột quan hệ có trỏ đúng dòng hay chưa, nhất là khi trong họ có nhiều người trùng tên.
+
+<figure><img src="/assets/le-hoi/app-dulieu-nhap.webp" alt="Mục Nhập / xuất: chọn tệp Excel hoặc GEDCOM" width="794" height="704" loading="lazy" /><figcaption>Mục Nhập / xuất: chọn tệp Excel hoặc GEDCOM (dòng họ mẫu).</figcaption></figure>
 
 Xem lỗi và cảnh báo trên màn hình trước khi xác nhận. Nếu bảng có ảnh hoặc ngày âm, hãy giữ lại bản gốc và lập danh sách những mục cần bổ sung. Mẫu nhập Excel dùng các cột được liệt kê trên màn hình và không có cột ảnh hay ngày âm. Kiểm tra lại cây ngay sau khi nhập để còn dễ tìm dòng cần sửa trong bảng.
 

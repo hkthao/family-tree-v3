@@ -1,9 +1,9 @@
 ---
-status: needs_review
+status: published
 title: "Hội Đổ Giàn An Thái: Lệ xưa dịp rằm tháng Bảy"
 short: "Hội Đổ Giàn An Thái"
 description: "Hội Đổ Giàn An Thái ở phường Bình Định, Gia Lai, gắn với rằm tháng Bảy âm lịch. Đọc về giàn cúng, các võ đường và tình trạng phục dựng hội xưa."
-updated: 2026-12-21
+updated: 2026-12-22
 category: le_hoi
 tags: ["tỉnh Gia Lai","Tháng 7 âm lịch"]
 aliases: ["Lễ hội Đổ giàn An Thái"]
@@ -35,6 +35,8 @@ related: ["le-vu-lan","le-hoi-quang-trung"]
 sources:
   - name: "Thanh Niên, Đổ Giàn và tinh thần thượng võ"
     url: "https://thanhnien.vn/do-gian-le-hoi-ton-vinh-tinh-than-thuong-vo-185250106175403227.htm"
+  - name: "Tuổi Trẻ (theo Nhân Dân), Khôi phục Hội đổ giàn An Thái"
+    url: "https://tuoitre.vn/khoi-phuc-hoi-do-gian-an-thai-124183.htm"
   - name: "Báo Gia Lai, Tọa đàm khoa học khôi phục lễ hội"
     url: "https://baogialai.com.vn/toa-dam-khoa-hoc-khoi-phuc-le-hoi-do-gian-an-thai-post347064.html"
   - name: "Cổng Thông tin điện tử Chính phủ, Nghị quyết 1664/NQ-UBTVQH15"
@@ -54,9 +56,9 @@ Tên hội còn được dùng khi người An Thái kể về thời thịnh c�
 ## Thời gian và địa điểm
 
 **Ngày rằm tháng Bảy âm lịch là mốc theo lệ xưa.**
-Lần tái hiện năm 2005 được tổ chức từ ngày 14 đến 16 tháng Bảy. Nguồn ghi chép về chu kỳ hội xưa có cách diễn đạt khác nhau. Hiện cần có công bố của địa phương để xác nhận năm nào tổ chức lại và chương trình gồm những gì.
+Lần tái hiện năm 2005 được tổ chức từ ngày 14 đến 16 tháng Bảy. Hiện cần có công bố của địa phương để xác nhận năm nào tổ chức lại và chương trình gồm những gì.
 
-Không gian hội gắn với làng An Thái và Ngũ bang hội quán, thường được nhắc cùng tên chùa Bà. Trước sắp xếp năm 2025, An Thái thuộc xã Nhơn Phúc, thị xã An Nhơn, tỉnh Bình Định. Khu vực này hiện thuộc phường Bình Định, tỉnh Gia Lai.
+Không gian hội gắn với làng An Thái và Ngũ bang hội quán. Trước sắp xếp năm 2025, An Thái thuộc xã Nhơn Phúc, thị xã An Nhơn, tỉnh Bình Định. Khu vực này hiện thuộc phường Bình Định, tỉnh Gia Lai.
 
 ## Nguồn gốc và truyền thuyết
 
@@ -77,7 +79,7 @@ Các tài liệu còn nhắc đến những cộ đất được chưng bày và
 **Cuộc tranh lộc ở giàn đã để lại dấu ấn đậm trong lời kể.**
 Tư liệu về hội xưa nhắc một giàn bày lễ vật, nơi người của các võ đường tìm cách giành phần lộc. Bài viết trên Thanh Niên ghi ký ức về những đoàn võ từ nhiều vùng tới dự. Với người xem thời đó, cuộc hội cũng là dịp gặp các môn phái ngoài làng.
 
-Hát bội và múa lân xuất hiện trong các mô tả về hội. Các hình thức trình diễn nếu phục dựng sẽ cần theo chương trình cụ thể của địa phương. Khách tới An Thái có thể hỏi về ký ức hội trước khi tìm buổi biểu diễn.
+Hát bội và múa lân xuất hiện trong các mô tả về hội. Theo bài tường thuật đăng trên Tuổi Trẻ năm 2006, màn tranh lộc trong lần tái hiện năm 2005 được sắp đặt trước cho các võ đường tham gia. Các hình thức trình diễn nếu phục dựng sẽ cần theo chương trình cụ thể của địa phương. Khách tới An Thái có thể hỏi về ký ức hội trước khi tìm buổi biểu diễn.
 
 ## Kinh nghiệm đi hội
 
@@ -89,4 +91,4 @@ Hát bội và múa lân xuất hiện trong các mô tả về hội. Các hìn
 ## Có thể bạn chưa biết
 
 **Một cuộc tọa đàm năm 2024 tập hợp các hướng phục dựng hội.**
-Những người dự bàn cả nghi lễ, tinh thần thượng võ lẫn cách tổ chức phù hợp với đời sống hiện nay. Báo địa phương ghi nhận hội chưa được duy trì từ lần tái hiện năm 2005 đến thời điểm tọa đàm. Báo Thanh Niên đầu năm 2025 đưa tin về dự định phục dựng giữa năm. Chưa có xác nhận việc tổ chức theo dự định đó trong các nguồn đối chiếu.
+Những người dự bàn cả nghi lễ, tinh thần thượng võ lẫn cách tổ chức phù hợp với đời sống hiện nay. Báo địa phương ghi nhận hội chưa được duy trì từ lần tái hiện năm 2005 đến thời điểm tọa đàm. Các nguồn đối chiếu chưa xác nhận lịch tổ chức định kỳ hiện nay.

@@ -1,15 +1,16 @@
 ---
-status: "needs_review"
+status: published
 title: "Hội mừng măng mọc của người Khơ Mú: Dịp đầu xuân"
 short: "Hội mừng măng mọc"
 description: "Hội mừng măng mọc của người Khơ Mú ở Nghĩa Sơn cũ gắn với mùa măng vầu đầu xuân, cây quấn hoa và điệu múa tăng bu. Lịch mở hội hiện cần hỏi địa phương."
-updated: "2026-12-21"
+updated: 2026-12-22
 category: "le_hoi"
 tags:
   - "Tây Bắc"
   - "Hội mừng măng mọc"
 aliases:
-  - "hội mừng măng mọc"
+  - "Hội mừng mùa măng mọc"
+  - "Lễ hội Mùa măng mọc"
 regions:
   - "Tây Bắc"
 lunar_month: null
@@ -18,21 +19,21 @@ reliability: 3
 minutes: 5
 when: "Đầu xuân theo dấu măng vầu mọc tại Nghĩa Sơn cũ"
 where: "Vùng Nghĩa Sơn cũ, nay thuộc phường Nghĩa Lộ, tỉnh Lào Cai (trước thuộc huyện Văn Chấn, tỉnh Yên Bái)"
-lead: "<strong>Hội mừng măng mọc của người Khơ Mú ở vùng Nghĩa Sơn cũ, nay thuộc phường Nghĩa Lộ, Lào Cai, gắn với lúc măng vầu mọc đầu xuân để tạ ơn và cầu mùa.</strong> Tư liệu kể về cây quấn hoa có giỏ hạt và hình đan bằng tre nứa. Tiếng ống tre gõ sàn mở đầu phần múa."
+lead: "<strong>Hội mừng măng mọc của người Khơ Mú ở vùng Nghĩa Sơn cũ, nay thuộc phường Nghĩa Lộ, Lào Cai, gắn với lúc măng vầu mọc đầu xuân để tạ ơn và cầu mùa.</strong> Tư liệu kể về cây quấn hoa có giỏ hạt và hình đan bằng tre nứa. Phần hội có những điệu múa ống quanh cây."
 infobox:
   - label: "Thời gian"
     value: "Đầu xuân theo dấu măng vầu mọc tại Nghĩa Sơn cũ"
   - label: "Địa điểm"
     value: "Vùng Nghĩa Sơn cũ, nay thuộc phường Nghĩa Lộ, tỉnh Lào Cai (trước thuộc huyện Văn Chấn, tỉnh Yên Bái)"
-  - label: "Thờ"
-    value: "Các vị thần được cộng đồng tôn thờ"
+  - label: "Ý nghĩa"
+    value: "Tạ ơn và mong một mùa làm ăn thuận lợi"
   - label: "Hoạt động chính"
-    value: "Nghi lễ quanh cây quấn hoa và múa tăng bu theo tư liệu"
+    value: "Nghi lễ quanh cây quấn hoa và múa ống"
 faq:
   - q: "Có giờ khai hội cố định không?"
     a: "Tư liệu về Nghĩa Sơn cũ gắn hội với đầu xuân và lúc măng mọc. Cần hỏi địa phương về kỳ tổ chức hiện nay."
   - q: "Cây quấn hoa là gì?"
-    a: "Là cây đặt ở trung tâm lễ, có hoa, lá, hạt, củ quả và hình con vật đan bằng tre nứa."
+    a: "Là cây đặt ở trung tâm lễ, có hoa, hạt, củ quả và hình con vật."
   - q: "Đến địa chỉ nào để hỏi về hội?"
     a: "Hỏi phường Nghĩa Lộ về vùng xã Nghĩa Sơn cũ, trước thuộc Văn Chấn, Yên Bái."
 heritage: "Dấu hiệu báo mùa thường nằm ngay ở cây cỏ quanh nhà. Bạn có thể hỏi ông bà quê mình nhìn cây nào, nghe tiếng chim nào để định lúc xuống giống, rồi ghi lại kèm tên đất cũ."
@@ -42,7 +43,7 @@ related:
 sources:
   - name: "Báo Lào Cai – Cây vũ trụ trong lễ hội mùa măng mọc"
     url: "https://baolaocai.vn/cay-vu-tru-trong-le-hoi-mua-mang-moc-cua-nguoi-kho-mu-post638341.html"
-  - name: "Trường Đại học Sân khấu – Điện ảnh Hà Nội – Nghiên cứu về văn hóa Khơ Mú"
+  - name: "Trường Đại học Sân khấu – Điện ảnh Hà Nội, luận văn của Phạm Thị Đào (mục Múa mừng măng mọc)"
     url: "https://skda.edu.vn/wp-content/uploads/Lu%E1%BA%ADn-v%C4%83n-Ph%E1%BA%A1m-Th%E1%BB%8B-%C4%90%C3%A0o.pdf#page=44"
   - name: "Báo Lào Cai – Nghị quyết sắp xếp địa danh năm 2025"
     url: "https://baolaocai.vn/uy-ban-thuong-vu-quoc-hoi-ban-hanh-nghi-quyet-ve-viec-sap-xep-cac-don-vi-hanh-chinh-cap-xa-cua-tinh-lao-cai-nam-2025-post403402.html"
@@ -72,14 +73,14 @@ Tư liệu về Nghĩa Sơn giải thích nguồn gốc từ đời sống của
 ## Phần lễ
 
 **Cây quấn hoa là nơi tập trung các đồ trang trí và nơi người chủ lễ gửi lời cảm tạ.**
-Bà con chuẩn bị giỏ đựng củ quả và túi chứa các loại hạt như thóc, ngô, đậu. Hình chim, cá và vật nuôi được đan nhỏ bằng tre nứa rồi gắn lên cành. Người chủ lễ cảm tạ các vị thần và cầu cho làng bản, gia đình được che chở.
+Bà con chuẩn bị giỏ đựng củ quả và túi chứa các loại hạt như thóc, ngô, đậu. Hình chim và vật nuôi được treo cùng hoa rừng. Người chủ lễ cảm tạ các vị thần và cầu cho làng bản, gia đình được che chở.
 
 Ghi chép ở Nghĩa Sơn kể rằng cây móc hoặc cây chuối từng được dùng. Về sau người ta có thể dùng cây nhiều cành như đào hoặc mai để thuận việc treo đồ.
 
 ## Phần hội: Múa ống tre
 
-**Điệu tăng bu dùng tiếng ống tre gõ xuống sàn để giữ nhịp.**
-Theo bài ghi chép ở Nghĩa Sơn, điệu này mở đầu phần hội sau khi người chủ lễ làm xong việc quanh cây. Khi gõ, người múa đưa ống tre theo nhịp tay sang hai bên. Tiếng tre trên sàn gỗ giúp người đứng xem nhận ra tiết tấu.
+**Múa ống là một phần nổi bật của hội.**
+Ghi chép ở Nghĩa Sơn kể rằng phần múa bắt đầu sau lễ bên cây quấn hoa. Luận văn của Phạm Thị Đào mô tả hai cách tạo nhịp trong múa ống: gõ đầu ống xuống sàn hoặc gõ hai ống vào nhau.
 
 Nếu được mời xem biểu diễn, bạn có thể để ý cách người múa vừa chuyển động vừa tạo nhịp. Hãy hỏi người địa phương khi muốn biết cách gọi của điệu múa và đồ dùng.
 
