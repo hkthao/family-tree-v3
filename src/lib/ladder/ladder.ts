@@ -89,7 +89,7 @@ export function estimateBirthYears(
   return out;
 }
 
-/** Tuổi dùng để chọn hình: người đã mất → tuổi lúc mất (không biết thì 65); người còn sống → tuổi hiện tại. */
+/** Tuổi theo năm sinh: người đã mất → tuổi lúc mất (không biết thì 65); người còn sống → tuổi hiện tại. */
 export function ladderAge(
   p: RelPerson,
   birth: BirthEstimate | undefined,
@@ -648,28 +648,97 @@ export function descendantLine(
   return line;
 }
 
-/** Hồi quy đơn điệu (gộp cặp kề nhau): kết quả không tăng theo vị trí, gần dãy gốc nhất. Phần tử null bỏ qua. */
-export function monotoneNonIncreasing(
-  values: (number | null)[],
-): (number | null)[] {
-  const blocks: { sum: number; n: number; idx: number[] }[] = [];
-  values.forEach((v, i) => {
-    if (v === null) return;
-    blocks.push({ sum: v, n: 1, idx: [i] });
-    while (blocks.length > 1) {
-      const b = blocks[blocks.length - 1];
-      const a = blocks[blocks.length - 2];
-      if (a.sum / a.n >= b.sum / b.n) break;
-      a.sum += b.sum;
-      a.n += b.n;
-      a.idx.push(...b.idx);
-      blocks.pop();
+/** Tuổi tối thiểu để vẽ khi KHÔNG biết tuổi thật, theo số đời con cháu đã có: chưa có, có con, có cháu, có chắt. */
+const AGE_BY_DESCENDANTS = [0, 35, 60, 72] as const;
+
+/** Số đời con cháu phía dưới (tối đa 3: đủ để thành cụ). `seen` chặn dữ liệu nối vòng. */
+function descendantDepth(
+  idx: RelationsIndex,
+  id: string,
+  seen = new Set<string>(),
+): number {
+  let depth = 0;
+  seen.add(id);
+  for (const { person: child } of childrenOf(idx, id)) {
+    if (seen.has(child.id) || seen.size > 3) {
+      depth = Math.max(depth, 1);
+      continue;
     }
+    depth = Math.max(depth, 1 + descendantDepth(idx, child.id, seen));
+  }
+  seen.delete(id);
+  return Math.min(depth, 3);
+}
+
+/** Chỉ nâng tuổi dùng cho hình, để tuổi của con không đổi vì dữ liệu của cha mẹ. */
+function ladderVisualAges(
+  idx: RelationsIndex,
+  chain: (RelPerson | null)[],
+  selfAt: number,
+  births: Map<string, BirthEstimate>,
+  nowYear: number,
+): Map<string, number> {
+  const positions = new Map<string, number>();
+  chain.forEach((person, at) => {
+    if (person) positions.set(person.id, at);
   });
-  const out: (number | null)[] = values.map(() => null);
-  for (const b of blocks)
-    for (const i of b.idx) out[i] = Math.round(b.sum / b.n);
-  return out;
+  const ages = new Map<string, number>();
+  const visiting = new Set<string>();
+  const minParentGap = 18;
+  function visit(person: RelPerson): number {
+    const known = ages.get(person.id);
+    if (known !== undefined) return known;
+    const at = positions.get(person.id);
+    const fallback =
+      at === undefined ? 0 : 35 + (selfAt - at) * GENERATION_YEARS;
+    const birth = births.get(person.id);
+    // Năm sinh chỉ là ĐOÁN mà cha mẹ cũng không có ngày sinh thì không đủ căn cứ để vẽ thành trẻ con (bản thân và
+    // tổ tiên): coi như không biết, lấy tuổi theo bậc.
+    const { father, mother } = parentsOf(idx, person.id);
+    const guess =
+      at !== undefined &&
+      at <= selfAt &&
+      (birth?.estimated ?? false) &&
+      person.lifespan_years == null &&
+      yearFromDate(father?.birth_date) === null &&
+      yearFromDate(mother?.birth_date) === null &&
+      (ladderAge(person, birth, nowYear) ?? 0) < minParentGap;
+    const recordedAge = guess ? null : ladderAge(person, birth, nowYear);
+    const lifespan = person.is_living ? null : person.lifespan_years;
+    let age = Math.max(0, recordedAge ?? lifespan ?? fallback);
+    if (at !== undefined && at < selfAt) age = Math.max(age, minParentGap);
+    // Tuổi thật (có ngày sinh, và còn sống / biết ngày mất / biết tuổi thọ) thì tin; còn lại dựa thêm số đời con cháu.
+    const trusted =
+      birth !== undefined &&
+      !birth.estimated &&
+      (person.is_living ||
+        yearFromDate(person.death_date) !== null ||
+        person.lifespan_years != null);
+    // Đã có con mà ngày sinh cho ra chưa tới 18 tuổi thì ngày sinh ghi sai, cũng không tin.
+    const depth = descendantDepth(idx, person.id);
+    if (!trusted || (depth > 0 && (recordedAge ?? 0) < minParentGap))
+      age = Math.max(age, AGE_BY_DESCENDANTS[depth]);
+    visiting.add(person.id);
+    for (const { person: child } of childrenOf(idx, person.id)) {
+      age = Math.max(age, minParentGap);
+      const childAt = positions.get(child.id);
+      // Bỏ cạnh ngược trên thang hoặc cạnh khép vòng trong dữ liệu lỗi.
+      if (
+        visiting.has(child.id) ||
+        (at !== undefined && childAt !== undefined && childAt <= at)
+      )
+        continue;
+      age = Math.max(age, visit(child) + minParentGap);
+    }
+    visiting.delete(person.id);
+    ages.set(person.id, age);
+    return age;
+  }
+  for (let at = chain.length - 1; at >= 0; at--) {
+    const person = chain[at];
+    if (person) visit(person);
+  }
+  return ages;
 }
 
 export function buildLadder(
@@ -697,15 +766,13 @@ export function buildLadder(
   const topAnc = up[up.length - 1];
   const moreAbove = !!topAnc && !!bloodParents(idx, topAnc.id).father;
   const births = estimateBirthYears(idx, nowYear);
-  // Tuổi dùng để chọn hình: không để người cha trông trẻ hơn con (vua chúa mất sớm, con sống thọ). Ép dãy tuổi theo
-  // thế hệ không tăng khi đi xuống (cụ ≥ ông ≥ cha ≥ ... ) bằng cách gộp các bậc vi phạm về trung bình.
-  const rawAges = chain.map((person, at) => {
-    const index = at - extra;
-    if (!person) return null;
-    const age = ladderAge(person, births.get(person.id), nowYear);
-    return age ?? Math.max(0, 35 + (LADDER_UP - index) * GENERATION_YEARS);
-  });
-  const visualAges = monotoneNonIncreasing(rawAges);
+  const visualAges = ladderVisualAges(
+    idx,
+    chain,
+    extra + LADDER_UP,
+    births,
+    nowYear,
+  );
   const slots = chain.map((person, at): LadderSlot => {
     const index = at - extra;
     if (!person)
@@ -732,8 +799,7 @@ export function buildLadder(
       };
     const b = births.get(person.id);
     const age = ladderAge(person, b, nowYear);
-    // Không có năm sinh (cũng không ước tính được): đoán theo bậc, 27 năm mỗi đời quanh bản thân (35 tuổi).
-    const a = visualAges[at] ?? 0;
+    const a = visualAges.get(person.id)!;
     return {
       index,
       person,

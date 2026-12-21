@@ -6,7 +6,6 @@ import {
   defaultLadderSide,
   isMidLineTop,
   estimateBirthYears,
-  monotoneNonIncreasing,
   pickSprite,
   spriteKind,
 } from "@/lib/ladder/ladder";
@@ -94,16 +93,6 @@ describe("bậc thang tổ tông", () => {
     expect(pickSprite("M", 10, 1500)).toBe("hoang-tu-be"); // trẻ thời cổ: hình hoàng tử nhỏ
     expect(pickSprite("M", 10, 1500, 1)).toBe("chau-nam");
     expect(pickSprite("F", 80, 1960)).toBe("to-nu-3");
-  });
-
-  it("tuổi dùng chọn hình không tăng khi đi xuống: cha không trẻ hơn con", () => {
-    expect(monotoneNonIncreasing([70, 30, 60, 10])).toEqual([70, 45, 45, 10]);
-    expect(monotoneNonIncreasing([null, 40, null, 50])).toEqual([
-      null,
-      45,
-      null,
-      45,
-    ]);
   });
 
   it("người cổ trang dưới 60 tuổi xoay vòng quan lại / võ tướng / hoàng tộc", () => {
@@ -302,6 +291,105 @@ describe("dòng họ lịch sử mặc theo địa vị, không lẫn nông dân
 });
 
 describe("đời trên không trông trẻ hơn đời dưới", () => {
+  it.each([
+    ["năm sinh gần đây", "2025", { is_living: true }, 2025, false],
+    [
+      "năm sinh suy từ vợ rồi kẹp về hiện tại",
+      null,
+      { is_living: true },
+      2026,
+      true,
+    ],
+    ["ngày mất trước ngày sinh", "2025", { death_date: "2024" }, 2025, false],
+    ["tuổi thọ thấp", "2025", { lifespan_years: 1 }, 2025, false],
+  ] as const)(
+    "vẽ cha và ông nội trưởng thành khi %s",
+    (_, birth, extra, year, estimated) => {
+      const idx = buildRelationsIndex(
+        [
+          P("ông", "M", "2026", null, { is_living: true }),
+          P("cha", "M", birth, "f1", extra),
+          P("mẹ", "F", "2100", null, { is_living: true }),
+          P("bé", "M", "2025", "f2", { is_living: true }),
+        ],
+        [F("f1", "ông", null), F("f2", "cha", "mẹ")],
+      );
+      const slots = buildLadder(idx, "bé", "noi", 2026);
+      // Ông đã có cháu: vẽ người cao tuổi.
+      expect(slots[7]).toMatchObject({ scale: 1 });
+      expect(slots[7].sprite).toMatch(/^to-nam/);
+      expect(slots[8]).toMatchObject({
+        birthYear: year,
+        estimated,
+        scale: 1,
+      });
+      // Người đã có con mà tuổi không tin được: vẽ tuổi trung niên, không phải trẻ con.
+      expect(slots[8].sprite).toMatch(/^(ban-than-nam|hien-dai-nam)/);
+      expect(slots[9]).toMatchObject({ sprite: "nhi-ton-nam", scale: 0.34 });
+    },
+  );
+
+  it("không có ngày sinh nào trong nhà thì người đang chọn không bị vẽ thành em bé", () => {
+    // Anh chị em sinh gần đây kéo năm đoán của cả nhà về hiện tại.
+    const idx = buildRelationsIndex(
+      [
+        P("cha", "M", null, null, { is_living: true }),
+        P("tôi", "M", null, "f1", { is_living: true }),
+        P("em", "M", "2025", "f1", { is_living: true }),
+      ],
+      [F("f1", "cha", null)],
+    );
+    const slots = buildLadder(idx, "tôi", "noi", 2026);
+    expect(slots[9].sprite).not.toBe("nhi-ton-nam");
+    expect(slots[9].scale).toBe(1);
+    expect(slots[8].scale).toBe(1);
+  });
+
+  it("không biết tuổi thì càng nhiều đời con cháu càng vẽ lớn tuổi", () => {
+    const idx = buildRelationsIndex(
+      [
+        P("cụ", "M", null, null, { is_living: true }),
+        P("ông", "M", null, "f0", { is_living: true }),
+        P("cha", "M", null, "f1", { is_living: true }),
+        P("tôi", "M", null, "f2", { is_living: true }),
+        P("con", "M", "2025", "f3", { is_living: true }),
+      ],
+      [
+        F("f0", "cụ", null),
+        F("f1", "ông", null),
+        F("f2", "cha", null),
+        F("f3", "tôi", null),
+      ],
+    );
+    const slots = buildLadder(idx, "tôi", "noi", 2026);
+    // tôi (có 1 đời con) trung niên; cha (có cháu) và ông, cụ (có chắt) là người cao tuổi.
+    expect(slots[9].sprite).not.toBe("nhi-ton-nam");
+    expect(slots[8].sprite).not.toBe(slots[9].sprite);
+    expect([slots[6].scale, slots[7].scale, slots[8].scale]).toEqual([1, 1, 1]);
+  });
+
+  it("tính cả con ngoài nhánh đang xem khi chọn hình cho mẹ", () => {
+    const idx = buildRelationsIndex(
+      [
+        P("mẹ", "F", "2026", null, { is_living: true }),
+        P("bé", "M", "2025", "f1", { is_living: true }),
+        P("anh", "M", "1986", "f1", { is_living: true }),
+      ],
+      [F("f1", null, "mẹ")],
+    );
+    const slots = buildLadder(idx, "mẹ", "ngoai", 2026, null, {
+      only: true,
+      childId: "bé",
+    });
+    expect(slots[9]).toMatchObject({
+      birthYear: 2026,
+      age: 0,
+      sprite: "to-nu-5",
+      scale: 1,
+    });
+    expect(slots[10]).toMatchObject({ sprite: "nhi-ton-nam", scale: 0.34 });
+  });
+
   // Nhiều đời liền cùng thọ 65 (cùng ra một hình): trước đây hình trùng bị đổi sang hình trung niên.
   const persons = Array.from({ length: 15 }, (_, i) =>
     P(`d${i + 1}`, "M", String(1900 + i), i ? `f${i}` : null, {
