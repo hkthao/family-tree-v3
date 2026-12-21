@@ -40,6 +40,19 @@ sources:
   - name: "Công an Ninh Bình, Địa bàn và thời gian lễ hội năm 2026"
     url: "https://congan.ninhbinh.gov.vn/cong-an-phuong-tay-hoa-lu-tinh-ninh-binh-trien-khai-phuong-an-bao-dam-an-ninh-trat-tu-le-hoi-hoa-lu-nam-2026"
 reliability: 4
+images:
+  - file: "le-hoi-truong-yen-1.webp"
+    alt: "Sập đá chạm rồng trước mái đền"
+    caption: "Ảnh minh hoạ: Sập rồng trước đền vua Đinh Tiên Hoàng ở Hoa Lư, Ninh Bình."
+    credit: "Nguyễn Thanh Quang, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90inh_Ti%C3%AAn_Ho%C3%A0ng,_s%E1%BA%A1p_r%E1%BB%93ng.JPG\">Wikimedia Commons</a>)"
+    w: 900
+    h: 675
+  - file: "le-hoi-truong-yen-2.webp"
+    alt: "Ao hoa súng bên tường đá của đền"
+    caption: "Ảnh minh hoạ: Ao súng tại đền vua Đinh Tiên Hoàng ở Hoa Lư, Ninh Bình."
+    credit: "Nguyễn Thanh Quang, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90inh_Ti%C3%AAn_Ho%C3%A0ng,_ao_s%C3%BAng.JPG\">Wikimedia Commons</a>)"
+    w: 900
+    h: 675
 ---
 
 ## Lễ hội Trường Yên là gì và có ý nghĩa gì
@@ -50,6 +63,8 @@ reliability: 4
 Khi nghe người địa phương gọi hội vua Đinh, vua Lê, bạn có thể nhận ra đó cũng là ngày hội được nhắc tới dưới tên Trường Yên. Tên Hoa Lư được dùng trong chương trình gần đây.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-truong-yen-1.webp" alt="Sập đá chạm rồng trước mái đền" width="900" height="675" loading="lazy" /><figcaption>Ảnh minh hoạ: Sập rồng trước đền vua Đinh Tiên Hoàng ở Hoa Lư, Ninh Bình. · Ảnh: Nguyễn Thanh Quang, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90inh_Ti%C3%AAn_Ho%C3%A0ng,_s%E1%BA%A1p_r%E1%BB%93ng.JPG">Wikimedia Commons</a>)</figcaption></figure>
 
 **Lệ hội được ghi từ mùng 8 đến mùng 10 tháng Ba âm lịch.**
 Các chương trình tổ chức theo năm có thể xê dịch. Năm 2026, chương trình chính diễn ra mùng 9 đến 11 tháng Ba, còn lễ mở cửa đền diễn ra sáng mùng 8. Nếu bạn định xem rước nước hay diễn cờ lau, hãy đọc lịch từng hoạt động do ban tổ chức công bố.
@@ -82,6 +97,8 @@ Các em cầm cờ lau cùng diễn lại một đoạn tuổi thơ của vua Đ
 Các mùa hội còn có thi vật và bơi chải. Năm 2026, chương trình có cả thi kéo chữ Thái Bình và diễn chèo. Mỗi tiết mục có địa điểm và giờ riêng.
 
 ## Kinh nghiệm đi hội
+
+<figure><img src="/assets/le-hoi/le-hoi-truong-yen-2.webp" alt="Ao hoa súng bên tường đá của đền" width="900" height="675" loading="lazy" /><figcaption>Ảnh minh hoạ: Ao súng tại đền vua Đinh Tiên Hoàng ở Hoa Lư, Ninh Bình. · Ảnh: Nguyễn Thanh Quang, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90inh_Ti%C3%AAn_Ho%C3%A0ng,_ao_s%C3%BAng.JPG">Wikimedia Commons</a>)</figcaption></figure>
 
 **Bạn nên tra lịch trước khi chọn điểm dừng chân.**
 - **Đi lại**. Tìm Khu di tích cố đô Hoa Lư ở phường Tây Hoa Lư. Nếu muốn xem rước nước, hỏi trước lối ra bến và khu vực dành cho người xem.

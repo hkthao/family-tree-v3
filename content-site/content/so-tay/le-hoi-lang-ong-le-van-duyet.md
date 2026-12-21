@@ -42,9 +42,24 @@ sources:
   - name: "Dân Việt, Ngày chánh giỗ mùng 1 tháng Tám"
     url: "https://danviet.vn/hang-nghin-nguoi-tu-khap-noi-do-ve-lang-ong-ba-chieu-du-le-gio-duc-ta-quan-le-van-duyet-2023091514511768-d838984.html"
 reliability: 4
+images:
+  - file: "le-hoi-lang-ong-le-van-duyet-1.webp"
+    alt: "Cổng vàng ba lối vào Lăng Ông Bà Chiểu"
+    caption: "Ảnh minh hoạ: Cổng chính Lăng Ông Bà Chiểu ở TP.HCM."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%ADnh_L%C4%83ng_%C3%94ng_B%C3%A0_Chi%E1%BB%83u.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-hoi-lang-ong-le-van-duyet-2.webp"
+    alt: "Miếu mái ngói với lư hương trước sân"
+    caption: "Ảnh minh hoạ: Miếu thờ Lê Văn Duyệt trong khu Lăng Ông Bà Chiểu, TP.HCM."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_th%E1%BB%9D_L%C3%AA_V%C4%83n_Duy%E1%BB%87t.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
 ---
 
 ## Lễ hội Lăng Ông Lê Văn Duyệt là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/le-hoi-lang-ong-le-van-duyet-2.webp" alt="Miếu mái ngói với lư hương trước sân" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Miếu thờ Lê Văn Duyệt trong khu Lăng Ông Bà Chiểu, TP.HCM. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_th%E1%BB%9D_L%C3%AA_V%C4%83n_Duy%E1%BB%87t.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Lễ giỗ ở Lăng Ông Bà Chiểu tưởng nhớ Tả quân Lê Văn Duyệt, vị Tổng trấn Gia Định thành thời Nguyễn.**
 Người dân thường gọi ông là Đức Thượng công hoặc Ông Lớn. Nhiều người về lăng trong dịp giỗ để thắp hương, nhớ đến những đóng góp của ông đối với vùng Gia Định. Khu lăng giữ cả chức năng tưởng niệm lẫn sinh hoạt tín ngưỡng của cộng đồng.
@@ -52,6 +67,8 @@ Người dân thường gọi ông là Đức Thượng công hoặc Ông Lớn.
 Trong một lần đến dự, bạn có thể gặp người chỉ ghé dâng hương và người ở lại nghe hát bội. Cả hai sinh hoạt cùng có chỗ trong chương trình.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-lang-ong-le-van-duyet-1.webp" alt="Cổng vàng ba lối vào Lăng Ông Bà Chiểu" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Cổng chính Lăng Ông Bà Chiểu ở TP.HCM. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%ADnh_L%C4%83ng_%C3%94ng_B%C3%A0_Chi%E1%BB%83u.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Lễ giỗ kéo dài qua thời điểm chuyển từ tháng Bảy sang tháng Tám âm lịch.**
 Lệ thường gồm ngày cuối tháng Bảy và mùng 1, mùng 2 tháng Tám. Chánh giỗ vào mùng 1 tháng Tám. Hãy kiểm tra thông báo của ban tổ chức, vì giờ tế, giờ mở cửa và lịch biểu diễn có thể thay đổi.

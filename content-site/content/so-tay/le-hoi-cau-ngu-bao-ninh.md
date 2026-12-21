@@ -40,6 +40,13 @@ sources:
   - name: "Nghị quyết 1680/NQ-UBTVQH15, Thành lập phường Đồng Hới"
     url: "https://cdn.thuvienphapluat.vn/phap-luat/2022-2/PHQD/170525/nghi-quyet-1680-nq-ubtvqh15-nam-2025.pdf#page=6"
 reliability: 4
+images:
+  - file: "le-hoi-cau-ngu-bao-ninh-1.webp"
+    alt: "Sóng vỗ vào bờ cát, phía xa có người tắm biển"
+    caption: "Ảnh minh hoạ: Bãi biển Bảo Ninh, Đồng Hới."
+    credit: "Nguyên Lê, CC0 (<a href=\"https://commons.wikimedia.org/wiki/File:Bao_Ninh_Beach.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 960
 ---
 
 ## Lễ hội Cầu ngư Bảo Ninh là gì và có ý nghĩa gì
@@ -50,6 +57,8 @@ Người đi biển gửi gắm mong ước thuyền ra khơi thuận lợi và 
 Tên cầu mùa cũng được dùng khi giới thiệu kỳ hội Bảo Ninh. Trong ngữ cảnh này, mùa là mùa đánh bắt. Bản tin về hội năm 2025 cho thấy việc phát động ngư vụ được đưa vào chương trình bên cạnh các nghi thức của làng.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-cau-ngu-bao-ninh-1.webp" alt="Sóng vỗ vào bờ cát, phía xa có người tắm biển" width="1280" height="960" loading="lazy" /><figcaption>Ảnh minh hoạ: Bãi biển Bảo Ninh, Đồng Hới. · Ảnh: Nguyên Lê, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Bao_Ninh_Beach.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Kỳ hội Bảo Ninh vào dịp rằm tháng Tư âm lịch.**
 Năm 2025, lễ mở vào tối ngày 14 tại đình làng Hà Thôn và tiếp tục sáng rằm với các hoạt động ngoài trời. Trước khi đi, bạn nên kiểm tra lịch mới của ban tổ chức để biết giờ làm lễ và điểm đứng xem đua thuyền.

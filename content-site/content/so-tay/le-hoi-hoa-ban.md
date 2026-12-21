@@ -48,6 +48,13 @@ sources:
     url: "https://svhttdl.dienbien.gov.vn/portal/pages/2026-03-07/Khai-mac-hoat-dong-trung-bay-quang-ba-gioi-thieu-s1.aspx"
   - name: "Báo Chính phủ – Khai mạc Lễ hội Hoa Ban tối 8 tháng 3 năm 2026"
     url: "https://baochinhphu.vn/thu-tuong-pham-minh-chinh-du-le-khai-mac-le-hoi-hoa-ban-tinh-dien-bien-nam-2026-102260308212711037.htm"
+images:
+  - file: "le-hoi-hoa-ban-1.webp"
+    alt: "Sân khấu Lễ hội Hoa Ban sáng đèn trước đông khán giả"
+    caption: "Ảnh minh hoạ: Khai mạc Lễ hội Hoa Ban tại Điện Biên năm 2018."
+    credit: "Ioe2015, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:L%E1%BB%85_h%E1%BB%99i_hoa_ban_%C4%90i%E1%BB%87n_Bi%C3%AAn_2018.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 960
 ---
 
 ## Lễ hội Hoa Ban là gì và có ý nghĩa gì
@@ -58,6 +65,8 @@ Bạn có thể xem chương trình nghệ thuật, ghé khu trưng bày và tì
 Hoa ban là dấu hiệu mùa xuân quen thuộc ở Tây Bắc. Khi tỉnh lấy tên hoa đặt cho sự kiện, một hình ảnh của núi rừng trở thành chủ đề để kết nối các hoạt động trong nhiều ngày.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-hoa-ban-1.webp" alt="Sân khấu Lễ hội Hoa Ban sáng đèn trước đông khán giả" width="1280" height="960" loading="lazy" /><figcaption>Ảnh minh hoạ: Khai mạc Lễ hội Hoa Ban tại Điện Biên năm 2018. · Ảnh: Ioe2015, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:L%E1%BB%85_h%E1%BB%99i_hoa_ban_%C4%90i%E1%BB%87n_Bi%C3%AAn_2018.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Ban tổ chức công bố ngày cụ thể theo dương lịch và có thể điều chỉnh trước khi mở hội.**
 Năm 2026, lễ hội diễn ra từ ngày 6 đến 12 tháng 3 dương lịch, tức ngày 18 đến 24 tháng Giêng năm Bính Ngọ. Đêm khai mạc ngày 8 tháng 3 ở sân vận động tỉnh, thuộc phường Điện Biên Phủ. Tên thành phố Điện Biên Phủ trong các lịch cũ chỉ địa bàn đô thị trước khi sắp xếp hành chính.

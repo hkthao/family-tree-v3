@@ -42,6 +42,13 @@ sources:
   - name: "Cổng TTĐT Chính phủ, Nghị quyết 1664 về sắp xếp xã ở Gia Lai"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1664-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-gia-lai-nam-2025-119250616194200895.htm"
 reliability: 4
+images:
+  - file: "le-bo-ma-po-thi-1.webp"
+    alt: "Nhà mồ có hàng tượng gỗ quanh mái dốc"
+    caption: "Ảnh minh hoạ: Nhà mồ và tượng gỗ tại Bảo tàng Dân tộc học Việt Nam, Hà Nội."
+    credit: "vi:User:DHN, vi:User:Rungbachduong, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Nh%C3%A0_m%E1%BB%93_T%C3%A2y_Nguy%C3%AAn.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
 ---
 
 ## Lễ bỏ mả Pơ thi là gì và có ý nghĩa gì
@@ -63,6 +70,8 @@ Một trường hợp được ghi lại tại làng Kép 2, nay thuộc xã Ia 
 Ngôi nhà mồ mới thể hiện công sức người sống gửi đến người qua đời. Các nguồn đã đọc giúp giải thích niềm tin và cách tổ chức. Chúng chưa ghi một câu chuyện thống nhất về người đầu tiên đặt ra lễ.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-bo-ma-po-thi-1.webp" alt="Nhà mồ có hàng tượng gỗ quanh mái dốc" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Nhà mồ và tượng gỗ tại Bảo tàng Dân tộc học Việt Nam, Hà Nội. · Ảnh: vi:User:DHN, vi:User:Rungbachduong, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Nh%C3%A0_m%E1%BB%93_T%C3%A2y_Nguy%C3%AAn.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Nhà mồ và tượng gỗ được chuẩn bị trước buổi cúng tiễn.** Bảo tàng Dân tộc học Việt Nam giới thiệu các tượng mang hình người quanh nhà mồ Gia Rai Aráp. Tại làng Kép 2, việc chuẩn bị có sự góp sức của người thân và thanh niên trong làng.
 

@@ -27,6 +27,19 @@ sources:
     url: https://dantri.com.vn/doi-song/ngay-gio-dep-bao-sai-ban-tho-tia-chan-nhang-don-nam-moi-2026-20260211084434057.htm
   - name: Công an Thanh Hóa, Khuyến cáo phòng cháy khi thắp hương và đốt vàng mã
     url: https://conganthanhhoa.gov.vn/pccc-va-cnch/hoat-dong-pccc-va-cnch/tuyen-truyen-huong-dan-pccc-va-cnch/khuyen-cao-cac-bien-phap-pccc-doi-voi-cac-noi-thap-huong-tho-cung-den-chua.html
+images:
+  - file: "don-ban-tho-rut-chan-nhang-cuoi-nam-1.webp"
+    alt: "Bàn thờ gia tiên có di ảnh, hoa và trái cây"
+    caption: "Ảnh minh hoạ: Bàn thờ gia tiên trong một gia đình Việt Nam."
+    credit: "Donald Trung, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Personal_in-home_altar_for_deceased_family_members_in_Viet_Nam.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 720
+  - file: "don-ban-tho-rut-chan-nhang-cuoi-nam-2.webp"
+    alt: "Bàn thờ ngày Tết với hai bình cành hoa"
+    caption: "Ảnh minh hoạ: Bàn thờ bày lễ dịp Tết ở miền Bắc Việt Nam."
+    credit: "cadzo, CC BY 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ancestors_Altar_or_Gods_Altar_in_Tet,_North_Vietnam.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 960
 ---
 
 ## Cần chuẩn bị gì
@@ -49,10 +62,14 @@ Bạn chuẩn bị khăn mềm sạch, nước sạch, khay đựng đồ thờ 
 
 ## Mỗi nhà, mỗi vùng một khác
 
+<figure><img src="/assets/le-hoi/don-ban-tho-rut-chan-nhang-cuoi-nam-2.webp" alt="Bàn thờ ngày Tết với hai bình cành hoa" width="1280" height="960" loading="lazy" /><figcaption>Ảnh minh hoạ: Bàn thờ bày lễ dịp Tết ở miền Bắc Việt Nam. · Ảnh: cadzo, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Ancestors_Altar_or_Gods_Altar_in_Tet,_North_Vietnam.jpg">Wikimedia Commons</a>)</figcaption></figure>
+
 **Bạn có thể chọn ngày dọn và cách tỉa chân nhang theo nếp nhà.** Nhiều nhà dọn sau lễ ông Công, ông Táo ngày 23 tháng Chạp. Nhà có bàn thờ Táo riêng có thể dọn chỗ ấy và bàn thờ gia tiên vào hai buổi khác nhau.
 
 Có nhà giữ bát hương tại chỗ, có nhà nhấc xuống lau. Cách để lại số chân nhang lẻ cũng thay đổi giữa các nhà cùng quê. Nếu dùng chung bàn thờ ở nhà thờ họ, bạn nên bàn trước với người phụ trách việc hương khói.
 
 ## Ý nghĩa và tên gọi
+
+<figure><img src="/assets/le-hoi/don-ban-tho-rut-chan-nhang-cuoi-nam-1.webp" alt="Bàn thờ gia tiên có di ảnh, hoa và trái cây" width="1280" height="720" loading="lazy" /><figcaption>Ảnh minh hoạ: Bàn thờ gia tiên trong một gia đình Việt Nam. · Ảnh: Donald Trung, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Personal_in-home_altar_for_deceased_family_members_in_Viet_Nam.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Bao sái là cách gọi việc lau dọn bàn thờ.** Lau dọn cuối năm là một phần của việc sửa soạn nhà cửa đón Tết. Trong nếp thờ cúng gia tiên, chăm chút chén nước và bát hương là cách con cháu nhớ đến ông bà. Bạn có thể bắt đầu từ cách làm được truyền lại trong nhà.

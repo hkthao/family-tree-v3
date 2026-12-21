@@ -42,6 +42,19 @@ sources:
   - name: "Giác Ngộ, Tết cổ truyền Chôl Chnăm Thmây"
     url: "https://giacngo.vn/doc-dao-le-tet-co-truyen-chol-chnam-thmay-post3728.html"
 reliability: 4
+images:
+  - file: "tet-chol-chnam-thmay-1.webp"
+    alt: "Chính điện chùa Âng nhìn từ bậc thềm"
+    caption: "Ảnh minh hoạ: Chính điện chùa Âng của người Khmer ở khu vực Trà Vinh."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ch%C3%ADnh_%C4%91i%E1%BB%87n_ch%C3%B9a_%C3%82ng.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "tet-chol-chnam-thmay-2.webp"
+    alt: "Cổng chùa Âng với hàng cây phía sau"
+    caption: "Ảnh minh hoạ: Cổng chùa Âng ở khu vực Trà Vinh."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%B9a_%C3%82ng.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
 ---
 
 ## Tết Chôl Chnăm Thmây là gì và có ý nghĩa gì
@@ -51,6 +64,8 @@ reliability: 4
 Trong một dịp Tết có cả việc chung ở chùa và việc riêng ở nhà. Ở chùa, bà con hành lễ theo truyền thống Phật giáo Nam tông. Về nhà, con cháu dành thời gian hỏi thăm và chúc sức khỏe người lớn tuổi.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/tet-chol-chnam-thmay-1.webp" alt="Chính điện chùa Âng nhìn từ bậc thềm" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Chính điện chùa Âng của người Khmer ở khu vực Trà Vinh. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Ch%C3%ADnh_%C4%91i%E1%BB%87n_ch%C3%B9a_%C3%82ng.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Tết theo lịch Khmer, thường rơi vào giữa tháng Tư dương lịch và kéo dài ba ngày.** Giờ đón năm mới và lịch hành lễ được xác định theo từng năm. Nếu muốn dự một nghi thức cụ thể, bạn nên hỏi chùa hoặc xem thông báo của địa phương trước chuyến đi.
 
@@ -79,6 +94,8 @@ Báo Vĩnh Long còn ghi nhận trò té nước trong dịp Tết tại chùa. 
 Nhịp vui ở sân chùa khác với giờ hành lễ trong chính điện. Có thể dành một khoảng nghỉ giữa hai buổi để đi bộ quanh khuôn viên và tìm hiểu các công trình trong chùa.
 
 ## Kinh nghiệm đi hội
+
+<figure><img src="/assets/le-hoi/tet-chol-chnam-thmay-2.webp" alt="Cổng chùa Âng với hàng cây phía sau" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Cổng chùa Âng ở khu vực Trà Vinh. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%B9a_%C3%82ng.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Bạn nên chọn trước chùa mình muốn đến và hỏi giờ diễn ra phần lễ.**
 

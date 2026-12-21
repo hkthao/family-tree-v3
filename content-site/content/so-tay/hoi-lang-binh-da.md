@@ -40,6 +40,13 @@ sources:
   - name: "Cổng Thông tin điện tử Chính phủ, Danh sách bảo vật quốc gia và phù điêu Quốc Tổ"
     url: "https://xaydungchinhsach.chinhphu.vn/thu-tuong-chinh-phu-cong-nhan-27-bao-vat-quoc-gia-119230130172355459.htm"
 reliability: 4
+images:
+  - file: "hoi-lang-binh-da-1.webp"
+    alt: "Phù điêu Âu Cơ ở giữa đoàn người"
+    caption: "Ảnh minh hoạ: Phù điêu Tổ mẫu Âu Cơ tại Đình Nội Bình Đà, Hà Nội."
+    credit: "Lengoctho2207, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ph%C3%B9_%C4%91i%C3%AAu_T%E1%BB%95_m%E1%BA%ABu_%C3%82u_C%C6%A1_t%E1%BA%A1i_%C4%90%E1%BB%81n_N%E1%BB%99i_B%C3%ACnh_%C4%90%C3%A0,_x%C3%A3_B%C3%ACnh_Minh,_huy%E1%BB%87n_Thanh_Oai,_th%C3%A0nh_ph%E1%BB%91_H%C3%A0_N%E1%BB%99i.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 806
 ---
 
 ## Hội làng Bình Đà là gì và có ý nghĩa gì
@@ -57,6 +64,8 @@ Lịch hội năm 2026 ghi các hoạt động từ mùng 3 đến mùng 6, vớ
 Cụm di tích thuộc xã Bình Minh, Hà Nội. Tài liệu xuất bản trước đợt sắp xếp năm 2025 ghi xã Bình Minh, huyện Thanh Oai. Khi tìm đường, bạn nên dùng tên đầy đủ của đình kèm chữ Bình Đà để tới đúng nơi.
 
 ## Nguồn gốc và truyền thuyết
+
+<figure><img src="/assets/le-hoi/hoi-lang-binh-da-1.webp" alt="Phù điêu Âu Cơ ở giữa đoàn người" width="1280" height="806" loading="lazy" /><figcaption>Ảnh minh hoạ: Phù điêu Tổ mẫu Âu Cơ tại Đình Nội Bình Đà, Hà Nội. · Ảnh: Lengoctho2207, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Ph%C3%B9_%C4%91i%C3%AAu_T%E1%BB%95_m%E1%BA%ABu_%C3%82u_C%C6%A1_t%E1%BA%A1i_%C4%90%E1%BB%81n_N%E1%BB%99i_B%C3%ACnh_%C4%90%C3%A0,_x%C3%A3_B%C3%ACnh_Minh,_huy%E1%BB%87n_Thanh_Oai,_th%C3%A0nh_ph%E1%BB%91_H%C3%A0_N%E1%BB%99i.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Tương truyền, Bình Đà gắn với dấu chân Lạc Long Quân trong câu chuyện con Rồng cháu Tiên.**
 Chuyện kể Âu Cơ sinh một bọc trăm trứng, nở thành một trăm người con. Về sau, một nửa theo mẹ lên núi, nửa kia theo cha xuống miền biển. Người Bình Đà lưu truyền chuyện Quốc Tổ từng dừng chân ở đất làng. Đình Nội là nơi dân làng thờ Quốc Tổ.

@@ -42,6 +42,13 @@ sources:
   - name: "Cổng TTĐT Chính phủ, Nghị quyết 1660 về sắp xếp xã ở Đắk Lắk"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1660-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-dak-lak-nam-2025-119250616215112462.htm"
 reliability: 4
+images:
+  - file: "le-cung-truong-thanh-nguoi-e-de-1.webp"
+    alt: "Nhà dài mái tranh với cầu thang gỗ"
+    caption: "Ảnh minh hoạ: Nhà dài Ê Đê tại Bảo tàng Dân tộc học Việt Nam, Hà Nội."
+    credit: "Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ede_longhouse,_Museum_of_Ethnology,_Hanoi_(37608576475).jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Lễ cúng trưởng thành Ê Đê là gì và có ý nghĩa gì
@@ -51,6 +58,8 @@ reliability: 4
 Tên lễ được ghi bằng nhiều cách. Bài dùng tên tiếng Việt và cách viết Mpŭ toh kông mà VOV ghi lại trong một buổi cúng tháo vòng đồng. Tại vùng Phú Yên cũ, một tư liệu địa phương ghi tên Mpú Tuh-kông.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-cung-truong-thanh-nguoi-e-de-1.webp" alt="Nhà dài mái tranh với cầu thang gỗ" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: Nhà dài Ê Đê tại Bảo tàng Dân tộc học Việt Nam, Hà Nội. · Ảnh: Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Ede_longhouse,_Museum_of_Ethnology,_Hanoi_(37608576475).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Gia đình chọn ngày làm lễ theo điều kiện và nếp sinh hoạt của mình.** Mốc tuổi có thể khác nhau. Có người được làm lễ khi còn trẻ. Tài liệu vùng Sông Hinh ghi nhận cả trường hợp đã lập gia đình rồi mới làm lễ.
 

@@ -46,6 +46,13 @@ sources:
     url: "https://thanhnien.vn/le-hoi-chua-ong-nam-2026-dien-ra-khi-nao-se-phat-loc-1000-to-ve-so-18526020122350409.htm"
   - name: "Báo Chính phủ – Thành lập thành phố Đồng Nai"
     url: "https://baochinhphu.vn/tong-bi-thu-chu-tich-nuoc-du-le-cong-bo-nghi-quyet-cua-quoc-hoi-ve-thanh-lap-thanh-pho-dong-nai-102260518220431827.htm"
+images:
+  - file: "le-hoi-chua-ong-bien-hoa-1.webp"
+    alt: "Cầu Ghềnh bắc qua sông Đồng Nai"
+    caption: "Ảnh minh hoạ: Cầu Ghềnh và một nhánh sông Đồng Nai chảy qua Cù lao Phố, vùng Biên Hòa."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_nh%C3%A1nh_s%C3%B4ng_%C4%90%E1%BB%93ng_Nai_ch%E1%BA%A3y_qua_c%C3%B9_lao_Ph%E1%BB%91.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
 ---
 
 ## Lễ hội chùa Ông là gì và có ý nghĩa gì
@@ -56,6 +63,8 @@ Chùa thờ Quan Thánh Đế Quân, tức Quan Vũ được tôn kính trong t�
 Bạn có thể nhận đúng điểm đến bằng tên Thất Phủ Cổ Miếu. Tên này thường đi cùng tên chùa Ông trên chương trình chính thức.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-chua-ong-bien-hoa-1.webp" alt="Cầu Ghềnh bắc qua sông Đồng Nai" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Cầu Ghềnh và một nhánh sông Đồng Nai chảy qua Cù lao Phố, vùng Biên Hòa. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_nh%C3%A1nh_s%C3%B4ng_%C4%90%E1%BB%93ng_Nai_ch%E1%BA%A3y_qua_c%C3%B9_lao_Ph%E1%BB%91.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Chùa nằm ở Cù lao Phố, gần cầu Ghềnh và sát sông Đồng Nai.**
 Địa chỉ hiện nay là phường Trấn Biên, thành phố Đồng Nai. Thành phố trực thuộc Trung ương được thành lập ngày 30 tháng 4 năm 2026. Tên Biên Hòa trong tên hội vẫn giúp người đọc nhận ra vùng đất Cù lao Phố. Tài liệu cũ ghi phường Hiệp Hòa, thành phố Biên Hòa. Theo chương trình năm 2026, hội kéo dài từ mùng 9 đến ngày 13 tháng Giêng, còn lễ khai mạc vào mùng 10.

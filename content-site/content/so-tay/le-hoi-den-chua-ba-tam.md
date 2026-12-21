@@ -44,6 +44,13 @@ sources:
   - name: "Báo Lào Cai, khai mạc hội đền, chùa Bà Tấm tại Dương Xá"
     url: "https://baolaocai.vn/khai-mac-le-hoi-truyen-thong-den-chua-ba-tam-hoang-thai-hau-y-lan-post408838.html"
 reliability: 4
+images:
+  - file: "le-hoi-den-chua-ba-tam-1.webp"
+    alt: "Tượng Hoàng Thái hậu Ỷ Lan bên lá cờ đỏ trắng"
+    caption: "Ảnh minh hoạ: Tượng đài Hoàng Thái hậu Ỷ Lan ở Gia Lâm, Hà Nội, năm 2013."
+    credit: "Aogiapvang, Public domain (<a href=\"https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Mother_%E1%BB%B6_Lan,_2013.png\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 1173
 ---
 
 ## Hội đền, chùa Bà Tấm là gì và có ý nghĩa gì
@@ -53,6 +60,8 @@ reliability: 4
 Người dân về khu di tích dâng hương, nghe kể chuyện về bà rồi cùng xem văn nghệ và các trò chơi. Tên Bà Tấm gắn với cụm đền và chùa ở địa phương. Nếu hỏi đường đi hội, bạn có thể nhắc thêm tên Hoàng Thái hậu Ỷ Lan để người chỉ đường nhận ra địa điểm ngay.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-den-chua-ba-tam-1.webp" alt="Tượng Hoàng Thái hậu Ỷ Lan bên lá cờ đỏ trắng" width="1280" height="1173" loading="lazy" /><figcaption>Ảnh minh hoạ: Tượng đài Hoàng Thái hậu Ỷ Lan ở Gia Lâm, Hà Nội, năm 2013. · Ảnh: Aogiapvang, Public domain (<a href="https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Mother_%E1%BB%B6_Lan,_2013.png">Wikimedia Commons</a>)</figcaption></figure>
 
 **Hội mở vào tháng Hai âm lịch tại cụm đền, chùa ở xã Gia Lâm.**
 

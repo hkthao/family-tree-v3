@@ -40,6 +40,25 @@ sources:
   - name: "Tuổi Trẻ, Khai mạc Lễ hội Dinh Cô năm 2026"
     url: "https://tuoitre.vn/khai-mac-le-hoi-dinh-co-giu-hon-bien-nang-tam-le-hoi-2026032810462258.htm"
 reliability: 4
+images:
+  - file: "le-hoi-dinh-co-long-hai-1.webp"
+    alt: "Cổng Dinh Cô dưới dãy mái ngói"
+    caption: "Ảnh minh hoạ: Cổng Dinh Cô ở Long Hải."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Dinh_C%C3%B4.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-hoi-dinh-co-long-hai-2.webp"
+    alt: "Ba lư hương trước chánh điện Dinh Cô"
+    caption: "Ảnh minh hoạ: Chánh điện Dinh Cô ở Long Hải."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ch%C3%A1nh_%C4%91i%E1%BB%87n_Dinh_C%C3%B4.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-hoi-dinh-co-long-hai-3.webp"
+    alt: "Khu đền Dinh Cô nhìn từ bãi cát"
+    caption: "Ảnh minh hoạ: Toàn cảnh Dinh Cô từ bãi biển Long Hải."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Dinh_C%C3%B4_(to%C3%A0n_c%E1%BA%A3nh).jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 960
 ---
 
 ## Lễ hội Dinh Cô là gì và có ý nghĩa gì
@@ -49,6 +68,8 @@ reliability: 4
 Người dân đưa lời cầu bình an vào những việc rất gần với đời sống hằng ngày. Họ dâng hương tại dinh, chuẩn bị ghe cho cuộc rước, rồi đón đoàn về bờ. Bạn có thể đến với tư cách người xem và tìm hiểu vì sao một chuyến đi biển bình an có ý nghĩa lớn đối với cả nhà.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-dinh-co-long-hai-1.webp" alt="Cổng Dinh Cô dưới dãy mái ngói" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Cổng Dinh Cô ở Long Hải. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Dinh_C%C3%B4.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Ngày 12 tháng Hai âm lịch là chính lễ theo lệ ở Long Hải.**
 
@@ -61,6 +82,8 @@ Thanh Niên ghi lệ hội từ ngày 10 đến 12 tháng Hai. Chương trình n
 Tương truyền, một cô gái trẻ gặp nạn ngoài khơi và dạt vào vùng biển Long Hải. Dân địa phương lo việc chôn cất rồi lập nơi thờ. Người đi biển kể rằng bà phù hộ cho họ qua những chuyến đi hiểm trở. Một dị bản do Sài Gòn Giải Phóng ghi lại gọi cô là Lê Thị Hồng, tục danh Thị Cách, quê Tam Quan.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-hoi-dinh-co-long-hai-2.webp" alt="Ba lư hương trước chánh điện Dinh Cô" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Chánh điện Dinh Cô ở Long Hải. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A1nh_%C4%91i%E1%BB%87n_Dinh_C%C3%B4.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Lễ Nghinh Cô đưa việc thờ tự từ dinh ra biển rồi trở về bờ.**
 
@@ -76,6 +99,8 @@ Sáng chính lễ, đoàn làm lễ rước long vị. Những ghe tham gia đi 
 Bạn nên chọn trước một điểm xem nếu trong nhà có người khó đi bộ xa.
 
 ## Kinh nghiệm đi hội
+
+<figure><img src="/assets/le-hoi/le-hoi-dinh-co-long-hai-3.webp" alt="Khu đền Dinh Cô nhìn từ bãi cát" width="1280" height="960" loading="lazy" /><figcaption>Ảnh minh hoạ: Toàn cảnh Dinh Cô từ bãi biển Long Hải. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Dinh_C%C3%B4_(to%C3%A0n_c%E1%BA%A3nh).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Xem từ bờ giúp cả nhà dễ chủ động giờ đến và giờ về.**
 

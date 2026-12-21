@@ -40,6 +40,19 @@ sources:
   - name: "Nhân Dân, Tham luận về di tích và lễ hội đền Đô"
     url: "https://nhandan.vn/quan-ly-di-tich-va-le-hoi-den-do-post286718.html"
 reliability: 4
+images:
+  - file: "hoi-den-do-1.webp"
+    alt: "Cổng mái ngói nhìn từ sân gạch đền Đô"
+    caption: "Ảnh minh hoạ: Cổng đền Đô ở Đình Bảng, Bắc Ninh."
+    credit: "Truongson78, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90%C3%B4_%C4%90%C3%ACnh_B%E1%BA%A3ng.jpeg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 663
+  - file: "hoi-den-do-2.webp"
+    alt: "Thủy đình bên hồ bán nguyệt"
+    caption: "Ảnh minh hoạ: Hồ bán nguyệt và thủy đình ở đền Đô, Bắc Ninh."
+    credit: "Thang Nguyen, CC BY-SA 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90%C3%B4_-_2334899070.jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 720
 ---
 
 ## Hội đền Đô là gì và có ý nghĩa gì
@@ -50,6 +63,8 @@ reliability: 4
 Không gian hội trải từ chùa đến đền và những điểm sinh hoạt gần đó. Người về hội có thể theo đoàn kiệu, vào đền dâng hương hoặc dành thời gian nghe một canh hát quan họ.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/hoi-den-do-1.webp" alt="Cổng mái ngói nhìn từ sân gạch đền Đô" width="1000" height="663" loading="lazy" /><figcaption>Ảnh minh hoạ: Cổng đền Đô ở Đình Bảng, Bắc Ninh. · Ảnh: Truongson78, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90%C3%B4_%C4%90%C3%ACnh_B%E1%BA%A3ng.jpeg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Chính hội vào ngày 15 tháng Ba âm lịch.**
 Lịch năm 2026 kéo dài từ ngày 14 đến 16 tháng Ba âm lịch. Quy mô tổ chức và các hoạt động đi kèm có thể thay đổi. Bạn nên xem thông báo của ban tổ chức để biết buổi nào có rước kiệu hoặc hát quan họ.
@@ -71,6 +86,8 @@ Chương trình năm 2026 ghi hai chặng: đoàn đi từ khu đền đến ch�
 Trước hoặc sau giờ rước, người dự hội có thể dâng hương theo hướng dẫn tại đền. Chương trình năm 2025 còn có lễ đọc Chiếu dời đô, gợi lại quyết định gắn với tên tuổi của Lý Thái Tổ.
 
 ## Phần hội: Quan họ trên thuyền
+
+<figure><img src="/assets/le-hoi/hoi-den-do-2.webp" alt="Thủy đình bên hồ bán nguyệt" width="1280" height="720" loading="lazy" /><figcaption>Ảnh minh hoạ: Hồ bán nguyệt và thủy đình ở đền Đô, Bắc Ninh. · Ảnh: Thang Nguyen, CC BY-SA 2.0 (<a href="https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C4%90%C3%B4_-_2334899070.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Quan họ trên thuyền đem tiếng hát Kinh Bắc vào không gian hồ đền.**
 Ở mùa hội 2025, người xem có thể nghe quan họ trên thuyền rồng, xem múa rối nước và nghe ca trù. Khi có chương trình hát bên hồ, bạn có thể chọn chỗ đứng bên bờ để vừa nghe vừa nhìn hướng thuyền di chuyển.

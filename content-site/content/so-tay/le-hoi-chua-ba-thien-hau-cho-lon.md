@@ -44,6 +44,19 @@ sources:
     url: "https://cdt.gov.vn/data/chua-ba-thien-hau-hoi-quan-tue-thanh"
   - name: "VnExpress – Hội quán Tuệ Thành và hai dịp lễ chính"
     url: "https://vnexpress.net/xep-hang-cam-khan-cho-xin-an-chua-co-nguoi-hoa-o-tp-hcm-5041499.html"
+images:
+  - file: "le-hoi-chua-ba-thien-hau-cho-lon-1.webp"
+    alt: "Mặt tiền chùa Bà Thiên Hậu với đèn lồng đỏ"
+    caption: "Ảnh minh hoạ: Chùa Bà Thiên Hậu ở Chợ Lớn nhìn từ phía đường."
+    credit: "SiSi Ro, CC BY-SA 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_B%C3%A0_Thi%C3%AAn_H%E1%BA%ADu,_Ch%E1%BB%A3_L%E1%BB%9Bn.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-hoi-chua-ba-thien-hau-cho-lon-2.webp"
+    alt: "Tượng Bà Thiên Hậu trên nền đỏ"
+    caption: "Ảnh minh hoạ: Tượng Bà Thiên Hậu trưng bày tại Bảo tàng Lịch sử TP.HCM."
+    credit: "Phương Huy, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_L%E1%BB%8Bch_s%E1%BB%AD_TP_(t%E1%BB%A5c_th%E1%BB%9D_b%C3%A0_Thi%C3%AAn_H%E1%BA%ADu,_t%C6%B0%E1%BB%A3ng_b%C3%A0_Thi%C3%AAn_H%E1%BA%ADu)_(2).jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 1334
 ---
 
 ## Lễ Vía Bà Thiên Hậu là gì và có ý nghĩa gì
@@ -55,12 +68,16 @@ Bạn có thể nghe ba tên khi hỏi đường: Chùa Bà Chợ Lớn, miếu 
 
 ## Thời gian và địa điểm
 
+<figure><img src="/assets/le-hoi/le-hoi-chua-ba-thien-hau-cho-lon-1.webp" alt="Mặt tiền chùa Bà Thiên Hậu với đèn lồng đỏ" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Chùa Bà Thiên Hậu ở Chợ Lớn nhìn từ phía đường. · Ảnh: SiSi Ro, CC BY-SA 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_B%C3%A0_Thi%C3%AAn_H%E1%BA%ADu,_Ch%E1%BB%A3_L%E1%BB%9Bn.jpg">Wikimedia Commons</a>)</figcaption></figure>
+
 **Ngày vía chính là ngày 23 tháng Ba âm lịch, ở số 710 Nguyễn Trãi.**
 Địa chỉ hiện nay thuộc phường Chợ Lớn, TP.HCM. Trong sách và bản đồ cũ, nơi đây thuộc quận 5. Nếu dùng dịch vụ xe, bạn có thể nhập số nhà trước rồi kiểm tra tên hội quán hiện trên bản đồ.
 
 Hãy hỏi hội quán về giờ dâng hương, lịch rước và lối vào trong ngày hội. Bạn đi với người lớn tuổi có thể chọn giờ vắng hơn nếu mục đích chính là vào gian thờ.
 
 ## Nguồn gốc và truyền thuyết
+
+<figure><img src="/assets/le-hoi/le-hoi-chua-ba-thien-hau-cho-lon-2.webp" alt="Tượng Bà Thiên Hậu trên nền đỏ" width="1000" height="1334" loading="lazy" /><figcaption>Ảnh minh hoạ: Tượng Bà Thiên Hậu trưng bày tại Bảo tàng Lịch sử TP.HCM. · Ảnh: Phương Huy, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_L%E1%BB%8Bch_s%E1%BB%AD_TP_(t%E1%BB%A5c_th%E1%BB%9D_b%C3%A0_Thi%C3%AAn_H%E1%BA%ADu,_t%C6%B0%E1%BB%A3ng_b%C3%A0_Thi%C3%AAn_H%E1%BA%ADu)_(2).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Tích về Bà Thiên Hậu bắt đầu từ chuyện cứu người gặp nạn trên biển.**
 Tương truyền Bà tên Lâm Mặc Nương, sống ở đảo Mi Châu. Người đi biển kể rằng Bà đã cứu người gặp nạn ngoài khơi. Sau đó, ngư dân và những người thường qua biển tôn kính Bà như vị che chở cho họ.

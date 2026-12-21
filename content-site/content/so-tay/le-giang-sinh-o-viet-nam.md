@@ -46,9 +46,24 @@ sources:
     url: "https://congan.laichau.gov.vn/print/chong-dien-bien-hoa-binh-22/le-giang-sinh-minh-chung-sinh-dong-ve-tu-do-tin-nguong-ton-giao-o-viet-nam-2585.html"
   - name: "Vatican News – Nguồn gốc và ý nghĩa hang đá Giáng sinh"
     url: "https://www.vaticannews.va/vi/pope/news/2023-12/tiep-kien-chung-20-12-2023.html"
+images:
+  - file: "le-giang-sinh-o-viet-nam-1.webp"
+    alt: "Mặt tiền nhà thờ sáng đèn với ngôi sao và dòng chữ Noel 2017"
+    caption: "Đêm Giáng sinh 2017 trước Nhà thờ Lớn Hà Nội."
+    credit: "Peter Addor from underway; mailnly Switzerland, Italy and Sri Lanka, world, CC BY 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Xmas_Eve_in_front_of_the_St._Joseph_Cathedral_in_Hanoi_(39251039582).jpg\">Wikimedia Commons</a>)"
+    w: 800
+    h: 1423
+  - file: "le-giang-sinh-o-viet-nam-2.webp"
+    alt: "Hai cây thông trang trí với hình ông già Noel"
+    caption: "Trang trí Giáng sinh trên đường Lê Duẩn, Sài Gòn."
+    credit: "trungydang, CC BY 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Trang_tri_Noel_,duong_Le_Duan,SaigonVn_-_panoramio.jpg\">Wikimedia Commons</a>)"
+    w: 800
+    h: 1423
 ---
 
 ## Lễ Giáng sinh ở Việt Nam là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/le-giang-sinh-o-viet-nam-1.webp" alt="Mặt tiền nhà thờ sáng đèn với ngôi sao và dòng chữ Noel 2017" width="800" height="1423" loading="lazy" /><figcaption>Đêm Giáng sinh 2017 trước Nhà thờ Lớn Hà Nội. · Ảnh: Peter Addor from underway; mailnly Switzerland, Italy and Sri Lanka, world, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Xmas_Eve_in_front_of_the_St._Joseph_Cathedral_in_Hanoi_(39251039582).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Với người Kitô hữu, Giáng sinh là dịp mừng Chúa Giê-su ra đời.**
 Ở Việt Nam, nhiều người quen gọi dịp này là Noel. Người Công giáo và người Tin Lành đều có những buổi sinh hoạt mừng lễ theo truyền thống của mình. Nhiều gia đình khác cũng đi xem đèn, gửi lời chúc và tặng quà cho trẻ nhỏ.
@@ -77,6 +92,8 @@ Trong truyền thống Công giáo, Vatican News nhắc đến việc thánh Pha
 Bài hát trong nghi thức là lời cầu nguyện của cộng đoàn. Nếu bạn lần đầu dự, có thể ngồi hoặc đứng ở vị trí được hướng dẫn và theo dõi trong yên lặng.
 
 ## Phần hội: Hang đá và đèn
+
+<figure><img src="/assets/le-hoi/le-giang-sinh-o-viet-nam-2.webp" alt="Hai cây thông trang trí với hình ông già Noel" width="800" height="1423" loading="lazy" /><figcaption>Trang trí Giáng sinh trên đường Lê Duẩn, Sài Gòn. · Ảnh: trungydang, CC BY 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Trang_tri_Noel_,duong_Le_Duan,SaigonVn_-_panoramio.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Cây thông và hang đá là hai hình ảnh quen thuộc trong dịp Giáng sinh.**
 Tư liệu ở Hội An ghi nhận cây thông cạnh hang đá trong cung thánh, còn sân nhà thờ cũng được trang hoàng. Bạn có thể cùng các em ngắm từ nơi dành cho khách và nhắc các em để lối đi thông thoáng.

@@ -40,6 +40,13 @@ sources:
   - name: "Khoa Ngữ văn Đại học Sư phạm Hà Nội, Tư liệu về đền Đa Hòa"
     url: "https://nguvan.hnue.edu.vn/Nghi%C3%AAn-c%E1%BB%A9u/Ng%E1%BB%AF-v%C4%83n-H%C3%A1n-N%C3%B4m/p/tb-bai-da-trach-tien-gia-phu-o-dinh-lang-quan-xuyen-xa-thanh-cong-huyen-khoai-chau-tinh-hung-yen-1002"
 reliability: 4
+images:
+  - file: "le-hoi-chu-dong-tu-tien-dung-1.webp"
+    alt: "Sân gạch và lối vào đền Đa Hòa"
+    caption: "Ảnh minh hoạ: Sân đền Đa Hòa ở Hưng Yên."
+    credit: "Wkpd.donhat89, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Den_Da_Hoa_(Den_Chu_Dong_Tu_-_Tien_Dung).jpg\">Wikimedia Commons</a>)"
+    w: 900
+    h: 600
 ---
 
 ## Lễ hội Chử Đồng Tử – Tiên Dung là gì và có ý nghĩa gì
@@ -50,6 +57,8 @@ Chử Đồng Tử được người Việt thờ như một trong bốn vị th
 Với nhiều khách dự hội, câu chuyện về một người dân nghèo gặp công chúa là lý do để tìm tới. Với dân làng, ngày hội còn là lúc các đoàn rước gặp nhau và cùng làm lễ.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-chu-dong-tu-tien-dung-1.webp" alt="Sân gạch và lối vào đền Đa Hòa" width="900" height="600" loading="lazy" /><figcaption>Ảnh minh hoạ: Sân đền Đa Hòa ở Hưng Yên. · Ảnh: Wkpd.donhat89, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Den_Da_Hoa_(Den_Chu_Dong_Tu_-_Tien_Dung).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Hội diễn ra từ ngày 10 đến 12 tháng Hai âm lịch tại hai điểm.**
 Đền Đa Hòa hiện thuộc xã Mễ Sở, khu vực xã Bình Minh, huyện Khoái Châu cũ. Đền Hóa Dạ Trạch hiện thuộc xã Triệu Việt Vương, khu vực xã Dạ Trạch, huyện Khoái Châu cũ. Cả hai đều thuộc tỉnh Hưng Yên.

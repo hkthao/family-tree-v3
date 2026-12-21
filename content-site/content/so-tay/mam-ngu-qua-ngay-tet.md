@@ -25,6 +25,13 @@ sources:
     url: https://vtv.vn/doi-song/y-nghia-va-cach-bay-mam-ngu-qua-ngay-tet-20250126090205171.htm
   - name: VnExpress, Cách bài trí ban thờ ngày Tết
     url: https://vnexpress.net/cach-bai-tri-ban-tho-ngay-tet-4228605.html
+images:
+  - file: "mam-ngu-qua-ngay-tet-1.webp"
+    alt: "Các mâm quả nhiều màu bày trên bàn tre"
+    caption: "Mẫu bày mâm hoa quả ngày Tết."
+    credit: "Rachel41Ng, CC0 (<a href=\"https://commons.wikimedia.org/wiki/File:M%E1%BA%ABu_trang_tr%C3%AD_m%C3%A2m_hoa_qu%E1%BA%A3_ng%C3%A0y_T%E1%BA%BFt.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 1000
 ---
 
 ## Cần chuẩn bị gì
@@ -34,6 +41,8 @@ sources:
 Bạn chọn quả có cuống chắc, vỏ ít vết dập. Xoài và đu đủ dễ chín, nên bạn có thể mua khi vừa tới độ để bày được qua vài ngày Tết.
 
 ## Cách làm từng bước
+
+<figure><img src="/assets/le-hoi/mam-ngu-qua-ngay-tet-1.webp" alt="Các mâm quả nhiều màu bày trên bàn tre" width="1000" height="1000" loading="lazy" /><figcaption>Mẫu bày mâm hoa quả ngày Tết. · Ảnh: Rachel41Ng, CC0 (<a href="https://commons.wikimedia.org/wiki/File:M%E1%BA%ABu_trang_tr%C3%AD_m%C3%A2m_hoa_qu%E1%BA%A3_ng%C3%A0y_T%E1%BA%BFt.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Bạn xếp quả to, chắc làm nền rồi chèn quả nhỏ vào chỗ trống.** Bạn có thể thử mâm trên mặt bàn thấp để dễ xoay và chỉnh. Đặt quả mềm ở chỗ ít bị đè.
 

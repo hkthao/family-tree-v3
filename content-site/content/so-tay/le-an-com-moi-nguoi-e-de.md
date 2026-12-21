@@ -40,6 +40,13 @@ sources:
   - name: "Cổng TTĐT Chính phủ, Nghị quyết 1660 về sắp xếp xã ở Đắk Lắk"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1660-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-dak-lak-nam-2025-119250616215112462.htm"
 reliability: 4
+images:
+  - file: "le-an-com-moi-nguoi-e-de-1.webp"
+    alt: "Nhà sàn gỗ với cầu thang trước hiên"
+    caption: "Ảnh minh hoạ: Nhà sàn của người Ê Đê ở Đắk Lắk."
+    credit: "DXLINH, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:The_house_on_stilts_of_Ede_people_in_a_central_highland.JPG\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 951
 ---
 
 ## Lễ ăn cơm mới Ê Đê là gì và có ý nghĩa gì
@@ -49,6 +56,8 @@ reliability: 4
 Lễ nằm trong chuỗi công việc từ lúc làm rẫy đến lúc mang lúa về nhà. Sau những ngày cùng nhau gặt và phơi thóc, bữa ăn đánh dấu quãng nghỉ. Họ hàng và người trong buôn có dịp đến thăm nhau.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-an-com-moi-nguoi-e-de-1.webp" alt="Nhà sàn gỗ với cầu thang trước hiên" width="1280" height="951" loading="lazy" /><figcaption>Ảnh minh hoạ: Nhà sàn của người Ê Đê ở Đắk Lắk. · Ảnh: DXLINH, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:The_house_on_stilts_of_Ede_people_in_a_central_highland.JPG">Wikimedia Commons</a>)</figcaption></figure>
 
 **Thời điểm làm lễ tùy vụ gặt và ngày từng nhà thu xếp được.** Một số mô tả xếp lễ vào quãng từ tháng Chạp đến tháng Giêng âm lịch, khi bà con đã xong nhiều việc đồng áng. Tại buôn Kram, chương trình phục dựng năm 2019 được sắp riêng vào cuối tháng Mười dương lịch.
 

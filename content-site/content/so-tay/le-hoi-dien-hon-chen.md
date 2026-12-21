@@ -42,6 +42,13 @@ sources:
   - name: "Báo Tin tức, địa danh đình Hải Cát và hai kỳ lễ hội"
     url: "https://baotintuc.vn/hue-sat-lo-ap-sat-di-tich-uy-hiep-khu-dan-cu-post1392867.html"
 reliability: 4
+images:
+  - file: "le-hoi-dien-hon-chen-1.webp"
+    alt: "Mặt trước chính điện với hai chậu cây"
+    caption: "Ảnh minh hoạ: Chính điện Hòn Chén ở Huế."
+    credit: "Lưu Ly (thảo luận), Public domain (<a href=\"https://commons.wikimedia.org/wiki/File:%C4%90i%E1%BB%87n_H%C3%B2n_Ch%C3%A9n1.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 666
 ---
 
 ## Lễ hội điện Hòn Chén là gì và có ý nghĩa gì
@@ -51,6 +58,8 @@ reliability: 4
 Điện nằm trên núi Ngọc Trản bên sông Hương và còn được gọi là điện Huệ Nam. Người đi lễ gửi gắm mong ước bình an, còn các nhóm thực hành tín ngưỡng cùng chuẩn bị thuyền, đồ lễ và người hát văn. Bạn có thể dự một phần tại bờ sông, ở điện hoặc tại đình Hải Cát tùy cách tổ chức từng đợt.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-dien-hon-chen-1.webp" alt="Mặt trước chính điện với hai chậu cây" width="1000" height="666" loading="lazy" /><figcaption>Ảnh minh hoạ: Chính điện Hòn Chén ở Huế. · Ảnh: Lưu Ly (thảo luận), Public domain (<a href="https://commons.wikimedia.org/wiki/File:%C4%90i%E1%BB%87n_H%C3%B2n_Ch%C3%A9n1.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Hội có hai kỳ, tháng Ba và tháng Bảy âm lịch.**
 

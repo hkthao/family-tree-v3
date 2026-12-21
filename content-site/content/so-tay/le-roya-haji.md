@@ -44,6 +44,19 @@ sources:
   - name: "UBND xã Châu Phong, Thánh đường Mubarak"
     url: "https://chauphong.angiang.gov.vn/lanh-dao-xa-chau-phong-chuc-mung-dai-le-maulid-nabi-muhammad-tai-thanh-duong-mubarak"
 reliability: 4
+images:
+  - file: "le-roya-haji-1.webp"
+    alt: "Cổng vòm và mái vòm của thánh đường Jamiul Azhar"
+    caption: "Ảnh minh hoạ: Thánh đường Jamiul Azhar ở Châu Phong, An Giang."
+    credit: "Adam Jones Adam63, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Mosque_-_Chau_Doc_-_Vietnam.JPG\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-roya-haji-2.webp"
+    alt: "Gian cầu nguyện với những hàng thảm nhiều màu"
+    caption: "Ảnh minh hoạ: Gian cầu nguyện của thánh đường Chăm ở Đa Phước, An Giang."
+    credit: "dalbera from Paris, France, CC BY 2.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Salle_de_pri%C3%A8re_de_la_Mosqu%C3%A9e_de_la_communaut%C3%A9_cham_(Chau_Doc,_Vietnam)_(6620621645).jpg\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 853
 ---
 
 ## Lễ Roya Haji là gì và có ý nghĩa gì
@@ -53,6 +66,8 @@ reliability: 4
 Người thực hiện Hajj hành hương đến Mecca. Tại quê nhà, cộng đồng đón dịp lễ bằng việc cầu nguyện, thăm hỏi và giúp đỡ người khác. Với người đi xa trở về, đây cũng là thời gian để gặp lại người thân.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-roya-haji-1.webp" alt="Cổng vòm và mái vòm của thánh đường Jamiul Azhar" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Thánh đường Jamiul Azhar ở Châu Phong, An Giang. · Ảnh: Adam Jones Adam63, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Mosque_-_Chau_Doc_-_Vietnam.JPG">Wikimedia Commons</a>)</figcaption></figure>
 
 **Ngày bắt đầu là ngày 10 tháng Mười hai Hồi lịch.** Các bài ghi nhận ở An Giang nêu số ngày sinh hoạt lễ khác nhau. Nếu bạn định đến làng hoặc thánh đường, hãy hỏi lịch cụ thể của ban quản trị tại nơi định đến, vì ngày dương lịch và chương trình địa phương thay đổi.
 
@@ -65,6 +80,8 @@ Một điểm được nhiều nguồn nhắc đến là thánh đường Mubara
 Câu chuyện giải thích ý nghĩa của lễ hiến sinh. Chia phần thực phẩm là một cách thực hành sự sẻ chia trong dịp lễ. Tài liệu về cộng đồng Chăm ở An Giang đặt lễ này trong mùa Hajj. Chúng chưa xác định năm đầu tiên một làng cụ thể ở An Giang cử hành Roya Haji.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-roya-haji-2.webp" alt="Gian cầu nguyện với những hàng thảm nhiều màu" width="1280" height="853" loading="lazy" /><figcaption>Ảnh minh hoạ: Gian cầu nguyện của thánh đường Chăm ở Đa Phước, An Giang. · Ảnh: dalbera from Paris, France, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Salle_de_pri%C3%A8re_de_la_Mosqu%C3%A9e_de_la_communaut%C3%A9_cham_(Chau_Doc,_Vietnam)_(6620621645).jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Buổi cầu nguyện tại thánh đường là một phần chính của ngày đầu lễ.** Từ sáng, người dự mặc trang phục chỉnh tề và đến nơi cầu nguyện. Tại thánh đường, tín đồ cùng cầu nguyện.
 

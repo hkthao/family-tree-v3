@@ -40,6 +40,19 @@ sources:
   - name: "Bảo tàng tỉnh Lâm Đồng, Lễ hội Katê"
     url: "https://baotanglamdong.com.vn/research/le-hoi-kate-tet-cua-nguoi-cham?lang=vi"
 reliability: 4
+images:
+  - file: "le-hoi-kate-1.webp"
+    alt: "Tháp gạch Pô Klong Garai nhìn từ chân tháp"
+    caption: "Ảnh minh hoạ: Kiến trúc tháp Chăm Pô Klong Garai ở khu vực Phan Rang."
+    credit: "Theodor, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Po_Klong_Garai_Temple_4.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "le-hoi-kate-2.webp"
+    alt: "Tượng thờ và hoa quả bên trong tháp"
+    caption: "Ảnh minh hoạ: Không gian thờ bên trong tháp Pô Klong Garai, khu vực Phan Rang."
+    credit: "Theodor, CC BY-SA 4.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Po_Klong_Garai_Temple.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 1334
 ---
 
 ## Lễ hội Katê là gì và có ý nghĩa gì
@@ -49,6 +62,8 @@ reliability: 4
 Đền tháp là nơi có đoàn rước và các nghi thức do chức sắc chủ trì. Sau đó, sinh hoạt Katê tiếp nối trong làng và trong nhà. Ở các không gian ấy, bà con có dịp gặp họ hàng và cùng lo việc cúng của mình.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-hoi-kate-1.webp" alt="Tháp gạch Pô Klong Garai nhìn từ chân tháp" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Kiến trúc tháp Chăm Pô Klong Garai ở khu vực Phan Rang. · Ảnh: Theodor, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Po_Klong_Garai_Temple_4.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Chính lễ diễn ra vào mùng 1 tháng Bảy theo lịch Chăm.** Ngày đó thường rơi vào khoảng tháng Chín hoặc tháng Mười dương lịch. Các hoạt động chuẩn bị, nghi thức ở làng và chương trình dành cho khách có thể diễn ra vào những ngày khác.
 
@@ -61,6 +76,8 @@ Tháp Pô Klong Garai nằm trên đồi Trầu, phường Đô Vinh, tỉnh Kh�
 Truyền thuyết này kể về vị vua được thờ ở tháp trên đồi Trầu. Trong mùa Katê, cộng đồng cũng tưởng nhớ các vị được thờ ở những đền tháp khác và tổ tiên trong gia đình.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-hoi-kate-2.webp" alt="Tượng thờ và hoa quả bên trong tháp" width="1000" height="1334" loading="lazy" /><figcaption>Ảnh minh hoạ: Không gian thờ bên trong tháp Pô Klong Garai, khu vực Phan Rang. · Ảnh: Theodor, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Po_Klong_Garai_Temple.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Đoàn rước mang y trang của vị được thờ đến tháp để chức sắc cử hành chính lễ.** Y trang ở đây là đồ mặc cho tượng thờ. Người xem có thể thấy đoàn rước và nghe nhạc lễ từ khu vực được bố trí.
 

@@ -46,6 +46,13 @@ sources:
     url: "https://nhandan.vn/tung-bung-hoi-voi-buon-don-nam-2025-post864658.html"
   - name: "Cổng Chính phủ – Nghị quyết 1660 về sắp xếp cấp xã"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1660-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-dak-lak-nam-2025-119250616215112462.htm"
+images:
+  - file: "hoi-dua-voi-tay-nguyen-1.webp"
+    alt: "Hai con voi mang ghế trên lưng dưới tán cây"
+    caption: "Ảnh minh hoạ: Voi dùng để đưa khách tham quan ở Bản Đôn, Đắk Lắk."
+    credit: "Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href=\"https://commons.wikimedia.org/wiki/File:Voi_%E1%BB%9F_B%E1%BA%A3n_%C4%90%C3%B4n.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 672
 ---
 
 ## Hội đua voi Tây Nguyên là gì và có ý nghĩa gì
@@ -77,6 +84,8 @@ Kỳ hội ở Buôn Đôn đón sáu con voi được chăm sóc tại địa p
 Khi xem, bạn có thể chú ý cách người quản tượng ở gần từng con voi. Việc tiếp cận đàn voi cần đi theo hướng dẫn của những người chăm sóc chúng.
 
 ## Phần hội: Gặp đàn voi
+
+<figure><img src="/assets/le-hoi/hoi-dua-voi-tay-nguyen-1.webp" alt="Hai con voi mang ghế trên lưng dưới tán cây" width="1000" height="672" loading="lazy" /><figcaption>Ảnh minh hoạ: Voi dùng để đưa khách tham quan ở Bản Đôn, Đắk Lắk. · Ảnh: Bùi Thụy Đào Nguyên, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Voi_%E1%BB%9F_B%E1%BA%A3n_%C4%90%C3%B4n.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Đường đua xưa và buổi gặp voi năm 2025 cho thấy hai cách tổ chức qua các thời.**
 Trong lời kể về cuộc đua cũ, voi xếp hàng và quỳ trước vạch xuất phát. Khi có hiệu lệnh tù và, voi bắt đầu chạy trong tiếng cổ vũ. Đó là cảnh được ghi lại từ ký ức của người trong cuộc.

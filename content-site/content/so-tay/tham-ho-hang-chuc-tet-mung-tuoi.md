@@ -29,9 +29,18 @@ sources:
     url: https://binhson.quangngai.gov.vn/tin-noi-bat/phong-tuc-li-xi-dau-nam-moi.html
   - name: Công an Nghệ An, Đừng biến tướng phong tục lì xì
     url: https://congan.nghean.gov.vn/van-hoa-giao-duc/201802/dung-bien-tuong-phong-tuc-li-xi-781704/
+images:
+  - file: "tham-ho-hang-chuc-tet-mung-tuoi-1.webp"
+    alt: "Bao lì xì đỏ in chữ Phúc và hoa"
+    caption: "Bao lì xì ngày Tết in chữ Phúc."
+    credit: "Biheo2812, CC0 (<a href=\"https://commons.wikimedia.org/wiki/File:Bao_l%C3%AC_x%C3%AC.jpg\">Wikimedia Commons</a>)"
+    w: 900
+    h: 1439
 ---
 
 ## Cần chuẩn bị gì
+
+<figure><img src="/assets/le-hoi/tham-ho-hang-chuc-tet-mung-tuoi-1.webp" alt="Bao lì xì đỏ in chữ Phúc và hoa" width="900" height="1439" loading="lazy" /><figcaption>Bao lì xì ngày Tết in chữ Phúc. · Ảnh: Biheo2812, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Bao_l%C3%AC_x%C3%AC.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Bạn có thể hẹn giờ thăm hai bên rồi chuẩn bị lời chúc và phong bao.** Hỏi trước giờ tiện của ông bà, cha mẹ. Nếu có người sức yếu hoặc trẻ nhỏ, bạn chọn giờ ghé để họ có thời gian nghỉ. Nếu nhiều nhánh cùng ghé một nhà, bạn có thể hẹn chung một buổi.
 

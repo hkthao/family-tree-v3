@@ -38,6 +38,19 @@ sources:
   - name: "VOV, Nhiều nét mới tại Lễ hội Cổ Loa Xuân Bính Ngọ 2026"
     url: "https://vov.vn/van-hoa/nhieu-net-moi-tai-le-hoi-co-loa-xuan-binh-ngo-2026-post1270237.vov"
 reliability: 5
+images:
+  - file: "hoi-den-an-duong-vuong-1.webp"
+    alt: "Cổng ba lối và bậc đá ở đền Cổ Loa"
+    caption: "Ảnh minh hoạ: Cổng đền thờ An Dương Vương tại Cổ Loa, Hà Nội."
+    credit: "VuThiAnh, CC0 (<a href=\"https://commons.wikimedia.org/wiki/File:Den_tho_An_Duong_Vuong_tai_Co_Loa.JPG\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 750
+  - file: "hoi-den-an-duong-vuong-2.webp"
+    alt: "Tượng An Dương Vương ngồi trong đền"
+    caption: "Ảnh minh hoạ: Tượng vua An Dương Vương tại đền Cổ Loa, Hà Nội."
+    credit: "Dantri.com.vn, Public domain (<a href=\"https://commons.wikimedia.org/wiki/File:T%C6%B0%E1%BB%A3ng_vua_An_D%C6%B0%C6%A1ng_V%C6%B0%C6%A1ng_t%E1%BA%A1i_%C4%91%E1%BB%81n_C%E1%BB%95_Loa,_%C4%90%C3%B4ng_Anh,_H%C3%A0_N%E1%BB%99i.jpg\">Wikimedia Commons</a>)"
+    w: 1000
+    h: 1500
 ---
 
 ## Hội Cổ Loa là gì và có ý nghĩa gì
@@ -48,11 +61,15 @@ Các làng cùng thờ vị vua gắn với nước Âu Lạc và kinh đô Cổ
 
 ## Thời gian và địa điểm
 
+<figure><img src="/assets/le-hoi/hoi-den-an-duong-vuong-1.webp" alt="Cổng ba lối và bậc đá ở đền Cổ Loa" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: Cổng đền thờ An Dương Vương tại Cổ Loa, Hà Nội. · Ảnh: VuThiAnh, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Den_tho_An_Duong_Vuong_tai_Co_Loa.JPG">Wikimedia Commons</a>)</figcaption></figure>
+
 **Chính hội diễn ra vào mùng 6 tháng Giêng tại khu di tích Cổ Loa.**
 
 Ngày mùng 5 có tế cáo vào hội theo lệ. Đền Thượng và đình Ngự Triều Di Quy là hai nơi gắn với đoàn rước. Khu di tích nay thuộc xã Đông Anh, Hà Nội, trước là xã Cổ Loa, huyện Đông Anh. Bạn nên xem thông báo của ban tổ chức để biết giờ rước và các hoạt động kéo dài sau ngày chính hội.
 
 ## Nguồn gốc và truyền thuyết
+
+<figure><img src="/assets/le-hoi/hoi-den-an-duong-vuong-2.webp" alt="Tượng An Dương Vương ngồi trong đền" width="1000" height="1500" loading="lazy" /><figcaption>Ảnh minh hoạ: Tượng vua An Dương Vương tại đền Cổ Loa, Hà Nội. · Ảnh: Dantri.com.vn, Public domain (<a href="https://commons.wikimedia.org/wiki/File:T%C6%B0%E1%BB%A3ng_vua_An_D%C6%B0%C6%A1ng_V%C6%B0%C6%A1ng_t%E1%BA%A1i_%C4%91%E1%BB%81n_C%E1%BB%95_Loa,_%C4%90%C3%B4ng_Anh,_H%C3%A0_N%E1%BB%99i.jpg">Wikimedia Commons</a>)</figcaption></figure>
 
 **Ở Cổ Loa, chuyện xây thành gắn với ký ức về những làng đã sống trên vùng đất này.**
 

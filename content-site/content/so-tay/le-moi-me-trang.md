@@ -54,9 +54,18 @@ sources:
     url: "https://nvsk.vnanet.vn/toan-van-nghi-quyet-so-1657-nq-ubtvqh15-sap-xep-cac-don-vi-hanh-chinh-cap-xa-cua-tinh-cao-bang-nam-2025-2-172044-1-172061.vna"
   - name: "Báo Cao Bằng – Lễ hội Nàng Hai năm 2026 ở xóm Hợp Thành"
     url: "https://baocaobang.vn/le-hoi-nang-hai-di-san-doc-dao-cua-nguoi-tay-tai-cao-bang-3187931.html"
+images:
+  - file: "le-moi-me-trang-1.webp"
+    alt: "Bộ trang phục chàm trên ma-nơ-canh"
+    caption: "Ảnh minh hoạ: Trang phục người Tày ở Cao Bằng, trưng bày tại Bảo tàng Phụ nữ Việt Nam, Hà Nội."
+    credit: "Daderot, CC0 (<a href=\"https://commons.wikimedia.org/wiki/File:Costume,_Tay,_Cao_Bang,_1962,_handmade_cotton,_indigo_-_Vietnamese_Women%27s_Museum_-_Hanoi,_Vietnam_-_DSC03864.JPG\">Wikimedia Commons</a>)"
+    w: 1280
+    h: 1920
 ---
 
 ## Lễ mời Mẹ Trăng là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/le-moi-me-trang-1.webp" alt="Bộ trang phục chàm trên ma-nơ-canh" width="1280" height="1920" loading="lazy" /><figcaption>Ảnh minh hoạ: Trang phục người Tày ở Cao Bằng, trưng bày tại Bảo tàng Phụ nữ Việt Nam, Hà Nội. · Ảnh: Daderot, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Costume,_Tay,_Cao_Bang,_1962,_handmade_cotton,_indigo_-_Vietnamese_Women%27s_Museum_-_Hanoi,_Vietnam_-_DSC03864.JPG">Wikimedia Commons</a>)</figcaption></figure>
 
 **Hội Nàng Hai là cách người Tày ở vùng Tiên Thành cũ gửi lời cầu mùa qua một cuộc đón khách từ cung trăng.**
 Theo quan niệm được kể trong hội, Mẹ Trăng và các nàng Trăng chăm nom việc đồng áng. Khi vào hội, dân bản mời các nàng xuống thăm ruộng, thăm nhà và giúp người dưới trần làm ăn. Mong ước ấy được diễn ra bằng lời hát và các vai do bà con đảm nhận.
