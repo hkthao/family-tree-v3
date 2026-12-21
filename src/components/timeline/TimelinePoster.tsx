@@ -472,7 +472,7 @@ function Seal({ year, era, tilt = 0 }: { year: number; era?: string | null; tilt
   const th = useTheme();
   return (
     <span
-      className={`relative flex w-[4.75rem] flex-col items-center justify-center rounded-[5px] border-[3px] font-serif font-bold leading-none ${era ? "h-11 py-0.5" : "h-9"}`}
+      className={`relative flex w-[4.75rem] flex-col items-center justify-center rounded-[5px] border-[3px] font-serif font-bold leading-none ${era ? "h-[3.5rem] py-1" : "h-9"}`}
       style={{
         color: th.seal,
         borderColor: th.seal,
@@ -483,7 +483,7 @@ function Seal({ year, era, tilt = 0 }: { year: number; era?: string | null; tilt
       }}
     >
       <span className="text-lg tracking-wide">{year}</span>
-      {era && <span className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-none">{era}</span>}
+      {era && <span className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-[1.4]">{era}</span>}
     </span>
   );
 }
@@ -562,7 +562,7 @@ function Horizontal({
             })}
 
           {/* Hàng 2: trục thời gian + con triện năm */}
-          <div className="relative my-4 h-11" style={{ gridColumn: "1 / -1", gridRow: 2 }}>
+          <div className="relative my-4 h-14" style={{ gridColumn: "1 / -1", gridRow: 2 }}>
             <div
               className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full"
               style={{ background: th.line }}
@@ -571,7 +571,7 @@ function Horizontal({
           {items.map(({ c }, i) => (
             <div
               key={`d-${c.key}`}
-              className={`relative z-10 my-4 flex h-11 items-center ${oneSide ? "justify-start" : "justify-center"}`}
+              className={`relative z-10 my-4 flex h-14 items-center ${oneSide ? "justify-start" : "justify-center"}`}
               style={{ gridRow: 2, gridColumn: i + 1 }}
             >
               <Seal year={c.year} era={c.era} tilt={i % 2 ? 1.5 : -1.5} />
