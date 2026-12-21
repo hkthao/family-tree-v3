@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { cn } from "@/lib/utils";
+import { previewLines } from "@/lib/announcementFormat";
 import { IconSparkles } from "@/components/icons";
 import { listAnnouncements, type Announcement } from "@/lib/queries/announcements";
 
@@ -40,7 +41,12 @@ export function WhatsNewCard({ item }: { item: Announcement }) {
       toggleStyle="window"
     >
       <p className="text-base font-medium">{item.title}</p>
-      <p className="mt-1 line-clamp-5 whitespace-pre-line text-base text-muted-foreground">{item.body}</p>
+      {/* Xem trước bằng chữ thường: bỏ ký hiệu markdown, mỗi ý một dòng. */}
+      <div className="mt-1 space-y-1 text-base text-muted-foreground">
+        {previewLines(item.body, 5).map((line, i) => (
+          <p key={i} className="line-clamp-2">{line}</p>
+        ))}
+      </div>
       <Link to="/announcements" className={cn(CARD_TEXT_ACTION, "-ml-2 mt-2 min-h-11 text-base")}>{t`Xem thêm`}</Link>
     </SectionCard>
   );

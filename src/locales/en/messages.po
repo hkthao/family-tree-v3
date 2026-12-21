@@ -18231,6 +18231,10 @@ msgstr "Year of birth (lunar)"
 msgid "Năm sinh không hợp lệ"
 msgstr "Invalid year of birth"
 
+#: src/components/PodcastTodayCard.tsx
+msgid "Năm tập mới nhất. Bấm vào một tập để nghe."
+msgstr ""
+
 #: src/components/CalendarDateInput.tsx
 msgid "Năm theo Can Chi"
 msgstr "Year by Can Chi"
@@ -27931,10 +27935,6 @@ msgstr "See events & death anniversaries"
 #: src/components/AppDrawer.tsx
 msgid "Xem tài khoản"
 msgstr "View account"
-
-#: src/components/PodcastTodayCard.tsx
-msgid "Xem tập mới nhất để nghe hoặc mở danh sách các tập trước."
-msgstr ""
 
 #: src/components/NotificationBell.tsx
 #: src/pages/site/SiteHome.tsx

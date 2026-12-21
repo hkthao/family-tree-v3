@@ -18231,6 +18231,10 @@ msgstr "Năm sinh (âm)"
 msgid "Năm sinh không hợp lệ"
 msgstr "Năm sinh không hợp lệ"
 
+#: src/components/PodcastTodayCard.tsx
+msgid "Năm tập mới nhất. Bấm vào một tập để nghe."
+msgstr "Năm tập mới nhất. Bấm vào một tập để nghe."
+
 #: src/components/CalendarDateInput.tsx
 msgid "Năm theo Can Chi"
 msgstr "Năm theo Can Chi"
@@ -27931,10 +27935,6 @@ msgstr "Xem sự kiện & giỗ"
 #: src/components/AppDrawer.tsx
 msgid "Xem tài khoản"
 msgstr "Xem tài khoản"
-
-#: src/components/PodcastTodayCard.tsx
-msgid "Xem tập mới nhất để nghe hoặc mở danh sách các tập trước."
-msgstr "Xem tập mới nhất để nghe hoặc mở danh sách các tập trước."
 
 #: src/components/NotificationBell.tsx
 #: src/pages/site/SiteHome.tsx
