@@ -5107,6 +5107,12 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_scores: {
+        Row: { clan_id: string; user_id: string; week: string; player_name: string; score: number; correct: number; total: number; created_at: string }
+        Insert: { clan_id: string; user_id?: string; week: string; player_name: string; score: number; correct: number; total: number; created_at?: string }
+        Update: { clan_id?: string; user_id?: string; week?: string; player_name?: string; score?: number; correct?: number; total?: number; created_at?: string }
+        Relationships: []
+      }
       resting_place_occupants: {
         Row: {
           clan_id: string

@@ -1,9 +1,11 @@
 /** Màn chơi toàn màn hình: đếm ngược, đồng hồ vòng, 4 ô đáp án, chuỗi đúng, hiệu ứng và màn kết quả. */
 import { t } from "@lingui/core/macro";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 
+import { IconArrowRight, IconCheck, IconFlame, IconStar, IconX } from "@/components/icons";
 import { KinshipPathCard } from "@/components/KinshipPathCard";
 import { Confetti } from "@/components/quiz/Confetti";
 import { domainLabel } from "@/components/quiz/domainLabel";
@@ -17,14 +19,41 @@ import "./quiz.css";
 const LETTERS = ["A", "B", "C", "D"];
 
 export function QuizOverlay({ children, onClose }: { children: ReactNode; onClose: () => void }) {
-  useEffect(() => lockBodyScroll(), []);
+  const dialog = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const trigger = document.activeElement;
+    const unlock = lockBodyScroll();
+    dialog.current?.focus();
+    return () => {
+      unlock();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
+  }, []);
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  function keepFocus(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab") return;
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+      "a[href], button:not(:disabled), input:not(:disabled), summary",
+    )).filter((item) => !item.closest("details:not([open])") || item.matches("summary"));
+    const active = document.activeElement as HTMLElement;
+    const index = items.indexOf(active);
+    if (index === -1 && active !== event.currentTarget) return;
+    const target = event.shiftKey
+      ? index <= 0 ? items[items.length - 1] : undefined
+      : index === -1 || index === items.length - 1 ? items[0] : undefined;
+    if (target) {
+      event.preventDefault();
+      target.focus();
+    }
+  }
+
   return createPortal(
-    <div className="qz" role="dialog" aria-modal="true" aria-label={t`Đố vui dòng họ`}>
+    <div ref={dialog} tabIndex={-1} className="qz" role="dialog" aria-modal="true"
+      aria-label={t`Đố vui dòng họ`} onKeyDown={keepFocus}>
       <div className="qz-wrap">{children}</div>
     </div>,
     document.body,
@@ -52,6 +81,7 @@ export function QuizGame({
   const [streak, setStreak] = useState(0);
   const [gain, setGain] = useState(0);
   const [muted, setMute] = useState(isMuted);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
   const marks = useRef<QuizResult["marks"]>([]);
   const deadline = useRef(0);
   const [week] = useState(weekKey); // lượt thuộc tuần lúc bắt đầu, kể cả khi chơi qua giao tuần
@@ -98,6 +128,10 @@ export function QuizGame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, answered, count]);
 
+  useEffect(() => {
+    if (count === 0) questionHeading.current?.focus();
+  }, [count, index]);
+
   function next() {
     if (index + 1 === questions.length) {
       const list = marks.current;
@@ -111,14 +145,17 @@ export function QuizGame({
 
   return (
     <QuizOverlay onClose={onQuit}>
-      <div className="flex items-center justify-between gap-2">
-        <button type="button" className="qz-chip" onClick={onQuit} aria-label={t`Thoát`}>✕</button>
-        <span className="qz-chip">{count > 0 ? domainLabel(q.domain) : `${index + 1}/${questions.length} · ${domainLabel(q.domain)}`}</span>
+      <div className="qz-hud">
+        <button type="button" className="qz-chip qz-icon-button" onClick={onQuit} aria-label={t`Thoát`}><IconX aria-hidden="true" /></button>
+        <div className="qz-round">
+          <strong>{count > 0 ? t`Chuẩn bị` : t`Câu ${index + 1}/${questions.length}`}</strong>
+          <span>{domainLabel(q.domain)}</span>
+        </div>
         <div className="flex gap-2">
-          <button type="button" className="qz-chip" aria-label={muted ? t`Bật âm thanh` : t`Tắt âm thanh`} onClick={() => { setMuted(!muted); setMute(!muted); }}>
-            {muted ? "🔇" : "🔊"}
+          <button type="button" className="qz-chip qz-icon-button" aria-label={muted ? t`Bật âm thanh` : t`Tắt âm thanh`} onClick={() => { setMuted(!muted); setMute(!muted); }}>
+            {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
           </button>
-          <span className="qz-chip tabular-nums">⭐ {score}</span>
+          <span className="qz-chip tabular-nums"><IconStar aria-hidden="true" />{t`${score} điểm`}</span>
         </div>
       </div>
 
@@ -126,20 +163,22 @@ export function QuizGame({
         <div className="qz-count" aria-live="assertive"><span key={count}>{count}</span></div>
       ) : (
         <>
-          <div className="flex gap-1" aria-label={t`Câu ${index + 1}/${questions.length}`}>
+          <div className="flex gap-1" aria-hidden="true">
             {questions.map((x, i) => (
               <span key={x.id} className="qz-dot" data-s={i < index || (i === index && answered) ? (marks.current[i]?.ok ? "ok" : "no") : i === index ? "now" : ""} />
             ))}
           </div>
-          <div className="h-7 text-center">{streak >= 2 && <span key={streak} className="qz-chip">🔥 {t`Đúng liên tiếp ${streak}`}</span>}</div>
+          {streak >= 2 && (
+            <p className="text-center"><span className="qz-chip"><IconFlame aria-hidden="true" />{t`Đúng liên tiếp ${streak}`}</span></p>
+          )}
 
           <div>
             {!practice && (
-              <div className="qz-ring" data-low={low} style={{ background: `conic-gradient(${low ? "#fb7185" : "#ffd76a"} ${(360 * remaining) / q.seconds}deg, rgb(255 255 255 / .2) 0)` }}>
+              <div className="qz-ring" data-low={low} style={{ background: `conic-gradient(${low ? "hsl(var(--destructive))" : "hsl(var(--accent))"} ${(360 * remaining) / q.seconds}deg, hsl(var(--muted)) 0)` }}>
                 <span role="timer">{Math.ceil(remaining)}</span>
               </div>
             )}
-            <h2 key={q.id} className="qz-card">{q.prompt}</h2>
+            <h2 ref={questionHeading} tabIndex={-1} key={q.id} className="qz-card">{q.prompt}</h2>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2" key={`o-${q.id}`}>
@@ -148,7 +187,6 @@ export function QuizGame({
                 key={o}
                 type="button"
                 className="qz-opt"
-                data-c={i}
                 data-s={!answered ? undefined : i === q.answer ? "right" : i === picked ? "wrong" : "dim"}
                 disabled={answered}
                 onClick={() => {
@@ -158,7 +196,7 @@ export function QuizGame({
                   answer(left > 0 ? i : -1, Math.max(0, left));
                 }}
               >
-                <b aria-hidden>{answered && i === q.answer ? "✓" : answered && i === picked ? "✕" : LETTERS[i]}</b>
+                <b aria-hidden>{answered && i === q.answer ? <IconCheck /> : answered && i === picked ? <IconX /> : LETTERS[i]}</b>
                 <span>{o}</span>
               </button>
             ))}
@@ -166,19 +204,18 @@ export function QuizGame({
 
           {answered && (
             <div className="space-y-3 pb-2" aria-live="polite">
-              <p className="text-center text-lg font-extrabold">{right ? t`Chính xác!` : picked === -1 ? t`Hết giờ rồi!` : t`Tiếc quá!`}</p>
-              {q.note && <p className="rounded-lg bg-black/30 p-3 text-sm">{q.note}</p>}
-              <div className="flex items-center justify-center gap-3">
+              <p className="text-center text-lg font-extrabold">{right ? t`Chính xác!` : picked === -1 ? t`Hết giờ rồi!` : t`Tiếc quá!`} {gain > 0 && <span className="qz-gain">+{t`${gain} điểm`}</span>}</p>
+              {q.note && <p className="rounded-md bg-muted p-3">{q.note}</p>}
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 {q.personId && (
                   <Link className="qz-chip" to={`/clans/${clanId}/people/${q.personId}`} target="_blank">{t`Xem trong gia phả`}</Link>
                 )}
-                <button type="button" className="qz-go" onClick={next} autoFocus>{index + 1 === questions.length ? t`Xem kết quả` : t`Câu tiếp`} →</button>
+                <button type="button" className="qz-go" onClick={next} autoFocus>{index + 1 === questions.length ? t`Xem kết quả` : t`Câu tiếp`} <IconArrowRight aria-hidden="true" /></button>
               </div>
               {q.path && <div className="text-foreground"><KinshipPathCard steps={q.path} /></div>}
             </div>
           )}
           {answered && right && <Confetti key={q.id} count={36} />}
-          {answered && gain > 0 && <div key={`g-${q.id}`} className="qz-float" aria-hidden>+{gain}</div>}
         </>
       )}
     </QuizOverlay>
@@ -188,26 +225,19 @@ export function QuizGame({
 export function QuizCelebration({ result, onClose, children }: { result: QuizResult; onClose: () => void; children: ReactNode }) {
   const ratio = result.correct / result.total;
   const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio >= 0.3 ? 1 : 0;
-  const [shown, setShown] = useState(0);
   useEffect(() => {
     play("win");
-    const start = performance.now();
-    let raf = requestAnimationFrame(function step(now) {
-      const k = Math.min(1, (now - start) / 1000);
-      setShown(Math.round(result.score * k));
-      if (k < 1) raf = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [result.score]);
+  }, []);
 
   return (
     <QuizOverlay onClose={onClose}>
       {stars >= 2 && <Confetti count={90} />}
-      <div className="flex justify-between">
-        <button type="button" className="qz-chip" onClick={onClose} aria-label={t`Đóng`}>✕</button>
+      <button type="button" className="qz-chip qz-icon-button self-start" onClick={onClose} aria-label={t`Đóng`}>
+        <IconX aria-hidden="true" />
+      </button>
+      <div className="qz-stars" aria-hidden="true">
+        {[0, 1, 2].map((i) => <IconStar key={i} data-earned={i < stars} />)}
       </div>
-      <p className="text-center text-6xl" aria-hidden>{[0, 1, 2].map((i) => <span key={i} style={{ opacity: i < stars ? 1 : 0.2 }}>⭐</span>)}</p>
-      <p className="text-center text-7xl font-black text-[#ffe08a] tabular-nums">{shown}</p>
       {children}
     </QuizOverlay>
   );

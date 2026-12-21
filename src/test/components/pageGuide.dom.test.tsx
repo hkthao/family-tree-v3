@@ -257,6 +257,35 @@ it("mở hướng dẫn khớp danh mục địa giới đang xem", () => {
   expect(dialog.queryByRole("region", { name: "Tỉnh / Thành" })).toBeNull();
 });
 
+it("mở hướng dẫn đố vui với thứ tự và nhãn của các bước chọn chơi", () => {
+  render(guide({ page: "do-vui", tab: "main", tabs: [{ id: "main", label: "" }], options: { isMember: true } }));
+  const { dialog } = openGuide();
+  const steps = dialog.getAllByRole("list")[0];
+  const text = steps.textContent ?? "";
+  expect(text).toMatch(/Xưng hô theo miền.*Mảng câu hỏi.*Cách chơi.*Chơi ngay.*Chia sẻ/s);
+  expect(dialog.getByText("“Điểm theo mảng”")).toBeInTheDocument();
+  expect(dialog.getByText("“Khoe điểm”")).toBeInTheDocument();
+  expect(track).toHaveBeenCalledWith(
+    "page_guide_opened",
+    { page: "do-vui", tab: "main" },
+    { omitPageContext: true },
+  );
+});
+
+it("hiện hướng dẫn đố vui ở cột rộng và báo điều kiện chơi cho khách", () => {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === HOME_SIDE_QUERY,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  render(guide({ page: "do-vui", tab: "main", tabs: [{ id: "main", label: "" }] }));
+  const sidebar = screen.getByRole("complementary", { name: "Hướng dẫn" });
+  expect(sidebar).toHaveAttribute("data-home-side", "open");
+  expect(sidebar).toHaveTextContent("Bạn cần là thành viên dòng họ để chơi.");
+  expect(sidebar).not.toHaveTextContent("Khoe điểm");
+  expect(screen.queryByRole("button", { name: "Xem hướng dẫn" })).toBeNull();
+});
+
 it("nhớ cột đã thu gọn và giữ cột khi URL mở bảng sửa", async () => {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: query === HOME_SIDE_QUERY,

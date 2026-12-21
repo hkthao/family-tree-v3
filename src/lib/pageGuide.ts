@@ -12,6 +12,8 @@ const addedGuides = { ...clanGuides, ...platformGuides, ...generalGuides };
 export function pageGuideIntro(page: GuidePage, options: GuideOptions = {}) {
   const { isMember } = options;
   switch (page) {
+    case "do-vui":
+      return t`Trang này giúp bạn thử sức với các câu hỏi về dòng họ và gửi lời mời cho người nhà.`;
     case "tree":
       return t`Trang này vẽ các đời trong dòng họ. Bạn có thể chọn một người để xem tổ tiên hoặc con cháu của người đó.`;
     case "people":
@@ -97,6 +99,46 @@ const relations: Guide = {
 };
 
 const originalGuides = {
+  "do-vui": {
+    main: {
+      summary: () => t`Chọn câu hỏi, chơi thử hoặc ghi điểm cho lượt chơi tuần này.`,
+      tasks: ({ isMember }) => [
+        !isMember && task(
+          t`Ai có thể chơi?`,
+          t`Bạn cần là thành viên dòng họ để chơi.`,
+        ),
+        isMember && task(
+          t`Chọn câu hỏi và bắt đầu`,
+          t`Ở “Xưng hô theo miền”, bấm “Bắc”, “Trung” hoặc “Nam” để chọn cách gọi người thân.`,
+          t`Ở “Mảng câu hỏi”, chọn “Tất cả mảng” hoặc một mảng bạn thích. Ô bị mờ là chưa đủ dữ liệu.`,
+          {
+            instruction: t`Ở “Cách chơi”, chọn một trong hai ô đang mở.`,
+            choices: [
+              t`“Chơi tính điểm” dùng bộ đề “Tất cả mảng” và có đếm giờ. Chỉ lượt đầu trong tuần được lưu điểm.`,
+              t`“Chơi luyện” cho bạn đọc và trả lời theo nhịp của mình. Lượt luyện không lưu điểm tuần.`,
+            ],
+          },
+          {
+            instruction: t`Bấm một nút ở cuối khung.`,
+            choices: [
+              t`“Chơi ngay” để bắt đầu. Bấm vào đáp án bạn chọn rồi bấm “Câu tiếp”. Sau câu cuối, bấm “Xem kết quả”.`,
+              t`“Chia sẻ” để gửi lời mời chơi bộ đề tuần khi có nút này.`,
+            ],
+          },
+          t`Nếu muốn dừng giữa lượt, bấm dấu X ở góc trên bên trái màn chơi. Bạn sẽ về trang chọn câu hỏi.`,
+        ),
+        isMember && task(
+          t`Xem kết quả và gửi cho người nhà`,
+          t`Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn.`,
+          t`Bấm “Điểm theo mảng” để xem số câu đúng trong từng mảng.`,
+          t`Gõ tên vào ô “Tên của bạn”. Tên này hiện trên bảng xếp hạng và trên ảnh.`,
+          t`Bấm “Lưu điểm” để đưa điểm tuần này lên “Bảng xếp hạng” cho cả họ cùng xem. Đã lưu rồi thì không sửa được, nên đọc lại tên trước khi bấm.`,
+          t`Ở “Bảng xếp hạng”, bấm “Tuần này” hoặc “Mọi tuần” để xem ai đang đứng đầu.`,
+          t`Bấm “Khoe điểm” để chia sẻ ảnh kết quả, hoặc bấm “Rủ người nhà” để gửi lời mời chơi.`,
+        ),
+      ],
+    },
+  },
   tree: {
     "2d": {
       summary: ({ showLineage }) =>

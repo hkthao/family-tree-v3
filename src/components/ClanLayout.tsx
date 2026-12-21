@@ -59,7 +59,7 @@ export function ClanLayout() {
     (isHome || [
       "tree", "people", "du-lieu", "relations", "events", "thiep",
       "board", "dong-gop", "memory-room", "heritage", "map", "fund",
-      "members", "inlaws", "chia-se", "settings", "ket-noi-ai", "menu",
+      "members", "inlaws", "chia-se", "settings", "ket-noi-ai", "menu", "do-vui",
     ].includes(sidePage ?? ""));
   // Thanh trên và nội dung dùng chung một khung để thẳng mép nhau.
   const frame = homeWide ? "max-w-[1440px] px-6" : "max-w-4xl px-4";

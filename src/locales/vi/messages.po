@@ -343,9 +343,25 @@ msgstr "\"Cập nhật nơi sinh của … là …\" (cần gói ghi trực ti�
 msgid "“Câu hỏi” khi cần hỏi về cách dùng."
 msgstr "“Câu hỏi” khi cần hỏi về cách dùng."
 
+#: src/lib/pageGuide.ts
+msgid "“Chia sẻ” để gửi lời mời chơi bộ đề tuần khi có nút này."
+msgstr "“Chia sẻ” để gửi lời mời chơi bộ đề tuần khi có nút này."
+
 #: src/components/McpGuidePanel.tsx
 msgid "\"Cho tôi xem thông tin dòng họ.\""
 msgstr "\"Cho tôi xem thông tin dòng họ.\""
+
+#: src/lib/pageGuide.ts
+msgid "“Chơi luyện” cho bạn đọc và trả lời theo nhịp của mình. Lượt luyện không lưu điểm tuần."
+msgstr "“Chơi luyện” cho bạn đọc và trả lời theo nhịp của mình. Lượt luyện không lưu điểm tuần."
+
+#: src/lib/pageGuide.ts
+msgid "“Chơi ngay” để bắt đầu. Bấm vào đáp án bạn chọn rồi bấm “Câu tiếp”. Sau câu cuối, bấm “Xem kết quả”."
+msgstr "“Chơi ngay” để bắt đầu. Bấm vào đáp án bạn chọn rồi bấm “Câu tiếp”. Sau câu cuối, bấm “Xem kết quả”."
+
+#: src/lib/pageGuide.ts
+msgid "“Chơi tính điểm” dùng bộ đề “Tất cả mảng” và có đếm giờ. Chỉ lượt đầu trong tuần được lưu điểm."
+msgstr "“Chơi tính điểm” dùng bộ đề “Tất cả mảng” và có đếm giờ. Chỉ lượt đầu trong tuần được lưu điểm."
 
 #: src/lib/festivals.ts
 msgid "“Cúng quanh năm không bằng rằm tháng Giêng.”"
@@ -448,6 +464,10 @@ msgstr "({0} người)"
 #: src/components/HistoricalPersonSections.tsx
 msgid "(ẩn)"
 msgstr "(ẩn)"
+
+#: src/components/quiz/QuizBoard.tsx
+msgid "(bạn)"
+msgstr "(bạn)"
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "(chia sẻ công khai) rồi dán link; hoặc dùng link file"
@@ -645,15 +665,15 @@ msgstr "{0} báo cáo đang mở, điểm {1}/15 để tự ẩn."
 msgid "{0} bức"
 msgstr "{0} bức"
 
+#. placeholder {0}: weekly.length
+#: src/pages/clan/Quiz.tsx
+msgid "{0} câu có đếm giờ. Trả lời nhanh được thêm điểm. Chỉ lượt đầu trong tuần được tính."
+msgstr "{0} câu có đếm giờ. Trả lời nhanh được thêm điểm. Chỉ lượt đầu trong tuần được tính."
+
 #. placeholder {0}: q.answers
 #: src/pages/clan/Memories.tsx
 msgid "{0} câu trả lời"
 msgstr "{0} câu trả lời"
-
-#. placeholder {0}: weekly.length
-#: src/pages/clan/Quiz.tsx
-msgid "{0} câu, mỗi câu có đếm giờ. Trả lời nhanh được thêm điểm, chỉ lượt đầu trong tuần được tính."
-msgstr "{0} câu, mỗi câu có đếm giờ. Trả lời nhanh được thêm điểm, chỉ lượt đầu trong tuần được tính."
 
 #. placeholder {0}: x.p.full_name
 #. placeholder {1}: x.year
@@ -683,7 +703,9 @@ msgstr "{0} của {focalName}"
 msgid "{0} đã nhận hồ sơ của mình"
 msgstr "{0} đã nhận hồ sơ của mình"
 
+#. placeholder {0}: r.score
 #. placeholder {0}: result.score
+#: src/components/quiz/QuizBoard.tsx
 #: src/components/quiz/quizShare.ts
 #: src/pages/clan/Quiz.tsx
 msgid "{0} điểm"
@@ -1101,6 +1123,10 @@ msgstr "{g} đời (gồm {0} và {1} đời con cháu)"
 msgid "{g} đời (gồm {0} và {1} đời tổ tiên)"
 msgstr "{g} đời (gồm {0} và {1} đời tổ tiên)"
 
+#: src/components/quiz/QuizGame.tsx
+msgid "{gain} điểm"
+msgstr "{gain} điểm"
+
 #. placeholder {0}: opts.url
 #: src/components/community/ContributeLinkPanel.tsx
 msgid ""
@@ -1193,6 +1219,10 @@ msgstr "{pendingFaces} gợi ý nhận diện người trong ảnh chờ xác nh
 #: src/components/ContributionDiffView.tsx
 msgid "{relation} của người đang xem"
 msgstr "{relation} của người đang xem"
+
+#: src/components/quiz/QuizGame.tsx
+msgid "{score} điểm"
+msgstr "{score} điểm"
 
 #. placeholder {0}: c.layout.extras.length
 #. placeholder {1}: c.layout.links.length
@@ -1585,6 +1615,10 @@ msgstr "Ai biết thì trả lời"
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "AI chỉ làm việc trong dòng họ này, không vượt quá vai trò của bạn. Bạn thu hồi được bất cứ lúc nào ở Công cụ & Quản trị → Kết nối AI."
 msgstr "AI chỉ làm việc trong dòng họ này, không vượt quá vai trò của bạn. Bạn thu hồi được bất cứ lúc nào ở Công cụ & Quản trị → Kết nối AI."
+
+#: src/lib/pageGuide.ts
+msgid "Ai có thể chơi?"
+msgstr "Ai có thể chơi?"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai."
@@ -2219,6 +2253,10 @@ msgstr "Bấm “Chọn file” rồi chọn bảng vừa lưu."
 msgid "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
 msgstr "Bấm “Đề nghị mới” để gửi mã mời hoặc đề nghị thẳng tới một dòng họ công khai."
 
+#: src/lib/pageGuide.ts
+msgid "Bấm “Điểm theo mảng” để xem số câu đúng trong từng mảng."
+msgstr "Bấm “Điểm theo mảng” để xem số câu đúng trong từng mảng."
+
 #: src/lib/pageGuide/clan.ts
 msgid "Bấm “Đóng góp về một người” có hình dấu cộng để mở khung viết thông tin và gửi ảnh hoặc ghi âm."
 msgstr "Bấm “Đóng góp về một người” có hình dấu cộng để mở khung viết thông tin và gửi ảnh hoặc ghi âm."
@@ -2226,6 +2264,14 @@ msgstr "Bấm “Đóng góp về một người” có hình dấu cộng để
 #: src/lib/pageGuide/general.ts
 msgid "Bấm “Hủy” để trở về phần xem góp ý."
 msgstr "Bấm “Hủy” để trở về phần xem góp ý."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Khoe điểm” để chia sẻ ảnh kết quả, hoặc bấm “Rủ người nhà” để gửi lời mời chơi."
+msgstr "Bấm “Khoe điểm” để chia sẻ ảnh kết quả, hoặc bấm “Rủ người nhà” để gửi lời mời chơi."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm “Lưu điểm” để đưa điểm tuần này lên “Bảng xếp hạng” cho cả họ cùng xem. Đã lưu rồi thì không sửa được, nên đọc lại tên trước khi bấm."
+msgstr "Bấm “Lưu điểm” để đưa điểm tuần này lên “Bảng xếp hạng” cho cả họ cùng xem. Đã lưu rồi thì không sửa được, nên đọc lại tên trước khi bấm."
 
 #: src/lib/pageGuide/clan.ts
 msgid "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch vào quỹ. Trang không có nút hoàn tác ngay sau khi lưu."
@@ -2541,6 +2587,10 @@ msgstr "Bấm link trong email để hoàn tất."
 #: src/lib/pageGuide.ts
 msgid "Bấm một nhóm ở hàng trên danh sách, như “Thiếu cha/mẹ” hoặc “Thiếu năm sinh/mất”. Trên điện thoại, vuốt hàng này sang trái để thấy các nhóm phía sau."
 msgstr "Bấm một nhóm ở hàng trên danh sách, như “Thiếu cha/mẹ” hoặc “Thiếu năm sinh/mất”. Trên điện thoại, vuốt hàng này sang trái để thấy các nhóm phía sau."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm một nút ở cuối khung."
+msgstr "Bấm một nút ở cuối khung."
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Bấm một ô"
@@ -3024,6 +3074,7 @@ msgstr "Bạn cần đăng nhập."
 msgid "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 msgstr "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 
+#: src/lib/pageGuide.ts
 #: src/pages/clan/Quiz.tsx
 msgid "Bạn cần là thành viên dòng họ để chơi."
 msgstr "Bạn cần là thành viên dòng họ để chơi."
@@ -3073,6 +3124,10 @@ msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Bạn có thể
 msgid "Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai."
 msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai."
 
+#: src/components/quiz/QuizBoard.tsx
+msgid "Bạn chưa có tên trong bảng này."
+msgstr "Bạn chưa có tên trong bảng này."
+
 #: src/pages/MyFeedback.tsx
 msgid "Bạn chưa gửi góp ý nào"
 msgstr "Bạn chưa gửi góp ý nào"
@@ -3112,6 +3167,10 @@ msgstr "Bạn có thể tắt linh vật ở /account — chúng tôi sẽ ngừ
 #: src/features/community-tree/api.ts
 msgid "Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý."
 msgstr "Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ."
+msgstr "Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ."
 
 #: src/components/NotificationBell.tsx
 msgid "Bạn đã đọc hết"
@@ -3359,6 +3418,10 @@ msgstr "Bảng vàng"
 #: src/pages/site/SiteHonor.tsx
 msgid "Bảng vàng công đức"
 msgstr "Bảng vàng công đức"
+
+#: src/components/quiz/QuizBoard.tsx
+msgid "Bảng xếp hạng"
+msgstr "Bảng xếp hạng"
 
 #: src/lib/festivals.ts
 msgid "Bánh trôi bánh chay, nhớ về tổ tiên."
@@ -4034,6 +4097,10 @@ msgstr "Các vai trò và quyền trong dòng họ"
 msgid "Các ý của bối cảnh"
 msgstr "Các ý của bối cảnh"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Cách chơi"
+msgstr "Cách chơi"
+
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 msgid "Cách đề nghị"
@@ -4367,6 +4434,16 @@ msgstr "cát tinh"
 #: src/components/PhotoUploadField.tsx
 msgid "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
 msgstr "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
+
+#. placeholder {0}: index + 1
+#: src/pages/clan/Quiz.tsx
+msgid "Câu {0}: Đúng"
+msgstr "Câu {0}: Đúng"
+
+#. placeholder {0}: index + 1
+#: src/pages/clan/Quiz.tsx
+msgid "Câu {0}: Sai"
+msgstr "Câu {0}: Sai"
 
 #. placeholder {0}: index + 1
 #. placeholder {1}: questions.length
@@ -4727,7 +4804,7 @@ msgstr "cháu"
 msgid "Cháu ngoại"
 msgstr "Cháu ngoại"
 
-#: src/pages/clan/Quiz.tsx
+#: src/components/quiz/quizTitle.ts
 msgid "Cháu ngoan đang học"
 msgstr "Cháu ngoan đang học"
 
@@ -5134,6 +5211,7 @@ msgstr "Chia cắt ở vĩ tuyến 17"
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/Quiz.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -5350,8 +5428,8 @@ msgid "Chơi luyện"
 msgstr "Chơi luyện"
 
 #: src/pages/clan/Quiz.tsx
-msgid "Chơi luyện (không đếm giờ)"
-msgstr "Chơi luyện (không đếm giờ)"
+msgid "Chơi luyện không đếm giờ và không lưu điểm tuần."
+msgstr "Chơi luyện không đếm giờ và không lưu điểm tuần."
 
 #: src/pages/clan/Quiz.tsx
 msgid "Chơi ngay"
@@ -5360,6 +5438,14 @@ msgstr "Chơi ngay"
 #: src/components/quiz/QuizHomeCard.tsx
 msgid "Chơi ngay →"
 msgstr "Chơi ngay →"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Chơi theo một mảng là chơi luyện, không đếm giờ."
+msgstr "Chơi theo một mảng là chơi luyện, không đếm giờ."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Chơi tính điểm"
+msgstr "Chơi tính điểm"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Chọn “Của dòng họ” trong phần “Nguồn” rồi đóng khung chọn."
@@ -5467,6 +5553,14 @@ msgstr "Chọn Can Chi…"
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Chọn câu hỏi · bấm Trả lời · viết (hoặc bấm 🎤 trên bàn phím để nói) · bấm Gửi. Không cần đăng ký."
 msgstr "Chọn câu hỏi · bấm Trả lời · viết (hoặc bấm 🎤 trên bàn phím để nói) · bấm Gửi. Không cần đăng ký."
+
+#: src/lib/pageGuide.ts
+msgid "Chọn câu hỏi và bắt đầu"
+msgstr "Chọn câu hỏi và bắt đầu"
+
+#: src/lib/pageGuide.ts
+msgid "Chọn câu hỏi, chơi thử hoặc ghi điểm cho lượt chơi tuần này."
+msgstr "Chọn câu hỏi, chơi thử hoặc ghi điểm cho lượt chơi tuần này."
 
 #: src/components/PersonRelationsFields.tsx
 msgid "Chọn cha, mẹ, vợ/chồng, con từ danh sách người đã có."
@@ -5846,6 +5940,10 @@ msgstr "Chọn tháng"
 msgid "Chọn thành viên"
 msgstr "Chọn thành viên"
 
+#: src/components/quiz/QuizBoard.tsx
+msgid "Chọn thời gian"
+msgstr "Chọn thời gian"
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn thời kỳ"
 msgstr "Chọn thời kỳ"
@@ -6033,6 +6131,10 @@ msgstr "Chưa có ai được vinh danh."
 #: src/pages/clan/Members.tsx
 msgid "Chưa có ai khác"
 msgstr "Chưa có ai khác"
+
+#: src/components/quiz/QuizBoard.tsx
+msgid "Chưa có ai lưu điểm. Chơi tính điểm rồi bấm “Lưu điểm” để đứng tên đầu tiên."
+msgstr "Chưa có ai lưu điểm. Chơi tính điểm rồi bấm “Lưu điểm” để đứng tên đầu tiên."
 
 #: src/features/community-tree/CommunityPeople.tsx
 msgid "Chưa có ai trong cây"
@@ -6545,6 +6647,10 @@ msgstr "Chưa từng đăng nhập"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
 msgstr "Chưa xác định được quan hệ — chọn nhóm người nhận bên dưới."
+
+#: src/components/quiz/QuizGame.tsx
+msgid "Chuẩn bị"
+msgstr "Chuẩn bị"
 
 #: src/pages/clan/DataTransfer.tsx
 msgid "Chuẩn trao đổi dữ liệu phả hệ. Giữ được cả các trường tiếng Việt (tên tự / húy / thụy, ngày âm, ngày giỗ, chi)."
@@ -7944,6 +8050,10 @@ msgstr "Đã lưu cài đặt theo dõi"
 msgid "Đã lưu chi"
 msgstr "Đã lưu chi"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Đã lưu điểm lên bảng xếp hạng."
+msgstr "Đã lưu điểm lên bảng xếp hạng."
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Đã lưu đoạn ghi âm"
 msgstr "Đã lưu đoạn ghi âm"
@@ -9050,6 +9160,7 @@ msgstr "Đang loại…"
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/clan/Quiz.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -10105,6 +10216,15 @@ msgstr "Địa danh dưới tựa sách"
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Điểm đặt người trên bậc thang"
 msgstr "Điểm đặt người trên bậc thang"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Điểm theo mảng"
+msgstr "Điểm theo mảng"
+
+#. placeholder {0}: onBoard.player_name
+#: src/pages/clan/Quiz.tsx
+msgid "Điểm tuần này đã lên bảng với tên “{0}”."
+msgstr "Điểm tuần này đã lên bảng với tên “{0}”."
 
 #: src/lib/clanFeatures.ts
 msgid "Diễn đàn/bảng tin nội bộ dòng họ."
@@ -11170,6 +11290,12 @@ msgstr "Dùng “Sao chép toạ độ” để chép từ hai chấm trở lên
 msgid "Dùng {0}"
 msgstr "Dùng {0}"
 
+#. placeholder {0}: result.correct
+#. placeholder {1}: result.total
+#: src/pages/clan/Quiz.tsx
+msgid "Đúng {0}/{1} câu · Sai {wrong} câu"
+msgstr "Đúng {0}/{1} câu · Sai {wrong} câu"
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Dừng & nghe lại"
 msgstr "Dừng & nghe lại"
@@ -11692,6 +11818,10 @@ msgstr "Gia phả {clanName}"
 #: src/lib/pageGuide/platform.ts
 msgid "Gia phả các triều đại và dòng họ trong lịch sử."
 msgstr "Gia phả các triều đại và dòng họ trong lịch sử."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Gia phả chưa đủ dữ liệu cho lượt chơi tuần. Bạn có thể luyện ở các mảng đang mở."
+msgstr "Gia phả chưa đủ dữ liệu cho lượt chơi tuần. Bạn có thể luyện ở các mảng đang mở."
 
 #: src/pages/clan/Quiz.tsx
 msgid "Gia phả chưa đủ dữ liệu để ra đề. Hãy bổ sung quan hệ cha mẹ, ngày giỗ, mộ phần."
@@ -12273,6 +12403,10 @@ msgstr "Gõ tên rồi bấm người trong kết quả. Cây sẽ vẽ lại qu
 #: src/lib/pageGuide/clan.ts
 msgid "Gõ tên thành viên vào ô có hình kính lúp phía trên danh sách."
 msgstr "Gõ tên thành viên vào ô có hình kính lúp phía trên danh sách."
+
+#: src/lib/pageGuide.ts
+msgid "Gõ tên vào ô “Tên của bạn”. Tên này hiện trên bảng xếp hạng và trên ảnh."
+msgstr "Gõ tên vào ô “Tên của bạn”. Tên này hiện trên bảng xếp hạng và trên ảnh."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Gõ tên vào ô “Tìm dòng họ” có hình kính lúp. Bạn có thể gõ không dấu."
@@ -13956,6 +14090,10 @@ msgstr "Kết quả chơi luyện"
 msgid "Kết quả tuần này"
 msgstr "Kết quả tuần này"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Kết quả từng câu"
+msgstr "Kết quả từng câu"
+
 #: src/components/McpGuidePanel.tsx
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
@@ -14793,6 +14931,10 @@ msgstr "Không lưu được"
 msgid "Không lưu được ảnh"
 msgstr "Không lưu được ảnh"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Không lưu được điểm"
+msgstr "Không lưu được điểm"
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Không lưu được ghi âm"
 msgstr "Không lưu được ghi âm"
@@ -14893,6 +15035,10 @@ msgstr "Không tải được ảnh"
 #: src/pages/site/SitePost.tsx
 msgid "Không tải được bài viết."
 msgstr "Không tải được bài viết."
+
+#: src/components/quiz/QuizBoard.tsx
+msgid "Không tải được bảng xếp hạng."
+msgstr "Không tải được bảng xếp hạng."
 
 #: src/components/TurnstileWidget.tsx
 msgid "Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google."
@@ -16499,6 +16645,10 @@ msgstr "Lưu cây họ, nhắc ngày giỗ, gửi thiệp chúc Tết cho cả n
 msgid "Lưu cho {0} người"
 msgstr "Lưu cho {0} người"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Lưu điểm"
+msgstr "Lưu điểm"
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Lưu đoạn này"
 msgstr "Lưu đoạn này"
@@ -16571,12 +16721,6 @@ msgstr "lưu ý khi đọc (UID mới được tạo, tag chưa hỗ trợ…)."
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Lưu ý: link phải bắt đầu bằng <0>https://</0> và để chế độ ai có link đều xem được, nếu không người trong họ sẽ không mở được."
 msgstr "Lưu ý: link phải bắt đầu bằng <0>https://</0> và để chế độ ai có link đều xem được, nếu không người trong họ sẽ không mở được."
-
-#. placeholder {0}: available.size
-#. placeholder {1}: QUIZ_DOMAINS.length
-#: src/pages/clan/Quiz.tsx
-msgid "Luyện theo mảng ({0}/{1} mảng đã có dữ liệu)"
-msgstr "Luyện theo mảng ({0}/{1} mảng đã có dữ liệu)"
 
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Lý do"
@@ -16724,8 +16868,12 @@ msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… B
 msgstr "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
 
 #: src/pages/clan/Quiz.tsx
-msgid "Mảng bị mờ là chưa đủ dữ liệu. Bổ sung vào gia phả để mở thêm câu hỏi."
-msgstr "Mảng bị mờ là chưa đủ dữ liệu. Bổ sung vào gia phả để mở thêm câu hỏi."
+msgid "Mảng bị mờ là chưa đủ dữ liệu."
+msgstr "Mảng bị mờ là chưa đủ dữ liệu."
+
+#: src/pages/clan/Quiz.tsx
+msgid "Mảng câu hỏi"
+msgstr "Mảng câu hỏi"
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh ghép"
@@ -17695,6 +17843,10 @@ msgstr "Mọi trạng thái hiển thị"
 msgid "Mỗi trường còn trống bên trái sẽ được lấp từ bên phải. Trường có giá trị ở cả hai bên thì giữ giá trị bên trái — chỉnh sửa sau khi gộp nếu cần."
 msgstr "Mỗi trường còn trống bên trái sẽ được lấp từ bên phải. Trường có giá trị ở cả hai bên thì giữ giá trị bên trái — chỉnh sửa sau khi gộp nếu cần."
 
+#: src/components/quiz/QuizBoard.tsx
+msgid "Mọi tuần"
+msgstr "Mọi tuần"
+
 #: src/pages/Account.tsx
 msgid "Mỗi tuần một email (và thông báo đẩy) gộp: sự kiện 7 ngày tới, người mới thêm vào cây, và thông báo mới của dòng họ bạn."
 msgstr "Mỗi tuần một email (và thông báo đẩy) gộp: sự kiện 7 ngày tới, người mới thêm vào cây, và thông báo mới của dòng họ bạn."
@@ -18245,6 +18397,10 @@ msgstr "Nếu mở nhầm, bấm dấu X ở góc trên bên phải. Nếu có c
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Nếu một năm có nhiều mốc, số nhỏ hiện trước."
 msgstr "Nếu một năm có nhiều mốc, số nhỏ hiện trước."
+
+#: src/lib/pageGuide.ts
+msgid "Nếu muốn dừng giữa lượt, bấm dấu X ở góc trên bên trái màn chơi. Bạn sẽ về trang chọn câu hỏi."
+msgstr "Nếu muốn dừng giữa lượt, bấm dấu X ở góc trên bên trái màn chơi. Bạn sẽ về trang chọn câu hỏi."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Nếu muốn tìm theo tình trạng xử lý, bấm nút hình thanh trượt ở mép phải ô tìm, chọn trạng thái rồi đóng khung chọn."
@@ -18894,7 +19050,7 @@ msgstr "Người được vinh danh"
 msgid "Người được vinh danh, loại, số tiền (nếu có). Người còn sống chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống”."
 msgstr "Người được vinh danh, loại, số tiền (nếu có). Người còn sống chỉ hiện khi bật “Cho người ngoài xem thêm thông tin người còn sống”."
 
-#: src/pages/clan/Quiz.tsx
+#: src/components/quiz/quizTitle.ts
 msgid "Người giữ gia phả"
 msgstr "Người giữ gia phả"
 
@@ -19880,8 +20036,24 @@ msgid "Nút Xuất sổ ở trang Cây gia phả"
 msgstr "Nút Xuất sổ ở trang Cây gia phả"
 
 #: src/lib/pageGuide.ts
+msgid "Ở “Bảng xếp hạng”, bấm “Tuần này” hoặc “Mọi tuần” để xem ai đang đứng đầu."
+msgstr "Ở “Bảng xếp hạng”, bấm “Tuần này” hoặc “Mọi tuần” để xem ai đang đứng đầu."
+
+#: src/lib/pageGuide.ts
+msgid "Ở “Cách chơi”, chọn một trong hai ô đang mở."
+msgstr "Ở “Cách chơi”, chọn một trong hai ô đang mở."
+
+#: src/lib/pageGuide.ts
 msgid "Ở “Đi lên theo”, chọn “Bên nội (theo cha)” hoặc “Bên ngoại (theo mẹ)”. Ở “Đi xuống theo”, nếu có ô “Chọn người con”, chọn một người để xem các đời tiếp theo của nhánh đó."
 msgstr "Ở “Đi lên theo”, chọn “Bên nội (theo cha)” hoặc “Bên ngoại (theo mẹ)”. Ở “Đi xuống theo”, nếu có ô “Chọn người con”, chọn một người để xem các đời tiếp theo của nhánh đó."
+
+#: src/lib/pageGuide.ts
+msgid "Ở “Mảng câu hỏi”, chọn “Tất cả mảng” hoặc một mảng bạn thích. Ô bị mờ là chưa đủ dữ liệu."
+msgstr "Ở “Mảng câu hỏi”, chọn “Tất cả mảng” hoặc một mảng bạn thích. Ô bị mờ là chưa đủ dữ liệu."
+
+#: src/lib/pageGuide.ts
+msgid "Ở “Xưng hô theo miền”, bấm “Bắc”, “Trung” hoặc “Nam” để chọn cách gọi người thân."
+msgstr "Ở “Xưng hô theo miền”, bấm “Bắc”, “Trung” hoặc “Nam” để chọn cách gọi người thân."
 
 #: src/components/McpGuidePanel.tsx
 msgid "Ở Authentication chọn \"OAuth\""
@@ -20436,6 +20608,7 @@ msgstr "Quạt tổ tiên"
 #: src/components/ClanLayout.tsx
 #: src/components/ClanLayout.tsx
 #: src/components/onboarding/OnboardingCard.tsx
+#: src/pages/clan/Quiz.tsx
 #: src/pages/Contact.tsx
 msgid "Quay lại"
 msgstr "Quay lại"
@@ -20605,7 +20778,7 @@ msgstr "Rằm tháng Tám — Tết đoàn viên, phá cỗ trông trăng."
 msgid "Rằm tháng Tư — ngày Đức Phật đản sinh."
 msgstr "Rằm tháng Tư — ngày Đức Phật đản sinh."
 
-#: src/pages/clan/Quiz.tsx
+#: src/components/quiz/quizTitle.ts
 msgid "Rành gia phả"
 msgstr "Rành gia phả"
 
@@ -20627,7 +20800,6 @@ msgstr "Riêng tư"
 msgid "Rộng (cm)"
 msgstr "Rộng (cm)"
 
-#: src/pages/clan/Quiz.tsx
 #: src/pages/clan/Quiz.tsx
 msgid "Rủ người nhà"
 msgstr "Rủ người nhà"
@@ -21984,6 +22156,10 @@ msgstr "Tất cả dòng họ"
 msgid "Tất cả loại thiệp"
 msgstr "Tất cả loại thiệp"
 
+#: src/pages/clan/Quiz.tsx
+msgid "Tất cả mảng"
+msgstr "Tất cả mảng"
+
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Tất cả mọi người"
 msgstr "Tất cả mọi người"
@@ -22108,10 +22284,6 @@ msgstr "Tên / tiêu đề"
 msgid "Tên A → Z"
 msgstr "Tên A → Z"
 
-#: src/pages/clan/Quiz.tsx
-msgid "Tên bạn trên ảnh"
-msgstr "Tên bạn trên ảnh"
-
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tên bố cục"
 msgstr "Tên bố cục"
@@ -22154,12 +22326,17 @@ msgstr "Tên con"
 
 #: src/components/community/MemoryForm.tsx
 #: src/components/ContributeDialog.tsx
+#: src/pages/clan/Quiz.tsx
 msgid "Tên của bạn"
 msgstr "Tên của bạn"
 
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Tên của bạn (để ghi người nhận diện)"
 msgstr "Tên của bạn (để ghi người nhận diện)"
+
+#: src/pages/clan/Quiz.tsx
+msgid "Tên của bạn (hiện trên bảng và ảnh)"
+msgstr "Tên của bạn (hiện trên bảng và ảnh)"
 
 #: src/components/PersonFormFields.tsx
 msgid "Tên đặt khi mất, dùng trong văn cúng"
@@ -23725,6 +23902,7 @@ msgid "Thu hồi token \"{0}\"?"
 msgstr "Thu hồi token \"{0}\"?"
 
 #: src/components/ErrorState.tsx
+#: src/components/quiz/QuizBoard.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
@@ -25364,6 +25542,10 @@ msgstr "Trang này giúp bạn gửi góp ý, báo lỗi và đọc phản hồi
 msgid "Trang này giúp bạn kiểm tra và cập nhật các tập lấy từ Trang Facebook."
 msgstr "Trang này giúp bạn kiểm tra và cập nhật các tập lấy từ Trang Facebook."
 
+#: src/lib/pageGuide.ts
+msgid "Trang này giúp bạn thử sức với các câu hỏi về dòng họ và gửi lời mời cho người nhà."
+msgstr "Trang này giúp bạn thử sức với các câu hỏi về dòng họ và gửi lời mời cho người nhà."
+
 #: src/lib/pageGuide/general.ts
 msgid "Trang này giúp bạn tìm bài viết và video chỉ cách dùng Dòng Họ Việt."
 msgstr "Trang này giúp bạn tìm bài viết và video chỉ cách dùng Dòng Họ Việt."
@@ -25694,6 +25876,10 @@ msgid "trở xuống"
 msgstr "trở xuống"
 
 #: src/lib/pageGuide.ts
+msgid "Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn."
+msgstr "Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn."
+
+#: src/lib/pageGuide.ts
 msgid "Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo."
 msgstr "Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo."
 
@@ -25991,6 +26177,10 @@ msgstr "Tự xếp toàn bộ gia phả theo đời, bạn chỉnh tiếp."
 #: src/pages/clan/Members.tsx
 msgid "Tự xưng là"
 msgstr "Tự xưng là"
+
+#: src/components/quiz/QuizBoard.tsx
+msgid "Tuần này"
+msgstr "Tuần này"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Tuần này: {summary}"
@@ -27523,6 +27713,10 @@ msgstr "Xem kết quả →"
 #: src/components/quiz/QuizHomeCard.tsx
 msgid "Xem kết quả đố vui của bạn tuần này."
 msgstr "Xem kết quả đố vui của bạn tuần này."
+
+#: src/lib/pageGuide.ts
+msgid "Xem kết quả và gửi cho người nhà"
+msgstr "Xem kết quả và gửi cho người nhà"
 
 #: src/lib/pageGuide.ts
 msgid "Xem khung “Giỗ sắp tới” ở đầu mục để biết ngày giỗ trong 30 ngày tới. Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp bên dưới khung."

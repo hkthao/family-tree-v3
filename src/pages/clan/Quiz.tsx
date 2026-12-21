@@ -1,23 +1,28 @@
-/**
- * "Bạn biết gì về dòng họ mình?" (bản chơi thử, docs/plan-quiz-dong-ho.md). Câu hỏi sinh ở trình duyệt từ dữ liệu thành viên
- * được xem; điểm lưu trên máy. Bảng xếp hạng và link cho người nhà cần máy chủ, chưa có.
- */
 import { t } from "@lingui/core/macro";
-import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { IconShare2, IconSparkles } from "@/components/icons";
+import {
+  IconBook, IconCheck, IconChevronDown, IconClock, IconList, IconMapPin,
+  IconPlay, IconShare2, IconSparkles, IconUser, IconUsers, IconX,
+} from "@/components/icons";
+import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
+import { QuizBoard, useQuizScores } from "@/components/quiz/QuizBoard";
+import { quizTitle } from "@/components/quiz/quizTitle";
 import { domainLabel } from "@/components/quiz/domainLabel";
 import { QuizCelebration, QuizGame } from "@/components/quiz/QuizGame";
 import { shareInvite, shareResult } from "@/components/quiz/quizShare";
+import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import type { KinshipRegion } from "@/lib/kinshipRegion";
+import { quizScoresKey, saveQuizScore } from "@/lib/queries/quizScores";
 import { buildQuiz, MIN_QUESTIONS, QUIZ_DOMAINS, type QuizDomain, type QuizQuestion } from "@/lib/quiz/generate";
 import { loadResult, saveResult, weekKey, type QuizResult } from "@/lib/quiz/progress";
 import { useQuizData } from "@/lib/quiz/useQuizData";
@@ -35,7 +40,12 @@ export default function Quiz() {
   const userId = user?.id ?? "";
   const isMember = effectiveRole(clan) !== null;
   const { data, isLoading, error } = useQuizData(clan.id, userId, clan.disabled_features, isMember);
-  const [region, setRegion] = useState<KinshipRegion>(() => (localStorage.getItem(REGION_KEY) as KinshipRegion) || "bac");
+  const [region, setRegion] = useState<KinshipRegion>(() => {
+    const stored = localStorage.getItem(REGION_KEY);
+    return stored === "trung" || stored === "nam" ? stored : "bac";
+  });
+  const [domain, setDomain] = useState<QuizDomain>();
+  const [mode, setMode] = useState<"weekly" | "practice">("weekly");
   const [run, setRun] = useState<Run | null>(null);
   const [done, setDone] = useState<(QuizResult & { practice: boolean }) | null>(null);
   const saved = loadResult(clan.id, userId);
@@ -47,10 +57,21 @@ export default function Quiz() {
   // Mảng nào ra được câu: mảng chưa có dữ liệu hiện khoá để người trong họ biết mà bổ sung.
   const available = useMemo(() => new Set(data ? QUIZ_DOMAINS.filter((d) => buildQuiz(data, clan.id, region, 1, d).length) : []), [data, clan.id, region]);
 
-  function start(practice: boolean, only?: QuizDomain) {
-    if (!data) return;
-    setDone(null);
-    setRun({ practice, questions: practice ? buildQuiz(data, `${clan.id}:${Math.random()}`, region, undefined, only) : weekly });
+  const selectedDomain = domain && available.has(domain) ? domain : undefined;
+  const canPlayWeekly = playable && !saved && !selectedDomain;
+  const practice = mode === "practice" || !canPlayWeekly;
+  const canStart = playable || Boolean(selectedDomain);
+
+  function start() {
+    if (!data || !canStart) return;
+    const questions = practice
+      ? buildQuiz(data, `${clan.id}:${Math.random()}`, region, undefined, selectedDomain)
+      : weekly;
+    if (questions.length) setRun({ practice, questions });
+  }
+
+  function invite() {
+    void shareInvite(clan.name, weekly.find((q) => q.safe), url, weekly.length);
   }
 
   function finish(r: QuizResult) {
@@ -60,13 +81,16 @@ export default function Quiz() {
     setRun(null);
   }
 
-  const shown = saved ? { ...saved, practice: false } : null;
-
   return (
-    <div className="mx-auto max-w-xl space-y-3">
-      <PageHeader icon={<IconSparkles />} title={t`Đố vui dòng họ`} description={t`Bạn biết gì về dòng họ mình?`} />
+    <div className="qz-page space-y-4">
+      <PageHeader
+        icon={<IconSparkles />}
+        title={t`Đố vui dòng họ`}
+        description={t`Bạn biết gì về dòng họ mình?`}
+        helpLink={<PageGuide page="do-vui" options={{ isMember }} />}
+      />
 
-      {!isMember && <p className="text-sm text-muted-foreground">{t`Bạn cần là thành viên dòng họ để chơi.`}</p>}
+      {!isMember && <p className="text-muted-foreground">{t`Bạn cần là thành viên dòng họ để chơi.`}</p>}
       {error && (
         <Alert variant="destructive">
           <AlertDescription>{(error as Error).message}</AlertDescription>
@@ -74,99 +98,221 @@ export default function Quiz() {
       )}
       {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
 
+      {isMember && data && (
+        <div className={saved ? "qz-lobby qz-lobby-saved" : "qz-lobby"}>
+          <Card collapsible={false} className="qz-setup">
+            <CardContent className="space-y-5">
+              <fieldset className="min-w-0">
+                <legend className="qz-step"><span aria-hidden="true">1</span>{t`Xưng hô theo miền`}</legend>
+                <div className="grid grid-cols-3 gap-2">
+                  {([["bac", t`Bắc`], ["trung", t`Trung`], ["nam", t`Nam`]] as const).map(([value, label]) => (
+                    <Choice key={value} name="quiz-region" checked={region === value} onSelect={() => {
+                      setRegion(value);
+                      localStorage.setItem(REGION_KEY, value);
+                    }}>
+                      <IconMapPin />{label}
+                    </Choice>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="min-w-0">
+                <legend className="qz-step"><span aria-hidden="true">2</span>{t`Mảng câu hỏi`}</legend>
+                <div className="qz-domains">
+                  <Choice name="quiz-domain" checked={!selectedDomain && playable} disabled={!playable} onSelect={() => setDomain(undefined)}>
+                    <IconList />{t`Tất cả mảng`}
+                  </Choice>
+                  {QUIZ_DOMAINS.map((value) => (
+                    <Choice key={value} name="quiz-domain" checked={selectedDomain === value} disabled={!available.has(value)} onSelect={() => setDomain(value)}>
+                      <IconBook />{domainLabel(value)}
+                    </Choice>
+                  ))}
+                </div>
+                {!playable ? (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {available.size
+                      ? t`Gia phả chưa đủ dữ liệu cho lượt chơi tuần. Bạn có thể luyện ở các mảng đang mở.`
+                      : t`Gia phả chưa đủ dữ liệu để ra đề. Hãy bổ sung quan hệ cha mẹ, ngày giỗ, mộ phần.`}{" "}
+                    <Link className="text-primary underline" to={`/clans/${clan.id}/people`}>{t`Mở danh bạ`}</Link>
+                  </p>
+                ) : available.size < QUIZ_DOMAINS.length && (
+                  <p className="mt-2 text-sm text-muted-foreground">{t`Mảng bị mờ là chưa đủ dữ liệu.`}</p>
+                )}
+              </fieldset>
+
+              <fieldset className="min-w-0">
+                <legend className="qz-step"><span aria-hidden="true">3</span>{t`Cách chơi`}</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <Choice name="quiz-mode" checked={!practice} disabled={!canPlayWeekly} onSelect={() => setMode("weekly")}>
+                    <IconClock />{t`Chơi tính điểm`}
+                  </Choice>
+                  <Choice name="quiz-mode" checked={canStart && practice} disabled={!canStart} onSelect={() => setMode("practice")}>
+                    <IconPlay />{t`Chơi luyện`}
+                  </Choice>
+                </div>
+                {canStart && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {saved
+                      ? t`Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ.`
+                      : selectedDomain
+                        ? t`Chơi theo một mảng là chơi luyện, không đếm giờ.`
+                        : practice
+                          ? t`Chơi luyện không đếm giờ và không lưu điểm tuần.`
+                          : t`${weekly.length} câu có đếm giờ. Trả lời nhanh được thêm điểm. Chỉ lượt đầu trong tuần được tính.`}
+                  </p>
+                )}
+              </fieldset>
+            </CardContent>
+            <CardFooter className="flex-wrap justify-end gap-2">
+              {playable && (
+                <Button variant="outline" onClick={invite}>
+                  <IconShare2 className="h-4 w-4" />{t`Chia sẻ`}
+                </Button>
+              )}
+              <Button disabled={!canStart} onClick={start}>
+                <IconPlay className="h-4 w-4" />{t`Chơi ngay`}
+              </Button>
+            </CardFooter>
+          </Card>
+          {saved && <Result clanId={clan.id} userId={userId} clanName={clan.name} result={{ ...saved, practice: false }} url={url} onInvite={invite} />}
+        </div>
+      )}
+
+      {isMember && data && (
+        // Bề rộng bằng khung chọn ở trên.
+        <div className={saved ? undefined : "max-w-[46rem]"}>
+          <QuizBoard clanId={clan.id} userId={userId} />
+        </div>
+      )}
+
       {run && <QuizGame questions={run.questions} practice={run.practice} clanId={clan.id} onFinish={finish} onQuit={() => setRun(null)} />}
       {done && (
         <QuizCelebration result={done} onClose={() => setDone(null)}>
-          <Result clanName={clan.name} result={done} url={url} onInvite={() => void shareInvite(clan.name, weekly.find((q) => q.safe), url, weekly.length)} />
-          <button type="button" className="qz-go self-center" onClick={() => start(true)}>{t`Chơi luyện`}</button>
+          <Result clanId={clan.id} userId={userId} clanName={clan.name} result={done} url={url} onInvite={invite} expanded />
+          <button type="button" className="qz-go self-center" onClick={() => setDone(null)}>{t`Quay lại`}</button>
         </QuizCelebration>
-      )}
-
-      {data && (
-          <>
-            {shown && <Result clanName={clan.name} result={shown} url={url} onInvite={() => void shareInvite(clan.name, weekly.find((q) => q.safe), url, weekly.length)} />}
-            <Card collapsible={false}>
-              <CardContent className="space-y-3 pt-5">
-                {playable ? (
-                  <>
-                    <p className="text-sm">{t`${weekly.length} câu, mỗi câu có đếm giờ. Trả lời nhanh được thêm điểm, chỉ lượt đầu trong tuần được tính.`}</p>
-                    <div className="grid grid-cols-3 gap-2 text-sm sm:flex sm:items-center">
-                      <span className="col-span-3 text-muted-foreground">{t`Xưng hô theo miền`}</span>
-                      {([["bac", t`Bắc`], ["trung", t`Trung`], ["nam", t`Nam`]] as const).map(([v, label]) => (
-                        <Button key={v} size="sm" variant={region === v ? "default" : "outline"} onClick={() => { setRegion(v); localStorage.setItem(REGION_KEY, v); }}>
-                          {label}
-                        </Button>
-                      ))}
-                    </div>
-                    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                      {!saved && <Button onClick={() => start(false)}>{t`Chơi ngay`}</Button>}
-                      <Button variant="outline" onClick={() => start(true)}>{t`Chơi luyện (không đếm giờ)`}</Button>
-                      <Button variant="outline" onClick={() => void shareInvite(clan.name, weekly.find((q) => q.safe), url, weekly.length)}>
-                        <IconShare2 className="mr-1.5 h-4 w-4" />
-                        {t`Rủ người nhà`}
-                      </Button>
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-sm">{t`Gia phả chưa đủ dữ liệu để ra đề. Hãy bổ sung quan hệ cha mẹ, ngày giỗ, mộ phần.`} <Link className="text-primary underline" to={`/clans/${clan.id}/people`}>{t`Mở danh bạ`}</Link></p>
-                )}
-                <div className="space-y-1.5 border-t pt-3">
-                  <p className="text-sm text-muted-foreground">{t`Luyện theo mảng (${available.size}/${QUIZ_DOMAINS.length} mảng đã có dữ liệu)`}</p>
-                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                    {QUIZ_DOMAINS.map((d) => (
-                      <Button key={d} size="sm" variant="outline" className="px-1 text-[13px] sm:text-sm" disabled={!available.has(d)} onClick={() => start(true, d)}>
-                        {domainLabel(d)}
-                      </Button>
-                    ))}
-                  </div>
-                  {available.size < QUIZ_DOMAINS.length && (
-                    <p className="text-xs text-muted-foreground">{t`Mảng bị mờ là chưa đủ dữ liệu. Bổ sung vào gia phả để mở thêm câu hỏi.`}</p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </>
       )}
     </div>
   );
 }
 
-function Result({ clanName, result, url, onInvite }: { clanName: string; result: QuizResult & { practice: boolean }; url: string; onInvite: () => void }) {
+function Choice({ name, checked, disabled, onSelect, children }: {
+  name: string;
+  checked: boolean;
+  disabled?: boolean;
+  onSelect: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <label className="qz-choice">
+      <input className="sr-only" type="radio" name={name} checked={checked} disabled={disabled} onChange={onSelect} />
+      <span>{children}</span>
+    </label>
+  );
+}
+
+function Result({ clanId, userId, clanName, result, url, onInvite, expanded = false }: {
+  clanId: string;
+  userId: string;
+  clanName: string;
+  result: QuizResult & { practice: boolean };
+  url: string;
+  onInvite: () => void;
+  expanded?: boolean;
+}) {
   const [player, setPlayer] = useState("");
+  const [saving, setSaving] = useState(false);
+  const toast = useToast();
+  const qc = useQueryClient();
+  const scores = useQuizScores(clanId);
+  const onBoard = scores.data?.find((r) => r.user_id === userId && r.week === result.week);
+
+  async function save() {
+    if (!player.trim() || saving) return;
+    setSaving(true);
+    try {
+      await saveQuizScore(clanId, {
+        week: result.week,
+        player_name: player,
+        score: result.score,
+        correct: result.correct,
+        total: result.total,
+      });
+      await qc.invalidateQueries({ queryKey: quizScoresKey(clanId) });
+      toast.success(t`Đã lưu điểm lên bảng xếp hạng.`);
+    } catch (err) {
+      toast.error(t`Không lưu được điểm`, { description: (err as Error).message });
+    } finally {
+      setSaving(false);
+    }
+  }
   const byDomain = new Map<QuizDomain, { ok: number; total: number }>();
   for (const m of result.marks) {
     const d = byDomain.get(m.domain) ?? { ok: 0, total: 0 };
     byDomain.set(m.domain, { ok: d.ok + (m.ok ? 1 : 0), total: d.total + 1 });
   }
-  const ratio = result.correct / result.total;
-  const title = ratio >= 0.9 ? t`Người giữ gia phả` : ratio >= 0.6 ? t`Rành gia phả` : t`Cháu ngoan đang học`;
+  const { title, Icon: TitleIcon, tone } = quizTitle(result.correct, result.total);
+  const wrong = result.total - result.correct;
 
   return (
-    <Card collapsible={false}>
-      <CardContent className="space-y-3 pt-5 text-center text-card-foreground">
-        <p className="text-sm text-muted-foreground">{result.practice ? t`Kết quả chơi luyện` : t`Kết quả tuần này`}</p>
-        <p className="text-5xl font-bold text-primary">{result.correct}/{result.total}</p>
-        <p className="font-semibold">{title} · {t`${result.score} điểm`}</p>
-        <p aria-hidden className="text-lg">{result.marks.map((m) => (m.ok ? "✅" : "❌")).join("")}</p>
-        <ul className="mx-auto max-w-xs space-y-1 text-sm">
-          {[...byDomain].map(([d, v]) => (
-            <li key={d} className="flex justify-between">
-              <span>{domainLabel(d)}</span>
-              <span className="tabular-nums">{v.ok}/{v.total}</span>
+    <Card collapsible={false} className="qz-result">
+      <CardContent className="space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="qz-medal" data-tone={tone} aria-hidden="true"><TitleIcon /></div>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold">{result.practice ? t`Kết quả chơi luyện` : t`Kết quả tuần này`}</h2>
+            <p className="text-sm text-muted-foreground">{title}</p>
+          </div>
+          <p className="text-right text-xl font-bold tabular-nums text-primary">{t`${result.score} điểm`}</p>
+        </div>
+        <p className="text-sm font-medium tabular-nums">{t`Đúng ${result.correct}/${result.total} câu · Sai ${wrong} câu`}</p>
+        <ol className="flex flex-wrap gap-1.5" aria-label={t`Kết quả từng câu`}>
+          {result.marks.map((mark, index) => (
+            <li key={index} className="qz-mark" data-ok={mark.ok}>
+              <span className="sr-only">{mark.ok ? t`Câu ${index + 1}: Đúng` : t`Câu ${index + 1}: Sai`}</span>
+              {mark.ok ? <IconCheck aria-hidden="true" /> : <IconX aria-hidden="true" />}
             </li>
           ))}
-        </ul>
+        </ol>
+        <details open={expanded || undefined}>
+          <summary className="qz-details"><IconChevronDown aria-hidden="true" />{t`Điểm theo mảng`}</summary>
+          <ul className="qz-breakdown">
+            {[...byDomain].map(([value, { ok, total }]) => (
+              <li key={value}>
+                <div className="flex justify-between gap-2 text-sm">
+                  <span>{domainLabel(value)}</span>
+                  <span className="shrink-0 tabular-nums">{ok}/{total}</span>
+                </div>
+                <progress aria-label={domainLabel(value)} value={ok} max={total} />
+              </li>
+            ))}
+          </ul>
+        </details>
         {!result.practice && (
-          <div className="flex flex-col gap-2">
-            <Input value={player} maxLength={30} onChange={(e) => setPlayer(e.target.value)} placeholder={t`Tên bạn trên ảnh`} />
-            <Button onClick={() => void shareResult(clanName, player, result, url)}>
-              <IconShare2 className="mr-1.5 h-4 w-4" />
-              {t`Khoe điểm`}
-            </Button>
-            <Button variant="outline" onClick={onInvite}>{t`Rủ người nhà`}</Button>
-          </div>
+          <>
+            <Input icon={<IconUser />} value={player} maxLength={30} onChange={(e) => setPlayer(e.target.value)}
+              aria-label={t`Tên của bạn`} placeholder={t`Tên của bạn (hiện trên bảng và ảnh)`} />
+            {onBoard ? (
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <IconCheck className="h-4 w-4" aria-hidden="true" />
+                {t`Điểm tuần này đã lên bảng với tên “${onBoard.player_name}”.`}
+              </p>
+            ) : scores.data && (
+              <Button type="button" className="w-full" disabled={!player.trim() || saving} onClick={() => void save()}>
+                {saving ? t`Đang lưu…` : t`Lưu điểm`}
+              </Button>
+            )}
+          </>
         )}
       </CardContent>
+      {!result.practice && (
+        <CardFooter className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <Button variant="outline" onClick={onInvite}><IconUsers className="h-4 w-4" />{t`Rủ người nhà`}</Button>
+          <Button onClick={() => void shareResult(clanName, player || onBoard?.player_name || "", result, url)}>
+            <IconShare2 className="h-4 w-4" />{t`Khoe điểm`}
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }
