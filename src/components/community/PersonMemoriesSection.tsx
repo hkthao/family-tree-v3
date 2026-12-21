@@ -80,6 +80,7 @@ export function PersonMemoriesSection({
         id="person-memories"
         icon={<IconBook />}
         title={t`Đóng góp về ${personName}`}
+        description={t`Xem ảnh, chuyện kể và lời ghi âm người thân góp về người này.`}
         action={
           visibleCount > 0 ? (
             <span className="text-xs text-muted-foreground">{t`${visibleCount} đóng góp`}</span>

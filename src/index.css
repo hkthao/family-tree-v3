@@ -32,6 +32,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Trang Tổng quan: mỗi hàng một chủ đề, hai thẻ đứng cạnh nhau khi mỗi thẻ rộng được >= 340px; hẹp thì
+   1 cột. Thẻ không có nội dung không chiếm chỗ, thẻ còn lại một mình trải hết hàng. */
+.home-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: stretch;
+  gap: 0.75rem;
+}
+/* Hai thẻ cùng hàng cao bằng nhau, chân thẻ nằm sát đáy; thẻ đang thu gọn giữ chiều cao riêng. */
+.home-row > [data-home-card] {
+  display: flex;
+  flex-direction: column;
+}
+.home-row > [data-home-card]:empty {
+  display: none;
+}
+.home-row > [data-home-card] > section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.home-row > [data-home-card] > section > footer {
+  margin-top: auto;
+}
+.home-row > [data-home-card]:has(> section[data-open="false"]) {
+  align-self: start;
+}
+.home-row:not(:has(> :not(:empty))) {
+  display: none;
+}
+
 @layer base {
   :root {
     /* Oxblood palette — light mode, dịu mắt: nền xám ngà tối vừa phải (không

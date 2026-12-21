@@ -2,7 +2,8 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
+import { cn } from "@/lib/utils";
 import { IconSparkles } from "@/components/icons";
 import { listAnnouncements, type Announcement } from "@/lib/queries/announcements";
 
@@ -30,10 +31,17 @@ export function useWhatsNew(userId: string, enabled: boolean) {
 
 export function WhatsNewCard({ item }: { item: Announcement }) {
   return (
-    <SectionCard key={item.id} id={`home-news:${item.id}`} icon={<IconSparkles />} title={t`Có gì mới`} toggleStyle="window">
+    <SectionCard
+      key={item.id}
+      id={`home-news:${item.id}`}
+      icon={<IconSparkles />}
+      title={t`Có gì mới`}
+      description={t`Đọc thông báo mới và xem thêm các thông báo trước.`}
+      toggleStyle="window"
+    >
       <p className="text-base font-medium">{item.title}</p>
       <p className="mt-1 line-clamp-5 whitespace-pre-line text-base text-muted-foreground">{item.body}</p>
-      <Link to="/announcements" className="mt-2 inline-flex min-h-11 items-center text-base text-primary hover:underline">{t`Xem thêm`}</Link>
+      <Link to="/announcements" className={cn(CARD_TEXT_ACTION, "-ml-2 mt-2 min-h-11 text-base")}>{t`Xem thêm`}</Link>
     </SectionCard>
   );
 }

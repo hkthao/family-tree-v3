@@ -185,7 +185,7 @@ export default function ContributionDetail() {
 
           {/* Submitter info */}
           <Card>
-            <CardHeader>
+            <CardHeader collapsedDescription={t`Xem tên, cách liên lạc và lúc người này gửi đóng góp.`}>
               <CardTitle>{t`Người đóng góp`}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-1 text-sm">
@@ -268,7 +268,7 @@ export default function ContributionDetail() {
           {/* Actions — only for pending + admin */}
           {contribution.status === "pending" && canAct && (
             <Card>
-              <CardHeader>
+              <CardHeader collapsedDescription={t`Chấp nhận, từ chối hoặc hỏi thêm người gửi về đóng góp này.`}>
                 <CardTitle>{t`Xử lý`}</CardTitle>
               </CardHeader>
               <CardContent>

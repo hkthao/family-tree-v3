@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
-import { SectionCard } from "@/components/SectionCard";
+import { useReminderNotice } from "@/components/ReminderCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
 import { useToast } from "@/components/Toast";
 import {
@@ -47,7 +48,6 @@ const TYPE_OPTIONS: { value: SubEventType; label: string }[] = lazyMessages([
   { value: "custom", label: msg`Sự kiện tuỳ chỉnh` },
 ]) as unknown as { value: SubEventType; label: string }[];
 
-const FOOTER_LINK = "px-0 text-sm font-normal";
 
 interface Props {
   clanId: string;
@@ -62,6 +62,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
   const isHome = variant === "home";
   const { user } = useAuth();
   const userId = user?.id ?? "";
+  const reminder = useReminderNotice(clanId, userId, isHome);
   const qc = useQueryClient();
   const confirm = useConfirm();
   const toast = useToast();
@@ -158,7 +159,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         size="sm"
         type="button"
         variant={isHome ? "link" : "outline"}
-        className={isHome ? FOOTER_LINK : undefined}
+        className={isHome ? `${CARD_TEXT_ACTION} font-normal` : undefined}
         disabled={toggleM.isPending}
         onClick={() => toggleM.mutate(!current.is_enabled)}
       >
@@ -178,7 +179,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         size="sm"
         type="button"
         variant={isHome ? "link" : "destructive-outline"}
-        className={isHome ? FOOTER_LINK : undefined}
+        className={isHome ? `${CARD_TEXT_ACTION} font-normal` : undefined}
         disabled={deleteM.isPending}
         onClick={async () => {
           const ok = await confirm({
@@ -198,6 +199,12 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
 
   const fields = (
     <CardContent className={isHome ? "space-y-4 p-0 sm:p-0" : "space-y-4"}>
+      {isHome && reminder && (
+        <div className="space-y-1.5">
+          <p className="text-sm font-semibold">{t`Nhắc ngày giỗ trên máy này`}</p>
+          {reminder.body}
+        </div>
+      )}
       {isHome && (
         <p className="text-sm text-muted-foreground">
           {t`Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
@@ -317,7 +324,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
     <Button
       type="button"
       variant={isHome ? "link" : "default"}
-      className={isHome ? FOOTER_LINK : undefined}
+      className={isHome ? `${CARD_TEXT_ACTION} -mr-2 font-normal` : undefined}
       disabled={!hasValid || saveM.isPending}
       onClick={() => saveM.mutate()}
     >
@@ -338,9 +345,12 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         id={`home:follow:${clanId}:${userId}`}
         icon={<IconBell />}
         title={t`Theo dõi sự kiện`}
+        description={t`Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
         defaultOpen={!current}
         footer={
           <>
+            {reminder?.later}
+            {reminder?.actions}
             {manageActions}
             {saveAction}
           </>

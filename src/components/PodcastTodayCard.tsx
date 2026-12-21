@@ -1,5 +1,5 @@
 import { PodcastThumb } from "@/components/PodcastThumb";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
@@ -34,8 +34,9 @@ export function PodcastTodayCard() {
       id="podcast"
       icon={<IconMicrophone />}
       title={t`Nghe gì hôm nay`}
+      description={t`Xem tập mới nhất để nghe hoặc mở danh sách các tập trước.`}
       footer={
-        <Link to="/podcast" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+        <Link to="/podcast" className={`${CARD_TEXT_ACTION} -mr-2`}>
           {t`Xem tất cả tập`} <IconArrowRight className="h-4 w-4" />
         </Link>
       }

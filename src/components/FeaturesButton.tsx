@@ -22,6 +22,8 @@ export function FeaturesButton() {
   const { current, open: openPanel, close: closePanel } = usePanel();
   const open = current === "features";
   if (!user) return null;
+  // Điện thoại: trang dòng họ đã có tab "Tính năng" ở thanh dưới, nút trên đầu trang bị trùng.
+  const hasTabBar = /^\/clans\/(?!new(\/|$))[^/]+/.test(location.pathname);
 
   // Đi sang tính năng khác: panel do app mở đã đẩy 1 history entry → THAY entry đó, để Back từ trang
   // đích về trang cũ chứ không mở lại panel (cùng cách với chuông thông báo).
@@ -40,7 +42,7 @@ export function FeaturesButton() {
         aria-label={t`Tất cả tính năng`}
         title={t`Tất cả tính năng`}
         aria-expanded={open}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted"
+        className={`relative inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted ${hasTabBar ? "max-lg:hidden" : ""}`}
       >
         <IconGrid className="h-[18px] w-[18px]" />
       </button>

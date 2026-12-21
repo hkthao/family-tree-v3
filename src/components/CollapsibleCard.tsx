@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 import { t } from "@lingui/core/macro";
 /**
@@ -10,6 +10,7 @@ import { t } from "@lingui/core/macro";
  */
 export function CollapsibleCard({
   title,
+  description,
   header,
   footer,
   titleClassName,
@@ -18,6 +19,7 @@ export function CollapsibleCard({
   children,
 }: {
   title: ReactNode;
+  description: string;
   /** Nút / liên kết HÀNH ĐỘNG của thẻ (vd. "Thêm…") — thanh dưới cùng, cùng kiểu footer của SectionCard. Chỉ hiện khi thẻ mở. */
   footer?: ReactNode;
   /** Phần mô tả dưới tiêu đề, luôn hiện kể cả khi thu gọn. */
@@ -27,6 +29,8 @@ export function CollapsibleCard({
   defaultOpen?: boolean;
   children: ReactNode;
 }) {
+  const titleId = useId();
+  const descriptionId = useId();
   const [open, setOpen] = useState(defaultOpen);
   return (
     <Card collapsible={false}>
@@ -35,9 +39,28 @@ export function CollapsibleCard({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-labelledby={titleId}
+          aria-describedby={!open ? descriptionId : undefined}
           className="flex w-full items-center justify-between gap-3 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <CardTitle className={titleClassName}>{title}</CardTitle>
+          <span className="min-w-0">
+            <span
+              id={titleId}
+              role="heading"
+              aria-level={3}
+              className={`text-base font-semibold leading-tight sm:text-lg ${titleClassName ?? ""}`}
+            >
+              {title}
+            </span>
+            {!open && (
+              <span
+                id={descriptionId}
+                className="mt-0.5 line-clamp-2 text-sm text-muted-foreground"
+              >
+                {description}
+              </span>
+            )}
+          </span>
           <span
             className="shrink-0 text-muted-foreground"
             title={open ? t`Thu gọn` : t`Mở rộng`}

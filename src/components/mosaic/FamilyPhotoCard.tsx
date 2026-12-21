@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 
 import { IconCamera } from "@/components/icons";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { MosaicPreview } from "@/components/mosaic/MosaicPreview";
 import { listMosaicSummaries, listMosaicTiles } from "@/lib/queries/mosaics";
@@ -53,11 +53,12 @@ export function FamilyPhotoCard({
       id="family-photo"
       icon={<IconCamera />}
       title={t`Ảnh gia đình`}
+      description={t`Xem ảnh ghép gia đình gần đây hoặc vào mục tạo ảnh mới.`}
       action={latest ? t`${data.length} bức` : undefined}
       footer={
         <Link
           to={latest ? `${base}/${latest.id}` : base}
-          className="shrink-0 text-sm text-primary hover:underline"
+          className={`${CARD_TEXT_ACTION} -mr-2`}
         >
           {latest ? t`Xem bức ảnh →` : t`Tạo bức ảnh →`}
         </Link>

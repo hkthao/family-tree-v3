@@ -257,9 +257,15 @@ export function QuickActionsCard({
     track("quick_tile_click", { key, pinned });
   };
   return (
-    <SectionCard id="quick" icon={<IconGrid />} title={t`Thao tác nhanh`}>
-      {/* Ô NGANG gọn (icon + chữ cùng dòng): 2 cột mobile / 4 cột desktop. */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <SectionCard
+      id="quick"
+      icon={<IconGrid />}
+      title={t`Thao tác nhanh`}
+      description={t`Mở nhanh những mục thường dùng của dòng họ.`}
+      bodyClassName="p-3 sm:p-4 [container-type:inline-size]"
+    >
+      {/* Ô NGANG gọn (icon + chữ cùng dòng): 2 hoặc 4 cột theo chiều rộng của thẻ. */}
+      <div className="grid grid-cols-2 gap-2 [@container(min-width:480px)]:grid-cols-4">
         {shown.map((e) => (
           <Tile key={e.key} entry={e} clan={clan} onUse={onUse} />
         ))}
@@ -320,7 +326,7 @@ function ManageTiles({
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {t`Quản lý`}
       </p>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 [@container(min-width:480px)]:grid-cols-4">
         <button type="button" onClick={onCustomize} className={TILE}>
           <span
             className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5"

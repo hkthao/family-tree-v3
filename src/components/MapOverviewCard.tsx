@@ -10,7 +10,7 @@ import {
   IconUsers,
 } from "@/components/icons";
 import { ClanMapSummary } from "@/components/ClanMapSummary";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { useClanContext } from "@/hooks/useClanContext";
 import { isFeatureEnabled } from "@/lib/clanFeatures";
 import {
@@ -67,10 +67,11 @@ export function MapOverviewCard({ clanId }: { clanId: string }) {
       id="map"
       icon={<IconMapPin />}
       title={t`Bản đồ dòng họ`}
+      description={t`Xem người trong họ sống ở những tỉnh nào.`}
       footer={
         <Link
           to={full}
-          className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+          className={`${CARD_TEXT_ACTION} -mr-2`}
         >
           Xem bản đồ đầy đủ <IconArrowRight className="h-4 w-4" />
         </Link>

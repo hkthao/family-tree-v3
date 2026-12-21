@@ -88,6 +88,7 @@ export function GioHoiSuggestion({
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button
+          className="h-auto min-h-9 max-w-full whitespace-normal py-2 text-left"
           type="button"
           size="sm"
           variant="outline"
@@ -108,7 +109,7 @@ export function GioHoiSuggestion({
             ? t`Giỗ hội theo ngày giỗ Thuỷ tổ (${rootDay.day}/${rootDay.month} âm lịch)`
             : t`Giỗ hội (cần ngày giỗ Thuỷ tổ)`}
         </Button>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5">
           <Input
             aria-label={t`Ngày âm lịch của lễ Chạp`}
             type="number"

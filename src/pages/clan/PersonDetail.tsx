@@ -304,6 +304,7 @@ export default function PersonDetail({
             )}
 
             <CollapsibleCard
+              description={t`Xem ngày sinh, ngày mất và những tên khác của người này.`}
               title={
                 <>
                   <IconUser className="h-5 w-5" />
@@ -479,6 +480,7 @@ export default function PersonDetail({
 
             {relationships && (
               <CollapsibleCard
+                description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
                 title={
                   <>
                     <IconUsers className="h-5 w-5" />
@@ -899,6 +901,7 @@ function InLawLinksSection({
   const onlyInlaw = links.every((l) => l.link_type === "same_person");
   return (
     <CollapsibleCard
+      description={t`Xem người này có liên hệ với những dòng họ nào.`}
       title={
         <>
           <IconLink className="h-5 w-5" />
@@ -1104,6 +1107,7 @@ function RelatedPostsSection({
 
   return (
     <CollapsibleCard
+      description={t`Đọc các tin của dòng họ có nhắc đến người này.`}
       title={
         <>
           <IconBell className="h-5 w-5" />

@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { IconSparkles } from "@/components/icons";
 import { shareInvite } from "@/components/quiz/quizShare";
 import { buildQuiz, MIN_QUESTIONS } from "@/lib/quiz/generate";
@@ -11,7 +11,6 @@ import { loadResult, weekKey } from "@/lib/quiz/progress";
 import { useQuizData } from "@/lib/quiz/useQuizData";
 
 /** Liên kết chữ ở chân thẻ, giống các thẻ khác; cao đủ để bấm trên điện thoại. */
-const FOOTER_LINK = "inline-flex min-h-10 items-center text-sm text-primary hover:underline";
 
 export function QuizHomeCard({ clanId, clanName, userId, disabled, inSide = false }: { clanId: string; clanName: string; userId: string; disabled?: string[] | null; inSide?: boolean }) {
   const { data } = useQuizData(clanId, userId, disabled);
@@ -31,15 +30,22 @@ export function QuizHomeCard({ clanId, clanName, userId, disabled, inSide = fals
       id="home-quiz"
       icon={<IconSparkles />}
       title={title}
+      description={
+        !playable
+          ? t`Xem cần bổ sung gì để có câu đố về dòng họ.`
+          : played
+            ? t`Xem kết quả đố vui của bạn tuần này.`
+            : t`Thử trả lời vài câu hỏi về dòng họ mình.`
+      }
       toggleStyle={inSide ? "window" : "chevron"}
       footer={
         <>
           {playable && !played && (
-            <button type="button" className={`${FOOTER_LINK} mr-auto`} onClick={() => void shareInvite(clanName, teaser, `${window.location.origin}${to}`, questions.length)}>
+            <button type="button" className={`${CARD_TEXT_ACTION} -ml-2 mr-auto`} onClick={() => void shareInvite(clanName, teaser, `${window.location.origin}${to}`, questions.length)}>
               {t`Rủ người nhà cùng chơi`}
             </button>
           )}
-          <Link to={playable ? to : `/clans/${clanId}/people`} className={FOOTER_LINK}>
+          <Link to={playable ? to : `/clans/${clanId}/people`} className={`${CARD_TEXT_ACTION} -mr-2`}>
             {!playable ? t`Bổ sung thông tin →` : played ? t`Xem kết quả →` : t`Chơi ngay →`}
           </Link>
         </>

@@ -1,10 +1,10 @@
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { IconBell } from "@/components/icons";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { useToast } from "@/components/Toast";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { track } from "@/lib/analytics";
@@ -14,7 +14,6 @@ import { getMyProfile } from "@/lib/queries/profile";
 import { updateMyNotifyViaPush } from "@/lib/queries/push";
 
 // Cùng kiểu liên kết chữ ở chân các thẻ khác trên Tổng quan.
-const FOOTER_LINK = "inline-flex min-h-10 items-center text-sm text-primary hover:underline disabled:opacity-50";
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 
 function readSnooze(key: string) {
@@ -25,27 +24,41 @@ function readSnooze(key: string) {
   }
 }
 
-export function ReminderCard({ clanId, userId }: { clanId: string; userId: string }) {
+export type ReminderNotice = { body: ReactNode; later: ReactNode; actions: ReactNode };
+
+/**
+ * Trạng thái nhắc bật thông báo trên máy này. Trả về nội dung + các liên kết hành động
+ * để thẻ chủ (Nhắc ngày giỗ riêng, hoặc Theo dõi sự kiện) tự đặt vào thân và chân thẻ.
+ */
+export function useReminderNotice(
+  clanId: string,
+  userId: string | undefined,
+  enabled = true,
+): ReminderNotice | null {
   const push = usePushSubscription();
   const toast = useToast();
   const qc = useQueryClient();
-  const profileKey = queryKeys.myProfile(userId);
+  const uid = userId ?? "";
+  const active = enabled && !!userId;
+  const profileKey = queryKeys.myProfile(uid);
   const { data: profile } = useQuery({
     queryKey: profileKey,
-    queryFn: () => getMyProfile(userId),
+    queryFn: () => getMyProfile(uid),
+    enabled: active,
   });
   const { data: members } = useQuery({
-    queryKey: queryKeys.clanMembers(clanId, userId),
+    queryKey: queryKeys.clanMembers(clanId, uid),
     queryFn: () => listClanMembers(clanId),
+    enabled: active,
   });
-  const mine = members?.find((member) => member.user_id === userId);
+  const mine = members?.find((member) => member.user_id === uid);
   const [snoozed, setSnoozed] = useState<Record<string, number>>({});
 
   const enable = useMutation({
     mutationFn: async () => {
       const result = await push.enable();
       if (!result.ok) throw new Error(result.error);
-      await updateMyNotifyViaPush(userId, true);
+      await updateMyNotifyViaPush(uid, true);
     },
     onSuccess: () => {
       qc.setQueryData<typeof profile>(profileKey, (current) =>
@@ -60,7 +73,7 @@ export function ReminderCard({ clanId, userId }: { clanId: string; userId: strin
   });
 
   let step: "ios-not-standalone" | "denied" | "unsupported" | "enable" | "identify" | null = null;
-  if (profile && mine && push.state !== "loading") {
+  if (active && profile && mine && push.state !== "loading") {
     if (push.state === "subscribed") {
       if (!profile.notify_via_push || enable.isPending) step = "enable";
       else if (!mine.self_person_id) step = "identify";
@@ -70,7 +83,7 @@ export function ReminderCard({ clanId, userId }: { clanId: string; userId: strin
   }
 
   const snoozeKey = step
-    ? `reminder-card:${userId}:${step}${step === "identify" ? `:${clanId}` : ""}`
+    ? `reminder-card:${uid}:${step}${step === "identify" ? `:${clanId}` : ""}`
     : "";
   const until = snoozeKey ? Math.max(snoozed[snoozeKey] ?? 0, readSnooze(snoozeKey)) : 0;
   const visibleStep = until > Date.now() ? null : step;
@@ -122,48 +135,66 @@ export function ReminderCard({ clanId, userId }: { clanId: string; userId: strin
   const trackClick = (action: string) =>
     track("reminder_card_click", { state: visibleStep, action });
 
-  return (
-    <SectionCard
-      id="reminder"
-      icon={<IconBell />}
-      title={t`Nhắc ngày giỗ`}
-      footer={
-        <>
-          <button type="button" className={`${FOOTER_LINK} mr-auto`} onClick={dismiss} disabled={enable.isPending}>
-            {t`Để sau`}
-          </button>
+  const actions = (
+    <>
           {visibleStep === "enable" && (
             <button
               type="button"
-              className={FOOTER_LINK}
+              className={`${CARD_TEXT_ACTION} disabled:opacity-50`}
               disabled={enable.isPending}
               onClick={() => {
                 trackClick("enable");
                 enable.mutate();
               }}
             >
-              {t`Bật nhắc trên máy này`}<span aria-hidden="true" className="ml-1">→</span>
+              {t`Bật nhắc trên máy này`}
             </button>
           )}
           {visibleStep === "unsupported" && (
-            <Link to={`/clans/${clanId}/events`} className={FOOTER_LINK} onClick={() => trackClick("events")}>
-              {t`Mở lịch sự kiện`}<span aria-hidden="true" className="ml-1">→</span>
+            <Link to={`/clans/${clanId}/events`} className={CARD_TEXT_ACTION} onClick={() => trackClick("events")}>
+              {t`Mở lịch sự kiện`}
             </Link>
           )}
           {visibleStep === "identify" && (
-            <Link to={`/clans/${clanId}/tree?view=lineage`} className={FOOTER_LINK} onClick={() => trackClick("identify")}>
-              {t`Chọn tên của tôi`}<span aria-hidden="true" className="ml-1">→</span>
+            <Link to={`/clans/${clanId}/tree?view=lineage`} className={CARD_TEXT_ACTION} onClick={() => trackClick("identify")}>
+              {t`Chọn tên của tôi`}
             </Link>
           )}
+    </>
+  );
+  const body = (
+    <div className="space-y-1.5 text-base">
+      {visibleStep === "ios-not-standalone" && (
+        <p className="font-medium">{t`iPhone cần thêm app ra màn hình chính thì mới nhắc được:`}</p>
+      )}
+      {copy[visibleStep].map((line) => <p key={line}>{line}</p>)}
+    </div>
+  );
+  const later = (
+    <button type="button" className={`${CARD_TEXT_ACTION} -ml-2 mr-auto disabled:opacity-50`} onClick={dismiss} disabled={enable.isPending}>
+      {t`Để sau`}
+    </button>
+  );
+  return { body, later, actions };
+}
+
+export function ReminderCard({ clanId, userId }: { clanId: string; userId: string }) {
+  const notice = useReminderNotice(clanId, userId);
+  if (!notice) return null;
+  return (
+    <SectionCard
+      id="reminder"
+      icon={<IconBell />}
+      title={t`Nhắc ngày giỗ`}
+      description={t`Xem cách để máy này nhắc ngày giỗ ông bà, tổ tiên.`}
+      footer={
+        <>
+          {notice.later}
+          {notice.actions}
         </>
       }
     >
-      <div className="space-y-1.5 text-base">
-        {visibleStep === "ios-not-standalone" && (
-          <p className="font-medium">{t`iPhone cần thêm app ra màn hình chính thì mới nhắc được:`}</p>
-        )}
-        {copy[visibleStep].map((line) => <p key={line}>{line}</p>)}
-      </div>
+      {notice.body}
     </SectionCard>
   );
 }

@@ -97,6 +97,7 @@ function ReignCard({
     return null;
   return (
     <CollapsibleCard
+      description={t`Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ nuôi nếu có.`}
       title={
         <>
           <IconScroll className="h-5 w-5" />

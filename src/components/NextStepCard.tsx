@@ -20,9 +20,12 @@ import {
 export function NextStepCard({
   clanId,
   input,
+  wrap = false,
 }: {
   clanId: string;
   input: NextStepInput;
+  /** Ở cột phụ hẹp: cho chữ xuống dòng thay vì cắt "…". */
+  wrap?: boolean;
 }) {
   const [, setTick] = useState(0);
   // Một hạt giống mỗi lần vào trang: mỗi lượt gặp một tính năng khác, nhưng không đổi khi dữ liệu tải dần.
@@ -62,10 +65,10 @@ export function NextStepCard({
       >
         <IconSparkles className="h-5 w-5 shrink-0 text-primary" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold leading-tight">
+          <span className={`block text-sm font-semibold leading-tight ${wrap ? "" : "truncate"}`}>
             {step.title}
           </span>
-          <span className="block truncate text-xs leading-tight text-muted-foreground">
+          <span className={`block text-xs leading-tight text-muted-foreground ${wrap ? "" : "truncate"}`}>
             {step.hint}
           </span>
         </span>

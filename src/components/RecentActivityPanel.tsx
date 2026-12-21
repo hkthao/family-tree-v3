@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 import { IconScroll } from "@/components/icons";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queries/keys";
 import {
@@ -101,11 +101,12 @@ export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
       id="activity"
       icon={<IconScroll />}
       title={t`Hoạt động gần đây`}
+      description={t`Xem ai vừa thêm hoặc sửa thông tin trong gia phả.`}
       bodyClassName="p-0"
       footer={
         <Link
           to={`/clans/${clanId}/audit`}
-          className="shrink-0 text-sm text-primary hover:underline"
+          className={`${CARD_TEXT_ACTION} -mr-2`}
         >
           {t`Xem nhật ký →`}
         </Link>

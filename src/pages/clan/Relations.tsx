@@ -433,6 +433,7 @@ function RelationsBody({
         id="rel-info"
         icon={<IconUser />}
         title={focal.full_name}
+        description={t`Xem người này thuộc đời thứ mấy, sinh năm nào và quê ở đâu.`}
         bodyClassName="p-0"
         footer={
           <Link
@@ -500,6 +501,7 @@ function RelationsBody({
         id="rel-ancestors"
         icon={<IconTree />}
         title={t`Tổ tiên (dòng cha) (${line.length + (report.mother ? 1 : 0)})`}
+        description={t`Xem mẹ và các đời bên cha, cùng năm sinh, năm mất và quê quán.`}
         bodyClassName="p-0"
       >
         <RelTable
@@ -534,6 +536,7 @@ function RelationsBody({
         id="rel-spouses"
         icon={<IconUsers />}
         title={t`Vợ / chồng (${spouses.length})`}
+        description={t`Xem tên, năm sinh, năm mất và quê quán của vợ hoặc chồng.`}
         bodyClassName="p-0"
       >
         <RelTable
@@ -550,6 +553,7 @@ function RelationsBody({
         id="rel-siblings"
         icon={<IconUsers />}
         title={t`Anh chị em (${siblings.length})`}
+        description={t`Xem tên, năm sinh, năm mất và quê quán của anh chị em.`}
         bodyClassName="p-0"
       >
         <RelTable
@@ -570,6 +574,7 @@ function RelationsBody({
         id="rel-uncles"
         icon={<IconUsers />}
         title={t`Bác, chú, cô, cậu, dì (${fatherSiblings.length + motherSiblings.length})`}
+        description={t`Xem anh chị em của cha mẹ và biết từng người thuộc bên nội hay bên ngoại.`}
         bodyClassName="p-0"
       >
         <RelTable
@@ -602,6 +607,7 @@ function RelationsBody({
         id="rel-descendants"
         icon={<IconTree />}
         title={t`Con cháu (${rows.length})`}
+        description={t`Xem con cháu theo từng đời và biết cha mẹ của từng người.`}
         bodyClassName="p-0"
       >
         {rows.length === 0 ? (

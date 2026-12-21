@@ -383,6 +383,7 @@ export default function MapStats() {
             id={`map-${layer}`}
             icon={<IconMapPin />}
             title={t`Phân bố ${unit} theo tỉnh`}
+            description={t`Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu ${unit} ở đó.`}
             bodyClassName="p-2 sm:p-4"
           >
             <ProvinceMap
@@ -424,6 +425,7 @@ export default function MapStats() {
             id={`map-top-${layer}`}
             icon={<LayerIcon />}
             title={t`Tỉnh có nhiều nhất`}
+            description={t`Xem những tỉnh có nhiều ${unit} nhất và số lượng ở từng tỉnh.`}
           >
             {top.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t`Chưa có dữ liệu.`}</p>
@@ -466,6 +468,7 @@ export default function MapStats() {
             id={`map-region-${layer}`}
             icon={<IconMapPin />}
             title={t`Theo vùng miền`}
+            description={t`Xem số ${unit} ở miền Bắc, miền Trung và miền Nam.`}
           >
             <div className="flex flex-wrap gap-2">
               {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
@@ -486,6 +489,7 @@ export default function MapStats() {
             id={`map-data-${layer}`}
             icon={<LayerIcon />}
             title={t`Trạng thái dữ liệu`}
+            description={t`Xem có bao nhiêu ${unit} đã ghi hoặc còn thiếu thông tin về khu vực.`}
           >
             <div className="space-y-2">
               <div className="flex flex-wrap gap-2">

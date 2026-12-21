@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { IconArrowRight, IconCalendar } from "@/components/icons";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
 import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
@@ -24,10 +24,11 @@ export function TimelineOverviewCard({ clanId }: { clanId: string }) {
       id="timeline"
       icon={<IconCalendar />}
       title={t`Dòng thời gian`}
+      description={t`Xem những mốc đáng nhớ của dòng họ qua các đời.`}
       footer={
         <Link
           to={full}
-          className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+          className={`${CARD_TEXT_ACTION} -mr-2`}
         >
           {milestones.length === 0 && canEdit
             ? t`Tạo dòng thời gian`

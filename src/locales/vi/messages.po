@@ -1234,6 +1234,10 @@ msgstr "+ Thêm mới"
 msgid "+{grow} tháng này"
 msgstr "+{grow} tháng này"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "+{rest} dòng họ nữa"
+msgstr "+{rest} dòng họ nữa"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "+1 năm"
 msgstr "+1 năm"
@@ -1578,10 +1582,6 @@ msgstr "Ấm áp"
 #: src/lib/timeline/themes.ts
 msgid "Ấm áp, truyền thống — mặc định"
 msgstr "Ấm áp, truyền thống — mặc định"
-
-#: src/components/calendar/DayCard.tsx
-msgid "âm lịch"
-msgstr "âm lịch"
 
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/CalendarDateInput.tsx
@@ -2260,6 +2260,10 @@ msgstr "Bấm vào một người để đề xuất bổ sung."
 #: src/pages/clan/Todo.tsx
 msgid "Bấm vào một người để sửa thẳng."
 msgstr "Bấm vào một người để sửa thẳng."
+
+#: src/pages/clan/MapStats.tsx
+msgid "Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu {unit} ở đó."
+msgstr "Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu {unit} ở đó."
 
 #: src/components/tree/CardCapNote.tsx
 msgid "Bấm vào thẻ, chọn mở thêm nhánh."
@@ -3988,6 +3992,10 @@ msgstr "Chào mừng bạn đến với dòng họ {0}! 🎉"
 msgid "Chấp nhận"
 msgstr "Chấp nhận"
 
+#: src/pages/clan/ContributionDetail.tsx
+msgid "Chấp nhận, từ chối hoặc hỏi thêm người gửi về đóng góp này."
+msgstr "Chấp nhận, từ chối hoặc hỏi thêm người gửi về đóng góp này."
+
 #: src/lib/relations.ts
 msgid "chắt"
 msgstr "chắt"
@@ -4699,6 +4707,10 @@ msgstr "Chọn để xử lý hàng loạt"
 msgid "Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
 msgstr "Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
 
+#: src/components/SubscriptionSettings.tsx
+msgid "Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
+msgstr "Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
+
 #: src/features/community-tree/onboarding.ts
 msgid "Chọn dòng họ"
 msgstr "Chọn dòng họ"
@@ -5005,6 +5017,10 @@ msgstr "Chọn quan hệ với người này:"
 msgid "Chọn tất cả {0} dòng họ"
 msgstr "Chọn tất cả {0} dòng họ"
 
+#: src/components/MyProfileCard.tsx
+msgid "Chọn tên của bạn trên cây gia phả."
+msgstr "Chọn tên của bạn trên cây gia phả."
+
 #: src/components/ReminderCard.tsx
 msgid "Chọn tên của tôi"
 msgstr "Chọn tên của tôi"
@@ -5308,6 +5324,10 @@ msgstr "Chưa có dữ liệu để xuất"
 #: src/components/MapOverviewCard.tsx
 msgid "Chưa có dữ liệu khu vực. Nhập<0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
 msgstr "Chưa có dữ liệu khu vực. Nhập<0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
+
+#: src/components/calendar/DayCard.tsx
+msgid "Chưa có dữ liệu sự kiện"
+msgstr "Chưa có dữ liệu sự kiện"
 
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Heritage.tsx
@@ -9275,6 +9295,10 @@ msgstr "Đọc + đề xuất"
 msgid "Đọc + ghi trực tiếp"
 msgstr "Đọc + ghi trực tiếp"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Đọc các tin của dòng họ có nhắc đến người này."
+msgstr "Đọc các tin của dòng họ có nhắc đến người này."
+
 #: src/components/McpGuidePanel.tsx
 msgid "Đọc cảnh báo rủi ro, chọn \"I understand and want to continue\" rồi \"Create as a plugin\"."
 msgstr "Đọc cảnh báo rủi ro, chọn \"I understand and want to continue\" rồi \"Create as a plugin\"."
@@ -9286,6 +9310,10 @@ msgstr "Đọc danh sách Trang"
 #: src/lib/timeline/eras.ts
 msgid "Độc lập và kháng chiến chống Pháp"
 msgstr "Độc lập và kháng chiến chống Pháp"
+
+#: src/components/home/WhatsNewCard.tsx
+msgid "Đọc thông báo mới và xem thêm các thông báo trước."
+msgstr "Đọc thông báo mới và xem thêm các thông báo trước."
 
 #: src/components/share/ShareTree.tsx
 msgid "Đọc thông tin của người này: tiểu sử, quan hệ, ngày giỗ, nơi an nghỉ…"
@@ -10534,6 +10562,7 @@ msgid "Giờ"
 msgstr "Giờ"
 
 #. placeholder {0}: hour.name
+#: src/components/calendar/DayCard.tsx
 #: src/components/calendar/DayCard.tsx
 msgid "Giờ {0}"
 msgstr "Giờ {0}"
@@ -14094,6 +14123,7 @@ msgstr "Lịch hiển thị"
 msgid "Lịch hôm nay"
 msgstr "Lịch hôm nay"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Lịch ngày"
 msgstr "Lịch ngày"
@@ -15428,6 +15458,10 @@ msgstr "Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / X
 msgid "Mở một người trên cây rồi chọn lại “Nhánh đang xem”."
 msgstr "Mở một người trên cây rồi chọn lại “Nhánh đang xem”."
 
+#: src/components/QuickActionsCard.tsx
+msgid "Mở nhanh những mục thường dùng của dòng họ."
+msgstr "Mở nhanh những mục thường dùng của dòng họ."
+
 #: src/features/community-tree/onboarding.ts
 msgid "Mở nút Thêm"
 msgstr "Mở nút Thêm"
@@ -16413,7 +16447,6 @@ msgstr "Ngang"
 msgid "ngày"
 msgstr "ngày"
 
-#: src/components/calendar/DayCard.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/TetCountdown.tsx
@@ -17349,6 +17382,10 @@ msgstr "Nhắc mùng 1 / rằm âm lịch"
 msgid "Nhắc ngày giỗ"
 msgstr "Nhắc ngày giỗ"
 
+#: src/components/SubscriptionSettings.tsx
+msgid "Nhắc ngày giỗ trên máy này"
+msgstr "Nhắc ngày giỗ trên máy này"
+
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nhắc tảo mộ / chạp họ"
 msgstr "Nhắc tảo mộ / chạp họ"
@@ -17605,10 +17642,6 @@ msgstr "Nhóm người nhận"
 #: src/pages/clan/Todo.tsx
 msgid "Nhóm việc cần làm"
 msgstr "Nhóm việc cần làm"
-
-#: src/components/calendar/DayCard.tsx
-msgid "nhuận"
-msgstr "nhuận"
 
 #: src/pages/Podcast.tsx
 msgid "Những câu chuyện ngắn để nghe lúc rảnh — mỗi tập một câu hỏi đáng nghĩ."
@@ -20367,16 +20400,29 @@ msgstr "Tháng (âm lịch)"
 
 #. placeholder {0}: i + 1
 #. placeholder {0}: info.canChi.month
-#. placeholder {0}: info.lunar.month
 #: src/components/calendar/ConvertDay.tsx
-#: src/components/calendar/DayCard.tsx
-#: src/components/calendar/DayCard.tsx
 #: src/components/calendar/DayCard.tsx
 #: src/components/ui/date-picker.tsx
 #: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Tháng {0}"
 msgstr "Tháng {0}"
+
+#. placeholder {0}: info.solar.month
+#. placeholder {1}: info.solar.year
+#: src/components/calendar/DayCard.tsx
+msgid "Tháng {0} · {1}"
+msgstr "Tháng {0} · {1}"
+
+#. placeholder {0}: info.lunar.month
+#: src/components/calendar/DayCard.tsx
+msgid "Tháng {0} âm lịch"
+msgstr "Tháng {0} âm lịch"
+
+#. placeholder {0}: info.lunar.month
+#: src/components/calendar/DayCard.tsx
+msgid "Tháng {0} nhuận âm lịch"
+msgstr "Tháng {0} nhuận âm lịch"
 
 #: src/components/calendar/ConvertDay.tsx
 msgid "Tháng {m}"
@@ -21534,6 +21580,7 @@ msgstr "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Thu gọn"
 msgstr "Thu gọn"
@@ -21650,6 +21697,10 @@ msgstr "Thư pháp (Dancing Script)"
 #: src/pages/clan/ClanFund.tsx
 msgid "Thủ quỹ/trưởng họ sẽ cập nhật thu chi tại đây."
 msgstr "Thủ quỹ/trưởng họ sẽ cập nhật thu chi tại đây."
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Thử trả lời vài câu hỏi về dòng họ mình."
+msgstr "Thử trả lời vài câu hỏi về dòng họ mình."
 
 #: src/components/tree/TreeGuide.tsx
 #: src/pages/Podcast.tsx
@@ -24540,9 +24591,21 @@ msgstr "Xem {0} mộ phần ở cơ sở này →"
 msgid "Xem & góp ý"
 msgstr "Xem & góp ý"
 
+#: src/components/RecentActivityPanel.tsx
+msgid "Xem ai vừa thêm hoặc sửa thông tin trong gia phả."
+msgstr "Xem ai vừa thêm hoặc sửa thông tin trong gia phả."
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xem ảnh"
 msgstr "Xem ảnh"
+
+#: src/pages/clan/Relations.tsx
+msgid "Xem anh chị em của cha mẹ và biết từng người thuộc bên nội hay bên ngoại."
+msgstr "Xem anh chị em của cha mẹ và biết từng người thuộc bên nội hay bên ngoại."
+
+#: src/components/mosaic/FamilyPhotoCard.tsx
+msgid "Xem ảnh ghép gia đình gần đây hoặc vào mục tạo ảnh mới."
+msgstr "Xem ảnh ghép gia đình gần đây hoặc vào mục tạo ảnh mới."
 
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
@@ -24566,6 +24629,14 @@ msgstr "Xem ảnh lớn"
 msgid "Xem ảnh ở {0}"
 msgstr "Xem ảnh ở {0}"
 
+#: src/components/community/PersonMemoriesSection.tsx
+msgid "Xem ảnh, chuyện kể và lời ghi âm người thân góp về người này."
+msgstr "Xem ảnh, chuyện kể và lời ghi âm người thân góp về người này."
+
+#: src/components/community/CommunityCard.tsx
+msgid "Xem ảnh, chuyện kể, lời ghi âm và đề nghị sửa thông tin người thân mới gửi."
+msgstr "Xem ảnh, chuyện kể, lời ghi âm và đề nghị sửa thông tin người thân mới gửi."
+
 #: src/components/BoardPostForm.tsx
 msgid "Xem bình luận →"
 msgstr "Xem bình luận →"
@@ -24577,6 +24648,14 @@ msgstr "Xem bức ảnh →"
 #: src/components/TreeFolderView.tsx
 msgid "Xem cả cây"
 msgstr "Xem cả cây"
+
+#: src/components/ReminderCard.tsx
+msgid "Xem cách để máy này nhắc ngày giỗ ông bà, tổ tiên."
+msgstr "Xem cách để máy này nhắc ngày giỗ ông bà, tổ tiên."
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Xem cần bổ sung gì để có câu đố về dòng họ."
+msgstr "Xem cần bổ sung gì để có câu đố về dòng họ."
 
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Xem cây"
@@ -24631,6 +24710,10 @@ msgstr "Xem cây theo từng thời đại."
 msgid "Xem cây tự xếp"
 msgstr "Xem cây tự xếp"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Xem cha mẹ, vợ chồng, anh chị em và con của người này."
+msgstr "Xem cha mẹ, vợ chồng, anh chị em và con của người này."
+
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Xem chi tiết"
@@ -24643,9 +24726,25 @@ msgstr "Xem chi tiết"
 msgid "Xem chi tiết {0}"
 msgstr "Xem chi tiết {0}"
 
+#: src/components/calendar/DayCard.tsx
+msgid "Xem chi tiết ngày này"
+msgstr "Xem chi tiết ngày này"
+
+#: src/pages/clan/MapStats.tsx
+msgid "Xem có bao nhiêu {unit} đã ghi hoặc còn thiếu thông tin về khu vực."
+msgstr "Xem có bao nhiêu {unit} đã ghi hoặc còn thiếu thông tin về khu vực."
+
+#: src/pages/clan/Relations.tsx
+msgid "Xem con cháu theo từng đời và biết cha mẹ của từng người."
+msgstr "Xem con cháu theo từng đời và biết cha mẹ của từng người."
+
 #: src/pages/Clans.tsx
 msgid "Xem cộng đồng"
 msgstr "Xem cộng đồng"
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Xem đã điền đủ thông tin cho bao nhiêu người và còn cần bổ sung gì."
+msgstr "Xem đã điền đủ thông tin cho bao nhiêu người và còn cần bổ sung gì."
 
 #: src/pages/clan/Import.tsx
 msgid "Xem danh bạ"
@@ -24655,6 +24754,10 @@ msgstr "Xem danh bạ"
 msgid "Xem danh sách các nhánh"
 msgstr "Xem danh sách các nhánh"
 
+#: src/pages/clan/Settings.tsx
+msgid "Xem dòng họ được thêm tối đa bao nhiêu người và bao nhiêu tài khoản."
+msgstr "Xem dòng họ được thêm tối đa bao nhiêu người và bao nhiêu tài khoản."
+
 #: src/components/TimelineOverviewCard.tsx
 msgid "Xem dòng thời gian"
 msgstr "Xem dòng thời gian"
@@ -24663,10 +24766,22 @@ msgstr "Xem dòng thời gian"
 msgid "Xem gia phả họ {clanName} (link chỉ-đọc):"
 msgstr "Xem gia phả họ {clanName} (link chỉ-đọc):"
 
+#: src/components/TodayHubCard.tsx
+msgid "Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày."
+msgstr "Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày."
+
+#: src/components/TodayHubCard.tsx
+msgid "Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới."
+msgstr "Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới."
+
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 msgid "Xem hồ sơ"
 msgstr "Xem hồ sơ"
+
+#: src/components/MyProfileCard.tsx
+msgid "Xem hồ sơ của bạn và tình trạng xác nhận trong dòng họ."
+msgstr "Xem hồ sơ của bạn và tình trạng xác nhận trong dòng họ."
 
 #: src/pages/site/SiteEventView.tsx
 msgid "Xem hồ sơ người được giỗ"
@@ -24693,6 +24808,10 @@ msgstr "Xem kết quả"
 msgid "Xem kết quả →"
 msgstr "Xem kết quả →"
 
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Xem kết quả đố vui của bạn tuần này."
+msgstr "Xem kết quả đố vui của bạn tuần này."
+
 #: src/lib/navModel.tsx
 msgid "Xem lại hướng dẫn"
 msgstr "Xem lại hướng dẫn"
@@ -24709,10 +24828,18 @@ msgstr "Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, v�
 msgid "Xem lịch giỗ"
 msgstr "Xem lịch giỗ"
 
+#: src/pages/clan/Relations.tsx
+msgid "Xem mẹ và các đời bên cha, cùng năm sinh, năm mất và quê quán."
+msgstr "Xem mẹ và các đời bên cha, cùng năm sinh, năm mất và quê quán."
+
 #: src/components/UpcomingEventRow.tsx
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày →"
 msgstr "Xem ngày →"
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Xem ngày âm, ngày dương và các dịp trong ngày."
+msgstr "Xem ngày âm, ngày dương và các dịp trong ngày."
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem ngày hôm sau"
@@ -24725,6 +24852,10 @@ msgstr "Xem ngày hôm trước"
 #: src/components/calendar/ConvertDay.tsx
 msgid "Xem ngày này trên lịch"
 msgstr "Xem ngày này trên lịch"
+
+#: src/pages/clan/PersonDetail.tsx
+msgid "Xem ngày sinh, ngày mất và những tên khác của người này."
+msgstr "Xem ngày sinh, ngày mất và những tên khác của người này."
 
 #: src/lib/pageTitle.ts
 #: src/lib/quickCatalog.tsx
@@ -24744,6 +24875,22 @@ msgstr "Xem ngày tốt/xấu, giờ hoàng đạo của ngày này"
 msgid "Xem người này"
 msgstr "Xem người này"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Xem người này có liên hệ với những dòng họ nào."
+msgstr "Xem người này có liên hệ với những dòng họ nào."
+
+#: src/pages/clan/Relations.tsx
+msgid "Xem người này thuộc đời thứ mấy, sinh năm nào và quê ở đâu."
+msgstr "Xem người này thuộc đời thứ mấy, sinh năm nào và quê ở đâu."
+
+#: src/components/PersonFactsCard.tsx
+msgid "Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào."
+msgstr "Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào."
+
+#: src/components/MapOverviewCard.tsx
+msgid "Xem người trong họ sống ở những tỉnh nào."
+msgstr "Xem người trong họ sống ở những tỉnh nào."
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Xem nguồn"
 msgstr "Xem nguồn"
@@ -24761,6 +24908,22 @@ msgstr "Xem nhật ký →"
 msgid "Xem nhật ký thay đổi"
 msgstr "Xem nhật ký thay đổi"
 
+#: src/components/TimelineOverviewCard.tsx
+msgid "Xem những mốc đáng nhớ của dòng họ qua các đời."
+msgstr "Xem những mốc đáng nhớ của dòng họ qua các đời."
+
+#: src/components/timeline/PersonTimelineCard.tsx
+msgid "Xem những mốc đáng nhớ trong đời người này theo từng năm."
+msgstr "Xem những mốc đáng nhớ trong đời người này theo từng năm."
+
+#: src/pages/clan/Events.tsx
+msgid "Xem những ngày giỗ trong 30 ngày tới."
+msgstr "Xem những ngày giỗ trong 30 ngày tới."
+
+#: src/pages/clan/MapStats.tsx
+msgid "Xem những tỉnh có nhiều {unit} nhất và số lượng ở từng tỉnh."
+msgstr "Xem những tỉnh có nhiều {unit} nhất và số lượng ở từng tỉnh."
+
 #. placeholder {0}: person.name
 #: src/components/TreeFolderView.tsx
 msgid "Xem riêng nhánh {0}"
@@ -24770,6 +24933,18 @@ msgstr "Xem riêng nhánh {0}"
 msgid "Xem riêng nhánh này trở xuống"
 msgstr "Xem riêng nhánh này trở xuống"
 
+#: src/pages/clan/GoodDays.tsx
+msgid "Xem sao này hợp với việc gì và nên tránh việc gì."
+msgstr "Xem sao này hợp với việc gì và nên tránh việc gì."
+
+#: src/pages/clan/MapStats.tsx
+msgid "Xem số {unit} ở miền Bắc, miền Trung và miền Nam."
+msgstr "Xem số {unit} ở miền Bắc, miền Trung và miền Nam."
+
+#: src/components/ClanStatsPanel.tsx
+msgid "Xem số người trong dòng họ và số người ở từng đời."
+msgstr "Xem số người trong dòng họ và số người ở từng đời."
+
 #: src/pages/site/TetSections.tsx
 #: src/pages/site/TetSections.tsx
 msgid "Xem sự kiện & giỗ"
@@ -24778,6 +24953,10 @@ msgstr "Xem sự kiện & giỗ"
 #: src/components/AppDrawer.tsx
 msgid "Xem tài khoản"
 msgstr "Xem tài khoản"
+
+#: src/components/PodcastTodayCard.tsx
+msgid "Xem tập mới nhất để nghe hoặc mở danh sách các tập trước."
+msgstr "Xem tập mới nhất để nghe hoặc mở danh sách các tập trước."
 
 #: src/components/NotificationBell.tsx
 #: src/pages/site/SiteHome.tsx
@@ -24809,13 +24988,24 @@ msgstr "Xem tất cả tập"
 msgid "Xem tất cả thông báo"
 msgstr "Xem tất cả thông báo"
 
+#: src/pages/clan/ContributionDetail.tsx
+msgid "Xem tên, cách liên lạc và lúc người này gửi đóng góp."
+msgstr "Xem tên, cách liên lạc và lúc người này gửi đóng góp."
+
+#: src/pages/clan/Relations.tsx
+msgid "Xem tên, năm sinh, năm mất và quê quán của anh chị em."
+msgstr "Xem tên, năm sinh, năm mất và quê quán của anh chị em."
+
+#: src/pages/clan/Relations.tsx
+msgid "Xem tên, năm sinh, năm mất và quê quán của vợ hoặc chồng."
+msgstr "Xem tên, năm sinh, năm mất và quê quán của vợ hoặc chồng."
+
 #: src/components/BioText.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/home/WhatsNewCard.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Xem thêm"
 msgstr "Xem thêm"
 
@@ -24885,6 +25075,10 @@ msgstr "Xem trên cây"
 #: src/components/quiz/QuizGame.tsx
 msgid "Xem trong gia phả"
 msgstr "Xem trong gia phả"
+
+#: src/components/HistoricalPersonSections.tsx
+msgid "Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ nuôi nếu có."
+msgstr "Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ nuôi nếu có."
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."

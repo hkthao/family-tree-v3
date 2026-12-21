@@ -2,9 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 import { Chip } from "@/components/Chip";
-import { IconPencil, IconTree, IconUser } from "@/components/icons";
-import { SectionCard } from "@/components/SectionCard";
-import { Button } from "@/components/ui/button";
+import { IconUser } from "@/components/icons";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { queryKeys } from "@/lib/queries/keys";
 import { listClanMembers } from "@/lib/queries/members";
 import type { PersonForTree } from "@/lib/queries/tree";
@@ -45,10 +44,11 @@ export function MyProfileCard({
         id="my-profile"
         icon={<IconUser />}
         title={t`Hồ sơ của tôi`}
+        description={t`Chọn tên của bạn trên cây gia phả.`}
         footer={
           <Link
             to={lineageTo}
-            className="shrink-0 text-sm text-primary hover:underline"
+            className={`${CARD_TEXT_ACTION} -mr-2`}
           >
             {t`Chọn vị trí của tôi trên cây →`}
           </Link>
@@ -75,6 +75,7 @@ export function MyProfileCard({
       id="my-profile"
       icon={<IconUser />}
       title={t`Hồ sơ của tôi`}
+      description={t`Xem hồ sơ của bạn và tình trạng xác nhận trong dòng họ.`}
       action={
         mine.self_person_verified ? (
           <Chip tone="success">{t`Đã xác nhận`}</Chip>
@@ -83,27 +84,18 @@ export function MyProfileCard({
         )
       }
       footer={
-        // HAI NÚT CÂN ĐÔI (cùng chiều rộng, cùng chiều cao h-10 của vùng hành động), chữ ngắn một dòng.
-        // Dùng đúng kiểu nút chuẩn: phụ = outline, chính = default; khoảng cách icon–chữ do `gap-2` của Button,
-        // không tự thêm margin; viền trong suốt ở nút chính để hộp hai nút bằng nhau từng điểm ảnh.
-        <div className="grid w-full grid-cols-2 gap-2">
-          <Button asChild size="sm" variant="outline" className="w-full">
-            <Link to={lineageTo}>
-              <IconTree className="h-4 w-4 shrink-0" />
-              {t`Đường trực hệ`}
-            </Link>
-          </Button>
-          <Button
-            asChild
-            size="sm"
-            className="w-full border border-transparent"
+        // Liên kết chữ như các thẻ khác ở Tổng quan.
+        <>
+          <Link to={lineageTo} className={`${CARD_TEXT_ACTION} -ml-2 mr-auto`}>
+            {t`Đường trực hệ`}
+          </Link>
+          <Link
+            to={`/clans/${clanId}/people/${mine.self_person_id}`}
+            className={`${CARD_TEXT_ACTION} -mr-2`}
           >
-            <Link to={`/clans/${clanId}/people/${mine.self_person_id}`}>
-              <IconPencil className="h-4 w-4 shrink-0" />
-              {t`Cập nhật hồ sơ`}
-            </Link>
-          </Button>
-        </div>
+            {t`Cập nhật hồ sơ`}
+          </Link>
+        </>
       }
     >
       <p className="text-sm">

@@ -1,9 +1,9 @@
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { Button } from "@/components/ui/button";
 import { UpcomingCompactRow } from "@/components/UpcomingCompactRow";
 import { weekdayName } from "@/lib/formatDate";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { PanelLink } from "@/components/panel/PanelLink";
@@ -30,7 +30,7 @@ import { t } from "@lingui/core/macro";
 
 import { Trans } from "@lingui/react/macro";
 const COLLAPSE_KEY = "today-hub-collapsed";
-const MAX_EVENTS = 5;
+const MAX_EVENTS = 6;
 
 function readCollapsed(): boolean {
   try {
@@ -68,13 +68,10 @@ export function TodayHubCard({
   clanId,
   events,
   part,
-  compact = false,
 }: {
   clanId: string;
   /** Hai thẻ tách riêng: "events" (giỗ, sinh nhật, sự kiện) luôn đứng trước "almanac" (lịch ngày). */
   part: "events" | "almanac";
-  /** Lịch ngày nằm trong cột phụ hẹp. */
-  compact?: boolean;
   /** Sự kiện 30 ngày tới (giỗ, sinh nhật, sự kiện tuỳ chỉnh, lễ tết), đã sắp theo ngày — trang cha tính sẵn. */
   events: UpcomingEvent[];
 }) {
@@ -90,6 +87,8 @@ export function TodayHubCard({
   const { prefs, toggle } = useAlmanacPrefs();
   const [showOpts, setShowOpts] = useState(false);
   const [collapsed, setCollapsed] = useState(readCollapsed);
+  const dateLabelId = useId();
+  const descriptionId = useId();
   const toggleCollapsed = () =>
     setCollapsed((c) => {
       try {
@@ -128,7 +127,7 @@ export function TodayHubCard({
   const eventList = (
     <>
       {upcoming.length > 0 ? (
-        <ul className="space-y-1.5">
+        <ul className="grid gap-1.5 grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))]">
           {upcoming.slice(0, MAX_EVENTS).map((e) => (
             <UpcomingCompactRow key={e.key} event={e} clanId={clanId} />
           ))}
@@ -138,27 +137,30 @@ export function TodayHubCard({
           {t`Không có sự kiện nào trong 30 ngày tới.`}
         </p>
       )}
-      <Link
-        to={`/clans/${clanId}/events`}
-        className="mt-2 block px-1 text-right text-sm text-primary hover:underline"
-      >
-        {upcoming.length > MAX_EVENTS
-          ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện →`
-          : t`Xem toàn bộ lịch →`}
-      </Link>
     </>
+  );
+
+  const calendarLink = (
+    <Link to={`/clans/${clanId}/events`} className={`${CARD_TEXT_ACTION} -mr-2`}>
+      {upcoming.length > MAX_EVENTS
+        ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện →`
+        : t`Xem toàn bộ lịch →`}
+    </Link>
   );
 
   if (part === "events") {
     return (
-      <SectionCard id="home-events" icon={<IconCalendar />} title={t`Giỗ, sinh nhật & sự kiện`}>
+      <SectionCard
+        id="home-events"
+        icon={<IconCalendar />}
+        title={t`Giỗ, sinh nhật & sự kiện`}
+        description={t`Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới.`}
+        footer={calendarLink}
+      >
         {eventList}
       </SectionCard>
     );
   }
-
-  // Trong cột phụ hẹp: bỏ các kiểu chỉ hợp với màn rộng (sm:).
-  const sm = (cls: string) => (compact ? "" : ` ${cls}`);
 
   return (
     <section
@@ -198,6 +200,7 @@ export function TodayHubCard({
           type="button"
           onClick={toggleCollapsed}
           aria-expanded={!collapsed}
+          aria-describedby={collapsed ? descriptionId : undefined}
           className="min-w-0 px-1 py-2 text-center"
         >
           <h3 className="truncate text-base font-semibold sm:text-lg">
@@ -217,13 +220,14 @@ export function TodayHubCard({
           <Button size="icon-sm"
             type="button"
             variant="ghost"
+            className="h-8 w-8 rounded-md text-base font-normal text-muted-foreground hover:bg-muted"
             onClick={toggleCollapsed}
             aria-label={collapsed ? t`Mở rộng lịch` : t`Thu gọn lịch`}
+            aria-expanded={!collapsed}
+            aria-describedby={collapsed ? descriptionId : undefined}
             title={collapsed ? t`Mở rộng` : t`Thu gọn`}
           >
-            {compact ? (
-              <span aria-hidden="true" className="text-xl leading-none">{collapsed ? "▢" : "–"}</span>
-            ) : collapsed ? (
+            {collapsed ? (
               <IconChevronDown className="h-5 w-5" />
             ) : (
               <IconChevronUp className="h-5 w-5" />
@@ -236,22 +240,30 @@ export function TodayHubCard({
         <button
           type="button"
           onClick={toggleCollapsed}
+          aria-expanded={false}
+          aria-labelledby={dateLabelId}
+          aria-describedby={descriptionId}
           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/30"
         >
           <span className="min-w-0">
-            <span className="font-semibold">
-              {weekdayName(view.getDay())}, {view.getDate()}/
-              {view.getMonth() + 1}/{view.getFullYear()}
-            </span>
-            {info && (
-              <span className="text-muted-foreground">
-                <Trans>
-                  {" "}
-                  · Âm {info.lunar.day}/{info.lunar.month}
-                  {leap}
-                </Trans>
+            <span id={dateLabelId}>
+              <span className="font-semibold">
+                {weekdayName(view.getDay())}, {view.getDate()}/
+                {view.getMonth() + 1}/{view.getFullYear()}
               </span>
-            )}
+              {info && (
+                <span className="text-muted-foreground">
+                  <Trans>
+                    {" "}
+                    · Âm {info.lunar.day}/{info.lunar.month}
+                    {leap}
+                  </Trans>
+                </span>
+              )}
+            </span>
+            <span id={descriptionId} className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
+              {t`Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày.`}
+            </span>
           </span>
         </button>
       ) : (
@@ -260,13 +272,13 @@ export function TodayHubCard({
           tốt/xấu: mobile xuống hàng riêng, desktop neo góc trên-phải. */}
           <div className="flex items-stretch">
             <div className="relative min-w-0 flex-1 p-4">
-              <div className={`flex items-center gap-3${sm("sm:gap-4")}`}>
+              <div className="flex items-center gap-3 sm:gap-4">
                 {/* DƯƠNG LỊCH — tờ lịch, số ngày to (ai cũng quen tờ lịch treo tường) */}
-                <div className={`flex w-[84px] shrink-0 flex-col items-center rounded-lg border border-primary/25 bg-primary/5 py-2.5 text-primary${sm("sm:w-[96px]")}`}>
+                <div className="flex w-[84px] shrink-0 flex-col items-center rounded-lg border border-primary/25 bg-primary/5 py-2.5 text-primary sm:w-[96px]">
                   <span className="text-xs font-semibold uppercase tracking-wide">
                     {weekdayName(view.getDay())}
                   </span>
-                  <span className={`my-0.5 text-4xl font-bold leading-none tabular-nums${sm("sm:text-5xl")}`}>
+                  <span className="my-0.5 text-4xl font-bold leading-none tabular-nums sm:text-5xl">
                     {view.getDate()}
                   </span>
                   <span className="text-[11px] text-muted-foreground">
@@ -280,7 +292,7 @@ export function TodayHubCard({
                     {t`Âm lịch`}
                   </p>
                   {info && (
-                    <p className={`text-lg font-bold leading-snug${sm("sm:text-2xl")}`}>
+                    <p className="text-lg font-bold leading-snug sm:text-2xl">
                       {t`Ngày ${info.lunar.day} tháng ${info.lunar.month}`}
                       {leap}
                     </p>
@@ -295,7 +307,7 @@ export function TodayHubCard({
 
               {info && prefs.hoangDao && (
                 <span
-                  className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium${sm("sm:absolute sm:right-4 sm:top-4 sm:mt-0")} ${
+                  className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-medium sm:absolute sm:right-4 sm:top-4 sm:mt-0 ${
                     info.aus.good
                       ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                       : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
@@ -408,7 +420,7 @@ export function TodayHubCard({
           {info &&
             prefs.truc &&
             (info.nen.length > 0 || info.kieng.length > 0) && (
-              <div className={`grid grid-cols-1 gap-2 px-4 pb-3${sm("sm:grid-cols-2")}`}>
+              <div className="grid grid-cols-1 gap-2 px-4 pb-3 sm:grid-cols-2">
                 {info.nen.length > 0 && (
                   <div>
                     <p className="mb-0.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">

@@ -231,7 +231,7 @@ export default function Events() {
       />
 
       <Card>
-        <CardHeader>
+        <CardHeader collapsedDescription={t`Xem những ngày giỗ trong 30 ngày tới.`}>
           <CardTitle>{t`Giỗ sắp tới`}</CardTitle>
         </CardHeader>
         <CardContent>

@@ -179,7 +179,7 @@ export default function Settings() {
       </form>
 
       <Card>
-        <CardHeader>
+        <CardHeader collapsedDescription={t`Xem dòng họ được thêm tối đa bao nhiêu người và bao nhiêu tài khoản.`}>
           <CardTitle>{t`Giới hạn`}</CardTitle>
           <CardDescription>
             {t`Do quản trị nền tảng đặt, không sửa được ở đây.`}

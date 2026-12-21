@@ -58,8 +58,9 @@ Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, children, onClick, ...props }, ref) => {
+  React.HTMLAttributes<HTMLDivElement> & { collapsedDescription?: string }
+>(({ className, children, onClick, collapsedDescription, ...props }, ref) => {
+  const descriptionId = React.useId();
   const ctx = React.useContext(CardContext);
   const collapsible = !!ctx?.collapsible;
   const closed = collapsible && !ctx!.open;
@@ -87,12 +88,18 @@ const CardHeader = React.forwardRef<
       {...props}
     >
       {children}
+      {closed && collapsedDescription && (
+        <p id={descriptionId} className="line-clamp-2 text-sm text-muted-foreground">
+          {collapsedDescription}
+        </p>
+      )}
       {collapsible && (
         <button
           type="button"
           onClick={ctx!.toggle}
           aria-expanded={ctx!.open}
           aria-label={ctx!.open ? t`Thu gọn` : t`Mở rộng`}
+          aria-describedby={closed && collapsedDescription ? descriptionId : undefined}
           className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
         >
           <svg

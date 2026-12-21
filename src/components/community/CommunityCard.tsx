@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { IconBook, IconClock } from "@/components/icons";
 import { getCommunitySummary, PHOTO_IDENTIFY_ENABLED } from "@/lib/queries/community";
 import { supabase } from "@/lib/supabase";
@@ -45,13 +45,14 @@ export function CommunityCard({ clanId, canModerate }: { clanId: string; canMode
       id="dashboard-community"
       icon={<IconBook />}
       title={t`Đóng góp mới`}
+      description={t`Xem ảnh, chuyện kể, lời ghi âm và đề nghị sửa thông tin người thân mới gửi.`}
       action={
         pending + pendingContrib + pendingFaces > 0 ? (
           <span className="text-xs text-muted-foreground">{t`${pending + pendingContrib + pendingFaces} chờ duyệt`}</span>
         ) : undefined
       }
       footer={
-        <Link to={`/clans/${clanId}/dong-gop`} className="shrink-0 text-sm text-primary hover:underline">
+        <Link to={`/clans/${clanId}/dong-gop`} className={`${CARD_TEXT_ACTION} -mr-2`}>
           {t`Xem tất cả đóng góp →`}
         </Link>
       }

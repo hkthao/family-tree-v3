@@ -111,6 +111,7 @@ export function PersonFactsCard({
   return (
     <>
       <CollapsibleCard
+        description={t`Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào.`}
         title={
           <>
             <IconBook className="h-5 w-5" />

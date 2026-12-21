@@ -115,6 +115,7 @@ export function PersonTimelineCard({
 
   return (
     <CollapsibleCard
+      description={t`Xem những mốc đáng nhớ trong đời người này theo từng năm.`}
       title={
         <>
           <IconClock className="h-5 w-5" />

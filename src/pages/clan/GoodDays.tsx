@@ -7,7 +7,7 @@ import { festivalShort, WEEKDAY_TONE, yearCanChi } from "@/lib/calendarView";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useQuery } from "@tanstack/react-query";
 import type { ComponentType } from "react";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import {
@@ -263,6 +263,8 @@ export default function GoodDays() {
     [startIso, endIso, activity],
   );
 
+  const dayEvents = eventsByDay.get(selectedIso) ?? [];
+
   const activityLabel =
     activity === "all"
       ? t`ngày tốt chung`
@@ -346,15 +348,27 @@ export default function GoodDays() {
       )}
 
       {view === "ngay" && (
-        <div className="md:rounded-md md:border md:bg-card md:p-4 md:shadow-sm">
-          <DayCard
-            iso={selectedIso}
-            todayIso={today}
-            onPrev={() => jumpTo(addDays(selectedIso, -1))}
-            onNext={() => jumpTo(addDays(selectedIso, 1))}
-            onToday={() => jumpTo(today)}
-            dayEvents={eventsByDay.get(selectedIso) ?? []}
-          />
+        <div className="overflow-hidden rounded-md border bg-card shadow-sm [container-type:inline-size]">
+          <div className="grid divide-y [@container(min-width:720px)]:grid-cols-[clamp(320px,42cqw,380px)_minmax(0,1fr)] [@container(min-width:720px)]:divide-x [@container(min-width:720px)]:divide-y-0">
+            <div className="min-w-0">
+              <DayCard
+                iso={selectedIso}
+                todayIso={today}
+                onPrev={() => jumpTo(addDays(selectedIso, -1))}
+                onNext={() => jumpTo(addDays(selectedIso, 1))}
+                onToday={() => jumpTo(today)}
+                dayEvents={dayEvents}
+                showSummary={false}
+              />
+            </div>
+            <DayDetail
+              iso={selectedIso}
+              prefs={prefs}
+              clanId={clan.id}
+              dayEvents={dayEvents}
+              embedded
+            />
+          </div>
         </div>
       )}
 
@@ -381,13 +395,12 @@ export default function GoodDays() {
       )}
 
       {/* Chi tiết ngày đang chọn (tốt/xấu, giờ, ngũ hành, sao, sự kiện…). */}
-      {view !== "doi" && (
+      {view === "thang" && (
         <DayDetail
           iso={selectedIso}
           prefs={prefs}
           clanId={clan.id}
-          dayEvents={eventsByDay.get(selectedIso) ?? []}
-          hideDateBoxes={view === "ngay"}
+          dayEvents={dayEvents}
         />
       )}
 
@@ -776,15 +789,18 @@ function DayDetail({
   prefs,
   clanId,
   dayEvents,
-  hideDateBoxes = false,
+  embedded = false,
 }: {
   iso: string;
   prefs: AlmanacPrefs;
   clanId: string;
   dayEvents: UpcomingEvent[];
-  /** Tờ lịch ngày đã có ô ngày dương / âm to nên bỏ hai ô này khỏi chi tiết cho khỏi lặp. */
-  hideDateBoxes?: boolean;
+  /** Chi tiết dùng chung khung với tờ lịch ngày, vốn đã có ngày dương và ngày âm. */
+  embedded?: boolean;
 }) {
+  const starTitleId = useId();
+  const starDescriptionId = useId();
+  const [starOpen, setStarOpen] = useState(false);
   const info = describeDay(iso);
   if (!info) return null;
   const goodChi = info.aus.goodHours.map((h) => h.split(" (")[0]);
@@ -798,9 +814,9 @@ function DayDetail({
   ].filter(Boolean);
 
   return (
-    <section className="space-y-3 rounded-md border bg-card p-3 sm:p-4">
+    <section className={embedded ? "min-w-0 space-y-3 p-4" : "space-y-3 rounded-md border bg-card p-3 sm:p-4"}>
       {/* Đầu: hai ô ngày (dương | âm) cân đôi chiều ngang — điện thoại không bị ép thành 3 cột hẹp. */}
-      <div className={hideDateBoxes ? "hidden" : "grid grid-cols-2 gap-2"}>
+      <div className={embedded ? "hidden" : "grid grid-cols-2 gap-2"}>
         <div className="rounded-lg border bg-muted/30 px-2 py-2.5 text-center">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {weekdayName(info.weekday)}
@@ -891,7 +907,7 @@ function DayDetail({
                 <p className="text-sm font-medium">
                   {f.name}
                   {f.publicHoliday && (
-                    <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                    <span className={`ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 font-medium text-primary ${embedded ? "text-xs" : "text-[10px]"}`}>
                       {t`Nghỉ lễ`}
                     </span>
                   )}
@@ -912,14 +928,14 @@ function DayDetail({
           <ul className="space-y-1">
             {dayEvents.map((e) => {
               const row = (
-                <span className="flex items-center gap-2 text-sm">
+                <span className={embedded ? "flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm" : "flex items-center gap-2 text-sm"}>
                   <span className="inline-flex shrink-0 items-center gap-1.5">
                     <KindIcon kind={e.kind} />
                     {EVENT_KIND_LABEL[e.kind]}:
                   </span>
-                  <span className="truncate font-medium">{e.title}</span>
+                  <span className={embedded ? "min-w-0 break-words font-medium" : "truncate font-medium"}>{e.title}</span>
                   {e.subtitle ? (
-                    <span className="shrink-0 text-xs text-muted-foreground">
+                    <span className={embedded ? "min-w-0 break-words text-xs text-muted-foreground" : "shrink-0 text-xs text-muted-foreground"}>
                       · {e.subtitle}
                     </span>
                   ) : null}
@@ -959,7 +975,7 @@ function DayDetail({
             : "border-amber-500 bg-amber-500/5"
         }`}
       >
-        <span className="font-semibold">Vì sao? </span>
+        <span className={embedded ? "mb-1 block text-xs font-semibold uppercase tracking-wide" : "font-semibold"}>Vì sao? </span>
         {info.reason}
       </div>
 
@@ -967,7 +983,7 @@ function DayDetail({
       {prefs.hoangDao && (
         <div className="space-y-2">
           <div>
-            <p className="mb-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <p className={`mb-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ${embedded ? "uppercase tracking-wide" : ""}`}>
               {t`Giờ hoàng đạo (tốt)`}
             </p>
             <div className="flex flex-wrap gap-1">
@@ -982,7 +998,7 @@ function DayDetail({
             </div>
           </div>
           <div>
-            <p className="mb-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+            <p className={`mb-1 text-xs font-semibold text-rose-600 dark:text-rose-400 ${embedded ? "uppercase tracking-wide" : ""}`}>
               {t`Giờ hắc đạo (tránh)`}
             </p>
             <div className="flex flex-wrap gap-1">
@@ -1004,7 +1020,7 @@ function DayDetail({
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {info.nen.length > 0 && (
             <div>
-              <p className="mb-0.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+              <p className={`mb-0.5 text-emerald-600 dark:text-emerald-400 ${embedded ? "text-xs font-semibold uppercase tracking-wide" : "text-sm font-bold"}`}>
                 {t`✓ Nên làm`}
               </p>
               <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
@@ -1014,7 +1030,7 @@ function DayDetail({
           )}
           {info.kieng.length > 0 && (
             <div>
-              <p className="mb-0.5 text-sm font-bold text-rose-600 dark:text-rose-400">
+              <p className={`mb-0.5 text-rose-600 dark:text-rose-400 ${embedded ? "text-xs font-semibold uppercase tracking-wide" : "text-sm font-bold"}`}>
                 {t`✕ Nên tránh`}
               </p>
               <p className="text-sm font-medium text-rose-700 dark:text-rose-300">
@@ -1027,9 +1043,16 @@ function DayDetail({
 
       {/* Nhị thập bát tú: ghi chú dài nên gập — chạm tên sao để xem. */}
       {prefs.tu && (
-        <details className="group rounded-lg border bg-muted/20 px-3 py-2 text-sm">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-            <span>
+        <details
+          className="group rounded-lg border bg-muted/20 px-3 py-2 text-sm"
+          onToggle={(event) => setStarOpen(event.currentTarget.open)}
+        >
+          <summary
+            aria-labelledby={starTitleId}
+            aria-describedby={!starOpen ? starDescriptionId : undefined}
+            className="cursor-pointer"
+          >
+            <span id={starTitleId}>
               <span className="font-medium text-foreground/80">
                 Sao {info.tu.name}
               </span>{" "}
@@ -1037,8 +1060,8 @@ function DayDetail({
                 ({info.tu.good ? t`cát tinh` : t`hung tinh`})
               </span>
             </span>
-            <span className="text-xs text-muted-foreground group-open:hidden">
-              {t`Xem thêm`}
+            <span id={starDescriptionId} className="mt-0.5 line-clamp-2 text-muted-foreground group-open:hidden">
+              {t`Xem sao này hợp với việc gì và nên tránh việc gì.`}
             </span>
           </summary>
           <p className="mt-1.5 leading-relaxed text-muted-foreground">
