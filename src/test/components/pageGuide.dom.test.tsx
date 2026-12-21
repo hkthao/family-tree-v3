@@ -257,7 +257,7 @@ it("mở hướng dẫn khớp danh mục địa giới đang xem", () => {
   expect(dialog.queryByRole("region", { name: "Tỉnh / Thành" })).toBeNull();
 });
 
-it("nhớ cột đã thu gọn và nhường chỗ khi URL mở bảng sửa", async () => {
+it("nhớ cột đã thu gọn và giữ cột khi URL mở bảng sửa", async () => {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: query === HOME_SIDE_QUERY,
     addEventListener: vi.fn(),
@@ -290,8 +290,8 @@ it("nhớ cột đã thu gọn và nhường chỗ khi URL mở bảng sửa", a
   expect(collapsed).toHaveAttribute("data-home-side", "closed");
   fireEvent.click(collapsed);
   fireEvent.click(screen.getByRole("link", { name: "Mở bảng soạn" }));
-  await waitFor(() => expect(screen.queryByRole("complementary")).toBeNull());
-  expect(screen.getByRole("button", { name: "Xem hướng dẫn" })).toBeInTheDocument();
+  await waitFor(() => expect(screen.getByRole("complementary", { name: "Hướng dẫn" })).toBeInTheDocument());
+  expect(screen.queryByRole("button", { name: "Xem hướng dẫn" })).toBeNull();
 });
 
 it.each([
@@ -372,4 +372,15 @@ it("tô đậm nhãn và trình bày các lựa chọn dưới bước gửi gó
   expect(dialog.getByText(/người phụ trách chưa xem/).closest("li"))
     .toHaveTextContent("“Chờ xem”");
   expect(dialog.getByText(/Góp ý đã xoá không lấy lại được/)).toBeInTheDocument();
+});
+
+it("hướng dẫn quản trị hình nền Bậc thang theo luồng xem và sửa", () => {
+  const guide = getPageGuide("admin-diem-bac-thang", "main", {});
+  expect(guide?.tasks.map((entry) => entry.title)).toEqual([
+    "Tìm và mở hình nền",
+    "Thêm hình nền",
+    "Chấm và sửa vị trí từng bậc",
+    "Ẩn hoặc xoá hình nền",
+  ]);
+  expect(guide?.tasks[2].steps.join(" ")).toContain("“Dán toạ độ”");
 });

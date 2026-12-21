@@ -10,6 +10,7 @@ function fakeDb(tables: Record<string, unknown[]>, writes: unknown[] = []) {
       then: (ok: (v: unknown) => unknown) => ok({ data, error: null }),
     };
     for (const m of ["select", "eq", "is", "limit"]) q[m] = () => q;
+    q.update = () => chain(data);
     q.upsert = (row: unknown) => {
       writes.push(row);
       return chain([row]);

@@ -238,16 +238,33 @@ export const platformGuides = {
     },
   },
   "admin-diem-bac-thang": {
-    intro: () => t`Trang này đặt vị trí người trên hình bậc thang.`,
+    intro: () => t`Trang này giúp bạn chọn những hình nền mọi người có thể dùng trên Bậc thang và đặt vị trí từng bậc.`,
     sections: {
       main: {
-        summary: () => t`Trang này đặt vị trí người trên hình bậc thang.`,
+        summary: () => t`Mở một hình để xem ảnh dọc, ảnh ngang và số bậc đã chấm.`,
         tasks: () => [
           task(
-            t`Đặt điểm trên hình`,
-            t`Bấm trực tiếp lên hình, lần lượt từ bậc tổ tiên trên cùng xuống các bậc dưới. Mỗi điểm được đánh dấu bằng một chấm đỏ.`,
-            t`Bấm nút hình bút “Chỉnh sửa” ở góc trên bên phải hình để mở “Tuỳ chọn điểm đặt người”.`,
-            t`Kiểm tra các chấm trước khi bấm “Lưu”. Cần ít nhất hai chấm để lưu. Các điểm mới thay cho các điểm đang dùng và sẽ hiện với mọi người.`,
+            t`Tìm và mở hình nền`,
+            t`Gõ tên vào ô có hình kính lúp. Bấm biểu tượng bộ lọc trong ô để chọn hình đang hiện, đang ẩn hoặc lọc theo tiến độ chấm điểm.`,
+            t`Bấm vào hình cần xem. Khung bên cạnh hiện bản dọc và bản ngang. Muốn thay đổi, bấm “Sửa” ở cuối khung.`,
+          ),
+          task(
+            t`Thêm hình nền`,
+            t`Bấm dấu cộng ở góc dưới bên phải, rồi nhập tên tiếng Việt và chọn ảnh cho từng khổ.`,
+            t`Thứ tự nhỏ hơn sẽ xuất hiện trước. Bạn có thể giữ hình ở trạng thái ẩn khi chưa đủ hai ảnh.`,
+            t`Khi đã có cả hai ảnh, bật “Hiện cho mọi người” nếu muốn hình xuất hiện trên Bậc thang. Bấm “Thêm” để lưu.`,
+          ),
+          task(
+            t`Chấm và sửa vị trí từng bậc`,
+            t`Chọn khổ ảnh trong ô “Khổ ảnh”. Bấm hoặc chạm vào hình lần lượt từ bậc trên cùng xuống dưới. Chấm đỏ đánh dấu chỗ người sẽ đứng.`,
+            t`Bấm dấu cộng trên hình để nhìn gần hơn. Dùng chuột hoặc ngón tay kéo chấm đỏ để sửa vị trí. Dùng “Cỡ người” để chỉnh chiều cao.`,
+            t`Dùng “Sao chép toạ độ” để chép từ hai chấm trở lên. Chọn đúng khổ trước khi dùng “Dán toạ độ”.`,
+            t`Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa.`,
+          ),
+          task(
+            t`Ẩn hoặc xoá hình nền`,
+            t`Mở hình, bấm “Sửa”, tắt “Hiện cho mọi người”, rồi bấm “Lưu” để ẩn hình.`,
+            t`Với hình tự thêm, bạn có thể bấm “Xoá” trong khung sửa và xác nhận. Ai đang dùng hình bị ẩn hoặc xoá sẽ thấy hình Mặc định.`,
           ),
         ],
       },

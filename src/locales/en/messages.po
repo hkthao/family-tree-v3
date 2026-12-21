@@ -1029,6 +1029,10 @@ msgstr ""
 msgid "{count} thông báo chưa đọc"
 msgstr "{count} unread notifications"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "{count}/{MAX_LADDER_POINTS} chấm"
+msgstr ""
+
 #: src/components/ClanFormFields.tsx
 msgid "{d} đời quanh người làm tâm"
 msgstr "{d} generations around the centered person"
@@ -1715,6 +1719,10 @@ msgstr "Hide closed questions"
 msgid "Ẩn hồ sơ của tôi khỏi người khác"
 msgstr "Hide my profile from others"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Ẩn hoặc xoá hình nền"
+msgstr ""
+
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
@@ -1855,6 +1863,10 @@ msgstr "Extended family photo"
 msgid "Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ."
 msgstr "The first image (paste an https address) becomes the post cover on the clan site."
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Ảnh dọc ({w} × {h})"
+msgstr ""
+
 #: src/components/community/MemoryCard.tsx
 msgid "Ảnh đóng góp"
 msgstr "Contributed photo"
@@ -1917,6 +1929,10 @@ msgstr "Background image"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Ảnh nền quá nặng, hãy chọn ảnh nhỏ hơn"
 msgstr "The background image is too large; choose a smaller one"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Ảnh ngang ({w} × {h})"
+msgstr ""
 
 #: src/components/community/CommunitySharePanel.tsx
 #: src/components/community/MemoryFaces.tsx
@@ -2080,7 +2096,7 @@ msgid "Bạc"
 msgstr "Silver"
 
 #. placeholder {0}: i + 1
-#: src/pages/admin/BacThangDiemPage.tsx
+#: src/components/ladder/StepPointEditor.tsx
 msgid "Bậc {0}"
 msgstr "Step {0}"
 
@@ -2213,6 +2229,10 @@ msgstr ""
 
 #: src/lib/pageGuide/clan.ts
 msgid "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch vào quỹ. Trang không có nút hoàn tác ngay sau khi lưu."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
 msgstr ""
 
 #: src/lib/pageGuide.ts
@@ -2351,6 +2371,18 @@ msgstr ""
 msgid "Bấm dấu cộng “Tin mới” ở góc dưới bên phải. Khung viết tin sẽ mở, có chỗ điền tiêu đề và nội dung."
 msgstr ""
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Bấm dấu cộng để thêm hình nền."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dấu cộng ở góc dưới bên phải, rồi nhập tên tiếng Việt và chọn ảnh cho từng khổ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Bấm dấu cộng trên hình để nhìn gần hơn. Dùng chuột hoặc ngón tay kéo chấm đỏ để sửa vị trí. Dùng “Cỡ người” để chỉnh chiều cao."
+msgstr ""
+
 #: src/lib/pageGuide/general.ts
 msgid "Bấm dấu X ở góc trên bên phải của khung để về danh sách."
 msgstr ""
@@ -2473,6 +2505,10 @@ msgstr ""
 msgid "Bấm hình có nút tam giác của video cần xem. Khung phát video sẽ mở ra."
 msgstr ""
 
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Bấm hoặc chạm từ bậc trên cùng xuống dưới. Kéo chấm đỏ để chỉnh vị trí."
+msgstr ""
+
 #: src/lib/pageGuide.ts
 msgid "Bấm hoặc chạm vào một ô có tên trên quạt để đưa người ấy vào giữa."
 msgstr ""
@@ -2493,10 +2529,6 @@ msgstr ""
 #: src/lib/pageGuide/platform.ts
 msgid "Bấm lại nút ở đó để trở về."
 msgstr ""
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ."
-msgstr "Click the picture to mark each step, from the first step (the most distant ancestor, at the top) down to the last. People will stand on the red points."
 
 #: src/lib/adminScreens.tsx
 msgid "Bấm lên hình nền chủ đề để đánh dấu chỗ từng người đứng trên bậc thang."
@@ -2646,10 +2678,6 @@ msgstr ""
 #: src/lib/pageGuide/platform.ts
 #: src/lib/pageGuide/platform.ts
 msgid "Bấm nút hình bốn góc “Xem toàn màn hình” ở góc trên bên phải hình để mở rộng cây."
-msgstr ""
-
-#: src/lib/pageGuide/platform.ts
-msgid "Bấm nút hình bút “Chỉnh sửa” ở góc trên bên phải hình để mở “Tuỳ chọn điểm đặt người”."
 msgstr ""
 
 #: src/lib/pageGuide.ts
@@ -2856,11 +2884,11 @@ msgid "Bấm tiêu đề trong kết quả. Bài viết sẽ mở trong khung b�
 msgstr ""
 
 #: src/lib/pageGuide/platform.ts
-msgid "Bấm trực tiếp lên hình, lần lượt từ bậc tổ tiên trên cùng xuống các bậc dưới. Mỗi điểm được đánh dấu bằng một chấm đỏ."
+msgid "Bấm vào dòng họ trong kết quả để mở trang của họ đó. Muốn về lại danh sách, bấm mũi tên “Quay lại” của trình duyệt."
 msgstr ""
 
 #: src/lib/pageGuide/platform.ts
-msgid "Bấm vào dòng họ trong kết quả để mở trang của họ đó. Muốn về lại danh sách, bấm mũi tên “Quay lại” của trình duyệt."
+msgid "Bấm vào hình cần xem. Khung bên cạnh hiện bản dọc và bản ngang. Muốn thay đổi, bấm “Sửa” ở cuối khung."
 msgstr ""
 
 #: src/lib/pageGuide/general.ts
@@ -3160,9 +3188,10 @@ msgstr "Map of Vietnam by province"
 msgid "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
 msgstr "A map of Vietnam shaded by the number of descendants per province. Needs “Current address” entered for members; with no data this page is left out."
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bản dọc (điện thoại)"
-msgstr "Portrait (phone)"
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Bản dọc"
+msgstr ""
 
 #: src/pages/clan/ImportGedcom.tsx
 msgid "Bạn được xem trước số người, số gia đình và các cảnh báo trước khi nhập."
@@ -3220,9 +3249,10 @@ msgstr "What would you like to say?"
 msgid "Bạn muốn tìm ai?"
 msgstr "Who are you looking for?"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Bản ngang (máy tính)"
-msgstr "Landscape (computer)"
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Bản ngang"
+msgstr ""
 
 #: src/pages/KhoeCard.tsx
 msgid "Bạn nhận được một tấm thiệp chúc Tết"
@@ -3726,10 +3756,12 @@ msgstr ""
 msgid "Bổ sung tiểu sử"
 msgstr "Add a biography"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 msgid "Bỏ thay đổi"
 msgstr "Discard changes"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 msgid "Bỏ thay đổi chưa lưu?"
 msgstr "Discard unsaved changes?"
@@ -4162,6 +4194,10 @@ msgstr "Adjust profile photo"
 msgid "Cần bổ sung"
 msgstr "To complete"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Cần cả ảnh dọc và ảnh ngang để hiện cho mọi người."
+msgstr ""
+
 #. placeholder {0}: info.canChi.day
 #: src/components/TodayHubCard.tsx
 msgid "Can chi ngày {0}"
@@ -4283,6 +4319,7 @@ msgstr ""
 
 #: src/components/HistoricalClansSection.tsx
 #: src/lib/queries/clans.ts
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Cập nhật gần đây"
 msgstr "Recently updated"
@@ -4618,6 +4655,10 @@ msgstr "Tap a card to make it the center"
 #: src/components/tree/TreeGuide.tsx
 msgid "Chạm thẻ để xem hồ sơ / xem nhánh"
 msgstr "Tap a card to view the profile / branch"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Chấm và sửa vị trí từng bậc"
+msgstr ""
 
 #: src/pages/admin/ThemeImages.tsx
 msgid "Chân trang — ảnh góc dưới trái"
@@ -5179,8 +5220,6 @@ msgstr "Privacy Policy"
 msgid "Chính sách riêng tư"
 msgstr "Privacy policy"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chỉnh sửa"
 msgstr "Edit"
@@ -5367,6 +5406,14 @@ msgstr "Choose who can see the clan and which parts. Applies to the public share
 msgid "Chọn ảnh"
 msgstr "Choose an image"
 
+#: src/lib/queries/ladderBackgrounds.ts
+msgid "Chọn ảnh có cùng tỉ lệ với khổ {width} × {height}."
+msgstr ""
+
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Chọn ảnh để chấm điểm."
+msgstr ""
+
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarPresetDrawer.tsx
@@ -5497,6 +5544,10 @@ msgstr ""
 
 #: src/lib/pageGuide.ts
 msgid "Chọn hồ sơ trùng ở ô “Gộp vào”."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Chọn khổ ảnh trong ô “Khổ ảnh”. Bấm hoặc chạm vào hình lần lượt từ bậc trên cùng xuống dưới. Chấm đỏ đánh dấu chỗ người sẽ đứng."
 msgstr ""
 
 #: src/pages/clan/TreeCanvas.tsx
@@ -5943,6 +5994,10 @@ msgstr "Not yet"
 msgid "Chưa biết gì về người này: lưu thành người “Chưa rõ”, các thông tin khác để trống. Có thể bổ sung sau."
 msgstr "If you know nothing about this person, save them as “Unknown” and leave the other fields blank. You can fill them in later."
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Chưa chấm đủ"
+msgstr ""
+
 #: src/pages/admin/Health.tsx
 msgid "Chưa chạy"
 msgstr "Not run yet"
@@ -5989,6 +6044,10 @@ msgstr "The tree has no people yet"
 #: src/pages/clan/Relations.tsx
 msgid "Chưa có ai trong dòng họ"
 msgstr "No one in the clan yet"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "chưa có ảnh"
+msgstr ""
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chưa có ảnh tư liệu cho thời kỳ này. Hãy dán link ảnh, chọn thời kỳ khác hoặc dùng thư viện hình."
@@ -6145,6 +6204,10 @@ msgstr "No image to export"
 #: src/pages/admin/ThemeImages.tsx
 msgid "Chưa có hình nào."
 msgstr "No images yet."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Chưa có hình nền"
+msgstr ""
 
 #: src/features/community-tree/ActivityFeed.tsx
 msgid "Chưa có hoạt động nào"
@@ -6719,9 +6782,11 @@ msgstr "A clan has asked to connect with someone in your clan. Preview it, then 
 msgid "Có ngày âm?"
 msgstr "Have a lunar date?"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Cỡ người"
-msgstr "Figure size"
+#. placeholder {0}: Math.round(adult * 10) / 10
+#: src/components/ladder/StepPointEditor.tsx
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Cỡ người ({0}%)"
+msgstr ""
 
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”."
@@ -6738,6 +6803,11 @@ msgstr "Some fields in \"Time & notes\" are not valid — expand that card to fi
 #: src/pages/MyFeedback.tsx
 msgid "Có phản hồi"
 msgstr "Has a reply"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Có sẵn"
+msgstr ""
 
 #: src/lib/tipCatalogue.ts
 msgid "Có sẵn file Excel?"
@@ -7363,9 +7433,13 @@ msgid "Đã cập nhật."
 msgstr "Updated."
 
 #. placeholder {0}: pts.length
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Đã chấm {0}/{MAX_LADDER_POINTS}"
+msgstr ""
+
 #: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã chấm {0}/{MAX_STEPS}"
-msgstr "Marked {0}/{MAX_STEPS}"
+msgid "Đã chấm đủ"
+msgstr ""
 
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -7882,9 +7956,9 @@ msgstr "Contribution saved, thank you!"
 msgid "Đã lưu dòng họ demo."
 msgstr "Demo clan saved."
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã lưu lên máy chủ. Mọi người sẽ thấy ở tab Bậc thang."
-msgstr "Saved to the server. Everyone will see it in the Ladder tab."
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Đã lưu hình nền."
+msgstr ""
 
 #: src/components/HistoricalKindCard.tsx
 msgid "Đã lưu loại dòng họ"
@@ -7973,11 +8047,6 @@ msgstr "Link reopened"
 msgid "Đã nằm trong lịch hôm nay."
 msgstr "Already in today's schedule."
 
-#. placeholder {0}: r.value.points.length
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã nạp {0} điểm để xem trước. Chỉnh xong thì bấm Lưu."
-msgstr ""
-
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đã nhân bản"
 msgstr "Duplicated"
@@ -8050,9 +8119,9 @@ msgstr "Card link copied."
 msgid "Đã sao chép tin nhắn"
 msgstr "Message copied"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người."
-msgstr "Copied. Send it to the developer so everyone gets it."
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Đã sao chép toạ độ."
+msgstr ""
 
 #. placeholder {0}: FIELD_LABEL[i.field ?? ""] ?? i.field
 #. placeholder {1}: i.person_name
@@ -8436,6 +8505,10 @@ msgstr "Timeline deleted"
 msgid "Đã xoá góp ý"
 msgstr "Feedback deleted"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Đã xoá hình nền."
+msgstr ""
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Đã xoá link"
 msgstr "Link deleted"
@@ -8612,13 +8685,13 @@ msgstr "Paste the link below into your calendar app <0>once</0>. From then on, w
 msgid "Dán link https://… vào đây"
 msgstr "Paste the https://… link here"
 
-#: src/pages/admin/BacThangDiemPage.tsx
+#: src/components/ladder/StepPointEditor.tsx
 msgid "Dán toạ độ"
 msgstr "Paste coordinates"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Dán toạ độ đã sao chép vào đây"
-msgstr "Paste the copied coordinates here"
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Dán toạ độ đã sao chép, ví dụ: [[81,565],[133,620]]"
+msgstr ""
 
 #: src/lib/queries/personFacts.ts
 msgid "Dân tộc / quốc tịch"
@@ -8655,8 +8728,12 @@ msgstr "Post"
 msgid "Đăng {0}"
 msgstr "Publish {0}"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ModQueueList.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang ẩn"
@@ -8773,6 +8850,10 @@ msgstr "Syncing…"
 msgid "Đang dùng"
 msgstr "Active"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Đang dùng ảnh đã lưu."
+msgstr ""
+
 #: src/components/ClanOgPanel.tsx
 msgid "Đang dùng ảnh mặc định"
 msgstr "Using the default image"
@@ -8827,8 +8908,11 @@ msgstr "Merging…"
 msgid "Đang gửi…"
 msgstr "Sending…"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ModQueueList.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đang hiện"
@@ -9228,6 +9312,7 @@ msgstr "loading…"
 #: src/features/community-tree/NotificationsList.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Announcements.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Feedback.tsx
@@ -9437,6 +9522,10 @@ msgstr ""
 msgid "Đang xoá…"
 msgstr "Deleting…"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Đang xử lý ảnh…"
+msgstr ""
+
 #: src/components/onboarding/OnboardingCard.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/Login.tsx
@@ -9623,15 +9712,12 @@ msgstr "Set <0>one shared residence</0> for the {0} selected people (e.g. a whol
 msgid "Đặt chi cho {0} người đã chọn"
 msgstr "Set the branch for {0} selected people"
 
-#: src/lib/pageGuide/platform.ts
-msgid "Đặt điểm trên hình"
-msgstr ""
-
 #: src/lib/pageGuide.ts
 msgid "Đặt hai ngón lên hình, kéo xa nhau để phóng to hoặc chụm lại để thu nhỏ."
 msgstr ""
 
 #: src/components/FilterDrawer.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Đặt lại"
 msgstr "Reset"
@@ -10205,6 +10291,10 @@ msgstr "Portrait (story)"
 msgid "Dọc (Story)"
 msgstr "Vertical (Story)"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Dọc {doc}/{MAX_LADDER_POINTS}"
+msgstr ""
+
 #: src/components/apiTokenMeta.ts
 msgid "Đọc + đề xuất"
 msgstr "Read + propose"
@@ -10601,6 +10691,7 @@ msgstr "This unit is used in member addresses."
 #: src/components/timeline/TimelinePoster.tsx
 #: src/components/Toast.tsx
 #: src/components/tree/PersonActionDialog.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Tree.tsx
@@ -11069,6 +11160,10 @@ msgstr "Add to where"
 #: src/pages/clan/Memories.tsx
 msgid "Đưa vào gia phả"
 msgstr "Add to family tree"
+
+#: src/lib/pageGuide/platform.ts
+msgid "Dùng “Sao chép toạ độ” để chép từ hai chấm trở lên. Chọn đúng khổ trước khi dùng “Dán toạ độ”."
+msgstr ""
 
 #. placeholder {0}: fmt(tk.last_used_at)
 #: src/components/ApiTokenPanels.tsx
@@ -12205,6 +12300,10 @@ msgstr ""
 msgid "Gõ tên vào ô có hình kính lúp phía trên."
 msgstr ""
 
+#: src/lib/pageGuide/platform.ts
+msgid "Gõ tên vào ô có hình kính lúp. Bấm biểu tượng bộ lọc trong ô để chọn hình đang hiện, đang ẩn hoặc lọc theo tiến độ chấm điểm."
+msgstr ""
+
 #: src/lib/pageGuide.ts
 msgid "Gõ tên vào ô tìm có hình kính lúp phía trên danh sách. Kết quả sẽ đổi theo chữ bạn gõ."
 msgstr ""
@@ -12672,6 +12771,10 @@ msgstr "Descendants of {ancestorName}"
 msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
 msgstr "Set the clan to Public and enable Family tree & People list on its sharing page."
 
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Hãy dán toạ độ hợp lệ của đúng bản dọc hoặc bản ngang đang chọn."
+msgstr ""
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hãy đặt tên cho bố cục"
 msgstr "Please give the layout a name"
@@ -12786,6 +12889,10 @@ msgstr "Showing {totalMatched} results."
 #: src/components/tree/MiniMapToggle.tsx
 msgid "Hiện bản đồ"
 msgstr "Show map"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Hiện cho mọi người"
+msgstr ""
 
 #: src/components/PersonRelationsFields.tsx
 msgid "Hiện có"
@@ -12912,6 +13019,10 @@ msgstr "Show on the clan timeline"
 msgid "Hiện trên trang Podcast"
 msgstr "Shown on the Podcast page"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "hình"
+msgstr ""
+
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/ThemesAdmin.tsx
@@ -12925,12 +13036,15 @@ msgstr "Photos"
 msgid "Hình ảnh & tư liệu"
 msgstr "Photos & documents"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Hình có sẵn. Bạn có thể ẩn hình này."
+msgstr ""
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Hình minh hoạ"
 msgstr "Illustration"
 
 #: src/components/ClanThemeFields.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/ThemeImages.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Hình nền"
@@ -12947,6 +13061,15 @@ msgstr "Faint background"
 #: src/pages/clan/Tree.tsx
 msgid "Hình nền mờ của sổ"
 msgstr "The book's faint background"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Hình nền này đã bị xoá hoặc không còn tồn tại."
+msgstr ""
+
+#: src/lib/queries/ladderBackgrounds.ts
+#: src/lib/queries/ladderBackgrounds.ts
+msgid "Hình nền vừa thay đổi. Hãy mở lại hình và thử lại."
+msgstr ""
 
 #. placeholder {0}: focal.full_name
 #: src/pages/clan/Relations.tsx
@@ -13910,6 +14033,10 @@ msgstr "When someone sends a suggestion, the list will appear here."
 msgid "Khi có người thêm, sửa hoặc bình luận, bạn sẽ thấy ở đây."
 msgstr "Additions, edits, and comments will appear here."
 
+#: src/lib/pageGuide/platform.ts
+msgid "Khi đã có cả hai ảnh, bật “Hiện cho mọi người” nếu muốn hình xuất hiện trên Bậc thang. Bấm “Thêm” để lưu."
+msgstr ""
+
 #: src/lib/pageGuide.ts
 msgid "Khi đã có kết quả, bấm nút mũi tên xuống “Xuất PDF” ở bên phải ô chọn người. Trên màn hình hẹp, nút chỉ hiện hình mũi tên."
 msgstr ""
@@ -13939,7 +14066,7 @@ msgid "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy
 msgstr "When you add a living person individually, the full profile is only shown to its creator, the person who claims it, and moderators."
 
 #: src/components/community/InviteCardDialog.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 msgid "Khổ ảnh"
 msgstr "Image size"
 
@@ -14459,6 +14586,10 @@ msgstr "Don't go up (descendants only)"
 msgid "Không đọc được ảnh"
 msgstr "Could not read the image"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Không đọc được ảnh."
+msgstr ""
+
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Không đọc được file. Kiểm tra lại định dạng .xlsx, .csv hoặc .ged."
 msgstr "Could not read the file. Check that it is .xlsx, .csv or .ged."
@@ -14466,10 +14597,6 @@ msgstr "Could not read the file. Check that it is .xlsx, .csv or .ged."
 #: src/components/GedcomImport.tsx
 msgid "Không đọc được tệp"
 msgstr "Could not read the file"
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Không đọc được toạ độ. Dán nguyên nội dung đã sao chép."
-msgstr "Could not read the coordinates. Paste the copied text as is."
 
 #: src/components/BranchesSection.tsx
 #: src/pages/Account.tsx
@@ -14670,10 +14797,6 @@ msgstr "Could not save the image"
 msgid "Không lưu được ghi âm"
 msgstr "Could not save the recording"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Không lưu được lên máy chủ."
-msgstr "Could not save to the server."
-
 #: src/pages/clan/People.tsx
 msgid "Không lưu được nơi ở"
 msgstr "Could not save the residence"
@@ -14754,6 +14877,10 @@ msgstr "Could not copy"
 msgid "Không sao chép được liên kết."
 msgstr "Could not copy the link."
 
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Không sao chép được toạ độ."
+msgstr ""
+
 #: src/components/community/ContributeLinkPanel.tsx
 #: src/components/community/QuestionPanel.tsx
 msgid "Không sao chép được, hãy chọn và sao chép bằng tay"
@@ -14782,6 +14909,10 @@ msgstr "Could not load the sharing list."
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Không tải được danh sách dòng họ."
 msgstr "Could not load the clan list."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Không tải được danh sách hình nền."
+msgstr ""
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Không tải được danh sách:"
@@ -14897,6 +15028,14 @@ msgstr "No matches for this name. Try entering part of the name."
 msgid "Không thể chọn “{filename}”. Hãy chọn file có đuôi {formats}."
 msgstr "Cannot select “{filename}”. Choose a file with one of these extensions: {formats}."
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Không thể lưu thay đổi."
+msgstr ""
+
+#: src/lib/queries/ladderBackgrounds.ts
+msgid "Không thể nén ảnh thành WebP dưới 2 MB."
+msgstr ""
+
 #: src/components/BranchesSection.tsx
 #: src/components/GioHoiSuggestion.tsx
 #: src/components/HeritagePhotosSection.tsx
@@ -15004,6 +15143,10 @@ msgstr "This clan could not be found."
 #: src/components/ErrorState.tsx
 msgid "Không tìm thấy dữ liệu — có thể đã bị xoá hoặc đổi liên kết."
 msgstr "Data not found — it may have been deleted or the link changed."
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Không tìm thấy hình nền phù hợp"
+msgstr ""
 
 #: src/features/community-tree/api.ts
 msgid "Không tìm thấy lần sửa này."
@@ -15214,10 +15357,6 @@ msgstr "Encouraged"
 #: src/lib/pageTitle.ts
 msgid "Kiểm duyệt bài"
 msgstr "Review posts"
-
-#: src/lib/pageGuide/platform.ts
-msgid "Kiểm tra các chấm trước khi bấm “Lưu”. Cần ít nhất hai chấm để lưu. Các điểm mới thay cho các điểm đang dùng và sẽ hiện với mọi người."
-msgstr ""
 
 #: src/components/CheckUpdateButton.tsx
 #: src/components/CheckUpdateButton.tsx
@@ -16005,6 +16144,10 @@ msgstr "Filter feedback"
 msgid "Lọc hàng chờ"
 msgstr "Filter the queue"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Lọc hình nền"
+msgstr ""
+
 #: src/pages/clan/QrExport.tsx
 msgid "Lọc người cần xuất QR"
 msgstr "Filter people for QR export"
@@ -16271,6 +16414,7 @@ msgstr ""
 
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
@@ -16280,7 +16424,6 @@ msgstr ""
 #: src/features/community-tree/EditPersonPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Announcements.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/Config.tsx
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
@@ -16928,6 +17071,10 @@ msgstr "Open the clan ↗"
 msgid "Mở Dòng Họ Việt trên điện thoại"
 msgstr "Open Dòng Họ Việt on your phone"
 
+#: src/lib/pageGuide/platform.ts
+msgid "Mở hình, bấm “Sửa”, tắt “Hiện cho mọi người”, rồi bấm “Lưu” để ẩn hình."
+msgstr ""
+
 #: src/pages/clan/Relations.tsx
 msgid "Mở hồ sơ →"
 msgstr "Open profile →"
@@ -17006,6 +17153,10 @@ msgstr ""
 
 #: src/lib/pageGuide/clan.ts
 msgid "Mở một dòng thời gian"
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Mở một hình để xem ảnh dọc, ảnh ngang và số bậc đã chấm."
 msgstr ""
 
 #: src/features/community-tree/ActivityFeed.tsx
@@ -17520,6 +17671,10 @@ msgstr "Recently added"
 msgid "Mọi thứ khác."
 msgstr "Anything else."
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Mọi tiến độ chấm điểm"
+msgstr ""
+
 #: src/pages/clan/Tree.tsx
 msgid "Mọi trang khổ A4, để in thành sách (mặc định)"
 msgstr "All pages A4, for book printing (default)"
@@ -17531,6 +17686,10 @@ msgstr "All pages A4, for book printing (default)"
 #: src/pages/clan/Memories.tsx
 msgid "Mọi trạng thái"
 msgstr "All statuses"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Mọi trạng thái hiển thị"
+msgstr ""
 
 #: src/pages/clan/Merge.tsx
 msgid "Mỗi trường còn trống bên trái sẽ được lấp từ bên phải. Trường có giá trị ở cả hai bên thì giữ giá trị bên trái — chỉnh sửa sau khi gộp nếu cần."
@@ -18143,6 +18302,10 @@ msgstr "Short"
 msgid "Ngang"
 msgstr "Landscape"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Ngang {ngang}/{MAX_LADDER_POINTS}"
+msgstr ""
+
 #: src/components/TetCountdown.tsx
 msgid "ngày"
 msgstr "days"
@@ -18665,6 +18828,10 @@ msgstr "Deceased people: shown in full to everyone, including guests."
 #: src/components/ClanFormFields.tsx
 msgid "Người đã mất: hiện ngày giỗ và tuổi thọ"
 msgstr "Deceased people: show death anniversary and lifespan"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Người đang chọn hình này sẽ thấy hình Mặc định."
+msgstr ""
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Người đang giữ link sẽ không mở được nữa."
@@ -19367,6 +19534,7 @@ msgstr "Short stories to listen to in your spare time — each episode asks a qu
 msgid "Những dấu mốc trong cuộc đời."
 msgstr "Milestones from a lifetime."
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 msgid "Những gì bạn vừa nhập sẽ mất."
 msgstr "What you just entered will be lost."
@@ -19954,12 +20122,12 @@ msgstr "3D memory room"
 
 #: src/components/AvatarCropDialog.tsx
 #: src/components/ImageLightbox.tsx
+#: src/components/ladder/StepPointEditor.tsx
+#: src/components/ladder/StepPointEditor.tsx
 #: src/components/tree/TreeControls.tsx
 #: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -20172,6 +20340,10 @@ msgstr "Manage branches"
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Quản lý danh sách cơ sở ở"
 msgstr "Manage the list of sites in"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Quản lý hình nền và vị trí đặt người trên từng bậc."
+msgstr ""
 
 #: src/lib/navModel.tsx
 msgid "Quản lý họ"
@@ -20508,10 +20680,6 @@ msgstr ""
 msgid "Sao {0} · Trực {1}"
 msgstr "Star {0} · Trực {1}"
 
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Sao chép"
-msgstr "Copy"
-
 #. placeholder {0}: person.full_name
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
@@ -20559,6 +20727,10 @@ msgstr "Copy as a new person"
 msgid "Sao chép tin nhắn"
 msgstr "Copy message"
 
+#: src/components/ladder/StepPointEditor.tsx
+msgid "Sao chép toạ độ"
+msgstr ""
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Sắp hết hạn"
 msgstr "Expiring soon"
@@ -20573,6 +20745,7 @@ msgid "Sắp tới trong họ"
 msgstr "Coming up in the clan"
 
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
@@ -20880,6 +21053,10 @@ msgstr "House number, hamlet / neighbourhood"
 msgid "Số nhà, thôn / xóm (tuỳ chọn)"
 msgstr "House number, hamlet / neighbourhood (optional)"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Số nhỏ đứng trước"
+msgstr ""
+
 #: src/lib/nextSteps.ts
 msgid "Sổ quỹ họ minh bạch"
 msgstr "A transparent clan fund ledger"
@@ -21104,6 +21281,10 @@ msgstr "Edit feedback"
 #: src/pages/admin/Clans.tsx
 msgid "Sửa hạn mức dòng họ"
 msgstr "Edit the clan's quotas"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Sửa hình nền"
+msgstr ""
 
 #: src/lib/pageGuide/general.ts
 msgid "Sửa hoặc xoá góp ý còn chờ xem"
@@ -22031,6 +22212,14 @@ msgstr "Display name"
 msgid "Tên hiển thị trong dòng họ và các sự kiện. Không phải email."
 msgstr "The name shown in the clan and on events. Not your email."
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Tên hình tiếng Anh (tuỳ chọn)"
+msgstr ""
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Tên hình tiếng Việt"
+msgstr ""
+
 #: src/components/ContributionDiffView.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -22479,6 +22668,7 @@ msgstr "Cards: Horizontal"
 
 #: src/components/FabGroup.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PersonRelationsPanel.tsx
 #: src/features/community-tree/AddPersonPanel.tsx
@@ -22655,6 +22845,12 @@ msgstr "Add a 3D object (GLB/GLTF)"
 #: src/pages/admin/ThemeImages.tsx
 msgid "Thêm hình"
 msgstr "Add image"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/lib/pageGuide/platform.ts
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Thêm hình nền"
+msgstr ""
 
 #. placeholder {0}: rangeText(plan.addedRange)
 #: src/pages/admin/ThemesAdmin.tsx
@@ -22944,6 +23140,14 @@ msgstr "By local custom"
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Theo tên"
 msgstr "By name"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Theo tên hình"
+msgstr ""
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Theo thứ tự hiển thị"
+msgstr ""
 
 #: src/pages/clan/MapStats.tsx
 msgid "Theo vùng miền"
@@ -23421,6 +23625,10 @@ msgstr "Try changing the status or removing some keywords."
 msgid "Thử đổi từ khoá hoặc bỏ bớt bộ lọc."
 msgstr ""
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Thử đổi từ tìm kiếm hoặc đặt lại bộ lọc."
+msgstr ""
+
 #: src/features/community-tree/CommunityPeople.tsx
 msgid "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 msgstr "Try a shorter search or remove a filter."
@@ -23520,6 +23728,7 @@ msgstr "Revoke token \"{0}\"?"
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"
 msgstr "Try again"
@@ -23534,12 +23743,12 @@ msgid "Thư mục"
 msgstr "Folders"
 
 #: src/components/ImageLightbox.tsx
+#: src/components/ladder/StepPointEditor.tsx
+#: src/components/ladder/StepPointEditor.tsx
 #: src/components/tree/TreeControls.tsx
 #: src/components/tree/TreeControls.tsx
 #: src/features/community-tree/CommunityChart.tsx
 #: src/features/community-tree/CommunityChart.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
-#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -23562,10 +23771,16 @@ msgstr "The treasurer / clan head will update income and expenses here."
 msgid "Thử trả lời vài câu hỏi về dòng họ mình."
 msgstr ""
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/tree/TreeGuide.tsx
 #: src/pages/Podcast.tsx
 msgid "Thứ tự"
 msgstr "Order"
+
+#. placeholder {0}: row.sort
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Thứ tự {0}"
+msgstr ""
 
 #: src/pages/clan/Tree.tsx
 msgid "Thứ tự danh bạ và các trang kèm thêm."
@@ -23589,6 +23804,10 @@ msgstr ""
 #: src/components/QuickAddSheet.tsx
 msgid "Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùng ↑ ↓ để đổi thứ tự."
 msgstr "Entry order = birth order. Press Enter to add a new row. Use ↑ ↓ to reorder."
+
+#: src/lib/pageGuide/platform.ts
+msgid "Thứ tự nhỏ hơn sẽ xuất hiện trước. Bạn có thể giữ hình ở trạng thái ẩn khi chưa đủ hai ảnh."
+msgstr ""
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Thứ tự trong năm"
@@ -23673,6 +23892,10 @@ msgstr ""
 msgid "Tiễn biệt người đáng kính"
 msgstr "Farewell to a respected elder"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Tiến độ chấm điểm"
+msgstr ""
+
 #: src/components/HomeCustomizeDrawer.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Tiến độ hoàn thiện"
@@ -23718,6 +23941,7 @@ msgstr ""
 msgid "Tiếp tục nghĩa là bạn đồng ý với"
 msgstr ""
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 msgid "Tiếp tục nhập"
 msgstr "Keep editing"
@@ -24270,6 +24494,10 @@ msgstr "Search by name to centre the tree on someone."
 msgid "Tìm theo tên dòng họ"
 msgstr "Search by clan name"
 
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Tìm theo tên hình nền"
+msgstr ""
+
 #: src/pages/admin/Users.tsx
 msgid "Tìm theo tên hoặc email"
 msgstr "Search by name or email"
@@ -24331,6 +24559,7 @@ msgid "Tìm theo tên, tóm tắt hoặc nơi chốn…"
 msgstr ""
 
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/QrExport.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -24492,6 +24721,10 @@ msgstr "Find and merge records entered twice"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Tìm và kiểm tra các kết nối của dòng họ."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Tìm và mở hình nền"
 msgstr ""
 
 #: src/lib/pageGuide.ts
@@ -25082,11 +25315,6 @@ msgstr ""
 
 #: src/lib/pageGuide/platform.ts
 #: src/lib/pageGuide/platform.ts
-msgid "Trang này đặt vị trí người trên hình bậc thang."
-msgstr ""
-
-#: src/lib/pageGuide/platform.ts
-#: src/lib/pageGuide/platform.ts
 msgid "Trang này điều chỉnh linh vật và chọn gia phả mẫu cho người mới."
 msgstr ""
 
@@ -25117,6 +25345,10 @@ msgstr ""
 
 #: src/lib/pageGuide.ts
 msgid "Trang này giúp bạn chọn một người để xem tổ tiên, người thân và các đời con cháu của người đó."
+msgstr ""
+
+#: src/lib/pageGuide/platform.ts
+msgid "Trang này giúp bạn chọn những hình nền mọi người có thể dùng trên Bậc thang và đặt vị trí từng bậc."
 msgstr ""
 
 #: src/lib/pageGuide/general.ts
@@ -25285,6 +25517,10 @@ msgstr "Status"
 #: src/pages/clan/MapStats.tsx
 msgid "Trạng thái dữ liệu"
 msgstr "Data status"
+
+#: src/pages/admin/BacThangDiemPage.tsx
+msgid "Trạng thái hiển thị"
+msgstr ""
 
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Trạng thái:"
@@ -25880,10 +26116,6 @@ msgstr "Tree options"
 #: src/pages/clan/Branches.tsx
 msgid "Tuỳ chọn chi"
 msgstr "Branch options"
-
-#: src/pages/admin/BacThangDiemPage.tsx
-msgid "Tuỳ chọn điểm đặt người"
-msgstr "Standing-point options"
 
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Tuỳ chọn dòng thời gian"
@@ -26548,6 +26780,14 @@ msgstr "For example: Claude on my laptop"
 msgid "Ví dụ: Cô Ba"
 msgstr "e.g. Aunt Ba"
 
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Ví dụ: Đồng quê mùa gặt"
+msgstr ""
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Ví dụ: Harvest season"
+msgstr ""
+
 #: src/components/community/CommunitySharePanel.tsx
 #: src/components/community/MemoryForm.tsx
 msgid "Ví dụ: Nguyễn Minh"
@@ -26767,6 +27007,10 @@ msgstr "With {0}"
 msgid "Với góp ý còn chờ xem, bấm nút hình bút “Sửa” ở cuối khung."
 msgstr ""
 
+#: src/lib/pageGuide/platform.ts
+msgid "Với hình tự thêm, bạn có thể bấm “Xoá” trong khung sửa và xác nhận. Ai đang dùng hình bị ẩn hoặc xoá sẽ thấy hình Mặc định."
+msgstr ""
+
 #: src/pages/clan/DataCheck.tsx
 msgid "Với người chưa có năm sinh, suy ra từ người thân đã biết năm: hai anh em liền nhau cách khoảng 2 năm, cha và con trưởng cách khoảng 25 năm. Chỉ là ước chừng, khi áp dụng sẽ ghi dấu \"khoảng\"."
 msgstr ""
@@ -26824,6 +27068,10 @@ msgstr "just now"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Vui"
 msgstr "Funny"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Vui lòng thử lại."
+msgstr ""
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
@@ -27224,6 +27472,10 @@ msgstr ""
 
 #: src/components/TodayHubCard.tsx
 msgid "Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới."
+msgstr ""
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Xem hình nền"
 msgstr ""
 
 #: src/components/share/ShareTree.tsx
@@ -27673,6 +27925,7 @@ msgstr "Sorted by the generation of the spouse in the clan. In-laws already appe
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
+#: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PhotoUploadField.tsx
@@ -27876,7 +28129,7 @@ msgstr "Delete this feedback?"
 msgid "Xoá hẳn"
 msgstr "Delete permanently"
 
-#: src/pages/admin/BacThangDiemPage.tsx
+#: src/components/ladder/StepPointEditor.tsx
 msgid "Xoá hết chấm"
 msgstr "Clear all dots"
 
@@ -27888,6 +28141,11 @@ msgstr "Delete this 3D object?"
 #: src/pages/admin/ThemeImages.tsx
 msgid "Xoá hình"
 msgstr "Delete image"
+
+#. placeholder {0}: original.name_vi
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Xoá hình nền “{0}”?"
+msgstr ""
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Xoá khỏi canvas"

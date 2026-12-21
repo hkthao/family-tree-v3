@@ -142,12 +142,17 @@ export function customStepPx(
 
 const LOCAL_KEY = "family-tree:bac-thang:diem";
 
-type Kind = "doc" | "ngang";
+export type LadderKind = "doc" | "ngang";
+
+export const LADDER_BACKGROUND_SIZE = {
+  doc: [1500, 2000],
+  ngang: [2000, 1125],
+} as const;
 
 /** Bảng toạ độ đã chỉnh thử trên máy này (trang quản trị "Điểm đặt người"); ưu tiên hơn bảng trong mã nguồn. */
 export function readLocalStepPoints(
   theme: string,
-  kind: Kind,
+  kind: LadderKind,
 ): StepPoints | undefined {
   try {
     const all = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}");
@@ -162,7 +167,7 @@ export function readLocalStepPoints(
 
 export function saveLocalStepPoints(
   theme: string,
-  kind: Kind,
+  kind: LadderKind,
   v: StepPoints | null,
 ) {
   try {
@@ -180,7 +185,7 @@ export type ServerStepPoints = Record<string, StepPoints>;
 
 export const MAX_LADDER_POINTS = 18;
 /** Khoá lưu ở bảng cấu hình nền tảng: một dòng cho mỗi hình nền (hai người chỉnh hai hình khác nhau không đè nhau). */
-export const stepPointsSettingKey = (theme: string, kind: Kind) =>
+export const stepPointsSettingKey = (theme: string, kind: LadderKind) =>
   `bac_thang.diem.${theme}-${kind}`;
 export const STEP_POINTS_KEY_PREFIX = "bac_thang.diem.";
 
@@ -235,7 +240,7 @@ export function parseStepPoints(raw: unknown): StepPoints | undefined {
 /** Ưu tiên: bản thử trên máy này > bản trên máy chủ > bảng trong mã nguồn. */
 export function stepPointsFor(
   theme: string,
-  kind: Kind,
+  kind: LadderKind,
   server?: ServerStepPoints,
 ): StepPoints | undefined {
   return (
@@ -300,4 +305,16 @@ export function parsePastedCoords(
     }
   }
   return undefined;
+}
+
+// Giữ số chấm của bản nháp (0–1 chấm); trang người dùng vẫn cần tối thiểu 2.
+export function readLadderDraftPoints(raw: unknown): StepPoints | null {
+  const valid = parseStepPoints(raw);
+  if (valid) return valid;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const points = "points" in raw ? raw.points : undefined;
+  if (!Array.isArray(points) || points.length > 1) return null;
+  const first = points.length ? points[0] : [0, 0];
+  const checked = parseStepPoints({ ...raw, points: [first, first] });
+  return checked ? { ...checked, points: checked.points.slice(0, points.length) } : null;
 }

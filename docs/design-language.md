@@ -506,6 +506,10 @@ Danh sách **máy chủ chỉ trả tối đa N mục** (Thông báo, Hàng ch�
 
 Bấm một dòng **không chuyển trang**: mở ngăn kéo bên phải.
 
+Dùng `SidePanel size="xl"` cho form cần khung thao tác rộng, như chấm điểm
+trên hình nền Bậc thang. Ngăn kéo rộng 70% màn hình từ `lg` và chiếm
+trọn chiều ngang trên điện thoại.
+
 ## Hai bước: xem rồi mới sửa
 
 1. **Xem** = chính *form sửa* ở chế độ **chỉ đọc** — không dựng một bản "xem nhanh"

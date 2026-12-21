@@ -360,7 +360,12 @@ const LADDER_THEMES = ["hue", "muagat", "mientay", "tayboc", "tayguyen", "bien",
 /** Lưu toạ độ chỗ đặt người của một hình nền bậc thang (cùng chỗ trang /admin/diem-bac-thang ghi). */
 export async function setLadderPoints(c: AdminCtx, a: Args): Promise<string> {
   const theme = String(a.theme ?? "");
-  if (!LADDER_THEMES.includes(theme)) throw new UserError(`theme phải là một trong: ${LADDER_THEMES.join(", ")}.`);
+  // Hình có sẵn, hoặc hình quản trị tự thêm ở bảng ladder_backgrounds.
+  const builtin = LADDER_THEMES.includes(theme);
+  if (!builtin) {
+    const { data: found } = await c.db.from("ladder_backgrounds").select("id").eq("id", theme);
+    if (!found?.length) throw new UserError(`theme phải là id của một hình nền đã có, ví dụ: ${LADDER_THEMES.join(", ")}.`);
+  }
   if (a.kind !== "doc" && a.kind !== "ngang") throw new UserError('kind phải là "doc" hoặc "ngang".');
   const size: [number, number] = a.kind === "doc" ? [1500, 2000] : [2000, 1125];
   const parsed = parsePastedCoords(String(a.coords ?? ""), size);
@@ -368,6 +373,17 @@ export async function setLadderPoints(c: AdminCtx, a: Args): Promise<string> {
   if (parsed.value.size[0] !== size[0] || parsed.value.size[1] !== size[1])
     throw new UserError(`Toạ độ đo trên khổ ${parsed.value.size.join("×")}, hình ${a.kind} là ${size.join("×")}.`);
   requireConfirm(a);
+  // Trang Bậc thang đọc bảng ladder_backgrounds; khoá cũ trong platform_settings vẫn ghi để lùi được.
+  const { data: rows, error: rowError } = await c.db
+    .from("ladder_backgrounds")
+    .update({ [`points_${a.kind}`]: parsed.value })
+    .eq("id", theme)
+    .select("id");
+  // Máy chủ chưa có bảng mới thì chỉ ghi khoá cũ.
+  if (rowError && rowError.code !== "PGRST205" && rowError.code !== "42P01") throw new UserError(rowError.message);
+  if (!builtin) {
+    return rows?.length ? `Đã lưu ${parsed.value.points.length} điểm cho ${theme} (${a.kind}).` : "Không lưu được (thiếu quyền).";
+  }
   const key = stepPointsSettingKey(theme, a.kind);
   const { data, error } = await c.db
     .from("platform_settings")

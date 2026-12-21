@@ -3,7 +3,7 @@ import { GuideLink } from "@/components/GuideLink";
 import { t } from "@lingui/core/macro";
 import { useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { VideoModal } from "@/components/HelpVideoButton";
 import { IconChevronDown, IconHelp } from "@/components/icons";
@@ -70,10 +70,9 @@ export function PageGuide({
   const [video, setVideo] = useState<VideoTutorial | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const wide = useMediaQuery(HOME_SIDE_QUERY);
-  const [searchParams] = useSearchParams();
   const [closed, setClosed] = useState(readClosed);
-  // Ngăn thêm/sửa đang mở (?panel=) thì nhường chỗ.
-  const column = wide && !searchParams.has("panel");
+  // Cột giữ nguyên khi mở ngăn kéo: ngăn kéo phủ lên trên, nội dung trang không bị giật qua lại.
+  const column = wide;
 
   function toggleColumn(next: boolean) {
     setClosed(next);

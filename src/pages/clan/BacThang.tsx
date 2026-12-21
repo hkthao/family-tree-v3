@@ -1,9 +1,16 @@
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
 
+import {
+  LADDER_BACKGROUNDS_KEY,
+  ladderImageUrl,
+  listLadderBackgrounds,
+  type LadderBackground,
+} from "@/lib/queries/ladderBackgrounds";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { TreeControls } from "@/components/tree/TreeControls";
 import {
@@ -35,6 +42,7 @@ import {
 } from "@/lib/relations";
 import {
   customStepPx,
+  parseStepPoints,
   stepPointsFor,
   type ServerStepPoints,
   type StepPoints,
@@ -60,6 +68,7 @@ import {
  */
 type Layout = {
   src: string;
+  kind: "doc" | "ngang";
   ratio: string;
   size: readonly [number, number];
   pads: readonly (readonly [number, number])[];
@@ -75,6 +84,7 @@ type Layout = {
 const LAYOUT = {
   wide: {
     src: "/bac-thang/phong-nen-ngang.webp",
+    kind: "ngang",
     ratio: "2000 / 1125",
     size: [2000, 1125],
     pads: [
@@ -91,6 +101,7 @@ const LAYOUT = {
   },
   tall: {
     src: "/bac-thang/phong-nen-doc.webp",
+    kind: "doc",
     ratio: "1500 / 2000",
     size: [1500, 2000],
     pads: [
@@ -113,7 +124,7 @@ function stepPoint(L: Layout, slot: number): [number, number] {
     const c = customStepPx(L.custom, slot);
     if (c) return [c[0] / L.custom.size[0], c[1] / L.custom.size[1]];
   }
-  const n = slot + (L.src.includes("doc") ? 0 : 1);
+  const n = slot + (L.kind === "doc" ? 0 : 1);
   const [p1, p11, p18] = L.pads;
   const at = (i: 0 | 1) => {
     const d1 = (p11[i] - p1[i]) / 10;
@@ -123,7 +134,7 @@ function stepPoint(L: Layout, slot: number): [number, number] {
   // Hiệu chỉnh tay sau khi xem thử: bậc 1–5 lùi lên-trái một chút, bậc 10–18 dịch sang trái.
   let dx = 0;
   let dy = 0;
-  if (L.src.includes("doc")) {
+  if (L.kind === "doc") {
     if (n <= 5) {
       const w = 1 - Math.max(0, n - 1) / 5;
       dx = -8 * w;
@@ -232,12 +243,42 @@ export function LadderView({
   const toast = useToast();
   const [busy, setBusy] = useState<null | "save" | "share">(null);
   const wide = useMediaQuery("(min-width: 900px)");
+  const { i18n } = useLingui();
+  const backgroundsQuery = useQuery({
+    queryKey: [...LADDER_BACKGROUNDS_KEY, "public"],
+    queryFn: () => listLadderBackgrounds(true),
+    staleTime: 60_000,
+    retry: false,
+  });
+  const backgrounds = backgroundsQuery.isError
+    ? undefined
+    : backgroundsQuery.data;
+  const themeOptions = backgrounds === undefined
+    ? THEMES
+    : [
+        THEMES[0],
+        ...backgrounds.map((row) => ({
+          id: row.id,
+          label: () => i18n.locale.startsWith("en")
+            ? row.name_en || row.name_vi
+            : row.name_vi,
+        })),
+      ];
+  const displayedTheme = themeOptions.some((item) => item.id === theme)
+    ? theme
+    : "mac-dinh";
   const { data: serverPts } = useQuery({
     queryKey: LADDER_POINTS_QUERY_KEY,
     queryFn: () => fetchLadderStepPoints(),
+    enabled: backgrounds === undefined,
     staleTime: 60_000,
   });
-  const L = themedLayout(wide ? LAYOUT.wide : LAYOUT.tall, theme, serverPts);
+  const L = themedLayout(
+    wide ? LAYOUT.wide : LAYOUT.tall,
+    displayedTheme,
+    backgrounds,
+    serverPts,
+  );
   const [only, setOnly] = useState(false); // chỉ xem con cháu
   const [childId, setChildId] = useState<string | null>(null);
   const kids = useMemo(() => childrenOf(idx, focal.id), [idx, focal]);
@@ -437,11 +478,11 @@ export function LadderView({
           <Select
             id="bac-thang-theme"
             icon={<IconSparkles />}
-            value={theme}
+            value={displayedTheme}
             onChange={(e) => setTheme(e.target.value)}
             className="h-10 text-sm"
           >
-            {THEMES.map((x) => (
+            {themeOptions.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.label()}
               </option>
@@ -730,6 +771,7 @@ function Scene({
           }}
         >
           <img
+            crossOrigin="anonymous"
             src={bgSrc}
             alt=""
             className="absolute inset-0 h-full w-full select-none"
@@ -944,10 +986,23 @@ const THEME_KEY = "family-tree:bac-thang:nen";
 const themedLayout = (
   L: Layout,
   theme: string,
+  backgrounds: LadderBackground[] | undefined,
   server?: ServerStepPoints,
 ): Layout => {
-  if (theme === "mac-dinh" || !THEMES.some((x) => x.id === theme)) return L;
-  const kind = L.src.includes("doc") ? "doc" : "ngang";
+  if (theme === "mac-dinh") return L;
+  const kind = L.kind;
+  if (backgrounds !== undefined) {
+    const row = backgrounds.find((item) => item.id === theme);
+    const image = row?.[`image_${kind}`];
+    if (!image) return L;
+    const custom = parseStepPoints(row?.[`points_${kind}`]);
+    return {
+      ...L,
+      src: ladderImageUrl(image),
+      adultH: custom?.adultH ?? L.adultH,
+      custom,
+    };
+  }
   const custom = stepPointsFor(theme, kind, server);
   return {
     ...L,

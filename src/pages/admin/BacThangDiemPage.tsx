@@ -1,476 +1,305 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { t } from "@lingui/core/macro";
+import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 
-import { FilterDrawer } from "@/components/FilterDrawer";
+import { Chip } from "@/components/Chip";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { EmptyState } from "@/components/EmptyState";
+import { Fab } from "@/components/Fab";
 import {
-  IconCopy,
+  IconCamera,
+  IconCheck,
   IconLayers,
+  IconLock,
+  IconList,
   IconMaximize,
-  IconPencil,
-  IconTrash,
-  IconPlus,
-  IconUpload,
-  IconUser,
+  IconRefresh,
 } from "@/components/icons";
-import { useToast } from "@/components/Toast";
+import { IconTile } from "@/components/IconTile";
+import { LadderBackgroundPanel } from "@/components/ladder/LadderBackgroundPanel";
+import { Pagination } from "@/components/Pagination";
+import { PanelLink } from "@/components/panel/PanelLink";
+import { usePanel } from "@/components/panel/usePanel";
+import { SearchInput } from "@/components/SearchInput";
 import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import {
-  parsePastedCoords,
-  saveLocalStepPoints,
-  stepPointsFor,
-  type StepPoints,
+  LIST_PAGE_SIZE_OPTIONS,
+  useClientPaging,
+  useSearchBox,
+  useUrlFilter,
+} from "@/hooks/useClientPaging";
+import { matchesName } from "@/lib/unaccent";
+import { formatDate } from "@/lib/formatDate";
+import {
+  MAX_LADDER_POINTS,
+  readLadderDraftPoints,
 } from "@/lib/ladder/themeLayout";
 import {
-  fetchLadderStepPoints,
-  LADDER_POINTS_QUERY_KEY,
-  saveLadderStepPoints,
-} from "@/lib/queries/ladderPoints";
-import { THEMES } from "@/pages/clan/BacThang";
+  LADDER_BACKGROUNDS_KEY,
+  ladderImageUrl,
+  listLadderBackgrounds,
+  type LadderBackground,
+} from "@/lib/queries/ladderBackgrounds";
 import { AdminShell } from "@/pages/admin/AdminShell";
 
-import { t } from "@lingui/core/macro";
+const pointCount = (raw: LadderBackground["points_doc"]) =>
+  readLadderDraftPoints(raw)?.points.length ?? 0;
 
-type Kind = "doc" | "ngang";
-type Pt = [number, number];
-const SIZE: Record<Kind, [number, number]> = {
-  doc: [1500, 2000],
-  ngang: [2000, 1125],
-};
-const MAX_STEPS = 18;
-const MAX_ZOOM = 4;
-/** Cỡ người lớn mặc định của phông gốc (% chiều cao khung). */
-const DEFAULT_ADULT: Record<Kind, number> = { doc: 13, ngang: 20 };
-
-/**
- * Đánh dấu chỗ đặt người trên hình nền chủ đề: bấm lần lượt từng bậc (bậc đầu = tổ tiên xa nhất, ở trên cùng) rồi lưu.
- * "Lưu lên máy chủ" ghi toạ độ cho mọi người; "Sao chép toạ độ" để đưa vào mã nguồn khi cần.
- */
 export default function BacThangDiemPage() {
-  const toast = useToast();
-  const qc = useQueryClient();
-  const { data: serverPts } = useQuery({
-    queryKey: LADDER_POINTS_QUERY_KEY,
-    queryFn: () => fetchLadderStepPoints(),
-  });
-  const [saving, setSaving] = useState(false);
-  const [theme, setTheme] = useState(THEMES[1].id);
-  const [kind, setKind] = useState<Kind>("doc");
-  const [size, setSize] = useState<[number, number]>(SIZE.doc);
-  const [pts, setPts] = useState<Pt[]>(
-    () => (stepPointsFor(THEMES[1].id, "doc")?.points as Pt[]) ?? [],
-  );
-  const [adult, setAdult] = useState<number>(
-    () => (stepPointsFor(THEMES[1].id, "doc")?.adultH ?? 0.13) * 100,
-  );
-  const [opts, setOpts] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const scroller = useRef<HTMLDivElement>(null);
-  /** Phóng to để chấm cho dễ (nhất là trên điện thoại). Khung ảnh to ra thật, toạ độ vẫn tính theo tỉ lệ trên khung nên không lệch. */
-  const [zoom, setZoom] = useState(1);
-  const drag = useRef<number | null>(null);
-  const moved = useRef(false);
-  const [sel, setSel] = useState<number | null>(null);
-
-  const load = (th: string, k: Kind) => {
-    setTheme(th);
-    setKind(k);
-    setSize(SIZE[k]);
-    const saved = stepPointsFor(th, k, serverPts);
-    setPts((saved?.points as Pt[]) ?? []);
-    setSel(null);
-    setAdult(saved?.adultH ? saved.adultH * 100 : DEFAULT_ADULT[k]);
-  };
-
-  // Bản trên máy chủ về sau khi trang đã mở: nạp lại một lần cho hình đang chọn (chưa ai chỉnh thì không mất gì).
-  const appliedServer = useRef(false);
-  useEffect(() => {
-    if (!serverPts || appliedServer.current) return;
-    appliedServer.current = true;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    load(theme, kind);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [serverPts]);
-
-  const toImg = (e: { clientX: number; clientY: number }): Pt | null => {
-    const r = box.current?.getBoundingClientRect();
-    if (!r) return null;
-    return [
-      Math.round(((e.clientX - r.left) / r.width) * size[0]),
-      Math.round(((e.clientY - r.top) / r.height) * size[1]),
-    ];
-  };
-
-  const [paste, setPaste] = useState("");
-  /**
-   * Dán / sửa toạ độ là nạp ngay lên hình để xem và chỉnh; chưa ghi gì lên máy chủ cho đến khi bấm Lưu. Nội dung chưa
-   * đọc được thì giữ nguyên các điểm đang có và báo ngay dưới ô.
-   */
-  const applyPaste = (text: string) => {
-    setPaste(text);
-    const r = parsePastedCoords(text, size);
-    if (!r) return;
-    // Luôn nạp vào hình nền đang chọn: thường là mượn toạ độ của chủ đề khác làm điểm bắt đầu, nên tên chủ đề ghi
-    // trong đoạn dán không được kéo trang sang hình đó.
-    const k = r.kind ?? kind;
-    const target = SIZE[k];
-    const fx = target[0] / r.value.size[0];
-    const fy = target[1] / r.value.size[1];
-    setKind(k);
-    setSize(target);
-    setPts(
-      r.value.points.map(
-        (q) => [Math.round(q[0] * fx), Math.round(q[1] * fy)] as Pt,
-      ),
-    );
-    if (r.value.adultH) setAdult(Math.round(r.value.adultH * 100));
-    setSel(null);
-    toast.success(
-      t`Đã nạp ${r.value.points.length} điểm để xem trước. Chỉnh xong thì bấm Lưu.`,
-    );
-  };
-
-  const changeZoom = (next: number) => {
-    const el = scroller.current;
-    const z = Math.min(MAX_ZOOM, Math.max(1, next));
-    if (!el || z === zoom) return;
-    // Giữ nguyên chỗ đang nhìn ở giữa khung.
-    const cx = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
-    const cy = (el.scrollTop + el.clientHeight / 2) / el.scrollHeight;
-    setZoom(z);
-    requestAnimationFrame(() => {
-      el.scrollLeft = cx * el.scrollWidth - el.clientWidth / 2;
-      el.scrollTop = cy * el.scrollHeight - el.clientHeight / 2;
-    });
-  };
-
-  const value: StepPoints = useMemo(
-    () => ({ size, points: pts, adultH: adult / 100 }),
-    [size, pts, adult],
-  );
-  const json = JSON.stringify(value);
-
   return (
     <AdminShell
       guide="admin-diem-bac-thang"
       icon={<IconLayers className="h-7 w-7" />}
       title={t`Điểm đặt người trên bậc thang`}
-      description={t`Bấm lên hình để đánh dấu từng bậc, từ bậc đầu (tổ tiên xa nhất, trên cùng) xuống bậc cuối. Người sẽ đứng đúng các điểm đỏ.`}
+      description={t`Quản lý hình nền và vị trí đặt người trên từng bậc.`}
     >
-      <div className="space-y-2">
-        {/* Khung ngoài giữ nguyên chỗ cho các nút nổi; khung trong cuộn được khi phóng to. */}
-        <div
-          className="relative mx-auto max-w-5xl"
-          // Vừa khít màn hình (không phải cuộn để đánh dấu): ảnh dọc thì hẹp lại theo chiều cao khung nhìn.
-          style={{
-            width: `min(100%, calc((100dvh - 8rem) * ${size[0] / size[1]}))`,
-          }}
-        >
-          <div
-            ref={scroller}
-            className="overflow-auto rounded-xl border"
-            style={{ maxHeight: "calc(100dvh - 8rem)" }}
-          >
-            <div
-              ref={box}
-              // touch-pan: vuốt để cuộn khi đã phóng to; chạm nhẹ vẫn là đặt chấm.
-              className="relative cursor-crosshair touch-pan-x touch-pan-y select-none overflow-hidden"
-              style={{
-                aspectRatio: `${size[0]} / ${size[1]}`,
-                width: `${zoom * 100}%`,
-              }}
-              onClick={(e) => {
-                if (moved.current) return;
-                const p = toImg(e);
-                if (!p) return;
-                if (sel !== null) {
-                  setSel(null); // bấm ra ngoài: bỏ chọn
-                  return;
-                }
-                if (pts.length < MAX_STEPS) setPts([...pts, p]);
-              }}
-              onPointerMove={(e) => {
-                if (drag.current === null) return;
-                const p = toImg(e);
-                if (!p) return;
-                moved.current = true;
-                const i = drag.current;
-                setPts((cur) => cur.map((q, j) => (j === i ? p : q)));
-              }}
-              onPointerCancel={() => {
-                drag.current = null;
-              }}
-              onPointerUp={() => {
-                drag.current = null;
-                setTimeout(() => (moved.current = false), 0);
-              }}
-            >
-              <img
-                src={`/bac-thang/nen/${theme}-${kind}.webp`}
-                alt=""
-                className="pointer-events-none block h-full w-full"
-                draggable={false}
-              />
-              {pts.map((p, i) => (
-                // Vùng bấm 20px (dễ kéo), nhưng chấm nhìn thấy chỉ 8px như đầu bút; số bậc rất nhỏ bên cạnh.
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={t`Bậc ${i + 1}`}
-                  className="absolute flex h-5 w-5 touch-none -translate-x-1/2 -translate-y-1/2 cursor-grab items-center justify-center rounded-full outline-none"
-                  style={{
-                    left: `${(p[0] / size[0]) * 100}%`,
-                    top: `${(p[1] / size[1]) * 100}%`,
-                  }}
-                  onClick={(e) => e.stopPropagation()}
-                  onFocus={() => setSel(i)}
-                  onKeyDown={(e) => {
-                    // Mũi tên: nhích 2 điểm ảnh (giữ Shift: 10). Delete/Backspace: bỏ điểm này. Esc: bỏ chọn.
-                    const step = e.shiftKey ? 10 : 2;
-                    const d: Record<string, Pt> = {
-                      ArrowLeft: [-step, 0],
-                      ArrowRight: [step, 0],
-                      ArrowUp: [0, -step],
-                      ArrowDown: [0, step],
-                    };
-                    const m = d[e.key];
-                    if (m) {
-                      e.preventDefault();
-                      setPts((cur) =>
-                        cur.map((q, j) =>
-                          j === i
-                            ? [
-                                Math.min(size[0], Math.max(0, q[0] + m[0])),
-                                Math.min(size[1], Math.max(0, q[1] + m[1])),
-                              ]
-                            : q,
-                        ),
-                      );
-                    } else if (e.key === "Delete" || e.key === "Backspace") {
-                      e.preventDefault();
-                      setPts((cur) => cur.filter((_, j) => j !== i));
-                      setSel(null);
-                    } else if (e.key === "Escape") {
-                      setSel(null);
-                      (e.currentTarget as HTMLElement).blur();
-                    }
-                  }}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    setSel(i);
-                    (e.currentTarget as HTMLElement).focus();
-                    drag.current = i;
-                    moved.current = false;
-                    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-                  }}
-                >
-                  <span
-                    className={`pointer-events-none block rounded-full border border-white bg-red-600 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] ${
-                      sel === i
-                        ? "h-2.5 w-2.5 ring-2 ring-yellow-300 ring-offset-1 ring-offset-red-700"
-                        : "h-2 w-2"
-                    }`}
-                  />
-                  <span className="pointer-events-none absolute left-full top-0 -translate-y-1/3 text-[8px] font-semibold leading-none text-red-700 [text-shadow:0_0_2px_#fff]">
-                    {i + 1}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <button
-            type="button"
-            aria-label={t`Chỉnh sửa`}
-            title={t`Chỉnh sửa`}
-            aria-haspopup="dialog"
-            aria-expanded={opts}
-            className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 shadow hover:bg-muted"
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpts(true);
-            }}
-            onPointerDown={(e) => e.stopPropagation()}
-          >
-            <IconPencil className="h-5 w-5" />
-          </button>
-          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border bg-background/90 px-3 py-1 text-sm font-semibold tabular-nums shadow">
-            {t`Đã chấm ${pts.length}/${MAX_STEPS}`}
-          </span>
-          <div className="absolute bottom-2 right-2 z-10 flex flex-col gap-2">
-            <button
-              type="button"
-              aria-label={t`Phóng to`}
-              title={t`Phóng to`}
-              disabled={zoom >= MAX_ZOOM}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-muted disabled:opacity-40"
-              onClick={() => changeZoom(zoom + 1)}
-            >
-              <IconPlus className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label={t`Thu nhỏ`}
-              title={t`Thu nhỏ`}
-              disabled={zoom <= 1}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-muted disabled:opacity-40"
-              onClick={() => changeZoom(zoom - 1)}
-            >
-              <span aria-hidden="true">−</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <FilterDrawer
-        open={opts}
-        onClose={() => setOpts(false)}
-        title={t`Tuỳ chọn điểm đặt người`}
-        footer={
-          <>
-            <Button
-              disabled={pts.length < 2 || saving}
-              onClick={async () => {
-                // Không có chấm đỏ thì không lưu (nút đã bị khoá, đây là chốt phòng khi bị kích hoạt bằng phím tắt).
-                if (pts.length < 2) return;
-                setSaving(true);
-                try {
-                  await saveLadderStepPoints(theme, kind, value);
-                  // Bản thử trên máy này (nếu có) sẽ che bản máy chủ khi xem: bỏ để thấy đúng cái vừa lưu.
-                  saveLocalStepPoints(theme, kind, null);
-                  await qc.invalidateQueries({
-                    queryKey: LADDER_POINTS_QUERY_KEY,
-                  });
-                  toast.success(
-                    t`Đã lưu lên máy chủ. Mọi người sẽ thấy ở tab Bậc thang.`,
-                  );
-                } catch (err) {
-                  toast.error(
-                    err instanceof Error
-                      ? err.message
-                      : t`Không lưu được lên máy chủ.`,
-                  );
-                } finally {
-                  setSaving(false);
-                }
-              }}
-            >
-              <IconUpload className="h-4 w-4" />
-              {t`Lưu`}
-            </Button>
-
-            <Button
-              variant="outline"
-              disabled={pts.length < 2}
-              onClick={() => {
-                navigator.clipboard?.writeText(
-                  `"${theme}": { ${kind}: ${json} }`,
-                );
-                toast.success(
-                  t`Đã sao chép. Gửi cho lập trình viên để dùng cho mọi người.`,
-                );
-              }}
-            >
-              <IconCopy className="h-4 w-4" />
-              {t`Sao chép`}
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-base font-medium" htmlFor="diem-theme">
-              {t`Hình nền`}
-            </label>
-            <Select
-              id="diem-theme"
-              icon={<IconLayers className="h-4 w-4" />}
-              value={theme}
-              onChange={(e) => load(e.target.value, kind)}
-              className="h-10 text-sm"
-            >
-              {THEMES.filter((x) => x.id !== "mac-dinh").map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.label()}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <label className="text-base font-medium" htmlFor="diem-kind">
-              {t`Khổ ảnh`}
-            </label>
-            <Select
-              id="diem-kind"
-              icon={<IconMaximize className="h-4 w-4" />}
-              value={kind}
-              onChange={(e) => load(theme, e.target.value as Kind)}
-              className="h-10 text-sm"
-            >
-              <option value="doc">{t`Bản dọc (điện thoại)`}</option>
-              <option value="ngang">{t`Bản ngang (máy tính)`}</option>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <label
-              className="flex items-center gap-2 text-base font-medium"
-              htmlFor="diem-adult"
-            >
-              <IconUser className="h-4 w-4" />
-              {t`Cỡ người`}
-            </label>
-            <div className="flex items-center gap-3">
-              <input
-                id="diem-adult"
-                type="range"
-                min={5}
-                max={25}
-                step={0.5}
-                value={adult}
-                onChange={(e) => setAdult(Number(e.target.value))}
-                className="w-full"
-              />
-              <span className="w-12 text-right text-sm tabular-nums">
-                {adult}%
-              </span>
-            </div>
-          </div>
-          <div className="space-y-2">
-            <label className="text-base font-medium" htmlFor="diem-paste">
-              {t`Dán toạ độ`}
-            </label>
-            <Textarea
-              id="diem-paste"
-              icon={<IconCopy className="h-4 w-4" />}
-              value={paste}
-              onChange={(e) => applyPaste(e.target.value)}
-              rows={3}
-              maxRows={6}
-              placeholder={t`Dán toạ độ đã sao chép vào đây`}
-              className="text-sm"
-            />
-            {paste.trim() && !parsePastedCoords(paste, size) && (
-              <p className="text-sm text-destructive">
-                {t`Không đọc được toạ độ. Dán nguyên nội dung đã sao chép.`}
-              </p>
-            )}
-          </div>
-          {/* Chỉ xoá trên màn hình; toạ độ đã lưu trên máy chủ giữ nguyên cho đến khi chấm lại và bấm Lưu. */}
-          <Button
-            variant="outline"
-            className="w-full"
-            disabled={pts.length === 0}
-            onClick={() => {
-              setPts([]);
-              setSel(null);
-              setPaste("");
-            }}
-          >
-            <IconTrash className="h-4 w-4" />
-            {t`Xoá hết chấm`}
-          </Button>
-        </div>
-      </FilterDrawer>
+      <BackgroundList />
     </AdminShell>
+  );
+}
+
+function BackgroundList() {
+  const query = useQuery({
+    queryKey: [...LADDER_BACKGROUNDS_KEY, "admin"],
+    queryFn: () => listLadderBackgrounds(false),
+  });
+  const panel = usePanel();
+  const [searchParams] = useSearchParams();
+  const { q, text, setText } = useSearchBox();
+  const [visibility, setVisibility] = useUrlFilter<string>("hien", "");
+  const [points, setPoints] = useUrlFilter<string>("cham", "");
+  const [order, setOrder] = useUrlFilter<string>("xep", "");
+  const filterCount = Number(!!visibility) + Number(!!points) + Number(!!order);
+  const rows = query.data ?? [];
+  const needle = q.trim();
+  const filtered = rows.filter((row) => {
+    const complete =
+      pointCount(row.points_doc) === MAX_LADDER_POINTS &&
+      pointCount(row.points_ngang) === MAX_LADDER_POINTS;
+    return (
+      [row.name_vi, row.name_en ?? ""].some((name) =>
+        matchesName(name, needle),
+      ) &&
+      (!visibility || row.visible === (visibility === "yes")) &&
+      (!points || complete === (points === "yes"))
+    );
+  });
+  if (order === "recent") {
+    filtered.sort(
+      (a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at),
+    );
+  }
+  if (order === "name") {
+    filtered.sort((a, b) => a.name_vi.localeCompare(b.name_vi, "vi"));
+  }
+  const paging = useClientPaging(filtered, 10);
+  const reset = () => {
+    setText("");
+    paging.patchAndResetPage({ q: null, hien: null, cham: null, xep: null });
+  };
+  const editing = panel.current === "ladder-bg-edit";
+  const opened = editing || panel.current === "ladder-bg-view";
+  const selected = rows.find((row) => row.id === panel.params.pid);
+
+  return (
+    <>
+      <CollapsibleFilters
+        activeCount={filterCount}
+        onReset={reset}
+        title={t`Lọc hình nền`}
+        search={(toggle) => (
+          <SearchInput
+            label={t`Tìm theo tên hình nền`}
+            placeholder={t`Tìm theo tên…`}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rightSlot={toggle}
+          />
+        )}
+      >
+        <div className="space-y-3">
+          <Select
+            aria-label={t`Trạng thái hiển thị`}
+            icon={<IconLayers />}
+            value={visibility}
+            onChange={(e) => setVisibility(e.target.value)}
+          >
+            <option value="">{t`Mọi trạng thái hiển thị`}</option>
+            <option value="yes">{t`Đang hiện`}</option>
+            <option value="no">{t`Đang ẩn`}</option>
+          </Select>
+          <Select
+            aria-label={t`Tiến độ chấm điểm`}
+            icon={<IconCheck />}
+            value={points}
+            onChange={(e) => setPoints(e.target.value)}
+          >
+            <option value="">{t`Mọi tiến độ chấm điểm`}</option>
+            <option value="yes">{t`Đã chấm đủ`}</option>
+            <option value="no">{t`Chưa chấm đủ`}</option>
+          </Select>
+          <Select
+            aria-label={t`Sắp xếp`}
+            icon={<IconList />}
+            value={order}
+            onChange={(e) => setOrder(e.target.value)}
+          >
+            <option value="">{t`Theo thứ tự hiển thị`}</option>
+            <option value="recent">{t`Cập nhật gần đây`}</option>
+            <option value="name">{t`Theo tên hình`}</option>
+          </Select>
+        </div>
+      </CollapsibleFilters>
+
+      {query.isPending ? (
+        <p
+          role="status"
+          className="rounded-xl border bg-card p-4"
+        >{t`Đang tải…`}</p>
+      ) : query.isError ? (
+        <Callout tone="danger">
+          <p>{t`Không tải được danh sách hình nền.`}</p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => void query.refetch()}
+          >
+            <IconRefresh className="h-4 w-4" /> {t`Thử lại`}
+          </Button>
+        </Callout>
+      ) : filtered.length === 0 ? (
+        <EmptyState
+          icon={<IconLayers className="h-10 w-10" />}
+          title={
+            needle || filterCount
+              ? t`Không tìm thấy hình nền phù hợp`
+              : t`Chưa có hình nền`
+          }
+          description={
+            needle || filterCount
+              ? t`Thử đổi từ tìm kiếm hoặc đặt lại bộ lọc.`
+              : t`Bấm dấu cộng để thêm hình nền.`
+          }
+          secondary={
+            needle || filterCount
+              ? {
+                  label: t`Đặt lại`,
+                  onClick: reset,
+                  icon: <IconRefresh className="h-4 w-4" />,
+                }
+              : undefined
+          }
+        />
+      ) : (
+        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          {paging.paged.map((row) => {
+            const doc = pointCount(row.points_doc);
+            const ngang = pointCount(row.points_ngang);
+            const href = new URLSearchParams(searchParams);
+            href.set("panel", "ladder-bg-view");
+            href.set("pid", row.id);
+            return (
+              <li key={row.id}>
+                <PanelLink
+                  to={`?${href}`}
+                  panel="ladder-bg-view"
+                  panelParams={{ pid: row.id }}
+                  className="block min-w-0 p-3 hover:bg-muted/40"
+                >
+                  <div className="flex items-center gap-3">
+                    {row.image_doc ? (
+                      <img
+                        src={ladderImageUrl(row.image_doc)}
+                        alt=""
+                        loading="lazy"
+                        className="h-16 w-12 shrink-0 rounded-md object-cover"
+                      />
+                    ) : (
+                      <IconTile icon={IconCamera} tone="neutral" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="break-words text-base font-semibold">
+                        {row.name_vi}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {formatDate(row.updated_at)}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-2 flex gap-2 overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden">
+                    <span className="ml-auto">
+                      <Chip
+                        tone="info"
+                        icon={<IconMaximize />}
+                      >{t`Dọc ${doc}/${MAX_LADDER_POINTS}`}</Chip>
+                    </span>
+                    <Chip
+                      tone="teal"
+                      icon={<IconMaximize />}
+                    >{t`Ngang ${ngang}/${MAX_LADDER_POINTS}`}</Chip>
+                    {!row.visible && (
+                      <Chip
+                        tone="warning"
+                        icon={<IconLock />}
+                      >{t`Đang ẩn`}</Chip>
+                    )}
+                    {row.builtin && (
+                      <Chip icon={<IconLayers />}>{t`Có sẵn`}</Chip>
+                    )}
+                  </div>
+                </PanelLink>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <Pagination
+        page={paging.page}
+        totalPages={paging.totalPages}
+        total={paging.total}
+        pageSize={paging.pageSize}
+        unit={t`hình`}
+        onPageChange={paging.setPage}
+        pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
+        onPageSizeChange={paging.setPageSize}
+      />
+      {query.isSuccess && (
+        <Fab
+          label={t`Thêm hình nền`}
+          onClick={() => panel.open("ladder-bg-edit")}
+        />
+      )}
+      {opened &&
+        query.isSuccess &&
+        (selected || (editing && !panel.params.pid) ? (
+          <LadderBackgroundPanel
+            key={`${panel.current}:${selected?.id ?? ""}`}
+            row={selected}
+            readOnly={!editing}
+            close={panel.close}
+            onEdit={() =>
+              panel.open("ladder-bg-edit", { pid: selected?.id }, true)
+            }
+            onCancel={() =>
+              selected
+                ? panel.open("ladder-bg-view", { pid: selected.id }, true)
+                : panel.close()
+            }
+          />
+        ) : (
+          <Callout tone="danger">
+            <p>{t`Hình nền này đã bị xoá hoặc không còn tồn tại.`}</p>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={panel.close}
+            >{t`Đóng`}</Button>
+          </Callout>
+        ))}
+    </>
   );
 }

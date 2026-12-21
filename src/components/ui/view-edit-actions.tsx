@@ -19,6 +19,7 @@ export function ViewEditActions({
   saving,
   canSave = true,
   saveLabel = t`Lưu`,
+  extra,
 }: {
   readOnly: boolean;
   canEdit?: boolean;
@@ -29,6 +30,8 @@ export function ViewEditActions({
   saving: boolean;
   canSave?: boolean;
   saveLabel?: string;
+  /** Nút phụ của riêng màn, nằm bên trái khi sửa. */
+  extra?: React.ReactNode;
 }) {
   if (readOnly) {
     return canEdit ? (
@@ -42,6 +45,7 @@ export function ViewEditActions({
   }
   return (
     <FormActions>
+      {extra && <div className="mr-auto flex flex-wrap gap-2">{extra}</div>}
       {onDelete && (
         <Button
           type="button"

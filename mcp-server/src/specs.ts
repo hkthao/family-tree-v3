@@ -1194,7 +1194,7 @@ export const MCP_ADMIN_TOOLS: McpToolSpec[] = [
         theme: {
           type: "string",
           description:
-            "Theme id: hue, muagat, mientay, tayboc, tayguyen, bien, tet, noel, ongtao, vulan",
+            "Background id: hue, muagat, mientay, tayboc, tayguyen, bien, tet, noel, ongtao, vulan, or the id of a background added by an admin",
         },
         kind: {
           type: "string",

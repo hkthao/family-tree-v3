@@ -253,7 +253,7 @@ export default function Dashboard() {
   const news = useWhatsNew(userId, wide);
   const hasQuiz = tree && tree.persons.length > 0 && isMember && show("quiz");
   const hasToday = !!tree && tree.persons.length > 0 && show("today");
-  const sideAvailable = wide && !searchParams.has("panel") && !!(hasQuiz || hasToday || news);
+  const sideAvailable = wide && !!(hasQuiz || hasToday || news);
   const hasSide = sideAvailable && !sideClosed;
   const [dayOffset, setDayOffset] = useState(0);
   const now = new Date();

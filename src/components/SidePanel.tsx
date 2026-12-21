@@ -24,8 +24,8 @@ export interface SidePanelProps {
   title: string;
   subtitle?: string;
   onClose: () => void;
-  /** Mobile full-width · sm: "md" 32rem / "lg" 40rem · desktop (lg+): 45% màn hình, tối thiểu bằng cỡ sm. */
-  size?: "md" | "lg";
+  /** Mobile full-width · sm: "md" 32rem / "lg" 40rem · desktop (lg+): 45% màn hình, tối thiểu bằng cỡ sm · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
+  size?: "sm" | "md" | "lg" | "xl";
   /** Thân không padding / không tự cuộn — nội dung (vd. chat) tự quản bố cục. */
   bare?: boolean;
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
@@ -214,8 +214,12 @@ export function SidePanel({
               ? "animate-in max-sm:slide-in-from-bottom sm:slide-in-from-right"
               : "animate-in slide-in-from-right"
         } ${
-          size === "lg"
+          size === "xl"
+            ? "lg:w-[70vw]"
+            : size === "lg"
             ? "sm:w-[40rem] lg:w-[max(40rem,45vw)]"
+            : size === "sm"
+            ? ""
             : "lg:w-[max(32rem,45vw)]"
         }`}
         style={{

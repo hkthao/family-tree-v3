@@ -29,7 +29,9 @@ export type PanelId =
   | "timeline-edit"
   | "clan-new"
   | "inlaw-new"
-  | "custom-view";
+  | "custom-view"
+  | "ladder-bg-view"
+  | "ladder-bg-edit";
 
 export interface PanelParams {
   /** Id bản ghi đang thao tác: người (sửa / thêm quan hệ), mộ phần, di sản, bài đăng. */
@@ -50,17 +52,17 @@ export function usePanel() {
   const navigate = useNavigate();
 
   const open = useCallback(
-    (id: PanelId, p: PanelParams = {}) => {
+    (id: PanelId, p: PanelParams = {}, replace = false) => {
       const next = new URLSearchParams(params);
       for (const k of KEYS) next.delete(k);
       next.set("panel", id);
       for (const [k, v] of Object.entries(p)) if (v) next.set(k, v);
       navigate(
         { pathname: location.pathname, search: `?${next}` },
-        { state: { [STATE_FLAG]: true } },
+        { replace, state: replace ? location.state : { [STATE_FLAG]: true } },
       );
     },
-    [params, location.pathname, navigate],
+    [params, location.pathname, location.state, navigate],
   );
 
   const close = useCallback(() => {

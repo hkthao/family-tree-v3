@@ -3363,6 +3363,59 @@ export type Database = {
           },
         ]
       }
+      ladder_backgrounds: {
+        Row: {
+          builtin: boolean
+          id: string
+          image_doc: string | null
+          image_ngang: string | null
+          name_en: string | null
+          name_vi: string
+          points_doc: Json | null
+          points_ngang: Json | null
+          sort: number
+          updated_at: string
+          updated_by: string | null
+          visible: boolean
+        }
+        Insert: {
+          builtin?: boolean
+          id: string
+          image_doc?: string | null
+          image_ngang?: string | null
+          name_en?: string | null
+          name_vi: string
+          points_doc?: Json | null
+          points_ngang?: Json | null
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+          visible?: boolean
+        }
+        Update: {
+          builtin?: boolean
+          id?: string
+          image_doc?: string | null
+          image_ngang?: string | null
+          name_en?: string | null
+          name_vi?: string
+          points_doc?: Json | null
+          points_ngang?: Json | null
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ladder_backgrounds_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mcp_admin_log: {
         Row: {
           args: Json | null
