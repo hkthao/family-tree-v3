@@ -59,7 +59,7 @@ images:
     h: 704
 ---
 
-**Làm app gia phả cho người Việt khó hơn mình tưởng, vì gia phả Việt không chỉ là một cái cây.** Đó là tên gọi nhiều lớp, ngày giỗ tính theo âm lịch, những người vợ có thứ bậc, và cuốn sổ phải in ra cho đúng nếp. Sau ba năm làm Dòng Họ Việt, đây là những bài toán khiến mình mất nhiều công nhất.
+**Làm app gia phả cho người Việt khó hơn mình tưởng, vì gia phả Việt không chỉ là một cái cây.** Đó là tên gọi nhiều lớp, ngày giỗ tính theo âm lịch, những người vợ có thứ bậc, và cuốn sổ phải in ra cho đúng nếp. Sau ba năm làm Dòng Họ Việt, đây là những bài toán khiến mình mất nhiều công nhất. Còn vì sao mình bắt đầu, mình kể riêng trong bài [Khi ba mất, mình mới bắt đầu làm gia phả](/huong-dan/khi-ba-mat-minh-moi-lam-gia-pha.html).
 
 ## Một người, nhiều cái tên
 
