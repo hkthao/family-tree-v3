@@ -40,9 +40,24 @@ sources:
   - name: "Tuổi Trẻ, ghi nhận ngày khai hội Triều Khúc năm 2026"
     url: "https://tuoitre.vn/con-di-danh-bong-gay-sot-hoi-lang-trieu-khuc-20260225181552783.htm"
 reliability: 5
+images:
+  - file: "hoi-lang-trieu-khuc-1.webp"
+    alt: "Các cô gái múa trong một ngày hội vùng núi, nhiều khả năng ở miền bắc"
+    caption: "Ảnh minh hoạ: các cô gái múa trong một ngày hội vùng núi, nhiều khả năng ở miền Bắc."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/traditional-cultural-dance-celebration-outdoors-40026036/\">Pexels</a>)"
+    w: 1000
+    h: 667
+  - file: "hoi-lang-trieu-khuc-2.webp"
+    alt: "Điệu múa tập thể ngoài trời"
+    caption: "Ảnh minh hoạ: điệu múa tập thể ngoài trời."
+    credit: "Thái Trường Giang, Pexels (<a href=\"https://www.pexels.com/photo/traditional-dance-celebration-in-kon-tum-vietnam-34517225/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Hội Triều Khúc là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-lang-trieu-khuc-1.webp" alt="Các cô gái múa trong một ngày hội vùng núi, nhiều khả năng ở miền bắc" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: các cô gái múa trong một ngày hội vùng núi, nhiều khả năng ở miền Bắc. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/traditional-cultural-dance-celebration-outdoors-40026036/">Pexels</a>)</figcaption></figure>
 
 **Hội Triều Khúc là ngày làng tưởng nhớ Phùng Hưng và cùng giữ nếp múa, rước đầu xuân.**
 
@@ -67,6 +82,8 @@ Tương truyền, để động viên binh sĩ, Phùng Hưng cho một số ngư
 Theo Sở Văn hóa và Thể thao Hà Nội, lễ mở hội rước long bào và triều phục của Phùng Hưng. Khi đoàn rước đi qua, các gia đình có thể bày lễ trước nhà và đứng đón. Người dự nhìn thấy kiệu, cờ và đội múa đi cùng đoàn. Nếu đứng gần đình, bạn nên để người điều hành sắp xếp chỗ đứng trước khi đoàn tới.
 
 ## Phần hội: Múa trống bồng
+
+<figure><img src="/assets/le-hoi/hoi-lang-trieu-khuc-2.webp" alt="Điệu múa tập thể ngoài trời" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: điệu múa tập thể ngoài trời. · Ảnh: Thái Trường Giang, Pexels (<a href="https://www.pexels.com/photo/traditional-dance-celebration-in-kon-tum-vietnam-34517225/">Pexels</a>)</figcaption></figure>
 
 **Người múa giữ nhịp bằng chiếc trống nhỏ đeo phía trước.**
 

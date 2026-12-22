@@ -23,9 +23,24 @@ related:
   - cach-tinh-ngay-gio-am-lich
   - thuat-ngu-gia-pha
   - cach-lap-gia-pha-dong-ho
+images:
+  - file: "chap-ho-tao-mo-gio-to-1.webp"
+    alt: "Một người ngồi trước phần mộ có hoa và hương"
+    caption: "Ảnh minh hoạ: một người ngồi trước phần mộ có hoa và hương."
+    credit: "Quang Nguyen Vinh, Pexels (<a href=\"https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/\">Pexels</a>)"
+    w: 1000
+    h: 667
+  - file: "chap-ho-tao-mo-gio-to-2.webp"
+    alt: "Một người chăm sóc phần mộ"
+    caption: "Ảnh minh hoạ: một người chăm sóc phần mộ."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/woman-reflecting-in-peaceful-cemetery-scene-33200061/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Chạp họ
+
+<figure><img src="/assets/le-hoi/chap-ho-tao-mo-gio-to-1.webp" alt="Một người ngồi trước phần mộ có hoa và hương" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: một người ngồi trước phần mộ có hoa và hương. · Ảnh: Quang Nguyen Vinh, Pexels (<a href="https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Chạp họ là dịp cả dòng họ họp mặt cuối năm</strong> (tháng Chạp âm lịch, trước Tết): cúng tổ tiên, báo cáo việc họ trong năm, ghi nhận người mới sinh, người mất, người cưới, bàn việc quỹ họ và việc chung. Nhiều họ tổ chức chạp họ ở từ đường (nhà thờ họ), tuỳ họ chọn một ngày cố định mỗi năm.</p>
 
@@ -38,6 +53,8 @@ related:
 <p><strong>Giỗ Tổ dòng họ là ngày giỗ chung của thuỷ tổ, do dòng họ tự xác định;</strong> không phải Giỗ Tổ Hùng Vương, vốn là ngày mùng 10 tháng Ba âm lịch của cả dân tộc. Nhiều họ chọn một ngày cố định trong năm để cả họ về, nhất là khi con cháu ở xa.</p>
 
 ## Gợi ý tổ chức để cả họ nhớ và cùng tham gia
+
+<figure><img src="/assets/le-hoi/chap-ho-tao-mo-gio-to-2.webp" alt="Một người chăm sóc phần mộ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một người chăm sóc phần mộ. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/woman-reflecting-in-peaceful-cemetery-scene-33200061/">Pexels</a>)</figcaption></figure>
 
 <ul>
 <li><strong>Chốt ngày từ đầu năm</strong> và báo cho cả họ qua nhóm Zalo hoặc Facebook, kèm nhắc lại một tuần và một ngày trước.</li>

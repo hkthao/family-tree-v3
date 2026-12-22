@@ -24,9 +24,24 @@ faq:
     q: Tại sao lại tính ngày giỗ theo âm lịch?
 related: []
 sources: []
+images:
+  - file: "ngay-gio-gio-dau-gio-het-gio-thuong-1.webp"
+    alt: "Mâm cỗ cúng bày trên bàn thờ"
+    caption: "Ảnh minh hoạ: mâm cỗ cúng bày trên bàn thờ."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/traditional-asian-food-offering-on-altar-36873559/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "ngay-gio-gio-dau-gio-het-gio-thuong-2.webp"
+    alt: "Một người thắp hương trước lư hương"
+    caption: "Ảnh minh hoạ: một người thắp hương trước lư hương."
+    credit: "French Sweetie, Pexels (<a href=\"https://www.pexels.com/photo/temple-smoke-27274700/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/ngay-gio-gio-dau-gio-het-gio-thuong-1.webp" alt="Mâm cỗ cúng bày trên bàn thờ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: mâm cỗ cúng bày trên bàn thờ. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/traditional-asian-food-offering-on-altar-36873559/">Pexels</a>)</figcaption></figure>
 
 Ngày giỗ (còn gọi là kỵ nhật) là một trong những nghi lễ quan trọng nhất trong tín ngưỡng thờ cúng tổ tiên của người Việt. Đây không chỉ là dịp để con cháu tưởng nhớ, bày tỏ lòng biết ơn và đạo hiếu đối với ông bà, cha mẹ đã khuất, mà còn là cơ hội để các thành viên trong gia đình, dòng họ sum họp, gắn kết tình thân. Việc duy trì ngày giỗ giúp giáo dục thế hệ trẻ về cội nguồn và truyền thống "uống nước nhớ nguồn".
 
@@ -81,6 +96,8 @@ Nam mô A Di Đà Phật! (3 lần)
   - Tránh cãi vã, nói lời xui xẻo, to tiếng trong ngày giỗ.
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/ngay-gio-gio-dau-gio-het-gio-thuong-2.webp" alt="Một người thắp hương trước lư hương" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một người thắp hương trước lư hương. · Ảnh: French Sweetie, Pexels (<a href="https://www.pexels.com/photo/temple-smoke-27274700/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Rất chú trọng hình thức và lễ nghi. Mâm cỗ thường cầu kỳ, đầy đủ các món đặc trưng như xôi gấc, gà luộc ngậm hoa hồng, bóng bì, nem rán. Việc cúng giỗ diễn ra trang nghiêm, thành kính.  
 - Miền Trung: Đề cao sự chân thành, mâm cỗ có các món đặc sản địa phương (heo quay, bánh ít, bánh tét). Nhiều gia đình kết hợp mời thêm ban hộ niệm (nếu theo đạo Phật) để tụng kinh cầu siêu cho người đã khuất.  

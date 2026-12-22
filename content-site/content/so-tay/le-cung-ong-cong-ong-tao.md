@@ -31,9 +31,24 @@ faq:
     q: Thả cá chép thế nào cho đúng?
 related: []
 sources: []
+images:
+  - file: "le-cung-ong-cong-ong-tao-1.webp"
+    alt: "Mâm lễ vật trên bàn thờ"
+    caption: "Ảnh minh hoạ: mâm lễ vật trên bàn thờ."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/traditional-asian-food-offering-on-altar-36873559/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "le-cung-ong-cong-ong-tao-2.webp"
+    alt: "Ban thờ có đủ hoa quả và đồ cúng"
+    caption: "Ảnh minh hoạ: ban thờ có đủ hoa quả và đồ cúng."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/traditional-ceremony-in-asian-temple-setting-36873548/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/le-cung-ong-cong-ong-tao-1.webp" alt="Mâm lễ vật trên bàn thờ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: mâm lễ vật trên bàn thờ. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/traditional-asian-food-offering-on-altar-36873559/">Pexels</a>)</figcaption></figure>
 
 Theo tín ngưỡng dân gian, Táo quân (ông Công ông Táo) là các vị thần trông coi bếp núc, nhà cửa và đất đai. Quanh năm ở trong nhà nên các ngài biết hết mọi việc lớn nhỏ, tốt xấu của gia đình.
   
@@ -99,6 +114,8 @@ Sau khi cúng, cá chép sống được đem phóng sinh, tượng trưng cho v
 Cách thả đúng: nghiêng chậu hoặc dùng tay nhẹ nhàng thả cá sát mặt nước cho cá tự bơi ra; không đứng trên cao (cầu, bờ dốc) ném cá xuống, không ném cả túi nilon xuống nước. Nên mang túi nilon về bỏ đúng nơi để giữ vệ sinh môi trường.
 
 ## Nên làm & kiêng kỵ
+
+<figure><img src="/assets/le-hoi/le-cung-ong-cong-ong-tao-2.webp" alt="Ban thờ có đủ hoa quả và đồ cúng" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: ban thờ có đủ hoa quả và đồ cúng. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/traditional-ceremony-in-asian-temple-setting-36873548/">Pexels</a>)</figcaption></figure>
 
 Nên làm:
   

@@ -26,9 +26,24 @@ related:
   - xung-ho-ben-chong-ben-vo
   - thuat-ngu-gia-pha
   - cach-tinh-ngay-gio-am-lich
+images:
+  - file: "cach-xung-ho-ho-hang-1.webp"
+    alt: "Một gia đình nhiều thế hệ chụp ảnh chung"
+    caption: "Ảnh minh hoạ: một gia đình nhiều thế hệ chụp ảnh chung."
+    credit: "Xuân Quỳnh Đào, Pexels (<a href=\"https://www.pexels.com/photo/family-gathering-in-traditional-vietnamese-attire-35986841/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cach-xung-ho-ho-hang-2.webp"
+    alt: "Gia đình quây quần ngày tết"
+    caption: "Ảnh minh hoạ: gia đình quây quần ngày Tết."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/stylish-asian-bride-at-table-with-guests-on-wedding-day-5542262/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Bảng xưng hô bên cha (bên nội)
+
+<figure><img src="/assets/le-hoi/cach-xung-ho-ho-hang-1.webp" alt="Một gia đình nhiều thế hệ chụp ảnh chung" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một gia đình nhiều thế hệ chụp ảnh chung. · Ảnh: Xuân Quỳnh Đào, Pexels (<a href="https://www.pexels.com/photo/family-gathering-in-traditional-vietnamese-attire-35986841/">Pexels</a>)</figcaption></figure>
 
 <table>
 <thead><tr><th>Người đó là</th><th>Gọi là</th></tr></thead>
@@ -68,6 +83,8 @@ related:
 <p>Các đời cao hơn nữa thường gọi chung là tiên tổ hoặc ghi rõ số đời trong gia phả.</p>
 
 ## Quy tắc nhớ nhanh
+
+<figure><img src="/assets/le-hoi/cach-xung-ho-ho-hang-2.webp" alt="Gia đình quây quần ngày tết" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: gia đình quây quần ngày Tết. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/stylish-asian-bride-at-table-with-guests-on-wedding-day-5542262/">Pexels</a>)</figcaption></figure>
 
 <ul>
 <li><strong>Bên cha</strong> (họ nội): anh chị của cha là bác; em trai là chú; em gái là cô.</li>

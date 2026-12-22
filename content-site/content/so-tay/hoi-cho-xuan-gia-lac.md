@@ -38,9 +38,24 @@ sources:
   - name: "Cục Du lịch Quốc gia Việt Nam, Hội xuân Gia Lạc"
     url: "https://vietnamtourism.vn/index.php/tourism/items/584/3"
 reliability: 4
+images:
+  - file: "hoi-cho-xuan-gia-lac-1.webp"
+    alt: "Chợ hoa ngày tết"
+    caption: "Ảnh minh hoạ: chợ hoa ngày Tết."
+    credit: "Huỳnh Như Mavi, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-tet-flower-festival-celebration-scene-36764533/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "hoi-cho-xuan-gia-lac-2.webp"
+    alt: "Gian hàng hoa mai vàng ngày tết"
+    caption: "Ảnh minh hoạ: gian hàng hoa mai vàng ngày Tết."
+    credit: "Vyvan BÙI VY VÂN, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-street-flower-market-with-asian-shoppers-38881742/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Chợ xuân Gia Lạc là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-cho-xuan-gia-lac-1.webp" alt="Chợ hoa ngày tết" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: chợ hoa ngày Tết. · Ảnh: Huỳnh Như Mavi, Pexels (<a href="https://www.pexels.com/photo/vibrant-tet-flower-festival-celebration-scene-36764533/">Pexels</a>)</figcaption></figure>
 
 **Người Huế đi chợ Gia Lạc để mở đầu năm bằng một cuộc gặp vui.**
 
@@ -65,6 +80,8 @@ Năm 2026, các gian hàng nằm gần đường Gia Lạc và Nguyễn Đình T
 Tiền Phong ghi nhận đại diện phường đến thăm phủ trong ngày mở chợ Tết Bính Ngọ 2026. Nếu muốn ghé phủ, bạn có thể hỏi người trông coi về giờ mở cửa.
 
 ## Phần hội: Mua lộc xuân
+
+<figure><img src="/assets/le-hoi/hoi-cho-xuan-gia-lac-2.webp" alt="Gian hàng hoa mai vàng ngày tết" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: gian hàng hoa mai vàng ngày Tết. · Ảnh: Vyvan BÙI VY VÂN, Pexels (<a href="https://www.pexels.com/photo/vibrant-street-flower-market-with-asian-shoppers-38881742/">Pexels</a>)</figcaption></figure>
 
 **Quầy hàng Tết và người làm đồ chơi dân gian khiến phiên chợ nhộn nhịp.**
 

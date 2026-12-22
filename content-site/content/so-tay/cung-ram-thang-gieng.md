@@ -29,9 +29,24 @@ sources:
     url: https://thanhnien.vn/ram-thang-gieng-tet-nguyen-tieu-cua-nguoi-hoa-o-tphcm-co-gi-dac-biet-185230201110817664.htm
   - name: Công an Thanh Hóa, Khuyến cáo phòng cháy khi thắp hương và đốt vàng mã
     url: https://conganthanhhoa.gov.vn/pccc-va-cnch/hoat-dong-pccc-va-cnch/tuyen-truyen-huong-dan-pccc-va-cnch/khuyen-cao-cac-bien-phap-pccc-doi-voi-cac-noi-thap-huong-tho-cung-den-chua.html
+images:
+  - file: "cung-ram-thang-gieng-1.webp"
+    alt: "Ngôi chùa lên đèn buổi tối"
+    caption: "Ảnh minh hoạ: ngôi chùa lên đèn buổi tối."
+    credit: "maxed. RAW, Pexels (<a href=\"https://www.pexels.com/photo/hoi-an-bridge-27278745/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cung-ram-thang-gieng-2.webp"
+    alt: "Đền chùa sáng đèn về đêm"
+    caption: "Ảnh minh hoạ: đền chùa sáng đèn về đêm."
+    credit: "Phát Trương, Pexels (<a href=\"https://www.pexels.com/photo/illuminated-asian-pagoda-at-night-festival-37832354/\">Pexels</a>)"
+    w: 1280
+    h: 721
 ---
 
 ## Cần chuẩn bị gì
+
+<figure><img src="/assets/le-hoi/cung-ram-thang-gieng-1.webp" alt="Ngôi chùa lên đèn buổi tối" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: ngôi chùa lên đèn buổi tối. · Ảnh: maxed. RAW, Pexels (<a href="https://www.pexels.com/photo/hoi-an-bridge-27278745/">Pexels</a>)</figcaption></figure>
 
 **Bạn có thể chọn buổi thuận tiện và sửa soạn mâm lễ theo nếp nhà.** Rằm tháng Giêng là ngày 15 tháng Giêng âm lịch. Nếu nhà đã có giờ cúng quen, bạn nên hỏi người thường đứng lễ.
 
@@ -56,5 +71,7 @@ Nếu đi chùa, bạn xem trước giờ lễ và chỗ đặt lễ. Khi đông
 Ở Chợ Lớn, TP.HCM, Tết Nguyên Tiêu của người Hoa có đèn lồng và múa lân, sư, rồng. Nếu muốn dự hội, bạn có thể hỏi ban tổ chức về giờ mở cửa và lối đi. Bạn có thể dự hội và cúng gia tiên vào những buổi khác nhau.
 
 ## Ý nghĩa và tên gọi
+
+<figure><img src="/assets/le-hoi/cung-ram-thang-gieng-2.webp" alt="Đền chùa sáng đèn về đêm" width="1280" height="721" loading="lazy" /><figcaption>Ảnh minh hoạ: đền chùa sáng đèn về đêm. · Ảnh: Phát Trương, Pexels (<a href="https://www.pexels.com/photo/illuminated-asian-pagoda-at-night-festival-37832354/">Pexels</a>)</figcaption></figure>
 
 **Nguyên Tiêu chỉ đêm rằm đầu tiên của năm âm lịch.** Dịp này còn gọi là lễ Thượng nguyên và mang dấu ấn văn hóa Trung Hoa. Ở Việt Nam, rằm đầu năm gắn với việc lễ Phật, cầu an và tưởng nhớ tổ tiên. Câu nói dân gian đề cao Rằm tháng Giêng cho thấy người xưa coi trọng dịp này.

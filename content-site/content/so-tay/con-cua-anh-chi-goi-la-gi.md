@@ -23,9 +23,24 @@ related:
   - cach-xung-ho-ho-hang
   - xung-ho-ben-chong-ben-vo
   - thuat-ngu-gia-pha
+images:
+  - file: "con-cua-anh-chi-goi-la-gi-1.webp"
+    alt: "Một gia đình việt chụp ảnh chung"
+    caption: "Ảnh minh hoạ: một gia đình Việt chụp ảnh chung."
+    credit: "Võ Văn Tiến, Pexels (<a href=\"https://www.pexels.com/photo/family-portrait-in-traditional-vietnamese-attire-33936291/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "con-cua-anh-chi-goi-la-gi-2.webp"
+    alt: "Bữa cơm quây quần cả nhà"
+    caption: "Ảnh minh hoạ: bữa cơm quây quần cả nhà."
+    credit: "Nam Tran, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-family-dining-celebration-35990342/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Con của anh, chị, em gọi mình là gì?
+
+<figure><img src="/assets/le-hoi/con-cua-anh-chi-goi-la-gi-1.webp" alt="Một gia đình việt chụp ảnh chung" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một gia đình Việt chụp ảnh chung. · Ảnh: Võ Văn Tiến, Pexels (<a href="https://www.pexels.com/photo/family-portrait-in-traditional-vietnamese-attire-33936291/">Pexels</a>)</figcaption></figure>
 
 <p>Mình gọi các con là <strong>cháu</strong>. Các cháu gọi mình tuỳ theo hai điều: mình là em hay anh chị của cha mẹ các cháu, và nối qua người cha hay người mẹ.</p>
 <table>
@@ -57,5 +72,7 @@ related:
 <p>Thói quen mỗi nhà, mỗi vùng có thể khác, nhất là giữa họ nội và họ ngoại hoặc khi chênh tuổi quá lớn. Khi ngoài đời gọi khác sách, hãy theo nếp của gia đình.</p>
 
 ## Để app tính giúp
+
+<figure><img src="/assets/le-hoi/con-cua-anh-chi-goi-la-gi-2.webp" alt="Bữa cơm quây quần cả nhà" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: bữa cơm quây quần cả nhà. · Ảnh: Nam Tran, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-family-dining-celebration-35990342/">Pexels</a>)</figcaption></figure>
 
 <p>Với dòng họ nhiều đời, khó nhất là nhớ ai thuộc chi trên. Trong <strong>Dòng Họ Việt</strong>, bạn chọn hai người, app cho biết hai bên gọi nhau là gì theo ba miền và chỉ ra đường đi quan hệ từng bước. Muốn kết quả đúng, hãy nhập thứ tự sinh của các con trong mỗi gia đình. Xem thêm <a href="/huong-dan/cach-xung-ho-ho-hang.html">bảng xưng hô nội ngoại</a>.</p>

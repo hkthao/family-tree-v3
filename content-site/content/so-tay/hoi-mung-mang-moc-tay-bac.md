@@ -47,9 +47,24 @@ sources:
     url: "https://skda.edu.vn/wp-content/uploads/Lu%E1%BA%ADn-v%C4%83n-Ph%E1%BA%A1m-Th%E1%BB%8B-%C4%90%C3%A0o.pdf#page=44"
   - name: "Báo Lào Cai – Nghị quyết sắp xếp địa danh năm 2025"
     url: "https://baolaocai.vn/uy-ban-thuong-vu-quoc-hoi-ban-hanh-nghi-quyet-ve-viec-sap-xep-cac-don-vi-hanh-chinh-cap-xa-cua-tinh-lao-cai-nam-2025-post403402.html"
+images:
+  - file: "hoi-mung-mang-moc-tay-bac-1.webp"
+    alt: "Vòng múa tập thể ngoài trời"
+    caption: "Ảnh minh hoạ: vòng múa tập thể ngoài trời."
+    credit: "Thái Trường Giang, Pexels (<a href=\"https://www.pexels.com/photo/traditional-dance-festival-in-kon-tum-vietnam-34517184/\">Pexels</a>)"
+    w: 1000
+    h: 731
+  - file: "hoi-mung-mang-moc-tay-bac-2.webp"
+    alt: "Các em nhỏ mặc áo chàm biểu diễn trong ngày hội"
+    caption: "Ảnh minh hoạ: các em nhỏ mặc áo chàm biểu diễn trong ngày hội."
+    credit: "Thotran ibr, Pexels (<a href=\"https://www.pexels.com/photo/group-of-women-in-blue-and-red-traditional-dress-7490587/\">Pexels</a>)"
+    w: 1280
+    h: 851
 ---
 
 ## Hội mừng măng mọc là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-mung-mang-moc-tay-bac-1.webp" alt="Vòng múa tập thể ngoài trời" width="1000" height="731" loading="lazy" /><figcaption>Ảnh minh hoạ: vòng múa tập thể ngoài trời. · Ảnh: Thái Trường Giang, Pexels (<a href="https://www.pexels.com/photo/traditional-dance-festival-in-kon-tum-vietnam-34517184/">Pexels</a>)</figcaption></figure>
 
 **Hội mừng măng mọc là một sinh hoạt theo mùa của người Khơ Mú ở Nghĩa Sơn cũ.**
 Bài này nói về lệ được ghi chép tại một cộng đồng ở Tây Bắc. Trong tư liệu địa phương, tên hội còn được ghi là pang-a-nựu-tbăn. Lúc măng non nhú lên là một dấu hiệu để bà con nghĩ đến sức sống của rừng và vụ làm ăn sắp tới.
@@ -78,6 +93,8 @@ Bà con chuẩn bị giỏ đựng củ quả và túi chứa các loại hạt 
 Ghi chép ở Nghĩa Sơn kể rằng cây móc hoặc cây chuối từng được dùng. Về sau người ta có thể dùng cây nhiều cành như đào hoặc mai để thuận việc treo đồ.
 
 ## Phần hội: Múa ống tre
+
+<figure><img src="/assets/le-hoi/hoi-mung-mang-moc-tay-bac-2.webp" alt="Các em nhỏ mặc áo chàm biểu diễn trong ngày hội" width="1280" height="851" loading="lazy" /><figcaption>Ảnh minh hoạ: các em nhỏ mặc áo chàm biểu diễn trong ngày hội. · Ảnh: Thotran ibr, Pexels (<a href="https://www.pexels.com/photo/group-of-women-in-blue-and-red-traditional-dress-7490587/">Pexels</a>)</figcaption></figure>
 
 **Múa ống là một phần nổi bật của hội.**
 Ghi chép ở Nghĩa Sơn kể rằng phần múa bắt đầu sau lễ bên cây quấn hoa. Luận văn của Phạm Thị Đào mô tả hai cách tạo nhịp trong múa ống: gõ đầu ống xuống sàn hoặc gõ hai ống vào nhau.

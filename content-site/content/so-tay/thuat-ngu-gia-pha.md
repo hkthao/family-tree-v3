@@ -23,9 +23,24 @@ related:
   - cach-lap-gia-pha-dong-ho
   - mau-so-gia-pha
   - cach-xung-ho-ho-hang
+images:
+  - file: "thuat-ngu-gia-pha-1.webp"
+    alt: "Những trang sách cổ viết tay"
+    caption: "Ảnh minh hoạ: những trang sách cổ viết tay."
+    credit: "Yerzhan Kamalov, Pexels (<a href=\"https://www.pexels.com/photo/open-books-with-arabic-and-russian-texts-12278950/\">Pexels</a>)"
+    w: 1280
+    h: 720
+  - file: "thuat-ngu-gia-pha-2.webp"
+    alt: "Một cây cổ thụ, hình ảnh quen thuộc khi nói về cội nguồn"
+    caption: "Ảnh minh hoạ: một cây cổ thụ, hình ảnh quen thuộc khi nói về cội nguồn."
+    credit: "Brett Jordan, Pexels (<a href=\"https://www.pexels.com/photo/people-gathering-under-a-tree-5357933/\">Pexels</a>)"
+    w: 1280
+    h: 916
 ---
 
 ## Các thành phần của gia phả
+
+<figure><img src="/assets/le-hoi/thuat-ngu-gia-pha-1.webp" alt="Những trang sách cổ viết tay" width="1280" height="720" loading="lazy" /><figcaption>Ảnh minh hoạ: những trang sách cổ viết tay. · Ảnh: Yerzhan Kamalov, Pexels (<a href="https://www.pexels.com/photo/open-books-with-arabic-and-russian-texts-12278950/">Pexels</a>)</figcaption></figure>
 
 <dl>
 <dt>Gia phả (tộc phả)</dt><dd>Sổ ghi chép nguồn gốc, các đời và quan hệ trong một dòng họ hay gia đình.</dd>
@@ -56,6 +71,8 @@ related:
 </dl>
 
 ## Giỗ và lễ của dòng họ
+
+<figure><img src="/assets/le-hoi/thuat-ngu-gia-pha-2.webp" alt="Một cây cổ thụ, hình ảnh quen thuộc khi nói về cội nguồn" width="1280" height="916" loading="lazy" /><figcaption>Ảnh minh hoạ: một cây cổ thụ, hình ảnh quen thuộc khi nói về cội nguồn. · Ảnh: Brett Jordan, Pexels (<a href="https://www.pexels.com/photo/people-gathering-under-a-tree-5357933/">Pexels</a>)</figcaption></figure>
 
 <dl>
 <dt>Giỗ</dt><dd>Ngày mất theo âm lịch, con cháu cúng hằng năm. Xem <a href="/huong-dan/cach-tinh-ngay-gio-am-lich.html">cách tính ngày giỗ</a>.</dd>

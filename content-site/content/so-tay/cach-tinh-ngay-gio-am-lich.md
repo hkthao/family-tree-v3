@@ -25,9 +25,24 @@ related:
   - cach-lap-gia-pha-dong-ho
   - chap-ho-tao-mo-gio-to
   - thuat-ngu-gia-pha
+images:
+  - file: "cach-tinh-ngay-gio-am-lich-1.webp"
+    alt: "Trăng tròn trên nền trời đêm"
+    caption: "Ảnh minh hoạ: trăng tròn trên nền trời đêm."
+    credit: "Nikola Tomašić, Pexels (<a href=\"https://www.pexels.com/photo/stunning-full-moon-against-night-sky-33364223/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cach-tinh-ngay-gio-am-lich-2.webp"
+    alt: "Các pha của mặt trăng"
+    caption: "Ảnh minh hoạ: các pha của mặt trăng."
+    credit: "Astrofotos PB, Pexels (<a href=\"https://www.pexels.com/photo/moon-phases-against-a-black-background-12170237/\">Pexels</a>)"
+    w: 1280
+    h: 721
 ---
 
 ## Các mốc giỗ sau khi mất
+
+<figure><img src="/assets/le-hoi/cach-tinh-ngay-gio-am-lich-1.webp" alt="Trăng tròn trên nền trời đêm" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: trăng tròn trên nền trời đêm. · Ảnh: Nikola Tomašić, Pexels (<a href="https://www.pexels.com/photo/stunning-full-moon-against-night-sky-33364223/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Theo cách gọi phổ biến, sau ngày mất có các mốc:</strong> cúng 49 ngày và 100 ngày, <em>giỗ đầu</em> (tiểu tường) khi tròn một năm, <em>giỗ hết</em> (đại tường) khi tròn hai năm, rồi lễ mãn tang (đạm tế). Sau đó mỗi năm giỗ vào đúng ngày mất âm lịch.</p>
 <p>Nhiều gia đình tính các mốc này theo tháng (khoảng 13, 25 và 27 tháng) thay vì theo năm tròn. Cách làm khác nhau theo vùng, nên hãy hỏi người lớn tuổi trong họ và chọn một cách thống nhất cho cả dòng họ.</p>
@@ -45,6 +60,8 @@ related:
 <p><strong>Lịch âm có tháng đủ (30 ngày) và tháng thiếu (29 ngày).</strong> Nếu ngày mất là 30 mà năm nay tháng đó thiếu, thường cúng vào ngày 29 (ngày cuối tháng). Đây là điểm dễ nhầm nhất khi tự tra lịch, nên các phần mềm nhắc giỗ cần xử lý sẵn.</p>
 
 ## Chuẩn bị và thời điểm cúng
+
+<figure><img src="/assets/le-hoi/cach-tinh-ngay-gio-am-lich-2.webp" alt="Các pha của mặt trăng" width="1280" height="721" loading="lazy" /><figcaption>Ảnh minh hoạ: các pha của mặt trăng. · Ảnh: Astrofotos PB, Pexels (<a href="https://www.pexels.com/photo/moon-phases-against-a-black-background-12170237/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Giỗ chính được cúng vào ngày mất âm lịch.</strong> Nhiều nơi làm lễ vào chiều hôm trước (thường gọi là cúng tiên thường) rồi lễ chính ngày giỗ; con cháu ở xa có thể về sớm hơn. Điều quan trọng là cả họ cùng biết đúng ngày, nên hãy ghi giỗ của từng người vào gia phả và đặt nhắc trước một tuần.</p>
 

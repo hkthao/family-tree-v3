@@ -35,9 +35,24 @@ faq:
     q: Có thể dùng chung khăn lau bàn thờ Thần Tài với các đồ dùng khác không?
 related: []
 sources: []
+images:
+  - file: "tho-than-tai-ong-dia-1.webp"
+    alt: "Bàn thờ với hoa quả và đồ cúng"
+    caption: "Ảnh minh hoạ: bàn thờ với hoa quả và đồ cúng."
+    credit: "Ama Journey, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-garden-shrine-with-decor-34744661/\">Pexels</a>)"
+    w: 1000
+    h: 673
+  - file: "tho-than-tai-ong-dia-2.webp"
+    alt: "Một người ngồi khấn trước ban thờ"
+    caption: "Ảnh minh hoạ: một người ngồi khấn trước ban thờ."
+    credit: "Quang Nguyen Vinh, Pexels (<a href=\"https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/tho-than-tai-ong-dia-1.webp" alt="Bàn thờ với hoa quả và đồ cúng" width="1000" height="673" loading="lazy" /><figcaption>Ảnh minh hoạ: bàn thờ với hoa quả và đồ cúng. · Ảnh: Ama Journey, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-garden-shrine-with-decor-34744661/">Pexels</a>)</figcaption></figure>
 
 Thờ Thần Tài và Ông Địa (Thổ Địa) là tín ngưỡng nhằm cầu mong vượng khí, công việc làm ăn phát đạt và bảo hộ gia trạch. Trong quan niệm dân gian, Thần Tài là vị thần cai quản tiền bạc, mang lại khách hàng và tài lộc. Ông Địa là thần bảo hộ đất đai, xua đuổi điềm xấu. Việc thờ chung hai vị thần này thể hiện triết lý "Đất sinh ngọc tốt, Vàng ròng từ đất mà ra", gắn kết sự ổn định của đất đai, nhà cửa với sự hưng vượng của tài chính.
 
@@ -86,6 +101,8 @@ Nam mô A Di Đà Phật! (3 lần)
 - Kiêng kỵ (theo quan niệm dân gian): Không đặt bàn thờ dưới gầm cầu thang, gần nhà vệ sinh, nhà bếp hay những nơi ẩm thấp. Không để vật nuôi (chó, mèo) chạy qua lại quấy phá khu vực thờ. Không dùng hoa giả, trái cây nhựa. Đặc biệt kiêng xê dịch bát hương trong quá trình lau dọn vì dân gian tin rằng "động bát hương" sẽ làm tiêu tán tài lộc.
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/tho-than-tai-ong-dia-2.webp" alt="Một người ngồi khấn trước ban thờ" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: một người ngồi khấn trước ban thờ. · Ảnh: Quang Nguyen Vinh, Pexels (<a href="https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/">Pexels</a>)</figcaption></figure>
 
 - Miền Nam: Tín ngưỡng thờ Thần Tài – Ông Địa cực kỳ phổ biến trong đời sống hàng ngày ở hầu hết mọi gia đình, dù có làm kinh doanh hay không. Người Nam Bộ có đặc trưng cúng Ông Địa bằng cà phê đen, thuốc lá, chuối xiêm. Vào ngày vía Thần Tài (mùng 10 âm lịch), cá lóc nướng trui (để nguyên vảy, không cắt đuôi) là mâm cúng bắt buộc không thể thiếu.  
 - Miền Bắc &amp; Miền Trung: Trước đây phong tục này ít xuất hiện trong hộ gia đình, chủ yếu được các hộ kinh doanh, công ty buôn bán lập bàn thờ. Ngày nay tín ngưỡng này phổ biến hơn. Mâm cúng thường mang nét truyền thống Bắc bộ (giò chả, gà luộc, xôi gấc), hiếm khi sử dụng cá lóc nướng trui hay cà phê đen, thuốc lá như trong Nam.

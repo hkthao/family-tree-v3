@@ -40,9 +40,24 @@ sources:
   - name: "Dân trí, phiên chợ mùng 1 Tết và hồ sơ đề nghị ghi danh"
     url: "https://dantri.com.vn/du-lich/phien-cho-chi-hop-mung-1-tet-duoc-de-nghi-ghi-danh-di-san-co-gi-doc-dao-20260604225945299.htm"
 reliability: 4
+images:
+  - file: "hoi-cho-go-1.webp"
+    alt: "Chợ hoa và đồ trang trí ngày tết"
+    caption: "Ảnh minh hoạ: chợ hoa và đồ trang trí ngày Tết."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/view-of-colorful-decorations-at-a-market-in-vietnam-25949482/\">Pexels</a>)"
+    w: 900
+    h: 600
+  - file: "hoi-cho-go-2.webp"
+    alt: "Những gian hàng ngày tết"
+    caption: "Ảnh minh hoạ: những gian hàng ngày Tết."
+    credit: "Ama Journey, Pexels (<a href=\"https://www.pexels.com/photo/lively-street-market-with-red-decorations-in-vietnam-36399895/\">Pexels</a>)"
+    w: 1000
+    h: 676
 ---
 
 ## Hội chợ Gò là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-cho-go-1.webp" alt="Chợ hoa và đồ trang trí ngày tết" width="900" height="600" loading="lazy" /><figcaption>Ảnh minh hoạ: chợ hoa và đồ trang trí ngày Tết. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/view-of-colorful-decorations-at-a-market-in-vietnam-25949482/">Pexels</a>)</figcaption></figure>
 
 **Chợ Gò là cuộc hẹn sáng đầu năm của người dân Tuy Phước.**
 
@@ -67,6 +82,8 @@ Tương truyền, vùng Trường Úc từng là nơi quân Tây Sơn đóng qu�
 Chợ Gò xoay quanh các cuộc gặp và lời cầu chúc đầu xuân. Ghi nhận về kỳ hội năm 2026 cho thấy người bán chia trầu và cau thành từng phần nhỏ. Có người mua thêm chút gạo hoặc muối để gửi gắm ước mong cả nhà đủ ăn, thuận hòa. Trong phóng sự của Nhân Dân, một người đi chợ kể rằng chị mua gạo để cầu no đủ và chọn muối với mong ước gia đình đầm ấm.
 
 ## Phần hội: Hô bài chòi
+
+<figure><img src="/assets/le-hoi/hoi-cho-go-2.webp" alt="Những gian hàng ngày tết" width="1000" height="676" loading="lazy" /><figcaption>Ảnh minh hoạ: những gian hàng ngày Tết. · Ảnh: Ama Journey, Pexels (<a href="https://www.pexels.com/photo/lively-street-market-with-red-decorations-in-vietnam-36399895/">Pexels</a>)</figcaption></figure>
 
 **Từ chỗ bán trầu cau, bạn có thể sang nghe hô bài chòi.**
 

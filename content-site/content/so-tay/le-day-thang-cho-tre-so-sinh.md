@@ -36,9 +36,24 @@ faq:
     q: Có thể cúng đầy tháng bằng đồ chay được không?
 related: []
 sources: []
+images:
+  - file: "le-day-thang-cho-tre-so-sinh-1.webp"
+    alt: "Em bé sơ sinh nằm ngủ"
+    caption: "Ảnh minh hoạ: em bé sơ sinh nằm ngủ."
+    credit: "Foden Nguyen, Pexels (<a href=\"https://www.pexels.com/photo/adorable-newborn-with-vietnamese-flag-sleeping-peacefully-34889328/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "le-day-thang-cho-tre-so-sinh-2.webp"
+    alt: "Em bé mặc áo đỏ dịp tết"
+    caption: "Ảnh minh hoạ: em bé mặc áo đỏ dịp Tết."
+    credit: "Q. Hưng Phạm, Pexels (<a href=\"https://www.pexels.com/photo/cute-baby-in-traditional-vietnamese-outfit-36284473/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/le-day-thang-cho-tre-so-sinh-1.webp" alt="Em bé sơ sinh nằm ngủ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: em bé sơ sinh nằm ngủ. · Ảnh: Foden Nguyen, Pexels (<a href="https://www.pexels.com/photo/adorable-newborn-with-vietnamese-flag-sleeping-peacefully-34889328/">Pexels</a>)</figcaption></figure>
 
 Theo tín ngưỡng dân gian Việt Nam, mỗi đứa trẻ sinh ra đều do 12 bà Mụ (Thập nhị Tiên nương) luân phiên nặn ra các bộ phận cơ thể và 3 Đức ông (hoặc Bà Chúa Đầu thai) truyền sinh khí. Khi trẻ tròn một tháng tuổi, gia đình tổ chức lễ cúng để tạ ơn các vị thần linh đã che chở cho "mẹ tròn con vuông" trong thời gian ở cữ khó khăn nhất, đồng thời cầu mong các ngài tiếp tục ban phước để đứa trẻ hay ăn chóng lớn, khỏe mạnh, thông minh. Đây cũng là dịp để gia đình chính thức thông báo sự hiện diện của em bé với cộng đồng, họ hàng.
 
@@ -90,6 +105,8 @@ Nam mô A Di Đà Phật! (3 lần)
 - Kiêng kỵ (theo quan niệm dân gian): Trong ngày lễ, tránh nói những lời xui xẻo, điềm gở hoặc chê bai ngoại hình của em bé (dân gian thường khen tránh đi là "trộm vía bé kháu khỉnh" thay vì khen trực diện để tránh làm các bà Mụ phật ý). Không nên cãi vã, to tiếng trong nhà.
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/le-day-thang-cho-tre-so-sinh-2.webp" alt="Em bé mặc áo đỏ dịp tết" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: em bé mặc áo đỏ dịp Tết. · Ảnh: Q. Hưng Phạm, Pexels (<a href="https://www.pexels.com/photo/cute-baby-in-traditional-vietnamese-outfit-36284473/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Lễ vật thường chuộng chè hoa cau. Mâm cúng bày biện trang trọng, thường cúng chung với bàn thờ gia tiên.  
 - Miền Trung: Thường cúng chè đậu xanh đánh. Mâm cúng có thêm các món đặc sản địa phương.  

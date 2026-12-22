@@ -35,9 +35,24 @@ faq:
     q: Hầu đồng là gì?
 related: []
 sources: []
+images:
+  - file: "tin-nguong-tho-mau-1.webp"
+    alt: "Hương khói nghi ngút trong đền"
+    caption: "Ảnh minh hoạ: hương khói nghi ngút trong đền."
+    credit: "Dmax Tran, Pexels (<a href=\"https://www.pexels.com/photo/man-preparing-food-in-a-restaurant-7896107/\">Pexels</a>)"
+    w: 1280
+    h: 961
+  - file: "tin-nguong-tho-mau-2.webp"
+    alt: "Những bát hương trong đền"
+    caption: "Ảnh minh hoạ: những bát hương trong đền."
+    credit: "Dương Nhân, Pexels (<a href=\"https://www.pexels.com/photo/people-celebrating-lunar-new-year-3626480/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/tin-nguong-tho-mau-1.webp" alt="Hương khói nghi ngút trong đền" width="1280" height="961" loading="lazy" /><figcaption>Ảnh minh hoạ: hương khói nghi ngút trong đền. · Ảnh: Dmax Tran, Pexels (<a href="https://www.pexels.com/photo/man-preparing-food-in-a-restaurant-7896107/">Pexels</a>)</figcaption></figure>
 
 Tín ngưỡng thờ Mẫu (Đạo Mẫu) là di sản văn hóa phi vật thể đại diện của nhân loại được UNESCO công nhận. Tín ngưỡng này hướng tới cuộc sống thực tại với mong cầu về sức khỏe, tài lộc và may mắn. Khác với nhiều hệ tư tưởng hướng về thế giới sau khi chết, Đạo Mẫu trân trọng hình tượng người phụ nữ, đề cao lòng yêu nước (rất nhiều vị thần trong Đạo Mẫu là các anh hùng dân tộc có công đánh giặc, cứu dân), đồng thời gắn kết cộng đồng mạnh mẽ thông qua các nghi lễ hội hè sôi động.
 
@@ -91,6 +106,8 @@ Nam mô A Di Đà Phật! (3 lần)
 - Kiêng kỵ (theo quan niệm dân gian): Không vứt rác, nói tục chửi bậy nơi thiêng liêng; không tùy tiện chạm vào tượng, pháp khí. Đặc biệt, Giáo hội Phật giáo Việt Nam khuyến cáo người dân không nên nhầm lẫn các nghi thức Đạo Mẫu (như hầu đồng) với giáo lý của đạo Phật dù hai hệ thống này thường được phối thờ tại các ngôi chùa (theo kiến trúc "Tiền Phật Hậu Mẫu").
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/tin-nguong-tho-mau-2.webp" alt="Những bát hương trong đền" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: những bát hương trong đền. · Ảnh: Dương Nhân, Pexels (<a href="https://www.pexels.com/photo/people-celebrating-lunar-new-year-3626480/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Là cái nôi của tín ngưỡng với hệ thống thần điện Tam Phủ/Tứ Phủ vô cùng phức tạp, quy củ (tiêu biểu như Phủ Dầy, Đền Sòng, Phủ Tây Hồ). Thực hành nghi lễ Hầu đồng (Lên đồng) rất phổ biến, kết hợp nghệ thuật hát văn, múa thiêng lộng lẫy và trang phục cầu kỳ.  
 - Miền Trung: Thờ Mẫu mang đậm dấu ấn giao thoa văn hóa Việt - Chăm. Vị Thánh Mẫu tối cao ở đây thường là Thánh Mẫu Thiên Y A Na (Pô Nagar). Nghi lễ có sự kết hợp của múa bóng, múa dâng bông rộn ràng.  

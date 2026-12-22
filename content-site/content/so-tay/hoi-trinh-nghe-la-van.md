@@ -42,9 +42,24 @@ sources:
   - name: "VietnamPlus, Hội đền La Vân"
     url: "https://www.vietnamplus.vn/hoi-den-la-van-soi-day-ket-noi-truyen-thong-va-suc-song-cong-dong-post1106824.vnp"
 reliability: 4
+images:
+  - file: "hoi-trinh-nghe-la-van-1.webp"
+    alt: "Cấy lúa trên cánh đồng"
+    caption: "Ảnh minh hoạ: cấy lúa trên cánh đồng."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/farmers-tending-rice-fields-under-evening-sky-32954665/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "hoi-trinh-nghe-la-van-2.webp"
+    alt: "Đoàn rước trong ngày hội làng"
+    caption: "Ảnh minh hoạ: đoàn rước trong ngày hội làng."
+    credit: "Vy Van Bui, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-traditional-vietnamese-ceremony-in-thu-n-an-35444191/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Hội trình nghề La Vân là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-trinh-nghe-la-van-1.webp" alt="Cấy lúa trên cánh đồng" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: cấy lúa trên cánh đồng. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/farmers-tending-rice-fields-under-evening-sky-32954665/">Pexels</a>)</figcaption></figure>
 
 **Trình nghề là cách người La Vân đưa những việc thường ngày vào ngày hội.**
 
@@ -69,6 +84,8 @@ Theo một tích được Báo Thái Bình ghi lại, Quốc sư Nguyễn Minh K
 Bài tường thuật về hội đền mô tả việc tế lễ vào buổi sáng, các hoạt động vui hội vào buổi chiều. Đến dịp đông khách, bạn có thể hỏi người hướng dẫn xem đoàn rước tập trung ở đâu rồi đứng dạt về bên đường. Phần nghi lễ riêng của buổi trình nghề đầu xuân cần xem thông báo tại đình.
 
 ## Phần hội: Trò tứ dân
+
+<figure><img src="/assets/le-hoi/hoi-trinh-nghe-la-van-2.webp" alt="Đoàn rước trong ngày hội làng" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: đoàn rước trong ngày hội làng. · Ảnh: Vy Van Bui, Pexels (<a href="https://www.pexels.com/photo/vibrant-traditional-vietnamese-ceremony-in-thu-n-an-35444191/">Pexels</a>)</figcaption></figure>
 
 **Bốn lớp vai kể chuyện học và làm nghề bằng diễn xướng.**
 

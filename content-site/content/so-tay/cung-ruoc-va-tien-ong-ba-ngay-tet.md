@@ -33,9 +33,24 @@ sources:
     url: https://amlichvietnam.vn/kien-thuc/tu-vi/tu-vi-thang-duong-lich-va-am-lich-2027
   - name: Công an Thanh Hóa, Khuyến cáo phòng cháy khi thắp hương và đốt vàng mã
     url: https://conganthanhhoa.gov.vn/pccc-va-cnch/hoat-dong-pccc-va-cnch/tuyen-truyen-huong-dan-pccc-va-cnch/khuyen-cao-cac-bien-phap-pccc-doi-voi-cac-noi-thap-huong-tho-cung-den-chua.html
+images:
+  - file: "cung-ruoc-va-tien-ong-ba-ngay-tet-1.webp"
+    alt: "Bàn thờ ngày tết với hoa tươi và mâm lễ"
+    caption: "Ảnh minh hoạ: bàn thờ ngày Tết với hoa tươi và mâm lễ."
+    credit: "Lylah To, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-new-year-celebration-scene-30526344/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cung-ruoc-va-tien-ong-ba-ngay-tet-2.webp"
+    alt: "Mâm cơm cúng ngày tết"
+    caption: "Ảnh minh hoạ: mâm cơm cúng ngày Tết."
+    credit: "Nguyen Truong Khang, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-tet-celebration-feast-36126353/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Cần chuẩn bị gì
+
+<figure><img src="/assets/le-hoi/cung-ruoc-va-tien-ong-ba-ngay-tet-1.webp" alt="Bàn thờ ngày tết với hoa tươi và mâm lễ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: bàn thờ ngày Tết với hoa tươi và mâm lễ. · Ảnh: Lylah To, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-new-year-celebration-scene-30526344/">Pexels</a>)</figcaption></figure>
 
 **Bạn có thể hẹn ngày rước, ngày tiễn và chuẩn bị mâm cơm vừa sức.** Nếu nhà quen rước vào “30 Tết”, bạn xem tháng Chạp năm ấy có đủ ngày không. Dịp Tết Đinh Mùi, ngày cuối năm Bính Ngọ là 29 tháng Chạp, tức 5/2/2027. Hôm sau, 6/2/2027, là mùng 1 tháng Giêng.
 
@@ -59,5 +74,7 @@ Bạn có thể rủ người nhà về vào trưa hoặc chiều cuối năm v�
 Có nhà dùng chung mâm tất niên để thưa lời mời ông bà, có nhà bày riêng. Nếu nhà cũng cúng giao thừa, bạn có thể phân công người chuẩn bị lễ lúc chuyển năm. Khi có người mới về làm dâu, làm rể hoặc trẻ lần đầu dự lễ, bạn có thể kể về bữa rước và bữa tiễn rồi mời họ phụ bưng mâm hoặc rót trà.
 
 ## Ý nghĩa và tên gọi
+
+<figure><img src="/assets/le-hoi/cung-ruoc-va-tien-ong-ba-ngay-tet-2.webp" alt="Mâm cơm cúng ngày tết" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: mâm cơm cúng ngày Tết. · Ảnh: Nguyen Truong Khang, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-tet-celebration-feast-36126353/">Pexels</a>)</figcaption></figure>
 
 **Bữa rước và bữa tiễn là dịp để con cháu tưởng nhớ tổ tiên trong những ngày sum họp.** Các ghi chép về Nam Bộ thường gọi mâm cơm cuối năm là lễ rước ông bà. Lễ tiễn còn gọi là hóa vàng, tên được ghi nhận ở Hà Nội và TP.HCM. Tên gọi và ngày làm lễ có thể khác giữa các nhà cùng vùng.

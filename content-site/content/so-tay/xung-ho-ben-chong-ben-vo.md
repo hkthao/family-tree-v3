@@ -23,9 +23,24 @@ related:
   - cach-xung-ho-ho-hang
   - con-cua-anh-chi-goi-la-gi
   - thuat-ngu-gia-pha
+images:
+  - file: "xung-ho-ben-chong-ben-vo-1.webp"
+    alt: "Hai họ gặp nhau trong lễ cưới"
+    caption: "Ảnh minh hoạ: hai họ gặp nhau trong lễ cưới."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/stylish-asian-bride-at-table-with-guests-on-wedding-day-5542262/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "xung-ho-ben-chong-ben-vo-2.webp"
+    alt: "Nghi lễ trong ngày cưới"
+    caption: "Ảnh minh hoạ: nghi lễ trong ngày cưới."
+    credit: "Sóc Năng Động, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-wedding-ceremony-celebration-32322729/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Dâu, rể gọi người nhà chồng, nhà vợ
+
+<figure><img src="/assets/le-hoi/xung-ho-ben-chong-ben-vo-1.webp" alt="Hai họ gặp nhau trong lễ cưới" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: hai họ gặp nhau trong lễ cưới. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/stylish-asian-bride-at-table-with-guests-on-wedding-day-5542262/">Pexels</a>)</figcaption></figure>
 
 <table>
 <thead><tr><th>Người đó là</th><th>Khi nói chuyện</th><th>Khi giới thiệu</th></tr></thead>
@@ -63,5 +78,7 @@ related:
 </dl>
 
 ## Để app tính giúp
+
+<figure><img src="/assets/le-hoi/xung-ho-ben-chong-ben-vo-2.webp" alt="Nghi lễ trong ngày cưới" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: nghi lễ trong ngày cưới. · Ảnh: Sóc Năng Động, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-wedding-ceremony-celebration-32322729/">Pexels</a>)</figcaption></figure>
 
 <p>Trong <strong>Dòng Họ Việt</strong>, khi gia phả đã ghi vợ chồng, bạn chọn hai người là thấy cách gọi, kể cả dâu, rể, kèm đường đi quan hệ từng bước. Xem thêm <a href="/huong-dan/con-cua-anh-chi-goi-la-gi.html">cách tính vai vế theo chi</a>.</p>

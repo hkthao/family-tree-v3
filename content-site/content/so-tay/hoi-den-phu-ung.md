@@ -40,9 +40,24 @@ sources:
   - name: "Trung tâm Thông tin du lịch, Độc đáo Lễ hội đền Phù Ủng"
     url: "https://www.dulichvn.org.vn/index.php/item/doc-dao-le-hoi-den-phu-ung-hung-yen-36961"
 reliability: 4
+images:
+  - file: "hoi-den-phu-ung-1.webp"
+    alt: "Đoàn rước kiệu trong một ngày hội đền ở miền bắc"
+    caption: "Ảnh minh hoạ: đoàn rước kiệu trong một ngày hội đền ở miền Bắc."
+    credit: "Vietnam  Hidden Light, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-festival-procession-in-l-ng-s-n-vietnam-32751042/\">Pexels</a>)"
+    w: 1280
+    h: 830
+  - file: "hoi-den-phu-ung-2.webp"
+    alt: "Sân đền đông người dự hội"
+    caption: "Ảnh minh hoạ: sân đền đông người dự hội."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-festival-celebration-in-traditional-asian-temple-31543753/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Hội đền Phù Ủng là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-den-phu-ung-1.webp" alt="Đoàn rước kiệu trong một ngày hội đền ở miền bắc" width="1280" height="830" loading="lazy" /><figcaption>Ảnh minh hoạ: đoàn rước kiệu trong một ngày hội đền ở miền Bắc. · Ảnh: Vietnam  Hidden Light, Pexels (<a href="https://www.pexels.com/photo/vibrant-festival-procession-in-l-ng-s-n-vietnam-32751042/">Pexels</a>)</figcaption></figure>
 
 **Hội Phù Ủng đưa người dự về quê của tướng Phạm Ngũ Lão.**
 
@@ -71,6 +86,8 @@ Tương truyền, ông đang ngồi đan sọt và mải suy nghĩ khi đoàn c�
 Nếu bạn muốn theo dõi cả đoàn, hãy tìm một điểm trên lộ trình đã được công bố.
 
 ## Phần hội: Vật cù
+
+<figure><img src="/assets/le-hoi/hoi-den-phu-ung-2.webp" alt="Sân đền đông người dự hội" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: sân đền đông người dự hội. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/vibrant-festival-celebration-in-traditional-asian-temple-31543753/">Pexels</a>)</figcaption></figure>
 
 **Vật cù là một trò gắn với ký ức rèn luyện sức khỏe ở làng.**
 

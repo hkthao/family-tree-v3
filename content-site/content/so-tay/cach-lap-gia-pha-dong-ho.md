@@ -24,9 +24,24 @@ related:
   - cach-tinh-ngay-gio-am-lich
   - thuat-ngu-gia-pha
   - mau-so-gia-pha
+images:
+  - file: "cach-lap-gia-pha-dong-ho-1.webp"
+    alt: "Xem lại những tấm ảnh cũ của gia đình"
+    caption: "Ảnh minh hoạ: xem lại những tấm ảnh cũ của gia đình."
+    credit: "cottonbro studio, Pexels (<a href=\"https://www.pexels.com/photo/person-holding-baby-pictures-8848784/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cach-lap-gia-pha-dong-ho-2.webp"
+    alt: "Một cuốn album ảnh gia đình cũ"
+    caption: "Ảnh minh hoạ: một cuốn album ảnh gia đình cũ."
+    credit: "Thiago José Amaral, Pexels (<a href=\"https://www.pexels.com/photo/old-pictures-on-photo-album-6274899/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Bước 1. Xác định phạm vi và thuỷ tổ
+
+<figure><img src="/assets/le-hoi/cach-lap-gia-pha-dong-ho-1.webp" alt="Xem lại những tấm ảnh cũ của gia đình" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: xem lại những tấm ảnh cũ của gia đình. · Ảnh: cottonbro studio, Pexels (<a href="https://www.pexels.com/photo/person-holding-baby-pictures-8848784/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Thuỷ tổ là người xa nhất mà dòng họ còn biết rõ tên và con cháu, được tính là Đời 1.</strong> Hãy hỏi người cao tuổi trong họ, xem nhà thờ họ, bia mộ, sắc phong hay gia phả cũ để chốt thuỷ tổ. Nếu dòng họ lớn, nên bắt đầu từ <em>một chi</em> (nhánh) rồi nối dần, thay vì cố ghi cả họ ngay từ đầu.</p>
 <p>Một dòng họ có thể có nhiều thuỷ tổ nếu nhiều chi tách lập từ lâu và chưa nối được với nhau; khi tìm thêm tư liệu thì nối lại sau.</p>
@@ -66,6 +81,8 @@ related:
 </ul>
 
 ## Bước 6. Trình bày: phả hệ, phả đồ và sổ gia phả
+
+<figure><img src="/assets/le-hoi/cach-lap-gia-pha-dong-ho-2.webp" alt="Một cuốn album ảnh gia đình cũ" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một cuốn album ảnh gia đình cũ. · Ảnh: Thiago José Amaral, Pexels (<a href="https://www.pexels.com/photo/old-pictures-on-photo-album-6274899/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Có ba cách trình bày phổ biến:</strong> <em>phả hệ</em> (danh sách theo đời), <em>phả đồ</em> (sơ đồ cây các đời) và <em>sổ gia phả</em> (cuốn sách có lời nói đầu, phả ký, phả hệ, phả đồ, ngoại phả). Xem thêm <a href="/huong-dan/mau-so-gia-pha.html">mẫu sổ gia phả</a> và <a href="/huong-dan/thuat-ngu-gia-pha.html">giải nghĩa thuật ngữ gia phả</a>.</p>
 

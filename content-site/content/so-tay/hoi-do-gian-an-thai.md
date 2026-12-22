@@ -44,9 +44,24 @@ sources:
   - name: "Văn Nghệ Gia Lai, Tính cộng đồng trong lễ hội Đổ Giàn An Thái"
     url: "https://vannghegialai.vn/tinh-cong-dong-trong-le-hoi-do-gian-an-thai-net-van-hoa-can-bao-ton-phat-huy/"
 reliability: 3
+images:
+  - file: "hoi-do-gian-an-thai-1.webp"
+    alt: "Mâm lễ vật bày trong đền"
+    caption: "Ảnh minh hoạ: mâm lễ vật bày trong đền."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/traditional-ceremony-in-asian-temple-setting-36873548/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "hoi-do-gian-an-thai-2.webp"
+    alt: "Mâm hoa quả dâng cúng"
+    caption: "Ảnh minh hoạ: mâm hoa quả dâng cúng."
+    credit: "Lylah To, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-new-year-celebration-scene-30526344/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Hội Đổ Giàn An Thái là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-do-gian-an-thai-1.webp" alt="Mâm lễ vật bày trong đền" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: mâm lễ vật bày trong đền. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/traditional-ceremony-in-asian-temple-setting-36873548/">Pexels</a>)</figcaption></figure>
 
 **Hội Đổ Giàn là kỳ hội xưa kết hợp lễ cầu siêu với sinh hoạt của các võ đường.**
 Tư liệu về An Thái ghi nhận sự tham gia của cả cộng đồng người Hoa và người Việt trong kỳ lễ tháng Bảy. Cuộc tranh lộc ở giàn thu hút người học võ, còn hát bội và các đoàn rước đem dân làng ra gặp nhau ở không gian chung.
@@ -75,6 +90,8 @@ Tư liệu về lần tái hiện năm 2005 ghi nhận các đoàn rước và n
 Các tài liệu còn nhắc đến những cộ đất được chưng bày và đoàn múa lân trong dịp lễ. Nếu địa phương công bố chương trình phục dựng, bạn có thể đối chiếu các tên nghi thức để nhận ra hoạt động nào được đưa trở lại.
 
 ## Phần hội: Tranh lộc trên giàn
+
+<figure><img src="/assets/le-hoi/hoi-do-gian-an-thai-2.webp" alt="Mâm hoa quả dâng cúng" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: mâm hoa quả dâng cúng. · Ảnh: Lylah To, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-new-year-celebration-scene-30526344/">Pexels</a>)</figcaption></figure>
 
 **Cuộc tranh lộc ở giàn đã để lại dấu ấn đậm trong lời kể.**
 Tư liệu về hội xưa nhắc một giàn bày lễ vật, nơi người của các võ đường tìm cách giành phần lộc. Bài viết trên Thanh Niên ghi ký ức về những đoàn võ từ nhiều vùng tới dự. Với người xem thời đó, cuộc hội cũng là dịp gặp các môn phái ngoài làng.

@@ -21,9 +21,24 @@ faq:
     q: Mâm cỗ trông trăng bày ngoài sân cúng ai?
 related: []
 sources: []
+images:
+  - file: "tet-trung-thu-1.webp"
+    alt: "Đèn ông sao trung thu"
+    caption: "Ảnh minh hoạ: đèn ông sao Trung thu."
+    credit: "Sóc Năng Động, Pexels (<a href=\"https://www.pexels.com/photo/colorful-t-t-trung-thu-lantern-for-mid-autumn-festival-33896636/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "tet-trung-thu-2.webp"
+    alt: "Những chiếc đèn lồng trung thu"
+    caption: "Ảnh minh hoạ: những chiếc đèn lồng Trung thu."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/colorful-vietnamese-mid-autumn-festival-decorations-27551123/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/tet-trung-thu-1.webp" alt="Đèn ông sao trung thu" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: đèn ông sao Trung thu. · Ảnh: Sóc Năng Động, Pexels (<a href="https://www.pexels.com/photo/colorful-t-t-trung-thu-lantern-for-mid-autumn-festival-33896636/">Pexels</a>)</figcaption></figure>
 
 Tết Trung Thu (còn gọi là Tết Đoàn viên, Tết Thiếu nhi) mang ý nghĩa đặc biệt về sự sum vầy và lòng biết ơn. Rằm tháng Tám là thời điểm trăng tròn và sáng nhất trong năm, biểu tượng cho sự viên mãn, sung túc của gia đạo. Theo truyền thống nông nghiệp lúa nước, đây còn là dịp để người nông dân ngắm trăng tiên đoán thời tiết, mùa màng và tạ ơn đất trời, tổ tiên sau khi thu hoạch vụ mùa.
 
@@ -70,6 +85,8 @@ Nam mô A Di Đà Phật! (3 lần)
 - Kiêng kỵ (theo quan niệm dân gian): Tuyệt đối tránh cãi vã, nói lời xui xẻo hay to tiếng làm mất hòa khí trong ngày "Đoàn viên"; khi cúng bái kiêng để tóc bù xù che trán vì dân gian cho rằng trán là nơi thu hút sinh khí.
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/tet-trung-thu-2.webp" alt="Những chiếc đèn lồng trung thu" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: những chiếc đèn lồng Trung thu. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/colorful-vietnamese-mid-autumn-festival-decorations-27551123/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Mâm cỗ thưởng trăng được bày biện rất cầu kỳ, tinh tế với điểm nhấn là chú chó làm từ múi bưởi, hồng ngâm, cốm Vòng và bánh nướng, bánh dẻo nhân thập cẩm truyền thống. Không khí thiên về sự nhẹ nhàng, gia đình quây quần.  
 - Miền Trung: Các hoạt động rước đèn và múa lân sư rồng diễn ra rầm rộ. Đặc biệt tại các đô thị cổ như Hội An, người dân và du khách thường thắp sáng lồng đèn khắp phố phường và tổ chức thả hoa đăng trên sông để cầu an.  

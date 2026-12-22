@@ -44,9 +44,24 @@ sources:
     url: "https://tamthanh.langson.gov.vn/upload/105841/20251216/KH_mung_Dang__mung_xuan_616ab.pdf#page=5"
   - name: "Báo Lạng Sơn, đăng lại trên cổng thành phố – Hội đền Vua Lê năm 2024"
     url: "https://thanhpho.langson.gov.vn/thong-tin-theo-linh-vuc/van-hoa-xa-hoi/khai-mac-le-hoi-den-vua-le-xa-hoang-dong-thanh-pho-lang-son.html"
+images:
+  - file: "le-hoi-den-vua-le-1.webp"
+    alt: "Một ngôi chùa đền ở việt nam"
+    caption: "Ảnh minh hoạ: một ngôi chùa đền ở Việt Nam."
+    credit: "Loifotos, Pexels (<a href=\"https://www.pexels.com/photo/brown-and-black-pagoda-2853964/\">Pexels</a>)"
+    w: 1000
+    h: 667
+  - file: "le-hoi-den-vua-le-2.webp"
+    alt: "Ban thờ trong đền"
+    caption: "Ảnh minh hoạ: ban thờ trong đền."
+    credit: "Duong Nguyen, Pexels (<a href=\"https://www.pexels.com/photo/buddhist-statues-and-offerings-at-nom-pagoda-37666969/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Lễ hội đền Vua Lê là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/le-hoi-den-vua-le-1.webp" alt="Một ngôi chùa đền ở việt nam" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: một ngôi chùa đền ở Việt Nam. · Ảnh: Loifotos, Pexels (<a href="https://www.pexels.com/photo/brown-and-black-pagoda-2853964/">Pexels</a>)</figcaption></figure>
 
 **Người dân về đền để tưởng nhớ Lê Lợi và gặp gỡ nhau đầu năm.**
 Lê Lợi lãnh đạo cuộc khởi nghĩa Lam Sơn, sau đó lên ngôi, mở đầu triều Lê sơ. Ở Hoàng Tân, sự tưởng nhớ ấy có một địa chỉ cụ thể là ngôi đền mang tên nhà vua. Đến ngày hội, người quanh vùng và khách phương xa cùng vào đền dâng hương.
@@ -75,6 +90,8 @@ Trong kỳ hội năm 2024, màn múa sư tử và tiếng trống mở đầu b
 Múa sư tử ở đây đi cùng phần mở lễ. Nếu bạn muốn nhìn rõ đội múa, hãy đứng ở mép sân theo hướng dẫn và chừa đường cho người vào đền.
 
 ## Phần hội: Dân ca đầu xuân
+
+<figure><img src="/assets/le-hoi/le-hoi-den-vua-le-2.webp" alt="Ban thờ trong đền" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: ban thờ trong đền. · Ảnh: Duong Nguyen, Pexels (<a href="https://www.pexels.com/photo/buddhist-statues-and-offerings-at-nom-pagoda-37666969/">Pexels</a>)</figcaption></figure>
 
 **Các câu lạc bộ dân ca địa phương từng góp tiếng hát vào buổi hội.**
 Sân hội năm 2024 có cả các trò đẩy gậy, đập niêu và hái hoa dân chủ. Bạn có thể chọn đứng xem đẩy gậy để thấy hai người giữ thế chân và dồn sức qua một cây gậy. Khu trò chơi có thể đông hơn sau khi khách đã dâng hương.

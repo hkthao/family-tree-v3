@@ -46,9 +46,24 @@ sources:
     url: "https://dsvh.gov.vn/hoi-nghi-toa-dam-%E2%80%9Cbao-ve-va-phat-huy-gia-tri-cua-le-hoi-den-dong-bang%E2%80%9D-1232"
   - name: "Địa chí Việt Nam – Lệ rước kiệu và bơi trải ở đền Đồng Bằng"
     url: "https://diachivietnam.vn/den-dong-bang-mot-di-san-van-hoa-noi-tieng-i84p6y1gq3"
+images:
+  - file: "le-hoi-den-dong-bang-1.webp"
+    alt: "Khói hương trước một ngôi đền cổ"
+    caption: "Ảnh minh hoạ: khói hương trước một ngôi đền cổ."
+    credit: "Jordan Coleman, Pexels (<a href=\"https://www.pexels.com/photo/ancient-temple-courtyard-with-incense-smoke-35221456/\">Pexels</a>)"
+    w: 1000
+    h: 645
+  - file: "le-hoi-den-dong-bang-2.webp"
+    alt: "Bát hương nghi ngút khói trong đền"
+    caption: "Ảnh minh hoạ: bát hương nghi ngút khói trong đền."
+    credit: "Dương Nhân, Pexels (<a href=\"https://www.pexels.com/photo/people-celebrating-lunar-new-year-3626480/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Lễ hội đền Đồng Bằng là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/le-hoi-den-dong-bang-1.webp" alt="Khói hương trước một ngôi đền cổ" width="1000" height="645" loading="lazy" /><figcaption>Ảnh minh hoạ: khói hương trước một ngôi đền cổ. · Ảnh: Jordan Coleman, Pexels (<a href="https://www.pexels.com/photo/ancient-temple-courtyard-with-incense-smoke-35221456/">Pexels</a>)</figcaption></figure>
 
 **Đây là ngày hội tưởng nhớ Đức Vua Cha Bát Hải Động Đình bên sông Mai Diêm.**
 Người dân đến đền để dâng hương, gặp lại bà con và dự các sinh hoạt của làng. Với người thực hành tín ngưỡng tại đền, danh xưng Vua Cha thể hiện sự tôn kính đối với vị thần gắn với buổi đầu dựng làng, giữ đất.
@@ -77,6 +92,8 @@ Kỳ hội năm 2025 có dâng hương và tế lễ. Tư liệu về lệ cũ g
 Khi dâng hương, bạn nên theo lối vào do ban tổ chức chỉ dẫn. Nếu chờ xem rước, hãy tìm chỗ đứng ở bên đường để đoàn có đủ khoảng trống di chuyển.
 
 ## Phần hội: Bơi trải trên sông
+
+<figure><img src="/assets/le-hoi/le-hoi-den-dong-bang-2.webp" alt="Bát hương nghi ngút khói trong đền" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: bát hương nghi ngút khói trong đền. · Ảnh: Dương Nhân, Pexels (<a href="https://www.pexels.com/photo/people-celebrating-lunar-new-year-3626480/">Pexels</a>)</figcaption></figure>
 
 **Bơi trải cho thấy sức mạnh của cả đội nằm ở nhịp chèo chung.**
 Trải là thuyền dài với nhiều người chèo. Từ bờ, bạn có thể nhìn các mái chèo lên xuống gần như cùng lúc. Người đi xem cùng trẻ nhỏ có thể chỉ cho các em cách cả đội cùng bắt một nhịp.

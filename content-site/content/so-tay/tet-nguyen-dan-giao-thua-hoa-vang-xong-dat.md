@@ -37,9 +37,24 @@ faq:
     q: Lễ Hoá vàng cần đốt bao nhiêu vàng mã?
 related: []
 sources: []
+images:
+  - file: "tet-nguyen-dan-giao-thua-hoa-vang-xong-dat-1.webp"
+    alt: "Cây quất cảnh ngày tết"
+    caption: "Ảnh minh hoạ: cây quất cảnh ngày Tết."
+    credit: "🇻🇳🇻🇳Nguyễn Tiến Thịnh 🇻🇳🇻🇳, Pexels (<a href=\"https://www.pexels.com/photo/woman-in-red-cheongsam-holding-lucky-money-33845712/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "tet-nguyen-dan-giao-thua-hoa-vang-xong-dat-2.webp"
+    alt: "Bánh chưng"
+    caption: "Ảnh minh hoạ: bánh chưng."
+    credit: "Son Tung Tran, Pexels (<a href=\"https://www.pexels.com/photo/boxes-in-pot-6732411/\">Pexels</a>)"
+    w: 1280
+    h: 961
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/tet-nguyen-dan-giao-thua-hoa-vang-xong-dat-1.webp" alt="Cây quất cảnh ngày tết" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: cây quất cảnh ngày Tết. · Ảnh: 🇻🇳🇻🇳Nguyễn Tiến Thịnh 🇻🇳🇻🇳, Pexels (<a href="https://www.pexels.com/photo/woman-in-red-cheongsam-holding-lucky-money-33845712/">Pexels</a>)</figcaption></figure>
 
 Tết Nguyên Đán (Tết Cả) không chỉ là sự chuyển giao thời gian mà còn mang đậm tính thiêng liêng. Giao thừa là khoảnh khắc đất trời giao hòa, nghi lễ cúng giao thừa nhằm tiễn đưa các vị thần năm cũ, đón các vị thần năm mới và mời ông bà tổ tiên về ăn Tết. Tục xông đất (xông nhà) xuất phát từ niềm tin người đầu tiên bước vào nhà năm mới sẽ định đoạt tài lộc cả năm. Lễ hoá vàng (cúng tạ, đưa ông bà) được thực hiện vào ngày kết thúc kỳ nghỉ Tết để tiễn gia tiên trở lại cõi âm.
 
@@ -100,6 +115,8 @@ Nam mô A Di Đà Phật! (3 lần)
    - Tránh mặc quần áo màu trắng, đen (gợi màu tang tóc).
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/tet-nguyen-dan-giao-thua-hoa-vang-xong-dat-2.webp" alt="Bánh chưng" width="1280" height="961" loading="lazy" /><figcaption>Ảnh minh hoạ: bánh chưng. · Ảnh: Son Tung Tran, Pexels (<a href="https://www.pexels.com/photo/boxes-in-pot-6732411/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Mâm cúng cỗ Tết rất cầu kỳ (thường là mâm 4 bát 4 đĩa hoặc 6 bát 6 đĩa), không thể thiếu bánh chưng, thịt đông, dưa hành. Cây đào là biểu tượng của mùa xuân.  
 - Miền Trung: Mâm cúng có sự giao thoa, các món đặc trưng là bánh tét, tré, tôm chua. Mâm ngũ quả không quá khắt khe, thường có chuối, bưởi, cam. Hoa trang trí thường dùng hoa cúc, hoa mai.  

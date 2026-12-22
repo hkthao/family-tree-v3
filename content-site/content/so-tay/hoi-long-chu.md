@@ -42,9 +42,24 @@ sources:
   - name: "Báo Đà Nẵng, Địa bàn phường Hội An sau sắp xếp"
     url: "https://baodanang.vn/thao-go-vuong-mac-trong-van-hanh-bo-may-chinh-quyen-moi-tai-phuong-hoi-an-3265494.html"
 reliability: 3
+images:
+  - file: "hoi-long-chu-1.webp"
+    alt: "Thuyền thả đèn trên sông đêm ở hội an"
+    caption: "Ảnh minh hoạ: thuyền thả đèn trên sông đêm ở Hội An."
+    credit: "Pragyan Bezbaruah, Pexels (<a href=\"https://www.pexels.com/photo/lantern-festival-in-hoi-an-vietnam-26805261/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "hoi-long-chu-2.webp"
+    alt: "Phố cổ hội an về đêm bên sông"
+    caption: "Ảnh minh hoạ: phố cổ Hội An về đêm bên sông."
+    credit: "VANNGO Ng, Pexels (<a href=\"https://www.pexels.com/photo/boats-with-colorful-lanterns-on-the-river-at-night-23857951/\">Pexels</a>)"
+    w: 1000
+    h: 750
 ---
 
 ## Hội Long Chu là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-long-chu-1.webp" alt="Thuyền thả đèn trên sông đêm ở hội an" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: thuyền thả đèn trên sông đêm ở Hội An. · Ảnh: Pragyan Bezbaruah, Pexels (<a href="https://www.pexels.com/photo/lantern-festival-in-hoi-an-vietnam-26805261/">Pexels</a>)</figcaption></figure>
 
 **Hội Long Chu được biết đến qua tục đưa tiễn một chiếc thuyền hình rồng để cầu an.**
 Chiếc thuyền gọi là Long Chu. Trong cách hiểu dân gian, thuyền mang những điều xấu và bệnh tật ra khỏi chỗ dân cư. Tên Long Chu được dùng trong tư liệu về Hội An.
@@ -77,6 +92,8 @@ Bài ghi chép trên Báo Đà Nẵng mô tả cách chuẩn bị và tiến hà
 Chi tiết thực hiện thay đổi theo nơi. Nếu được xem trực tiếp, bạn có thể quan sát ở khoảng cách người phụ trách cho phép.
 
 ## Phần hội: Sinh hoạt quanh kỳ tế lễ
+
+<figure><img src="/assets/le-hoi/hoi-long-chu-2.webp" alt="Phố cổ hội an về đêm bên sông" width="1000" height="750" loading="lazy" /><figcaption>Ảnh minh hoạ: phố cổ Hội An về đêm bên sông. · Ảnh: VANNGO Ng, Pexels (<a href="https://www.pexels.com/photo/boats-with-colorful-lanterns-on-the-river-at-night-23857951/">Pexels</a>)</figcaption></figure>
 
 **Tư liệu về đình Cẩm Phô ghi nhận hát bộ và xô cộ trong các kỳ tế xưa.**
 Bản tin di sản năm 2016 ghi nhận rằng một số sinh hoạt đã mai một và việc rước Long Chu ở làng chỉ còn diễn ra thỉnh thoảng. Nếu muốn xem một buổi diễn hoặc dự lễ, bạn nên hỏi người phụ trách đình về chương trình năm đó.

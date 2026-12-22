@@ -38,9 +38,24 @@ sources:
   - name: "Báo Ninh Bình, Nét đẹp văn hóa của những hội vật truyền thống"
     url: "https://baoninhbinh.org.vn/net-dep-van-hoa-cua-nhung-hoi-vat-truyen-thong-260417135341427.html"
 reliability: 4
+images:
+  - file: "hoi-vat-lieu-doi-1.webp"
+    alt: "Hai đô vật thi đấu giữa sân hội"
+    caption: "Ảnh minh hoạ: hai đô vật thi đấu giữa sân hội."
+    credit: "Ama Journey, Pexels (<a href=\"https://www.pexels.com/photo/traditional-mud-wrestling-festival-in-vietnam-37830334/\">Pexels</a>)"
+    w: 1280
+    h: 855
+  - file: "hoi-vat-lieu-doi-2.webp"
+    alt: "Đấu vật trên sân bùn trong ngày hội"
+    caption: "Ảnh minh hoạ: đấu vật trên sân bùn trong ngày hội."
+    credit: "Ama Journey, Pexels (<a href=\"https://www.pexels.com/photo/traditional-mud-wrestling-festival-in-action-37830355/\">Pexels</a>)"
+    w: 1280
+    h: 855
 ---
 
 ## Hội vật Liễu Đôi là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-vat-lieu-doi-1.webp" alt="Hai đô vật thi đấu giữa sân hội" width="1280" height="855" loading="lazy" /><figcaption>Ảnh minh hoạ: hai đô vật thi đấu giữa sân hội. · Ảnh: Ama Journey, Pexels (<a href="https://www.pexels.com/photo/traditional-mud-wrestling-festival-in-vietnam-37830334/">Pexels</a>)</figcaption></figure>
 
 **Ở Liễu Đôi, sới vật là trung tâm của ngày hội làng.**
 
@@ -69,6 +84,8 @@ Tương truyền, chàng trai ấy khỏe và thạo võ nghệ. Khi có giặc,
 Khi xem, bạn có thể để ý khoảnh khắc trao khăn. Đó là dấu hiệu dễ nhận ra giữa các bước làm lễ.
 
 ## Phần hội: Thi đấu vật
+
+<figure><img src="/assets/le-hoi/hoi-vat-lieu-doi-2.webp" alt="Đấu vật trên sân bùn trong ngày hội" width="1280" height="855" loading="lazy" /><figcaption>Ảnh minh hoạ: đấu vật trên sân bùn trong ngày hội. · Ảnh: Ama Journey, Pexels (<a href="https://www.pexels.com/photo/traditional-mud-wrestling-festival-in-action-37830355/">Pexels</a>)</figcaption></figure>
 
 **Các keo vật cho thấy sức lực và sự khéo léo của người lên sới.**
 

@@ -28,9 +28,24 @@ faq:
     q: Có nên di xê dịch bát hương khi lau dọn bàn thờ không?
 related: []
 sources: []
+images:
+  - file: "cach-lap-va-bai-tri-ban-tho-gia-tien-1.webp"
+    alt: "Một người thắp hương trước bàn thờ gia đình"
+    caption: "Ảnh minh hoạ: một người thắp hương trước bàn thờ gia đình."
+    credit: "Hiếu Lê, Pexels (<a href=\"https://www.pexels.com/photo/traditional-vietnamese-wedding-ceremony-ritual-41608266/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "cach-lap-va-bai-tri-ban-tho-gia-tien-2.webp"
+    alt: "Một người ngồi khấn trước ban thờ ngoài trời"
+    caption: "Ảnh minh hoạ: một người ngồi khấn trước ban thờ ngoài trời."
+    credit: "Quang Nguyen Vinh, Pexels (<a href=\"https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Ý nghĩa
+
+<figure><img src="/assets/le-hoi/cach-lap-va-bai-tri-ban-tho-gia-tien-1.webp" alt="Một người thắp hương trước bàn thờ gia đình" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: một người thắp hương trước bàn thờ gia đình. · Ảnh: Hiếu Lê, Pexels (<a href="https://www.pexels.com/photo/traditional-vietnamese-wedding-ceremony-ritual-41608266/">Pexels</a>)</figcaption></figure>
 
 Bàn thờ gia tiên là nơi chốn linh thiêng nhất trong mỗi gia đình người Việt, đóng vai trò như nhịp cầu kết nối thế giới hữu hình và thế giới tâm linh. Việc lập bàn thờ và dâng hương thờ cúng không chỉ thể hiện đạo lý "uống nước nhớ nguồn", lòng hiếu thảo đối với ông bà, cha mẹ đã khuất, mà còn là cách để giáo dục con cháu về cội nguồn, dòng họ.
 
@@ -89,6 +104,8 @@ Nam mô A Di Đà Phật! (3 lần)
   - Không dùng đồ giả (hoa quả nhựa) để thờ cúng lâu dài; lễ vật dâng cúng xong nên hạ xuống khi héo úa.
 
 ## Biến thể vùng miền
+
+<figure><img src="/assets/le-hoi/cach-lap-va-bai-tri-ban-tho-gia-tien-2.webp" alt="Một người ngồi khấn trước ban thờ ngoài trời" width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: một người ngồi khấn trước ban thờ ngoài trời. · Ảnh: Quang Nguyen Vinh, Pexels (<a href="https://www.pexels.com/photo/people-by-statue-in-vietnam-6876992/">Pexels</a>)</figcaption></figure>
 
 - Miền Bắc: Thường rất đề cao tính khuôn thước và truyền thống. Bàn thờ thường có hoành phi câu đối, ngai thờ, khám thờ sơn son thếp vàng. Bát hương thường là 3 chiếc. Hoa thờ ưa chuộng hoa đào (dịp Tết), hoa cúc, hoa lay ơn. Nếu gia đình có thờ Phật, bàn thờ Phật luôn được đặt cao hơn bàn thờ gia tiên.  
 - Miền Trung: Cách bài trí đơn giản nhưng trang nghiêm. Người miền Trung thường chú trọng đến sự thành tâm hơn là hình thức cầu kỳ. Bàn thờ gia tiên có thể được đặt chung không gian với bàn thờ thần linh nhưng phân cấp bậc rõ ràng.  

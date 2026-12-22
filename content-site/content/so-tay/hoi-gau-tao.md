@@ -48,9 +48,24 @@ sources:
     url: "https://dsvh.gov.vn/le-hoi-gau-tao-cua-nguoi-mong-o-lao-cai-3158"
   - name: "Báo Lào Cai – Nghị quyết sắp xếp địa danh năm 2025"
     url: "https://baolaocai.vn/uy-ban-thuong-vu-quoc-hoi-ban-hanh-nghi-quyet-ve-viec-sap-xep-cac-don-vi-hanh-chinh-cap-xa-cua-tinh-lao-cai-nam-2025-post403402.html"
+images:
+  - file: "hoi-gau-tao-1.webp"
+    alt: "Trẻ em người mông trong ngày hội"
+    caption: "Ảnh minh hoạ: trẻ em người Mông trong ngày hội."
+    credit: "Vietnam  Hidden Light, Pexels (<a href=\"https://www.pexels.com/photo/colorful-parade-at-bac-ha-horse-racing-festival-32752156/\">Pexels</a>)"
+    w: 1280
+    h: 852
+  - file: "hoi-gau-tao-2.webp"
+    alt: "Các em nhỏ mặc trang phục mông đi hội"
+    caption: "Ảnh minh hoạ: các em nhỏ mặc trang phục Mông đi hội."
+    credit: "Vietnam  Hidden Light, Pexels (<a href=\"https://www.pexels.com/photo/cultural-parade-at-bac-ha-festival-in-vietnam-32752155/\">Pexels</a>)"
+    w: 1280
+    h: 852
 ---
 
 ## Hội Gầu Tào là gì và có ý nghĩa gì
+
+<figure><img src="/assets/le-hoi/hoi-gau-tao-1.webp" alt="Trẻ em người mông trong ngày hội" width="1280" height="852" loading="lazy" /><figcaption>Ảnh minh hoạ: trẻ em người Mông trong ngày hội. · Ảnh: Vietnam  Hidden Light, Pexels (<a href="https://www.pexels.com/photo/colorful-parade-at-bac-ha-horse-racing-festival-32752156/">Pexels</a>)</figcaption></figure>
 
 **Gầu Tào là hội đầu năm của người Mông, gắn với ước mong gia đình khỏe mạnh và mùa vụ tốt tươi.**
 Người đi hội hướng về tổ tiên, gặp họ hàng và bạn bè sau Tết. Ở Pha Long, sân hội cũng là nơi các đội văn nghệ gặp nhau. Người đến lần đầu có thể quan sát cách bà con chia việc từ lúc chuẩn bị nghi lễ đến khi chuyển sang vui hội.
@@ -79,6 +94,8 @@ Tại kỳ hội năm 2026, những người chủ tế làm lễ và đi quanh 
 Cây nêu giúp người xem nhận ra trung tâm của nghi lễ. Khi nghe hướng dẫn giữ khoảng trống quanh cây, hãy lùi lại cùng những người đứng cạnh để người chủ lễ có đường đi.
 
 ## Phần hội: Tiếng khèn xuân
+
+<figure><img src="/assets/le-hoi/hoi-gau-tao-2.webp" alt="Các em nhỏ mặc trang phục mông đi hội" width="1280" height="852" loading="lazy" /><figcaption>Ảnh minh hoạ: các em nhỏ mặc trang phục Mông đi hội. · Ảnh: Vietnam  Hidden Light, Pexels (<a href="https://www.pexels.com/photo/cultural-parade-at-bac-ha-festival-in-vietnam-32752155/">Pexels</a>)</figcaption></figure>
 
 **Tiếng khèn và sáo đánh dấu một phần vui của ngày hội.**
 Năm 2026, các đội văn nghệ của Pha Long và Kiều Đầu (Vân Nam, Trung Quốc) biểu diễn tại hội. Nếu đi với trẻ nhỏ, bạn có thể rủ các em nghe thử xem tiếng khèn và tiếng sáo khác nhau thế nào. Xen với văn nghệ là các trò chơi dân gian theo chương trình từng kỳ.

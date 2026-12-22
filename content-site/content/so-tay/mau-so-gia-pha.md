@@ -22,9 +22,24 @@ related:
   - thuat-ngu-gia-pha
   - cach-lap-gia-pha-dong-ho
   - phan-mem-gia-pha-tieng-viet
+images:
+  - file: "mau-so-gia-pha-1.webp"
+    alt: "Trang giấy viết tay"
+    caption: "Ảnh minh hoạ: trang giấy viết tay."
+    credit: "Donatello Trisolino, Pexels (<a href=\"https://www.pexels.com/photo/close-up-photo-of-calligraphy-print-on-paper-2355408/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "mau-so-gia-pha-2.webp"
+    alt: "Ảnh và giấy tờ cũ của gia đình"
+    caption: "Ảnh minh hoạ: ảnh và giấy tờ cũ của gia đình."
+    credit: "Susanne Jutzeler, suju-foto, Pexels (<a href=\"https://www.pexels.com/photo/close-up-of-vintage-photographs-4394514/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Cấu trúc một cuốn sổ gia phả
+
+<figure><img src="/assets/le-hoi/mau-so-gia-pha-1.webp" alt="Trang giấy viết tay" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: trang giấy viết tay. · Ảnh: Donatello Trisolino, Pexels (<a href="https://www.pexels.com/photo/close-up-photo-of-calligraphy-print-on-paper-2355408/">Pexels</a>)</figcaption></figure>
 
 <ol>
 <li><strong>Bìa và trang giới thiệu:</strong> tên dòng họ, nơi phát tích (nguyên quán), nhà thờ họ, năm biên soạn, người giữ gia phả, thông tin liên hệ.</li>
@@ -45,6 +60,8 @@ related:
 <p><strong>Phả ký kể theo trình tự thời gian:</strong> nguồn gốc dòng họ, vị thuỷ tổ và nơi lập nghiệp, các chi các đời, truyền thống (học hành, nghề nghiệp, yêu nước), những nhân vật tiêu biểu. Ghi rõ nguồn và để riêng phần chưa xác minh.</p>
 
 ## Phả hệ và phả đồ: dựng từ dữ liệu
+
+<figure><img src="/assets/le-hoi/mau-so-gia-pha-2.webp" alt="Ảnh và giấy tờ cũ của gia đình" width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: ảnh và giấy tờ cũ của gia đình. · Ảnh: Susanne Jutzeler, suju-foto, Pexels (<a href="https://www.pexels.com/photo/close-up-of-vintage-photographs-4394514/">Pexels</a>)</figcaption></figure>
 
 <p><strong>Hai phần này không viết tay mà dựng tự động từ dữ liệu từng người</strong> (cha mẹ, vợ chồng, con). Vì vậy nhập dữ liệu chính xác là quan trọng nhất; xem <a href="/huong-dan/cach-lap-gia-pha-dong-ho.html">cách lập gia phả dòng họ</a>.</p>
 
