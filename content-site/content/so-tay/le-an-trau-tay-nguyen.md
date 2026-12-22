@@ -44,6 +44,19 @@ sources:
   - name: "Cổng TTĐT Chính phủ, Nghị quyết 1664 về sắp xếp xã ở Gia Lai"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1664-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-gia-lai-nam-2025-119250616194200895.htm"
 reliability: 4
+images:
+  - file: "le-an-trau-tay-nguyen-1.webp"
+    alt: "A vibrant traditional drum parade during a cultural festival in Kon Tum, Vietnam."
+    caption: "Ảnh minh hoạ: đoàn người dân tộc thiểu số đánh cồng chiêng trong một ngày hội ở Kon Tum."
+    credit: "Thái Trường Giang, Pexels (<a href=\"https://www.pexels.com/photo/traditional-cultural-festival-drum-parade-in-kon-tum-35008539/\">Pexels</a>)"
+    w: 1000
+    h: 667
+  - file: "le-an-trau-tay-nguyen-2.webp"
+    alt: "A vibrant traditional dance performance during a cultural festival in Kon Tum, Vietnam."
+    caption: "Ảnh minh hoạ: đoàn rước trong ngày hội ở Kon Tum, Tây Nguyên."
+    credit: "Thái Trường Giang, Pexels (<a href=\"https://www.pexels.com/photo/traditional-cultural-festival-in-kon-tum-vietnam-34594724/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Lễ ăn trâu là gì và có ý nghĩa gì
@@ -53,6 +66,8 @@ reliability: 4
 Người Jrai ở làng Kép 1, chẳng hạn, làm lễ ăn trâu khi khánh thành nhà rông. Việc mừng nhà rông gắn với ngôi nhà chung và những người đã góp công dựng nhà. Ví dụ này cho thấy vì sao cần hỏi lễ đang được làm nhân dịp nào.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-an-trau-tay-nguyen-1.webp" alt="A vibrant traditional drum parade during a cultural festival in Kon Tum, Vietnam." width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: đoàn người dân tộc thiểu số đánh cồng chiêng trong một ngày hội ở Kon Tum. · Ảnh: Thái Trường Giang, Pexels (<a href="https://www.pexels.com/photo/traditional-cultural-festival-drum-parade-in-kon-tum-35008539/">Pexels</a>)</figcaption></figure>
 
 **Ngày lễ theo việc của cộng đồng, như khi nhà rông đã dựng xong.** Báo Gia Lai ghi nhận một dịp như vậy ở làng Kép 1, xã Ia Ly, tỉnh Gia Lai. Địa bàn làng trước đây thuộc xã Ia Mơ Nông, huyện Chư Păh.
 
@@ -65,6 +80,8 @@ Người Jrai ở làng Kép 1, chẳng hạn, làm lễ ăn trâu khi khánh th
 Trong bài viết trên cổng Bộ Văn hóa, Thể thao và Du lịch, nhà nghiên cứu Buôn Krông Tuyết Nhung nhắc đến tên Sa-rơpu, nghĩa là ăn trâu. Qua hai trường hợp, có thể thấy tên “ăn trâu” xuất hiện trong nhiều dịp. Các tài liệu đã mở chưa nêu một tích khởi đầu chung của toàn vùng.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-an-trau-tay-nguyen-2.webp" alt="A vibrant traditional dance performance during a cultural festival in Kon Tum, Vietnam." width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: đoàn rước trong ngày hội ở Kon Tum, Tây Nguyên. · Ảnh: Thái Trường Giang, Pexels (<a href="https://www.pexels.com/photo/traditional-cultural-festival-in-kon-tum-vietnam-34594724/">Pexels</a>)</figcaption></figure>
 
 **Từng nơi quyết định cách cử hành, và phần đâm trâu đã được bỏ khỏi một số chương trình công cộng.** Tại lễ khánh thành nhà rông Kép 1 ngày 22/3/2026, Báo Gia Lai ghi nhận nghi lễ hiến sinh. Khi chuẩn bị kỳ hội Buôn Đôn năm 2016, tỉnh Đắk Lắk quyết định bỏ nghi thức đâm trâu.
 

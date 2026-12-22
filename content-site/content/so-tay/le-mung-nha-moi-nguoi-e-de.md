@@ -44,6 +44,19 @@ sources:
   - name: "UBND tỉnh Đắk Lắk, Danh mục di tích quốc gia"
     url: "https://vpubnd.daklak.gov.vn/CMS/Content/VanBan/2025/THANG%2012/044_2025_QD-UBND%20pl2.pdf#page=1"
 reliability: 4
+images:
+  - file: "le-mung-nha-moi-nguoi-e-de-1.webp"
+    alt: "A beautiful traditional wooden house surrounded by lush greenery and flowers in Quảng Bình, Vietnam."
+    caption: "Ảnh minh hoạ: nhà sàn gỗ ở Hà Giang, không phải nhà dài của người Ê Đê."
+    credit: "Hang Thu, Pexels (<a href=\"https://www.pexels.com/photo/traditional-wooden-house-in-qu-ng-binh-vietnam-30607572/\">Pexels</a>)"
+    w: 1000
+    h: 751
+  - file: "le-mung-nha-moi-nguoi-e-de-2.webp"
+    alt: "A serene rural scene featuring a woman resting outside a wooden house in the highlands, showcasing traditional life."
+    caption: "Ảnh minh hoạ: nhà gỗ vùng cao, Việt Nam."
+    credit: "Nguyễn Hưng, Pexels (<a href=\"https://www.pexels.com/photo/rural-lifestyle-in-northwest-highlands-31361033/\">Pexels</a>)"
+    w: 1280
+    h: 849
 ---
 
 ## Lễ mừng nhà mới Ê Đê là gì và có ý nghĩa gì
@@ -53,6 +66,8 @@ reliability: 4
 Tên lễ được ghi là Đĭ dôk sang mrâo. Cách chuẩn bị thay đổi theo từng gia đình. Người trong buôn có thể đến chia vui vì nhiều việc từ dựng nhà đến lo bữa ăn cần đến sự góp sức của bà con.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-mung-nha-moi-nguoi-e-de-1.webp" alt="A beautiful traditional wooden house surrounded by lush greenery and flowers in Quảng Bình, Vietnam." width="1000" height="751" loading="lazy" /><figcaption>Ảnh minh hoạ: nhà sàn gỗ ở Hà Giang, không phải nhà dài của người Ê Đê. · Ảnh: Hang Thu, Pexels (<a href="https://www.pexels.com/photo/traditional-wooden-house-in-qu-ng-binh-vietnam-30607572/">Pexels</a>)</figcaption></figure>
 
 **Gia đình chọn ngày theo tiến độ làm nhà.** Tài liệu nghiên cứu ghi có nơi lên ở khi sàn, mái và phần che đã đủ dùng rồi mới tạ ơn khi hoàn tất các công việc còn lại. Bởi vậy có thể gặp những mốc hành lễ khác nhau trong quá trình dựng và vào ở.
 
@@ -65,6 +80,8 @@ Một buổi tái hiện đã diễn ra ở Bảo tàng Đắk Lắk ngày 17/11
 Tài liệu đã đọc mô tả nếp dựng nhà và cách cúng ở Đắk Lắk. Chúng chưa ghi một sự tích chung về người đầu tiên đặt ra lễ này.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-mung-nha-moi-nguoi-e-de-2.webp" alt="A serene rural scene featuring a woman resting outside a wooden house in the highlands, showcasing traditional life." width="1280" height="849" loading="lazy" /><figcaption>Ảnh minh hoạ: nhà gỗ vùng cao, Việt Nam. · Ảnh: Nguyễn Hưng, Pexels (<a href="https://www.pexels.com/photo/rural-lifestyle-in-northwest-highlands-31361033/">Pexels</a>)</figcaption></figure>
 
 **Chủ lễ khấn ở những vị trí có ý nghĩa đối với nếp sống trong nhà.** Tùy cách làm, bạn có thể thấy mâm đặt gần cửa, gần cột, ở bếp hoặc trước ghế chủ nhà. Các vị trí khác nhau có lời khấn và đối tượng được trình báo riêng.
 

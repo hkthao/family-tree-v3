@@ -42,6 +42,13 @@ sources:
   - name: "Nhân Dân, Tư liệu làng nghề Lệ Mật"
     url: "https://nhandan.vn/go-nut-that-quan-ly-dat-dai-giu-hon-cot-lang-nghe-post961188.html"
 reliability: 4
+images:
+  - file: "hoi-lang-le-mat-1.webp"
+    alt: "Crowd enjoying a lively street festival under colorful bunting and trees."
+    caption: "Ảnh minh hoạ: không khí một ngày hội làng ở Việt Nam."
+    credit: "HONG SON, Pexels (<a href=\"https://www.pexels.com/photo/vibrant-street-festival-with-colorful-bunting-31543719/\">Pexels</a>)"
+    w: 1000
+    h: 667
 ---
 
 ## Hội làng Lệ Mật là gì và có ý nghĩa gì
@@ -52,6 +59,8 @@ Vị Thành hoàng được gọi là Hoàng Đức Trung, hay Hoàng Quý Công
 Bạn có thể nghe người địa phương gọi đoàn khách về từ các trại là đoàn kinh quán. Cách gọi đó nhắc đến nơi cư trú mới ở phía kinh thành của những người có gốc từ Lệ Mật.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/hoi-lang-le-mat-1.webp" alt="Crowd enjoying a lively street festival under colorful bunting and trees." width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: không khí một ngày hội làng ở Việt Nam. · Ảnh: HONG SON, Pexels (<a href="https://www.pexels.com/photo/vibrant-street-festival-with-colorful-bunting-31543719/">Pexels</a>)</figcaption></figure>
 
 **Ngày 23 tháng Ba âm lịch là ngày chính hội ở đình Lệ Mật.**
 Tư liệu về hội ghi các mốc khác nhau cho ngày kết thúc. Có nguồn ghi từ ngày 20 đến 23, có nguồn ghi tới ngày 24. Nếu muốn xem đoàn rước hoặc múa Giảo long, bạn nên nhìn vào giờ từng hoạt động trong thông báo của ban tổ chức.

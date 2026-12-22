@@ -42,6 +42,19 @@ sources:
   - name: "Cổng TTĐT Chính phủ, Nghị quyết 1664 về sắp xếp xã ở Gia Lai"
     url: "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1664-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-gia-lai-nam-2025-119250616194200895.htm"
 reliability: 4
+images:
+  - file: "le-bao-hieu-cha-me-nguoi-jrai-1.webp"
+    alt: "Close-up portrait of a senior man with a long beard in Vietnam."
+    caption: "Ảnh minh hoạ: chân dung một cụ ông ở Việt Nam."
+    credit: "Phúc Phạm, Pexels (<a href=\"https://www.pexels.com/photo/a-gray-haired-old-man-without-a-shirt-2955792/\">Pexels</a>)"
+    w: 1280
+    h: 854
+  - file: "le-bao-hieu-cha-me-nguoi-jrai-2.webp"
+    alt: "Ethnic minority family walking along a rural road in Vietnam, showcasing traditional clothing and local culture."
+    caption: "Ảnh minh hoạ: gia đình người dân tộc thiểu số đi trên đường làng."
+    credit: "Nguyen Ngoc Tien, Pexels (<a href=\"https://www.pexels.com/photo/ethnic-minority-family-walking-in-rural-vietnam-35315268/\">Pexels</a>)"
+    w: 1280
+    h: 854
 ---
 
 ## Lễ báo hiếu của người Jrai là gì và có ý nghĩa gì
@@ -51,6 +64,8 @@ reliability: 4
 Người được cảm ơn có mặt để nghe lời con cháu và chúc lại cho con. Vì thế, phần việc quan trọng nhất của ngày lễ nằm trong chính cuộc gặp giữa các thế hệ. Bà con chứng kiến và chung vui với gia đình.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-bao-hieu-cha-me-nguoi-jrai-1.webp" alt="Close-up portrait of a senior man with a long beard in Vietnam." width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: chân dung một cụ ông ở Việt Nam. · Ảnh: Phúc Phạm, Pexels (<a href="https://www.pexels.com/photo/a-gray-haired-old-man-without-a-shirt-2955792/">Pexels</a>)</figcaption></figure>
 
 **Nhiều gia đình chọn dịp đầu xuân, khi việc rẫy đã thư thả, rồi định ngày theo hoàn cảnh nhà mình.** Các nguồn mô tả đây là nghi lễ của từng gia đình. Dân trí ghi nhận phong tục này tại thôn Plei Chrung, thuộc xã Ia Piar, huyện Phú Thiện trước đây và nay thuộc xã Phú Thiện, tỉnh Gia Lai.
 
@@ -63,6 +78,8 @@ Nếu bạn muốn tìm hiểu mà chưa có lời mời của gia đình, hãy 
 Câu chuyện ấy cho thấy một người con nhận phần việc của mình như thế nào. Các nguồn đã đọc chưa xác định tích sáng lập riêng của lễ.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-bao-hieu-cha-me-nguoi-jrai-2.webp" alt="Ethnic minority family walking along a rural road in Vietnam, showcasing traditional clothing and local culture." width="1280" height="854" loading="lazy" /><figcaption>Ảnh minh hoạ: gia đình người dân tộc thiểu số đi trên đường làng. · Ảnh: Nguyen Ngoc Tien, Pexels (<a href="https://www.pexels.com/photo/ethnic-minority-family-walking-in-rural-vietnam-35315268/">Pexels</a>)</figcaption></figure>
 
 **Lời tạ ơn cha mẹ được nói trong buổi lễ có lời cầu xin các Yàng phù hộ cho gia đình.** Một số ghi chép nêu gà nướng, ghè rượu cần, thịt và cơm lam trong những thứ gia đình chuẩn bị. Cách bày lễ và món ăn có thể đổi theo địa phương.
 

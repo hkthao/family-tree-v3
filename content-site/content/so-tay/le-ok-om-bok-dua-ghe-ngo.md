@@ -40,6 +40,19 @@ sources:
   - name: "Cổng du lịch Cần Thơ, Chương trình năm 2025"
     url: "https://canthotourism.vn/vi/detailnews/?id=heritage_1129&t=can-tho-to-chuc-le-hoi-ooc-om-boc-dua-ghe-ngo-nam-2025"
 reliability: 4
+images:
+  - file: "le-ok-om-bok-dua-ghe-ngo-1.webp"
+    alt: "Colorful entrance of Angkorajaborey Pagoda in Trà Vinh, Vietnam, showcasing Khmer culture."
+    caption: "Ảnh minh hoạ: cổng chùa Khmer ở Trà Vinh."
+    credit: "DUYTRG TRUONG, Pexels (<a href=\"https://www.pexels.com/photo/gate-leading-to-angkorajaborey-pagoda-25949827/\">Pexels</a>)"
+    w: 1000
+    h: 667
+  - file: "le-ok-om-bok-dua-ghe-ngo-2.webp"
+    alt: "Stunning aerial view of Som Rong Pagoda, showcasing Khmer architecture in Soc Trang, Vietnam."
+    caption: "Ảnh minh hoạ: chùa Khmer nhìn từ trên cao ở Sóc Trăng."
+    credit: "Duy Nguyen, Pexels (<a href=\"https://www.pexels.com/photo/aerial-view-of-som-rong-pagoda-in-soc-trang-32608550/\">Pexels</a>)"
+    w: 1000
+    h: 563
 ---
 
 ## Lễ Ok Om Bok là gì và có ý nghĩa gì
@@ -49,6 +62,8 @@ reliability: 4
 Ở những nơi tổ chức lễ hội chung, cuộc đua ghe ngo thu hút đông người. Một bên là mâm cúng với cốm và hoa trái, một bên là các đội chèo cùng tranh tài. Hai hoạt động cho bạn thấy việc riêng của gia đình và sức góp chung của phum sóc.
 
 ## Thời gian và địa điểm
+
+<figure><img src="/assets/le-hoi/le-ok-om-bok-dua-ghe-ngo-1.webp" alt="Colorful entrance of Angkorajaborey Pagoda in Trà Vinh, Vietnam, showcasing Khmer culture." width="1000" height="667" loading="lazy" /><figcaption>Ảnh minh hoạ: cổng chùa Khmer ở Trà Vinh. · Ảnh: DUYTRG TRUONG, Pexels (<a href="https://www.pexels.com/photo/gate-leading-to-angkorajaborey-pagoda-25949827/">Pexels</a>)</figcaption></figure>
 
 **Mốc truyền thống là rằm tháng Mười âm lịch, còn giờ cúng công cộng và lịch đua do địa phương thông báo.** Các cuộc đua có thể trải qua nhiều lượt trong hơn một ngày. Bạn nên xem cả giờ bắt đầu và địa chỉ khán đài trước khi lên đường.
 
@@ -61,6 +76,8 @@ Theo chương trình năm 2025, lễ cúng Trăng tại chùa Kh’leang và khu
 Các nguồn về dịp hội tại Cần Thơ giải thích ý nghĩa của việc dâng lễ và đút cốm. Chúng chưa xác lập một nhân vật sáng lập hay một năm bắt đầu. Qua nhiều mùa lúa, tên việc đút cốm trở thành tên gọi quen thuộc của ngày lễ.
 
 ## Phần lễ
+
+<figure><img src="/assets/le-hoi/le-ok-om-bok-dua-ghe-ngo-2.webp" alt="Stunning aerial view of Som Rong Pagoda, showcasing Khmer architecture in Soc Trang, Vietnam." width="1000" height="563" loading="lazy" /><figcaption>Ảnh minh hoạ: chùa Khmer nhìn từ trên cao ở Sóc Trăng. · Ảnh: Duy Nguyen, Pexels (<a href="https://www.pexels.com/photo/aerial-view-of-som-rong-pagoda-in-soc-trang-32608550/">Pexels</a>)</figcaption></figure>
 
 **Mâm cúng Trăng có cốm dẹp cùng các thức ăn theo mùa.** Cốm dẹp làm từ nếp, được giã cho hạt dẹt. Bạn còn có thể thấy mía, khoai, trầu cau hoặc nến trên mâm, tùy nơi.
 
