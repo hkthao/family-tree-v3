@@ -107,14 +107,13 @@
     style = document.createElement("style");
     style.textContent = [
       "@media screen and (prefers-reduced-motion: no-preference) {",
-      "  [data-dhv-pending]:not(:focus-within) { opacity: 0; }",
       "  [data-dhv-entering='media'] { animation: dhv-enter 240ms ease-out backwards; }",
       "  [data-dhv-entering]:focus-within,",
       "  [data-dhv-entering]:focus-within .dhv-effect-word { animation: none; }",
       "  [data-dhv-entering='heading'] .dhv-effect-word {",
       "    position: relative; animation: dhv-word 200ms ease-out backwards;",
       "  }",
-      "  @keyframes dhv-enter { from { opacity: 0; translate: 0 6px; } }",
+      "  @keyframes dhv-enter { from { opacity: .6; translate: 0 10px; } }",
       "  @keyframes dhv-word { from { opacity: .55; top: 3px; } to { top: 0; } }",
       "  @media (hover: hover) {",
       "    main .landing-card { transition: transform 180ms ease-out; }",
