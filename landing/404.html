@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Không tìm thấy trang này | Dòng Họ Việt</title>
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("family-tree:theme"); } catch (e) {}
+      if (theme === "dark" || ((theme === "system" || !theme) && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FBF6EC;
+      --card: #FFFDF8;
+      --ink: #2A1A12;
+      --mut: #66564A;
+      --line: #E3D5BD;
+      --pri: #7A2A2A;
+      --priText: #7A2A2A;
+      --gold: #8A5E0B;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --bg: #17110E;
+      --card: #241A16;
+      --ink: #F4E9DA;
+      --mut: #BBA999;
+      --line: #3A2B24;
+      --pri: #B8393B;
+      --priText: #FF9A8C;
+      --gold: #E8C468;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    a:hover, button:hover { opacity: .85; }
+    :focus-visible { outline: 2px solid var(--priText); outline-offset: 3px; }
+    .frame {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 40px);
+    }
+    header { border-bottom: 1px solid var(--line); }
+    header .frame { display: flex; align-items: center; min-height: 76px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font: 700 21px "Noto Serif", Georgia, serif;
+      text-decoration: none;
+    }
+    .brand img { border-radius: 10px; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding-block: 40px 56px;
+      text-align: center;
+    }
+    main svg { width: 100%; max-width: 360px; height: auto; }
+    .label {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font: 700 clamp(30px, 4vw, 46px)/1.25 "Noto Serif", Georgia, serif;
+      text-wrap: balance;
+    }
+    main p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--mut);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .actions > * {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid var(--mut);
+      border-radius: 8px;
+      color: var(--ink);
+      background: transparent;
+      font: 600 16px system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .actions .primary { background: var(--pri); color: #FBF6EC; border-color: var(--pri); }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 28px;
+      width: 100%;
+      max-width: 640px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .quick-links a { padding-block: 12px; color: var(--priText); }
+    footer { border-top: 1px solid var(--line); }
+    footer .frame { padding-block: 20px; text-align: center; font-size: 15px; color: var(--mut); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="frame">
+    <a href="/" class="brand"><img src="/assets/app-icon.svg" alt="" width="40" height="40">Dòng Họ Việt</a>
+  </div>
+</header>
+<main class="frame">
+  <svg aria-hidden="true" viewBox="0 0 320 180">
+    <rect x="128" y="8" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--gold)" stroke-width="2" />
+    <circle cx="160" cy="25" r="7" fill="var(--gold)"/>
+    <path d="M147 44c3-9 23-9 26 0" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M160 54v28M64 82h192M64 82v30M160 82v30" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="32" y="112" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--mut)" stroke-width="2" />
+    <circle cx="64" cy="129" r="7" fill="var(--mut)"/>
+    <path d="M51 148c3-9 23-9 26 0" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="128" y="112" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--mut)" stroke-width="2" />
+    <circle cx="160" cy="129" r="7" fill="var(--mut)"/>
+    <path d="M147 148c3-9 23-9 26 0" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M256 82v19" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="256" cy="135" r="34" fill="var(--bg)" stroke="var(--priText)" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <g fill="none" stroke="var(--priText)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M247 126c0-13 19-13 19-1 0 8-10 8-10 16M256 151v.5"/>
+    </g>
+  </svg>
+  <span class="label">Lỗi 404</span>
+  <h1>Không tìm thấy trang này</h1>
+  <p>Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây.</p>
+  <div class="actions">
+    <a href="/" class="primary">Về trang chủ</a>
+    <a href="/blog.html">Đọc bài viết</a>
+  </div>
+  <nav class="quick-links" aria-label="Liên kết nhanh">
+    <a href="https://giapha.thaohk.com/xem/demo">Xem gia phả mẫu</a>
+    <a href="/lich.html">Lịch Họ Việt</a>
+    <a href="/huong-dan.html">Hướng dẫn sử dụng</a>
+    <a href="/huong-dan/cach-tinh-ngay-gio-am-lich.html">Cách tính ngày giỗ</a>
+  </nav>
+</main>
+<footer>
+  <div class="frame">Cần giúp? Gửi thư cho <a href="mailto:support@thaohk.com">support@thaohk.com</a></div>
+</footer>
+</body>
+</html>

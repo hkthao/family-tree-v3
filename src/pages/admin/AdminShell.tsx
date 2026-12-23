@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
+import { ErrorPage } from "@/components/ErrorPage";
 import { AppHeader } from "@/components/AppHeader";
 import { IconArrowLeft } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
@@ -70,7 +71,7 @@ export function AdminShell({
     );
   }
   if (!user) return <Navigate to="/login" replace />;
-  if (!profile?.is_platform_admin) return <Navigate to="/clans" replace />;
+  if (!profile?.is_platform_admin) return <ErrorPage variant="forbidden" />;
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>

@@ -25,6 +25,7 @@ import {
   IconUsers,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { ErrorPage } from "@/components/ErrorPage";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
@@ -127,21 +128,7 @@ export function ClanLayout() {
     );
   }
 
-  if (!clan) {
-    return (
-      <main className="min-h-dvh flex flex-col items-center justify-center gap-4 px-4 text-center">
-        <p className="text-muted-foreground">
-          {t`Không tìm thấy dòng họ này hoặc bạn không có quyền xem.`}
-        </p>
-        <Button asChild variant="outline">
-          <Link to="/clans">
-            <IconArrowLeft className="h-4 w-4 mr-1.5" />
-            {t`Danh sách dòng họ`}
-          </Link>
-        </Button>
-      </main>
-    );
-  }
+  if (!clan) return <ErrorPage variant="forbidden" missingClan />;
 
   // CÙNG THỨ TỰ với nhóm lõi trong menu trái (xem lib/navModel.tsx).
   // Hai thanh điều hướng xếp khác nhau thì người dùng phải học hai lần,

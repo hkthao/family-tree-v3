@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 
 import App from "./App";
+import { ErrorPage } from "./components/ErrorPage";
 import { activateLocale, detectLocale } from "./lib/i18n";
 import { I18nRoot } from "./lib/i18n/I18nRoot";
 import { initAnalytics } from "./lib/analytics";
@@ -16,7 +17,6 @@ import { initThemes } from "./lib/themes/runtime";
 import { initTheme } from "./lib/theme";
 import "./index.css";
 
-import { t } from "@lingui/core/macro";
 // Sentry first — captures any error in subsequent boot steps too.
 initSentry();
 reloadOnStaleChunk();
@@ -41,51 +41,11 @@ function render() {
     <StrictMode>
       <Sentry.ErrorBoundary
         // Đang tự tải lại để lấy bản mới thì không nháy màn báo lỗi.
-        fallback={() => (isReloadingForUpdate() ? <></> : (
-          <div
-            role="alert"
-            style={{
-              minHeight: "100dvh",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "24px",
-              fontFamily: "Be Vietnam Pro, system-ui, sans-serif",
-              background: "#FBF7F0",
-              color: "#2A2320",
-              textAlign: "center",
-            }}
-          >
-            <div style={{ maxWidth: 420 }}>
-              <h1
-                style={{
-                  fontFamily: "Noto Serif, Georgia, serif",
-                  color: "#7A2E2E",
-                }}
-              >
-                {t`Có lỗi xảy ra`}
-              </h1>
-              <p style={{ color: "#7A6F66" }}>
-                {t`Tải lại trang để tiếp tục. Nếu lỗi lặp lại, báo cho quản trị.`}
-              </p>
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                style={{
-                  marginTop: 16,
-                  padding: "10px 24px",
-                  background: "#7A2E2E",
-                  color: "#FBF7F0",
-                  border: 0,
-                  borderRadius: 6,
-                  cursor: "pointer",
-                }}
-              >
-                {t`Tải lại trang`}
-              </button>
-            </div>
-          </div>
-        ))}
+        fallback={() =>
+          isReloadingForUpdate() ? <></> : (
+            <ErrorPage variant={navigator.onLine === false ? "offline" : "server"} />
+          )
+        }
       >
         <PersistQueryClientProvider
           client={queryClient}

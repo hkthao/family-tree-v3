@@ -3082,6 +3082,10 @@ msgstr "Bạn cần đăng nhập."
 msgid "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 msgstr "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 
+#: src/components/ErrorPage.tsx
+msgid "Bạn cần được cấp quyền để xem trang này."
+msgstr "Bạn cần được cấp quyền để xem trang này."
+
 #: src/lib/pageGuide.ts
 #: src/pages/clan/Quiz.tsx
 msgid "Bạn cần là thành viên dòng họ để chơi."
@@ -3135,6 +3139,10 @@ msgstr "Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả
 #: src/components/quiz/QuizBoard.tsx
 msgid "Bạn chưa có tên trong bảng này."
 msgstr "Bạn chưa có tên trong bảng này."
+
+#: src/components/ErrorPage.tsx
+msgid "Bạn chưa được phép xem trang này"
+msgstr "Bạn chưa được phép xem trang này"
 
 #: src/pages/MyFeedback.tsx
 msgid "Bạn chưa gửi góp ý nào"
@@ -3203,6 +3211,10 @@ msgstr "Bạn đã tạo dòng họ chưa?"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Bạn đã tự cập nhật hồ sơ / mộ phần / quan hệ ở chỗ khác."
 msgstr "Bạn đã tự cập nhật hồ sơ / mộ phần / quan hệ ở chỗ khác."
+
+#: src/components/ErrorPage.tsx
+msgid "Bạn đang không có mạng"
+msgstr "Bạn đang không có mạng"
 
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Bạn đang tự chọn ô. Tối đa {max} ô; ô cuối luôn là “Tất cả tính năng”."
@@ -3466,6 +3478,10 @@ msgstr "Báo cáo nội dung này"
 #: src/lib/festivals.ts
 msgid "Báo hiếu cha mẹ, xá tội vong nhân."
 msgstr "Báo hiếu cha mẹ, xá tội vong nhân."
+
+#: src/components/ErrorPage.tsx
+msgid "Báo lỗi qua email"
+msgstr "Báo lỗi qua email"
 
 #: src/components/gallery/palettes.ts
 msgid "Bảo tàng trắng"
@@ -4165,6 +4181,10 @@ msgstr "Cách này dùng token: bấm nút \"+\" để tạo token và chép l�
 msgid "Cách thêm"
 msgstr "Cách thêm"
 
+#: src/components/ErrorPage.tsx
+msgid "Cách tính ngày giỗ"
+msgstr "Cách tính ngày giỗ"
+
 #: src/pages/clan/Tree.tsx
 msgid "Cách trình bày sơ đồ cây"
 msgstr "Cách trình bày sơ đồ cây"
@@ -4301,6 +4321,10 @@ msgstr "Cần email/sđt liên hệ hoặc ghi chú"
 #: src/components/ContributeDialog.tsx
 msgid "Cần ghi quan hệ của bạn với người này"
 msgstr "Cần ghi quan hệ của bạn với người này"
+
+#: src/components/ErrorPage.tsx
+msgid "Cần giúp? Gửi thư cho"
+msgstr "Cần giúp? Gửi thư cho"
 
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cần ít nhất tên hoặc nơi (nghĩa trang / chùa…)."
@@ -6694,6 +6718,10 @@ msgstr "Chứng thực di chúc"
 msgid "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
 msgstr "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
 
+#: src/components/ErrorPage.tsx
+msgid "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
+msgstr "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
+
 #: src/lib/navModel.tsx
 msgid "Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng."
 msgstr "Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng."
@@ -6887,7 +6915,7 @@ msgstr "Có học vị, đỗ đạt"
 msgid "Có khu vực: {have}"
 msgstr "Có khu vực: {have}"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Có lỗi xảy ra"
 msgstr "Có lỗi xảy ra"
 
@@ -8883,6 +8911,10 @@ msgstr "Đăng bài"
 msgid "Đăng bài mới"
 msgstr "Đăng bài mới"
 
+#: src/components/ErrorPage.tsx
+msgid "Đang bảo trì"
+msgstr "Đang bảo trì"
+
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "Đang bật"
@@ -9784,7 +9816,7 @@ msgstr "Danh nhân"
 msgid "Danh sách"
 msgstr "Danh sách"
 
-#: src/components/ClanLayout.tsx
+#: src/components/ErrorPage.tsx
 msgid "Danh sách dòng họ"
 msgstr "Danh sách dòng họ"
 
@@ -10451,6 +10483,10 @@ msgstr "Đọc bài đang mở hoặc chuyển sang bài khác trong mục lục
 #: src/lib/pageGuide/general.ts
 msgid "Đọc bài và tìm bài liên quan"
 msgstr "Đọc bài và tìm bài liên quan"
+
+#: src/components/ErrorPage.tsx
+msgid "Đọc bài viết"
+msgstr "Đọc bài viết"
 
 #: src/lib/pageGuide/general.ts
 msgid "Đọc bài, xem nguồn tham khảo và gửi bài cho người khác."
@@ -11121,6 +11157,7 @@ msgstr "Dòng họ tự khai là hậu duệ"
 #: src/components/AppDrawer.tsx
 #: src/components/AppHeader.tsx
 #: src/components/AuthLayout.tsx
+#: src/components/ErrorPage.tsx
 #: src/components/PlatformShell.tsx
 msgid "Dòng Họ Việt"
 msgstr "Dòng Họ Việt"
@@ -11442,6 +11479,10 @@ msgstr "Đường cong"
 #: src/pages/site/SiteListParts.tsx
 msgid "Đường dẫn"
 msgstr "Đường dẫn"
+
+#: src/components/ErrorPage.tsx
+msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
+msgstr "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
 
 #: src/components/KinshipPathCard.tsx
 #: src/components/KinshipPathCard.tsx
@@ -13799,6 +13840,7 @@ msgstr "Hướng dẫn QR cá nhân"
 msgid "Hướng dẫn sổ gia phả"
 msgstr "Hướng dẫn sổ gia phả"
 
+#: src/components/ErrorPage.tsx
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
 msgid "Hướng dẫn sử dụng"
@@ -15221,6 +15263,10 @@ msgstr "Không thể chọn “{filename}”. Hãy chọn file có đuôi {forma
 msgid "Không thể lưu thay đổi."
 msgstr "Không thể lưu thay đổi."
 
+#: src/components/ErrorPage.tsx
+msgid "Không thể mở dòng họ này"
+msgstr "Không thể mở dòng họ này"
+
 #: src/lib/queries/ladderBackgrounds.ts
 msgid "Không thể nén ảnh thành WebP dưới 2 MB."
 msgstr "Không thể nén ảnh thành WebP dưới 2 MB."
@@ -15322,7 +15368,7 @@ msgstr "Không tìm thấy di sản nào khớp."
 msgid "Không tìm thấy đóng góp này."
 msgstr "Không tìm thấy đóng góp này."
 
-#: src/components/ClanLayout.tsx
+#: src/components/ErrorPage.tsx
 msgid "Không tìm thấy dòng họ này hoặc bạn không có quyền xem."
 msgstr "Không tìm thấy dòng họ này hoặc bạn không có quyền xem."
 
@@ -15382,6 +15428,10 @@ msgstr "Không tìm thấy thiệp này (có thể đã bị xoá hoặc hết h
 #: src/pages/AnnouncementDetail.tsx
 msgid "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
 msgstr "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
+
+#: src/components/ErrorPage.tsx
+msgid "Không tìm thấy trang này"
+msgstr "Không tìm thấy trang này"
 
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Không tìm thấy vị tổ phù hợp."
@@ -15598,6 +15648,10 @@ msgstr "Kiểm tra tên rồi bấm “Tạo phòng” ở cuối khung để l�
 #: src/pages/admin/PodcastPage.tsx
 msgid "Kiểm tra token"
 msgstr "Kiểm tra token"
+
+#: src/components/ErrorPage.tsx
+msgid "Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại."
+msgstr "Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Kiểu"
@@ -15940,6 +15994,10 @@ msgstr "Lịch giỗ và các dịp chung của dòng họ (họp họ, lễ ti�
 msgid "Lịch hiển thị"
 msgstr "Lịch hiển thị"
 
+#: src/components/ErrorPage.tsx
+msgid "Lịch Họ Việt"
+msgstr "Lịch Họ Việt"
+
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Lịch hôm nay"
 msgstr "Lịch hôm nay"
@@ -16058,6 +16116,10 @@ msgstr "Liên kết này không hợp lệ hoặc đã hết hạn."
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Liên kết ngoài"
 msgstr "Liên kết ngoài"
+
+#: src/components/ErrorPage.tsx
+msgid "Liên kết nhanh"
+msgstr "Liên kết nhanh"
 
 #: src/pages/clan/PersonDetail.tsx
 msgid "Liên kết thông gia"
@@ -16495,6 +16557,7 @@ msgstr "Lọc xã / phường"
 msgid "Lọc, sắp xếp hoặc đổi cách xem"
 msgstr "Lọc, sắp xếp hoặc đổi cách xem"
 
+#: src/components/ErrorPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Import.tsx
 msgid "Lỗi"
@@ -16504,6 +16567,14 @@ msgstr "Lỗi"
 #: src/pages/MyFeedback.tsx
 msgid "Lỗi / sự cố"
 msgstr "Lỗi / sự cố"
+
+#: src/components/ErrorPage.tsx
+msgid "Lỗi 403"
+msgstr "Lỗi 403"
+
+#: src/components/ErrorPage.tsx
+msgid "Lỗi 404"
+msgstr "Lỗi 404"
 
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -16948,6 +17019,10 @@ msgstr "Mất"
 #: src/pages/InlawsConfirm.tsx
 msgid "mất {0}"
 msgstr "mất {0}"
+
+#: src/components/ErrorPage.tsx
+msgid "Mất kết nối"
+msgstr "Mất kết nối"
 
 #: src/pages/Account.tsx
 #: src/pages/Login.tsx
@@ -21816,11 +21891,11 @@ msgstr "Tải lại dữ liệu"
 msgid "Tải lại dữ liệu mới nhất"
 msgstr "Tải lại dữ liệu mới nhất"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Tải lại trang"
 msgstr "Tải lại trang"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Tải lại trang để tiếp tục. Nếu lỗi lặp lại, báo cho quản trị."
 msgstr "Tải lại trang để tiếp tục. Nếu lỗi lặp lại, báo cho quản trị."
 
@@ -23967,6 +24042,8 @@ msgstr "Thu hồi quyền của app Lịch?"
 msgid "Thu hồi token \"{0}\"?"
 msgstr "Thu hồi token \"{0}\"?"
 
+#: src/components/ErrorPage.tsx
+#: src/components/ErrorPage.tsx
 #: src/components/ErrorState.tsx
 #: src/components/quiz/QuizBoard.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
@@ -25753,6 +25830,10 @@ msgstr "Trang sau"
 msgid "Trang sơ đồ cây"
 msgstr "Trang sơ đồ cây"
 
+#: src/components/ErrorPage.tsx
+msgid "Trang tạm nghỉ để nâng cấp"
+msgstr "Trang tạm nghỉ để nâng cấp"
+
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
@@ -26997,6 +27078,7 @@ msgstr "Về Sự kiện & giỗ"
 msgid "Về tháng này"
 msgstr "Về tháng này"
 
+#: src/components/ErrorPage.tsx
 #: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Về trang chủ"
@@ -27723,6 +27805,10 @@ msgstr "Xem đường về Thuỷ tổ"
 msgid "Xem gia phả họ {clanName} (link chỉ-đọc):"
 msgstr "Xem gia phả họ {clanName} (link chỉ-đọc):"
 
+#: src/components/ErrorPage.tsx
+msgid "Xem gia phả mẫu"
+msgstr "Xem gia phả mẫu"
+
 #: src/components/TodayHubCard.tsx
 msgid "Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày."
 msgstr "Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày."
@@ -27916,6 +28002,10 @@ msgstr "Xem nhật ký →"
 #: src/pages/clan/ClanFund.tsx
 msgid "Xem nhật ký thay đổi"
 msgstr "Xem nhật ký thay đổi"
+
+#: src/components/ErrorPage.tsx
+msgid "Xem nhóm Facebook"
+msgstr "Xem nhóm Facebook"
 
 #: src/components/TimelineOverviewCard.tsx
 msgid "Xem những mốc đáng nhớ của dòng họ qua các đời."

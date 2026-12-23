@@ -3082,6 +3082,10 @@ msgstr "Please sign in."
 msgid "Bạn cần đồng ý bộ luật của Đại gia phả trước."
 msgstr "Please accept the National Family Tree rules first."
 
+#: src/components/ErrorPage.tsx
+msgid "Bạn cần được cấp quyền để xem trang này."
+msgstr "You need to be granted access to view this page."
+
 #: src/lib/pageGuide.ts
 #: src/pages/clan/Quiz.tsx
 msgid "Bạn cần là thành viên dòng họ để chơi."
@@ -3135,6 +3139,10 @@ msgstr "You have no public clans with a visible tree. Enable both in Clan settin
 #: src/components/quiz/QuizBoard.tsx
 msgid "Bạn chưa có tên trong bảng này."
 msgstr ""
+
+#: src/components/ErrorPage.tsx
+msgid "Bạn chưa được phép xem trang này"
+msgstr "You don't have access to this page"
 
 #: src/pages/MyFeedback.tsx
 msgid "Bạn chưa gửi góp ý nào"
@@ -3203,6 +3211,10 @@ msgstr "Have you created your clan yet?"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Bạn đã tự cập nhật hồ sơ / mộ phần / quan hệ ở chỗ khác."
 msgstr "You already updated the profile / grave / relationships elsewhere."
+
+#: src/components/ErrorPage.tsx
+msgid "Bạn đang không có mạng"
+msgstr "You're offline"
 
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Bạn đang tự chọn ô. Tối đa {max} ô; ô cuối luôn là “Tất cả tính năng”."
@@ -3466,6 +3478,10 @@ msgstr "Report this content"
 #: src/lib/festivals.ts
 msgid "Báo hiếu cha mẹ, xá tội vong nhân."
 msgstr "Honoring parents and pardoning wandering souls."
+
+#: src/components/ErrorPage.tsx
+msgid "Báo lỗi qua email"
+msgstr "Report by email"
 
 #: src/components/gallery/palettes.ts
 msgid "Bảo tàng trắng"
@@ -4165,6 +4181,10 @@ msgstr "This way uses a token: press \"+\" to create one and copy it right away 
 msgid "Cách thêm"
 msgstr "How to add"
 
+#: src/components/ErrorPage.tsx
+msgid "Cách tính ngày giỗ"
+msgstr "How death anniversaries are calculated"
+
 #: src/pages/clan/Tree.tsx
 msgid "Cách trình bày sơ đồ cây"
 msgstr "How the tree diagram is laid out"
@@ -4301,6 +4321,10 @@ msgstr "An email / phone number or a note is required"
 #: src/components/ContributeDialog.tsx
 msgid "Cần ghi quan hệ của bạn với người này"
 msgstr "Please state your relationship to this person"
+
+#: src/components/ErrorPage.tsx
+msgid "Cần giúp? Gửi thư cho"
+msgstr "Need help? Email"
 
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cần ít nhất tên hoặc nơi (nghĩa trang / chùa…)."
@@ -6694,6 +6718,10 @@ msgstr "Probate"
 msgid "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
 msgstr ""
 
+#: src/components/ErrorPage.tsx
+msgid "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
+msgstr "We're updating the system. Please come back in a few minutes."
+
 #: src/lib/navModel.tsx
 msgid "Chúng tôi dùng và bảo vệ dữ liệu thế nào; quy định khi dùng."
 msgstr "How we use and protect data; rules of use."
@@ -6887,7 +6915,7 @@ msgstr ""
 msgid "Có khu vực: {have}"
 msgstr "With an area: {have}"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Có lỗi xảy ra"
 msgstr "Something went wrong"
 
@@ -8883,6 +8911,10 @@ msgstr ""
 msgid "Đăng bài mới"
 msgstr "New post"
 
+#: src/components/ErrorPage.tsx
+msgid "Đang bảo trì"
+msgstr "Under maintenance"
+
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "On"
@@ -9784,7 +9816,7 @@ msgstr "Notable person"
 msgid "Danh sách"
 msgstr "List"
 
-#: src/components/ClanLayout.tsx
+#: src/components/ErrorPage.tsx
 msgid "Danh sách dòng họ"
 msgstr "List of clans"
 
@@ -10451,6 +10483,10 @@ msgstr ""
 #: src/lib/pageGuide/general.ts
 msgid "Đọc bài và tìm bài liên quan"
 msgstr ""
+
+#: src/components/ErrorPage.tsx
+msgid "Đọc bài viết"
+msgstr "Read articles"
 
 #: src/lib/pageGuide/general.ts
 msgid "Đọc bài, xem nguồn tham khảo và gửi bài cho người khác."
@@ -11121,6 +11157,7 @@ msgstr "Clans claiming descent"
 #: src/components/AppDrawer.tsx
 #: src/components/AppHeader.tsx
 #: src/components/AuthLayout.tsx
+#: src/components/ErrorPage.tsx
 #: src/components/PlatformShell.tsx
 msgid "Dòng Họ Việt"
 msgstr "Dòng Họ Việt"
@@ -11442,6 +11479,10 @@ msgstr "Curved"
 #: src/pages/site/SiteListParts.tsx
 msgid "Đường dẫn"
 msgstr "Breadcrumb"
+
+#: src/components/ErrorPage.tsx
+msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
+msgstr "The link may have changed or been mistyped. Check it, or continue from one of the places below."
 
 #: src/components/KinshipPathCard.tsx
 #: src/components/KinshipPathCard.tsx
@@ -13799,6 +13840,7 @@ msgstr ""
 msgid "Hướng dẫn sổ gia phả"
 msgstr ""
 
+#: src/components/ErrorPage.tsx
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
 msgid "Hướng dẫn sử dụng"
@@ -15221,6 +15263,10 @@ msgstr "Cannot select “{filename}”. Choose a file with one of these extensio
 msgid "Không thể lưu thay đổi."
 msgstr ""
 
+#: src/components/ErrorPage.tsx
+msgid "Không thể mở dòng họ này"
+msgstr "Can't open this clan"
+
 #: src/lib/queries/ladderBackgrounds.ts
 msgid "Không thể nén ảnh thành WebP dưới 2 MB."
 msgstr ""
@@ -15322,7 +15368,7 @@ msgstr ""
 msgid "Không tìm thấy đóng góp này."
 msgstr "This contribution was not found."
 
-#: src/components/ClanLayout.tsx
+#: src/components/ErrorPage.tsx
 msgid "Không tìm thấy dòng họ này hoặc bạn không có quyền xem."
 msgstr "This clan was not found, or you don't have permission to view it."
 
@@ -15382,6 +15428,10 @@ msgstr ""
 #: src/pages/AnnouncementDetail.tsx
 msgid "Không tìm thấy thông báo này. Có thể đã hết hạn hoặc bị xoá."
 msgstr "This announcement was not found. It may have expired or been deleted."
+
+#: src/components/ErrorPage.tsx
+msgid "Không tìm thấy trang này"
+msgstr "Page not found"
 
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Không tìm thấy vị tổ phù hợp."
@@ -15598,6 +15648,10 @@ msgstr ""
 #: src/pages/admin/PodcastPage.tsx
 msgid "Kiểm tra token"
 msgstr "Check the token"
+
+#: src/components/ErrorPage.tsx
+msgid "Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại."
+msgstr "Check your Wi-Fi or mobile data, then try again."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Kiểu"
@@ -15940,6 +15994,10 @@ msgstr "Memorial-day calendar and shared occasions of the clan (clan meetings, f
 msgid "Lịch hiển thị"
 msgstr "Display schedule"
 
+#: src/components/ErrorPage.tsx
+msgid "Lịch Họ Việt"
+msgstr "Lịch Họ Việt calendar"
+
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Lịch hôm nay"
 msgstr "Today's calendar"
@@ -16058,6 +16116,10 @@ msgstr "This link is invalid or has expired."
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Liên kết ngoài"
 msgstr "External link"
+
+#: src/components/ErrorPage.tsx
+msgid "Liên kết nhanh"
+msgstr "Quick links"
 
 #: src/pages/clan/PersonDetail.tsx
 msgid "Liên kết thông gia"
@@ -16495,6 +16557,7 @@ msgstr "Filter wards / communes"
 msgid "Lọc, sắp xếp hoặc đổi cách xem"
 msgstr ""
 
+#: src/components/ErrorPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Import.tsx
 msgid "Lỗi"
@@ -16504,6 +16567,14 @@ msgstr "Errors"
 #: src/pages/MyFeedback.tsx
 msgid "Lỗi / sự cố"
 msgstr "Bug / problem"
+
+#: src/components/ErrorPage.tsx
+msgid "Lỗi 403"
+msgstr "Error 403"
+
+#: src/components/ErrorPage.tsx
+msgid "Lỗi 404"
+msgstr "Error 404"
 
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -16948,6 +17019,10 @@ msgstr "Died"
 #: src/pages/InlawsConfirm.tsx
 msgid "mất {0}"
 msgstr "died {0}"
+
+#: src/components/ErrorPage.tsx
+msgid "Mất kết nối"
+msgstr "Connection lost"
 
 #: src/pages/Account.tsx
 #: src/pages/Login.tsx
@@ -21816,11 +21891,11 @@ msgstr "Reload data"
 msgid "Tải lại dữ liệu mới nhất"
 msgstr "Reload the latest data"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Tải lại trang"
 msgstr "Reload the page"
 
-#: src/main.tsx
+#: src/components/ErrorPage.tsx
 msgid "Tải lại trang để tiếp tục. Nếu lỗi lặp lại, báo cho quản trị."
 msgstr "Reload the page to continue. If the error repeats, tell the administrators."
 
@@ -23967,6 +24042,8 @@ msgstr "Revoke access for the calendar app?"
 msgid "Thu hồi token \"{0}\"?"
 msgstr "Revoke token \"{0}\"?"
 
+#: src/components/ErrorPage.tsx
+#: src/components/ErrorPage.tsx
 #: src/components/ErrorState.tsx
 #: src/components/quiz/QuizBoard.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
@@ -25753,6 +25830,10 @@ msgstr "Next page"
 msgid "Trang sơ đồ cây"
 msgstr "Tree diagram pages"
 
+#: src/components/ErrorPage.tsx
+msgid "Trang tạm nghỉ để nâng cấp"
+msgstr "Down for an upgrade"
+
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
@@ -26997,6 +27078,7 @@ msgstr ""
 msgid "Về tháng này"
 msgstr "About this month"
 
+#: src/components/ErrorPage.tsx
 #: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Về trang chủ"
@@ -27723,6 +27805,10 @@ msgstr ""
 msgid "Xem gia phả họ {clanName} (link chỉ-đọc):"
 msgstr "View the family tree of the {clanName} clan (read-only link):"
 
+#: src/components/ErrorPage.tsx
+msgid "Xem gia phả mẫu"
+msgstr "View a sample family tree"
+
 #: src/components/TodayHubCard.tsx
 msgid "Xem giờ tốt, việc nên làm và việc nên kiêng trong ngày."
 msgstr ""
@@ -27916,6 +28002,10 @@ msgstr "View the log →"
 #: src/pages/clan/ClanFund.tsx
 msgid "Xem nhật ký thay đổi"
 msgstr "View the change log"
+
+#: src/components/ErrorPage.tsx
+msgid "Xem nhóm Facebook"
+msgstr "Visit the Facebook group"
 
 #: src/components/TimelineOverviewCard.tsx
 msgid "Xem những mốc đáng nhớ của dòng họ qua các đời."

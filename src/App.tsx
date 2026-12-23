@@ -1,3 +1,4 @@
+import { ErrorPage } from "@/components/ErrorPage";
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -671,7 +672,7 @@ export default function App() {
               />
 
               <Route path="/" element={<Navigate to="/clans" replace />} />
-              <Route path="*" element={<Navigate to="/clans" replace />} />
+              <Route path="*" element={<ErrorPage variant="notFound" />} />
             </Routes>
           </Suspense>
           <OfflineIndicator />
