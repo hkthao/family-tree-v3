@@ -13,7 +13,8 @@ export interface AppLinkRequest {
 
 /**
  * Chỉ gửi token tới địa chỉ app đã khai trong `VITE_CALENDAR_APP_ORIGINS` (cách nhau bằng dấu phẩy).
- * Máy cá nhân (loopback) chỉ được nhận khi đang chạy dev.
+ * App cài trên máy tính nhận kết quả ở cổng tạm `http://127.0.0.1:<cổng>/` (RFC 8252): kết quả không rời
+ * máy người dùng. Địa chỉ loopback dạng khác chỉ được nhận khi đang chạy dev.
  */
 export function parseAppLinkRequest(
   search: URLSearchParams,
@@ -34,7 +35,12 @@ export function parseAppLinkRequest(
     .map((o) => o.trim().replace(/\/$/, ""))
     .filter(Boolean);
   const local = dev && LOOPBACK.has(url.hostname) && url.protocol === "http:";
-  if (!local && !(url.protocol === "https:" && allowed.includes(url.origin)))
+  const desktop =
+    url.protocol === "http:" &&
+    url.hostname === "127.0.0.1" &&
+    url.port !== "" &&
+    url.pathname === "/";
+  if (!local && !desktop && !(url.protocol === "https:" && allowed.includes(url.origin)))
     return null;
   return { redirectUri: url, state };
 }

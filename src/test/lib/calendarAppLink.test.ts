@@ -23,6 +23,18 @@ describe("nối app Lịch", () => {
     expect(parseAppLinkRequest(q("https://lich.example.test/", "ngan"), allowed, false)).toBeNull();
   });
 
+  it("app máy tính: chỉ cổng tạm trên 127.0.0.1, đường dẫn gốc", () => {
+    expect(parseAppLinkRequest(q("http://127.0.0.1:51234/"), "", false)).not.toBeNull();
+    for (const bad of [
+      "http://127.0.0.1/",
+      "http://127.0.0.1:51234/khac",
+      "http://localhost:51234/",
+      "http://127.0.0.1.evil.test:51234/",
+      "http://lan-host.test:51234/",
+    ])
+      expect(parseAppLinkRequest(q(bad), "", false), bad).toBeNull();
+  });
+
   it("kết quả nằm sau dấu #, bỏ truy vấn và neo cũ của địa chỉ quay về", () => {
     const req = parseAppLinkRequest(q("https://lich.example.test/app/?a=1#b"), allowed, false)!;
     const url = appReturnUrl(req, { token: "lht_x", api: "https://db.test/api", clan: "Trần", clanId: "c1", role: "admin" });
