@@ -1,0 +1,67 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+import { useConfirm } from "@/components/ConfirmDialog";
+import { friendlyError } from "@/components/ErrorState";
+import { useToast } from "@/components/Toast";
+import { Button } from "@/components/ui/button";
+import { currentIntlTag } from "@/lib/i18n";
+import { listCalendarAppTokens, revokeCalendarAppToken } from "@/lib/queries/calendar-app-tokens";
+
+import { t } from "@lingui/core/macro";
+
+/** Các máy đang cho app Lịch Họ Việt đọc lịch dòng họ; thu hồi từng máy. */
+export function CalendarAppConnections({ clanId, userId, open }: { clanId: string; userId: string; open: boolean }) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const confirm = useConfirm();
+  const key = ["calendar-app-tokens", clanId, userId];
+  const { data: tokens } = useQuery({
+    queryKey: key,
+    queryFn: () => listCalendarAppTokens(clanId, userId),
+    enabled: open,
+  });
+  const revoke = useMutation({
+    mutationFn: (id: string) => revokeCalendarAppToken(id),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: key });
+      toast.success(t`Đã thu hồi quyền của app Lịch`);
+    },
+    onError: (e) => toast.error(t`Không thu hồi được`, { description: friendlyError(e) }),
+  });
+  if (!tokens?.length) return null;
+  const date = (iso: string) => new Date(iso).toLocaleDateString(currentIntlTag());
+
+  return (
+    <section className="space-y-2 border-t pt-4">
+      <h3 className="text-sm font-semibold">{t`App Lịch Họ Việt đang kết nối`}</h3>
+      <ul className="space-y-2">
+        {tokens.map((tk) => (
+          <li key={tk.id} className="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm">
+            <span className="min-w-0">
+              {t`Kết nối ngày ${date(tk.created_at)}`}
+              <span className="block text-xs text-muted-foreground">
+                {tk.last_used_at ? t`Dùng gần nhất ${date(tk.last_used_at)}` : t`Chưa dùng`}
+              </span>
+            </span>
+            <Button
+              size="sm"
+              variant="destructive-outline"
+              disabled={revoke.isPending}
+              onClick={async () => {
+                const ok = await confirm({
+                  title: t`Thu hồi quyền của app Lịch?`,
+                  description: t`Máy đó ngừng cập nhật ngày giỗ và sự kiện.`,
+                  confirmLabel: t`Thu hồi`,
+                  destructive: true,
+                });
+                if (ok) revoke.mutate(tk.id);
+              }}
+            >
+              {t`Thu hồi`}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

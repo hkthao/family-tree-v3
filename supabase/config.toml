@@ -395,6 +395,10 @@ deno_version = 2
 # kiểm token riêng của người dùng (bảng calendar_feeds) và còn là thành viên.
 verify_jwt = false
 
+[functions.calendar-api]
+# App Lịch gọi bằng token riêng (bảng calendar_app_tokens), không có JWT.
+verify_jwt = false
+
 [functions.share-view]
 # Anonymous tree viewer — no JWT required (plan §9).
 verify_jwt = false

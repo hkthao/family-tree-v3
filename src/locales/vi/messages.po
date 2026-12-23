@@ -2077,6 +2077,10 @@ msgstr "Áp dụng URL này"
 msgid "App chặn nếu người đã chọn là con cháu của"
 msgstr "App chặn nếu người đã chọn là con cháu của"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "App chỉ xem được ngày giỗ, sinh nhật và sự kiện; không sửa được gia phả, không biết mật khẩu của bạn. Thu hồi được bất cứ lúc nào: ngắt kết nối trong app, hoặc ở mục \"Đăng ký lịch tự cập nhật\" của dòng họ."
+msgstr "App chỉ xem được ngày giỗ, sinh nhật và sự kiện; không sửa được gia phả, không biết mật khẩu của bạn. Thu hồi được bất cứ lúc nào: ngắt kết nối trong app, hoặc ở mục \"Đăng ký lịch tự cập nhật\" của dòng họ."
+
 #: src/pages/clan/AddChild.tsx
 msgid "App gợi ý dựa trên số con đã có. Sửa nếu cần."
 msgstr "App gợi ý dựa trên số con đã có. Sửa nếu cần."
@@ -2088,6 +2092,10 @@ msgstr "App hỏng, dữ liệu sai, trang trắng…"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "App không tự gửi: tải ảnh hoặc sao chép link rồi gửi qua Zalo, Facebook."
 msgstr "App không tự gửi: tải ảnh hoặc sao chép link rồi gửi qua Zalo, Facebook."
+
+#: src/components/CalendarAppConnections.tsx
+msgid "App Lịch Họ Việt đang kết nối"
+msgstr "App Lịch Họ Việt đang kết nối"
 
 #: src/pages/clan/Todo.tsx
 msgid "App tự dò chỗ thiếu trong gia phả — cả họ cùng bổ sung."
@@ -5331,6 +5339,10 @@ msgstr "Chờ admin xác nhận"
 msgid "Cho AI bên ngoài làm việc với gia phả"
 msgstr "Cho AI bên ngoài làm việc với gia phả"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Cho app Lịch Họ Việt xem lịch dòng họ?"
+msgstr "Cho app Lịch Họ Việt xem lịch dòng họ?"
+
 #: src/components/community/MemoryForm.tsx
 msgid "Cho biết bạn biết thông tin này từ đâu để người quản lý đối chiếu"
 msgstr "Cho biết bạn biết thông tin này từ đâu để người quản lý đối chiếu"
@@ -5395,6 +5407,7 @@ msgid "Cho người ngoài xem thêm thông tin người còn sống"
 msgstr "Cho người ngoài xem thêm thông tin người còn sống"
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Cho phép"
 msgstr "Cho phép"
 
@@ -5579,6 +5592,7 @@ msgid "Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nh�
 msgstr "Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào."
 
 #: src/features/community-tree/onboarding.ts
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Chọn dòng họ"
 msgstr "Chọn dòng họ"
 
@@ -6513,6 +6527,7 @@ msgid "chưa dùng"
 msgstr "chưa dùng"
 
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
 msgid "Chưa dùng"
 msgstr "Chưa dùng"
 
@@ -8508,6 +8523,10 @@ msgstr "Đã thu hồi link — đóng góp chưa duyệt gửi qua link này đ
 msgid "Đã thu hồi link lịch"
 msgstr "Đã thu hồi link lịch"
 
+#: src/components/CalendarAppConnections.tsx
+msgid "Đã thu hồi quyền của app Lịch"
+msgstr "Đã thu hồi quyền của app Lịch"
+
 #: src/components/ApiTokenPanels.tsx
 msgid "Đã thu hồi token"
 msgstr "Đã thu hồi token"
@@ -8889,6 +8908,7 @@ msgid "Đang cập nhật…"
 msgstr "Đang cập nhật…"
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Đang cấp quyền…"
 msgstr "Đang cấp quyền…"
 
@@ -9488,6 +9508,7 @@ msgstr "đang tải…"
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
+#: src/pages/ConnectCalendarApp.tsx
 #: src/pages/Customs.tsx
 #: src/pages/CustomsDetail.tsx
 #: src/pages/KhoeCard.tsx
@@ -11328,6 +11349,11 @@ msgstr "Dựng cây gia phả"
 msgid "Dùng gần nhất"
 msgstr "Dùng gần nhất"
 
+#. placeholder {0}: date(tk.last_used_at)
+#: src/components/CalendarAppConnections.tsx
+msgid "Dùng gần nhất {0}"
+msgstr "Dùng gần nhất {0}"
+
 #: src/lib/pageGuide/platform.ts
 #: src/lib/pageGuide/platform.ts
 msgid "Dùng hai ngón kéo ra để phóng to hoặc chụm lại để thu nhỏ."
@@ -12901,6 +12927,10 @@ msgstr "Hậu duệ – tổ tiên"
 msgid "Hậu duệ cụ {ancestorName}"
 msgstr "Hậu duệ cụ {ancestorName}"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Hãy bắt đầu lại từ app Lịch Họ Việt."
+msgstr "Hãy bắt đầu lại từ app Lịch Họ Việt."
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
 msgstr "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
@@ -14077,6 +14107,11 @@ msgstr "Kết nối AI"
 msgid "Kết nối Facebook"
 msgstr "Kết nối Facebook"
 
+#. placeholder {0}: date(tk.created_at)
+#: src/components/CalendarAppConnections.tsx
+msgid "Kết nối ngày {0}"
+msgstr "Kết nối ngày {0}"
+
 #: src/pages/clan/Kinship.tsx
 #: src/pages/clan/Kinship.tsx
 msgid "Kết quả"
@@ -14350,6 +14385,10 @@ msgstr "Không bây giờ"
 #: src/components/community/MemoryForm.tsx
 msgid "Không cần đăng ký. Người quản lý dòng họ sẽ xem trước khi đăng; tên bạn được ghi là người đóng góp."
 msgstr "Không cần đăng ký. Người quản lý dòng họ sẽ xem trước khi đăng; tên bạn được ghi là người đóng góp."
+
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Không cấp được quyền. Thử lại sau."
+msgstr "Không cấp được quyền. Thử lại sau."
 
 #: src/components/community/MemoryFaces.tsx
 #: src/components/SubscribeToggle.tsx
@@ -15056,6 +15095,10 @@ msgstr "Không tải được danh sách chia sẻ."
 msgid "Không tải được danh sách dòng họ."
 msgstr "Không tải được danh sách dòng họ."
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Không tải được danh sách dòng họ. Hãy tải lại trang."
+msgstr "Không tải được danh sách dòng họ. Hãy tải lại trang."
+
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Không tải được danh sách hình nền."
 msgstr "Không tải được danh sách hình nền."
@@ -15214,6 +15257,7 @@ msgid "Không thêm được hình"
 msgstr "Không thêm được hình"
 
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/InviteLinkCard.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -17027,6 +17071,10 @@ msgstr "Mẫu: {0}"
 #: src/components/ErrorState.tsx
 msgid "Máy chủ phản hồi chậm. Vui lòng thử lại."
 msgstr "Máy chủ phản hồi chậm. Vui lòng thử lại."
+
+#: src/components/CalendarAppConnections.tsx
+msgid "Máy đó ngừng cập nhật ngày giỗ và sự kiện."
+msgstr "Máy đó ngừng cập nhật ngày giỗ và sự kiện."
 
 #: src/components/ReminderCard.tsx
 msgid "Máy khác: bấm biểu tượng bên cạnh địa chỉ trang web, chọn Thông báo → Cho phép."
@@ -20758,6 +20806,10 @@ msgstr "Quyền cho AI"
 msgid "Quyền khi tham gia"
 msgstr "Quyền khi tham gia"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Quyền xem sẽ được gửi tới:"
+msgstr "Quyền xem sẽ được gửi tới:"
+
 #: src/features/community-tree/types.ts
 msgid "Rác / quảng cáo"
 msgstr "Rác / quảng cáo"
@@ -21735,6 +21787,10 @@ msgstr "Tài khoản mới 30 ngày quay lại"
 #: src/features/community-tree/api.ts
 msgid "Tài khoản mới cần chờ 24 giờ trước khi báo cáo."
 msgstr "Tài khoản mới cần chờ 24 giờ trước khi báo cáo."
+
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Tài khoản này chưa tham gia dòng họ nào."
+msgstr "Tài khoản này chưa tham gia dòng họ nào."
 
 #: src/pages/InlawsConfirm.tsx
 msgid "Tài khoản này không phải admin của dòng họ nào. Để xác nhận liên kết, đăng nhập bằng tài khoản admin của dòng họ bên nhận."
@@ -23866,6 +23922,8 @@ msgstr "Thu gọn tất cả"
 
 #: src/components/ApiTokenPanels.tsx
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
+#: src/components/CalendarAppConnections.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -23899,6 +23957,10 @@ msgstr "Thu hồi link lịch?"
 #: src/pages/clan/ShareHub.tsx
 msgid "Thu hồi link này?"
 msgstr "Thu hồi link này?"
+
+#: src/components/CalendarAppConnections.tsx
+msgid "Thu hồi quyền của app Lịch?"
+msgstr "Thu hồi quyền của app Lịch?"
 
 #. placeholder {0}: tk.name
 #: src/components/ApiTokenPanels.tsx
@@ -26081,6 +26143,7 @@ msgstr "Từ bạn ngược lên các đời"
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Từ chối"
 msgstr "Từ chối"
 
@@ -28629,5 +28692,6 @@ msgid "Ý kiến"
 msgstr "Ý kiến"
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Yêu cầu kết nối không hợp lệ"
 msgstr "Yêu cầu kết nối không hợp lệ"

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { friendlyError } from "@/components/ErrorState";
+import { CalendarAppConnections } from "@/components/CalendarAppConnections";
 import {
   IconCalendar,
   IconCheck,
@@ -196,6 +197,7 @@ export function CalendarFeedPanel({
             </PanelActionBar>
           </div>
         )}
+        <CalendarAppConnections clanId={clanId} userId={userId} open={open} />
       </div>
     </SidePanel>
   );

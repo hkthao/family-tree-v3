@@ -116,6 +116,7 @@ const ClanSiteRoot = lazy(() => import("@/pages/site/ClanSiteRoot"));
 const KhoeCard = lazy(() => import("@/pages/KhoeCard"));
 const JoinClan = lazy(() => import("@/pages/JoinClan"));
 const ConnectAiAuthorize = lazy(() => import("@/pages/ConnectAiAuthorize"));
+const ConnectCalendarApp = lazy(() => import("@/pages/ConnectCalendarApp"));
 const Signup = lazy(() => import("@/pages/Signup"));
 const ForgotPassword = lazy(() => import("@/pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
@@ -166,6 +167,15 @@ export default function App() {
               <Route path="/xem/demo" element={<DemoRedirect />} />
               <Route path="/khoe/:token/*" element={<KhoeCard />} />
               <Route path="/join/:token" element={<JoinClan />} />
+              {/* App Lịch Họ Việt chuyển người dùng tới đây để cho xem lịch một dòng họ. */}
+              <Route
+                path="/ket-noi-lich"
+                element={
+                  <RequireAuth>
+                    <ConnectCalendarApp />
+                  </RequireAuth>
+                }
+              />
               {/* OAuth: ChatGPT/Claude chuyển người dùng tới đây để bấm "Cho phép" kết nối AI. */}
               <Route
                 path="/ket-noi-ai/cap-quyen"

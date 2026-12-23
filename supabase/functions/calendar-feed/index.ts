@@ -38,22 +38,27 @@ Deno.serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: feed } = await sb
+  // Đọc lỗi thì trả 500, không trả lịch thiếu: nơi đăng ký sẽ giữ bản cũ thay vì xoá hết ngày giỗ.
+  const failed = () => text("Chưa đọc được dữ liệu. Thử lại sau.", 500);
+
+  const { data: feed, error: feedError } = await sb
     .from("calendar_feeds")
     .select("id, clan_id, user_id")
     .eq("token", token)
     .maybeSingle();
+  if (feedError) return failed();
   if (!feed) return text("Link lịch không còn hiệu lực. Hãy tạo link mới trong ứng dụng.", 404);
 
-  const { data: member } = await sb
+  const { data: member, error: memberError } = await sb
     .from("clan_members")
     .select("user_id")
     .eq("clan_id", feed.clan_id)
     .eq("user_id", feed.user_id)
     .maybeSingle();
+  if (memberError) return failed();
   if (!member) return text("Bạn không còn là thành viên của dòng họ này.", 403);
 
-  const [{ data: clan }, { data: persons }, { data: events }] = await Promise.all([
+  const [clanRes, personsRes, eventsRes] = await Promise.all([
     sb.from("clans").select("id, name, generation_offset").eq("id", feed.clan_id).single(),
     sb
       .from("persons")
@@ -70,6 +75,10 @@ Deno.serve(async (req) => {
       )
       .eq("clan_id", feed.clan_id),
   ]);
+  if (clanRes.error || personsRes.error || eventsRes.error) return failed();
+  const clan = clanRes.data;
+  const persons = personsRes.data;
+  const events = eventsRes.data;
   if (!clan) return text("Không tìm thấy dòng họ.", 404);
 
   const ics = buildClanIcs({

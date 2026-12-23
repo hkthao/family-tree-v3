@@ -2077,6 +2077,10 @@ msgstr "Apply this URL"
 msgid "App chặn nếu người đã chọn là con cháu của"
 msgstr "The app blocks this if the chosen person is a descendant of"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "App chỉ xem được ngày giỗ, sinh nhật và sự kiện; không sửa được gia phả, không biết mật khẩu của bạn. Thu hồi được bất cứ lúc nào: ngắt kết nối trong app, hoặc ở mục \"Đăng ký lịch tự cập nhật\" của dòng họ."
+msgstr "The app can only see death anniversaries, birthdays and events. It cannot edit your family tree and never sees your password. You can withdraw access at any time: disconnect in the app, or use the clan's auto-updating calendar subscription panel."
+
 #: src/pages/clan/AddChild.tsx
 msgid "App gợi ý dựa trên số con đã có. Sửa nếu cần."
 msgstr "Suggested by the app from the number of children already recorded. Edit if needed."
@@ -2088,6 +2092,10 @@ msgstr "The app is broken, data is wrong, a blank page…"
 #: src/pages/clan/TetCardEditor.tsx
 msgid "App không tự gửi: tải ảnh hoặc sao chép link rồi gửi qua Zalo, Facebook."
 msgstr ""
+
+#: src/components/CalendarAppConnections.tsx
+msgid "App Lịch Họ Việt đang kết nối"
+msgstr "Connected Lịch Họ Việt apps"
 
 #: src/pages/clan/Todo.tsx
 msgid "App tự dò chỗ thiếu trong gia phả — cả họ cùng bổ sung."
@@ -5331,6 +5339,10 @@ msgstr "Waiting for admin confirmation"
 msgid "Cho AI bên ngoài làm việc với gia phả"
 msgstr "Let an outside AI work with the family tree"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Cho app Lịch Họ Việt xem lịch dòng họ?"
+msgstr "Let the Lịch Họ Việt app see a clan calendar?"
+
 #: src/components/community/MemoryForm.tsx
 msgid "Cho biết bạn biết thông tin này từ đâu để người quản lý đối chiếu"
 msgstr "Tell us how you know this so the admins can verify it"
@@ -5395,6 +5407,7 @@ msgid "Cho người ngoài xem thêm thông tin người còn sống"
 msgstr "Let outsiders see more about living people"
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Cho phép"
 msgstr "Allow"
 
@@ -5579,6 +5592,7 @@ msgid "Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nh�
 msgstr ""
 
 #: src/features/community-tree/onboarding.ts
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Chọn dòng họ"
 msgstr "Select a clan"
 
@@ -6513,6 +6527,7 @@ msgid "chưa dùng"
 msgstr "never used"
 
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
 msgid "Chưa dùng"
 msgstr "Never used"
 
@@ -8508,6 +8523,10 @@ msgstr "Link revoked — unreviewed contributions sent through it have been hidd
 msgid "Đã thu hồi link lịch"
 msgstr "Calendar link revoked"
 
+#: src/components/CalendarAppConnections.tsx
+msgid "Đã thu hồi quyền của app Lịch"
+msgstr "Calendar app access revoked"
+
 #: src/components/ApiTokenPanels.tsx
 msgid "Đã thu hồi token"
 msgstr "Token revoked"
@@ -8889,6 +8908,7 @@ msgid "Đang cập nhật…"
 msgstr ""
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Đang cấp quyền…"
 msgstr "Granting access…"
 
@@ -9488,6 +9508,7 @@ msgstr "loading…"
 #: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
+#: src/pages/ConnectCalendarApp.tsx
 #: src/pages/Customs.tsx
 #: src/pages/CustomsDetail.tsx
 #: src/pages/KhoeCard.tsx
@@ -11328,6 +11349,11 @@ msgstr "Set up the family tree"
 msgid "Dùng gần nhất"
 msgstr "Last used"
 
+#. placeholder {0}: date(tk.last_used_at)
+#: src/components/CalendarAppConnections.tsx
+msgid "Dùng gần nhất {0}"
+msgstr "Last used {0}"
+
 #: src/lib/pageGuide/platform.ts
 #: src/lib/pageGuide/platform.ts
 msgid "Dùng hai ngón kéo ra để phóng to hoặc chụm lại để thu nhỏ."
@@ -12901,6 +12927,10 @@ msgstr "Descendant – ancestor"
 msgid "Hậu duệ cụ {ancestorName}"
 msgstr "Descendants of {ancestorName}"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Hãy bắt đầu lại từ app Lịch Họ Việt."
+msgstr "Please start again from the Lịch Họ Việt app."
+
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Hãy chuyển dòng họ sang Công khai và bật Cây gia phả & Danh bạ ở trang chia sẻ."
 msgstr "Set the clan to Public and enable Family tree & People list on its sharing page."
@@ -14077,6 +14107,11 @@ msgstr "AI connection"
 msgid "Kết nối Facebook"
 msgstr "Facebook connection"
 
+#. placeholder {0}: date(tk.created_at)
+#: src/components/CalendarAppConnections.tsx
+msgid "Kết nối ngày {0}"
+msgstr "Connected on {0}"
+
 #: src/pages/clan/Kinship.tsx
 #: src/pages/clan/Kinship.tsx
 msgid "Kết quả"
@@ -14350,6 +14385,10 @@ msgstr "Not now"
 #: src/components/community/MemoryForm.tsx
 msgid "Không cần đăng ký. Người quản lý dòng họ sẽ xem trước khi đăng; tên bạn được ghi là người đóng góp."
 msgstr "No sign-up needed. The clan admins review before publishing; you are credited as the contributor."
+
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Không cấp được quyền. Thử lại sau."
+msgstr "Could not grant access. Try again later."
 
 #: src/components/community/MemoryFaces.tsx
 #: src/components/SubscribeToggle.tsx
@@ -15056,6 +15095,10 @@ msgstr "Could not load the sharing list."
 msgid "Không tải được danh sách dòng họ."
 msgstr "Could not load the clan list."
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Không tải được danh sách dòng họ. Hãy tải lại trang."
+msgstr "Could not load your clans. Please reload the page."
+
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Không tải được danh sách hình nền."
 msgstr ""
@@ -15214,6 +15257,7 @@ msgid "Không thêm được hình"
 msgstr "Could not add image"
 
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/InviteLinkCard.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -17027,6 +17071,10 @@ msgstr "Template: {0}"
 #: src/components/ErrorState.tsx
 msgid "Máy chủ phản hồi chậm. Vui lòng thử lại."
 msgstr "The server is responding slowly. Please try again."
+
+#: src/components/CalendarAppConnections.tsx
+msgid "Máy đó ngừng cập nhật ngày giỗ và sự kiện."
+msgstr "That device will stop receiving anniversaries and events."
 
 #: src/components/ReminderCard.tsx
 msgid "Máy khác: bấm biểu tượng bên cạnh địa chỉ trang web, chọn Thông báo → Cho phép."
@@ -20758,6 +20806,10 @@ msgstr "AI permissions"
 msgid "Quyền khi tham gia"
 msgstr "Permission when joining"
 
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Quyền xem sẽ được gửi tới:"
+msgstr "Access will be sent to:"
+
 #: src/features/community-tree/types.ts
 msgid "Rác / quảng cáo"
 msgstr "Spam or advertising"
@@ -21735,6 +21787,10 @@ msgstr ""
 #: src/features/community-tree/api.ts
 msgid "Tài khoản mới cần chờ 24 giờ trước khi báo cáo."
 msgstr "New accounts must wait 24 hours before submitting reports."
+
+#: src/pages/ConnectCalendarApp.tsx
+msgid "Tài khoản này chưa tham gia dòng họ nào."
+msgstr "This account has not joined any clan yet."
 
 #: src/pages/InlawsConfirm.tsx
 msgid "Tài khoản này không phải admin của dòng họ nào. Để xác nhận liên kết, đăng nhập bằng tài khoản admin của dòng họ bên nhận."
@@ -23866,6 +23922,8 @@ msgstr "Collapse all"
 
 #: src/components/ApiTokenPanels.tsx
 #: src/components/ApiTokenPanels.tsx
+#: src/components/CalendarAppConnections.tsx
+#: src/components/CalendarAppConnections.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -23899,6 +23957,10 @@ msgstr "Revoke the calendar link?"
 #: src/pages/clan/ShareHub.tsx
 msgid "Thu hồi link này?"
 msgstr "Revoke this link?"
+
+#: src/components/CalendarAppConnections.tsx
+msgid "Thu hồi quyền của app Lịch?"
+msgstr "Revoke access for the calendar app?"
 
 #. placeholder {0}: tk.name
 #: src/components/ApiTokenPanels.tsx
@@ -26081,6 +26143,7 @@ msgstr "From you up through the generations"
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Từ chối"
 msgstr "Reject"
 
@@ -28629,5 +28692,6 @@ msgid "Ý kiến"
 msgstr "Opinion"
 
 #: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Yêu cầu kết nối không hợp lệ"
 msgstr "Invalid connection request"
