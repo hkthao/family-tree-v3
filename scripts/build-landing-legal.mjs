@@ -121,8 +121,9 @@ ${JSON.stringify(ld, null, 2)}
         <nav class="nav-links">
           <a href="/#cach-dung">Cách dùng</a>
           <a href="/#tinh-nang">Tính năng</a>
-          <a href="/#an-toan">An toàn</a>
+          <a href="/lich.html">Lịch âm</a>
           <a href="/#cau-hoi">Hỏi đáp</a>
+          <a href="/blog.html">Bài viết</a>
         </nav>
       </div>
     </header>

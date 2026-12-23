@@ -18,6 +18,7 @@
 - [Xem thử gia phả mẫu, không cần đăng nhập](https://giapha.thaohk.com/xem/demo)
 - [Tạo gia phả miễn phí](https://giapha.thaohk.com/signup)
 - [Hướng dẫn sử dụng app](https://giapha.thaohk.com/docs)
+- [Lịch Họ Việt](https://donghoviet.thaohk.com/lich.html): Xem ngày âm dương, ghi ngày giỗ, chuẩn bị mùng 1, Rằm và Tết. Không cần tài khoản.
 
 ## Giới thiệu và cách dùng
 - [Dòng Họ Việt là gì?](https://donghoviet.thaohk.com/phan-mem/dong-ho-viet-la-gi.html)

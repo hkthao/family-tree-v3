@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://donghoviet.thaohk.com/lich.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donghoviet.thaohk.com/huong-dan.html</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
@@ -17,6 +22,8 @@
   </url>
   <url>
     <loc>https://donghoviet.thaohk.com/huong-dan/cach-tinh-ngay-gio-am-lich.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
     <lastmod>2026-11-23</lastmod>
     <priority>0.7</priority>
   </url>

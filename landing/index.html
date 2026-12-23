@@ -150,170 +150,8 @@
       .lead { font-size: 1.16rem; color: hsl(var(--muted-fg)); max-width: 640px; margin-top: 1rem; }
       .center .lead { margin-left: auto; margin-right: auto; }
 
-      /* Reveal on scroll */
-      .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-      .reveal.in { opacity: 1; transform: none; }
-
-      /* Hero */
-      .hero { position: relative; overflow: hidden; padding-top: 4.5rem; }
-      .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-        background: radial-gradient(60% 50% at 80% 0%, hsl(var(--accent)/.14), transparent 70%),
-                    radial-gradient(55% 45% at 12% 5%, hsl(var(--primary)/.09), transparent 72%); }
-      .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.8rem; align-items: center; }
-      @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.02fr .98fr; gap: 3.4rem; } }
-      .hero-badge { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; background: hsl(var(--card));
-                    border: 1px solid hsl(var(--border)); border-radius: 999px; font-size: .88rem; font-weight: 500; color: hsl(var(--muted-fg)); margin-bottom: 1.4rem; }
-      .hero-badge .ico { width: 1.05em; height: 1.05em; color: hsl(var(--primary)); }
-      .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; }
-      .hero h1 .accent { color: hsl(var(--primary)); }
-      .hero .lead { font-size: 1.24rem; max-width: 540px; }
-      .hero-cta { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .8rem; margin-top: 2rem; max-width: 500px; }
-      .hero-cta .btn { padding: 0 1rem; }
-      @media (max-width: 520px) { .hero-cta { grid-template-columns: 1fr; } .hero-cta .btn { padding: 0 1.6rem; } }
-      .hero-trust { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.7rem; color: hsl(var(--muted-fg)); font-size: .96rem; }
-      .hero-trust span { display: inline-flex; align-items: center; gap: .45rem; }
-      .hero-trust .ico { width: 1.2em; height: 1.2em; color: hsl(var(--accent)); }
-      .hero-photo { position: relative; border-radius: calc(var(--radius) * 1.4); overflow: hidden;
-                    box-shadow: 0 30px 70px hsl(var(--fg)/.22); aspect-ratio: 5/4; }
-      @media (max-width: 940px) { .hero-photo { aspect-ratio: 4/3; max-height: 380px; margin-inline: auto; max-width: 520px; } }
-      .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; }
-
-      /* Steps */
-      .steps { display: grid; grid-template-columns: 1fr; gap: 2.2rem; margin-top: 3.4rem; }
-      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.6rem; } }
-      .step { text-align: center; }
-      .step .n { font-family: "Noto Serif", serif; font-size: 3.4rem; font-weight: 700; color: hsl(var(--primary)); line-height: 1; opacity: .9; }
-      .step h3 { font-size: 1.35rem; font-weight: 600; margin-top: .8rem; }
-      .step p { color: hsl(var(--muted-fg)); margin-top: .5rem; font-size: 1.02rem; }
-      .step .bar { width: 46px; height: 3px; background: hsl(var(--accent)/.5); border-radius: 2px; margin: 1rem auto 0; }
-
-      /* Hiệu ứng hiện chữ: từng chữ của tiêu đề hiện mờ nhoè + trồi lên lần lượt khi cuộn tới (JS bên dưới tách chữ). */
-      .rv-word { display: inline-block; opacity: 0; filter: blur(5px); transform: translateY(.35em); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
-      [data-in] .rv-word { opacity: 1; filter: none; transform: none; }
-      .accent .rv-word { transition-delay: calc(var(--i, 0) * 70ms + .15s); }
-      /* Ba bước dạng đường uốn — mobile-first: một cột, đường dọc bên trái; từ 820px xen kẽ trái–phải quanh trục giữa */
-      .zz { position: relative; margin-top: 2.4rem; --axis: 56px; --dot: 42px; }
-      .zz-list { list-style: none; position: relative; }
-      .zz-row { display: grid; grid-template-columns: var(--axis) minmax(0,1fr); grid-template-areas: "axis body" "axis media"; row-gap: 1rem; column-gap: .5rem; align-items: start; padding-block: 1.4rem; }
-      .zz-axis { grid-area: axis; position: relative; align-self: stretch; }
-      .zz-dot { position: absolute; top: 1.1rem; left: 50%; width: var(--dot); height: var(--dot); transform: translate(-50%,0); display: grid; place-items: center; }
-      .zz-row:nth-child(odd) .zz-dot { left: 42%; }
-      .zz-row:nth-child(even) .zz-dot { left: 58%; }
-      .zz-seal { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: 700 1.05rem/1 "Noto Serif", serif; background: hsl(var(--card)); color: hsl(var(--muted-fg)); border: 1.5px dashed hsl(var(--border)); transform: scale(.82); transition: all .5s cubic-bezier(.22,1,.36,1); }
-      .zz-row.on .zz-seal { background: radial-gradient(circle at 34% 30%, hsl(var(--primary)/.8), hsl(var(--primary)) 65%); color: hsl(var(--primary-fg)); border: 1.5px solid hsl(var(--primary)); transform: scale(1) rotate(-6deg); box-shadow: 0 0 0 4px hsl(var(--bg)), 0 10px 20px -8px hsl(var(--primary)/.6); animation: zz-stamp .7s cubic-bezier(.3,1.4,.5,1) both; }
-      .zz-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid hsl(var(--accent)); opacity: 0; }
-      .zz-row.on .zz-dot::after { animation: zz-ring 1.2s cubic-bezier(.22,1,.36,1) .25s; }
-      @keyframes zz-stamp { 0% { transform: scale(1.7) rotate(-14deg); opacity: 0; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
-      @keyframes zz-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
-      .zz-media { grid-area: media; position: relative; margin: 0; isolation: isolate; --fx: 1; min-width: 0; }
-      .zz-media img { width: 100%; height: auto; border-radius: 12px; border: 1px solid hsl(var(--border)); box-shadow: 0 18px 32px -16px hsl(var(--fg)/.28); opacity: 0; transform: translate(calc(var(--fx) * 28px), 14px) scale(.96); transition: opacity .9s cubic-bezier(.22,1,.36,1) .1s, transform 1.1s cubic-bezier(.22,1,.36,1) .1s; }
-      .zz-row.on .zz-media img { opacity: 1; transform: none; }
-      .zz-halo { position: absolute; inset: -8% -6%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, hsl(var(--accent)/.22), transparent); opacity: 0; transition: opacity 1.4s ease; }
-      .zz-row.on .zz-halo { opacity: 1; }
-      .zz-body { grid-area: body; position: relative; text-align: left; min-width: 0; padding-top: .3rem; }
-      .zz-no { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: hsl(var(--accent)); }
-      .zz-body h3 { font-size: 1.3rem; font-weight: 600; margin-top: .35rem; }
-      .zz-flourish { display: block; width: 40px; height: 3px; border-radius: 2px; background: hsl(var(--accent)/.55); margin: .7rem 0; transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.22,1,.36,1) .3s; }
-      .zz-row.on .zz-flourish { transform: scaleX(1); }
-      .zz-body p { color: hsl(var(--muted-fg)); font-size: 1rem; }
-      .zz-body ul { list-style: none; margin-top: .7rem; display: grid; gap: .3rem; font-size: .95rem; }
-      .zz-body li::before { content: "◆ "; color: hsl(var(--accent)); font-size: .7em; }
-      .zz-body > *:not(.zz-numeral) { opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
-      .zz-row.on .zz-body > *:not(.zz-numeral) { opacity: 1; transform: none; }
-      .zz-row.on .zz-body > :nth-child(2) { transition-delay: .08s; }
-      .zz-row.on .zz-body > :nth-child(4) { transition-delay: .16s; }
-      .zz-row.on .zz-body > :nth-child(5) { transition-delay: .24s; }
-      .zz-numeral { position: absolute; z-index: -1; top: -.6rem; right: 0; font: 700 4.5rem/1 "Noto Serif", serif; color: hsl(var(--primary)/.07); pointer-events: none; }
-      .zz-curve { position: absolute; inset: 0; left: 0; width: var(--axis); pointer-events: none; }
-      .zz-curve svg { width: 100%; height: 100%; overflow: visible; display: block; }
-      .zz-ghost { fill: none; stroke: hsl(var(--border)); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-      .zz-draw { fill: none; stroke: hsl(var(--primary)); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-      .zz-tip { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: hsl(var(--accent)); box-shadow: 0 0 12px 3px hsl(var(--accent)/.7); opacity: 0; transition: opacity .4s; }
-      @media (min-width: 820px) {
-        .zz { --axis: 120px; --dot: 48px; margin-top: 3.4rem; }
-        .zz-curve { left: calc(50% - var(--axis) / 2); }
-        .zz-row { grid-template-columns: minmax(0,1fr) var(--axis) minmax(0,1fr); grid-template-areas: "body axis media"; align-items: center; column-gap: 1.6rem; row-gap: 0; padding-block: 1.6rem; }
-        .zz-row:nth-child(2n) { grid-template-areas: "media axis body"; }
-        .zz-row:nth-child(n) .zz-dot { top: 50%; transform: translate(-50%,-50%); }
-        .zz-row:nth-child(odd) .zz-dot { left: 30%; }
-        .zz-row:nth-child(even) .zz-dot { left: 70%; }
-        .zz-seal { font-size: 1.2rem; }
-        .zz-row:nth-child(even) .zz-media { --fx: -1; }
-        .zz-media img { transform: translate(calc(var(--fx) * 48px), 18px) scale(.95); }
-        .zz-body { padding-top: 0; }
-        .zz-row:nth-child(odd) .zz-body { text-align: right; }
-        .zz-row:nth-child(odd) .zz-flourish { margin-left: auto; transform-origin: right; }
-        .zz-body h3 { font-size: 1.5rem; }
-        .zz-numeral { top: -1.2rem; font-size: 6rem; }
-        .zz-row:nth-child(odd) .zz-numeral { right: 0; }
-        .zz-row:nth-child(even) .zz-numeral { right: auto; left: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) { .zz-media img, .zz-body > *:not(.zz-numeral) { opacity: 1 !important; transform: none !important; } .zz-flourish { transform: none !important; } .zz-seal { transform: none; } }
-
-      /* Editorial rows */
-      .row { display: grid; grid-template-columns: 1fr; gap: 2.4rem; align-items: center; }
-      @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: stretch; } .row.flip .row-text { order: 2; } .row-text { align-self: center; } }
-      .row + .row { margin-top: 5rem; }
-      @media (max-width: 640px) { .row + .row { margin-top: 3.5rem; } }
-      .row-photo { position: relative; border-radius: calc(var(--radius) * 1.3); overflow: hidden; box-shadow: 0 22px 50px hsl(var(--fg)/.16); aspect-ratio: 4/3; }
-      .row-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-      @media (min-width: 900px) { .row-photo { aspect-ratio: auto; min-height: 100%; } }
-      /* Ảnh chụp màn hình app — giữ tỉ lệ thật, không crop */
-      .row-photo.shot { aspect-ratio: auto; border: 1px solid hsl(var(--border)); background: #14110e; }
-      .row-photo.shot img { position: static; width: 100%; height: auto; object-fit: contain; }
-      @media (min-width: 900px) { .row-photo.shot { align-self: center; min-height: 0; } }
-      .row-text h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; }
-      .row-text p { color: hsl(var(--muted-fg)); font-size: 1.1rem; margin-top: 1rem; }
-      .row-text .quote { margin-top: 1.4rem; padding-left: 1.1rem; border-left: 3px solid hsl(var(--accent));
-                         font-family: "Noto Serif", serif; font-style: italic; font-size: 1.18rem; color: hsl(var(--fg)); }
-      .row-text .more { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem; color: hsl(var(--primary)); font-weight: 600; }
-      .row-text .more:hover { gap: .8rem; }
-      .audio { margin-top: 1.6rem; display: flex; align-items: center; gap: 1rem; background: hsl(var(--card));
-               border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 1.1rem 1.3rem; box-shadow: 0 8px 24px hsl(var(--fg)/.06); }
-      .audio .play { width: 50px; height: 50px; border-radius: 50%; background: hsl(var(--primary)); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
-      .audio .play .ico { width: 24px; height: 24px; }
-      .wave { display: flex; align-items: center; gap: 3px; height: 30px; margin-top: .3rem; }
-      .wave span { width: 4px; border-radius: 2px; background: hsl(var(--accent)); opacity: .8; }
-
-      /* Feature band */
-      .feat-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 3.2rem; }
-      @media (min-width: 560px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (min-width: 980px) { .feat-grid { grid-template-columns: repeat(4, 1fr); } }
-      .feat { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 1.8rem 1.5rem; text-align: center;
-              transition: transform .15s, box-shadow .15s; }
-      .feat:hover { transform: translateY(-4px); box-shadow: 0 16px 34px hsl(var(--fg)/.09); }
-      .feat .ic { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
-                  background: hsl(var(--accent)/.14); color: hsl(var(--accent)); margin: 0 auto 1.1rem; }
-      .feat .ic .ico { width: 36px; height: 36px; stroke-width: 1.7; }
-      .feat h3 { font-size: 1.16rem; font-weight: 600; }
-      .feat p { color: hsl(var(--muted-fg)); margin-top: .5rem; font-size: .98rem; }
-
-      /* Trust */
-      .trust-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 3rem; }
-      @media (min-width: 760px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
-      .trust { text-align: center; padding: 1rem; }
-      .trust .ic { width: 60px; height: 60px; border-radius: 18px; background: hsl(var(--primary)/.10); color: hsl(var(--primary));
-                   display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
-      .trust .ic .ico { width: 30px; height: 30px; }
-      .trust h3 { font-size: 1.15rem; font-weight: 600; }
-      .trust p { color: hsl(var(--muted-fg)); margin-top: .4rem; }
-
-      /* Testimonials */
-      .testi-grid { display: grid; grid-template-columns: 1fr; gap: 1.3rem; margin-top: 3.2rem; }
-      @media (min-width: 720px) { .testi-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (min-width: 1000px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
-      .tcard { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; }
-      .tcard .mark { font: 700 2.6rem "Noto Serif"; color: hsl(var(--accent)); line-height: .5; height: 1rem; }
-      .tcard .q { font-family: "Noto Serif", serif; font-style: italic; font-size: 1.08rem; line-height: 1.6; flex: 1; }
-      .tcard .who { display: flex; align-items: center; gap: .85rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid hsl(var(--border)); }
-      .tcard .ava { width: 48px; height: 48px; border-radius: 50%; background: hsl(var(--primary)/.12); color: hsl(var(--primary));
-                    display: flex; align-items: center; justify-content: center; font: 700 1.05rem "Noto Serif"; flex: none; }
-      .tcard .who b { font-size: .96rem; } .tcard .who small { display: block; color: hsl(var(--muted-fg)); font-weight: 400; font-size: .83rem; }
-
       /* FAQ */
       .faq { margin: 3rem auto 0; }
-      .share-row { margin-top: 1.25rem; font-size: .95rem; opacity: .85; }
-      .share-row a { margin-left: .6rem; text-decoration: underline; text-underline-offset: 3px; }
       details { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 0 1.4rem; margin-bottom: .9rem; }
       summary { list-style: none; cursor: pointer; padding: 1.3rem 0; font-weight: 600; font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
       summary::-webkit-details-marker { display: none; }
@@ -321,25 +159,12 @@
       details[open] summary .ico { transform: rotate(45deg); }
       details .ans { padding: 0 0 1.3rem; color: hsl(var(--muted-fg)); }
 
-      /* Final CTA */
-      .cta { position: relative; overflow: hidden; color: #f6efe3; border-radius: calc(var(--radius) * 1.6);
-             background: linear-gradient(135deg, #7a2e2e 0%, #5d2222 60%, #4a1d1d 100%); padding: 4rem 2rem; text-align: center; }
-      .cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 85% 115%, rgba(184,134,42,.30), transparent 70%); }
-      .cta > * { position: relative; }
-      .cta h2 { font-size: clamp(1.8rem, 4.6vw, 2.8rem); }
-      .cta p { margin-top: 1rem; opacity: .92; max-width: 560px; margin-inline: auto; font-size: 1.12rem; }
-      .cta .btns { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; max-width: 540px; margin: 2.2rem auto 0; }
-      @media (max-width: 520px) { .cta .btns { grid-template-columns: 1fr; } }
-      .cta .btn-primary { background: #fbf7f0; color: #7a2e2e; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
-      .cta .btn-line { background: rgba(246,239,227,.08); border-color: rgba(246,239,227,.55); color: #f6efe3; }
-      .cta .dragon { position: absolute; right: -24px; bottom: -34px; width: 200px; opacity: .18; pointer-events: none; }
-
       /* Footer */
       footer { border-top: 1px solid hsl(var(--border)); padding: 3.2rem 0 2.6rem; }
       .foot-top { display: grid; grid-template-columns: 1fr; gap: 1.8rem; }
       @media (min-width: 720px) { .foot-top { grid-template-columns: 1.8fr 1fr 1fr auto; } }
       .foot-qr { display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
-      .foot-qr img { width: 104px; height: 104px; border-radius: 12px; background: #fff; padding: 7px; box-shadow: 0 4px 14px hsl(var(--fg)/.12); }
+      .foot-qr img { width: 104px; height: 104px; border-radius: 12px; background: hsl(var(--qr-bg)); padding: 7px; box-shadow: 0 4px 14px hsl(var(--fg)/.12); }
       .foot-qr small { font-size: .8rem; color: hsl(var(--muted-fg)); line-height: 1.4; }
       .foot-brand p { margin-top: .8rem; color: hsl(var(--muted-fg)); font-size: .96rem; max-width: 320px; }
       .foot-col h4 { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: hsl(var(--muted-fg)); margin-bottom: .9rem; }
@@ -349,30 +174,19 @@
       .foot-bottom { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid hsl(var(--border)); text-align: center; color: hsl(var(--muted-fg)); font-size: .9rem; }
 
       @media (hover: none) { html, body { scrollbar-width: none; } *::-webkit-scrollbar { display: none; width: 0; height: 0; } }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
-      .row-photo.shot, .gal-item { cursor: zoom-in; }
-      .gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3rem; }
-      @media (min-width: 900px) { .gal-grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; } }
-      .gal-item { display: block; margin: 0; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); overflow: hidden;
-                  transition: transform .2s, box-shadow .2s; }
-      .gal-item:hover, .gal-item:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px hsl(var(--fg)/.12); }
-      .gal-item img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; background: hsl(var(--muted)); }
-      .gal-item.wide { grid-column: 1 / -1; }
-      .gal-item.wide img { aspect-ratio: auto; object-fit: contain; background: #f6efe3; }
-      .gal-item img.top { object-position: top; }
-      .gal-item figcaption { padding: .8rem 1rem 1rem; font-size: .95rem; font-weight: 500; line-height: 1.4; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
       .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(20,14,10,.94); display: none; flex-direction: column; overscroll-behavior: contain; touch-action: none; }
       .lightbox.open { display: flex; }
       .lb-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-      .lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; background: #f6efe3; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+      .lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; background: hsl(var(--lightbox-fg)); transform-origin: center; user-select: none; -webkit-user-drag: none; }
       .lb-stage.zoomed { cursor: grab; } .lb-stage.dragging { cursor: grabbing; }
       .lb-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; gap: .5rem; padding: max(.8rem, env(safe-area-inset-top)) .8rem .8rem; z-index: 2; }
       .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
       .lb-nav.prev { left: .8rem; } .lb-nav.next { right: .8rem; }
-      .lb-cap { color: #f6efe3; text-align: center; padding: .7rem 1rem max(1rem, env(safe-area-inset-bottom)); font-size: .98rem; }
+      .lb-cap { color: hsl(var(--lightbox-fg)); text-align: center; padding: .7rem 1rem max(1rem, env(safe-area-inset-bottom)); font-size: .98rem; }
       .lb-cap small { display: block; opacity: .7; margin-top: .15rem; }
-      .lightbox .icon-btn { background: rgba(246,239,227,.14); border-color: rgba(246,239,227,.35); color: #f6efe3; }
-      .lightbox .icon-btn:hover { background: rgba(246,239,227,.28); }
+      .lightbox .icon-btn { background: hsl(var(--lightbox-fg)/.14); border-color: hsl(var(--lightbox-fg)/.35); color: hsl(var(--lightbox-fg)); }
+      .lightbox .icon-btn:hover { background: hsl(var(--lightbox-fg)/.28); }
       .lightbox .icon-btn[disabled] { opacity: .35; pointer-events: none; }
       /* Nút lên đầu trang: tròn, đỏ, nằm trong khung nội dung (cùng lề phải với .wrap) chứ không dính mép trình duyệt. */
       .to-top { position: fixed; right: max(1.4rem, calc((100% - 1120px) / 2 + 1.4rem)); bottom: max(1.2rem, env(safe-area-inset-bottom)); z-index: 60; width: 48px; height: 48px;
@@ -382,17 +196,229 @@
       .to-top.show { opacity: 1; visibility: visible; transform: none; }
       .to-top:hover { filter: brightness(1.1); }
       .to-top .ico { width: 22px; height: 22px; }
-</style>
 
-    <!-- FAQPage: 5 câu hỏi vốn đã có trên trang. Đây là loại rich
-         result dễ ăn nhất của Google và gần như không tốn công. Sửa
-         phần FAQ ở body thì nhớ sửa cả khối này. -->
+      :root {
+        --qr-bg: 0 0% 100%;
+        --lightbox-fg: 38 51% 93%;
+      }
+      .landing-page {
+        --bg: 40 65.2% 95.5%;
+        --bg2: 38.4 51% 90.4%;
+        --card: 42.9 100% 98.6%;
+        --fg: 20 40% 11.8%;
+        --muted-fg: 25.7 15.9% 34.5%;
+        --border: 37.9 40.4% 81.6%;
+        --primary: 0 48.8% 32.2%;
+        --primary-fg: 40 65.2% 95.5%;
+        --accent: 39.2 85.2% 29.2%;
+        --landing-action: var(--primary);
+        --history-bg: 15 25% 9.4%;
+        --history-fg: 34.6 54.2% 90.6%;
+        --history-muted: 29.1 23.4% 72.4%;
+        --history-border: 18.3 20.2% 34.9%;
+      }
+      .dark .landing-page {
+        --bg: 20 24.3% 7.3%;
+        --bg2: 20 25% 9.4%;
+        --card: 17.1 24.1% 11.4%;
+        --fg: 34.6 54.2% 90.6%;
+        --muted-fg: 28.2 20% 66.7%;
+        --border: 19.1 23.4% 18.4%;
+        --primary: 7.3 100% 77.5%;
+        --landing-action: 359.1 52.7% 47.3%;
+        --accent: 43.1 73.6% 65.9%;
+        --history-bg: 20 25% 9.4%;
+      }
+      .landing-wrap, .landing-page > header .wrap, .landing-page > footer .wrap {
+        width: 100%;
+        max-width: 1160px;
+        padding-inline: clamp(20px, 4vw, 40px);
+        margin-inline: auto;
+      }
+      .landing-page { font-size: 16px; line-height: 1.5; }
+      .landing-page > header { position: relative; background: hsl(var(--bg)); backdrop-filter: none; }
+      .landing-page .nav { height: 76px; gap: clamp(8px, 2vw, 20px); }
+      .landing-page .brand { font-size: 21px; min-height: 44px; }
+      .landing-page .nav .brand img { width: 40px; height: 40px; }
+      .landing-page .nav-links { gap: clamp(14px, 2.2vw, 28px); margin-right: 0; }
+      .landing-page .nav-links a { display: flex; align-items: center; min-height: 44px; color: inherit; }
+      .landing-page .nav-links a:hover, .landing-page .nav-links a.active { color: hsl(var(--primary)); }
+      .landing-page .icon-btn { width: 48px; height: 48px; border-radius: 8px; background: transparent; }
+      .landing-page .icon-btn:hover { background: hsl(var(--muted)); }
+      .landing-page .nav-actions { gap: 8px; }
+      .landing-page .btn {
+        gap: 10px;
+        min-height: 50px;
+        max-width: 100%;
+        padding: 0 22px;
+        border-radius: 8px;
+        font-size: 16px;
+        text-align: center;
+        white-space: normal;
+      }
+      .landing-page .mobile-menu a.active { color: hsl(var(--primary)); }
+      .landing-page .btn-primary { background: hsl(var(--landing-action)); box-shadow: none; }
+      .landing-page .btn-ghost { background: transparent; border-color: hsl(var(--muted-fg)); }
+      .landing-page .btn-ghost:hover { background: hsl(var(--muted)); }
+      .landing-page .lightbox .icon-btn { background: hsl(var(--lightbox-fg)/.14); }
+      .landing-page .lightbox .icon-btn:hover { background: hsl(var(--lightbox-fg)/.28); }
+      @media (min-width: 941px) { .landing-page .nav-cta { display: inline-flex; } }
+      @media (min-width: 900px) and (max-width: 940px) {
+        .landing-page .nav-links { display: none; }
+        .landing-page .menu-btn { display: flex; }
+        .landing-page .mobile-menu.open { display: flex !important; }
+      }
+      @media (max-width: 360px) {
+        .landing-page .nav .brand { font-size: 17px; gap: 6px; }
+        .landing-page .nav .brand img { width: 32px; height: 32px; }
+        .landing-page .nav .icon-btn { width: 44px; height: 44px; }
+      }
+      .landing-page main section { padding-block: 0; }
+      .landing-page main h1, .landing-page main h2 { text-wrap: balance; }
+      .landing-page main h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; letter-spacing: normal; }
+      .landing-page main h3 { font: 700 18px/1.5 "Be Vietnam Pro", sans-serif; letter-spacing: normal; }
+      .landing-page main .btn svg { flex: none; }
+      .landing-page main img { display: block; width: 100%; height: auto; }
+      .landing-page main :is(p, figcaption) { color: hsl(var(--muted-fg)); line-height: 1.65; }
+      .landing-band { background: hsl(var(--bg2)); border-block: 1px solid hsl(var(--border)); }
+      .landing-page main .landing-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: clamp(32px, 6vw, 80px);
+        padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 80px);
+      }
+      .hero-copy, .overview-copy, .story-copy { display: flex; flex-direction: column; min-width: 0; }
+      .hero-copy { flex: 999 1 420px; gap: 24px; }
+      .landing-hero h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.18; letter-spacing: -.015em; }
+      .hero-accent, .landing-card-icon { color: hsl(var(--primary)); }
+      .hero-intro { max-width: 520px; font-size: 19px; }
+      .hero-note { font-size: 15px; }
+      .hero-frame {
+        flex: 1 1 380px;
+        min-width: 0;
+        max-width: 460px;
+        margin-inline: auto;
+        padding: 10px;
+        border: 1px solid hsl(var(--accent));
+        border-radius: 20px;
+      }
+      .hero-frame img { border-radius: 12px; }
+      .hero-family { aspect-ratio: 4/3; object-fit: cover; }
+      .hero-frame.calendar-frame { flex-basis: 280px; max-width: 340px; border-radius: 34px; }
+      .calendar-frame img { border-radius: 26px; }
+      .landing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .landing-page main .landing-stack,
+      .landing-page main .landing-story,
+      .landing-page main .calendar-section,
+      .landing-page main .landing-faq { padding-block: clamp(56px, 7vw, 96px); }
+      .landing-stack { display: flex; flex-direction: column; gap: 36px; }
+      .landing-heading { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+      .landing-intro, .landing-final p { font-size: 18px; }
+      .landing-steps, .landing-cards {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .landing-steps { list-style: none; gap: 28px; }
+      .landing-steps li {
+        flex: 1 1 260px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 20px;
+        border-top: 2px solid hsl(var(--landing-action));
+      }
+      .step-number { color: hsl(var(--accent)); font: 34px/1.5 "Noto Serif", Georgia, serif; }
+      .landing-steps strong { font-size: 19px; }
+      .step-description { color: hsl(var(--muted-fg)); line-height: 1.65; }
+      .landing-shot { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      .landing-shot figcaption { font-size: 14px; }
+      .screenshot-link { display: block; cursor: zoom-in; }
+      .landing-shot img { border: 1px solid hsl(var(--border)); border-radius: 12px; }
+      .landing-cards { gap: 16px; }
+      .landing-card {
+        flex: 1 1 max(245px, 28%);
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid hsl(var(--border));
+        border-radius: 12px;
+        background: hsl(var(--card));
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .landing-card-icon { display: flex; flex: none; }
+      .landing-overview, .landing-story { display: flex; flex-wrap: wrap; align-items: center; }
+      .landing-overview { gap: clamp(24px, 4vw, 56px); padding-top: 24px; }
+      .overview-photo { flex: 1 1 420px; min-width: 0; }
+      .overview-copy { flex: 1 1 360px; gap: 20px; }
+      .landing-story { gap: clamp(32px, 5vw, 64px); }
+      .story-photo { flex: 1 1 420px; min-width: 0; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 45%; border-radius: 14px; }
+      .story-copy { flex: 1 1 380px; gap: 24px; }
+      .landing-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+      .landing-points li { display: flex; align-items: baseline; gap: 12px; color: hsl(var(--muted-fg)); line-height: 1.55; }
+      .point-marker { width: 7px; height: 7px; flex: none; background: hsl(var(--accent)); transform: rotate(45deg); }
+      .history-band { background: hsl(var(--history-bg)); color: hsl(var(--history-fg)); }
+      .history-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding-block: 56px;
+      }
+      .history-inner > div { max-width: 680px; }
+      .landing-page .history-inner p { color: hsl(var(--history-muted)); font-size: 18px; }
+      .landing-page .history-button { border-color: hsl(var(--history-border)); }
+      .landing-page .history-button:hover { background: hsl(var(--history-border)/.35); }
+      .calendar-promo {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px clamp(24px, 3vw, 36px);
+        border: 1px solid hsl(var(--border));
+        border-radius: 14px;
+        background: hsl(var(--card));
+      }
+      .calendar-lead { display: flex; gap: 18px; align-items: flex-start; flex: 1 1 420px; min-width: 0; }
+      .calendar-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .calendar-label { font-size: 14px; font-weight: 600; color: hsl(var(--accent)); }
+      .landing-page .calendar-copy h2 { font-size: 26px; }
+      .landing-faq { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); }
+      .faq-heading { flex: 1 1 280px; min-width: 0; }
+      .faq-items { flex: 2 1 520px; min-width: 0; }
+      .faq-items details { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; padding: 0; margin: 0; }
+      .faq-items summary { display: list-item; list-style: revert; padding-block: 20px; min-height: 44px; font-size: 18px; }
+      .faq-items summary::-webkit-details-marker { display: revert; }
+      .faq-items p { padding-bottom: 20px; }
+      .landing-final { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-block: 72px; }
+      .landing-final h2 { max-width: 640px; }
+      .landing-final p { max-width: 520px; }
+      .landing-final .landing-actions { justify-content: center; }
+      .landing-page main .photo-credit { font-size: 14px; padding-block: 14px; }
+      .landing-page > footer { padding-block: 32px 24px; }
+      .landing-page .foot-col a { min-height: 44px; overflow-wrap: anywhere; }
+      .landing-page .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+      @media (max-width: 520px) {
+        .landing-actions { flex-direction: column; align-items: flex-start; }
+        .landing-final .landing-actions { align-items: center; }
+      }
+      @media (max-width: 360px) {
+        .calendar-lead { flex-direction: column; }
+        .landing-hero h1 { font-size: 32px; }
+      }
+    </style>
+
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
       {"@type":"Organization","@id":"https://donghoviet.thaohk.com/#org","name":"Dòng Họ Việt","url":"https://donghoviet.thaohk.com/","logo":"https://donghoviet.thaohk.com/assets/app-icon-512.png","email":"support@thaohk.com","sameAs":["https://www.facebook.com/groups/congdonglamgiaphavn"]},
       {"@type":"WebSite","@id":"https://donghoviet.thaohk.com/#site","url":"https://donghoviet.thaohk.com/","name":"Dòng Họ Việt","inLanguage":"vi","publisher":{"@id":"https://donghoviet.thaohk.com/#org"}}
     ]}
     </script>
+
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -400,42 +426,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Người lớn tuổi có dùng được không?",
+      "name": "Có mất tiền không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Được. Giao diện chữ to, nút lớn, ít thao tác, tiếng Việt thuần — ưu tiên cho người lớn tuổi. Trong app có sẵn video hướng dẫn ngắn cho từng màn hình."
+        "text": "Dòng Họ Việt đang dùng miễn phí."
       }
     },
     {
       "@type": "Question",
-      "name": "Dữ liệu có an toàn không?",
+      "name": "Có phải cài đặt không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Có. Dữ liệu lưu & sao lưu định kỳ trên máy chủ riêng. Thông tin người còn sống được ẩn khi chia sẻ ra ngoài, và bạn toàn quyền quyết định ai xem, ai sửa."
+        "text": "Không. Mở bằng trình duyệt trên điện thoại hoặc máy tính, muốn mở nhanh thì thêm vào màn hình chính."
       }
     },
     {
       "@type": "Question",
-      "name": "Nhập nhiều người có cực không?",
+      "name": "Đã có file Excel hoặc GEDCOM thì sao?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Không phải làm một mình. Bạn mời cả họ qua một đường link; mỗi người tự bổ sung nhánh nhà mình."
+        "text": "Nhập thẳng vào, không phải gõ lại."
       }
     },
     {
       "@type": "Question",
-      "name": "Có mất phí không?",
+      "name": "Ai xem được dữ liệu dòng họ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dòng Họ Việt miễn phí hoàn toàn: mọi tính năng, kể cả xuất sổ gia phả và phả đồ để in, đều không thu phí."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Cần hỗ trợ thì liên hệ ai?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Gửi email tới support@thaohk.com hoặc tham gia nhóm Facebook của chúng tôi — sẽ có người hướng dẫn tận tình, kể cả giúp dựng dòng họ đầu tiên."
+        "text": "Bạn quyết định. Khi chia sẻ ra ngoài, thông tin người còn sống mặc định được ẩn."
       }
     }
   ]
@@ -482,13 +500,13 @@
     "price": "0",
     "priceCurrency": "VND",
     "availability": "https://schema.org/InStock",
-    "description": "Miễn phí hoàn toàn, mọi tính năng đều không thu phí."
+    "description": "Đang dùng miễn phí."
   }
 }
     </script>
+    <script defer src="/assets/effects.js"></script>
   </head>
-
-  <body>
+  <body class="landing-page">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol>
       <symbol id="i-invite" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
@@ -528,231 +546,219 @@
         <nav class="nav-links">
           <a href="#cach-dung">Cách dùng</a>
           <a href="#tinh-nang">Tính năng</a>
-          <a href="#an-toan">An toàn</a>
+          <a href="/lich.html">Lịch âm</a>
           <a href="#cau-hoi">Hỏi đáp</a>
-          <a href="/blog.html">Blog</a>
+          <a href="/blog.html">Bài viết</a>
         </nav>
         <div class="nav-actions">
           <button class="icon-btn" id="themeToggle" aria-label="Đổi giao diện"><svg class="ico"><use href="#i-moon"/></svg></button>
-          <a class="btn btn-primary nav-cta" data-cta="nav" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=nav"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả</a>
-          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+          <a class="btn btn-primary nav-cta" data-cta="nav" href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=nav">Tạo gia phả</a>
+          <button class="icon-btn menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-label="Mở menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
         </div>
       </div>
-      <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
         <a href="#cach-dung">Cách dùng</a>
         <a href="#tinh-nang">Tính năng</a>
-        <a href="#an-toan">An toàn</a>
+        <a href="/lich.html">Lịch âm</a>
         <a href="#cau-hoi">Hỏi đáp</a>
-        <a href="/blog.html">Blog</a>
-        <a class="btn btn-primary" data-cta="bar" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=bar"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả dòng họ</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/groups/congdonglamgiaphavn" target="_blank" rel="noopener"><svg class="ico"><use href="#i-facebook"/></svg>Nhóm Facebook</a>
-      </div>
+        <a href="/blog.html">Bài viết</a>
+        <a class="btn btn-primary" data-cta="bar" href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=bar">Tạo gia phả</a>
+      </nav>
     </header>
 
     <main>
-      <!-- Hero -->
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <span class="hero-badge"><svg class="ico"><use href="#i-heart"/></svg>Gia phả số cho dòng họ Việt</span>
-            <h1>Gìn giữ <span class="accent">cội nguồn</span> dòng họ cho muôn đời sau</h1>
-            <p class="lead">Cả họ cùng dựng cây gia phả nhiều đời, nhớ ngày giỗ theo âm lịch, lưu giọng kể của ông bà, mộ phần, từ đường và di sản — rồi xuất thành sổ gia phả, phả đồ khổ lớn, poster dòng thời gian để lưu truyền cho con cháu.</p>
-            <div class="hero-cta">
-              <a class="btn btn-primary" data-cta="hero-demo" href="https://giapha.thaohk.com/xem/demo?utm_source=landing&utm_medium=cta&utm_campaign=hero"><svg class="ico"><use href="#i-eye"/></svg>Xem thử gia phả mẫu</a>
-              <a class="btn btn-ghost" data-cta="hero-signup" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=hero"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả miễn phí</a>
-            </div>
-            <div class="hero-trust">
-              <span><svg class="ico"><use href="#i-heart"/></svg>Miễn phí để bắt đầu</span>
-              <span><svg class="ico"><use href="#i-lock"/></svg>Riêng tư, bạn toàn quyền</span>
-              <span><svg class="ico"><use href="#i-users"/></svg>Dễ cho cả người lớn tuổi</span>
-            </div>
+      <section id="top" class="landing-wrap landing-hero">
+        <div class="hero-copy">
+          <h1>Nhớ người trước,<br><span class="hero-accent">gắn kết người sau.</span></h1>
+          <p class="hero-intro">Gia phả online miễn phí cho dòng họ Việt: cả họ cùng dựng cây nhiều đời, nhớ giỗ theo âm lịch, giữ lại chuyện của ông bà.</p>
+          <div class="landing-actions">
+            <a href="https://giapha.thaohk.com/xem/demo?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=hero" class="btn btn-primary" data-cta="hero-demo">Xem gia phả mẫu<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=hero" class="btn btn-ghost" data-cta="hero-signup">Tạo gia phả miễn phí</a>
           </div>
-          <div class="hero-photo reveal">
-            <img src="/assets/hero-family.webp" width="900" height="1353" fetchpriority="high" decoding="async" alt="Đại gia đình Việt nhiều thế hệ quây quần bên ông bà" />
-          </div>
+          <p class="hero-note">Xem thử không cần đăng nhập. Chạy ngay trên điện thoại và máy tính.</p>
+        </div>
+        <div class="hero-frame">
+          <img src="/assets/home-hero.webp" width="1100" height="734" alt="Đại gia đình ba thế hệ mừng thọ ông bà trước hiên nhà" class="hero-family">
         </div>
       </section>
-
-      <!-- How it works -->
-      <section class="tint" id="cach-dung">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-sparkles"/></svg>Đơn giản hơn bạn nghĩ</span>
-          <h2 class="h-sec">Cả họ cùng làm — chỉ ba bước</h2>
-          <p class="lead">Bạn không phải ngồi nhập hàng nghìn người một mình. Khởi tạo, mời cả họ, rồi cây gia phả tự lớn lên.</p>
-        </div>
-        <div class="wrap zz" id="zz">
-          <div class="zz-curve" aria-hidden="true"><svg preserveAspectRatio="none"><path class="zz-ghost"/><path class="zz-draw"/></svg><span class="zz-tip"></span></div>
-          <ol class="zz-list">
-            <li class="zz-row">
-              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-tong-quan.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Màn hình tổng quan dòng họ" /></figure>
-              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">1</span></span></div>
-              <div class="zz-body"><span class="zz-no">Bước 01</span><h3>Tạo dòng họ</h3><span class="zz-flourish" aria-hidden="true"></span><p>Lập dòng họ trong vài phút, thêm cụ tổ và vài đời đầu bạn nhớ. Không cần đầy đủ ngay.</p><ul><li>Thêm cụ tổ và vài đời đầu</li><li>Hoàn thiện dần theo thời gian</li></ul><span class="zz-numeral" aria-hidden="true">01</span></div>
+      <section id="cach-dung" class="landing-band">
+        <div class="landing-wrap landing-stack">
+          <div class="landing-heading">
+            <h2>Cả họ cùng làm, chỉ ba bước</h2>
+          </div>
+          <ol class="landing-steps">
+            <li>
+              <span class="step-number">1</span><strong>Tạo dòng họ</strong><span class="step-description">Thêm mình, cha mẹ, ông bà. Đã có file Excel hoặc GEDCOM thì nhập thẳng.</span>
             </li>
-            <li class="zz-row">
-              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-danh-ba.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Danh bạ thành viên dòng họ" /></figure>
-              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">2</span></span></div>
-              <div class="zz-body"><span class="zz-no">Bước 02</span><h3>Mời cả họ cùng góp</h3><span class="zz-flourish" aria-hidden="true"></span><p>Gửi link qua Zalo hay Facebook — người nhận <b>không cần tài khoản</b> vẫn góp được câu chuyện, ảnh cũ, thông tin nhánh nhà mình. Người lớn tuổi chỉ cần nói, không phải gõ.</p><ul><li>Mời bằng một đường link</li><li>Mỗi người bổ sung hồ sơ của mình</li></ul><span class="zz-numeral" aria-hidden="true">02</span></div>
+            <li>
+              <span class="step-number">2</span><strong>Mời người nhà góp chuyện</strong><span class="step-description">Gửi một đường link qua Zalo. Không cần tài khoản vẫn kể chuyện, góp ảnh, đề xuất sửa chỗ sai.</span>
             </li>
-            <li class="zz-row">
-              <figure class="zz-media"><span class="zz-halo" aria-hidden="true"></span><img src="/assets/app-cay-gia-pha.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Cây gia phả nhiều đời" /></figure>
-              <div class="zz-axis" aria-hidden="true"><span class="zz-dot"><span class="zz-seal">3</span></span></div>
-              <div class="zz-body"><span class="zz-no">Bước 03</span><h3>Lưu giữ cho muôn đời</h3><span class="zz-flourish" aria-hidden="true"></span><p>Cây nhiều đời dần hoàn chỉnh, in thành sổ gia phả, treo phả đồ ở từ đường, quét QR ở mộ phần — được sao lưu an toàn, không lo thất lạc.</p><ul><li>In thành sổ gia phả</li><li>QR ở mộ phần, phả đồ ở từ đường</li></ul><span class="zz-numeral" aria-hidden="true">03</span></div>
+            <li>
+              <span class="step-number">3</span><strong>Giữ cho đời sau</strong><span class="step-description">Được nhắc ngày giỗ, in sổ gia phả và phả đồ để con cháu cầm được trên tay.</span>
             </li>
           </ol>
-        </div>
-        <div class="wrap center" style="margin-top:3rem">
-          <a class="btn btn-primary reveal" data-cta="mid" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=mid"><svg class="ico"><use href="#i-arrow"/></svg>Bắt đầu dòng họ của bạn</a>
-        </div>
-      </section>
-
-      <!-- Story / value rows -->
-      <section id="cau-chuyen">
-        <div class="wrap">
-          <div class="row reveal">
-            <div class="row-text">
-              <span class="eyebrow"><svg class="ico"><use href="#i-mic"/></svg>Điều quý giá nhất</span>
-              <h2 class="h-sec">Lưu giữ giọng kể của ông bà</h2>
-              <p>Không chỉ là tên và ngày tháng. Hãy ghi lại chính giọng ông bà kể về gốc gác dòng họ, về tổ tiên, về những năm tháng đã qua — kèm hình ảnh và kỷ vật.</p>
-              <p class="quote">“Để mai này cháu chắt được nghe lại giọng cụ kể chuyện họ mình.”</p>
-              <div class="audio">
-                <div class="play"><svg class="ico"><use href="#i-play"/></svg></div>
-                <div style="flex:1"><div style="font-weight:600">Cụ kể về gốc tích dòng họ</div><div class="wave" id="wave"></div></div>
-              </div>
-            </div>
-            <div class="row-photo"><img src="/assets/family-storytelling.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Ông bà kể chuyện dòng họ cho con cháu nghe" /></div>
-          </div>
-
-          <div class="row flip reveal">
-            <div class="row-text">
-              <span class="eyebrow"><svg class="ico"><use href="#i-tree"/></svg>Trực quan, sống động</span>
-              <h2 class="h-sec">Cây gia phả nhiều đời, xem trên cả điện thoại</h2>
-              <p>Dựng phả hệ trực quan qua nhiều thế hệ, đặt người làm tâm, xem toàn màn hình, in hoặc xuất sổ gia phả khổ lớn để treo nơi từ đường.</p>
-              <a class="more" data-cta="more-demo" href="https://giapha.thaohk.com/xem/demo?utm_source=landing&utm_medium=cta&utm_campaign=more">Xem dòng họ mẫu <svg class="ico"><use href="#i-arrow"/></svg></a>
-            </div>
-            <div class="row-photo shot" data-lightbox data-caption="Cây gia phả nhiều đời: thẻ vợ chồng, đời, ngày sinh – mất"><img src="/assets/app-tree.webp" width="1498" height="836" loading="lazy" decoding="async" alt="Giao diện cây gia phả nhiều đời trong ứng dụng" /></div>
-          </div>
-
-          <div class="row reveal">
-            <div class="row-text">
-              <span class="eyebrow"><svg class="ico"><use href="#i-heart"/></svg>Nếp nhà</span>
-              <h2 class="h-sec">Gìn giữ truyền thống &amp; di sản dòng họ</h2>
-              <p>Lưu giai thoại, gia phong, tục lệ, công trạng và kỷ vật; quản lý mộ phần, nghĩa trang, từ đường; ghi nhận công đức và quỹ họ; dựng poster dòng thời gian qua từng thế hệ — để nếp nhà được trao lại cho đời sau.</p>
-              <a class="more" data-cta="more-features" href="https://giapha.thaohk.com/xem/demo?utm_source=landing&utm_medium=cta&utm_campaign=features">Khám phá tính năng <svg class="ico"><use href="#i-arrow"/></svg></a>
-            </div>
-            <div class="row-photo"><img src="/assets/family-tradition.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Ba thế hệ cùng giữ nếp nhà ngày Tết" /></div>
+          <figure class="landing-shot">
+            <a class="screenshot-link" href="/assets/home-tree.webp" data-lightbox data-caption="Cây gia phả của một dòng họ mẫu."><img src="/assets/home-tree.webp" width="916" height="595" loading="lazy" alt="Màn hình cây gia phả nhiều đời"></a>
+            <figcaption>Cây gia phả của một dòng họ mẫu.</figcaption>
+          </figure>
+          <div class="landing-actions">
+            <a href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=steps-signup" class="btn btn-primary" data-cta="steps-signup">Tạo gia phả miễn phí<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="https://giapha.thaohk.com/xem/demo?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=steps-demo" class="btn btn-ghost" data-cta="steps-demo">Xem gia phả mẫu</a>
           </div>
         </div>
       </section>
-
-      <!-- Tính năng -->
-      <section class="tint" id="tinh-nang">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-sparkles"/></svg>Hơn cả một cây gia phả</span>
-          <h2 class="h-sec">Mọi điều một dòng họ Việt cần, trong một nơi</h2>
-          <p class="lead">Làm riêng cho tập tục, lễ nghĩa và cách xưng hô của người Việt — từ ngày giỗ, mộ phần, từ đường đến sổ gia phả in treo.</p>
+      <section id="tinh-nang" class="landing-wrap landing-stack">
+        <div class="landing-heading">
+          <h2>Mọi việc của một dòng họ, một chỗ</h2>
         </div>
-        <div class="wrap feat-grid">
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-calendar"/></svg></div><h3>Nhớ giỗ theo âm lịch</h3><p>Ghi ngày sinh, ngày mất theo cả âm và dương lịch; tự tính giỗ hằng năm và nhắc qua thông báo, email. Có lịch âm dương, xem ngày tốt xấu.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><h3>Tra cứu xưng hô</h3><p>Hai người trong họ gọi nhau là gì — chú, bác, cô, dì, cậu, cháu? Chọn hai người là ra, kèm giải thích đường quan hệ.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-invite"/></svg></div><h3>Mời cả họ cùng góp</h3><p>Một đường link, không cần tài khoản. Có sẵn tin nhắn và ảnh mời có mã QR để đăng Zalo, Facebook. Quản trị duyệt trước khi đưa vào gia phả.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-mic"/></svg></div><h3>Hỏi ông bà, trả lời bằng giọng nói</h3><p>Mỗi tuần một câu gợi ý hoặc tự đặt; cả nhà trả lời qua link. Người lớn tuổi bấm micro và nói, không cần gõ dấu tiếng Việt.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-qr"/></svg></div><h3>Mộ phần và mã QR</h3><p>Danh mục nơi an nghỉ, chỉ đường, lịch sử dời mộ, tảo mộ. In QR dán tại mộ hay từ đường — con cháu quét là hiện tiểu sử người đã khuất.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-heart"/></svg></div><h3>Di sản, công đức, quỹ họ</h3><p>Từ đường, tục lệ, giai thoại, kỷ vật kèm ảnh và ghi âm; bảng vàng công đức; sổ thu chi minh bạch; bản đồ con cháu theo tỉnh thành.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-clock"/></svg></div><h3>Dòng thời gian dạng poster</h3><p>Câu chuyện dòng họ và từng người qua các thế hệ, kèm bối cảnh thời đại từ nhà Lý đến nay. Xuất PDF, PNG, gắn mã QR để treo hoặc chia sẻ.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-tree"/></svg></div><h3>Sổ gia phả và phả đồ khổ lớn</h3><p>Xuất sổ PDF đủ lời nói đầu, phả ký, phả hệ, phả đồ, ngoại phả, phụ khảo, mục lục. Cây gia phả xem 2D, 3D, thư mục, in khổ lớn.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><h3>Ảnh ghép và phòng ký ức</h3><p>Mỗi người góp một mảnh để ghép thành tấm ảnh đại gia đình. Phòng trưng bày ảnh 3D cho những buổi họp mặt.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-landmark"/></svg></div><h3>Gia phả lịch sử có nguồn</h3><p>Các triều Lý, Trần, Hậu Lê, Nguyễn với khoảng 500 nhân vật, tiểu sử, dòng thời gian và trích dẫn nguồn — xem công khai, không cần đăng nhập.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-link"/></svg></div><h3>Nối chi, liên kết dòng họ</h3><p>Nối các nhánh tản mát nhiều đời; liên kết thông gia và họ hàng giữa hai dòng họ qua một thành viên chung.</p></div>
-          <div class="feat reveal"><div class="ic"><svg class="ico"><use href="#i-sparkles"/></svg></div><h3>Kết nối trợ lý AI</h3><p>Cho Claude, ChatGPT đọc gia phả để tra cứu, soạn tiểu sử có nguồn, thêm mốc thời gian. Bạn cấp quyền và thu hồi bất cứ lúc nào.</p></div>
+        <div class="landing-cards">
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span>
+            <h3>Cây gia phả nhiều đời</h3>
+            <p>Đặt ai làm trung tâm cũng được, chia theo chi, xuất ảnh và PDF.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M16 5a3.5 3.5 0 010 7M18 15c2 .6 3 2.4 3 5"/></svg></span>
+            <h3>Danh bạ và xưng hô</h3>
+            <p>Chọn hai người để biết gọi nhau là gì, theo ba miền.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <h3>Giỗ và sự kiện</h3>
+            <p>Tính giỗ theo âm lịch hằng năm, nhắc qua thông báo và email.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
+            <h3>Mộ phần và mã QR</h3>
+            <p>Vị trí, chỉ đường, ảnh, lịch sử cải táng. Quét mã ra tiểu sử.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg></span>
+            <h3>Di sản và giọng kể</h3>
+            <p>Hỏi ông bà và trả lời bằng giọng nói. Lưu từ đường, tục lệ, kỷ vật.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span>
+            <h3>Quỹ họ và công đức</h3>
+            <p>Sổ thu chi rõ ràng, bảng vàng ghi nhận đóng góp.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg></span>
+            <h3>Sổ gia phả để in</h3>
+            <p>Sổ PDF có phả ký, phả hệ, phả đồ; phả đồ khổ lớn, poster dòng thời gian.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M16 5a3.5 3.5 0 010 7M18 15c2 .6 3 2.4 3 5"/></svg></span>
+            <h3>Nối dòng họ</h3>
+            <p>Liên kết thông gia, họ gốc với họ hậu duệ bằng mã mời.</p>
+          </div>
         </div>
-        <div class="wrap center" style="margin-top:2.6rem">
-          <a class="btn btn-primary reveal" data-cta="features-demo" href="https://giapha.thaohk.com/xem/demo?utm_source=landing&utm_medium=cta&utm_campaign=features_grid"><svg class="ico"><use href="#i-eye"/></svg>Xem thử gia phả mẫu</a>
-        </div>
-      </section>
-
-      <!-- Thư viện hình ảnh -->
-      <section id="hinh-anh">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-eye"/></svg>Hình ảnh</span>
-          <h2 class="h-sec">Xem ứng dụng thật trông thế nào</h2>
-          <p class="lead">Bấm vào ảnh để xem toàn màn hình, phóng to và lướt qua từng màn hình của ứng dụng.</p>
-        </div>
-        <div class="wrap gal-grid">
-          <a class="gal-item wide reveal" href="/assets/app-dong-thoi-gian.webp" data-lightbox data-caption="Dòng thời gian: poster câu chuyện dòng họ qua các thế hệ, kèm bối cảnh thời đại"><img src="/assets/app-dong-thoi-gian.webp" width="8960" height="1852" loading="lazy" decoding="async" alt="Dòng thời gian: poster câu chuyện dòng họ qua các thế hệ, kèm bối cảnh thời đại" /><figcaption>Dòng thời gian: poster câu chuyện dòng họ qua các thế hệ, kèm bối cảnh thời đại</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-tree.webp" data-lightbox data-caption="Cây gia phả nhiều đời: thẻ vợ chồng, đời, ngày sinh – mất"><img src="/assets/app-tree.webp" width="1498" height="836" loading="lazy" decoding="async" alt="Cây gia phả nhiều đời: thẻ vợ chồng, đời, ngày sinh – mất" /><figcaption>Cây gia phả nhiều đời: thẻ vợ chồng, đời, ngày sinh – mất</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-tong-quan.webp" data-lightbox data-caption="Tổng quan: số liệu dòng họ, số đời, giới tính, tình trạng"><img src="/assets/app-tong-quan.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Tổng quan: số liệu dòng họ, số đời, giới tính, tình trạng" /><figcaption>Tổng quan: số liệu dòng họ, số đời, giới tính, tình trạng</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-cay-gia-pha.webp" data-lightbox data-caption="Cây gia phả: đặt bất kỳ ai làm trung tâm, zoom, xuất sổ, chia sẻ"><img src="/assets/app-cay-gia-pha.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Cây gia phả: đặt bất kỳ ai làm trung tâm, zoom, xuất sổ, chia sẻ" /><figcaption>Cây gia phả: đặt bất kỳ ai làm trung tâm, zoom, xuất sổ, chia sẻ</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-danh-ba.webp" data-lightbox data-caption="Danh bạ: tìm kiếm, lọc, tiến độ hoàn thiện hồ sơ"><img src="/assets/app-danh-ba.webp" width="1684" height="859" loading="lazy" decoding="async" alt="Danh bạ: tìm kiếm, lọc, tiến độ hoàn thiện hồ sơ" /><figcaption>Danh bạ: tìm kiếm, lọc, tiến độ hoàn thiện hồ sơ</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-tra-cuu-quan-he.webp" data-lightbox data-caption="Tra cứu quan hệ: tổ tiên, vợ chồng, anh chị em, toàn bộ con cháu theo đời"><img class="top" src="/assets/app-tra-cuu-quan-he.webp" width="1684" height="3845" loading="lazy" decoding="async" alt="Tra cứu quan hệ: tổ tiên, vợ chồng, anh chị em, toàn bộ con cháu theo đời" /><figcaption>Tra cứu quan hệ: tổ tiên, vợ chồng, anh chị em, toàn bộ con cháu theo đời</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-su-kien.webp" data-lightbox data-caption="Sự kiện: ngày giỗ âm lịch, nhắc trước, thiệp, theo dõi qua email"><img class="top" src="/assets/app-su-kien.webp" width="1684" height="2811" loading="lazy" decoding="async" alt="Sự kiện: ngày giỗ âm lịch, nhắc trước, thiệp, theo dõi qua email" /><figcaption>Sự kiện: ngày giỗ âm lịch, nhắc trước, thiệp, theo dõi qua email</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-tat-ca-tinh-nang.webp" data-lightbox data-caption="Tất cả tính năng: bảng tin, di sản, mộ phần, quỹ họ, dòng thời gian…"><img class="top" src="/assets/app-tat-ca-tinh-nang.webp" width="1684" height="2729" loading="lazy" decoding="async" alt="Tất cả tính năng: bảng tin, di sản, mộ phần, quỹ họ, dòng thời gian…" /><figcaption>Tất cả tính năng: bảng tin, di sản, mộ phần, quỹ họ, dòng thời gian…</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-ban-do.webp" data-lightbox data-caption="Bản đồ dòng họ: con cháu, mộ phần, di sản phân bố theo tỉnh thành"><img class="top" src="/assets/app-ban-do.webp" width="1684" height="2162" loading="lazy" decoding="async" alt="Bản đồ dòng họ: con cháu, mộ phần, di sản phân bố theo tỉnh thành" /><figcaption>Bản đồ dòng họ: con cháu, mộ phần, di sản phân bố theo tỉnh thành</figcaption></a>
-          <a class="gal-item reveal" href="/assets/app-anh-ghep.webp" data-lightbox data-caption="Ảnh ghép đại gia đình: mỗi người góp một mảnh"><img src="/assets/app-anh-ghep.webp" width="1684" height="1080" loading="lazy" decoding="async" alt="Ảnh ghép đại gia đình: mỗi người góp một mảnh" /><figcaption>Ảnh ghép đại gia đình: mỗi người góp một mảnh</figcaption></a>
-        </div>
-      </section>
-
-      <!-- Trust -->
-      <section id="an-toan">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-shield"/></svg>Yên tâm gửi gắm</span>
-          <h2 class="h-sec">Dữ liệu dòng họ — an toàn và do bạn nắm giữ</h2>
-          <p class="lead">Đây là thông tin người thân. Chúng tôi giữ gìn cẩn trọng như chính dòng họ mình.</p>
-        </div>
-        <div class="wrap trust-grid">
-          <div class="trust reveal"><div class="ic"><svg class="ico"><use href="#i-database"/></svg></div><h3>Sao lưu an toàn</h3><p>Lưu &amp; sao lưu định kỳ trên máy chủ riêng — không lo cháy nhà, mất sổ, hỏng máy.</p></div>
-          <div class="trust reveal"><div class="ic"><svg class="ico"><use href="#i-eyeoff"/></svg></div><h3>Ẩn người còn sống</h3><p>Khi chia sẻ ra ngoài, thông tin người đang sống được tự động ẩn.</p></div>
-          <div class="trust reveal"><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Bạn toàn quyền</h3><p>Bạn quyết định ai được xem, ai được sửa, công khai hay riêng tư.</p></div>
-        </div>
-      </section>
-
-      <!-- Gia phả lịch sử -->
-      <section class="tint">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-landmark"/></svg>Có sẵn để khám phá</span>
-          <h2 class="h-sec">Gia phả các triều đại Việt, có dẫn nguồn</h2>
-          <p class="lead">Lý, Trần, Hậu Lê, Nguyễn — khoảng 500 nhân vật với tiểu sử, dòng thời gian và trích dẫn từng chi tiết. Mở xem công khai, không cần tài khoản; cũng là cách nhanh nhất để thấy app làm được gì.</p>
-        </div>
-        <div class="wrap center" style="margin-top:2.4rem">
-          <a class="btn btn-primary reveal" data-cta="history" href="https://giapha.thaohk.com/xem/demo?utm_source=landing&utm_medium=cta&utm_campaign=history"><svg class="ico"><use href="#i-eye"/></svg>Mở gia phả mẫu</a>
-        </div>
-      </section>
-
-      <section id="cau-hoi">
-        <div class="wrap center">
-          <span class="eyebrow"><svg class="ico"><use href="#i-chat"/></svg>Hỏi đáp</span>
-          <h2 class="h-sec">Những điều thường băn khoăn</h2>
-        </div>
-        <div class="wrap faq">
-          <details open><summary>Người lớn tuổi có dùng được không?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="ans">Được. Giao diện chữ to, nút lớn, ít thao tác, tiếng Việt thuần — ưu tiên cho người lớn tuổi. Trong app có sẵn video hướng dẫn ngắn cho từng màn hình.</div></details>
-          <details><summary>Dữ liệu có an toàn không?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="ans">Có. Dữ liệu lưu &amp; sao lưu định kỳ trên máy chủ riêng. Thông tin người còn sống được ẩn khi chia sẻ ra ngoài, và bạn toàn quyền quyết định ai xem, ai sửa.</div></details>
-          <details><summary>Nhập nhiều người có cực không?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="ans">Không phải làm một mình. Bạn mời cả họ qua một đường link; mỗi người tự bổ sung nhánh nhà mình.</div></details>
-          <details><summary>Có mất phí không?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="ans">Dòng Họ Việt miễn phí hoàn toàn: mọi tính năng, kể cả xuất sổ gia phả và phả đồ để in, đều không thu phí.</div></details>
-          <details><summary>Cần hỗ trợ thì liên hệ ai?<svg class="ico"><use href="#i-plus"/></svg></summary><div class="ans">Gửi email tới <b>support@thaohk.com</b> hoặc tham gia <b>nhóm Facebook</b> của chúng tôi — sẽ có người hướng dẫn tận tình, kể cả giúp dựng dòng họ đầu tiên.</div></details>
-        </div>
-      </section>
-
-      <!-- Final CTA -->
-      <section>
-        <div class="wrap">
-          <div class="cta reveal">
-            <img class="dragon" src="/assets/dragon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <h2 class="serif">Bắt đầu gìn giữ dòng họ của bạn hôm nay</h2>
-            <p>Chỉ vài phút để tạo dòng họ và mời cả họ cùng vun đắp. Miễn phí, và bạn luôn được hỗ trợ.</p>
-            <div class="btns">
-              <a class="btn btn-primary" data-cta="final" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=final"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả miễn phí</a>
-              <a class="btn btn-line" href="https://www.facebook.com/groups/congdonglamgiaphavn" target="_blank" rel="noopener"><svg class="ico"><use href="#i-facebook"/></svg>Tham gia nhóm Facebook</a>
+        <div class="landing-overview" id="hinh-anh">
+          <div class="overview-photo">
+            <figure class="landing-shot">
+              <a class="screenshot-link" href="/assets/home-tongquan.webp" data-lightbox data-caption="Tổng quan một dòng họ mẫu."><img src="/assets/home-tongquan.webp" width="916" height="700" loading="lazy" alt="Số liệu dòng họ theo đời"></a>
+              <figcaption>Tổng quan một dòng họ mẫu.</figcaption>
+            </figure>
+          </div>
+          <div class="overview-copy">
+            <div class="landing-heading">
+              <h2>Nhìn một lần là nắm cả họ</h2>
             </div>
-            <!-- Chia sẻ: Zalo đứng trước Facebook vì Umami ghi nhận traffic
-                 thật mang utm_source=zalo — kênh này sống với người Việt,
-                 mà trang lại chưa có nút nào. -->
-            <p class="share-row">
-              Thấy hữu ích? Gửi cho người trong họ:
-              <a data-share="zalo" href="https://zalo.me/share/link?url=https%3A%2F%2Fdonghoviet.thaohk.com%2F" target="_blank" rel="noopener">Zalo</a>
-              <a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdonghoviet.thaohk.com%2F" target="_blank" rel="noopener">Facebook</a>
-            </p>
+            <ul class="landing-points">
+              <li>
+                <span class="point-marker"></span><span>Số người, số đời, số người theo từng đời</span>
+              </li>
+              <li>
+                <span class="point-marker"></span><span>Chỗ còn thiếu và việc nên làm tiếp</span>
+              </li>
+              <li>
+                <span class="point-marker"></span><span>Bản đồ con cháu theo tỉnh thành</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+      <section class="landing-wrap landing-story" id="an-toan">
+        <img src="/assets/home-story.webp" width="1100" height="734" loading="lazy" alt="Bà cùng hai cháu xem máy tính bảng ở nhà" class="story-photo">
+        <div class="story-copy">
+          <div class="landing-heading">
+            <h2>Làm cho cả ông bà dùng được</h2>
+            <p class="landing-intro">Chữ to, nút lớn, tiếng Việt đời thường. Ngại gõ thì bấm micro trên bàn phím rồi kể.</p>
+          </div>
+          <ul class="landing-points">
+            <li>
+              <span class="point-marker"></span><span>Người còn sống mặc định được ẩn khi chia sẻ ra ngoài</span>
+            </li>
+            <li>
+              <span class="point-marker"></span><span>Bạn quyết ai được xem, ai được sửa</span>
+            </li>
+            <li>
+              <span class="point-marker"></span><span>Xuất gia phả ra GEDCOM hoặc CSV</span>
+            </li>
+            <li>
+              <span class="point-marker"></span><span>Sao lưu định kỳ, có nhật ký thay đổi</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="history-band">
+        <div class="landing-wrap history-inner">
+          <div class="landing-heading">
+            <h2>Gia phả các triều Lý, Trần, Hậu Lê, Nguyễn</h2>
+            <p>Có tiểu sử và nguồn trích dẫn. Mở xem để biết một cây gia phả đầy đủ trông ra sao.</p>
+          </div>
+          <a href="https://giapha.thaohk.com/xem/demo?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=history" class="btn history-button" data-cta="history-demo">Xem thử ngay<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section>
+      <section class="landing-wrap calendar-section">
+        <div class="calendar-promo">
+          <div class="calendar-lead">
+            <span class="landing-card-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div class="calendar-copy">
+              <span class="calendar-label">Ứng dụng phụ đi kèm</span>
+              <h2>Lịch Họ Việt</h2>
+              <p>Lịch âm dương gọn nhẹ để xem ngày, nhớ giỗ và lo việc cúng. Dùng được mà không cần lập gia phả.</p>
+            </div>
+          </div>
+          <a href="/lich.html" class="btn btn-ghost" data-cta="calendar">Tìm hiểu Lịch<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section>
+      <section id="cau-hoi" class="landing-wrap landing-faq">
+        <div class="faq-heading">
+          <div class="landing-heading">
+            <h2>Hỏi đáp</h2>
+          </div>
+        </div>
+        <div class="faq-items">
+          <details open>
+            <summary>Có mất tiền không?</summary>
+            <p>Dòng Họ Việt đang dùng miễn phí.</p>
+          </details>
+          <details>
+            <summary>Có phải cài đặt không?</summary>
+            <p>Không. Mở bằng trình duyệt trên điện thoại hoặc máy tính, muốn mở nhanh thì thêm vào màn hình chính.</p>
+          </details>
+          <details>
+            <summary>Đã có file Excel hoặc GEDCOM thì sao?</summary>
+            <p>Nhập thẳng vào, không phải gõ lại.</p>
+          </details>
+          <details>
+            <summary>Ai xem được dữ liệu dòng họ?</summary>
+            <p>Bạn quyết định. Khi chia sẻ ra ngoài, thông tin người còn sống mặc định được ẩn.</p>
+          </details>
+        </div>
+      </section>
+      <section class="landing-band">
+        <div class="landing-wrap landing-final">
+          <h2>Bắt đầu từ một người: chính bạn</h2>
+          <p>Thêm cha mẹ, ông bà, rồi mời cô chú góp tiếp.</p>
+          <div class="landing-actions">
+            <a href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=final" class="btn btn-primary" data-cta="final-signup">Tạo gia phả miễn phí<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="https://giapha.thaohk.com/xem/demo?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=final-demo" class="btn btn-ghost" data-cta="final-demo">Xem gia phả mẫu</a>
+          </div>
+        </div>
+      </section>
+      <p class="landing-wrap photo-credit">Ảnh gia đình: Xuân Quỳnh Đào, Alex Green (Pexels)</p>
     </main>
 
     <footer>
@@ -766,7 +772,8 @@
             <h4>Khám phá</h4>
             <a href="#cach-dung">Cách dùng</a>
             <a href="#tinh-nang">Tính năng</a>
-          <a href="#hinh-anh">Hình ảnh</a>
+            <a href="#hinh-anh">Hình ảnh</a>
+            <a href="/lich.html">Lịch Họ Việt</a>
             <a href="#cau-hoi">Hỏi đáp</a>
             <a href="/phan-mem.html">Hướng dẫn sử dụng</a>
             <a href="/huong-dan.html">Kiến thức gia phả</a>
@@ -775,7 +782,7 @@
           </div>
           <div class="foot-col">
             <h4>Liên hệ &amp; bắt đầu</h4>
-            <a data-cta="footer" href="https://giapha.thaohk.com/signup?utm_source=landing&utm_medium=cta&utm_campaign=footer"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả</a>
+            <a data-cta="footer" href="https://giapha.thaohk.com/signup?utm_source=landing&amp;utm_medium=cta&amp;utm_campaign=footer"><svg class="ico"><use href="#i-tree"/></svg>Tạo gia phả</a>
             <a href="mailto:support@thaohk.com"><svg class="ico"><use href="#i-mail"/></svg>support@thaohk.com</a>
             <a href="https://www.facebook.com/groups/congdonglamgiaphavn" target="_blank" rel="noopener"><svg class="ico"><use href="#i-facebook"/></svg>Nhóm Facebook</a>
           </div>
@@ -790,8 +797,6 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
-      (function () { var w = document.getElementById("wave"); if (!w) return;
-        [10,18,26,14,30,22,12,28,16,24,10,20,32,14,22,12,26,18,10,16].forEach(function (h) { var s = document.createElement("span"); s.style.height = h + "px"; w.appendChild(s); }); })();
 
       var root = document.documentElement, toggle = document.getElementById("themeToggle");
       function syncIcon() { toggle.querySelector("use").setAttribute("href", root.classList.contains("dark") ? "#i-sun" : "#i-moon"); }
@@ -810,133 +815,11 @@
       (function () { var btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu"); if (!btn) return;
         function setOpen(o) { menu.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); btn.querySelector("use").setAttribute("href", o ? "#i-close" : "#i-menu"); }
         btn.addEventListener("click", function () { setOpen(!menu.classList.contains("open")); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); }
+        });
         Array.prototype.forEach.call(menu.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { setOpen(false); }); }); })();
 
-      // Scroll reveal
-      (function () {
-        var els = document.querySelectorAll(".reveal");
-        if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
-        var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
-        els.forEach(function (e) { io.observe(e); });
-      })();
-
-      // Nút CTA navbar hiện khi cuộn qua hero
-      (function () {
-        var hero = document.querySelector(".hero"); if (!hero) return;
-        if (!("IntersectionObserver" in window)) { document.body.classList.add("past-hero"); return; }
-        var io = new IntersectionObserver(function (en) {
-          document.body.classList.toggle("past-hero", !en[0].isIntersecting);
-        }, { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
-        io.observe(hero);
-      })();
-
-      // Scrollspy
-      (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-        var map = {}; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (document.getElementById(id)) map[id] = a; });
-        var ids = Object.keys(map); if (!ids.length) return;
-        function onScroll() { var cur = null; ids.forEach(function (id) { if (document.getElementById(id).getBoundingClientRect().top <= 140) cur = id; });
-          links.forEach(function (a) { a.classList.remove("active"); }); if (cur && map[cur]) map[cur].classList.add("active"); }
-        window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-      })();
-    </script>
-  
-    <script>
-      // Ba bước dạng đường uốn: dựng đường cong qua các con dấu, vẽ dần theo cuộn trang, đánh dấu bước đang tới.
-      (function () {
-        var root = document.getElementById("zz");
-        if (!root || !root.querySelector) return;
-        var rows = [].slice.call(root.querySelectorAll(".zz-row"));
-        var curve = root.querySelector(".zz-curve");
-        var ghost = root.querySelector(".zz-ghost");
-        var draw = root.querySelector(".zz-draw");
-        var tip = root.querySelector(".zz-tip");
-        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var len = 0;
-        function build() {
-          var cr = curve.getBoundingClientRect();
-          if (!cr.width || !cr.height) return;
-          var pts = rows.map(function (r) {
-            var d = r.querySelector(".zz-dot").getBoundingClientRect();
-            return { x: d.left + d.width / 2 - cr.left, y: d.top + d.height / 2 - cr.top };
-          });
-          var first = { x: pts[0].x, y: 0 }, last = { x: pts[pts.length - 1].x, y: cr.height };
-          var all = [first].concat(pts, [last]);
-          var d = "M" + all[0].x + " " + all[0].y;
-          for (var i = 1; i < all.length; i++) {
-            var p = all[i - 1], q = all[i], my = (p.y + q.y) / 2;
-            d += " C" + p.x + " " + my + " " + q.x + " " + my + " " + q.x + " " + q.y;
-          }
-          curve.firstElementChild.setAttribute("viewBox", "0 0 " + cr.width + " " + cr.height);
-          ghost.setAttribute("d", d); draw.setAttribute("d", d);
-          len = draw.getTotalLength();
-          draw.style.strokeDasharray = len;
-          update();
-        }
-        function update() {
-          if (!len) return;
-          var cr = curve.getBoundingClientRect();
-          var vh = window.innerHeight, mark = vh * 0.6;
-          var atEnd = vh + window.scrollY >= document.documentElement.scrollHeight - 4;
-          var prog = still || atEnd ? 1 : Math.max(0, Math.min(1, (mark - cr.top) / cr.height));
-          draw.style.strokeDashoffset = len * (1 - prog);
-          var pt = draw.getPointAtLength(len * prog);
-          var sx = cr.width / (curve.firstElementChild.viewBox.baseVal.width || cr.width);
-          tip.style.transform = "translate(" + pt.x * sx + "px," + pt.y + "px)";
-          tip.style.opacity = prog > 0 && prog < 1 && !still && !atEnd ? 1 : 0;
-          rows.forEach(function (r) {
-            var d = r.querySelector(".zz-dot").getBoundingClientRect();
-            if (still || atEnd || d.top + d.height / 2 < mark) r.classList.add("on");
-            else r.classList.remove("on");
-          });
-        }
-        var raf = 0;
-        function tick() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }
-        window.addEventListener("scroll", tick, { passive: true });
-        window.addEventListener("resize", function () { build(); });
-        window.addEventListener("load", build);
-        build();
-      })();
-    </script>
-    <script>
-      // Hiệu ứng hiện chữ cho tiêu đề (h1, h2): tách từng chữ thành span, thêm data-in khi tiêu đề vào khung nhìn.
-      // Bỏ qua hoàn toàn nếu máy bật "giảm chuyển động" hoặc không có IntersectionObserver: tiêu đề giữ nguyên, không bao giờ bị ẩn.
-      (function () {
-        try {
-          if (!("IntersectionObserver" in window)) return;
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          var heads = [].slice.call(document.querySelectorAll("main h1, main h2"));
-          heads.forEach(function (h) {
-            var n = 0;
-            var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-            var nodes = [];
-            while (walker.nextNode()) nodes.push(walker.currentNode);
-            nodes.forEach(function (tn) {
-              var parts = tn.nodeValue.split(/(\s+)/);
-              var frag = document.createDocumentFragment();
-              parts.forEach(function (p) {
-                if (!p) return;
-                if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
-                var sp = document.createElement("span");
-                sp.className = "rv-word";
-                sp.style.setProperty("--i", Math.min(n++, 14));
-                sp.textContent = p;
-                frag.appendChild(sp);
-              });
-              tn.parentNode.replaceChild(frag, tn);
-            });
-          });
-          var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-              if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
-            });
-          }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
-          heads.forEach(function (h) { io.observe(h); });
-        } catch (e) {
-          /* hiệu ứng chỉ là trang trí: lỗi thì để tiêu đề hiện bình thường */
-          document.querySelectorAll(".rv-word").forEach(function (w) { w.style.cssText = "opacity:1;filter:none;transform:none"; });
-        }
-      })();
     </script>
     <script>
       // Đo hành vi trên landing. Không có gì ở đây được phép làm vỡ trang:
@@ -956,8 +839,6 @@
         // Mỗi nút CTA mang data-cta để biết CHỖ NÀO hiệu quả, chứ không
         // chỉ biết "có người bấm".
         document.addEventListener("click", function (e) {
-          var sh = e.target && e.target.closest ? e.target.closest("[data-share]") : null;
-          if (sh) track("landing_share", { channel: sh.getAttribute("data-share") });
           var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
           if (!el) return;
           var where = el.getAttribute("data-cta");
@@ -1005,7 +886,7 @@
       </div>
       <div class="lb-stage" id="lbStage">
         <button class="icon-btn lb-nav prev" type="button" data-lb="prev" aria-label="Ảnh trước"><svg class="ico"><use href="#i-prev"/></svg></button>
-        <img id="lbImg" alt="" draggable="false" />
+        <img id="lbImg" alt="" width="1" height="1" draggable="false" />
         <button class="icon-btn lb-nav next" type="button" data-lb="next" aria-label="Ảnh sau"><svg class="ico"><use href="#i-next"/></svg></button>
       </div>
       <div class="lb-cap" id="lbCap"></div>
@@ -1014,6 +895,7 @@
       (function () {
         var box = document.getElementById("lightbox"), stage = document.getElementById("lbStage"),
             img = document.getElementById("lbImg"), cap = document.getElementById("lbCap");
+        var opener;
         var items = [], cur = 0, scale = 1, tx = 0, ty = 0, MAX = 5;
         document.querySelectorAll("[data-lightbox]").forEach(function (el) {
           var im = el.querySelector("img"); if (!im) return;
@@ -1022,7 +904,14 @@
           var idx = items.findIndex(function (x) { return x.src === src; });
           if (idx < 0) { idx = items.length; items.push({ src: src, alt: im.alt, cap: el.getAttribute("data-caption") || im.alt }); }
           el.tabIndex = 0; el.setAttribute("role", "button");
-          function open(e) { if (e) e.preventDefault(); show(idx); box.classList.add("open"); document.body.style.overflow = "hidden"; }
+          function open(e) {
+            e.preventDefault();
+            opener = el;
+            show(idx);
+            box.classList.add("open");
+            document.body.style.overflow = "hidden";
+            box.querySelector('[data-lb="close"]').focus();
+          }
           el.addEventListener("click", open);
           el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") open(e); });
         });
@@ -1045,7 +934,7 @@
           var multi = items.length > 1;
           box.querySelectorAll(".lb-nav").forEach(function (b) { b.style.display = multi ? "" : "none"; });
         }
-        function close() { box.classList.remove("open"); document.body.style.overflow = ""; img.removeAttribute("src"); }
+        function close() { box.classList.remove("open"); document.body.style.overflow = ""; img.removeAttribute("src"); opener.focus(); }
         box.addEventListener("click", function (e) {
           var b = e.target.closest("[data-lb]");
           if (b) { var a = b.getAttribute("data-lb");
@@ -1055,6 +944,12 @@
         });
         document.addEventListener("keydown", function (e) {
           if (!box.classList.contains("open")) return;
+          if (e.key === "Tab") {
+            var buttons = Array.from(box.querySelectorAll("button")).filter(function (b) { return b.offsetWidth; });
+            var first = buttons[0], last = buttons[buttons.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
           if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
           else if (e.key === "+" || e.key === "=") zoom(scale * 1.5); else if (e.key === "-") zoom(scale / 1.5); else if (e.key === "0") zoom(1);
         });
