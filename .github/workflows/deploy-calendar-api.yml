@@ -1,0 +1,123 @@
+name: deploy-calendar-api
+
+# API cho app Lịch Họ Việt: test → (tuỳ chọn) migration → đẩy đúng các file của API → kiểm sau deploy.
+# Khác deploy-functions (đẩy mọi function, không test).
+#
+# Chạy tay vì chạm production. Secret dùng chung với deploy-functions: SUPABASE_HOST, SUPABASE_SSH_KEY,
+# SUPABASE_SSH_USER (tuỳ chọn); VITE_SUPABASE_URL để kiểm sau deploy.
+#
+# Lùi migration: drop trigger clan_members_revoke_calendar_app_tokens on public.clan_members;
+# drop function public.revoke_calendar_app_tokens_on_leave(); drop table public.calendar_app_tokens;
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply_migration:
+        description: "Áp migration bảng calendar_app_tokens (bỏ qua nếu đã có)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-calendar-api
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - run: npm ci
+      - run: npx vitest run src/test/lib/calendarAppLink.test.ts src/test/lib/kinshipVendorCopy.test.ts src/test/lib/noInfraSecrets.test.ts
+      - run: deno check --no-config --node-modules-dir=none supabase/functions/calendar-api/index.ts supabase/functions/calendar-feed/index.ts
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gom file cần đẩy
+        run: |
+          mkdir -p out/functions/_shared out/functions/calendar-api out/functions/calendar-feed
+          cp supabase/functions/_shared/calendarApi.ts out/functions/_shared/
+          cp supabase/functions/calendar-api/index.ts out/functions/calendar-api/
+          cp supabase/functions/calendar-feed/index.ts out/functions/calendar-feed/
+          cp supabase/migrations/20261223100000_calendar_app_tokens.sql out/migration.sql
+
+      - uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SUPABASE_HOST }}
+          username: ${{ secrets.SUPABASE_SSH_USER || 'root' }}
+          key: ${{ secrets.SUPABASE_SSH_KEY }}
+          source: "out/*"
+          target: "/root/calendar-api-staging/"
+          strip_components: 1
+          rm: true
+
+      - name: Migration, miễn JWT, đẩy function
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          APPLY: ${{ inputs.apply_migration }}
+        with:
+          host: ${{ secrets.SUPABASE_HOST }}
+          username: ${{ secrets.SUPABASE_SSH_USER || 'root' }}
+          key: ${{ secrets.SUPABASE_SSH_KEY }}
+          envs: APPLY
+          script: |
+            set -euo pipefail
+            staging=/root/calendar-api-staging
+            cd /root/supabase
+            sql() { docker exec -i supabase-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 "$@"; }
+
+            if [ -z "$(sql -Atc "select to_regclass('public.calendar_app_tokens')")" ]; then
+              if [ "$APPLY" != "true" ]; then
+                echo "::error::Chưa có bảng calendar_app_tokens. Chạy lại và chọn apply_migration."
+                exit 1
+              fi
+              { cat "$staging/migration.sql"
+                echo "insert into supabase_migrations.schema_migrations(version, name) values ('20261223100000','calendar_app_tokens') on conflict do nothing;"
+                echo "notify pgrst, 'reload schema';"
+              } | sql -q -1
+              echo "đã áp migration"
+            fi
+
+            # calendar-api tự kiểm token riêng nên router không được đòi JWT. Router không nằm trong repo:
+            # chỉ sửa khi thấy đúng danh sách miễn đang có calendar-feed, còn lại dừng để sửa tay.
+            router=volumes/functions/main/index.ts
+            if ! grep -q "calendar-api" "$router"; then
+              if ! grep -Eq "new Set\(\[[^]]*['\"]calendar-feed['\"]" "$router"; then
+                echo "::error::Không tự thêm được calendar-api vào danh sách miễn JWT của router. Sửa tay rồi chạy lại."
+                exit 1
+              fi
+              cp "$router" "$router.bak-calendar-api"
+              sed -i -E "/new Set\(\[/ s/(['\"])calendar-feed(['\"])/&, \1calendar-api\2/" "$router"
+              echo "đã thêm calendar-api vào router"
+            fi
+
+            backup=/root/calendar-api-backup
+            mkdir -p "$backup"
+            for f in calendar-feed/index.ts calendar-api/index.ts _shared/calendarApi.ts; do
+              if [ -f "volumes/functions/$f" ]; then
+                mkdir -p "$backup/$(dirname "$f")"
+                cp "volumes/functions/$f" "$backup/$f"
+              fi
+              mkdir -p "volumes/functions/$(dirname "$f")"
+              cp "$staging/functions/$f" "volumes/functions/$f"
+            done
+            docker compose up -d --force-recreate functions
+            sleep 8
+
+      - name: Kiểm sau deploy
+        env:
+          BASE: ${{ secrets.VITE_SUPABASE_URL }}
+        run: |
+          body=$(curl -s -m 60 "$BASE/functions/v1/calendar-api")
+          [ "$body" = '{"error":"token"}' ] || { echo "calendar-api trả lời lạ: $body"; exit 1; }
+          code=$(curl -s -m 60 -o /dev/null -w "%{http_code}" "$BASE/functions/v1/calendar-feed")
+          [ "$code" = "400" ] || { echo "calendar-feed trả $code, kiểm lại router (bản cũ: main/index.ts.bak-calendar-api)"; exit 1; }

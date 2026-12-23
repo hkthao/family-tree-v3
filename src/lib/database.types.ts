@@ -326,7 +326,15 @@ export type Database = {
           token_hash?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "calendar_app_tokens_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       calendar_feeds: {
         Row: {
@@ -5141,10 +5149,52 @@ export type Database = {
         Relationships: []
       }
       quiz_scores: {
-        Row: { clan_id: string; user_id: string; week: string; player_name: string; score: number; correct: number; total: number; created_at: string }
-        Insert: { clan_id: string; user_id?: string; week: string; player_name: string; score: number; correct: number; total: number; created_at?: string }
-        Update: { clan_id?: string; user_id?: string; week?: string; player_name?: string; score?: number; correct?: number; total?: number; created_at?: string }
-        Relationships: []
+        Row: {
+          clan_id: string
+          correct: number
+          created_at: string
+          player_name: string
+          score: number
+          total: number
+          user_id: string
+          week: string
+        }
+        Insert: {
+          clan_id: string
+          correct: number
+          created_at?: string
+          player_name: string
+          score: number
+          total: number
+          user_id?: string
+          week: string
+        }
+        Update: {
+          clan_id?: string
+          correct?: number
+          created_at?: string
+          player_name?: string
+          score?: number
+          total?: number
+          user_id?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_scores_clan_id_fkey"
+            columns: ["clan_id"]
+            isOneToOne: false
+            referencedRelation: "clans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_scores_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       resting_place_occupants: {
         Row: {

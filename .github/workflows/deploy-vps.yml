@@ -85,6 +85,7 @@ jobs:
             VITE_UMAMI_WEBSITE_ID=${{ secrets.VITE_UMAMI_WEBSITE_ID }}
             VITE_RECAPTCHA_SITE_KEY=${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
             VITE_TURNSTILE_SITE_KEY=${{ secrets.VITE_TURNSTILE_SITE_KEY }}
+            VITE_CALENDAR_APP_ORIGINS=${{ secrets.VITE_CALENDAR_APP_ORIGINS }}
             GITHUB_SHA=${{ github.sha }}
           # Buildx cache via GH Actions registry for warmer
           # subsequent builds (mostly the node_modules layer).

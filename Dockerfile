@@ -37,6 +37,7 @@ ARG VITE_UMAMI_URL=
 ARG VITE_UMAMI_WEBSITE_ID=
 ARG VITE_RECAPTCHA_SITE_KEY=
 ARG VITE_TURNSTILE_SITE_KEY=
+ARG VITE_CALENDAR_APP_ORIGINS=
 # vite.config.ts reads GITHUB_SHA / COMMIT_REF to stamp the
 # drawer footer ("v0.1.0 · <sha>"). The build context has no
 # git binary and .dockerignore drops .git/, so without this
@@ -50,6 +51,7 @@ ENV VITE_UMAMI_URL=$VITE_UMAMI_URL
 ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
 ENV VITE_RECAPTCHA_SITE_KEY=$VITE_RECAPTCHA_SITE_KEY
 ENV VITE_TURNSTILE_SITE_KEY=$VITE_TURNSTILE_SITE_KEY
+ENV VITE_CALENDAR_APP_ORIGINS=$VITE_CALENDAR_APP_ORIGINS
 ENV GITHUB_SHA=$GITHUB_SHA
 # Sitemap cho bot tìm kiếm / bot AI: trang tĩnh + bài hướng dẫn + mục Sổ tay (đọc public/so-tay-data/index.json).
 # Lỗi thì bỏ phần Sổ tay, KHÔNG làm hỏng build (script luôn thoát 0).
