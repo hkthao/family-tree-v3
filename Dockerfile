@@ -61,6 +61,7 @@ RUN npm run build
 # ─── Runtime stage ──────────────────────────────────────────
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx-security.inc /etc/nginx/security-headers.inc
 COPY --from=build /app/dist /usr/share/nginx/html
 
 # Healthcheck — Nginx is up if index.html is served.
