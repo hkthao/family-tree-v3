@@ -12,5 +12,5 @@
       "npm:@dqcai/vn-lunar@1.0.1": ["../node_modules/@dqcai/vn-lunar"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "../src/vite-env.d.ts"]
 }

@@ -19,6 +19,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { computeKinship, spouseIndex, type KinshipPerson } from "../../supabase/functions/_shared/vendor/kinship.ts";
+import { kinshipText } from "./kinshipText.ts";
 import { lunarAnniversaryInSolarYear } from "../../supabase/functions/_shared/vendor/lunarDate.ts";
 import { formatPassages, keywords, rankPassages, splitPassages, type Passage } from "./bookSearch.ts";
 
@@ -181,12 +182,7 @@ async function getKinship(
   const b = index.get(bId);
   if (!a || !b) return "Một trong hai người không có trong dòng họ này.";
 
-  const r = computeKinship(aId, bId, index);
-  return [
-    `${a.full_name} gọi ${b.full_name} là: ${r.aCallsB}`,
-    `${b.full_name} gọi ${a.full_name} là: ${r.bCallsA}`,
-    `Giải thích: ${r.reason}`,
-  ].join("\n");
+  return kinshipText(a.full_name, b.full_name, computeKinship(aId, bId, index));
 }
 
 async function upcomingAnniversaries(

@@ -165,7 +165,7 @@ export const MCP_TOOLS: McpToolSpec[] = [
     name: "get_kinship",
     needs: "read",
     description:
-      "How two people address each other in Vietnamese (chú/bác/cô/cậu/dì…). ALWAYS use this instead of working it out yourself.",
+      "How two people address each other in Vietnamese (chú/bác/cô/cậu/dì…), with Northern/Central/Southern variants and, where known, Sino-Vietnamese, Teochew and Khmer words. ALWAYS use this instead of working it out yourself.",
     inputSchema: obj({ person_a_id: personId, person_b_id: personId }, [
       "person_a_id",
       "person_b_id",
