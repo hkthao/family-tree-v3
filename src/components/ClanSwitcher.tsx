@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { IconChevronDown, IconSearch } from "@/components/icons";
+import { IconSearch, IconUpDown } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { clanSwitchPath } from "@/lib/clanSwitchPath";
@@ -178,7 +178,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
 
   return (
     <>
-      <h1 className="clan-name text-lg sm:text-xl font-semibold">
+      <h1 className="clan-name text-[15px] font-semibold sm:text-[17px]">
         <button
           ref={triggerRef}
           type="button"
@@ -186,7 +186,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-label={t`Đổi dòng họ (đang xem ${clan.name})`}
-          className="mx-auto flex min-h-11 min-w-11 max-w-full items-center gap-1 rounded-md px-1 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mx-auto flex h-11 min-w-11 max-w-full items-center gap-[3px] rounded-full bg-card pl-2.5 pr-2 shadow-[0_1px_4px_rgba(0,0,0,.12)] hover:bg-soft sm:gap-1.5 sm:pl-[18px] sm:pr-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => {
             if (open) {
               close();
@@ -199,10 +199,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           }}
         >
           <span className="truncate">{clan.name}</span>
-          <IconChevronDown
-            aria-hidden="true"
-            className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
-          />
+          <IconUpDown className="size-3.5 shrink-0 text-muted-foreground" />
         </button>
       </h1>
       {open && position && createPortal(

@@ -1,7 +1,9 @@
+import { HDR_BTN, HDR_GROUP } from "@/components/headerStyles";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { HeaderActions } from "@/components/HeaderActions";
+import { IconMenu } from "@/components/icons";
 import { AppDrawer } from "@/components/AppDrawer";
 import { PAGE_GUIDE_FRAME } from "@/components/pageGuideLayout";
 import { AppLogo } from "@/components/AppLogo";
@@ -21,16 +23,16 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
 
   return (
     <>
-      <header className="border-b bg-background sticky top-0 z-30">
-        <div className={`container max-w-4xl flex items-center justify-between gap-2 px-4 max-[389px]:px-2 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
-          <div className="flex items-center gap-1 shrink-0 xl:absolute xl:left-3 xl:top-3">
+      <header className="sticky top-0 z-30 bg-background">
+        <div className={`container max-w-4xl flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+          <div className={`${HDR_GROUP} xl:absolute xl:left-3 xl:top-2.5`}>
             {!isHome && (
               <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label={t`Quay lại`}
                 title={t`Quay lại`}
-                className="h-10 w-10 hidden lg:inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0"
+                className={`${HDR_BTN} hidden lg:inline-flex`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -69,11 +71,9 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
                     : t`Ẩn menu`
                   : undefined
               }
-              className="lg:-order-1 h-10 w-10 inline-flex items-center justify-center rounded-md hover:bg-muted"
+              className={`${HDR_BTN} inline-flex lg:-order-1`}
             >
-              <span className="text-2xl leading-none" aria-hidden="true">
-                ☰
-              </span>
+              <IconMenu className="size-[22px]" />
             </button>
           </div>
           {/* Logo only on mobile — the persistent drawer on lg+
@@ -81,10 +81,11 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
               the page header creates a visible duplicate. */}
           <Link
             to="/clans"
-            className={`clan-name shrink-0 whitespace-nowrap text-xl max-[389px]:text-lg sm:text-2xl font-semibold text-primary inline-flex items-center gap-1.5 sm:gap-2 ${sidebarHidden ? "" : "lg:hidden"}`}
+            className={`clan-name mr-auto min-w-0 truncate whitespace-nowrap text-[17px] font-bold max-[389px]:text-[15px] text-primary inline-flex items-center gap-2 sm:text-[19px] ${sidebarHidden ? "" : "lg:hidden"}`}
           >
-            <AppLogo size={28} className="rounded" />
-            {t`Dòng Họ Việt`}
+            {/* Điện thoại: chỉ chữ, nhường chỗ cho các nút. */}
+            <AppLogo size={32} className="hidden rounded sm:block" />
+            <span className="min-w-0 truncate">{t`Dòng Họ Việt`}</span>
           </Link>
           <div className="hidden lg:block flex-1" aria-hidden="true" />
           <HeaderActions />

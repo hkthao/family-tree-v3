@@ -636,7 +636,7 @@ function TabButton({
       className={`relative flex h-10 flex-1 items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
         active ? "font-bold text-primary [&_.clan-tab-count]:bg-primary [&_.clan-tab-count]:text-primary-foreground" : "hover:text-primary"
       } ${
-        stacked ? "max-sm:h-[54px] max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight max-sm:[&_.clan-tab-count]:absolute max-sm:[&_.clan-tab-count]:right-1.5 max-sm:[&_.clan-tab-count]:top-[3px]" : ""
+        stacked ? "max-sm:h-[54px] max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight max-sm:[&_.clan-tab-count]:absolute max-sm:[&_.clan-tab-count]:left-[calc(50%+12px)] max-sm:[&_.clan-tab-count]:top-[3px]" : ""
       }`}
     >
       <span aria-hidden="true" className={stacked ? "[&>svg]:size-[18px] max-sm:[&>svg]:size-[21px]" : "[&>svg]:size-[18px]"}>{icon}</span>

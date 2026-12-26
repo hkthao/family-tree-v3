@@ -100,7 +100,7 @@ export function UnderlineTabs<T extends string>({
                   "min-w-5 rounded-full bg-muted-foreground px-1.5 text-center text-xs font-bold leading-5 text-card",
                   selected && "bg-primary text-primary-foreground",
                   compact && !selected && "max-sm:absolute max-sm:left-[calc(50%+4px)] max-sm:top-px",
-                  stacked && "max-sm:absolute max-sm:right-1.5 max-sm:top-[3px] max-sm:min-w-[18px] max-sm:px-1 max-sm:leading-[18px]",
+                  stacked && "max-sm:absolute max-sm:left-[calc(50%+12px)] max-sm:top-[3px] max-sm:min-w-[18px] max-sm:px-1 max-sm:leading-[18px]",
                 )}>
                   {tab.count}
                 </span>

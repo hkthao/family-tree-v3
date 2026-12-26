@@ -1,3 +1,4 @@
+import { HDR_BTN, HDR_GROUP } from "@/components/headerStyles";
 import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { useQuery } from "@tanstack/react-query";
 import { Suspense, useEffect, useState, type CSSProperties } from "react";
@@ -17,7 +18,7 @@ import { AppDrawer } from "@/components/AppDrawer";
 import { BottomTabBar } from "@/components/BottomTabBar";
 import { PanelHost } from "@/components/panel/PanelHost";
 import {
-  IconArrowLeft,
+  IconArrowLeft, IconMenu,
   IconCalendar,
   IconHome,
   IconGrid,
@@ -168,22 +169,22 @@ export function ClanLayout() {
   ];
 
   return (
-    <div className={`min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>
+    <div className={`min-h-dvh bg-background pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>
       {/* Member-only signals — non-member visitors of a public clan
           shouldn't trigger the milestone toast or the drawer badge,
           and those queries 403 for them anyway. */}
       {isMember && (
         <MilestoneWatcher clanId={clan.id} />
       )}
-      <header className="border-b bg-background sticky top-0 z-30">
-        <div className={`container ${frame} flex items-center justify-between gap-3 h-[64px]`}>
-          <div className="flex items-center gap-1 shrink-0 xl:absolute xl:left-3 xl:top-3">
+      <header className="sticky top-0 z-30 bg-background">
+        <div className={`container ${homeWide ? "max-w-[1440px]" : "max-w-4xl"} flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px]`}>
+          <div className={`${HDR_GROUP} xl:absolute xl:left-3 xl:top-2.5`}>
             <button
               type="button"
               onClick={() => navigate(-1)}
               aria-label={t`Quay lại`}
               title={t`Quay lại`}
-              className="h-10 w-10 hidden lg:inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0"
+              className={`${HDR_BTN} hidden lg:inline-flex`}
             >
               <IconArrowLeft className="h-5 w-5" />
             </button>
@@ -279,11 +280,9 @@ function DrawerToggle({
       onClick={isDesktop ? toggleSidebar : onOpen}
       aria-label={label}
       title={isDesktop ? label : undefined}
-      className="relative lg:-order-1 h-10 w-10 inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0"
+      className={`${HDR_BTN} inline-flex lg:-order-1`}
     >
-      <span className="text-2xl leading-none" aria-hidden="true">
-        ☰
-      </span>
+      <IconMenu className="size-[22px]" />
       {hasWork && (
         <span
           aria-hidden="true"

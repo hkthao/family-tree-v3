@@ -1,3 +1,4 @@
+import { HDR_BTN } from "@/components/headerStyles";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -224,7 +225,7 @@ export function GlobalSearch({
       onClick={() => setOpen(true)}
       aria-label={t`Tìm kiếm`}
       title={t`Tìm kiếm (Ctrl/⌘ + K)`}
-      className="h-10 w-10 inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0"
+      className={`${HDR_BTN} inline-flex`}
     >
       <IconSearch className="h-5 w-5" />
     </button>

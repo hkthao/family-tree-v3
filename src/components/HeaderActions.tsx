@@ -1,3 +1,4 @@
+import { HDR_BTN, HDR_GROUP, MENU_ITEM, MENU_PANEL } from "@/components/headerStyles";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 
@@ -10,7 +11,6 @@ import {
   IconPhoneDownload,
   IconQrCode,
   IconRefresh,
-  IconSearch,
   IconSun,
 } from "@/components/icons";
 import { useInstallApp } from "@/components/InstallAppButton";
@@ -29,7 +29,7 @@ import { forceRefreshAll } from "@/lib/queryClient";
 /**
  * Cụm nút bên phải thanh đầu app.
  *  - Màn rộng (≥sm): các nút riêng — Tính năng, Tìm kiếm, Thông báo, Ngôn ngữ, Sáng/Tối.
- *  - Điện thoại: giữ nút Tính năng + nút Thông báo (cần thấy dấu chấm đỏ) + menu ba chấm dọc chứa
+ *  - Điện thoại: Tính năng (khi không có thanh tab), Tìm kiếm, Thông báo + menu ba chấm dọc chứa
  *    phần còn lại, như các app điện thoại.
  */
 export function HeaderActions() {
@@ -41,7 +41,7 @@ export function HeaderActions() {
   return (
     <>
       {wide ? (
-        <div className="flex items-center gap-1">
+        <div className={HDR_GROUP}>
           <FeaturesButton />
           <GlobalSearch />
           <NotificationBell />
@@ -64,9 +64,6 @@ export function HeaderActions() {
   );
 }
 
-const ITEM =
-  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted";
-
 /** Hai mục tiện ích dùng chung cho menu ba chấm (điện thoại + máy tính). */
 type InstallApi = ReturnType<typeof useInstallApp>;
 
@@ -86,32 +83,32 @@ function UtilityItems({
         <button
           type="button"
           role="menuitem"
-          className={ITEM}
+          className={MENU_ITEM}
           onClick={() => {
             close();
             void install.install();
           }}
         >
-          <IconPhoneDownload className="h-4 w-4 text-muted-foreground" />
+          <IconPhoneDownload className="text-muted-foreground" />
           {t`Cài app lên màn hình`}
         </button>
       )}
       <button
         type="button"
         role="menuitem"
-        className={ITEM}
+        className={MENU_ITEM}
         onClick={() => {
           close();
           onQr();
         }}
       >
-        <IconQrCode className="h-4 w-4 text-muted-foreground" />
+        <IconQrCode className="text-muted-foreground" />
         {t`Mã QR mở app`}
       </button>
       <button
         type="button"
         role="menuitem"
-        className={ITEM}
+        className={MENU_ITEM}
         disabled={busy}
         onClick={async () => {
           setBusy(true);
@@ -123,7 +120,7 @@ function UtilityItems({
         }}
       >
         <IconRefresh
-          className={`h-4 w-4 text-muted-foreground ${busy ? "animate-spin" : ""}`}
+          className={`text-muted-foreground ${busy ? "animate-spin" : ""}`}
         />
         {busy ? t`Đang tải lại…` : t`Tải lại dữ liệu`}
       </button>
@@ -164,14 +161,14 @@ function MoreMenu({
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         title={t`Tuỳ chọn`}
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+        className={`${HDR_BTN} inline-flex aria-expanded:bg-soft`}
       >
-        <IconMore className="h-5 w-5" />
+        <IconMore className="size-[22px]" />
       </button>
       {menuOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-40 mt-1 w-56 rounded-xl border bg-card p-1 shadow-lg"
+          className={MENU_PANEL}
         >
           <UtilityItems
             onQr={onQr}
@@ -192,7 +189,6 @@ function MobileActions({
   install: InstallApi;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const { dark, toggle } = useThemeToggle();
   const changeLocale = useChangeLocale();
@@ -212,11 +208,10 @@ function MobileActions({
     };
   }, [menuOpen]);
 
-  const item = ITEM;
-
   return (
-    <div className="flex items-center gap-1">
+    <div className={HDR_GROUP}>
       <FeaturesButton />
+      <GlobalSearch />
       <NotificationBell />
       <div ref={wrapRef} className="relative">
         <button
@@ -226,55 +221,43 @@ function MobileActions({
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           title={t`Tuỳ chọn`}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+          className={`${HDR_BTN} inline-flex aria-expanded:bg-soft`}
         >
-          <IconMore className="h-5 w-5" />
+          <IconMore className="size-[22px]" />
         </button>
         {menuOpen && (
           <div
             role="menu"
-            className="absolute right-0 top-full z-40 mt-1 w-56 rounded-xl border bg-card p-1 shadow-lg"
+            className={MENU_PANEL}
           >
-            <button
-              type="button"
-              role="menuitem"
-              className={item}
-              onClick={() => {
-                setMenuOpen(false);
-                setSearchOpen(true);
-              }}
-            >
-              <IconSearch className="h-4 w-4 text-muted-foreground" />
-              {t`Tìm kiếm`}
-            </button>
             {LOCALES.filter((l) => l.id !== currentLocale()).map((l) => (
               <button
                 key={l.id}
                 type="button"
                 role="menuitem"
-                className={item}
+                className={MENU_ITEM}
                 onClick={() => {
                   setMenuOpen(false);
                   void changeLocale(l.id);
                 }}
               >
-                <IconGlobe className="h-4 w-4 text-muted-foreground" />
+                <IconGlobe className="text-muted-foreground" />
                 {l.label}
               </button>
             ))}
             <button
               type="button"
               role="menuitem"
-              className={item}
+              className={MENU_ITEM}
               onClick={() => {
                 toggle();
                 setMenuOpen(false);
               }}
             >
               {dark ? (
-                <IconSun className="h-4 w-4 text-muted-foreground" />
+                <IconSun className="text-muted-foreground" />
               ) : (
-                <IconMoon className="h-4 w-4 text-muted-foreground" />
+                <IconMoon className="text-muted-foreground" />
               )}
               {dark ? t`Giao diện sáng` : t`Giao diện tối`}
             </button>
@@ -286,12 +269,6 @@ function MobileActions({
           </div>
         )}
       </div>
-      {/* Ô tìm kiếm điều khiển từ menu; không vẽ thêm nút kính lúp. */}
-      <GlobalSearch
-        open={searchOpen}
-        onOpenChange={setSearchOpen}
-        hideTrigger
-      />
     </div>
   );
 }

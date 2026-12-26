@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { Fab, FAB_HIDDEN, FAB_POSITION } from "@/components/Fab";
+import { Fab, FAB_HIDDEN, FAB_POSITION, FAB_SHAPE } from "@/components/Fab";
 import { IconPlus, IconX } from "@/components/icons";
 import { PanelLink } from "@/components/panel/PanelLink";
 import type { PanelId, PanelParams } from "@/components/panel/usePanel";
@@ -62,7 +62,7 @@ export function FabGroup({
   }
 
   const itemCls =
-    "inline-flex h-11 items-center gap-2 rounded-full border bg-card pl-3 pr-4 text-sm font-medium text-foreground shadow-md hover:border-primary";
+    "inline-flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full border bg-card pl-4 pr-5 text-base font-medium text-foreground shadow-md hover:bg-soft";
 
   return (
     <>
@@ -147,13 +147,10 @@ export function FabGroup({
           aria-expanded={open}
           aria-label={open ? t`Đóng` : label}
           title={label}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={`${FAB_SHAPE} transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
         >
-          {open ? (
-            <IconX className="h-5 w-5" />
-          ) : (
-            <IconPlus className="h-5 w-5" />
-          )}
+          {open ? <IconX /> : <IconPlus />}
+          <span>{open ? t`Đóng` : label}</span>
         </button>
       </div>
     </>

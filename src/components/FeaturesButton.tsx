@@ -1,3 +1,4 @@
+import { HDR_BTN } from "@/components/headerStyles";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { IconGrid } from "@/components/icons";
@@ -42,9 +43,9 @@ export function FeaturesButton() {
         aria-label={t`Tất cả tính năng`}
         title={t`Tất cả tính năng`}
         aria-expanded={open}
-        className={`relative inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted ${hasTabBar ? "max-lg:hidden" : ""}`}
+        className={`${HDR_BTN} inline-flex ${hasTabBar ? "max-lg:hidden" : ""}`}
       >
-        <IconGrid className="h-[18px] w-[18px]" />
+        <IconGrid className="size-5" />
       </button>
 
       <SidePanel

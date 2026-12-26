@@ -1,3 +1,4 @@
+import { HDR_BTN } from "@/components/headerStyles";
 import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 
@@ -37,7 +38,7 @@ export function ThemeQuickToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="h-10 w-10 inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0 text-muted-foreground hover:text-foreground"
+      className={`${HDR_BTN} inline-flex`}
     >
       {dark ? <IconSun className="h-5 w-5" /> : <IconMoon className="h-5 w-5" />}
     </button>

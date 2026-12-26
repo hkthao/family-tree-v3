@@ -123,7 +123,7 @@ export function AppDrawer({ open, onClose }: Props) {
           // Điện thoại: cao theo khung nhìn thực (100dvh) + chừa vùng an toàn đáy, để mục cuối menu không bị thanh công
           // cụ Safari / thanh home che. Desktop giữ top-0 bottom-0.
           "fixed top-0 left-0 z-40 h-[100dvh] w-72 max-w-[85vw] pb-[env(safe-area-inset-bottom)] lg:bottom-0 lg:h-auto lg:pb-0",
-          "bg-background border-r shadow-lg lg:shadow-none",
+          "bg-background border-r text-base shadow-lg lg:text-sm lg:shadow-none",
           "flex flex-col",
           "transition-transform duration-200",
           open ? "translate-x-0" : "-translate-x-full",
@@ -132,11 +132,11 @@ export function AppDrawer({ open, onClose }: Props) {
         )}
       >
         {/* Header — cao bằng appbar: appbar là ruột 64px + viền 1px, ở đây viền nằm trong chiều cao nên ghi 65px. */}
-        <header className="border-b px-4 flex items-center justify-between h-[65px]">
+        <header className="flex h-[65px] items-center justify-between border-b pl-6 pr-3">
           <Link
             to="/clans"
             onClick={pick}
-            className="clan-name text-2xl font-semibold text-primary inline-flex items-center gap-2"
+            className="clan-name inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-lg font-bold text-primary lg:text-[21px]"
           >
             <AppLogo size={28} className="rounded" />
             {t`Dòng Họ Việt`}
@@ -144,7 +144,8 @@ export function AppDrawer({ open, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="h-11 w-11 inline-flex items-center justify-center rounded-md hover:bg-muted lg:hidden"
+            // Điện thoại: chạm nền để đóng; nút vẫn còn cho trình đọc màn hình và bàn phím.
+            className="sr-only focus:not-sr-only focus:inline-flex focus:size-11 focus:items-center focus:justify-center focus:rounded-full lg:hidden"
             aria-label={t`Đóng menu`}
           >
             <span className="text-lg" aria-hidden="true">
@@ -162,7 +163,7 @@ export function AppDrawer({ open, onClose }: Props) {
               value={menuQuery}
               onChange={(e) => setMenuQuery(e.target.value)}
               placeholder={t`Tìm trong menu…`}
-              className="h-10 w-full rounded-md border-0 bg-muted/60 pl-8 pr-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-[14px] border-0 bg-card pl-9 pr-9 text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             />
             {menuQuery && (
               <button
@@ -189,7 +190,7 @@ export function AppDrawer({ open, onClose }: Props) {
               // font-sans ở nhãn nhóm: <h2> mặc định ăn font serif của tiêu đề, phải cùng font với nhãn nhóm gập được.
               <div key={section.id} className="py-1">
                 {section.collapsible === false ? (
-                  <h2 className="px-4 pb-1 pt-1 font-sans text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <h2 className="px-6 pb-1 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
                     {section.label}
                   </h2>
                 ) : (
@@ -199,7 +200,7 @@ export function AppDrawer({ open, onClose }: Props) {
                     aria-expanded={open}
                     // 44px: nhóm gập được là thứ người dùng bấm thật,
                     // không phải nhãn trang trí như tiêu đề nhóm cố định.
-                    className="flex min-h-[44px] w-full items-center gap-2 px-4 font-sans text-xs font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                    className="flex min-h-[44px] w-full items-center gap-2 px-6 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
                   >
                     <IconChevronDown
                       className={cn(
@@ -219,24 +220,28 @@ export function AppDrawer({ open, onClose }: Props) {
                   </button>
                 )}
                 {open && (
-                  <ul>
+                  <ul className="mx-3 overflow-hidden rounded-[14px] bg-card">
                     {section.items.map((item) => (
-                      <li key={item.to}>
+                      <li
+                        key={item.to}
+                        // Đường kẻ bắt đầu từ cột chữ, bỏ qua icon (kiểu Cài đặt của iPhone).
+                        className="relative [&+li]:before:absolute [&+li]:before:left-[43px] [&+li]:before:right-0 [&+li]:before:top-0 [&+li]:before:border-t-[0.5px] [&+li]:before:border-[color:var(--ke)] [&+li]:before:content-['']"
+                      >
                         <NavLink
                           to={item.to}
                           end={item.end ?? false}
                           onClick={() => pick()}
                           className={({ isActive }) =>
                             cn(
-                              "flex items-center gap-3 px-4 py-2.5 text-sm",
+                              "flex min-h-12 items-center gap-2.5 pl-3 pr-3.5 lg:min-h-11",
                               isItemActive(
                                 item.to,
                                 location,
                                 isActive,
                                 item.alsoActive,
                               )
-                                ? "bg-primary/10 text-primary border-l-4 border-primary pl-3"
-                                : "text-foreground hover:bg-muted/50 border-l-4 border-transparent pl-3",
+                                ? "bg-soft font-semibold text-primary"
+                                : "text-foreground hover:bg-soft",
                             )
                           }
                         >
@@ -263,13 +268,13 @@ export function AppDrawer({ open, onClose }: Props) {
         {/* Footer — user identity + logout in a single row to keep the
             nav body roomy. Logout is icon-only with a tooltip; the row
             itself is the visible "I'm signed in as X" cue. */}
-        <footer className="border-t p-3 space-y-3">
+        <footer className="space-y-2 px-3 pb-2 pt-2.5">
           {profile ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1">
               <Link
                 to="/account"
                 onClick={onClose}
-                className="flex items-center gap-3 min-w-0 flex-1 rounded-md -m-1 p-1 hover:bg-muted/60"
+                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[12px] hover:bg-soft"
                 title={t`Xem tài khoản`}
               >
                 <div

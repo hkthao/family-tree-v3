@@ -1,3 +1,4 @@
+import { MENU_ITEM, MENU_PANEL } from "@/components/headerStyles";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 
@@ -58,7 +59,7 @@ export function LanguageButton({ className = "" }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         title={t`Ngôn ngữ giao diện`}
-        className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-md px-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 hover:bg-soft"
       >
         <IconGlobe className="h-5 w-5" />
         <span className="text-xs font-semibold uppercase">{current}</span>
@@ -66,7 +67,7 @@ export function LanguageButton({ className = "" }: { className?: string }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-40 mt-1 w-44 rounded-xl border bg-card p-1 shadow-lg"
+          className={MENU_PANEL}
         >
           {LOCALES.map((l) => (
             <button
@@ -78,7 +79,7 @@ export function LanguageButton({ className = "" }: { className?: string }) {
                 setOpen(false);
                 if (l.id !== current) void change(l.id);
               }}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted"
+              className={MENU_ITEM}
             >
               <span className="flex-1">{l.label}</span>
               {l.id === current && (

@@ -964,3 +964,20 @@ export function IconExternalLink(p: IconProps) {
     </Svg>
   );
 }
+
+export function IconUpDown(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M7 9l5-5 5 5M7 15l5 5 5-5" />
+    </svg>
+  );
+}
+
+/** Ba gạch bo tròn, gạch dưới ngắn — nút mở menu. */
+export function IconMenu(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" {...props}>
+      <path d="M4 6h16M4 12h16M4 18h11" />
+    </svg>
+  );
+}

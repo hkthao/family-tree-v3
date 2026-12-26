@@ -17,11 +17,15 @@ export const FAB_RIGHT_LG =
  * (BottomTabBar); màn không có thanh tab (Tất cả dòng họ, trang hệ thống) thì biến bằng 0, nút chỉ cách đáy 1rem
  * (trước đây cố định 4.5rem → hở lớn ở màn không có thanh tab).
  */
-export const FAB_POSITION = `print-hide fixed bottom-[calc(var(--tabbar-h,0px)_+_1rem_+_env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
+export const FAB_POSITION = `app-fab print-hide fixed bottom-[calc(var(--tabbar-h,0px)_+_1rem_+_env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
 
 /** Ẩn khi cuộn xuống (chỉ điện thoại): trượt xuống dưới mép + mờ, không bấm được. */
 export const FAB_HIDDEN =
   "max-lg:pointer-events-none max-lg:translate-y-[calc(100%_+_6rem)] max-lg:opacity-0";
+
+/** Viên thuốc có chữ (bản vẽ ONutNoi). */
+export const FAB_SHAPE =
+  "inline-flex h-[52px] min-w-[112px] items-center justify-center gap-[7px] whitespace-nowrap rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[0_5px_14px_rgba(41,32,25,.22)] [&>svg]:size-[22px]";
 
 /**
  * Nút nổi "Thêm…" của màn danh sách — thay nút ở header để tiết kiệm chỗ.
@@ -46,7 +50,7 @@ export function Fab({
 }: {
   to?: string;
   onClick?: () => void;
-  /** Nhãn cho trình đọc màn hình + tooltip (nút chỉ có icon). */
+  /** Chữ trên nút. */
   label: string;
   active?: boolean;
   icon?: ReactNode;
@@ -56,11 +60,12 @@ export function Fab({
 }) {
   // Cuộn xuống thì ẩn, cuộn lên thì hiện (như app điện thoại); đang mở form (active) thì luôn hiện.
   const hidden = useHideOnScroll({ disabled: active });
-  const cls = `${FAB_POSITION} inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${hidden ? FAB_HIDDEN : ""}`;
-  const content = active ? (
-    <IconX className="h-5 w-5" />
-  ) : (
-    (icon ?? <IconPlus className="h-5 w-5" />)
+  const cls = `${FAB_POSITION} ${FAB_SHAPE} transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${hidden ? FAB_HIDDEN : ""}`;
+  const content = (
+    <>
+      {active ? <IconX /> : (icon ?? <IconPlus />)}
+      <span>{active ? t`Đóng` : label}</span>
+    </>
   );
   if (to && panel && !active) {
     return (

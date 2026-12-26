@@ -279,6 +279,17 @@
     }
   }
 
+  /* Cửa sổ máy tính thu hẹp (bố cục điện thoại): ẩn thanh cuộn TRANG để không chừa gutter bên phải, hai lề đều
+     nhau. Vùng cuộn bên trong vẫn giữ thanh cuộn cho người dùng chuột. */
+  @media (max-width: 1023px) {
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   h1,
   h2,
   h3,
@@ -981,3 +992,9 @@ div[data-color-mode] .w-md-editor {
   .check-row:has(.check-control:enabled):hover { background: var(--soft); }
 }
 .read-view .date-parts { background: transparent; }
+
+/* Điện thoại: thanh tab nổi và nút nổi nằm đè lên trang. */
+@media (max-width: 1023px) {
+  /* Chừa thêm chỗ cuộn để phân trang / dòng cuối không kẹt dưới nút nổi. */
+  body:has(.app-fab) main { padding-bottom: 96px; }
+}

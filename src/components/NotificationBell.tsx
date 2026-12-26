@@ -1,3 +1,4 @@
+import { HDR_BTN } from "@/components/headerStyles";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -172,9 +173,9 @@ export function NotificationBell() {
           count > 0 ? t`${count} thông báo chưa đọc` : t`Thông báo hệ thống`
         }
         aria-expanded={open}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted"
+        className={`${HDR_BTN} inline-flex`}
       >
-        <IconBell className="h-[18px] w-[18px]" />
+        <IconBell className="size-[22px]" />
         {count > 0 && (
           <span className="absolute -right-0.5 -top-0.5 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-destructive px-1 text-xs font-semibold leading-none text-destructive-foreground">
             {count > 99 ? "99+" : count}

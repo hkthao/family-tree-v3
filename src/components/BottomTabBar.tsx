@@ -22,17 +22,9 @@ interface Props {
   tabs: Tab[];
 }
 
-const GRID_COLS: Record<number, string> = {
-  2: "grid-cols-2",
-  3: "grid-cols-3",
-  4: "grid-cols-4",
-  5: "grid-cols-5",
-};
-
 /**
- * Sticky bottom tab bar. Mobile-first: large tap targets (≥56px), icon +
- * label per tab (no icon-only — older users need text), high-contrast
- * active state.
+ * Thanh tab dưới dạng viên thuốc nổi (bản vẽ OThanhDuoi): vùng chạm 56px, tab đang chọn hiện chữ, các tab khác
+ * chỉ icon nhưng vẫn có tên cho trình đọc màn hình.
  */
 export function BottomTabBar({ tabs }: Props) {
   // Khai báo chiều cao thanh (không gồm vùng an toàn) cho nút nổi đặt ngay phía trên: `--tabbar-h` trên <html>.
@@ -63,52 +55,41 @@ export function BottomTabBar({ tabs }: Props) {
   return (
     <nav
       ref={ref}
-      // Hidden on lg+: at that width the left drawer is already pinned
-      // and serves the navigation role.
-      // iOS Safari: khi cuộn, thanh công cụ của trình duyệt thu/giãn làm phần `fixed` trễ một nhịp và lộ một dải nội dung
-      // phía dưới thanh tab. Hai biện pháp: (1) lên lớp đồ hoạ riêng (translateZ) để vẽ đồng bộ với cuộn; (2) kéo dài nền
-      // xuống dưới mép (after:) để dải hở thoáng qua cũng có nền che, thay vì lòi nội dung trang.
-      className="fixed bottom-0 left-0 right-0 z-20 border-t border-gold/30 bg-background pb-[env(safe-area-inset-bottom)] [transform:translateZ(0)] [backface-visibility:hidden] after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-28 after:bg-background lg:hidden"
+      // Ẩn ở lg+ (menu trái đã ghim). Nền trong suốt, chỉ viên thuốc nhận chạm. translateZ: iOS Safari vẽ phần `fixed`
+      // đồng bộ với cuộn.
+      className="pointer-events-none fixed bottom-0 left-0 right-0 z-20 pb-[env(safe-area-inset-bottom)] [transform:translateZ(0)] [backface-visibility:hidden] lg:hidden"
       aria-label={t`Điều hướng chính`}
     >
-      <ul
-        className={cn(
-          "grid max-w-xl mx-auto",
-          GRID_COLS[tabs.length] ?? "grid-cols-4",
-        )}
-      >
-        {tabs.map((tab) => (
-          <li key={tab.to}>
-            <NavLink
-              to={tab.to}
-              end={tab.end ?? tab.to.endsWith("/")}
-              className={({ isActive }) =>
-                cn(
-                  "relative flex flex-col items-center justify-center gap-1 min-h-[56px] px-0.5 py-2 text-center text-xs leading-tight",
-                  isActive
-                    ? "text-primary font-medium"
-                    : "text-muted-foreground hover:text-foreground",
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 h-[3px] w-8 rounded-full bg-primary"
-                    />
-                  )}
-                  <span className="inline-flex items-center justify-center h-6 w-6">
-                    {tab.icon}
-                  </span>
-                  <span className="max-w-full break-words">{tab.label}</span>
-                </>
-              )}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+      <div className="px-2 pb-2.5 pt-1.5">
+        <ul className="pointer-events-auto mx-auto flex max-w-xl rounded-full border bg-card p-1 shadow-[0_4px_16px_rgba(0,0,0,.14)]">
+          {tabs.map((tab) => (
+            <li key={tab.to} className="flex min-w-[44px] flex-1 has-[a[aria-current=page]]:min-w-0 has-[a[aria-current=page]]:flex-[0_1_auto]">
+              <NavLink
+                to={tab.to}
+                end={tab.end ?? tab.to.endsWith("/")}
+                title={tab.label}
+                className={({ isActive }) =>
+                  cn(
+                    "flex h-14 w-full min-w-0 items-center justify-center gap-[7px] whitespace-nowrap rounded-[24px] text-[16px]",
+                    isActive
+                      ? "bg-soft pl-[14px] pr-4 font-semibold text-primary"
+                      : "text-muted-foreground hover:text-foreground",
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="inline-flex size-[24px] shrink-0 items-center justify-center" aria-hidden="true">
+                      {tab.icon}
+                    </span>
+                    <span className={isActive ? "min-w-0 truncate" : "sr-only"}>{tab.label}</span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }
