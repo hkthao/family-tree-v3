@@ -17,7 +17,7 @@ export function AuthTerms({ consent }: {
   return (
     <label className="auth-consent">
       <span className="auth-check">
-        <input type="checkbox" checked={consent.checked}
+        <input type="checkbox" data-testid="signup-consent" checked={consent.checked}
           onChange={(event) => consent.onChange(event.target.checked)} />
         <IconCheck aria-hidden="true" />
       </span>

@@ -56,7 +56,7 @@ export function EmptyState({
   tertiary,
 }: Props) {
   return (
-    <div className="rounded-xl border bg-card shadow-sm text-center py-10 sm:py-14 px-6 space-y-4">
+    <div data-testid="empty-state" className="rounded-xl border bg-card shadow-sm text-center py-10 sm:py-14 px-6 space-y-4">
       {icon && (
         <div
           aria-hidden="true"

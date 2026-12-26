@@ -20,6 +20,7 @@
     "db:status": "supabase status",
     "db:types": "supabase gen types typescript --local 2>/dev/null | awk '/^export type Json =/{seen=1} seen{print} /^} as const$/{exit}' > src/lib/database.types.ts",
     "test": "vitest",
+    "test:e2e": "playwright test",
     "test:rls": "vitest run src/test/rls",
     "test:lienquan": "vitest run --changed",
     "seed": "tsx scripts/seed-fixtures.ts",

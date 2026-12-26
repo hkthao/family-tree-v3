@@ -302,6 +302,7 @@ export function AppDrawer({ open, onClose }: Props) {
                   void signOutAndClearCache();
                 }}
                 className="h-11 w-11 inline-flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground hover:text-foreground shrink-0"
+                data-testid="drawer-logout-button"
                 aria-label={t`Đăng xuất`}
                 title={t`Đăng xuất`}
               >

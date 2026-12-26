@@ -68,7 +68,7 @@ export function AuthField({ label, icon, note, ...props }: FieldProps & { icon: 
       </label>
       <span className="auth-field-control">
         {icon}
-        <input ref={input} name={props.id} aria-describedby={note ? `${props.id}-note` : undefined} {...props} />
+        <input ref={input} data-testid={`auth-${props.id}`} name={props.id} aria-describedby={note ? `${props.id}-note` : undefined} {...props} />
         {props.value !== undefined && props.value !== "" && (
           <button type="button" className="auth-field-clear" aria-label={t`Xoá ${label}`}
             onPointerDown={(e) => e.preventDefault()} onClick={clear}>
@@ -107,7 +107,7 @@ export function AuthNotice({ kind = "info", children }: {
   children: ReactNode;
 }) {
   return (
-    <div className={`auth-notice auth-notice--${kind}`} role={kind === "error" ? "alert" : "status"}>
+    <div data-testid={`auth-notice-${kind}`} className={`auth-notice auth-notice--${kind}`} role={kind === "error" ? "alert" : "status"}>
       {kind === "error" && <strong>{t`Chưa được.`}{" "}</strong>}
       {kind === "success" && <strong>{t`Xong.`}{" "}</strong>}
       {children}

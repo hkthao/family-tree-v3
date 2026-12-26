@@ -22,7 +22,7 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
   return (
     <>
       <header className="border-b bg-background sticky top-0 z-30">
-        <div className={`container max-w-4xl flex items-center justify-between gap-2 px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+        <div className={`container max-w-4xl flex items-center justify-between gap-2 px-4 max-[389px]:px-2 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className="flex items-center gap-1 shrink-0 xl:absolute xl:left-3 xl:top-3">
             {!isHome && (
               <button
@@ -81,7 +81,7 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
               the page header creates a visible duplicate. */}
           <Link
             to="/clans"
-            className={`clan-name shrink-0 whitespace-nowrap text-xl sm:text-2xl font-semibold text-primary inline-flex items-center gap-1.5 sm:gap-2 ${sidebarHidden ? "" : "lg:hidden"}`}
+            className={`clan-name shrink-0 whitespace-nowrap text-xl max-[389px]:text-lg sm:text-2xl font-semibold text-primary inline-flex items-center gap-1.5 sm:gap-2 ${sidebarHidden ? "" : "lg:hidden"}`}
           >
             <AppLogo size={28} className="rounded" />
             {t`Dòng Họ Việt`}

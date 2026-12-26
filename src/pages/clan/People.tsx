@@ -1129,6 +1129,7 @@ function PersonListItem({
           to={`/clans/${clanId}/people/${person.id}`}
           panel="person-view"
           panelParams={{ pid: person.id }}
+          data-testid="person-row"
           className="flex flex-1 min-w-0 flex-wrap items-start gap-x-3 gap-y-1.5 p-3"
         >
           <PersonAvatar
@@ -1428,6 +1429,7 @@ function PersonGridCard({
         to={`/clans/${clanId}/people/${person.id}`}
         panel="person-view"
         panelParams={{ pid: person.id }}
+        data-testid="person-row"
         className={`flex flex-col items-center text-center gap-2 rounded-xl border bg-card shadow-sm p-3 hover:border-primary transition-colors h-full ${
           selected ? "border-primary ring-1 ring-primary/30" : ""
         }`}

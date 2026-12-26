@@ -164,7 +164,7 @@ export default function Login() {
               <AuthLink to="/forgot-password" className="auth-link--end">{t`Quên mật khẩu?`}</AuthLink>
             )}
             <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
-            <AuthButton type="submit" disabled={busy || oauth.busy !== null || !captcha.ready}>
+            <AuthButton data-testid="login-submit" type="submit" disabled={busy || oauth.busy !== null || !captcha.ready}>
               <IconLogIn />
               {busy ? t`Đang xử lý…` : mode === "password" ? t`Đăng nhập` : t`Gửi liên kết qua email`}
             </AuthButton>
@@ -190,7 +190,7 @@ export default function Login() {
         </>
       ) : (
         <>
-          <AuthButton variant="secondary" onClick={() => setShowEmail(true)}>
+          <AuthButton data-testid="login-email-open" variant="secondary" onClick={() => setShowEmail(true)}>
             <IconMail />
             {t`Đăng nhập bằng email`}
           </AuthButton>

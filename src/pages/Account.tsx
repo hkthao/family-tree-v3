@@ -193,6 +193,7 @@ export default function Account() {
             <Button
               variant="outline"
               onClick={signOutAndClearCache}
+              data-testid="account-logout-button"
               className="w-full sm:w-auto"
             >
               <IconLogOut className="h-4 w-4 mr-1.5" />

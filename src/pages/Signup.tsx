@@ -89,7 +89,7 @@ export default function Signup() {
         {!agreed && <p className="auth-note">{t`Đánh dấu đồng ý ở trên để tiếp tục.`}</p>}
         <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
 
-        <AuthButton type="submit" disabled={busy || oauth.busy !== null || !agreed || !captcha.ready}>
+        <AuthButton data-testid="signup-submit" type="submit" disabled={busy || oauth.busy !== null || !agreed || !captcha.ready}>
           <IconUserPlus />
           {busy ? t`Đang tạo…` : t`Tạo tài khoản`}
         </AuthButton>
