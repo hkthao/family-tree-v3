@@ -43,11 +43,15 @@ export async function themThuyTo(page: Page, clanId: string, hoTen: string) {
   await page.getByTestId("person-name-input").fill(hoTen);
   await page.getByTestId("person-is-root-checkbox").check();
   await page.getByTestId("person-submit-button").click();
-  await expect(page).not.toHaveURL(/\/people\/new/);
+  // Phải về đúng danh bạ: rời trang vì bị đá về đăng nhập hay gặp lỗi thì không tính là đã lưu.
+  await expect(page).toHaveURL(new RegExp(`/clans/${clanId}/people(\\?|$)`));
 }
 
 /** Trang không được cuộn ngang: lỗi bố cục hay gặp nhất khi đổi giao diện. */
 export async function khongTranNgang(page: Page) {
+  // Đo sau khi tải xong dữ liệu và phông chữ, kẻo đo lúc trang còn trống.
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => document.fonts.ready);
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), {
       message: `Trang ${new URL(page.url()).pathname} bị tràn ngang`,

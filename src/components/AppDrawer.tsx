@@ -313,6 +313,7 @@ export function AppDrawer({ open, onClose }: Props) {
             <Button
               variant="outline"
               className="w-full"
+              data-testid="drawer-logout-button"
               onClick={() => {
                 onClose();
                 void signOutAndClearCache();
