@@ -288,7 +288,6 @@ export default function HeritageForm({
                   : t`vd: Lệ giỗ Tổ mùng 10 tháng Giêng`
               }
               maxLength={200}
-              className="h-12 text-base"
             />
           </div>
 
@@ -303,7 +302,6 @@ export default function HeritageForm({
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                   placeholder={t`vd: thôn …, xã …`}
-                  className="h-12 text-base"
                 />
               </div>
               <div className="space-y-2">
@@ -322,7 +320,6 @@ export default function HeritageForm({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={t`vd: xã …, huyện …, tỉnh …`}
-                  className="h-12 text-base"
                 />
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -335,7 +332,6 @@ export default function HeritageForm({
                     value={builtYear}
                     onChange={(e) => setBuiltYear(e.target.value)}
                     placeholder="vd: 1920"
-                    className="h-12 text-base"
                   />
                 </div>
               </div>
@@ -343,7 +339,7 @@ export default function HeritageForm({
                 <Label>{t`Vị trí trên bản đồ (tuỳ chọn)`}</Label>
                 <div className="flex flex-wrap items-center gap-2">
                   <Input
-                    className="w-32 h-12"
+                    className="w-32"
                     inputMode="decimal"
                     value={lat}
                     onChange={(e) => setLat(e.target.value)}
@@ -351,7 +347,7 @@ export default function HeritageForm({
                     icon={<IconCompass />}
                   />
                   <Input
-                    className="w-32 h-12"
+                    className="w-32"
                     inputMode="decimal"
                     value={lng}
                     onChange={(e) => setLng(e.target.value)}

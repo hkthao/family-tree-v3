@@ -111,7 +111,7 @@ export function BirthOrderPicker({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={t`Nhập số (≥ 7)`}
-          className="max-w-[180px] h-10"
+          className="max-w-[180px]"
         />
       )}
       {helper && <p className="text-sm text-muted-foreground">{helper}</p>}

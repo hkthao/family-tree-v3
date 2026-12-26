@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -508,11 +509,11 @@ function RoomForm({
 
         {!room && (
           <label className="flex items-start gap-3">
-            <input
+            <CheckControl
               type="checkbox"
               checked={seed}
               onChange={(e) => setSeed(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-primary"
+              className="mt-0.5"
             />
             <span>
               <span className="font-medium">{t`Nạp sẵn ảnh thành viên`}</span>

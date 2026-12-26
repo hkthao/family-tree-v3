@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
 import { IconBuildings, IconScroll } from "@/components/icons";
@@ -98,7 +99,6 @@ export function ClanBasicFields({
         </Label>
         <Input
           id={`${idPrefix}-name`}
-          className="h-10"
           icon={<IconBuildings />}
           data-testid="clan-name-input"
           required
@@ -209,12 +209,12 @@ export function ClanDisplayFields({
             ] as const
           ).map((o) => (
             <label key={o.v} className="flex items-start gap-3 cursor-pointer">
-              <input
+              <CheckControl
                 type="radio"
                 name="visibility"
                 checked={value.visibility === o.v}
                 onChange={() => set({ visibility: o.v })}
-                className="mt-1.5 h-4 w-4 accent-primary"
+                className="mt-0.5"
               />
               <div>
                 <p className="font-medium">{o.label}</p>
@@ -249,12 +249,12 @@ export function ClanDisplayFields({
                   key={o.key}
                   className="flex items-start gap-3 cursor-pointer"
                 >
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked={value[o.key]}
                     disabled={isPrivate}
                     onChange={(e) => set({ [o.key]: e.target.checked })}
-                    className="mt-1 h-5 w-5 accent-primary shrink-0"
+                    className="mt-0.5"
                   />
                   <div>
                     <p className="font-medium">{o.label}</p>
@@ -278,11 +278,11 @@ export function ClanDisplayFields({
                 key={o.key}
                 className="flex items-start gap-3 cursor-pointer"
               >
-                <input
+                <CheckControl
                   type="checkbox"
                   checked={value[o.key]}
                   onChange={(e) => set({ [o.key]: e.target.checked })}
-                  className="mt-1 h-5 w-5 accent-primary shrink-0"
+                  className="mt-0.5"
                 />
                 <div>
                   <p className="font-medium">{o.label}</p>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
@@ -273,7 +274,6 @@ export default function Events() {
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder={t`Tìm theo tên người, ngày giỗ, sự kiện…`}
-            className="pr-[4.75rem]"
             rightSlot={
               <>
                 <RefreshButton
@@ -314,7 +314,7 @@ export default function Events() {
                   onChange={(e) =>
                     setDaysAhead(Number(e.target.value) as typeof daysAhead)
                   }
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   {LOOKAHEAD_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -841,20 +841,18 @@ function AddEventForm({
 
         <fieldset className="flex gap-4">
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input
+            <CheckControl
               type="radio"
               checked={calendar === "solar"}
               onChange={() => setCalendar("solar")}
-              className="accent-primary"
             />
             {t`Dương lịch`}
           </label>
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input
+            <CheckControl
               type="radio"
               checked={calendar === "lunar"}
               onChange={() => setCalendar("lunar")}
-              className="accent-primary"
             />
             {t`Âm lịch`}
           </label>
@@ -899,11 +897,10 @@ function AddEventForm({
         )}
 
         <label className="flex items-center gap-3 cursor-pointer">
-          <input
+          <CheckControl
             type="checkbox"
             checked={isYearly}
             onChange={(e) => setIsYearly(e.target.checked)}
-            className="h-5 w-5 accent-primary shrink-0"
           />
           <span>{t`Lặp lại hằng năm`}</span>
         </label>

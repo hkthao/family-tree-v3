@@ -279,7 +279,6 @@ export default function ContributionDetail() {
                   onChange={(e) => setRejectNote(e.target.value)}
                   placeholder={t`VD: Cần ảnh giấy chứng tử để xác nhận ngày mất`}
                   rows={2}
-                  className="text-sm"
                 />
               </CardContent>
               {/* Ba hành động của thẻ, xếp phá huỷ → phụ → chính. */}

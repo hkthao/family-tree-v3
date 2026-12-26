@@ -433,7 +433,6 @@ export function LadderView({
               setOnly(v === "none");
               if (v !== "none") onSide(v === "ngoai" ? "ngoai" : "noi");
             }}
-            className="h-10 text-sm"
           >
             <option value="noi">{t`Bên nội (theo cha)`}</option>
             <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
@@ -480,7 +479,6 @@ export function LadderView({
             icon={<IconSparkles />}
             value={displayedTheme}
             onChange={(e) => setTheme(e.target.value)}
-            className="h-10 text-sm"
           >
             {themeOptions.map((x) => (
               <option key={x.id} value={x.id}>

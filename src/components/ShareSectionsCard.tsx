@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CheckControl, CheckRow } from "@/components/ui/check-control";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
@@ -168,33 +169,32 @@ function ShareSectionsList({
   return (
     <div
       className={
-        compact ? "grid grid-cols-1 gap-1.5 sm:grid-cols-2" : "divide-y"
+        compact ? "grid grid-cols-1 gap-1.5 sm:grid-cols-2" : "grid min-w-0 rounded-[14px] bg-card"
       }
     >
       {SHARE_SECTIONS.map((k) => {
         const l = sectionLabel(k);
         return (
-          <label
+          <CheckRow
             key={k}
             title={l.hint}
-            className={`flex cursor-pointer items-start gap-2.5 ${compact ? "rounded-lg border px-3 py-2 text-sm hover:bg-muted/40" : "py-3 first:pt-0 last:pb-0"}`}
+            className={compact ? "rounded-[14px] border bg-card" : undefined}
           >
-            <input
+            <CheckControl
               type="checkbox"
-              className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
               checked={picked.has(k)}
               disabled={!data || save.isPending}
               onChange={() => toggle(k)}
             />
             <span className="min-w-0">
-              <span className="block font-medium">{l.title}</span>
+              <span className="block">{l.title}</span>
               {!compact && (
                 <span className="block text-sm text-muted-foreground">
                   {l.hint}
                 </span>
               )}
             </span>
-          </label>
+          </CheckRow>
         );
       })}
     </div>

@@ -1,12 +1,14 @@
 import * as React from "react";
 
+import { FieldIcon } from "@/components/ui/field-decoration";
+import { fieldInteraction, fieldPlaceholder, fieldSurface } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   /**
    * Icon nằm TRONG ô như `Input`, sát mép trái và canh theo DÒNG ĐẦU (không canh giữa — ô cao nhiều dòng);
-   * chữ chừa lề trái `pl-10` cho mọi dòng. Trước đây icon đặt cạnh nhãn — lệch kiểu với các ô một dòng.
+   * chữ chừa lề trái `pl-[44px]` cho mọi dòng. Trước đây icon đặt cạnh nhãn — lệch kiểu với các ô một dòng.
    */
   icon?: React.ReactNode;
   label?: string;
@@ -94,9 +96,12 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           onInput?.(e);
         }}
         className={cn(
-          "flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          fieldSurface,
+          fieldInteraction,
+          fieldPlaceholder,
+          "block w-full min-w-0 px-[14px] py-[12px] text-[18px] font-normal leading-[1.45] lg:text-base",
           autoResize && "resize-none overflow-hidden",
-          icon && "pl-10",
+          icon && "pl-[44px]",
           className,
         )}
         ref={setRefs}
@@ -106,12 +111,9 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const boxed = icon ? (
       <div className="relative w-full">
-        <span
-          className="pointer-events-none absolute left-3 top-5 -translate-y-1/2 text-muted-foreground [&>svg]:h-4 [&>svg]:w-4"
-          aria-hidden="true"
-        >
+        <FieldIcon className="absolute left-[14px] top-[14px] text-foreground">
           {icon}
-        </span>
+        </FieldIcon>
         {field}
       </div>
     ) : (

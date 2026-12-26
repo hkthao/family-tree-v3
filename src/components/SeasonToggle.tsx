@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 
 import { setThemeDeviceOff, useDeviceThemeOff } from "@/lib/themes/runtime";
@@ -15,11 +16,11 @@ export function SeasonToggle() {
         {t`Chủ đề (Tết, Noel…) do quản trị dòng họ đặt cho cả họ và trang chia sẻ. Ở đây chỉ có thể tắt trên thiết bị này.`}
       </p>
       <label className="flex cursor-pointer items-start gap-3">
-        <input
+        <CheckControl
           type="checkbox"
           checked={off}
           onChange={(e) => setThemeDeviceOff(e.target.checked)}
-          className="mt-1.5 h-4 w-4 accent-primary"
+          className="mt-0.5"
         />
         <div>
           <p className="font-medium">{t`Tắt chủ đề trên thiết bị này`}</p>

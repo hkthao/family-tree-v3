@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 const labelVariants = cva(
-  "text-base font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+  "text-base font-semibold leading-[1.45] peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
 );
 
 type LabelProps = React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &

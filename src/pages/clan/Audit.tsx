@@ -159,7 +159,7 @@ export default function Audit({
               patch({ type: e.target.value || null, page: null })
             }
             icon={<IconUsers />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi đối tượng`}</option>
             <option value="person">{t`Người`}</option>
@@ -172,7 +172,7 @@ export default function Audit({
             value={action}
             onChange={(e) => patch({ act: e.target.value || null, page: null })}
             icon={<IconPencil />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi hành động`}</option>
             <option value="insert">{t`Thêm mới`}</option>

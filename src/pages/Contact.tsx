@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useRef, useState } from "react";
@@ -173,13 +174,13 @@ export default function Contact() {
                       : "hover:bg-muted/40"
                   }`}
                 >
-                  <input
+                  <CheckControl
                     type="radio"
                     name="contact-category"
                     value={opt.value}
                     checked={category === opt.value}
                     onChange={() => setCategory(opt.value)}
-                    className="mt-1 h-4 w-4 accent-primary shrink-0"
+                    className="mt-0.5"
                   />
                   <span className="min-w-0">
                     <span className="block font-medium">{opt.label}</span>

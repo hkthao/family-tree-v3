@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { PageGuide } from "@/components/PageGuide";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -237,11 +238,10 @@ export default function Members() {
                         key={r}
                         className="flex items-center gap-3 cursor-pointer"
                       >
-                        <input
+                        <CheckControl
                           type="radio"
                           checked={inviteRole === r}
                           onChange={() => setInviteRole(r)}
-                          className="h-5 w-5 accent-primary shrink-0"
                         />
                         <span>{ROLE_LABEL[r]}</span>
                       </label>
@@ -306,7 +306,7 @@ export default function Members() {
             }}
             aria-label={t`Lọc theo vai trò`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi vai trò`}</option>
             {(Object.keys(ROLE_LABEL) as ClanRole[]).map((r) => (
@@ -634,11 +634,11 @@ function MemberForm({
             </div>
             {selfId && (
               <label className="flex items-start gap-3">
-                <input
+                <CheckControl
                   type="checkbox"
                   checked={verified}
                   onChange={(e) => setVerified(e.target.checked)}
-                  className="mt-1 h-4 w-4 shrink-0 accent-primary"
+                  className="mt-0.5"
                 />
                 <span>
                   <span className="font-medium">{t`Đã xác nhận tự xưng`}</span>

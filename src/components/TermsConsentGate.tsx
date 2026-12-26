@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -65,11 +66,11 @@ export function TermsConsentGate({
         </div>
 
         <label className="flex items-start gap-2 text-base">
-          <input
+          <CheckControl
             type="checkbox"
             checked={agreed}
             onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
+            className="mt-0.5"
           />
           <span>
             {t`Tôi đã đọc và đồng ý với`} <LegalLinks />, {t`gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập.`}

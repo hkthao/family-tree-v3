@@ -169,7 +169,6 @@ export function FeedbackTab() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t`Tìm theo nội dung, email/SĐT, hoặc ghi chú admin…`}
-            className="pr-[4.75rem]"
             rightSlot={
               <>
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />
@@ -185,7 +184,7 @@ export function FeedbackTab() {
             onChange={(e) => paging.patchAndResetPage({ status: e.target.value })}
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -403,7 +402,7 @@ function FeedbackForm({
         {row.clan_id && (
           <div className="space-y-1.5">
             <Label htmlFor="fb-clan">{t`Dòng họ`}</Label>
-            <Input id="fb-clan" value={row.clan_id} readOnly className="font-mono text-xs" />
+            <Input id="fb-clan" value={row.clan_id} readOnly className="font-mono" />
             <Link to={`/clans/${row.clan_id}`} className="inline-block text-sm text-primary hover:underline">
               {t`Mở dòng họ ↗`}
             </Link>
@@ -414,13 +413,13 @@ function FeedbackForm({
             {row.page_path && (
               <div className="space-y-1.5">
                 <Label htmlFor="fb-page">Trang</Label>
-                <Input id="fb-page" value={row.page_path} readOnly className="font-mono text-xs" />
+                <Input id="fb-page" value={row.page_path} readOnly className="font-mono" />
               </div>
             )}
             {row.app_version && (
               <div className="space-y-1.5">
                 <Label htmlFor="fb-ver">{t`Phiên bản`}</Label>
-                <Input id="fb-ver" value={row.app_version} readOnly className="font-mono text-xs" />
+                <Input id="fb-ver" value={row.app_version} readOnly className="font-mono" />
               </div>
             )}
           </div>

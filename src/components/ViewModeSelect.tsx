@@ -30,7 +30,7 @@ export function ViewModeSelect<T extends string>({
         icon={<IconGrid />}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="h-11 w-full text-base"
+        className="w-full"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

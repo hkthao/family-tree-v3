@@ -1,7 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 
+import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
+import { fieldInteraction, fieldSurface, selectRow, selectRowLabel } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 import { matchesName } from "@/lib/unaccent";
 
 import { t } from "@lingui/core/macro";
@@ -35,7 +38,7 @@ export function RichSelect<T extends string>({
   icon,
   className,
 }: {
-  /** Ô nhỏ (cao h-10, chữ sm) để đặt trong popover/hàng chật — vd. chọn năm trên lịch. */
+  /** Ô nhỏ để đặt trong popover/hàng chật — vd. chọn năm trên lịch. */
   compact?: boolean;
   /** Icon nhỏ đầu ô (cùng kiểu icon trong các ô chọn khác). */
   icon?: React.ReactNode;
@@ -96,7 +99,7 @@ export function RichSelect<T extends string>({
     onChange(options[(i + dir + options.length) % options.length].value);
   };
 
-  // Ô đã chọn cao bằng Input/Select (h-12) nên chỉ hiện hình nhỏ + tên; hình to và mô tả nằm ở danh sách.
+  // Hình to và mô tả chỉ hiện trong danh sách.
   const body = (o: RichSelectOption<T>, compact: boolean) => (
     <>
       {o.leading?.(compact ? 32 : 40)}
@@ -113,71 +116,65 @@ export function RichSelect<T extends string>({
 
   return (
     <div className="space-y-1.5" ref={rootRef}>
-      {label && <Label htmlFor={id}>{label}</Label>}
+      {label && hint && <Label htmlFor={id}>{label}</Label>}
       {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
       <div className="relative">
-        <button
-          id={id}
-          type="button"
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          aria-label={label ? undefined : ariaLabel}
-          onClick={() => (open ? close() : setOpen(true))}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") close();
-            else if (e.key === "ArrowDown") {
-              e.preventDefault();
-              move(1);
-            } else if (e.key === "ArrowUp") {
-              e.preventDefault();
-              move(-1);
-            }
-          }}
-          className={cn(
-            "flex w-full items-center rounded-md border border-input bg-background text-left ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            compact ? "h-10 gap-1 px-2 text-sm" : "h-12 gap-3 px-3",
-            className,
+        <div className={label && !hint ? cn(fieldSurface, selectRow) : undefined}>
+          {label && !hint && (
+            <div className={selectRowLabel}>
+              {icon && <FieldIcon className="text-primary">{icon}</FieldIcon>}
+              <Label htmlFor={id} className="min-w-0 break-words font-normal">{label}</Label>
+            </div>
           )}
-        >
-          {icon && (
-            <span
-              className="shrink-0 text-muted-foreground [&>svg]:h-4 [&>svg]:w-4"
-              aria-hidden="true"
-            >
-              {icon}
-            </span>
-          )}
-          {current && body(current, true)}
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <button
+            id={id}
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-label={label ? undefined : ariaLabel}
+            onClick={() => (open ? close() : setOpen(true))}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") close();
+              else if (e.key === "ArrowDown") {
+                e.preventDefault();
+                move(1);
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                move(-1);
+              }
+            }}
             className={cn(
-              "shrink-0 text-muted-foreground transition-transform",
-              open && "rotate-180",
+              "flex min-w-0 items-center text-base font-normal text-muted-foreground",
+              label && !hint
+                ? "min-h-[44px] flex-[1_1_6rem] gap-[6px] text-right focus:outline-none disabled:opacity-50"
+                : cn(
+                    fieldSurface,
+                    fieldInteraction,
+                    "w-full text-left",
+                    compact ? "min-h-[36px] gap-[4px] rounded-full bg-soft px-2" : "min-h-[52px] gap-[10px] px-[14px] py-[4px]",
+                  ),
+              className,
             )}
           >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+            {icon && (!label || hint) && (
+              <FieldIcon className="text-primary">{icon}</FieldIcon>
+            )}
+            {current && body(current, true)}
+            <SelectChevron className="ml-auto" />
+          </button>
+        </div>
         {open && (
           <ul
             ref={listRef}
             role="listbox"
             aria-label={ariaLabel}
-            className="absolute left-0 right-0 z-40 mt-1 max-h-80 min-w-32 overflow-y-auto rounded-md border bg-popover p-1 shadow-lg"
+            className="absolute left-0 right-0 z-40 mt-1 max-h-80 min-w-32 overflow-y-auto rounded-[14px] border bg-popover p-1 shadow-lg"
           >
             {showSearch && (
               <li role="presentation" className="p-1">
-                <input
-                  autoFocus
+                <Input
                   type="text"
+                  autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => {
@@ -194,7 +191,6 @@ export function RichSelect<T extends string>({
                     searchPlaceholder ?? t`Gõ để lọc (không cần dấu)`
                   }
                   aria-label={t`Lọc danh sách`}
-                  className="h-10 w-full rounded-md border border-input bg-background px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </li>
             )}

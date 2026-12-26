@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
@@ -102,11 +103,10 @@ export function HomeCustomizeDrawer({
             {shown.map((e, i) => (
               <li key={e.key} className={ROW}>
                 <label className="flex min-w-0 flex-1 items-center gap-3">
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked
                     onChange={() => toggle(e.key)}
-                    className="h-5 w-5 shrink-0 accent-primary"
                   />
                   <span className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5">
                     {e.icon}
@@ -140,12 +140,11 @@ export function HomeCustomizeDrawer({
             {rest.map((e) => (
               <li key={e.key} className={ROW}>
                 <label className="flex min-w-0 flex-1 items-center gap-3">
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked={false}
                     disabled={keys.length >= max}
                     onChange={() => toggle(e.key)}
-                    className="h-5 w-5 shrink-0 accent-primary"
                   />
                   <span className="shrink-0 text-muted-foreground [&>svg]:h-5 [&>svg]:w-5">
                     {e.icon}
@@ -175,14 +174,13 @@ export function HomeCustomizeDrawer({
             {HOME_CARD_KEYS.map((k) => (
               <li key={k}>
                 <label className={ROW}>
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked={show(k)}
                     onChange={() => {
                       track(show(k) ? "home_card_hide" : "home_card_show", { card: k });
                       toggleHidden(k);
                     }}
-                    className="h-5 w-5 shrink-0 accent-primary"
                   />
                   <span className="text-sm">{cardLabel(k)}</span>
                 </label>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useEffect, useState } from "react";
 
 import { getTheme, setTheme, subscribeTheme, type Theme } from "@/lib/theme";
@@ -42,12 +43,12 @@ export function ThemeToggle() {
             key={opt.value}
             className="flex items-start gap-3 cursor-pointer"
           >
-            <input
+            <CheckControl
               type="radio"
               name="theme"
               checked={theme === opt.value}
               onChange={() => setTheme(opt.value)}
-              className="mt-1.5 h-4 w-4 accent-primary"
+              className="mt-0.5"
             />
             <div>
               <p className="font-medium">{opt.label}</p>

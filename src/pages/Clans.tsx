@@ -353,7 +353,6 @@ export default function Clans() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t`Tìm dòng họ (gõ không dấu được)`}
-                  className="pr-[4.75rem]"
                   rightSlot={
                     <>
                       <button
@@ -401,7 +400,7 @@ export default function Clans() {
                   onChange={(e) => changeHistSort(e.target.value as HistoricalSort)}
                   aria-label={t`Sắp xếp`}
                   icon={<IconList />}
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   {HISTORICAL_SORTS.map((o) => (
                     <option key={o.value} value={o.value}>
@@ -416,7 +415,7 @@ export default function Clans() {
                   onChange={(e) => setHistCategory((e.target.value || null) as HistoricalCategory | null)}
                   aria-label={t`Lọc theo nhóm`}
                   icon={<IconUsers />}
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   <option value="">{t`Tất cả nhóm`}</option>
                   {histCategories.map((c) => (
@@ -432,7 +431,7 @@ export default function Clans() {
                   onChange={(e) => setSort(e.target.value as ClanSort)}
                   aria-label={t`Sắp xếp`}
                   icon={<IconList />}
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   {(Object.keys(CLAN_SORT_LABEL) as ClanSort[]).map((k) => (
                     <option key={k} value={k}>
@@ -449,7 +448,7 @@ export default function Clans() {
                   }
                   aria-label={t`Lọc theo chế độ hiển thị`}
                   icon={<IconGlobe />}
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   <option value="">{t`Tất cả (công khai và riêng tư)`}</option>
                   <option value="public">{t`Công khai`}</option>
@@ -464,7 +463,7 @@ export default function Clans() {
                   }
                   aria-label={t`Lọc theo quy mô`}
                   icon={<IconUsers />}
-                  className="h-11 w-full text-base"
+                  className="w-full"
                 >
                   <option value="">{t`Tất cả quy mô`}</option>
                   {(Object.keys(CLAN_SIZE_BUCKETS) as ClanSizeBucket[]).map(

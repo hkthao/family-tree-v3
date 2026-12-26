@@ -1,3 +1,4 @@
+import { CheckControl, CheckRow } from "@/components/ui/check-control";
 import { useState } from "react";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -65,20 +66,16 @@ export function AlmanacDisplayToggles({
 }) {
   if (list)
     return (
-      <div className="flex flex-col gap-2">
+      <div className="grid min-w-0 rounded-[14px] bg-card">
         {ALMANAC_PREF_ITEMS.map((it) => (
-          <label
-            key={it.key}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-base hover:bg-muted/40"
-          >
-            <input
+          <CheckRow key={it.key}>
+            <CheckControl
               type="checkbox"
               checked={prefs[it.key]}
               onChange={() => toggle(it.key)}
-              className="h-5 w-5 shrink-0 accent-primary"
             />
-            {it.label}
-          </label>
+            <span className="min-w-0">{it.label}</span>
+          </CheckRow>
         ))}
       </div>
     );

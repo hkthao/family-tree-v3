@@ -54,3 +54,16 @@ export function splitFieldClasses(className?: string): SplitClasses {
     field: tokens.filter((t) => !isLayout(t)).join(" "),
   };
 }
+
+export const fieldSurface =
+  "rounded-[14px] border border-input bg-card text-foreground motion-safe:transition-colors";
+
+export const fieldInteraction =
+  "enabled:hover:border-muted-foreground/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-inset focus:ring-primary disabled:cursor-not-allowed disabled:opacity-[.55]";
+
+export const fieldPlaceholder =
+  "placeholder:font-normal placeholder:text-muted-foreground/70";
+
+export const selectRow = "select-row flex min-h-[52px] flex-wrap items-center gap-x-[10px] px-[14px] py-[4px]";
+export const selectRowLabel =
+  "flex min-w-0 max-w-full items-center gap-[10px] text-base font-normal text-foreground";

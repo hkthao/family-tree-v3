@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -528,11 +529,10 @@ function FactForm({
             </div>
           </div>
           <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
-            <input
+            <CheckControl
               type="checkbox"
               checked={lLeap}
               onChange={(e) => setLLeap(e.target.checked)}
-              className="h-5 w-5 accent-primary"
             />
             {t`Tháng nhuận`}
           </label>

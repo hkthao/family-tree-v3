@@ -121,7 +121,7 @@ export default function Customs() {
               onChange={(e) => setRegion(e.target.value)}
               aria-label={t`Lọc theo vùng`}
               icon={<IconMapPin />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               <option value="">{t`Mọi vùng`}</option>
               {CUSTOM_REGIONS.map((r) => (

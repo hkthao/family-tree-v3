@@ -211,7 +211,6 @@ export default function TetCardList() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t`Tìm theo người nhận, người gửi, lời chúc…`}
-            className="pr-12"
             rightSlot={toggle}
           />
         )}

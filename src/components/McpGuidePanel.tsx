@@ -114,7 +114,7 @@ export function McpGuidePanel({
           <Label htmlFor="mcp-url">{t`Địa chỉ kết nối`}</Label>
           <Input
             id="mcp-url"
-            className="font-mono text-xs"
+            className="font-mono"
             value={custom || url}
             onChange={(e) => setCustom(e.target.value)}
             onFocus={(e) => e.currentTarget.select()}

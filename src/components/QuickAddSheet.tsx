@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { OptionSelect } from "@/components/ui/select";
 import { useEffect, useRef, useState } from "react";
@@ -124,7 +125,7 @@ function DateFields({
         onChange={onBirth}
       />
       <label className="flex items-center gap-3 cursor-pointer">
-        <input
+        <CheckControl
           type="checkbox"
           checked={!isLiving}
           onChange={(e) => {
@@ -132,7 +133,6 @@ function DateFields({
             onLiving(!deceased);
             if (!deceased) onDeath(EMPTY_LUNAR_CALENDAR_DATE);
           }}
-          className="h-5 w-5 accent-primary shrink-0"
         />
         <span>{t`Đã mất`}</span>
       </label>

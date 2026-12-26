@@ -281,7 +281,7 @@ export default function ShareHub({
               aria-label={t`Loại liên kết`}
               value={kind}
               onChange={(e) => setKind(e.target.value as HubKind | "all")}
-              className="h-9 w-auto min-w-36 text-sm"
+              className="w-auto min-w-36"
             >
               {(["all", ...HUB_KINDS] as const).map((k) => (
                 <option key={k} value={k}>
@@ -296,13 +296,13 @@ export default function ShareHub({
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t`Tìm theo tên…`}
             aria-label={t`Tìm theo tên`}
-            className="h-9 w-48 text-sm"
+            className="w-48"
           />
           <Select
             aria-label={t`Trạng thái`}
             value={status}
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="h-9 w-auto min-w-36 text-sm"
+            className="w-auto min-w-36"
           >
             <option value="active">{t`Đang hoạt động`}</option>
             <option value="ended">{t`Hết hạn / thu hồi`}</option>
@@ -821,7 +821,6 @@ function CreateForm({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t`Gõ để tìm…`}
                 aria-label={t`Tìm đích`}
-                className="h-10 text-sm"
               />
               <ul className="max-h-48 divide-y overflow-y-auto rounded-md border">
                 {(options.data ?? []).map((o) => (
@@ -851,7 +850,6 @@ function CreateForm({
             onChange={(e) => setLabel(e.target.value)}
             placeholder={t`Ví dụ: Cô Ba`}
             maxLength={60}
-            className="h-10 text-sm"
           />
         </Field>
       )}

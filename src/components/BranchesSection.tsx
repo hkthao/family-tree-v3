@@ -102,7 +102,6 @@ export function BranchesSection({ clanId, canEdit }: Props) {
           <div className="space-y-2">
             <Label htmlFor="new-branch">{t`Tên chi mới`}</Label>
             <Input
-              className="h-10"
               id="new-branch"
               icon={<IconTree />}
               value={newName}
@@ -191,7 +190,6 @@ function BranchItem({
       {editing ? (
         <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
           <Input
-            className="h-10"
             icon={<IconTree />}
             value={name}
             onChange={(e) => setName(e.target.value)}

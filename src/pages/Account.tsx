@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
@@ -837,7 +838,7 @@ function PushNotifyCard({
     body = (
       <div className="space-y-3">
         <label className="flex items-start gap-3 cursor-pointer">
-          <input
+          <CheckControl
             type="checkbox"
             checked={isOn}
             onChange={(e) => {
@@ -848,7 +849,7 @@ function PushNotifyCard({
               }
             }}
             disabled={updatePref.isPending}
-            className="mt-1 h-5 w-5 accent-primary shrink-0"
+            className="mt-0.5"
           />
           <div>
             <p className="font-medium">
@@ -982,12 +983,12 @@ function WeeklyDigestCard({
       </CardHeader>
       <CardContent>
         <label className="flex items-start gap-3 cursor-pointer">
-          <input
+          <CheckControl
             type="checkbox"
             checked={enabled}
             onChange={(e) => m.mutate(e.target.checked)}
             disabled={m.isPending}
-            className="mt-1 h-5 w-5 accent-primary shrink-0"
+            className="mt-0.5"
           />
           <div>
             <p className="font-medium">
@@ -1043,12 +1044,12 @@ function MonthlyLunarCard({
       </CardHeader>
       <CardContent>
         <label className="flex items-start gap-3 cursor-pointer">
-          <input
+          <CheckControl
             type="checkbox"
             checked={enabled}
             onChange={(e) => m.mutate(e.target.checked)}
             disabled={m.isPending}
-            className="mt-1 h-5 w-5 accent-primary shrink-0"
+            className="mt-0.5"
           />
           <div>
             <p className="font-medium">

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -227,9 +228,9 @@ export default function TimelineDetail() {
           <section className="space-y-2">
             <p className="text-base font-medium">{t`Mã QR`}</p>
             <label className="flex min-h-11 cursor-pointer items-start gap-3">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={showQr}
                 onChange={(e) => setQr(e.target.checked ? "1" : "0")}
               />

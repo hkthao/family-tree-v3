@@ -1,5 +1,6 @@
 import { useId } from "react";
 
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 
 /**
@@ -36,13 +37,12 @@ export function GenderRadioGroup({
         ] as const
       ).map(([g, label]) => (
         <label key={g} className="flex min-h-10 cursor-pointer items-center gap-2.5">
-          <input
+          <CheckControl
             type="radio"
             name={`${id}-gender`}
             value={g}
             checked={value === g}
             onChange={() => onChange(g)}
-            className="h-5 w-5 accent-primary"
           />
           <span>{label}</span>
         </label>

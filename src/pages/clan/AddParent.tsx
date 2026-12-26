@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -202,7 +203,7 @@ export function AddParentForm({
             <legend className="text-base font-medium mb-2">{t`Vai trò`}</legend>
             <div className="flex gap-6">
               <label className="flex items-center gap-3 cursor-pointer">
-                <input
+                <CheckControl
                   type="radio"
                   checked={role === "M"}
                   onChange={() => {
@@ -210,12 +211,11 @@ export function AddParentForm({
                     setRoleTouched(true);
                   }}
                   disabled={hasFather}
-                  className="h-4 w-4 accent-primary"
                 />
                 <span>Cha {hasFather && "(đã có)"}</span>
               </label>
               <label className="flex items-center gap-3 cursor-pointer">
-                <input
+                <CheckControl
                   type="radio"
                   checked={role === "F"}
                   onChange={() => {
@@ -223,7 +223,6 @@ export function AddParentForm({
                     setRoleTouched(true);
                   }}
                   disabled={hasMother}
-                  className="h-4 w-4 accent-primary"
                 />
                 <span>Mẹ {hasMother && "(đã có)"}</span>
               </label>

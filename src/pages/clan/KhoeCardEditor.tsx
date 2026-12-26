@@ -529,7 +529,6 @@ export default function KhoeCardEditor({
               icon={<IconTag />}
               value={kicker}
               onChange={(e) => setKicker(e.target.value)}
-              className="h-10 text-sm"
               maxLength={60}
             />
           </div>
@@ -539,7 +538,6 @@ export default function KhoeCardEditor({
               icon={<IconScroll />}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="h-10 text-sm"
               maxLength={120}
             />
           </div>
@@ -549,7 +547,6 @@ export default function KhoeCardEditor({
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={3}
-              className="text-sm"
               maxLength={400}
             />
           </div>

@@ -233,7 +233,7 @@ export default function TreeCanvases() {
             aria-label={t`Sắp xếp`}
             value={sort}
             onChange={(e) => setSort(e.target.value as "recent" | "name")}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="recent">{t`Mới cập nhật`}</option>
             <option value="name">{t`Tên A → Z`}</option>

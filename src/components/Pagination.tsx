@@ -56,7 +56,7 @@ export function Pagination({
       {/* flex-wrap: ở màn 360px, ô "N/trang" cộng hai nút Trước/Sau
           rộng hơn khung — không cho xuống dòng thì nút Trước bị đẩy
           khuất khỏi mép trái, bấm không tới. */}
-      <div className="flex flex-wrap items-center justify-end gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
         {pageSizeOptions && onPageSizeChange && (
           <label className="text-muted-foreground">
             <span className="sr-only">{t`Số dòng mỗi trang`}</span>
@@ -64,7 +64,7 @@ export function Pagination({
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               icon={<IconList />}
-              className="ml-1 h-10 w-auto"
+              className="w-auto sm:ml-1"
             >
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>
@@ -78,6 +78,7 @@ export function Pagination({
         <Button
           variant="outline"
           size="sm"
+          className="max-sm:w-[44px] max-sm:px-0"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
           aria-label={t`Trang trước`}
@@ -85,12 +86,13 @@ export function Pagination({
           <IconArrowLeft className="h-4 w-4 sm:mr-1" />
           <span className="hidden sm:inline">{t`Trước`}</span>
         </Button>
-        <span className="px-2 tabular-nums">
+        <span className="tabular-nums sm:px-2">
           {page}/{totalPages}
         </span>
         <Button
           variant="outline"
           size="sm"
+          className="max-sm:w-[44px] max-sm:px-0"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
           aria-label={t`Trang sau`}

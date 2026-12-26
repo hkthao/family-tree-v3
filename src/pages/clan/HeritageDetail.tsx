@@ -575,7 +575,7 @@ export default function HeritageDetail({
                   setExtErr(null);
                 }}
                 icon={<IconPlay />}
-                className="h-11 w-auto"
+                className="w-auto"
                 aria-label={t`Loại nội dung`}
               >
                 <option value="video">Video</option>
@@ -604,7 +604,6 @@ export default function HeritageDetail({
                   placeholder={t`Dán link https://… vào đây`}
                   inputMode="url"
                   icon={<IconLink />}
-                  className="h-11"
                   action={
                     <Button
                       size="icon-sm"

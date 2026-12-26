@@ -201,7 +201,7 @@ export default function ClanFund() {
             }}
             aria-label={t`Lọc thu / chi`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Cả thu và chi`}</option>
             <option value="in">{t`Chỉ khoản thu`}</option>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -106,7 +107,7 @@ export default function ConnectCalendarApp() {
                       clanId === c.id ? "border-primary bg-primary/5" : "hover:bg-muted/40",
                     )}
                   >
-                    <input
+                    <CheckControl
                       type="radio"
                       name="clan"
                       checked={clanId === c.id}

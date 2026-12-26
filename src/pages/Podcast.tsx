@@ -101,7 +101,7 @@ export default function Podcast() {
           icon={<IconList />}
           value={oldestFirst ? "cu" : ""}
           onChange={(e) => patch({ sx: e.target.value || null, trang: null })}
-          className="h-11 w-full text-base"
+          className="w-full"
         >
           <option value="">{t`Sắp: Mới nhất`}</option>
           <option value="cu">{t`Sắp: Cũ nhất`}</option>

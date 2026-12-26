@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -107,7 +108,6 @@ export function UsersTab({ callerId }: { callerId: string }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t`Tìm theo tên hoặc email`}
-            className="pr-[4.75rem]"
             rightSlot={
               <>
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />
@@ -126,7 +126,7 @@ export function UsersTab({ callerId }: { callerId: string }) {
             }}
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi tài khoản`}</option>
             <option value="admin">Platform admin</option>
@@ -368,12 +368,12 @@ function UserForm({
         </div>
 
         <label className="flex items-start gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             checked={isAdmin}
             disabled={isSelf}
             onChange={(e) => setIsAdmin(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-primary"
+            className="mt-0.5"
           />
           <span>
             <span className="font-medium">Platform admin</span>
@@ -384,12 +384,12 @@ function UserForm({
           </span>
         </label>
         <label className="flex items-start gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             checked={suspended}
             disabled={isSelf}
             onChange={(e) => setSuspended(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-primary"
+            className="mt-0.5"
           />
           <span>
             <span className="font-medium">{t`Khoá tài khoản`}</span>

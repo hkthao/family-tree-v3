@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { IconCheck } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { hslToHex } from "@/lib/themes/color";
@@ -62,7 +63,7 @@ export function ClanThemeFields({
       <div className="space-y-2" role="radiogroup">
         {options.map(([v, title, desc]) => (
           <label key={v} className="flex cursor-pointer items-start gap-3">
-            <input
+            <CheckControl
               type="radio"
               name="clan-theme-mode"
               checked={(v === "pick") === picking}
@@ -73,7 +74,7 @@ export function ClanThemeFields({
                     : { mode: "off", themeId: null, background: null },
                 )
               }
-              className="mt-1.5 h-4 w-4 shrink-0 accent-primary"
+              className="mt-0.5"
             />
             <span>
               <span className="block font-medium">{title}</span>

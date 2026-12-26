@@ -204,7 +204,7 @@ export function ApiTokenCreatePanel({
               readOnly
               icon={<IconKey />}
               value={fresh}
-              className="font-mono text-xs"
+              className="font-mono"
               onFocus={(e) => e.currentTarget.select()}
               action={
                 <Button
@@ -230,7 +230,7 @@ export function ApiTokenCreatePanel({
               readOnly
               icon={<IconSend />}
               value={cmd}
-              className="font-mono text-xs"
+              className="font-mono"
               onFocus={(e) => e.currentTarget.select()}
               action={
                 <Button

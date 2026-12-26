@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DateTimePicker } from "@/components/ui/date-picker";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -170,7 +171,7 @@ export function AnnouncementsAdminTab() {
             }}
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi trạng thái`}</option>
             {(Object.keys(STATUS_LABEL) as StatusKey[]).map((s) => (
@@ -437,11 +438,11 @@ function AnnouncementForm({
         </div>
 
         <label className="flex items-start gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             checked={isPublic}
             onChange={(e) => setIsPublic(e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-primary"
+            className="mt-0.5"
           />
           <span>
             <span className="font-medium">{t`Public — hiện ở /changelog`}</span>
@@ -463,11 +464,11 @@ function AnnouncementForm({
             disabled={publishNow}
           />
           <label className="flex items-start gap-3">
-            <input
+            <CheckControl
               type="checkbox"
               checked={publishNow}
               onChange={(e) => setPublishNow(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-primary"
+              className="mt-0.5"
             />
             <span>
               <span className="font-medium">{t`Đăng ngay`}</span>

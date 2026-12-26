@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -134,11 +135,10 @@ export function ConfigTab() {
                   key={c.id}
                   className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50"
                 >
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked={chosen.has(c.id)}
                     onChange={() => toggle(c.id)}
-                    className="h-4 w-4 shrink-0 accent-primary"
                   />
                   <span className="min-w-0 flex-1 truncate">
                     {c.name}{" "}

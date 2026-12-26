@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -200,9 +201,9 @@ export function ImportFilePanel({
               )}
             </div>
             <label className="flex cursor-pointer items-start gap-2 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 accent-primary"
+                className="mt-0.5"
                 checked={allDeceased}
                 onChange={(e) => setAllDeceased(e.target.checked)}
               />

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { currentIntlTag } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -440,11 +441,10 @@ export default function Todo() {
                       : t`Chọn để xử lý hàng loạt`
                   }
                 >
-                  <input
+                  <CheckControl
                     type="checkbox"
                     checked={selected.has(row.person_id)}
                     onChange={() => toggleSelected(row.person_id)}
-                    className="h-5 w-5 accent-primary"
                     aria-label={t`Chọn ${row.full_name}`}
                   />
                 </label>

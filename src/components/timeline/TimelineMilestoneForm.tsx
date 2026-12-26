@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -377,7 +378,6 @@ function Inner({
             onChange={(e) => setCtx({ title: e.target.value, text: ctxText })}
             placeholder={t`vd: Đất nước chia hai miền`}
             maxLength={MAX_CONTEXT_TITLE}
-            className="h-12 text-base"
           />
           <Textarea
             id="tl-ctx-body"
@@ -387,7 +387,6 @@ function Inner({
             rows={4}
             maxLength={MAX_CONTEXT_BODY}
             placeholder={t`Mỗi dòng một ý, tối đa ${MAX_BULLETS} ý (cần ít nhất 1). vd: Chia cắt ở vĩ tuyến 17`}
-            className="text-base"
           />
         </div>
 
@@ -456,7 +455,7 @@ function Inner({
               value={year}
               onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder={t`vd: 1975`}
-              className="h-12 w-40 text-base"
+              className="w-40"
             />
           </div>
           <div className="space-y-2">
@@ -466,7 +465,7 @@ function Inner({
               inputMode="numeric"
               value={orderValue}
               onChange={(e) => setOrderInput(e.target.value.replace(/\D/g, "").slice(0, 3))}
-              className="h-12 w-32 text-base"
+              className="w-32"
             />
           </div>
           {/^\d{3,4}$/.test(year) && (
@@ -491,9 +490,9 @@ function Inner({
               </span>
             </p>
             <label className="flex min-h-11 cursor-pointer items-start gap-3">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={onClan}
                 onChange={(e) => {
                   setOnClan(e.target.checked);
@@ -550,7 +549,6 @@ function Inner({
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t`vd: Cả nhà về quê dựng từ đường`}
             maxLength={200}
-            className="h-12 text-base"
           />
         </div>
 
@@ -563,7 +561,6 @@ function Inner({
             rows={4}
             maxLength={2000}
             placeholder={t`vd: Năm ấy cả nhà góp công góp của dựng lại từ đường, con cháu khắp nơi về dự lễ.`}
-            className="text-base"
           />
         </div>
 
@@ -687,7 +684,6 @@ function Inner({
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="https://…"
                 maxLength={500}
-                className="h-12 text-base"
               />
               <p className="text-sm text-muted-foreground">
                 {t`Dán đường dẫn ảnh (bắt đầu bằng https://). Ảnh đặt ở trang khác có thể bị ẩn đi nếu họ xoá hoặc không cho dùng — nên chọn ảnh bạn có quyền dùng.`}

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMemo, useState } from "react";
 
 import { IconCalendar, IconMoon } from "@/components/icons";
@@ -141,9 +142,8 @@ export function ConvertDay({
           />
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input
+          <CheckControl
             type="checkbox"
-            className="h-4 w-4 accent-primary"
             checked={leap}
             onChange={(e) => setLeap(e.target.checked)}
           />

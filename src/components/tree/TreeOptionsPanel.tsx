@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useState } from "react";
 
 import {
@@ -44,7 +45,7 @@ export type TreeView = "tree" | "lineage";
 /** Các mức "số đời quanh người làm tâm" (0 = tất cả). Dùng chung hai trang. */
 export const TREE_DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
 
-const SELECT = "w-full h-11 text-base";
+const SELECT = "w-full";
 
 /**
  * Nội dung ngăn kéo "Tuỳ chọn cây" — MỘT nơi duy nhất cho cả trang Cây và trang Chia sẻ.
@@ -224,9 +225,9 @@ export function TreeOptionsPanel({
       )}
       {mode === "2d" && treeView && (
         <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
-          <input
+          <CheckControl
             type="checkbox"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+            className="mt-0.5"
             checked={prefs.showUnlinked}
             onChange={(e) => prefs.setShowUnlinked(e.target.checked)}
           />
@@ -241,9 +242,9 @@ export function TreeOptionsPanel({
       {paternalOption && treeView && (
         // Cùng kiểu ô chọn của form (checkbox h-5, tiêu đề đậm, mô tả text-sm), đặt trong khung cùng chiều cao hàng với các ô chọn.
         <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
-          <input
+          <CheckControl
             type="checkbox"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+            className="mt-0.5"
             checked={prefs.paternalOnly}
             onChange={(e) => prefs.setPaternalOnly(e.target.checked)}
           />
@@ -410,7 +411,6 @@ function LinkModeFields({ prefs }: { prefs: TreeViewPrefs }) {
   return (
     <RichSelect<LinkMode>
       icon={<IconLink />}
-      className="h-11"
       ariaLabel={t`Màu đường nối trên cây`}
       searchable
       searchPlaceholder={t`Tìm kiểu màu…`}

@@ -116,7 +116,7 @@ export function GioHoiSuggestion({
             min={1}
             max={30}
             inputMode="numeric"
-            className="h-9 w-20"
+            className="w-20"
             value={chapDay}
             onChange={(e) => setChapDay(e.target.value)}
           />

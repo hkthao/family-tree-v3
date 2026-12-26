@@ -174,7 +174,7 @@ export default function Contributions() {
             }}
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             {STATUS_FILTERS.map((f) => (
               <option key={f.value} value={f.value}>

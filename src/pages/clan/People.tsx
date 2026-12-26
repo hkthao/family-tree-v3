@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -584,7 +585,6 @@ function PeopleList({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t`Tìm theo tên, biệt danh, nơi sinh, tiểu sử…`}
-            className="pr-[4.75rem]"
             rightSlot={
               <>
                 <RefreshButton
@@ -885,14 +885,13 @@ function PeopleList({
           {canEdit && (
             <li className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-1.5 bg-muted/30">
               <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
-                <input
+                <CheckControl
                   type="checkbox"
                   checked={
                     data.rows.length > 0 &&
                     data.rows.every((r) => selected.has(r.id))
                   }
                   onChange={(e) => toggleAllOnPage(data.rows, e.target.checked)}
-                  className="h-4 w-4 accent-primary"
                 />
                 {t`Chọn cả trang (${data.rows.length})`}
               </label>
@@ -1116,11 +1115,10 @@ function PersonListItem({
       <div className="flex items-start gap-2">
         {selectable && (
           <label className="pl-3 pt-[26px] cursor-pointer">
-            <input
+            <CheckControl
               type="checkbox"
               checked={!!selected}
               onChange={onToggleSelect}
-              className="h-4 w-4 accent-primary"
               aria-label={t`Chọn ${person.full_name}`}
             />
           </label>
@@ -1380,11 +1378,11 @@ function PersonGridCard({
     <li className="relative">
       {selectable && (
         <label className="absolute top-2 left-2 z-10 cursor-pointer rounded bg-card/80 p-0.5 backdrop-blur">
-          <input
+          <CheckControl
             type="checkbox"
             checked={!!selected}
             onChange={onToggleSelect}
-            className="h-4 w-4 accent-primary block"
+            className="block"
             aria-label={t`Chọn ${person.full_name}`}
           />
         </label>

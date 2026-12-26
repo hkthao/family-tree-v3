@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -45,12 +46,12 @@ function Check({
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
       )}
     >
-      <input
+      <CheckControl
         type="checkbox"
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 h-5 w-5 shrink-0 accent-primary"
+        className="mt-0.5"
       />
       <span className="min-w-0">
         <span className="block font-medium">{title}</span>
@@ -158,12 +159,12 @@ export function PublicSharingCard({
             ] as const
           ).map((o) => (
             <label key={o.v} className="flex cursor-pointer items-start gap-3">
-              <input
+              <CheckControl
                 type="radio"
                 name="visibility"
                 checked={visibility === o.v}
                 onChange={() => setVisibility(o.v)}
-                className="mt-1.5 h-4 w-4 accent-primary"
+                className="mt-0.5"
               />
               <div>
                 <p className="font-medium">{o.label}</p>
@@ -230,11 +231,11 @@ export function PublicSharingCard({
         </fieldset>
         {widens && (
           <label className="flex cursor-pointer items-start gap-3 rounded-lg border p-3">
-            <input
+            <CheckControl
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1.5 h-4 w-4 shrink-0 accent-primary"
+              className="mt-0.5"
             />
             <span>{t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`}</span>
           </label>

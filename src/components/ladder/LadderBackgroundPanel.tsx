@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -326,12 +327,11 @@ export function LadderBackgroundPanel({
                     <p>{visible ? t`Đang hiện` : t`Đang ẩn`}</p>
                   ) : (
                     <label className="flex min-h-11 items-center gap-3 font-medium">
-                      <input
+                      <CheckControl
                         type="checkbox"
                         role="switch"
                         checked={visible}
                         disabled={saving}
-                        className="h-5 w-5 accent-primary"
                         onChange={(e) => setVisible(e.target.checked)}
                       />
                       {t`Hiện cho mọi người`}

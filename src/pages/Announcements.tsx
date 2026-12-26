@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -175,7 +176,7 @@ export default function Announcements() {
               }}
               aria-label={t`Lọc theo mức độ`}
               icon={<IconTag />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               <option value="">{t`Mọi mức độ`}</option>
               {LEVELS.map((l) => (
@@ -186,14 +187,14 @@ export default function Announcements() {
             </Select>
             {user && (
               <label className="flex items-start gap-3">
-                <input
+                <CheckControl
                   type="checkbox"
                   checked={unreadOnly}
                   onChange={(e) => {
                     setUnreadOnly(e.target.checked);
                     paging.patchAndResetPage({});
                   }}
-                  className="mt-1 h-4 w-4 shrink-0 accent-primary"
+                  className="mt-0.5"
                 />
                 <span>
                   <span className="font-medium">{t`Chỉ chưa đọc`}</span>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { PodcastThumb } from "@/components/PodcastThumb";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -147,7 +148,7 @@ export default function PodcastPage() {
               }}
               aria-label={t`Lọc theo hiển thị`}
               icon={<IconTag />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               <option value="">{t`Cả hiện và ẩn`}</option>
               <option value="visible">{t`Đang hiện`}</option>
@@ -412,11 +413,11 @@ function EpisodeForm({
           </div>
         </div>
         <label className="flex items-start gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             checked={visible}
             onChange={(e) => setVisible(e.target.checked)}
-            className="mt-1 h-4 w-4 accent-primary"
+            className="mt-0.5"
           />
           <span>
             <span className="font-medium">{t`Hiện trên trang Podcast`}</span>

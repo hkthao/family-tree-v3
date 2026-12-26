@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
@@ -142,10 +143,10 @@ export function useGedcomImport(
                   ] as const
                 ).map(([value, label]) => (
                   <label key={value} className="flex items-start gap-2">
-                    <input
+                    <CheckControl
                       type="radio"
                       name="gedcom-import-mode"
-                      className="mt-1"
+                      className="mt-0.5"
                       checked={importMode === value}
                       onChange={() => setImportMode(value)}
                     />

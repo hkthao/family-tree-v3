@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMemo, useState } from "react";
 
 import { IconLink, IconTrash, IconX } from "@/components/icons";
@@ -219,7 +220,6 @@ export function CanvasPalette({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t`Tìm tên…`}
-          className="h-9"
         />
         <ul className="max-h-48 space-y-1 overflow-y-auto pr-1">
           {list.map((m) => (
@@ -282,7 +282,6 @@ export function NodeInspector({
         <Input
           value={style.name ?? defaults.name}
           onChange={(e) => onChange({ name: e.target.value })}
-          className="h-9"
         />
       </label>
       {kind !== "text" && (
@@ -291,7 +290,6 @@ export function NodeInspector({
           <Input
             value={style.sub ?? defaults.sub}
             onChange={(e) => onChange({ sub: e.target.value })}
-            className="h-9"
           />
         </label>
       )}
@@ -305,7 +303,6 @@ export function NodeInspector({
                 design: (e.target.value || undefined) as CardDesign | undefined,
               })
             }
-            className="h-9 text-sm"
           >
             <option value="">{t`Theo khung chung`}</option>
             {CARD_DESIGNS.map((d) => (
@@ -321,7 +318,6 @@ export function NodeInspector({
         <Select
           value={style.font ?? "be"}
           onChange={(e) => onChange({ font: e.target.value })}
-          className="h-9 text-sm"
         >
           {CANVAS_FONTS.map((f) => (
             <option key={f.id} value={f.id}>
@@ -410,7 +406,6 @@ export function LinkInspector({
         <Select
           value={link.style}
           onChange={(e) => onChange({ style: e.target.value as EdgeStyle })}
-          className="h-9 text-sm"
         >
           <option value="bezier">{t`Đường cong`}</option>
           <option value="step">{t`Vuông góc`}</option>
@@ -437,7 +432,6 @@ export function LinkInspector({
           onChange={(e) =>
             onChange({ arrow: e.target.value as CustomLink["arrow"] })
           }
-          className="h-9 text-sm"
         >
           <option value="none">{t`Không`}</option>
           <option value="end">{t`Ở cuối`}</option>
@@ -445,7 +439,7 @@ export function LinkInspector({
         </Select>
       </label>
       <label className="flex items-center gap-2">
-        <input
+        <CheckControl
           type="checkbox"
           checked={link.dash}
           onChange={(e) => onChange({ dash: e.target.checked })}

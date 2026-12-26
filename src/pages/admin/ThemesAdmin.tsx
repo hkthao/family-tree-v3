@@ -163,7 +163,7 @@ export function ThemesAdminTab() {
             }
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi trạng thái`}</option>
             {(Object.keys(STATUS_LABEL) as ThemeStatus[]).map((k) => (
@@ -177,7 +177,7 @@ export function ThemesAdminTab() {
             onChange={(e) => setSort(e.target.value as SortKey)}
             aria-label={t`Sắp xếp`}
             icon={<IconSliders />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="priority">{t`Ưu tiên cao trước`}</option>
             <option value="name">{t`Tên A → Z`}</option>

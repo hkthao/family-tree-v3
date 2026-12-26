@@ -92,7 +92,7 @@ export function ApiTokensAdminTab() {
           }}
           aria-label={t`Lọc theo trạng thái`}
           icon={<IconCheck />}
-          className="h-11 w-full text-base"
+          className="w-full"
         >
           <option value="">{t`Mọi trạng thái`}</option>
           {(["active", "revoked", "expired"] as const).map((s) => (

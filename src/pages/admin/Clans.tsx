@@ -90,7 +90,6 @@ export function ClansTab() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t`Tìm dòng họ theo tên — gõ không dấu cũng được`}
-            className="pr-[4.75rem]"
             rightSlot={
               <>
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />
@@ -109,7 +108,7 @@ export function ClansTab() {
             }}
             aria-label={t`Lọc theo chế độ hiển thị`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi dòng họ`}</option>
             <option value="public">{t`Công khai`}</option>

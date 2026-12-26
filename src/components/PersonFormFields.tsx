@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import { isPersonRole, type PersonRole } from "@/lib/personRoles";
 import { lazy, Suspense } from "react";
@@ -287,7 +288,7 @@ export function PersonFormFields({
         />
 
         <label className="flex min-h-10 cursor-pointer items-center gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             checked={!v.isLiving}
             onChange={(e) =>
@@ -303,7 +304,6 @@ export function PersonFormFields({
                     },
               )
             }
-            className="h-5 w-5 shrink-0 accent-primary"
           />
           <span>{t`Đã mất`}</span>
         </label>
@@ -388,13 +388,13 @@ export function PersonFormFields({
         />
 
         <label className="flex cursor-pointer items-start gap-3">
-          <input
+          <CheckControl
             type="checkbox"
             data-testid="person-is-root-checkbox"
             checked={v.isRoot}
             disabled={fixedRoot}
             onChange={(e) => onChange({ isRoot: e.target.checked })}
-            className="mt-1 h-5 w-5 shrink-0 accent-primary"
+            className="mt-0.5"
           />
           <span>
             <span className="font-medium">{t`Thuỷ tổ`}</span>
@@ -491,11 +491,11 @@ export function PersonFormFields({
             />
 
             <label className="flex cursor-pointer items-start gap-3">
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={v.todoExcluded}
                 onChange={(e) => onChange({ todoExcluded: e.target.checked })}
-                className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                className="mt-0.5"
               />
               <span>
                 <span className="font-medium">
@@ -631,7 +631,7 @@ export function PersonCoreFields({
       />
 
       <label className="flex cursor-pointer items-center gap-3">
-        <input
+        <CheckControl
           type="checkbox"
           checked={!v.isLiving}
           onChange={(e) => {
@@ -642,7 +642,6 @@ export function PersonCoreFields({
               ...(deceased ? {} : { death: EMPTY_LUNAR_CALENDAR_DATE }),
             });
           }}
-          className="h-5 w-5 shrink-0 accent-primary"
         />
         <span>{t`Đã mất`}</span>
       </label>

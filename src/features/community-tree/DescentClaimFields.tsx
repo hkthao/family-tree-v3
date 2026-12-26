@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
@@ -95,7 +96,7 @@ export function DescentClaimToggle({ checked, onChange, disabled }: {
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-2 text-sm">
-      <input type="checkbox" className="mt-0.5 h-4 w-4 accent-primary"
+      <CheckControl type="checkbox" className="mt-0.5"
         checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
       {t`Khai hậu duệ của một vị tổ (không bắt buộc)`}
     </label>

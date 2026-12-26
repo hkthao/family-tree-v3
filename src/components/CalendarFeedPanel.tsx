@@ -121,7 +121,7 @@ export function CalendarFeedPanel({
               readOnly
               icon={<IconLink />}
               value={url}
-              className="h-10 font-mono text-xs"
+              className="font-mono"
               onFocus={(e) => e.currentTarget.select()}
               action={
                 <Button size="icon-sm"

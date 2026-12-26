@@ -259,7 +259,7 @@ export default function MyFeedback() {
               }}
               aria-label={t`Lọc theo trạng thái`}
               icon={<IconCheck />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               {STATUS_FILTERS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -275,7 +275,7 @@ export default function MyFeedback() {
               }}
               aria-label={t`Lọc theo loại`}
               icon={<IconTag />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               <option value="">{t`Mọi loại`}</option>
               {CATEGORIES.map((c) => (
@@ -450,7 +450,6 @@ function FeedbackForm({
           <Select
             id="fb-category"
             icon={<IconTag />}
-            className="h-10"
             value={category}
             onChange={(e) => setCategory(e.target.value as FeedbackCategory)}
           >
@@ -477,7 +476,6 @@ function FeedbackForm({
           <Input
             id="fb-contact"
             icon={<IconMail />}
-            className="h-10"
             maxLength={200}
             value={contact}
             onChange={(e) => setContact(e.target.value)}

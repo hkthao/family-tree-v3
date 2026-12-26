@@ -156,7 +156,7 @@ export default function RestingPlaces() {
                 }
                 aria-label={t`Lọc theo cơ sở`}
                 icon={<IconBuildings />}
-                className="h-11 w-full text-base"
+                className="w-full"
               >
                 <option value="">{t`Mọi cơ sở`}</option>
                 {(cemeteries ?? []).map((c) => (

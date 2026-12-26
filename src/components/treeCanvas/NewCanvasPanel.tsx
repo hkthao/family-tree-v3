@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useEffect, useState } from "react";
 
 import { SidePanel } from "@/components/SidePanel";
@@ -70,10 +71,10 @@ export function NewCanvasPanel({
               key={v}
               className={`flex cursor-pointer items-start gap-2 rounded-lg border p-3 ${kind === v ? "border-primary bg-primary/10" : ""}`}
             >
-              <input
+              <CheckControl
                 type="radio"
                 name="new-kind"
-                className="mt-1"
+                className="mt-0.5"
                 checked={kind === v}
                 onChange={() => setKind(v)}
               />

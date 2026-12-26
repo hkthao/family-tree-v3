@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -250,9 +251,9 @@ function SettingCheckbox({ label, checked, disabled, onChange }: {
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 text-sm">
-      <input
+      <CheckControl
         type="checkbox"
-        className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+        className="mt-0.5"
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}

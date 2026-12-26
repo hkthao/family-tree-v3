@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useState } from "react";
@@ -379,11 +380,10 @@ export function ContributeDialog({
                     </Field>
                     <div className="flex items-center gap-3">
                       <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
-                        <input
+                        <CheckControl
                           type="checkbox"
                           checked={!editIsLiving}
                           onChange={(e) => setEditIsLiving(!e.target.checked)}
-                          className="h-4 w-4 accent-primary"
                         />
                         <span>{t`Đã mất`}</span>
                       </label>
@@ -445,7 +445,6 @@ export function ContributeDialog({
                       onChange={(e) => setNoteAddition(e.target.value)}
                       rows={5}
                       placeholder={t`Cụ từng làm hương trưởng làng X từ 1932 đến 1945…`}
-                      className="text-sm"
                     />
                   </Field>
                 )}
@@ -490,7 +489,7 @@ export function ContributeDialog({
                     </Field>
                     <div className="flex items-center gap-4 text-sm">
                       <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <input
+                        <CheckControl
                           type="radio"
                           name="add_gender"
                           checked={addGender === "M"}
@@ -499,7 +498,7 @@ export function ContributeDialog({
                         <span>{t`Nam`}</span>
                       </label>
                       <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <input
+                        <CheckControl
                           type="radio"
                           name="add_gender"
                           checked={addGender === "F"}
@@ -508,11 +507,10 @@ export function ContributeDialog({
                         <span>{t`Nữ`}</span>
                       </label>
                       <label className="inline-flex items-center gap-2 cursor-pointer ml-auto">
-                        <input
+                        <CheckControl
                           type="checkbox"
                           checked={!addIsLiving}
                           onChange={(e) => setAddIsLiving(!e.target.checked)}
-                          className="h-4 w-4 accent-primary"
                         />
                         <span>{t`Đã mất`}</span>
                       </label>
@@ -543,7 +541,6 @@ export function ContributeDialog({
                         value={addBio}
                         onChange={(e) => setAddBio(e.target.value)}
                         rows={3}
-                        className="text-sm"
                       />
                     </Field>
                   </>
@@ -589,7 +586,6 @@ export function ContributeDialog({
                     onChange={(e) => setSubmitterNote(e.target.value)}
                     rows={2}
                     placeholder={t`Tôi có giấy chứng tử, hoặc bố tôi kể lại…`}
-                    className="text-sm"
                   />
                 </Field>
               </div>

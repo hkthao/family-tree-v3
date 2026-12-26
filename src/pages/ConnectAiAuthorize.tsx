@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -295,10 +296,10 @@ export default function ConnectAiAuthorize() {
                             : "hover:bg-muted/40",
                         )}
                       >
-                        <input
+                        <CheckControl
                           type="radio"
                           name="scope"
-                          className="mt-1"
+                          className="mt-0.5"
                           checked={scope === s}
                           onChange={() => setScope(s)}
                         />

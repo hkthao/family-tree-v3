@@ -184,7 +184,7 @@ export default function Heritage() {
               onChange={(e) => patchAndResetPage({ loai: e.target.value })}
               aria-label={t`Lọc theo loại`}
               icon={<IconTag />}
-              className="h-11 w-full text-base"
+              className="w-full"
             >
               <option value="">{t`Mọi loại`}</option>
               {CATEGORIES.map((c) => (

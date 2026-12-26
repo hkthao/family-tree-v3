@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { CheckControl } from "@/components/ui/check-control";
 import { RichSelect } from "@/components/ui/rich-select";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,10 @@ import { formatLunarDate, solarStringToLunar } from "@/lib/lunarDate";
 import { dateFromParts, formatPartialDate } from "@/lib/partialDate";
 
 import { t } from "@lingui/core/macro";
+
+const DATE_PART =
+  "h-[32px] rounded-none border-0 bg-transparent px-0 text-center text-[20px] font-semibold lg:h-[32px] lg:text-[20px]";
+
 interface Props {
   /** Visible legend, e.g. "Ngày sinh". */
   label: string;
@@ -135,8 +140,8 @@ export function CalendarDateInput({
   const showCanChi = !hideHelp && (canChiUiOpen || !!canChi);
 
   return (
-    <div role="group" aria-labelledby={legendId} className="space-y-2">
-      <span id={legendId} className="block text-base font-medium">
+    <div role="group" aria-labelledby={legendId} className="min-w-0 space-y-1.5">
+      <span id={legendId} className="block px-1 text-[15px] font-bold">
         {label}
       </span>
       {!hideHelp && (
@@ -166,13 +171,12 @@ export function CalendarDateInput({
               key={mode}
               className="flex min-h-10 cursor-pointer items-center gap-2.5"
             >
-              <input
+              <CheckControl
                 type="radio"
                 name={`${idPrefix}-calendar`}
                 value={mode}
                 checked={(isLunar ? "lunar" : "solar") === mode}
                 onChange={() => setMode(mode)}
-                className="h-5 w-5 accent-primary"
               />
               <span>{text}</span>
             </label>
@@ -181,9 +185,9 @@ export function CalendarDateInput({
       )}
 
       {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="grid grid-cols-3 gap-2">
-        <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-day`} className="text-sm">
+      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] rounded-[16px] bg-card [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
+        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
+          <Label htmlFor={`${idPrefix}-day`} className="text-xs font-normal text-muted-foreground">
             {t`Ngày`}
           </Label>
           <NumericInput
@@ -197,12 +201,13 @@ export function CalendarDateInput({
             }
             min={1}
             max={isLunar ? 30 : 31}
+            className={DATE_PART}
             placeholder="—"
           />
         </div>
         {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
-        <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-month`} className="text-sm">
+        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
+          <Label htmlFor={`${idPrefix}-month`} className="text-xs font-normal text-muted-foreground">
             {t`Tháng`}
           </Label>
           <NumericInput
@@ -216,12 +221,13 @@ export function CalendarDateInput({
             }
             min={1}
             max={12}
+            className={DATE_PART}
             placeholder="—"
           />
         </div>
         {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
-        <div className="space-y-1">
-          <Label htmlFor={`${idPrefix}-year`} className="text-sm">
+        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
+          <Label htmlFor={`${idPrefix}-year`} className="text-xs font-normal text-muted-foreground">
             {t`Năm`}
           </Label>
           <NumericInput
@@ -236,6 +242,7 @@ export function CalendarDateInput({
             }
             min={1}
             max={9999}
+            className={DATE_PART}
             placeholder="vd 1980"
           />
         </div>
@@ -245,11 +252,10 @@ export function CalendarDateInput({
       <div className="flex flex-col items-start gap-y-1">
         {isLunar && (
           <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
-            <input
+            <CheckControl
               type="checkbox"
               checked={value.isLeap}
               onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
-              className="h-5 w-5 shrink-0 accent-primary"
             />
             <span>{t`Tháng nhuận`}</span>
           </label>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { lazyAs } from "@/lib/i18n/lazy";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -334,7 +335,7 @@ export default function MapStats() {
                   setLayer(e.target.value as MapLayer);
                   setSelected(null);
                 }}
-                className="h-10 text-sm font-normal"
+                className="font-normal"
               >
                 {layers.map((l) => (
                   <option key={l} value={l}>
@@ -345,11 +346,10 @@ export default function MapStats() {
             </label>
             {layer === "people" && (
               <label className="flex min-h-11 items-center gap-2 text-sm">
-                <input
+                <CheckControl
                   type="checkbox"
                   checked={!includeDeceased}
                   onChange={(e) => setIncludeDeceased(!e.target.checked)}
-                  className="h-4 w-4 accent-primary"
                 />
                 {t`Loại trừ người đã mất`}
               </label>

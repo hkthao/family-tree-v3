@@ -903,3 +903,81 @@ div[data-color-mode] .w-md-editor {
   select,
   textarea { font-size: max(16px, 1em); }
 }
+
+@layer components {
+/* OTich: giữ input gốc để bàn phím, nhóm radio và form hoạt động như trước. */
+.check-control {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  margin: 0;
+  border: 2px solid hsl(var(--muted-foreground));
+  border-radius: 6px;
+  background: hsl(var(--background));
+  color: hsl(var(--primary-foreground));
+  cursor: inherit;
+}
+.check-control[type="radio"] { border-radius: 50%; }
+.check-control:checked {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+}
+.check-control:checked::before { content: ""; }
+.check-control[type="checkbox"]:checked::before {
+  width: 12px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.check-control[type="radio"]:checked::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.check-control:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.check-control:disabled { opacity: .55; cursor: not-allowed; }
+@media (forced-colors: active) {
+  .check-control { appearance: auto; }
+  .check-control:checked::before { content: none; }
+}
+}
+
+@media (hover: hover) {
+  .select-row:has(:is(select, button):enabled):hover {
+    border-color: hsl(var(--muted-foreground) / .6);
+  }
+}
+.select-row:has(:is(select:focus, button:focus-visible)) {
+  border-color: hsl(var(--primary));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary));
+}
+.read-view .select-row {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.read-view .select-row :is(select, button) { text-align: left; }
+
+.check-row { position: relative; }
+.check-row + .check-row:not(:where(.border))::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 52px;
+  border-top: .5px solid var(--ke);
+}
+.check-row:has(.check-control:disabled) { cursor: not-allowed; }
+.check-row:has(.check-control:disabled) > span { opacity: .55; }
+@media (hover: hover) {
+  .check-row:has(.check-control:enabled):hover { background: var(--soft); }
+}
+.read-view .date-parts { background: transparent; }

@@ -344,7 +344,6 @@ export function TreeFolderView({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t`Tìm người theo tên…`}
-                  className="pr-[6.25rem] text-sm"
                   rightSlot={
                     <div className="flex items-center">
                       {!searching &&

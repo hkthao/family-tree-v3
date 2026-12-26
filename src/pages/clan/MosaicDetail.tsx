@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { OptionSelect } from "@/components/ui/select";
 import { useState } from "react";
@@ -727,11 +728,11 @@ function EditMosaicForm({
         />
       </div>
       <label className="flex items-start gap-3">
-        <input
+        <CheckControl
           type="checkbox"
           checked={onDash}
           onChange={(e) => setOnDash(e.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-primary"
+          className="mt-0.5"
         />
         <span>
           <span className="font-medium">{t`Hiển thị ở màn Tổng quan`}</span>

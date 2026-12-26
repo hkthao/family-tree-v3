@@ -189,7 +189,7 @@ export default function HonorBook() {
             }}
             aria-label={t`Lọc theo loại`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="">{t`Mọi loại`}</option>
             {CATEGORIES.map((c) => (

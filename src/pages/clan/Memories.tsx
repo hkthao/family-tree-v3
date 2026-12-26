@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -292,7 +293,7 @@ export default function Memories() {
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
             aria-label={t`Lọc theo trạng thái`}
             icon={<IconTag />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="all">{t`Mọi trạng thái`}</option>
             <option value="pending">{t`Chờ duyệt`}</option>
@@ -304,7 +305,7 @@ export default function Memories() {
             onChange={(e) => setKind(e.target.value as KindFilter)}
             aria-label={t`Lọc theo loại`}
             icon={<IconBook />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="all">{t`Mọi loại`}</option>
             <option value="story">{t`Câu chuyện`}</option>
@@ -318,7 +319,7 @@ export default function Memories() {
             onChange={(e) => setSource(e.target.value as SourceFilter)}
             aria-label={t`Lọc theo người đóng góp`}
             icon={<IconUser />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="all">{t`Mọi người đóng góp`}</option>
             <option value="member">{t`Thành viên`}</option>
@@ -329,7 +330,7 @@ export default function Memories() {
             onChange={(e) => setApplied(e.target.value as "all" | "yes" | "no")}
             aria-label={t`Lọc theo đã đưa vào gia phả`}
             icon={<IconBook />}
-            className="h-11 w-full text-base"
+            className="w-full"
           >
             <option value="all">{t`Đã / chưa đưa vào gia phả`}</option>
             <option value="no">{t`Chưa đưa vào gia phả`}</option>
@@ -995,10 +996,10 @@ function ModerationPanel({
               key={o.v}
               className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${value === o.v ? "border-primary bg-primary/5" : ""}`}
             >
-              <input
+              <CheckControl
                 type="radio"
                 name="memory-moderation"
-                className="mt-1 h-4 w-4 accent-primary"
+                className="mt-0.5"
                 checked={value === o.v}
                 onChange={() => setChoice(o.v)}
               />

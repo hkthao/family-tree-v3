@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -136,7 +137,7 @@ export default function DanhMucDiaGioiPage() {
                 icon={<IconMapPin />}
                 value={region}
                 onChange={(e) => setRegion(e.target.value as VnRegion | "")}
-                className="h-11 w-full text-base"
+                className="w-full"
               >
                 <option value="">{t`Mọi vùng`}</option>
                 {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
@@ -168,7 +169,7 @@ export default function DanhMucDiaGioiPage() {
                 icon={<IconTag />}
                 value={kind}
                 onChange={(e) => setKind(e.target.value as VnWardKind | "")}
-                className="h-11 w-full text-base"
+                className="w-full"
               >
                 <option value="">{t`Xã, phường, đặc khu`}</option>
                 {(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => (
@@ -216,11 +217,10 @@ function DivisionRow({
   return (
     <li className="relative flex items-start gap-2">
       <label className="cursor-pointer pl-3 pt-4">
-        <input
+        <CheckControl
           type="checkbox"
           checked={selected}
           onChange={onToggleSelect}
-          className="h-4 w-4 accent-primary"
           aria-label={t`Chọn ${title}`}
         />
       </label>
@@ -253,11 +253,10 @@ function SelectPageRow({
   return (
     <li className="flex items-center gap-x-3 bg-muted/30 px-3 py-2">
       <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-        <input
+        <CheckControl
           type="checkbox"
           checked={allSelected}
           onChange={(e) => onToggle(e.target.checked)}
-          className="h-4 w-4 accent-primary"
         />
         {t`Chọn cả trang này (${count})`}
       </label>

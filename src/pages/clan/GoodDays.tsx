@@ -462,7 +462,7 @@ export default function GoodDays() {
           </div>
 
           {range === "custom" && (
-            <div className="flex items-center gap-2 rounded-lg border bg-muted/20 p-3 text-sm">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:flex">
               <span className="shrink-0 text-muted-foreground">{t`Từ`}</span>
               <div className="min-w-0 flex-1">
                 <DatePicker
@@ -597,7 +597,7 @@ function MonthCalendar({
             icon={<IconCalendar />}
             value={m}
             onChange={(e) => setCursor({ y, m: Number(e.target.value) })}
-            className="h-9 w-full pr-1 text-sm"
+            className="w-full"
           >
             {Array.from({ length: 12 }, (_, i) => i).map((i) => (
               <option key={i} value={i}>
@@ -611,7 +611,7 @@ function MonthCalendar({
             aria-label={t`Chọn năm`}
             value={y}
             onChange={(e) => setCursor({ y: Number(e.target.value), m })}
-            className="h-9 w-full pr-1 text-sm"
+            className="w-full"
           >
             {Array.from({ length: 181 }, (_, i) => 1920 + i).map((yy) => (
               <option key={yy} value={yy}>

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { EmptyTreeActions } from "@/components/EmptyTreeActions";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
@@ -2817,7 +2818,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 onChange={(e) => setBanner(e.target.value as BookBannerId | "")}
                 icon={<IconGrid />}
                 aria-label={t`Hoành phi trang bìa`}
-                className="h-9 text-sm"
               >
                 <option value="">{t`Không có`}</option>
                 {Object.entries(BOOK_BANNERS).map(([id, b]) => (
@@ -2858,7 +2858,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 onChange={(e) => setBorder(e.target.value as "vine" | "fret")}
                 icon={<IconGrid />}
                 aria-label={t`Khung viền trang`}
-                className="h-9 text-sm"
               >
                 <option value="vine">{t`Hoa dây (mặc định)`}</option>
                 <option value="fret">{t`Hồi văn`}</option>
@@ -2875,7 +2874,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 }
                 icon={<IconGrid />}
                 aria-label={t`Hình nền mờ của sổ`}
-                className="h-9 text-sm"
               >
                 <option value="">{t`Không có`}</option>
                 {Object.entries(BOOK_WATERMARKS).map(([id, w]) => (
@@ -2903,7 +2901,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 onChange={(e) => setSinglePage(e.target.value === "single")}
                 icon={<IconGrid />}
                 aria-label={t`Cách trình bày sơ đồ cây`}
-                className="h-9 text-sm"
               >
                 <option value="paged">{t`Mọi trang khổ A4, để in thành sách (mặc định)`}</option>
                 <option value="single">{t`Một trang lớn chứa cả cây`}</option>
@@ -2919,7 +2916,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                   onChange={(e) => setPerPage(Number(e.target.value))}
                   icon={<IconGrid />}
                   aria-label={t`Số người mỗi trang sơ đồ`}
-                  className="h-9 text-sm"
                 >
                   {EXPORT_DENSITY.map((o) => (
                     <option key={o.v} value={o.v}>
@@ -2930,9 +2926,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </ExportField>
             )}
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={folderTree}
                 onChange={(e) => setFolderTree(e.target.checked)}
               />
@@ -2947,9 +2943,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </span>
             </label>
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={treeUnlinked}
                 onChange={(e) => setTreeUnlinked(e.target.checked)}
               />
@@ -2980,7 +2976,6 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 onChange={(e) =>
                   setDirectoryOrder(e.target.value as typeof directoryOrder)
                 }
-                className="h-9 text-sm"
               >
                 <option value="generation">{t`Theo đời (hợp dựng)`}</option>
                 <option value="branch">{t`Theo chi (đơn dựng)`}</option>
@@ -2988,9 +2983,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </Select>
             </ExportField>
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={inLaws}
                 onChange={(e) => setInLaws(e.target.checked)}
               />
@@ -3005,9 +3000,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </span>
             </label>
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={timeline}
                 onChange={(e) => setTimeline(e.target.checked)}
               />
@@ -3022,9 +3017,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </span>
             </label>
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={stats}
                 onChange={(e) => setStats(e.target.checked)}
               />
@@ -3039,9 +3034,9 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               </span>
             </label>
             <label className="flex items-start gap-2 pt-1 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                className="mt-0.5"
                 checked={mapPage}
                 onChange={(e) => setMapPage(e.target.checked)}
               />

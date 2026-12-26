@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -470,9 +471,9 @@ export function MemoryForm(props: Props) {
         mediaSource === "file" &&
         !isGuest && (
           <label className="flex cursor-pointer items-start gap-2 text-sm">
-            <input
+            <CheckControl
               type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
+              className="mt-0.5"
               checked={identify}
               onChange={(e) => setIdentify(e.target.checked)}
             />
@@ -497,9 +498,8 @@ export function MemoryForm(props: Props) {
             />
           </div>
           <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-            <input
+            <CheckControl
               type="checkbox"
-              className="h-4 w-4 accent-primary"
               checked={fDeceased}
               onChange={(e) => setFDeceased(e.target.checked)}
             />
@@ -735,9 +735,9 @@ export function MemoryForm(props: Props) {
         <div className="space-y-2 text-sm">
           {!isGuest && (
             <label className="flex cursor-pointer items-start gap-2">
-              <input
+              <CheckControl
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 accent-primary"
+                className="mt-0.5"
                 checked={showOnShare}
                 onChange={(e) => setShowOnShare(e.target.checked)}
               />
@@ -745,9 +745,9 @@ export function MemoryForm(props: Props) {
             </label>
           )}
           <label className="flex cursor-pointer items-start gap-2">
-            <input
+            <CheckControl
               type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-primary"
+              className="mt-0.5"
               checked={allowAi}
               onChange={(e) => setAllowAi(e.target.checked)}
             />

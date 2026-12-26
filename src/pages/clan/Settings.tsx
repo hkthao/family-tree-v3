@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
@@ -260,12 +261,12 @@ function FeaturesCard({
               key={f.key}
               className="flex items-start gap-3 cursor-pointer"
             >
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={on}
                 onChange={(e) => toggle(f.key, e.target.checked)}
                 disabled={m.isPending}
-                className="mt-1 h-5 w-5 accent-primary shrink-0"
+                className="mt-0.5"
               />
               <div>
                 <p className="font-medium">{f.label}</p>

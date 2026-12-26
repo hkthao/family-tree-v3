@@ -113,7 +113,6 @@ export function BookMetaFields({
           <Input
             id={`${idPrefix}-${f.key}`}
             icon={FIELD_ICON[f.key]}
-            className="h-10"
             maxLength={f.max}
             disabled={disabled}
             placeholder={f.placeholder}

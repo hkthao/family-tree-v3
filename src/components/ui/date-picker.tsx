@@ -137,7 +137,7 @@ export function DatePicker({
         maxLength={10}
         disabled={disabled}
         aria-invalid={invalid || undefined}
-        className={cn(invalid && "border-destructive", className)}
+        className={cn("h-[48px] rounded-[16px] text-[16px] lg:h-[48px]", invalid && "border-destructive", className)}
         placeholder={placeholder}
         value={text}
         onChange={(e) => type(e.target.value)}
@@ -158,14 +158,14 @@ export function DatePicker({
         <div
           role="dialog"
           aria-label={t`Chọn ngày`}
-          className="absolute left-0 z-30 mt-1 w-80 max-w-full rounded-md border bg-popover p-3 text-popover-foreground shadow-lg"
+          className="absolute left-0 z-30 mt-1 w-80 max-w-full rounded-[16px] border bg-card p-[8px] text-popover-foreground shadow-lg"
         >
-          <div className="mb-2 flex items-center gap-1">
+          <div className="mb-1 grid grid-cols-[32px_minmax(0,1.3fr)_minmax(0,1fr)_32px] items-center gap-1">
             <button
               type="button"
               aria-label={t`Tháng trước`}
               onClick={() => shift(-1)}
-              className="inline-flex h-10 w-8 shrink-0 items-center justify-center rounded-md hover:bg-muted"
+              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-soft"
             >
               ‹
             </button>
@@ -201,7 +201,7 @@ export function DatePicker({
               type="button"
               aria-label={t`Tháng sau`}
               onClick={() => shift(1)}
-              className="inline-flex h-10 w-8 shrink-0 items-center justify-center rounded-md hover:bg-muted"
+              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-soft"
             >
               ›
             </button>
@@ -226,9 +226,9 @@ export function DatePicker({
                   aria-pressed={selected}
                   onClick={() => pick(c.iso)}
                   className={cn(
-                    "h-10 rounded-md text-base",
+                    "h-[36px] rounded-full text-[16px]",
                     selected
-                      ? "bg-primary font-semibold text-primary-foreground"
+                      ? "bg-primary font-bold text-primary-foreground"
                       : "hover:bg-muted",
                     !selected && c.outside && "text-muted-foreground/50",
                     isToday && !selected && "ring-1 ring-primary",
@@ -243,7 +243,7 @@ export function DatePicker({
           <div className="mt-2 flex items-center justify-between border-t pt-2 text-sm">
             <button
               type="button"
-              className="rounded-md px-2 py-1.5 text-primary hover:bg-muted disabled:opacity-40"
+              className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-soft disabled:opacity-40"
               disabled={!inRange(todayIso())}
               onClick={() => pick(todayIso())}
             >
@@ -252,7 +252,7 @@ export function DatePicker({
             {value && (
               <button
                 type="button"
-                className="rounded-md px-2 py-1.5 text-muted-foreground hover:bg-muted"
+                className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-soft"
                 onClick={() => {
                   setText("");
                   onChange("");

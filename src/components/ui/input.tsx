@@ -1,6 +1,7 @@
 import * as React from "react";
 
-import { splitFieldClasses } from "@/components/ui/field-layout";
+import { FieldIcon } from "@/components/ui/field-decoration";
+import { fieldInteraction, fieldPlaceholder, fieldSurface, splitFieldClasses } from "@/components/ui/field-layout";
 import { cn } from "@/lib/utils";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -12,7 +13,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
    * từng chỗ — 134 ô nhập trong repo mà mỗi chỗ tự dựng thì kiểu gì
    * cũng lệch nhau.
    *
-   * Không cần đặt kích thước: component tự ép về h-4 w-4.
+   * Không cần đặt kích thước: component tự ép về 20 px.
    */
   icon?: React.ReactNode;
   /**
@@ -36,11 +37,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          "flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-          // Chừa chỗ cho icon. Không dùng padding trái mặc định vì ô
-          // không có icon vẫn phải canh như cũ.
-          icon && "pl-10",
-          action && "pr-12",
+          fieldSurface,
+          fieldInteraction,
+          fieldPlaceholder,
+          "h-[48px] w-full min-w-0 px-[14px] text-[18px] font-normal lg:h-[44px] lg:text-base file:border-0 file:bg-transparent file:text-sm file:font-medium",
+          icon && "pl-[44px]",
+          action && "pr-[48px]",
           fieldCls,
         )}
         ref={ref}
@@ -57,14 +59,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       // trôi ra xa ô.
       <div className={cn("relative w-full", split.wrapper)}>
         {icon && (
-          <span
-            // pointer-events-none: bấm vào icon phải focus vào ô, chứ
-            // không nuốt cú chạm — trên điện thoại rất dễ chạm trúng.
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground [&>svg]:h-4 [&>svg]:w-4"
-            aria-hidden="true"
-          >
+          <FieldIcon className="absolute left-[14px] top-1/2 -translate-y-1/2 text-foreground">
             {icon}
-          </span>
+          </FieldIcon>
         )}
         {field}
         {action && (

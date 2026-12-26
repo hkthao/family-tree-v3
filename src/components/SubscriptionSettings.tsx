@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -233,7 +234,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
               key={opt.value}
               className="flex items-center gap-2 cursor-pointer text-sm"
             >
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={types.includes(opt.value)}
                 onChange={(e) =>
@@ -243,7 +244,6 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
                       : prev.filter((t) => t !== opt.value),
                   )
                 }
-                className="h-5 w-5 accent-primary shrink-0"
               />
               {opt.label}
             </label>
@@ -259,7 +259,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
               key={opt.value}
               className="flex items-center gap-2 cursor-pointer text-sm"
             >
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={leadDays.includes(opt.value)}
                 onChange={(e) =>
@@ -269,7 +269,6 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
                       : prev.filter((d) => d !== opt.value),
                   )
                 }
-                className="h-5 w-5 accent-primary shrink-0"
               />
               {opt.label}
             </label>
@@ -281,7 +280,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         <legend className="text-sm font-medium">{t`Kênh nhận`}</legend>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input
+            <CheckControl
               type="checkbox"
               checked={channels.includes("email")}
               onChange={(e) =>
@@ -291,7 +290,6 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
                     : prev.filter((c) => c !== "email"),
                 )
               }
-              className="h-5 w-5 accent-primary shrink-0"
             />
             Email
           </label>
@@ -299,11 +297,10 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
             className="flex items-center gap-2 cursor-not-allowed text-sm text-muted-foreground"
             title={t`SMS sẽ thêm sau`}
           >
-            <input
+            <CheckControl
               type="checkbox"
               disabled
               checked={false}
-              className="h-5 w-5 shrink-0"
             />
             {t`SMS (sắp có)`}
           </label>

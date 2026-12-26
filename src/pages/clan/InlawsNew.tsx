@@ -840,7 +840,7 @@ function CreatedTokenView({
           readOnly
           icon={<IconLink />}
           value={confirmUrl}
-          className="font-mono text-xs"
+          className="font-mono"
           onFocus={(e) => e.currentTarget.select()}
           action={
             <span className="flex items-center">

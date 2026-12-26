@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -125,10 +126,10 @@ export function ApplyMemoryPanel({
                 key={o.v}
                 className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${target === o.v ? "border-primary bg-primary/5" : ""}`}
               >
-                <input
+                <CheckControl
                   type="radio"
                   name="apply-target"
-                  className="mt-1 h-4 w-4 accent-primary"
+                  className="mt-0.5"
                   checked={target === o.v}
                   onChange={() => setTarget(o.v)}
                 />

@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Navigate } from "react-router-dom";
@@ -219,7 +220,6 @@ export default function QrExport() {
               onChange={(e) => setGenMin(e.target.value)}
               placeholder={t`Đời từ`}
               aria-label={t`Đời từ`}
-              className="h-11 text-base"
             />
             <Input
               type="number"
@@ -230,15 +230,13 @@ export default function QrExport() {
               onChange={(e) => setGenMax(e.target.value)}
               placeholder={t`Đời đến`}
               aria-label={t`Đời đến`}
-              className="h-11 text-base"
             />
           </div>
           <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-base">
-            <input
+            <CheckControl
               type="checkbox"
               checked={deceasedOnly}
               onChange={(e) => setDeceasedOnly(e.target.checked)}
-              className="h-5 w-5 shrink-0 accent-primary"
             />
             {t`Chỉ người đã mất`}
           </label>
@@ -300,11 +298,10 @@ export default function QrExport() {
           {/* Hàng chọn gọn như Danh bạ: ô "Chọn tất cả (N)" + nút Xuất PDF ở cùng dòng đầu danh sách. */}
           <li className="flex items-center gap-3 bg-muted/30 px-3 py-1.5">
             <label className="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm">
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={allSelectedOnPage}
                 onChange={toggleAll}
-                className="h-4 w-4 accent-primary"
               />
               <span className="truncate">
                 {selected.size > 0
@@ -388,11 +385,10 @@ function PersonRow({
           checked ? "bg-primary/5" : "hover:bg-muted/30"
         }`}
       >
-        <input
+        <CheckControl
           type="checkbox"
           checked={checked}
           onChange={onToggle}
-          className="h-4 w-4 accent-primary"
         />
         <div className="min-w-0 flex-1">
           <p className="font-medium truncate">{p.full_name}</p>

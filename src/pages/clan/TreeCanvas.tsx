@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type Konva from "konva";
@@ -2350,7 +2351,7 @@ export default function TreeCanvas() {
             </Select>
           </label>
           <label className="flex items-center gap-2 text-sm">
-            <input
+            <CheckControl
               type="checkbox"
               checked={layout.autoEdges}
               onChange={(e) => setOpt("autoEdges", e.target.checked)}

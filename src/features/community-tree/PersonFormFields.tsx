@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { i18n } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
 import { msg, t } from "@lingui/core/macro";
@@ -127,7 +128,7 @@ export function PersonFormFields({
 
           {!readOnly && (
             <label className="flex cursor-pointer items-start gap-3">
-              <input
+              <CheckControl
                 type="checkbox"
                 checked={unknown}
                 onChange={(e) =>
@@ -145,7 +146,7 @@ export function PersonFormFields({
                       : { name: "" },
                   )
                 }
-                className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                className="mt-0.5"
               />
               <span>
                 <span className="font-medium"><Trans>Chưa rõ</Trans></span>

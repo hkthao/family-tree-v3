@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -262,9 +263,9 @@ export function RelationsContent({
                 </Trans>
               </p>
               <label className="flex items-start gap-2 text-sm">
-                <input
+                <CheckControl
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 accent-primary"
+                  className="mt-0.5"
                   checked={ancOn}
                   onChange={(e) => setAncOn(e.target.checked)}
                 />
@@ -286,7 +287,6 @@ export function RelationsContent({
                     value={ancGens}
                     onChange={(e) => setAncGens(Number(e.target.value))}
                     icon={<IconLayers />}
-                    className="h-9 text-sm"
                   >
                     {fanGenChoices("ancestors").map((g) => (
                       <option key={g} value={g}>
@@ -297,9 +297,9 @@ export function RelationsContent({
                 </div>
               )}
               <label className="flex items-start gap-2 text-sm">
-                <input
+                <CheckControl
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 accent-primary"
+                  className="mt-0.5"
                   checked={descOn}
                   onChange={(e) => setDescOn(e.target.checked)}
                 />
@@ -322,7 +322,6 @@ export function RelationsContent({
                     value={descGens}
                     onChange={(e) => setDescGens(Number(e.target.value))}
                     icon={<IconLayers />}
-                    className="h-9 text-sm"
                   >
                     {fanGenChoices("descendants").map((g) => (
                       <option key={g} value={g}>

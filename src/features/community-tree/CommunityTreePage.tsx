@@ -494,7 +494,6 @@ export default function CommunityTreePage() {
       }
       value={q}
       onChange={(e) => patch({ q: e.target.value, trang: null })}
-      className={view === "cay" && hasCenter && !q ? "pr-28" : "pr-[4.75rem]"}
       rightSlot={
         <span className="flex items-center gap-0.5">
           {view === "cay" && hasCenter && !q && (

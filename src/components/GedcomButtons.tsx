@@ -1,3 +1,4 @@
+import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -110,7 +111,7 @@ export function GedcomButtons({ clan }: Props) {
         </Button>
       </div>
       <label className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
-        <input
+        <CheckControl
           type="checkbox"
           checked={hideLiving}
           onChange={(e) => setHideLiving(e.target.checked)}
