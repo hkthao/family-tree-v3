@@ -37,7 +37,7 @@ export function ViewEditActions({
     return canEdit ? (
       <FormActions>
         <Button type="button" onClick={onEdit}>
-          <IconPencil className="mr-1.5 h-4 w-4" />
+          <IconPencil className="size-[20px]" />
           {t`Sửa`}
         </Button>
       </FormActions>
@@ -53,7 +53,7 @@ export function ViewEditActions({
           onClick={onDelete}
           disabled={deleteDisabled}
         >
-          <IconTrash className="mr-1.5 h-4 w-4" />
+          <IconTrash className="size-[20px]" />
           {t`Xoá`}
         </Button>
       )}
@@ -61,7 +61,7 @@ export function ViewEditActions({
         {t`Hủy`}
       </Button>
       <Button type="submit" disabled={saving || !canSave}>
-        <IconCheck className="mr-1.5 h-4 w-4" />
+        <IconCheck className="size-[20px]" />
         {saving ? t`Đang lưu…` : saveLabel}
       </Button>
     </FormActions>

@@ -18,13 +18,13 @@ export function RefreshIconButton({
 }) {
   return (
     <Button
-      size="sm"
+      size="icon-sm"
       variant="outline"
       onClick={onClick}
       disabled={busy}
       aria-label={t`Tải lại`}
       title={busy ? t`Đang tải…` : t`Tải lại dữ liệu mới nhất`}
-      className={compact ? "h-8 w-8 shrink-0 border-0 bg-transparent p-0 hover:bg-muted" : "h-9 w-9 p-0 shrink-0"}
+      className={compact ? "relative size-[32px] border-0 bg-transparent after:absolute after:-inset-[6px] hover:bg-muted lg:size-[32px]" : undefined}
     >
       <IconRefresh className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} />
     </Button>

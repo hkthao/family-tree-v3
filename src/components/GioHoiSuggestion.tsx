@@ -88,7 +88,7 @@ export function GioHoiSuggestion({
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button
-          className="h-auto min-h-9 max-w-full whitespace-normal py-2 text-left"
+          className="text-left"
           type="button"
           size="sm"
           variant="outline"

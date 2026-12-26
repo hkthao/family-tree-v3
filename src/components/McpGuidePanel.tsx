@@ -24,7 +24,7 @@ function Code({ text }: { text: string }) {
         type="button"
         size="icon"
         variant="ghost"
-        className="absolute right-0.5 top-0.5 h-11 w-11"
+        className="absolute right-0.5 top-0.5"
         aria-label={t`Chép`}
         onClick={async () => {
           try {

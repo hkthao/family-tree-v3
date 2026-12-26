@@ -26,7 +26,7 @@ export function MemoryRoomCtaButton({
       asChild
       variant="outline"
       size="sm"
-      className={`h-10 px-2.5 sm:px-3 ${className ?? ""}`}
+      className={className}
     >
       <Link to={`/clans/${clanId}/memory-room`} title={t`Phòng ký ức (ảnh 3D)`}>
         <IconCamera className="h-4 w-4 sm:mr-1.5" />

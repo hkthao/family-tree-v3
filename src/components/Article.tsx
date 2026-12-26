@@ -264,7 +264,7 @@ export function ArticleFooter({ children }: { children: ReactNode }) {
 
 /**
  * Thanh nút thao tác của bài trên TRANG đầy đủ (không phải ngăn kéo — ngăn kéo dùng DrawerViewActions): dính đáy
- * màn hình, ngay trên thanh tab (`--tabbar-h`), các nút chia đều một hàng; không đủ chỗ thì cuộn ngang. Thứ tự: phá huỷ → phụ → chính (ngoài cùng
+ * màn hình, ngay trên thanh tab (`--tabbar-h`), các nút xuống hàng khi thiếu chỗ. Thứ tự: phá huỷ → phụ → chính (ngoài cùng
  * phải). `safeArea` cho trang không có thanh tab (Sổ tay) để chừa thanh home của iPhone.
  */
 export function ArticleActionBar({
@@ -276,7 +276,7 @@ export function ArticleActionBar({
 }) {
   return (
     <div
-      className={`sticky bottom-[var(--tabbar-h,0px)] z-20 -mx-4 mt-6 flex gap-2 border-t bg-background/95 px-4 pt-3 backdrop-blur overflow-x-auto [&>*>svg]:!mr-0 [&>*]:h-10 [&>*]:flex-[1_0_auto] [&>*]:gap-1.5 [&>*]:px-2.5 sm:mx-0 sm:justify-end sm:[&>*]:flex-none sm:[&>*]:px-4 ${
+      className={`sticky bottom-[var(--tabbar-h,0px)] z-20 -mx-4 mt-6 flex flex-wrap justify-end gap-2 border-t bg-background/95 px-4 pt-3 backdrop-blur [&>*]:flex-[1_0_auto] sm:mx-0 sm:[&>*]:flex-none ${
         safeArea ? "pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]" : "pb-3"
       }`}
     >

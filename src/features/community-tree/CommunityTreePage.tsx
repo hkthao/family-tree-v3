@@ -432,7 +432,7 @@ export default function CommunityTreePage() {
             />
             <Button
               variant="outline"
-              className="h-11 w-full justify-start"
+              className="w-full justify-start text-left"
               onClick={() =>
                 void run(markNotificationsRead, t`Đã đánh dấu đã đọc.`)
               }

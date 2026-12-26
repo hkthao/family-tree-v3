@@ -207,12 +207,13 @@ export function TodayHubCard({
             {relativeLabel(offset)}
           </h3>
         </button>
-        <div className="flex items-center justify-self-end">
+        {/* Màn hẹp: "Về hôm nay" nằm dưới nút thu gọn để không lấy chỗ của tiêu đề. */}
+        <div className="flex items-center justify-self-end max-sm:flex-col max-sm:items-end">
           {!isToday && (
             <button
               type="button"
               onClick={() => setOffset(0)}
-              className="shrink-0 whitespace-nowrap rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary hover:bg-primary/10"
+              className="min-h-[44px] shrink-0 whitespace-nowrap rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary hover:bg-primary/10"
             >
               {t`Về hôm nay`}
             </button>
@@ -220,7 +221,7 @@ export function TodayHubCard({
           <Button size="icon-sm"
             type="button"
             variant="ghost"
-            className="h-8 w-8 rounded-md text-base font-normal text-muted-foreground hover:bg-muted"
+            className="text-muted-foreground hover:bg-muted"
             onClick={toggleCollapsed}
             aria-label={collapsed ? t`Mở rộng lịch` : t`Thu gọn lịch`}
             aria-expanded={!collapsed}

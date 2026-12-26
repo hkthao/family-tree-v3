@@ -93,7 +93,7 @@ export function AccountPanel({
             <Button
               type="button"
               variant="outline"
-              className="h-11 w-full justify-start"
+              className="w-full justify-start text-left"
               onClick={onClaim}
             >
               <IconLock className="mr-1.5 h-4 w-4" />

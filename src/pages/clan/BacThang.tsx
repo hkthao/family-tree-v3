@@ -380,7 +380,7 @@ export function LadderView({
         <Button
           type="button"
           variant="outline"
-          className="hidden h-auto shrink-0 sm:inline-flex"
+          className="hidden shrink-0 sm:inline-flex"
           disabled={busy !== null}
           onClick={() => run("save")}
         >
@@ -390,7 +390,7 @@ export function LadderView({
         <Button
           type="button"
           variant="outline"
-          className="hidden h-auto shrink-0 sm:inline-flex"
+          className="hidden shrink-0 sm:inline-flex"
           disabled={busy !== null}
           onClick={() => run("share")}
         >

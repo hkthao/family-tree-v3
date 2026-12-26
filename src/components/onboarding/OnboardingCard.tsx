@@ -181,7 +181,7 @@ function OnboardingSession<Answer, Context>({
         variant="ghost"
         disabled={busy}
         onClick={onExit}
-        className="absolute right-2 top-2 h-11 gap-1 px-2 text-muted-foreground sm:right-3 sm:top-3"
+        className="absolute right-2 top-2 text-muted-foreground sm:right-3 sm:top-3"
       >
         <IconX className="size-4" aria-hidden="true" />
         <Trans>Thoát</Trans>
@@ -245,11 +245,11 @@ function OnboardingSession<Answer, Context>({
       </div>
 
       {/* Dính đáy màn hình (trên thanh tab) để nút đi tiếp luôn thấy được khi thẻ cao hơn điện thoại. */}
-      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-10 flex items-center gap-2 rounded-b-3xl border-t bg-card px-4 py-3 sm:px-8 sm:py-4">
+      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center gap-2 rounded-b-3xl border-t bg-card px-4 py-3 sm:px-8 sm:py-4">
         <Button
           type="button"
           variant="ghost"
-          className="mr-auto h-12 shrink-0 px-2 text-muted-foreground sm:h-11 sm:px-3"
+          className="mr-auto text-muted-foreground"
           disabled={busy}
           onClick={() => onSkip(step.id)}
         >
@@ -259,7 +259,7 @@ function OnboardingSession<Answer, Context>({
           <Button
             type="button"
             variant="outline"
-            className="h-12 shrink-0 px-3 sm:h-11 sm:px-4"
+            className="max-sm:min-w-[44px] max-sm:px-[12px]"
             disabled={busy}
             onClick={() => {
               setError(undefined);
@@ -274,7 +274,6 @@ function OnboardingSession<Answer, Context>({
         <Button
           type="button"
           className={cn(
-            "h-auto min-h-12 min-w-0 whitespace-normal px-4 text-base sm:min-h-11 sm:px-5",
             waitingLabel &&
               "border border-dashed border-input bg-transparent text-muted-foreground disabled:opacity-100",
           )}

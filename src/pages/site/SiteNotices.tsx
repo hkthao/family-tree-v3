@@ -72,7 +72,7 @@ export function SiteNotices() {
           <Button
             asChild
             size="sm"
-            className="h-auto max-w-full whitespace-normal px-3 py-2 text-center text-sm max-sm:w-full"
+            className="max-sm:w-full"
           >
             <Link
               to={`/login?next=${encodeURIComponent(`/clans/${data.clan_id}`)}`}

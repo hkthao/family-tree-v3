@@ -181,7 +181,7 @@ export function PersonViewPanel({
                 {!person.hidden && (
                   <Button
                     variant="outline"
-                    className="h-11 w-full justify-start"
+                    className="w-full justify-start text-left"
                     onClick={() => onReport(person)}
                   >
                     <IconAlertTriangle className="mr-1.5 h-4 w-4" />
@@ -191,7 +191,7 @@ export function PersonViewPanel({
                 {memberUp && !person.hidden && (
                   <Button
                     variant="outline"
-                    className="h-11 w-full justify-start"
+                    className="w-full justify-start text-left"
                     onClick={() => onLink(person)}
                   >
                     <IconTree className="mr-1.5 h-4 w-4" />
@@ -230,7 +230,7 @@ export function PersonViewPanel({
                 {trustedUp && (
                   <Button
                     variant="outline"
-                    className="h-11 w-full justify-start"
+                    className="w-full justify-start text-left"
                     onClick={() => onToggleLock(person)}
                   >
                     <IconLock className="mr-1.5 h-4 w-4" />
@@ -242,7 +242,7 @@ export function PersonViewPanel({
                 {mine && person.is_living && !livingFromClan && !person.claimed && (
                   <Button
                     variant="outline"
-                    className="h-11 w-full justify-start"
+                    className="w-full justify-start text-left"
                     onClick={() => onClaimCode(person)}
                   >
                     <IconLock className="mr-1.5 h-4 w-4" />
@@ -252,7 +252,7 @@ export function PersonViewPanel({
                 {mine && (
                   <Button
                     variant="outline"
-                    className="h-11 w-full justify-start"
+                    className="w-full justify-start text-left"
                     onClick={() => onOwnerHide(person)}
                   >
                     {person.hidden

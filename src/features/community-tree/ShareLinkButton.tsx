@@ -49,7 +49,7 @@ export function ShareLinkButton({
       variant="outline"
       className={
         wide
-          ? "h-11 flex-1"
+          ? "flex-auto"
           : compact
             ? "shrink-0 px-3 text-sm"
             : "shrink-0 px-3"

@@ -286,7 +286,7 @@ export default function KhoeCardEditor({
         type="button"
         variant="outline"
         size="sm"
-        className="flex-1 whitespace-nowrap px-3 text-sm"
+        className="w-max flex-auto"
         disabled={busy}
         onClick={() => void run("download")}
       >
@@ -298,7 +298,7 @@ export default function KhoeCardEditor({
           type="button"
           variant={canNativeShare ? "outline" : "default"}
           size="sm"
-          className="flex-1 whitespace-nowrap px-3 text-sm"
+          className="w-max flex-auto"
           disabled={busy}
           onClick={() => void run("link")}
         >
@@ -312,7 +312,7 @@ export default function KhoeCardEditor({
       <Button
         type="button"
         size="sm"
-        className="flex-1 whitespace-nowrap px-3 text-sm"
+        className="w-max flex-auto"
         disabled={busy}
         onClick={() => void run("share")}
       >

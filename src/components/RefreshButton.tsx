@@ -12,7 +12,7 @@ interface Props {
   cachedVersion: number | null;
   /**
    * Drop the "Cập nhật lúc HH:MM" status text + collapse the
-   * button to an icon-only h-10 square. The status moves into
+   * button to an icon-only square. The status moves into
    * the button's title attribute. Used inside dense toolbars
    * where the long form chews up a whole row on mobile.
    */
@@ -63,7 +63,7 @@ export function RefreshButton({
     return (
       <Button
         variant="outline"
-        className={cn("h-auto min-h-11 w-full justify-start py-2", className)}
+        className={cn("w-full justify-start text-left", className)}
         onClick={async () => setFlash(await refresh())}
         disabled={isChecking}
       >
@@ -85,8 +85,8 @@ export function RefreshButton({
     return (
       <Button
         variant="outline"
-        size="sm"
-        className={cn("h-10 w-10 p-0 shrink-0", className)}
+        size="icon-sm"
+        className={className}
         title={isChecking ? t`Đang kiểm tra…` : flashedStatus}
         aria-label={t`Làm mới`}
         onClick={async () => {
