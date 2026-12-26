@@ -2,10 +2,7 @@ import type { ReactNode } from "react";
 
 import { IconChevronRight } from "@/components/icons";
 
-/** Nhóm mục phụ cuối trang Dòng họ: hàng có ô biểu tượng, chữ, mũi tên; đường kẻ bắt đầu từ cột chữ. */
-export const CLAN_EXTRA_GROUP =
-  "overflow-hidden rounded-[18px] bg-card [&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:left-[60px] [&>*+*]:before:right-0 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
-
+/** Nhóm mục phụ cuối trang Dòng họ: hàng có ô biểu tượng, chữ, mũi tên; đặt trong `DividedList inset="icon"`. */
 export const CLAN_EXTRA_ROW = "flex min-h-[52px] w-full items-center px-4 text-left text-base hover:bg-soft";
 
 export function ClanExtraLabel({ icon, children, trailing }: { icon: ReactNode; children: ReactNode; trailing?: ReactNode }) {

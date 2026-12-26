@@ -23,7 +23,8 @@ import { ClanBadges } from "@/components/ClanBadges";
 import { ClanQualityTip } from "@/components/ClanQualityTip";
 import { RecordDates } from "@/components/RecordDates";
 import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
-import { CLAN_EXTRA_GROUP, CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
+import { DividedList } from "@/components/DividedList";
+import { CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
 import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -579,7 +580,7 @@ export default function Clans() {
         )}
 
         {/* Ba mục phụ gom cuối trang (bản vẽ: nhóm "Thêm"). */}
-        <nav className={CLAN_EXTRA_GROUP} aria-label={t`Thêm`}>
+        <DividedList as="nav" inset="icon" aria-label={t`Thêm`}>
           {tab === "mine" && <ClanQualityTip />}
           {DAI_GIA_PHA_OPEN && (
             <Link to="/dai-gia-pha" className={CLAN_EXTRA_ROW}>
@@ -596,7 +597,7 @@ export default function Clans() {
               ...(historicalQ.data?.length ? [{ id: "historical", label: t`Lịch sử` }] : []),
             ]}
           />
-        </nav>
+        </DividedList>
         <Fab
           to="/clans/new"
           panel={{ id: "clan-new" }}

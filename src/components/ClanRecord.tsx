@@ -1,22 +1,14 @@
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
+import { DividedList } from "@/components/DividedList";
 import { IconChevronRight } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 /** Khung danh sách dòng họ (bản vẽ ODongHo / OTheDongHo): danh sách = một thẻ chung có đường kẻ; lưới = từng thẻ. */
 export function ClanRecordList({ grid, children }: { grid: boolean; children: ReactNode }) {
-  return (
-    <ul
-      className={
-        grid
-          ? "grid grid-cols-3 gap-2.5"
-          : "overflow-hidden rounded-[18px] bg-card [&>li+li]:relative [&>li+li]:before:pointer-events-none [&>li+li]:before:absolute [&>li+li]:before:left-3.5 [&>li+li]:before:right-0 [&>li+li]:before:top-0 [&>li+li]:before:border-t-[0.5px] [&>li+li]:before:border-[color:var(--ke)] [&>li+li]:before:content-['']"
-      }
-    >
-      {children}
-    </ul>
-  );
+  if (grid) return <ul className="grid grid-cols-3 gap-2.5">{children}</ul>;
+  return <DividedList as="ul">{children}</DividedList>;
 }
 
 /** Một dòng họ: tên, mô tả một dòng, số liệu, liên kết, nhãn; mũi tên phải ở dạng danh sách. */

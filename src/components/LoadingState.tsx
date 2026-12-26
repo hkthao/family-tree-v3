@@ -21,15 +21,15 @@ export function LoadingState({ label, fullscreen, className }: LoadingProps) {
       aria-live="polite"
       className={cn(
         "flex items-center justify-center gap-3 text-muted-foreground",
-        fullscreen ? "min-h-dvh" : "py-10",
+        fullscreen ? "min-h-dvh" : "min-h-[118px]",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary"
+        className="h-5 w-5 shrink-0 motion-safe:animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary"
       />
-      <span className="text-sm">{label}</span>
+      <span className="text-[17px]">{label}</span>
     </div>
   );
 }
@@ -42,7 +42,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn("animate-pulse rounded-md bg-muted/60", className)}
+      className={cn("motion-safe:animate-pulse rounded-md bg-muted/60", className)}
     />
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { StateCard } from "@/components/StateCard";
 import { PanelLink } from "@/components/panel/PanelLink";
 import type { PanelId, PanelParams } from "@/components/panel/usePanel";
 import { Button } from "@/components/ui/button";
@@ -56,33 +57,21 @@ export function EmptyState({
   tertiary,
 }: Props) {
   return (
-    <div data-testid="empty-state" className="grid justify-items-center gap-2.5 rounded-[18px] bg-card px-4 py-6 text-center">
-      {icon && (
-        <div
-          aria-hidden="true"
-          className="grid size-14 place-items-center rounded-full bg-soft text-primary [&>svg]:size-[26px]"
-        >
-          {icon}
-        </div>
-      )}
-      <div className="space-y-2.5">
-        <h3 className="clan-name text-[21px] font-semibold text-primary">
-          {title}
-        </h3>
-        {description && (
-          <p className="mx-auto max-w-[480px] text-[17px] text-muted-foreground">
-            {description}
-          </p>
-        )}
-      </div>
-      {(primary || secondary || tertiary) && (
-        <div className="mt-1 flex flex-wrap justify-center gap-2 [&>*]:min-h-12 [&>*]:rounded-full">
-          {primary && renderAction(primary, "default")}
-          {secondary && renderAction(secondary, "outline")}
-          {tertiary && renderAction(tertiary, "outline")}
-        </div>
-      )}
-    </div>
+    <StateCard
+      data-testid="empty-state"
+      icon={icon}
+      title={title}
+      description={description}
+      actions={
+        primary || secondary || tertiary ? (
+          <>
+            {primary && renderAction(primary, "default")}
+            {secondary && renderAction(secondary, "outline")}
+            {tertiary && renderAction(tertiary, "outline")}
+          </>
+        ) : null
+      }
+    />
   );
 }
 

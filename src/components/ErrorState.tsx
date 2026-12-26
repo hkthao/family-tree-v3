@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { IconRefresh } from "@/components/icons";
+import { IconAlertTriangle, IconRefresh } from "@/components/icons";
+import { StateCard } from "@/components/StateCard";
 
 import { t } from "@lingui/core/macro";
 /**
@@ -77,24 +78,21 @@ export function ErrorState({
   className,
 }: Props) {
   return (
-    <div
+    <StateCard
       role="alert"
-      className={`rounded-xl border bg-card shadow-sm text-center py-10 px-6 space-y-4 ${className ?? ""}`}
-    >
-      <div className="space-y-1.5">
-        <h3 className="clan-name text-xl font-semibold text-destructive">
-          {title}
-        </h3>
-        <p className="text-sm text-muted-foreground max-w-md mx-auto">
-          {friendlyError(error)}
-        </p>
-      </div>
-      {onRetry && (
-        <Button variant="outline" onClick={onRetry}>
-          <IconRefresh className="h-4 w-4 mr-1.5" />
-          {t`Thử lại`}
-        </Button>
-      )}
-    </div>
+      tone="error"
+      icon={<IconAlertTriangle />}
+      className={className}
+      title={title}
+      description={friendlyError(error)}
+      actions={
+        onRetry ? (
+          <Button onClick={onRetry}>
+            <IconRefresh className="h-4 w-4 mr-1.5" />
+            {t`Thử lại`}
+          </Button>
+        ) : null
+      }
+    />
   );
 }
