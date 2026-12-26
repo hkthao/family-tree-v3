@@ -1,25 +1,21 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
-import { IconLock, IconMail, IconUser, IconUserPlus } from "@/components/icons";
+import { AuthButton, AuthEmailField, AuthField, AuthFields, AuthLoginLink,
+  AuthNotice, AuthPasswordField } from "@/components/auth/AuthControls";
+import { AuthTerms } from "@/components/auth/AuthTerms";
+import { IconUser, IconUserPlus } from "@/components/icons";
+import { SocialAuthButtons } from "@/components/SocialAuthButtons";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useTurnstile } from "@/hooks/useTurnstile";
-import { LegalLinks } from "@/components/LegalLinks";
+import { authErrorText } from "@/lib/authError";
+import { useOAuthSignIn } from "@/hooks/useOAuthSignIn";
+import { safeNext } from "@/lib/safeNext";
 import { TERMS_VERSION } from "@/lib/terms";
-import { SocialAuthButtons } from "@/components/SocialAuthButtons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
-function safeNext(raw: string | null): string | null {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
-}
-
 export default function Signup() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -30,16 +26,18 @@ export default function Signup() {
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmEmail, setConfirmEmail] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const captcha = useTurnstile();
+  const oauth = useOAuthSignIn();
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!agreed) return;
+    if (!agreed || oauth.busy) return;
     setError(null);
     setBusy(true);
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -53,8 +51,12 @@ export default function Signup() {
           emailRedirectTo: `${window.location.origin}${next ?? "/clans"}`,
         },
       });
-      if (error) setError(error.message);
+      if (error) setError(authErrorText(error));
+      // Máy chủ bật bắt buộc xác nhận thì chưa có phiên: chuyển trang lúc này sẽ bị đá về đăng nhập.
+      else if (!data?.session) setConfirmEmail(true);
       else navigate(next ?? "/");
+    } catch (error) {
+      setError(authErrorText(error));
     } finally {
       setBusy(false);
       captcha.renew();
@@ -63,101 +65,43 @@ export default function Signup() {
 
   return (
     <AuthLayout title={t`Tạo tài khoản`} subtitle={t`Bắt đầu xây dựng dòng họ`}>
-      <form onSubmit={onSubmit} className="space-y-5">
-        <div className="space-y-2">
-          <Label htmlFor="display_name">{t`Tên hiển thị`}</Label>
-          <Input
-            icon={<IconUser />}
-            id="display_name"
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            placeholder={t`Nguyễn Văn A`}
-            autoComplete="name"
-          />
-        </div>
+      {confirmEmail ? (
+        <>
+          <AuthNotice kind="success">
+            {t`Đã gửi email xác nhận. Xem hộp thư, cả thư rác, rồi bấm vào liên kết.`}
+          </AuthNotice>
+          <AuthLoginLink to={loginHref} />
+        </>
+      ) : (
+      <form onSubmit={onSubmit} className="auth-stack">
+        {error && <AuthNotice kind="error">{error}</AuthNotice>}
+        <AuthFields>
+          <AuthField id="display_name" label={t`Tên hiển thị`} icon={<IconUser />}
+            type="text" value={displayName} onChange={(e) => setDisplayName(e.target.value)}
+            placeholder={t`Nguyễn Văn A`} autoComplete="name" />
+          <AuthEmailField value={email} onChange={(e) => setEmail(e.target.value)} />
+          <AuthPasswordField id="password" label={t`Mật khẩu`} autoComplete="new-password"
+            value={password} onChange={(e) => setPassword(e.target.value)}
+            placeholder={t`Tạo mật khẩu`} note={t`Tối thiểu 8 ký tự.`} />
+        </AuthFields>
 
-        <div className="space-y-2">
-          <Label htmlFor="email" required>
-            Email
-          </Label>
-          <Input
-            icon={<IconMail />}
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="ban@example.com"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="password" required>
-            {t`Mật khẩu`}
-          </Label>
-          <Input
-            icon={<IconLock />}
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder={t`Tạo mật khẩu`}
-          />
-          <p className="text-sm text-muted-foreground">{t`Tối thiểu 8 ký tự.`}</p>
-        </div>
-
-        {error && (
-          <Alert variant="destructive">
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
-
-        <label className="flex items-start gap-2 text-sm text-muted-foreground">
-          <input
-            type="checkbox"
-            checked={agreed}
-            onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
-          />
-          <span>
-            {t`Tôi đã đọc và đồng ý với`} <LegalLinks />, {t`gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập.`}
-          </span>
-        </label>
-
+        <AuthTerms consent={{ checked: agreed, onChange: setAgreed }} />
+        {!agreed && <p className="auth-note">{t`Đánh dấu đồng ý ở trên để tiếp tục.`}</p>}
         <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
 
-        <Button
-          type="submit"
-          className="w-full"
-          disabled={busy || !agreed || !captcha.ready}
-        >
-          {busy ? (
-            t`Đang tạo…`
-          ) : (
-            <>
-              <IconUserPlus className="h-4 w-4 mr-1.5" />
-              {t`Tạo tài khoản`}
-            </>
-          )}
-        </Button>
-
-        <p className="text-center text-base text-muted-foreground">
-          {t`Đã có tài khoản?`}{" "}
-          <Link to={loginHref} className="text-primary hover:underline">
-            {t`Đăng nhập`}
-          </Link>
-        </p>
+        <AuthButton type="submit" disabled={busy || oauth.busy !== null || !agreed || !captcha.ready}>
+          <IconUserPlus />
+          {busy ? t`Đang tạo…` : t`Tạo tài khoản`}
+        </AuthButton>
 
         <SocialAuthButtons
-          disabled={!agreed}
+          oauth={oauth}
+          disabled={busy || !agreed}
           redirectTo={next ? `${window.location.origin}${next}` : undefined}
         />
+        <AuthLoginLink to={loginHref} />
       </form>
+      )}
     </AuthLayout>
   );
 }

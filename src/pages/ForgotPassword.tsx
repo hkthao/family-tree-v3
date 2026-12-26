@@ -1,18 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
+import { AuthLayout } from "@/components/AuthLayout";
+import { AuthButton, AuthEmailField, AuthFields, AuthLoginLink, AuthNotice } from "@/components/auth/AuthControls";
+import { IconMail } from "@/components/icons";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useTurnstile } from "@/hooks/useTurnstile";
-import { AuthLayout } from "@/components/AuthLayout";
-import { IconMail } from "@/components/icons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { authErrorText } from "@/lib/authError";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -30,8 +26,10 @@ export default function ForgotPassword() {
         redirectTo: `${window.location.origin}/reset-password`,
         ...captcha.options,
       });
-      if (error) setError(error.message);
+      if (error) setError(authErrorText(error));
       else setSent(true);
+    } catch (error) {
+      setError(authErrorText(error));
     } finally {
       setBusy(false);
       captcha.renew();
@@ -41,73 +39,27 @@ export default function ForgotPassword() {
   return (
     <AuthLayout
       title={t`Quên mật khẩu`}
-      subtitle={t`Nhập email để nhận liên kết đặt lại mật khẩu`}
+      subtitle={sent ? undefined : t`Nhập email để nhận liên kết đặt lại mật khẩu.`}
     >
       {sent ? (
-        <div className="space-y-5">
-          <Alert>
-            <AlertDescription>
-              <Trans>
-                <Trans>
-                  <Trans>
-                    <Trans>
-                      Nếu email có trong hệ thống, chúng tôi đã gửi liên kết đặt
-                      lại mật khẩu. Kiểm tra hộp thư (cả thư mục spam) và bấm
-                      vào liên kết để đặt mật khẩu mới.
-                    </Trans>
-                  </Trans>
-                </Trans>
-              </Trans>
-            </AlertDescription>
-          </Alert>
-          <Link
-            to="/login"
-            className="block text-center text-base text-primary hover:underline"
-          >
-            {t`← Về đăng nhập`}
-          </Link>
-        </div>
+        <>
+          <AuthNotice kind="success">
+            {t`Nếu email có trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu. Xem hộp thư, cả thư rác, rồi bấm vào liên kết.`}
+          </AuthNotice>
+          <AuthLoginLink />
+        </>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="email" required>
-              Email
-            </Label>
-            <Input
-              id="email"
-              icon={<IconMail />}
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="ban@example.com"
-            />
-          </div>
-
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
-
-          <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
-
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={busy || !captcha.ready}
-          >
-            <IconMail className="h-4 w-4 mr-1.5" />
+        <form onSubmit={onSubmit} className="auth-stack">
+          {error && <AuthNotice kind="error">{error}</AuthNotice>}
+          <AuthFields>
+            <AuthEmailField value={email} onChange={(e) => setEmail(e.target.value)} />
+          </AuthFields>
+          <TurnstileWidget google={false} ref={captcha.ref} onToken={captcha.setToken} />
+          <AuthButton type="submit" disabled={busy || !captcha.ready}>
+            <IconMail />
             {busy ? t`Đang gửi…` : t`Gửi liên kết đặt lại`}
-          </Button>
-
-          <p className="text-center text-base text-muted-foreground">
-            {t`Nhớ ra rồi?`}{" "}
-            <Link to="/login" className="text-primary hover:underline">
-              {t`Về đăng nhập`}
-            </Link>
-          </p>
+          </AuthButton>
+          <AuthLoginLink />
         </form>
       )}
     </AuthLayout>

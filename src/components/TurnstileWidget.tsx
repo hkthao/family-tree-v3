@@ -21,12 +21,13 @@ export interface TurnstileHandle {
  */
 export const TurnstileWidget = forwardRef<
   TurnstileHandle,
-  { onToken: (token: string | null) => void }
->(function TurnstileWidget({ onToken }, ref) {
+  { onToken: (token: string | null) => void; google?: boolean }
+>(function TurnstileWidget({ onToken, google = true }, ref) {
   const box = useRef<HTMLDivElement>(null);
   const idRef = useRef<string | null>(null);
   const apiRef = useRef<TurnstileApi | null>(null);
   const [blocked, setBlocked] = useState(false);
+  const [failed, setFailed] = useState(false);
   const cb = useRef(onToken);
   cb.current = onToken;
 
@@ -54,11 +55,19 @@ export const TurnstileWidget = forwardRef<
         theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
         size: "flexible",
         language: i18n.locale === "en" ? "en" : "vi",
-        callback: (tok) => cb.current(tok),
+        callback: (tok) => {
+          setFailed(false);
+          cb.current(tok);
+        },
         "expired-callback": () => cb.current(null),
-        "error-callback": () => cb.current(null),
+        "error-callback": () => {
+          setFailed(true);
+          cb.current(null);
+        },
       });
-    });
+    })
+      // Tải hoặc vẽ widget ném lỗi cũng phải báo cho người dùng.
+      .catch(() => setBlocked(true));
     return () => {
       dead = true;
       if (apiRef.current && idRef.current) apiRef.current.remove(idRef.current);
@@ -71,8 +80,19 @@ export const TurnstileWidget = forwardRef<
     <div>
       <div ref={box} className="w-full overflow-hidden rounded-md" />
       {blocked && (
-        <p className="text-sm text-destructive">
-          {t`Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google.`}
+        <p className="auth-turnstile-error" role="alert">
+          {google
+            ? t`Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google.`
+            : t`Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo rồi tải lại trang.`}
+        </p>
+      )}
+      {failed && !blocked && (
+        <p className="auth-turnstile-error" role="alert">
+          {t`Bước kiểm tra bảo mật chưa đạt.`}{" "}
+          <button type="button" className="underline" onClick={() => {
+            setFailed(false);
+            if (apiRef.current && idRef.current) apiRef.current.reset(idRef.current);
+          }}>{t`Thử lại`}</button>
         </p>
       )}
     </div>

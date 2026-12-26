@@ -1,30 +1,24 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { AuthLayout } from "@/components/AuthLayout";
-import { IconLock, IconLogIn, IconMail, IconQrCode } from "@/components/icons";
+import { IconLogIn, IconMail, IconQrCode, IconUserPlus } from "@/components/icons";
+import { AuthButton, AuthButtonLink, AuthDivider, AuthEmailField, AuthFields,
+  AuthGoogleButton, AuthLink, AuthLinkButton, AuthNotice, AuthPasswordField } from "@/components/auth/AuthControls";
+import { AuthTerms } from "@/components/auth/AuthTerms";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useTurnstile } from "@/hooks/useTurnstile";
-import { LegalLinks } from "@/components/LegalLinks";
 import { QrScannerModal } from "@/components/QrScannerModal";
-import { GoogleGlyph } from "@/components/SocialAuthButtons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { authErrorText } from "@/lib/authError";
 import { track } from "@/lib/analytics";
+import { useOAuthSignIn } from "@/hooks/useOAuthSignIn";
+import { safeNext } from "@/lib/safeNext";
 import { getDemoClanIds } from "@/lib/queries/platformSettings";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
 type Mode = "password" | "magic-link";
-
-/** Chỉ nhận đường dẫn nội bộ (bắt đầu "/" nhưng không "//") để chống open-redirect. */
-function safeNext(raw: string | null): string | null {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
-}
 
 export default function Login() {
   const navigate = useNavigate();
@@ -42,8 +36,7 @@ export default function Login() {
   // Form email/mật khẩu là phụ — mặc định ẩn để không "dội" khách mới. Người
   // đã có tài khoản bấm "Đăng nhập bằng email" để mở.
   const [showEmail, setShowEmail] = useState(false);
-  const [oauthBusy, setOauthBusy] = useState(false);
-  const [oauthError, setOauthError] = useState<string | null>(null);
+  const oauth = useOAuthSignIn();
   const [scannerOpen, setScannerOpen] = useState(false);
   const captcha = useTurnstile();
 
@@ -59,23 +52,9 @@ export default function Login() {
 
   // Đăng nhập bằng Google (1 chạm) — kênh chính. Sau OAuth quay lại đúng link
   // khách muốn xem (next) hoặc /clans.
-  async function signInGoogle() {
-    track("login_click", { method: "google" });
-    setOauthError(null);
-    setOauthBusy(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: next
-          ? `${window.location.origin}${next}`
-          : `${window.location.origin}/clans`,
-      },
-    });
-    // Thành công thì trình duyệt đang chuyển hướng; chỉ rơi vào đây khi lỗi.
-    if (error) {
-      setOauthError(error.message);
-      setOauthBusy(false);
-    }
+  function signInGoogle() {
+    track("login_google_click");
+    void oauth.signIn("google", next ? `${window.location.origin}${next}` : undefined);
   }
 
   function onScan(text: string) {
@@ -100,6 +79,7 @@ export default function Login() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (oauth.busy) return;
     setError(null);
     setInfo(null);
     setBusy(true);
@@ -110,7 +90,7 @@ export default function Login() {
           password,
           options: captcha.options,
         });
-        if (error) setError(error.message);
+        if (error) setError(authErrorText(error));
         else {
           track("signed_in", { method: "password" });
           navigate(next ?? "/");
@@ -123,12 +103,14 @@ export default function Login() {
             emailRedirectTo: `${window.location.origin}${next ?? "/clans"}`,
           },
         });
-        if (error) setError(error.message);
+        if (error) setError(authErrorText(error));
         else {
           track("login_link_sent");
           setInfo(t`Đã gửi liên kết đăng nhập. Kiểm tra email của bạn.`);
         }
       }
+    } catch (error) {
+      setError(authErrorText(error));
     } finally {
       setBusy(false);
       captcha.renew();
@@ -137,184 +119,93 @@ export default function Login() {
 
   return (
     <AuthLayout
-      title={t`Đăng nhập`}
-      subtitle={t`Xem cây gia phả và cùng vun đắp dòng họ của bạn.`}
+      title={showEmail ? t`Đăng nhập bằng email` : t`Đăng nhập`}
+      subtitle={showEmail ? undefined : t`Xem cây gia phả và cùng vun đắp dòng họ của bạn.`}
     >
-      <div className="space-y-5">
-        {/* Google — kênh chính, nút to, 1 chạm, không cần nhớ mật khẩu. */}
-        <div className="space-y-2">
-          {/* icon-audit: ok — logo Google là icon thương hiệu, không dùng bộ icon chung */}
-          <Button
-            type="button"
-            onClick={signInGoogle}
-            disabled={oauthBusy}
-            className="w-full text-base"
-          >
-            {oauthBusy ? (
-              t`Đang chuyển tới Google…`
-            ) : (
-              <span className="inline-flex items-center gap-2">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-white">
-                  <GoogleGlyph />
-                </span>
-                {t`Tiếp tục với Google`}
-              </span>
-            )}
-          </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            {t`Nhanh & an toàn — không cần nhớ mật khẩu.`}
-          </p>
-          <p className="text-center text-xs text-muted-foreground">
-            {t`Tiếp tục nghĩa là bạn đồng ý với`} <LegalLinks />.
-          </p>
-          {oauthError && (
-            <Alert variant="destructive">
-              <AlertDescription>{oauthError}</AlertDescription>
-            </Alert>
+      {!scannerOpen && (
+        <>
+          <AuthGoogleButton variant="primary" onClick={signInGoogle}
+            busy={oauth.busy !== null} disabled={busy || oauth.busy !== null} />
+          {oauth.error && <AuthNotice kind="error">{oauth.error}</AuthNotice>}
+
+          {demoClanId && (
+            <AuthButtonLink to={`/xem/clans/${demoClanId}`} onClick={() => track("demo_view_click")}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+              </svg>
+              {t`Xem thử gia phả mẫu`}
+            </AuthButtonLink>
           )}
-        </div>
+        </>
+      )}
 
-        {/* Xem thử gia phả mẫu — không cần đăng nhập. Cho khách mới thấy sản
-            phẩm trước, rồi mới mời đăng nhập/đăng ký. */}
-        {demoClanId && (
-          <Link
-            to={`/xem/clans/${demoClanId}`}
-            onClick={() => track("demo_view_click")}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-primary/40 bg-primary/5 text-base font-medium text-primary hover:bg-primary/10"
-          >
-            {t`👀 Xem thử gia phả mẫu — không cần đăng nhập`}
-          </Link>
-        )}
+      {showEmail ? (
+        <>
+          {!scannerOpen && <AuthDivider>{t`hoặc`}</AuthDivider>}
+          <form onSubmit={onSubmit} className="auth-stack">
+            {error && <AuthNotice kind="error">{error}</AuthNotice>}
+            {info && <AuthNotice kind="success">{info}</AuthNotice>}
 
-        {/* Đăng nhập bằng email/mật khẩu — phụ, ẩn sau một nút gạt. */}
-        {!showEmail ? (
-          <button
-            type="button"
-            onClick={() => setShowEmail(true)}
-            className="block w-full text-center text-base text-primary hover:underline"
-          >
-            {t`Đăng nhập bằng email & mật khẩu`}
-          </button>
-        ) : (
-          <form
-            onSubmit={onSubmit}
-            className="space-y-5 border-t border-divider pt-5"
-          >
-            <div className="space-y-2">
-              <Label htmlFor="email" required>
-                Email
-              </Label>
-              <Input
-                icon={<IconMail />}
-                id="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ban@example.com"
-              />
-            </div>
-
-            {mode === "password" && (
-              <div className="space-y-2">
-                <Label htmlFor="password" required>
-                  {t`Mật khẩu`}
-                </Label>
-                <Input
-                  icon={<IconLock />}
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={t`Mật khẩu (tối thiểu 8 ký tự)`}
-                />
-                <div className="text-right">
-                  <Link
-                    to="/forgot-password"
-                    className="text-sm text-primary hover:underline"
-                  >
-                    {t`Quên mật khẩu?`}
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {error && (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
-            {info && (
-              <Alert>
-                <AlertDescription>{info}</AlertDescription>
-              </Alert>
-            )}
-
-            <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
-
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={busy || !captcha.ready}
-            >
-              {busy ? (
-                t`Đang xử lý…`
-              ) : (
-                <>
-                  <IconLogIn className="h-4 w-4 mr-1.5" />
-                  {mode === "password"
-                    ? t`Đăng nhập`
-                    : t`Gửi liên kết qua email`}
-                </>
+            <AuthFields>
+              <AuthEmailField value={email} onChange={(e) => setEmail(e.target.value)}
+                autoComplete={mode === "password" ? "username" : "email"}
+                // Máy có chuột: đưa con trỏ vào ô email ngay. Điện thoại không, để bàn phím khỏi bật che màn.
+                autoFocus={window.matchMedia?.("(pointer: fine)").matches}
+                placeholder={mode === "magic-link" ? t`Nhập email` : undefined} />
+              {mode === "password" && (
+                <AuthPasswordField id="password" label={t`Mật khẩu`} autoComplete="current-password"
+                  value={password} onChange={(e) => setPassword(e.target.value)}
+                  placeholder={t`Ít nhất 8 ký tự`} />
               )}
-            </Button>
+            </AuthFields>
 
             {mode === "password" && (
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={() => setScannerOpen(true)}
-              >
-                <IconQrCode className="h-4 w-4 mr-1.5" />
+              <AuthLink to="/forgot-password" className="auth-link--end">{t`Quên mật khẩu?`}</AuthLink>
+            )}
+            <TurnstileWidget ref={captcha.ref} onToken={captcha.setToken} />
+            <AuthButton type="submit" disabled={busy || oauth.busy !== null || !captcha.ready}>
+              <IconLogIn />
+              {busy ? t`Đang xử lý…` : mode === "password" ? t`Đăng nhập` : t`Gửi liên kết qua email`}
+            </AuthButton>
+
+            {mode === "password" && (
+              <AuthButton variant="secondary" disabled={busy || oauth.busy !== null} onClick={() => setScannerOpen(true)}>
+                <IconQrCode />
                 {t`Đăng nhập nhanh (quét mã QR)`}
-              </Button>
+              </AuthButton>
             )}
 
-            <button
-              type="button"
-              onClick={() => {
-                setMode(mode === "password" ? "magic-link" : "password");
-                setError(null);
-                setInfo(null);
-              }}
-              className="block w-full text-center text-base text-primary hover:underline"
-            >
-              {mode === "password"
-                ? t`Đăng nhập bằng liên kết qua email`
-                : t`Dùng mật khẩu`}
-            </button>
+            <AuthLinkButton disabled={busy} onClick={() => {
+              setMode(mode === "password" ? "magic-link" : "password");
+              setError(null);
+              setInfo(null);
+            }}>
+              {mode === "password" ? t`Đăng nhập bằng liên kết qua email` : t`Dùng mật khẩu`}
+            </AuthLinkButton>
           </form>
-        )}
-
-        <p className="text-center text-base text-muted-foreground">
-          {t`Chưa có tài khoản?`}{" "}
-          <Link to={signupHref} className="text-primary hover:underline">
-            {t`Đăng ký`}
-          </Link>
-        </p>
-      </div>
+          <AuthLink to={signupHref}>{t`Đăng ký tài khoản mới`}</AuthLink>
+          {/* Màn này vẫn có nút Google (tạo được tài khoản mới) nên giữ câu đồng ý điều khoản. */}
+          <AuthTerms />
+        </>
+      ) : (
+        <>
+          <AuthButton variant="secondary" onClick={() => setShowEmail(true)}>
+            <IconMail />
+            {t`Đăng nhập bằng email`}
+          </AuthButton>
+          <AuthButtonLink to={signupHref}>
+            <IconUserPlus />
+            {t`Đăng ký tài khoản mới`}
+          </AuthButtonLink>
+          <AuthTerms />
+        </>
+      )}
 
       <QrScannerModal
         open={scannerOpen}
         onClose={() => setScannerOpen(false)}
         onDecode={onScan}
-        title={t`Quét mã QR`}
-        description={t`Hướng camera vào mã QR hiển thị trên thiết bị đã đăng nhập (Tài khoản → Đăng nhập trên điện thoại).`}
       />
     </AuthLayout>
   );

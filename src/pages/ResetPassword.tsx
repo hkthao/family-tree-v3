@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import { IconCheck, IconLock, IconLogIn } from "@/components/icons";
 import { AuthLayout } from "@/components/AuthLayout";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { AuthButton, AuthFields, AuthLink, AuthLoginLink, AuthNotice, AuthPasswordField } from "@/components/auth/AuthControls";
+import { IconCheck, IconLogIn } from "@/components/icons";
+import { authErrorText } from "@/lib/authError";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 export default function ResetPassword() {
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
@@ -22,17 +19,29 @@ export default function ResetPassword() {
   // URL on load and fires PASSWORD_RECOVERY. We gate the form on having a
   // session so a direct visit (no link) shows guidance instead.
   const [ready, setReady] = useState(false);
+  const [invalid, setInvalid] = useState(false);
 
   useEffect(() => {
+    // Liên kết hỏng hoặc hết hạn thì không có phiên: sau vài giây phải nói rõ, không treo "Đang xác thực".
+    let timer: number | undefined;
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (session && (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN")) {
         setReady(true);
       }
+      if (event === "SIGNED_OUT") {
+        setReady(false);
+        setInvalid(true);
+      }
     });
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) setReady(true);
-    });
-    return () => sub.subscription.unsubscribe();
+      // Chỉ đếm giờ sau khi biết chắc chưa có phiên: phiên từ liên kết có thể tới chậm một nhịp.
+      else timer = window.setTimeout(() => setInvalid(true), 5000);
+    }).catch(() => setInvalid(true));
+    return () => {
+      window.clearTimeout(timer);
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
@@ -49,8 +58,10 @@ export default function ResetPassword() {
     setBusy(true);
     try {
       const { error } = await supabase.auth.updateUser({ password });
-      if (error) setError(error.message);
+      if (error) setError(authErrorText(error));
       else setDone(true);
+    } catch (error) {
+      setError(authErrorText(error));
     } finally {
       setBusy(false);
     }
@@ -59,89 +70,46 @@ export default function ResetPassword() {
   return (
     <AuthLayout
       title={t`Đặt lại mật khẩu`}
-      subtitle={t`Nhập mật khẩu mới cho tài khoản`}
+      subtitle={done ? undefined : t`Nhập mật khẩu mới cho tài khoản.`}
     >
       {done ? (
-        <div className="space-y-5">
-          <Alert variant="success">
-            <AlertDescription>
-              {t`Đã đổi mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.`}
-            </AlertDescription>
-          </Alert>
-          <Button className="w-full" onClick={() => navigate("/")}>
-            <IconLogIn className="h-4 w-4 mr-1.5" />
+        <>
+          <AuthNotice kind="success">
+            {t`Đã đổi mật khẩu. Từ nay đăng nhập bằng mật khẩu mới.`}
+          </AuthNotice>
+          <AuthButton onClick={() => navigate("/")}>
+            <IconLogIn />
             {t`Vào ứng dụng`}
-          </Button>
-        </div>
+          </AuthButton>
+        </>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="password" required>
-              {t`Mật khẩu mới`}
-            </Label>
-            <Input
-              id="password"
-              icon={<IconLock />}
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t`Mật khẩu mới (tối thiểu 8 ký tự)`}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="confirm" required>
-              {t`Nhập lại mật khẩu`}
-            </Label>
-            <Input
-              id="confirm"
-              icon={<IconLock />}
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={8}
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              placeholder={t`Nhập lại mật khẩu mới`}
-            />
-          </div>
+        <form onSubmit={onSubmit} className="auth-stack">
+          {error && <AuthNotice kind="error">{error}</AuthNotice>}
+          <AuthFields>
+            <AuthPasswordField id="password" label={t`Mật khẩu mới`} autoComplete="new-password"
+              value={password} onChange={(e) => setPassword(e.target.value)}
+              placeholder={t`Ít nhất 8 ký tự`} />
+            <AuthPasswordField id="confirm" label={t`Nhập lại mật khẩu`} autoComplete="new-password"
+              value={confirm} onChange={(e) => setConfirm(e.target.value)}
+              placeholder={t`Nhập lại mật khẩu mới`} />
+          </AuthFields>
 
-          {!ready && (
-            <Alert>
-              <AlertDescription>
-                <Trans>
-                  <Trans>
-                    <Trans>
-                      <Trans>
-                        Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này,
-                        hãy bấm vào liên kết trong email "Đặt lại mật khẩu Dòng
-                        Họ Việt".
-                      </Trans>
-                    </Trans>
-                  </Trans>
-                </Trans>
-              </AlertDescription>
-            </Alert>
+          {!ready && invalid && (
+            <>
+              <AuthNotice kind="error">{t`Liên kết không hợp lệ hoặc đã hết hạn.`}</AuthNotice>
+              <AuthLink to="/forgot-password">{t`Gửi lại liên kết đặt lại mật khẩu`}</AuthLink>
+            </>
           )}
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
+          {!ready && !invalid && (
+            <AuthNotice>
+              {t`Đang xác thực liên kết… Nếu bạn mở thẳng trang này, hãy bấm vào liên kết trong email “Đặt lại mật khẩu Dòng Họ Việt”.`}
+            </AuthNotice>
           )}
-
-          <Button type="submit" className="w-full" disabled={busy || !ready}>
-            <IconCheck className="h-4 w-4 mr-1.5" />
+          <AuthButton type="submit" disabled={busy || !ready}>
+            <IconCheck />
             {busy ? t`Đang lưu…` : t`Đổi mật khẩu`}
-          </Button>
-
-          <Link
-            to="/login"
-            className="block text-center text-base text-primary hover:underline"
-          >
-            {t`← Về đăng nhập`}
-          </Link>
+          </AuthButton>
+          <AuthLoginLink />
         </form>
       )}
     </AuthLayout>

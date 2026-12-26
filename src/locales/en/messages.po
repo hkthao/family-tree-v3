@@ -1144,6 +1144,10 @@ msgstr "{hours} hours ago"
 msgid "{inviteEmail} đã là thành viên."
 msgstr "{inviteEmail} is already a member."
 
+#: src/components/auth/AuthControls.tsx
+msgid "{label} (bắt buộc)"
+msgstr "{label} (required)"
+
 #: src/components/community/MemoryForm.tsx
 msgid "{label} không hợp lệ"
 msgstr "{label} is invalid"
@@ -1293,6 +1297,10 @@ msgstr ""
 msgid "{who} đúng {0}/{1} câu về dòng họ {clanName}. Bạn hơn được không?"
 msgstr ""
 
+#: src/components/AuthLayout.tsx
+msgid "© 2026 Dòng Họ Việt"
+msgstr "© 2026 Dòng Họ Việt"
+
 #: src/components/community/CommunitySharePanel.tsx
 msgid "← Chọn câu hỏi khác"
 msgstr "← Choose another question"
@@ -1316,11 +1324,6 @@ msgstr "← Culture Handbook"
 #: src/pages/Docs.tsx
 msgid "← Trước"
 msgstr "← Previous"
-
-#: src/pages/ForgotPassword.tsx
-#: src/pages/ResetPassword.tsx
-msgid "← Về đăng nhập"
-msgstr "← Back to sign in"
 
 #: src/pages/clan/Merge.tsx
 msgid "→ sẽ lấp"
@@ -1452,10 +1455,6 @@ msgstr "✓ Good for"
 #: src/pages/clan/GoodDays.tsx
 msgid "✕ Nên tránh"
 msgstr "✕ Best avoided"
-
-#: src/pages/Login.tsx
-msgid "👀 Xem thử gia phả mẫu — không cần đăng nhập"
-msgstr "👀 Try a sample family tree — no sign-in needed"
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "🔊 Âm thanh"
@@ -3361,6 +3360,10 @@ msgstr "You will no longer get reminder emails."
 msgid "Bạn sẽ thấy ở đây khi có người bình luận, trả lời hoặc cảm ơn đóng góp của bạn."
 msgstr "Comments, replies, and thanks for your contributions will appear here."
 
+#: src/lib/authError.ts
+msgid "Bạn thử quá nhiều lần. Đợi một lát rồi thử lại."
+msgstr "Too many attempts. Wait a moment, then try again."
+
 #: src/pages/Account.tsx
 msgid "Bản tin tuần"
 msgstr "Weekly digest"
@@ -3907,6 +3910,14 @@ msgstr "Step {0} of {total}"
 #: src/pages/clan/QrExport.tsx
 msgid "Bước 1: tick chọn những người cần in thẻ QR ở danh sách bên dưới. Bước 2: bấm “Xuất PDF” khi nút hiện ra."
 msgstr "Step 1: tick the people whose QR cards you want to print in the list below. Step 2: click “Export PDF” when the button appears."
+
+#: src/components/TurnstileWidget.tsx
+msgid "Bước kiểm tra bảo mật chưa đạt."
+msgstr "The security check did not pass."
+
+#: src/lib/authError.ts
+msgid "Bước kiểm tra bảo mật chưa đạt. Hãy thử lại."
+msgstr "The security check did not pass. Please try again."
 
 #: src/features/community-tree/onboarding.ts
 msgid "Bước này dùng lựa chọn trong Cài đặt dòng họ › Đại gia phả. Mặc định chỉ thêm người đã mất."
@@ -6443,10 +6454,6 @@ msgstr "No custom events yet."
 msgid "Chưa có tài khoản nào"
 msgstr "No accounts yet"
 
-#: src/pages/Login.tsx
-msgid "Chưa có tài khoản?"
-msgstr "Don't have an account?"
-
 #: src/pages/Podcast.tsx
 msgid "Chưa có tập nào"
 msgstr "No episodes yet"
@@ -6558,6 +6565,10 @@ msgstr "Never used"
 #: src/components/ClanOgPanel.tsx
 msgid "Chưa dựng được ảnh."
 msgstr "Could not build the image."
+
+#: src/components/auth/AuthControls.tsx
+msgid "Chưa được."
+msgstr "Something went wrong."
 
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Chưa gắn người nào. Bấm Sửa để thêm."
@@ -7683,10 +7694,6 @@ msgstr "Someone has suggested — awaiting confirmation"
 msgid "Đã có phiên bản mới. Cập nhật để dùng tính năng mới nhất."
 msgstr "A new version is available. Update to get the latest features."
 
-#: src/pages/Signup.tsx
-msgid "Đã có tài khoản?"
-msgstr "Already have an account?"
-
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Đã có trên canvas — thả để dời tới chỗ mới"
 msgstr "Already on the canvas — drop to move it to a new place"
@@ -7738,13 +7745,13 @@ msgstr "Branch changed for {0} people"
 msgid "Đã đổi mật khẩu"
 msgstr "Password changed"
 
-#: src/pages/ResetPassword.tsx
-msgid "Đã đổi mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới."
-msgstr "Your password has been changed. You can now sign in with your new password."
-
 #: src/pages/Account.tsx
 msgid "Đã đổi mật khẩu."
 msgstr "Password changed."
+
+#: src/pages/ResetPassword.tsx
+msgid "Đã đổi mật khẩu. Từ nay đăng nhập bằng mật khẩu mới."
+msgstr "Your password has been changed. You can now sign in with your new password."
 
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Đã đổi tên"
@@ -7913,6 +7920,10 @@ msgstr "Confirmation email sent"
 #: src/pages/Account.tsx
 msgid "Đã gửi email xác nhận. Mở liên kết trong email để hoàn tất đổi địa chỉ."
 msgstr "Confirmation email sent. Open the link in the email to finish changing the address."
+
+#: src/pages/Signup.tsx
+msgid "Đã gửi email xác nhận. Xem hộp thư, cả thư rác, rồi bấm vào liên kết."
+msgstr "We sent a confirmation email. Check your inbox and spam folder, then open the link."
 
 #: src/pages/MyFeedback.tsx
 msgid "Đã gửi góp ý"
@@ -8973,7 +8984,7 @@ msgstr "Publish the theme (if it is a draft)."
 msgid "Đang chuẩn bị link mời góp…"
 msgstr "Preparing the invitation link…"
 
-#: src/pages/Login.tsx
+#: src/components/auth/AuthControls.tsx
 msgid "Đang chuyển tới Google…"
 msgstr "Redirecting to Google…"
 
@@ -9150,10 +9161,6 @@ msgstr "Checking the request…"
 msgid "Đang kiểm tra…"
 msgstr "Checking…"
 
-#: src/pages/Login.tsx
-msgid "Đăng ký"
-msgstr "Sign up"
-
 #: src/pages/admin/Users.tsx
 msgid "Đăng ký {registered}"
 msgstr "Registered {registered}"
@@ -9165,6 +9172,11 @@ msgstr "Subscribe in Google / Apple Calendar (auto-updates)"
 #: src/components/CalendarFeedPanel.tsx
 msgid "Đăng ký lịch tự cập nhật"
 msgstr "Subscribe to a self-updating calendar"
+
+#: src/pages/Login.tsx
+#: src/pages/Login.tsx
+msgid "Đăng ký tài khoản mới"
+msgstr "Create a new account"
 
 #: src/lib/globalSearchStatic.ts
 #: src/pages/clan/Events.tsx
@@ -9260,6 +9272,7 @@ msgstr "Đàng Ngoài and Đàng Trong divided"
 msgid "Đang nhận mảnh"
 msgstr "Accepting pieces"
 
+#: src/components/auth/AuthControls.tsx
 #: src/components/PlatformShell.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/onboarding.ts
@@ -9268,7 +9281,6 @@ msgstr "Accepting pieces"
 #: src/pages/CustomsDetail.tsx
 #: src/pages/Login.tsx
 #: src/pages/Login.tsx
-#: src/pages/Signup.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Đăng nhập"
 msgstr "Sign in"
@@ -9282,8 +9294,9 @@ msgid "Đăng nhập 7 ngày"
 msgstr ""
 
 #: src/pages/Login.tsx
-msgid "Đăng nhập bằng email & mật khẩu"
-msgstr "Sign in with email & password"
+#: src/pages/Login.tsx
+msgid "Đăng nhập bằng email"
+msgstr "Sign in with email"
 
 #: src/pages/Login.tsx
 msgid "Đăng nhập bằng liên kết qua email"
@@ -9662,8 +9675,8 @@ msgid "Đang xác nhận…"
 msgstr "Confirming…"
 
 #: src/pages/ResetPassword.tsx
-msgid "Đang xác thực liên kết… Nếu bạn mở trực tiếp trang này, hãy bấm vào liên kết trong email \"Đặt lại mật khẩu Dòng Họ Việt\"."
-msgstr "Verifying the link… If you opened this page directly, please click the link in the \"Reset your Dòng Họ Việt password\" email."
+msgid "Đang xác thực liên kết… Nếu bạn mở thẳng trang này, hãy bấm vào liên kết trong email “Đặt lại mật khẩu Dòng Họ Việt”."
+msgstr "Verifying the link… If you opened this page directly, click the link in the “Reset your Dòng Họ Việt password” email."
 
 #. placeholder {0}: personDisplayName(centerPerson!)
 #: src/features/community-tree/CommunityTreePage.tsx
@@ -9759,6 +9772,10 @@ msgstr ""
 #: src/components/NotificationBell.tsx
 msgid "Đánh dấu đã đọc"
 msgstr "Mark as read"
+
+#: src/pages/Signup.tsx
+msgid "Đánh dấu đồng ý ở trên để tiếp tục."
+msgstr "Check the box above to continue."
 
 #: src/components/PersonFormFields.tsx
 msgid "Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập."
@@ -11584,6 +11601,10 @@ msgstr "Approve the contribution?"
 msgid "Em bé"
 msgstr "Baby"
 
+#: src/components/auth/AuthControls.tsx
+msgid "Email"
+msgstr "Email"
+
 #: src/pages/Contact.tsx
 msgid "Email / số điện thoại / Zalo"
 msgstr "Email / phone number / Zalo"
@@ -11593,6 +11614,10 @@ msgstr "Email / phone number / Zalo"
 msgid "Email / số điện thoại / Zalo — để trống cũng được"
 msgstr "Email / phone number / Zalo — you can leave it blank"
 
+#: src/lib/authError.ts
+msgid "Email chưa được xác nhận. Xem hộp thư rồi bấm vào liên kết."
+msgstr "This email is not confirmed yet. Check your inbox and open the link."
+
 #: src/pages/Account.tsx
 msgid "Email gửi vào sáng sớm (cron chạy 1 lần/ngày). Bỏ tích để dừng."
 msgstr "Email sent early in the morning (a cron job runs once a day). Untick to stop."
@@ -11601,6 +11626,10 @@ msgstr "Email sent early in the morning (a cron job runs once a day). Untick to 
 msgid "Email hiện tại:"
 msgstr "Current email:"
 
+#: src/lib/authError.ts
+msgid "Email hoặc mật khẩu không đúng."
+msgstr "Wrong email or password."
+
 #: src/components/ContributeDialog.tsx
 msgid "Email hoặc số điện thoại"
 msgstr "Email or phone number"
@@ -11608,6 +11637,10 @@ msgstr "Email or phone number"
 #: src/pages/Account.tsx
 msgid "Email mới"
 msgstr "New email"
+
+#: src/lib/authError.ts
+msgid "Email này đã có tài khoản. Hãy đăng nhập."
+msgstr "This email already has an account. Please sign in."
 
 #: src/pages/Account.tsx
 msgid "Email, mật khẩu, theme, QR đăng nhập sang máy khác."
@@ -11961,11 +11994,17 @@ msgstr "The app's original look: used when no theme is scheduled, or when a clan
 msgid "Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn \"Mặc định\". Không sửa được."
 msgstr "The app's original look: used when no theme is scheduled, or when a clan chooses \"Default\". Cannot be edited."
 
+#: src/components/auth/AuthPreferences.tsx
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện sáng"
 msgstr "Light mode"
 
+#: src/components/auth/AuthPreferences.tsx
+msgid "Giao diện sáng tối"
+msgstr "Light or dark appearance"
+
+#: src/components/auth/AuthPreferences.tsx
 #: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 msgid "Giao diện tối"
@@ -12642,8 +12681,8 @@ msgstr "Suggestion: who in your clan?"
 msgid "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa rõ\", bấm +N để mở."
 msgstr "Groups people not linked to the root ancestor under an \"Unknown\" card; tap +N to open."
 
+#: src/components/auth/AuthTerms.tsx
 #: src/components/TermsConsentGate.tsx
-#: src/pages/Signup.tsx
 msgid "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 msgstr "including storing data on servers outside Vietnam and processing sensitive data (beliefs, health, private life) if I enter it."
 
@@ -12828,6 +12867,10 @@ msgstr ""
 #: src/lib/pageGuide/general.ts
 msgid "Gửi góp ý mới hoặc xem tình trạng của những góp ý đã gửi."
 msgstr ""
+
+#: src/pages/ResetPassword.tsx
+msgid "Gửi lại liên kết đặt lại mật khẩu"
+msgstr "Send a new password reset link"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Gửi lại một đường dẫn"
@@ -13475,6 +13518,10 @@ msgstr "Cremation"
 msgid "Hoa văn trám"
 msgstr "Lozenge pattern"
 
+#: src/pages/Login.tsx
+msgid "hoặc"
+msgstr "or"
+
 #: src/components/community/MemoryForm.tsx
 msgid "hoặc dán link ảnh (Google Photos, Drive) — không tốn dung lượng"
 msgstr "or paste a photo link (Google Photos, Drive) — uses no storage"
@@ -13757,9 +13804,9 @@ msgstr "Direction"
 msgid "Hướng biểu đồ quạt"
 msgstr ""
 
-#: src/pages/Login.tsx
-msgid "Hướng camera vào mã QR hiển thị trên thiết bị đã đăng nhập (Tài khoản → Đăng nhập trên điện thoại)."
-msgstr "Point the camera at the QR code shown on a signed-in device (Account → Sign in on phone)."
+#: src/components/QrScannerModal.tsx
+msgid "Hướng camera vào mã QR."
+msgstr "Point your camera at the QR code."
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Hướng cây"
@@ -14012,6 +14059,11 @@ msgstr ""
 #: src/components/HistoricalClansSection.tsx
 msgid "Ít người nhất"
 msgstr "Fewest people"
+
+#: src/pages/Login.tsx
+#: src/pages/ResetPassword.tsx
+msgid "Ít nhất 8 ký tự"
+msgstr "At least 8 characters"
 
 #: src/pages/Account.tsx
 msgid "Ít nhất 8 ký tự."
@@ -14927,6 +14979,10 @@ msgstr "Could not reach the server. Check your connection and try again."
 msgid "Không kết nối được tới máy chủ. Thử lại sau."
 msgstr "Could not reach the server. Please try again later."
 
+#: src/lib/authError.ts
+msgid "Không kết nối được. Kiểm tra mạng rồi thử lại."
+msgstr "Could not connect. Check your network and try again."
+
 #: src/pages/clan/Audit.tsx
 msgid "Không khôi phục được"
 msgstr "Could not restore"
@@ -15123,7 +15179,11 @@ msgstr ""
 
 #: src/components/TurnstileWidget.tsx
 msgid "Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo hoặc đăng nhập bằng Google."
-msgstr ""
+msgstr "The security check could not load. Turn off your ad blocker or sign in with Google."
+
+#: src/components/TurnstileWidget.tsx
+msgid "Không tải được bước kiểm tra bảo mật. Hãy tắt trình chặn quảng cáo rồi tải lại trang."
+msgstr "The security check could not load. Turn off your ad blocker, then reload the page."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Không tải được cài đặt Đại gia phả."
@@ -16108,6 +16168,10 @@ msgstr "Clan links"
 msgid "Liên kết không còn hiệu lực"
 msgstr "This link is no longer valid"
 
+#: src/pages/ResetPassword.tsx
+msgid "Liên kết không hợp lệ hoặc đã hết hạn."
+msgstr "This link is invalid or has expired."
+
 #: src/pages/site/ClanSiteRoot.tsx
 msgid "Liên kết này không hợp lệ hoặc đã hết hạn."
 msgstr "This link is invalid or has expired."
@@ -17030,18 +17094,14 @@ msgstr "Connection lost"
 msgid "Mật khẩu"
 msgstr "Password"
 
-#: src/pages/Login.tsx
-msgid "Mật khẩu (tối thiểu 8 ký tự)"
-msgstr "Password (at least 8 characters)"
-
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Mật khẩu mới"
 msgstr "New password"
 
-#: src/pages/ResetPassword.tsx
-msgid "Mật khẩu mới (tối thiểu 8 ký tự)"
-msgstr "New password (at least 8 characters)"
+#: src/lib/authError.ts
+msgid "Mật khẩu mới phải khác mật khẩu cũ."
+msgstr "The new password must differ from the old one."
 
 #: src/pages/ResetPassword.tsx
 msgid "Mật khẩu nhập lại không khớp."
@@ -18486,8 +18546,8 @@ msgid "Nếu đang xem lịch, bấm mũi tên hai bên tên tháng để đổi
 msgstr ""
 
 #: src/pages/ForgotPassword.tsx
-msgid "Nếu email có trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu. Kiểm tra hộp thư (cả thư mục spam) và bấm vào liên kết để đặt mật khẩu mới."
-msgstr "If that email is in our system, we've sent a password reset link. Check your inbox (and your spam folder) and click the link to set a new password."
+msgid "Nếu email có trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu. Xem hộp thư, cả thư rác, rồi bấm vào liên kết."
+msgstr "If this email is registered, we sent a password reset link. Check your inbox and spam folder, then click the link."
 
 #: src/lib/pageGuide.ts
 msgid "Nếu lạc hướng, trên máy tính bấm phím R để về toàn cảnh. Muốn xem lại cách dùng, tìm ô “Cách xem” hoặc dấu hỏi ở góc dưới bên trái cây."
@@ -18952,6 +19012,7 @@ msgstr "Language"
 msgid "Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt."
 msgstr "The language of the interface. Anything not yet translated is shown in Vietnamese."
 
+#: src/components/auth/AuthPreferences.tsx
 #: src/components/LanguageSwitcher.tsx
 #: src/components/LanguageSwitcher.tsx
 #: src/components/LanguageSwitcher.tsx
@@ -19593,10 +19654,6 @@ msgstr "A character floating in the corner of the screen, showing tips for using
 msgid "Nhánh"
 msgstr "Branch"
 
-#: src/pages/Login.tsx
-msgid "Nhanh & an toàn — không cần nhớ mật khẩu."
-msgstr "Fast & secure — no password to remember."
-
 #: src/features/community-tree/displayText.ts
 msgid "Nhánh của thành viên"
 msgstr "Member branches"
@@ -19640,9 +19697,13 @@ msgstr "Click to edit the text"
 msgid "Nhập dữ liệu"
 msgstr "Import data"
 
+#: src/pages/Login.tsx
+msgid "Nhập email"
+msgstr "Enter your email"
+
 #: src/pages/ForgotPassword.tsx
-msgid "Nhập email để nhận liên kết đặt lại mật khẩu"
-msgstr "Enter your email to receive a password reset link"
+msgid "Nhập email để nhận liên kết đặt lại mật khẩu."
+msgstr "Enter your email to receive a password reset link."
 
 #: src/lib/tipCatalogue.ts
 msgid "Nhập Excel"
@@ -19669,8 +19730,8 @@ msgid "Nhập mã nhận hồ sơ của tôi"
 msgstr "Enter my profile claim code"
 
 #: src/pages/ResetPassword.tsx
-msgid "Nhập mật khẩu mới cho tài khoản"
-msgstr "Enter a new password for your account"
+msgid "Nhập mật khẩu mới cho tài khoản."
+msgstr "Enter a new password for your account."
 
 #: src/lib/pageGuide.ts
 msgid "Nhập người từ bảng Excel"
@@ -19792,10 +19853,6 @@ msgstr "Ask to recall"
 #: src/pages/clan/People.tsx
 msgid "Nhờ quản trị viên hoặc người biên tập của dòng họ bổ sung."
 msgstr "Ask the clan's admin or an editor to add it."
-
-#: src/pages/ForgotPassword.tsx
-msgid "Nhớ ra rồi?"
-msgstr "Remembered it?"
 
 #: src/components/AppDrawer.tsx
 msgid "Nhóm Facebook"
@@ -20735,6 +20792,7 @@ msgstr ""
 #: src/components/ClanLayout.tsx
 #: src/components/ClanLayout.tsx
 #: src/components/onboarding/OnboardingCard.tsx
+#: src/components/QrScannerModal.tsx
 #: src/pages/clan/Quiz.tsx
 #: src/pages/Contact.tsx
 msgid "Quay lại"
@@ -20814,7 +20872,7 @@ msgid "Quét mã để xem dòng thời gian của dòng họ trên điện tho�
 msgstr "Scan to view the clan timeline on your phone"
 
 #: src/components/QrScannerModal.tsx
-#: src/pages/Login.tsx
+#: src/components/QrScannerModal.tsx
 msgid "Quét mã QR"
 msgstr "Scan QR code"
 
@@ -24046,6 +24104,7 @@ msgstr "Revoke token \"{0}\"?"
 #: src/components/ErrorPage.tsx
 #: src/components/ErrorState.tsx
 #: src/components/quiz/QuizBoard.tsx
+#: src/components/TurnstileWidget.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
@@ -24258,9 +24317,9 @@ msgstr "Next →"
 msgid "Tiếp theo"
 msgstr ""
 
-#: src/pages/Login.tsx
+#: src/components/auth/AuthTerms.tsx
 msgid "Tiếp tục nghĩa là bạn đồng ý với"
-msgstr ""
+msgstr "By continuing you agree to the"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
@@ -24272,7 +24331,7 @@ msgstr "Keep editing"
 msgid "Tiếp tục với {label}"
 msgstr "Continue with {label}"
 
-#: src/pages/Login.tsx
+#: src/components/auth/AuthControls.tsx
 msgid "Tiếp tục với Google"
 msgstr "Continue with Google"
 
@@ -25349,10 +25408,10 @@ msgstr "I already have an account"
 msgid "Tôi đã đọc và đồng ý"
 msgstr "I’ve read and agree to the rules"
 
+#: src/components/auth/AuthTerms.tsx
 #: src/components/TermsConsentGate.tsx
-#: src/pages/Signup.tsx
 msgid "Tôi đã đọc và đồng ý với"
-msgstr ""
+msgstr "I have read and agree to the"
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Tôi đã được người thân đồng ý công khai thông tin trên Đại gia phả."
@@ -25923,6 +25982,10 @@ msgstr "On iOS, to receive push notifications you need to"
 #: src/lib/pageGuide/general.ts
 msgid "Trên màn hình rộng, bấm tên một bài ở cột mục lục bên trái để mở bài đó. Trên điện thoại, bấm chữ “Hướng dẫn” phía trên tiêu đề để về danh sách bài."
 msgstr ""
+
+#: src/components/QrScannerModal.tsx
+msgid "Trên máy đã đăng nhập, mở Tài khoản → Đăng nhập trên điện thoại."
+msgstr "On a device where you are signed in, open Account → Sign in on your phone."
 
 #: src/lib/pageGuide.ts
 msgid "Trên máy tính, bấm “Tải hình” có mũi tên xuống, bên phải ô chọn người. Trên điện thoại, mở “Tuỳ chọn” rồi tìm nút này dưới “Hình ảnh”. Hình sẽ được lưu về máy."
@@ -27021,10 +27084,6 @@ msgstr "Back to the tree"
 #: src/pages/site/SitePerson.tsx
 msgid "Về cây gia phả"
 msgstr "Back to the family tree"
-
-#: src/pages/ForgotPassword.tsx
-msgid "Về đăng nhập"
-msgstr "Back to sign in"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Về danh sách"
@@ -28187,6 +28246,7 @@ msgid "Xem thông tin về nghĩa trang, chùa và các nơi an táng đã ghi."
 msgstr ""
 
 #: src/lib/pageTitle.ts
+#: src/pages/Login.tsx
 msgid "Xem thử gia phả mẫu"
 msgstr "Try the sample family tree"
 
@@ -28371,6 +28431,10 @@ msgstr "Delete the {0} selected communes / wards?"
 #: src/pages/clan/PersonDetail.tsx
 msgid "Xoá {0}?"
 msgstr "Delete {0}?"
+
+#: src/components/auth/AuthControls.tsx
+msgid "Xoá {label}"
+msgstr "Clear {label}"
 
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
@@ -28622,6 +28686,10 @@ msgstr "Rotate: {0}°"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Xong"
 msgstr "Done"
+
+#: src/components/auth/AuthControls.tsx
+msgid "Xong."
+msgstr "Done."
 
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Xử lý"

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { IconX } from "@/components/icons";
+import { IconArrowLeft, IconX } from "@/components/icons";
 
 import { t } from "@lingui/core/macro";
 interface Props {
@@ -12,8 +12,6 @@ interface Props {
    * Caller decides what to do (navigate, fetch, etc.).
    */
   onDecode: (text: string) => void;
-  title?: string;
-  description?: string;
 }
 
 /**
@@ -29,14 +27,24 @@ export function QrScannerModal({
   open,
   onClose,
   onDecode,
-  title,
-  description,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const scannerRef = useRef<{ stop: () => void; destroy: () => void } | null>(
     null,
   );
   const [err, setErr] = useState<string | null>(null);
+  // Trang gọi tạo lại hàm sau mỗi lần vẽ: giữ qua ref để camera không bị tắt mở lại.
+  const decode = useRef(onDecode);
+  decode.current = onDecode;
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Đưa focus vào hộp khi mở, trả về nút đã mở khi đóng.
+  useEffect(() => {
+    if (!open) return;
+    const truoc = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    return () => truoc?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -53,11 +61,10 @@ export function QrScannerModal({
         const scanner = new QrScanner(
           video,
           (result) => {
-            onDecode(result.data);
+            decode.current(result.data);
             scanner.stop();
           },
           {
-            highlightScanRegion: true,
             highlightCodeOutline: true,
             preferredCamera: "environment",
           },
@@ -82,12 +89,19 @@ export function QrScannerModal({
       scannerRef.current?.destroy();
       scannerRef.current = null;
     };
-  }, [open, onDecode]);
+  }, [open]);
 
   // ESC closes
   useEffect(() => {
     if (!open) return;
-    const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      // Giữ Tab trong hộp: chỉ có nút quay lại / đóng, nút nào đang hiện thì focus nút đó.
+      e.preventDefault();
+      const nut = [...(dialogRef.current?.querySelectorAll("button") ?? [])].find((b) => b.offsetParent !== null);
+      nut?.focus();
+    };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [open, onClose]);
@@ -96,51 +110,27 @@ export function QrScannerModal({
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={title ?? t`Quét mã QR`}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-md rounded-lg bg-card shadow-xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t`Đóng`}
-          className="absolute right-3 top-3 z-10 h-9 w-9 inline-flex items-center justify-center rounded-md bg-black/40 text-white hover:bg-black/60"
-        >
-          <IconX className="h-5 w-5" />
-        </button>
-
-        <div className="p-4 space-y-3">
-          {title && (
-            <h2 className="clan-name text-lg font-semibold text-primary text-center">
-              {title}
-            </h2>
-          )}
-          {description && (
-            <p className="text-sm text-muted-foreground text-center">
-              {description}
-            </p>
-          )}
-        </div>
-
-        <div className="relative bg-black aspect-square">
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover"
-            playsInline
-            muted
-          />
-          {err && (
-            <div className="absolute inset-0 flex items-center justify-center p-4 bg-black/70">
-              <p className="text-sm text-white text-center">{err}</p>
-            </div>
-          )}
+    <div className="auth-qr-overlay" onClick={onClose}>
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t`Quét mã QR`}
+        className="auth-qr-dialog" onClick={(event) => event.stopPropagation()}>
+        <header className="auth-qr-header">
+          <button type="button" className="auth-qr-back" onClick={onClose} aria-label={t`Quay lại`}>
+            <IconArrowLeft />
+          </button>
+          <h2>{t`Quét mã QR`}</h2>
+          <button type="button" className="auth-qr-close" onClick={onClose} aria-label={t`Đóng`}>
+            <IconX />
+          </button>
+        </header>
+        <div className="auth-qr-content">
+          <ol>
+            <li>{t`Trên máy đã đăng nhập, mở Tài khoản → Đăng nhập trên điện thoại.`}</li>
+            <li>{t`Hướng camera vào mã QR.`}</li>
+          </ol>
+          <div className="auth-qr-camera">
+            <video ref={videoRef} className="auth-qr-video" hidden={Boolean(err)} playsInline muted />
+            {err ? <p role="alert">{err}</p> : <span className="auth-qr-guide" aria-hidden="true" />}
+          </div>
         </div>
       </div>
     </div>,

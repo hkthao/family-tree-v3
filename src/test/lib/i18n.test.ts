@@ -21,6 +21,9 @@ describe("i18n", () => {
     await activateLocale("en", false);
     expect(currentLocale()).toBe("en");
     expect(t`Tìm kiếm`).toBe("Search");
+    expect(t`Đăng nhập bằng email`).toBe("Sign in with email");
+    const label = t`Email`;
+    expect(t`${label} (bắt buộc)`).toBe("Email (required)");
     expect(document.documentElement.lang).toBe("en");
   });
 
