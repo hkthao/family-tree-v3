@@ -283,7 +283,7 @@ export function AppDrawer({ open, onClose }: Props) {
                     {profile.display_name ?? user?.email ?? "—"}
                     {profile.is_platform_admin && (
                       <span
-                        className="ml-1.5 text-accent text-[10px] uppercase tracking-wide font-semibold"
+                        className="ml-1.5 text-accent text-xs uppercase tracking-wide font-semibold"
                         title="Platform admin"
                       >
                         ★

@@ -228,7 +228,7 @@ function SuggestionPanel({
           return (
             <div key={i} className="rounded-lg bg-muted/30 p-3 space-y-3">
               <span
-                className={`inline-block text-[11px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-full ${kindMeta.classes}`}
+                className={`inline-block text-xs font-medium uppercase tracking-wider px-2 py-0.5 rounded-full ${kindMeta.classes}`}
               >
                 {kindMeta.label}
               </span>

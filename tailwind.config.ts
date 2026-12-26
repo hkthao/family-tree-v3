@@ -11,7 +11,20 @@ export default {
       screens: { "2xl": "1280px" },
     },
     extend: {
+      fontSize: {
+        xs: ["var(--text-xs)", { lineHeight: "calc(16rem / 17)" }],
+        sm: ["var(--text-sm)", { lineHeight: "calc(20rem / 17)" }],
+        base: ["var(--text-base)", { lineHeight: "calc(24rem / 17)" }],
+        lg: ["var(--text-lg)", { lineHeight: "calc(28rem / 17)" }],
+        xl: ["var(--text-xl)", { lineHeight: "calc(28rem / 17)" }],
+        "2xl": ["var(--text-2xl)", { lineHeight: "calc(32rem / 17)" }],
+      },
       colors: {
+        soft: "var(--soft)",
+        warn: "var(--warn)",
+        ok: "var(--ok)",
+        del: "var(--del)",
+        ke: "var(--ke)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -51,11 +64,11 @@ export default {
         sm: "var(--shadow-soft)",
       },
       borderRadius: {
-        // Thẻ, nút, ô nhập, ô chọn CÙNG một góc bo (góc của ô nhập: 6px).
-        xl: "calc(var(--radius) - 2px)",
-        lg: "calc(var(--radius) - 2px)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        xl: "18px",
+        lg: "14px",
+        md: "14px",
+        sm: "8px",
+        sheet: "28px",
       },
       fontFamily: {
         sans: ['"Be Vietnam Pro"', "system-ui", "sans-serif"],

@@ -111,7 +111,7 @@ export function ErrorPage({ variant, missingClan }: { variant: Variant; missingC
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="border-b border-border">
         <div className={`${frame} flex min-h-[76px] items-center`}>
-          <a href={home} className="inline-flex items-center gap-3 font-serif text-[21px] font-bold">
+          <a href={home} className="inline-flex items-center gap-3 font-serif text-xl font-bold">
             <AppLogo size={40} className="rounded-[10px]" />
             {t`Dòng Họ Việt`}
           </a>
@@ -143,7 +143,7 @@ export function ErrorPage({ variant, missingClan }: { variant: Variant; missingC
         )}
       </main>
       <footer className="border-t border-border">
-        <div className={`${frame} py-5 text-center text-[15px] text-muted-foreground`}>
+        <div className={`${frame} py-5 text-center text-sm text-muted-foreground`}>
           {t`Cần giúp? Gửi thư cho`} <a href={email} className="underline">{support}</a>
         </div>
       </footer>

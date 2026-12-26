@@ -281,7 +281,7 @@ export function TodayHubCard({
                   <span className="my-0.5 text-4xl font-bold leading-none tabular-nums sm:text-5xl">
                     {view.getDate()}
                   </span>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     Th{view.getMonth() + 1} · {view.getFullYear()}
                   </span>
                 </div>
@@ -348,7 +348,7 @@ export function TodayHubCard({
                         {f.name}
                       </span>
                       {f.publicHoliday && (
-                        <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                        <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">
                           {t`Nghỉ lễ`}
                         </span>
                       )}
@@ -408,7 +408,7 @@ export function TodayHubCard({
               {info.aus.goodHours.map((h) => (
                 <span
                   key={h}
-                  className="rounded-md bg-muted px-1.5 py-0.5 text-xs tabular-nums text-foreground/80"
+                  className="rounded-sm bg-muted px-1.5 py-0.5 text-xs tabular-nums text-foreground/80"
                 >
                   {h}
                 </span>

@@ -50,7 +50,7 @@ function Result({
           .map((x) => (
             <span
               key={x}
-              className="rounded-md border border-primary/25 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
+              className="rounded-sm border border-primary/25 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
             >
               {x}
             </span>

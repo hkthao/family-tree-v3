@@ -323,7 +323,7 @@ function MobileLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex min-h-12 items-center border-l-4 pr-3 text-base",
-        sub ? "pl-7 text-[15px]" : "pl-3",
+        sub ? "pl-7 text-sm" : "pl-3",
         active
           ? "border-primary bg-primary/10 font-semibold"
           : "border-transparent text-muted-foreground",

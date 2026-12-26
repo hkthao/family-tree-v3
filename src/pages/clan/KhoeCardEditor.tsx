@@ -451,7 +451,7 @@ export default function KhoeCardEditor({
                         {tp.render({ data, format })}
                       </div>
                     </div>
-                    <div className="mt-1 max-w-[72px] truncate text-[11px] font-medium leading-tight">
+                    <div className="mt-1 max-w-[72px] truncate text-xs font-medium leading-tight">
                       {tp.name}
                     </div>
                   </button>

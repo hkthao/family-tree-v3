@@ -41,7 +41,7 @@ export function SiteGravesOthers({ currentId }: { currentId: string }) {
                       {t`Người an nghỉ`}: {g.occupants.join(", ")}
                     </p>
                   )}
-                  <p className="mt-1 truncate text-[11px] text-muted-foreground/80">
+                  <p className="mt-1 truncate text-xs text-muted-foreground/80">
                     {[
                       RESTING_PLACE_KIND_LABEL[g.kind as keyof typeof RESTING_PLACE_KIND_LABEL] ?? g.kind,
                       g.location_name,

@@ -186,7 +186,7 @@ export function DayCard({
 
       <div className={cn("grid items-center border-y bg-primary/10 py-1.5 text-center text-xs font-bold uppercase tracking-wide", showSummary && "grid-cols-2 divide-x")}>
         <div className="px-1">
-          <span className={`inline-block whitespace-nowrap rounded-md px-3 py-1 ${tone.chip}`}>
+          <span className={`inline-block max-w-full break-words rounded-sm px-3 py-1 ${tone.chip}`}>
             {weekdayName(info.weekday)}
           </span>
         </div>

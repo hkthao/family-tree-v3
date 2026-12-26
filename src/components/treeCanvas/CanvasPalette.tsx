@@ -88,7 +88,7 @@ export function LinkPresetGallery({
           aria-selected={value === p.id}
           title={p.label}
           onClick={() => onPick(p)}
-          className={`flex flex-col items-center gap-0.5 rounded-lg border p-1.5 text-[11px] leading-tight hover:bg-secondary ${value === p.id ? "border-primary bg-primary/10" : "bg-card"}`}
+          className={`flex flex-col items-center gap-0.5 rounded-lg border p-1.5 text-xs leading-tight hover:bg-secondary ${value === p.id ? "border-primary bg-primary/10" : "bg-card"}`}
         >
           <PresetPreview preset={p} />
           <span className="line-clamp-1 w-full text-center">{p.label}</span>

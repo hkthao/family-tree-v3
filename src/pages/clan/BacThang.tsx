@@ -439,7 +439,7 @@ export function LadderView({
             <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
             <option value="none">{t`Không đi lên (chỉ xem con cháu)`}</option>
           </Select>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
           </p>
         </div>
@@ -467,7 +467,7 @@ export function LadderView({
               className="h-10 text-sm"
             />
           )}
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {t`Chọn người con để đi xuống theo con, cháu của người đó (tối đa 8 đời).`}
           </p>
         </div>
@@ -488,7 +488,7 @@ export function LadderView({
               </option>
             ))}
           </Select>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {t`Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình.`}
           </p>
         </div>
@@ -908,7 +908,7 @@ function LadderGuide() {
         aria-label={t`Hiện hướng dẫn`}
         title={t`Hiện hướng dẫn`}
       >
-        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-[10px] font-bold">
+        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
           ?
         </span>
         {t`Cách xem`}

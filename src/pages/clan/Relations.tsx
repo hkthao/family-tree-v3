@@ -253,7 +253,7 @@ export function RelationsContent({
           >
             <div className="flex flex-1 flex-col space-y-3">
               <p className="text-sm font-medium">{t`Biểu đồ quạt`}</p>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 <Trans>
                   Hình quạt quanh {focal.full_name}, mỗi vòng là một đời. Chọn
                   tổ tiên, con cháu hoặc cả hai — mỗi loại một trang riêng ở
@@ -270,7 +270,7 @@ export function RelationsContent({
                 />
                 <span>
                   {t`Kèm trang “Biểu đồ quạt tổ tiên”`}
-                  <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <span className="block text-xs leading-relaxed text-muted-foreground">
                     <Trans>
                       Các đời tổ tiên của {focal.full_name}: cha ở nửa bên phải,
                       mẹ ở nửa bên trái, mỗi vòng chia đôi tiếp (ông bà, cụ…). Ô
@@ -305,7 +305,7 @@ export function RelationsContent({
                 />
                 <span>
                   {t`Kèm trang “Biểu đồ quạt con cháu”`}
-                  <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                  <span className="block text-xs leading-relaxed text-muted-foreground">
                     <Trans>
                       Con cháu của {focal.full_name}: con xếp theo từng bà vợ
                       rồi theo thứ tự con, nhánh đông con cháu chiếm góc rộng

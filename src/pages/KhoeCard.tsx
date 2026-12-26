@@ -57,10 +57,10 @@ function CardImage({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3.5 rounded-xl border border-[#d4a045]/60"
+        className="pointer-events-none absolute inset-3.5 rounded-[calc(var(--radius)-2px)] border border-[#d4a045]/60"
       />
       {clanName && (
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d4a045]">
+        <div className="text-[0.75rem]/[1rem] font-semibold uppercase tracking-[0.2em] text-[#d4a045]">
           {clanName}
         </div>
       )}
@@ -68,7 +68,7 @@ function CardImage({
         {title}
       </div>
       {subtitle && (
-        <div className="line-clamp-3 break-words text-[15px] opacity-90">
+        <div className="line-clamp-3 break-words text-[15px]/[1.6] opacity-90">
           {subtitle}
         </div>
       )}

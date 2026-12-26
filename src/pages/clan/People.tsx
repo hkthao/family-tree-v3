@@ -1461,7 +1461,7 @@ function PersonGridCard({
           )}
           <PersonDates
             person={person}
-            className="text-[10px] text-muted-foreground/80 mt-1 truncate"
+            className="text-xs text-muted-foreground/80 mt-1 sm:truncate"
           />
           <CommunityHint info={community} />
         </div>

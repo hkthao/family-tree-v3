@@ -93,6 +93,11 @@
     --destructive-foreground: 40 30% 96%;
 
     --border: 36 12% 76%;              /* #C7C2B8 */
+    --soft: #EBDDD8;
+    --ke: hsl(var(--border) / 0.65);
+    --warn: #F6E7C1;
+    --ok: #DCE8D5;
+    --del: #F0D3CF;
     --input: 36 12% 76%;               /* = --border: viền ô nhập, nút viền và thẻ cùng một màu */
     --ring: 0 48% 32%;                  /* focus ring = primary */
 
@@ -111,6 +116,14 @@
     --shadow-soft: 0 1px 2px rgba(44, 26, 17, 0.05), 0 2px 8px rgba(44, 26, 17, 0.06);
 
     --radius: 0.5rem;
+
+    /* 1rem = 17px theo cỡ gốc hiện tại của app. */
+    --text-xs: calc(13rem / 17);
+    --text-sm: calc(15rem / 17);
+    --text-base: calc(17rem / 17);
+    --text-lg: calc(19rem / 17);
+    --text-xl: calc(21rem / 17);
+    --text-2xl: calc(24rem / 17);
   }
 
   /* Dark mode — warm ink palette. Same oxblood + bronze accents,
@@ -147,6 +160,11 @@
      * (rgb(56, 50, 46) = hsl(24, 10%, 20%)) — every contained
      * surface uses the same computed border-color. */
     --border: 24 10% 30%;
+    --soft: #3D2826;
+    --ke: hsl(var(--border) / 0.65);
+    --warn: #44371B;
+    --ok: #26361F;
+    --del: #472522;
     --input: 24 10% 30%;               /* = --border: viền ô nhập, nút viền và thẻ cùng một màu */
     --ring: 0 60% 58%;
 
@@ -162,6 +180,27 @@
 
     --gold: 43 55% 60%;
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --text-xs: calc(13rem / 17);
+      --text-sm: calc(14rem / 17);
+      --text-base: calc(15rem / 17);
+      --text-lg: calc(17rem / 17);
+      --text-xl: calc(19rem / 17);
+      --text-2xl: calc(24rem / 17);
+    }
+  }
+
+  /* Chủ đề theo mùa đổi --primary thì nền nhấn nhẹ đổi theo; mặc định dùng đúng màu bản vẽ ở trên. */
+  @supports (color: color-mix(in srgb, black, white)) {
+    html[data-theme] {
+      --soft: color-mix(in srgb, hsl(var(--primary)) 8%, hsl(var(--card)));
+    }
+    html.dark[data-theme] {
+      --soft: color-mix(in srgb, hsl(var(--primary)) 15%, hsl(var(--card)));
+    }
   }
 
   /* Màu CHỮ / VIỀN / VÒNG nhấn đỏ trong theme tối: sáng hơn nền nút (--primary đã sẫm lại để chữ kem trên nút đọc được).
@@ -213,6 +252,7 @@
     @apply bg-background text-foreground antialiased;
     font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto,
       sans-serif;
+    font-size: var(--text-base);
     line-height: 1.6;
     /* iOS Safari ignores user-scalable=no since iOS 10, so the
        viewport meta alone can't block pinch-zoom. Disabling pinch
@@ -855,4 +895,11 @@ div[data-color-mode] .w-md-editor {
 @media print {
   .rv-word, .rv > * { opacity: 1 !important; filter: none !important; transform: none !important; }
   .site-heading::after { transform: none !important; }
+}
+
+/* Máy bảng cảm ứng rộng: ô nhập dưới 16px thì Safari tự phóng to khi chạm vào. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea { font-size: max(16px, 1em); }
 }

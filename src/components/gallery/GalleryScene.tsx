@@ -423,7 +423,7 @@ export function GalleryScene({
 
   const frame = layout.frames[near];
   const btn =
-    "pointer-events-auto inline-flex h-8 items-center justify-center rounded-md border bg-card/90 px-2.5 text-xs text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card";
+    "pointer-events-auto inline-flex h-8 items-center justify-center rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card";
 
   return (
     <div
@@ -540,7 +540,7 @@ export function GalleryScene({
             placeholder={t`Dán URL file .glb / .gltf (https://…)`}
             className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
           />
-          <p className="text-[11px] leading-snug text-muted-foreground">
+          <p className="text-xs leading-snug text-muted-foreground">
             <Trans>
               <Trans>
                 File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận
@@ -590,7 +590,7 @@ export function GalleryScene({
             type="button"
             onClick={() => onExpand()}
             title={t`Mở rộng phòng — thêm khung trống ở cuối`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-xs text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
+            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
           >
             {t`+ Mở rộng`}
           </button>
@@ -600,7 +600,7 @@ export function GalleryScene({
             type="button"
             onClick={() => setAddModelUrl((v) => (v === null ? "" : null))}
             title={t`Thêm hiện vật 3D`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-xs text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
+            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
           >
             + 3D
           </button>
@@ -629,7 +629,7 @@ export function GalleryScene({
             type="button"
             onClick={() => setShowRoomColors((v) => !v)}
             title={t`Màu phòng tuỳ chỉnh`}
-            className="inline-flex h-8 items-center rounded-md border bg-card/90 px-2.5 text-xs text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
+            className="inline-flex h-8 items-center rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
           >
             {t`Màu`}
           </button>
@@ -655,7 +655,7 @@ export function GalleryScene({
           data-ui
           className="absolute right-3 top-14 z-20 w-52 space-y-2 rounded-xl border bg-card p-3 text-card-foreground shadow-xl"
         >
-          <div className="text-sm font-medium">{t`Màu phòng tuỳ chỉnh`}</div>
+          <div className="text-[0.875rem]/[1.25rem] font-medium">{t`Màu phòng tuỳ chỉnh`}</div>
           {(
             [
               ["wall", t`Tường`],
@@ -666,7 +666,7 @@ export function GalleryScene({
           ).map(([field, label]) => (
             <label
               key={field}
-              className="flex items-center justify-between gap-2 text-sm"
+              className="flex items-center justify-between gap-2 text-[0.875rem]/[1.25rem]"
             >
               <span className="text-muted-foreground">{label}</span>
               <input
@@ -678,7 +678,7 @@ export function GalleryScene({
               />
             </label>
           ))}
-          <p className="text-[11px] leading-snug text-muted-foreground">
+          <p className="text-xs leading-snug text-muted-foreground">
             {t`Kéo chọn màu bất kỳ; hoặc dùng các "tông phòng" có sẵn ở trên.`}
           </p>
         </div>
@@ -690,7 +690,7 @@ export function GalleryScene({
       {/* Hướng dẫn */}
       <div
         data-ui
-        className="pointer-events-none absolute left-3 top-3 max-w-[40%] rounded-lg border bg-background/85 px-2.5 py-1.5 text-xs leading-snug text-muted-foreground shadow-sm backdrop-blur"
+        className="pointer-events-none absolute left-3 top-3 max-w-[40%] rounded-lg border bg-background/85 px-2.5 py-1.5 text-[0.75rem]/[1rem] leading-snug text-muted-foreground shadow-sm backdrop-blur"
       >
         <span className="hidden sm:inline">
           <Trans>
@@ -710,7 +710,7 @@ export function GalleryScene({
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col items-center gap-2 px-3">
           <div
             data-ui
-            className="pointer-events-auto max-w-full truncate rounded-lg border bg-background/85 px-3 py-1 text-center text-xs shadow-sm backdrop-blur"
+            className="pointer-events-auto max-w-full truncate rounded-lg border bg-background/85 px-3 py-1 text-center text-[0.75rem]/[1rem] shadow-sm backdrop-blur"
           >
             <span className="font-medium text-foreground">
               {frame.photo.title}
@@ -730,7 +730,7 @@ export function GalleryScene({
             >
               ◀
             </button>
-            <span className="rounded-md bg-background/80 px-2 py-1 text-xs tabular-nums text-muted-foreground backdrop-blur">
+            <span className="rounded-md bg-background/80 px-2 py-1 text-[0.75rem]/[1rem] tabular-nums text-muted-foreground backdrop-blur">
               {near + 1}/{total}
             </span>
             <button
@@ -897,7 +897,7 @@ export function GalleryScene({
                   onClick={() =>
                     setEditModel((m) => (m ? { ...m, pedStyle: s.id } : m))
                   }
-                  className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs ${
+                  className={`inline-flex h-7 items-center rounded-sm border px-2.5 text-xs ${
                     editModel.pedStyle === s.id
                       ? "border-primary text-primary"
                       : "hover:border-primary/60"
@@ -1128,7 +1128,7 @@ function EditItemPanel({
           </svg>
         </button>
       </div>
-      <p className="text-[11px] leading-snug text-muted-foreground">
+      <p className="text-xs leading-snug text-muted-foreground">
         <Trans>
         Video nên dùng <b>link .mp4 trực tiếp</b> (chuột phải video đang
         phát → “Copy video address”). Link trang chia sẻ có thể không hiện trên

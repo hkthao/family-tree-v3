@@ -84,7 +84,7 @@ export function BottomTabBar({ tabs }: Props) {
               end={tab.end ?? tab.to.endsWith("/")}
               className={({ isActive }) =>
                 cn(
-                  "relative flex flex-col items-center justify-center gap-1 py-2 min-h-[56px] text-xs",
+                  "relative flex flex-col items-center justify-center gap-1 min-h-[56px] px-0.5 py-2 text-center text-xs leading-tight",
                   isActive
                     ? "text-primary font-medium"
                     : "text-muted-foreground hover:text-foreground",
@@ -102,7 +102,7 @@ export function BottomTabBar({ tabs }: Props) {
                   <span className="inline-flex items-center justify-center h-6 w-6">
                     {tab.icon}
                   </span>
-                  <span>{tab.label}</span>
+                  <span className="max-w-full break-words">{tab.label}</span>
                 </>
               )}
             </NavLink>

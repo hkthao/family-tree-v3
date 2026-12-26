@@ -733,7 +733,7 @@ export default function Dashboard() {
 }
 
 const SHORTCUT_TILE =
-  "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-xl border bg-card px-1 py-2 text-center text-[13px] font-medium leading-tight sm:px-2 sm:text-sm shadow-sm transition-colors hover:bg-muted/40";
+  "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 break-words rounded-xl border bg-card px-1 py-2 text-center text-xs font-medium leading-tight sm:px-2 sm:text-sm shadow-sm transition-colors hover:bg-muted/40";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;

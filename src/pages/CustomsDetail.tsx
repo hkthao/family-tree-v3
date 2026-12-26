@@ -248,7 +248,7 @@ export default function CustomsDetail({
               {entry.faq.map((f, i) => (
                 <div key={i}>
                   <dt className="text-lg font-semibold">{f.q}</dt>
-                  <dd className="mt-0.5 whitespace-pre-wrap break-words text-justify text-[17px] leading-8 [overflow-wrap:anywhere]">
+                  <dd className="mt-0.5 whitespace-pre-wrap break-words text-justify text-base leading-8 [overflow-wrap:anywhere]">
                     {f.a}
                   </dd>
                 </div>
@@ -268,14 +268,14 @@ export default function CustomsDetail({
                       to={`/so-tay/${r.id}`}
                       panel="custom-view"
                       panelParams={{ pid: r.id }}
-                      className="block py-2.5 font-serif text-[17px] text-primary hover:underline"
+                      className="block py-2.5 font-serif text-base text-primary hover:underline"
                     >
                       {r.title}
                     </PanelLink>
                   ) : (
                     <Link
                       to={`/xem/so-tay/${r.id}`}
-                      className="block py-2.5 font-serif text-[17px] text-primary hover:underline"
+                      className="block py-2.5 font-serif text-base text-primary hover:underline"
                     >
                       {r.title}
                     </Link>

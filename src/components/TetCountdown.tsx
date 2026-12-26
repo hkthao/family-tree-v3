@@ -116,12 +116,7 @@ export function TetCountdown({
     >
       {heading && (
         <div
-          className={cn(
-            "mb-2 font-semibold uppercase text-[#e7c873]",
-            sm
-              ? "text-[11px] tracking-[0.2em]"
-              : "text-[11px] tracking-[0.2em]",
-          )}
+          className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c873]"
         >
           {heading}
         </div>
@@ -177,12 +172,7 @@ export function TetCountdown({
                   ))}
               </div>
               <div
-                className={cn(
-                  "mt-1.5 font-semibold uppercase text-[#f1e1b4]",
-                  sm
-                    ? "text-[8px] tracking-[0.14em]"
-                    : "text-[10px] tracking-[0.14em]",
-                )}
+                className="mt-1.5 text-xs font-semibold uppercase leading-tight tracking-[0.14em] text-[#f1e1b4]"
               >
                 {c.l}
               </div>

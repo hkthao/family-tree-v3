@@ -1098,7 +1098,7 @@ export function Tree3DView({
   ]);
 
   const kbd =
-    "rounded border border-border bg-muted px-1 font-mono text-[10px]";
+    "rounded border border-border bg-muted px-1 font-mono text-xs";
 
   const node = (
     <div
@@ -1240,7 +1240,7 @@ export function Tree3DView({
           aria-label={t`Hiện hướng dẫn`}
           title={t`Hiện hướng dẫn`}
         >
-          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-[10px] font-bold">
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
             ?
           </span>
           <span className="hidden sm:inline">{t`Cách xem`}</span>

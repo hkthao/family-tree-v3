@@ -92,7 +92,7 @@ export function ActionTile({
         {title}
       </span>
       {n !== undefined && n > 0 && (
-        <span className="absolute right-1 top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] tabular-nums text-primary-foreground">
+        <span className="absolute right-1 top-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 leading-tight text-xs tabular-nums text-primary-foreground">
           {n > 99 ? "99+" : n}
         </span>
       )}

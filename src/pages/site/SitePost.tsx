@@ -217,7 +217,7 @@ export default function SitePost() {
                   <div className="min-w-0 flex-1">
                     <div className="clan-name line-clamp-2 min-h-[2.75em] break-words text-sm font-semibold leading-snug">{p.title}</div>
                     <p className="mt-0.5 line-clamp-2 max-h-8 overflow-hidden [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground">{p.excerpt}</p>
-                    <p className="mt-1 truncate text-[11px] text-muted-foreground/80">
+                    <p className="mt-1 truncate text-xs text-muted-foreground/80">
                       {[postTypeLabel(p.type), formatPostDate(p.created_at), t`${p.read_minutes} phút đọc`].join(" · ")}
                     </p>
                   </div>

@@ -195,7 +195,7 @@ function MetaLine({
         <span
           title={t`Đời ${generation ?? "?"}`}
           aria-label={t`Đời ${generation ?? "?"}`}
-          className="inline-flex min-w-[22px] justify-center whitespace-nowrap rounded-[3px] bg-[#7A2E2E] px-1 text-[11px] font-bold leading-[16px] text-white ring-1 ring-inset ring-[#F2D68A]/75"
+          className="inline-flex min-w-[22px] justify-center whitespace-nowrap rounded-[3px] bg-[#7A2E2E] px-1 text-xs font-bold leading-[16px] text-white ring-1 ring-inset ring-[#F2D68A]/75"
           style={{ fontFamily: nameFontStack() }}
         >
           {generation}
@@ -836,7 +836,7 @@ function SpouseChip({
           {person.name}
           <GenderIcon gender={person.gender} />
           {ghost && (
-            <span className="ml-1.5 whitespace-nowrap rounded bg-accent/15 px-1.5 py-0.5 text-[11px] font-medium text-accent">
+            <span className="ml-1.5 inline-block max-w-full break-words rounded bg-accent/15 px-1.5 py-0.5 text-xs font-medium text-accent">
               {ghost.peerClanName}
             </span>
           )}

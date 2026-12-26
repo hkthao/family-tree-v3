@@ -228,7 +228,7 @@ function RelativeRow({
         <p className="text-sm font-medium truncate">
           {row.masked ? t`Người còn sống` : (row.full_name ?? "—")}
         </p>
-        <p className="text-[11px] text-muted-foreground truncate">
+        <p className="text-xs text-muted-foreground truncate">
           {row.masked ? t`chưa công khai` : metaLine(row, genOffset)}
         </p>
       </div>

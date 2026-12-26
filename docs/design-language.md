@@ -1023,7 +1023,13 @@ Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắ
 
 ## Viền
 Thẻ, ô nhập, ô chọn và nút viền dùng CÙNG một màu viền: `--input` luôn bằng `--border` (cả sáng và tối).
-Bo góc cũng một cỡ, lấy theo ô nhập: thẻ, nút, ô nhập, ô chọn (`rounded-md` / `lg` / `xl`) đều 6px (`tailwind.config.ts`).
+
+## Giao diện mới (12/2026)
+
+- Dùng `soft` cho nền nhấn nhẹ, `warn` cho cảnh báo, `ok` cho thành công và `del` cho lỗi. `soft` pha từ màu chủ đạo và nền thẻ để theo chủ đề. `--ke` là màu viền với độ đục 65%.
+- Thẻ dùng `rounded-xl` (18 px), ô nhập và điều khiển dùng `rounded-md` hoặc `rounded-lg` (14 px), chi tiết nhỏ dùng `rounded-sm` (8 px). Ngăn kéo dùng `rounded-sheet` (28 px) khi triển khai. Nút viên thuốc làm ở giai đoạn 1.
+- Các cỡ `xs`, `sm`, `base`, `lg`, `xl`, `2xl` lần lượt là 13, 15, 17, 19, 21, 24 px dưới 1024 px và 13, 14, 15, 17, 19, 24 px từ 1024 px. Thân trang dùng `base`. Hình xuất và cảnh vẽ dùng cỡ cố định.
+- Trong danh sách nhóm, đường kẻ mảnh bắt đầu từ cột chữ. Bỏ đường kẻ sau dòng cuối.
 
 ## Trang có tab
 

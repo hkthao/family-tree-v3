@@ -170,7 +170,7 @@ function DiffCell({
     >
       {!inline && (
         <span
-          className={`block text-[10px] uppercase tracking-wider mb-0.5 ${
+          className={`block text-xs uppercase tracking-wider mb-0.5 ${
             old ? "text-muted-foreground" : "text-primary"
           }`}
         >
@@ -218,7 +218,7 @@ function AddNoteDiff({
           </p>
         )}
         <div className="border-l-4 border-primary bg-primary/10 pl-3 py-2 rounded-r">
-          <p className="text-[10px] uppercase tracking-wider text-primary mb-0.5">
+          <p className="text-xs uppercase tracking-wider text-primary mb-0.5">
             {t`+ Thêm mới`}
           </p>
           <p className="text-sm whitespace-pre-wrap">{note}</p>

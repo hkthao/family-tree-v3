@@ -149,7 +149,7 @@ export function TreeGuide({
           aria-label={t`Hiện hướng dẫn`}
           title={t`Hiện hướng dẫn`}
         >
-          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-[10px] font-bold">
+          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
             ?
           </span>
           {t`Cách xem`}

@@ -170,7 +170,7 @@ export function EventsCalendar({
                 setView(t);
                 setSelected(todayIso);
               }}
-              className="shrink-0 rounded-md border border-white/40 px-2 py-0.5 text-xs hover:bg-white/15"
+              className="shrink-0 rounded-sm border border-white/40 px-2 py-0.5 text-xs hover:bg-white/15"
             >
               {t`Hôm nay`}
             </button>
@@ -190,7 +190,7 @@ export function EventsCalendar({
           {VN_WEEKDAYS.map(([short, long], i) => (
             <div
               key={long}
-              className={`py-1.5 text-center text-[11px] font-bold uppercase tracking-wide sm:text-xs ${i === 6 ? "text-amber-200" : ""}`}
+              className={`py-1.5 text-center text-[11px] font-bold uppercase tracking-wide sm:text-[0.75rem]/[1rem] ${i === 6 ? "text-amber-200" : ""}`}
             >
               <span className="sm:hidden">{short}</span>
               <span className="hidden sm:inline">{long}</span>
@@ -232,7 +232,7 @@ export function EventsCalendar({
               >
                 <span className="flex w-full items-start justify-between">
                   <span
-                    className={`text-base font-bold leading-tight sm:text-lg ${
+                    className={`text-[1rem]/[1.5rem] font-bold leading-tight sm:text-[1.125rem]/[1.75rem] ${
                       isToday || isSunday ? "text-primary" : ""
                     }`}
                   >
@@ -243,11 +243,17 @@ export function EventsCalendar({
                       {dayEvts.slice(0, 3).map((e, ix) => (
                         <span
                           key={ix}
-                          className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${kindColor(e.kind)}`}
+                          // Màn hẹp chỉ hiện 2 chấm để số ngày hai chữ số không bị chen.
+                          className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${ix > 1 ? "hidden sm:inline-block" : ""} ${kindColor(e.kind)}`}
                         />
                       ))}
+                      {dayEvts.length > 2 && (
+                        <span className="text-[9px] leading-none text-muted-foreground sm:hidden">
+                          {dayEvts.length > 11 ? "9+" : `+${dayEvts.length - 2}`}
+                        </span>
+                      )}
                       {dayEvts.length > 3 && (
-                        <span className="text-[9px] leading-none text-muted-foreground">
+                        <span className="hidden text-[9px] leading-none text-muted-foreground sm:inline">
                           +{dayEvts.length - 3}
                         </span>
                       )}
@@ -255,7 +261,7 @@ export function EventsCalendar({
                   )}
                 </span>
                 <span
-                  className={`text-[11px] leading-tight sm:text-xs ${
+                  className={`text-[11px] leading-tight sm:text-[0.75rem]/[1rem] ${
                     lunar?.day === 1
                       ? "font-semibold text-primary"
                       : "text-muted-foreground"

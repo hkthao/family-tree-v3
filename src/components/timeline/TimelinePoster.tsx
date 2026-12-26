@@ -86,7 +86,7 @@ export function TimelinePoster({
   return (
     <ThemeCtx.Provider value={th}>
     <div
-      className="overflow-hidden rounded-xl border shadow-sm"
+      className="overflow-hidden rounded-[calc(var(--radius)-2px)] border text-[1rem]/[1.6] shadow-sm"
       style={{ background: th.bg, color: th.text, borderColor: th.border }}
     >
       <SealFilter />
@@ -101,11 +101,11 @@ export function TimelinePoster({
         >
           {title ?? t`Dòng họ ${shortName}`}
         </h2>
-        <p className="mt-1 font-serif text-lg italic" style={{ color: th.green }}>
+        <p className="mt-1 font-serif text-[1.125rem]/[1.75rem] italic" style={{ color: th.green }}>
           {subtitle ?? t`Câu chuyện qua các thế hệ`}
         </p>
         {tagline && (
-          <p className="mt-1 text-sm" style={{ color: th.muted }}>
+          <p className="mt-1 text-[0.875rem]/[1.25rem]" style={{ color: th.muted }}>
             {tagline}
           </p>
         )}
@@ -122,7 +122,7 @@ export function TimelinePoster({
         <footer className="flex items-center gap-3 px-8 pb-5 pt-1">
           {qrUrl && <PosterQr url={qrUrl} />}
           <div className="min-w-0 space-y-1 text-left">
-            <p className="font-serif text-xs italic" style={{ color: th.ink }}>
+            <p className="font-serif text-[0.75rem]/[1rem] italic" style={{ color: th.ink }}>
               {quote ?? t`Mỗi thế hệ một hành trình — chung một cội nguồn.`}
             </p>
             {qrUrl && (
@@ -340,7 +340,7 @@ function FullTextDialog({ title, children, onClose }: { title: string; children:
             ✕
           </button>
         </div>
-        <div className="mt-3 text-sm leading-relaxed">{children}</div>
+        <div className="mt-3 text-base leading-relaxed">{children}</div>
       </div>
     </div>,
     document.body,
@@ -412,14 +412,14 @@ function Text({ c, align, tight }: { c: PosterEntry; align: Align; tight?: boole
   return (
     <div className={ALIGN_CLASS[align]}>
       <p
-        className={`${tight ? "" : "mt-3 "}break-words text-sm font-semibold leading-snug`}
+        className={`${tight ? "" : "mt-3 "}break-words text-[0.875rem]/[1.25rem] font-semibold leading-snug`}
         style={{ color: th.ink, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}
         title={c.title}
       >
         {c.title}
       </p>
       {c.body ? (
-        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-xs leading-relaxed">
+        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-[0.75rem]/[1rem] leading-relaxed">
           {c.body}
         </ClampedBlock>
       ) : null}
@@ -433,7 +433,7 @@ function EraNote({ era, i }: { era?: MilestoneContext | null; i: number }) {
   if (!era) return null;
   return (
     <div
-      className="h-full rounded-md p-2.5 text-xs shadow-sm"
+      className="h-full rounded-[calc(var(--radius)-2px)] p-2.5 text-[0.75rem]/[1rem] shadow-sm"
       style={{ background: th.notes[i % th.notes.length], color: th.noteText }}
     >
       <div className="mb-1 flex items-center gap-1.5">
@@ -482,7 +482,7 @@ function Seal({ year, era, tilt = 0 }: { year: number; era?: string | null; tilt
         filter: "url(#seal-rough)",
       }}
     >
-      <span className="text-lg tracking-wide">{year}</span>
+      <span className="text-[1.125rem]/[1.75rem] tracking-wide">{year}</span>
       {era && <span className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-[1.4]">{era}</span>}
     </span>
   );

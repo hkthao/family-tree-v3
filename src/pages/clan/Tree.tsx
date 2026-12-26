@@ -2669,7 +2669,7 @@ function ExportCard({
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           {title}
-          <span className="mt-0.5 block text-[11px] font-normal leading-relaxed text-muted-foreground">
+          <span className="mt-0.5 block text-xs font-normal leading-relaxed text-muted-foreground">
             {hint}
           </span>
         </span>
@@ -2694,7 +2694,7 @@ function ExportField({
     <div className="space-y-1.5">
       <p className="text-sm font-medium">{label}</p>
       {children}
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
+      <p className="text-xs leading-relaxed text-muted-foreground">
         {hint}
       </p>
     </div>
@@ -2938,7 +2938,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Cả dòng họ liền một cột, mỗi người một dòng; chia trang A4
                     khi chọn in thành sách.
@@ -2955,7 +2955,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm cả thành viên chưa gắn vào cây`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Những người chưa nối được tới Thuỷ tổ (chưa có cha mẹ trong
                     cây) sẽ xếp rời ở cuối sơ đồ. Mặc định tắt cho cây gọn đẹp;
@@ -2996,7 +2996,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm mục “Dâu / rể kết hôn vào họ”`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên
                     vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn.
@@ -3013,7 +3013,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm trang “Dòng thời gian”`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu
                     năm — cùng kiểu với dòng thời gian trên trang chia sẻ.
@@ -3030,7 +3030,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm trang “Số liệu dòng họ”`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và
                     số người theo từng đời — giống phần Số liệu ở Tổng quan.
@@ -3047,7 +3047,7 @@ function ExportBookButton({ clan }: { clan: ClanDetail }) {
               />
               <span>
                 {t`Kèm trang “Bản đồ dòng họ”`}
-                <span className="block text-[11px] leading-relaxed text-muted-foreground">
+                <span className="block text-xs leading-relaxed text-muted-foreground">
                   <Trans>
                     Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập
                     “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì

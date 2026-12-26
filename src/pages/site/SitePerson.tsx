@@ -331,7 +331,7 @@ export default function SitePerson() {
               <div className="flex flex-col gap-3">
                 {stories.map((m) => (
                   <blockquote key={m.id} className="rounded-2xl border bg-card px-5 py-4">
-                    <p className="mb-2 line-clamp-4 break-words font-serif text-[17px] leading-7">{m.body}</p>
+                    <p className="mb-2 line-clamp-4 break-words font-serif text-base leading-7">{m.body}</p>
                     <footer className="text-sm text-muted-foreground">{[m.author_name, m.author_relation].filter(Boolean).join(" · ") || t`Người thân`}</footer>
                   </blockquote>
                 ))}

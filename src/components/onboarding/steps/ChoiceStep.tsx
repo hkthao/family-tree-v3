@@ -38,7 +38,7 @@ export function ChoiceStep({
             )}
           >
             <span
-              className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary [&>svg]:size-5"
+              className="shrink-0 rounded-sm bg-primary/10 p-2 text-primary [&>svg]:size-5"
               aria-hidden="true"
             >
               {choice.icon}

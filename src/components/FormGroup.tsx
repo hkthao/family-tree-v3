@@ -47,8 +47,8 @@ export function FormGroup({
             <span
               className={
                 kind === "optional"
-                  ? "rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
-                  : "rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
+                  ? "rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                  : "rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"
               }
             >
               {kind === "optional" ? t`Tuỳ chọn` : t`Bắt buộc`}
@@ -69,7 +69,7 @@ export function FormGroup({
     </ActionArea>
   ) : null;
   const card = `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
-  const headCls = `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[11px] group-[:not([open])]:rounded-b-[11px]" : ""}`;
+  const headCls = `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[17px] group-[:not([open])]:rounded-b-[17px]" : ""}`;
   if (!collapsible) {
     return (
       <section className={card}>

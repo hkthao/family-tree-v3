@@ -228,7 +228,7 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
         )}
 
         {/* Chân card: độ tin cậy · mức bắt buộc · ngày tạo */}
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2.5 text-[11px] text-muted-foreground">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2.5 text-xs text-muted-foreground">
           {entry.reliability != null && (
             <span
               className="inline-flex items-center gap-1"

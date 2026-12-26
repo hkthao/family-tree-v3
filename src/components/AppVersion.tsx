@@ -16,7 +16,7 @@ interface Props {
 export function AppVersion({ className }: Props) {
   return (
     <p
-      className={`text-[10px] text-muted-foreground/70 font-mono ${className ?? ""}`}
+      className={`text-xs text-muted-foreground/70 font-mono ${className ?? ""}`}
       title={`Build ${__APP_BUILD_DATE__}`}
     >
       v{__APP_VERSION__} · {__APP_COMMIT__}

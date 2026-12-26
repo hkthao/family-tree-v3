@@ -41,7 +41,7 @@ function TileBody({ tile }: { tile: HubTile }) {
       <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary [&_svg]:h-6 [&_svg]:w-6">
         {tile.icon}
         {tile.badge !== undefined && (
-          <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
+          <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
             {tile.badge}
           </span>
         )}

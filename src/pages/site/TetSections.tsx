@@ -78,7 +78,7 @@ export function TetHero({
       />
       <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-6 pt-14 sm:px-14 sm:pb-12">
         <div className="max-w-[620px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e7c873] sm:text-xs sm:tracking-[0.22em]">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c873] sm:tracking-[0.22em]">
             {t`Xuân Đinh Mùi · 2027`}
           </div>
           <h1
@@ -242,11 +242,11 @@ export function ThemeGreeting() {
     <div className="relative overflow-hidden">
       <FooterDecor tetDefaults={false} />
       <div className="relative mx-auto flex max-w-xl flex-col items-center gap-2 px-[100px] py-6 text-center text-[#efe9db] sm:px-[140px] sm:py-7 lg:px-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
+        <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
           {theme.name}
         </div>
         {text && (
-          <div className="text-[13.5px] leading-relaxed text-[#e6dccb]">
+          <div className="text-sm leading-relaxed text-[#e6dccb]">
             {text}
           </div>
         )}
@@ -297,7 +297,7 @@ export function ThemeHero({
       />
       <div className="container relative max-w-6xl pb-8 pt-14 sm:pb-12">
         <div className="max-w-[620px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e7c873] sm:text-xs">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c873]">
             {theme.name}
           </div>
           <h1
@@ -343,7 +343,7 @@ export function TetGreeting() {
     <div className="relative overflow-hidden">
       <FooterDecor tetDefaults />
       <div className="relative mx-auto flex max-w-xl flex-col items-center gap-3 px-[110px] py-10 text-center text-[#efe9db] sm:px-[190px] sm:py-12 lg:px-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
+        <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e7c873]">
           {t`Xuân Đinh Mùi · 2027`}
         </div>
         <div
@@ -352,7 +352,7 @@ export function TetGreeting() {
         >
           {t`Chúc mừng năm mới`}
         </div>
-        <div className="text-[13.5px] leading-relaxed text-[#e6dccb]">
+        <div className="text-sm leading-relaxed text-[#e6dccb]">
           {t`Kính chúc con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy.`}
         </div>
       </div>

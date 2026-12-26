@@ -24,12 +24,12 @@ export function CommunityOnboardingInvite({
         className="hidden size-5 shrink-0 text-primary sm:block"
         aria-hidden="true"
       />
-      <p className="flex-1 basis-full text-[15px] leading-5 sm:basis-auto">
+      <p className="flex-1 basis-full text-sm leading-5 sm:basis-auto">
         <Trans><strong>Lần đầu đến Đại gia phả?</strong> Hướng dẫn 1 phút giúp bạn tìm
         đúng chỗ.</Trans>
       </p>
       {/* Chữ liên kết cho gọn; vẫn giữ vùng bấm cao 44px để người lớn tuổi bấm trúng. */}
-      <div className="ml-auto flex shrink-0 items-center gap-4 text-[15px]">
+      <div className="ml-auto flex shrink-0 items-center gap-4 text-sm">
         <Link
           to={COMMUNITY_ONBOARDING_PATH}
           className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"

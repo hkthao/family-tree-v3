@@ -643,7 +643,7 @@ function MonthCalendar({
         </div>
       )}
 
-      <div className="grid grid-cols-7 border-b text-center text-xs font-semibold text-muted-foreground">
+      <div className="grid grid-cols-7 border-b text-center text-[0.75rem]/[1rem] font-semibold text-muted-foreground">
         {CAL_WEEKDAY_ORDER.map((d) => (
           <div
             key={d}
@@ -679,7 +679,7 @@ function MonthCalendar({
               } ${selected ? "ring-2 ring-inset ring-primary" : ""}`}
             >
               <span
-                className={`relative z-10 text-sm font-bold leading-none tabular-nums sm:text-base ${
+                className={`relative z-10 text-[0.875rem]/[1.25rem] font-bold leading-none tabular-nums sm:text-[1rem]/[1.5rem] ${
                   isToday
                     ? "text-primary underline"
                     : c.info && (c.info.weekday === 0 || c.info.weekday === 6)
@@ -878,7 +878,7 @@ function DayDetail({
         ].map((x) => (
           <span
             key={x}
-            className="rounded-md border border-primary/25 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
+            className="rounded-sm border border-primary/25 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
           >
             {x}
           </span>
@@ -886,7 +886,7 @@ function DayDetail({
         {meta.map((x) => (
           <span
             key={x}
-            className="rounded-md bg-muted px-2 py-0.5 text-xs text-foreground/80"
+            className="rounded-sm bg-muted px-2 py-0.5 text-xs text-foreground/80"
           >
             {x}
           </span>
@@ -907,7 +907,7 @@ function DayDetail({
                 <p className="text-sm font-medium">
                   {f.name}
                   {f.publicHoliday && (
-                    <span className={`ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 font-medium text-primary ${embedded ? "text-xs" : "text-[10px]"}`}>
+                    <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">
                       {t`Nghỉ lễ`}
                     </span>
                   )}
@@ -990,7 +990,7 @@ function DayDetail({
               {goodChi.map((h) => (
                 <span
                   key={h}
-                  className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-sm text-emerald-700 dark:text-emerald-300"
+                  className="rounded-sm bg-emerald-500/10 px-2 py-0.5 text-sm text-emerald-700 dark:text-emerald-300"
                 >
                   {h}
                 </span>
@@ -1005,7 +1005,7 @@ function DayDetail({
               {badChi.map((h) => (
                 <span
                   key={h}
-                  className="rounded-md bg-rose-500/10 px-2 py-0.5 text-sm text-rose-700 dark:text-rose-300"
+                  className="rounded-sm bg-rose-500/10 px-2 py-0.5 text-sm text-rose-700 dark:text-rose-300"
                 >
                   {h}
                 </span>
@@ -1123,13 +1123,13 @@ function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
     <li className="flex gap-3 rounded-md border bg-card shadow-sm p-3">
       {/* Tờ lịch dương — gọn */}
       <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-primary/5 py-1 text-primary">
-        <span className="text-[11px] font-semibold uppercase tracking-wide">
+        <span className="text-xs font-semibold uppercase tracking-wide">
           {weekdayName(day.weekday, "short")}
         </span>
         <span className="text-2xl font-bold leading-none tabular-nums">
           {day.solar.day}
         </span>
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           Th{day.solar.month}
         </span>
       </div>

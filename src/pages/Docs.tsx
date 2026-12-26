@@ -191,7 +191,7 @@ function DocArticleContent({
         deck={standalone ? article.summary : undefined}
         helpLink={standalone ? <PageGuide page="tro-giup-bai-viet" /> : undefined}
       />
-      <div className="mt-5 text-[17px] leading-8 sm:text-lg">
+      <div className="mt-5 text-base leading-8 sm:text-lg">
         <article.Body />
       </div>
     </Article>
@@ -271,7 +271,7 @@ function SidebarNav({ currentSlug }: { currentSlug: string }) {
       </Link>
       {DOCS_SECTIONS.map((section) => (
         <div key={section.label} className="mb-4">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1.5 px-2">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 px-2">
             {section.label}
           </p>
           <ul>

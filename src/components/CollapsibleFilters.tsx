@@ -52,7 +52,7 @@ export function CollapsibleFilters({
         <span
           className={`rounded-full bg-primary px-1.5 text-xs text-primary-foreground ${
             search
-              ? "absolute -right-0.5 -top-0.5 h-4 min-w-4 px-1 text-[10px] leading-4"
+              ? "absolute -right-0.5 -top-0.5 h-4 min-w-4 px-1 text-xs leading-4"
               : ""
           }`}
         >
