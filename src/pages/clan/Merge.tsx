@@ -172,7 +172,7 @@ export default function Merge() {
             disabled={!winnerId || !loserId || m.isPending}
             onClick={async () => {
               const ok = await confirm({
-                title: t`Gộp "${loser?.full_name ?? ""}" vào "${winner?.full_name ?? ""}"?`,
+                title: t`Bạn có chắc muốn gộp "${loser?.full_name ?? ""}" vào "${winner?.full_name ?? ""}"?`,
                 description: t`Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký.`,
                 confirmLabel: t`Gộp`,
               });

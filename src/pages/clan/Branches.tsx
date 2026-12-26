@@ -315,7 +315,7 @@ export default function Branches() {
               panel.mode === "edit"
                 ? async () => {
                     const ok = await confirm({
-                      title: t`Xoá chi "${panel.branch.name}"?`,
+                      title: t`Bạn có chắc muốn xoá chi "${panel.branch.name}"?`,
                       description: t`Các người đang thuộc chi này sẽ không còn chi.`,
                       confirmLabel: t`Xoá`,
                       destructive: true,

@@ -625,7 +625,6 @@ function ThemeEditor({
             badge="optional"
           >
             <UnderlineTabs
-              className="rounded-none border-0 border-b bg-transparent px-0"
               ariaLabel={t`Chế độ màu`}
               value={scheme}
               onChange={setScheme}

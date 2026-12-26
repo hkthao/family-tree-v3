@@ -271,7 +271,7 @@ export default function MemoryRooms() {
               panel.mode === "edit"
                 ? async () => {
                     const ok = await confirm({
-                      title: t`Xoá phòng "${panel.room.name}"?`,
+                      title: t`Bạn có chắc muốn xoá phòng "${panel.room.name}"?`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });

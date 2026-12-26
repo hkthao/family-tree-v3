@@ -139,7 +139,7 @@ export function LadderBackgroundPanel({
     if (
       dirty &&
       !(await confirm({
-        title: t`Bỏ thay đổi chưa lưu?`,
+        title: t`Bạn có chắc muốn bỏ thay đổi chưa lưu?`,
         description: t`Những gì bạn vừa nhập sẽ mất.`,
         confirmLabel: t`Bỏ thay đổi`,
         cancelLabel: t`Tiếp tục nhập`,
@@ -214,7 +214,7 @@ export function LadderBackgroundPanel({
     if (!original || original.builtin || busy.current) return;
     if (
       !(await confirm({
-        title: t`Xoá hình nền “${original.name_vi}”?`,
+        title: t`Bạn có chắc muốn xoá hình nền “${original.name_vi}”?`,
         description: t`Người đang chọn hình này sẽ thấy hình Mặc định.`,
         confirmLabel: t`Xoá`,
         destructive: true,

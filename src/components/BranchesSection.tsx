@@ -238,7 +238,7 @@ function BranchItem({
               disabled={delM.isPending}
               onClick={async () => {
                 const ok = await confirm({
-                  title: t`Xoá chi "${branch.name}"?`,
+                  title: t`Bạn có chắc muốn xoá chi "${branch.name}"?`,
                   description: t`Các người đang thuộc chi này sẽ không còn chi.`,
                   confirmLabel: t`Xoá`,
                   destructive: true,

@@ -215,7 +215,7 @@ export default function MyFeedback() {
                 panel.mode === "edit"
                   ? async () => {
                       const ok = await confirm({
-                        title: t`Xoá góp ý này?`,
+                        title: t`Bạn có chắc muốn xoá góp ý này?`,
                         description: t`Quản trị sẽ không còn thấy nó.`,
                         confirmLabel: t`Xoá`,
                         destructive: true,

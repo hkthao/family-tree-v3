@@ -1,3 +1,30 @@
+import { createElement, type ReactNode } from "react";
+
+import {
+  IconAlertTriangle,
+  IconAward,
+  IconBook,
+  IconBuildings,
+  IconCalendar,
+  IconCamera,
+  IconChart,
+  IconClock,
+  IconCube,
+  IconFileTree,
+  IconGrave,
+  IconLantern,
+  IconLayers,
+  IconLink,
+  IconMail,
+  IconMap,
+  IconMoon,
+  IconPencil,
+  IconPuzzle,
+  IconQrCode,
+  IconSettings,
+  IconSwap,
+  IconWallet,
+} from "@/components/icons";
 import { canEditClan } from "@/hooks/useClanContext";
 import { isFeatureEnabled, type ClanFeatureKey } from "@/lib/clanFeatures";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
@@ -47,6 +74,8 @@ export function clanAccess(clan: ClanDetail): ClanAccess {
 export interface ClanHubTab {
   id: string;
   label: string;
+  /** Icon trên hàng tab (điện thoại: từ 3 tab trở lên). */
+  icon: ReactNode;
   /** Địa chỉ con cũ (tương đối theo dòng họ) của trang này, để chuyển hướng. */
   legacyPath: string;
   /** Các địa chỉ cũ khác cũng dẫn về tab này (tab gộp từ nhiều trang). */
@@ -98,6 +127,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "su-kien",
+          icon: createElement(IconCalendar),
           label: t`Sự kiện`,
           legacyPath: "events",
           aliases: ["Sự kiện", "giỗ", "sinh nhật", "họp họ", "lễ tết"],
@@ -105,6 +135,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "am-duong",
+          icon: createElement(IconMoon),
           label: t`Lịch âm dương`,
           legacyPath: "xem-ngay",
           aliases: ["xem ngày", "ngày tốt xấu", "lịch tháng"],
@@ -122,6 +153,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "danh-sach",
+          icon: createElement(IconMail),
           label: t`Danh sách thiệp`,
           legacyPath: "dip-le-da-gui",
           aliases: [
@@ -161,6 +193,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "cau-chuyen",
+          icon: createElement(IconCamera),
           label: t`Câu chuyện và ảnh`,
           legacyPath: "dong-gop",
           aliases: ["đóng góp nội dung", "ghi âm", "ảnh cũ", "mời góp"],
@@ -168,6 +201,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "de-xuat",
+          icon: createElement(IconPencil),
           label: t`Đề xuất sửa`,
           legacyPath: "contributions",
           noQuick: true,
@@ -189,6 +223,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "phong-ky-uc",
+          icon: createElement(IconCube),
           label: t`Phòng ký ức`,
           legacyPath: "memory-room",
           aliases: ["phòng trưng bày", "ảnh 3d"],
@@ -196,6 +231,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "anh-ghep",
+          icon: createElement(IconPuzzle),
           label: t`Ảnh ghép`,
           legacyPath: "mosaics",
           aliases: ["mosaic", "ảnh đại gia đình", "ghép mảnh"],
@@ -212,6 +248,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "di-san",
+          icon: createElement(IconLantern),
           label: t`Di sản`,
           legacyPath: "heritage",
           aliases: ["di sản dòng họ", "từ đường", "tục lệ", "kỷ vật"],
@@ -219,6 +256,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "mo-phan",
+          icon: createElement(IconGrave),
           label: t`Mộ phần`,
           legacyPath: "graves",
           aliases: [
@@ -231,6 +269,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "co-so-an-tang",
+          icon: createElement(IconBuildings),
           label: t`Cơ sở an táng`,
           legacyPath: "graves/cemeteries",
           aliases: ["quản lý cơ sở", "cơ sở / nghĩa trang", "chùa", "tháp lưu tro"],
@@ -248,6 +287,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "quy-ho",
+          icon: createElement(IconWallet),
           label: t`Quỹ họ`,
           legacyPath: "fund",
           aliases: ["thu chi", "sổ quỹ"],
@@ -255,6 +295,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "bang-vang",
+          icon: createElement(IconAward),
           label: t`Bảng vàng`,
           legacyPath: "honor",
           aliases: ["bảng vàng công đức", "công đức", "vinh danh"],
@@ -277,6 +318,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "can-bo-sung",
+          icon: createElement(IconAlertTriangle),
           label: t`Cần bổ sung`,
           legacyPath: "todo",
           aliases: ["việc cần làm", "thiếu cha mẹ", "thiếu năm sinh"],
@@ -284,6 +326,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "thong-ke",
+          icon: createElement(IconChart),
           label: t`Thống kê & kiểm tra`,
           legacyPath: "thong-ke-kiem-tra",
           aliases: [
@@ -300,6 +343,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "nhap-xuat",
+          icon: createElement(IconSwap),
           label: t`Nhập / xuất`,
           legacyPath: "import",
           moreLegacyPaths: ["import-gedcom"],
@@ -324,6 +368,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "nhat-ky",
+          icon: createElement(IconClock),
           label: t`Nhật ký`,
           legacyPath: "audit",
           aliases: ["lịch sử thay đổi", "audit"],
@@ -340,6 +385,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "lien-ket",
+          icon: createElement(IconLink),
           label: t`Liên kết & QR`,
           legacyPath: "chia-se",
           aliases: [
@@ -352,6 +398,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "qr-ca-nhan",
+          icon: createElement(IconQrCode),
           label: t`QR cá nhân`,
           legacyPath: "qr-export",
           aliases: ["xuất qr", "mã qr", "in qr", "khắc bia"],
@@ -368,6 +415,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "ban-do",
+          icon: createElement(IconMap),
           label: t`Bản đồ`,
           legacyPath: "map",
           aliases: ["con cháu theo tỉnh", "phân bố"],
@@ -375,6 +423,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "dong-thoi-gian",
+          icon: createElement(IconLayers),
           label: t`Dòng thời gian`,
           legacyPath: "timeline",
           aliases: ["poster", "qua các thế hệ", "our story"],
@@ -391,6 +440,7 @@ export function clanHubs(): ClanHubDef[] {
       tabs: [
         {
           id: "chung",
+          icon: createElement(IconSettings),
           label: t`Chung`,
           legacyPath: "settings",
           aliases: [
@@ -409,6 +459,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "so-gia-pha",
+          icon: createElement(IconBook),
           label: t`Sổ gia phả`,
           legacyPath: "so-gia-pha",
           aliases: [
@@ -422,6 +473,7 @@ export function clanHubs(): ClanHubDef[] {
         },
         {
           id: "chi",
+          icon: createElement(IconFileTree),
           label: t`Chi (nhánh)`,
           legacyPath: "branches",
           aliases: ["các chi", "trưởng chi", "nhà thờ chi", "nhánh"],

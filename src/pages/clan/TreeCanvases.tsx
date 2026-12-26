@@ -152,7 +152,7 @@ export default function TreeCanvases() {
 
   async function remove(c: TreeCanvas) {
     const ok = await confirm({
-      title: t`Xoá "${c.name}"?`,
+      title: t`Bạn có chắc muốn xoá "${c.name}"?`,
       description: t`Bố cục đã lưu sẽ bị xoá vĩnh viễn.`,
       confirmLabel: t`Xoá`,
       destructive: true,

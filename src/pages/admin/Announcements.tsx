@@ -258,7 +258,7 @@ export function AnnouncementsAdminTab() {
               panel.mode === "edit"
                 ? async () => {
                     const ok = await confirm({
-                      title: t`Xoá "${panel.row.title}"?`,
+                      title: t`Bạn có chắc muốn xoá "${panel.row.title}"?`,
                       description: t`Hành động này không thể hoàn tác.`,
                       confirmLabel: t`Xoá`,
                       destructive: true,

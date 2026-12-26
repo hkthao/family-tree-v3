@@ -33,29 +33,29 @@ export function CollapsibleCard({
   const descriptionId = useId();
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <Card collapsible={false}>
-      <CardHeader className={open ? "" : "pb-6"}>
+    <Card collapsible={false} className="min-w-0 overflow-hidden rounded-[18px] border-0 shadow-none">
+      <CardHeader className="border-0 bg-transparent px-3.5 py-0 sm:px-3.5">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-labelledby={titleId}
           aria-describedby={!open ? descriptionId : undefined}
-          className="flex w-full items-center justify-between gap-3 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="min-w-0">
             <span
               id={titleId}
               role="heading"
               aria-level={3}
-              className={`text-base font-semibold leading-tight sm:text-lg ${titleClassName ?? ""}`}
+              className={`block break-words text-[17px] font-semibold leading-[1.35] ${titleClassName ?? ""}`}
             >
               {title}
             </span>
             {!open && (
               <span
                 id={descriptionId}
-                className="mt-0.5 line-clamp-2 text-sm text-muted-foreground"
+                className="mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"
               >
                 {description}
               </span>
@@ -67,9 +67,9 @@ export function CollapsibleCard({
             aria-hidden="true"
           >
             {open ? (
-              <IconChevronUp className="h-5 w-5" />
+              <IconChevronUp className="size-[22px]" />
             ) : (
-              <IconChevronDown className="h-5 w-5" />
+              <IconChevronDown className="size-[22px]" />
             )}
           </span>
         </button>

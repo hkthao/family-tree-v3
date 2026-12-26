@@ -519,7 +519,7 @@ export default function Memories() {
                   onClick={async () => {
                     if (
                       await confirm({
-                        title: t`Xoá đóng góp này?`,
+                        title: t`Bạn có chắc muốn xoá đóng góp này?`,
                         confirmLabel: t`Xoá`,
                         destructive: true,
                       })
@@ -857,7 +857,7 @@ function LinksPanel({
               onClick={async () => {
                 if (
                   await confirm({
-                    title: t`Thu hồi link này?`,
+                    title: t`Bạn có chắc muốn thu hồi link này?`,
                     description: t`Người nhận không mở được nữa; đóng góp chưa duyệt gửi qua link sẽ bị ẩn.`,
                     confirmLabel: t`Thu hồi`,
                     destructive: true,

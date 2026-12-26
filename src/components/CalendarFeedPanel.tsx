@@ -169,7 +169,7 @@ export function CalendarFeedPanel({
                 disabled={revoke.isPending}
                 onClick={async () => {
                   const ok = await confirm({
-                    title: t`Thu hồi link lịch?`,
+                    title: t`Bạn có chắc muốn thu hồi link lịch?`,
                     description: t`Lịch đã đăng ký sẽ ngừng cập nhật.`,
                     confirmLabel: t`Thu hồi`,
                     destructive: true,
@@ -185,7 +185,7 @@ export function CalendarFeedPanel({
                 disabled={create.isPending}
                 onClick={async () => {
                   const ok = await confirm({
-                    title: t`Tạo link mới?`,
+                    title: t`Bạn có chắc muốn tạo link mới?`,
                     description: t`Link cũ ngừng hoạt động; bạn cần đăng ký lại lịch bằng link mới.`,
                     confirmLabel: t`Tạo link mới`,
                   });

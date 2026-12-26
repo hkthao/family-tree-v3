@@ -65,23 +65,20 @@ export function SectionCard({
     <section
       aria-label={title}
       data-open={open}
-      className="overflow-hidden rounded-xl border bg-card shadow-sm"
+      className="min-w-0 overflow-hidden rounded-[18px] bg-card"
     >
-      <header
-        className={`flex items-center gap-2 bg-muted/30 px-3 sm:px-4 ${open ? "border-b" : ""}`}
-      >
+      <header className="flex items-center gap-3 px-3.5">
         <button
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-labelledby={titleId}
           aria-describedby={!open ? descriptionId : undefined}
-          // Thu gọn: cao cố định (chừa đúng 2 dòng mô tả) để các thẻ ở hai cột thẳng hàng.
-          className={`flex min-w-0 flex-1 gap-2 py-3 text-left ${open ? "items-center" : "h-[5.75rem] items-start"}`}
+          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span
             aria-hidden="true"
-            className={`shrink-0 text-accent [&>svg]:h-5 [&>svg]:w-5 ${open ? "" : "mt-1"}`}
+            className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-[18px]"
           >
             {icon}
           </span>
@@ -90,14 +87,14 @@ export function SectionCard({
               id={titleId}
               role="heading"
               aria-level={3}
-              className="block truncate text-base font-semibold sm:text-lg"
+              className="block break-words text-[17px] font-semibold leading-[1.35]"
             >
               {title}
             </span>
             {!open && (
               <span
                 id={descriptionId}
-                className="mt-0.5 line-clamp-2 text-sm text-muted-foreground"
+                className="mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"
               >
                 {description}
               </span>
@@ -111,14 +108,14 @@ export function SectionCard({
           aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
           aria-expanded={open}
           aria-describedby={!open ? descriptionId : undefined}
-          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted ${open ? "" : "mt-2 self-start"}`}
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
         >
           {toggleStyle === "window" ? (
             <span aria-hidden="true">{open ? "–" : "□"}</span>
           ) : open ? (
-            <IconChevronUp className="h-4 w-4" />
+            <IconChevronUp className="size-[22px]" />
           ) : (
-            <IconChevronDown className="h-4 w-4" />
+            <IconChevronDown className="size-[22px]" />
           )}
         </button>
       </header>

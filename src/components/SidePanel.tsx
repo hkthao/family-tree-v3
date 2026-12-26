@@ -31,14 +31,14 @@ export interface SidePanelProps {
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
   guard?: boolean;
   trapFocus?: boolean;
-  /** Dạng bảng trượt dưới trên điện thoại. */
+  /** Tương thích với nơi gọi cũ: mọi ngăn kéo đều trượt từ dưới trên điện thoại. */
   mobileBottom?: boolean;
   children: ReactNode;
 }
 
 /**
  * Ngăn kéo bên phải để nhập liệu / xem chi tiết mà không rời trang. Mobile:
- * full màn hình; desktop: cột 32–40rem, nền mờ phía sau, menu trái vẫn nhìn thấy.
+ * ngăn kéo nổi ở đáy; desktop: cột nổi bên phải, nền mờ phía sau.
  *
  * Bảo vệ dữ liệu: nếu người dùng đã gõ vào ô nào trong thân panel, đóng bằng
  * X / nền mờ / Esc sẽ hỏi xác nhận. Form tự đóng sau khi lưu thành công (gọi
@@ -53,13 +53,13 @@ export function SidePanel({
   size = "md",
   bare = false,
   guard = true,
-  trapFocus = false,
-  mobileBottom = false,
+  trapFocus = true,
   children,
 }: SidePanelProps) {
   const confirm = useConfirm();
   const id = useId();
   const dirty = useRef(false);
+  const confirmingClose = useRef(false);
   const panelRef = useRef<HTMLElement>(null);
   // Đang chạy hiệu ứng đóng (trượt ra phải + mờ nền) trước khi gỡ khỏi trang.
   const [closing, setClosing] = useState(false);
@@ -99,15 +99,19 @@ export function SidePanel({
   );
 
   const requestClose = useCallback(async () => {
-    if (closeTimer.current !== undefined) return; // đang đóng
+    if (closeTimer.current !== undefined || confirmingClose.current) return;
     if (guardRef.current && dirty.current) {
+      confirmingClose.current = true;
+      // Chạm nền để đóng thì focus đang ở ngoài ngăn kéo: đưa vào trong trước, để "Tiếp tục nhập" trả về đúng chỗ.
+      if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus();
       const ok = await confirm({
-        title: t`Bỏ thay đổi chưa lưu?`,
+        title: t`Bạn có chắc muốn bỏ thay đổi chưa lưu?`,
         description: t`Những gì bạn vừa nhập sẽ mất.`,
         confirmLabel: t`Bỏ thay đổi`,
         cancelLabel: t`Tiếp tục nhập`,
         destructive: true,
       });
+      confirmingClose.current = false;
       if (!ok) return;
     }
     animateClose();
@@ -128,13 +132,56 @@ export function SidePanel({
         openStack[openStack.length - 1] === id &&
         !document.querySelector("[data-confirm-dialog]")
       ) {
+        if (watcher) e.preventDefault();
         void requestClose();
       }
     };
     window.addEventListener("keydown", onKey);
+    // Back qua lịch sử của router đã đóng panel mở bằng usePanel().
+    // Panel cục bộ nhận thao tác Back hệ thống trên trình duyệt có CloseWatcher.
+    const browser = window as Window & {
+      CloseWatcher?: new () => EventTarget & { destroy(): void };
+    };
+    const urlPanel =
+      openStack.length === 1 &&
+      new URLSearchParams(window.location.search).has("panel") &&
+      window.history.state?.usr?.panelOpened;
+    const mobile = window.matchMedia?.("(max-width: 639px)");
+    let watcher:
+      | InstanceType<NonNullable<typeof browser.CloseWatcher>>
+      | undefined;
+    const closeFromBack = () => {
+      if (
+        openStack[openStack.length - 1] === id &&
+        !document.querySelector("[data-confirm-dialog]")
+      ) {
+        void requestClose();
+      }
+    };
+    const syncWatcher = () => {
+      watcher?.destroy();
+      watcher = undefined;
+      if (!mobile?.matches || urlPanel || !browser.CloseWatcher) return;
+      watcher = new browser.CloseWatcher();
+      watcher.addEventListener("cancel", (event) => {
+        // Không huỷ được thì "close" sẽ đến ngay sau: để nó xử lý, khỏi đóng hai lần.
+        if (!event.cancelable) return;
+        event.preventDefault();
+        closeFromBack();
+      });
+      // Một số yêu cầu đóng của trình duyệt không thể bị huỷ.
+      watcher.addEventListener("close", () => {
+        closeFromBack();
+        syncWatcher();
+      });
+    };
+    syncWatcher();
+    mobile?.addEventListener?.("change", syncWatcher);
     const releaseScroll = lockBodyScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
+      mobile?.removeEventListener?.("change", syncWatcher);
+      watcher?.destroy();
       const i = openStack.lastIndexOf(id);
       if (i >= 0) openStack.splice(i, 1);
       // Khoá cuộn có đếm (lib/scrollLock): panel khác / lớp phủ khác còn mở thì trang vẫn khoá.
@@ -151,7 +198,7 @@ export function SidePanel({
     <div
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
       // công cụ đã thu) nên khi thanh công cụ dưới đang hiện nó che mất đáy ngăn kéo (thanh nút, nội dung cuối).
-      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] justify-end bg-black/40 ${mobileBottom ? "max-sm:items-end" : ""} ${
+      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-4 pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] sm:px-0 sm:pr-[14px] sm:pt-[max(8px,env(safe-area-inset-top))] ${
         closing
           ? "animate-out fade-out duration-200 fill-mode-forwards"
           : "animate-in fade-in"
@@ -176,6 +223,8 @@ export function SidePanel({
             ? (event) => {
                 if (event.key !== "Tab" || event.defaultPrevented) return;
                 const panel = event.currentTarget;
+                // Sự kiện React nổi lên cả từ lớp portal (ô chọn người…): để lớp đó tự lo.
+                if (!panel.contains(event.target as Node)) return;
                 const items = Array.from(
                   panel.querySelectorAll<HTMLElement>(
                     "a[href], button, input, textarea, select, [tabindex]",
@@ -184,7 +233,8 @@ export function SidePanel({
                   (item) =>
                     item.tabIndex >= 0 &&
                     !item.matches(":disabled") &&
-                    !item.closest("[hidden], [inert]"),
+                    !item.closest("[hidden], [inert]") &&
+                    getComputedStyle(item).display !== "none",
                 );
                 const index = items.indexOf(
                   document.activeElement as HTMLElement,
@@ -203,16 +253,10 @@ export function SidePanel({
               }
             : undefined
         }
-        className={`relative flex min-h-0 w-full flex-col border-l bg-background shadow-xl outline-none duration-200 sm:w-[32rem] ${
-          mobileBottom ? "h-[60dvh] rounded-t-xl sm:h-full sm:rounded-none sm:pt-[env(safe-area-inset-top)]" : "h-full"
-        } ${
+        className={`relative flex min-h-0 w-full max-h-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_12px_36px_rgba(0,0,0,.24)] outline-none duration-200 sm:h-full sm:w-[32rem] ${
           closing
-            ? mobileBottom
-              ? "animate-out max-sm:slide-out-to-bottom sm:slide-out-to-right fill-mode-forwards"
-              : "animate-out slide-out-to-right fill-mode-forwards"
-            : mobileBottom
-              ? "animate-in max-sm:slide-in-from-bottom sm:slide-in-from-right"
-              : "animate-in slide-in-from-right"
+            ? "animate-out max-sm:slide-out-to-bottom sm:slide-out-to-right fill-mode-forwards"
+            : "animate-in max-sm:slide-in-from-bottom sm:slide-in-from-right"
         } ${
           size === "xl"
             ? "lg:w-[70vw]"
@@ -222,23 +266,20 @@ export function SidePanel({
             ? ""
             : "lg:w-[max(32rem,45vw)]"
         }`}
-        style={{
-          paddingTop: mobileBottom ? undefined : "env(safe-area-inset-top)",
-          paddingBottom: "env(safe-area-inset-bottom)",
-        }}
       >
-        <header className="flex shrink-0 items-start gap-3 border-b px-4 pb-3 pt-4 sm:px-5">
+        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 sm:hidden" />
+        <header className="flex shrink-0 items-center gap-1.5 pb-2 pl-5 pr-3 pt-3.5">
           <div className="min-w-0 flex-1">
             <h2
               id={`${id}-title`}
-              className="text-lg font-semibold leading-tight"
+              className="font-serif text-[22px] font-bold leading-[1.3]"
             >
               {title}
             </h2>
             {subtitle && (
               <p
                 id={`${id}-subtitle`}
-                className="mt-0.5 text-sm text-muted-foreground"
+                className="mt-[3px] text-[17px] leading-[1.4] text-muted-foreground sm:text-[15px]"
               >
                 {subtitle}
               </p>
@@ -248,9 +289,9 @@ export function SidePanel({
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            className={`-mr-2 -mt-1 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground ${trapFocus ? "h-12 w-12" : "h-10 w-10"}`}
+            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <IconX className="h-5 w-5" />
+            <IconX className="size-[22px]" />
           </button>
         </header>
         {/* min-h-0 + flex-1: để thân cuộn được trong cột flex. Không padding đáy
@@ -258,8 +299,8 @@ export function SidePanel({
         <div
           className={
             bare
-              ? "flex min-h-0 flex-1 flex-col"
-              : "min-h-0 flex-1 overflow-y-auto px-4 pt-4 [scrollbar-gutter:stable] sm:px-5"
+              ? "flex min-h-0 flex-auto flex-col"
+              : "min-h-0 flex-auto overflow-y-auto px-4 pt-2 sm:flex-1 sm:px-5 sm:[scrollbar-gutter:stable]"
           }
           onInput={() => {
             dirty.current = true;

@@ -164,7 +164,7 @@ export default function TimelineList() {
   async function onDelete(i: TimelineItem) {
     if (!i.personId) return;
     const ok = await confirm({
-      title: t`Xoá dòng thời gian của ${i.title}?`,
+      title: t`Bạn có chắc muốn xoá dòng thời gian của ${i.title}?`,
       description:
         i.onClanCount > 0
           ? t`${i.count - i.onClanCount} mốc chỉ có ở trang người này sẽ bị xoá. ${i.onClanCount} mốc đang hiện trên poster dòng họ được giữ lại cho dòng họ.`

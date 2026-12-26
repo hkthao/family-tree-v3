@@ -318,7 +318,7 @@ export default function ClanFund() {
               panel.mode === "edit"
                 ? async () => {
                     const ok = await confirm({
-                      title: t`Xoá giao dịch ${formatVnd(panel.tx.amount)}?`,
+                      title: t`Bạn có chắc muốn xoá giao dịch ${formatVnd(panel.tx.amount)}?`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });

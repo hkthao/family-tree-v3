@@ -1,27 +1,9 @@
 import type { ReactNode } from "react";
 
+import { SlidingSelection } from "@/components/ui/sliding-selection";
 import { cn } from "@/lib/utils";
 
-/**
- * Container for a row of mutually-exclusive segmented buttons. Pairs
- * with `<SegmentedButton>` children. Picks up the "inline-flex
- * rounded-xl border bg-card shadow-sm overflow-hidden" shell pattern used in
- * 11 places across the app before this component existed.
- *
- * Use `role="group"` semantics + a required `ariaLabel` so the
- * cluster announces correctly to screen readers regardless of
- * whether the children are icon-only.
- *
- * Example:
- *   <SegmentedControl ariaLabel="Chế độ hiển thị">
- *     <SegmentedButton active={view === "list"} onClick={() => setView("list")} ariaLabel="Danh sách">
- *       <IconList className="h-4 w-4" />
- *     </SegmentedButton>
- *     <SegmentedButton active={view === "tree"} onClick={() => setView("tree")} ariaLabel="Cây">
- *       <IconGrid className="h-4 w-4" />
- *     </SegmentedButton>
- *   </SegmentedControl>
- */
+/** Nhóm nút chọn một chế độ, dùng chung nền trượt với hàng tab. */
 export function SegmentedControl({
   ariaLabel,
   children,
@@ -36,31 +18,22 @@ export function SegmentedControl({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex rounded-xl border bg-card shadow-sm overflow-hidden",
+        "relative inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-muted p-[3px] [scrollbar-width:none]",
         className,
       )}
     >
+      <SlidingSelection />
       {children}
     </div>
   );
 }
 
-/**
- * Button inside a `<SegmentedControl>`. Defaults to a "text label"
- * size (`px-4 h-10 text-sm`); pass `className` to override for
- * icon-only / square / smaller variants — every layout used in the
- * app today fits in those overrides.
- *
- * The adjacent-sibling left border is applied automatically via the
- * `[&:not(:first-child)]:border-l` Tailwind selector, so callers
- * don't have to know which child position they're in.
- */
 type SegmentedButtonVariant = "text" | "icon-md" | "icon-sm";
 
 const VARIANT_CLASS: Record<SegmentedButtonVariant, string> = {
-  text: "px-4 h-10",
-  "icon-md": "inline-flex items-center justify-center w-10 h-10",
-  "icon-sm": "inline-flex items-center justify-center w-10 h-10",
+  text: "h-[38px] flex-1 basis-0 px-1.5 sm:h-8 sm:text-[14px]",
+  "icon-md": "size-[38px] shrink-0 sm:size-8",
+  "icon-sm": "size-[38px] shrink-0 sm:size-8",
 };
 
 export function SegmentedButton({
@@ -94,13 +67,12 @@ export function SegmentedButton({
       onClick={onClick}
       aria-pressed={active}
       title={title}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? (typeof children === "string" ? children : undefined)}
       disabled={disabled}
       className={cn(
-        "text-sm transition-colors",
+        "relative inline-flex min-w-9 items-center justify-center whitespace-nowrap rounded-full text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         VARIANT_CLASS[variant],
-        "[&:not(:first-child)]:border-l",
-        active ? "bg-primary text-primary-foreground" : "hover:bg-muted/50",
+        active ? "font-bold text-primary" : "hover:text-primary",
         disabled && "opacity-50 cursor-not-allowed",
         className,
       )}

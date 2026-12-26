@@ -1,20 +1,17 @@
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
+import { SlidingSelection } from "@/components/ui/sliding-selection";
 import { cn } from "@/lib/utils";
 
 export interface UnderlineTab<T extends string = string> {
   id: T;
   label: ReactNode;
+  icon?: ReactNode;
   /** Số đếm nhỏ sau nhãn (tuỳ chọn). */
   count?: number;
 }
 
-/**
- * Hàng tab gạch chân dùng thống nhất cho các trang có nhiều chế độ (kiểu trang Chia sẻ):
- * chữ thường, tab đang chọn đậm + gạch chân màu chủ đạo, tab còn lại chữ mờ; nằm trên một đường kẻ.
- * `rightSlot` là chỗ cho ô tìm / bộ lọc, nằm bên phải (xuống dòng dưới khi màn hẹp).
- * Điều khiển bằng bàn phím: mũi tên trái/phải, Home, End.
- */
+/** Hàng tab trang với nền trượt và điều hướng bằng mũi tên, Home, End. */
 export function UnderlineTabs<T extends string>({
   tabs,
   value,
@@ -30,6 +27,10 @@ export function UnderlineTabs<T extends string>({
   rightSlot?: ReactNode;
   className?: string;
 }) {
+  // Chỉ thu chữ / xếp dọc khi tab nào cũng có icon riêng, kẻo còn lại những ô không biết là gì.
+  const allIcons = tabs.every((x) => x.icon);
+  const compact = allIcons && tabs.length >= 4;
+  const stacked = allIcons && tabs.length === 3;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: KeyboardEvent, index: number) {
@@ -46,17 +47,17 @@ export function UnderlineTabs<T extends string>({
   }
 
   return (
-    <div
-      className={cn(
-        "flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card px-4",
-        className,
-      )}
-    >
+    <div className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
       <div
         role="tablist"
         aria-label={ariaLabel}
-        className="flex max-w-full gap-6 overflow-x-auto overflow-y-hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={cn(
+          "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto rounded-full bg-muted p-[3px] [scrollbar-width:none]",
+          stacked && "max-sm:rounded-[22px]",
+          rightSlot && "max-sm:basis-full",
+        )}
       >
+        <SlidingSelection />
         {tabs.map((tab, i) => {
           const selected = tab.id === value;
           return (
@@ -68,19 +69,39 @@ export function UnderlineTabs<T extends string>({
               role="tab"
               type="button"
               aria-selected={selected}
+              aria-label={
+                typeof tab.label !== "string"
+                  ? undefined
+                  : tab.count == null
+                    ? tab.label
+                    : `${tab.label} ${tab.count}`
+              }
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(tab.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "min-h-12 whitespace-nowrap border-b-[3px] px-1 text-sm font-medium",
-                selected
-                  ? "border-primary font-semibold text-primary"
-                  : "border-transparent text-foreground/70 hover:text-foreground",
+                "relative flex h-10 flex-1 basis-auto items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                selected ? "font-bold text-primary" : "hover:text-primary",
+                compact &&
+                  (selected
+                    ? "max-sm:flex-none max-sm:px-3.5"
+                    : "max-sm:min-w-8 max-sm:basis-0 max-sm:px-0"),
+                stacked && "max-sm:h-[54px] max-sm:basis-0 max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight",
               )}
             >
-              {tab.label}
+              {tab.icon && (
+                <span aria-hidden="true" className={cn("shrink-0 [&>svg]:size-[18px]", stacked && "max-sm:[&>svg]:size-[21px]")}>
+                  {tab.icon}
+                </span>
+              )}
+              <span className={cn(compact && !selected && "max-sm:sr-only")}>{tab.label}</span>
               {tab.count != null && (
-                <span className="ml-1.5 text-xs text-muted-foreground">
+                <span className={cn(
+                  "min-w-5 rounded-full bg-muted-foreground px-1.5 text-center text-xs font-bold leading-5 text-card",
+                  selected && "bg-primary text-primary-foreground",
+                  compact && !selected && "max-sm:absolute max-sm:left-[calc(50%+4px)] max-sm:top-px",
+                  stacked && "max-sm:absolute max-sm:right-1.5 max-sm:top-[3px] max-sm:min-w-[18px] max-sm:px-1 max-sm:leading-[18px]",
+                )}>
                   {tab.count}
                 </span>
               )}
@@ -95,15 +116,10 @@ export function UnderlineTabs<T extends string>({
   );
 }
 
-/** Lớp cho hàng tab của mục có tab (TabFrame): không viền khung, không nền, không đệm ngang — chỉ còn đường kẻ dưới hàng tab. */
-export const TAB_BAR_IN_FRAME =
-  "rounded-none border-x-0 border-t-0 bg-transparent px-0";
+/** Lớp bố cục của hàng tab trong TabFrame. */
+export const TAB_BAR_IN_FRAME = "w-full";
 
-/**
- * Bố cục của một mục có tab: hàng tab gạch chân ở đầu, nội dung của tab ngay bên dưới. KHÔNG khung, KHÔNG viền, KHÔNG
- * đệm ngang — chỉ còn đường kẻ dưới hàng tab, để nội dung dùng trọn bề rộng trang (đặc biệt trên điện thoại).
- * Dùng cho mọi mục có tab trang (xem docs/design-language.md › Tab).
- */
+/** Hàng tab trang và nội dung của tab đang chọn. */
 export function TabFrame({
   bar,
   children,

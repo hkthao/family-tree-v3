@@ -298,7 +298,7 @@ function FailedNotificationsSection({
                   disabled={clearM.isPending}
                   onClick={async () => {
                     const ok = await confirm({
-                      title: t`Xoá log thất bại?`,
+                      title: t`Bạn có chắc muốn xoá log thất bại?`,
                       description:
                         t`Sau khi xoá, lần cron tới (mặc định mỗi tối) sẽ thử gửi lại sự kiện này.`,
                       confirmLabel: t`Xoá để thử lại`,

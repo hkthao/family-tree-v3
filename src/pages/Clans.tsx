@@ -10,6 +10,8 @@ import { PageGuide } from "@/components/PageGuide";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import {
   IconBuildings,
+  IconClock,
+  IconHome,
   IconGlobe,
   IconLink,
   IconList,
@@ -37,6 +39,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { RecordDates } from "@/components/RecordDates";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
+import { SlidingSelection } from "@/components/ui/sliding-selection";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { useUrlPatch } from "@/hooks/useUrlState";
@@ -288,10 +291,13 @@ export default function Clans() {
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
         <div className="flex items-center gap-2">
           <div
-            className="flex w-full sm:w-fit max-w-full min-w-0 overflow-x-auto rounded-md border bg-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className={`relative flex w-full min-w-0 gap-0.5 overflow-x-auto bg-muted p-[3px] [scrollbar-width:none] ${historicalQ.data?.length ? "rounded-[22px] sm:rounded-full" : "rounded-full"}`}
             role="tablist"
           >
+            <SlidingSelection />
             <TabButton
+              icon={<IconHome />}
+              stacked={!!historicalQ.data?.length}
               active={tab === "mine"}
               onClick={() => setTab("mine")}
               label={
@@ -302,6 +308,8 @@ export default function Clans() {
               }
             />
             <TabButton
+              icon={<IconUsers />}
+              stacked={!!historicalQ.data?.length}
               active={tab === "community"}
               onClick={() => setTab("community")}
               label={
@@ -313,6 +321,8 @@ export default function Clans() {
             />
             {historicalQ.data && historicalQ.data.length > 0 && (
               <TabButton
+                icon={<IconClock />}
+                stacked
                 active={tab === "historical"}
                 onClick={() => setTab("historical")}
                 label={
@@ -598,20 +608,24 @@ export default function Clans() {
   );
 }
 
-/** Số lượng nhỏ, mờ, trong ngoặc sau nhãn tab. */
+/** Huy hiệu số lượng của tab. */
 function tabCount(n: number | undefined) {
   if (!n) return null;
-  return <span className="ml-1 text-xs opacity-70">({n})</span>;
+  return <span className="clan-tab-count ml-1 inline-block min-w-5 rounded-full bg-muted-foreground px-1.5 text-xs font-bold leading-5 text-card">{n}</span>;
 }
 
 function TabButton({
   active,
   onClick,
   label,
+  icon,
+  stacked,
 }: {
   active: boolean;
   onClick: () => void;
   label: ReactNode;
+  icon: ReactNode;
+  stacked: boolean;
 }) {
   return (
     <button
@@ -619,11 +633,14 @@ function TabButton({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`flex-1 sm:flex-none shrink-0 whitespace-nowrap px-2 sm:px-4 h-10 text-sm border-l first:border-l-0 ${
-        active ? "bg-primary text-primary-foreground" : "hover:bg-muted/50"
+      className={`relative flex h-10 flex-1 items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+        active ? "font-bold text-primary [&_.clan-tab-count]:bg-primary [&_.clan-tab-count]:text-primary-foreground" : "hover:text-primary"
+      } ${
+        stacked ? "max-sm:h-[54px] max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight max-sm:[&_.clan-tab-count]:absolute max-sm:[&_.clan-tab-count]:right-1.5 max-sm:[&_.clan-tab-count]:top-[3px]" : ""
       }`}
     >
-      {label}
+      <span aria-hidden="true" className={stacked ? "[&>svg]:size-[18px] max-sm:[&>svg]:size-[21px]" : "[&>svg]:size-[18px]"}>{icon}</span>
+      <span>{label}</span>
     </button>
   );
 }

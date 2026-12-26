@@ -188,7 +188,7 @@ export default function ShareHub({
   }
   async function remove(i: HubItem) {
     const ok = await confirm({
-      title: t`Xoá link này vĩnh viễn?`,
+      title: t`Bạn có chắc muốn xoá link này vĩnh viễn?`,
       description: t`Link và mã QR đã in sẽ không mở được nữa, không khôi phục lại được.`,
       confirmLabel: t`Xoá`,
       destructive: true,

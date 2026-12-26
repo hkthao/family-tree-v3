@@ -5,8 +5,7 @@ import {
   useContext,
   useEffect,
   useRef,
-  useState,
-} from "react";
+  useState, useId } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -47,7 +46,12 @@ export function ConfirmDialogProvider({
   const [pending, setPending] = useState<Pending | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  const titleId = useId();
+  // Ghi phần tử đang focus TRƯỚC khi hộp mở (autoFocus chạy trước effect).
+  const returnFocus = useRef<HTMLElement | null>(null);
+
   const confirm = useCallback((opts: ConfirmOptions) => {
+    returnFocus.current = document.activeElement as HTMLElement | null;
     return new Promise<boolean>((resolve) => {
       setPending({ opts, resolve });
     });
@@ -60,18 +64,15 @@ export function ConfirmDialogProvider({
     });
   }, []);
 
-  // ESC huỷ · Enter đồng ý · Tab bị giữ trong hộp thoại (focus-trap) ·
+  // ESC / Back huỷ · Enter theo nút đang được chọn · Tab bị giữ trong hộp thoại (focus-trap) ·
   // trả focus về phần tử đang focus trước đó khi đóng (a11y).
   useEffect(() => {
     if (!pending) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
+    const prevFocus = returnFocus.current;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         close(false);
-        return;
-      }
-      if (e.key === "Enter") {
-        close(true);
         return;
       }
       if (e.key === "Tab") {
@@ -93,7 +94,14 @@ export function ConfirmDialogProvider({
       }
     };
     window.addEventListener("keydown", onKey);
+    // Back của điện thoại: hộp này là lớp trên cùng nên nhận trước, coi như bấm Huỷ.
+    const browser = window as Window & {
+      CloseWatcher?: new () => EventTarget & { destroy(): void };
+    };
+    const watcher = browser.CloseWatcher ? new browser.CloseWatcher() : undefined;
+    watcher?.addEventListener("close", () => close(false));
     return () => {
+      watcher?.destroy();
       window.removeEventListener("keydown", onKey);
       prevFocus?.focus?.();
     };
@@ -109,33 +117,41 @@ export function ConfirmDialogProvider({
           onClick={() => close(false)}
           role="dialog"
           aria-modal="true"
+          aria-labelledby={titleId}
         >
           <div
             ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-lg border bg-card shadow-lg overflow-hidden"
+            className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-card px-[18px] pb-3.5 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.24)]"
           >
-            <div className="px-5 pt-5 pb-2">
-              <h2 className="text-lg font-semibold text-foreground">
+            <div>
+              <h2 id={titleId} className="break-words font-serif text-[16px] font-bold leading-[1.4] tracking-[-.01em] sm:text-[17px] sm:tracking-normal text-foreground">
                 {pending.opts.title}
               </h2>
               {pending.opts.description && (
-                <p className="mt-2 text-sm text-muted-foreground whitespace-pre-line">
+                <p className="mt-2.5 whitespace-pre-line text-pretty text-[17px] leading-[1.45] text-muted-foreground">
                   {pending.opts.description}
                 </p>
               )}
             </div>
             {/* icon-audit: ok — nhãn do nơi gọi truyền vào, mặc định là "Huỷ"/"Xác nhận" */}
-            <div className="flex justify-end gap-2 px-5 py-4 bg-muted/30 border-t">
-              <Button size="sm" variant="outline" onClick={() => close(false)}>
+            <div className="mt-4 flex flex-wrap justify-end gap-2 max-sm:[&>button]:flex-[1_1_0%] max-sm:[&>button]:min-w-fit">
+              <Button
+                size="sm"
+                className="min-h-[44px] min-w-24 px-[18px] text-[15px] lg:min-h-[44px]"
+                variant="outline"
+                onClick={() => close(false)}
+                autoFocus={pending.opts.destructive}
+              >
                 {pending.opts.cancelLabel ?? t`Huỷ`}
               </Button>
               <Button
                 size="sm"
+                className="min-h-[44px] min-w-24 px-[18px] text-[15px] lg:min-h-[44px]"
                 data-testid="confirm-dialog-confirm"
                 variant={pending.opts.destructive ? "destructive" : "default"}
                 onClick={() => close(true)}
-                autoFocus
+                autoFocus={!pending.opts.destructive}
               >
                 {pending.opts.confirmLabel ?? t`Đồng ý`}
               </Button>

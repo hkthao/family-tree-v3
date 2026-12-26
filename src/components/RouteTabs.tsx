@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
-  TAB_BAR_IN_FRAME,
   TabFrame,
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
@@ -40,8 +39,7 @@ export function RouteTabs({
       bar={
         <UnderlineTabs
           ariaLabel={ariaLabel}
-          className={TAB_BAR_IN_FRAME}
-          tabs={tabs.map((x) => ({ id: x.to, label: x.label }))}
+          tabs={tabs.map(({ to, label }) => ({ id: to, label }))}
           value={active.to}
           onChange={(to) => navigate(to)}
         />

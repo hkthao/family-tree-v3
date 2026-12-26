@@ -112,7 +112,7 @@ export function BookTextsSection({
     if (!tpl) return;
     if (form[field]?.trim()) {
       const ok = await confirm({
-        title: t`Thay nội dung đang có bằng mẫu?`,
+        title: t`Bạn có chắc muốn thay nội dung đang có bằng mẫu?`,
         confirmLabel: t`Dùng mẫu`,
         destructive: true,
       });

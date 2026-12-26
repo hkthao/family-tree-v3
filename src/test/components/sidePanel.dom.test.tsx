@@ -5,7 +5,7 @@
 import * as React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
 import { FormActions } from "@/components/ui/form-actions";
@@ -26,21 +26,23 @@ function renderPanel(onClose = vi.fn(), guard = true) {
   return onClose;
 }
 
+afterEach(() => vi.unstubAllGlobals());
+
 describe("SidePanel — bảo vệ dữ liệu chưa lưu", () => {
   it("chưa gõ gì: đóng ngay, không hỏi", async () => {
     const onClose = renderPanel();
     fireEvent.click(screen.getAllByLabelText("Đóng")[1]);
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
-    expect(screen.queryByText("Bỏ thay đổi chưa lưu?")).toBeNull();
+    expect(screen.queryByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeNull();
   });
 
   it("đã gõ: hỏi xác nhận; 'Tiếp tục nhập' giữ nguyên, 'Bỏ thay đổi' mới đóng", async () => {
     const onClose = renderPanel();
     fireEvent.input(screen.getByLabelText("Họ tên"), { target: { value: "Trần" } });
     fireEvent.click(screen.getAllByLabelText("Đóng")[1]);
-    expect(await screen.findByText("Bỏ thay đổi chưa lưu?")).toBeInTheDocument();
+    expect(await screen.findByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeInTheDocument();
     fireEvent.click(screen.getByText("Tiếp tục nhập"));
-    await waitFor(() => expect(screen.queryByText("Bỏ thay đổi chưa lưu?")).toBeNull());
+    await waitFor(() => expect(screen.queryByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeNull());
     expect(onClose).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getAllByLabelText("Đóng")[1]);
@@ -53,7 +55,7 @@ describe("SidePanel — bảo vệ dữ liệu chưa lưu", () => {
     fireEvent.input(screen.getByLabelText("Họ tên"), { target: { value: "Trần" } });
     fireEvent.click(screen.getAllByLabelText("Đóng")[1]);
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
-    expect(screen.queryByText("Bỏ thay đổi chưa lưu?")).toBeNull();
+    expect(screen.queryByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeNull();
   });
 
   it("gửi form xoá cờ đã sửa (Lưu & thêm nữa không bị hỏi oan)", async () => {
@@ -63,6 +65,32 @@ describe("SidePanel — bảo vệ dữ liệu chưa lưu", () => {
     fireEvent.click(screen.getAllByLabelText("Đóng")[1]);
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
+});
+
+it("Back hệ thống trên điện thoại đi qua luồng xác nhận của ngăn kéo cục bộ", async () => {
+  const watcher = Object.assign(new EventTarget(), { destroy: vi.fn() });
+  vi.stubGlobal("CloseWatcher", class {
+    constructor() {
+      return watcher;
+    }
+  });
+  vi.stubGlobal("matchMedia", vi.fn((query: string) => ({
+    matches: query === "(max-width: 639px)",
+  })));
+  const onClose = renderPanel();
+  fireEvent.input(screen.getByLabelText("Họ tên"), { target: { value: "Trần" } });
+
+  const back = new Event("cancel", { cancelable: true });
+  fireEvent(watcher, back);
+  expect(back.defaultPrevented).toBe(true);
+  expect(await screen.findByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeInTheDocument();
+  fireEvent.click(screen.getByText("Tiếp tục nhập"));
+  await waitFor(() => expect(screen.queryByTestId("confirm-dialog-confirm")).toBeNull());
+  expect(onClose).not.toHaveBeenCalled();
+
+  fireEvent(watcher, new Event("cancel", { cancelable: true }));
+  fireEvent.click(await screen.findByTestId("confirm-dialog-confirm"));
+  await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
 });
 
 function Probe() {

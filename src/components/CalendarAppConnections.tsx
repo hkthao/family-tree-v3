@@ -49,7 +49,7 @@ export function CalendarAppConnections({ clanId, userId, open }: { clanId: strin
               disabled={revoke.isPending}
               onClick={async () => {
                 const ok = await confirm({
-                  title: t`Thu hồi quyền của app Lịch?`,
+                  title: t`Bạn có chắc muốn thu hồi quyền của app Lịch?`,
                   description: t`Máy đó ngừng cập nhật ngày giỗ và sự kiện.`,
                   confirmLabel: t`Thu hồi`,
                   destructive: true,

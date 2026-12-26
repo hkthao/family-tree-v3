@@ -1410,7 +1410,7 @@ export default function TreeCanvas() {
   // ─── reset / tự xếp / căn chỉnh ───
   async function doReset() {
     const ok = await confirm({
-      title: t`Đặt lại canvas?`,
+      title: t`Bạn có chắc muốn đặt lại canvas?`,
       description: t`Mọi vị trí, thẻ thêm, đường nối, chữ và nền tuỳ chỉnh sẽ về mặc định (chưa lưu cho tới khi bạn bấm Lưu).`,
       confirmLabel: t`Đặt lại`,
       destructive: true,

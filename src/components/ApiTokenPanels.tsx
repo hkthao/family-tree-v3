@@ -430,7 +430,7 @@ export function ApiTokenViewPanel({
                 disabled={revoke.isPending}
                 onClick={async () => {
                   const ok = await confirm({
-                    title: t`Thu hồi token "${tk.name}"?`,
+                    title: t`Bạn có chắc muốn thu hồi token "${tk.name}"?`,
                     description: t`AI đang dùng token này sẽ bị chặn ngay.`,
                     confirmLabel: t`Thu hồi`,
                     destructive: true,

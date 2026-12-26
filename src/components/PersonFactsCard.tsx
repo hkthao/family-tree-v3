@@ -142,7 +142,7 @@ export function PersonFactsCard({
                 onEdit={() => setPanel(r)}
                 onDelete={async () => {
                   const ok = await confirm({
-                    title: t`Xoá mục này?`,
+                    title: t`Bạn có chắc muốn xoá mục này?`,
                     description: [factLabel(r.tag), r.value]
                       .filter(Boolean)
                       .join(": "),

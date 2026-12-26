@@ -58,6 +58,7 @@ import {
   IconCopy,
   IconFileTree,
   IconGrid,
+  IconHelp,
   IconList,
   IconMapPin,
   IconPlus,
@@ -139,10 +140,10 @@ export default function People() {
       ? requested
       : "people";
   const tabs = [
-    { id: "people", label: t`Danh sách` },
-    { id: "relations", label: t`Quan hệ` },
-    { id: "ladder", label: t`Bậc thang` },
-    { id: "kinship", label: t`Xưng hô` },
+    { id: "people", label: t`Danh sách`, icon: <IconList /> },
+    { id: "relations", label: t`Quan hệ`, icon: <IconUsers /> },
+    { id: "ladder", label: t`Bậc thang`, icon: <IconLayers /> },
+    { id: "kinship", label: t`Xưng hô`, icon: <IconHelp /> },
   ];
 
   return (

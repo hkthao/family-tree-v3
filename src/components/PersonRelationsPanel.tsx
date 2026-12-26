@@ -103,15 +103,15 @@ export function PersonRelationsPanel({
     const name = personName || t`người này`;
     const text = {
       parent: {
-        title: t`Gỡ ${rel.full_name} khỏi cha mẹ của ${name}?`,
+        title: t`Bạn có chắc muốn gỡ ${rel.full_name} khỏi cha mẹ của ${name}?`,
         description: t`${rel.full_name} vẫn còn trong dòng họ, chỉ không còn là cha/mẹ của ${name} (và anh chị em cùng cha mẹ). Có thể nhập lại sau.`,
       },
       spouse: {
-        title: t`Gỡ liên kết vợ/chồng với ${rel.full_name}?`,
+        title: t`Bạn có chắc muốn gỡ liên kết vợ/chồng với ${rel.full_name}?`,
         description: t`${rel.full_name} vẫn còn trong dòng họ. Nếu hai người đã có con, các con vẫn giữ liên kết với ${name}.`,
       },
       child: {
-        title: t`Gỡ ${rel.full_name} khỏi con cái của ${name}?`,
+        title: t`Bạn có chắc muốn gỡ ${rel.full_name} khỏi con cái của ${name}?`,
         description: t`${rel.full_name} vẫn còn trong dòng họ, chỉ không còn là con của ${name}. Có thể nhập lại sau.`,
       },
     }[kind];

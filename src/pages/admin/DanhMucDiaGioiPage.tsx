@@ -411,7 +411,7 @@ function ProvincesTab({
           onClear={() => setSelected(new Set())}
           onDelete={async () => {
             const ok = await confirm({
-              title: t`Xoá ${selected.size} tỉnh/thành đã chọn?`,
+              title: t`Bạn có chắc muốn xoá ${selected.size} tỉnh/thành đã chọn?`,
               description: t`Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ. Tỉnh bị chặn sẽ được giữ lại.`,
               confirmLabel: t`Xoá`,
               destructive: true,
@@ -495,7 +495,7 @@ function ProvincesTab({
                 ? undefined
                 : async () => {
                     const ok = await confirm({
-                      title: t`Xoá "${editing.name}"?`,
+                      title: t`Bạn có chắc muốn xoá "${editing.name}"?`,
                       description: t`Chỉ xoá được khi tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ.`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
@@ -734,7 +734,7 @@ function WardsTab({
           onClear={() => setSelected(new Set())}
           onDelete={async () => {
             const ok = await confirm({
-              title: t`Xoá ${selected.size} xã/phường đã chọn?`,
+              title: t`Bạn có chắc muốn xoá ${selected.size} xã/phường đã chọn?`,
               description: t`Hành động này không thể hoàn tác. Đơn vị đang được dùng làm địa chỉ sẽ được giữ lại.`,
               confirmLabel: t`Xoá`,
               destructive: true,
@@ -811,7 +811,7 @@ function WardsTab({
                 ? undefined
                 : async () => {
                     const ok = await confirm({
-                      title: t`Xoá "${editing.name}"?`,
+                      title: t`Bạn có chắc muốn xoá "${editing.name}"?`,
                       description: t`Hành động này không thể hoàn tác.`,
                       confirmLabel: t`Xoá`,
                       destructive: true,

@@ -258,7 +258,7 @@ export default function HonorBook() {
               panel.mode === "edit"
                 ? async () => {
                     const ok = await confirm({
-                      title: t`Xoá ghi nhận của "${panel.entry.honoree_name}"?`,
+                      title: t`Bạn có chắc muốn xoá ghi nhận của "${panel.entry.honoree_name}"?`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });

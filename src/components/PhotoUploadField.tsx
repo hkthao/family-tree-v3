@@ -174,7 +174,7 @@ export function PhotoUploadField({
           if (url === photoPath) return;
           if (photoPath && !isExternalPhoto(photoPath)) {
             const ok = await confirm({
-              title: t`Thay ảnh đã tải lên bằng ảnh mẫu?`,
+              title: t`Bạn có chắc muốn thay ảnh đã tải lên bằng ảnh mẫu?`,
               description: t`Ảnh đã tải lên sẽ bị xoá.`,
               confirmLabel: t`Thay ảnh`,
               destructive: true,
@@ -221,7 +221,7 @@ export function PhotoUploadField({
         }
         onDelete={async () => {
           const ok = await confirm({
-            title: t`Xoá ảnh của người này?`,
+            title: t`Bạn có chắc muốn xoá ảnh của người này?`,
             confirmLabel: t`Xoá`,
             destructive: true,
           });

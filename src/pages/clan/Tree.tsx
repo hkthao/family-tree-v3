@@ -25,6 +25,9 @@ import {
   IconSliders,
   IconChevronDown,
   IconGrid,
+  IconCube,
+  IconFileTree,
+  IconCompass,
   IconList,
   IconLayers,
   IconMaximize,
@@ -1884,11 +1887,11 @@ export default function Tree() {
   }
 
   const tabs = [
-    { id: "2d", label: t`Cây 2D` },
-    { id: "3d", label: t`Cây 3D` },
-    { id: "folder", label: t`Thư mục` },
-    { id: "fan", label: t`Quạt` },
-    ...(isMember ? [{ id: "ladder", label: t`Bậc thang` }] : []),
+    { id: "2d", label: t`Cây 2D`, icon: <IconTree /> },
+    { id: "3d", label: t`Cây 3D`, icon: <IconCube /> },
+    { id: "folder", label: t`Thư mục`, icon: <IconFileTree /> },
+    { id: "fan", label: t`Quạt`, icon: <IconCompass /> },
+    ...(isMember ? [{ id: "ladder", label: t`Bậc thang`, icon: <IconLayers /> }] : []),
   ];
 
   const showChartControls =

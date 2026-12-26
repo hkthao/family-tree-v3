@@ -17,8 +17,8 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
  * hệ điều hành trên điện thoại — to, quen tay, và dùng được với người
  * lớn tuổi hơn hẳn một danh sách tự dựng.
  */
-const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel?: string }>(
-  ({ className, icon, children, rowLabel, ...props }, ref) => {
+const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel?: string; valueText?: string }>(
+  ({ className, icon, children, rowLabel, valueText, ...props }, ref) => {
     // Xem field-layout.ts: class chiều ngang thuộc về khung bọc, nếu
     // không mũi tên và icon sẽ trôi ra xa ô khi ô bị giới hạn bề ngang.
     const split = splitFieldClasses(className);
@@ -41,11 +41,15 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
     if (rowLabel) {
       return (
         <div className={cn(fieldSurface, selectRow, "py-0", split.wrapper)}>
-          <div className={selectRowLabel}>
+          <div className={cn(selectRowLabel, "py-[6px]")}>
             {icon && <FieldIcon className="text-primary">{icon}</FieldIcon>}
             <Label htmlFor={props.id} className="min-w-0 break-words font-normal">{rowLabel}</Label>
           </div>
-          <div className="relative min-w-0 max-w-full flex-[1_0_auto]">
+          {/* Bề rộng theo giá trị ĐANG chọn (không theo lựa chọn dài nhất), dài quá mới xuống dòng. */}
+          <div
+            className="relative min-w-0 max-w-full grow"
+            style={{ flexBasis: `calc(${valueText?.length ?? 8}ch + 28px)` }}
+          >
             {field}
             <SelectChevron className="absolute right-0 top-1/2 -translate-y-1/2" />
           </div>
@@ -107,6 +111,7 @@ export function OptionSelect<T extends string>({
   return (
     <SelectField
       rowLabel={label}
+      valueText={options.find((o) => o.value === value)?.label}
       id={selectId}
       aria-label={label ? undefined : ariaLabel}
       icon={icon}

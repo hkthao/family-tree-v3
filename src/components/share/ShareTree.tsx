@@ -7,6 +7,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import {
+  IconCompass,
+  IconCube,
   IconLayers,
   IconSliders,
   IconPlus,
@@ -980,10 +982,10 @@ export function ShareTree({
           ariaLabel={t`Kiểu hiển thị cây`}
           className={`${TAB_BAR_IN_FRAME} min-w-0 flex-1`}
           tabs={[
-            { id: "2d", label: t`Cây 2D` },
-            { id: "3d", label: t`Cây 3D` },
-            { id: "fan", label: t`Quạt` },
-            { id: "ladder", label: t`Bậc thang` },
+            { id: "2d", label: t`Cây 2D`, icon: <IconTree /> },
+            { id: "3d", label: t`Cây 3D`, icon: <IconCube /> },
+            { id: "fan", label: t`Quạt`, icon: <IconCompass /> },
+            { id: "ladder", label: t`Bậc thang`, icon: <IconLayers /> },
           ]}
           value={treeMode}
           onChange={setTreeMode}

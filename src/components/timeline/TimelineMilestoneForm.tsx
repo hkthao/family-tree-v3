@@ -307,7 +307,7 @@ function Inner({
 
   async function onRemove() {
     const ok = await confirm({
-      title: t`Xoá mốc "${m?.title ?? ""}"?`,
+      title: t`Bạn có chắc muốn xoá mốc "${m?.title ?? ""}"?`,
       description: m?.fromTree
         ? t`Mốc này được chọn từ gia phả nên sẽ hiện lại trong phần gợi ý.`
         : undefined,

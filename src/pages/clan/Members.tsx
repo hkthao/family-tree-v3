@@ -396,7 +396,7 @@ export default function Members() {
             }}
             onRemove={async () => {
               const ok = await confirm({
-                title: t`Xoá ${panel.member.display_name ?? t`thành viên`} khỏi clan?`,
+                title: t`Bạn có chắc muốn xoá ${panel.member.display_name ?? t`thành viên`} khỏi clan?`,
                 description: t`Tài khoản người đó vẫn tồn tại trên hệ thống, chỉ bị gỡ khỏi dòng họ này.`,
                 confirmLabel: t`Xoá`,
                 destructive: true,

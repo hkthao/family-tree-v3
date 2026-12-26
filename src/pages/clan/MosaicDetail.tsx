@@ -257,7 +257,7 @@ export default function MosaicDetail() {
                 onClick={async () => {
                   setShowOpts(false);
                   const ok = await confirm({
-                    title: t`Xoá bức "${mosaic.title}"?`,
+                    title: t`Bạn có chắc muốn xoá bức "${mosaic.title}"?`,
                     description: t`Toàn bộ mảnh trong bức sẽ bị xoá.`,
                     confirmLabel: t`Xoá`,
                     destructive: true,
@@ -414,7 +414,7 @@ export default function MosaicDetail() {
                   variant="outline"
                   onClick={async () => {
                     const ok = await confirm({
-                      title: t`Xoá mảnh này?`,
+                      title: t`Bạn có chắc muốn xoá mảnh này?`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });

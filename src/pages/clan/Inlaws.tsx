@@ -218,7 +218,7 @@ export default function Inlaws() {
                 userId={userId}
                 onRevoke={async () => {
                   const ok = await confirm({
-                    title: t`Thu hồi liên kết?`,
+                    title: t`Bạn có chắc muốn thu hồi liên kết?`,
                     description: t`Sau khi thu hồi, không bên nào còn thấy link này. Có thể tạo lại sau.`,
                     confirmLabel: t`Thu hồi`,
                     destructive: true,
@@ -257,7 +257,7 @@ export default function Inlaws() {
                 link={l}
                 onAccept={async () => {
                   const ok = await confirm({
-                    title: t`Xác nhận liên kết này?`,
+                    title: t`Bạn có chắc muốn xác nhận liên kết này?`,
                     description: t`Cả hai bên sẽ thấy liên kết trên card người. Có thể thu hồi sau.`,
                     confirmLabel: t`Xác nhận`,
                   });
@@ -292,7 +292,7 @@ export default function Inlaws() {
                 clanId={clan.id}
                 onCancel={async () => {
                   const ok = await confirm({
-                    title: t`Huỷ đề nghị này?`,
+                    title: t`Bạn có chắc muốn huỷ đề nghị này?`,
                     description: t`Mã mời sẽ không dùng được nữa. Có thể tạo mã mới.`,
                     confirmLabel: t`Huỷ đề nghị`,
                     destructive: true,

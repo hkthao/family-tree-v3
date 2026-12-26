@@ -184,7 +184,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         disabled={deleteM.isPending}
         onClick={async () => {
           const ok = await confirm({
-            title: t`Huỷ theo dõi sự kiện dòng họ này?`,
+            title: t`Bạn có chắc muốn huỷ theo dõi sự kiện dòng họ này?`,
             description: t`Bạn sẽ không nhận email nhắc nữa.`,
             confirmLabel: t`Huỷ theo dõi`,
             destructive: true,

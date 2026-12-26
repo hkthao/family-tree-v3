@@ -1023,7 +1023,7 @@ export function GalleryScene({
               type="button"
               onClick={async () => {
                 const ok = await confirm({
-                  title: t`Xoá hiện vật 3D này?`,
+                  title: t`Bạn có chắc muốn xoá hiện vật 3D này?`,
                   confirmLabel: t`Xoá`,
                   destructive: true,
                 });

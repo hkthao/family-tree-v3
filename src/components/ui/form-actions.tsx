@@ -42,8 +42,8 @@ export function FormActions({
 /** Chân ngăn kéo dính đáy, với đệm ngang khớp lề nội dung. */
 export const PANEL_ACTIONS_CLASS = cn(
   ACTIONS_CLASS,
-  "sticky bottom-0 z-10 !mt-auto -mx-4 border-t bg-background px-4 py-3 sm:-mx-5 sm:px-5",
-  "lg:[&>.ui-button-text]:flex-[0_0_168px]",
+  "sticky bottom-0 z-10 !mt-auto -mx-4 bg-background px-4 pb-4 pt-2.5 sm:-mx-5 sm:px-5",
+  "sm:[&>.ui-button-text]:min-w-[min(120px,100%)] sm:[&>.ui-button-text]:flex-none sm:[&>.ui-button-text]:px-4",
 );
 
 export function DrawerViewActions({ children }: { children: React.ReactNode }) {

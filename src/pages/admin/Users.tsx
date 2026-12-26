@@ -198,7 +198,7 @@ export function UsersTab({ callerId }: { callerId: string }) {
             }}
             onDelete={async () => {
               const ok = await confirm({
-                title: t`Xoá vĩnh viễn ${panel.profile.display_name ?? panel.profile.email ?? t`user này`}?`,
+                title: t`Bạn có chắc muốn xoá vĩnh viễn ${panel.profile.display_name ?? panel.profile.email ?? t`user này`}?`,
                 description: t`Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được.`,
                 confirmLabel: t`Xoá tài khoản`,
                 destructive: true,

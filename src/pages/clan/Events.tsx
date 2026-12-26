@@ -607,7 +607,7 @@ function CustomEventItem({
               disabled={delM.isPending}
               onClick={async () => {
                 const ok = await confirm({
-                  title: t`Xoá sự kiện "${event.title}"?`,
+                  title: t`Bạn có chắc muốn xoá sự kiện "${event.title}"?`,
                   confirmLabel: t`Xoá`,
                   destructive: true,
                 });
