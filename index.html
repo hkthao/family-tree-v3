@@ -85,7 +85,7 @@
       // don't flash the light palette while the React bundle loads.
       // Cũng sync meta theme-color (status bar iOS Safari + address
       // bar Android Chrome) — đỏ rượu vang trong dark mode quá chói
-      // nên dark dùng warm-ink #1A1612 hợp với background.
+      // nên dark dùng warm-ink #0F0D0C hợp với background.
       // Mirrors lib/theme.ts; keep these in sync if either changes.
       (function () {
         try {
@@ -101,7 +101,7 @@
             : "light";
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) {
-            meta.setAttribute("content", dark ? "#1A1612" : "#7A2230");
+            meta.setAttribute("content", dark ? "#0F0D0C" : "#7A2230");
           }
         } catch (e) {
           /* private mode — leave default light */

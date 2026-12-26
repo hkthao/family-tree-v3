@@ -21,7 +21,7 @@ import { dateFromParts, formatPartialDate } from "@/lib/partialDate";
 import { t } from "@lingui/core/macro";
 
 const DATE_PART =
-  "h-[32px] rounded-none border-0 bg-transparent px-0 text-center text-[20px] font-semibold lg:h-[32px] lg:text-[20px]";
+  "h-[32px] rounded-none border-0 bg-transparent dark:bg-transparent px-0 text-center text-[20px] font-semibold lg:h-[32px] lg:text-[20px]";
 
 interface Props {
   /** Visible legend, e.g. "Ngày sinh". */
@@ -185,7 +185,7 @@ export function CalendarDateInput({
       )}
 
       {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] rounded-[16px] bg-card [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
+      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] rounded-[16px] bg-card dark:border dark:border-input [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
         <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
           <Label htmlFor={`${idPrefix}-day`} className="text-xs font-normal text-muted-foreground">
             {t`Ngày`}

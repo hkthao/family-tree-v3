@@ -45,7 +45,7 @@ function effectiveDark(t: Theme): boolean {
  *  Light dùng đỏ rượu vang (primary), dark dùng "warm ink" để hợp
  *  background tối — đỏ rượu vang quá chói trong dark mode. */
 const THEME_COLOR_LIGHT = "#7A2230";
-const THEME_COLOR_DARK = "#1A1612";
+const THEME_COLOR_DARK = "#0F0D0C";
 
 function syncMetaThemeColor(dark: boolean): void {
   if (typeof document === "undefined") return;

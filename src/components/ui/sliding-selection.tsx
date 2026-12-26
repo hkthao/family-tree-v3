@@ -34,7 +34,7 @@ export function SlidingSelection() {
     <span
       ref={indicatorRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-auto left-0 top-0 rounded-[inherit] bg-card shadow-[0_2px_6px_rgba(44,26,17,.18)] motion-safe:transition-[transform,width,height] motion-safe:duration-200"
+      className="sliding-thumb pointer-events-none absolute inset-auto left-0 top-0 rounded-[inherit] bg-card shadow-[0_2px_6px_rgba(44,26,17,.18)] motion-safe:transition-[transform,width,height] motion-safe:duration-200"
     />
   );
 }

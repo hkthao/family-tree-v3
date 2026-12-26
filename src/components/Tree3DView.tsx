@@ -78,7 +78,7 @@ type Palette = ReturnType<typeof palette>;
 function palette(dark: boolean) {
   return dark
     ? {
-        bg: "#1A1612", // --background
+        bg: "#0F0D0C", // --background
         card: "#2E211B", // sơn mài nâu
         cardName: "#EFE9DB", // --foreground (cream)
         cardYears: "#BAB1A3", // --muted-foreground
