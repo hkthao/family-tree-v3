@@ -1,11 +1,11 @@
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
 import { Pagination } from "@/components/Pagination";
 import { RecordDates } from "@/components/RecordDates";
+import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
 import { IconSearch } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
 import {
@@ -131,18 +131,12 @@ export function HistoricalClansSection({
           }
           description={t`Thử bỏ bớt từ khoá hoặc chọn nhóm khác.`}
         />
-      ) : view === "grid" ? (
-        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
-          {paged.map((c) => (
-            <HistoricalClanCard key={c.id} clan={c} stat={stats?.get(c.id)} />
-          ))}
-        </ul>
       ) : (
-        <ul className="space-y-2">
+        <ClanRecordList grid={view === "grid"}>
           {paged.map((c) => (
-            <HistoricalClanRow key={c.id} clan={c} stat={stats?.get(c.id)} />
+            <HistoricalClanItem key={c.id} clan={c} stat={stats?.get(c.id)} grid={view === "grid"} />
           ))}
-        </ul>
+        </ClanRecordList>
       )}
       {rows.length > 0 && (
         <Pagination
@@ -164,121 +158,39 @@ function meta(clan: HistoricalClanSummary): string {
     : t`Lịch sử`;
 }
 
-const CATEGORY_CHIP: Record<HistoricalCategory, string> = {
-  royal:
-    "border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300",
-  noble:
-    "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  official:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  military:
-    "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-};
-
-/** Số người + nhóm, dạng chip màu căn sát phải. */
-function ClanChips({
-  clan,
-  stat,
-  className,
-}: {
-  clan: HistoricalClanSummary;
-  stat?: ClanLeaderboardStat;
-  className?: string;
-}) {
-  const doi =
-    stat?.max_generation != null
-      ? stat.max_generation - clan.generation_offset
-      : null;
+/** Cùng kiểu dòng/thẻ với dòng họ thường; nhãn chỉ gồm số đời và nhóm. */
+function HistoricalClanItem({ clan, stat, grid }: { clan: HistoricalClanSummary; stat?: ClanLeaderboardStat; grid: boolean }) {
+  const doi = stat?.max_generation != null ? stat.max_generation - clan.generation_offset : null;
   const pct =
     stat && stat.persons_total > 0
       ? Math.round((stat.persons_with_birth / stat.persons_total) * 100)
       : null;
-  const chip =
-    "shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium";
+  const count = clan.person_count.toLocaleString(currentIntlTag());
+  const chip = "whitespace-nowrap rounded-full bg-muted px-[9px] py-0.5 text-[13px] font-semibold leading-[1.4] text-muted-foreground";
   return (
-    <div
-      className={`overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className ?? ""}`}
-    >
-      <div className="ml-auto flex w-max gap-1.5">
-        <span
-          className={`${chip} border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300`}
-        >
-          {t`${clan.person_count.toLocaleString(currentIntlTag())} người`}
-        </span>
-        {doi != null && doi > 0 && (
-          <span
-            title={t`Cây sâu ${doi} đời`}
-            className={`${chip} border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300`}
-          >
-            {t`${doi} đời`}
-          </span>
-        )}
-        {pct != null && (
-          <span
-            title={t`${pct}% thành viên đã có năm sinh`}
-            className={`${chip} border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-300`}
-          >
-            {t`Đầy đủ ${pct}%`}
-          </span>
-        )}
-        <span
-          className={`${chip} ${CATEGORY_CHIP[clan.historical_category ?? "royal"]}`}
-        >
-          {meta(clan)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/** Cùng kiểu với ClanRow ở trang Dòng họ (chế độ danh sách). */
-function HistoricalClanRow({ clan, stat }: { clan: HistoricalClanSummary; stat?: ClanLeaderboardStat }) {
-  return (
-    <li>
-      <Link
-        to={`/clans/${clan.id}`}
-        className="block rounded-xl border bg-card shadow-sm px-4 py-3 hover:border-primary transition-colors"
-      >
-        <div className="flex items-baseline justify-between gap-3 min-w-0">
-          <h3 className="clan-name text-lg font-semibold truncate">
-            {clan.name}
-          </h3>
+    <ClanRecord
+      grid={grid}
+      to={`/clans/${clan.id}`}
+      name={clan.name}
+      description={clan.description}
+      meta={t`${count} thành viên`}
+      heading="h3"
+      footnote={<RecordDates updatedAt={clan.updated_at} className="text-[13px] text-muted-foreground/80" />}
+      chips={
+        <div className="mt-[5px] flex flex-wrap gap-[5px]">
+          {doi != null && doi > 0 && (
+            <span title={t`Cây sâu ${doi} đời`} className={chip}>
+              {t`${doi} đời`}
+            </span>
+          )}
+          {pct != null && (
+            <span title={t`${pct}% thành viên đã có năm sinh`} className={chip}>
+              {t`Đầy đủ ${pct}%`}
+            </span>
+          )}
+          <span className={chip}>{meta(clan)}</span>
         </div>
-        {clan.description && (
-          <p className="text-muted-foreground text-sm line-clamp-2 mt-0.5">
-            {clan.description}
-          </p>
-        )}
-        <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80 mt-1" />
-        <ClanChips clan={clan} stat={stat} className="mt-2" />
-      </Link>
-    </li>
-  );
-}
-
-/** Cùng kiểu với ClanCard ở trang Dòng họ (chế độ lưới). */
-function HistoricalClanCard({ clan, stat }: { clan: HistoricalClanSummary; stat?: ClanLeaderboardStat }) {
-  return (
-    <li>
-      <Link
-        to={`/clans/${clan.id}`}
-        className="flex h-full flex-col rounded-xl border bg-card shadow-sm p-3 sm:p-4 hover:border-primary transition-colors"
-      >
-        <div className="flex items-start justify-center gap-2 min-w-0">
-          <h3 className="clan-name text-base font-semibold text-center leading-snug line-clamp-2 min-w-0">
-            {clan.name}
-          </h3>
-        </div>
-        {clan.description && (
-          <p className="text-muted-foreground text-sm text-justify line-clamp-3 mt-1.5">
-            {clan.description}
-          </p>
-        )}
-        <div className="mt-auto pt-3 space-y-1.5">
-          <RecordDates updatedAt={clan.updated_at} className="text-xs text-muted-foreground/80" />
-          <ClanChips clan={clan} stat={stat} />
-        </div>
-      </Link>
-    </li>
+      }
+    />
   );
 }

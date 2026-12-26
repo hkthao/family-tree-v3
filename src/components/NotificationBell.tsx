@@ -1,3 +1,4 @@
+import { formatBadge } from "@/lib/utils";
 import { HDR_BTN } from "@/components/headerStyles";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -178,7 +179,7 @@ export function NotificationBell() {
         <IconBell className="size-[22px]" />
         {count > 0 && (
           <span className="absolute -right-0.5 -top-0.5 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-destructive px-1 text-xs font-semibold leading-none text-destructive-foreground">
-            {count > 99 ? "99+" : count}
+            {formatBadge(count)}
           </span>
         )}
       </button>

@@ -67,19 +67,11 @@ function isRecent(iso: string | null | undefined, days: number): boolean {
 
 const ICON_CLS = "h-3 w-3 shrink-0";
 
-function Chip({
-  className,
-  title,
-  children,
-}: {
-  className: string;
-  title?: string;
-  children: React.ReactNode;
-}) {
+function Chip({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <span
       title={title}
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium leading-none ${className}`}
+      className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-muted px-[9px] py-0.5 text-[13px] font-semibold leading-[1.4] text-muted-foreground"
     >
       {children}
     </span>
@@ -130,11 +122,10 @@ export function ClanBadges({
 
   // Mobile: một hàng cuộn ngang (không xuống 2–3 dòng làm thẻ phình cao).
   return (
-    <div className="mt-1.5 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 [&>*]:whitespace-nowrap sm:flex-wrap sm:justify-end sm:overflow-visible">
+    <div className="mt-[5px] flex items-center gap-[5px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 lg:flex-wrap lg:overflow-visible">
       {showTop && (
         <Chip
           title={t`Hạng ${rank} theo số thành viên`}
-          className="bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
         >
           <IconShield className={ICON_CLS} /> Top {rank}
         </Chip>
@@ -142,7 +133,6 @@ export function ClanBadges({
       {tier && (
         <Chip
           title={t`${clan.person_count} thành viên`}
-          className={tier.className}
         >
           <IconSparkles className={ICON_CLS} /> {tier.label}
         </Chip>
@@ -150,7 +140,6 @@ export function ClanBadges({
       {showDoi && (
         <Chip
           title={t`Cây sâu ${doi} đời`}
-          className="bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30"
         >
           <IconTree className={ICON_CLS} /> {t`${doi} đời`}
         </Chip>
@@ -158,7 +147,6 @@ export function ClanBadges({
       {showComplete && (
         <Chip
           title={t`${pctBirth}% thành viên đã có năm sinh`}
-          className="bg-green-500/15 text-green-700 dark:text-green-300 border-green-500/30"
         >
           <IconCheck className={ICON_CLS} /> {t`Đầy đủ ${pctBirth}%`}
         </Chip>
@@ -166,7 +154,6 @@ export function ClanBadges({
       {showGrow && (
         <Chip
           title={t`Thêm ${grow} người trong 30 ngày qua`}
-          className="bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30"
         >
           <IconUserPlus className={ICON_CLS} /> {t`+${grow} tháng này`}
         </Chip>
@@ -174,7 +161,6 @@ export function ClanBadges({
       {isActive && (
         <Chip
           title={t`Có cập nhật trong 7 ngày qua`}
-          className="bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30"
         >
           <IconBell className={ICON_CLS} /> {t`Đang sôi nổi`}
         </Chip>

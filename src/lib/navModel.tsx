@@ -1,3 +1,4 @@
+import { formatBadge } from "@/lib/utils";
 import { useCallback, useState, type ReactNode } from "react";
 
 import {
@@ -76,10 +77,6 @@ import { t } from "@lingui/core/macro";
  * Cập nhật lại khi có số liệu mới; đừng đổi thứ tự theo cảm giác.
  */
 
-/** Badge quá 99 thì hiện "99+" — số dài làm vỡ hàng menu. */
-function formatBadge(n: number): string {
-  return n > 99 ? "99+" : String(n);
-}
 
 // ---------------------------------------------------------------------------
 // Nhóm gập được

@@ -56,6 +56,7 @@ export function PageGuide({
   hidden = false,
   onConnectionHelp,
   related,
+  row,
 }: {
   page: GuidePage;
   tab?: string;
@@ -64,6 +65,8 @@ export function PageGuide({
   hidden?: boolean;
   onConnectionHelp?: () => void;
   related?: ReactNode;
+  /** Vẽ nút mở hướng dẫn thành một hàng danh sách thay vì chữ liên kết. */
+  row?: { className: string; content: ReactNode };
 }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -103,9 +106,9 @@ export function PageGuide({
               { omitPageContext: true },
             );
           }}
-          className="print-hide -my-2 inline py-2 text-base font-medium text-primary hover:underline"
+          className={row ? `print-hide ${row.className}` : "print-hide -my-2 inline py-2 text-base font-medium text-primary hover:underline"}
         >
-          {t`Xem hướng dẫn`}
+          {row ? row.content : t`Xem hướng dẫn`}
         </button>
       )}
       {column && closed && (

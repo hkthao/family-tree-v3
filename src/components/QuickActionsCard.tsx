@@ -1,3 +1,4 @@
+import { formatBadge } from "@/lib/utils";
 import { t } from "@lingui/core/macro";
 
 import { exportStageLabel } from "@/lib/pdf/exportStageLabel";
@@ -75,7 +76,9 @@ export function ActionTile({
   tone?: "default" | "muted";
   onClick?: () => void;
 }) {
-  const n = typeof badge === "string" ? parseInt(badge, 10) || 1 : badge;
+  // Chuỗi đã được định dạng sẵn (vd "99+") thì giữ nguyên.
+  const count = typeof badge === "string" && /^\d+$/.test(badge) ? Number(badge) : badge;
+  const n = typeof count === "number" ? (count > 0 ? formatBadge(count) : null) : count;
   return (
     <Link
       to={to}
@@ -91,9 +94,9 @@ export function ActionTile({
       <span className="line-clamp-2 text-sm font-medium leading-tight">
         {title}
       </span>
-      {n !== undefined && n > 0 && (
+      {n && (
         <span className="absolute right-1 top-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 leading-tight text-xs tabular-nums text-primary-foreground">
-          {n > 99 ? "99+" : n}
+          {n}
         </span>
       )}
     </Link>

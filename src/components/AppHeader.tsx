@@ -11,7 +11,14 @@ import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
 
 import { t } from "@lingui/core/macro";
-export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
+export function AppHeader({
+  pageGuide = false,
+  title,
+}: {
+  pageGuide?: boolean;
+  /** Tiêu đề trang nằm ngay trên thanh (trang không vẽ tiêu đề riêng). */
+  title?: string;
+}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [sidebarHidden, toggleSidebar] = useSidebarHidden();
@@ -76,17 +83,21 @@ export function AppHeader({ pageGuide = false }: { pageGuide?: boolean }) {
               <IconMenu className="size-[22px]" />
             </button>
           </div>
-          {/* Logo only on mobile — the persistent drawer on lg+
-              already shows "Dòng Họ Việt" at top-left, so repeating it in
-              the page header creates a visible duplicate. */}
-          <Link
-            to="/clans"
-            className={`clan-name mr-auto min-w-0 truncate whitespace-nowrap text-[17px] font-bold max-[389px]:text-[15px] text-primary inline-flex items-center gap-2 sm:text-[19px] ${sidebarHidden ? "" : "lg:hidden"}`}
-          >
-            {/* Điện thoại: chỉ chữ, nhường chỗ cho các nút. */}
-            <AppLogo size={32} className="hidden rounded sm:block" />
-            <span className="min-w-0 truncate">{t`Dòng Họ Việt`}</span>
-          </Link>
+          {title ? (
+            <h1 className="clan-name mr-auto inline-flex min-w-0 items-center gap-2 pl-1 text-[17px] font-bold sm:text-[19px]">
+              <AppLogo size={32} className="hidden rounded sm:block" />
+              <span className="min-w-0 truncate">{title}</span>
+            </h1>
+          ) : (
+            <Link
+              to="/clans"
+              className={`clan-name mr-auto min-w-0 truncate whitespace-nowrap text-[17px] font-bold max-[389px]:text-[15px] text-primary inline-flex items-center gap-2 sm:text-[19px] ${sidebarHidden ? "" : "lg:hidden"}`}
+            >
+              {/* Điện thoại: chỉ chữ, nhường chỗ cho các nút. */}
+              <AppLogo size={32} className="hidden rounded sm:block" />
+              <span className="min-w-0 truncate">{t`Dòng Họ Việt`}</span>
+            </Link>
+          )}
           <div className="hidden lg:block flex-1" aria-hidden="true" />
           <HeaderActions />
         </div>

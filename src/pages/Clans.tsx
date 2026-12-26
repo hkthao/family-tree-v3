@@ -1,3 +1,4 @@
+import { formatBadge } from "@/lib/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -9,7 +10,6 @@ import { AppHeader } from "@/components/AppHeader";
 import { PageGuide } from "@/components/PageGuide";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import {
-  IconBuildings,
   IconClock,
   IconHome,
   IconGlobe,
@@ -18,11 +18,14 @@ import {
   IconPlus,
   IconSearch,
   IconTree,
-  IconUsers,
-} from "@/components/icons";
+  IconUsers, IconHelp, IconInfo, IconX } from "@/components/icons";
 import { ClanBadges } from "@/components/ClanBadges";
 import { ClanQualityTip } from "@/components/ClanQualityTip";
-import { DaiGiaPhaBanner } from "@/components/DaiGiaPhaBanner";
+import { RecordDates } from "@/components/RecordDates";
+import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
+import { CLAN_EXTRA_GROUP, CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
+import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -35,8 +38,6 @@ import {
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { IconRefresh } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
-import { RecordDates } from "@/components/RecordDates";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SlidingSelection } from "@/components/ui/sliding-selection";
@@ -111,6 +112,9 @@ export default function Clans() {
     tab === "mine" || (tab === "community" && isPlatformAdmin);
   const page = Math.max(1, Number(sp.get("page")) || 1);
   const view: "list" | "grid" = sp.get("view") === "grid" ? "grid" : "list";
+  // Lưới chỉ có trên máy tính; điện thoại luôn là danh sách một cột (bản vẽ 03).
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const grid = view === "grid" && isDesktop;
   const rawCategory = sp.get("nhom") ?? "";
   const histCategory =
     rawCategory in HISTORICAL_CATEGORY_LABEL ? (rawCategory as HistoricalCategory) : null;
@@ -249,6 +253,19 @@ export default function Clans() {
   const total = data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
+  // Địa chỉ cũ trỏ quá trang cuối: máy chủ báo "Requested range not satisfiable" (hoặc trả trang rỗng), nên về trang đầu.
+  const activeQ = tab === "mine" ? mineQ : tab === "community" ? communityQ : null;
+  const pastEnd =
+    page > 1 &&
+    !!activeQ &&
+    !activeQ.isFetching &&
+    (/range not satisfiable/i.test((activeQ.error as Error | null)?.message ?? "") ||
+      (activeQ.data?.rows.length === 0 && !activeQ.isPlaceholderData));
+  useEffect(() => {
+    if (pastEnd) patch({ page: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pastEnd]);
+
   // Huy chương thứ hạng chỉ có nghĩa khi đang xếp theo số thành viên ở tab
   // Cộng đồng (bảng "ganh đua" toàn nền tảng). Tab "Của tôi" / sắp theo
   // tên-mới-tạo thì không gắn medal (gây hiểu nhầm).
@@ -258,35 +275,8 @@ export default function Clans() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide />
-      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
-        <PageHeader
-          helpLink={
-            <PageGuide
-              page="clans"
-              tab={tab}
-              tabs={[
-                { id: "mine", label: t`Của tôi` },
-                { id: "community", label: t`Cộng đồng` },
-                ...(historicalQ.data?.length ? [{ id: "historical", label: t`Lịch sử` }] : []),
-              ]}
-            />
-          }
-          icon={<IconBuildings className="h-7 w-7" />}
-          title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`}
-          description={
-            isPlatformAdmin
-              ? t`Mọi dòng họ trên nền tảng.`
-              : t`Dòng họ bạn tham gia hoặc theo dõi.`
-          }
-        />
-        <Fab
-          to="/clans/new"
-          panel={{ id: "clan-new" }}
-          label={t`Tạo dòng họ`}
-          testId="create-clan-link"
-        />
-        <GlobalPanelHost />
+      <AppHeader pageGuide title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} />
+      <main className={`container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:pt-6 ${PAGE_GUIDE_FRAME}`}>
 
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
         <div className="flex items-center gap-2">
@@ -338,10 +328,6 @@ export default function Clans() {
           </div>
         </div>
 
-        <DaiGiaPhaBanner />
-
-        {tab !== "historical" && <ClanQualityTip />}
-
         {/* Filter row — single line on sm+. No external labels; the
             search icon + placeholder, and the dropdown's own default
             label, carry the meaning. h-10 is denser than the default
@@ -362,7 +348,7 @@ export default function Clans() {
                   label={t`Tìm dòng họ`}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t`Tìm dòng họ (gõ không dấu được)`}
+                  placeholder={t`Tìm dòng họ…`}
                   rightSlot={
                     <>
                       <button
@@ -371,7 +357,7 @@ export default function Clans() {
                         disabled={refreshing}
                         aria-label={t`Làm mới`}
                         title={t`Làm mới`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted disabled:opacity-60"
+                        className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:opacity-60"
                       >
                         <IconRefresh
                           className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -485,32 +471,31 @@ export default function Clans() {
                   )}
                 </Select>
               )}
-              <ViewModeSelect
+              {isDesktop && <ViewModeSelect
                 value={view}
                 onChange={setView}
                 options={[
                   { value: "list", label: t`Danh sách` },
                   { value: "grid", label: t`Lưới` },
                 ]}
-              />
+              />}
             </div>
           </CollapsibleFilters>
         </div>
 
         {tab === "community" && !isPlatformAdmin && (
-          <p className="text-xs text-muted-foreground -mt-2">
-            <Trans>
-              <Trans>
+          <p className="flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
+            <IconInfo className="mt-0.5 size-4 shrink-0 text-primary" />
+            <span><Trans>
                 Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn
                 sống được ẩn.
-              </Trans>
-            </Trans>
+            </Trans></span>
           </p>
         )}
 
         {tab === "historical" && (
           <HistoricalClansSection
-            view={view}
+            view={grid ? "grid" : "list"}
             search={debounced}
             sort={histSort}
             category={histCategory}
@@ -534,13 +519,14 @@ export default function Clans() {
               }
               primary={{
                 label: t`Xoá tìm kiếm`,
+                icon: <IconX className="size-4" />,
                 onClick: () => setSearch(""),
               }}
             />
           ) : tab === "mine" ? (
             <EmptyState
               icon={<IconTree className="h-10 w-10" />}
-              title={t`Bạn chưa tham gia dòng họ nào`}
+              title={t`Chưa có dòng họ nào`}
               description={t`Tạo dòng họ đầu tiên — bạn sẽ là quản trị, có thể mời người thân vào sau. Hoặc duyệt các dòng họ công khai ở tab Cộng đồng.`}
               primary={{
                 label: t`Tạo dòng họ`,
@@ -564,11 +550,12 @@ export default function Clans() {
 
         {data &&
           data.rows.length > 0 &&
-          (view === "grid" ? (
-            <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+          (
+            <ClanRecordList grid={grid}>
               {data.rows.map((c, i) => (
-                <ClanCard
+                <ClanItem
                   key={c.id}
+                  grid={grid}
                   clan={c}
                   rank={showMedals ? rankBase + i + 1 : undefined}
                   stat={statsMap?.get(c.id)}
@@ -576,23 +563,10 @@ export default function Clans() {
                   linked={linkedMap?.get(c.id)}
                 />
               ))}
-            </ul>
-          ) : (
-            <ul className="space-y-2">
-              {data.rows.map((c, i) => (
-                <ClanRow
-                  key={c.id}
-                  clan={c}
-                  rank={showMedals ? rankBase + i + 1 : undefined}
-                  stat={statsMap?.get(c.id)}
-                  inlaws={inlawMap?.get(c.id)}
-                  linked={linkedMap?.get(c.id)}
-                />
-              ))}
-            </ul>
-          ))}
+            </ClanRecordList>
+          )}
 
-        {total > 0 && (
+        {(total > 0 || page > 1) && (
           <Pagination
             page={page}
             totalPages={totalPages}
@@ -603,6 +577,33 @@ export default function Clans() {
             onPageChange={setPage}
           />
         )}
+
+        {/* Ba mục phụ gom cuối trang (bản vẽ: nhóm "Thêm"). */}
+        <nav className={CLAN_EXTRA_GROUP} aria-label={t`Thêm`}>
+          {tab === "mine" && <ClanQualityTip />}
+          {DAI_GIA_PHA_OPEN && (
+            <Link to="/dai-gia-pha" className={CLAN_EXTRA_ROW}>
+              <ClanExtraLabel icon={<IconTree />}>{t`Xây Đại gia phả chung`}</ClanExtraLabel>
+            </Link>
+          )}
+          <PageGuide
+            row={{ className: CLAN_EXTRA_ROW, content: <ClanExtraLabel icon={<IconHelp />}>{t`Xem hướng dẫn`}</ClanExtraLabel> }}
+            page="clans"
+            tab={tab}
+            tabs={[
+              { id: "mine", label: t`Của tôi` },
+              { id: "community", label: t`Cộng đồng` },
+              ...(historicalQ.data?.length ? [{ id: "historical", label: t`Lịch sử` }] : []),
+            ]}
+          />
+        </nav>
+        <Fab
+          to="/clans/new"
+          panel={{ id: "clan-new" }}
+          label={t`Tạo dòng họ`}
+          testId="create-clan-link"
+        />
+        <GlobalPanelHost />
       </main>
     </div>
   );
@@ -611,7 +612,7 @@ export default function Clans() {
 /** Huy hiệu số lượng của tab. */
 function tabCount(n: number | undefined) {
   if (!n) return null;
-  return <span className="clan-tab-count ml-1 inline-block min-w-5 rounded-full bg-muted-foreground px-1.5 text-xs font-bold leading-5 text-card">{n}</span>;
+  return <span title={n > 99 ? String(n) : undefined} className="clan-tab-count ml-1 inline-block min-w-5 rounded-full bg-muted-foreground px-1.5 text-xs font-bold leading-5 text-card">{formatBadge(n)}</span>;
 }
 
 function TabButton({
@@ -681,152 +682,45 @@ function ClanLinksLine({
   );
 }
 
-function ClanRow({
+function ClanItem({
   clan,
+  grid,
   rank,
   stat,
   inlaws,
   linked,
 }: {
   clan: ClanSummary;
+  grid: boolean;
   rank?: number;
   stat?: ClanLeaderboardStat;
   inlaws?: InlawLinkedClan[];
   linked?: LinkedClan[];
 }) {
+  const count = clan.person_count.toLocaleString("vi-VN");
+  const role = clan.role ? roleLabel(clan.role) : t`Khách`;
+  const visibility = clan.visibility === "public" ? t`Công khai` : t`Riêng tư`;
+  // Khách xem dòng họ công khai: vai trò và chế độ hiển thị là hiển nhiên, chỉ giữ số người.
+  const plain = !clan.role && clan.visibility === "public";
   return (
-    <li>
-      <Link
-        to={`/clans/${clan.id}`}
-        className="block rounded-xl border bg-card shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 hover:border-primary transition-colors"
-      >
-        <div className="flex items-baseline justify-between gap-3 min-w-0">
-          <h2 className="clan-name text-lg font-semibold truncate">
-            {clan.name}
-          </h2>
-          <span className="hidden sm:inline text-xs text-muted-foreground shrink-0">
-            <Trans>
-              {clan.person_count.toLocaleString("vi-VN")} thành viên
-            </Trans>
-          </span>
-        </div>
-        {clan.description && (
-          <p className="text-muted-foreground text-sm line-clamp-1 sm:line-clamp-2 mt-0.5">
-            {clan.description}
-          </p>
-        )}
-        <p className="text-xs text-muted-foreground mt-1">
-          <span className="sm:hidden">
-            <Trans>
-              {clan.person_count.toLocaleString("vi-VN")} thành viên{" • "}
-            </Trans>
-          </span>
-          {clan.role ? (
-            <span className="text-foreground">{roleLabel(clan.role)}</span>
-          ) : (
-            <span>{t`Khách`}</span>
-          )}
-          {" • "}
-          {clan.visibility === "public" ? t`Công khai` : t`Riêng tư`}
-        </p>
-        <ClanDates
-          clan={clan}
-          className="hidden sm:block text-xs text-muted-foreground/80 mt-0.5"
-        />
-        <ClanLinksLine
-          inlaws={inlaws}
-          linked={linked}
-          className="text-xs text-muted-foreground mt-0.5 line-clamp-1"
-        />
-        {/* Huy hiệu ở dòng cuối, căn lề phải. */}
-        <ClanBadges clan={clan} rank={rank} stat={stat} />
-      </Link>
-    </li>
-  );
-}
-
-function ClanCard({
-  clan,
-  rank,
-  stat,
-  inlaws,
-  linked,
-}: {
-  clan: ClanSummary;
-  rank?: number;
-  stat?: ClanLeaderboardStat;
-  inlaws?: InlawLinkedClan[];
-  linked?: LinkedClan[];
-}) {
-  return (
-    <li>
-      <Link
-        to={`/clans/${clan.id}`}
-        className="flex h-full flex-col rounded-xl border bg-card shadow-sm p-3 sm:p-4 hover:border-primary transition-colors"
-      >
-        <div className="flex items-start justify-center gap-2 min-w-0">
-          <h2 className="clan-name text-base font-semibold text-center leading-snug line-clamp-2 min-w-0">
-            {clan.name}
-          </h2>
-        </div>
-        {clan.description && (
-          <p className="text-muted-foreground text-sm text-justify line-clamp-3 mt-1.5">
-            {clan.description}
-          </p>
-        )}
-        <div className="mt-auto pt-3 flex items-center justify-between text-xs text-muted-foreground">
-          <span>{clan.person_count.toLocaleString("vi-VN")} thành viên</span>
-          <span>
-            {clan.role ? (
-              <span className="text-foreground">{roleLabel(clan.role)}</span>
-            ) : (
-              t`Khách`
-            )}
-            {" • "}
-            {clan.visibility === "public" ? t`Công khai` : t`Riêng tư`}
-          </span>
-        </div>
-        <ClanDates
-          clan={clan}
-          className="hidden sm:block mt-1 text-xs text-muted-foreground/80"
-        />
-        <ClanLinksLine
-          inlaws={inlaws}
-          linked={linked}
-          className="text-xs text-muted-foreground mt-0.5 line-clamp-1"
-        />
-        {/* Huy hiệu ở dòng cuối, căn lề phải. */}
-        <ClanBadges clan={clan} rank={rank} stat={stat} />
-      </Link>
-    </li>
+    <ClanRecord
+      grid={grid}
+      to={`/clans/${clan.id}`}
+      name={clan.name}
+      description={clan.description}
+      meta={
+        <>
+          <Trans>{count} thành viên</Trans>
+          {!plain && ` • ${role} • ${visibility}`}
+        </>
+      }
+      footnote={<RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="text-[13px] text-muted-foreground/80" />}
+      links={<ClanLinksLine inlaws={inlaws} linked={linked} className="truncate text-[15px] text-muted-foreground" />}
+      chips={<ClanBadges clan={clan} rank={rank} stat={stat} />}
+    />
   );
 }
 
 function roleLabel(role: "admin" | "editor" | "viewer"): string {
   return { admin: t`Quản trị`, editor: t`Biên tập`, viewer: t`Xem` }[role];
-}
-
-/** Dòng "Tạo … • Cập nhật …" — chỉ render phần có ngày hợp lệ. */
-/** Từ sm: "Tạo … · Cập nhật …"; trên điện thoại chỉ giữ "Cập nhật …" cho gọn (vẫn thấy thời gian cập nhật gần nhất). */
-function ClanDates({
-  clan,
-  className,
-}: {
-  clan: ClanSummary;
-  className: string;
-}) {
-  const base = className.replace("hidden sm:block", "").trim();
-  return (
-    <>
-      <RecordDates
-        createdAt={clan.created_at}
-        updatedAt={clan.updated_at}
-        className={`hidden sm:block ${base}`}
-      />
-      <RecordDates
-        updatedAt={clan.updated_at}
-        className={`sm:hidden ${base}`}
-      />
-    </>
-  );
 }

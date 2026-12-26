@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { IconChevronDown, IconX } from "@/components/icons";
-import { Callout } from "@/components/ui/callout";
+import { CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
+import { IconChevronDown, IconSparkles, IconX } from "@/components/icons";
 
 import { t } from "@lingui/core/macro";
 
@@ -16,31 +16,13 @@ function readDismissed(): boolean {
 }
 
 /**
- * Ghi chú một dòng ở trang danh sách dòng họ; bấm vào dòng thì hiện tooltip cách nâng chất lượng gia phả. Danh sách
+ * Một hàng ở nhóm cuối trang danh sách dòng họ; bấm vào thì mở ra cách nâng chất lượng gia phả. Danh sách
  * mặc định xếp theo điểm chất lượng hồ sơ (xem migration clan_quality_score) nên các gợi ý bám đúng các nhóm điểm:
  * quy mô, đầy đủ, cấu trúc, phong phú, sinh hoạt. Tắt được (nút X); nhớ lựa chọn trên máy.
  */
 export function ClanQualityTip() {
   const [dismissed, setDismissed] = useState(readDismissed);
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   if (dismissed) return null;
 
@@ -53,14 +35,25 @@ export function ClanQualityTip() {
   ];
 
   return (
-    <div ref={ref} className="relative">
-      <Callout
-        tone="info"
-        className="items-center py-2"
-        action={
+    <div>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={CLAN_EXTRA_ROW}>
+        <ClanExtraLabel
+          icon={<IconSparkles />}
+          trailing={<IconChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />}
+        >
+          {t`Tăng chất lượng gia phả`}
+        </ClanExtraLabel>
+      </button>
+      {open && (
+        <div className="mx-3.5 border-t-[0.5px] border-[color:var(--ke)] py-3 text-[15px]">
+          <p>{t`Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:`}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
           <button
             type="button"
-            aria-label={t`Tắt gợi ý`}
             onClick={() => {
               setDismissed(true);
               try {
@@ -69,35 +62,11 @@ export function ClanQualityTip() {
                 /* bỏ qua */
               }
             }}
-            className="-mr-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
           >
-            <IconX className="h-4 w-4" />
+            <IconX className="size-4" />
+            {t`Tắt gợi ý`}
           </button>
-        }
-      >
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="flex w-full items-center justify-between gap-2 text-left"
-        >
-          <span className="truncate">{t`Tăng chất lượng gia phả`}</span>
-          <IconChevronDown
-            className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-          />
-        </button>
-      </Callout>
-      {open && (
-        <div
-          role="tooltip"
-          className="absolute left-0 right-0 z-30 mt-1.5 rounded-xl border bg-card p-4 text-sm shadow-lg"
-        >
-          <p>{t`Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:`}</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {tips.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ul>
         </div>
       )}
     </div>

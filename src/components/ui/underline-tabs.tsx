@@ -1,7 +1,7 @@
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
 import { SlidingSelection } from "@/components/ui/sliding-selection";
-import { cn } from "@/lib/utils";
+import { cn, formatBadge } from "@/lib/utils";
 
 export interface UnderlineTab<T extends string = string> {
   id: T;
@@ -102,7 +102,7 @@ export function UnderlineTabs<T extends string>({
                   compact && !selected && "max-sm:absolute max-sm:left-[calc(50%+4px)] max-sm:top-px",
                   stacked && "max-sm:absolute max-sm:left-[calc(50%+12px)] max-sm:top-[3px] max-sm:min-w-[18px] max-sm:px-1 max-sm:leading-[18px]",
                 )}>
-                  {tab.count}
+                  {typeof tab.count === "number" ? formatBadge(tab.count) : tab.count}
                 </span>
               )}
             </button>

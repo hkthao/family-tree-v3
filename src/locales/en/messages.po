@@ -643,8 +643,8 @@ msgstr "{0} / {1} people have complete information."
 msgid "{0} <0>· {1} lượt tham gia</0>"
 msgstr "{0} <0>· {1} joins</0>"
 
-#. placeholder {0}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <input type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 shrink-0 accent-primary" /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
-#. placeholder {1}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <input type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 shrink-0 accent-primary" /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
+#. placeholder {0}: import { CheckControl } from "@/components/ui/check-control"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <CheckControl type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
+#. placeholder {1}: import { CheckControl } from "@/components/ui/check-control"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <CheckControl type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
 #: src/pages/admin/Config.tsx
 msgid "{0} <0>{1}</0> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền."
 msgstr "{0} <0>{1}</0> — use it when you need a clean screen for screenshots, demos, or when the tips are annoying."
@@ -829,10 +829,9 @@ msgstr "{0} days ago"
 
 #. placeholder {0}: c.person_count
 #. placeholder {0}: clan.person_count
-#. placeholder {0}: clan.person_count.toLocaleString(currentIntlTag())
+#. placeholder {0}: countByBranch.get(b.id) ?? 0
 #: src/components/ClanPicker.tsx
 #: src/components/ClanPicker.tsx
-#: src/components/HistoricalClansSection.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Heritage.tsx
@@ -915,16 +914,9 @@ msgid "{0} sinh ở đâu?"
 msgstr ""
 
 #. placeholder {0}: clan.person_count
-#. placeholder {0}: clan.person_count.toLocaleString("vi-VN")
 #: src/components/ClanBadges.tsx
-#: src/pages/Clans.tsx
 msgid "{0} thành viên"
 msgstr "{0} members"
-
-#. placeholder {0}: clan.person_count.toLocaleString("vi-VN")
-#: src/pages/Clans.tsx
-msgid "{0} thành viên • "
-msgstr "{0} members • "
 
 #. placeholder {0}: ps.length
 #: src/lib/timeline/computeClanTimeline.ts
@@ -1044,6 +1036,8 @@ msgid "{count} người"
 msgstr ""
 
 #: src/components/ClanSwitcher.tsx
+#: src/components/HistoricalClansSection.tsx
+#: src/pages/Clans.tsx
 msgid "{count} thành viên"
 msgstr ""
 
@@ -1811,11 +1805,6 @@ msgstr "Collapse the extra relatives for this person and keep the current tree i
 #: src/lib/personTimeline.ts
 msgid "An táng tại {burial}"
 msgstr "Buried at {burial}"
-
-#: src/components/DaiGiaPhaBanner.tsx
-#: src/components/DaiGiaPhaBanner.tsx
-msgid "Ẩn thông báo"
-msgstr "Dismiss announcement"
 
 #: src/pages/clan/PersonDetail.tsx
 msgid "ảnh"
@@ -3155,10 +3144,6 @@ msgstr "You haven't changed any field"
 msgid "Bạn chưa tạo thiệp nào"
 msgstr ""
 
-#: src/pages/Clans.tsx
-msgid "Bạn chưa tham gia dòng họ nào"
-msgstr "You haven't joined any clan yet"
-
 #: src/pages/Account.tsx
 msgid "Bạn chưa theo dõi dòng họ nào. Vào trang Sự kiện của một dòng họ và bật “Theo dõi sự kiện”."
 msgstr "You are not following any clan yet. Open a clan's Events page and turn on “Follow events”."
@@ -3166,6 +3151,190 @@ msgstr "You are not following any clan yet. Open a clan's Events page and turn o
 #: src/components/community/MemoryForm.tsx
 msgid "Bạn chưa viết gì"
 msgstr "You haven't written anything"
+
+#: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/SidePanel.tsx
+msgid "Bạn có chắc muốn bỏ thay đổi chưa lưu?"
+msgstr "Are you sure you want to discard unsaved changes?"
+
+#: src/pages/clan/TreeCanvas.tsx
+msgid "Bạn có chắc muốn đặt lại canvas?"
+msgstr "Are you sure you want to reset the canvas?"
+
+#. placeholder {0}: rel.full_name
+#: src/components/PersonRelationsPanel.tsx
+msgid "Bạn có chắc muốn gỡ {0} khỏi cha mẹ của {name}?"
+msgstr "Are you sure you want to remove {0} from {name}'s parents?"
+
+#. placeholder {0}: rel.full_name
+#: src/components/PersonRelationsPanel.tsx
+msgid "Bạn có chắc muốn gỡ {0} khỏi con cái của {name}?"
+msgstr "Are you sure you want to remove {0} from {name}'s children?"
+
+#. placeholder {0}: rel.full_name
+#: src/components/PersonRelationsPanel.tsx
+msgid "Bạn có chắc muốn gỡ liên kết vợ/chồng với {0}?"
+msgstr "Are you sure you want to remove the spouse link with {0}?"
+
+#. placeholder {0}: loser?.full_name ?? ""
+#. placeholder {1}: winner?.full_name ?? ""
+#: src/pages/clan/Merge.tsx
+msgid "Bạn có chắc muốn gộp \"{0}\" vào \"{1}\"?"
+msgstr "Are you sure you want to merge \"{0}\" into \"{1}\"?"
+
+#: src/pages/clan/Inlaws.tsx
+msgid "Bạn có chắc muốn huỷ đề nghị này?"
+msgstr "Are you sure you want to cancel this request?"
+
+#: src/components/SubscriptionSettings.tsx
+msgid "Bạn có chắc muốn huỷ theo dõi sự kiện dòng họ này?"
+msgstr "Are you sure you want to stop following this clan's events?"
+
+#: src/components/CalendarFeedPanel.tsx
+msgid "Bạn có chắc muốn tạo link mới?"
+msgstr "Are you sure you want to create a new link?"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Bạn có chắc muốn thay ảnh đã tải lên bằng ảnh mẫu?"
+msgstr "Are you sure you want to replace the uploaded photo with the sample one?"
+
+#: src/components/BookTextsSection.tsx
+msgid "Bạn có chắc muốn thay nội dung đang có bằng mẫu?"
+msgstr "Are you sure you want to replace the current content with the template?"
+
+#: src/pages/clan/Inlaws.tsx
+msgid "Bạn có chắc muốn thu hồi liên kết?"
+msgstr "Are you sure you want to revoke the link?"
+
+#: src/components/CalendarFeedPanel.tsx
+msgid "Bạn có chắc muốn thu hồi link lịch?"
+msgstr "Are you sure you want to revoke the calendar link?"
+
+#: src/pages/clan/Memories.tsx
+msgid "Bạn có chắc muốn thu hồi link này?"
+msgstr "Are you sure you want to revoke this link?"
+
+#: src/components/CalendarAppConnections.tsx
+msgid "Bạn có chắc muốn thu hồi quyền của app Lịch?"
+msgstr "Are you sure you want to revoke the Calendar app's access?"
+
+#. placeholder {0}: tk.name
+#: src/components/ApiTokenPanels.tsx
+msgid "Bạn có chắc muốn thu hồi token \"{0}\"?"
+msgstr "Are you sure you want to revoke the token \"{0}\"?"
+
+#: src/pages/clan/Inlaws.tsx
+msgid "Bạn có chắc muốn xác nhận liên kết này?"
+msgstr "Are you sure you want to confirm this link?"
+
+#. placeholder {0}: c.name
+#. placeholder {0}: editing.name
+#. placeholder {0}: panel.row.title
+#: src/pages/admin/Announcements.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/clan/TreeCanvases.tsx
+msgid "Bạn có chắc muốn xoá \"{0}\"?"
+msgstr "Are you sure you want to delete \"{0}\"?"
+
+#. placeholder {0}: panel.member.display_name ?? t`thành viên`
+#: src/pages/clan/Members.tsx
+msgid "Bạn có chắc muốn xoá {0} khỏi clan?"
+msgstr "Are you sure you want to remove {0} from the clan?"
+
+#. placeholder {0}: selected.size
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Bạn có chắc muốn xoá {0} tỉnh/thành đã chọn?"
+msgstr "Are you sure you want to delete the {0} selected provinces?"
+
+#. placeholder {0}: selected.size
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Bạn có chắc muốn xoá {0} xã/phường đã chọn?"
+msgstr "Are you sure you want to delete the {0} selected wards?"
+
+#: src/components/PhotoUploadField.tsx
+msgid "Bạn có chắc muốn xoá ảnh của người này?"
+msgstr "Are you sure you want to delete this person's photo?"
+
+#. placeholder {0}: mosaic.title
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Bạn có chắc muốn xoá bức \"{0}\"?"
+msgstr "Are you sure you want to delete the picture \"{0}\"?"
+
+#. placeholder {0}: branch.name
+#. placeholder {0}: panel.branch.name
+#: src/components/BranchesSection.tsx
+#: src/pages/clan/Branches.tsx
+msgid "Bạn có chắc muốn xoá chi \"{0}\"?"
+msgstr "Are you sure you want to delete the branch \"{0}\"?"
+
+#: src/pages/clan/Memories.tsx
+msgid "Bạn có chắc muốn xoá đóng góp này?"
+msgstr "Are you sure you want to delete this contribution?"
+
+#. placeholder {0}: i.title
+#: src/pages/clan/TimelineList.tsx
+msgid "Bạn có chắc muốn xoá dòng thời gian của {0}?"
+msgstr "Are you sure you want to delete {0}'s timeline?"
+
+#. placeholder {0}: panel.entry.honoree_name
+#: src/pages/clan/HonorBook.tsx
+msgid "Bạn có chắc muốn xoá ghi nhận của \"{0}\"?"
+msgstr "Are you sure you want to delete the honour entry of \"{0}\"?"
+
+#. placeholder {0}: formatVnd(panel.tx.amount)
+#: src/pages/clan/ClanFund.tsx
+msgid "Bạn có chắc muốn xoá giao dịch {0}?"
+msgstr "Are you sure you want to delete the transaction {0}?"
+
+#: src/pages/MyFeedback.tsx
+msgid "Bạn có chắc muốn xoá góp ý này?"
+msgstr "Are you sure you want to delete this feedback?"
+
+#: src/components/gallery/GalleryScene.tsx
+msgid "Bạn có chắc muốn xoá hiện vật 3D này?"
+msgstr "Are you sure you want to delete this 3D item?"
+
+#. placeholder {0}: original.name_vi
+#: src/components/ladder/LadderBackgroundPanel.tsx
+msgid "Bạn có chắc muốn xoá hình nền “{0}”?"
+msgstr "Are you sure you want to delete the background “{0}”?"
+
+#: src/pages/clan/ShareHub.tsx
+msgid "Bạn có chắc muốn xoá link này vĩnh viễn?"
+msgstr "Are you sure you want to permanently delete this link?"
+
+#: src/pages/admin/Health.tsx
+msgid "Bạn có chắc muốn xoá log thất bại?"
+msgstr "Are you sure you want to delete the failure log?"
+
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Bạn có chắc muốn xoá mảnh này?"
+msgstr "Are you sure you want to delete this tile?"
+
+#. placeholder {0}: m?.title ?? ""
+#: src/components/timeline/TimelineMilestoneForm.tsx
+msgid "Bạn có chắc muốn xoá mốc \"{0}\"?"
+msgstr "Are you sure you want to delete the milestone \"{0}\"?"
+
+#: src/components/PersonFactsCard.tsx
+msgid "Bạn có chắc muốn xoá mục này?"
+msgstr "Are you sure you want to delete this item?"
+
+#. placeholder {0}: panel.room.name
+#: src/pages/clan/MemoryRooms.tsx
+msgid "Bạn có chắc muốn xoá phòng \"{0}\"?"
+msgstr "Are you sure you want to delete the room \"{0}\"?"
+
+#. placeholder {0}: event.title
+#: src/pages/clan/Events.tsx
+msgid "Bạn có chắc muốn xoá sự kiện \"{0}\"?"
+msgstr "Are you sure you want to delete the event \"{0}\"?"
+
+#. placeholder {0}: panel.profile.display_name ?? panel.profile.email ?? t`user này`
+#: src/pages/admin/Users.tsx
+msgid "Bạn có chắc muốn xoá vĩnh viễn {0}?"
+msgstr "Are you sure you want to permanently delete {0}?"
 
 #: src/pages/Account.tsx
 msgid "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
@@ -3850,11 +4019,6 @@ msgstr "Add a biography"
 #: src/components/SidePanel.tsx
 msgid "Bỏ thay đổi"
 msgstr "Discard changes"
-
-#: src/components/ladder/LadderBackgroundPanel.tsx
-#: src/components/SidePanel.tsx
-msgid "Bỏ thay đổi chưa lưu?"
-msgstr "Discard unsaved changes?"
 
 #: src/lib/timeline/eras.ts
 msgid "Bỏ thi chữ Hán (1919)"
@@ -4596,10 +4760,6 @@ msgstr "2D tree"
 #: src/pages/clan/Tree.tsx
 msgid "Cây 3D"
 msgstr "3D tree"
-
-#: src/components/DaiGiaPhaBanner.tsx
-msgid "Cây bắt đầu từ Lạc Long Quân – Âu Cơ. Bạn có thể thêm nhánh của mình, thêm dòng họ công khai đã có vào cây, hoặc chỉ cần vào xem."
-msgstr "The tree starts with Lạc Long Quân and Âu Cơ. Add your branch, bring in an existing public clan, or explore the tree."
 
 #: src/pages/clan/NewPerson.tsx
 msgid "Cây đã có người. Hãy tải lại để xem cây gia phả."
@@ -6294,6 +6454,7 @@ msgid "Chưa có dòng họ công khai để duyệt"
 msgstr "No public clans to browse yet"
 
 #: src/pages/admin/Clans.tsx
+#: src/pages/Clans.tsx
 msgid "Chưa có dòng họ nào"
 msgstr "No clans yet"
 
@@ -7276,7 +7437,6 @@ msgstr "public"
 #: src/pages/admin/Config.tsx
 #: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/MemoryRooms.tsx
-#: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Công khai"
@@ -8803,10 +8963,6 @@ msgstr "The Covid-19 pandemic (2020)"
 msgid "Đại gia phả"
 msgstr "National Family Tree"
 
-#: src/components/DaiGiaPhaBanner.tsx
-msgid "Đại gia phả đã mở — cùng xây cây gia phả chung của người Việt"
-msgstr "The National Family Tree is open. Help build a shared tree for Vietnamese people."
-
 #: src/components/DaiGiaPhaGate.tsx
 msgid "Đại gia phả sắp mở"
 msgstr "The National Family Tree opens soon"
@@ -9903,10 +10059,6 @@ msgstr ""
 msgid "Đặt lại"
 msgstr "Reset"
 
-#: src/pages/clan/TreeCanvas.tsx
-msgid "Đặt lại canvas?"
-msgstr "Reset the canvas?"
-
 #: src/lib/pageTitle.ts
 #: src/pages/ResetPassword.tsx
 msgid "Đặt lại mật khẩu"
@@ -10863,6 +11015,8 @@ msgstr "This unit is used in member addresses."
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/EventDetailDialog.tsx
+#: src/components/Fab.tsx
+#: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FilterDrawer.tsx
@@ -11058,10 +11212,6 @@ msgstr ""
 #: src/components/timeline/TimelinePoster.tsx
 msgid "Dòng họ {shortName}"
 msgstr "The {shortName} clan"
-
-#: src/pages/Clans.tsx
-msgid "Dòng họ bạn tham gia hoặc theo dõi."
-msgstr "Clans you have joined or follow."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Dòng họ chỉ cần tổng quan nên mốc chi tiết của một người mặc định chỉ hiện ở trang người đó."
@@ -12255,16 +12405,6 @@ msgstr "Remove"
 msgid "Gõ \"@\" rồi chọn plugin; nên nói rõ tên plugin trong câu hỏi. Với thao tác ghi, kiểm tra nội dung trước khi xác nhận."
 msgstr "Type \"@\" and pick the plugin; name it in your question. For write actions, review the content before confirming."
 
-#. placeholder {0}: rel.full_name
-#: src/components/PersonRelationsPanel.tsx
-msgid "Gỡ {0} khỏi cha mẹ của {name}?"
-msgstr "Remove {0} from the parents of {name}?"
-
-#. placeholder {0}: rel.full_name
-#: src/components/PersonRelationsPanel.tsx
-msgid "Gỡ {0} khỏi con cái của {name}?"
-msgstr "Remove {0} from the children of {name}?"
-
 #: src/pages/Account.tsx
 msgid "Gõ <0>XOA</0> để xác nhận"
 msgstr "Type <0>XOA</0> to confirm"
@@ -12346,11 +12486,6 @@ msgstr "Unlink"
 #: src/components/RelationshipGroup.tsx
 msgid "Gỡ liên kết (nhập nhầm)"
 msgstr "Unlink (entered by mistake)"
-
-#. placeholder {0}: rel.full_name
-#: src/components/PersonRelationsPanel.tsx
-msgid "Gỡ liên kết vợ/chồng với {0}?"
-msgstr "Unlink the spouse from {0}?"
 
 #. placeholder {0}: r.full_name
 #: src/components/RelationshipGroup.tsx
@@ -12700,12 +12835,6 @@ msgstr "Google/Apple Calendar updates itself"
 #: src/pages/clan/Merge.tsx
 msgid "Gộp"
 msgstr "Merge"
-
-#. placeholder {0}: loser?.full_name ?? ""
-#. placeholder {1}: winner?.full_name ?? ""
-#: src/pages/clan/Merge.tsx
-msgid "Gộp \"{0}\" vào \"{1}\"?"
-msgstr "Merge \"{0}\" into \"{1}\"?"
 
 #. placeholder {0}: (e.new as { dup_name?: string } | null)?.dup_name ?? t`một bản trùng`
 #: src/features/community-tree/PersonHistory.tsx
@@ -13983,19 +14112,11 @@ msgstr "Cancel"
 msgid "Huỷ đề nghị"
 msgstr "Cancel the request"
 
-#: src/pages/clan/Inlaws.tsx
-msgid "Huỷ đề nghị này?"
-msgstr "Cancel this request?"
-
 #: src/components/SubscriptionSettings.tsx
 #: src/components/SubscriptionSettings.tsx
 #: src/pages/Account.tsx
 msgid "Huỷ theo dõi"
 msgstr "Unfollow"
-
-#: src/components/SubscriptionSettings.tsx
-msgid "Huỷ theo dõi sự kiện dòng họ này?"
-msgstr "Unfollow this clan's events?"
 
 #: src/components/GenealogyStatsTiles.tsx
 msgid "Hy sinh / chết trận"
@@ -14237,7 +14358,6 @@ msgid "Khác…"
 msgstr "Other…"
 
 #: src/pages/clan/Contributions.tsx
-#: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Khách"
 msgstr "Guest"
@@ -15924,7 +16044,7 @@ msgstr "Temple of Literature (1070) and Imperial Academy (1076) founded"
 msgid "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 msgstr "Take photos from the member list (only people who have a photo)."
 
-#. placeholder {0}: import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell guide="admin-podcast" icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="h-11 w-full text-base" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
+#. placeholder {0}: import { CheckControl } from "@/components/ui/check-control"; import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell guide="admin-podcast" icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="w-full" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <CheckControl type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-0.5" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
 msgstr "Get these at <0>developers.facebook.com</0>: the App ID and App Secret under Settings › Basic; a user token generated{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. A short-lived token is fine — the server will swap it for a long-lived one."
@@ -17764,7 +17884,6 @@ msgid "Mỗi dòng họ tạo được nhiều bức."
 msgstr "Each clan can create several mosaics."
 
 #: src/lib/navModel.tsx
-#: src/pages/Clans.tsx
 msgid "Mọi dòng họ trên nền tảng."
 msgstr "Every clan on the platform."
 
@@ -20405,6 +20524,7 @@ msgstr "Historical classification"
 msgid "Phần mộ của {0} ở đâu?"
 msgstr ""
 
+#: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Phân trang"
@@ -20981,7 +21101,6 @@ msgstr "Hover / tap"
 #: src/pages/admin/Clans.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
-#: src/pages/Clans.tsx
 msgid "Riêng tư"
 msgstr "Private"
 
@@ -21154,7 +21273,6 @@ msgid "Sắp: Tên"
 msgstr "Sort: Name"
 
 #: src/components/mosaic/MosaicBoard.tsx
-#: src/components/Pagination.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Sau"
 msgstr "Next"
@@ -22154,10 +22272,6 @@ msgstr "Create a new link"
 msgid "Tạo link mời"
 msgstr "Create invite link"
 
-#: src/components/CalendarFeedPanel.tsx
-msgid "Tạo link mới?"
-msgstr "Create a new link?"
-
 #: src/components/community/QuestionPanel.tsx
 msgid "Tạo link riêng gửi qua Zalo / Facebook. Người nhận mở link là thấy câu hỏi và viết câu trả lời (bấm 🎤 trên bàn phím để nói) — không cần tài khoản."
 msgstr "Create a personal link to send via Zalo / Facebook. Recipients open it, see the question and write an answer (tap 🎤 on the keyboard to speak) — no account needed."
@@ -22766,10 +22880,6 @@ msgstr "Get involved"
 msgid "Tham gia dòng họ"
 msgstr "Join the clan"
 
-#: src/components/DaiGiaPhaBanner.tsx
-msgid "Tham gia xây dựng →"
-msgstr "Help build the tree →"
-
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Thân mật"
 msgstr "Warm"
@@ -22950,10 +23060,6 @@ msgstr "Replace photo"
 msgid "Thay ảnh / video cho khung này"
 msgstr "Replace the photo / video for this frame"
 
-#: src/components/PhotoUploadField.tsx
-msgid "Thay ảnh đã tải lên bằng ảnh mẫu?"
-msgstr "Replace the uploaded photo with a sample avatar?"
-
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Thầy cô"
 msgstr "Teachers"
@@ -22973,10 +23079,6 @@ msgstr "Done when dong-ho-viet shows as connected."
 #: src/pages/site/SiteContribute.tsx
 msgid "Thấy ngày tháng hay tên chưa đúng? Báo để người quản lý họ xem lại."
 msgstr "Spot a wrong date or name? Tell us so the clan manager can review it."
-
-#: src/components/BookTextsSection.tsx
-msgid "Thay nội dung đang có bằng mẫu?"
-msgstr "Replace the existing text with the template?"
 
 #: src/components/community/MemoryForm.tsx
 msgid "Thấy thông tin trong gia phả bị sai hoặc thiếu? Sửa ô cần sửa — người quản lý dòng họ sẽ đối chiếu rồi mới cập nhật."
@@ -23057,6 +23159,7 @@ msgstr "Cards: Horizontal"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaces.tsx
+#: src/pages/Clans.tsx
 msgid "Thêm"
 msgstr "Add"
 
@@ -24071,10 +24174,6 @@ msgstr "Revoke"
 msgid "Thử hỏi AI"
 msgstr "Try asking the AI"
 
-#: src/pages/clan/Inlaws.tsx
-msgid "Thu hồi liên kết?"
-msgstr "Revoke the link?"
-
 #: src/components/InviteLinkCard.tsx
 #: src/components/InviteLinkCard.tsx
 #: src/pages/clan/Memories.tsx
@@ -24082,23 +24181,9 @@ msgstr "Revoke the link?"
 msgid "Thu hồi link"
 msgstr "Revoke link"
 
-#: src/components/CalendarFeedPanel.tsx
-msgid "Thu hồi link lịch?"
-msgstr "Revoke the calendar link?"
-
-#: src/pages/clan/Memories.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Thu hồi link này?"
 msgstr "Revoke this link?"
-
-#: src/components/CalendarAppConnections.tsx
-msgid "Thu hồi quyền của app Lịch?"
-msgstr "Revoke access for the calendar app?"
-
-#. placeholder {0}: tk.name
-#: src/components/ApiTokenPanels.tsx
-msgid "Thu hồi token \"{0}\"?"
-msgstr "Revoke token \"{0}\"?"
 
 #: src/components/ErrorPage.tsx
 #: src/components/ErrorPage.tsx
@@ -24257,9 +24342,9 @@ msgstr "Boat"
 msgid "Tỉ lệ tính trên {0} tài khoản. \"Hoạt động\" gồm cả người được giữ phiên đăng nhập (mở app là tính); \"Đăng nhập\" chỉ tính lần nhập mật khẩu hoặc đăng nhập lại nên thấp hơn. Chưa tách tài khoản thử nghiệm."
 msgstr ""
 
-#. placeholder {0}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <input type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 shrink-0 accent-primary" /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
-#. placeholder {1}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <input type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 shrink-0 accent-primary" /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
-#. placeholder {2}: import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <input type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} className="h-4 w-4 shrink-0 accent-primary" /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
+#. placeholder {0}: import { CheckControl } from "@/components/ui/check-control"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <CheckControl type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
+#. placeholder {1}: import { CheckControl } from "@/components/ui/check-control"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <CheckControl type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
+#. placeholder {2}: import { CheckControl } from "@/components/ui/check-control"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { useToast } from "@/components/Toast"; import { IconCheck, } from "@/components/icons"; import { getDemoClanIds, setDemoClanIds, } from "@/lib/queries/platformSettings"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { listAllClans, } from "@/lib/queries/admin"; import { queryKeys } from "@/lib/queries/keys"; import { isMascotEnabled, setMascotEnabled } from "@/lib/queries/platformSettings"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; export function ConfigTab() { const qc = useQueryClient(); const toast = useToast(); // ─── Linh vật ──────────────────────────────────────────────────── const mascotQ = useQuery({ queryKey: ["mascot-enabled"], queryFn: () => isMascotEnabled(), retry: false, }); const mascotM = useMutation({ mutationFn: (on: boolean) => setMascotEnabled(on), onSuccess: (_d, on) => { qc.invalidateQueries({ queryKey: ["mascot-enabled"] }); toast.success(on ? t`Đã bật linh vật` : t`Đã tắt linh vật`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); const { data: clans } = useQuery({ queryKey: queryKeys.adminClans(), queryFn: () => listAllClans(), staleTime: 0, }); const { data: current } = useQuery({ queryKey: ["demo-clan-ids"], queryFn: () => getDemoClanIds(), }); const publicClans = useMemo( () => (clans ?? []).filter((c) => c.visibility === "public"), [clans], ); // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu. const [selected, setSelected] = useState<Set<string> | null>(null); const chosen = selected ?? new Set(current ?? []); const toggle = (id: string) => { const next = new Set(chosen); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); }; const savedSet = new Set(current ?? []); const dirty = chosen.size !== savedSet.size || [...chosen].some((id) => !savedSet.has(id)); const saveM = useMutation({ mutationFn: (ids: string[]) => setDemoClanIds(ids), onSuccess: () => { qc.invalidateQueries({ queryKey: ["demo-clan-ids"] }); setSelected(null); toast.success(t`Đã lưu dòng họ demo.`); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <div className="space-y-4"> <div className="space-y-3 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Linh vật`}</h2> <p className="text-sm text-muted-foreground"> <Trans> {t`Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với`}{" "} <b>{t`mọi người dùng`}</b> — dùng khi cần màn hình gọn để chụp ảnh, khi demo, hoặc khi mẹo đang gây phiền. </Trans> </p> </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {mascotQ.data === false ? t`Đang tắt với mọi người` : t`Đang bật`} </span> <Button size="sm" variant={mascotQ.data === false ? "default" : "outline"} disabled={mascotQ.isLoading || mascotM.isPending} onClick={() => mascotM.mutate(mascotQ.data === false)} > {mascotQ.data === false ? t`Bật linh vật` : t`Tắt linh vật`} </Button> </div> </div> <div className="space-y-4 rounded-xl border bg-card shadow-sm p-4"> <div> <h2 className="text-lg font-semibold">{t`Dòng họ demo`}</h2> <p className="text-sm text-muted-foreground"> <Trans> Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "} <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập. </Trans> </p> </div> {publicClans.length === 0 ? ( <Alert> <AlertDescription> Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn. </AlertDescription> </Alert> ) : ( <> {/* Danh sách checkbox — mọi hàng cùng chiều cao, đồng nhất. */} <div className="divide-y rounded-md border"> {publicClans.map((c) => ( <label key={c.id} className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50" > <CheckControl type="checkbox" checked={chosen.has(c.id)} onChange={() => toggle(c.id)} /> <span className="min-w-0 flex-1 truncate"> {c.name}{" "} <span className="text-sm text-muted-foreground"> {t`(${c.person_count} người)`} </span> </span> <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 text-xs text-primary hover:underline" > xem → </a> </label> ))} </div> <div className="flex items-center justify-between gap-3"> <span className="text-sm text-muted-foreground"> {t`Đã chọn ${chosen.size} dòng họ`} </span> <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty} > <IconCheck className="h-4 w-4 mr-1.5" /> {saveM.isPending ? t`Đang lưu…` : t`Lưu`} </Button> </div> </> )} </div> </div> ); } 
 #: src/pages/admin/Config.tsx
 msgid "Tick <0>{0}</0> dòng họ <1>{1}</1> để dùng cho nút <2>{2}</2> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập."
 msgstr "Tick <0>{0}</0> <1>{1}</1> clans to use for the <2>{2}</2> button on the Sign-in page — helping new visitors see the product before signing in."
@@ -24498,10 +24583,6 @@ msgstr "Search contributions…"
 msgid "Tìm dòng họ"
 msgstr "Find clans"
 
-#: src/pages/Clans.tsx
-msgid "Tìm dòng họ (gõ không dấu được)"
-msgstr "Find clans (accents not required)"
-
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 msgid "Tìm dòng họ công khai"
@@ -24514,6 +24595,10 @@ msgstr "Find clans by name"
 #: src/pages/admin/Clans.tsx
 msgid "Tìm dòng họ theo tên — gõ không dấu cũng được"
 msgstr "Find clans by name — accents not required"
+
+#: src/pages/Clans.tsx
+msgid "Tìm dòng họ…"
+msgstr "Search clans…"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Tìm dòng liên kết cần gửi."
@@ -24561,7 +24646,6 @@ msgstr ""
 
 #: src/components/GlobalSearch.tsx
 #: src/components/GlobalSearch.tsx
-#: src/components/HeaderActions.tsx
 #: src/pages/clan/ClanMenu.tsx
 #: src/pages/site/SiteSearch.tsx
 #: src/pages/site/SiteSearch.tsx
@@ -25644,6 +25728,10 @@ msgstr "White"
 msgid "Trang 'Việc cần làm' tự dò chỗ thiếu năm sinh / cha mẹ — cả họ cùng bổ sung dần."
 msgstr "The 'To-do' page automatically finds missing birth years / parents — the whole clan fills them in gradually."
 
+#: src/components/Pagination.tsx
+msgid "Trang {page} / {totalPages}"
+msgstr "Page {page} of {totalPages}"
+
 #: src/components/PublicSharingCard.tsx
 msgid "Trang chia sẻ & người xem công khai"
 msgstr "Share page & public viewers"
@@ -25880,6 +25968,7 @@ msgid "Trang nhã (Playfair)"
 msgstr "Elegant (Playfair)"
 
 #: src/components/Pagination.tsx
+#: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang sau"
@@ -25923,6 +26012,7 @@ msgstr "Formal"
 msgid "Trang trống hoàn toàn"
 msgstr "A completely blank page"
 
+#: src/components/Pagination.tsx
 #: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
@@ -26215,7 +26305,6 @@ msgid "Trùng thứ tự con"
 msgstr ""
 
 #: src/components/mosaic/MosaicBoard.tsx
-#: src/components/Pagination.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Trước"
 msgstr "Previous"
@@ -27546,10 +27635,6 @@ msgstr "Confirm link"
 msgid "Xác nhận liên kết dòng họ"
 msgstr "Confirm the clan link"
 
-#: src/pages/clan/Inlaws.tsx
-msgid "Xác nhận liên kết này?"
-msgstr "Confirm this link?"
-
 #: src/pages/Account.tsx
 msgid "Xác nhận mật khẩu mới"
 msgstr "Confirm the new password"
@@ -27565,6 +27650,10 @@ msgstr "Soft green, peaceful"
 #: src/components/gallery/palettes.ts
 msgid "Xanh rêu"
 msgstr "Moss green"
+
+#: src/pages/Clans.tsx
+msgid "Xây Đại gia phả chung"
+msgstr "Build the shared Great Genealogy"
 
 #: src/lib/timeline/suggestions.ts
 msgid "Xây dựng {label}"
@@ -27898,6 +27987,7 @@ msgid "Xem hoặc gửi câu chuyện, ảnh cũ và ghi âm."
 msgstr ""
 
 #: src/components/PageGuide.tsx
+#: src/pages/Clans.tsx
 msgid "Xem hướng dẫn"
 msgstr ""
 
@@ -28388,24 +28478,9 @@ msgid "Xoá"
 msgstr "Delete"
 
 #. placeholder {0}: c.name
-#. placeholder {0}: editing.name
-#. placeholder {0}: panel.row.title
-#: src/pages/admin/Announcements.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/clan/TreeCanvases.tsx
-msgid "Xoá \"{0}\"?"
-msgstr "Delete \"{0}\"?"
-
-#. placeholder {0}: c.name
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Xoá {0}"
 msgstr "Delete {0}"
-
-#. placeholder {0}: panel.member.display_name ?? t`thành viên`
-#: src/pages/clan/Members.tsx
-msgid "Xoá {0} khỏi clan?"
-msgstr "Remove {0} from the clan?"
 
 #. placeholder {0}: selected.size
 #: src/pages/clan/People.tsx
@@ -28416,16 +28491,6 @@ msgstr ""
 #: src/pages/clan/People.tsx
 msgid "Xoá {0} người?"
 msgstr "Delete {0} people?"
-
-#. placeholder {0}: selected.size
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Xoá {0} tỉnh/thành đã chọn?"
-msgstr "Delete the {0} selected provinces / cities?"
-
-#. placeholder {0}: selected.size
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Xoá {0} xã/phường đã chọn?"
-msgstr "Delete the {0} selected communes / wards?"
 
 #. placeholder {0}: person.full_name
 #: src/pages/clan/PersonDetail.tsx
@@ -28446,10 +28511,6 @@ msgid "Xoá ảnh"
 msgstr "Delete photo"
 
 #: src/components/PhotoUploadField.tsx
-msgid "Xoá ảnh của người này?"
-msgstr "Delete this person's photo?"
-
-#: src/components/PhotoUploadField.tsx
 msgid "Xoá ảnh thất bại"
 msgstr "Could not delete the photo"
 
@@ -28461,21 +28522,9 @@ msgstr "Deletes the grave / ashes record (the person's profile is not deleted)."
 msgid "Xoá bộ lọc"
 msgstr "Clear filters"
 
-#. placeholder {0}: mosaic.title
-#: src/pages/clan/MosaicDetail.tsx
-msgid "Xoá bức \"{0}\"?"
-msgstr "Delete the mosaic \"{0}\"?"
-
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá cả ảnh và ghi âm kèm theo."
 msgstr "Also deletes the attached photos and recordings."
-
-#. placeholder {0}: branch.name
-#. placeholder {0}: panel.branch.name
-#: src/components/BranchesSection.tsx
-#: src/pages/clan/Branches.tsx
-msgid "Xoá chi \"{0}\"?"
-msgstr "Delete the branch \"{0}\"?"
 
 #. placeholder {0}: panel.item.name
 #: src/pages/clan/Cemeteries.tsx
@@ -28499,19 +28548,10 @@ msgstr "Delete section"
 msgid "Xoá dòng"
 msgstr "Delete row"
 
-#: src/pages/clan/Memories.tsx
-msgid "Xoá đóng góp này?"
-msgstr "Delete this contribution?"
-
 #. placeholder {0}: i.title
 #: src/pages/clan/TimelineList.tsx
 msgid "Xoá dòng thời gian của {0}"
 msgstr "Delete the timeline of {0}"
-
-#. placeholder {0}: i.title
-#: src/pages/clan/TimelineList.tsx
-msgid "Xoá dòng thời gian của {0}?"
-msgstr "Delete the timeline of {0}?"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
@@ -28522,20 +28562,6 @@ msgstr "Delete connector"
 msgid "Xoá ghi âm"
 msgstr "Delete recording"
 
-#. placeholder {0}: panel.entry.honoree_name
-#: src/pages/clan/HonorBook.tsx
-msgid "Xoá ghi nhận của \"{0}\"?"
-msgstr "Delete the record for \"{0}\"?"
-
-#. placeholder {0}: formatVnd(panel.tx.amount)
-#: src/pages/clan/ClanFund.tsx
-msgid "Xoá giao dịch {0}?"
-msgstr "Delete transaction {0}?"
-
-#: src/pages/MyFeedback.tsx
-msgid "Xoá góp ý này?"
-msgstr "Delete this feedback?"
-
 #: src/pages/clan/ShareHub.tsx
 msgid "Xoá hẳn"
 msgstr "Delete permanently"
@@ -28544,19 +28570,10 @@ msgstr "Delete permanently"
 msgid "Xoá hết chấm"
 msgstr "Clear all dots"
 
-#: src/components/gallery/GalleryScene.tsx
-msgid "Xoá hiện vật 3D này?"
-msgstr "Delete this 3D object?"
-
 #: src/pages/admin/ThemeImages.tsx
 #: src/pages/admin/ThemeImages.tsx
 msgid "Xoá hình"
 msgstr "Delete image"
-
-#. placeholder {0}: original.name_vi
-#: src/components/ladder/LadderBackgroundPanel.tsx
-msgid "Xoá hình nền “{0}”?"
-msgstr ""
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Xoá khỏi canvas"
@@ -28567,34 +28584,13 @@ msgstr "Remove from the canvas"
 msgid "Xoá khung"
 msgstr "Delete box"
 
-#: src/pages/clan/ShareHub.tsx
-msgid "Xoá link này vĩnh viễn?"
-msgstr "Delete this link permanently?"
-
-#: src/pages/admin/Health.tsx
-msgid "Xoá log thất bại?"
-msgstr "Delete this log entry?"
-
-#: src/pages/clan/MosaicDetail.tsx
-msgid "Xoá mảnh này?"
-msgstr "Delete this piece?"
-
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Xoá mốc"
 msgstr "Delete milestone"
 
-#. placeholder {0}: m?.title ?? ""
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Xoá mốc \"{0}\"?"
-msgstr "Delete the milestone \"{0}\"?"
-
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá mục di sản này?"
 msgstr "Delete this heritage entry?"
-
-#: src/components/PersonFactsCard.tsx
-msgid "Xoá mục này?"
-msgstr "Delete this entry?"
 
 #: src/components/ui/date-picker.tsx
 msgid "Xoá ngày"
@@ -28608,16 +28604,6 @@ msgstr "Delete this person"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Xoá nơi an nghỉ này?"
 msgstr "Delete this resting place?"
-
-#. placeholder {0}: panel.room.name
-#: src/pages/clan/MemoryRooms.tsx
-msgid "Xoá phòng \"{0}\"?"
-msgstr "Delete the room \"{0}\"?"
-
-#. placeholder {0}: event.title
-#: src/pages/clan/Events.tsx
-msgid "Xoá sự kiện \"{0}\"?"
-msgstr "Delete the event \"{0}\"?"
 
 #: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
@@ -28662,11 +28648,6 @@ msgstr "Clear search"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá video"
 msgstr "Delete video"
-
-#. placeholder {0}: panel.profile.display_name ?? panel.profile.email ?? t`user này`
-#: src/pages/admin/Users.tsx
-msgid "Xoá vĩnh viễn {0}?"
-msgstr "Permanently delete {0}?"
 
 #: src/lib/pageGuide.ts
 msgid "Xoay cây và nhìn gần hơn"

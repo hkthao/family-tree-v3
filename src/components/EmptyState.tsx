@@ -56,27 +56,27 @@ export function EmptyState({
   tertiary,
 }: Props) {
   return (
-    <div data-testid="empty-state" className="rounded-xl border bg-card shadow-sm text-center py-10 sm:py-14 px-6 space-y-4">
+    <div data-testid="empty-state" className="grid justify-items-center gap-2.5 rounded-[18px] bg-card px-4 py-6 text-center">
       {icon && (
         <div
           aria-hidden="true"
-          className="mx-auto h-20 w-20 rounded-full bg-muted/40 inline-flex items-center justify-center text-muted-foreground"
+          className="grid size-14 place-items-center rounded-full bg-soft text-primary [&>svg]:size-[26px]"
         >
           {icon}
         </div>
       )}
-      <div className="space-y-1.5">
-        <h3 className="clan-name text-xl font-semibold text-primary">
+      <div className="space-y-2.5">
+        <h3 className="clan-name text-[21px] font-semibold text-primary">
           {title}
         </h3>
         {description && (
-          <p className="text-sm text-muted-foreground max-w-md mx-auto">
+          <p className="mx-auto max-w-[480px] text-[17px] text-muted-foreground">
             {description}
           </p>
         )}
       </div>
       {(primary || secondary || tertiary) && (
-        <div className="flex flex-wrap justify-center gap-3 pt-2">
+        <div className="mt-1 flex flex-wrap justify-center gap-2 [&>*]:min-h-12 [&>*]:rounded-full">
           {primary && renderAction(primary, "default")}
           {secondary && renderAction(secondary, "outline")}
           {tertiary && renderAction(tertiary, "outline")}
