@@ -27,7 +27,6 @@
 .new-clan-form .field-row-control > input { height: 28px; font-size: var(--clan-control-size); }
 .new-clan-form .field-row + .field-row { margin-top: 0; }
 .new-clan-form .field-row:has(.clan-description) { padding-block: 12px 10px; }
-.new-clan-form .field-row:has(.clan-description) .field-row-label { font-weight: 600; }
 .new-clan-form .clan-description textarea {
   display: block;
   width: 100%;
