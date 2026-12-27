@@ -62,7 +62,7 @@ export function LanguageButton({ className = "" }: { className?: string }) {
         className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 hover:bg-soft"
       >
         <IconGlobe className="h-5 w-5" />
-        <span className="text-xs font-semibold uppercase">{current}</span>
+        <span className="text-xs font-semibold uppercase lg:hidden">{current}</span>
       </button>
       {open && (
         <div

@@ -23,40 +23,16 @@ export function AppHeader({
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [sidebarHidden, toggleSidebar] = useSidebarHidden();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  useLocation(); // vẽ lại khi đổi trang để nút Back cập nhật
   // Nút Back hữu ích khi chạy dạng PWA (không có nút back của trình duyệt).
-  // Ẩn ở trang gốc để không "lùi" ra khỏi app.
-  const isHome = pathname === "/" || pathname === "/clans";
+  // Ở trang đầu tiên của phiên thì khoá, để không "lùi" ra khỏi app.
+  const canGoBack = ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
 
   return (
     <>
       <header className="sticky top-0 z-30 bg-background">
         <div className={`app-frame container max-w-4xl flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className={`${HDR_GROUP}`}>
-            {!isHome && (
-              <button
-                type="button"
-                onClick={() => navigate(-1)}
-                aria-label={t`Quay lại`}
-                title={t`Quay lại`}
-                className={`${HDR_BTN} hidden lg:inline-flex`}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                >
-                  <path d="m12 19-7-7 7-7" />
-                  <path d="M19 12H5" />
-                </svg>
-              </button>
-            )}
             {/* Điện thoại: mở ngăn kéo. Máy tính: ẩn / hiện menu trái. */}
             <button
               type="button"
@@ -78,13 +54,36 @@ export function AppHeader({
                     : t`Ẩn menu`
                   : undefined
               }
-              className={`${HDR_BTN} inline-flex lg:-order-1`}
+              className={`${HDR_BTN} inline-flex`}
             >
               <IconMenu className="size-[22px]" />
             </button>
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              disabled={!canGoBack}
+              aria-label={t`Quay lại`}
+              title={t`Quay lại`}
+              className={`${HDR_BTN} hidden disabled:opacity-40 lg:inline-flex`}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+            </button>
           </div>
           {title ? (
-            <h1 className="clan-name mr-auto inline-flex min-w-0 items-center gap-2 pl-1 text-[17px] font-bold sm:text-[19px]">
+            <h1 className="clan-name mr-auto inline-flex min-w-0 items-center gap-2 pl-1 text-[17px] font-bold sm:text-[19px] lg:sr-only">
               <AppLogo size={32} className="hidden rounded sm:block" />
               <span className="min-w-0 truncate">{title}</span>
             </h1>
