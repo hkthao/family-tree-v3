@@ -12,7 +12,7 @@ import { useQuizData } from "@/lib/quiz/useQuizData";
 
 /** Liên kết chữ ở chân thẻ, giống các thẻ khác; cao đủ để bấm trên điện thoại. */
 
-export function QuizHomeCard({ clanId, clanName, userId, disabled, inSide = false }: { clanId: string; clanName: string; userId: string; disabled?: string[] | null; inSide?: boolean }) {
+export function QuizHomeCard({ clanId, clanName, userId, disabled }: { clanId: string; clanName: string; userId: string; disabled?: string[] | null }) {
   const { data } = useQuizData(clanId, userId, disabled);
   const questions = useMemo(() => (data ? buildQuiz(data, `${clanId}:${weekKey()}`, "bac") : []), [data, clanId]);
   if (!data) return null;
@@ -37,7 +37,7 @@ export function QuizHomeCard({ clanId, clanName, userId, disabled, inSide = fals
             ? t`Xem kết quả đố vui của bạn tuần này.`
             : t`Thử trả lời vài câu hỏi về dòng họ mình.`
       }
-      toggleStyle={inSide ? "window" : "chevron"}
+      toggleStyle="chevron"
       footer={
         <>
           {playable && !played && (

@@ -16,6 +16,7 @@ import {
 import { ShareSectionsPicker } from "@/components/ShareSectionsCard";
 import { SidePanel } from "@/components/SidePanel";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { getOrCreateShareLink } from "@/lib/queries/share-links";
 
@@ -26,6 +27,7 @@ interface Props {
   clanName: string;
   /** Render variant — desktop shows full label, mobile compact. */
   compact?: boolean;
+  overview?: boolean;
   /** Nút kích hoạt tuỳ chỉnh (vd ô "Chia sẻ" trong Thao tác nhanh) — mở cùng ngăn kéo chia sẻ. */
   trigger?: (open: () => void) => ReactNode;
 }
@@ -39,7 +41,7 @@ interface Props {
  * platform buttons are kept as a fallback for desktop / older
  * browsers where navigator.share() is missing.
  */
-export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
+export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }: Props) {
   const { clan } = useClanContext();
   const toast = useToast();
   const [open, setOpen] = useState(false);
@@ -136,6 +138,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
         subtitle={t`Người nhận xem được cây chỉ-đọc, không cần đăng nhập.`}
         onClose={() => setOpen(false)}
         guard={false}
+        className={overview ? "overview-link-panel" : undefined}
       >
         <div className="space-y-4">
           {linkM.isPending && !linkM.data && (
@@ -144,18 +147,30 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
 
           {shareUrl && (
             <>
-              <div className="flex gap-2">
-                <input
-                  readOnly
-                  value={shareUrl}
-                  onFocus={(e) => e.currentTarget.select()}
-                  className="flex-1 min-w-0 h-10 rounded-md border border-input bg-muted/30 px-3 text-sm font-mono"
-                />
+              <div className={overview ? "flex min-w-0 items-center gap-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1" : "flex gap-2"}>
+                {overview ? (
+                  <Input
+                    aria-label={t`Link chia sẻ`}
+                    icon={<IconLink />}
+                    readOnly
+                    value={shareUrl}
+                    onFocus={(event) => event.currentTarget.select()}
+                    action={<OpenLinkButton url={shareUrl} variant="ghost" />}
+                  />
+                ) : (
+                  <input
+                    readOnly
+                    value={shareUrl}
+                    onFocus={(event) => event.currentTarget.select()}
+                    className="flex-1 min-w-0 h-10 rounded-md border border-input bg-muted/30 px-3 text-sm font-mono"
+                  />
+                )}
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   className="shrink-0"
+                  aria-label={copied ? t`Đã chép` : t`Chép`}
                   onClick={copyLink}
                 >
                   {copied ? (
@@ -170,7 +185,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger }: Props) {
                     </>
                   )}
                 </Button>
-                <OpenLinkButton url={shareUrl} variant="outline" className="shrink-0" />
+                {!overview && <OpenLinkButton url={shareUrl} variant="outline" className="shrink-0" />}
               </div>
 
               {hasNativeShare && (

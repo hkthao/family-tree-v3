@@ -16,6 +16,7 @@ export function CollapsibleCard({
   titleClassName,
   contentClassName,
   defaultOpen = true,
+  keepMounted = false,
   children,
 }: {
   title: ReactNode;
@@ -27,6 +28,7 @@ export function CollapsibleCard({
   titleClassName?: string;
   contentClassName?: string;
   defaultOpen?: boolean;
+  keepMounted?: boolean;
   children: ReactNode;
 }) {
   const titleId = useId();
@@ -75,8 +77,8 @@ export function CollapsibleCard({
         </button>
         {header}
       </CardHeader>
-      {open && (
-        <CardContent className={contentClassName}>{children}</CardContent>
+      {(open || keepMounted) && (
+        <CardContent hidden={!open} className={contentClassName}>{children}</CardContent>
       )}
       {open && footer && (
         <footer className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/20 px-3 py-2 sm:px-4">

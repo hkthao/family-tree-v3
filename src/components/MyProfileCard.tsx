@@ -44,6 +44,7 @@ export function MyProfileCard({
         id="my-profile"
         icon={<IconUser />}
         title={t`Hồ sơ của tôi`}
+        rowSummary={t`Chưa liên kết`}
         description={t`Chọn tên của bạn trên cây gia phả.`}
         footer={
           <Link
@@ -75,6 +76,7 @@ export function MyProfileCard({
       id="my-profile"
       icon={<IconUser />}
       title={t`Hồ sơ của tôi`}
+      rowSummary={me?.generation != null ? t`Đời ${me.generation}` : undefined}
       description={t`Xem hồ sơ của bạn và tình trạng xác nhận trong dòng họ.`}
       action={
         mine.self_person_verified ? (
@@ -103,6 +105,16 @@ export function MyProfileCard({
         <strong>{me?.full_name ?? mine.self_person_full_name ?? "—"}</strong>
         {me?.generation ? <> · đời {me.generation}</> : null}.
       </p>
+      {/* Đầu thẻ đã dành cho số đời nên tình trạng xác nhận nằm ở đây. */}
+      {me?.generation != null && (
+        <p className="mt-1.5">
+          {mine.self_person_verified ? (
+            <Chip tone="success">{t`Đã xác nhận`}</Chip>
+          ) : (
+            <Chip tone="warning">{t`Chờ quản trị xác nhận`}</Chip>
+          )}
+        </p>
+      )}
       {missing.length > 0 ? (
         <p className="mt-1 text-sm text-muted-foreground">
           <Trans>

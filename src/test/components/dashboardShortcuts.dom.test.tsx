@@ -11,12 +11,8 @@ vi.mock("@/components/ShareTreeButton", () => ({
     trigger: (open: () => void) => React.ReactNode;
   }) => trigger(openShare),
 }));
-vi.mock("@/components/community/ContributeLinkPanel", () => ({
-  ContributeLinkPanel: ({ open }: { open: boolean }) =>
-    open ? <div role="dialog">Mời người thân đóng góp</div> : null,
-}));
-
 const openShare = vi.fn();
+const openInvite = vi.fn();
 const clan = {
   id: "c1",
   name: "Họ Nguyễn",
@@ -30,7 +26,7 @@ function renderShortcuts(overrides: Partial<ClanDetail> = {}, sharePinned = fals
     <MemoryRouter>
       <Routes>
         <Route path="/" element={
-          <DashboardShortcuts clan={{ ...clan, ...overrides }} sharePinned={sharePinned} />
+          <DashboardShortcuts clan={{ ...clan, ...overrides }} sharePinned={sharePinned} onInvite={openInvite} />
         } />
       </Routes>
     </MemoryRouter>,
@@ -38,12 +34,13 @@ function renderShortcuts(overrides: Partial<ClanDetail> = {}, sharePinned = fals
 }
 
 describe("Lối tắt Tổng quan", () => {
-  it("mở luồng link xem, ngăn mời góp và dẫn tới ngăn mời thành viên", () => {
+  it("mở luồng link xem, báo mở ngăn mời góp và dẫn tới ngăn mời thành viên", () => {
     renderShortcuts();
     fireEvent.click(screen.getByRole("button", { name: "Gửi link xem" }));
     expect(openShare).toHaveBeenCalledOnce();
     fireEvent.click(screen.getByRole("button", { name: "Mời góp ảnh" }));
-    expect(screen.getByRole("dialog")).toHaveTextContent("Mời người thân đóng góp");
+    // Ngăn mời góp do trang Tổng quan giữ; lối tắt chỉ báo mở.
+    expect(openInvite).toHaveBeenCalledOnce();
     expect(screen.getByRole("link", { name: "Mời thành viên" }))
       .toHaveAttribute("href", "/clans/c1/members?moi=1");
   });

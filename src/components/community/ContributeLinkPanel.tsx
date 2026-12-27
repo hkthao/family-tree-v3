@@ -6,7 +6,7 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { InviteCardDialog, type InviteContext } from "@/components/community/InviteCardDialog";
 import type { InviteVariant } from "@/components/community/InviteCard";
-import { IconCamera, IconCopy, IconLink, IconShare2, IconUser } from "@/components/icons";
+import { IconCamera, IconCopy, IconLink, IconSend, IconShare2, IconUser } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
@@ -46,11 +46,13 @@ export function ContributeLinkPanel({
   personId,
   personName,
   invite,
+  overview,
 }: {
   open: boolean;
   onClose: () => void;
   clanId: string;
   clanName: string;
+  overview?: boolean;
   personId?: string | null;
   personName?: string | null;
   /** Mẫu ảnh "Tạo ảnh để đăng" dùng được + dữ liệu (vd hồ sơ người đã mất). */
@@ -113,6 +115,7 @@ export function ContributeLinkPanel({
       open={open}
       onClose={close}
       title={t`Mời người thân đóng góp`}
+      className={overview ? "overview-link-panel" : undefined}
       subtitle={personName ? t`Về ${personName}` : clanName}
     >
       {!link ? (
@@ -155,7 +158,7 @@ export function ContributeLinkPanel({
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="contrib-msg">{t`Tin nhắn soạn sẵn (sửa thoải mái)`}</Label>
-            <Textarea id="contrib-msg" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
+            <Textarea icon={overview ? <IconSend /> : undefined} id="contrib-msg" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
           </div>
           <Button type="button" variant="outline" className="w-full" onClick={() => setCardOpen(true)}>
             <IconCamera className="mr-1.5 h-4 w-4" />

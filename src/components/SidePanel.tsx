@@ -31,6 +31,7 @@ export interface SidePanelProps {
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
   guard?: boolean;
   trapFocus?: boolean;
+  className?: string;
   /** Tương thích với nơi gọi cũ: mọi ngăn kéo đều trượt từ dưới trên điện thoại. */
   mobileBottom?: boolean;
   children: ReactNode;
@@ -54,6 +55,7 @@ export function SidePanel({
   bare = false,
   guard = true,
   trapFocus = true,
+  className,
   children,
 }: SidePanelProps) {
   const confirm = useConfirm();
@@ -265,7 +267,7 @@ export function SidePanel({
             : size === "sm"
             ? ""
             : "lg:w-[max(32rem,45vw)]"
-        }`}
+        } ${className ?? ""}`}
       >
         <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 sm:hidden" />
         <header className="flex shrink-0 items-center gap-1.5 px-[16px] pb-2 pt-3.5 sm:px-[20px]">

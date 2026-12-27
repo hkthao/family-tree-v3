@@ -141,6 +141,7 @@ export function useReminderNotice(
             <button
               type="button"
               className={`${CARD_TEXT_ACTION} disabled:opacity-50`}
+              data-reminder-enable
               disabled={enable.isPending}
               onClick={() => {
                 trackClick("enable");

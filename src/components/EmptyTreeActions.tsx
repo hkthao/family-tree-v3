@@ -5,17 +5,18 @@ import { IconPlus, IconUpload } from "@/components/icons";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { Button } from "@/components/ui/button";
 
-export function EmptyTreeActions({ clanId }: { clanId: string }) {
+export function EmptyTreeActions({ clanId, overview = false }: { clanId: string; overview?: boolean }) {
   const { pathname } = useLocation();
+  const actionClass = overview ? "min-h-12 whitespace-nowrap px-2.5" : undefined;
   return (
-    <div className="flex flex-wrap justify-end gap-2">
-      <Button asChild size="sm" variant="outline">
+    <div className={overview ? "flex flex-wrap justify-end gap-2 max-sm:grid max-sm:grid-cols-2" : "flex flex-wrap justify-end gap-2"}>
+      <Button asChild size="sm" variant="outline" className={actionClass}>
         <Link to={`/clans/${clanId}/du-lieu?muc=nhap-xuat`}>
           <IconUpload className="h-4 w-4" />
           {t`Nhập / xuất`}
         </Link>
       </Button>
-      <Button asChild size="sm">
+      <Button asChild size="sm" className={actionClass}>
         <PanelLink to={`${pathname}?panel=tree-start`} panel="tree-start">
           <IconPlus className="h-4 w-4" />
           {t`Thêm Thuỷ tổ`}

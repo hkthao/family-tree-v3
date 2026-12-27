@@ -744,6 +744,11 @@ msgstr "{0}h"
 msgid "{0} gọi {1} là gì?"
 msgstr ""
 
+#. placeholder {0}: inlaws.length + linked.length
+#: src/pages/clan/Dashboard.tsx
+msgid "{0} họ"
+msgstr "{0} clans"
+
 #. placeholder {0}: Math.round(res.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
 msgid "{0} KB sau khi nén."
@@ -832,6 +837,7 @@ msgstr "{0} days ago"
 #. placeholder {0}: countByBranch.get(b.id) ?? 0
 #: src/components/ClanPicker.tsx
 #: src/components/ClanPicker.tsx
+#: src/components/ClanStatsPanel.tsx
 #: src/pages/admin/Clans.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Heritage.tsx
@@ -1684,6 +1690,13 @@ msgstr "Lunar"
 msgid "Ấm (kem)"
 msgstr "Warm (cream)"
 
+#. placeholder {0}: overviewLunar.day
+#. placeholder {1}: overviewLunar.month
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Âm {0}/{1}"
+msgstr "Lunar {0}/{1}"
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Ấm áp"
 msgstr "Warm"
@@ -2005,6 +2018,10 @@ msgstr "Archive photos by period"
 #: src/lib/navModel.tsx
 msgid "Ảnh và di sản"
 msgstr "Photos and heritage"
+
+#: src/components/community/CommunityCard.tsx
+msgid "Ảnh và đóng góp"
+msgstr "Photos and contributions"
 
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Ảnh và tên trên thiệp sẽ công khai tới khi hết hạn; bạn có thể gỡ sớm."
@@ -4004,6 +4021,10 @@ msgstr "Add {0}"
 msgid "Bổ sung →"
 msgstr "Complete →"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Bổ sung ngay"
+msgstr "Add now"
+
 #: src/features/community-tree/onboarding.ts
 msgid "Bổ sung người có ghi chép rõ ràng."
 msgstr "Add people who are supported by clear records."
@@ -4450,6 +4471,10 @@ msgstr "Clan settings › National Family Tree"
 #: src/lib/pageTitle.ts
 msgid "Cài đặt nền tảng"
 msgstr "Platform settings"
+
+#: src/components/SubscriptionSettings.tsx
+msgid "Cài đặt nhắc"
+msgstr "Reminder settings"
 
 #: src/components/McpGuidePanel.tsx
 msgid "Cài plugin vừa tạo và đăng nhập khi được hỏi"
@@ -5099,6 +5124,7 @@ msgstr ""
 
 #: src/components/McpGuidePanel.tsx
 #: src/components/ShareTreeButton.tsx
+#: src/components/ShareTreeButton.tsx
 msgid "Chép"
 msgstr "Copy"
 
@@ -5632,6 +5658,7 @@ msgstr "Allow using this contribution when writing family biographies / memory v
 msgid "Cho phép thông báo"
 msgstr "Allow notifications"
 
+#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 msgid "Chờ quản trị xác nhận"
 msgstr "Waiting for admin confirmation"
@@ -6800,6 +6827,10 @@ msgstr "Unverified"
 msgid "Chưa kiểm chứng: người này chưa có nguồn thông tin."
 msgstr "Unverified. This person has no source listed."
 
+#: src/components/MyProfileCard.tsx
+msgid "Chưa liên kết"
+msgstr "Not linked"
+
 #: src/components/community/MemoryFaces.tsx
 msgid "Chưa lưu được"
 msgstr "Couldn't save"
@@ -7502,6 +7533,7 @@ msgstr "Clan's own"
 msgid "của Google."
 msgstr "apply."
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Của tôi"
@@ -7787,6 +7819,7 @@ msgstr ""
 
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/CalendarFeedPanel.tsx
+#: src/components/ShareTreeButton.tsx
 #: src/components/ShareTreeButton.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -8771,6 +8804,7 @@ msgstr "Proposal declined."
 msgid "Đã vào gia phả"
 msgstr "In family tree"
 
+#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 #: src/pages/clan/Members.tsx
 msgid "Đã xác nhận"
@@ -10860,6 +10894,7 @@ msgstr "Gen."
 #. placeholder {0}: g.gen
 #. placeholder {0}: gen - (data?.generation_offset ?? 0)
 #: src/components/InlawFamilyCard.tsx
+#: src/components/MyProfileCard.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
@@ -12107,6 +12142,10 @@ msgstr ""
 #: src/lib/quiz/generate.ts
 msgid "Gia phả của dòng họ được soạn năm nào?"
 msgstr ""
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Gia phả đã đầy đủ {percent}%"
+msgstr "Family tree {percent}% complete"
 
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
@@ -14396,6 +14435,8 @@ msgstr ""
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/admin/Feedback.tsx
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Khác"
@@ -16236,6 +16277,7 @@ msgid "Lịch hôm nay"
 msgstr "Today's calendar"
 
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Lịch ngày"
 msgstr ""
@@ -16325,6 +16367,7 @@ msgstr "Link valid for {left} more days"
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -16371,6 +16414,7 @@ msgid "Liên kết thông gia"
 msgstr "In-law link"
 
 #. placeholder {0}: inlaws.length + linked.length
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Liên kết với {0} dòng họ"
 msgstr "Linked with {0} clans"
@@ -16421,6 +16465,10 @@ msgstr "The link works only once — after the other side confirms, the code is 
 #: src/lib/nextSteps.ts
 msgid "Link chỉ xem, không cần đăng nhập"
 msgstr "View-only link, no sign-in needed"
+
+#: src/components/ShareTreeButton.tsx
+msgid "Link chia sẻ"
+msgstr "Share link"
 
 #: src/components/ClanFormFields.tsx
 msgid "Link chia sẻ: cho xem thông tin người còn sống"
@@ -18236,6 +18284,10 @@ msgstr "All regions"
 #: src/pages/Contact.tsx
 msgid "Mọi ý kiến đều giúp app tốt hơn. Không cần ngại — viết ngắn cũng được. Có thể gửi không cần đăng nhập."
 msgstr "Every opinion helps make the app better. Don't hesitate — a short note is fine. You can send it without signing in."
+
+#: src/components/QuickActionsCard.tsx
+msgid "Mời, chia sẻ và quản lý họ"
+msgstr "Invite, share and manage the clan"
 
 #: src/pages/clan/People.tsx
 msgid "Mới: {branchName}"
@@ -22950,6 +23002,10 @@ msgstr "Double Tenth · New Rice Festival (Tết cơm mới)"
 msgid "Tết Trung Thu"
 msgstr "Mid-Autumn Festival (Tết Trung Thu)"
 
+#: src/components/UpcomingCompactRow.tsx
+msgid "Th{month}"
+msgstr "M{month}"
+
 #: src/components/AvatarControl.tsx
 msgid "Thả ảnh vào đây"
 msgstr "Drop the photo here"
@@ -24914,8 +24970,8 @@ msgid "Tìm người trong họ"
 msgstr "Find a person in the clan"
 
 #: src/components/OverviewSearch.tsx
-msgid "Tìm người trong họ (gõ không dấu cũng được)…"
-msgstr "Find a person in the clan (accents not required)…"
+msgid "Tìm người trong họ…"
+msgstr "Search people in the clan…"
 
 #: src/pages/site/SiteSearch.tsx
 msgid "Tìm người, bài viết, di sản, mộ phần…"
@@ -26559,6 +26615,7 @@ msgid "Tư liệu / kỷ vật"
 msgstr "Documents / keepsakes"
 
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Tư liệu dòng họ"
 msgstr ""
 
@@ -26647,6 +26704,7 @@ msgid "Tuỳ chỉnh trang"
 msgstr "Customize page"
 
 #: src/components/HomeCustomizeDrawer.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Tuỳ chỉnh trang chủ"
@@ -27834,6 +27892,7 @@ msgstr ""
 msgid "Xem ai vừa thêm hoặc sửa thông tin trong gia phả."
 msgstr ""
 
+#: src/components/community/CommunityCard.tsx
 #: src/components/gallery/GalleryScene.tsx
 msgid "Xem ảnh"
 msgstr "View photo"
@@ -28194,6 +28253,7 @@ msgid "Xem ngày →"
 msgstr "See the day →"
 
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Xem ngày âm, ngày dương và các dịp trong ngày."
 msgstr ""
 
@@ -28424,8 +28484,8 @@ msgstr "View {0} more pairs"
 
 #. placeholder {0}: upcoming.length - MAX_EVENTS
 #: src/components/TodayHubCard.tsx
-msgid "Xem thêm {0} sự kiện →"
-msgstr "View {0} more events →"
+msgid "Xem thêm {0} sự kiện"
+msgstr "See {0} more events"
 
 #: src/lib/pageGuide.ts
 msgid "Xem theo chi, theo đời hoặc đổi cách trình bày"
@@ -28469,8 +28529,8 @@ msgid "Xem tổ tiên hoặc con cháu theo từng vòng quanh một người."
 msgstr ""
 
 #: src/components/TodayHubCard.tsx
-msgid "Xem toàn bộ lịch →"
-msgstr "View the full calendar →"
+msgid "Xem toàn bộ lịch"
+msgstr "View full calendar"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -28534,6 +28594,11 @@ msgstr "View and explore the tree across generations."
 #: src/components/PageGuideColumn.tsx
 msgid "Xem video hướng dẫn {0}"
 msgstr ""
+
+#. placeholder {0}: tutorial.title
+#: src/components/VideoEmptyState.tsx
+msgid "Xem video: {0}"
+msgstr "Watch video: {0}"
 
 #: src/lib/tipCatalogue.ts
 msgid "Xem việc"

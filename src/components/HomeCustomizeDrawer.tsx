@@ -1,4 +1,7 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { DividedList } from "@/components/DividedList";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { Button } from "@/components/ui/button";
 import { t } from "@lingui/core/macro";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
@@ -42,7 +45,7 @@ function cardLabel(k: HomeCardKey): string {
   }
 }
 
-const ROW = "flex min-h-11 items-center gap-3 rounded-lg px-1";
+const MOVE_BUTTON = "size-9 text-primary disabled:opacity-30 lg:size-9";
 
 /**
  * Ngăn kéo "Tuỳ chỉnh trang chủ": (1) ghim những ô mình hay dùng ra "Thao tác nhanh" và xếp thứ tự; (2) ẩn/hiện
@@ -87,108 +90,94 @@ export function HomeCustomizeDrawer({
       onClose={onClose}
       title={t`Tuỳ chỉnh trang chủ`}
       onReset={reset}
+      presentation="drawer"
     >
-      <div className="flex flex-col gap-6">
-        <section className="flex flex-col gap-2">
-          <div>
-            <p className="text-base font-medium">{t`Thao tác nhanh`}</p>
-            <p className="text-sm text-muted-foreground">
-              {pinned
-                ? t`Bạn đang tự chọn ô. Tối đa ${max} ô; ô cuối luôn là “Tất cả tính năng”.`
-                : t`Đang tự động: app xếp những ô bạn hay bấm lên trước. Chọn ô để tự quyết định.`}
-            </p>
-          </div>
+      <CollapsibleCard
+        title={t`Hiển thị trên trang chủ`}
+        description=""
+        defaultOpen={false}
+        keepMounted
+        titleClassName="text-[15px]"
+        contentClassName="p-0 sm:p-0"
+      >
+        <DividedList as="ul" inset="icon" className="rounded-none [&>*+*]:before:left-[52px]">
+          {HOME_CARD_KEYS.map((key) => (
+            <li key={key} className="overview-choice">
+              <ChoiceRow
+                label={cardLabel(key)}
+                checked={show(key)}
+                onChange={() => {
+                  track(show(key) ? "home_card_hide" : "home_card_show", { card: key });
+                  toggleHidden(key);
+                }}
+              />
+            </li>
+          ))}
+        </DividedList>
+      </CollapsibleCard>
 
-          <ul className="flex flex-col">
-            {shown.map((e, i) => (
-              <li key={e.key} className={ROW}>
-                <label className="flex min-w-0 flex-1 items-center gap-3">
-                  <CheckControl
-                    type="checkbox"
-                    checked
-                    onChange={() => toggle(e.key)}
-                  />
-                  <span className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5">
-                    {e.icon}
-                  </span>
-                  <span className="truncate text-sm">{e.label}</span>
-                </label>
-                {pinned && (
+      <CollapsibleCard
+        title={t`Thao tác nhanh`}
+        description=""
+        keepMounted
+        titleClassName="text-[15px]"
+        contentClassName="p-0 sm:p-0"
+      >
+        <p className="px-3.5 pb-2 text-[14px] leading-[1.45] text-muted-foreground">
+          {pinned
+            ? t`Bạn đang tự chọn ô. Tối đa ${max} ô; ô cuối luôn là “Tất cả tính năng”.`
+            : t`Đang tự động: app xếp những ô bạn hay bấm lên trước. Chọn ô để tự quyết định.`}
+        </p>
+        <DividedList as="ul" inset="icon" className="rounded-none [&>*+*]:before:left-[52px]">
+          {[...shown, ...rest].map((entry, index) => {
+            const selected = index < shown.length;
+            return (
+              <li key={entry.key} className="overview-choice flex items-center pr-1">
+                <ChoiceRow
+                  className="min-w-0 flex-1"
+                  label={entry.label}
+                  checked={selected}
+                  disabled={!selected && keys.length >= max}
+                  onChange={() => toggle(entry.key)}
+                />
+                {pinned && selected && (
                   <>
-                    <button
+                    <Button
                       type="button"
-                      onClick={() => move(e.key, -1)}
-                      disabled={i === 0}
+                      size="icon-sm"
+                      variant="ghost"
+                      onClick={() => move(entry.key, -1)}
+                      disabled={index === 0}
                       aria-label={t`Chuyển lên`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted disabled:opacity-30"
+                      className={MOVE_BUTTON}
                     >
-                      <IconChevronUp className="h-4 w-4" />
-                    </button>
-                    <button
+                      <IconChevronUp className="size-4" />
+                    </Button>
+                    <Button
                       type="button"
-                      onClick={() => move(e.key, 1)}
-                      disabled={i === shown.length - 1}
+                      size="icon-sm"
+                      variant="ghost"
+                      onClick={() => move(entry.key, 1)}
+                      disabled={index === shown.length - 1}
                       aria-label={t`Chuyển xuống`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted disabled:opacity-30"
+                      className={MOVE_BUTTON}
                     >
-                      <IconChevronDown className="h-4 w-4" />
-                    </button>
+                      <IconChevronDown className="size-4" />
+                    </Button>
                   </>
                 )}
               </li>
-            ))}
-            {rest.map((e) => (
-              <li key={e.key} className={ROW}>
-                <label className="flex min-w-0 flex-1 items-center gap-3">
-                  <CheckControl
-                    type="checkbox"
-                    checked={false}
-                    disabled={keys.length >= max}
-                    onChange={() => toggle(e.key)}
-                  />
-                  <span className="shrink-0 text-muted-foreground [&>svg]:h-5 [&>svg]:w-5">
-                    {e.icon}
-                  </span>
-                  <span className="truncate text-sm text-muted-foreground">
-                    {e.label}
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-
-          {pinned && (
-            <button
-              type="button"
-              onClick={() => setPins(null)}
-              className="self-start text-sm text-primary hover:underline"
-            >
+            );
+          })}
+        </DividedList>
+        {pinned && (
+          <div className="flex justify-end px-3.5 pb-2">
+            <Button type="button" variant="ghost" onClick={() => setPins(null)} className="font-normal">
               {t`Quay về tự động`}
-            </button>
-          )}
-        </section>
-
-        <section className="flex flex-col gap-1">
-          <p className="text-base font-medium">{t`Hiển thị trên trang chủ`}</p>
-          <ul className="flex flex-col">
-            {HOME_CARD_KEYS.map((k) => (
-              <li key={k}>
-                <label className={ROW}>
-                  <CheckControl
-                    type="checkbox"
-                    checked={show(k)}
-                    onChange={() => {
-                      track(show(k) ? "home_card_hide" : "home_card_show", { card: k });
-                      toggleHidden(k);
-                    }}
-                  />
-                  <span className="text-sm">{cardLabel(k)}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+            </Button>
+          </div>
+        )}
+      </CollapsibleCard>
     </FilterDrawer>
   );
 }

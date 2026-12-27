@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useState, type ReactNode } from "react";
 
 import { VideoModal } from "@/components/HelpVideoButton";
@@ -37,31 +38,31 @@ export function VideoEmptyState({
   const poster = tutorial ? getPosterUrl(tutorial.spec, viewport) : "";
 
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-5 sm:p-6 space-y-4">
-      <div className="space-y-2 text-center sm:text-left">
-        <h3 className="text-xl font-semibold">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
+    <div className="rounded-[18px] bg-card p-3.5 space-y-3">
+      <div className="space-y-2">
+        <h3 className="text-[19px] font-bold">{title}</h3>
+        <p className="text-[15px] leading-[1.45] text-muted-foreground">{description}</p>
       </div>
 
       {tutorial && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Xem video: ${tutorial.title}`}
-          className="group relative w-full max-w-md mx-auto sm:mx-0 rounded-lg overflow-hidden bg-black aspect-video focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={t`Xem video: ${tutorial.title}`}
+          className="group relative block h-[132px] w-full overflow-hidden rounded-[14px] bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={poster}
             alt=""
-            className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+            className="h-full w-full object-cover opacity-0 group-hover:opacity-20 transition-opacity"
             onError={(e) => {
               // Poster có thể chưa upload — fallback chỉ hiện overlay.
               (e.currentTarget as HTMLImageElement).style.display = "none";
             }}
           />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="h-16 w-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+          <span className="absolute inset-0 flex items-center justify-center pb-6">
+            <span className="size-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
               <svg
                 width="28"
                 height="28"
@@ -73,7 +74,7 @@ export function VideoEmptyState({
               </svg>
             </span>
           </span>
-          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white text-xs tabular-nums">
+          <span className="absolute inset-x-0 bottom-3 text-xs tabular-nums text-muted-foreground">
             <Trans>
             {formatDuration(tutorial.duration)} · video hướng dẫn
             </Trans>

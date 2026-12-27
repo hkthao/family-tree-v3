@@ -1,9 +1,11 @@
-import { useId, useState, type ReactNode } from "react";
+import { createContext, useContext, useId, useState, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { ActionArea } from "@/components/ui/button";
 
 import { t } from "@lingui/core/macro";
+export const SectionCardRowContext = createContext(false);
+
 const KEY_PREFIX = "family-tree:section-open:";
 
 export const CARD_TEXT_ACTION =
@@ -30,6 +32,7 @@ export function SectionCard({
   title,
   description,
   action,
+  rowSummary,
   footer,
   defaultOpen = true,
   toggleStyle = "chevron",
@@ -42,6 +45,7 @@ export function SectionCard({
   description: string;
   /** Thông tin phụ, KHÔNG phải hành động, ở header (vd "3 sự kiện", dung lượng). */
   action?: ReactNode;
+  rowSummary?: ReactNode;
   /** Hành động của thẻ (vd link "Xem tất cả →"): hàng căn phải dưới cùng thẻ. */
   footer?: ReactNode;
   defaultOpen?: boolean;
@@ -49,9 +53,10 @@ export function SectionCard({
   bodyClassName?: string;
   children: ReactNode;
 }) {
+  const row = useContext(SectionCardRowContext);
   const titleId = useId();
   const descriptionId = useId();
-  const [open, setOpen] = useState(() => readOpen(id, defaultOpen));
+  const [open, setOpen] = useState(() => readOpen(id, row ? false : defaultOpen));
   const toggle = () =>
     setOpen((o) => {
       try {
@@ -65,6 +70,7 @@ export function SectionCard({
     <section
       aria-label={title}
       data-open={open}
+      data-section-card={row ? "row" : "card"}
       className="min-w-0 overflow-hidden rounded-[18px] bg-card"
     >
       <header className="flex items-center gap-3 px-3.5">
@@ -94,14 +100,20 @@ export function SectionCard({
             {!open && (
               <span
                 id={descriptionId}
-                className="mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"
+                data-section-description
+                className={row ? "sr-only" : "mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"}
               >
                 {description}
               </span>
             )}
           </span>
         </button>
-        {open && action}
+        {open && !row && action}
+        {row && (rowSummary ?? action) != null && (
+          <span className="overview-row-summary text-end text-[13px] text-muted-foreground">
+            {rowSummary ?? action}
+          </span>
+        )}
         <button
           type="button"
           onClick={toggle}
@@ -119,7 +131,11 @@ export function SectionCard({
           )}
         </button>
       </header>
-      {open && <div className={bodyClassName}>{children}</div>}
+      {(open || row) && (
+        <div hidden={!open} className={bodyClassName}>
+          <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+        </div>
+      )}
       {open && footer && (
         <ActionArea>
           <footer className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/20 px-3 py-2 sm:px-4">

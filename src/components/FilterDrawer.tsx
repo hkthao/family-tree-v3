@@ -17,6 +17,7 @@ export function FilterDrawer({
   footer,
   noFooter,
   anchorRef,
+  presentation = "anchored",
   children,
 }: {
   open: boolean;
@@ -27,6 +28,7 @@ export function FilterDrawer({
   footer?: ReactNode;
   noFooter?: boolean;
   /** Nút mở bảng. Mặc định dùng phần tử đang có focus khi mở. */
+  presentation?: "anchored" | "drawer";
   anchorRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
@@ -47,7 +49,7 @@ export function FilterDrawer({
     const body = panel.querySelector("[data-filter-body]");
     const place = (event?: Event) => {
       if (event?.target instanceof Node && panel.contains(event.target)) return;
-      if (!window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
+      if (presentation === "drawer" || !window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
       const anchor = opener.getBoundingClientRect();
       const gap = 8;
       const right = Math.min(window.innerWidth - panel.offsetWidth - gap, window.innerWidth - anchor.right - 4);
@@ -84,11 +86,11 @@ export function FilterDrawer({
       releaseScroll();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [open, anchorRef]);
+  }, [open, anchorRef, presentation]);
 
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div className="print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]">
+    <div data-filter-presentation={presentation} className="print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]">
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/40 lg:bg-transparent" />
       <aside
         ref={panelRef}

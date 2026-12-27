@@ -1,3 +1,6 @@
+import { OverviewDisclosure } from "@/components/home/OverviewRow";
+import { FormActions } from "@/components/ui/form-actions";
+import { IconSliders } from "@/components/icons";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -200,12 +203,6 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
 
   const fields = (
     <CardContent className={isHome ? "space-y-4 p-0 sm:p-0" : "space-y-4"}>
-      {isHome && reminder && (
-        <div className="space-y-1.5">
-          <p className="text-sm font-semibold">{t`Nhắc ngày giỗ trên máy này`}</p>
-          {reminder.body}
-        </div>
-      )}
       {isHome && (
         <p className="text-sm text-muted-foreground">
           {t`Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
@@ -344,16 +341,29 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         title={t`Theo dõi sự kiện`}
         description={t`Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
         defaultOpen={!current}
-        footer={
-          <>
-            {reminder?.later}
-            {reminder?.actions}
-            {manageActions}
-            {saveAction}
-          </>
-        }
+        bodyClassName="pb-1"
       >
-        {fields}
+        {reminder && (
+          <div className="overview-reminder space-y-2 px-3.5 pb-3">
+            <p className="sr-only">{t`Nhắc ngày giỗ trên máy này`}</p>
+            {reminder.body}
+            <FormActions className="pt-0">
+              {reminder.later}
+              {reminder.actions}
+            </FormActions>
+          </div>
+        )}
+        <OverviewDisclosure icon={<IconSliders />} label={t`Cài đặt nhắc`}>
+          <div className="px-3.5 pb-3">
+            {fields}
+            <footer>
+              <FormActions>
+                {manageActions}
+                {saveAction}
+              </FormActions>
+            </footer>
+          </div>
+        </OverviewDisclosure>
       </SectionCard>
     );
   }

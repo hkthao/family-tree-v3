@@ -1,3 +1,5 @@
+import { DividedList } from "@/components/DividedList";
+import { OverviewDisclosure, OverviewRowContent } from "@/components/home/OverviewRow";
 import { formatBadge } from "@/lib/utils";
 import { t } from "@lingui/core/macro";
 
@@ -57,7 +59,7 @@ export function useQuickEntries(
 }
 
 const TILE =
-  "group relative flex items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 text-left shadow-sm transition-colors hover:border-primary hover:bg-muted/30";
+  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-muted";
 
 /** Một ô của lưới (liên kết). `tone="muted"`: ô lối tắt "Tất cả tính năng", viền nét đứt. */
 export function ActionTile({
@@ -83,7 +85,7 @@ export function ActionTile({
     <Link
       to={to}
       onClick={onClick}
-      className={`${TILE} ${tone === "muted" ? "border-dashed" : ""}`}
+      className={`${TILE} ${tone === "muted" ? "bg-soft" : ""}`}
     >
       <span
         className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5"
@@ -91,7 +93,7 @@ export function ActionTile({
       >
         {icon}
       </span>
-      <span className="line-clamp-2 text-sm font-medium leading-tight">
+      <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
         {title}
       </span>
       {n && (
@@ -149,7 +151,7 @@ function ExportPdfTile({
       >
         <IconDownload />
       </span>
-      <span className="line-clamp-2 text-sm font-medium leading-tight">
+      <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
         {busy ? exportStageLabel(stage) : t`Xuất PDF`}
       </span>
     </button>
@@ -189,7 +191,7 @@ function Tile({
             >
               {entry.icon}
             </span>
-            <span className="line-clamp-2 text-sm font-medium leading-tight">
+            <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
               {entry.short}
             </span>
           </button>
@@ -200,6 +202,7 @@ function Tile({
   if (entry.special === "share") {
     return (
       <ShareTreeButton
+          overview
         clanId={clan.id}
         clanName={clan.name}
         trigger={(open) => (
@@ -217,7 +220,7 @@ function Tile({
             >
               {entry.icon}
             </span>
-            <span className="line-clamp-2 text-sm font-medium leading-tight">
+            <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
               {entry.short}
             </span>
           </button>
@@ -265,10 +268,9 @@ export function QuickActionsCard({
       icon={<IconGrid />}
       title={t`Thao tác nhanh`}
       description={t`Mở nhanh những mục thường dùng của dòng họ.`}
-      bodyClassName="p-3 sm:p-4 [container-type:inline-size]"
+      bodyClassName="[container-type:inline-size]"
     >
-      {/* Ô NGANG gọn (icon + chữ cùng dòng): 2 hoặc 4 cột theo chiều rộng của thẻ. */}
-      <div className="grid grid-cols-2 gap-2 [@container(min-width:480px)]:grid-cols-4">
+      <div className="grid grid-cols-3 gap-2 px-3.5 pb-3 [@container(min-width:560px)]:grid-cols-6">
         {shown.map((e) => (
           <Tile key={e.key} entry={e} clan={clan} onUse={onUse} />
         ))}
@@ -325,26 +327,18 @@ function ManageTiles({
       !!x && !skip.has(x.to),
   );
   return (
-    <div className="mt-3 border-t pt-3">
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        {t`Quản lý`}
-      </p>
-      <div className="grid grid-cols-2 gap-2 [@container(min-width:480px)]:grid-cols-4">
-        <button type="button" onClick={onCustomize} className={TILE}>
-          <span
-            className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5"
-            aria-hidden="true"
-          >
-            <IconSliders />
-          </span>
-          <span className="line-clamp-2 text-sm font-medium leading-tight">
-            {t`Tuỳ chỉnh trang`}
-          </span>
+    <OverviewDisclosure icon={<IconSliders />} label={t`Mời, chia sẻ và quản lý họ`}>
+      <p className="sr-only">{t`Quản lý`}</p>
+      <DividedList inset="icon" className="rounded-none">
+        <button type="button" onClick={onCustomize} className="overview-row">
+          <OverviewRowContent icon={<IconSliders />}>{t`Tuỳ chỉnh trang`}</OverviewRowContent>
         </button>
-        {links.map((l) => (
-          <ActionTile key={l.to} to={l.to} icon={l.icon} title={l.title} />
+        {links.map((link) => (
+          <Link key={link.to} to={link.to} className="overview-row">
+            <OverviewRowContent icon={link.icon}>{link.title}</OverviewRowContent>
+          </Link>
         ))}
-      </div>
-    </div>
+      </DividedList>
+    </OverviewDisclosure>
   );
 }

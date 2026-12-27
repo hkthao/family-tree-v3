@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { Button } from "@/components/ui/button";
 import { IconArrowRight, IconSparkles, IconX } from "@/components/icons";
 import { track } from "@/lib/analytics";
 import {
@@ -51,7 +52,7 @@ export function NextStepCard({
 
   return (
     <div
-      className="flex items-stretch overflow-hidden rounded-xl border border-primary/25 bg-card shadow-sm [background-image:linear-gradient(hsl(var(--primary)/0.06),hsl(var(--primary)/0.06))]"
+      className="flex items-stretch overflow-hidden rounded-[18px] bg-card"
       data-testid="next-step-card"
     >
       <Link
@@ -61,9 +62,9 @@ export function NextStepCard({
           track("next_step_click", { id: step.id, kind: step.kind });
           if (step.kind === "discover") snooze(clanId, step.id, 365);
         }}
-        className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 px-3 py-1.5 hover:bg-primary/10"
+        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 hover:bg-muted/45 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
-        <IconSparkles className="h-5 w-5 shrink-0 text-primary" />
+        <span className="overview-row-icon" aria-hidden="true"><IconSparkles /></span>
         <span className="min-w-0 flex-1">
           <span className={`block text-sm font-semibold leading-tight ${wrap ? "" : "truncate"}`}>
             {step.title}
@@ -74,7 +75,9 @@ export function NextStepCard({
         </span>
         <IconArrowRight className="h-4 w-4 shrink-0 text-primary" />
       </Link>
-      <button
+      <Button
+        variant="ghost"
+        size="icon-sm"
         type="button"
         aria-label={t`Để sau`}
         title={t`Để sau`}
@@ -83,10 +86,10 @@ export function NextStepCard({
           snooze(clanId, step.id);
           setTick((n) => n + 1);
         }}
-        className="flex w-11 shrink-0 items-center justify-center border-l border-primary/15 text-muted-foreground hover:bg-primary/10 hover:text-foreground"
+        className="h-auto w-11 self-stretch rounded-none text-muted-foreground hover:bg-muted/45 hover:text-foreground focus-visible:-outline-offset-2"
       >
         <IconX className="h-4 w-4" />
-      </button>
+      </Button>
     </div>
   );
 }
