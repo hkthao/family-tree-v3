@@ -16,3 +16,20 @@ export async function signOutAndClearCache(): Promise<void> {
   await supabase.auth.signOut();
   await clearAllCache();
 }
+
+/**
+ * Đăng xuất từ màn tải bị kẹt: máy có thể đang mất mạng hoặc máy chủ treo. Khi đó `signOut` trả lỗi
+ * (hoặc không bao giờ xong) và GIỮ NGUYÊN phiên, nên phải tự xoá phiên trên máy để chắc chắn thoát được.
+ */
+export async function signOutEvenOffline(timeoutMs = 5_000): Promise<void> {
+  const within = (job: Promise<unknown>) =>
+    Promise.race([
+      job.catch(() => undefined),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+    ]);
+  await within(supabase.auth.signOut());
+  for (const key of Object.keys(localStorage)) {
+    if (/^sb-.+-auth-token/.test(key)) localStorage.removeItem(key);
+  }
+  await within(clearAllCache());
+}

@@ -9898,6 +9898,7 @@ msgid "Đang xử lý…"
 msgstr "Working…"
 
 #: src/components/AppDrawer.tsx
+#: src/components/auth/AuthEntering.tsx
 #: src/components/TermsConsentGate.tsx
 #: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
@@ -22215,6 +22216,10 @@ msgstr "Reload the page"
 msgid "Tải lại trang để tiếp tục. Nếu lỗi lặp lại, báo cho quản trị."
 msgstr "Reload the page to continue. If the error repeats, tell the administrators."
 
+#: src/components/auth/AuthEntering.tsx
+msgid "Tải lâu hơn bình thường. Kiểm tra mạng rồi thử lại."
+msgstr "This is taking longer than usual. Check your connection and try again."
+
 #: src/pages/clan/HeritageForm.tsx
 msgid "Tài liệu dài nên chia thành từng đoạn có tiêu đề (vd \"Lời nói đầu\", \"Chúc thư\", \"Phụ lục\"…) — người đọc sẽ thấy mục lục và gập/mở từng đoạn, đỡ ngợp. Để trống nếu chỉ dùng ô Nội dung ở trên."
 msgstr "A long document is best split into sections with titles (e.g. \"Foreword\", \"Will\", \"Appendix\"…) — readers will see a table of contents and can collapse / expand each section, so it's less overwhelming. Leave blank if you only use the Content box above."
@@ -24345,6 +24350,7 @@ msgstr "Revoke link"
 msgid "Thu hồi link này?"
 msgstr "Revoke this link?"
 
+#: src/components/auth/AuthEntering.tsx
 #: src/components/ErrorPage.tsx
 #: src/components/ErrorPage.tsx
 #: src/components/ErrorState.tsx
