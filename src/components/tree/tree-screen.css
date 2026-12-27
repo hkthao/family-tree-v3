@@ -64,4 +64,4 @@
 .tool-rows :is(a, button) > span { display: inline !important; flex: 1; text-align: left; }
 .tool-rows :is(a, button) > svg { color: var(--primary-text, hsl(var(--primary))); }
 .tool-rows :is(a, button)::after { content: "›"; font-size: 22px; line-height: 1; color: hsl(var(--muted-foreground)); }
-.tool-rows > div > * + * { border-top: .5px solid var(--ke); }
+.tool-rows > div > * + * { border-top: .5px solid transparent; border-image: linear-gradient(90deg, transparent 14px, var(--ke) 14px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1; }

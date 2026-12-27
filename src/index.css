@@ -841,7 +841,7 @@ div[data-color-mode] .w-md-editor {
   box-shadow: none;
   border-radius: calc(var(--radius, 0.5rem) - 2px);
 }
-.big-md .w-md-editor-toolbar { background-color: hsl(var(--muted)); border-bottom-color: hsl(var(--border)); }
+.big-md .w-md-editor-toolbar { background-color: transparent; border-bottom-color: hsl(var(--border)); }
 .big-md .w-md-editor-toolbar li > button { color: hsl(var(--foreground)); border-radius: 6px; }
 .big-md .w-md-editor-toolbar li > button:hover,
 .big-md .w-md-editor-toolbar li.active > button { background-color: hsl(var(--background)); color: hsl(var(--primary)); }
@@ -1015,7 +1015,7 @@ div[data-color-mode] .w-md-editor {
 .check-row + .check-row:not(:where(.border))::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 52px;
+  inset: 0 14px auto 52px;
   border-top: .5px solid var(--ke);
 }
 .check-row:has(.check-control:disabled) { cursor: not-allowed; }
@@ -1039,3 +1039,26 @@ div[data-color-mode] .w-md-editor {
 
 /* Thân ngăn kéo lùi vào bằng margin (để bo góc khi cuộn), nên thanh nút không tràn ra hai bên nữa. */
 .side-panel-body .panel-action-bar { margin-inline: 0; padding-inline: 0; }
+
+/* Danh sách kiểu Apple: dòng đang được tô nền (rê chuột, mục đang mở) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín
+   hai mép mà đường kẻ thụt vào trông như bị lệch. Chỉ tính dòng thật sự đổi nền. Form: xem components/form/form.css. */
+.apple-lines > :is(:is(a, button, label).bg-soft, :has(> :is(a, button, label).bg-soft))::before,
+.apple-lines > :is(:is(a, button, label).bg-soft, :has(> :is(a, button, label).bg-soft)) + *::before,
+.select-popup-option:is([data-active], :focus-visible)::before,
+.select-popup-option:is([data-active], :focus-visible) + .select-popup-option::before { opacity: 0; }
+@media (hover: hover) {
+.apple-lines > :is(:is(a, button, label)[class*="hover:bg-"]:hover, :has(> :is(a, button, label)[class*="hover:bg-"]:hover))::before,
+.apple-lines > :is(:is(a, button, label)[class*="hover:bg-"]:hover, :has(> :is(a, button, label)[class*="hover:bg-"]:hover)) + *::before,
+.check-row:has(.check-control:enabled):hover::before,
+.check-row:has(.check-control:enabled):hover + .check-row::before,
+.choice-row:has(input:enabled):hover::before,
+.choice-row:has(input:enabled):hover + .choice-row::before,
+.clans-filter-group .field-group > :is(.field-row, .check-row:has(.check-control:enabled)):hover::before,
+.clans-filter-group .field-group > :is(.field-row, .check-row:has(.check-control:enabled)):hover + *::before,
+.select-popup-option:hover::before,
+.select-popup-option:hover + .select-popup-option::before { opacity: 0; }
+}
+@media (hover: hover) {
+  .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)),
+  .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)) + * { border-image: none !important; border-top-color: transparent !important; }
+}

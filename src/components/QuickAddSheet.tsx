@@ -1,6 +1,5 @@
 import { ActionRows } from "@/components/ActionRows";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { OptionSelect } from "@/components/ui/select";
 import { useEffect, useRef, useState } from "react";
@@ -10,25 +9,27 @@ import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { GenderRadioGroup } from "@/components/GenderRadioGroup";
 import {
   IconCheck,
-  IconChevronUp,
-  IconPlus,
+  IconArrowLeft,
   IconUser,
   IconUsers,
+  IconUserPlus,
   IconLink,
   IconX,
+  IconGrave,
 } from "@/components/icons";
 import { RelationSheet } from "@/components/RelationSheet";
+import { StateCard } from "@/components/StateCard";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { PanelActionBar } from "@/components/ui/form-actions";
-import { Select } from "@/components/ui/select";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useAuth } from "@/hooks/useAuth";
 import { invalidateClanData } from "@/lib/cache";
 import {
   addChildToFamily,
-  addChildrenToFamily,
   findOrCreateFamily,
   getPersonRelationships,
 } from "@/lib/queries/families";
@@ -44,24 +45,7 @@ import {
 } from "@/lib/personDates";
 
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 type Relation = "child" | "spouse" | "parent";
-
-/**
- * Năm (dương) → cột birth/death của persons. Dùng cho ô năm nhanh ở chế
- * độ "Nhiều người" (mỗi dòng chỉ 1 ô năm cho gọn). Trả null nếu trống.
- */
-function yearToCols(yearStr: string) {
-  const y = yearStr.trim();
-  if (!y) return null;
-  const v: CalendarDateValue = {
-    mode: "solar",
-    parts: { year: y, month: "", day: "" },
-    isLeap: false,
-  };
-  const c = buildPersonDateColumns(v);
-  return { date: c.solar_date, precision: c.solar_precision };
-}
 
 /**
  * Dựng đầy đủ các cột ngày sinh/mất (dương + âm + giỗ) từ form state —
@@ -126,9 +110,10 @@ function DateFields({
         value={birth}
         onChange={onBirth}
       />
-      <label className="flex items-center gap-3 cursor-pointer">
-        <CheckControl
-          type="checkbox"
+      <FormSection>
+        <CheckRow
+          label={t`Đã mất`}
+          icon={<IconGrave />}
           checked={!isLiving}
           onChange={(e) => {
             const deceased = e.target.checked;
@@ -136,8 +121,7 @@ function DateFields({
             if (!deceased) onDeath(EMPTY_LUNAR_CALENDAR_DATE);
           }}
         />
-        <span>{t`Đã mất`}</span>
-      </label>
+      </FormSection>
       {!isLiving && (
         <CalendarDateInput
           label={t`Ngày mất (nếu đã mất)`}
@@ -243,14 +227,21 @@ export function QuickAddSheet({
     return (
       <div className="space-y-3">
         <h3 className="font-medium">{relation ? title : t`Thêm người thân`}</h3>
-        {focal && <p className="text-sm text-muted-foreground">{focal.full_name}</p>}
+        {focal && (
+          <p className="text-sm text-muted-foreground">{focal.full_name}</p>
+        )}
         {content}
       </div>
     );
   }
 
   return (
-    <RelationSheet open={open} title={title} subtitle={subtitle} onClose={onClose}>
+    <RelationSheet
+      open={open}
+      title={title}
+      subtitle={subtitle}
+      onClose={onClose}
+    >
       {content}
     </RelationSheet>
   );
@@ -317,12 +308,34 @@ function focusAtEnd(el: HTMLInputElement | null) {
 function RelationPicker({ onPick }: { onPick: (r: Relation) => void }) {
   return (
     <div className="pb-6">
-      <CollapsibleCard title={t`Chọn quan hệ`} description="" contentClassName="p-0 sm:p-0">
+      <CollapsibleCard
+        title={t`Chọn quan hệ`}
+        description=""
+        contentClassName="p-0 sm:p-0"
+      >
         <ActionRows
           rows={[
-            { key: "child", icon: <IconUser />, title: t`Con`, desc: t`Thêm một hoặc nhiều con`, onSelect: () => onPick("child") },
-            { key: "spouse", icon: <IconLink />, title: t`Vợ / chồng`, desc: t`Gắn bạn đời cho người này`, onSelect: () => onPick("spouse") },
-            { key: "parent", icon: <IconUsers />, title: t`Cha / mẹ`, desc: t`Thêm đời trên`, onSelect: () => onPick("parent") },
+            {
+              key: "child",
+              icon: <IconUser />,
+              title: t`Con`,
+              desc: t`Thêm một hoặc nhiều con`,
+              onSelect: () => onPick("child"),
+            },
+            {
+              key: "spouse",
+              icon: <IconLink />,
+              title: t`Vợ / chồng`,
+              desc: t`Gắn bạn đời cho người này`,
+              onSelect: () => onPick("spouse"),
+            },
+            {
+              key: "parent",
+              icon: <IconUsers />,
+              title: t`Cha / mẹ`,
+              desc: t`Thêm đời trên`,
+              onSelect: () => onPick("parent"),
+            },
           ]}
         />
       </CollapsibleCard>
@@ -334,42 +347,94 @@ function RelationPicker({ onPick }: { onPick: (r: Relation) => void }) {
 
 function BackToPickerButton({ onBack }: { onBack: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onBack}
-      className="text-sm text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
-    >
-      {t`← Đổi quan hệ`}
-    </button>
+    <div className="flex justify-start">
+      <Button
+        type="button"
+        variant="outline"
+        className="rounded-full"
+        onClick={onBack}
+      >
+        <IconArrowLeft className="mr-1.5 h-4 w-4" />
+        {t`Đổi quan hệ`}
+      </Button>
+    </div>
   );
 }
 
-function IconButton({
-  onClick,
-  disabled,
+/** Ô tên trong thẻ, dùng chung cho thêm con, vợ/chồng, cha/mẹ. */
+function QuickNameField({
+  id,
   label,
-  children,
+  value,
+  onChange,
+  inputRef,
 }: {
-  onClick: () => void;
-  disabled?: boolean;
+  id: string;
   label: string;
-  children: React.ReactNode;
+  value: string;
+  onChange: (value: string) => void;
+  inputRef: React.MutableRefObject<HTMLInputElement | null>;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      title={label}
-      className="shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-md border text-muted-foreground hover:bg-soft disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
-    >
-      {children}
-    </button>
+    <FormSection>
+      <TextField
+        id={id}
+        label={label}
+        icon={<IconUser />}
+        inputRef={inputRef}
+        required
+        autoFocus
+        maxLength={200}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={t`Nhập họ tên`}
+      />
+    </FormSection>
   );
 }
 
-// ─── Phase B1: Quick add child (single + bulk) ────────────────────
+/**
+ * Hàng nút cuối của ba form thêm nhanh, theo thứ tự Hủy → Lưu & thêm → Lưu. Cả hai nút lưu đều là nút gửi form
+ * (để ngăn kéo đang đóng chặn được); nút gửi đứng trước là nút phím Enter chọn: "Lưu & thêm người nữa".
+ */
+function QuickAddActions({
+  disabled,
+  onCancel,
+}: {
+  disabled: boolean;
+  onCancel: () => void;
+}) {
+  return (
+    <PanelActionBar>
+      <Button type="button" variant="outline" onClick={onCancel}>
+        <IconX className="mr-1.5 h-4 w-4" />
+        {t`Hủy`}
+      </Button>
+      {/* Điện thoại: chiếm riêng dòng trên; máy tính: đứng giữa Hủy và Lưu. */}
+      <Button
+        type="submit"
+        variant="outline"
+        className="max-sm:-order-1 max-sm:!basis-full"
+        disabled={disabled}
+      >
+        <IconUserPlus className="mr-1.5 h-4 w-4" />
+        {t`Lưu & thêm người nữa`}
+      </Button>
+      <Button type="submit" data-close disabled={disabled}>
+        <IconCheck className="mr-1.5 h-4 w-4" />
+        {t`Lưu`}
+      </Button>
+    </PanelActionBar>
+  );
+}
+
+/** Người dùng bấm nút "Lưu" (lưu xong thì đóng) chứ không phải "Lưu & thêm người nữa". */
+function closesAfterSave(e: React.FormEvent) {
+  const submitter = (e.nativeEvent as SubmitEvent).submitter;
+  return submitter?.hasAttribute("data-close") ?? false;
+}
+
+// ─── Phase B1: Quick add child ────────────────────
 
 const SOLO_VALUE = "__solo__";
 
@@ -413,9 +478,6 @@ function QuickAddChild({
     }
   }, [spouses, otherParent, otherParentTouched]);
 
-  const [bulkMode, setBulkMode] = useState(false);
-
-  // Single-mode state.
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"M" | "F">("M");
   // Once the user manually picks a gender we stop auto-flipping from
@@ -439,55 +501,26 @@ function QuickAddChild({
   }
 
   useEffect(() => {
-    if (!bulkMode && birthOrder === "" && rels) {
+    if (birthOrder === "" && rels) {
       setBirthOrder(String(existingCount + 1));
     }
-  }, [rels, existingCount, birthOrder, bulkMode]);
+  }, [rels, existingCount, birthOrder]);
 
-  // One-shot prefill of the single-mode name with the derived prefix
+  // One-shot prefill of the name with the derived prefix
   // (họ + đệm). Subsequent name edits are the user's; we re-set the
   // prefix only after a successful save (where we intentionally
   // clear).
-  const singleInitRef = useRef(false);
+  const nameInitRef = useRef(false);
   useEffect(() => {
-    if (singleInitRef.current) return;
+    if (nameInitRef.current) return;
     if (!focal || !rels) return;
     const p = deriveNamePrefix(focal, children, gender);
     if (p) {
       setName(p);
       setTimeout(() => focusAtEnd(nameRef.current), 0);
     }
-    singleInitRef.current = true;
+    nameInitRef.current = true;
     // gender is intentionally excluded — first-load only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focal, rels]);
-
-  // Bulk-mode state: list of rows. `genderTouched` is tracked per
-  // row so manual picks aren't clobbered by subsequent name edits.
-  type Row = {
-    name: string;
-    gender: "M" | "F";
-    genderTouched: boolean;
-    birthYear: string;
-    deathYear: string;
-  };
-  const mkRow = (name: string, gender: "M" | "F" = "M"): Row => ({
-    name,
-    gender,
-    genderTouched: false,
-    birthYear: "",
-    deathYear: "",
-  });
-  const [rows, setRows] = useState<Row[]>([mkRow(""), mkRow(""), mkRow("")]);
-  const bulkInputRefs = useRef<Array<HTMLInputElement | null>>([]);
-  const bulkInitRef = useRef(false);
-
-  useEffect(() => {
-    if (bulkInitRef.current) return;
-    if (!focal || !rels) return;
-    const p = deriveNamePrefix(focal, children, "M");
-    setRows([mkRow(p), mkRow(p), mkRow(p)]);
-    bulkInitRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focal, rels]);
 
@@ -505,7 +538,7 @@ function QuickAddChild({
     };
   }
 
-  const singleMutation = useMutation({
+  const mutation = useMutation({
     mutationFn: async () => {
       const family = await findOrCreateFamily(resolveFamilyInputs());
       return addChildToFamily({
@@ -540,97 +573,13 @@ function QuickAddChild({
       toast.error(t`Không thêm được`, { description: (e as Error).message }),
   });
 
-  const bulkMutation = useMutation({
-    mutationFn: async () => {
-      const valid = rows.filter((r) => r.name.trim().length > 0);
-      if (valid.length === 0) throw new Error(t`Chưa có tên nào`);
-      const family = await findOrCreateFamily(resolveFamilyInputs());
-      // 1 insert nhiều dòng thay vì lặp N round-trip — atomic, ít dính
-      // timeout/504 khi mạng yếu.
-      const inputs = valid.map((r, i) => {
-        const b = yearToCols(r.birthYear);
-        const d = yearToCols(r.deathYear);
-        return {
-          clanId,
-          family_id: family.id,
-          full_name: r.name.trim(),
-          gender: r.gender,
-          birth_order: existingCount + i + 1,
-          birth_date: b?.date ?? null,
-          birth_date_precision: b?.precision ?? null,
-          death_date: d?.date ?? null,
-          death_date_precision: d?.precision ?? null,
-          is_living: d ? false : true,
-        };
-      });
-      const { count } = await addChildrenToFamily(inputs);
-      return count;
-    },
-    onSuccess: async (n) => {
-      await invalidateClanData(queryClient, clanId);
-      toast.success(t`Đã thêm ${n} người con`);
-      const p = deriveNamePrefix(focal, children, "M");
-      setRows([mkRow(p), mkRow(p), mkRow(p)]);
-      setTimeout(() => focusAtEnd(bulkInputRefs.current[0]), 0);
-    },
-    onError: (e) =>
-      toast.error(t`Không thêm được`, { description: (e as Error).message }),
-  });
-
-  function onSubmitSingle(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || singleMutation.isPending) return;
-    singleMutation.mutate();
-  }
-
-  function onSubmitBulk(e: React.FormEvent) {
-    e.preventDefault();
-    if (bulkMutation.isPending) return;
-    bulkMutation.mutate();
-  }
-
-  function addRow() {
-    const lastGender = rows[rows.length - 1]?.gender ?? "M";
-    const p = deriveNamePrefix(focal, children, lastGender);
-    setRows((prev) => [...prev, mkRow(p, lastGender)]);
-    setTimeout(() => {
-      const idx = bulkInputRefs.current.length - 1;
-      focusAtEnd(bulkInputRefs.current[idx]);
-    }, 0);
-  }
-
-  function updateRow(i: number, patch: Partial<Row>) {
-    setRows((prev) => prev.map((r, j) => (j === i ? { ...r, ...patch } : r)));
-  }
-
-  function onBulkNameChange(i: number, v: string) {
-    setRows((prev) =>
-      prev.map((r, j) => {
-        if (j !== i) return r;
-        const next = { ...r, name: v };
-        if (!r.genderTouched) {
-          const inferred = inferGenderFromName(v);
-          if (inferred) next.gender = inferred;
-        }
-        return next;
-      }),
+    if (!name.trim() || mutation.isPending) return;
+    mutation.mutate(
+      undefined,
+      closesAfterSave(e) ? { onSuccess: onDone } : undefined,
     );
-  }
-
-  function removeRow(i: number) {
-    setRows((prev) =>
-      prev.length > 1 ? prev.filter((_, j) => j !== i) : prev,
-    );
-  }
-
-  function moveRow(i: number, dir: -1 | 1) {
-    setRows((prev) => {
-      const j = i + dir;
-      if (j < 0 || j >= prev.length) return prev;
-      const next = [...prev];
-      [next[i], next[j]] = [next[j], next[i]];
-      return next;
-    });
   }
 
   const otherParentNote = (() => {
@@ -641,231 +590,72 @@ function QuickAddChild({
   })();
 
   return (
-    <div className="space-y-5 pb-6">
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        {onBack && <BackToPickerButton onBack={onBack} />}
-        <OptionSelect
-          label={t`Cách thêm`}
-          ariaLabel={t`Chế độ thêm con`}
-          value={bulkMode ? "many" : "one"}
-          onChange={(v) => setBulkMode(v === "many")}
-          options={[
-            { value: "one", label: t`1 người` },
-            { value: "many", label: t`Nhiều người` },
-          ]}
-        />
-      </div>
+    <div className="icon-column space-y-5">
+      {onBack && <BackToPickerButton onBack={onBack} />}
 
       {spouses.length >= 2 && (
-        <div className="space-y-2">
-          <Label htmlFor="other_parent">{t`Cùng với`}</Label>
-          <Select
+        <FormSection>
+          <RichSelect
+            variant="row"
             id="other_parent"
-            icon={<IconUsers />}
+            label={t`Cùng với`}
+            ariaLabel={t`Cùng với`}
+            icon={<IconLink />}
             value={otherParent}
-            onChange={(e) => {
-              setOtherParent(e.target.value);
+            onChange={(v) => {
+              setOtherParent(v);
               setOtherParentTouched(true);
             }}
-          >
-            <option value={SOLO_VALUE}>{t`Đơn thân`}</option>
-            {spouses.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.full_name}
-              </option>
-            ))}
-          </Select>
-        </div>
+            options={[
+              { value: SOLO_VALUE, label: t`Đơn thân` },
+              ...spouses.map((s) => ({ value: s.id, label: s.full_name })),
+            ]}
+          />
+        </FormSection>
       )}
       {spouses.length === 1 && otherParentNote && (
         <p className="text-xs text-muted-foreground">{otherParentNote}</p>
       )}
 
-      {!bulkMode ? (
-        <form onSubmit={onSubmitSingle} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="quick_name" required>
-              {t`Tên con`}
-            </Label>
-            <Input
-              id="quick_name"
-              icon={<IconUser />}
-              ref={nameRef}
-              required
-              autoFocus
-              maxLength={200}
-              value={name}
-              onChange={(e) => onSingleNameChange(e.target.value)}
-              placeholder={t`Vd: Nguyễn Văn C`}
-            />
-          </div>
+      <form onSubmit={onSubmit} className="icon-column space-y-4">
+        <QuickNameField
+          id="quick_name"
+          label={t`Tên con`}
+          inputRef={nameRef}
+          value={name}
+          onChange={onSingleNameChange}
+        />
 
-          <GenderRadioGroup
-              value={gender}
-              onChange={(g) => {
-                setGender(g);
-                setGenderTouched(true);
-              }}
-            />
+        <GenderRadioGroup
+          value={gender}
+          onChange={(g) => {
+            setGender(g);
+            setGenderTouched(true);
+          }}
+        />
 
-          <BirthOrderPicker
-            value={birthOrder}
-            onChange={setBirthOrder}
-            inputId="quick_birth_order"
-            helper={null}
-          />
+        <BirthOrderPicker
+          value={birthOrder}
+          onChange={setBirthOrder}
+          inputId="quick_birth_order"
+          helper={null}
+        />
 
-          <DateFields
-            idPrefix="qa-child"
-            birth={birth}
-            death={death}
-            isLiving={isLiving}
-            onBirth={setBirth}
-            onDeath={setDeath}
-            onLiving={setIsLiving}
-          />
+        <DateFields
+          idPrefix="qa-child"
+          birth={birth}
+          death={death}
+          isLiving={isLiving}
+          onBirth={setBirth}
+          onDeath={setDeath}
+          onLiving={setIsLiving}
+        />
 
-          <PanelActionBar>
-            <Button type="button" variant="outline" onClick={onDone}>
-              Xong
-            </Button>
-            <Button
-              type="submit"
-              disabled={singleMutation.isPending || !name.trim()}
-            >
-              <IconCheck className="h-4 w-4 mr-1.5" />
-              {t`Lưu & thêm người nữa`}
-            </Button>
-          </PanelActionBar>
-        </form>
-      ) : (
-        <form onSubmit={onSubmitBulk} className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-              Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùng ↑ ↓ để đổi
-              thứ tự.
-            </Trans>
-          </p>
-          <ul className="space-y-2">
-            {rows.map((r, i) => (
-              <li
-                key={i}
-                className="rounded-xl border bg-card shadow-sm p-2.5 space-y-2"
-              >
-                {/* icon-audit: ok — hàng dày đặc (số thứ tự, giới tính, 2 ô năm, nút xoá), icon ăn mất chỗ gõ */}
-                {/* Hàng 1: số thứ tự + họ tên + xoá */}
-                <div className="flex items-center gap-2">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-xs text-muted-foreground tabular-nums">
-                    {existingCount + i + 1}
-                  </span>
-                  <Input
-                    ref={(el) => {
-                      bulkInputRefs.current[i] = el;
-                    }}
-                    value={r.name}
-                    onChange={(e) => onBulkNameChange(i, e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        if (i === rows.length - 1) addRow();
-                        else focusAtEnd(bulkInputRefs.current[i + 1]);
-                      }
-                    }}
-                    placeholder={t`Họ tên`}
-                    maxLength={200}
-                    className="flex-1 min-w-0"
-                  />
-                  <IconButton
-                    onClick={() => removeRow(i)}
-                    disabled={rows.length === 1}
-                    label={t`Xoá dòng`}
-                  >
-                    <IconX className="h-4 w-4" />
-                  </IconButton>
-                </div>
-                {/* icon-audit: ok — cùng lý do hàng 1: mỗi ô chỉ ~90px */}
-                {/* Hàng 2: giới tính + năm sinh/mất + đổi thứ tự */}
-                <div className="flex items-center gap-2 pl-8">
-                  <GenderRadioGroup
-                    value={r.gender}
-                    onChange={(g) =>
-                      updateRow(i, { gender: g, genderTouched: true })
-                    }
-                  />
-                  <Input
-                    value={r.birthYear}
-                    onChange={(e) =>
-                      updateRow(i, {
-                        birthYear: e.target.value
-                          .replace(/\D/g, "")
-                          .slice(0, 4),
-                      })
-                    }
-                    inputMode="numeric"
-                    placeholder={t`Năm sinh`}
-                    aria-label={t`Năm sinh`}
-                    className="flex-1 min-w-0"
-                  />
-                  {/* icon-audit: ok — cùng lý do: ô năm chỉ ~90px */}
-                  <Input
-                    value={r.deathYear}
-                    onChange={(e) =>
-                      updateRow(i, {
-                        deathYear: e.target.value
-                          .replace(/\D/g, "")
-                          .slice(0, 4),
-                      })
-                    }
-                    inputMode="numeric"
-                    placeholder={t`Năm mất`}
-                    aria-label={t`Năm mất`}
-                    className="flex-1 min-w-0"
-                  />
-                  <IconButton
-                    onClick={() => moveRow(i, -1)}
-                    disabled={i === 0}
-                    label={t`Lên`}
-                  >
-                    <IconChevronUp className="h-4 w-4" />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => moveRow(i, 1)}
-                    disabled={i === rows.length - 1}
-                    label={t`Xuống`}
-                  >
-                    <IconChevronUp className="h-4 w-4 rotate-180" />
-                  </IconButton>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={addRow}
-            className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-          >
-            <IconPlus className="h-4 w-4" />
-            {t`Thêm dòng`}
-          </button>
-
-          <PanelActionBar>
-            <Button type="button" variant="outline" onClick={onDone}>
-              Xong
-            </Button>
-            <Button
-              type="submit"
-              disabled={
-                bulkMutation.isPending || rows.every((r) => !r.name.trim())
-              }
-            >
-              <IconCheck className="h-4 w-4 mr-1.5" />
-              {bulkMutation.isPending
-                ? t`Đang lưu…`
-                : t`Lưu ${rows.filter((r) => r.name.trim()).length} người`}
-            </Button>
-          </PanelActionBar>
-        </form>
-      )}
+        <QuickAddActions
+          disabled={mutation.isPending || !name.trim()}
+          onCancel={onDone}
+        />
+      </form>
     </div>
   );
 }
@@ -943,36 +733,30 @@ function QuickAddSpouse({
       onSubmit={(e) => {
         e.preventDefault();
         if (!name.trim() || mutation.isPending) return;
-        mutation.mutate();
+        mutation.mutate(
+          undefined,
+          closesAfterSave(e) ? { onSuccess: onDone } : undefined,
+        );
       }}
-      className="space-y-5 pb-6"
+      className="icon-column space-y-5"
     >
       {onBack && <BackToPickerButton onBack={onBack} />}
 
-      <div className="space-y-2">
-        <Label htmlFor="quick_spouse_name" required>
-          {t`Tên vợ / chồng`}
-        </Label>
-        <Input
-          id="quick_spouse_name"
-          icon={<IconUser />}
-          ref={nameRef}
-          required
-          autoFocus
-          maxLength={200}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={t`Vd: Trần Thị B`}
-        />
-      </div>
+      <QuickNameField
+        id="quick_spouse_name"
+        label={t`Tên vợ / chồng`}
+        inputRef={nameRef}
+        value={name}
+        onChange={setName}
+      />
 
       <GenderRadioGroup
-              value={gender}
-              onChange={(g) => {
-                setGender(g);
-                setGenderTouched(true);
-              }}
-            />
+        value={gender}
+        onChange={(g) => {
+          setGender(g);
+          setGenderTouched(true);
+        }}
+      />
 
       <DateFields
         idPrefix="qa-spouse"
@@ -984,15 +768,10 @@ function QuickAddSpouse({
         onLiving={setIsLiving}
       />
 
-      <PanelActionBar>
-        <Button type="button" variant="outline" onClick={onDone}>
-          Xong
-        </Button>
-        <Button type="submit" disabled={mutation.isPending || !name.trim()}>
-          <IconCheck className="h-4 w-4 mr-1.5" />
-          {t`Lưu & thêm người nữa`}
-        </Button>
-      </PanelActionBar>
+      <QuickAddActions
+        disabled={mutation.isPending || !name.trim()}
+        onCancel={onDone}
+      />
     </form>
   );
 }
@@ -1119,16 +898,21 @@ function QuickAddParent({
   });
 
   if (bothFilled) {
+    const name = focal?.full_name ?? t`Người này`;
     return (
-      <div className="space-y-5 pb-6">
+      <div className="space-y-5 pb-4">
         {onBack && <BackToPickerButton onBack={onBack} />}
-        <p className="text-sm text-muted-foreground">
-          {focal?.full_name ?? t`Người này`} đã có đủ cha và mẹ trên cây. Sửa
-          thông tin cha/mẹ qua icon bút chì.
-        </p>
-        <Button type="button" variant="outline" onClick={onDone}>
-          {t`Đóng`}
-        </Button>
+        <StateCard
+          icon={<IconUsers />}
+          title={t`Đã có đủ cha và mẹ`}
+          description={t`${name} đã có cha và mẹ trên cây. Muốn sửa, hãy chạm vào thẻ của cha hoặc mẹ rồi chọn Chỉnh sửa.`}
+          actions={
+            <Button type="button" variant="outline" onClick={onDone}>
+              <IconX className="h-4 w-4" />
+              {t`Đóng`}
+            </Button>
+          }
+        />
       </div>
     );
   }
@@ -1138,28 +922,22 @@ function QuickAddParent({
       onSubmit={(e) => {
         e.preventDefault();
         if (!name.trim() || mutation.isPending) return;
-        mutation.mutate();
+        mutation.mutate(
+          undefined,
+          closesAfterSave(e) ? { onSuccess: onDone } : undefined,
+        );
       }}
-      className="space-y-5 pb-6"
+      className="icon-column space-y-5"
     >
       {onBack && <BackToPickerButton onBack={onBack} />}
 
-      <div className="space-y-2">
-        <Label htmlFor="quick_parent_name" required>
-          Tên {role === "M" ? "cha" : t`mẹ`}
-        </Label>
-        <Input
-          id="quick_parent_name"
-          icon={<IconUser />}
-          ref={nameRef}
-          required
-          autoFocus
-          maxLength={200}
-          value={name}
-          onChange={(e) => onParentNameChange(e.target.value)}
-          placeholder={role === "M" ? t`Vd: Nguyễn Văn A` : t`Vd: Trần Thị B`}
-        />
-      </div>
+      <QuickNameField
+        id="quick_parent_name"
+        label={role === "M" ? t`Tên cha` : t`Tên mẹ`}
+        inputRef={nameRef}
+        value={name}
+        onChange={onParentNameChange}
+      />
 
       <OptionSelect
         label={t`Vai trò`}
@@ -1195,6 +973,7 @@ function QuickAddParent({
 
       <PanelActionBar>
         <Button type="button" variant="outline" onClick={onDone}>
+          <IconX className="h-4 w-4 mr-1.5" />
           {t`Hủy`}
         </Button>
         <Button type="submit" disabled={mutation.isPending || !name.trim()}>

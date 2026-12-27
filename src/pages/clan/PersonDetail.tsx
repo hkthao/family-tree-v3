@@ -356,7 +356,7 @@ export default function PersonDetail({
             />
 
             {tab === "profile" && (
-              <div role="tabpanel" className="space-y-3">
+              <div role="tabpanel" aria-label={t`Hồ sơ`} tabIndex={0} className="space-y-3">
                 {person.bio && (
                   <CollapsibleCard
                     description={t`Đọc tiểu sử của người này.`}
@@ -513,7 +513,7 @@ export default function PersonDetail({
               </div>
             )}
             {tab === "relations" && (
-              <div role="tabpanel" className="space-y-3">
+              <div role="tabpanel" aria-label={t`Quan hệ`} tabIndex={0} className="space-y-3">
                 {relationships && (
                   <CollapsibleCard
                     description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
@@ -560,7 +560,7 @@ export default function PersonDetail({
               </div>
             )}
             {tab === "timeline" && (
-              <div role="tabpanel" className="space-y-3">
+              <div role="tabpanel" aria-label={t`Thời gian`} tabIndex={0} className="space-y-3">
                 {/* Dòng thời gian của người: CÙNG kho dữ liệu, poster và form với dòng thời gian dòng họ. */}
                 <PersonTimelineCard
                   personId={person.id}
@@ -582,7 +582,7 @@ export default function PersonDetail({
               </div>
             )}
             {tab === "memories" && (
-              <div role="tabpanel" className="space-y-3">
+              <div role="tabpanel" aria-label={t`Ký ức`} tabIndex={0} className="space-y-3">
                 <RelatedPostsSection personId={personId!} clanId={clan.id} />
 
                 {/* Ký ức cộng đồng (docs/plan-dong-gop-cong-dong.md): mọi thành viên kể / mời người khác kể. */}

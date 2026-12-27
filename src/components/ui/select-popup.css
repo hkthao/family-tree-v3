@@ -106,7 +106,7 @@
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline: var(--select-text-start) 6px;
+  inset-inline: var(--select-text-start) 14px;
   border-block-start: .5px solid var(--ke, hsl(var(--border)));
   pointer-events: none;
 }

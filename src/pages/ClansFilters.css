@@ -73,7 +73,7 @@
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 0 0 auto 46px;
+  inset: 0 14px auto 46px;
   border-top: .5px solid var(--ke);
   pointer-events: none;
 }

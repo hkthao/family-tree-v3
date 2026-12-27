@@ -243,9 +243,6 @@ export function PhotoUploadField({
           </p>
         </div>
       )}
-      <p className="text-xs text-muted-foreground">
-        {t`Cắt vuông 512×512 · JPG, PNG, WebP, HEIC`}
-      </p>
       {stats && (
         <p className="text-xs text-muted-foreground">
           <Trans>Đã tải lên — {Math.round(stats.bytes / 1024)} KB.</Trans>

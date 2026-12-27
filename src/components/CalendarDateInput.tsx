@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 
+import "@/components/form/form.css";
+
 import { CheckRow } from "@/components/form/CheckRow";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
-import { IconChevronRight, IconX } from "@/components/icons";
+import { IconCalendar, IconChevronRight, IconX } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
@@ -23,7 +25,7 @@ import { dateFromParts, formatPartialDate } from "@/lib/partialDate";
 import { t } from "@lingui/core/macro";
 
 const DATE_PART =
-  "h-[32px] rounded-none border-0 bg-transparent dark:bg-transparent px-0 text-center text-[20px] font-semibold lg:h-[32px] lg:text-[20px]";
+  "h-[28px] w-full min-w-0 rounded-none border-0 bg-transparent px-0 text-[17px] focus:ring-0 lg:h-[28px] lg:text-[17px] dark:bg-transparent";
 
 interface Props {
   /** Visible legend, e.g. "Ngày sinh". */
@@ -111,6 +113,51 @@ export function CalendarDateInput({
     });
   }
 
+  const hasParts = !!(value.parts.day || value.parts.month || value.parts.year);
+
+  function clearAll() {
+    setCanChi(null);
+    setCanChiName("");
+    onChange({
+      ...value,
+      parts: { day: "", month: "", year: "" },
+      isLeap: false,
+    });
+    // Nút vừa bấm biến mất: đưa con trỏ bàn phím về ô ngày.
+    document.getElementById(`${idPrefix}-day`)?.focus();
+  }
+
+  function clearPart(part: "day" | "month" | "year") {
+    if (part === "year") {
+      setCanChi(null);
+      setCanChiName("");
+    }
+    // Bỏ tháng thì cờ "nhuận" của tháng cũ cũng bỏ theo.
+    onChange({
+      ...value,
+      parts: { ...value.parts, [part]: "" },
+      isLeap: part === "month" ? false : value.isLeap,
+    });
+    document.getElementById(`${idPrefix}-${part}`)?.focus();
+  }
+
+  /** Nút ✕ trong ô: chỉ hiện khi ô đang nhập và đã có số (như ô nhập chung). */
+  function clearButton(part: "day" | "month" | "year", name: string) {
+    if (hideHelp || !value.parts[part]) return null;
+    return (
+      <button
+        type="button"
+        className="field-row-clear date-part-clear"
+        aria-label={t`Xoá ${name}`}
+        // Giữ con trỏ trong ô, để nút không biến mất trước khi bấm xong.
+        onPointerDown={(e) => e.preventDefault()}
+        onClick={() => clearPart(part)}
+      >
+        <IconX />
+      </button>
+    );
+  }
+
   function setMode(nextMode: CalendarMode) {
     if (nextMode === value.mode) return;
     const converted = convertPartsAcrossCalendars(
@@ -142,151 +189,184 @@ export function CalendarDateInput({
   const showCanChi = !hideHelp && (canChiUiOpen || !!canChi);
 
   return (
-    <div role="group" aria-labelledby={legendId} className="min-w-0 space-y-1.5">
-      <span id={legendId} className="block px-1 text-[15px] font-bold">
-        {label}
-      </span>
-      {/* Chọn lịch bằng thanh đoạn (bản vẽ ONhapNgay). Chế độ xem chỉ ghi chú khi là âm lịch. */}
-      {hideHelp ? (
-        isLunar ? (
-          <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p>
-        ) : null
-      ) : !allowLunar && !isLunar ? null : (
-        <SegmentedRadio
-          name={`${idPrefix}-calendar`}
-          label={t`Chọn lịch`}
-          value={isLunar ? "lunar" : "solar"}
-          options={[
-            ["lunar", t`Âm lịch`],
-            ["solar", t`Dương lịch`],
-          ]}
-          onChange={setMode}
-        />
-      )}
-
-      {/* Một thẻ: ba ô ngày/tháng/năm, rồi các hàng tháng nhuận và chọn theo Can Chi. */}
-      <div className="date-card rounded-[16px] bg-card [&>.check-row]:border-t-[0.5px] [&>.check-row]:border-solid [&>.check-row]:border-[color:var(--ke)]">
-      {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
-        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
-          <Label htmlFor={`${idPrefix}-day`} className="text-xs font-normal text-muted-foreground">
-            {t`Ngày`}
-          </Label>
-          <NumericInput
-            id={`${idPrefix}-day`}
-            value={value.parts.day}
-            onChange={(v) =>
-              onChange({
-                ...value,
-                parts: { ...value.parts, day: v },
-              })
-            }
-            min={1}
-            max={isLunar ? 30 : 31}
-            className={DATE_PART}
-            placeholder="—"
-          />
-        </div>
-        {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
-        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
-          <Label htmlFor={`${idPrefix}-month`} className="text-xs font-normal text-muted-foreground">
-            {t`Tháng`}
-          </Label>
-          <NumericInput
-            id={`${idPrefix}-month`}
-            value={value.parts.month}
-            onChange={(v) =>
-              onChange({
-                ...value,
-                parts: { ...value.parts, month: v },
-              })
-            }
-            min={1}
-            max={12}
-            className={DATE_PART}
-            placeholder="—"
-          />
-        </div>
-        {/* icon-audit: ok — xem ghi chú ở ô Ngày phía trên */}
-        <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
-          <Label htmlFor={`${idPrefix}-year`} className="text-xs font-normal text-muted-foreground">
-            {t`Năm`}
-          </Label>
-          <NumericInput
-            id={`${idPrefix}-year`}
-            data-testid={`${idPrefix}-year-input`}
-            value={value.parts.year}
-            onChange={(v) =>
-              onChange({
-                ...value,
-                parts: { ...value.parts, year: v },
-              })
-            }
-            min={1}
-            max={9999}
-            className={DATE_PART}
-            placeholder="vd 1980"
-          />
-        </div>
-      </div>
-
-      {isLunar && (
-        <CheckRow
-          label={t`Tháng nhuận`}
-          checked={value.isLeap}
-          onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
-        />
-      )}
-      {!hideHelp &&
-        (showCanChi ? (
-          // Ô chọn nằm liền trong thẻ ngày: bỏ viền riêng để cao bằng các hàng khác; nút tắt nằm cùng hàng.
-          <div className="flex items-center border-t-[0.5px] border-[color:var(--ke)] pr-2 [&_.select-row]:rounded-none [&_.select-row]:border-0 [&_.select-row]:bg-transparent">
-            <div className="min-w-0 flex-1">
-              <RichSelect
-                searchable
-                label={t`Năm Can Chi`}
-                ariaLabel={t`Năm theo Can Chi`}
-                value={canChiName}
-                onChange={onCanChiPick}
-                searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
-                options={[
-                  { value: "", label: t`Chọn Can Chi…` },
-                  ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
-                ]}
+    <div
+      role="group"
+      aria-labelledby={legendId}
+      className="min-w-0 space-y-1.5"
+    >
+      {/* Một thẻ (bản vẽ ONhapNgay): hàng ngày có icon và nhãn như mọi ô nhập, rồi chọn lịch, tháng nhuận, Can Chi. */}
+      <div className="date-card rounded-[16px] bg-card">
+        {/* Hàng đầu: chọn lịch (thanh nhỏ) rồi tháng nhuận; hàng sau mới nhập ngày. Chế độ xem chỉ ghi chú khi là âm lịch. */}
+        {hideHelp ? (
+          isLunar ? (
+            <p className="pt-2 pl-[46px] pr-4 text-sm text-muted-foreground">
+              {value.isLeap ? t`Âm lịch, tháng nhuận` : t`Âm lịch`}
+            </p>
+          ) : null
+        ) : !allowLunar && !isLunar ? null : (
+          <div className="date-cal flex min-h-12 items-center gap-2 pl-[46px] pr-1">
+            <SegmentedRadio
+              name={`${idPrefix}-calendar`}
+              label={t`Chọn lịch`}
+              value={isLunar ? "lunar" : "solar"}
+              options={[
+                ["lunar", t`Âm`],
+                ["solar", t`Dương`],
+              ]}
+              onChange={setMode}
+              className="segmented-radio--sm segmented-radio--pair"
+            />
+            {/* Tháng nhuận chỉ có ở lịch âm, nên đứng sau phần chọn lịch. */}
+            {isLunar && (
+              <CheckRow
+                label={t`Tháng nhuận`}
+                checked={value.isLeap}
+                onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
               />
-            </div>
+            )}
+          </div>
+        )}
+
+        <div className="field-row date-row">
+          <span className="field-row-icon" aria-hidden="true">
+            <IconCalendar />
+          </span>
+          <span id={legendId} className="field-row-label">
+            {label}
+          </span>
+          {hasParts && !hideHelp && (
             <button
               type="button"
-              onClick={() => {
-                setCanChi(null);
-                setCanChiName("");
-                setCanChiUiOpen(false);
-              }}
-              aria-label={t`Không dùng Can Chi nữa`}
-              title={t`Không dùng Can Chi nữa`}
-              className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft lg:size-8"
+              onClick={clearAll}
+              className="absolute right-1.5 top-0.5 h-7 rounded-full px-2 text-[13px] text-primary hover:bg-soft"
             >
-              <IconX className="size-[18px]" />
+              {t`Xoá ngày`}
             </button>
+          )}
+          <div className="field-row-control date-parts">
+          {/* icon-audit: ok — một icon lịch chung cho cả hàng ở đầu */}
+          <div className="date-part w-[4rem]">
+            <Label htmlFor={`${idPrefix}-day`} className="sr-only">
+              {t`Ngày`}
+            </Label>
+            <NumericInput
+              id={`${idPrefix}-day`}
+              value={value.parts.day}
+              onChange={(v) =>
+                onChange({
+                  ...value,
+                  parts: { ...value.parts, day: v },
+                })
+              }
+              min={1}
+              max={isLunar ? 30 : 31}
+              className={DATE_PART}
+              placeholder={t`Ngày`}
+            />
+            {clearButton("day", t`Ngày`)}
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setCanChiUiOpen(true)}
-            className="flex min-h-12 w-full items-center justify-between gap-2 border-t-[0.5px] border-[color:var(--ke)] px-3.5 text-left text-base"
-          >
-            {t`Chọn năm theo Can Chi`}
-            <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-          </button>
-        ))}
-      </div>
+          {/* icon-audit: ok — một icon lịch chung cho cả hàng ở đầu */}
+          <div className="date-part w-[5.5rem]">
+            <Label htmlFor={`${idPrefix}-month`} className="sr-only">
+              {t`Tháng`}
+            </Label>
+            <NumericInput
+              id={`${idPrefix}-month`}
+              value={value.parts.month}
+              onChange={(v) =>
+                onChange({
+                  ...value,
+                  parts: { ...value.parts, month: v },
+                })
+              }
+              min={1}
+              max={12}
+              className={DATE_PART}
+              placeholder={t`Tháng`}
+            />
+            {clearButton("month", t`Tháng`)}
+          </div>
+          {/* icon-audit: ok — một icon lịch chung cho cả hàng ở đầu */}
+          <div className="date-part flex-1">
+            <Label htmlFor={`${idPrefix}-year`} className="sr-only">
+              {t`Năm`}
+            </Label>
+            <NumericInput
+              id={`${idPrefix}-year`}
+              data-testid={`${idPrefix}-year-input`}
+              value={value.parts.year}
+              onChange={(v) =>
+                onChange({
+                  ...value,
+                  parts: { ...value.parts, year: v },
+                })
+              }
+              min={1}
+              max={9999}
+              className={DATE_PART}
+              placeholder={t`Năm`}
+            />
+            {clearButton("year", t`Năm`)}
+          </div>
+          </div>
+        </div>
 
-      {preview && <p className="px-1 text-sm text-muted-foreground">{preview}</p>}
-      {!hideHelp && (
-        <p className="px-1 text-[13px] text-muted-foreground">
-          {helperText ?? t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
-        </p>
-      )}
+        {!hideHelp &&
+          (showCanChi ? (
+            // Ô chọn nằm liền trong thẻ ngày: bỏ viền riêng để cao bằng các hàng khác; nút tắt nằm cùng hàng.
+            <div className="date-sub flex items-center pl-8 pr-2 [&_.select-row]:rounded-none [&_.select-row]:border-0 [&_.select-row]:bg-transparent">
+              <div className="min-w-0 flex-1">
+                <RichSelect
+                  searchable
+                  label={t`Năm Can Chi`}
+                  ariaLabel={t`Năm theo Can Chi`}
+                  value={canChiName}
+                  onChange={onCanChiPick}
+                  searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
+                  options={[
+                    { value: "", label: t`Chọn Can Chi…` },
+                    ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
+                  ]}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setCanChi(null);
+                  setCanChiName("");
+                  setCanChiUiOpen(false);
+                  // Đợi hàng "Chọn năm theo Can Chi" hiện lại rồi chuyển con trỏ sang.
+                  requestAnimationFrame(() =>
+                    document.getElementById(`${idPrefix}-can-chi`)?.focus(),
+                  );
+                }}
+                aria-label={t`Không dùng Can Chi nữa`}
+                title={t`Không dùng Can Chi nữa`}
+                className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft lg:size-8"
+              >
+                <IconX className="size-[18px]" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              id={`${idPrefix}-can-chi`}
+              onClick={() => setCanChiUiOpen(true)}
+              className="date-sub flex min-h-12 w-full items-center justify-between gap-2 pl-[46px] pr-3.5 text-left text-base"
+            >
+              {t`Chọn năm theo Can Chi`}
+              <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </button>
+          ))}
+
+        {/* Quy đổi lịch và câu hướng dẫn nằm trong thẻ, thẳng cột chữ. */}
+        {(preview || !hideHelp) && (
+          <div className="date-sub space-y-1 py-2 pl-[46px] pr-3.5 text-[13px] text-muted-foreground">
+            {preview && <p className="text-sm text-foreground">{preview}</p>}
+            {!hideHelp && <p>{helperText ?? t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}</p>}
+          </div>
+        )}
+      </div>
 
       {showCanChi && canChi && /^\d+$/.test(value.parts.year) && (
         <CanChiChip

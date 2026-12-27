@@ -40,7 +40,9 @@ export function RichSelect<T extends string>({
   className,
   variant,
   id: fixedId,
+  disabled,
 }: {
+  disabled?: boolean;
   /** "row": một hàng trong FormSection (nhãn trên, giá trị dưới); cần `label`. */
   variant?: "row";
   id?: string;
@@ -228,6 +230,7 @@ export function RichSelect<T extends string>({
         ref={triggerRef}
         id={id}
         type="button"
+        disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? `${id}-options` : undefined}

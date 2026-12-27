@@ -2,10 +2,16 @@
    đường kẻ bắt đầu từ cột chữ, hàng đang nhập được tô nền thay cho viền. */
 .field-group { overflow: hidden; border-radius: 14px; background: hsl(var(--card)); }
 
+/* Hàng không phải .field-row trực tiếp (ô chọn bọc thêm một lớp) cũng có đường kẻ; câu ghi chú thì không. */
+.field-group > * + *:not(.field-row-note):not(.check-row) {
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
+}
+
 .field-row + .field-row {
   margin-top: -1px;
   border-top: .5px solid transparent;
-  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px) 1;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
 
 .field-row {
@@ -140,10 +146,15 @@
   cursor: pointer;
 }
 .check-row > :first-child { flex: none; }
+/* Dòng tên cao bằng ô tích (26px) để chữ nằm ngang giữa ô, có hay không có dòng giải thích. */
+.check-row > .check-control + span > span:first-child { line-height: 26px; }
+.check-row--icon { position: relative; padding-left: 46px; }
+.check-row-icon { position: absolute; left: 16px; top: 17px; display: flex; color: var(--primary-text, hsl(var(--primary))); }
+.check-row-icon > svg { width: 20px; height: 20px; }
 .check-row-note { display: block; font-size: 15px; color: hsl(var(--muted-foreground)); }
 .field-group > * + .check-row {
   border-top: .5px solid transparent;
-  border-image: linear-gradient(90deg, transparent 52px, var(--ke) 52px) 1;
+  border-image: linear-gradient(90deg, transparent 52px, var(--ke) 52px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
 
 /* Thanh chọn đoạn dùng radio (bản vẽ OChonDoan). */
@@ -170,6 +181,21 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / .18);
 }
 .segmented-radio input:focus-visible + span { outline: 2px solid hsl(var(--ring)); }
+.segmented-radio--sm label { min-width: 44px; }
+.segmented-radio--sm span:not(.sr-only) { min-height: 32px; padding-inline: 6px; font-size: 14px; }
+/* Thanh hai lựa chọn (Nam | Nữ, Âm | Dương): cùng một bề rộng ở mọi chỗ. */
+.segmented-radio--pair { flex: none; width: 114px; }
+@media (min-width: 640px) { .segmented-radio--pair { width: 240px; } }
+.gender-row.field-row .field-row-icon { top: 20px; color: var(--primary-text, hsl(var(--primary))); }
+.gender-row.field-row { padding-block: 8px; }
+.gender-row .field-row-control { margin-top: 4px; }
+.read-view .gender-row .segmented-radio { width: auto; padding: 0; }
+/* Form có cột icon: ô tích thẳng cột chữ (46px), cột bên trái chỉ dành cho icon. */
+.icon-column .check-row, .date-card .check-row { padding-left: 46px; }
+.icon-column .field-group > * + .check-row { border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1; }
+/* Ô tích đứng cạnh thanh chọn lịch: không tô nền khi rê chuột, kẻo thành một mảng lửng giữa hàng. */
+.date-card .date-cal .check-row { gap: 6px; padding-inline: 0; white-space: nowrap; font-size: 14px; background: transparent; }
+.date-card .date-cal .check-row.check-row:hover { background: transparent; }
 
 /* Ngăn kéo "xem" dùng lại form sửa (ReadOnlyFieldset): ẩn hàng trống, thanh chọn đọc như chữ. */
 .read-view .field-row:has(input:placeholder-shown),
@@ -217,7 +243,7 @@
 .choice-row + .choice-row::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto calc(var(--choice-gutter) + var(--choice-size) + 12px);
+  inset: 0 14px auto calc(var(--choice-gutter) + var(--choice-size) + 12px);
   border-top: .5px solid var(--ke);
 }
 .choice-row > :is(.check-control, .choice-row-mark) {
@@ -270,3 +296,57 @@
 .field-row .field-row-note:not(.text-right), .clan-field-note:not(.text-right) { font-style: italic; }
 /* Đang nhập: nhãn tô đậm màu chủ đạo. Đậm bằng nét viền để chữ không rộng ra, khỏi xô hàng. */
 .field-row:focus-within .field-row-label.field-row-label.field-row-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }
+
+/* Ngày, tháng, năm: một hàng nhập như mọi ô khác (icon, nhãn trên giá trị), ba phần ngăn bằng dấu gạch chéo. */
+.date-row.field-row { padding-block: 8px; }
+.date-row.field-row:first-child { border-radius: 16px 16px 0 0; }
+.date-row.field-row:not(:first-child) { border-top: .5px solid transparent; border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1; }
+.date-row.field-row .field-row-icon { top: 18px; color: var(--primary-text, hsl(var(--primary))); }
+.date-row .field-row-control { min-height: 28px; gap: 0; }
+.date-part { display: flex; flex: none; align-items: center; min-width: 0; }
+.date-part.flex-1 { flex: 1; }
+.date-part + .date-part::before { content: "/"; margin-right: 12px; color: hsl(var(--muted-foreground)); opacity: .6; }
+.date-part-clear { width: 36px; height: 28px; margin: 0; }
+.date-part:not(:focus-within) .date-part-clear { visibility: hidden; }
+.date-sub {
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
+}
+.read-view .date-row:has(input:not(:placeholder-shown)) { display: block; }
+.read-view .date-part:has(input:placeholder-shown) { display: none; }
+.read-view .date-part::before { content: none; }
+.read-view .date-part:has(input:not(:placeholder-shown)) ~ .date-part::before { content: "/"; }
+
+/* Một thẻ chung cho cả nhóm: các thẻ con bỏ nền và góc bo, ngăn nhau bằng đường kẻ từ cột chữ. */
+.merged-card { border-radius: 16px; background: hsl(var(--card)); }
+.merged-card > * + * {
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
+}
+.merged-card :is(.field-group, .date-card) { border-radius: 0; background: transparent; }
+.merged-card .field-group:not(:has([role="listbox"])) { overflow: visible; }
+.merged-card .date-row.field-row:first-child { border-radius: 0; }
+.merged-card > :first-child .field-row:first-child { border-radius: 16px 16px 0 0; }
+.merged-card > :last-child > .check-row:last-child { border-radius: 0 0 16px 16px; }
+.merged-card [role="group"] > .date-card ~ div { margin: 0 14px 10px 46px; }
+.read-view .merged-card .segmented-radio { padding: 0; }
+.read-view .merged-card > [role="group"]:not(:has(input:not(:placeholder-shown))) { display: none; }
+
+/* Hàng được tô nền (rê chuột, đang nhập) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín hai mép mà đường kẻ thụt vào
+   trông như bị lệch. */
+:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):focus-within,
+:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):focus-within + *,
+.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within:first-child),
+.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within:last-child) + *,
+.field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within),
+.field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within) + *,
+.date-card > :is(.field-row, .check-row:not(.date-cal *)):focus-within + .date-sub { border-image: none; border-top-color: transparent; }
+@media (hover: hover) {
+  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):hover,
+  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):hover + *,
+  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):hover:first-child),
+  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):hover:last-child) + *,
+  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):hover),
+  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):hover) + *,
+  .date-card > :is(.field-row, .check-row:not(.date-cal *)):hover + .date-sub { border-image: none; border-top-color: transparent; }
+}

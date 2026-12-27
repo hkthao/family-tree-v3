@@ -6,7 +6,7 @@ const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)]
 
 export const SIDE_COLUMN_CARD = "overflow-hidden rounded-2xl bg-card";
 export const SIDE_COLUMN_DIVIDERS =
-  "[&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:right-0 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
+  "apple-lines [&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:right-3.5 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
 export const SIDE_COLUMN_ROW = "flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
@@ -106,9 +106,10 @@ export function SideColumn({
             ref={toggleRef}
             onClick={handleToggle}
             aria-label={closeLabel}
-            className="inline-flex size-11 items-center justify-center rounded-full bg-card hover:bg-soft"
+            // cùng cỡ với nút ✕ của ngăn kéo; vùng bấm vẫn 44px
+            className="relative inline-flex size-8 items-center justify-center rounded-full bg-card before:absolute before:-inset-1.5 before:content-[''] hover:bg-soft"
           >
-            <IconChevronsRight className="size-5" />
+            <IconChevronsRight className="size-4" />
           </button>
         </header>
         <div className="mx-3 mb-3 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

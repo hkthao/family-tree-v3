@@ -52,8 +52,12 @@ export function AvatarControl({
     e.dataTransfer.types.includes("Files");
   return (
     <div
-      className={`flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-3 transition-colors ${
-        dragging ? "border-primary bg-primary/5" : "border-transparent"
+      className={`flex flex-col items-center gap-2.5 rounded-[18px] border-2 border-dashed p-4 text-center transition-colors ${
+        dragging
+          ? "border-primary bg-primary/5"
+          : readOnly
+            ? "border-transparent"
+            : "border-muted-foreground bg-card"
       }`}
       onDragOver={(e) => {
         if (readOnly || uploading || !hasFiles(e)) return;
@@ -94,11 +98,23 @@ export function AvatarControl({
       ) : (
         <PersonAvatar gender={gender} size={96} />
       )}
-      <p className="text-xs text-muted-foreground">
-        {dragging
-          ? t`Thả ảnh vào đây`
-          : t`Kéo thả ảnh vào đây hoặc bấm nút tải lên`}
-      </p>
+      {!readOnly && (
+        <>
+          <strong className="text-base">{t`Ảnh đại diện`}</strong>
+          <p className="text-[15px] text-muted-foreground">
+            {dragging ? (
+              t`Thả ảnh vào đây`
+            ) : (
+              <>
+                <span className="hidden lg:inline">
+                  {t`Kéo thả ảnh vào đây hoặc bấm nút tải lên`} ·{" "}
+                </span>
+                JPG, PNG, WebP, HEIC
+              </>
+            )}
+          </p>
+        </>
+      )}
       <input
         ref={fileInputRef}
         type="file"
@@ -115,6 +131,7 @@ export function AvatarControl({
           type="button"
           variant="outline"
           size="icon-sm"
+          className="size-12 rounded-full"
           title={uploadLabel}
           aria-label={uploadLabel}
           disabled={uploading}
@@ -127,6 +144,7 @@ export function AvatarControl({
             type="button"
             variant="outline"
             size="icon-sm"
+          className="size-12 rounded-full"
             title={t`Chọn ảnh mẫu`}
             aria-label={t`Chọn ảnh mẫu`}
             disabled={uploading}
@@ -140,6 +158,7 @@ export function AvatarControl({
             type="button"
             variant="outline"
             size="icon-sm"
+          className="size-12 rounded-full"
             title={t`Chỉnh ảnh`}
             aria-label={t`Chỉnh ảnh`}
             disabled={uploading}
@@ -153,6 +172,7 @@ export function AvatarControl({
             type="button"
             variant="destructive-outline"
             size="icon-sm"
+          className="size-12 rounded-full"
             title={deleting ? t`Đang xoá…` : t`Xoá ảnh`}
             aria-label={deleting ? t`Đang xoá…` : t`Xoá ảnh`}
             onClick={onDelete}

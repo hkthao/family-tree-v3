@@ -333,24 +333,6 @@ export async function addChildToFamily(
 }
 
 /**
- * Thêm NHIỀU con trong MỘT request (1 insert nhiều dòng) thay vì lặp N
- * round-trip. Atomic + ít dính timeout/504 hơn hẳn khi mạng yếu (mobile).
- * Tất cả con phải cùng family_id. Trả số lượng đã thêm.
- */
-export async function addChildrenToFamily(
-  inputs: AddChildInput[],
-  client: Client = defaultClient,
-): Promise<{ count: number }> {
-  if (inputs.length === 0) return { count: 0 };
-  const { data, error } = await client
-    .from("persons")
-    .insert(inputs.map(toChildRow))
-    .select("id");
-  if (error) throw new Error(error.message);
-  return { count: data?.length ?? 0 };
-}
-
-/**
  * Link an EXISTING person as a child of `familyId`. Companion to
  * `addChildToFamily` (which creates a fresh row); use this when the
  * person already exists in the clan but was attached to the wrong

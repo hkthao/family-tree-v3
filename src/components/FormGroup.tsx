@@ -32,7 +32,7 @@ export function FormGroup({
   footer?: React.ReactNode;
   /** Card chứa ô có popup thả xuống (lịch chọn ngày…): không cắt phần tràn ra ngoài khung. */
   allowOverflow?: boolean;
-  /** Theo bản vẽ OTheDau: chỉ tên nhóm (và mũi tên), không khung, không số bước; các hàng nằm thẳng trên nền. */
+  /** Theo bản vẽ OTheDau: không khung, không số bước; các hàng nằm thẳng trên nền. Tiêu đề kèm dòng mô tả. */
   plain?: boolean;
   variant?: "default" | "grouped";
   children: React.ReactNode;
@@ -68,23 +68,30 @@ export function FormGroup({
     </>
   );
   if (plain) {
-    const cls = "flex min-h-12 items-center justify-between gap-2 px-3.5 text-[17px] font-bold";
+    // Tiêu đề kiểu Apple: tên nhóm kèm một dòng mô tả ngay dưới, không đóng khung.
+    const cls = "flex min-h-12 items-center justify-between gap-3 py-1";
+    const text = (
+      <span className="min-w-0">
+        <span className="block font-sans text-[17px] font-bold">{title}</span>
+        <span className="block font-sans text-[13px] font-normal text-muted-foreground">{desc}</span>
+      </span>
+    );
     if (!collapsible) {
       return (
         <section>
-          <h3 className={cls}>{title}</h3>
-          <div className="space-y-2">{children}</div>
+          <div className={cls}><h3>{text}</h3></div>
+          <div className="icon-column space-y-2">{children}</div>
         </section>
       );
     }
     return (
       <details open={defaultOpen} className="group">
-        <summary className={`${cls} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-          {title}
-          <IconChevronDown className="h-5 w-5 text-muted-foreground group-open:hidden" />
-          <IconChevronUp className="hidden h-5 w-5 text-muted-foreground group-open:block" />
+        <summary className={`${cls} cursor-pointer list-none rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden`}>
+          {text}
+          <IconChevronDown className="-mr-[5px] h-5 w-5 shrink-0 text-primary group-open:hidden" />
+          <IconChevronUp className="-mr-[5px] hidden h-5 w-5 shrink-0 text-primary group-open:block" />
         </summary>
-        <div className="space-y-2">{children}</div>
+        <div className="icon-column mt-1 space-y-2">{children}</div>
       </details>
     );
   }

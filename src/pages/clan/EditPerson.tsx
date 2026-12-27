@@ -27,7 +27,6 @@ import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { PersonRelationsQuick } from "@/components/PersonRelationsQuick";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -266,9 +265,9 @@ export function EditPersonForm({
         }
         mutation.mutate();
       }}
-      className="space-y-6"
+      className="space-y-3"
     >
-      <ReadOnlyFieldset readOnly={readOnly} className="space-y-6">
+      <ReadOnlyFieldset readOnly={readOnly} className="space-y-3">
         {existingDraft && !draftDismissed && !readOnly && (
           <Callout
             tone="warning"
@@ -314,7 +313,6 @@ export function EditPersonForm({
             <div
               className={`space-y-2 text-center ${readOnly ? "[&_p]:hidden" : ""}`}
             >
-              <Label>{t`Ảnh đại diện`}</Label>
               <PhotoUploadField
                 clanId={clanId}
                 personId={personId}

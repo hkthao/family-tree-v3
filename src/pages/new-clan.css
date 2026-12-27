@@ -43,7 +43,7 @@
 .new-clan-form .clan-display-fields > fieldset + fieldset,
 .new-clan-form .clan-book-texts > div + div {
   border-top: .5px solid transparent;
-  border-image: linear-gradient(90deg, transparent var(--clan-text-inset), var(--ke) var(--clan-text-inset)) 1;
+  border-image: linear-gradient(90deg, transparent var(--clan-text-inset), var(--ke) var(--clan-text-inset), var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
 
 .new-clan-form .clan-display-fields fieldset { min-width: 0; }

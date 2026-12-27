@@ -13,7 +13,7 @@ import {
   validatePersonForm,
   type PersonCoreValues,
 } from "@/components/PersonFormFields";
-import { OptionSelect } from "@/components/ui/select";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { IconCheck, IconUserPlus, IconX } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { useToast } from "@/components/Toast";
@@ -190,14 +190,15 @@ export function AddChildForm({
       }}
       className="space-y-6"
     >
-      <OptionSelect
+      <SegmentedRadio
+        name="add-mode"
         label={t`Cách thêm`}
-        ariaLabel={t`Chế độ thêm con`}
+        showLabel
         value={mode}
         onChange={setMode}
         options={[
-          { value: "new", label: t`Người mới` },
-          { value: "existing", label: t`Chọn người đã có` },
+          ["new", t`Người mới`],
+          ["existing", t`Chọn người đã có`],
         ]}
       />
       <OtherParentPicker

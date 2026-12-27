@@ -300,9 +300,9 @@ export function SidePanel({
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full bg-card text-muted-foreground hover:bg-soft hover:text-foreground"
+            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full sm:relative sm:size-8 sm:before:absolute sm:before:-inset-1.5 sm:before:content-[''] bg-card text-muted-foreground hover:bg-soft hover:text-foreground"
           >
-            <IconX className="size-[22px]" />
+            <IconX className="size-[22px] sm:size-4" />
           </button>
         </header>
         {/* min-h-0 + flex-1: để thân cuộn được trong cột flex. Không padding đáy

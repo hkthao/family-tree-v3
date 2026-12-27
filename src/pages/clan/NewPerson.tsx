@@ -189,7 +189,7 @@ export function NewPersonForm({
         </Alert>
       )}
 
-      <form onSubmit={(e) => handleSubmit(e, false)} className="space-y-6">
+      <form onSubmit={(e) => handleSubmit(e, false)} className="space-y-3">
         <PersonFormFields
           mode="create"
           fixedRoot={firstRoot}

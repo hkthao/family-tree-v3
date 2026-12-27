@@ -49,67 +49,20 @@ export function PageGuideColumn({
   const videoId = guide?.showVideo ? (guide.video ?? (shownId === tab ? routeVideo : null)) : null;
   const tutorial = videoId ? VIDEO_BY_ID[videoId] : undefined;
   const detailId = `${id}-detail`;
-  // Các bước nằm sau cả thẻ danh sách mục: người dùng tự mở mục nào thì đưa con trỏ tới đó.
-  const detail = useRef<HTMLDivElement>(null);
+  // Mục mở ngay dưới dòng vừa bấm. Mục đang mở phía trên gập lại thì dòng đó trôi lên, nên kéo nó về trong khung nhìn.
+  const row = useRef<HTMLLIElement>(null);
   const opened = useRef(false);
   useEffect(() => {
-    if (opened.current) detail.current?.focus({ preventScroll: true });
-    if (opened.current) detail.current?.scrollIntoView?.({ block: "nearest" });
+    if (opened.current) row.current?.querySelector("button")?.scrollIntoView?.({ block: "nearest" });
     opened.current = false;
   }, [shownId]);
 
-  return (
-    <div className="grid content-start gap-4 text-[15px] leading-normal">
-      <section>
-        <h3 className="sr-only">{t`Trang này dùng để làm gì?`}</h3>
-        <p className="px-1.5"><GuideText text={pageGuideIntro(page, options)} plain /></p>
-      </section>
-
-      {!single && (
-        <SideColumnGroup title={t`Các mục trong trang`}>
-          <ul className={`${CARD} ${LINE} [&>*+*]:before:left-3.5`}>
-            {tabs.map((entry) => {
-              const item = getPageGuide(page, entry.id, options);
-              if (!item) return null;
-              const open = shownId === entry.id;
-              return (
-                <li key={entry.id}>
-                  <button
-                    id={`${id}-${entry.id}-button`}
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={open ? detailId : undefined}
-                    aria-label={entry.label}
-                    aria-describedby={`${id}-${entry.id}-summary`}
-                    onClick={() => {
-                      opened.current = !open;
-                      setPicked(open ? null : entry.id);
-                    }}
-                    className={ROW}
-                  >
-                    <span className="grid min-w-0 flex-1">
-                      <span className={`font-semibold ${open ? "text-primary" : ""}`}>{entry.label}</span>
-                      <span id={`${id}-${entry.id}-summary`} className="text-[13px] text-muted-foreground">
-                        <GuideText text={item.summary} plain />
-                      </span>
-                    </span>
-                    <IconChevronDown aria-hidden="true" className={`size-[18px] shrink-0 text-muted-foreground ${open ? "rotate-180" : ""}`} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </SideColumnGroup>
-      )}
-
-      {guide && (
+  const detail = guide && (
         <div
           id={detailId}
-          ref={detail}
-          tabIndex={-1}
           role={single ? undefined : "region"}
           aria-labelledby={single ? undefined : `${id}-${shownId}-button`}
-          className="grid gap-4 outline-none"
+          className="grid gap-4"
         >
           <h3 className="sr-only">{tabs.find((entry) => entry.id === shownId)?.label}</h3>
           {guide.tasks.map((task) => (
@@ -157,7 +110,55 @@ export function PageGuideColumn({
             </div>
           )}
         </div>
+  );
+
+  return (
+    <div className="grid content-start gap-4 text-[15px] leading-normal">
+      <section>
+        <h3 className="sr-only">{t`Trang này dùng để làm gì?`}</h3>
+        <p className="px-1.5"><GuideText text={pageGuideIntro(page, options)} plain /></p>
+      </section>
+
+      {!single && (
+        <SideColumnGroup title={t`Các mục trong trang`}>
+          <ul className={`${CARD} ${LINE} [&>*+*]:before:left-3.5`}>
+            {tabs.map((entry) => {
+              const item = getPageGuide(page, entry.id, options);
+              if (!item) return null;
+              const open = shownId === entry.id;
+              return (
+                <li key={entry.id} ref={open ? row : undefined}>
+                  <button
+                    id={`${id}-${entry.id}-button`}
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={open ? detailId : undefined}
+                    aria-label={entry.label}
+                    aria-describedby={`${id}-${entry.id}-summary`}
+                    onClick={() => {
+                      opened.current = !open;
+                      setPicked(open ? null : entry.id);
+                    }}
+                    className={ROW}
+                  >
+                    <span className="grid min-w-0 flex-1">
+                      <span className={`font-semibold ${open ? "text-primary" : ""}`}>{entry.label}</span>
+                      <span id={`${id}-${entry.id}-summary`} className="text-[13px] text-muted-foreground">
+                        <GuideText text={item.summary} plain />
+                      </span>
+                    </span>
+                    <IconChevronDown aria-hidden="true" className={`size-[18px] shrink-0 text-muted-foreground ${open ? "rotate-180" : ""}`} />
+                  </button>
+                  {/* Thẻ bên trong đổi sang màu nền cột để còn tách khỏi thẻ danh sách. */}
+                  {open && <div className="px-2.5 pb-3 pt-1 [&_.apple-lines]:bg-background">{detail}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </SideColumnGroup>
       )}
+
+      {single && detail}
 
       {related}
       {onConnectionHelp && <GuideLink onClick={onConnectionHelp} />}

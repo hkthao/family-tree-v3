@@ -1,108 +1,76 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-import { IconList, IconX } from "@/components/icons";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { IconList } from "@/components/icons";
+import { RichSelect } from "@/components/ui/rich-select";
 
 import { t } from "@lingui/core/macro";
-// Chips for 1–6 ("Con cả", 2, 3, 4, 5, 6) + "Khác…" → number input
-// for ≥7. Tappable one-handed on mobile; no keyboard for the 95%
-// case. Empty string = "chưa rõ"; a clear pill on the right resets
-// the value.
+// Một hàng chọn như mọi ô khác (bản vẽ ONganSuaNguoiCay): Chưa rõ / Con cả / 2–6 / Khác…
+// "Khác…" mở thêm một hàng gõ số (≥ 7). Chuỗi rỗng = chưa rõ.
 
 const QUICK_ORDERS = [1, 2, 3, 4, 5, 6];
 
 interface Props {
   value: string;
   onChange: (v: string) => void;
-  /** Falsy = no Label rendered; useful when the picker sits in a
-   *  tighter mini-form that already labels it via context. */
-  label?: string;
-  /** Helper text shown below the chips. Pass null to hide. */
+  /** Câu giải thích dưới hàng, nằm trong thẻ. Truyền null để ẩn. */
   helper?: string | null;
-  /** DOM id for the fallback number input (when "Khác…" open). */
+  /** DOM id của hàng chọn; ô gõ số dùng `${inputId}_other`. */
   inputId?: string;
+  /** Các hàng khác đứng chung thẻ. */
+  children?: ReactNode;
 }
 
 export function BirthOrderPicker({
   value,
   onChange,
-  label = t`Con thứ mấy`,
   helper = t`Bỏ trống nếu không rõ — app xếp theo năm sinh.`,
   inputId = "birth_order",
+  children,
 }: Props) {
   const n = Number(value);
   const hasValue = value !== "" && Number.isFinite(n) && n >= 1;
   const isOther = hasValue && n >= 7;
   const [otherOpen, setOtherOpen] = useState(isOther);
 
-  // Reopen the input slot if the value loaded from DB / a parent
-  // change pushes us into the ≥7 range.
+  // Mở lại ô gõ số khi giá trị nạp từ máy chủ / phía cha là từ 7 trở lên.
   useEffect(() => {
     if (isOther) setOtherOpen(true);
   }, [isOther]);
 
+  const showOther = otherOpen || isOther;
+
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between gap-2 min-h-[1.5rem]">
-        {label ? <Label htmlFor={inputId}>{label}</Label> : <span />}
-        {hasValue && (
-          <button
-            type="button"
-            onClick={() => {
-              onChange("");
-              setOtherOpen(false);
-            }}
-            className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
-          >
-            <IconX className="h-3 w-3" />
-            {t`Bỏ chọn`}
-          </button>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {QUICK_ORDERS.map((k) => {
-          const active = hasValue && !isOther && n === k;
-          return (
-            <button
-              key={k}
-              type="button"
-              onClick={() => {
-                onChange(String(k));
-                setOtherOpen(false);
-              }}
-              aria-pressed={active}
-              className={`h-10 min-w-10 px-3 rounded-md border text-sm transition-colors ${
-                active
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card hover:bg-soft"
-              }`}
-            >
-              {k === 1 ? t`Con cả` : k}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          onClick={() => {
-            setOtherOpen(true);
-            // Drop any 1–6 value so the input slot starts empty for
-            // the user to type their actual number.
+    <FormSection>
+      <RichSelect
+        variant="row"
+        searchable
+        icon={<IconList />}
+        id={inputId}
+        label={t`Con thứ mấy`}
+        ariaLabel={t`Con thứ mấy`}
+        value={showOther ? "other" : hasValue ? String(n) : "none"}
+        onChange={(next) => {
+          setOtherOpen(next === "other");
+          // Sang "Khác…" thì bỏ số 1–6 để ô gõ bắt đầu trống.
+          if (next === "other") {
             if (hasValue && n < 7) onChange("");
-          }}
-          aria-pressed={otherOpen || isOther}
-          className={`h-10 px-3 rounded-md border text-sm transition-colors ${
-            otherOpen || isOther
-              ? "bg-primary text-primary-foreground border-primary"
-              : "bg-card hover:bg-soft"
-          }`}
-        >
-          {t`Khác…`}
-        </button>
-      </div>
-      {(otherOpen || isOther) && (
-        <Input
-          id={inputId}
+          } else onChange(next === "none" ? "" : next);
+        }}
+        options={[
+          { value: "none", label: t`Chưa rõ` },
+          ...QUICK_ORDERS.map((k) => ({
+            value: String(k),
+            label: k === 1 ? t`Con cả` : String(k),
+          })),
+          { value: "other", label: t`Khác…` },
+        ]}
+      />
+      {showOther && (
+        <TextField
+          id={`${inputId}_other`}
+          label={t`Con thứ (từ 7 trở lên)`}
           icon={<IconList />}
           type="number"
           inputMode="numeric"
@@ -111,10 +79,10 @@ export function BirthOrderPicker({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={t`Nhập số (≥ 7)`}
-          className="max-w-[180px]"
         />
       )}
-      {helper && <p className="text-sm text-muted-foreground">{helper}</p>}
-    </div>
+      {helper && <p className="field-row-note !pt-0 pl-[46px] pr-3.5">{helper}</p>}
+      {children}
+    </FormSection>
   );
 }

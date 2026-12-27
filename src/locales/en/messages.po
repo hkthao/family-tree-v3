@@ -1176,6 +1176,10 @@ msgstr "{n} people"
 msgid "{n}/trang"
 msgstr "{n}/page"
 
+#: src/components/QuickAddSheet.tsx
+msgid "{name} đã có cha và mẹ trên cây. Muốn sửa, hãy chạm vào thẻ của cha hoặc mẹ rồi chọn Chỉnh sửa."
+msgstr "{name} already has a father and a mother in the tree. To edit them, tap a parent's card and choose Edit."
+
 #: src/components/tree/FanChartView.tsx
 msgid "{name} gọi là: {theirs}"
 msgstr ""
@@ -1310,10 +1314,6 @@ msgstr "© 2026 Dòng Họ Việt"
 #: src/components/community/CommunitySharePanel.tsx
 msgid "← Chọn câu hỏi khác"
 msgstr "← Choose another question"
-
-#: src/components/QuickAddSheet.tsx
-msgid "← Đổi quan hệ"
-msgstr "← Change relationship"
 
 #: src/pages/Docs.tsx
 msgid "← Mục lục"
@@ -1478,10 +1478,6 @@ msgstr "1 year"
 #: src/components/SubscriptionSettings.tsx
 msgid "1 ngày trước"
 msgstr "1 day before"
-
-#: src/components/QuickAddSheet.tsx
-msgid "1 người"
-msgstr "1 person"
 
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -1692,6 +1688,10 @@ msgstr "See who recently added or edited records in the National Family Tree."
 msgid "ÂL"
 msgstr "Lunar"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Âm"
+msgstr "Lunar"
+
 #: src/components/gallery/palettes.ts
 msgid "Ấm (kem)"
 msgstr "Warm (cream)"
@@ -1705,7 +1705,6 @@ msgid "Ấm áp, truyền thống — mặc định"
 msgstr "Warm and traditional — default"
 
 #: src/components/calendar/ConvertDay.tsx
-#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/EventDetailDialog.tsx
 #: src/components/TodayHubCard.tsx
@@ -1724,6 +1723,10 @@ msgstr "Lunar {0}/{1}{2}"
 #: src/components/calendar/ConvertDay.tsx
 msgid "Âm lịch → Dương lịch"
 msgstr ""
+
+#: src/components/CalendarDateInput.tsx
+msgid "Âm lịch, tháng nhuận"
+msgstr "Lunar, leap month"
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Âm thanh"
@@ -1887,7 +1890,7 @@ msgstr "The uploaded photo will be deleted."
 msgid "ảnh đại diện"
 msgstr "profile photo"
 
-#: src/pages/clan/EditPerson.tsx
+#: src/components/AvatarControl.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Ảnh đại diện"
 msgstr "Profile photo"
@@ -3880,7 +3883,7 @@ msgstr "Comment on {0}"
 
 #: src/components/PersonFormFields.tsx
 msgid "Bình thường"
-msgstr ""
+msgstr "Natural"
 
 #: src/lib/timeline/eras.ts
 msgid "Bình thường hoá quan hệ với Mỹ (1995)"
@@ -3914,7 +3917,6 @@ msgstr "Remove background image"
 msgid "Bỏ bản nháp"
 msgstr "Discard draft"
 
-#: src/components/BirthOrderPicker.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
@@ -4357,7 +4359,6 @@ msgstr "This way uses a token: press \"+\" to create one and copy it right away 
 msgid "Cách sử dụng trang này."
 msgstr "How to use this page."
 
-#: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -4638,10 +4639,6 @@ msgstr "Family tree access"
 #: src/pages/clan/GoodDays.tsx
 msgid "cát tinh"
 msgstr "auspicious star"
-
-#: src/components/PhotoUploadField.tsx
-msgid "Cắt vuông 512×512 · JPG, PNG, WebP, HEIC"
-msgstr "Square 512×512 crop · JPG, PNG, WebP, HEIC"
 
 #. placeholder {0}: index + 1
 #: src/pages/clan/Quiz.tsx
@@ -5053,19 +5050,6 @@ msgstr "Connect mode"
 msgid "Chế độ sáng"
 msgstr "Light mode"
 
-#: src/pages/clan/AddParent.tsx
-msgid "Chế độ thêm cha/mẹ"
-msgstr "Add-parent mode"
-
-#: src/components/QuickAddSheet.tsx
-#: src/pages/clan/AddChild.tsx
-msgid "Chế độ thêm con"
-msgstr "Add-children mode"
-
-#: src/pages/clan/AddSpouse.tsx
-msgid "Chế độ thêm vợ/chồng"
-msgstr "Add-spouse mode"
-
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chế độ tối"
 msgstr "Dark mode"
@@ -5124,7 +5108,7 @@ msgstr "Copy the token now — it will not be shown again. If lost, create a new
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Chết trận"
-msgstr ""
+msgstr "Died in battle"
 
 #: src/components/GedcomImport.tsx
 #: src/pages/clan/Branches.tsx
@@ -5259,6 +5243,7 @@ msgstr "Only members without their own timeline are listed."
 msgid "Chỉ hiện nơi an nghỉ của người đã mất. Địa chỉ chi tiết và toạ độ không công khai trên trang này."
 msgstr "Only resting places of the deceased are shown. Detailed addresses and coordinates are not public on this page."
 
+#: src/components/PersonAddressCard.tsx
 #: src/components/PersonAddressCard.tsx
 msgid "Chỉ hiện ở hồ sơ người này, không vẽ lên bản đồ."
 msgstr "Shown only on this person's profile, not drawn on the map."
@@ -6328,6 +6313,7 @@ msgstr "The sync has never run. Check FB_PAGE_ID / FB_PAGE_TOKEN and the cron sc
 
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
+#: src/components/AddressPicker.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Chưa chọn"
 msgstr "Not selected"
@@ -6637,10 +6623,6 @@ msgstr "No episodes yet"
 msgid "Chưa có tập nào trong kho"
 msgstr "No episodes in the library yet"
 
-#: src/components/QuickAddSheet.tsx
-msgid "Chưa có tên nào"
-msgstr "No names yet"
-
 #: src/pages/clan/Audit.tsx
 msgid "Chưa có thay đổi nào"
 msgstr "No changes yet"
@@ -6831,6 +6813,7 @@ msgstr "No Page connected yet. Syncing won't run until one is connected."
 msgid "Chưa phân loại"
 msgstr "Uncategorized"
 
+#: src/components/BirthOrderPicker.tsx
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/PersonFormFields.tsx
 #: src/features/community-tree/toF3.ts
@@ -7404,6 +7387,11 @@ msgid "Còn thiếu nhiều"
 msgstr "Much still missing"
 
 #: src/components/BirthOrderPicker.tsx
+msgid "Con thứ (từ 7 trở lên)"
+msgstr "Birth order (7 or higher)"
+
+#: src/components/BirthOrderPicker.tsx
+#: src/components/BirthOrderPicker.tsx
 msgid "Con thứ mấy"
 msgstr "Birth order"
 
@@ -7550,6 +7538,7 @@ msgstr "The same person."
 msgid "Cúng tất niên, đón giao thừa."
 msgstr "Year-end offering and welcoming New Year's Eve."
 
+#: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
 msgid "Cùng với"
 msgstr "Together with"
@@ -7861,6 +7850,10 @@ msgstr "{count} {unit} selected"
 #: src/pages/clan/Todo.tsx
 msgid "Đã chọn <0>{0}</0> người"
 msgstr "<0>{0}</0> people selected"
+
+#: src/components/QuickAddSheet.tsx
+msgid "Đã có đủ cha và mẹ"
+msgstr "Both parents already added"
 
 #: src/components/RefreshButton.tsx
 msgid "Đã có dữ liệu mới"
@@ -8610,10 +8603,6 @@ msgstr "Added {imported, plural, one {# person} other {# people}} to the Nationa
 #: src/pages/clan/Members.tsx
 msgid "Đã thêm {inviteEmail} với vai trò {0}."
 msgstr "Added {inviteEmail} as {0}."
-
-#: src/components/QuickAddSheet.tsx
-msgid "Đã thêm {n} người con"
-msgstr "{n} children added"
 
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlacePhotosSection.tsx
@@ -9375,7 +9364,6 @@ msgstr "Excluding…"
 #: src/components/NotificationBell.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PublicSharingCard.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/ShareSectionsCard.tsx
 #: src/components/SubscribeToggle.tsx
@@ -9957,10 +9945,6 @@ msgstr "Mark as read"
 #: src/pages/Signup.tsx
 msgid "Đánh dấu đồng ý ở trên để tiếp tục."
 msgstr "Check the box above to continue."
-
-#: src/components/PersonFormFields.tsx
-msgid "Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập."
-msgstr "Tick when this person is the root of the clan (generation 1). There can be several founding ancestors if several branches were founded separately."
 
 #: src/pages/clan/QrExport.tsx
 msgid "Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF."
@@ -10998,6 +10982,10 @@ msgstr "Change person"
 msgid "Đổi người: {0}"
 msgstr "Change person: {0}"
 
+#: src/components/QuickAddSheet.tsx
+msgid "Đổi quan hệ"
+msgstr "Change relation"
+
 #: src/lib/pageGuide/general.ts
 msgid "Đổi tập hoặc đóng khung phát"
 msgstr ""
@@ -11681,6 +11669,10 @@ msgstr "Use it in a conversation"
 msgid "Đụng vào vài lần rồi thôi — và đụng nhầm thì hỏng thật."
 msgstr "Touch a few times and then leave alone — and a mistake really breaks things."
 
+#: src/components/CalendarDateInput.tsx
+msgid "Dương"
+msgstr "Solar"
+
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Đường cong"
@@ -11700,7 +11692,6 @@ msgstr "The link may have changed or been mistyped."
 msgid "Đường đi quan hệ"
 msgstr "How they are related"
 
-#: src/components/CalendarDateInput.tsx
 #: src/pages/clan/Events.tsx
 msgid "Dương lịch"
 msgstr "Solar"
@@ -12374,6 +12365,7 @@ msgstr "gender"
 #: src/components/ContributionDiffView.tsx
 #: src/components/ContributionDiffView.tsx
 #: src/components/GenderRadioGroup.tsx
+#: src/components/GenderRadioGroup.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/PersonFormFields.tsx
@@ -12464,9 +12456,11 @@ msgid "Gõ để lọc (không cần dấu)"
 msgstr "Type to filter (accents optional)"
 
 #: src/components/AddressPicker.tsx
+#: src/components/AddressPicker.tsx
 msgid "Gõ để lọc tỉnh / thành (không cần dấu)"
 msgstr "Type to filter provinces / cities (no accents needed)"
 
+#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 msgid "Gõ để lọc xã / phường (không cần dấu)"
 msgstr "Type to filter wards / communes (no accents needed)"
@@ -12820,6 +12814,10 @@ msgstr "The colored corner shows the person’s era"
 #: src/features/community-tree/toF3.ts
 msgid "Gốc chung của cây"
 msgstr "Shared tree root"
+
+#: src/components/PersonFormFields.tsx
+msgid "Gốc của dòng họ (đời 1)"
+msgstr "Root of the clan (generation 1)"
 
 #: src/components/GedcomButtons.tsx
 msgid "Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản"
@@ -13565,6 +13563,7 @@ msgstr "They will no longer appear in To-do and won't count toward the completio
 
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Hồ sơ"
 msgstr "Profile"
@@ -13655,7 +13654,6 @@ msgid "họ tên"
 msgstr "full name"
 
 #: src/components/BookMetaFields.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/pages/clan/Import.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
@@ -13749,7 +13747,7 @@ msgstr "or see the page"
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Hoàn cảnh mất"
-msgstr ""
+msgstr "Circumstances of death"
 
 #: src/features/community-tree/PersonHistory.tsx
 #: src/pages/clan/Settings.tsx
@@ -13847,7 +13845,7 @@ msgstr ""
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Học vị, đỗ đạt"
-msgstr ""
+msgstr "Degrees and titles"
 
 #: src/lib/timeline/eras.ts
 msgid "Học, làm việc và kết nối trực tuyến"
@@ -14150,6 +14148,7 @@ msgstr "Cancel"
 #: src/components/ApiTokenPanels.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/QuickAddSheet.tsx
+#: src/components/QuickAddSheet.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/view-edit-actions.tsx
 #: src/features/community-tree/AccountPanel.tsx
@@ -14200,7 +14199,7 @@ msgstr ""
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Hy sinh trong chiến đấu"
-msgstr ""
+msgstr "Fallen in combat"
 
 #: src/pages/clan/Import.tsx
 msgid "ID | Họ tên | Giới tính | Năm sinh | Năm mất | ID Cha | ID Mẹ | ID Vợ/Chồng | Thuỷ tổ | Chi | Ghi chú"
@@ -15092,6 +15091,7 @@ msgid "Không đóng được"
 msgstr "Couldn't close"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
 msgid "Không dùng Can Chi nữa"
 msgstr "Stop using Can Chi"
 
@@ -15551,7 +15551,6 @@ msgstr ""
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -16001,6 +16000,7 @@ msgid "Ký tên"
 msgstr "Signature"
 
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
 msgid "Ký ức"
 msgstr "Memories"
 
@@ -16201,7 +16201,6 @@ msgstr "Festivals"
 msgid "Lễ, tết ngày này"
 msgstr "Festivals on this day"
 
-#: src/components/QuickAddSheet.tsx
 #: src/components/RelationshipGroup.tsx
 #: src/pages/clan/HeritageForm.tsx
 msgid "Lên"
@@ -16959,6 +16958,7 @@ msgstr ""
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/QuickAddSheet.tsx
+#: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/view-edit-actions.tsx
@@ -16989,12 +16989,6 @@ msgstr ""
 msgid "Lưu"
 msgstr "Save"
 
-#. placeholder {0}: rows.filter((r) => r.name.trim()).length
-#: src/components/QuickAddSheet.tsx
-msgid "Lưu {0} người"
-msgstr "Save {0} people"
-
-#: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
 msgid "Lưu & thêm người nữa"
 msgstr "Save & add another"
@@ -17345,7 +17339,7 @@ msgstr ""
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Mất tích"
-msgstr ""
+msgstr "Missing"
 
 #: src/pages/clan/DataCheck.tsx
 msgid "Mất trước khi sinh"
@@ -17453,10 +17447,6 @@ msgstr ""
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Máy tính:"
 msgstr "Computer:"
-
-#: src/components/QuickAddSheet.tsx
-msgid "mẹ"
-msgstr "mother"
 
 #: src/components/PersonRelationsFields.tsx
 #: src/components/QuickAddSheet.tsx
@@ -18509,6 +18499,8 @@ msgid "Nam"
 msgstr "Male"
 
 #: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/ui/date-picker.tsx
@@ -18585,8 +18577,6 @@ msgstr "year of death"
 #: src/components/community/MemoryForm.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/PersonFormFields.tsx
@@ -18621,8 +18611,6 @@ msgstr "year of birth"
 #: src/components/community/MemoryForm.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/components/QuickDateFixSheet.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/PersonFormFields.tsx
@@ -18871,6 +18859,8 @@ msgstr ""
 msgid "ngày"
 msgstr "days"
 
+#: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/TetCountdown.tsx
@@ -19182,7 +19172,7 @@ msgstr "Occupation & other events"
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Nghề nghiệp, chức vụ"
-msgstr ""
+msgstr "Occupation and position"
 
 #: src/lib/navModel.tsx
 msgid "Nghe những câu chuyện ngắn về gia phả."
@@ -19960,6 +19950,10 @@ msgstr "Import GEDCOM"
 msgid "Nhập họ hoặc quê"
 msgstr "Enter a family name or hometown"
 
+#: src/components/QuickAddSheet.tsx
+msgid "Nhập họ tên"
+msgstr "Enter full name"
+
 #: src/pages/ResetPassword.tsx
 msgid "Nhập lại mật khẩu"
 msgstr "Confirm password"
@@ -20048,10 +20042,6 @@ msgstr "Regent"
 #: src/pages/clan/TimelineList.tsx
 msgid "Nhiều mốc nhất"
 msgstr "Most milestones"
-
-#: src/components/QuickAddSheet.tsx
-msgid "Nhiều người"
-msgstr "Several people"
 
 #: src/components/tree/ExportBookButton.tsx
 msgid "Nhiều người mỗi trang"
@@ -20874,6 +20864,7 @@ msgstr "Via link"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/site/SitePerson.tsx
@@ -21660,6 +21651,7 @@ msgstr "Maximum people in the tree: {0}"
 msgid "Số nhà, thôn / xóm"
 msgstr "House number, hamlet / neighbourhood"
 
+#: src/components/PersonAddressCard.tsx
 #: src/components/PersonAddressCard.tsx
 #: src/pages/clan/People.tsx
 msgid "Số nhà, thôn / xóm (tuỳ chọn)"
@@ -22739,6 +22731,10 @@ msgstr "Tree name"
 msgid "Tên cây không được để trống"
 msgstr "The tree name can't be empty"
 
+#: src/components/QuickAddSheet.tsx
+msgid "Tên cha"
+msgstr "Father's name"
+
 #: src/pages/clan/Branches.tsx
 msgid "Tên chi"
 msgstr "Branch name"
@@ -22848,6 +22844,10 @@ msgstr "Birth name, avoided in speech after death"
 #: src/features/community-tree/api.ts
 msgid "Tên không hợp lệ (không chứa liên kết, không giả danh người điều hành)."
 msgstr "Names cannot contain links or impersonate moderators."
+
+#: src/components/QuickAddSheet.tsx
+msgid "Tên mẹ"
+msgstr "Mother's name"
 
 #: src/pages/clan/Members.tsx
 msgid "Tên này là tên tài khoản của người ấy, hiện ở mọi dòng họ họ tham gia."
@@ -23018,6 +23018,8 @@ msgstr "Join the clan"
 msgid "Thân mật"
 msgstr "Warm"
 
+#: src/components/CalendarDateInput.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/ui/date-picker.tsx
@@ -23408,10 +23410,6 @@ msgstr "Add section"
 #: src/components/QuickAddSheet.tsx
 msgid "Thêm đời trên"
 msgstr "Add an earlier generation"
-
-#: src/components/QuickAddSheet.tsx
-msgid "Thêm dòng"
-msgstr "Add row"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Thêm dòng họ của bạn vào cây chung."
@@ -23951,6 +23949,7 @@ msgstr "The Đổi Mới era"
 
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/PersonDetail.tsx
 msgid "Thời gian"
 msgstr "Time"
 
@@ -24386,10 +24385,6 @@ msgstr "Try another keyword or clear the filter in Options."
 #: src/pages/Podcast.tsx
 msgid "Thử từ khoá khác."
 msgstr "Try another keyword."
-
-#: src/components/QuickAddSheet.tsx
-msgid "Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùng ↑ ↓ để đổi thứ tự."
-msgstr "Entry order = birth order. Press Enter to add a new row. Use ↑ ↓ to reorder."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Thứ tự nhỏ hơn sẽ xuất hiện trước. Bạn có thể giữ hình ở trạng thái ẩn khi chưa đủ hai ảnh."
@@ -25428,6 +25423,8 @@ msgstr "Good news"
 msgid "Tỉnh / Thành"
 msgstr "Province / City"
 
+#: src/components/AddressPicker.tsx
+#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 msgid "Tỉnh / Thành phố"
 msgstr "Province / City"
@@ -27054,7 +27051,7 @@ msgstr "e.g. Bachelor of Education, Studied classical Chinese"
 
 #: src/components/PersonFormFields.tsx
 msgid "Vd: Cử nhân, Tiến sĩ, Hương cống"
-msgstr ""
+msgstr "E.g. Bachelor, Doctorate, Provincial graduate"
 
 #: src/features/community-tree/MergePanel.tsx
 msgid "Vd: Cùng cha là Nguyễn Văn A, cùng năm sinh 1930"
@@ -27184,7 +27181,6 @@ msgstr "E.g. Nguyễn Thị B"
 
 #: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
-#: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddParent.tsx
 msgid "Vd: Nguyễn Văn A"
 msgstr "E.g. Nguyễn Văn A"
@@ -27193,7 +27189,6 @@ msgstr "E.g. Nguyễn Văn A"
 msgid "Vd: Nguyễn Văn An"
 msgstr "E.g., Nguyễn Văn An"
 
-#: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddChild.tsx
 msgid "Vd: Nguyễn Văn C"
 msgstr "E.g. Nguyễn Văn C"
@@ -27232,6 +27227,7 @@ msgid "Vd: Phật giáo, Công giáo, Thờ cúng tổ tiên"
 msgstr "e.g. Buddhism, Catholicism, Ancestor worship"
 
 #: src/components/PersonAddressCard.tsx
+#: src/components/PersonAddressCard.tsx
 msgid "vd: số 12, ngõ 5, thôn Đông"
 msgstr "e.g. No. 12, Alley 5, Đông hamlet"
 
@@ -27249,7 +27245,7 @@ msgstr "e.g. Cao clan tower, Bình An memorial garden"
 
 #: src/components/PersonFormFields.tsx
 msgid "Vd: Thầy giáo, Lý trưởng, Truy phong Tòng ngũ phẩm"
-msgstr ""
+msgstr "E.g. Teacher, village chief, posthumous fifth rank"
 
 #: src/features/community-tree/PersonComments.tsx
 msgid "Vd: Theo bia mộ ở nghĩa trang làng, cụ mất năm 1970"
@@ -27270,11 +27266,6 @@ msgstr "e.g. carpenter, village teacher"
 #: src/pages/clan/HeritageForm.tsx
 msgid "vd: thôn …, xã …"
 msgstr "e.g. … hamlet, … commune"
-
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
-msgid "Vd: Trần Thị B"
-msgstr "E.g. Trần Thị B"
 
 #: src/pages/clan/HeritageForm.tsx
 msgid "vd: Từ đường họ Nguyễn"
@@ -27768,6 +27759,8 @@ msgstr "Swipe with 1 finger to rotate"
 msgid "Xã"
 msgstr "Commune"
 
+#: src/components/AddressPicker.tsx
+#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Xã / Phường"
@@ -28666,6 +28659,10 @@ msgstr "Delete {0}?"
 msgid "Xoá {label}"
 msgstr "Clear {label}"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Xoá {name}"
+msgstr "Clear {name}"
+
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
 #: src/components/HeritagePhotosSection.tsx
@@ -28709,10 +28706,6 @@ msgstr "Delete to retry"
 #: src/pages/clan/HeritageForm.tsx
 msgid "Xoá đoạn"
 msgstr "Delete section"
-
-#: src/components/QuickAddSheet.tsx
-msgid "Xoá dòng"
-msgstr "Delete row"
 
 #. placeholder {0}: i.title
 #: src/pages/clan/TimelineList.tsx
@@ -28758,6 +28751,7 @@ msgstr "Delete milestone"
 msgid "Xoá mục di sản này?"
 msgstr "Delete this heritage entry?"
 
+#: src/components/CalendarDateInput.tsx
 #: src/components/ui/date-picker.tsx
 msgid "Xoá ngày"
 msgstr "Clear date"
@@ -28990,7 +28984,6 @@ msgstr "Forms of address by region"
 msgid "Xưng hô theo miền"
 msgstr ""
 
-#: src/components/QuickAddSheet.tsx
 #: src/components/RelationshipGroup.tsx
 #: src/pages/clan/HeritageForm.tsx
 msgid "Xuống"

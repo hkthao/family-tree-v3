@@ -10,6 +10,7 @@ import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { GenderRadioGroup } from "@/components/GenderRadioGroup";
 import { FormGroup } from "@/components/FormGroup";
 import {
+  IconBellOff,
   IconBook,
   IconBriefcase,
   IconFlame,
@@ -19,6 +20,7 @@ import {
   IconMapPin,
   IconPencil,
   IconSeal,
+  IconTree,
   IconUser,
 } from "@/components/icons";
 import { PersonAddressCard } from "@/components/PersonAddressCard";
@@ -234,7 +236,7 @@ export function PersonFormFields({
   fixedRoot?: boolean;
   /** Mở sẵn card "Chi tiết bổ sung" (đã có dữ liệu). */
   detailsOpen: boolean;
-  /** Đặt đầu card "Thông tin chính" (ảnh đại diện — chỉ form Sửa). */
+  /** Đặt trên đầu form, trước card "Thông tin chính" (ảnh đại diện — chỉ form Sửa). */
   photoSlot?: React.ReactNode;
   /** Đặt cuối card "Chi tiết bổ sung" (dòng thời gian — chỉ dòng họ lịch sử). */
   timelineSlot?: React.ReactNode;
@@ -246,16 +248,15 @@ export function PersonFormFields({
   const edit = mode === "edit";
   return (
     <>
+      {photoSlot}
       <FormGroup
         plain
         step={1}
         title={t`Thông tin chính`}
         desc={t`Chỉ cần họ tên là lưu được; các nhóm bên dưới điền sau cũng được.`}
       >
-        {/* Ảnh, họ tên, giới tính: mỗi thông tin một dòng. */}
-        <div className="space-y-5">
-          {photoSlot}
-          <div className="space-y-5">
+        {/* Cả nhóm nằm trong một thẻ, mỗi thông tin một hàng ngăn nhau bằng đường kẻ. */}
+        <div className="merged-card">
             <FormSection>
               <TextField
                 label={t`Họ và tên`}
@@ -277,8 +278,13 @@ export function PersonFormFields({
               value={v.gender}
               onChange={(gender) => onChange({ gender })}
             />
-          </div>
-        </div>
+
+        {edit && (
+          <BirthOrderPicker
+            value={v.birthOrder}
+            onChange={(birthOrder) => onChange({ birthOrder })}
+          />
+        )}
 
         <CalendarDateInput
           label={t`Ngày sinh`}
@@ -293,6 +299,7 @@ export function PersonFormFields({
         <FormSection>
           <CheckRow
             label={t`Đã mất`}
+            icon={<IconGrave />}
             checked={!v.isLiving}
             onChange={(e) =>
               // Bỏ tích "Đã mất" thì xoá ngày mất, nơi an táng, tuổi thọ đã gõ, để người còn sống không mang thông tin mất.
@@ -385,13 +392,15 @@ export function PersonFormFields({
           />
           <CheckRow
             data-testid="person-is-root-checkbox"
+            icon={<IconTree />}
             label={t`Thuỷ tổ`}
-            note={t`Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập.`}
+            note={t`Gốc của dòng họ (đời 1)`}
             checked={v.isRoot}
             disabled={fixedRoot}
             onChange={(e) => onChange({ isRoot: e.target.checked })}
           />
         </FormSection>
+        </div>
       </FormGroup>
 
       <FormGroup
@@ -462,14 +471,10 @@ export function PersonFormFields({
 
         {edit && (
           <>
-            <BirthOrderPicker
-              value={v.birthOrder}
-              onChange={(birthOrder) => onChange({ birthOrder })}
-            />
-
             <FormSection>
               <CheckRow
                 label={t`Loại khỏi "Việc cần làm"`}
+                icon={<IconBellOff />}
                 note={
                   <Trans>
                     Bật khi thông tin thiếu là <em>cố ý</em> hoặc không thể bổ
@@ -484,20 +489,25 @@ export function PersonFormFields({
           </>
         )}
 
-        <div className="space-y-1.5">
-          <Label htmlFor="bio">{t`Tiểu sử`}</Label>
+        {/* Một thẻ: nhãn có icon nằm trong thẻ, thanh công cụ, ô soạn, rồi số chữ. */}
+        <div className="bio-card">
+          <Label htmlFor="bio" className="bio-card-label">
+            <IconBook />
+            {t`Tiểu sử`}
+          </Label>
           <Suspense
-            fallback={<p className="text-sm text-muted-foreground">…</p>}
+            fallback={<p className="px-3.5 pb-2 text-sm text-muted-foreground">…</p>}
           >
             <MarkdownEditor
+              textareaId="bio"
               value={v.bio}
               onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
-              height={380}
+              height={300}
               preview="edit"
               placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
             />
           </Suspense>
-          <p className="text-xs text-muted-foreground">{v.bio.length}/5000</p>
+          <p className="px-3.5 py-2 text-right text-[13px] text-muted-foreground">{v.bio.length}/5000</p>
         </div>
 
         {timelineSlot}
@@ -603,6 +613,7 @@ export function PersonCoreFields({
       <FormSection>
         <CheckRow
           label={t`Đã mất`}
+          icon={<IconGrave />}
           checked={!v.isLiving}
           onChange={(e) => {
             const deceased = e.target.checked;

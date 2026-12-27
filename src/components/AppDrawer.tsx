@@ -223,12 +223,12 @@ export function AppDrawer({ open, onClose }: Props) {
                   </button>
                 )}
                 {open && (
-                  <ul className="overflow-hidden rounded-[14px] bg-card">
+                  <ul className="apple-lines overflow-hidden rounded-[14px] bg-card">
                     {section.items.map((item) => (
                       <li
                         key={item.to}
                         // Đường kẻ bắt đầu từ cột chữ, bỏ qua icon (kiểu Cài đặt của iPhone).
-                        className="relative [&+li]:before:absolute [&+li]:before:left-[43px] [&+li]:before:right-0 [&+li]:before:top-0 [&+li]:before:border-t-[0.5px] [&+li]:before:border-[color:var(--ke)] [&+li]:before:content-['']"
+                        className="relative [&+li]:before:absolute [&+li]:before:left-[43px] [&+li]:before:right-3.5 [&+li]:before:top-0 [&+li]:before:border-t-[0.5px] [&+li]:before:border-[color:var(--ke)] [&+li]:before:content-['']"
                       >
                         <NavLink
                           to={item.to}
