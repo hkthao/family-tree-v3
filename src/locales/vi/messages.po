@@ -3340,10 +3340,6 @@ msgstr "Bạn có chắc muốn xoá vĩnh viễn {0}?"
 msgid "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
 msgstr "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
 
-#: src/components/PageGuide.tsx
-msgid "Bạn có thể bấm dấu trừ ở góc trên bên phải cột “Hướng dẫn” để thu gọn. Bấm “Xem hướng dẫn” để mở lại."
-msgstr "Bạn có thể bấm dấu trừ ở góc trên bên phải cột “Hướng dẫn” để thu gọn. Bấm “Xem hướng dẫn” để mở lại."
-
 #: src/lib/tipCatalogue.ts
 msgid "Bạn có thể tắt linh vật ở /account — chúng tôi sẽ ngừng nhắc."
 msgstr "Bạn có thể tắt linh vật ở /account — chúng tôi sẽ ngừng nhắc."
@@ -4259,6 +4255,7 @@ msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một co
 msgstr "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
 
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Các mục trong trang"
 msgstr "Các mục trong trang"
 
@@ -25780,6 +25777,7 @@ msgid "Trang này đưa bạn đến phần phù hợp với việc bạn muốn
 msgstr "Trang này đưa bạn đến phần phù hợp với việc bạn muốn làm trong Đại gia phả."
 
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Trang này dùng để làm gì?"
 msgstr "Trang này dùng để làm gì?"
 
@@ -28400,6 +28398,7 @@ msgstr "Xem và khám phá cây các đời."
 
 #. placeholder {0}: formatDuration(tutorial.duration)
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Xem video hướng dẫn {0}"
 msgstr "Xem video hướng dẫn {0}"
 

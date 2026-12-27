@@ -982,6 +982,14 @@ export function IconMenu(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function IconChevronsRight(p: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
+      <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />
+    </svg>
+  );
+}
+
 export function IconChevronRight(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>

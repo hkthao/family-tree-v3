@@ -3340,10 +3340,6 @@ msgstr "Are you sure you want to permanently delete {0}?"
 msgid "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
 msgstr "You have platform admin rights: adjust user/clan limits, lock accounts, assign roles."
 
-#: src/components/PageGuide.tsx
-msgid "Bạn có thể bấm dấu trừ ở góc trên bên phải cột “Hướng dẫn” để thu gọn. Bấm “Xem hướng dẫn” để mở lại."
-msgstr ""
-
 #: src/lib/tipCatalogue.ts
 msgid "Bạn có thể tắt linh vật ở /account — chúng tôi sẽ ngừng nhắc."
 msgstr "You can turn the mascot off at /account — we'll stop the reminders."
@@ -4259,6 +4255,7 @@ msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một co
 msgstr "The clan’s milestones on a vertical axis, each with a year seal — in the same style as the timeline on the share page."
 
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Các mục trong trang"
 msgstr ""
 
@@ -25780,6 +25777,7 @@ msgid "Trang này đưa bạn đến phần phù hợp với việc bạn muốn
 msgstr ""
 
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Trang này dùng để làm gì?"
 msgstr ""
 
@@ -28400,6 +28398,7 @@ msgstr "View and explore the tree across generations."
 
 #. placeholder {0}: formatDuration(tutorial.duration)
 #: src/components/PageGuide.tsx
+#: src/components/PageGuideColumn.tsx
 msgid "Xem video hướng dẫn {0}"
 msgstr ""
 

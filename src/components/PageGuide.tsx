@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { GuideLink } from "@/components/GuideLink";
+import { GuideText } from "@/components/GuideText";
+import { PageGuideColumn } from "@/components/PageGuideColumn";
 import { t } from "@lingui/core/macro";
 import { useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 
 import { VideoModal } from "@/components/HelpVideoButton";
-import { IconChevronDown, IconHelp } from "@/components/icons";
+import { IconChevronDown, IconChevronsRight, IconHelp } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { track } from "@/lib/analytics";
@@ -28,16 +30,6 @@ type GuideSection = { id: string; label: string };
 const SINGLE_SECTION = [{ id: "main", label: "" }];
 
 const CLOSED_KEY = "family-tree:page-guide-side-closed";
-
-function GuideText({ text }: { text: string }) {
-  return text.split(/(“[^”]+”)/u).map((part, index) =>
-    index % 2 === 0 ? part : (
-      <strong key={index} className="rounded bg-muted px-0.5 font-bold text-foreground">
-        {part}
-      </strong>
-    ),
-  );
-}
 
 /** Màn rộng: cột hướng dẫn mở sẵn, trừ khi người dùng đã thu gọn. */
 function readClosed() {
@@ -112,54 +104,53 @@ export function PageGuide({
         </button>
       )}
       {column && closed && (
-        <button
-          type="button"
-          onClick={() => toggleColumn(false)}
-          data-home-side="closed"
-          aria-label={t`Mở cột hướng dẫn`}
-          title={t`Mở cột hướng dẫn`}
-          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center gap-3 border-l bg-background text-muted-foreground hover:bg-muted/50 hover:text-primary"
+        <div
+          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center py-2 before:!hidden"
         >
-          <span
-            className="flex h-[65px] w-full shrink-0 items-center justify-center border-b"
-            aria-hidden="true"
+          <button
+            type="button"
+            onClick={() => toggleColumn(false)}
+            data-home-side="closed"
+            aria-label={t`Mở cột hướng dẫn`}
+            title={t`Mở cột hướng dẫn`}
+            className="flex w-11 flex-col items-center gap-2.5 rounded-full border bg-card pb-4 pt-3 text-primary hover:bg-soft"
           >
-            <IconHelp className="h-5 w-5" />
-          </span>
-          <span className="whitespace-nowrap text-base font-semibold [writing-mode:vertical-rl]">{t`Hướng dẫn`}</span>
-        </button>
+            <IconHelp className="size-[22px]" />
+            <span className="whitespace-nowrap text-sm font-semibold [writing-mode:vertical-rl]">{t`Hướng dẫn`}</span>
+          </button>
+        </div>
       )}
       {column && !closed && (
         <aside
           data-home-side="open"
           aria-label={t`Hướng dẫn`}
-          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col border-l bg-background text-left text-base leading-normal text-foreground"
+          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] p-2 text-left text-base leading-normal text-foreground before:!hidden"
         >
-          <header className="flex h-[65px] shrink-0 items-center justify-between border-b px-4">
-            <h2 className="text-lg font-semibold">{t`Hướng dẫn`}</h2>
-            <button
-              type="button"
-              onClick={() => toggleColumn(true)}
-              aria-label={t`Thu gọn cột hướng dẫn`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
-            >
-              <span aria-hidden="true">–</span>
-            </button>
-          </header>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <GuideContents
-              key={`${page}:${tab}`}
-              page={page}
-              tab={tab}
-              tabs={tabs}
-              options={options}
-              routeVideo={videoIdForRoute(pathname)}
-              related={related}
-              onConnectionHelp={onConnectionHelp}
-              pinned
-              onRead={() => {}}
-              onVideo={setVideo}
-            />
+          <div className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border-[0.5px] bg-[color-mix(in_srgb,hsl(var(--card))_55%,hsl(var(--background)))] shadow-[0_8px_24px_rgba(41,32,25,.10)]">
+            <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
+              <h2 className="flex-1 text-[22px] font-bold leading-tight">{t`Hướng dẫn`}</h2>
+              <button
+                type="button"
+                onClick={() => toggleColumn(true)}
+                aria-label={t`Thu gọn cột hướng dẫn`}
+                className="inline-flex size-11 items-center justify-center rounded-full bg-card hover:bg-soft"
+              >
+                <IconChevronsRight className="size-5" />
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <PageGuideColumn
+                key={`${page}:${tab}`}
+                page={page}
+                tab={tab}
+                tabs={tabs}
+                options={options}
+                routeVideo={videoIdForRoute(pathname)}
+                related={related}
+                onConnectionHelp={onConnectionHelp}
+                onVideo={setVideo}
+              />
+            </div>
           </div>
         </aside>
       )}
@@ -211,7 +202,6 @@ function GuideContents({
   tabs,
   options,
   routeVideo,
-  pinned = false,
   onConnectionHelp,
   related,
   onRead,
@@ -222,7 +212,6 @@ function GuideContents({
   tabs: readonly GuideSection[];
   options: GuideOptions;
   routeVideo: string | null;
-  pinned?: boolean;
   onConnectionHelp?: () => void;
   related?: ReactNode;
   onRead: () => void;
@@ -240,7 +229,7 @@ function GuideContents({
       : picked;
 
   return (
-    <div className={`pb-6 leading-relaxed ${pinned ? "space-y-4 text-base" : "space-y-5 text-lg"}`}>
+    <div className="space-y-5 pb-6 text-lg leading-relaxed">
       <section>
         <h3 className="mb-2 font-semibold">{t`Trang này dùng để làm gì?`}</h3>
         <p><GuideText text={pageGuideIntro(page, options)} /></p>
@@ -349,9 +338,7 @@ function GuideContents({
         }} />
       )}
       <p>
-        <GuideText text={pinned
-          ? t`Bạn có thể bấm dấu trừ ở góc trên bên phải cột “Hướng dẫn” để thu gọn. Bấm “Xem hướng dẫn” để mở lại.`
-          : t`Khi đọc xong, bạn bấm dấu X ở góc trên bên phải khung “Hướng dẫn” để quay lại trang. Trên máy tính, bạn cũng có thể bấm phím Esc.`} />
+        <GuideText text={t`Khi đọc xong, bạn bấm dấu X ở góc trên bên phải khung “Hướng dẫn” để quay lại trang. Trên máy tính, bạn cũng có thể bấm phím Esc.`} />
       </p>
     </div>
   );
