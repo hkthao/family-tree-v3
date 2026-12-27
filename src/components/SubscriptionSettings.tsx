@@ -128,6 +128,11 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
     onSuccess: async (_data, enabled) => {
       toast.success(enabled ? t`Đã bật theo dõi` : t`Đã tạm tắt theo dõi`);
       // Chờ tải lại xong mới mở nút Lưu, kẻo lưu đè bằng trạng thái bật / tắt cũ.
+      // Ghi trạng thái mới vào bộ đệm trước: tải lại có lỗi thì nút Lưu vẫn không dùng giá trị cũ.
+      qc.setQueryData<{ id: string; is_enabled: boolean }[]>(
+        queryKeys.subscriptions(clanId, userId),
+        (old) => old?.map((s) => (s.id === current?.id ? { ...s, is_enabled: enabled } : s)),
+      );
       await qc.invalidateQueries({
         queryKey: queryKeys.subscriptions(clanId, userId),
       });

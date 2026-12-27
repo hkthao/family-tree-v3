@@ -40,6 +40,7 @@ import {
   IconSliders,
   IconTree,
   IconMoon,
+  IconClock,
 } from "@/components/icons";
 import { ClanStatsPanel } from "@/components/ClanStatsPanel";
 import {
@@ -434,46 +435,6 @@ export default function Dashboard() {
       {/* Ba việc hay dùng (gửi link, mời góp ảnh, mời thành viên) đứng đầu trang. */}
       {!loadingTree && shortcuts}
 
-      {!loadingTree && showWelcome && (
-        <section
-          aria-label={t`Chào mừng`}
-          className="space-y-3 rounded-[18px] bg-card p-3.5"
-        >
-          <div>
-            <p className="font-semibold">
-              <Trans>Chào mừng bạn đến với dòng họ {clan.name}! 🎉</Trans>
-            </p>
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-                <Trans>
-                  <Trans>
-                    Hai bước để cùng vun đắp gia phả: cho biết bạn là ai trong
-                    cây, rồi bổ sung người thân của mình.
-                  </Trans>
-                </Trans>
-              </Trans>
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button asChild size="sm">
-              <Link
-                to={`/clans/${clan.id}/tree?view=lineage`}
-                onClick={() => {
-                  track("onboarding_lineage_click");
-                  dismissWelcome();
-                }}
-              >
-                <IconTree className="h-4 w-4 mr-1.5" />
-                {t`Tôi là ai trong cây?`}
-              </Link>
-            </Button>
-            <Button variant="outline" size="sm" onClick={dismissWelcome}>
-              {t`Để sau`}
-            </Button>
-          </div>
-        </section>
-      )}
-
       {/* Tư liệu dòng họ đứng đầu, rồi Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
         <OverviewGroup title={t`Tư liệu dòng họ`} columns>
@@ -580,6 +541,41 @@ export default function Dashboard() {
           />
         </TrackedCard>
       )}
+      {showWelcome && !!tree?.persons.length && (
+        <section
+          aria-label={t`Chào mừng`}
+          className="space-y-3 rounded-[18px] bg-card p-3.5"
+        >
+          <div>
+            <p className="font-semibold">
+              <Trans>Chào mừng bạn đến với dòng họ {clan.name}!</Trans>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              <Trans>Hai bước để cùng vun đắp gia phả: cho biết bạn là ai trong
+                    cây, rồi bổ sung người thân của mình.</Trans>
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button asChild size="sm" className="flex-1 whitespace-nowrap px-2 sm:flex-none sm:px-4">
+              <Link
+                to={`/clans/${clan.id}/tree?view=lineage`}
+                onClick={() => {
+                  track("onboarding_lineage_click");
+                  dismissWelcome();
+                }}
+              >
+                <IconTree className="h-4 w-4 mr-1.5" />
+                {t`Tôi là ai trong cây?`}
+              </Link>
+            </Button>
+            <Button variant="outline" size="sm" className="shrink-0 px-3" onClick={dismissWelcome}>
+              <IconClock className="h-4 w-4 mr-1.5" />
+              {t`Để sau`}
+            </Button>
+          </div>
+        </section>
+      )}
+
       {loadingTree && <OverviewLoading />}
       {!tree && treeError && (
         <StateCard

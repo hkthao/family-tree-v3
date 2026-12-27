@@ -5003,8 +5003,8 @@ msgstr "Welcome"
 
 #. placeholder {0}: clan.name
 #: src/pages/clan/Dashboard.tsx
-msgid "Chào mừng bạn đến với dòng họ {0}! 🎉"
-msgstr "Welcome to the {0} clan! 🎉"
+msgid "Chào mừng bạn đến với dòng họ {0}!"
+msgstr "Welcome to the {0} family!"
 
 #: src/features/community-tree/LinkProposalsList.tsx
 msgid "Chấp nhận"
