@@ -53,16 +53,13 @@ export function QuizHomeCard({ clanId, clanName, userId, disabled, sideColumn }:
         </>
       }
     >
-      <div className="flex items-center gap-3">
-        <p className="min-w-0 flex-1 text-base font-medium">
-          {!playable
-            ? t`Bổ sung quan hệ, ngày giỗ, mộ phần để mở đố vui cho cả họ.`
-            : played
-              ? t`Đố vui tuần này: đúng ${result.correct}/${result.total}, ${result.score} điểm`
-              : t`Bạn biết gì về dòng họ của mình? Chơi vài câu cho vui nhé!`}
-        </p>
-        <img src="/mascot/dragon.svg" alt="" className="h-auto w-16 shrink-0" />
-      </div>
+      <p className="text-base font-medium">
+        {!playable
+          ? t`Bổ sung quan hệ, ngày giỗ, mộ phần để mở đố vui cho cả họ.`
+          : played
+            ? t`Đố vui tuần này: đúng ${result.correct}/${result.total}, ${result.score} điểm`
+            : t`Bạn biết gì về dòng họ của mình? Chơi vài câu cho vui nhé!`}
+      </p>
     </SectionCard>
   );
 }

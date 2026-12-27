@@ -437,7 +437,9 @@ export default function Dashboard() {
 
       {/* Tư liệu dòng họ đứng đầu, rồi Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
-        <OverviewGroup title={t`Tư liệu dòng họ`} columns>
+        <OverviewGroup title={t`Tư liệu dòng họ`} split>
+          {/* Máy tính: hai cột độc lập để mục đang mở không chiếm cả hàng; điện thoại: một cột. */}
+          <div className="overview-col">
           {show("stats") &&
             (() => {
               const useStatsRpc = isMember && stats && stats.total_persons > 0;
@@ -519,16 +521,19 @@ export default function Dashboard() {
                 </TrackedCard>
               );
             })()}
-          {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
           {isMember && show("timeline") && (
             <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
           )}
+          </div>
+          <div className="overview-col">
+          {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
           {isMember &&
             userId &&
             show("photos") &&
             isFeatureEnabled(clan.disabled_features, "mosaic") && (
               <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
             )}
+          </div>
         </OverviewGroup>
       )}
       {showQuick && (

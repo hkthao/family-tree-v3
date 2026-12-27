@@ -3449,10 +3449,6 @@ msgstr "Bản đồ thu nhỏ: bấm hoặc kéo để di chuyển trên cây"
 msgid "Bản đồ Việt Nam theo tỉnh"
 msgstr "Bản đồ Việt Nam theo tỉnh"
 
-#: src/pages/clan/Tree.tsx
-msgid "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
-msgstr "Bản đồ Việt Nam tô theo số con cháu từng tỉnh. Cần đã nhập “Nơi ở hiện tại” cho các thành viên; chưa có dữ liệu thì trang này không xuất hiện."
-
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 msgid "Bản dọc"
@@ -3825,7 +3821,7 @@ msgstr "Bị ẩn"
 msgid "Bị khoá"
 msgstr "Bị khoá"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Bìa và trang trí"
 msgstr "Bìa và trang trí"
 
@@ -4127,10 +4123,6 @@ msgstr "Cả dòng họ · trang chủ"
 msgid "Cả dòng họ {0}"
 msgstr "Cả dòng họ {0}"
 
-#: src/pages/clan/Tree.tsx
-msgid "Cả dòng họ liền một cột, mỗi người một dòng; chia trang A4 khi chọn in thành sách."
-msgstr "Cả dòng họ liền một cột, mỗi người một dòng; chia trang A4 khi chọn in thành sách."
-
 #: src/pages/clan/Inlaws.tsx
 msgid "Cả hai bên sẽ thấy liên kết trên card người. Có thể thu hồi sau."
 msgstr "Cả hai bên sẽ thấy liên kết trên card người. Có thể thu hồi sau."
@@ -4189,10 +4181,6 @@ msgstr "Cả nhà trở về quê hương sau nhiều năm xa cách."
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Cả phả đồ được co vừa một trang giấy khổ bạn chọn."
 msgstr "Cả phả đồ được co vừa một trang giấy khổ bạn chọn."
-
-#: src/pages/clan/Tree.tsx
-msgid "Cả sơ đồ liền trên một trang, khổ giấy tự tính theo cây — hợp để xem trên máy hoặc in khổ lớn."
-msgstr "Cả sơ đồ liền trên một trang, khổ giấy tự tính theo cây — hợp để xem trên máy hoặc in khổ lớn."
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Cả thu và chi"
@@ -4268,10 +4256,6 @@ msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng g
 #: src/pages/clan/Cemeteries.tsx
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
-
-#: src/pages/clan/Tree.tsx
-msgid "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
-msgstr "Các mốc của dòng họ xếp theo trục dọc, mỗi mốc một con dấu năm — cùng kiểu với dòng thời gian trên trang chia sẻ."
 
 #: src/components/PageGuide.tsx
 #: src/components/PageGuideColumn.tsx
@@ -4384,13 +4368,9 @@ msgstr "Cách thêm"
 msgid "Cách tính ngày giỗ"
 msgstr "Cách tính ngày giỗ"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Cách trình bày sơ đồ cây"
 msgstr "Cách trình bày sơ đồ cây"
-
-#: src/pages/clan/Tree.tsx
-msgid "Cách vẽ cây gia phả và chia trang để in."
-msgstr "Cách vẽ cây gia phả và chia trang để in."
 
 #: src/components/tree/TreeGuide.tsx
 #: src/components/tree/TreeGuide.tsx
@@ -6298,6 +6278,10 @@ msgstr "Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc 
 msgid "Chữ đỏ: người đã mất (tuổi thọ, ngày giỗ)"
 msgstr "Chữ đỏ: người đã mất (tuổi thọ, ngày giỗ)"
 
+#: src/components/tree/ExportBookButton.tsx
+msgid "Chữ hoành phi"
+msgstr "Chữ hoành phi"
+
 #: src/lib/timeline/eras.ts
 msgid "Chữ Nôm phát triển"
 msgstr "Chữ Nôm phát triển"
@@ -6317,11 +6301,6 @@ msgstr "Chú thích (tuỳ chọn)"
 #: src/components/ApiTokenPanels.tsx
 msgid "Chủ token"
 msgstr "Chủ token"
-
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
-msgid "Chữ trên hoành phi"
-msgstr "Chữ trên hoành phi"
 
 #: src/lib/queries/historical.ts
 msgid "Chúa"
@@ -6501,8 +6480,8 @@ msgid "Chưa có dữ liệu để xuất"
 msgstr "Chưa có dữ liệu để xuất"
 
 #: src/components/MapOverviewCard.tsx
-msgid "Chưa có dữ liệu khu vực. Nhập<0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
-msgstr "Chưa có dữ liệu khu vực. Nhập<0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
+msgid "Chưa có dữ liệu khu vực. Nhập <0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
+msgstr "Chưa có dữ liệu khu vực. Nhập <0>\"Nơi ở hiện tại\"</0> cho từng người trong Danh bạ (hoặc chọn Tỉnh / Xã cho mộ phần, di sản) để con cháu hiện lên bản đồ."
 
 #: src/components/calendar/DayCard.tsx
 msgid "Chưa có dữ liệu sự kiện"
@@ -8545,7 +8524,7 @@ msgstr "Đã tải lên — {0} KB."
 msgid "Đã tải PDF danh thiếp"
 msgstr "Đã tải PDF danh thiếp"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Đã tải sổ PDF"
 msgstr "Đã tải sổ PDF"
 
@@ -9839,6 +9818,10 @@ msgstr "Đang theo dõi"
 msgid "Đang theo dõi sự kiện dòng họ"
 msgstr "Đang theo dõi sự kiện dòng họ"
 
+#: src/components/tree/ExportBookButton.tsx
+msgid "Dạng thư mục."
+msgstr "Dạng thư mục."
+
 #: src/components/ClanPicker.tsx
 #: src/components/ClanSwitcher.tsx
 #: src/components/GlobalSearch.tsx
@@ -10238,10 +10221,6 @@ msgstr "Để sau"
 #: src/components/ContributeDialog.tsx
 msgid "Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab "
 msgstr "Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab "
-
-#: src/pages/clan/Tree.tsx
-msgid "Để trống là tên dòng họ. Tên dài nên gõ bản ngắn cho dễ đọc."
-msgstr "Để trống là tên dòng họ. Tên dài nên gõ bản ngắn cho dễ đọc."
 
 #: src/components/PersonFormFields.tsx
 msgid "Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị \"hưởng thọ\", dưới 60 là \"hưởng dương\"."
@@ -11099,10 +11078,10 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/site/SiteDrawer.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/components/Toast.tsx
+#: src/components/tree/ExportBookButton.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/site/SiteHonor.tsx
 #: src/pages/site/SiteNotices.tsx
@@ -11364,10 +11343,6 @@ msgstr "Dòng họ mới (30d)"
 #: src/pages/admin/Health.tsx
 msgid "Dòng họ mới (7d)"
 msgstr "Dòng họ mới (7d)"
-
-#: src/pages/clan/Tree.tsx
-msgid "Dòng họ nhỏ (ít người mỗi đời) chọn “Gọn” để thẻ to, nhiều đời vẫn đẹp trên một trang. Họ đông chọn mức cao để gói nhiều người/trang."
-msgstr "Dòng họ nhỏ (ít người mỗi đời) chọn “Gọn” để thẻ to, nhiều đời vẫn đẹp trên một trang. Họ đông chọn mức cao để gói nhiều người/trang."
 
 #: src/components/HistoricalKindCard.tsx
 msgid "Dòng họ thường"
@@ -11750,10 +11725,6 @@ msgstr "Đường trực hệ (chỉ xem)"
 #: src/lib/nextSteps.ts
 msgid "Đường về Thuỷ tổ của bạn"
 msgstr "Đường về Thuỷ tổ của bạn"
-
-#: src/pages/clan/Tree.tsx
-msgid "Đường viền trang trí quanh mọi trang."
-msgstr "Đường viền trang trí quanh mọi trang."
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Đường xuống con gái"
@@ -12889,7 +12860,7 @@ msgstr "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa r�
 msgid "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 msgstr "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Gọn — thẻ to, dễ đọc"
 msgstr "Gọn — thẻ to, dễ đọc"
 
@@ -13507,6 +13478,7 @@ msgid "Hình minh hoạ"
 msgstr "Hình minh hoạ"
 
 #: src/components/ClanThemeFields.tsx
+#: src/components/tree/ExportBookButton.tsx
 #: src/pages/admin/ThemeImages.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Hình nền"
@@ -13517,11 +13489,7 @@ msgstr "Hình nền"
 msgid "Hình nền cây"
 msgstr "Hình nền cây"
 
-#: src/pages/clan/Tree.tsx
-msgid "Hình nền mờ"
-msgstr "Hình nền mờ"
-
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Hình nền mờ của sổ"
 msgstr "Hình nền mờ của sổ"
 
@@ -13721,7 +13689,7 @@ msgstr "Họ tổ"
 msgid "Họ và tên"
 msgstr "Họ và tên"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Hoa dây (mặc định)"
 msgstr "Hoa dây (mặc định)"
 
@@ -13820,12 +13788,15 @@ msgstr "Hoàng hậu"
 msgid "Hoàng tộc"
 msgstr "Hoàng tộc"
 
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
+msgid "Hoành phi"
+msgstr "Hoành phi"
+
+#: src/components/tree/ExportBookButton.tsx
 msgid "Hoành phi trang bìa"
 msgstr "Hoành phi trang bìa"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Hoành phi, khung viền và hình nền của sổ."
 msgstr "Hoành phi, khung viền và hình nền của sổ."
 
@@ -13909,7 +13880,7 @@ msgstr "Hỏi ông bà"
 msgid "hỏi ông bà, cha mẹ"
 msgstr "hỏi ông bà, cha mẹ"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Hồi văn"
 msgstr "Hồi văn"
 
@@ -14226,10 +14197,6 @@ msgstr "ID | Họ tên | Giới tính | Năm sinh | Năm mất | ID Cha | ID M�
 msgid "Import gia phả lớn từ file .xlsx hoặc .csv."
 msgstr "Import gia phả lớn từ file .xlsx hoặc .csv."
 
-#: src/pages/clan/Tree.tsx
-msgid "In chìm, rất nhạt, dưới mọi trang của sổ."
-msgstr "In chìm, rất nhạt, dưới mọi trang của sổ."
-
 #: src/lib/nextSteps.ts
 msgid "In lên bia mộ, danh thiếp"
 msgstr "In lên bia mộ, danh thiếp"
@@ -14296,19 +14263,23 @@ msgstr "Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đ
 msgid "Kèm"
 msgstr "Kèm"
 
-#: src/pages/clan/Tree.tsx
-msgid "Kèm cả thành viên chưa gắn vào cây"
-msgstr "Kèm cả thành viên chưa gắn vào cây"
-
 #: src/components/ShareTreeButton.tsx
 msgid "Kèm mã QR để đăng vào nhóm gia đình"
 msgstr "Kèm mã QR để đăng vào nhóm gia đình"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
 msgstr "Kèm mục “Dâu / rể kết hôn vào họ”"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
+msgid "Kèm người chưa gắn vào cây"
+msgstr "Kèm người chưa gắn vào cây"
+
+#: src/components/tree/ExportBookButton.tsx
+msgid "Kèm sơ đồ cây gia phả"
+msgstr "Kèm sơ đồ cây gia phả"
+
+#: src/components/tree/ExportBookButton.tsx
 msgid "Kèm trang “Bản đồ dòng họ”"
 msgstr "Kèm trang “Bản đồ dòng họ”"
 
@@ -14320,15 +14291,11 @@ msgstr "Kèm trang “Biểu đồ quạt con cháu”"
 msgid "Kèm trang “Biểu đồ quạt tổ tiên”"
 msgstr "Kèm trang “Biểu đồ quạt tổ tiên”"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Kèm trang “Dòng thời gian”"
 msgstr "Kèm trang “Dòng thời gian”"
 
-#: src/pages/clan/Tree.tsx
-msgid "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
-msgstr "Kèm trang “Sơ đồ cây gia phả” (dạng thư mục)"
-
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Kèm trang “Số liệu dòng họ”"
 msgstr "Kèm trang “Số liệu dòng họ”"
 
@@ -14545,6 +14512,10 @@ msgstr "Khi ô tìm đang trống, bấm nút hai mũi tên xuống ở bên ph�
 msgid "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
 msgstr "Khi thêm từng người còn sống, hồ sơ chỉ hiển thị đầy đủ cho người tạo, người nhận hồ sơ và người điều hành."
 
+#: src/components/tree/ExportBookButton.tsx
+msgid "Khổ A4 (mặc định)"
+msgstr "Khổ A4 (mặc định)"
+
 #: src/components/community/InviteCardDialog.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 msgid "Khổ ảnh"
@@ -14743,8 +14714,8 @@ msgid "Không chọn được"
 msgstr "Không chọn được"
 
 #: src/components/PersonRoleSelect.tsx
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Không có"
 msgstr "Không có"
 
@@ -15815,7 +15786,7 @@ msgstr "Không xử lý được"
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
 #: src/components/GedcomButtons.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Không xuất được"
 msgstr "Không xuất được"
 
@@ -15868,8 +15839,7 @@ msgstr "Khung thẻ mặc định"
 msgid "Khung viền thẻ"
 msgstr "Khung viền thẻ"
 
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Khung viền trang"
 msgstr "Khung viền trang"
 
@@ -18239,10 +18209,6 @@ msgstr "Mọi thứ khác."
 msgid "Mọi tiến độ chấm điểm"
 msgstr "Mọi tiến độ chấm điểm"
 
-#: src/pages/clan/Tree.tsx
-msgid "Mọi trang khổ A4, để in thành sách (mặc định)"
-msgstr "Mọi trang khổ A4, để in thành sách (mặc định)"
-
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
@@ -18354,7 +18320,7 @@ msgstr "Một người vừa thuộc dòng họ này vừa thuộc dòng họ ki
 msgid "Một nguồn"
 msgstr "Một nguồn"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Một trang lớn chứa cả cây"
 msgstr "Một trang lớn chứa cả cây"
 
@@ -20069,7 +20035,7 @@ msgstr "Nhiều mốc nhất"
 msgid "Nhiều người"
 msgstr "Nhiều người"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Nhiều người mỗi trang"
 msgstr "Nhiều người mỗi trang"
 
@@ -20150,10 +20116,6 @@ msgstr "Những mục dùng hằng ngày."
 #: src/lib/timeline/eras.ts
 msgid "Những năm đấu tranh giành độc lập"
 msgstr "Những năm đấu tranh giành độc lập"
-
-#: src/pages/clan/Tree.tsx
-msgid "Những người chưa nối được tới Thuỷ tổ (chưa có cha mẹ trong cây) sẽ xếp rời ở cuối sơ đồ. Mặc định tắt cho cây gọn đẹp; danh bạ trong sổ vẫn có đủ mọi người."
-msgstr "Những người chưa nối được tới Thuỷ tổ (chưa có cha mẹ trong cây) sẽ xếp rời ở cuối sơ đồ. Mặc định tắt cho cây gọn đẹp; danh bạ trong sổ vẫn có đủ mọi người."
 
 #: src/components/TreeFolderView.tsx
 msgid "Những người này chưa có cha/mẹ trong gia phả nên chưa nối được vào nhánh nào."
@@ -20308,7 +20270,7 @@ msgstr "Nội dung tham khảo; phong tục có thể khác nhau theo vùng/gia 
 msgid "Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)"
 msgstr "Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Nội dung trong sổ"
 msgstr "Nội dung trong sổ"
 
@@ -21587,13 +21549,9 @@ msgstr "Số điện thoại / email người giữ phả"
 msgid "Số điện thoại, email"
 msgstr "Số điện thoại, email"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Sơ đồ cây"
 msgstr "Sơ đồ cây"
-
-#: src/pages/clan/Tree.tsx
-msgid "Sơ đồ được chia thành nhiều trang A4, đóng được thành sách."
-msgstr "Sơ đồ được chia thành nhiều trang A4, đóng được thành sách."
 
 #: src/components/ClanStatsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
@@ -21662,8 +21620,7 @@ msgstr "Số mảnh của bức (số ô ghép)"
 msgid "Số mảnh mỗi người được góp"
 msgstr "Số mảnh mỗi người được góp"
 
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Số người mỗi trang sơ đồ"
 msgstr "Số người mỗi trang sơ đồ"
 
@@ -21736,10 +21693,6 @@ msgstr "Sổ tay Văn hoá"
 #: src/lib/queries/clans.ts
 msgid "Số thành viên (nhiều → ít)"
 msgstr "Số thành viên (nhiều → ít)"
-
-#: src/pages/clan/Tree.tsx
-msgid "Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số người theo từng đời — giống phần Số liệu ở Tổng quan."
-msgstr "Số thành viên, số đời, tỉ lệ nam – nữ, còn sống – đã mất và số người theo từng đời — giống phần Số liệu ở Tổng quan."
 
 #: src/lib/clanHubs.ts
 msgid "Sổ thu chi minh bạch và bảng vàng ghi nhận công đức."
@@ -22245,8 +22198,8 @@ msgstr "Tải mã QR"
 msgid "Tải một tệp để in mã QR của những người đã chọn."
 msgstr "Tải một tệp để in mã QR của những người đã chọn."
 
+#: src/components/tree/ExportBookButton.tsx
 #: src/pages/clan/Relations.tsx
-#: src/pages/clan/Tree.tsx
 msgid "Tải PDF"
 msgstr "Tải PDF"
 
@@ -22819,10 +22772,6 @@ msgstr "Tên dòng họ"
 #: src/pages/clan/InlawsNew.tsx
 msgid "Tên dòng họ bên kia…"
 msgstr "Tên dòng họ bên kia…"
-
-#: src/pages/clan/Tree.tsx
-msgid "Tên dòng họ in uốn cong trên tấm hoành phi ở bìa."
-msgstr "Tên dòng họ in uốn cong trên tấm hoành phi ở bìa."
 
 #: src/pages/clan/Merge.tsx
 msgid "Tên gần giống"
@@ -23711,11 +23660,11 @@ msgstr "Theo cài đặt thiết bị / trình duyệt."
 msgid "theo cha/mẹ {n} (cộng 25 năm)"
 msgstr "theo cha/mẹ {n} (cộng 25 năm)"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Theo chi (đơn dựng)"
 msgstr "Theo chi (đơn dựng)"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Theo chi, trong chi theo đời"
 msgstr "Theo chi, trong chi theo đời"
 
@@ -23732,7 +23681,7 @@ msgstr "theo con {n} (trừ 25 năm)"
 msgid "Theo dõi"
 msgstr "Theo dõi"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Theo đời (hợp dựng)"
 msgstr "Theo đời (hợp dựng)"
 
@@ -23749,10 +23698,6 @@ msgstr "Theo dõi riêng theo chi"
 #: src/pages/clan/Events.tsx
 msgid "Theo dõi sự kiện"
 msgstr "Theo dõi sự kiện"
-
-#: src/pages/clan/Tree.tsx
-msgid "Theo đời: hết đời 1 sang đời 2, dễ nhận vai vế. Theo chi: đi hết một chi rồi sang chi khác, dễ nắm từng nhánh. Dòng họ lớn nên chọn kiểu kết hợp."
-msgstr "Theo đời: hết đời 1 sang đời 2, dễ nhận vai vế. Theo chi: đi hết một chi rồi sang chi khác, dễ nắm từng nhánh. Dòng họ lớn nên chọn kiểu kết hợp."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Theo khung chung"
@@ -24405,10 +24350,6 @@ msgstr "Thứ tự"
 msgid "Thứ tự {0}"
 msgstr "Thứ tự {0}"
 
-#: src/pages/clan/Tree.tsx
-msgid "Thứ tự danh bạ và các trang kèm thêm."
-msgstr "Thứ tự danh bạ và các trang kèm thêm."
-
 #: src/features/community-tree/ActivityFeed.tsx
 #: src/features/community-tree/ModQueueList.tsx
 #: src/features/community-tree/NotificationsList.tsx
@@ -24419,11 +24360,6 @@ msgstr "Thử từ khoá khác hoặc bỏ bộ lọc trong Tuỳ chọn."
 msgid "Thử từ khoá khác."
 msgstr "Thử từ khoá khác."
 
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
-msgid "Thứ tự liệt kê trong danh bạ"
-msgstr "Thứ tự liệt kê trong danh bạ"
-
 #: src/components/QuickAddSheet.tsx
 msgid "Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùng ↑ ↓ để đổi thứ tự."
 msgstr "Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùng ↑ ↓ để đổi thứ tự."
@@ -24431,6 +24367,10 @@ msgstr "Thứ tự nhập = thứ tự sinh. Enter để thêm dòng mới. Dùn
 #: src/lib/pageGuide/platform.ts
 msgid "Thứ tự nhỏ hơn sẽ xuất hiện trước. Bạn có thể giữ hình ở trạng thái ẩn khi chưa đủ hai ảnh."
 msgstr "Thứ tự nhỏ hơn sẽ xuất hiện trước. Bạn có thể giữ hình ở trạng thái ẩn khi chưa đủ hai ảnh."
+
+#: src/components/tree/ExportBookButton.tsx
+msgid "Thứ tự trong danh bạ"
+msgstr "Thứ tự trong danh bạ"
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Thứ tự trong năm"
@@ -25566,7 +25506,7 @@ msgstr "Toàn bộ {0} mốc của người này sẽ bị xoá."
 msgid "Toàn bộ mảnh trong bức sẽ bị xoá."
 msgstr "Toàn bộ mảnh trong bức sẽ bị xoá."
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 msgstr "Toàn bộ thông tin dòng họ thành một cuốn sổ PDF."
 
@@ -25610,7 +25550,7 @@ msgstr "Tôi · {0}"
 msgid "Tôi có giấy chứng tử, hoặc bố tôi kể lại…"
 msgstr "Tôi có giấy chứng tử, hoặc bố tôi kể lại…"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Tối đa — thẻ nhỏ, ít trang"
 msgstr "Tối đa — thẻ nhỏ, ít trang"
 
@@ -26147,7 +26087,7 @@ msgstr "Trang nhã (Playfair)"
 msgid "Trang sau"
 msgstr "Trang sau"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Trang sơ đồ cây"
 msgstr "Trang sơ đồ cây"
 
@@ -27448,7 +27388,7 @@ msgid "Ví dụ Quảng Nam"
 msgstr "Ví dụ Quảng Nam"
 
 #. placeholder {0}: clan.name
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Ví dụ: {0}"
 msgstr "Ví dụ: {0}"
 
@@ -27731,7 +27671,7 @@ msgstr "Vua"
 msgid "Vừa (20–49)"
 msgstr "Vừa (20–49)"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Vừa (mặc định)"
 msgstr "Vừa (mặc định)"
 
@@ -28616,10 +28556,6 @@ msgstr "Xem video: {0}"
 msgid "Xem việc"
 msgstr "Xem việc"
 
-#: src/pages/clan/Tree.tsx
-msgid "Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn."
-msgstr "Xếp theo đời của vợ/chồng trong họ. Dâu rể đã có tên kèm bên vợ/chồng ở phần Phả hệ, nên có thể bỏ chọn cho sổ gọn hơn."
-
 #: src/components/BranchesSection.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -28985,7 +28921,7 @@ msgstr "Xuất QR cá nhân"
 msgid "Xuất QR cá nhân hàng loạt"
 msgstr "Xuất QR cá nhân hàng loạt"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Xuất sổ"
 msgstr "Xuất sổ"
 
@@ -28995,8 +28931,8 @@ msgstr "Xuất sổ"
 msgid "Xuất sổ gia phả PDF"
 msgstr "Xuất sổ gia phả PDF"
 
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Xuất sổ PDF"
 msgstr "Xuất sổ PDF"
 
@@ -29004,7 +28940,7 @@ msgstr "Xuất sổ PDF"
 msgid "Xuất thẻ QR"
 msgstr "Xuất thẻ QR"
 
-#: src/pages/clan/Tree.tsx
+#: src/components/tree/ExportBookButton.tsx
 msgid "Xuất toàn bộ thông tin dòng họ thành sổ PDF"
 msgstr "Xuất toàn bộ thông tin dòng họ thành sổ PDF"
 

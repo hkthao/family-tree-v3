@@ -38,6 +38,7 @@ export function ClanMapSummary({
   const md = size === "md";
   return (
     <div
+      data-map-summary
       className={cn(
         "grid grid-cols-1 items-center sm:grid-cols-[minmax(0,var(--map-w))_1fr]",
         md ? "gap-8 [--map-w:16rem]" : "gap-4 [--map-w:15rem]",

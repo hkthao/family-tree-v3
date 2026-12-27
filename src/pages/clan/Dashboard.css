@@ -221,6 +221,36 @@ main.container.app-frame:has(> .clan-overview) {
   .overview-columns > :nth-child(odd of :not(:empty)):not(:has(~ :not(:empty))) { grid-column: 1 / -1; }
 }
 
+/*
+ * Thẻ hai cột độc lập (Tư liệu dòng họ). Điện thoại: hai `.overview-col` tan vào một cột, `order` giữ
+ * thứ tự Số liệu, Bản đồ, Dòng thời gian, Ảnh. Đường kẻ vẽ trên từng mục, trừ mục đầu mỗi cột.
+ */
+.overview-split.overview-split > *::before { content: none; }
+.overview-split { display: flex; flex-direction: column; }
+.overview-col { display: contents; }
+.overview-col > [data-home-card] { position: relative; }
+.overview-col > [data-home-card="map"] { order: 2; }
+.overview-col > [data-home-card="timeline"] { order: 3; }
+.overview-col > [data-home-card="photos"] { order: 4; }
+.overview-col > [data-home-card]:not([data-home-card="stats"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 60px;
+  border-top: 0.5px solid var(--ke);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .overview-split { flex-direction: row; align-items: stretch; }
+  .overview-col { display: block; flex: 1 1 0; min-width: 0; }
+  .overview-col:not(:has(> :not(:empty))) { display: none; }
+  .overview-col + .overview-col:not(:first-child) { border-inline-start: 0.5px solid var(--ke); }
+  .overview-col > [data-home-card]::before { right: 14px !important; }
+  .overview-col > :nth-child(1 of :not(:empty))::before { content: none !important; }
+  /* Nửa thẻ thì bản đồ nhỏ lại, chừa chỗ cho chữ và số liệu. */
+  .overview-col [data-home-card="map"] [data-map-summary] { --map-w: 11rem; }
+}
+
 .app-frame:has(> .clan-overview [data-overview-side]) {
   max-width: 1440px;
 }
