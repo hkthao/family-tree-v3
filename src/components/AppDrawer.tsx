@@ -181,9 +181,9 @@ export function AppDrawer({ open, onClose }: Props) {
           </label>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-2">
+        <nav className="mx-3 my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {needle && visibleSections.length === 0 && (
-            <p className="px-4 py-3 text-sm text-muted-foreground">
+            <p className="px-1 py-3 text-sm text-muted-foreground">
               <Trans>Không có mục nào khớp "{menuQuery}".</Trans>
             </p>
           )}
@@ -193,7 +193,7 @@ export function AppDrawer({ open, onClose }: Props) {
               // font-sans ở nhãn nhóm: <h2> mặc định ăn font serif của tiêu đề, phải cùng font với nhãn nhóm gập được.
               <div key={section.id} className="py-1">
                 {section.collapsible === false ? (
-                  <h2 className="px-6 pb-1 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
+                  <h2 className="px-3 pb-1 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
                     {section.label}
                   </h2>
                 ) : (
@@ -203,7 +203,7 @@ export function AppDrawer({ open, onClose }: Props) {
                     aria-expanded={open}
                     // 44px: nhóm gập được là thứ người dùng bấm thật,
                     // không phải nhãn trang trí như tiêu đề nhóm cố định.
-                    className="flex min-h-[44px] w-full items-center gap-2 px-6 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
+                    className="flex min-h-[44px] w-full items-center gap-2 px-3 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
                   >
                     <IconChevronDown
                       className={cn(
@@ -223,7 +223,7 @@ export function AppDrawer({ open, onClose }: Props) {
                   </button>
                 )}
                 {open && (
-                  <ul className="mx-3 overflow-hidden rounded-[14px] bg-card">
+                  <ul className="overflow-hidden rounded-[14px] bg-card">
                     {section.items.map((item) => (
                       <li
                         key={item.to}
