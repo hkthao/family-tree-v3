@@ -989,3 +989,35 @@ export function IconChevronRight(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function IconHourglass(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M7 3h10M7 21h10M8 3v4l8 10v4M16 3v4L8 17v4" />
+    </Svg>
+  );
+}
+
+export function IconSeal(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M5 5h14v14H5zM9 9h6v6H9z" />
+    </Svg>
+  );
+}
+
+export function IconGraduation(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="m12 4 10 5-10 5L2 9zM6 11v5c3 3 9 3 12 0v-5" />
+    </Svg>
+  );
+}
+
+export function IconBriefcase(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18" />
+    </Svg>
+  );
+}

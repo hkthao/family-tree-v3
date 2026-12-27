@@ -111,3 +111,73 @@
 @media (min-width: 1024px) and (pointer: coarse) {
   .field-row-control input { font-size: 16px; }
 }
+
+/* Form trong app (bản vẽ: nhóm .ig-nhom): nhãn 15px, icon màu son đứng giữa hàng, giá trị màu phụ. */
+.field-group--app { border-radius: 16px; }
+.field-group--app .field-row-label { font-size: 15px; font-weight: 400; }
+.field-group--app .field-row-icon {
+  top: 18px;
+  color: var(--primary-text, hsl(var(--primary)));
+}
+.field-group--app .field-row { padding-block: 8px; }
+.field-group--app .field-row-control { min-height: 28px; }
+.field-group--app .field-row-control input {
+  height: 28px;
+  font-size: 17px;
+  color: color-mix(in srgb, hsl(var(--foreground)) 68%, hsl(var(--card)));
+}
+.field-group--app .field-row-clear { margin-block: -8px; }
+.field-group--app .field-row-note,
+.field-group--app .field-row-error { padding-top: 4px; padding-bottom: 0; }
+
+/* Ô tích đứng đầu hàng; đường kẻ bắt đầu từ cột chữ. */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 14px;
+  cursor: pointer;
+}
+.check-row > :first-child { flex: none; }
+.check-row-note { display: block; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.field-group > * + .check-row {
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 52px, var(--ke) 52px) 1;
+}
+
+/* Thanh chọn đoạn dùng radio (bản vẽ OChonDoan). */
+.segmented-radio {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, hsl(var(--muted-foreground)) 22%, hsl(var(--background)));
+}
+.segmented-radio label { flex: 1; min-width: 0; cursor: pointer; }
+.segmented-radio span:not(.sr-only) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.segmented-radio input:checked + span {
+  background: hsl(var(--card));
+  color: var(--primary-text, hsl(var(--primary)));
+  box-shadow: 0 1px 3px rgb(0 0 0 / .18);
+}
+.segmented-radio input:focus-visible + span { outline: 2px solid hsl(var(--ring)); }
+
+/* Ngăn kéo "xem" dùng lại form sửa (ReadOnlyFieldset): ẩn hàng trống, thanh chọn đọc như chữ. */
+.read-view .field-row:has(input:placeholder-shown),
+.read-view .field-row-note { display: none; }
+.read-view .segmented-radio { padding: 0 14px; background: transparent; }
+.read-view .segmented-radio input:checked + span {
+  justify-content: flex-start;
+  background: transparent;
+  color: hsl(var(--foreground));
+  box-shadow: none;
+}

@@ -47,7 +47,7 @@ export function AuthLoginLink({ to = "/login" }: { to?: string }) {
 }
 
 export function AuthFields({ children }: { children: ReactNode }) {
-  return <FormSection>{children}</FormSection>;
+  return <FormSection variant="auth">{children}</FormSection>;
 }
 
 type FieldProps = TextFieldProps;
@@ -55,7 +55,7 @@ type CredentialsProps = Pick<FieldProps, "value" | "onChange">;
 
 /** Ô nhập của các màn đăng nhập: TextField chung, giữ tên và test id `auth-<id>`. */
 export function AuthField(props: FieldProps) {
-  return <TextField data-testid={`auth-${props.id}`} name={props.id} {...props} />;
+  return <TextField markRequired data-testid={`auth-${props.id}`} name={props.id} {...props} />;
 }
 
 export function AuthEmailField({ placeholder = "ban@example.com", autoComplete = "email", ...props }: CredentialsProps & {

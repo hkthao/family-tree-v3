@@ -825,7 +825,6 @@ function QuickAddChild({
                 {/* Hàng 2: giới tính + năm sinh/mất + đổi thứ tự */}
                 <div className="flex items-center gap-2 pl-8">
                   <GenderRadioGroup
-                    showLabel={false}
                     value={r.gender}
                     onChange={(g) =>
                       updateRow(i, { gender: g, genderTouched: true })

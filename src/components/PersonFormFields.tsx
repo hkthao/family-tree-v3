@@ -1,4 +1,6 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import { isPersonRole, type PersonRole } from "@/lib/personRoles";
 import { lazy, Suspense } from "react";
@@ -7,17 +9,19 @@ import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { GenderRadioGroup } from "@/components/GenderRadioGroup";
 import { FormGroup } from "@/components/FormGroup";
 import {
-  IconAward,
   IconBook,
-  IconCalendar,
+  IconBriefcase,
+  IconGraduation,
   IconGrave,
+  IconHourglass,
   IconMapPin,
+  IconPencil,
   IconScroll,
+  IconSeal,
   IconUser,
 } from "@/components/icons";
 import { PersonAddressCard } from "@/components/PersonAddressCard";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import {
@@ -243,6 +247,7 @@ export function PersonFormFields({
   return (
     <>
       <FormGroup
+        plain
         step={1}
         title={t`Thông tin chính`}
         desc={t`Chỉ cần họ tên là lưu được; các nhóm bên dưới điền sau cũng được.`}
@@ -251,11 +256,9 @@ export function PersonFormFields({
         <div className="space-y-5">
           {photoSlot}
           <div className="space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="full_name" required>
-                {t`Họ và tên`}
-              </Label>
-              <Input
+            <FormSection>
+              <TextField
+                label={t`Họ và tên`}
                 icon={<IconUser />}
                 id="full_name"
                 data-testid={
@@ -268,7 +271,7 @@ export function PersonFormFields({
                 onChange={(e) => onChange({ fullName: e.target.value })}
                 placeholder={t`Vd: Nguyễn Văn A`}
               />
-            </div>
+            </FormSection>
 
             <GenderRadioGroup
               value={v.gender}
@@ -287,9 +290,9 @@ export function PersonFormFields({
           helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
         />
 
-        <label className="flex min-h-10 cursor-pointer items-center gap-3">
-          <CheckControl
-            type="checkbox"
+        <FormSection>
+          <CheckRow
+            label={t`Đã mất`}
             checked={!v.isLiving}
             onChange={(e) =>
               // Bỏ tích "Đã mất" thì xoá ngày mất, nơi an táng, tuổi thọ đã gõ, để người còn sống không mang thông tin mất.
@@ -305,8 +308,7 @@ export function PersonFormFields({
               )
             }
           />
-          <span>{t`Đã mất`}</span>
-        </label>
+        </FormSection>
 
         {/* Ngày mất ngay dưới ô "Đã mất" (chỉ hiện khi đã tích) — trước đây nằm ở card "Chi tiết bổ sung". */}
         {!v.isLiving && (
@@ -331,11 +333,11 @@ export function PersonFormFields({
                   : undefined
               }
             />
-            <div className="space-y-2">
-              <Label htmlFor="lifespan_years">{t`Tuổi thọ`}</Label>
-              <Input
-                icon={<IconCalendar />}
+            <FormSection>
+              <TextField
                 id="lifespan_years"
+                label={t`Tuổi thọ`}
+                icon={<IconHourglass />}
                 type="number"
                 inputMode="numeric"
                 min={0}
@@ -343,11 +345,9 @@ export function PersonFormFields({
                 placeholder="VD: 82"
                 value={v.lifespanYears}
                 onChange={(e) => onChange({ lifespanYears: e.target.value })}
+                note={t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
               />
-              <p className="text-sm text-muted-foreground">
-                {t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
-              </p>
-            </div>
+            </FormSection>
             <div className="space-y-2">
               <Label htmlFor="death_circumstance">{t`Hoàn cảnh mất`}</Label>
               <Select
@@ -367,9 +367,9 @@ export function PersonFormFields({
                 <option value="mat_tich">{t`Mất tích`}</option>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="burial_place">{t`Nơi an táng`}</Label>
-              <Input
+            <FormSection>
+              <TextField
+                label={t`Nơi an táng`}
                 icon={<IconGrave />}
                 id="burial_place"
                 maxLength={200}
@@ -377,7 +377,7 @@ export function PersonFormFields({
                 onChange={(e) => onChange({ burialPlace: e.target.value })}
                 placeholder={t`Vd: nghĩa trang xã, khu mộ dòng họ`}
               />
-            </div>
+            </FormSection>
           </>
         )}
 
@@ -387,25 +387,20 @@ export function PersonFormFields({
           onChange={(role) => onChange({ role })}
         />
 
-        <label className="flex cursor-pointer items-start gap-3">
-          <CheckControl
-            type="checkbox"
+        <FormSection>
+          <CheckRow
             data-testid="person-is-root-checkbox"
+            label={t`Thuỷ tổ`}
+            note={t`Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập.`}
             checked={v.isRoot}
             disabled={fixedRoot}
             onChange={(e) => onChange({ isRoot: e.target.checked })}
-            className="mt-0.5"
           />
-          <span>
-            <span className="font-medium">{t`Thuỷ tổ`}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t`Đánh dấu khi đây là gốc của dòng họ (đời 1). Có thể có nhiều Thuỷ tổ nếu nhiều chi tách lập.`}
-            </span>
-          </span>
-        </label>
+        </FormSection>
       </FormGroup>
 
       <FormGroup
+        plain
         key={`more-${detailsOpen}`}
         step={2}
         title={t`Chi tiết bổ sung`}
@@ -413,67 +408,54 @@ export function PersonFormFields({
         collapsible
         defaultOpen={detailsOpen}
       >
-        <div className="space-y-2">
-          <Label htmlFor="courtesy_name">{t`Tên tự`}</Label>
-          <Input
-            icon={<IconScroll />}
+        <FormSection>
+          <TextField
+            label={t`Tên tự`}
+            icon={<IconPencil />}
             id="courtesy_name"
             maxLength={100}
             value={v.courtesyName}
             onChange={(e) => onChange({ courtesyName: e.target.value })}
             placeholder={t`Tên đặt khi trưởng thành, dùng nơi trang trọng`}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="nickname">{t`Tên húy / biệt hiệu`}</Label>
-          <Input
-            icon={<IconScroll />}
+          <TextField
+            label={t`Tên húy / biệt hiệu`}
+            icon={<IconSeal />}
             id="nickname"
             maxLength={100}
             value={v.nickname}
             onChange={(e) => onChange({ nickname: e.target.value })}
             placeholder={t`Tên khai sinh, kiêng gọi sau khi mất`}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="posthumous_name">{t`Tên thụy`}</Label>
-          <Input
-            icon={<IconScroll />}
+          <TextField
+            label={t`Tên thụy`}
+            icon={<IconBook />}
             id="posthumous_name"
             maxLength={100}
             value={v.posthumousName}
             onChange={(e) => onChange({ posthumousName: e.target.value })}
             placeholder={t`Tên đặt khi mất, dùng trong văn cúng`}
           />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="education">{t`Học vị, đỗ đạt`}</Label>
-          <Input
-            icon={<IconBook />}
+          <TextField
+            label={t`Học vị, đỗ đạt`}
+            icon={<IconGraduation />}
             id="education"
             maxLength={300}
             value={v.education}
             onChange={(e) => onChange({ education: e.target.value })}
             placeholder={t`Vd: Cử nhân, Tiến sĩ, Hương cống`}
           />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="occupation">{t`Nghề nghiệp, chức vụ`}</Label>
-          <Input
-            icon={<IconAward />}
+          <TextField
+            label={t`Nghề nghiệp, chức vụ`}
+            icon={<IconBriefcase />}
             id="occupation"
             maxLength={300}
             value={v.occupation}
             onChange={(e) => onChange({ occupation: e.target.value })}
             placeholder={t`Vd: Thầy giáo, Lý trưởng, Truy phong Tòng ngũ phẩm`}
           />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="birth_place">{t`Nơi sinh`}</Label>
-          <Input
+          <TextField
+            label={t`Nơi sinh`}
             icon={<IconMapPin />}
             id="birth_place"
             maxLength={200}
@@ -481,7 +463,7 @@ export function PersonFormFields({
             onChange={(e) => onChange({ birthPlace: e.target.value })}
             placeholder={t`Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam`}
           />
-        </div>
+        </FormSection>
 
         {edit && (
           <>
@@ -490,26 +472,20 @@ export function PersonFormFields({
               onChange={(birthOrder) => onChange({ birthOrder })}
             />
 
-            <label className="flex cursor-pointer items-start gap-3">
-              <CheckControl
-                type="checkbox"
-                checked={v.todoExcluded}
-                onChange={(e) => onChange({ todoExcluded: e.target.checked })}
-                className="mt-0.5"
-              />
-              <span>
-                <span className="font-medium">
-                  {t`Loại khỏi "Việc cần làm"`}
-                </span>
-                <span className="block text-sm text-muted-foreground">
+            <FormSection>
+              <CheckRow
+                label={t`Loại khỏi "Việc cần làm"`}
+                note={
                   <Trans>
                     Bật khi thông tin thiếu là <em>cố ý</em> hoặc không thể bổ
                     sung (vd. thuỷ tổ không có cha mẹ, người mất tích không rõ
                     năm sinh/mất). App sẽ không nhắc nữa.
                   </Trans>
-                </span>
-              </span>
-            </label>
+                }
+                checked={v.todoExcluded}
+                onChange={(e) => onChange({ todoExcluded: e.target.checked })}
+              />
+            </FormSection>
           </>
         )}
 
@@ -534,6 +510,7 @@ export function PersonFormFields({
 
       {address && onAddressChange && (
         <FormGroup
+          plain
           step={3}
           title={t`Nơi ở hiện tại`}
           desc={t`Nhập thì người này hiện trên Bản đồ của dòng họ.`}
@@ -595,12 +572,10 @@ export function PersonCoreFields({
   const v = values;
   return (
     <>
-      <div className="space-y-2">
-        <Label htmlFor="full_name" required>
-          {nameLabel}
-        </Label>
-        <Input
+      <FormSection>
+        <TextField
           id="full_name"
+          label={nameLabel}
           icon={<IconUser />}
           data-testid={nameTestId}
           required
@@ -610,7 +585,7 @@ export function PersonCoreFields({
           onChange={(e) => onChange({ fullName: e.target.value })}
           placeholder={namePlaceholder}
         />
-      </div>
+      </FormSection>
 
       {showGender && (
         <GenderRadioGroup
@@ -630,9 +605,9 @@ export function PersonCoreFields({
         helperText={t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
       />
 
-      <label className="flex cursor-pointer items-center gap-3">
-        <CheckControl
-          type="checkbox"
+      <FormSection>
+        <CheckRow
+          label={t`Đã mất`}
           checked={!v.isLiving}
           onChange={(e) => {
             const deceased = e.target.checked;
@@ -643,8 +618,7 @@ export function PersonCoreFields({
             });
           }}
         />
-        <span>{t`Đã mất`}</span>
-      </label>
+      </FormSection>
 
       {!v.isLiving && (
         <CalendarDateInput

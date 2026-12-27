@@ -16,6 +16,7 @@ export function FormGroup({
   badge,
   footer,
   allowOverflow,
+  plain,
   children,
 }: {
   /** Số thứ tự; bỏ trống khi card đứng một mình (vd. trang Cài đặt). */
@@ -30,6 +31,8 @@ export function FormGroup({
   footer?: React.ReactNode;
   /** Card chứa ô có popup thả xuống (lịch chọn ngày…): không cắt phần tràn ra ngoài khung. */
   allowOverflow?: boolean;
+  /** Theo bản vẽ OTheDau: chỉ tên nhóm (và mũi tên), không khung, không số bước; các hàng nằm thẳng trên nền. */
+  plain?: boolean;
   children: React.ReactNode;
 }) {
   const kind = badge ?? (collapsible ? "optional" : "required");
@@ -61,6 +64,27 @@ export function FormGroup({
       </span>
     </>
   );
+  if (plain) {
+    const cls = "flex min-h-12 items-center justify-between gap-2 px-3.5 text-[17px] font-bold";
+    if (!collapsible) {
+      return (
+        <section>
+          <h3 className={cls}>{title}</h3>
+          <div className="space-y-2">{children}</div>
+        </section>
+      );
+    }
+    return (
+      <details open={defaultOpen} className="group">
+        <summary className={`${cls} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+          {title}
+          <IconChevronDown className="h-5 w-5 text-muted-foreground group-open:hidden" />
+          <IconChevronUp className="hidden h-5 w-5 text-muted-foreground group-open:block" />
+        </summary>
+        <div className="space-y-2">{children}</div>
+      </details>
+    );
+  }
   const footerEl = footer ? (
     <ActionArea>
       <div className="flex flex-col-reverse gap-2 border-t bg-muted/20 px-4 py-3 sm:flex-row sm:items-center sm:justify-end sm:gap-3 [&>button]:w-full sm:[&>button]:w-auto">
