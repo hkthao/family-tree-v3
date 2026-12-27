@@ -130,7 +130,7 @@ export function AppDrawer({ open, onClose }: Props) {
           "transition-transform duration-200",
           open ? "translate-x-0" : "-translate-x-full",
           // ≥lg: luôn hiện (không phụ thuộc `open`), trừ khi người dùng ẩn bằng nút ☰ (sidebarHidden).
-          sidebarHidden ? "lg:-translate-x-[calc(100%_+_8px)] lg:!shadow-none" : "lg:translate-x-0",
+          sidebarHidden ? "lg:-translate-x-[calc(100%_+_0.5rem)] lg:!shadow-none" : "lg:translate-x-0",
         )}
       >
         {/* Header — cao bằng appbar: appbar là ruột 64px + viền 1px, ở đây viền nằm trong chiều cao nên ghi 65px. */}
