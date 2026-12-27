@@ -1,0 +1,43 @@
+.avatar-crop-range {
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.avatar-crop-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9px;
+  background: linear-gradient(to right, hsl(var(--primary)) var(--crop-progress), hsl(var(--border)) var(--crop-progress));
+}
+
+.avatar-crop-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9px;
+  background: hsl(var(--border));
+}
+
+.avatar-crop-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 9px;
+  background: hsl(var(--primary));
+}
+
+.avatar-crop-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .3);
+}
+
+.avatar-crop-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .3);
+}

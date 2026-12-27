@@ -1,16 +1,12 @@
 import { t } from "@lingui/core/macro";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { IconCheck, IconUndo, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { PopupActions, PopupFrame } from "@/components/PopupFrame";
+import { lockBodyScroll } from "@/lib/scrollLock";
+import { cn } from "@/lib/utils";
+import "./AvatarCropDialog.css";
 import {
   clampOffset,
   AVATAR_SIZE,
@@ -20,7 +16,7 @@ import {
   type CropView,
 } from "@/lib/cropImage";
 
-const BOX = 280;
+const BOX = 264;
 const MAX_ZOOM = 5;
 
 interface Props {
@@ -42,6 +38,20 @@ export function AvatarCropDialog({
   onConfirm,
   onUnreadable,
 }: Props) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    const unlock = lockBodyScroll();
+    return () => {
+      dialog.close();
+      unlock();
+    };
+  }, []);
+
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [view, setView] = useState<CropView | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -79,6 +89,10 @@ export function AvatarCropDialog({
     };
     el.onerror = () => unreadableRef.current(file);
     el.src = url;
+    return () => {
+      el.onload = null;
+      el.onerror = null;
+    };
   }, [url, file]);
 
   /** Đổi mức phóng to quanh tâm khung (zoom 1 = vừa phủ kín khung; nhỏ hơn 1 = thu nhỏ cho thấy trọn ảnh). */
@@ -141,12 +155,13 @@ export function AvatarCropDialog({
     }
     const d = drag.current;
     if (!d) return;
+    const ratio = BOX / e.currentTarget.getBoundingClientRect().width;
     setView(
       clampOffset(
         {
           ...view,
-          offsetX: d.ox + (e.clientX - d.x),
-          offsetY: d.oy + (e.clientY - d.y),
+          offsetX: d.ox + (e.clientX - d.x) * ratio,
+          offsetY: d.oy + (e.clientY - d.y) * ratio,
         },
         img.naturalWidth,
         img.naturalHeight,
@@ -169,129 +184,126 @@ export function AvatarCropDialog({
     }
   };
 
+  const minZoom = img ? minCropZoom(img.naturalWidth, img.naturalHeight) : 1;
+
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={t`Căn ảnh đại diện`}
+    <PopupFrame
+      asChild
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-none text-left lg:w-[448px] overflow-y-auto px-4 pb-4 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.3)] backdrop:bg-black/[.45] dark:border dark:border-[#60534D]"
     >
-      <Card collapsible={false} className="w-full max-w-md text-left shadow-xl">
-        <CardHeader>
-          <CardTitle>{t`Căn ảnh đại diện`}</CardTitle>
-          <CardDescription>
-            {t`Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook.`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div
-            className="relative mx-auto touch-none select-none overflow-hidden rounded-xl"
-            style={{
-              width: BOX,
-              height: BOX,
-              maxWidth: "100%",
-              backgroundColor: bg,
-            }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            onWheel={(e) => applyZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))}
-          >
-            {img && view && (
-              <img
-                src={url ?? undefined}
-                alt=""
-                draggable={false}
-                className="absolute left-0 top-0 max-w-none cursor-grab active:cursor-grabbing"
-                style={{
-                  width: img.naturalWidth * view.scale,
-                  height: img.naturalHeight * view.scale,
-                  transform: `translate(${view.offsetX}px, ${view.offsetY}px)`,
-                }}
-              />
-            )}
-            {/* Lớp phủ tròn: phần ngoài vòng tròn sẽ bị che khi hiển thị avatar. */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full"
+      <dialog
+        ref={dialogRef}
+        role="dialog"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-description`}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") event.stopPropagation();
+        }}
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!busy) onCancel();
+        }}
+      >
+        <h2 id={`${id}-title`} className="font-serif text-[21px] font-bold leading-[1.3]">
+          {t`Căn ảnh đại diện`}
+        </h2>
+        <p id={`${id}-description`} className="mt-1 text-[15px] leading-[1.45] text-muted-foreground">
+          {t`Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook.`}
+        </p>
+        <div
+          className="relative mx-auto mt-3.5 aspect-square w-full max-w-[264px] touch-none select-none overflow-hidden rounded-2xl"
+          style={{ backgroundColor: bg }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onWheel={(e) => applyZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))}
+        >
+          {img && view && (
+            <img
+              src={url ?? undefined}
+              alt=""
+              draggable={false}
+              className="absolute max-w-none cursor-grab active:cursor-grabbing"
               style={{
-                boxShadow: "0 0 0 999px rgba(0,0,0,0.45)",
-                border: "2px solid rgba(255,255,255,0.9)",
+                width: `${(img.naturalWidth * view.scale * 100) / BOX}%`,
+                height: `${(img.naturalHeight * view.scale * 100) / BOX}%`,
+                left: `${(view.offsetX * 100) / BOX}%`,
+                top: `${(view.offsetY * 100) / BOX}%`,
               }}
             />
-          </div>
+          )}
           <div
-            className="mx-auto space-y-4"
-            style={{ width: BOX, maxWidth: "100%" }}
-          >
-            <div className="flex items-center gap-3">
-              <input
-                type="range"
-                min={img ? minCropZoom(img.naturalWidth, img.naturalHeight) : 1}
-                max={MAX_ZOOM}
-                step={0.01}
-                value={zoom}
-                onChange={(e) => applyZoom(Number(e.target.value))}
-                aria-label={t`Phóng to`}
-                className="min-w-0 flex-1 accent-primary"
-                disabled={!img}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,.45)]"
+          />
+        </div>
+        <div className="mt-2 flex min-h-11 items-center gap-3">
+          <input
+            type="range"
+            min={minZoom}
+            max={MAX_ZOOM}
+            step={0.01}
+            value={zoom}
+            onChange={(e) => applyZoom(Number(e.target.value))}
+            aria-label={t`Phóng to`}
+            className="avatar-crop-range min-w-0 flex-1"
+            style={{ "--crop-progress": `${((zoom - minZoom) * 100) / (MAX_ZOOM - minZoom)}%` } as React.CSSProperties}
+            disabled={!img}
+          />
+          <span className="w-12 shrink-0 text-right text-[16px] tabular-nums text-muted-foreground">
+            {Math.round(zoom * 100)}%
+          </span>
+        </div>
+        <div className="mt-1 text-[15px] leading-[1.45] text-muted-foreground">
+          <span>{t`Màu nền (khi ảnh không phủ kín)`}</span>
+          <div className="mt-2 flex flex-wrap gap-3">
+            {["#ffffff", "#000000", "#9ca3af", "#fde68a"].map((color) => (
+              <button
+                key={color}
+                type="button"
+                aria-label={color}
+                aria-pressed={bg === color}
+                onClick={() => setBg(color)}
+                className={cn(
+                  "size-[34px] rounded-full border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  bg === color && "outline outline-2 outline-offset-2 outline-primary",
+                )}
+                style={{ backgroundColor: color }}
               />
-              <span className="w-14 shrink-0 text-right text-sm tabular-nums text-muted-foreground">
-                {Math.round(zoom * 100)}%
-              </span>
-            </div>
-            <div className="space-y-2">
-              <span className="block text-sm text-muted-foreground">{t`Màu nền (khi ảnh không phủ kín)`}</span>
-              <div className="flex flex-wrap items-center gap-2">
-                {["#ffffff", "#000000", "#9ca3af", "#fde68a"].map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-label={c}
-                    onClick={() => setBg(c)}
-                    className={`h-8 w-8 rounded-full border ${bg === c ? "ring-2 ring-primary ring-offset-2" : ""}`}
-                    style={{ backgroundColor: c }}
-                  />
-                ))}
-                <input
-                  type="color"
-                  value={bg}
-                  onChange={(e) => setBg(e.target.value)}
-                  aria-label={t`Chọn màu khác`}
-                  className="h-8 w-8 cursor-pointer rounded-full border bg-transparent p-0"
-                />
-              </div>
-            </div>
+            ))}
+            <label className="relative size-[34px] overflow-hidden rounded-full border border-border bg-[conic-gradient(red,yellow,lime,cyan,blue,magenta,red)] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
+              <input
+                type="color"
+                value={bg}
+                onChange={(e) => setBg(e.target.value)}
+                aria-label={t`Chọn màu khác`}
+                className="absolute inset-0 size-full cursor-pointer opacity-0"
+              />
+            </label>
           </div>
-        </CardContent>
-        <CardFooter className="flex-wrap justify-between gap-3 border-t pt-4">
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => onUnreadable(file)}
-            disabled={busy}
-          >
-            <IconUndo className="h-4 w-4" />
-            {t`Dùng ảnh gốc`}
+        </div>
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => onUnreadable(file)}
+          disabled={busy}
+          className="mt-3 min-h-12 w-full justify-start gap-2.5 rounded-[14px] bg-card px-3.5 lg:min-h-12"
+        >
+          <IconUndo className="size-5" />
+          {t`Dùng ảnh gốc`}
+        </Button>
+        <PopupActions stacked className="mt-3">
+          <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>
+            <IconX className="size-5" />
+            {t`Huỷ`}
           </Button>
-          <div className="ml-auto flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={onCancel}
-              disabled={busy}
-            >
-              <IconX className="h-4 w-4" />
-              {t`Huỷ`}
-            </Button>
-            <Button type="button" onClick={confirm} disabled={!img || busy}>
-              <IconCheck className="h-4 w-4" />
-              {t`Dùng ảnh này`}
-            </Button>
-          </div>
-        </CardFooter>
-      </Card>
-    </div>
+          <Button type="button" onClick={confirm} disabled={!img || busy}>
+            <IconCheck className="size-5" />
+            {t`Dùng ảnh này`}
+          </Button>
+        </PopupActions>
+      </dialog>
+    </PopupFrame>
   );
 }

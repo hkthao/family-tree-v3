@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
 import { IconDownload } from "@/components/icons";
+import { PopupActions } from "@/components/PopupFrame";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
+import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 interface Props {
   url: string;
+  personal?: boolean;
   title?: string;
   description?: string;
   open: boolean;
@@ -41,6 +44,7 @@ interface Props {
  */
 export function QrCodeModal({
   url,
+  personal = false,
   title,
   description,
   open,
@@ -53,21 +57,22 @@ export function QrCodeModal({
   const [err, setErr] = useState<string | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
 
+  const qrSize = personal ? 264 : 320;
+
   useEffect(() => {
     if (!open || loading || !url) return;
-    let cancelled = false;
     setErr(null);
     setDataUrl(null);
+    let cancelled = false;
     (async () => {
       try {
         const QR = (await import("qrcode")).default;
         const cv = canvasRef.current;
-        if (!cv) return;
-        // Margin 1 = 1 quiet-zone module each side. 320 px renders
-        // crisp at retina; phones with auto-focus pick it up at >2 cm.
+        if (!cv || cancelled) return;
+        // QR cá nhân có vùng trắng bốn mô-đun để giữ khả năng quét khi in.
         await QR.toCanvas(cv, url, {
-          width: 320,
-          margin: 1,
+          width: qrSize,
+          margin: personal ? 4 : 1,
           color: { dark: "#1F1A17", light: "#FFFFFF" },
           errorCorrectionLevel: "M",
         });
@@ -80,9 +85,11 @@ export function QrCodeModal({
     return () => {
       cancelled = true;
     };
-  }, [open, url, loading]);
+  }, [open, url, loading, personal, qrSize]);
 
   if (!open) return null;
+
+  const Actions = personal ? PopupActions : PanelActionBar;
 
   // Ngăn kéo bên phải (SidePanel, portal ra <body>) thay cho hộp thoại giữa màn
   // hình; Esc / nền mờ / X do SidePanel lo. Giữ tên QrCodeModal để các nơi gọi
@@ -94,9 +101,13 @@ export function QrCodeModal({
       subtitle={description}
       onClose={onClose}
       guard={false}
+      layout={personal ? "compact" : undefined}
     >
-      <div className="flex flex-1 flex-col space-y-3">
-        <div className="flex min-h-[344px] items-center justify-center rounded-md bg-white p-3">
+      <div className={cn("flex flex-1 flex-col", personal ? "pb-4" : "space-y-3")}>
+        <div className={cn(
+          "flex items-center justify-center bg-white",
+          personal ? "min-h-[min(292px,calc(100vw-48px))] rounded-2xl p-3.5" : "min-h-[344px] rounded-md p-3",
+        )}>
           {loading || !url ? (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
               <div
@@ -108,8 +119,9 @@ export function QrCodeModal({
           ) : (
             <canvas
               ref={canvasRef}
-              width={320}
-              height={320}
+              width={qrSize}
+              height={qrSize}
+              className={personal ? "h-auto max-w-full" : undefined}
               aria-label={t`Mã QR`}
             />
           )}
@@ -117,7 +129,10 @@ export function QrCodeModal({
 
         {url && !loading && (
           <p
-            className="break-all text-center font-mono text-xs text-muted-foreground"
+            className={cn(
+              "break-all text-center font-mono text-muted-foreground",
+              personal ? "mt-2.5 text-[13px]" : "text-xs",
+            )}
             aria-hidden="true"
           >
             {url}
@@ -126,8 +141,8 @@ export function QrCodeModal({
 
         {err && <p className="text-center text-sm text-destructive">{err}</p>}
 
-        {dataUrl && (
-          <PanelActionBar>
+        {dataUrl && (!personal || (url && !loading && !err)) && (
+          <Actions {...(personal ? { stacked: true, className: "mt-auto pt-3" } : {})}>
             {onDownloadPdf && (
               <Button
                 type="button"
@@ -142,17 +157,17 @@ export function QrCodeModal({
                   }
                 }}
               >
-                <IconDownload className="mr-1.5 h-4 w-4" />
+                <IconDownload className={personal ? "size-5" : "mr-1.5 h-4 w-4"} />
                 {pdfBusy ? t`Đang tạo PDF…` : t`Tải PDF danh thiếp`}
               </Button>
             )}
             <Button asChild>
               <a href={dataUrl} download="qr-gia-pha.png">
-                <IconDownload className="mr-1.5 h-4 w-4" />
+                <IconDownload className={personal ? "size-5" : "mr-1.5 h-4 w-4"} />
                 {t`Lưu ảnh QR`}
               </a>
             </Button>
-          </PanelActionBar>
+          </Actions>
         )}
       </div>
     </SidePanel>

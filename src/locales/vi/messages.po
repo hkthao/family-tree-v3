@@ -1033,10 +1033,6 @@ msgstr "{count, plural, other {# bước}}"
 msgid "{count, plural, other {# con}}"
 msgstr "{count, plural, other {# con}}"
 
-#: src/components/NotificationBell.tsx
-msgid "{count} chưa đọc"
-msgstr "{count} chưa đọc"
-
 #: src/components/GenealogyStatsTiles.tsx
 msgid "{count} người"
 msgstr "{count} người"
@@ -3376,10 +3372,6 @@ msgstr "Bạn đã báo cáo người này rồi. Báo cáo đang chờ xử lý
 msgid "Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ."
 msgstr "Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ."
 
-#: src/components/NotificationBell.tsx
-msgid "Bạn đã đọc hết"
-msgstr "Bạn đã đọc hết"
-
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Bạn đã góp đủ {quota} mảnh."
 msgstr "Bạn đã góp đủ {quota} mảnh."
@@ -4467,7 +4459,6 @@ msgstr "Cảm ơn bạn. Phản hồi đã ghi nhận. Nếu để lại liên l
 msgid "Cảm ơn cả nhà"
 msgstr "Cảm ơn cả nhà"
 
-#: src/components/AvatarCropDialog.tsx
 #: src/components/AvatarCropDialog.tsx
 msgid "Căn ảnh đại diện"
 msgstr "Căn ảnh đại diện"
@@ -6723,6 +6714,10 @@ msgstr "Chưa đánh dấu Thuỷ tổ"
 #: src/pages/Announcements.tsx
 msgid "Chưa đọc"
 msgstr "Chưa đọc"
+
+#: src/components/NotificationBell.tsx
+msgid "Chưa đọc ({count})"
+msgstr "Chưa đọc ({count})"
 
 #: src/components/RefreshButton.tsx
 msgid "Chưa đồng bộ"
@@ -9969,10 +9964,6 @@ msgstr "Dành cho người dùng Claude Code (công cụ dòng lệnh)"
 msgid "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 msgstr "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 
-#: src/components/NotificationBell.tsx
-msgid "Đánh dấu đã đọc"
-msgstr "Đánh dấu đã đọc"
-
 #: src/pages/Signup.tsx
 msgid "Đánh dấu đồng ý ở trên để tiếp tục."
 msgstr "Đánh dấu đồng ý ở trên để tiếp tục."
@@ -10809,6 +10800,10 @@ msgstr "Đọc quy định về tài khoản, gia phả và nội dung bạn đ�
 #: src/lib/pageGuide.ts
 msgid "Đọc số liệu và kiểm tra một hồ sơ"
 msgstr "Đọc số liệu và kiểm tra một hồ sơ"
+
+#: src/components/NotificationBell.tsx
+msgid "Đọc tất cả"
+msgstr "Đọc tất cả"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Đọc tên dòng họ và người làm mối nối ở các dòng bên dưới."
@@ -12535,8 +12530,8 @@ msgid "Gõ ít nhất 2 ký tự để tìm vị tổ"
 msgstr "Gõ ít nhất 2 ký tự để tìm vị tổ"
 
 #: src/components/GlobalSearch.tsx
-msgid "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
-msgstr "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
+msgid "Gõ ít nhất 2 ký tự để tìm."
+msgstr "Gõ ít nhất 2 ký tự để tìm."
 
 #: src/components/PersonRelationsPanel.tsx
 msgid "Gỡ liên kết"
@@ -13929,6 +13924,7 @@ msgid "Hỏi về ai? (không bắt buộc)"
 msgstr "Hỏi về ai? (không bắt buộc)"
 
 #: src/components/EventsCalendar.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/date-picker.tsx
 #: src/components/UpcomingCompactRow.tsx
@@ -20839,6 +20835,11 @@ msgstr "Public — hiện ở /changelog"
 msgid "Push không gửi được — thử tắt rồi bật lại."
 msgstr "Push không gửi được — thử tắt rồi bật lại."
 
+#. placeholder {0}: person.full_name
+#: src/pages/clan/PersonDetail.tsx
+msgid "QR · {0}"
+msgstr "QR · {0}"
+
 #: src/lib/clanHubs.ts
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -24274,6 +24275,7 @@ msgstr "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 #: src/components/CollapsibleCard.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/FormGroup.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/card.tsx
 #: src/lib/tree/moreBadge.ts
@@ -24971,8 +24973,8 @@ msgid "Tìm người, bài viết, di sản, mộ phần…"
 msgstr "Tìm người, bài viết, di sản, mộ phần…"
 
 #: src/components/GlobalSearch.tsx
-msgid "Tìm người, mộ phần, di sản, hướng dẫn, quy định…"
-msgstr "Tìm người, mộ phần, di sản, hướng dẫn, quy định…"
+msgid "Tìm người, dòng họ…"
+msgstr "Tìm người, dòng họ…"
 
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/NguoiDungPage.tsx
@@ -26469,6 +26471,10 @@ msgstr "Trước"
 msgid "Trước Công nguyên"
 msgstr "Trước Công nguyên"
 
+#: src/components/NotificationBell.tsx
+msgid "Trước đó"
+msgstr "Trước đó"
+
 #: src/components/TermsConsentGate.tsx
 msgid "Trước khi tiếp tục"
 msgstr "Trước khi tiếp tục"
@@ -26706,7 +26712,6 @@ msgstr "Tuỳ chỉnh trang chủ"
 
 #: src/components/CollapsibleFilters.tsx
 #: src/components/FormGroup.tsx
-#: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
@@ -28440,7 +28445,6 @@ msgstr "Xem sự kiện & giỗ"
 msgid "Xem tài khoản"
 msgstr "Xem tài khoản"
 
-#: src/components/NotificationBell.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
 msgid "Xem tất cả"
@@ -28467,6 +28471,7 @@ msgid "Xem tất cả tập"
 msgstr "Xem tất cả tập"
 
 #: src/components/CriticalBanner.tsx
+#: src/components/NotificationBell.tsx
 msgid "Xem tất cả thông báo"
 msgstr "Xem tất cả thông báo"
 
@@ -28488,6 +28493,7 @@ msgstr "Xem thành viên và mời người mới."
 
 #: src/components/community/MemoryCard.tsx
 #: src/components/home/WhatsNewCard.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx

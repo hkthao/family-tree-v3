@@ -1,4 +1,4 @@
-import { HDR_BTN, HDR_GROUP } from "@/components/headerStyles";
+import { HDR_BTN, HDR_FRAME, HDR_GROUP } from "@/components/headerStyles";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -31,7 +31,7 @@ export function AppHeader({
   return (
     <>
       <header className="sticky top-0 z-30 bg-background">
-        <div className={`app-frame container max-w-4xl flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+        <div className={`${HDR_FRAME} max-w-4xl ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className={`${HDR_GROUP}`}>
             {/* Điện thoại: mở ngăn kéo. Máy tính: ẩn / hiện menu trái. */}
             <button

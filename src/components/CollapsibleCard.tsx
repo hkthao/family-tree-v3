@@ -3,6 +3,7 @@ import { useId, useState, type ReactNode } from "react";
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
+import { cn } from "@/lib/utils";
 import { t } from "@lingui/core/macro";
 /**
  * Thẻ có tiêu đề bấm được để thu gọn / mở rộng nội dung (mũi tên bên phải).
@@ -14,6 +15,7 @@ export function CollapsibleCard({
   header,
   footer,
   titleClassName,
+  className,
   contentClassName,
   defaultOpen = true,
   keepMounted = false,
@@ -26,6 +28,7 @@ export function CollapsibleCard({
   /** Phần mô tả dưới tiêu đề, luôn hiện kể cả khi thu gọn. */
   header?: ReactNode;
   titleClassName?: string;
+  className?: string;
   contentClassName?: string;
   defaultOpen?: boolean;
   keepMounted?: boolean;
@@ -35,14 +38,14 @@ export function CollapsibleCard({
   const descriptionId = useId();
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <Card collapsible={false} className="min-w-0 overflow-hidden rounded-[18px] border-0 shadow-none">
+    <Card collapsible={false} className={cn("min-w-0 overflow-hidden rounded-[18px] border-0 shadow-none", className)}>
       <CardHeader className="border-0 bg-transparent px-3.5 py-0 sm:px-3.5">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-labelledby={titleId}
-          aria-describedby={!open ? descriptionId : undefined}
+          aria-describedby={!open && description ? descriptionId : undefined}
           className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="min-w-0">
@@ -54,7 +57,7 @@ export function CollapsibleCard({
             >
               {title}
             </span>
-            {!open && (
+            {!open && description && (
               <span
                 id={descriptionId}
                 className="mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"

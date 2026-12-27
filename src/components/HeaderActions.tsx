@@ -1,6 +1,6 @@
-import { HDR_BTN, HDR_GROUP, MENU_ITEM, MENU_PANEL } from "@/components/headerStyles";
+import { HDR_BTN, HDR_GROUP, MORE_MENU_ITEM, MORE_MENU_PANEL, MORE_MENU_SECTION } from "@/components/headerStyles";
 import { t } from "@lingui/core/macro";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { FeaturesButton } from "@/components/FeaturesButton";
 import { GlobalSearch } from "@/components/GlobalSearch";
@@ -21,19 +21,19 @@ import {
   ThemeQuickToggle,
   useThemeToggle,
 } from "@/components/ThemeQuickToggle";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { LOCALES, currentLocale } from "@/lib/i18n";
 import { useChangeLocale } from "@/lib/i18n/useLocale";
 import { forceRefreshAll } from "@/lib/queryClient";
 
 /**
  * Cụm nút bên phải thanh đầu app.
- *  - Màn rộng (≥sm): các nút riêng — Tính năng, Tìm kiếm, Thông báo, Ngôn ngữ, Sáng/Tối.
+ *  - Máy tính (≥1024px): các nút riêng — Tính năng, Tìm kiếm, Thông báo, Ngôn ngữ, Sáng/Tối.
  *  - Điện thoại: Tính năng (khi không có thanh tab), Tìm kiếm, Thông báo + menu ba chấm dọc chứa
  *    phần còn lại, như các app điện thoại.
  */
 export function HeaderActions() {
-  const wide = useMediaQuery("(min-width: 640px)");
+  const wide = useMediaQuery(DESKTOP_QUERY);
   const [qrOpen, setQrOpen] = useState(false);
   // Gắn ở đây (luôn mounted) chứ không trong menu: sự kiện beforeinstallprompt chỉ phát một lần lúc tải trang.
   const install = useInstallApp();
@@ -83,7 +83,7 @@ function UtilityItems({
         <button
           type="button"
           role="menuitem"
-          className={MENU_ITEM}
+          className={MORE_MENU_ITEM}
           onClick={() => {
             close();
             void install.install();
@@ -96,7 +96,7 @@ function UtilityItems({
       <button
         type="button"
         role="menuitem"
-        className={MENU_ITEM}
+        className={MORE_MENU_ITEM}
         onClick={() => {
           close();
           onQr();
@@ -108,7 +108,7 @@ function UtilityItems({
       <button
         type="button"
         role="menuitem"
-        className={MENU_ITEM}
+        className={MORE_MENU_ITEM}
         disabled={busy}
         onClick={async () => {
           setBusy(true);
@@ -128,13 +128,15 @@ function UtilityItems({
   );
 }
 
-/** Menu ba chấm cho màn rộng: chỉ chứa tiện ích (các nút chính vẫn nằm ngoài thanh). */
+/** Cùng nút mở và khung menu, thêm nhóm tuỳ chọn trên điện thoại. */
 function MoreMenu({
   onQr,
   install,
+  preferences,
 }: {
   onQr: () => void;
   install: InstallApi;
+  preferences?: (close: () => void) => ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -168,107 +170,71 @@ function MoreMenu({
       {menuOpen && (
         <div
           role="menu"
-          className={MENU_PANEL}
-        >
-          <UtilityItems
-            onQr={onQr}
-            install={install}
-            close={() => setMenuOpen(false)}
-          />
-        </div>
-      )}
-    </div>
-  );
-}
-
-function MobileActions({
-  onQr,
-  install,
-}: {
-  onQr: () => void;
-  install: InstallApi;
-}) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const { dark, toggle } = useThemeToggle();
-  const changeLocale = useChangeLocale();
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setMenuOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) =>
-      e.key === "Escape" && setMenuOpen(false);
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen]);
-
-  return (
-    <div className={HDR_GROUP}>
-      <FeaturesButton />
-      <GlobalSearch />
-      <NotificationBell />
-      <div ref={wrapRef} className="relative">
-        <button
-          type="button"
-          onClick={() => setMenuOpen((o) => !o)}
           aria-label={t`Tuỳ chọn`}
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          title={t`Tuỳ chọn`}
-          className={`${HDR_BTN} inline-flex aria-expanded:bg-soft`}
+          className={`${MORE_MENU_PANEL} ${preferences ? "w-[244px]" : "w-[224px]"}`}
         >
-          <IconMore className="size-[22px]" />
-        </button>
-        {menuOpen && (
-          <div
-            role="menu"
-            className={MENU_PANEL}
-          >
-            {LOCALES.filter((l) => l.id !== currentLocale()).map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                role="menuitem"
-                className={MENU_ITEM}
-                onClick={() => {
-                  setMenuOpen(false);
-                  void changeLocale(l.id);
-                }}
-              >
-                <IconGlobe className="text-muted-foreground" />
-                {l.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              role="menuitem"
-              className={MENU_ITEM}
-              onClick={() => {
-                toggle();
-                setMenuOpen(false);
-              }}
-            >
-              {dark ? (
-                <IconSun className="text-muted-foreground" />
-              ) : (
-                <IconMoon className="text-muted-foreground" />
-              )}
-              {dark ? t`Giao diện sáng` : t`Giao diện tối`}
-            </button>
+          {preferences && (
+            <div role="group" className={MORE_MENU_SECTION}>
+              {preferences(() => setMenuOpen(false))}
+            </div>
+          )}
+          <div role="group" className={MORE_MENU_SECTION}>
             <UtilityItems
               onQr={onQr}
               install={install}
               close={() => setMenuOpen(false)}
             />
           </div>
-        )}
-      </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileActions({ onQr, install }: { onQr: () => void; install: InstallApi }) {
+  const { dark, toggle } = useThemeToggle();
+  const changeLocale = useChangeLocale();
+
+  return (
+    <div className={HDR_GROUP}>
+      <FeaturesButton />
+      <GlobalSearch />
+      <NotificationBell />
+      <MoreMenu onQr={onQr} install={install} preferences={(close) => (
+        <>
+          {LOCALES.filter((l) => l.id !== currentLocale()).map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="menuitem"
+              className={MORE_MENU_ITEM}
+              onClick={() => {
+                close();
+                void changeLocale(l.id);
+              }}
+            >
+              <IconGlobe className="text-muted-foreground" />
+              {l.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            role="menuitem"
+            className={MORE_MENU_ITEM}
+            onClick={() => {
+              toggle();
+              close();
+            }}
+          >
+            {dark ? (
+              <IconSun className="text-muted-foreground" />
+            ) : (
+              <IconMoon className="text-muted-foreground" />
+            )}
+            {dark ? t`Giao diện sáng` : t`Giao diện tối`}
+          </button>
+        </>
+      )} />
     </div>
   );
 }

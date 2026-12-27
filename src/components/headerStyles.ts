@@ -1,5 +1,8 @@
 /** Kiểu chung của thanh trên và các menu thả xuống (bản vẽ OThanhApp, OMenuThem). */
 
+export const HDR_FRAME =
+  "app-frame container flex h-[64px] items-center justify-between gap-[3px] px-[5px] sm:gap-2.5 sm:px-4";
+
 /** Cụm nút nổi hình viên thuốc. */
 export const HDR_GROUP =
   "inline-flex shrink-0 items-center rounded-full bg-card shadow-[0_1px_4px_rgba(0,0,0,.12)]";
@@ -13,3 +16,11 @@ export const MENU_PANEL =
 
 export const MENU_ITEM =
   "flex min-h-[48px] w-full items-center gap-3 rounded-[11px] px-2.5 text-left text-base hover:bg-soft [&>svg]:size-5 [&>svg]:shrink-0";
+
+export const MORE_MENU_PANEL =
+  "absolute right-[11px] top-full z-40 mt-2.5 flex max-h-[calc(100dvh-4rem)] max-w-[calc(100vw-2rem)] flex-col gap-2 overflow-y-auto [scrollbar-width:none] sm:right-0 rounded-[16px] bg-border shadow-[0_14px_40px_rgba(33,22,19,.3)]";
+
+export const MORE_MENU_SECTION = "shrink-0 bg-card";
+
+export const MORE_MENU_ITEM =
+  "relative flex min-h-[48px] w-full items-center gap-1.5 px-4 text-left text-[17px] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [button+&]:before:pointer-events-none [button+&]:before:absolute [button+&]:before:right-[14px] [button+&]:before:left-[42px] [button+&]:before:top-0 [button+&]:before:border-t [button+&]:before:border-border";

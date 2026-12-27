@@ -1,6 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
+import { IconCheck } from "@/components/icons";
+import { PopupFrame } from "@/components/PopupFrame";
+import { Button } from "@/components/ui/button";
+
 import {
   listAnnouncements,
   listMyAnnouncementReads,
@@ -64,40 +68,38 @@ export function CriticalBanner() {
   if (!banner) return null;
 
   return (
-    <div
-      role="alert"
-      className="border-b bg-destructive/10 border-destructive/30 text-destructive-foreground lg:pl-72"
-    >
-      <div className="container max-w-4xl flex items-start gap-3 px-4 py-3">
+    <div className="px-4 pt-2 lg:pl-[304px] lg:pt-4">
+      <PopupFrame role="alert" className="mx-auto grid max-w-[720px] grid-cols-[28px_minmax(0,1fr)] gap-x-3 rounded-[20px] border border-ring bg-del p-3.5">
         <span
           aria-hidden="true"
-          className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-destructive text-destructive-foreground text-base font-bold"
+          className="grid size-7 place-items-center rounded-full bg-primary text-[16px] font-bold text-primary-foreground"
         >
           !
         </span>
-        <div className="flex-1 min-w-0 text-foreground">
-          <p className="font-semibold">{banner.title}</p>
-          <p className="text-sm opacity-90 line-clamp-3">
+        <div>
+          <h3 className="font-sans text-[17px] font-bold leading-[1.35] tracking-normal">{banner.title}</h3>
+          <p className="mt-1 line-clamp-3 text-[15px] leading-[1.45]">
             {postExcerpt(banner.body, 300)}
           </p>
-          <div className="mt-2 flex items-center gap-3 text-sm">
-            <Link
-              to="/announcements"
-              className="text-primary hover:underline font-medium"
-            >
-              {t`Xem tất cả thông báo`}
-            </Link>
-            <button
-              type="button"
-              onClick={() => markM.mutate(banner.id)}
-              disabled={markM.isPending}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              {markM.isPending ? t`Đang lưu…` : t`Đã hiểu`}
-            </button>
-          </div>
         </div>
-      </div>
+        <div className="col-span-full mt-2.5 flex flex-col-reverse gap-1 lg:col-start-2 lg:mt-1.5 lg:flex-row lg:items-center lg:justify-between lg:gap-2">
+          <Link
+            to="/announcements"
+            className="flex min-h-11 items-center justify-center font-semibold text-primary hover:underline"
+          >
+            {t`Xem tất cả thông báo`}
+          </Link>
+          <Button
+            type="button"
+            onClick={() => markM.mutate(banner.id)}
+            disabled={markM.isPending}
+            className="whitespace-nowrap lg:min-h-11"
+          >
+            <IconCheck className="size-5" />
+            {markM.isPending ? t`Đang lưu…` : t`Đã hiểu`}
+          </Button>
+        </div>
+      </PopupFrame>
     </div>
   );
 }

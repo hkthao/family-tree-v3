@@ -1033,10 +1033,6 @@ msgstr "{count, plural, one {# step} other {# steps}}"
 msgid "{count, plural, other {# con}}"
 msgstr "{count, plural, one {# child} other {# children}}"
 
-#: src/components/NotificationBell.tsx
-msgid "{count} chưa đọc"
-msgstr "{count} unread"
-
 #: src/components/GenealogyStatsTiles.tsx
 msgid "{count} người"
 msgstr ""
@@ -3376,10 +3372,6 @@ msgstr "You already reported this person. The report is pending."
 msgid "Bạn đã có điểm tuần này. Bạn vẫn có thể chơi luyện, không đếm giờ."
 msgstr ""
 
-#: src/components/NotificationBell.tsx
-msgid "Bạn đã đọc hết"
-msgstr "You're all caught up"
-
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Bạn đã góp đủ {quota} mảnh."
 msgstr "You have contributed all {quota} pieces."
@@ -4467,7 +4459,6 @@ msgstr "Thank you. Your feedback has been recorded. If you left contact details,
 msgid "Cảm ơn cả nhà"
 msgstr "Thank everyone"
 
-#: src/components/AvatarCropDialog.tsx
 #: src/components/AvatarCropDialog.tsx
 msgid "Căn ảnh đại diện"
 msgstr "Adjust profile photo"
@@ -6723,6 +6714,10 @@ msgstr "Founding ancestor not marked"
 #: src/pages/Announcements.tsx
 msgid "Chưa đọc"
 msgstr "Unread"
+
+#: src/components/NotificationBell.tsx
+msgid "Chưa đọc ({count})"
+msgstr "Unread ({count})"
 
 #: src/components/RefreshButton.tsx
 msgid "Chưa đồng bộ"
@@ -9969,10 +9964,6 @@ msgstr "For Claude Code users (command-line tool)"
 msgid "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 msgstr ""
 
-#: src/components/NotificationBell.tsx
-msgid "Đánh dấu đã đọc"
-msgstr "Mark as read"
-
 #: src/pages/Signup.tsx
 msgid "Đánh dấu đồng ý ở trên để tiếp tục."
 msgstr "Check the box above to continue."
@@ -10809,6 +10800,10 @@ msgstr ""
 #: src/lib/pageGuide.ts
 msgid "Đọc số liệu và kiểm tra một hồ sơ"
 msgstr ""
+
+#: src/components/NotificationBell.tsx
+msgid "Đọc tất cả"
+msgstr "Mark all read"
 
 #: src/lib/pageGuide/clan.ts
 msgid "Đọc tên dòng họ và người làm mối nối ở các dòng bên dưới."
@@ -12535,8 +12530,8 @@ msgid "Gõ ít nhất 2 ký tự để tìm vị tổ"
 msgstr "Type at least 2 characters to find an ancestor"
 
 #: src/components/GlobalSearch.tsx
-msgid "Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem: người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các quy định quyền riêng tư."
-msgstr "Type at least 2 characters. Searches every clan you can view: people, clans, graves, heritage, events, news feed, contributions, in-law links, Handbook — plus the user guide and privacy policies."
+msgid "Gõ ít nhất 2 ký tự để tìm."
+msgstr "Type at least 2 characters to search."
 
 #: src/components/PersonRelationsPanel.tsx
 msgid "Gỡ liên kết"
@@ -13929,6 +13924,7 @@ msgid "Hỏi về ai? (không bắt buộc)"
 msgstr "About whom? (optional)"
 
 #: src/components/EventsCalendar.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/date-picker.tsx
 #: src/components/UpcomingCompactRow.tsx
@@ -20839,6 +20835,11 @@ msgstr "Public — shown at /changelog"
 msgid "Push không gửi được — thử tắt rồi bật lại."
 msgstr "Push could not be sent — try turning it off and on again."
 
+#. placeholder {0}: person.full_name
+#: src/pages/clan/PersonDetail.tsx
+msgid "QR · {0}"
+msgstr "QR · {0}"
+
 #: src/lib/clanHubs.ts
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -24274,6 +24275,7 @@ msgstr "Try a shorter search or remove a filter."
 #: src/components/CollapsibleCard.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/FormGroup.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/ui/card.tsx
 #: src/lib/tree/moreBadge.ts
@@ -24971,8 +24973,8 @@ msgid "Tìm người, bài viết, di sản, mộ phần…"
 msgstr "Search people, posts, heritage, graves…"
 
 #: src/components/GlobalSearch.tsx
-msgid "Tìm người, mộ phần, di sản, hướng dẫn, quy định…"
-msgstr "Search people, graves, heritage, guides, policies…"
+msgid "Tìm người, dòng họ…"
+msgstr "Search people, clans…"
 
 #: src/lib/adminScreens.tsx
 #: src/pages/admin/NguoiDungPage.tsx
@@ -26469,6 +26471,10 @@ msgstr "Previous"
 msgid "Trước Công nguyên"
 msgstr "Before the Common Era"
 
+#: src/components/NotificationBell.tsx
+msgid "Trước đó"
+msgstr "Earlier"
+
 #: src/components/TermsConsentGate.tsx
 msgid "Trước khi tiếp tục"
 msgstr ""
@@ -26706,7 +26712,6 @@ msgstr "Customize the home page"
 
 #: src/components/CollapsibleFilters.tsx
 #: src/components/FormGroup.tsx
-#: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
 #: src/components/HeaderActions.tsx
@@ -28440,7 +28445,6 @@ msgstr "See events & death anniversaries"
 msgid "Xem tài khoản"
 msgstr "View account"
 
-#: src/components/NotificationBell.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
 msgid "Xem tất cả"
@@ -28467,6 +28471,7 @@ msgid "Xem tất cả tập"
 msgstr ""
 
 #: src/components/CriticalBanner.tsx
+#: src/components/NotificationBell.tsx
 msgid "Xem tất cả thông báo"
 msgstr "View all notifications"
 
@@ -28488,6 +28493,7 @@ msgstr ""
 
 #: src/components/community/MemoryCard.tsx
 #: src/components/home/WhatsNewCard.tsx
+#: src/components/NotificationBell.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx

@@ -1,10 +1,15 @@
 import { HDR_BTN } from "@/components/headerStyles";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { IconSearch } from "@/components/icons";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import {
+  IconBook, IconBuildings, IconCalendar, IconChevronRight, IconFile, IconGrave,
+  IconHeart, IconList, IconScroll, IconSearch, IconShield, IconTree, IconUser, IconUsers,
+} from "@/components/icons";
 import { useAuth } from "@/hooks/useAuth";
 import {
   PAGE_ENTRIES,
@@ -22,36 +27,101 @@ import {
   globalSearch,
   hitPath,
   type SearchHit,
+  type SearchKind,
 } from "@/lib/queries/global-search";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
+import { lockBodyScroll } from "@/lib/scrollLock";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 interface Row {
   key: string;
   group: string;
+  groupKey: string;
   title: string;
   subtitle?: string | null;
   tag?: string | null;
   to: string;
+  Icon: typeof IconSearch;
+}
+
+const HIT_ICONS: Record<SearchKind, Row["Icon"]> = {
+  person: IconUser,
+  clan: IconBuildings,
+  grave: IconGrave,
+  heritage: IconScroll,
+  event: IconCalendar,
+  post: IconFile,
+  contribution: IconHeart,
+  inlaw: IconUsers,
+  branch: IconTree,
+  custom: IconBook,
+};
+
+const STATIC_ICONS: Record<StaticEntry["group"], Row["Icon"]> = {
+  menu: IconList,
+  guide: IconBook,
+  policy: IconShield,
+  page: IconFile,
+};
+
+type IndexedResult = { row: Row; index: number };
+
+function SearchResultGroup({ title, items, focus, onFocus, onPick }: {
+  title: string;
+  items: IndexedResult[];
+  focus: number;
+  onFocus: (index: number) => void;
+  onPick: (row: Row) => void;
+}) {
+  return (
+    <FormSection title={title} className="mx-3 pt-3.5 [&_.field-group]:rounded-[14px] [&_h2]:px-3 [&_h2]:text-[15px] lg:[&_h2]:text-[12px]">
+      {items.map(({ row, index }) => (
+        <button
+          key={row.key}
+          type="button"
+          data-idx={index}
+          onMouseEnter={() => onFocus(index)}
+          onClick={() => onPick(row)}
+          className={`relative grid min-h-[52px] w-full grid-cols-[20px_minmax(0,1fr)] gap-x-2.5 py-[9px] pl-4 pr-[38px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:grid-cols-[20px_minmax(0,1fr)_auto] ${index === focus ? "bg-soft" : ""}`}
+        >
+          <row.Icon aria-hidden="true" className={`size-5 ${row.subtitle || row.tag ? "mt-0.5" : "self-center"}`} />
+          <span className={`min-w-0 break-words ${row.subtitle || row.tag ? "" : "self-center"}`}>
+            <strong className="font-bold">{row.title}</strong>
+            {row.subtitle && <small className="block text-[15px] text-muted-foreground">{row.subtitle}</small>}
+          </span>
+          {row.tag && (
+            <small className="col-start-2 max-w-full break-words text-[15px] text-muted-foreground lg:col-start-3 lg:max-w-[190px] lg:text-right">
+              {row.tag}
+            </small>
+          )}
+          <IconChevronRight aria-hidden="true" className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        </button>
+      ))}
+    </FormSection>
+  );
 }
 
 const hitRow = (h: SearchHit, label: string): Row => ({
   key: `${h.kind}:${h.id}`,
   group: label,
+  groupKey: `hit:${h.kind}`,
   title: h.title,
   subtitle: h.subtitle,
   tag: h.kind === "clan" ? null : h.clanName,
   to: hitPath(h),
+  Icon: HIT_ICONS[h.kind],
 });
 
 const staticRow = (e: StaticEntry): Row => ({
   key: `${e.group}:${e.to}:${e.title}`,
   group: STATIC_GROUP_LABEL[e.group],
+  groupKey: `static:${e.group}`,
   title: e.title,
   subtitle: e.subtitle,
   to: e.to,
+  Icon: STATIC_ICONS[e.group],
 });
 
 /**
@@ -81,8 +151,12 @@ export function GlobalSearch({
   // Ref để phím tắt (effect đăng ký một lần) luôn thấy trạng thái mới nhất.
   const openRef = useRef(open);
   openRef.current = open;
+  const returnFocus = useRef<HTMLElement | null>(null);
   const setOpen = (v: boolean | ((o: boolean) => boolean)) => {
     const next = typeof v === "function" ? v(openRef.current) : v;
+    if (next && !openRef.current && document.activeElement instanceof HTMLElement) {
+      returnFocus.current = document.activeElement;
+    }
     openRef.current = next;
     onOpenChange?.(next);
     if (openProp === undefined) setOpenState(next);
@@ -90,6 +164,7 @@ export function GlobalSearch({
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [focus, setFocus] = useState(0);
+  const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -111,8 +186,14 @@ export function GlobalSearch({
     setDebounced("");
     setFocus(0);
     // Dự phòng khi autoFocus không ăn (vd mở bằng phím tắt trong lúc trang đang bận).
-    const t = setTimeout(() => inputRef.current?.focus(), 30);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => inputRef.current?.focus(), 30);
+    const releaseScroll = lockBodyScroll();
+    return () => {
+      clearTimeout(timer);
+      releaseScroll();
+      returnFocus.current?.focus();
+      returnFocus.current = null;
+    };
   }, [open]);
 
   useEffect(() => {
@@ -208,11 +289,12 @@ export function GlobalSearch({
   useEffect(() => {
     listRef.current
       ?.querySelector<HTMLElement>(`[data-idx="${focus}"]`)
-      ?.scrollIntoView({ block: "nearest" });
+      ?.scrollIntoView?.({ block: "nearest" });
   }, [focus]);
 
   function pick(r: Row | undefined) {
     if (!r) return;
+    returnFocus.current = null;
     setOpen(false);
     navigate(r.to);
   }
@@ -234,112 +316,98 @@ export function GlobalSearch({
     return hideTrigger ? null : trigger;
 
   const searching = debounced.length >= 2;
+  const groups = new Map<string, { title: string; items: IndexedResult[] }>();
+  rows.forEach((row, index) => {
+    const group = groups.get(row.groupKey) ?? { title: row.group, items: [] };
+    group.items.push({ row, index });
+    groups.set(row.groupKey, group);
+  });
   return (
     <>
-      {trigger}
+      {!hideTrigger && trigger}
       {createPortal(
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t`Tìm kiếm`}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 bg-black/40"
+          className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-start justify-center bg-black/40 px-4 pt-[calc(62px+env(safe-area-inset-top))] lg:pt-24"
           onClick={() => setOpen(false)}
         >
-          <div
-            className="w-full max-w-xl rounded-lg bg-card shadow-xl border overflow-hidden flex flex-col max-h-[80vh]"
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label={t`Tìm kiếm`}
+            className="flex max-h-[calc(100%-16px)] w-full max-w-[576px] flex-col overflow-hidden rounded-2xl border bg-background text-[17px] shadow-[0_8px_24px_rgba(0,0,0,.2)] lg:text-[15px]"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setOpen(false);
+              if (e.key !== "Tab") return;
+              const first = inputRef.current;
+              const buttons = listRef.current?.querySelectorAll("button");
+              const end = buttons?.[buttons.length - 1] ?? first;
+              if (e.shiftKey ? e.target === first : e.target === end) {
+                e.preventDefault();
+                (e.shiftKey ? end : first)?.focus();
+              }
+            }}
           >
-            <div className="flex items-center gap-2 px-4 h-14 border-b shrink-0">
-              <IconSearch className="h-5 w-5 text-muted-foreground shrink-0" />
-              {/* autoFocus: focus ngay lúc ô được gắn vào trang (vẫn trong cú chạm mở tìm kiếm) — iOS
-                  Safari chỉ bật bàn phím khi focus() chạy trong thao tác của người dùng, gọi trễ thì không. */}
-              <input
-                ref={inputRef}
-                autoFocus
-                type="text"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setFocus(0);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setOpen(false);
-                  else if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setFocus((i) => Math.min(i + 1, rows.length - 1));
-                  } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setFocus((i) => Math.max(i - 1, 0));
-                  } else if (e.key === "Enter") pick(rows[focus]);
-                }}
-                placeholder={t`Tìm người, mộ phần, di sản, hướng dẫn, quy định…`}
-                className="flex-1 bg-transparent outline-none text-base"
-                aria-label={t`Từ khoá tìm kiếm`}
-              />
-              <kbd className="hidden sm:inline text-xs text-muted-foreground border rounded px-1.5 py-0.5">
-                Esc
-              </kbd>
-            </div>
-            <div ref={listRef} className="overflow-y-auto">
-              {!searching && (
-                <p className="px-4 py-6 text-sm text-muted-foreground">
-                  <Trans>
-                    <Trans>
-                      <Trans>
-                        Gõ ít nhất 2 ký tự. Tìm trong mọi dòng họ bạn được xem:
-                        người, dòng họ, mộ phần, di sản, sự kiện, bảng tin, đóng
-                        góp, thông gia, Sổ tay — cùng hướng dẫn sử dụng và các
-                        quy định quyền riêng tư.
-                      </Trans>
-                    </Trans>
-                  </Trans>
-                </p>
-              )}
-              {searching && rows.length === 0 && !isFetching && (
-                <p className="px-4 py-6 text-sm text-muted-foreground">
-                  {error
-                    ? t`Không tìm được lúc này, thử lại sau.`
-                    : t`Không có kết quả cho "${debounced}".`}
-                </p>
-              )}
-              {rows.map((r, i) => (
-                <div key={r.key}>
-                  {(i === 0 || rows[i - 1].group !== r.group) && (
-                    <p className="px-4 pt-3 pb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      {r.group}
-                    </p>
-                  )}
-                  <button
-                    type="button"
-                    data-idx={i}
-                    onMouseEnter={() => setFocus(i)}
-                    onClick={() => pick(r)}
-                    className={`w-full text-left px-4 py-2 flex flex-col gap-0.5 ${i === focus ? "bg-muted" : ""}`}
-                  >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium truncate">{r.title}</span>
-                      {r.tag && (
-                        <span className="text-xs text-muted-foreground shrink-0 max-w-[40%] truncate">
-                          {r.tag}
-                        </span>
-                      )}
-                    </span>
-                    {r.subtitle && (
-                      <span className="text-sm text-muted-foreground truncate">
-                        {r.subtitle}
-                      </span>
-                    )}
-                  </button>
-                </div>
-              ))}
-              {searching && isFetching && (
-                <p className="px-4 py-2 text-xs text-muted-foreground">{t`Đang tìm…`}</p>
-              )}
-            </div>
-          </div>
+            <FormSection className="mx-3 mt-3 shrink-0 [&_.field-group]:rounded-[14px] [&_.field-row]:p-0 [&_.field-row]:hover:bg-card [&_.field-row]:focus-within:bg-card [&_.field-row]:focus-within:outline [&_.field-row]:focus-within:outline-2 [&_.field-row]:focus-within:-outline-offset-2 [&_.field-row]:focus-within:outline-ring [&_.field-row-label]:sr-only [&_.field-row-icon]:top-1/2 [&_.field-row-icon]:-translate-y-1/2 [&_.field-row-control]:min-h-[70px] [&_.field-row-control>input]:h-11 lg:[&_.field-row-control]:min-h-14 lg:[&_.field-row-control>input]:text-[15px]">
+              <FieldRow id={inputId} label={t`Từ khoá tìm kiếm`} icon={<IconSearch />}>
+                <input
+                  id={inputId}
+                  ref={inputRef}
+                  autoFocus
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setFocus(0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      setFocus((i) => Math.min(i + 1, Math.max(0, rows.length - 1)));
+                    } else if (e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setFocus((i) => Math.max(i - 1, 0));
+                    } else if (e.key === "Enter") pick(rows[focus]);
+                  }}
+                  placeholder={t`Tìm người, dòng họ…`}
+                />
+                <kbd className="hidden rounded border px-1.5 py-0.5 text-[12px] text-muted-foreground lg:inline">
+                  Esc
+                </kbd>
+              </FieldRow>
+            </FormSection>
+            {!searching && (
+              <SearchHint><Trans>Gõ ít nhất 2 ký tự để tìm.</Trans></SearchHint>
+            )}
+            {searching && (
+              <div ref={listRef} className="min-h-0 overflow-y-auto pb-2.5 [scrollbar-width:none]">
+                {rows.length === 0 && !isFetching && (
+                  <SearchHint>
+                    {error
+                      ? t`Không tìm được lúc này, thử lại sau.`
+                      : t`Không có kết quả cho "${debounced}".`}
+                  </SearchHint>
+                )}
+                {Array.from(groups, ([key, { title, items }]) => (
+                  <SearchResultGroup key={key} title={title} items={items} focus={focus} onFocus={setFocus} onPick={pick} />
+                ))}
+                {isFetching && (
+                  <p role="status" className="px-6 pt-2 text-[15px] text-muted-foreground">{t`Đang tìm…`}</p>
+                )}
+              </div>
+            )}
+          </section>
         </div>,
         document.body,
       )}
     </>
+  );
+}
+
+function SearchHint({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="m-3 rounded-[14px] bg-card p-3.5 text-[15px] leading-[1.45] text-muted-foreground lg:text-[14px]">
+      {children}
+    </p>
   );
 }

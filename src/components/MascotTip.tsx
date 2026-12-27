@@ -3,7 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useQuery } from "@tanstack/react-query";
 
-import { IconX } from "@/components/icons";
+import { IconCheck, IconX } from "@/components/icons";
+import { PopupFrame } from "@/components/PopupFrame";
+import { Button } from "@/components/ui/button";
 import { isMascotEnabled } from "@/lib/queries/platformSettings";
 import { useMascotTip } from "@/hooks/useMascotTip";
 import type { Tip, TipContext } from "@/lib/tipCatalogue";
@@ -56,12 +58,12 @@ function clamp(pos: MascotPosition): MascotPosition {
 }
 
 function defaultPosition(): MascotPosition {
-  // Đáy phải, trên bottom-tab-bar (mobile) / 16px lề (desktop).
+  // Đáy phải, phía trên thanh điều hướng và các nút nổi.
   if (typeof window === "undefined") return { x: 600, y: 600 };
   const isMobile = window.innerWidth < 1024;
-  const bottomOffset = isMobile ? 144 : 140; // chừa chỗ cho nút nổi "+" (Fab) ở đáy phải
+  const bottomOffset = isMobile ? 148 : 96;
   return clamp({
-    x: window.innerWidth - BUTTON_SIZE - EDGE_MARGIN,
+    x: window.innerWidth - BUTTON_SIZE - (isMobile ? EDGE_MARGIN : 24),
     y: window.innerHeight - BUTTON_SIZE - bottomOffset,
   });
 }
@@ -257,32 +259,33 @@ export function MascotTip() {
     bottom: "auto",
   };
 
-  // Bubble bám theo mascot — bên trái nếu mascot ở nửa phải viewport,
-  // ngược lại. Bubble width ~288px nên cần check để không tràn ra
-  // ngoài viewport.
-  const mascotIsOnRightHalf =
-    typeof window !== "undefined"
-      ? activeX + BUTTON_SIZE / 2 > window.innerWidth / 2
-      : true;
-  const bubbleStyle: React.CSSProperties = mascotIsOnRightHalf
-    ? {
-        right:
-          typeof window !== "undefined"
-            ? window.innerWidth - activeX + 4
-            : "auto",
-        top: activeY,
-        left: "auto",
-      }
-    : {
-        left: activeX + BUTTON_SIZE + 4,
-        top: activeY,
-        right: "auto",
-      };
+  const viewportWidth = typeof window === "undefined" ? 360 : window.innerWidth;
+  const viewportHeight = typeof window === "undefined" ? 780 : window.innerHeight;
+  const desktop = viewportWidth >= 1024;
+  const gap = 8;
+  const onRight = activeX + BUTTON_SIZE / 2 > viewportWidth / 2;
+  const room = onRight
+    ? activeX - gap - EDGE_MARGIN
+    : viewportWidth - activeX - BUTTON_SIZE - gap - EDGE_MARGIN;
+  const beside = room >= 250;
+  const bubbleStyle: React.CSSProperties = {
+    width: Math.min(desktop ? 288 : 250, beside ? room : viewportWidth - 2 * EDGE_MARGIN),
+    left: onRight ? undefined : beside ? activeX + BUTTON_SIZE + gap : EDGE_MARGIN,
+    right: onRight ? beside ? viewportWidth - activeX + gap : EDGE_MARGIN : undefined,
+    bottom: Math.max(
+      EDGE_MARGIN,
+      Math.min(viewportHeight / 2, viewportHeight - activeY - (desktop ? 64 : 96)),
+    ),
+    maxHeight: "calc(50dvh - 12px)",
+  };
 
   return (
     <>
       <button
         type="button"
+        onClick={(event) => {
+          if (event.detail === 0) handleMascotClick();
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -314,37 +317,36 @@ export function MascotTip() {
       </button>
 
       {tip && showBubble && !dragPos && (
-        <div
-          role="dialog"
-          aria-label={tip.title}
-          onMouseEnter={clearAutoHide}
-          onMouseLeave={startAutoHide}
-          style={bubbleStyle}
-          className={cn(
-            "fixed z-50",
-            "w-[min(18rem,calc(100vw-5rem))]",
-            "rounded-lg border bg-card shadow-xl p-3 space-y-2",
-            "animate-in fade-in slide-in-from-bottom-2",
-          )}
+        <PopupFrame
+          asChild
+          className="fixed z-50 overflow-y-auto rounded-[20px] border border-border bg-card p-3 shadow-[0_12px_30px_rgba(0,0,0,.24)]"
         >
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <p className="font-medium text-sm">{tip.title}</p>
-              <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                {tip.body}
-              </p>
+          <div
+            role="dialog"
+            aria-label={tip.title}
+            onMouseEnter={clearAutoHide}
+            onMouseLeave={startAutoHide}
+            onFocus={clearAutoHide}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) startAutoHide();
+            }}
+            style={bubbleStyle}
+          >
+            <div className="flex items-start gap-1">
+              <h3 className="min-w-0 flex-1 font-sans text-[16px] font-bold leading-[1.4] tracking-normal">{tip.title}</h3>
+              <button
+                type="button"
+                onClick={onCloseBubble}
+                aria-label={t`Đóng`}
+                className="-mr-1.5 -mt-1.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground"
+              >
+                <IconX className="size-5" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onCloseBubble}
-              aria-label={t`Đóng`}
-              className="shrink-0 -mt-1 -mr-1 h-7 w-7 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
-            >
-              <IconX className="h-4 w-4" />
-            </button>
+            <p className="mt-1 text-[15px] leading-[1.45] text-muted-foreground">{tip.body}</p>
+            <TipActions tip={tip} onClose={onCloseBubble} />
           </div>
-          <TipActions tip={tip} onClose={onCloseBubble} />
-        </div>
+        </PopupFrame>
       )}
     </>
   );
@@ -363,24 +365,16 @@ function TipActions({ tip, onClose }: { tip: Tip; onClose: () => void }) {
   const action = tip.action?.(ctx);
 
   return (
-    <div className="flex items-center justify-end gap-2">
-      {action ? (
-        <Link
-          to={action.to}
-          onClick={onClose}
-          className="text-sm font-medium text-primary hover:underline"
-        >
-          {action.label} →
-        </Link>
-      ) : (
-        <button
-          type="button"
-          onClick={onClose}
-          className="text-sm font-medium text-primary hover:underline"
-        >
-          {t`Đã hiểu`}
-        </button>
+    <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+      {action && (
+        <Button asChild variant="ghost" className="lg:min-h-11">
+          <Link to={action.to} onClick={onClose}>{action.label} →</Link>
+        </Button>
       )}
+      <Button type="button" onClick={onClose} className="whitespace-nowrap lg:min-h-11">
+        <IconCheck className="size-5" />
+        {t`Đã hiểu`}
+      </Button>
     </div>
   );
 }

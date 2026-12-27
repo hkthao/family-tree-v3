@@ -77,6 +77,18 @@ export function mergeFeed(
   });
 }
 
+/** Chia theo ngày trên thiết bị, giữ thứ tự từ nguồn đã sắp xếp. */
+export function groupFeedByDay(rows: FeedRow[], now = new Date()) {
+  const today: FeedRow[] = [];
+  const earlier: FeedRow[] = [];
+  const day = now.toDateString();
+  for (const row of rows) {
+    const group = row.at && new Date(row.at).toDateString() === day ? today : earlier;
+    group.push(row);
+  }
+  return { today, earlier };
+}
+
 /** Tổng số chưa đọc của cả hai nguồn — con số trên cái chuông. */
 export function unreadTotal(
   announcementUnread: number,

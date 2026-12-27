@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { mergeFeed, unreadTotal } from "@/lib/notificationFeed";
+import { groupFeedByDay, mergeFeed, unreadTotal } from "@/lib/notificationFeed";
 import type { InboxItem } from "@/lib/queries/notifications";
 
 /**
@@ -94,4 +94,18 @@ describe("unreadTotal", () => {
   it("số âm (lỗi đếm) không làm tổng nhỏ đi", () => {
     expect(unreadTotal(-5, 3)).toBe(3);
   });
+});
+
+it("chia ở nửa đêm địa phương và giữ tin không có ngày ở nhóm trước đó", () => {
+  const midnight = new Date(2026, 7, 20);
+  const prior = new Date(midnight.getTime() - 1);
+  const rows = mergeFeed([
+    ann("today", midnight.toISOString()),
+    ann("yesterday", prior.toISOString()),
+    ann("undated", null),
+  ], new Set(), []);
+
+  const groups = groupFeedByDay(rows, midnight);
+  expect(groups.today.map((row) => row.id)).toEqual(["today"]);
+  expect(groups.earlier.map((row) => row.id)).toEqual(["yesterday", "undated"]);
 });

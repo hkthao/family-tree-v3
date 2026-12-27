@@ -674,6 +674,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   html .lg\:pl-72 {
     padding-left: 289px;
   }
+
+  html:not([data-sidebar="hidden"]) body:has(.lg\:pl-72) .offline-indicator {
+    left: 302px;
+  }
 }
 
 /* Menu trái ẩn trên máy tính (lib/sidebarHidden.ts): bỏ phần đệm trái dành cho menu của mọi trang. */

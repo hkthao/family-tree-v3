@@ -87,8 +87,8 @@ export function ErrorState({
       description={friendlyError(error)}
       actions={
         onRetry ? (
-          <Button variant="outline" onClick={onRetry}>
-            <IconRefresh className="h-4 w-4 mr-1.5" />
+          <Button type="button" variant="outline" onClick={onRetry}>
+            <IconRefresh className="size-5" />
             {t`Thử lại`}
           </Button>
         ) : null

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { IconRefresh, IconX } from "@/components/icons";
 
+import { PopupActions, PopupFrame } from "@/components/PopupFrame";
 import { Button } from "@/components/ui/button";
 import { applyPendingUpdate, subscribeUpdateAvailable } from "@/lib/pwa";
 
@@ -21,28 +22,20 @@ export function UpdateBanner() {
   if (!available || dismissed) return null;
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="fixed inset-x-0 bottom-20 lg:bottom-4 z-30 mx-auto max-w-md px-4"
-    >
-      <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-lg">
-        <p className="flex-1 text-sm">
-          {t`Đã có phiên bản mới. Cập nhật để dùng tính năng mới nhất.`}
-        </p>
-        <Button size="sm" onClick={() => applyPendingUpdate()}>
-          <IconRefresh className="h-4 w-4 mr-1.5" />
+    <PopupFrame className="fixed inset-x-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-30 rounded-[20px] bg-card p-3.5 shadow-[0_8px_24px_rgba(0,0,0,.22)] lg:inset-x-auto lg:bottom-4 lg:left-1/2 lg:w-[420px] lg:-translate-x-1/2">
+      <p role="status" className="text-[16px] leading-[1.45]">
+        {t`Đã có phiên bản mới. Cập nhật để dùng tính năng mới nhất.`}
+      </p>
+      <PopupActions className="mt-3">
+        <Button type="button" variant="outline" onClick={() => setDismissed(true)}>
+          <IconX className="size-5" />
+          {t`Để sau`}
+        </Button>
+        <Button type="button" onClick={() => applyPendingUpdate()}>
+          <IconRefresh className="size-5" />
           {t`Cập nhật`}
         </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          aria-label={t`Để sau`}
-          onClick={() => setDismissed(true)}
-        >
-          <IconX className="h-4 w-4" />
-        </Button>
-      </div>
-    </div>
+      </PopupActions>
+    </PopupFrame>
   );
 }

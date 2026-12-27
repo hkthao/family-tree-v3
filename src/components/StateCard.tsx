@@ -31,9 +31,14 @@ export function StateCard({
         </div>
       )}
       <h3 className={cn("clan-name text-balance text-[19px] font-bold leading-[1.3] text-foreground [overflow-wrap:anywhere]", inlineError && "text-[20px] text-primary")}>{title}</h3>
-      {description && <p className={cn("max-w-[440px] text-[15px] leading-[1.45]", inlineError && "text-[17px]")}>{description}</p>}
+      {description && <p className={cn("max-w-[440px] text-[15px] leading-[1.45]", inlineError && "max-w-none text-[17px] lg:text-[16px]")}>{description}</p>}
       {actions && (
-        <div className="mt-1 flex w-full max-w-[360px] flex-wrap justify-center gap-2 [&>*]:min-h-11 [&>*]:min-w-[120px] [&>*]:flex-auto [&>*]:gap-[7px] [&>*]:rounded-full [&>*]:text-[15px] [&>*]:font-semibold" style={inlineError ? { maxWidth: 180 } : undefined}>
+        <div className={cn(
+          "flex w-full flex-wrap justify-center gap-2 [&>*]:flex-auto",
+          inlineError
+            ? "max-w-[180px]"
+            : "mt-1 max-w-[360px] [&>*]:min-h-11 [&>*]:min-w-[120px] [&>*]:gap-[7px] [&>*]:rounded-full [&>*]:text-[15px] [&>*]:font-semibold",
+        )}>
           {actions}
         </div>
       )}

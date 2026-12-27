@@ -1,4 +1,4 @@
-import { HDR_BTN, HDR_GROUP } from "@/components/headerStyles";
+import { HDR_BTN, HDR_FRAME, HDR_GROUP } from "@/components/headerStyles";
 import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { useQuery } from "@tanstack/react-query";
 import { Suspense, useEffect, useState, type CSSProperties } from "react";
@@ -178,7 +178,7 @@ export function ClanLayout() {
         <MilestoneWatcher clanId={clan.id} />
       )}
       <header className="sticky top-0 z-30 bg-background">
-        <div className={`app-frame container ${homeWide ? "max-w-[1440px]" : "max-w-4xl"} flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px]`}>
+        <div className={`${HDR_FRAME} ${homeWide ? "max-w-[1440px]" : "max-w-4xl"}`}>
           <div className={`${HDR_GROUP}`}>
             <button
               type="button"

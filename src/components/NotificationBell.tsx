@@ -4,14 +4,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { Chip, type ChipTone } from "@/components/Chip";
-import { IconBell, IconCheck, IconClock } from "@/components/icons";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
+import {
+  IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconChevronRight,
+  IconChevronUp, IconList, IconMail,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { PanelActionBar } from "@/components/ui/form-actions";
 import { usePanel } from "@/components/panel/usePanel";
 import { SidePanel } from "@/components/SidePanel";
 import {
-  type AnnouncementLevel,
   announcementsMarkAllRead,
   announcementsUnreadCount,
   listAnnouncements,
@@ -29,7 +30,7 @@ import {
   markAllInboxRead,
   markInboxRead,
 } from "@/lib/queries/notifications";
-import { mergeFeed, unreadTotal } from "@/lib/notificationFeed";
+import { groupFeedByDay, mergeFeed, unreadTotal, type FeedRow } from "@/lib/notificationFeed";
 import { queryKeys } from "@/lib/queries/keys";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -41,22 +42,109 @@ import { t } from "@lingui/core/macro";
  * dung ngay trong panel (không rời trang); tin hộp thư riêng có đường dẫn thì
  * đi tới đó. Badge số chưa đọc vẫn poll nền 60s. Ẩn khi chưa đăng nhập.
  */
-/** Màu chữ của icon chuông theo mức (icon thuần, không ô nền). */
-const ICON_TEXT: Record<ChipTone, string> = {
-  primary: "text-primary",
-  neutral: "text-muted-foreground",
-  success: "text-green-600 dark:text-green-400",
-  info: "text-blue-600 dark:text-blue-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  danger: "text-destructive",
-} as Record<ChipTone, string>;
+type Filter = "all" | "unread";
 
-const LEVEL_TONE: Record<AnnouncementLevel, ChipTone> = {
-  info: "info",
-  update: "primary",
-  warning: "warning",
-  critical: "danger",
-};
+function NotificationFilters({ filter, count, onChange }: {
+  filter: Filter;
+  count: number;
+  onChange: (filter: Filter) => void;
+}) {
+  const options = [
+    { value: "all", label: t`Tất cả`, Icon: IconBell },
+    { value: "unread", label: count ? t`Chưa đọc (${count})` : t`Chưa đọc`, Icon: IconMail },
+  ] as const;
+  return (
+    <div role="group" aria-label={t`Lọc thông báo`} className="mb-2.5 flex shrink-0 rounded-[22px] bg-border p-1">
+      {options.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={filter === value}
+          onClick={() => onChange(value)}
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[18px] px-2 text-[15px] font-medium hover:bg-soft aria-pressed:bg-card aria-pressed:font-bold aria-pressed:text-[color:var(--primary-text,hsl(var(--primary)))] aria-pressed:shadow-sm lg:min-h-[46px] lg:text-[16px]"
+        >
+          <Icon aria-hidden="true" className="size-5 shrink-0" />
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function NotificationRow({ row, expanded, onOpen }: {
+  row: FeedRow;
+  expanded: boolean;
+  onOpen: (row: FeedRow) => void;
+}) {
+  const expandable = row.kind === "announcement";
+  const isEvent = !expandable && /\/events(?:[/?#]|$)/.test(row.url ?? "");
+  const isContribution = !expandable && /\/contributions(?:[/?#]|$)/.test(row.url ?? "");
+  const Icon = isEvent ? IconCalendar : isContribution ? IconBook : IconBell;
+  const iconColor = isEvent ? "bg-[var(--warn)]" : isContribution ? "bg-[var(--ok)]" : "bg-soft text-[color:var(--primary-text,hsl(var(--primary)))]";
+  const body = expanded
+    ? row.body?.replace(/(\*\*|__)/g, "")
+    : previewLines(row.body, 2).join("\n");
+  const meta = [row.at && formatRelative(row.at), row.level && LEVEL_LABEL[row.level]]
+    .filter(Boolean).join(" · ");
+
+  return (
+    <li className="relative [&+li]:before:pointer-events-none [&+li]:before:absolute [&+li]:before:inset-x-[14px] [&+li]:before:left-[76px] [&+li]:before:top-0 [&+li]:before:border-t-[.5px] [&+li]:before:border-[var(--ke)]">
+      <button
+        type="button"
+        aria-expanded={expandable ? expanded : undefined}
+        onClick={() => onOpen(row)}
+        className="relative flex w-full items-start gap-3 rounded-[inherit] py-3 pl-3 pr-9 text-left hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
+        <span className={`grid size-[52px] shrink-0 place-items-center rounded-full ${iconColor}`}>
+          <Icon aria-hidden="true" className="size-[26px]" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-[3px] break-words">
+          <span className={`text-[17px] leading-[1.35] lg:text-[16px] ${row.read ? "font-medium" : "font-bold"}`}>
+            {row.title}
+          </span>
+          {body && (
+            <span className={`whitespace-pre-line text-[16px] leading-[1.45] text-muted-foreground lg:text-[15px] ${expanded ? "" : "line-clamp-2"}`}>
+              {body}
+            </span>
+          )}
+          {expandable && body && (
+            <span className="inline-flex items-center gap-0.5 text-[16px] font-semibold text-[color:var(--primary-text,hsl(var(--primary)))] lg:text-[15px]">
+              {expanded ? t`Thu gọn` : t`Xem thêm`}
+              {expanded ? <IconChevronUp className="size-[18px]" /> : <IconChevronDown className="size-[18px]" />}
+            </span>
+          )}
+          {meta && (
+            <span className={`text-[15px] lg:text-[14px] ${row.read ? "text-muted-foreground" : "font-semibold text-[color:var(--primary-text,hsl(var(--primary)))]"}`}>
+              {meta}
+            </span>
+          )}
+        </span>
+        {!row.read && (
+          <span role="img" aria-label={t`Chưa đọc`} className={`absolute right-3.5 size-3 rounded-full bg-primary ${expandable ? "top-8" : "top-4"}`} />
+        )}
+        {!expandable && <IconChevronRight aria-hidden="true" className="absolute right-2.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />}
+      </button>
+    </li>
+  );
+}
+
+function NotificationGroup({ title, rows, expanded, onOpen }: {
+  title: string;
+  rows: FeedRow[];
+  expanded: string | null;
+  onOpen: (row: FeedRow) => void;
+}) {
+  if (rows.length === 0) return null;
+  return (
+    <CollapsibleCard title={title} description="" className="bg-transparent" contentClassName="p-0 sm:p-0">
+      <ul className="overflow-hidden rounded-2xl bg-card">
+        {rows.map((row) => (
+          <NotificationRow key={row.key} row={row} expanded={expanded === row.key} onOpen={onOpen} />
+        ))}
+      </ul>
+    </CollapsibleCard>
+  );
+}
 
 export function NotificationBell() {
   const { user } = useAuth();
@@ -65,7 +153,7 @@ export function NotificationBell() {
   const location = useLocation();
   const { current, open: openPanel, close: closePanel } = usePanel();
   const open = current === "notifications";
-  const [filter, setFilter] = useState<"all" | "unread">("all");
+  const [filter, setFilter] = useState<Filter>("all");
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const { data: annUnread = 0 } = useQuery({
@@ -129,7 +217,10 @@ export function NotificationBell() {
     filter === "unread" ? allRows.filter((r) => !r.read) : allRows
   ).slice(0, 50);
 
-  const markRead = (row: (typeof rows)[number]) => {
+  const { today, earlier } = groupFeedByDay(rows);
+  const loading = listQ.isLoading || inboxQ.isLoading || readsQ.isLoading;
+
+  const markRead = (row: FeedRow) => {
     if (row.read) return;
     const mark =
       row.kind === "announcement"
@@ -155,7 +246,7 @@ export function NotificationBell() {
     navigate(to, { replace: !!pushed });
   };
 
-  const openItem = (row: (typeof rows)[number]) => {
+  const openItem = (row: FeedRow) => {
     markRead(row);
     if (row.kind === "announcement") {
       // Mở rộng ngay trong panel, không đi sang trang khác.
@@ -187,139 +278,54 @@ export function NotificationBell() {
       <SidePanel
         open={open}
         title={t`Thông báo`}
-        subtitle={count > 0 ? t`${count} chưa đọc` : t`Bạn đã đọc hết`}
         onClose={closePanel}
+        bare
+        guard={false}
+        desktopCloseOnly
+        className="lg:w-[576px]"
+        headerAction={
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => markAllM.mutate()}
+            disabled={count === 0 || markAllM.isPending}
+            className="h-11 gap-[5px] whitespace-nowrap px-2 hover:bg-soft text-[16px] font-semibold text-[color:var(--primary-text,hsl(var(--primary)))] lg:text-[15px]"
+          >
+            <IconCheck className="size-[18px]" />
+            {markAllM.isPending ? t`Đang lưu…` : t`Đọc tất cả`}
+          </Button>
+        }
       >
-        <div className="flex flex-1 flex-col">
-          <div className="flex items-center justify-between gap-2 pb-3">
-            <div
-              className="flex gap-1.5"
-              role="group"
-              aria-label={t`Lọc thông báo`}
-            >
-              {(
-                [
-                  ["all", t`Tất cả`],
-                  ["unread", t`Chưa đọc`],
-                ] as const
-              ).map(([v, label]) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={filter === v}
-                  onClick={() => setFilter(v)}
-                  className={
-                    filter === v
-                      ? "rounded-full border border-primary bg-primary px-3 py-1 text-sm text-primary-foreground"
-                      : "rounded-full border bg-card px-3 py-1 text-sm hover:border-primary"
-                  }
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+        <div className="flex min-h-0 flex-1 flex-col px-3 lg:px-3.5">
+          <NotificationFilters filter={filter} count={count} onChange={setFilter} />
+          <div className="min-h-0 flex-auto overflow-y-auto rounded-2xl pb-4 [scrollbar-width:none]">
+            {loading ? (
+              <p role="status" className="py-8 text-center text-muted-foreground">{t`Đang tải…`}</p>
+            ) : rows.length === 0 ? (
+              <div className="my-4 flex flex-col items-center gap-3.5 rounded-2xl bg-card px-6 py-16 text-center text-[17px] text-muted-foreground lg:text-[16px]">
+                <span className="grid size-[88px] place-items-center rounded-full bg-background">
+                  <IconBell aria-hidden="true" className="size-10" />
+                </span>
+                <p>{filter === "unread" ? t`Không còn thông báo chưa đọc.` : t`Chưa có thông báo nào.`}</p>
+              </div>
+            ) : (
+              <>
+                <NotificationGroup title={t`Hôm nay`} rows={today} expanded={expanded} onOpen={openItem} />
+                <NotificationGroup title={t`Trước đó`} rows={earlier} expanded={expanded} onOpen={openItem} />
+              </>
+            )}
           </div>
-
-          {(listQ.isLoading || inboxQ.isLoading) && (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              {t`Đang tải…`}
-            </p>
-          )}
-          {!listQ.isLoading && rows.length === 0 && (
-            <div className="py-10 text-center">
-              <IconBell className="mx-auto h-8 w-8 text-muted-foreground/40" />
-              <p className="mt-2 text-sm text-muted-foreground">
-                {filter === "unread"
-                  ? t`Không còn thông báo chưa đọc.`
-                  : t`Chưa có thông báo nào.`}
-              </p>
-            </div>
-          )}
-          {rows.length > 0 && (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-              {rows.map((row) => {
-                const isRead = row.read;
-                const isOpen = expanded === row.key;
-                const tone: ChipTone = row.level
-                  ? LEVEL_TONE[row.level]
-                  : "neutral";
-                return (
-                  <li key={row.key} className={isRead ? "opacity-80" : ""}>
-                    <button
-                      type="button"
-                      onClick={() => openItem(row)}
-                      aria-expanded={
-                        row.kind === "announcement" ? isOpen : undefined
-                      }
-                      className="flex w-full items-start gap-3 p-3 text-left"
-                    >
-                      {/* Icon thuần: không khung viền, không nền (khác IconTile của trang danh sách). */}
-                      <IconBell
-                        aria-hidden="true"
-                        className={`mt-0.5 h-5 w-5 shrink-0 ${ICON_TEXT[tone]}`}
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span
-                          className={`block text-sm leading-snug ${
-                            isOpen ? "" : "line-clamp-2"
-                          } ${isRead ? "font-medium text-foreground/80" : "font-semibold"}`}
-                        >
-                          {row.title}
-                        </span>
-                        {isOpen ? (
-                          <span className="mt-1 block whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
-                            {(row.body ?? "").replace(/(\*\*|__)/g, "")}
-                          </span>
-                        ) : (
-                          // Thu gọn: mỗi ý (dòng) nằm trên một dòng riêng, tối đa 4 dòng không tính dòng trống,
-                          // dòng dài cắt bằng "…". Dồn thành một đoạn thì không còn thấy cấu trúc bullet.
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            {previewLines((row.body ?? "").replace(/(\*\*|__)/g, ""), 4).map((line, i) => (
-                              <span key={i} className="block truncate">
-                                {line}
-                              </span>
-                            ))}
-                          </span>
-                        )}
-                        <span className="mt-2 flex flex-wrap justify-end gap-1.5">
-                          {!isRead && (
-                            <Chip tone="warning" icon={<IconCheck />}>
-                              {t`Chưa đọc`}
-                            </Chip>
-                          )}
-                          {row.level && (
-                            <Chip tone={tone} icon={<IconBell />}>
-                              {LEVEL_LABEL[row.level]}
-                            </Chip>
-                          )}
-                          {row.at && (
-                            <Chip tone="neutral" icon={<IconClock />}>
-                              {formatRelative(row.at)}
-                            </Chip>
-                          )}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-
-          <PanelActionBar>
+          <footer className="shrink-0 pb-3 pt-2">
             <Button
               type="button"
-              variant="outline"
-              onClick={() => markAllM.mutate()}
-              disabled={count === 0 || markAllM.isPending}
+              variant="secondary"
+              className="h-11 w-full gap-1.5 rounded-[14px] bg-card px-2 whitespace-nowrap text-[17px] font-semibold text-foreground hover:bg-soft lg:text-[15px]"
+              onClick={() => go("/announcements")}
             >
-              <IconCheck className="h-4 w-4 mr-1.5" />
-              {markAllM.isPending ? t`Đang lưu…` : t`Đánh dấu đã đọc`}
+              <IconList className="size-[18px]" />
+              {t`Xem tất cả thông báo`}
             </Button>
-            <Button type="button" onClick={() => go("/announcements")}>
-              {t`Xem tất cả`}
-            </Button>
-          </PanelActionBar>
+          </footer>
         </div>
       </SidePanel>
     </>

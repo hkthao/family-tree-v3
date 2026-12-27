@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { IconUpDown } from "@/components/icons";
+import { IconBuildings, IconUpDown } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { clanSwitchPath } from "@/lib/clanSwitchPath";
@@ -28,6 +28,11 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const searchTerm = search.trim();
+  // Ưu tiên giữ tên chi sau dấu phân cách. Với tên thường, giữ hai từ cuối.
+  const branch = clan.name.match(/\s+·\s+.+$/)?.[0]
+    ?? clan.name.match(/\s+\S+\s+\S+$/)?.[0]
+    ?? "";
+  const nameStart = clan.name.slice(0, clan.name.length - branch.length);
 
   useEffect(() => {
     if (!open) return;
@@ -90,12 +95,11 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
       const viewportTop = viewport?.offsetTop ?? 0;
       const viewportWidth = viewport?.width ?? document.documentElement.clientWidth;
       const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
-      const width = Math.min(viewportWidth - 16, 24 * parseFloat(
-        getComputedStyle(document.documentElement).fontSize,
-      ));
+      const inset = viewportWidth < 1024 ? 16 : 14;
+      const width = Math.min(viewportWidth - 2 * inset, 384);
       const left = Math.max(
-        viewportLeft + 8,
-        Math.min(anchor.left, viewportLeft + viewportWidth - width - 8),
+        viewportLeft + inset,
+        Math.min(anchor.left, viewportLeft + viewportWidth - width - inset),
       );
       const top = Math.max(viewportTop + 8, anchor.bottom + 4);
       const bottom = Math.min(viewportBottom - 8, anchor.top - 4);
@@ -197,7 +201,10 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
             setOpen(true);
           }}
         >
-          <span className="truncate">{clan.name}</span>
+          <span aria-hidden="true" className="flex min-w-0 whitespace-pre" title={clan.name}>
+            <span className="min-w-[1em] truncate">{nameStart}</span>
+            {branch && <span className="max-w-[75%] shrink-0 truncate">{branch}</span>}
+          </span>
           <IconUpDown className="size-3.5 shrink-0 text-muted-foreground" />
         </button>
       </h1>
@@ -205,7 +212,8 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
         <SelectPopup
           ref={popupRef}
           style={position}
-          className="fixed z-[100] flex flex-col"
+          data-side-card
+          className="fixed z-[100] flex flex-col gap-2.5 !bg-background !p-2.5 [&>.select-popup-filter]:m-0 [&>.select-popup-filter]:rounded-[12px] [&>.select-popup-filter]:bg-card"
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return;
             // Tab ra khỏi đầu / cuối popup thì đóng, không để popup che trang.
@@ -252,7 +260,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
             id={listId}
             role="listbox"
             aria-label={t`Đổi dòng họ`}
-            className="select-popup-list select-popup-scroll min-h-0"
+            className="select-popup-list select-popup-scroll !m-0 min-h-0 bg-card"
           >
             {showDgp && (
               <SelectPopupOption
@@ -290,9 +298,10 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
               <p role="status" className="px-3 py-2 text-sm text-muted-foreground">{t`Không có dòng họ nào khớp.`}</p>
             )}
           </div>
-          <div className="shrink-0 border-t p-2">
-            <Button asChild variant="ghost" size="default" className="w-full">
+          <div className="shrink-0 rounded-[14px] bg-card p-0.5">
+            <Button asChild variant="outline" size="default" className="w-full justify-start border-transparent bg-transparent hover:bg-soft">
               <Link data-switcher-all to={{ pathname: "/clans", search: communitySearch.toString() }} onClick={close}>
+                <IconBuildings className="size-5" />
                 {t`Tất cả dòng họ`}
               </Link>
             </Button>

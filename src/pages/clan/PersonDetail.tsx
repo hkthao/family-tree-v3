@@ -703,11 +703,12 @@ export default function PersonDetail({
             </ActionsRow>
 
             <QrCodeModal
+              personal
               open={qr.open}
               onClose={qr.close}
               url={qr.url}
               loading={qr.loading}
-              title={`QR · ${person.full_name}`}
+              title={t`QR · ${person.full_name}`}
               description={t`Quét để mở trang cá nhân (chỉ-đọc). Có thể in lên bia, sổ gia phả, danh thiếp.`}
               onDownloadPdf={async () => {
                 try {
