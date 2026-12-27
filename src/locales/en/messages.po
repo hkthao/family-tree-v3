@@ -5300,10 +5300,6 @@ msgid "Chỉ người quản trị hoặc biên tập viên mới sửa được
 msgstr "Only admins or editors can change the timeline."
 
 #: src/components/CalendarDateInput.tsx
-msgid "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
-msgstr "Only remember the Can Chi year (e.g. Bính Thìn)? Tap to choose"
-
-#: src/components/CalendarDateInput.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
@@ -6014,6 +6010,10 @@ msgstr "Choose a section"
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn năm"
+msgstr ""
+
+#: src/components/CalendarDateInput.tsx
+msgid "Chọn năm theo Can Chi"
 msgstr ""
 
 #: src/components/ui/date-picker.tsx
@@ -22952,6 +22952,7 @@ msgid "Tháng mất (âm)"
 msgstr "Month of death (lunar)"
 
 #: src/components/calendar/ConvertDay.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 msgid "Tháng nhuận"

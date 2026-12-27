@@ -1010,7 +1010,8 @@ div[data-color-mode] .w-md-editor {
 @media (hover: hover) {
   .check-row:has(.check-control:enabled):hover { background: var(--soft); }
 }
-.read-view .date-parts { background: transparent; }
+.read-view .date-parts,
+.read-view .date-card { background: transparent; }
 
 /* Điện thoại: thanh tab nổi và nút nổi nằm đè lên trang. */
 @media (max-width: 1023px) {

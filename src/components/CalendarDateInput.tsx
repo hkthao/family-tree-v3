@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { IconChevronRight } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
@@ -144,48 +146,28 @@ export function CalendarDateInput({
       <span id={legendId} className="block px-1 text-[15px] font-bold">
         {label}
       </span>
-      {!hideHelp && (
-        <p className="text-sm text-muted-foreground">
-          {helperText ?? t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
-        </p>
-      )}
-
-      {/* Chọn lịch: hai nút tròn trên MỘT hàng (giống ô Giới tính). Chế độ xem chỉ ghi chú khi là âm lịch. */}
+      {/* Chọn lịch bằng thanh đoạn (bản vẽ ONhapNgay). Chế độ xem chỉ ghi chú khi là âm lịch. */}
       {hideHelp ? (
         isLunar ? (
           <p className="text-sm text-muted-foreground">{t`Âm lịch`}</p>
         ) : null
       ) : !allowLunar && !isLunar ? null : (
-        <div
-          role="radiogroup"
-          aria-label={t`Chọn lịch`}
-          className="flex flex-wrap items-center gap-x-6 gap-y-1"
-        >
-          {(
-            [
-              ["solar", t`Dương lịch`],
-              ["lunar", t`Âm lịch`],
-            ] as const
-          ).map(([mode, text]) => (
-            <label
-              key={mode}
-              className="flex min-h-10 cursor-pointer items-center gap-2.5"
-            >
-              <CheckControl
-                type="radio"
-                name={`${idPrefix}-calendar`}
-                value={mode}
-                checked={(isLunar ? "lunar" : "solar") === mode}
-                onChange={() => setMode(mode)}
-              />
-              <span>{text}</span>
-            </label>
-          ))}
-        </div>
+        <SegmentedRadio
+          name={`${idPrefix}-calendar`}
+          label={t`Chọn lịch`}
+          value={isLunar ? "lunar" : "solar"}
+          options={[
+            ["lunar", t`Âm lịch`],
+            ["solar", t`Dương lịch`],
+          ]}
+          onChange={setMode}
+        />
       )}
 
+      {/* Một thẻ: ba ô ngày/tháng/năm, rồi các hàng tháng nhuận và chọn theo Can Chi. */}
+      <div className="date-card rounded-[16px] bg-card [&>.check-row]:border-t-[0.5px] [&>.check-row]:border-solid [&>.check-row]:border-[color:var(--ke)]">
       {/* icon-audit: ok — ba ô hẹp dưới 100px, nhãn đã nằm ngay trên, ba icon lịch giống nhau chỉ gây rối */}
-      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] rounded-[16px] bg-card dark:border dark:border-input [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
+      <div className="date-parts grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)] [&>div+div]:border-l-[0.5px] [&>div+div]:border-[color:var(--ke)]">
         <div className="grid min-w-0 px-[4px] pb-[5px] pt-[7px] text-center">
           <Label htmlFor={`${idPrefix}-day`} className="text-xs font-normal text-muted-foreground">
             {t`Ngày`}
@@ -248,47 +230,47 @@ export function CalendarDateInput({
         </div>
       </div>
 
-      {/* Các dòng phụ, mỗi mục một dòng: tháng nhuận · chọn theo Can Chi · xem trước sang lịch kia. */}
-      <div className="flex flex-col items-start gap-y-1">
-        {isLunar && (
-          <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
-            <CheckControl
-              type="checkbox"
-              checked={value.isLeap}
-              onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
+      {isLunar && (
+        <CheckRow
+          label={t`Tháng nhuận`}
+          checked={value.isLeap}
+          onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}
+        />
+      )}
+      {!hideHelp &&
+        (showCanChi ? (
+          <div className="border-t-[0.5px] border-[color:var(--ke)] p-2">
+            <RichSelect
+              searchable
+              label={t`Năm Can Chi`}
+              ariaLabel={t`Năm theo Can Chi`}
+              value={canChiName}
+              onChange={onCanChiPick}
+              searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
+              options={[
+                { value: "", label: t`Chọn Can Chi…` },
+                ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
+              ]}
             />
-            <span>{t`Tháng nhuận`}</span>
-          </label>
-        )}
-        {!hideHelp &&
-          (showCanChi ? (
-            <div className="w-full">
-              <RichSelect
-                searchable
-                label={t`Năm Can Chi`}
-                ariaLabel={t`Năm theo Can Chi`}
-                value={canChiName}
-                onChange={onCanChiPick}
-                searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
-                options={[
-                  { value: "", label: t`Chọn Can Chi…` },
-                  ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
-                ]}
-              />
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setCanChiUiOpen(true)}
-              className="py-0.5 text-left text-base text-primary underline underline-offset-2"
-            >
-              {t`Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn`}
-            </button>
-          ))}
-        {preview && (
-          <span className="text-sm text-muted-foreground">{preview}</span>
-        )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setCanChiUiOpen(true)}
+            className="flex min-h-12 w-full items-center justify-between gap-2 border-t-[0.5px] border-[color:var(--ke)] px-3.5 text-left text-base"
+          >
+            {t`Chọn năm theo Can Chi`}
+            <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </button>
+        ))}
       </div>
+
+      {preview && <p className="px-1 text-sm text-muted-foreground">{preview}</p>}
+      {!hideHelp && (
+        <p className="px-1 text-[13px] text-muted-foreground">
+          {helperText ?? t`Chỉ nhớ năm cũng được — bỏ trống ngày, tháng.`}
+        </p>
+      )}
 
       {showCanChi && canChi && /^\d+$/.test(value.parts.year) && (
         <CanChiChip

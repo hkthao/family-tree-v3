@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import "@/components/form/form.css";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { t } from "@lingui/core/macro";
 
 /**
@@ -18,28 +18,16 @@ export function GenderRadioGroup({
 }) {
   const id = useId();
   return (
-    <div role="radiogroup" aria-labelledby={`${id}-legend`} className={`segmented-radio ${className ?? ""}`}>
-      <span id={`${id}-legend`} className="sr-only">
-        {t`Giới tính`}
-      </span>
-      {(
-        [
-          ["M", t`Nam`],
-          ["F", t`Nữ`],
-        ] as const
-      ).map(([g, label]) => (
-        <label key={g}>
-          <input
-            type="radio"
-            className="sr-only"
-            name={`${id}-gender`}
-            value={g}
-            checked={value === g}
-            onChange={() => onChange(g)}
-          />
-          <span>{label}</span>
-        </label>
-      ))}
-    </div>
+    <SegmentedRadio
+      name={`${id}-gender`}
+      label={t`Giới tính`}
+      value={value}
+      options={[
+        ["M", t`Nam`],
+        ["F", t`Nữ`],
+      ]}
+      onChange={onChange}
+      className={className}
+    />
   );
 }

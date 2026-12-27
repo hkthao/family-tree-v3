@@ -5300,10 +5300,6 @@ msgid "Chỉ người quản trị hoặc biên tập viên mới sửa được
 msgstr "Chỉ người quản trị hoặc biên tập viên mới sửa được dòng thời gian."
 
 #: src/components/CalendarDateInput.tsx
-msgid "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
-msgstr "Chỉ nhớ năm Can Chi (Bính Thìn…)? Bấm để chọn"
-
-#: src/components/CalendarDateInput.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
@@ -6015,6 +6011,10 @@ msgstr "Chọn mục"
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn năm"
 msgstr "Chọn năm"
+
+#: src/components/CalendarDateInput.tsx
+msgid "Chọn năm theo Can Chi"
+msgstr "Chọn năm theo Can Chi"
 
 #: src/components/ui/date-picker.tsx
 msgid "Chọn ngày"
@@ -22952,6 +22952,7 @@ msgid "Tháng mất (âm)"
 msgstr "Tháng mất (âm)"
 
 #: src/components/calendar/ConvertDay.tsx
+#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 msgid "Tháng nhuận"
