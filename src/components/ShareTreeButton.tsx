@@ -38,7 +38,7 @@ interface Props {
  * 90-day tree share link, opens a modal with copy + share-to-X
  * targets. The native Web Share API (when available) is the primary
  * action on mobile because it routes to whatever app the user has
- * installed (Zalo, Messenger, Facebook, SMS, email, …). Explicit
+ * installed (Zalo, Facebook, SMS, email, …). Explicit
  * platform buttons are kept as a fallback for desktop / older
  * browsers where navigator.share() is missing.
  */
@@ -69,7 +69,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
     : null;
 
   // Native Web Share is the simplest on mobile — opens the system
-  // share sheet (Zalo / Messenger / Mail / SMS / …). Only render the
+  // share sheet (Zalo / Mail / SMS / …). Only render the
   // explicit per-platform buttons when not supported (older Safari,
   // most desktops).
   const hasNativeShare =

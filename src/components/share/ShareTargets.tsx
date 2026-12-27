@@ -49,15 +49,6 @@ export function ShareTargets({ url, title, text, onNative }: {
         </svg>
       </Target>
       <Target
-        label="Messenger"
-        tone="bg-[#8b3ff5]"
-        onClick={() => open(`https://www.facebook.com/dialog/send?app_id=140586622674265&link=${encoded}&redirect_uri=${encoded}`)}
-      >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
-          <path d="M12 3C6.9 3 3 6.7 3 11.5c0 2.5 1 4.7 2.8 6.2V21l3-1.6c1 .3 2 .4 3.2.4 5.1 0 9-3.7 9-8.4S17.1 3 12 3Zm.9 11.2-2.3-2.4-4.4 2.4 4.8-5.1 2.3 2.4 4.4-2.4z" />
-        </svg>
-      </Target>
-      <Target
         label="Email"
         tone="bg-[#6e655e] text-white"
         onClick={() => {

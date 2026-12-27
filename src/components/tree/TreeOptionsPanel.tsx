@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
 import {
   IconAward,
@@ -13,9 +13,8 @@ import {
   IconUser,
 } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
-import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { CheckRow } from "@/components/form/CheckRow";
-import { FormSection } from "@/components/form/FormSection";
+import { CollapsibleSection } from "@/components/form/CollapsibleSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import {
   CARD_COLOR_PRESETS,
@@ -44,15 +43,6 @@ export type TreeView = "tree" | "lineage";
 
 /** Các mức "số đời quanh người làm tâm" (0 = tất cả). Dùng chung hai trang. */
 export const TREE_DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
-
-/** Một thẻ thu gọn được chứa các hàng chọn. */
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <CollapsibleCard title={title} description="" contentClassName="p-0 sm:p-0">
-      <FormSection className="[&_.field-group]:rounded-none">{children}</FormSection>
-    </CollapsibleCard>
-  );
-}
 
 /**
  * Nội dung ngăn kéo "Tuỳ chọn cây" — MỘT nơi duy nhất cho cả trang Cây và trang Chia sẻ.
@@ -98,7 +88,7 @@ export function TreeOptionsPanel({
   const treeView = (view ?? "tree") === "tree";
   return (
     <div className="flex flex-col gap-3">
-      <Group title={t`Phạm vi hiển thị`}>
+      <CollapsibleSection title={t`Phạm vi hiển thị`}>
       {!hideMode && (
         <SelectRow
           id="tree-kind"
@@ -166,10 +156,10 @@ export function TreeOptionsPanel({
           ))}
         </SelectRow>
       )}
-      </Group>
+      </CollapsibleSection>
       {mode === "2d" && treeView && (
         <>
-          <Group title={t`Giao diện cây`}>
+          <CollapsibleSection title={t`Giao diện cây`}>
           <SelectRow
             id="tree-orient"
             label={t`Hướng cây`}
@@ -224,12 +214,12 @@ export function TreeOptionsPanel({
             <option value="tall">{t`Dọc (xem được nhiều người hơn)`}</option>
           </SelectRow>
           <LinkModeFields prefs={prefs} />
-          </Group>
+          </CollapsibleSection>
           <CardColorFields prefs={prefs} />
         </>
       )}
       {treeView && (mode === "2d" || paternalOption) && (
-        <Group title={t`Tuỳ chọn hiển thị`}>
+        <CollapsibleSection title={t`Tuỳ chọn hiển thị`}>
           {mode === "2d" && (
             <CheckRow
               label={t`Hiện nhánh chưa nối`}
@@ -246,11 +236,11 @@ export function TreeOptionsPanel({
               onChange={(e) => prefs.setPaternalOnly(e.target.checked)}
             />
           )}
-        </Group>
+        </CollapsibleSection>
       )}
       {/* Font tên + avatar mặc định áp dụng cho 2D, 3D và Thư mục; biểu đồ quạt không dùng hai ô này nên ẩn. */}
       {mode !== "fan" && (
-        <Group title={t`Font chữ`}>
+        <CollapsibleSection title={t`Font chữ`}>
           <SelectRow
             id="tree-font"
             label={t`Font tên`}
@@ -280,7 +270,7 @@ export function TreeOptionsPanel({
               <option value="classic">{t`Cổ điển`}</option>
             </SelectRow>
           )}
-        </Group>
+        </CollapsibleSection>
       )}
     </div>
   );

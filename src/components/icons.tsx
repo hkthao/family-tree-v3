@@ -1029,3 +1029,31 @@ export function IconBriefcase(p: IconProps) {
     </Svg>
   );
 }
+
+export function IconImage(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="m21 16-5-5-9 8" />
+    </Svg>
+  );
+}
+
+export function IconFrame(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <rect x="8" y="7" width="8" height="10" />
+    </Svg>
+  );
+}
+
+export function IconFile(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M6 3h8l4 4v14H6z" />
+      <path d="M14 3v4h4M9 12h6M9 16h6" />
+    </Svg>
+  );
+}
