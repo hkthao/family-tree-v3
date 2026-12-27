@@ -85,7 +85,8 @@ export function PageGuide({
 
   return (
     <>
-      {!(column && !closed) && (
+      {/* Màn rộng đã có cột (mở, hoặc thanh dọc khi thu gọn) nên không cần nút. */}
+      {!column && (
         <button
           ref={trigger}
           type="button"
@@ -94,8 +95,7 @@ export function PageGuide({
           aria-expanded={open}
           onClick={() => {
             trigger.current?.focus();
-            if (column) toggleColumn(false);
-            else setOpen(true);
+            setOpen(true);
             track(
               "page_guide_opened",
               { page, tab },

@@ -1878,7 +1878,8 @@ export default function Tree() {
       tab={mode}
       tabs={tabs.filter((item) => item.id !== "lineage")}
       hidden={isFullscreen}
-      dialogOnly
+      // Màn rộng: thanh công cụ mở cột hướng dẫn; hai chỗ còn lại chỉ dành cho điện thoại.
+      dialogOnly={placement !== "toolbar"}
       options={{
         showLineage: view === "lineage",
         showOverview: showChartControls,
