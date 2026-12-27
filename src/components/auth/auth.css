@@ -1,6 +1,7 @@
 .auth-page {
   --auth-gap: 14px;
   --auth-accent: hsl(var(--primary));
+  --field-accent: var(--auth-accent);
   display: flex;
   position: relative;
   isolation: isolate;
@@ -135,8 +136,7 @@
   font-weight: 500;
 }
 
-.auth-button > svg,
-.auth-field-control > svg {
+.auth-button > svg {
   width: 20px;
   height: 20px;
   flex: none;
@@ -181,58 +181,6 @@
   justify-content: flex-end;
   padding: 0 4px;
   margin-top: -8px;
-}
-
-.auth-fields {
-  overflow: hidden;
-  border-radius: 14px;
-  background: hsl(var(--card));
-}
-
-.auth-field { display: block; position: relative; padding-top: 8px; }
-
-.auth-field + .auth-field {
-  margin-top: -1px;
-  border-top: .5px solid transparent;
-  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px) 1;
-}
-
-.auth-field-label,
-.auth-field-note {
-  display: block;
-  padding-inline: 46px 16px;
-  font-size: 13px;
-}
-
-/* Ba lớp chữ trong ô nhập (HIG): nhãn đậm màu vừa, gợi ý nhạt hơn, ghi chú thường và cách đáy. */
-.auth-field-label { color: hsl(var(--foreground)); font-weight: 500; }
-.auth-field-note { padding-bottom: 12px; color: hsl(var(--muted-foreground)); }
-.auth-field-control {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding-inline: 46px 16px;
-}
-
-/* Hàng kiểu Apple: icon đứng cột riêng, nhãn và chữ cùng một mép, đường kẻ bắt đầu từ mép chữ. */
-.auth-field-control > svg { position: absolute; left: 16px; top: 30px; }
-
-.auth-field-control input {
-  flex: 1;
-  min-width: 0;
-  height: 42px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-
-.auth-field-control input::placeholder {
-  color: color-mix(in srgb, hsl(var(--muted-foreground)) 76%, hsl(var(--card)));
-  opacity: 1;
 }
 
 .auth-divider {
@@ -436,7 +384,6 @@
 }
 
 /* Theo Apple HIG: cảm ứng chỉ có con trỏ nhập; máy có chuột tô sáng cả hàng. Vòng focus của nút dùng mặc định trình duyệt. */
-.auth-field-control input { caret-color: var(--auth-accent); }
 .auth-button:active:not(:disabled),
 .auth-pill button:active { transform: scale(.98); opacity: .85; }
 .auth-link:active { opacity: .6; }
@@ -446,42 +393,14 @@
   .auth-button--primary:hover:not(:disabled) { filter: brightness(1.1); }
   .auth-button--secondary:hover:not(:disabled) { background: var(--soft); }
   .auth-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .auth-field:focus-within { background: color-mix(in srgb, var(--auth-accent) 7%, transparent); }
-  .auth-field:hover:not(:focus-within) { background: hsl(var(--muted-foreground) / .06); }
   .auth-pill button:hover { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .auth-button, .auth-link, .auth-field, .auth-pill button {
+  .auth-button, .auth-link, .auth-pill button {
     transition: background-color .15s, box-shadow .15s, filter .15s, opacity .15s, transform .1s;
   }
 }
 
 .auth-link { border-radius: 999px; }
 .auth-link.auth-link--end { width: auto; align-self: flex-end; padding-inline: 10px; margin-right: -6px; }
-
-/* Nút xoá (×) cuối ô, chỉ hiện khi đang nhập ô đó. Vùng chạm 44px, vòng tròn 20px. */
-.auth-field-clear {
-  display: grid;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-right: -12px;
-  place-items: center;
-  cursor: pointer;
-}
-.auth-field-clear svg {
-  width: 20px;
-  height: 20px;
-  padding: 4px;
-  border-radius: 50%;
-  background: hsl(var(--muted-foreground) / .7);
-  color: hsl(var(--card));
-}
-.auth-field:not(:focus-within) .auth-field-clear { visibility: hidden; }
-
-
-/* Máy bảng cảm ứng rộng: dưới 16px thì Safari tự phóng to khi chạm vào ô. */
-@media (min-width: 1024px) and (pointer: coarse) {
-  .auth-field-control input { font-size: 16px; }
-}

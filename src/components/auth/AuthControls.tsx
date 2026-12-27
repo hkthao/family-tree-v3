@@ -1,8 +1,10 @@
-import { useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
 import { Link, type LinkProps } from "react-router-dom";
 import { t } from "@lingui/core/macro";
 
-import { IconLock, IconMail, IconX } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField, type TextFieldProps } from "@/components/form/TextField";
+import { IconLock, IconMail } from "@/components/icons";
 import { GoogleGlyph } from "./GoogleGlyph";
 
 export function AuthButton({
@@ -45,40 +47,15 @@ export function AuthLoginLink({ to = "/login" }: { to?: string }) {
 }
 
 export function AuthFields({ children }: { children: ReactNode }) {
-  return <div className="auth-fields">{children}</div>;
+  return <FormSection>{children}</FormSection>;
 }
 
-type FieldProps = InputHTMLAttributes<HTMLInputElement> & { id: string; label: string };
+type FieldProps = TextFieldProps;
 type CredentialsProps = Pick<FieldProps, "value" | "onChange">;
 
-export function AuthField({ label, icon, note, ...props }: FieldProps & { icon: ReactNode; note?: string }) {
-  const input = useRef<HTMLInputElement>(null);
-  // Gán qua setter gốc rồi phát sự kiện input để onChange của React vẫn chạy.
-  const clear = () => {
-    const el = input.current;
-    if (!el) return;
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, "");
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.focus();
-  };
-  return (
-    <div className="auth-field">
-      <label className="auth-field-label" htmlFor={props.id}>
-        {props.required ? t`${label} (bắt buộc)` : label}
-      </label>
-      <span className="auth-field-control">
-        {icon}
-        <input ref={input} data-testid={`auth-${props.id}`} name={props.id} aria-describedby={note ? `${props.id}-note` : undefined} {...props} />
-        {props.value !== undefined && props.value !== "" && (
-          <button type="button" className="auth-field-clear" aria-label={t`Xoá ${label}`}
-            onPointerDown={(e) => e.preventDefault()} onClick={clear}>
-            <IconX />
-          </button>
-        )}
-      </span>
-      {note && <span id={`${props.id}-note`} className="auth-field-note">{note}</span>}
-    </div>
-  );
+/** Ô nhập của các màn đăng nhập: TextField chung, giữ tên và test id `auth-<id>`. */
+export function AuthField(props: FieldProps) {
+  return <TextField data-testid={`auth-${props.id}`} name={props.id} {...props} />;
 }
 
 export function AuthEmailField({ placeholder = "ban@example.com", autoComplete = "email", ...props }: CredentialsProps & {
@@ -92,9 +69,8 @@ export function AuthEmailField({ placeholder = "ban@example.com", autoComplete =
   );
 }
 
-export function AuthPasswordField({ autoComplete, ...props }: FieldProps & {
+export function AuthPasswordField({ autoComplete, ...props }: Omit<FieldProps, "type" | "icon"> & {
   autoComplete: "current-password" | "new-password";
-  note?: string;
 }) {
   return (
     <AuthField {...props} icon={<IconLock />} type="password"

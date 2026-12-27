@@ -1,0 +1,113 @@
+/* Hàng form kiểu danh sách nhóm của Apple: icon đứng cột riêng, nhãn trên giá trị,
+   đường kẻ bắt đầu từ cột chữ, hàng đang nhập được tô nền thay cho viền. */
+.field-group { overflow: hidden; border-radius: 14px; background: hsl(var(--card)); }
+
+.field-row + .field-row {
+  margin-top: -1px;
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px) 1;
+}
+
+.field-row {
+  position: relative;
+  padding-top: 8px;
+}
+
+/* Đệm ngang đặt trên từng phần (không đặt trên hàng) để bấm vào lề nhãn vẫn vào ô nhập. */
+.field-row :is(.field-row-label, .field-row-control, .field-row-note, .field-row-error) {
+  padding-inline: 46px 16px;
+}
+
+.field-row-icon {
+  position: absolute;
+  left: 16px;
+  top: 30px;
+  display: flex;
+}
+
+.field-row-icon > svg { width: 20px; height: 20px; }
+
+.field-row-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.field-row[data-invalid] :is(.field-row-label, .field-row-icon, .field-row-error) { color: hsl(var(--destructive)); }
+.dark .field-row[data-invalid] :is(.field-row-label, .field-row-icon, .field-row-error) { color: #ff8a80; }
+
+.field-row[data-disabled] :is(.field-row-icon, .field-row-label, .field-row-control) { opacity: .5; }
+
+.field-row-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.field-row-control input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--field-accent, var(--primary-text, hsl(var(--primary))));
+}
+
+.field-row-control input::placeholder {
+  color: color-mix(in srgb, hsl(var(--muted-foreground)) 76%, hsl(var(--card)));
+  opacity: 1;
+}
+
+.field-row-control input[readonly] { color: hsl(var(--muted-foreground)); }
+
+/* Nút xoá: vùng bấm 44px, vòng tròn đặc 20px, chỉ hiện khi đang nhập ô đó. */
+.field-row-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  cursor: pointer;
+}
+.field-row-clear > svg {
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: hsl(var(--muted-foreground) / .7);
+  color: hsl(var(--card));
+}
+.field-row:not(:focus-within) .field-row-clear { visibility: hidden; }
+
+.field-row-note,
+.field-row-error {
+  display: block;
+  padding-bottom: 12px;
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+
+.field-row-error { display: flex; align-items: flex-start; gap: 6px; }
+.field-row-error > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+
+/* Chỉ thiết bị có chuột mới tô cả hàng; cảm ứng chỉ có con trỏ nhập (Apple HIG). */
+@media (hover: hover) {
+  .field-row:focus-within { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 7%, transparent); }
+  .field-row:hover:not(:focus-within) { background: hsl(var(--muted-foreground) / .06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field-row { transition: background-color .15s; }
+}
+
+/* Máy bảng cảm ứng rộng: dưới 16px thì Safari tự phóng to khi chạm vào ô. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .field-row-control input { font-size: 16px; }
+}

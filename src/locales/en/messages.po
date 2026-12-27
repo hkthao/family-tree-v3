@@ -1138,7 +1138,7 @@ msgstr "{hours} hours ago"
 msgid "{inviteEmail} đã là thành viên."
 msgstr "{inviteEmail} is already a member."
 
-#: src/components/auth/AuthControls.tsx
+#: src/components/form/TextField.tsx
 msgid "{label} (bắt buộc)"
 msgstr "{label} (required)"
 
@@ -28497,7 +28497,7 @@ msgstr "Delete {0} people?"
 msgid "Xoá {0}?"
 msgstr "Delete {0}?"
 
-#: src/components/auth/AuthControls.tsx
+#: src/components/form/TextField.tsx
 msgid "Xoá {label}"
 msgstr "Clear {label}"
 
