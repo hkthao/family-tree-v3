@@ -24,6 +24,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Lùi vào ngang mép ô tìm: vệt tô mục không chạm viền khung. */
+  padding: 0 8px 6px;
 }
 .select-popup, .select-popup-list, .select-popup-option {
   --select-row-height: 44px;
@@ -74,7 +76,7 @@
 .select-popup-filter input::placeholder { color: hsl(var(--muted-foreground)); }
 .select-popup-filter:focus-within { box-shadow: inset 0 0 0 1px hsl(var(--ring) / .45); }
 .select-popup-option {
-  --select-check-width: 42px;
+  --select-check-width: 34px;
   --select-text-start: var(--select-check-width);
   position: relative;
   display: grid;
@@ -82,15 +84,16 @@
   align-items: center;
   width: 100%;
   min-height: var(--select-row-height);
-  padding-inline-end: 14px;
+  padding-inline-end: 6px;
+  border-radius: 9px;
   text-align: start;
   cursor: pointer;
 }
 .select-popup-list:has([data-leading]) .select-popup-option {
-  --select-text-start: 88px;
+  --select-text-start: 80px;
 }
 .select-popup-option[data-leading] {
-  --select-text-start: 88px;
+  --select-text-start: 80px;
   grid-template-columns: var(--select-check-width) 46px minmax(0, 1fr);
 }
 .select-popup-list:has([data-leading]) .select-popup-option:not([data-leading]) {
@@ -103,7 +106,7 @@
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline: var(--select-text-start) 14px;
+  inset-inline: var(--select-text-start) 6px;
   border-block-start: .5px solid var(--ke, hsl(var(--border)));
   pointer-events: none;
 }
