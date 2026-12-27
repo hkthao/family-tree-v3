@@ -25,7 +25,7 @@ export const FAB_HIDDEN =
 
 /** Viên thuốc có chữ (bản vẽ ONutNoi). */
 export const FAB_SHAPE =
-  "inline-flex h-[52px] min-w-[112px] items-center justify-center gap-[7px] whitespace-nowrap rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[0_5px_14px_rgba(41,32,25,.22)] [&>svg]:size-[22px]";
+  "inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary pl-3.5 pr-4 text-[15px] font-semibold text-primary-foreground shadow-[0_5px_14px_rgba(41,32,25,.22)] [&>svg]:size-[18px]";
 
 /**
  * Nút nổi "Thêm…" của màn danh sách — thay nút ở header để tiết kiệm chỗ.
