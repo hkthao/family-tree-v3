@@ -95,7 +95,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
       ));
       const left = Math.max(
         viewportLeft + 8,
-        Math.min((anchor.left + anchor.right - width) / 2, viewportLeft + viewportWidth - width - 8),
+        Math.min(anchor.left, viewportLeft + viewportWidth - width - 8),
       );
       const top = Math.max(viewportTop + 8, anchor.bottom + 4);
       const bottom = Math.min(viewportBottom - 8, anchor.top - 4);
@@ -185,7 +185,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-label={t`Đổi dòng họ (đang xem ${clan.name})`}
-          className="mx-auto flex h-11 min-w-11 max-w-full items-center gap-[3px] rounded-full bg-card pl-2.5 pr-2 shadow-[0_1px_4px_rgba(0,0,0,.12)] hover:bg-soft sm:gap-1.5 sm:pl-[18px] sm:pr-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-11 min-w-11 max-w-full items-center gap-[3px] rounded-full bg-card pl-2.5 pr-2 shadow-[0_1px_4px_rgba(0,0,0,.12)] hover:bg-soft sm:gap-1.5 sm:pl-[18px] sm:pr-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => {
             if (open) {
               close();
@@ -207,7 +207,12 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           style={position}
           className="fixed z-[100] flex flex-col"
           onKeyDown={(event) => {
-            if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+            if (event.nativeEvent.isComposing) return;
+            // Tab ra khỏi đầu / cuối popup thì đóng, không để popup che trang.
+            const leaving = event.key === "Tab" && (event.target as HTMLElement).matches(
+              event.shiftKey ? "[role=combobox]" : "[data-switcher-all]",
+            );
+            if (event.key !== "Escape" && !leaving) return;
             event.preventDefault();
             event.stopPropagation();
             close();
@@ -287,7 +292,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           </div>
           <div className="shrink-0 border-t p-2">
             <Button asChild variant="ghost" size="default" className="w-full">
-              <Link to={{ pathname: "/clans", search: communitySearch.toString() }} onClick={close}>
+              <Link data-switcher-all to={{ pathname: "/clans", search: communitySearch.toString() }} onClick={close}>
                 {t`Tất cả dòng họ`}
               </Link>
             </Button>

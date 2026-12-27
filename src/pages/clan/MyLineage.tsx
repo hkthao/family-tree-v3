@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Navigate } from "react-router-dom";
 
@@ -8,12 +8,15 @@ import { ArrowUp } from "lucide-react";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
 import { PersonAvatar } from "@/components/PersonAvatar";
+import { PersonSelect } from "@/components/PersonSelect";
 import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
-import { IconChevronDown, IconSliders, IconUpDown, IconUser, IconUsers } from "@/components/icons";
+import { IconUpDown, IconUsers } from "@/components/icons";
 import { F3MiniMap } from "@/components/tree/F3MiniMap";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeControls } from "@/components/tree/TreeControls";
+import { TreeToolbar } from "@/components/tree/TreeToolbar";
+import { FocalPersonField } from "@/components/tree/FocalPersonField";
 import { TREE_FRAME_CLASS, TREE_MINIMAP_POSITION, TreeLoading, TreeStatus } from "@/components/tree/TreeStage";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { isPersonRole } from "@/lib/personRoles";
@@ -55,6 +58,7 @@ export function LineageContent({
   userId,
   backdrop,
   actions,
+  panel,
   shareActions,
   isPhone,
   mobileGuide,
@@ -63,6 +67,8 @@ export function LineageContent({
   userId: string;
   backdrop: Backdrop;
   actions?: ReactNode;
+  /** Nút Tuỳ chọn trong ô chọn người khi chưa gắn người đại diện. */
+  panel: ComponentProps<typeof FocalPersonField>["panel"];
   /** Xuất sổ, Chia sẻ: cạnh ô chọn người (máy tính) hoặc trong ngăn Tuỳ chọn (điện thoại). */
   shareActions?: ReactNode;
   isPhone?: boolean;
@@ -93,9 +99,16 @@ export function LineageContent({
   }
 
   return (
-    <div className="space-y-5">
-      {(!myMember?.self_person_id || !tree) && actions && (
-        <div className="print-hide flex items-center justify-end gap-1.5">{actions}</div>
+    <div className="space-y-2.5">
+      {(!myMember?.self_person_id || !tree) && (
+        <TreeToolbar actions={actions}>
+          {tree && <SelfPersonField cachedVersion={clan.data_version} panel={panel} clanId={clanId} userId={userId} persons={tree.persons} value="" />}
+        </TreeToolbar>
+      )}
+      {!myMember?.self_person_id && !!tree?.persons.length && (
+        <TreeStatus>
+          <span>{t`Chọn người đại diện cho bạn để xem đường trực hệ.`}</span>
+        </TreeStatus>
       )}
       {!myMember?.self_person_id && tree && (
         <div className="relative">
@@ -131,6 +144,66 @@ export function LineageContent({
 export default function MyLineage() {
   const { clan } = useClanContext();
   return <Navigate to={`/clans/${clan.id}/tree?view=lineage`} replace />;
+}
+
+// ─── Ô chọn người đại diện ──────────────────────────────────────
+
+/** Chọn / đổi / bỏ "tôi là ai" ngay trên thanh công cụ. */
+function SelfPersonField({
+  clanId,
+  userId,
+  persons,
+  value,
+  cachedVersion,
+  panel,
+}: {
+  clanId: string;
+  userId: string;
+  persons: Array<{ id: string; full_name: string }>;
+  value: string;
+  cachedVersion: number | null;
+  panel?: ComponentProps<typeof FocalPersonField>["panel"];
+}) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const setSelfM = useMutation({
+    mutationFn: (personId: string | null) => setMySelfPerson(clanId, personId),
+    onSuccess: (_, personId) => {
+      qc.invalidateQueries({ queryKey: queryKeys.clanMembers(clanId, userId) });
+      toast.success(personId ? t`Đã chọn — chờ admin xác nhận` : t`Đã bỏ chọn người đại diện`);
+    },
+    onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }),
+  });
+  const options = useMemo(() => persons.map((p) => ({ value: p.id, label: p.full_name })), [persons]);
+  return (
+    panel ? (
+    <FocalPersonField
+      id="lineage-self"
+      value={value}
+      options={options}
+      onChange={(v) => {
+        if (v !== value) setSelfM.mutate(v || null);
+      }}
+      placeholder={t`Chọn người đại diện cho bạn`}
+      emptyLabel={t`Bỏ chọn người đại diện`}
+      filterLabel={t`Tìm theo tên`}
+      refresh={{ clanId, cachedVersion }}
+      panel={panel}
+    />
+    ) : (
+    <PersonSelect
+      id="lineage-self"
+      value={value}
+      options={options}
+      onChange={(v) => {
+        if (v !== value) setSelfM.mutate(v || null);
+      }}
+      placeholder={t`Chọn người đại diện cho bạn`}
+      emptyLabel={t`Bỏ chọn người đại diện`}
+      filterLabel={t`Tìm theo tên`}
+    />
+    )
+  );
 }
 
 // ─── Choose-person view ─────────────────────────────────────────
@@ -330,8 +403,6 @@ function LineageView({
   mobileGuide?: ReactNode;
 }) {
   const { clan } = useClanContext();
-  const qc = useQueryClient();
-  const toast = useToast();
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<F3Chart | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -368,15 +439,6 @@ function LineageView({
     [tree, selfPersonId, choices],
   );
 
-  const clearSelfM = useMutation({
-    mutationFn: () => setMySelfPerson(clanId, null),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: queryKeys.clanMembers(clanId, userId) });
-      toast.success(t`Đã bỏ chọn người đại diện`);
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được`, { description: (e as Error).message }),
-  });
 
   // Batch-resolve signed URLs for every uploaded photo on the lineage
   // chain. Keyed by sorted paths so re-renders share the cache.
@@ -658,36 +720,17 @@ function LineageView({
   );
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-1.5">
-      <div className="print-hide flex min-h-11 min-w-0 flex-1 items-center rounded-xl border bg-card pl-3 pr-1">
-        <button
-          type="button"
-          className="flex min-h-[42px] min-w-0 flex-1 items-center gap-2 rounded-lg py-1.5 text-left hover:bg-soft disabled:opacity-50"
-          onClick={() => clearSelfM.mutate()}
-          disabled={clearSelfM.isPending}
-          aria-label={self ? t`Đổi người: ${self.full_name}` : t`Đổi người`}
-          title={t`Đổi người`}
-        >
-          <IconUser aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{self?.full_name}</span>
-          <IconChevronDown aria-hidden="true" className="mx-2 size-4 shrink-0 text-muted-foreground" />
-        </button>
-        <button
-          ref={optionsButtonRef}
-          type="button"
-          className="grid size-10 shrink-0 place-items-center rounded-lg hover:bg-soft"
-          onClick={() => setOptionsOpen(true)}
-          aria-haspopup="dialog"
-          aria-expanded={optionsOpen}
-          aria-label={t`Tuỳ chọn`}
-          title={t`Tuỳ chọn`}
-        >
-          <IconSliders aria-hidden="true" className="size-4" />
-        </button>
-      </div>
-      {!isPhone && shareActions && <div className="print-hide flex items-center gap-1.5">{shareActions}</div>}
-      </div>
+    <div className="space-y-2.5">
+      <TreeToolbar actions={!isPhone && shareActions}>
+        <SelfPersonField
+          cachedVersion={clan.data_version}
+          clanId={clanId}
+          userId={userId}
+          persons={tree.persons}
+          value={selfPersonId}
+          panel={{ open: optionsOpen, onClick: () => setOptionsOpen(true), ref: optionsButtonRef }}
+        />
+      </TreeToolbar>
       <FilterDrawer
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
@@ -767,7 +810,7 @@ function LineageView({
         </Alert>
       )}
 
-      <div className="!mt-6">
+      <div>
         {fullscreen ? createPortal(frame, document.body) : frame}
       </div>
     </div>

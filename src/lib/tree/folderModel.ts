@@ -1,3 +1,6 @@
+import { msg, t } from "@lingui/core/macro";
+
+import { lazyMessages } from "@/lib/i18n/lazy";
 import type { FamilyForTree, PersonForTree } from "@/lib/queries/tree";
 
 /**
@@ -225,15 +228,28 @@ export function buildFolderNode(
   };
 }
 
+const marriageRankText: Record<string, string> = lazyMessages({
+  "Vợ cả": msg`Vợ cả`,
+  "Vợ hai": msg`Vợ hai`,
+  "Vợ ba": msg`Vợ ba`,
+  "Vợ tư": msg`Vợ tư`,
+  "Vợ năm": msg`Vợ năm`,
+  "Chồng cả": msg`Chồng cả`,
+  "Chồng sau": msg`Chồng sau`,
+});
+
 /** Nhãn của một nhóm hôn nhân, ví dụ "Vợ cả · Lê Thị F" hay "chưa ghi vợ". */
 export function groupLabel(
   g: FolderGroup,
   personGender: "M" | "F" = "M",
 ): string {
   if (!g.spouseName) {
-    return personGender === "F" ? "chưa ghi chồng" : "chưa ghi vợ";
+    return personGender === "F" ? t`chưa ghi chồng` : t`chưa ghi vợ`;
   }
-  return g.rankLabel ? `${g.rankLabel} · ${g.spouseName}` : g.spouseName;
+  if (!g.rankLabel) return g.spouseName;
+  const order = /^Vợ thứ (\d+)$/u.exec(g.rankLabel)?.[1];
+  const rank = order ? t`Vợ thứ ${order}` : marriageRankText[g.rankLabel] ?? g.rankLabel;
+  return `${rank} · ${g.spouseName}`;
 }
 
 

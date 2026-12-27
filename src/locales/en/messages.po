@@ -126,12 +126,16 @@ msgstr " (no photo yet)"
 msgid " (dòng {0})"
 msgstr " (row {0})"
 
+#: src/components/tree/FolderPersonRow.tsx
+msgid " (nam)"
+msgstr " (male)"
+
 #: src/components/calendar/ConvertDay.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid " (nhuận)"
 msgstr " (leap)"
 
-#: src/components/TreeFolderView.tsx
+#: src/components/tree/FolderPersonRow.tsx
 msgid " (nữ)"
 msgstr " (female)"
 
@@ -1036,6 +1040,10 @@ msgstr ""
 #: src/components/KinshipPathCard.tsx
 msgid "{count, plural, other {# bước}}"
 msgstr "{count, plural, one {# step} other {# steps}}"
+
+#: src/components/TreeFolderView.tsx
+msgid "{count, plural, other {# con}}"
+msgstr "{count, plural, one {# child} other {# children}}"
 
 #: src/components/NotificationBell.tsx
 msgid "{count} chưa đọc"
@@ -2629,6 +2637,10 @@ msgstr "Tap a province or a pin to see the numbers."
 msgid "Bấm một tỉnh hoặc ghim trên bản đồ. Khung bên cạnh sẽ hiện danh sách của tỉnh đó."
 msgstr ""
 
+#: src/components/TreeFolderView.tsx
+msgid "Bấm mũi tên để mở nhánh con."
+msgstr "Tap an arrow to open a branch."
+
 #: src/lib/pageGuide.ts
 msgid "Bấm mũi tên nhỏ bên trái tên người có con. Tên các con sẽ hiện bên dưới, lùi vào một chút."
 msgstr ""
@@ -3711,6 +3723,10 @@ msgstr "Start by creating your family tree — it takes only a few steps."
 msgid "Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp."
 msgstr "Start by adding a founding ancestor and their relatives, or import your family tree from a file."
 
+#: src/components/TreeFolderView.tsx
+msgid "Bắt đầu bằng cách thêm Thuỷ tổ và người thân."
+msgstr "Start by adding the founding ancestor and relatives."
+
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Bắt đầu ghi âm"
 msgstr "Start recording"
@@ -3811,10 +3827,6 @@ msgstr "Paternal side (through the father)"
 #: src/pages/clan/BacThang.tsx
 msgid "Bên nội / Bên ngoại"
 msgstr "Paternal / Maternal side"
-
-#: src/pages/clan/BacThang.tsx
-msgid "Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ."
-msgstr "Paternal: father, grandfather, great-grandfather… along the father's line. Maternal: mother, maternal grandfather, great-grandfather… going up through the mother."
 
 #: src/features/community-tree/PersonHistory.tsx
 msgid "Bị ẩn"
@@ -3927,14 +3939,21 @@ msgstr "Discard draft"
 msgid "Bỏ chọn"
 msgstr "Clear selection"
 
+#. placeholder {0}: label ?? ariaLabel
 #. placeholder {0}: p?.full_name ?? ""
 #: src/components/PersonRelationsFields.tsx
+#: src/components/ui/rich-select.tsx
 msgid "Bỏ chọn {0}"
-msgstr "Deselect {0}"
+msgstr "Clear {0}"
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho)."
 msgstr "Untick to hide an unsuitable episode (it is not deleted from the library)."
+
+#: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/MyLineage.tsx
+msgid "Bỏ chọn người đại diện"
+msgstr "Clear your representative"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Bỏ chọn người đang xem"
@@ -4835,6 +4854,10 @@ msgstr "Tree {doi} generations deep"
 msgid "Cây sinh động hơn"
 msgstr "Makes the tree livelier"
 
+#: src/components/TreeFolderView.tsx
+msgid "Cây thư mục"
+msgstr "Folder tree"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Cây tự xếp"
 msgstr "Auto-arranged tree"
@@ -5219,10 +5242,6 @@ msgstr "Record what you know or can support with a source. Do not invent relatio
 msgid "Chỉ gửi khi tuần đó có nội dung. Bỏ tích để dừng."
 msgstr "Sent only when that week has content. Untick to stop."
 
-#: src/components/TreeFolderView.tsx
-msgid "Chỉ hiện {LIMIT} người đầu — gõ thêm chữ để thu hẹp."
-msgstr "Showing the first {LIMIT} people — type more letters to narrow down."
-
 #: src/pages/clan/DataCheck.tsx
 msgid "Chỉ hiện 100 chỗ đầu. Sửa bớt rồi tải lại để xem tiếp."
 msgstr ""
@@ -5489,6 +5508,7 @@ msgstr "Privacy Policy"
 msgid "Chính sách riêng tư"
 msgstr "Privacy policy"
 
+#: src/components/tree/FolderPersonRow.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chỉnh sửa"
 msgstr "Edit"
@@ -6023,19 +6043,20 @@ msgstr "Pick a day for a big occasion"
 msgid "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 msgstr "Choose a person · write or add an old photo · tap Send. No sign-up needed."
 
-#: src/pages/clan/BacThang.tsx
-msgid "Chọn người con"
-msgstr "Pick a child"
-
-#: src/pages/clan/BacThang.tsx
-msgid "Chọn người con để đi xuống theo con, cháu của người đó (tối đa 8 đời)."
-msgstr "Pick a child to follow their descendants (up to 8 generations)."
-
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 msgid "Chọn người đã có"
 msgstr "Choose an existing person"
+
+#: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/MyLineage.tsx
+msgid "Chọn người đại diện cho bạn"
+msgstr "Choose the person who represents you"
+
+#: src/pages/clan/MyLineage.tsx
+msgid "Chọn người đại diện cho bạn để xem đường trực hệ."
+msgstr "Choose the person who represents you to see your direct line."
 
 #: src/components/PersonSelect.tsx
 #: src/pages/clan/Tree.tsx
@@ -6229,10 +6250,18 @@ msgstr "Choose the task and the time range, and the system lists the good days f
 msgid "Chồng"
 msgstr "Husband"
 
+#: src/lib/tree/folderModel.ts
+msgid "Chồng cả"
+msgstr "First husband"
+
 #. placeholder {0}: name.get(p.id)!
 #: src/lib/quiz/generate.ts
 msgid "Chồng của {0} là ai?"
 msgstr ""
+
+#: src/lib/tree/folderModel.ts
+msgid "Chồng sau"
+msgstr "Later husband"
 
 #: src/components/ClanThemeFields.tsx
 #: src/lib/adminScreens.tsx
@@ -6458,6 +6487,7 @@ msgstr "No public clans to browse yet"
 msgid "Chưa có dòng họ nào"
 msgstr "No clans yet"
 
+#: src/components/TreeFolderView.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Chưa có dữ liệu"
 msgstr "No data yet"
@@ -6740,6 +6770,10 @@ msgstr "No one linked yet. Tap Edit to add."
 msgid "Chưa gắn vào cây"
 msgstr "Not attached to the tree"
 
+#: src/lib/tree/folderModel.ts
+msgid "chưa ghi chồng"
+msgstr "husband not recorded"
+
 #: src/pages/clan/Todo.tsx
 msgid "chưa ghi con"
 msgstr "no children recorded"
@@ -6763,6 +6797,10 @@ msgstr "No children or descendants recorded."
 #: src/pages/clan/Relations.tsx
 msgid "Chưa ghi nhận vợ/chồng."
 msgstr "No spouse recorded."
+
+#: src/lib/tree/folderModel.ts
+msgid "chưa ghi vợ"
+msgstr "wife not recorded"
 
 #: src/components/community/CommunitySharePanel.tsx
 #: src/components/community/MemoryForm.tsx
@@ -7292,11 +7330,6 @@ msgstr "Descendants, graves and heritage by province / city. Visible only to cla
 msgid "Con chung với ai"
 msgstr "Child of which couple"
 
-#. placeholder {0}: h.parentNames.join(" & ")
-#: src/components/TreeFolderView.tsx
-msgid "con của {0}"
-msgstr "children of {0}"
-
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Con của {name}"
 msgstr "Child of {name}"
@@ -7823,6 +7856,7 @@ msgstr "customised"
 msgid "Đã chọn"
 msgstr "Selected"
 
+#: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/MyLineage.tsx
 msgid "Đã chọn — chờ admin xác nhận"
 msgstr "Chosen — waiting for admin confirmation"
@@ -9821,7 +9855,6 @@ msgstr "Folder style."
 #: src/components/ClanSwitcher.tsx
 #: src/components/GlobalSearch.tsx
 #: src/components/onboarding/steps/PersonSearchStep.tsx
-#: src/components/TreeFolderView.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -10129,10 +10162,9 @@ msgstr "Life milestones"
 msgid "Dâu/rể"
 msgstr "In-law (married in)"
 
-#. placeholder {0}: ghost.peerClanName
-#: src/components/TreeFolderView.tsx
-msgid "Dâu/rể bên {0}"
-msgstr "In-laws on the {0} side"
+#: src/components/tree/FolderPersonRow.tsx
+msgid "Dâu/rể bên {ghostClan}"
+msgstr "Spouse from {ghostClan}"
 
 #: src/components/HistoricalClansSection.tsx
 msgid "Đầy đủ {pct}%"
@@ -10400,6 +10432,7 @@ msgstr "Heritage, Graves, Events, News… are chosen in the \"What the clan site
 msgid "Di sản, văn hoá, hiện vật."
 msgstr "Heritage, culture and keepsakes."
 
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Đi xuống theo"
 msgstr "Go down via"
@@ -10857,10 +10890,10 @@ msgstr "Gen."
 #: src/components/share/ShareTree.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
+#: src/components/tree/FolderPersonRow.tsx
+#: src/components/tree/FolderPersonRow.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
-#: src/components/TreeFolderView.tsx
-#: src/components/TreeFolderView.tsx
 #: src/hooks/usePersonFocus.ts
 #: src/lib/personMeta.ts
 #: src/pages/clan/BacThang.tsx
@@ -10951,10 +10984,6 @@ msgstr "Largest generation"
 msgid "Đổi email"
 msgstr "Change email"
 
-#: src/pages/clan/BacThang.tsx
-msgid "Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình."
-msgstr "Changes the scenery around the ladder, including downloaded or shared images."
-
 #: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
@@ -10972,16 +11001,6 @@ msgstr ""
 #: src/lib/pageGuide.ts
 msgid "Đổi ngày âm và ngày dương"
 msgstr ""
-
-#: src/pages/clan/MyLineage.tsx
-#: src/pages/clan/MyLineage.tsx
-msgid "Đổi người"
-msgstr "Change person"
-
-#. placeholder {0}: self.full_name
-#: src/pages/clan/MyLineage.tsx
-msgid "Đổi người: {0}"
-msgstr "Change person: {0}"
 
 #: src/components/QuickAddSheet.tsx
 msgid "Đổi quan hệ"
@@ -11259,10 +11278,6 @@ msgstr "The clan only needs an overview, so a person's detailed milestones show 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Dòng họ cho phép AI làm việc"
 msgstr "Clan the AI may work in"
-
-#: src/components/TreeFolderView.tsx
-msgid "Dòng họ chưa có ai."
-msgstr "This family has no one yet."
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Dòng họ chưa có hồ sơ trên Đại gia phả."
@@ -12898,6 +12913,10 @@ msgstr "Add photos"
 msgid "Góp ảnh cũ"
 msgstr "Share old photos"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Góp ảnh: tạo link mời cả nhà"
+msgstr "Add photos: create a family invite link"
+
 #: src/features/community-tree/MergePanel.tsx
 msgid "Gộp chuyển quan hệ và bình luận của bản bị gộp sang bản giữ. Bản bị gộp không bị xoá và gộp hoàn tác được. Chỉ gộp khi chắc chắn là cùng một người."
 msgstr "Relationships and comments move to the record you keep. The other record is retained so you can undo the merge. Merge only when both records describe the same person."
@@ -13472,7 +13491,6 @@ msgstr ""
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/ThemesAdmin.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/site/SiteHeritageView.tsx
 msgid "Hình ảnh"
@@ -13493,6 +13511,7 @@ msgstr "Illustration"
 #: src/components/ClanThemeFields.tsx
 #: src/components/tree/ExportBookButton.tsx
 #: src/pages/admin/ThemeImages.tsx
+#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
 msgid "Hình nền"
 msgstr "Background"
@@ -15620,10 +15639,6 @@ msgstr "No one matches that name. Try a shorter keyword."
 #: src/pages/clan/Merge.tsx
 msgid "Không tìm thấy ai khớp."
 msgstr "No one matches."
-
-#: src/components/TreeFolderView.tsx
-msgid "Không tìm thấy ai tên “{q}”."
-msgstr "No one named “{q}” was found."
 
 #: src/components/panel/PanelHost.tsx
 msgid "Không tìm thấy bài viết."
@@ -18184,6 +18199,7 @@ msgstr "Newest"
 
 #: src/lib/globalSearchStatic.ts
 #: src/lib/pageGuide/clan.ts
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời thành viên"
@@ -18671,6 +18687,10 @@ msgstr "Preload member photos"
 #: src/pages/clan/Mosaics.tsx
 msgid "Nạp sẵn avatar thành viên"
 msgstr "Preload member avatars"
+
+#: src/components/TreeFolderView.tsx
+msgid "nay"
+msgstr "present"
 
 #: src/components/gallery/GalleryScene.tsx
 #: src/pages/clan/TreeCanvas.tsx
@@ -19883,9 +19903,10 @@ msgstr "Get email notifications for upcoming birthdays, death anniversaries and 
 msgid "Nhân vật nổi ở góc màn hình, hiện mẹo dùng app. Tắt thì ẩn với"
 msgstr "A character floating in the corner of the screen, showing tips for using the app. When off, it is hidden for"
 
+#. placeholder {0}: focus.name
 #: src/components/TreeFolderView.tsx
-msgid "Nhánh"
-msgstr "Branch"
+msgid "Nhánh <0>{0}</0> trở xuống"
+msgstr "Branch from <0>{0}</0> down"
 
 #: src/features/community-tree/displayText.ts
 msgid "Nhánh của thành viên"
@@ -20889,6 +20910,7 @@ msgid "Quan hệ không hợp lệ."
 msgstr "Invalid relationship."
 
 #: src/components/share/ShareTree.tsx
+#: src/components/tree/FolderPersonRow.tsx
 #: src/lib/navModel.tsx
 #: src/lib/nextSteps.ts
 #: src/pages/clan/People.tsx
@@ -23186,6 +23208,10 @@ msgstr "Invalid action."
 msgid "Thao tác nhanh"
 msgstr "Quick actions"
 
+#: src/components/tree/FolderPersonRow.tsx
+msgid "Thao tác với {name}"
+msgstr "Actions for {name}"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Thấp"
 msgstr "Low"
@@ -23527,6 +23553,7 @@ msgstr "Add heritage entry"
 
 #: src/components/panel/PanelHost.tsx
 #: src/components/QuickAddSheet.tsx
+#: src/components/tree/FolderPersonRow.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/lib/globalSearchStatic.ts
@@ -23595,13 +23622,10 @@ msgstr ""
 
 #: src/components/EmptyTreeActions.tsx
 #: src/components/panel/PanelHost.tsx
+#: src/components/TreeFolderView.tsx
 #: src/pages/clan/People.tsx
 msgid "Thêm Thuỷ tổ"
 msgstr "Add the founding ancestor"
-
-#: src/components/TreeFolderView.tsx
-msgid "Thêm Thuỷ tổ để bắt đầu"
-msgstr "Add the first ancestor to begin"
 
 #: src/pages/clan/People.tsx
 msgid "Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ hơn. Nếu đã có dữ liệu sẵn ở file Excel, dùng nhập hàng loạt."
@@ -24870,10 +24894,6 @@ msgstr "Find a person"
 msgid "Tìm người chưa gắn vào cây"
 msgstr "Find people not attached to the tree"
 
-#: src/pages/clan/BacThang.tsx
-msgid "Tìm người con"
-msgstr "Search children"
-
 #. placeholder {0}: focal?.full_name ?? t`người gốc`
 #: src/pages/clan/AddSpouse.tsx
 msgid "Tìm người đã có (khác giới với {0})"
@@ -24921,11 +24941,6 @@ msgstr ""
 msgid "Tìm người theo tên hoặc xem các hồ sơ theo chi và đời."
 msgstr ""
 
-#: src/components/TreeFolderView.tsx
-msgid "Tìm người theo tên…"
-msgstr "Find people by name…"
-
-#: src/components/TreeFolderView.tsx
 #: src/features/community-tree/LinkPanel.tsx
 #: src/pages/clan/Members.tsx
 msgid "Tìm người trong cây"
@@ -25041,6 +25056,8 @@ msgstr "Search by fund, purpose, note, amount…"
 
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
+#: src/pages/clan/MyLineage.tsx
+#: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -25636,6 +25653,7 @@ msgstr "My relatives have agreed to have their information published on the Grea
 msgid "Tối giản"
 msgstr "Minimal"
 
+#: src/components/tree/FolderPersonRow.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Tôi gọi người này là gì?"
 msgstr "What should I call this person?"
@@ -26308,10 +26326,6 @@ msgstr ""
 msgid "Trở về quê cũ"
 msgstr "Returning to the home village"
 
-#: src/components/TreeFolderView.tsx
-msgid "trở xuống"
-msgstr "and below"
-
 #: src/lib/pageGuide.ts
 msgid "Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn."
 msgstr ""
@@ -26694,21 +26708,15 @@ msgstr "Customize the home page"
 #: src/components/PersonAddressCard.tsx
 #: src/components/share/ShareTree.tsx
 #: src/components/tree/CardCapNote.tsx
-#: src/components/TreeFolderView.tsx
-#: src/components/TreeFolderView.tsx
+#: src/components/tree/FocalPersonField.tsx
+#: src/components/tree/FocalPersonField.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/admin/PodcastPage.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
-#: src/pages/clan/MyLineage.tsx
-#: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/TimelineDetail.tsx
 #: src/pages/clan/TimelineDetail.tsx
-#: src/pages/clan/Tree.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Tuỳ chọn"
 msgstr "Options"
@@ -27621,6 +27629,14 @@ msgstr "Spouses ({0})"
 msgid "Vợ / chồng của {name}"
 msgstr "Spouse of {name}"
 
+#: src/lib/tree/folderModel.ts
+msgid "Vợ ba"
+msgstr "Third wife"
+
+#: src/lib/tree/folderModel.ts
+msgid "Vợ cả"
+msgstr "First wife"
+
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 msgid "Vợ chồng"
@@ -27630,6 +27646,22 @@ msgstr "Spouses"
 #: src/lib/quiz/generate.ts
 msgid "Vợ của {0} là ai?"
 msgstr ""
+
+#: src/lib/tree/folderModel.ts
+msgid "Vợ hai"
+msgstr "Second wife"
+
+#: src/lib/tree/folderModel.ts
+msgid "Vợ năm"
+msgstr "Fifth wife"
+
+#: src/lib/tree/folderModel.ts
+msgid "Vợ thứ {order}"
+msgstr "Wife no. {order}"
+
+#: src/lib/tree/folderModel.ts
+msgid "Vợ tư"
+msgstr "Fourth wife"
 
 #: src/features/community-tree/CommunityChart.tsx
 #: src/lib/queries/historical.ts
@@ -28034,6 +28066,7 @@ msgstr "View the auto-arranged tree"
 msgid "Xem cha mẹ, vợ chồng, anh chị em và con của người này."
 msgstr ""
 
+#: src/components/tree/FolderPersonRow.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Xem chi tiết"
@@ -28294,6 +28327,7 @@ msgid "Xem nguồn"
 msgstr "View source"
 
 #: src/components/share/ShareTree.tsx
+#: src/components/tree/FolderPersonRow.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Xem nhánh trên cây"
 msgstr "View branch on tree"
@@ -28350,12 +28384,15 @@ msgstr ""
 msgid "Xem quyền của một thành viên"
 msgstr ""
 
-#. placeholder {0}: person.name
-#: src/components/TreeFolderView.tsx
-msgid "Xem riêng nhánh {0}"
-msgstr "View only the branch of {0}"
+#: src/components/tree/FolderPersonRow.tsx
+msgid "Xem riêng nhánh {name}"
+msgstr "View only {name}'s branch"
 
-#: src/components/TreeFolderView.tsx
+#: src/components/tree/FolderPersonRow.tsx
+msgid "Xem riêng nhánh này"
+msgstr "View only this branch"
+
+#: src/components/tree/FolderPersonRow.tsx
 msgid "Xem riêng nhánh này trở xuống"
 msgstr "View only this branch and below"
 

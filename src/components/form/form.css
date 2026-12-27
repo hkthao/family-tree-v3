@@ -91,6 +91,8 @@
   color: hsl(var(--card));
 }
 .field-row:not(:focus-within) .field-row-clear { visibility: hidden; }
+/* Ô chọn: có giá trị là hiện nút xoá ngay, khỏi phải bấm vào ô trước. */
+.field-row:not(:focus-within) .field-row-clear.field-row-clear--value { visibility: visible; }
 
 .field-row-note,
 .field-row-error {
@@ -226,6 +228,13 @@
 .field-row-control > select:focus-visible { outline: none; box-shadow: none; }
 /* Danh sách xổ xuống không bị mép thẻ cắt. */
 .field-group:has([role="listbox"]) { overflow: visible; }
+/* Đang mở danh sách thì thẻ không cắt nữa: hàng đầu / cuối tự bo theo thẻ để nền tô không lòi góc vuông. */
+.field-group { --group-radius: 14px; }
+.field-group--app { --group-radius: 16px; }
+.field-group > :is(.field-row, .check-row):first-child,
+.field-group > :first-child > .field-row { border-top-left-radius: var(--group-radius); border-top-right-radius: var(--group-radius); }
+.field-group > :is(.field-row, .check-row):last-child,
+.field-group > :last-child > .field-row { border-bottom-left-radius: var(--group-radius); border-bottom-right-radius: var(--group-radius); }
 .read-view .field-row-control > span[aria-hidden],
 .read-view .field-row-control > div > button > span[aria-hidden] { display: none; }
 

@@ -24,8 +24,10 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* Lùi vào ngang mép ô tìm: vệt tô mục không chạm viền khung. */
-  padding: 0 8px 6px;
+  /* Lùi vào ngang mép ô tìm bằng LỀ (không phải đệm): góc bo nằm đúng vùng các dòng, nên dòng bị cắt dở khi cuộn
+     và nền tô của nó cũng bo tròn, không chạm viền khung. */
+  margin: 0 8px 8px;
+  border-radius: 14px;
 }
 .select-popup, .select-popup-list, .select-popup-option {
   --select-row-height: 44px;

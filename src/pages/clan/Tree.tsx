@@ -24,7 +24,6 @@ import {
   IconDownload,
   IconHelp,
   IconShare2,
-  IconSliders,
   IconLayers,
   IconPencil,
   IconPlus,
@@ -39,6 +38,7 @@ import { usePanel } from "@/components/panel/usePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import type { Tree3DApi } from "@/components/Tree3DView";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { useStageTop } from "@/hooks/useStageTop";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PageGuide } from "@/components/PageGuide";
 import { CardCapNote } from "@/components/tree/CardCapNote";
@@ -56,7 +56,6 @@ import { useFanPrefs } from "@/lib/tree/useFanPrefs";
 import { useTreeViewPrefs } from "@/lib/tree/viewPrefs";
 import { nameFontFamily as fontFamilyOf } from "@/lib/tree/nameFonts";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
-import { RefreshButton } from "@/components/RefreshButton";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 
@@ -81,8 +80,9 @@ import {
   TabFrame,
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
-import { PersonSelect } from "@/components/PersonSelect";
 import { BacThangContent } from "@/pages/clan/BacThang";
+import { TreeActions, TreeToolbar } from "@/components/tree/TreeToolbar";
+import { FocalPersonField } from "@/components/tree/FocalPersonField";
 import { TREE_FRAME_CLASS, TreeLoading, TreeStatus } from "@/components/tree/TreeStage";
 import { readTreeTab, writeTreeTab, type TreeTab } from "@/lib/tree/treeTabs";
 import { useAuth } from "@/hooks/useAuth";
@@ -352,6 +352,7 @@ export default function Tree() {
     isFullscreen ? createPortal(node, document.body) : node;
   // Người xem có thể khoá cây để vuốt cuộn trang trên màn hình cảm ứng.
   const isPhone = !useMediaQuery("(min-width: 640px)");
+  const stageRootRef = useStageTop();
   const canLockChart = useMediaQuery("(hover: none)") || isPhone;
   const [chartUnlocked, setChartUnlocked] = useState(false);
   const chartActive = !canLockChart || chartUnlocked;
@@ -1738,7 +1739,7 @@ export default function Tree() {
 
   // Xuất sổ và chia sẻ dùng chung giữa thanh công cụ và tuỳ chọn trên điện thoại.
   const actionButtons = (
-    <div className="flex shrink-0 items-center gap-1 [&_button]:rounded-full [&_button]:bg-card [&_button:hover]:bg-soft">
+    <TreeActions>
       {isMember && (
         <>
           <ExportBookButton key={clan.id} clan={clan} />
@@ -1754,37 +1755,18 @@ export default function Tree() {
           />
         </>
       )}
-    </div>
-  );
-
-  const optionsButton = (
-    <button
-      type="button"
-      className={`inline-flex h-8 w-11 items-center justify-center rounded-md hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
-      onClick={() => setShowOpts((v) => !v)}
-      aria-haspopup="dialog"
-      aria-expanded={showOpts}
-      aria-label={t`Tuỳ chọn`}
-      title={t`Tuỳ chọn`}
-    >
-      <IconSliders className="h-4 w-4" />
-    </button>
+    </TreeActions>
   );
 
   // Ô "Đặt người trung tâm" — dùng CHUNG cho cả cây 2D và 3D.
   const focalSearch =
     data && data.persons.length > 0 ? (
-      <div className="relative print-hide">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 items-center gap-2 sm:flex-1">
-            <div className="min-w-0 flex-1">
-              {/* Tuỳ chọn + làm mới: icon trong ô, cùng kiểu ô tìm kiếm ở mọi màn danh sách. */}
-              <PersonSelect
+      <TreeToolbar actions={!isPhone && actionButtons}>
+              <FocalPersonField
                 id="tree-focal"
                 value={focal ?? ""}
                 placeholder={t`Chọn người để xem`}
                 displayDescription={false}
-                className="h-11 rounded-xl bg-card pr-[7.5rem] text-base sm:h-[38px] sm:text-sm"
                 onChange={(v) => {
                   // Dòng đầu "Chọn thuỷ tổ làm trung tâm" (giá trị rỗng) = về Thuỷ tổ mặc định.
                   if (!v) {
@@ -1796,28 +1778,10 @@ export default function Tree() {
                 options={focalOptions}
                 emptyLabel={t`Chọn thuỷ tổ làm trung tâm`}
                 filterLabel={t`Tìm người làm trung tâm`}
-                slots={2}
-                rightSlot={
-                  <>
-                    <RefreshButton
-                      clanId={clan.id}
-                      cachedVersion={clan.data_version}
-                      compact
-                      className="h-8 w-11 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft"
-                    />
-                    {optionsButton}
-                  </>
-                }
+                refresh={{ clanId: clan.id, cachedVersion: clan.data_version }}
+                panel={{ open: showOpts, onClick: () => setShowOpts((v) => !v) }}
               />
-            </div>
-          </div>
-          {/* Hàng nút bên cạnh ô chọn người (điện thoại: các nút nằm ở ngăn kéo Tuỳ chọn). "Về Thuỷ tổ" không còn nút riêng vì
-              dòng đầu của danh sách chọn người đã là Thuỷ tổ. */}
-          <div className="flex items-center justify-end gap-2 max-sm:hidden">
-            {!isPhone && actionButtons}
-          </div>
-        </div>
-      </div>
+      </TreeToolbar>
     ) : null;
 
   /** Mục "tôi gọi người này là gì" trong menu thẻ: bấm sang màn Xưng hô, điền sẵn người đã biết. */
@@ -1868,10 +1832,10 @@ export default function Tree() {
       row={{
         label: t`Hướng dẫn`,
         className: placement === "corner"
-          ? "absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft sm:hidden"
+          ? `absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft sm:hidden`
           : placement === "legend"
             ? "pointer-events-auto rounded px-1 py-1 text-primary hover:bg-soft sm:hidden"
-            : "hidden h-[38px] shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium hover:bg-soft sm:inline-flex",
+            : `hidden h-[38px] shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium hover:bg-soft sm:inline-flex`,
         content: placement === "corner"
           ? <IconHelp aria-hidden="true" className="size-4" />
           : placement === "legend" ? t`Xem hướng dẫn` : <><IconBook aria-hidden="true" className="size-[18px]" />{t`Hướng dẫn`}</>,
@@ -1894,7 +1858,7 @@ export default function Tree() {
   ) : null;
 
   return (
-    <div className="tree-screen min-w-0">
+    <div ref={stageRootRef} className="tree-screen min-w-0">
       {/* Print-only title strip — shows "Họ Nguyễn — Cây gia phả · 2026-06-01"
           at the top of the printed page. The on-screen flow ignores it. */}
       <div className="print-only" aria-hidden="true">
@@ -1986,34 +1950,44 @@ export default function Tree() {
         ) : mode === "ladder" ? (
           <BacThangContent />
         ) : mode === "folder" ? (
-          // KHÔNG hiện ô "đặt người trung tâm" ở đây: cây thư mục đi từ
-          // thuỷ tổ xuống, chưa hỗ trợ đổi gốc — để một ô bấm vào không
-          // làm gì còn tệ hơn là không có.
-          // Cây thụt sâu nhiều đời: phần danh sách tự cuộn ngang trong TreeFolderView, ô tìm vẫn nằm trọn màn hình.
-          <>
-            <div className="relative min-h-[440px] pb-14 sm:pb-0">
-              <div className="space-y-2">
-                  <Suspense
-                    fallback={
-                      <p className="p-4 text-sm text-muted-foreground">
-                        {t`Đang tải danh sách…`}
-                      </p>
-                    }
-                  >
-                    <TreeFolderView
-                      canAdd={canEdit}
-                      backdrop={backdrop}
-                      key={`${nameFont}-${avatarStyle}`}
-                      clanId={clan.id}
-                      source={treeSource}
-                      onOptions={() => setShowOpts(true)}
-                      actions={!isPhone ? actionButtons : undefined}
-                    />
-                  </Suspense>
-              </div>
-              {guide("corner")}
-            </div>
-          </>
+          <div className="space-y-2.5">
+          {focalSearch}
+          <Suspense
+            fallback={
+              <p className="p-4 text-sm text-muted-foreground">
+                {t`Đang tải danh sách…`}
+              </p>
+            }
+          >
+            <TreeFolderView
+              canAdd={canEdit}
+              backdrop={backdrop}
+              key={`${nameFont}-${avatarStyle}`}
+              clanId={clan.id}
+              source={treeSource}
+              focusId={focal !== defaultFocal ? focal : null}
+              focusName={data?.persons.find((p) => p.id === focal)?.full_name}
+              onFocusChange={(id) => {
+                const next = id ?? defaultFocal;
+                if (next) setFocal(next);
+              }}
+              help={guide("corner")}
+              personActions={{
+                onDetail: (id) => openPanel("person-view", { pid: id }),
+                onTree: (id) => setSearchParams((prev) => {
+                  const next = writeTreeTab(prev, "2d");
+                  next.set("p", id);
+                  return next;
+                }, { replace: true }),
+                onRelations: (id) => navigate(`/clans/${clan.id}/people?view=ladder&p=${id}`),
+                onKinship: (id) => kinshipAction(id).onSelect(),
+                canShowKinship: (id) => isMember && id !== selfPersonId,
+                onAdd: canEdit ? setQuickAddPersonId : undefined,
+                onEdit: canEdit ? setEditPersonId : undefined,
+              }}
+            />
+          </Suspense>
+          </div>
         ) : mode === "fan" ? (
           <>
             {focalSearch}
@@ -2066,7 +2040,7 @@ export default function Tree() {
             </div>
           </>
         ) : view === "lineage" ? (
-          <LineageContent clanId={clanId} userId={userId} backdrop={backdrop} actions={<>{optionsButton}{!isPhone && actionButtons}</>} shareActions={actionButtons} isPhone={isPhone} mobileGuide={guide("corner")} />
+          <LineageContent clanId={clanId} userId={userId} backdrop={backdrop} actions={!isPhone && actionButtons} panel={{ open: showOpts, onClick: () => setShowOpts((v) => !v) }} shareActions={actionButtons} isPhone={isPhone} mobileGuide={guide("corner")} />
         ) : (
           <>
             {data && data.persons.length > 0 && (
@@ -2080,7 +2054,7 @@ export default function Tree() {
                     className={
                       isFullscreen
                         ? "fixed inset-0 z-[60] bg-background p-2"
-                        : "relative !mt-6"
+                        : "relative"
                     }
                   >
                     {/* Nền phượng / rồng (chọn ở Tuỳ chọn): lớp trang trí sau biểu đồ, rất mờ

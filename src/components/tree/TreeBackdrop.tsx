@@ -4,7 +4,11 @@ import type { Backdrop } from "@/lib/tree/viewPrefs";
  * Nền phượng / rồng sau biểu đồ cây 2D (chọn ở Tuỳ chọn): lớp trang trí rất mờ để không át
  * chữ trong thẻ; PNG đen trong suốt nên đảo màu ở giao diện tối. Dùng chung trang Cây và Chia sẻ.
  */
-export function TreeBackdrop({ backdrop, framed = false }: { backdrop: Backdrop; framed?: boolean }) {
+export function TreeBackdrop({ backdrop, folder = false, framed = false }: { backdrop: Backdrop; folder?: boolean; framed?: boolean }) {
+  if (folder) {
+    return <div aria-hidden="true" className="folder-backdrop" data-backdrop={backdrop} />;
+  }
+
   return (
     <div
       aria-hidden="true"

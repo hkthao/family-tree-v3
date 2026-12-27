@@ -444,3 +444,9 @@ describe("đường con cháu", () => {
     ]);
   });
 });
+
+describe("descendantLine khi người xem bỏ chọn nhánh", () => {
+  it("childId rỗng thì không đi xuống", () => {
+    expect(descendantLine({} as never, "a", "")).toEqual([]);
+  });
+});

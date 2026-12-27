@@ -196,7 +196,7 @@ export function ClanLayout() {
               onOpen={() => setDrawerOpen(true)}
             />
           </div>
-          <div className="flex-1 min-w-0 text-center">
+          <div className="flex-1 min-w-0 text-left">
             <ClanSwitcher clan={clan} userId={userId ?? ""} />
             {clan.kind === "historical" && (
               <p className="text-xs text-muted-foreground truncate">

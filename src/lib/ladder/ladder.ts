@@ -614,6 +614,8 @@ export function descendantLine(
   childId?: string | null,
   max = LADDER_DOWN,
 ): RelPerson[] {
+  // Người xem đã bỏ chọn nhánh (×): không đi xuống.
+  if (childId === "") return [];
   const memo = new Map<string, number>();
   const depth = (id: string, path: Set<string>): number => {
     const known = memo.get(id);

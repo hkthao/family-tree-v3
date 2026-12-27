@@ -48,7 +48,7 @@ export function PersonSelect({
       displayDescription={displayDescription}
       filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
       filterLabel={filterLabel ?? t`Tìm người`}
-      className={cn("h-10 text-sm", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
+      className={cn("h-11 rounded-full bg-card text-base sm:h-[38px] sm:text-sm", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
       rightSlot={rightSlot}
     />
   );

@@ -65,7 +65,7 @@ import { TodayHubCard } from "@/components/TodayHubCard";
 import { SideDayCard } from "@/components/calendar/DayCard";
 import { QuizHomeCard } from "@/components/quiz/QuizHomeCard";
 import { TrackedCard } from "@/components/home/TrackedCard";
-import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useWhatsNew, WhatsNewCard } from "@/components/home/WhatsNewCard";
 import { RefreshButton } from "@/components/RefreshButton";
 import { Button } from "@/components/ui/button";
@@ -267,6 +267,7 @@ export default function Dashboard() {
 
   // Cột phụ chỉ có trên màn rộng; tạm ẩn khi ngăn kéo đang mở.
   const wide = useMediaQuery("(min-width: 1200px)");
+  const desktop = useMediaQuery(DESKTOP_QUERY);
   const [sideClosed, setSideClosed] = useState(() => localStorage.getItem(SIDE_KEY) === "1");
   const loadNews = useMediaQuery(HOME_SIDE_QUERY);
   const news = useWhatsNew(userId, loadNews);
@@ -353,6 +354,8 @@ export default function Dashboard() {
       />
     </TrackedCard>
   );
+
+  const mapCard = isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>;
 
   return (
     <div className="clan-overview">
@@ -539,12 +542,14 @@ export default function Dashboard() {
                 </TrackedCard>
               );
             })()}
+          {/* Điện thoại gộp một cột: bản đồ đứng trước dòng thời gian cả trên màn hình lẫn thứ tự Tab. */}
+          {!desktop && mapCard}
           {isMember && show("timeline") && (
             <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
           )}
           </div>
           <div className="overview-col">
-          {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
+          {desktop && mapCard}
           {isMember &&
             userId &&
             show("photos") &&
@@ -852,7 +857,7 @@ export function DashboardShortcuts({
       )}
       {showInvite && <ContributionShortcut onClick={onInvite} />}
       {canManage && (
-        <Link className={SHORTCUT_TILE} to={`/clans/${clan.id}/members?moi=1`}>
+        <Link className={SHORTCUT_TILE} to={`/clans/${clan.id}/members?moi=1`} aria-label={t`Mời thành viên`}>
           <IconUserPlus className="h-5 w-5 text-primary" />
           {t`Mời`}
         </Link>
@@ -867,7 +872,7 @@ function canInviteContribution(clan: ClanDetail) {
 
 function ContributionShortcut({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" className={SHORTCUT_TILE} onClick={onClick}>
+    <button type="button" className={SHORTCUT_TILE} onClick={onClick} aria-label={t`Góp ảnh: tạo link mời cả nhà`}>
       <IconCamera />
       {t`Góp ảnh`}
     </button>

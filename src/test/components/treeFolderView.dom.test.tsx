@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
@@ -85,24 +85,54 @@ describe("TreeFolderView với cache của bản cũ", () => {
     );
   });
 
-  it("gõ vào ô tìm thì hiện kết quả kèm tên cha mẹ", async () => {
+  it("chọn người ở ô chung thì chỉ xem nhánh của người đó, quay lại được cả cây", async () => {
     const qc = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     });
+    const onFocusChange = vi.fn();
     render(
       <QueryClientProvider client={qc}>
         <MemoryRouter>
-          <TreeFolderView clanId="c1" source="persons" />
+          <TreeFolderView clanId="c1" source="persons" focusId="p9" focusName="Nguyễn Văn Cháu" onFocusChange={onFocusChange} />
         </MemoryRouter>
       </QueryClientProvider>,
     );
-    const box = await screen.findByLabelText("Tìm người trong cây");
-    fireEvent.change(box, { target: { value: "cháu" } });
-    await waitFor(() =>
-      expect(screen.getByText("Nguyễn Văn Cháu")).toBeInTheDocument(),
+    fireEvent.click(await screen.findByRole("button", { name: "Xem cả cây" }));
+    expect(onFocusChange).toHaveBeenCalledWith(null);
+  });
+
+  it("mở menu bằng bàn phím, di chuyển giữa các mục và trả lại focus khi nhấn Escape", async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const onEdit = vi.fn();
+    const { container } = render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter>
+          <TreeFolderView clanId="c1" source="persons" personActions={{ onEdit }} />
+        </MemoryRouter>
+      </QueryClientProvider>,
     );
-    expect(
-      screen.getByText(/con của Nguyễn Văn Cha & Trần Thị Mẹ/),
-    ).toBeInTheDocument();
+
+    const trigger = await screen.findByRole("button", { name: "Thao tác với Nguyễn Văn Tổ" });
+    vi.spyOn(container.querySelector(".folder-scroll")!, "getBoundingClientRect")
+      .mockReturnValue(DOMRect.fromRect({ x: 0, y: 0, width: 360, height: 440 }));
+    vi.spyOn(trigger, "getBoundingClientRect")
+      .mockReturnValue(DOMRect.fromRect({ x: 300, y: 4, width: 40, height: 40 }));
+
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const menu = screen.getByRole("menu");
+    const detail = within(menu).getByRole("menuitem", { name: "Xem chi tiết" });
+    const edit = within(menu).getByRole("menuitem", { name: "Chỉnh sửa" });
+    expect(detail).toHaveFocus();
+    fireEvent.keyDown(detail, { key: "ArrowDown" });
+    expect(edit).toHaveFocus();
+    fireEvent.keyDown(edit, { key: "Escape" });
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Chỉnh sửa" }));
+    expect(onEdit).toHaveBeenCalledWith("p1");
+    expect(trigger).toHaveFocus();
   });
 });

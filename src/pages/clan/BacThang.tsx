@@ -23,17 +23,18 @@ import {
   IconChevronsUp,
   IconSparkles,
   IconDownload,
-  IconLayers,
   IconShare2,
-  IconSliders,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/Toast";
 import { downloadBlob, sharePngBlob } from "@/lib/cards/exportCard";
-import { FilterableSelect } from "@/components/FilterableSelect";
-import { PersonSelect } from "@/components/PersonSelect";
+import { TreeStatus } from "@/components/tree/TreeStage";
+import { TreeActions, TreeToolbar } from "@/components/tree/TreeToolbar";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { RichSelect } from "@/components/ui/rich-select";
+import { FocalPersonField } from "@/components/tree/FocalPersonField";
 import { FilterDrawer } from "@/components/FilterDrawer";
-import { Select } from "@/components/ui/select";
 import { usePersonFocus } from "@/hooks/usePersonFocus";
 import {
   childrenOf,
@@ -48,7 +49,7 @@ import {
   type StepPoints,
 } from "@/lib/ladder/themeLayout";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { sceneToPng } from "@/lib/ladder/exportScene";
 import {
   buildLadder,
@@ -187,6 +188,7 @@ export function BacThangContent() {
           options={options}
           side={side}
           onPick={(id) => setParam("p", id)}
+          refresh={{ clanId: clan.id, cachedVersion: clan.data_version }}
           onSide={(sd) => setParam("s", sd)}
           genOffset={clan.generation_offset ?? 0}
           category={
@@ -213,6 +215,7 @@ export function LadderView({
   onSide,
   genOffset = 0,
   category = null,
+  refresh,
 }: {
   category?: ClanCategory | null;
   genOffset?: number;
@@ -222,7 +225,10 @@ export function LadderView({
   side: LadderSide;
   onPick: (id: string) => void;
   onSide: (side: LadderSide) => void;
+  /** Nút làm mới trong ô chọn (trang công khai không có). */
+  refresh?: { clanId: string; cachedVersion: number | null };
 }) {
+  const desktop = useMediaQuery(DESKTOP_QUERY);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [theme, setThemeState] = useState(() => {
     try {
@@ -280,7 +286,10 @@ export function LadderView({
     serverPts,
   );
   const [only, setOnly] = useState(false); // chỉ xem con cháu
-  const [childId, setChildId] = useState<string | null>(null);
+  // Người con đã chọn thuộc về người đang xem: đổi người thì về nhánh mặc định. "" = đã bỏ chọn.
+  const [childPick, setChildPick] = useState<{ of: string; id: string } | null>(null);
+  const childId = childPick?.of === focal.id ? childPick.id : null;
+  const setChildId = (id: string) => setChildPick({ of: focal.id, id });
   const kids = useMemo(() => childrenOf(idx, focal.id), [idx, focal]);
   const slots = useMemo(
     () =>
@@ -334,9 +343,44 @@ export function LadderView({
     }
   };
   return (
-    <div className="space-y-3">
-      <p className="print-hide flex items-start gap-1.5 text-sm text-muted-foreground">
-        <IconLayers className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+    <div className="space-y-2.5">
+      {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
+      <TreeToolbar
+        actions={
+          <TreeActions className="hidden sm:flex">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={busy !== null}
+          onClick={() => run("save")}
+        >
+          <IconDownload className="size-4" />
+          {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={busy !== null}
+          onClick={() => run("share")}
+        >
+          <IconShare2 className="size-4" />
+          {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
+        </Button>
+          </TreeActions>
+        }
+      >
+          <FocalPersonField
+            id="bac-thang-person"
+            value={focal.id}
+            options={options}
+            onChange={(v) => onPick(v)}
+            refresh={refresh}
+            panel={{ open: optionsOpen, onClick: () => setOptionsOpen(true) }}
+          />
+      </TreeToolbar>
+      <TreeStatus>
         <span className="min-w-0">
           {t`Tổ tiên đi lên, con cháu đi xuống từ người đang chọn.`}
           {kids.length > 0 && (
@@ -353,51 +397,7 @@ export function LadderView({
             </>
           )}
         </span>
-      </p>
-      <div className="flex items-stretch gap-2">
-        <div className="min-w-0 flex-1">
-          <PersonSelect
-            id="bac-thang-person"
-            value={focal.id}
-            options={options}
-            onChange={(v) => onPick(v)}
-            rightSlot={
-              <button
-                type="button"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-soft ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
-                onClick={() => setOptionsOpen(true)}
-                aria-haspopup="dialog"
-                aria-expanded={optionsOpen}
-                aria-label={t`Tuỳ chọn`}
-                title={t`Tuỳ chọn`}
-              >
-                <IconSliders className="h-4 w-4" />
-              </button>
-            }
-          />
-        </div>
-        {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
-        <Button
-          type="button"
-          variant="outline"
-          className="hidden shrink-0 sm:inline-flex"
-          disabled={busy !== null}
-          onClick={() => run("save")}
-        >
-          <IconDownload className="mr-1.5 h-4 w-4" />
-          {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="hidden shrink-0 sm:inline-flex"
-          disabled={busy !== null}
-          onClick={() => run("share")}
-        >
-          <IconShare2 className="mr-1.5 h-4 w-4" />
-          {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
-        </Button>
-      </div>
+      </TreeStatus>
       {slots.some((x) => x.moreAbove) && (
         <p className="text-xs text-muted-foreground">
           <Trans>
@@ -418,14 +418,26 @@ export function LadderView({
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
         title={t`Tuỳ chọn bậc thang`}
-        noFooter
+        noFooter={desktop}
+        footer={
+          desktop ? undefined : (
+            <>
+              <Button type="button" variant="outline" disabled={busy !== null} onClick={() => run("save")}>
+                <IconDownload className="size-[18px]" />
+                {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
+              </Button>
+              <Button type="button" disabled={busy !== null} onClick={() => run("share")}>
+                <IconShare2 className="size-[18px]" />
+                {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
+              </Button>
+            </>
+          )
+        }
       >
-        <div className="space-y-2">
-          <label className="text-base font-medium" htmlFor="bac-thang-side">
-            {t`Đi lên theo`}
-          </label>
-          <Select
+        <FormSection>
+          <SelectRow
             id="bac-thang-side"
+            label={t`Đi lên theo`}
             icon={<IconChevronsUp />}
             value={only ? "none" : side}
             onChange={(e) => {
@@ -437,82 +449,41 @@ export function LadderView({
             <option value="noi">{t`Bên nội (theo cha)`}</option>
             <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
             <option value="none">{t`Không đi lên (chỉ xem con cháu)`}</option>
-          </Select>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t`Bên nội: Cha, Ông nội, Cụ nội… theo dòng cha. Bên ngoại: Mẹ, Ông ngoại, Cụ ngoại… đi lên qua mẹ.`}
-          </p>
-        </div>
-        <div className="mt-4 space-y-2">
-          <label className="text-base font-medium" htmlFor="bac-thang-child">
-            {t`Đi xuống theo`}
-          </label>
-          {kids.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {t`Người này chưa được ghi con.`}
-            </p>
-          ) : (
-            <FilterableSelect
+          </SelectRow>
+          {kids.length > 0 && (
+            <RichSelect
+              variant="row"
               id="bac-thang-child"
+              label={t`Đi xuống theo`}
+              ariaLabel={t`Đi xuống theo`}
               icon={<IconChevronsDown />}
               value={branch?.id ?? ""}
-              onChange={(v) => v && setChildId(v)}
-              options={kids.map(({ person }) => ({
-                value: person.id,
-                label: person.full_name,
-              }))}
-              emptyLabel={t`Chọn người con`}
-              filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-              filterLabel={t`Tìm người con`}
-              className="h-10 text-sm"
+              onChange={(v) => setChildId(v)}
+              options={[
+                // Cùng dòng chọn người (ảnh, đời, năm sinh) như ô chọn người ở trên.
+                ...kids.map(({ person }) => options.find((o) => o.value === person.id) ?? { value: person.id, label: person.full_name }),
+              ]}
+              searchable="always"
+              // × bỏ chọn: ô trống và bậc thang không đi xuống nữa.
+              onClear={branch ? () => setChildId("") : undefined}
+              placeholder={t`Chọn người con`}
+              searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
             />
           )}
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t`Chọn người con để đi xuống theo con, cháu của người đó (tối đa 8 đời).`}
-          </p>
-        </div>
-        <div className="mt-4 space-y-2">
-          <label className="text-base font-medium" htmlFor="bac-thang-theme">
-            {t`Hình nền`}
-          </label>
-          <Select
+          <RichSelect
+            variant="row"
             id="bac-thang-theme"
+            label={t`Hình nền`}
+            ariaLabel={t`Hình nền`}
             icon={<IconSparkles />}
             value={displayedTheme}
-            onChange={(e) => setTheme(e.target.value)}
-          >
-            {themeOptions.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.label()}
-              </option>
-            ))}
-          </Select>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t`Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình.`}
-          </p>
-        </div>
-        <div className="mt-4 space-y-2 sm:hidden">
-          <p className="text-base font-medium">{t`Hình ảnh`}</p>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full justify-start"
-            disabled={busy !== null}
-            onClick={() => run("save")}
-          >
-            <IconDownload className="mr-1.5 h-4 w-4" />
-            {busy === "save" ? t`Đang tạo hình…` : t`Tải hình`}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full justify-start"
-            disabled={busy !== null}
-            onClick={() => run("share")}
-          >
-            <IconShare2 className="mr-1.5 h-4 w-4" />
-            {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
-          </Button>
-        </div>
+            onChange={(v) => setTheme(v)}
+            options={themeOptions.map((x) => ({ value: x.id, label: x.label() }))}
+          />
+        </FormSection>
+        {kids.length === 0 && (
+          <p className="px-4 text-[15px] text-muted-foreground">{t`Người này chưa được ghi con.`}</p>
+        )}
       </FilterDrawer>
     </div>
   );
@@ -578,10 +549,32 @@ function Scene({
     else setCssFull(true);
   };
   const [rw, rh] = L.ratio.split("/").map((n) => Number(n.trim()));
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Máy tính: khung cao ngang menu trái, hình phóng vừa kín khung (cắt bớt hai mép, kéo ngang để xem).
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const [fill, setFill] = useState({ k: 1, height: 0 });
+  useLayoutEffect(() => {
+    const el = wrap.current;
+    if (!el || !desktop || full) return setFill({ k: 1, height: 0 });
+    const fit = () => {
+      // Đáy khung cách mép màn 8px như menu trái; trừ thêm 2px viền.
+      const height = window.innerHeight - Math.round(el.getBoundingClientRect().top + window.scrollY) - 10;
+      // Quá 1,3 lần thì cắt mất nhiều hình quá: dừng ở đó.
+      const k = el.clientWidth ? Math.min(1.3, Math.max(1, height / ((el.clientWidth * rh) / rw))) : 1;
+      setFill({ k, height: k > 1 ? height : 0 });
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
+    observer?.observe(el);
+    return () => {
+      window.removeEventListener("resize", fit);
+      observer?.disconnect();
+    };
+  }, [desktop, full, rw, rh]);
   // Phóng to / thu nhỏ để xem rõ trên điện thoại: khung cuộn được, hình nở theo `zoom` (các cỡ trong hình đều theo
   // đơn vị khung nên co giãn cùng nhau). Hai ngón chụm/mở; hai nút +/−; kéo một ngón để di chuyển.
   const [zoom, setZoom] = useState(1);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef(1);
   zoomRef.current = zoom;
   /** Điểm cần giữ nguyên dưới ngón tay / tâm khung khi đổi cỡ (tỉ lệ trong nội dung + vị trí trong khung nhìn). */
@@ -601,6 +594,11 @@ function Scene({
           [0, 0],
         )
     : ([0.5, 0.5] as [number, number]);
+  // Cắt hai mép thì cuộn sẵn tới chỗ có người.
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (el && fill.k > 1) el.scrollLeft = crowd[0] * el.scrollWidth - el.clientWidth / 2;
+  }, [fill.k, crowd[0]]);
   const applyZoom = (z: number, cx?: number, cy?: number) => {
     const el = scrollRef.current;
     const nz = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
@@ -681,10 +679,11 @@ function Scene({
   return (
     <div
       ref={wrap}
+      data-stage=""
       className={`isolate flex items-center justify-center ${
         cssFull
           ? "fixed inset-x-0 top-0 z-[200] !m-0 bg-background"
-          : "relative mx-auto"
+          : "relative mx-auto !mt-2 lg:min-h-[calc(100dvh-var(--stage-top,208px)-8px)] lg:overflow-hidden lg:rounded-[24px] lg:border lg:border-border lg:bg-card"
       }`}
       style={
         full
@@ -709,9 +708,9 @@ function Scene({
       />
       <div
         ref={scrollRef}
-        className={`overflow-auto rounded-md ${
+        className={`overflow-auto rounded-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           focused && !full ? "ring-2 ring-primary" : ""
-        } ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+        } ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
         onPointerDown={(e) => {
           if (e.pointerType !== "mouse" || e.button !== 0) return;
           setFocused(true);
@@ -736,7 +735,8 @@ function Scene({
           pan.current = null;
         }}
         style={{
-          aspectRatio: L.ratio,
+          aspectRatio: fill.height ? undefined : L.ratio,
+          height: fill.height || undefined,
           width: full ? `min(100vw, calc(100dvh * ${rw / rh}))` : "100%",
           touchAction: "pan-x pan-y",
         }}
@@ -765,7 +765,7 @@ function Scene({
           style={{
             aspectRatio: L.ratio,
             containerType: "size",
-            width: `${zoom * 100}%`,
+            width: `${zoom * fill.k * 100}%`,
           }}
         >
           <img

@@ -5,6 +5,7 @@ import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
 import { fieldInteraction, fieldSurface, selectRow, selectRowLabel } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { IconX } from "@/components/icons";
 import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { matchesName } from "@/lib/unaccent";
 
@@ -39,12 +40,18 @@ export function RichSelect<T extends string>({
   icon,
   className,
   variant,
+  onClear,
+  placeholder,
   id: fixedId,
   disabled,
 }: {
   disabled?: boolean;
   /** "row": một hàng trong FormSection (nhãn trên, giá trị dưới); cần `label`. */
   variant?: "row";
+  /** Hàng "row": có thì hiện nút × để bỏ lựa chọn đang đặt. */
+  onClear?: () => void;
+  /** Chữ hiện khi `value` không khớp lựa chọn nào; không có thì hiện lựa chọn đầu. */
+  placeholder?: string;
   id?: string;
   /** Ô nhỏ để đặt trong popover/hàng chật — vd. chọn năm trên lịch. */
   compact?: boolean;
@@ -53,8 +60,8 @@ export function RichSelect<T extends string>({
   /** Ghi đè lớp của nút ô chọn (vd. đổi chiều cao cho khớp ô chọn khác). */
   className?: string;
   searchPlaceholder?: string;
-  /** Hiện ô lọc đầu danh sách (gõ không cần dấu). Chỉ hiện khi có ít nhất 5 lựa chọn, trừ khi tắt bằng false. */
-  searchable?: boolean;
+  /** Hiện ô lọc đầu danh sách (gõ không cần dấu). Chỉ hiện khi có ít nhất 5 lựa chọn, trừ khi tắt bằng false; "always": luôn hiện (ô chọn người). */
+  searchable?: boolean | "always";
   label?: string;
   /** Dòng giải thích ngay dưới nhãn, trước ô chọn. */
   hint?: string;
@@ -74,7 +81,7 @@ export function RichSelect<T extends string>({
   const listRef = useRef<HTMLUListElement>(null);
   const autoId = useId();
   const id = fixedId ?? autoId;
-  const showSearch = searchable !== false && options.length >= 5;
+  const showSearch = searchable === "always" || (searchable !== false && options.length >= 5);
   const shown = options.filter(
     (o) =>
       !showSearch || !query.trim() ||
@@ -90,7 +97,8 @@ export function RichSelect<T extends string>({
     close();
     triggerRef.current?.focus({ preventScroll: true });
   };
-  const current = options.find((o) => o.value === value) ?? options[0];
+  const current = options.find((o) => o.value === value) ??
+    (placeholder === undefined ? options[0] : ({ value: "", label: placeholder } as RichSelectOption<T>));
 
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
@@ -250,7 +258,7 @@ export function RichSelect<T extends string>({
             }
           }
         }}
-        className={variant === "row" ? cn("flex min-h-7 items-center gap-2", className) : cn(
+        className={variant === "row" ? cn("flex min-h-7 items-center gap-2 text-[17px]", className) : cn(
           "flex min-w-0 items-center text-base font-normal text-muted-foreground",
           label && !hint
             ? "min-h-[46px] flex-[1_1_6rem] gap-[6px] lg:min-h-[42px] text-right focus:outline-none disabled:opacity-50"
@@ -354,6 +362,16 @@ export function RichSelect<T extends string>({
             {trigger}
             {list}
           </div>
+          {onClear && (
+            <button
+              type="button"
+              className="field-row-clear field-row-clear--value"
+              aria-label={t`Bỏ chọn ${label ?? ariaLabel}`}
+              onClick={onClear}
+            >
+              <IconX />
+            </button>
+          )}
         </FieldRow>
       </div>
     );
