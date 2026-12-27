@@ -97,10 +97,10 @@
 .field-row-error { display: flex; align-items: flex-start; gap: 6px; }
 .field-row-error > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
 
-/* Chỉ thiết bị có chuột mới tô cả hàng; cảm ứng chỉ có con trỏ nhập (Apple HIG). */
+/* Tô cùng một hàng khi nhập, kể cả trên màn hình cảm ứng. */
+.field-row:focus-within { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }
 @media (hover: hover) {
-  .field-row:focus-within { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 7%, transparent); }
-  .field-row:hover:not(:focus-within) { background: hsl(var(--muted-foreground) / .06); }
+  .field-row:hover:not(:focus-within) { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -124,7 +124,7 @@
 .field-group--app .field-row-control > input {
   height: 28px;
   font-size: 17px;
-  color: color-mix(in srgb, hsl(var(--foreground)) 68%, hsl(var(--card)));
+  color: hsl(var(--foreground));
 }
 .field-group--app .field-row-clear { margin-block: -8px; }
 .field-group--app .field-row-note,
@@ -193,11 +193,11 @@
   background: transparent;
   text-align: left;
   font-size: 17px;
-  color: color-mix(in srgb, hsl(var(--foreground)) 68%, hsl(var(--card)));
+  color: hsl(var(--foreground));
 }
 .field-row-control:has(> select) { position: relative; }
 .field-row-control > select { padding-right: 22px; height: 28px; outline: 0; }
-.field-row-control > select:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.field-row-control > select:focus-visible { outline: none; box-shadow: none; }
 /* Danh sách xổ xuống không bị mép thẻ cắt. */
 .field-group:has([role="listbox"]) { overflow: visible; }
 .read-view .field-row-control > span[aria-hidden],
@@ -232,17 +232,13 @@
   color: var(--primary-text, hsl(var(--primary)));
 }
 .choice-row-mark svg { width: 20px; height: 20px; stroke-width: 3; visibility: hidden; }
-.choice-row > input[type="radio"] + .choice-row-mark::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: 16px;
-  height: 2px;
-  background: currentColor;
-}
-.choice-row > input[type="radio"]:checked + .choice-row-mark::before { visibility: hidden; }
 .choice-row-mark svg { grid-area: 1 / 1; }
 .choice-row input:checked + .choice-row-mark svg { visibility: visible; }
-.choice-row:has(input:focus-visible) { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.choice-row:has(input:focus-visible) { background: var(--soft); }
+.choice-row > .check-control:focus-visible { outline: none; box-shadow: none; }
+@media (hover: hover) {
+  .choice-row:has(input:enabled):hover { background: var(--soft); }
+}
 .choice-row:has(input:disabled) { cursor: not-allowed; }
 .choice-row:has(input:disabled) > :is(.choice-row-mark, .choice-row-copy) { opacity: .55; }
 .choice-row-copy { display: grid; min-width: 0; gap: 2px; font-size: 17px; line-height: 26px; }
@@ -252,19 +248,25 @@
 }
 @media (forced-colors: active) {
   .choice-row-mark { color: CanvasText; }
-  .choice-row > input[type="radio"] + .choice-row-mark::before { forced-color-adjust: none; }
-  .choice-row:has(input:focus-visible) { outline-color: Highlight; }
+  .choice-row:has(input:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
-.field-row:has(.field-row-control > input:focus-visible, .clan-description > textarea:focus-visible) {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: -2px;
-}
 @media (forced-colors: active) {
-  .field-row:has(.field-row-control > input:focus-visible, .clan-description > textarea:focus-visible) {
-    outline-color: Highlight;
+  .field-row:has(:is(input, textarea, select, button[aria-haspopup]):focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
 /* Nút chọn trong hàng: cả hàng được tô khi đang chọn, không kẻ viền quanh riêng phần chữ. */
 .field-row button[aria-haspopup]:focus-visible { outline: none !important; box-shadow: none !important; }
-.field-row:has(button[aria-haspopup]:focus-visible) { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }
+
+/* Ô chữ trong hàng: chỉ tô nền cả hàng khi đang gõ, không thêm viền riêng. */
+.field-row :is(input, textarea):focus { outline: none !important; box-shadow: none !important; }
+
+/* Phân biệt nhãn / chữ đã nhập / chú thích: nhãn nhỏ, độ đậm vừa, màu trung tính; chữ nhập to màu chữ chính, chú thích nghiêng. */
+.field-row .field-row-label.field-row-label.field-row-label { font-size: 14px; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.field-row :is(input, textarea, select) { color: hsl(var(--foreground)); }
+.field-row :is(input, textarea)::placeholder { color: hsl(var(--muted-foreground)); opacity: .7; }
+.field-row .field-row-note:not(.text-right), .clan-field-note:not(.text-right) { font-style: italic; }
+/* Đang nhập: nhãn tô đậm màu chủ đạo. Đậm bằng nét viền để chữ không rộng ra, khỏi xô hàng. */
+.field-row:focus-within .field-row-label.field-row-label.field-row-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }

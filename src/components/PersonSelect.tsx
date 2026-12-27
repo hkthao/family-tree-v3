@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { t } from "@lingui/core/macro";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
+import { FilterableSelect, type FilterableOption } from "@/components/FilterableSelect";
 import { IconUser } from "@/components/icons";
 
 /**
@@ -21,7 +21,7 @@ export function PersonSelect({
 }: {
   id: string;
   value: string;
-  options: { value: string; label: string }[];
+  options: FilterableOption[];
   onChange: (id: string) => void;
   rightSlot?: ReactNode;
   slots?: number;

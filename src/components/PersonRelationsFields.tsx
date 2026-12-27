@@ -21,7 +21,12 @@ import { t } from "@lingui/core/macro";
  */
 export const SHOW_RELATIONS_IN_PERSON_FORM = false;
 
-const optionLabel = (p: KinshipPerson) => `${p.full_name}${p.birth_year ? ` · ${p.birth_year}` : ""}`;
+const personOption = (p: KinshipPerson) => ({
+  value: p.id,
+  label: p.full_name,
+  description: p.birth_year ? String(p.birth_year) : undefined,
+  leading: (size: number) => <PersonAvatar gender={p.gender} size={size} />,
+});
 
 /**
  * Chọn người ĐÃ CÓ trong dòng họ bằng FilterableSelect (ô chọn có ô tìm — cùng kiểu Tỉnh / Xã phường): danh sách vẽ qua portal nên không
@@ -46,11 +51,11 @@ function PersonPickField({
   onChange: (ids: string[]) => void;
 }) {
   const options = useMemo(() => {
-    const out = candidates.map((p) => ({ value: p.id, label: optionLabel(p) }));
+    const out = candidates.map(personOption);
     // Một người: giữ người đang chọn trong danh sách để ô hiện đúng tên.
     if (!multiple && selected[0]) {
       const cur = byId.get(selected[0]);
-      if (cur && !out.some((o) => o.value === cur.id)) out.unshift({ value: cur.id, label: optionLabel(cur) });
+      if (cur && !out.some((o) => o.value === cur.id)) out.unshift(personOption(cur));
     }
     return out;
   }, [candidates, byId, selected, multiple]);

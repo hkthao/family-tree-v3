@@ -4,12 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Chip } from "@/components/Chip";
 import {
   IconBuildings,
-  IconCheck,
   IconChevronDown,
-  IconSearch,
   IconUsers,
 } from "@/components/icons";
-import { Input } from "@/components/ui/input";
+import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
@@ -115,69 +113,56 @@ export function ClanPicker({
       </button>
 
       {open && (
-        <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
-          <div className="border-b p-2">
-            <Input
-              autoFocus
-              icon={<IconSearch />}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t`Gõ tên dòng họ…`}
-              aria-label={t`Tìm dòng họ`}
-            />
-          </div>
-          <ul role="listbox" className="max-h-72 divide-y overflow-y-auto">
+        <SelectPopup>
+          <SelectPopupFilter
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t`Gõ tên dòng họ…`}
+            aria-label={t`Tìm dòng họ`}
+          />
+          <div role="listbox" className="select-popup-list select-popup-scroll">
             {q.isLoading && (
-              <li className="p-3 text-sm text-muted-foreground">{t`Đang tìm…`}</li>
+              <p className="p-3 text-sm text-muted-foreground">{t`Đang tìm…`}</p>
             )}
             {q.error && (
-              <li className="p-3 text-sm text-destructive">
+              <p className="p-3 text-sm text-destructive">
                 {(q.error as Error).message}
-              </li>
+              </p>
             )}
             {!q.isLoading && !q.error && (q.data ?? []).length === 0 && (
-              <li className="p-3 text-sm text-muted-foreground">{t`Không có dòng họ nào khớp.`}</li>
+              <p className="p-3 text-sm text-muted-foreground">{t`Không có dòng họ nào khớp.`}</p>
             )}
             {(q.data ?? []).map((c) => (
-              <li key={c.id} role="option" aria-selected={c.id === value?.id}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChange(c);
-                    setOpen(false);
-                    setQuery("");
-                  }}
-                  className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-muted/40"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{c.name}</p>
-                    {c.description && (
-                      <p className="line-clamp-2 text-sm text-muted-foreground">
-                        {c.description}
-                      </p>
-                    )}
-                    <div className="mt-1.5 flex flex-wrap items-center justify-end gap-1.5">
-                      <span className="mr-auto font-mono text-xs text-muted-foreground">
-                        {c.id.slice(0, 8)}
-                      </span>
-                      <Chip tone="info" icon={<IconUsers />}>
-                        {t`${c.person_count} người`}
-                      </Chip>
-                    </div>
-                  </div>
-                  {c.id === value?.id && (
-                    <IconCheck className="mt-1 h-4 w-4 shrink-0 text-primary" />
-                  )}
-                </button>
-              </li>
+              <SelectPopupOption
+                as="button"
+                key={c.id}
+                type="button"
+                aria-selected={c.id === value?.id}
+                label={c.name}
+                description={c.description ?? undefined}
+                className="py-1"
+                onClick={() => {
+                  onChange(c);
+                  setOpen(false);
+                  setQuery("");
+                }}
+              >
+                <span className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="font-mono text-xs text-muted-foreground">{c.id.slice(0, 8)}</span>
+                  <Chip tone="info" icon={<IconUsers />}>
+                    {t`${c.person_count} người`}
+                  </Chip>
+                </span>
+              </SelectPopupOption>
             ))}
-          </ul>
+          </div>
           {(q.data?.length ?? 0) >= LIMIT && (
             <p className="border-t p-2 text-center text-xs text-muted-foreground">
               {t`Hiện ${LIMIT} kết quả đầu — gõ thêm để thu hẹp.`}
             </p>
           )}
-        </div>
+        </SelectPopup>
       )}
     </div>
   );

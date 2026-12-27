@@ -16,6 +16,7 @@ import {
 } from "react-router-dom";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
+import { PersonAvatar } from "@/components/PersonAvatar";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { IconPlus, IconSliders, IconTree, IconUser } from "@/components/icons";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
@@ -164,14 +165,14 @@ function ShareTreePage() {
   };
   const options = (query.trim() ? (found.data?.items ?? []) : []).map((x) => ({
     value: x.id,
-    label: [personDisplayName(x), x.birth_year ? t`sinh ${x.birth_year}` : null]
-      .filter(Boolean)
-      .join(" · "),
+    label: personDisplayName(x),
+    description: x.birth_year ? t`sinh ${x.birth_year}` : undefined,
+    leading: (size: number) => <PersonAvatar gender={x.gender} size={size} />,
   }));
   const focalId = center ?? rootId;
   const focal = viewWin?.persons.find((x) => x.id === focalId);
   const current = focal
-    ? { value: focal.id, label: personDisplayName(focal) }
+    ? { value: focal.id, label: personDisplayName(focal), leading: (size: number) => <PersonAvatar gender={focal.gender} size={size} /> }
     : null;
   const menuPerson = viewWin?.persons.find((x) => x.id === menuId);
   const canExpand =

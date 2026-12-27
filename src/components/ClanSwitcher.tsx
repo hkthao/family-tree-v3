@@ -4,15 +4,14 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { IconSearch, IconUpDown } from "@/components/icons";
+import { IconUpDown } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { clanSwitchPath } from "@/lib/clanSwitchPath";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { listCommunityClans, listMyClans, type ClanSummary } from "@/lib/queries/clans";
 import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
-import { cn } from "@/lib/utils";
 
 const firstPage = { page: 1, pageSize: 20, sort: "name" } as const;
 const publicFirstPage = { page: 1, pageSize: 20, sort: "name", visibility: "public" } as const;
@@ -151,28 +150,28 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
   const renderOptions = (rows: ClanSummary[], offset = 0) => rows.map((other, index) => {
     const count = other.person_count.toLocaleString("vi-VN");
     return (
-      <Link
+      <SelectPopupOption
+        as={Link}
         key={other.id}
         id={optionId(other.id)}
-        role="option"
         aria-selected={other.id === active?.id}
         tabIndex={-1}
         to={switchPath(other)}
         onClick={close}
         onMouseMove={() => setActiveIndex(offset + index)}
-        className={cn("block border-b px-3 py-2 last:border-b-0", other.id === active?.id && "bg-muted")}
+        label={other.name}
+        description={other.description ?? undefined}
+        active={other.id === active?.id}
+        checked={false}
+        className="py-1"
       >
-        <span className="block truncate font-semibold">{other.name}</span>
-        {other.description && (
-          <span className="block truncate text-sm text-muted-foreground">{other.description}</span>
-        )}
         <span className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
           <span className="truncate">
             {t`${count} thành viên`} · {other.role ? roleLabels[other.role] : t`Công khai`}
           </span>
           <span className="shrink-0 font-mono">{other.id.slice(0, 8)}</span>
         </span>
-      </Link>
+      </SelectPopupOption>
     );
   });
 
@@ -203,10 +202,10 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
         </button>
       </h1>
       {open && position && createPortal(
-        <div
+        <SelectPopup
           ref={popupRef}
           style={position}
-          className="fixed z-[100] flex flex-col overflow-hidden rounded-xl border bg-popover text-left text-popover-foreground shadow-lg"
+          className="fixed z-[100] flex flex-col"
           onKeyDown={(event) => {
             if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
             event.preventDefault();
@@ -214,60 +213,59 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
             close();
           }}
         >
-          <div className="shrink-0 border-b p-2">
-            <Input
-              autoFocus
-              type="text"
-              role="combobox"
-              aria-expanded="true"
-              aria-autocomplete="list"
-              aria-controls={listId}
-              aria-activedescendant={activeOptionId}
-              autoComplete="off"
-              icon={<IconSearch />}
-              aria-label={t`Tìm dòng họ`}
-              placeholder={t`Gõ tên dòng họ…`}
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setActiveIndex(0);
-              }}
-              onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return;
-                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-                  event.preventDefault();
-                  const step = event.key === "ArrowDown" ? 1 : -1;
-                  const index = Math.min(activeIndex, options.length - 1);
-                  setActiveIndex(Math.max(0, Math.min(options.length - 1, index + step)));
-                } else if (event.key === "Enter" && active) {
-                  event.preventDefault();
-                  close();
-                  navigate(switchPath(active));
-                }
-              }}
-            />
-          </div>
+          <SelectPopupFilter
+            autoFocus
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-controls={listId}
+            aria-activedescendant={activeOptionId}
+            autoComplete="off"
+            aria-label={t`Tìm dòng họ`}
+            placeholder={t`Gõ tên dòng họ…`}
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setActiveIndex(0);
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                const index = Math.min(activeIndex, options.length - 1);
+                setActiveIndex(Math.max(0, Math.min(options.length - 1, index + step)));
+              } else if (event.key === "Enter" && active) {
+                event.preventDefault();
+                close();
+                navigate(switchPath(active));
+              }
+            }}
+          />
           <div
             id={listId}
             role="listbox"
             aria-label={t`Đổi dòng họ`}
-            className="min-h-0 divide-y overflow-y-auto overscroll-contain"
+            className="select-popup-list select-popup-scroll min-h-0"
           >
             {showDgp && (
-              <Link
+              <SelectPopupOption
+                as={Link}
                 id={optionId("dai-gia-pha")}
-                role="option"
                 aria-selected={active?.id === "dai-gia-pha"}
                 tabIndex={-1}
                 to="/dai-gia-pha"
                 onClick={close}
                 onMouseMove={() => setActiveIndex(0)}
-                className={cn("block px-3 py-2", active?.id === "dai-gia-pha" && "bg-muted")}
+                label={dgpName}
+                description={t`Cây gia phả chung của người Việt`}
+                active={active?.id === "dai-gia-pha"}
+                checked={false}
+                className="py-1"
               >
-                <span className="block truncate font-semibold">{dgpName}</span>
-                <span className="block truncate text-sm text-muted-foreground">{t`Cây gia phả chung của người Việt`}</span>
                 <span className="block text-xs text-muted-foreground">{t`Công khai`}</span>
-              </Link>
+              </SelectPopupOption>
             )}
             {/* Không chia nhóm: mỗi dòng đã ghi vai trò hoặc "Công khai". Họ của tôi đứng trước. */}
             {renderOptions(myMatches, dgpCount)}
@@ -294,7 +292,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
               </Link>
             </Button>
           </div>
-        </div>,
+        </SelectPopup>,
         document.body,
       )}
     </>

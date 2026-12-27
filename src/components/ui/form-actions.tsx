@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // Chiều rộng tự nhiên quyết định khi nào phải xuống hàng, kể cả với nhãn dịch dài.
 const ACTIONS_CLASS =
   "flex flex-wrap items-center justify-end gap-[8px] [&>*]:max-w-full " +
-  "[&>.ui-button]:text-[16px] lg:[&>.ui-button]:text-[16px] lg:[&>.ui-button-sm]:min-h-[44px] [&>.ui-button>svg]:size-[20px] " +
+  "[&>.ui-button]:text-[16px] lg:[&>.ui-button]:text-[15px] [&>.ui-button-text]:min-h-[44px] lg:[&>.ui-button-text]:min-h-[44px] lg:[&>.ui-button-sm]:min-h-[44px] [&>.ui-button>svg]:size-[20px] " +
   "[&>.ui-button-icon]:size-[44px] lg:[&>.ui-button-icon]:size-[44px] " +
   // Điện thoại: các nút chữ rộng bằng nhau, nhưng không hẹp hơn chữ (thiếu chỗ thì xuống hàng).
   "[&>.ui-button-text]:min-w-fit [&>.ui-button-text]:flex-[1_1_0%] [&>.ui-button-text]:px-[8px] " +
@@ -42,7 +42,7 @@ export function FormActions({
 /** Chân ngăn kéo dính đáy, với đệm ngang khớp lề nội dung. */
 export const PANEL_ACTIONS_CLASS = cn(
   ACTIONS_CLASS,
-  "sticky bottom-0 z-10 !mt-auto -mx-4 bg-background px-4 pb-4 pt-2.5 sm:-mx-5 sm:px-5",
+  "panel-action-bar sticky bottom-0 z-10 !mt-auto -mx-4 bg-background px-4 pb-4 pt-2.5 sm:-mx-5 sm:px-5",
   "sm:[&>.ui-button-text]:min-w-[min(120px,100%)] sm:[&>.ui-button-text]:flex-none sm:[&>.ui-button-text]:px-4",
 );
 

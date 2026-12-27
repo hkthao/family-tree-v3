@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
+import { createElement, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { t } from "@lingui/core/macro";
 
+import { PersonAvatar } from "@/components/PersonAvatar";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { getRelationsData } from "@/lib/queries/relations";
@@ -45,13 +46,14 @@ export function usePersonFocus(fallback: "root" | "youngest" = "root") {
               const born = yearOf(p.birth_date);
               return {
                 value: p.id,
-                label: [
-                  p.full_name,
+                label: p.full_name,
+                leading: (size: number) => createElement(PersonAvatar, { gender: p.gender, size }),
+                description: [
                   p.generation !== null ? t`Đời ${p.generation - off}` : null,
                   born ? t`sinh ${born}` : null,
                 ]
                   .filter(Boolean)
-                  .join(" · "),
+                  .join(" · ") || undefined,
               };
             })
         : [],

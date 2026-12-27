@@ -7,10 +7,12 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type KeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
 
-import { IconCheck, IconChevronDown, IconSearch } from "@/components/icons";
+import { IconChevronDown } from "@/components/icons";
+import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { cn } from "@/lib/utils";
 import { unaccent } from "@/lib/unaccent";
 
@@ -18,6 +20,8 @@ import { t } from "@lingui/core/macro";
 export interface FilterableOption {
   value: string;
   label: string;
+  description?: string;
+  leading?: (size: number) => ReactNode;
 }
 
 /**
@@ -67,12 +71,7 @@ export function FilterableSelect({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const [rect, setRect] = useState<{
-    left: number;
-    top: number;
-    width: number;
-    up: boolean;
-  } | null>(null);
+  const [position, setPosition] = useState<React.CSSProperties | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -83,11 +82,12 @@ export function FilterableSelect({
     () => (required ? options : [{ value: "", label: emptyLabel }, ...options]),
     [options, emptyLabel, required],
   );
+  const showSearch = !!onQueryChange || all.length >= 5;
   const shown = useMemo(() => {
-    const q = unaccent(query);
+    const q = showSearch ? unaccent(query) : "";
     if (!q || onQueryChange) return all;
-    return all.filter((o) => o.value !== "" && unaccent(o.label).includes(q));
-  }, [all, query, onQueryChange]);
+    return all.filter((o) => o.value !== "" && unaccent([o.label, o.description].filter(Boolean).join(" ")).includes(q));
+  }, [all, query, onQueryChange, showSearch]);
   useEffect(() => {
     onQueryChange?.(query);
   }, [query, onQueryChange]);
@@ -97,29 +97,57 @@ export function FilterableSelect({
     const el = triggerRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const below = window.innerHeight - r.bottom;
-    // Hết chỗ phía dưới (vd điện thoại có bàn phím) thì mở lên trên.
-    const up = below < 280 && r.top > below;
-    setRect({ left: r.left, top: up ? r.top : r.bottom, width: r.width, up });
+    const viewport = window.visualViewport;
+    const viewportLeft = (viewport?.offsetLeft ?? 0) + 8;
+    const viewportTop = (viewport?.offsetTop ?? 0) + 8;
+    const viewportWidth = viewport?.width ?? (document.documentElement.clientWidth || window.innerWidth);
+    const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight) - 16;
+    const width = Math.max(0, Math.min(r.width, viewportWidth - 16));
+    const left = Math.max(viewportLeft, Math.min(r.left, viewportLeft + viewportWidth - 16 - width));
+    const top = Math.max(viewportTop, r.bottom + 4);
+    const bottom = Math.min(viewportBottom, r.top - 4);
+    const below = viewportBottom - top;
+    const above = bottom - viewportTop;
+    const up = below < 280 && above > below;
+    setPosition({
+      left,
+      width,
+      maxHeight: Math.max(0, up ? above : below),
+      ...(up ? { bottom: window.innerHeight - bottom } : { top }),
+    });
   }, []);
 
   useLayoutEffect(() => {
     if (!open) return;
+    const viewport = window.visualViewport;
+    const onScroll = (event: Event) => {
+      if (!(event.target instanceof Node && popRef.current?.contains(event.target))) place();
+    };
     place();
     window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
+    window.addEventListener("scroll", onScroll, true);
+    viewport?.addEventListener("resize", place);
+    viewport?.addEventListener("scroll", place);
     return () => {
       window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("scroll", onScroll, true);
+      viewport?.removeEventListener("resize", place);
+      viewport?.removeEventListener("scroll", place);
     };
   }, [open, place]);
 
-  // Danh sách chỉ vẽ khi đã đo được vị trí (rect), nên ô tìm xuất hiện SAU lần mở một nhịp —
-  // focus phải đợi tới lúc nó có mặt.
-  const popVisible = open && !!rect;
+  const popVisible = open && !!position;
+  useLayoutEffect(() => {
+    const popup = popRef.current;
+    if (!popVisible || !withinDialog || typeof popup?.showPopover !== "function") return;
+    popup.setAttribute("popover", "manual");
+    popup.showPopover();
+    return () => popup.hidePopover();
+  }, [popVisible, withinDialog]);
+
   useEffect(() => {
-    if (popVisible) inputRef.current?.focus();
-  }, [popVisible]);
+    if (popVisible) (inputRef.current ?? listRef.current)?.focus({ preventScroll: true });
+  }, [popVisible, showSearch]);
 
   useEffect(() => {
     if (!open) return;
@@ -127,7 +155,7 @@ export function FilterableSelect({
       const t = e.target as Node;
       if (popRef.current?.contains(t) || triggerRef.current?.contains(t))
         return;
-      setOpen(false);
+      close();
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("touchstart", onDown);
@@ -167,6 +195,35 @@ export function FilterableSelect({
     setQuery("");
   }
 
+  function onPopupKeyDown(e: KeyboardEvent) {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActive((i) => Math.max(0, Math.min(shown.length - 1, i + step)));
+    } else if (e.key === "Enter" || (e.key === " " && !showSearch)) {
+      e.preventDefault();
+      const option = shown[active];
+      if (option) pick(option.value);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      triggerRef.current?.focus();
+    }
+  }
+
+  const activeOptionId = shown[active] ? `${listId}-option-${active}` : undefined;
+  const filterProps = {
+    value: query,
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value),
+    placeholder: filterPlaceholder,
+    "aria-label": filterLabel,
+    "aria-controls": listId,
+    "aria-activedescendant": activeOptionId,
+    autoComplete: "off",
+  };
+
   return (
     <div className="relative w-full">
       <button
@@ -187,7 +244,7 @@ export function FilterableSelect({
         )}
       >
         <span className={cn("truncate", !current && "text-muted-foreground")}>
-          {current?.label ?? emptyLabel}
+          {current ? [current.label, current.description].filter(Boolean).join(" · ") : emptyLabel}
         </span>
       </button>
       {icon && (
@@ -228,60 +285,23 @@ export function FilterableSelect({
       )}
 
       {open &&
-        rect &&
+        position &&
         createPortal(
-          <div
+          <SelectPopup
             ref={popRef}
-            style={{
-              position: "fixed",
-              left: rect.left,
-              width: rect.width,
-              ...(rect.up
-                ? { bottom: window.innerHeight - rect.top + 4 }
-                : { top: rect.top + 4 }),
-            }}
-            className="z-[100] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg"
+            onKeyDown={onPopupKeyDown}
+            style={position}
+            className="fixed inset-auto z-[100] m-0 flex flex-col"
           >
-            <div className="relative border-b">
-              <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setActive((i) => Math.min(shown.length - 1, i + 1));
-                  } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setActive((i) => Math.max(0, i - 1));
-                  } else if (e.key === "Enter") {
-                    e.preventDefault();
-                    const o = shown[active];
-                    if (o) pick(o.value);
-                  } else if (e.key === "Escape") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    close();
-                    triggerRef.current?.focus();
-                  }
-                }}
-                placeholder={filterPlaceholder}
-                aria-label={filterLabel}
-                aria-controls={listId}
-                autoComplete="off"
-                className={cn(
-                  withinDialog ? "h-12" : "h-11",
-                  "w-full bg-transparent pl-9 pr-3 text-base outline-none placeholder:text-muted-foreground",
-                )}
-              />
-            </div>
+            {showSearch && <SelectPopupFilter {...filterProps} ref={inputRef} />}
             <ul
               ref={listRef}
               id={listId}
               role="listbox"
-              className="max-h-64 overflow-y-auto py-1"
+              tabIndex={showSearch ? undefined : 0}
+              aria-label={filterLabel}
+              aria-activedescendant={showSearch ? undefined : activeOptionId}
+              className="select-popup-list select-popup-scroll outline-none"
             >
               {shown.length === 0 && (
                 <li
@@ -294,29 +314,24 @@ export function FilterableSelect({
               {shown.map((o, i) => {
                 const selected = o.value === value;
                 return (
-                  <li
+                  <SelectPopupOption
+                    as="li"
                     key={o.value || "__empty"}
-                    role="option"
+                    id={`${listId}-option-${i}`}
                     aria-selected={selected}
+                    active={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => pick(o.value)}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-2 px-3 py-2 text-base",
-                      withinDialog ? "min-h-12" : "min-h-10",
-                      i === active && "bg-muted",
-                      o.value === "" && "text-muted-foreground",
-                    )}
-                  >
-                    <span className="min-w-0 flex-1">{o.label}</span>
-                    {selected && o.value !== "" && (
-                      <IconCheck className="h-4 w-4 shrink-0 text-primary" />
-                    )}
-                  </li>
+                    className={o.value === "" ? "text-muted-foreground" : undefined}
+                    label={o.label}
+                    description={o.description}
+                    leading={o.leading?.(36)}
+                  />
                 );
               })}
             </ul>
-          </div>,
-          (withinDialog && triggerRef.current?.closest('[role="dialog"]')) ||
+          </SelectPopup>,
+          (withinDialog && triggerRef.current?.closest('dialog, [role="dialog"], [role="alertdialog"]')) ||
             document.body,
         )}
     </div>

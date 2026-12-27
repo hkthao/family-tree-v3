@@ -97,10 +97,10 @@ export function FormGroup({
   ) : null;
   const bodyCls = grouped ? "clan-card-body" : "space-y-5 p-4";
   const card = grouped
-    ? "rounded-[18px] bg-card text-card-foreground"
+    ? "overflow-clip rounded-[18px] bg-card text-card-foreground"
     : `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
   const headCls = grouped
-    ? "flex items-start gap-3 rounded-[18px] px-4 pb-3 pt-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+    ? "flex items-start gap-3 px-4 pb-3 pt-3.5"
     : `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[17px] group-[:not([open])]:rounded-b-[17px]" : ""}`;
   if (!collapsible) {
     return (
@@ -114,7 +114,7 @@ export function FormGroup({
   return (
     <details open={defaultOpen} className={`group ${card}`}>
       <summary
-        className={`${headCls} cursor-pointer list-none hover:bg-muted/60 ${grouped ? "" : "group-open:border-b"} [&::-webkit-details-marker]:hidden`}
+        className={`${headCls} cursor-pointer list-none ${grouped ? "hover:bg-primary/5 focus-visible:bg-primary/10 focus-visible:outline-none forced-colors:focus-visible:outline forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2" : "hover:bg-muted/60"} ${grouped ? "" : "group-open:border-b"} [&::-webkit-details-marker]:hidden`}
       >
         {head}
         {/* Cùng kiểu nút chevron đơn của CardHeader thu gọn được (ui/card.tsx). */}

@@ -1,14 +1,14 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
 import { IconSearch } from "@/components/icons";
+import { SelectPopup, SelectPopupOption } from "@/components/ui/select-popup";
 import { fetchSiteSearchIndex, type SiteSearchItem } from "@/lib/queries/site-parts";
 import { buildSiteMenu, sitePagePath, type SitePageKey } from "@/lib/siteSections";
 import { unaccent } from "@/lib/unaccent";
-import { cn } from "@/lib/utils";
 
 import { useSite } from "./siteContext";
 
@@ -131,7 +131,7 @@ export function SiteSearch({ pageLabel }: { pageLabel: (p: SitePageKey) => strin
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-3 pt-[8vh] sm:pt-[12vh]"
           onClick={() => setOpen(false)}
         >
-          <div className="flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden rounded-lg border bg-card shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <SelectPopup className="flex max-h-[80vh] w-full max-w-xl flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
               <IconSearch className="h-5 w-5 shrink-0 text-muted-foreground" />
               {/* autoFocus: focus ngay trong cú chạm mở tìm kiếm — iOS Safari chỉ bật bàn phím khi focus() chạy trong thao tác người dùng. */}
@@ -164,33 +164,33 @@ export function SiteSearch({ pageLabel }: { pageLabel: (p: SitePageKey) => strin
               />
               <kbd className="hidden rounded border px-1.5 py-0.5 text-xs text-muted-foreground sm:inline">Esc</kbd>
             </div>
-            <div ref={listRef} id="site-search-list" role="listbox" className="overflow-y-auto">
+            <div ref={listRef} id="site-search-list" role="listbox" className="select-popup-scroll min-h-0 overflow-y-auto">
               {!searching && <p className="px-4 py-6 text-sm text-muted-foreground">{t`Gõ ít nhất 2 ký tự để tìm người trong cây, bài viết, di sản, mộ phần, bảng vàng và các trang của dòng họ.`}</p>}
               {searching && rows.length === 0 && (
                 <p className="px-4 py-6 text-sm text-muted-foreground">{index.isFetching ? t`Đang tìm…` : t`Không có kết quả cho "${q.trim()}".`}</p>
               )}
               {rows.map((r, i) => (
-                <div key={r.key}>
+                <Fragment key={r.key}>
                   {(i === 0 || rows[i - 1].group !== r.group) && (
                     <p className="px-4 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{groupLabel(r.group)}</p>
                   )}
-                  <button
+                  <SelectPopupOption
+                    as="button"
                     type="button"
-                    role="option"
                     aria-selected={i === focus}
                     data-idx={i}
                     onMouseEnter={() => setFocus(i)}
                     onClick={() => pick(r)}
-                    className={cn("flex w-full flex-col gap-0.5 px-4 py-2 text-left", i === focus && "bg-muted")}
-                  >
-                    <span className="truncate font-medium">{r.title}</span>
-                    {r.subtitle && <span className="truncate text-sm text-muted-foreground">{r.subtitle}</span>}
-                  </button>
-                </div>
+                    active={i === focus}
+                    checked={false}
+                    label={r.title}
+                    description={r.subtitle}
+                  />
+                </Fragment>
               ))}
               {searching && index.isFetching && rows.length > 0 && <p className="px-4 py-2 text-xs text-muted-foreground">{t`Đang tìm…`}</p>}
             </div>
-          </div>
+          </SelectPopup>
         </div>,
         document.body,
       )}

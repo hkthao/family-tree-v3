@@ -294,16 +294,17 @@
     }
   }
 
-  /* Cửa sổ máy tính thu hẹp (bố cục điện thoại): ẩn thanh cuộn TRANG để không chừa gutter bên phải, hai lề đều
-     nhau. Vùng cuộn bên trong vẫn giữ thanh cuộn cho người dùng chuột. */
+  /* Bố cục điện thoại: ẩn mọi thanh cuộn, không chừa chỗ bên phải. */
   @media (max-width: 1023px) {
-    html {
-      scrollbar-width: none;
-    }
-    html::-webkit-scrollbar {
-      display: none;
-    }
+    * { scrollbar-width: none; scrollbar-gutter: auto !important; }
+    *::-webkit-scrollbar { display: none; }
   }
+
+  /* Ngăn kéo và hộp thoại: không hiện thanh cuộn (cuộn bằng chuột/vuốt). */
+  :is(dialog, [role="dialog"], [role="alertdialog"]),
+  :is(dialog, [role="dialog"], [role="alertdialog"]) * { scrollbar-width: none; scrollbar-gutter: auto !important; }
+  :is(dialog, [role="dialog"], [role="alertdialog"])::-webkit-scrollbar,
+  :is(dialog, [role="dialog"], [role="alertdialog"]) *::-webkit-scrollbar { display: none; }
 
   h1,
   h2,
@@ -1023,3 +1024,6 @@ div[data-color-mode] .w-md-editor {
 @media (min-width: 1024px) {
   .container.app-frame { max-width: none; padding-inline: 14px; }
 }
+
+/* Thân ngăn kéo lùi vào bằng margin (để bo góc khi cuộn), nên thanh nút không tràn ra hai bên nữa. */
+.side-panel-body .panel-action-bar { margin-inline: 0; padding-inline: 0; }

@@ -10,7 +10,8 @@
 }
 
 .new-clan-form .clan-card-body { padding-bottom: 8px; }
-.new-clan-form .clan-card-body > .field-group {
+/* Trong thẻ, nhóm hàng không bo riêng: hàng được tô luôn vuông hết chiều ngang, góc do thẻ cắt. */
+.new-clan-form .clan-card-body .field-group {
   border-radius: 0;
   background: transparent;
 }
@@ -106,7 +107,7 @@
 
 .new-clan-actions > .ui-button-text:first-child { flex: 1 1 0%; }
 .new-clan-actions > .ui-button-text:last-child { flex: 1.5 1 0%; }
-.new-clan-actions > .ui-button { min-height: 48px; }
+.new-clan-actions > .ui-button { min-height: 44px; }
 
 .new-clan-form .clan-book-texts .big-md {
   --md-editor-font-family: inherit;
@@ -120,6 +121,7 @@
   box-shadow: none;
 }
 .new-clan-form .clan-book-texts .w-md-editor-toolbar {
+  flex: none;
   flex-wrap: nowrap;
   justify-content: flex-start;
   overflow-x: auto;

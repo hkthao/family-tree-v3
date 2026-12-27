@@ -264,6 +264,9 @@ it("lọc và chọn kết quả đầu bằng Enter", () => {
       options={[
         { value: "a", label: "Họ Nguyễn" },
         { value: "b", label: "Họ Nguyễn Văn" },
+        { value: "c", label: "Họ Trần" },
+        { value: "d", label: "Họ Lê" },
+        { value: "e", label: "Họ Phạm" },
       ]}
       onChange={change}
     />,

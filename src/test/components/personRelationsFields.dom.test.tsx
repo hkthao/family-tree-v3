@@ -17,6 +17,7 @@ const people = [
   P("kidHasParent", "Trần Con Có Cha", "M", { father_id: "m1" }),
   P("self", "Chính Người Này", "M"),
   P("wifeOld", "Vợ Đã Có", "F"),
+  P("relative", "Lê Văn Hai", "M"),
 ];
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 vi.mock("@/lib/queries/kinship", () => ({
@@ -68,7 +69,7 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
     expect(screen.queryByRole("option", { name: /Lê Thị Bà/ })).toBeNull();
     fireEvent.change(search, { target: { value: "ong" } });
     fireEvent.click(await screen.findByRole("option", { name: /Trần Văn Ông/ }));
-    expect(seen.at(-1)?.fatherId).toBe("m1");
+    expect(seen[seen.length - 1]?.fatherId).toBe("m1");
     expect(screen.getByRole("combobox", { name: "Cha" })).toHaveTextContent("Trần Văn Ông");
   });
 
@@ -107,9 +108,9 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
     fireEvent.change(await screen.findByRole("textbox", { name: "Con" }), { target: { value: "con" } });
     expect(screen.queryByRole("option", { name: /Con Có Cha/ })).toBeNull();
     fireEvent.click(await screen.findByRole("option", { name: /Con Mồ Côi/ }));
-    expect(seen.at(-1)?.childIds).toEqual(["kidOrphan"]);
+    expect(seen[seen.length - 1]?.childIds).toEqual(["kidOrphan"]);
     fireEvent.click(screen.getByRole("button", { name: /Bỏ chọn Trần Con Mồ Côi/ }));
-    expect(seen.at(-1)?.childIds).toEqual([]);
+    expect(seen[seen.length - 1]?.childIds).toEqual([]);
     cleanup();
     mount(<Harness gender="F" />);
     open();

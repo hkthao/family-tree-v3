@@ -17,7 +17,7 @@ import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { avatarFrameSvg } from "@/components/PersonAvatar";
+import { avatarFrameSvg, PersonAvatar } from "@/components/PersonAvatar";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
@@ -1780,15 +1780,16 @@ export default function Tree() {
       )
       .map((p) => ({
         value: p.id,
-        label: [
-          p.full_name,
+        label: p.full_name,
+        leading: (size: number) => <PersonAvatar gender={p.gender} photoUrl={p.photo_path ? photoUrls?.get(p.photo_path) : undefined} size={size} />,
+        description: [
           p.generation !== null ? t`Đời ${p.generation - off}` : null,
           p.birth_date ? t`sinh ${p.birth_date.slice(0, 4)}` : null,
         ]
           .filter(Boolean)
-          .join(" · "),
+          .join(" · ") || undefined,
       }));
-  }, [data, clan.generation_offset]);
+  }, [data, clan.generation_offset, photoUrls]);
   // Dòng "Tôi (tên)" đứng đầu danh sách, ngay dưới "Chọn thuỷ tổ làm trung tâm"; chọn thì lấy mình làm tâm.
   const focalOptions = useMemo(() => {
     const me = myPersonId
@@ -1796,11 +1797,11 @@ export default function Tree() {
       : null;
     return me
       ? [
-          { value: ME_OPTION, label: t`Tôi · ${me.full_name}` },
+          { value: ME_OPTION, label: t`Tôi · ${me.full_name}`, leading: (size: number) => <PersonAvatar gender={me.gender} photoUrl={me.photo_path ? photoUrls?.get(me.photo_path) : undefined} size={size} /> },
           ...personOptions,
         ]
       : personOptions;
-  }, [data, myPersonId, personOptions]);
+  }, [data, myPersonId, personOptions, photoUrls]);
 
   // Phòng ký ức / Xuất sổ / Chia sẻ không phụ thuộc kiểu vẽ cây (chỉ là đường
   // dẫn / dựng PDF từ dữ liệu) nên luôn có, kể cả 3D. Đứng cùng hàng ô tìm kiếm.

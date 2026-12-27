@@ -5,7 +5,7 @@ import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
 import { fieldInteraction, fieldSurface, selectRow, selectRowLabel } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
+import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { matchesName } from "@/lib/unaccent";
 
 import { t } from "@lingui/core/macro";
@@ -94,7 +94,8 @@ export function RichSelect<T extends string>({
     const anchor = anchorRef.current;
     const popup = popupRef.current;
     const content = popup?.firstElementChild;
-    if (!open || !anchor || !popup || !content) return;
+    const list = listRef.current;
+    if (!open || !anchor || !popup || !content || !list) return;
 
     // Bring the popup above overflow containers while retaining its DOM position
     // for the dialog's focus trap and natural Tab order.
@@ -121,8 +122,12 @@ export function RichSelect<T extends string>({
       popup.style.width = `${width}px`;
       popup.style.left = `${left}px`;
       // Measure the contents at the final width, independent of the scroll limit.
+      const listStyle = getComputedStyle(list);
+      const listLimit = Number.parseFloat(listStyle.getPropertyValue("--select-visible-rows")) *
+        Number.parseFloat(listStyle.getPropertyValue("--select-row-height"));
+      const naturalListHeight = Math.min(list.scrollHeight, Number.isFinite(listLimit) ? listLimit : list.scrollHeight);
       const contentHeight = content.getBoundingClientRect().height +
-        popup.offsetHeight - popup.clientHeight;
+        Math.max(0, naturalListHeight - list.clientHeight);
       const roomBelow = bottomEdge - below;
       const roomAbove = above - topEdge;
       const opensUp = roomBelow < contentHeight && roomAbove > roomBelow;
@@ -156,18 +161,16 @@ export function RichSelect<T extends string>({
 
   useLayoutEffect(() => {
     if (!open) return;
-    const popup = popupRef.current;
     const list = listRef.current;
     const option = activeIndex < 0
       ? list?.querySelector('[aria-selected="true"]')
       : list?.children[activeIndex];
-    if (!popup || !option) return;
+    if (!list || !option) return;
 
-    const bounds = popup.getBoundingClientRect();
+    const bounds = list.getBoundingClientRect();
     const row = option.getBoundingClientRect();
-    const top = bounds.top + (inputRef.current?.parentElement?.offsetHeight ?? 0);
-    if (row.top < top) popup.scrollTop += row.top - top;
-    else if (row.bottom > bounds.bottom) popup.scrollTop += row.bottom - bounds.bottom;
+    if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
+    else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
   }, [open, activeIndex, query]);
 
   useEffect(() => {
@@ -220,21 +223,6 @@ export function RichSelect<T extends string>({
     setOpen(true);
   };
 
-  // Hình to và mô tả chỉ hiện trong danh sách.
-  const body = (o: RichSelectOption<T>, compact: boolean) => (
-    <>
-      {o.leading?.(compact ? 32 : 40)}
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-base">{o.label}</span>
-        {!compact && o.description && (
-          <span className="block text-sm text-muted-foreground">
-            {o.description}
-          </span>
-        )}
-      </span>
-    </>
-  );
-
   const trigger = (
       <button
         ref={triggerRef}
@@ -275,39 +263,37 @@ export function RichSelect<T extends string>({
         {icon && variant !== "row" && (!label || hint) && (
           <FieldIcon className="text-primary">{icon}</FieldIcon>
         )}
-        {current && <span id={`${id}-value`} className="flex min-w-0 flex-1 items-center gap-2">{body(current, true)}</span>}
+        {current && <span id={`${id}-value`} className="flex min-w-0 flex-1 items-center gap-2">{current.leading?.(32)}<span className="min-w-0 flex-1 truncate text-base">{current.label}</span></span>}
         <SelectChevron className="ml-auto" />
       </button>
   );
   const list = open && (
-      <div
+      <SelectPopup
         ref={popupRef}
         data-rich-select-popup
         onKeyDown={onPopupKeyDown}
-        className="fixed inset-auto z-50 m-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-[14px] border bg-popover text-popover-foreground shadow-lg"
+        className="fixed inset-auto z-50 m-0"
       >
-        <div className="p-1">
+        <div className="select-popup-content">
           {showSearch && (
-            <div className="sticky top-0 z-10 bg-popover p-1">
-              <Input
-                type="text"
-                ref={inputRef}
-                role="combobox"
-                aria-expanded="true"
-                aria-autocomplete="list"
-                aria-controls={`${id}-options`}
-                aria-activedescendant={activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setActiveIndex(-1);
-                }}
-                placeholder={
-                  searchPlaceholder ?? t`Gõ để lọc (không cần dấu)`
-                }
-                aria-label={t`Lọc danh sách`}
-              />
-            </div>
+            <SelectPopupFilter
+              type="text"
+              ref={inputRef}
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-controls={`${id}-options`}
+              aria-activedescendant={activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIndex(-1);
+              }}
+              placeholder={
+                searchPlaceholder ?? t`Gõ để lọc (không cần dấu)`
+              }
+              aria-label={t`Lọc danh sách`}
+            />
           )}
           {shown.length === 0 && (
             <p role="status" className="px-3 py-3 text-sm italic text-muted-foreground">
@@ -321,34 +307,31 @@ export function RichSelect<T extends string>({
             tabIndex={showSearch ? undefined : 0}
             aria-label={ariaLabel}
             aria-activedescendant={!showSearch && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
-            className="outline-none"
+            className="select-popup-list select-popup-scroll outline-none"
           >
             {shown.map((o, index) => {
               const selected = o.value === value;
               return (
-                <li
+                <SelectPopupOption
+                  as="li"
                   key={o.value}
                   id={`${id}-option-${index}`}
-                  role="option"
                   aria-selected={selected}
+                  active={activeIndex === index}
+                  onMouseMove={() => setActiveIndex(index)}
+                  label={o.label}
+                  description={o.description}
+                  leading={o.leading?.(36)}
                   onClick={() => {
                     onChange(o.value);
                     closeAndFocus();
                   }}
-                  className={cn(
-                    "flex cursor-pointer items-center gap-3 rounded-sm px-2",
-                    compact ? "min-h-10 py-1 text-sm" : "min-h-14 py-2",
-                    selected ? "bg-primary/10 font-medium" : "hover:bg-muted",
-                    activeIndex === index && "outline outline-2 -outline-offset-2 outline-ring",
-                  )}
-                >
-                  {body(o, false)}
-                </li>
+                />
               );
             })}
           </ul>
         </div>
-      </div>
+      </SelectPopup>
   );
 
   const closeOnBlur = (e: FocusEvent<HTMLDivElement>) => {
