@@ -134,7 +134,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
         guard={false}
         className={overview ? "overview-link-panel" : undefined}
       >
-        <div className="space-y-2">
+        <div className="space-y-2 pb-3.5">
           {linkM.isPending && !linkM.data && (
             <p className="text-muted-foreground">{t`Đang tạo link…`}</p>
           )}
@@ -196,14 +196,14 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                 <>
                   <ShareHeading>{t`Người nhận xem được thêm`}</ShareHeading>
                   <ShareSectionsPicker clanId={clanId} autoSave compact />
-                  <p className="px-3.5 text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
                   </p>
                 </>
               )}
 
               {expiresAt && (
-                <p className="px-3.5 text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   <Trans>
                     Link hết hạn ngày{" "}
                     {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
@@ -229,5 +229,5 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
 }
 
 function ShareHeading({ children }: { children: ReactNode }) {
-  return <p className="px-3.5 pt-2 text-sm font-semibold text-muted-foreground">{children}</p>;
+  return <p className="pt-2 text-sm font-semibold text-muted-foreground">{children}</p>;
 }
