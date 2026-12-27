@@ -1042,7 +1042,7 @@ export function ShareTree({
                 {
                   key: "focus",
                   icon: <IconTree />,
-                  title: t`Xem nhánh người này trên cây`,
+                  title: t`Xem nhánh trên cây`,
                   desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
                   onSelect: () => {
                     if (treeMode === "3d")

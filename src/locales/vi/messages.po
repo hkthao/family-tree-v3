@@ -2126,16 +2126,9 @@ msgid "Avatar"
 msgstr "Avatar"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Avatar mặc định"
 msgstr "Avatar mặc định"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Avatar: Cổ điển"
-msgstr "Avatar: Cổ điển"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Avatar: Hoàng gia"
-msgstr "Avatar: Hoàng gia"
 
 #: src/lib/timeline/eras.ts
 msgid "Ba lần kháng chiến chống quân Nguyên Mông"
@@ -3006,8 +2999,8 @@ msgid "Bấm vào tên bài trong danh sách để mở nội dung trong khung �
 msgstr "Bấm vào tên bài trong danh sách để mở nội dung trong khung đọc."
 
 #: src/lib/pageGuide.ts
-msgid "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh người này trên cây” để xem nhánh của người đó."
-msgstr "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh người này trên cây” để xem nhánh của người đó."
+msgid "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh trên cây” để xem nhánh của người đó."
+msgstr "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh trên cây” để xem nhánh của người đó."
 
 #: src/components/tree/CardCapNote.tsx
 msgid "Bấm vào thẻ, chọn mở thêm nhánh."
@@ -6158,8 +6151,8 @@ msgid "Chọn phần nào người ngoài (đã đăng nhập, không phải th�
 msgstr "Chọn phần nào người ngoài (đã đăng nhập, không phải thành viên) xem được."
 
 #: src/components/QuickAddSheet.tsx
-msgid "Chọn quan hệ với người này:"
-msgstr "Chọn quan hệ với người này:"
+msgid "Chọn quan hệ"
+msgstr "Chọn quan hệ"
 
 #: src/lib/pageGuide.ts
 msgid "Chọn số đời cho biểu đồ đã đánh dấu."
@@ -6258,10 +6251,6 @@ msgstr "Chọn việc bạn muốn làm để bắt đầu."
 #: src/components/Tree3DView.tsx
 msgid "chọn việc muốn làm"
 msgstr "chọn việc muốn làm"
-
-#: src/components/tree/PersonActionDialog.tsx
-msgid "Chọn việc muốn làm với người này"
-msgstr "Chọn việc muốn làm với người này"
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp."
@@ -7071,6 +7060,7 @@ msgstr "Cỡ chữ ({0})"
 msgid "Cô dì chú bác"
 msgstr "Cô dì chú bác"
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/lib/tree/canvasModel.ts
 msgid "Cổ điển"
 msgstr "Cổ điển"
@@ -7440,11 +7430,16 @@ msgstr "Con thứ mấy"
 msgid "Con trai"
 msgstr "Con trai"
 
+#: src/pages/clan/Tree.tsx
+msgid "Con, vợ/chồng, cha/mẹ"
+msgstr "Con, vợ/chồng, cha/mẹ"
+
 #: src/lib/tree/canvasModel.ts
 msgid "Cong có mũi tên"
 msgstr "Cong có mũi tên"
 
 #: src/lib/pageTitle.ts
+#: src/pages/clan/Tree.tsx
 msgid "Công cụ"
 msgstr "Công cụ"
 
@@ -10684,6 +10679,10 @@ msgstr "Dọc (story)"
 msgid "Dọc (Story)"
 msgstr "Dọc (Story)"
 
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Dọc (xem được nhiều người hơn)"
+msgstr "Dọc (xem được nhiều người hơn)"
+
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Dọc {doc}/{MAX_LADDER_POINTS}"
 msgstr "Dọc {doc}/{MAX_LADDER_POINTS}"
@@ -11057,6 +11056,10 @@ msgstr "Đổi từ khoá hoặc bộ lọc trong Tuỳ chọn."
 msgid "Đón con đầu lòng"
 msgstr "Đón con đầu lòng"
 
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Đơn giản"
+msgstr "Đơn giản"
+
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
 msgid "Đơn thân"
@@ -11096,7 +11099,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/site/SiteDrawer.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/components/Toast.tsx
-#: src/components/tree/PersonActionDialog.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
@@ -11533,7 +11535,6 @@ msgid "Đưa một người vào giữa hình"
 msgstr "Đưa một người vào giữa hình"
 
 #: src/components/share/ShareTree.tsx
-#: src/pages/clan/Tree.tsx
 msgid "Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ."
 msgstr "Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ."
 
@@ -11563,6 +11564,10 @@ msgstr "Đưa vào đâu"
 #: src/pages/clan/Memories.tsx
 msgid "Đưa vào gia phả"
 msgstr "Đưa vào gia phả"
+
+#: src/pages/clan/Tree.tsx
+msgid "Đưa vào giữa cây"
+msgstr "Đưa vào giữa cây"
 
 #: src/lib/pageGuide/platform.ts
 msgid "Dùng “Sao chép toạ độ” để chép từ hai chấm trở lên. Chọn đúng khổ trước khi dùng “Dán toạ độ”."
@@ -11858,10 +11863,12 @@ msgstr "File khá lớn — đang nén, có thể mất vài giây"
 msgid "File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận link trang, chỉ link file .glb/.gltf trực tiếp."
 msgstr "File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận link trang, chỉ link file .glb/.gltf trực tiếp."
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Font chữ"
 msgstr "Font chữ"
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Font tên"
 msgstr "Font tên"
@@ -12180,6 +12187,10 @@ msgstr "Giao dịch"
 #: src/pages/Account.tsx
 msgid "Giao diện"
 msgstr "Giao diện"
+
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Giao diện cây"
+msgstr "Giao diện cây"
 
 #: src/components/ClanThemeFields.tsx
 msgid "Giao diện gốc của app"
@@ -13498,6 +13509,7 @@ msgid "Hình nền"
 msgstr "Hình nền"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Hình nền cây"
 msgstr "Hình nền cây"
 
@@ -13794,6 +13806,8 @@ msgid "Hoàng đạo"
 msgstr "Hoàng đạo"
 
 #: src/components/PersonAvatar.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/lib/tree/canvasModel.ts
 msgid "Hoàng gia"
 msgstr "Hoàng gia"
@@ -13996,6 +14010,7 @@ msgid "hung tinh"
 msgstr "hung tinh"
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Hướng"
 msgstr "Hướng"
 
@@ -14007,6 +14022,7 @@ msgstr "Hướng biểu đồ quạt"
 msgid "Hướng camera vào mã QR."
 msgstr "Hướng camera vào mã QR."
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Hướng cây"
 msgstr "Hướng cây"
@@ -15843,6 +15859,7 @@ msgid "Khung thẻ mặc định"
 msgstr "Khung thẻ mặc định"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Khung viền thẻ"
 msgstr "Khung viền thẻ"
 
@@ -15850,14 +15867,6 @@ msgstr "Khung viền thẻ"
 #: src/pages/clan/Tree.tsx
 msgid "Khung viền trang"
 msgstr "Khung viền trang"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Khung: Đơn giản"
-msgstr "Khung: Đơn giản"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Khung: Hoàng gia"
-msgstr "Khung: Hoàng gia"
 
 #: src/lib/queries/customs.ts
 msgid "Khuyến khích"
@@ -15946,6 +15955,7 @@ msgstr "Kiểu đường nối"
 msgid "Kiểu đường nối tự động"
 msgstr "Kiểu đường nối tự động"
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Kiểu hiển thị"
 msgstr "Kiểu hiển thị"
@@ -15956,6 +15966,7 @@ msgstr "Kiểu hiển thị"
 msgid "Kiểu hiển thị cây"
 msgstr "Kiểu hiển thị cây"
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Kiểu thẻ"
@@ -17373,6 +17384,10 @@ msgid "Màu da bò sẫm, như gia phả xưa"
 msgstr "Màu da bò sẫm, như gia phả xưa"
 
 #: src/components/tree/TreeOptionsPanel.tsx
+msgid "Màu đường nối"
+msgstr "Màu đường nối"
+
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Màu đường nối trên cây"
 msgstr "Màu đường nối trên cây"
 
@@ -17520,7 +17535,6 @@ msgstr "Mở"
 
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/PersonDetail.tsx
-#: src/pages/clan/Tree.tsx
 msgid "Mở \"bậc thang\" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ."
 msgstr "Mở \"bậc thang\" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ."
 
@@ -17629,8 +17643,8 @@ msgid "Mở hồ sơ →"
 msgstr "Mở hồ sơ →"
 
 #: src/pages/clan/Tree.tsx
-msgid "Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây."
-msgstr "Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây."
+msgid "Mở hồ sơ đầy đủ"
+msgstr "Mở hồ sơ đầy đủ"
 
 #: src/lib/pageGuide.ts
 msgid "Mở hồ sơ hoặc xem một nhánh"
@@ -17676,10 +17690,6 @@ msgstr "Mở link"
 #: src/components/OpenLinkButton.tsx
 msgid "Mở link trong tab mới"
 msgstr "Mở link trong tab mới"
-
-#: src/pages/clan/Tree.tsx
-msgid "Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền."
-msgstr "Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền."
 
 #: src/components/AppHeader.tsx
 #: src/components/ClanLayout.tsx
@@ -18714,14 +18724,6 @@ msgstr "Nền xanh than, nét vàng nhạt — sang trọng"
 msgid "Nền, khung, đường nối và công cụ căn chỉnh."
 msgstr "Nền, khung, đường nối và công cụ căn chỉnh."
 
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Nền: Phượng"
-msgstr "Nền: Phượng"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Nền: Rồng"
-msgstr "Nền: Rồng"
-
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/lib/tree/canvasModel.ts
 msgid "Nét đứt"
@@ -18867,6 +18869,7 @@ msgstr "Ngăn / kệ / số hũ"
 msgid "Ngắn gọn"
 msgstr "Ngắn gọn"
 
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Ngang"
 msgstr "Ngang"
@@ -20631,6 +20634,10 @@ msgstr "Phả đồ nội tộc"
 msgid "Phả ký"
 msgstr "Phả ký"
 
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Phạm vi hiển thị"
+msgstr "Phạm vi hiển thị"
+
 #. placeholder {0}: CUSTOM_SCOPE_LABEL[entry.scope]
 #: src/pages/CustomsDetail.tsx
 msgid "Phạm vi: {0}"
@@ -20805,6 +20812,10 @@ msgstr "Phúc lộc"
 #: src/lib/queries/vnDivisions.ts
 msgid "Phường"
 msgstr "Phường"
+
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Phượng"
+msgstr "Phượng"
 
 #: src/components/TetCountdown.tsx
 msgid "phút"
@@ -21244,6 +21255,10 @@ msgstr "Rê chuột / chạm"
 msgid "Riêng tư"
 msgstr "Riêng tư"
 
+#: src/components/tree/TreeOptionsPanel.tsx
+msgid "Rồng"
+msgstr "Rồng"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Rộng (cm)"
 msgstr "Rộng (cm)"
@@ -21576,6 +21591,8 @@ msgid "Sơ đồ được chia thành nhiều trang A4, đóng được thành s
 msgstr "Sơ đồ được chia thành nhiều trang A4, đóng được thành sách."
 
 #: src/components/ClanStatsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 msgid "Số đời"
 msgstr "Số đời"
 
@@ -21602,14 +21619,6 @@ msgstr "Số đời tổ tiên trong biểu đồ quạt"
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Số đời trong biểu đồ quạt"
 msgstr "Số đời trong biểu đồ quạt"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Số đời: {d}"
-msgstr "Số đời: {d}"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Số đời: {g}"
-msgstr "Số đời: {g}"
 
 #: src/pages/admin/Health.tsx
 msgid "Số dòng"
@@ -21955,10 +21964,6 @@ msgstr "Sửa tên hoặc mô tả dòng họ"
 msgid "Sửa tên hoặc mô tả trong khung thông tin ở đầu trang."
 msgstr "Sửa tên hoặc mô tả trong khung thông tin ở đầu trang."
 
-#: src/pages/clan/Tree.tsx
-msgid "Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này."
-msgstr "Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này."
-
 #: src/pages/clan/Members.tsx
 msgid "Sửa thành viên"
 msgstr "Sửa thành viên"
@@ -21979,6 +21984,7 @@ msgstr "Sửa thiệp"
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/Tree.tsx
 #: src/pages/clan/Tree.tsx
 #: src/pages/site/SiteContribute.tsx
 msgid "Sửa thông tin"
@@ -23183,6 +23189,10 @@ msgstr "Thành viên dòng họ hoạt động 30 ngày"
 msgid "Thành viên mới"
 msgstr "Thành viên mới"
 
+#: src/components/tree/PersonActionDialog.tsx
+msgid "Thao tác"
+msgstr "Thao tác"
+
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Thao tác khác"
 msgstr "Thao tác khác"
@@ -23286,14 +23296,6 @@ msgstr "Thẻ trên cây và sách PDF hiện thêm ngày giỗ (âm lịch) và
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Thẻ trống"
 msgstr "Thẻ trống"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Thẻ: Dọc (xem được nhiều người hơn)"
-msgstr "Thẻ: Dọc (xem được nhiều người hơn)"
-
-#: src/components/tree/TreeOptionsPanel.tsx
-msgid "Thẻ: Ngang"
-msgstr "Thẻ: Ngang"
 
 #: src/components/FabGroup.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -23408,10 +23410,6 @@ msgstr "Thêm con / vợ-chồng nhanh"
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Thêm con, cha, mẹ hoặc vợ / chồng cho người này."
 msgstr "Thêm con, cha, mẹ hoặc vợ / chồng cho người này."
-
-#: src/pages/clan/Tree.tsx
-msgid "Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin."
-msgstr "Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin."
 
 #: src/lib/nextSteps.ts
 msgid "Thêm để cả họ được nhắc"
@@ -25537,6 +25535,10 @@ msgstr "Tổ tiên (dòng cha) ({0})"
 msgid "Tổ tiên đi lên, con cháu đi xuống từ người đang chọn."
 msgstr "Tổ tiên đi lên, con cháu đi xuống từ người đang chọn."
 
+#: src/pages/clan/Tree.tsx
+msgid "Tổ tiên và con cháu"
+msgstr "Tổ tiên và con cháu"
+
 #: src/lib/nextSteps.ts
 msgid "Tổ tiên, anh em, con cháu một người"
 msgstr "Tổ tiên, anh em, con cháu một người"
@@ -26785,6 +26787,7 @@ msgid "Tuỳ chọn dòng thời gian"
 msgstr "Tuỳ chọn dòng thời gian"
 
 #: src/components/TodayHubCard.tsx
+#: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Tuỳ chọn hiển thị"
 msgstr "Tuỳ chọn hiển thị"
@@ -28331,8 +28334,8 @@ msgstr "Xem nguồn"
 
 #: src/components/share/ShareTree.tsx
 #: src/pages/clan/Tree.tsx
-msgid "Xem nhánh người này trên cây"
-msgstr "Xem nhánh người này trên cây"
+msgid "Xem nhánh trên cây"
+msgstr "Xem nhánh trên cây"
 
 #: src/components/RecentActivityPanel.tsx
 msgid "Xem nhật ký →"
@@ -29010,6 +29013,10 @@ msgstr "Xúc phạm / nội dung xấu"
 #: src/pages/clan/People.tsx
 msgid "Xưng hô"
 msgstr "Xưng hô"
+
+#: src/pages/clan/Tree.tsx
+msgid "Xưng hô ba miền"
+msgstr "Xưng hô ba miền"
 
 #: src/pages/clan/Quiz.tsx
 msgid "Xưng hô theo miền"

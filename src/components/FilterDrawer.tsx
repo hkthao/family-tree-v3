@@ -13,6 +13,8 @@ export function FilterDrawer({
   open,
   onClose,
   title,
+  subtitle,
+  className,
   onReset,
   footer,
   noFooter,
@@ -23,6 +25,10 @@ export function FilterDrawer({
   open: boolean;
   onClose: () => void;
   title?: string;
+  /** Dòng phụ dưới tiêu đề. */
+  subtitle?: string | null;
+  /** Lớp thêm cho lớp phủ ngoài cùng, vd `z-[80]` khi phải nổi trên khung cây. */
+  className?: string;
   onReset?: () => void;
   /** Nội dung thay thế cho các nút mặc định ở chân bảng. */
   footer?: ReactNode;
@@ -90,7 +96,7 @@ export function FilterDrawer({
 
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div data-filter-presentation={presentation} className="print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]">
+    <div data-filter-presentation={presentation} className={cn("print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]", className)}>
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/40 lg:bg-transparent" />
       <aside
         ref={panelRef}
@@ -138,7 +144,10 @@ export function FilterDrawer({
         } as CSSProperties}
       >
         <header className="flex shrink-0 items-center justify-between gap-2 pb-3 pl-5 pr-3 pt-3.5 lg:pb-4">
-          <h2 id={titleId} className="font-serif text-[24px] font-bold leading-tight">{heading}</h2>
+          <div className="min-w-0">
+            <h2 id={titleId} className="break-words font-serif text-[24px] font-bold leading-tight">{heading}</h2>
+            {subtitle && <p className="mt-0.5 text-[15px] text-muted-foreground">{subtitle}</p>}
+          </div>
           <button
             type="button"
             onClick={onClose}

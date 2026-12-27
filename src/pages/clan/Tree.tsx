@@ -44,6 +44,7 @@ import { usePanel } from "@/components/panel/usePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import type { Tree3DApi } from "@/components/Tree3DView";
 import { SidePanel } from "@/components/SidePanel";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { PageGuide } from "@/components/PageGuide";
@@ -1847,7 +1848,7 @@ export default function Tree() {
       key: "kinship",
       icon: <IconUsers />,
       title: t`Tôi gọi người này là gì?`,
-      desc: t`Mở màn Xưng hô để xem bạn và người này gọi nhau thế nào theo từng miền.`,
+      desc: t`Xưng hô ba miền`,
       onSelect: () =>
         navigate(`/clans/${clan.id}/people?view=kinship${me}&b=${personId}`),
     };
@@ -1934,9 +1935,9 @@ export default function Tree() {
         >
           {isPhone && (
             // Cùng các nút của hàng trên máy tính, hiện đủ nhãn, xếp dọc full chiều ngang.
-            <div className="space-y-2 border-b pb-3 [&>div]:flex-col [&>div]:items-stretch [&_:is(a,button)]:w-full [&_:is(a,button)]:justify-start [&_:is(a,button)>span]:!inline [&_:is(a,button)>svg]:mr-1.5 [&_div.relative]:w-full">
-              {actionButtons}
-            </div>
+            <CollapsibleCard title={t`Công cụ`} description="" contentClassName="p-0 sm:p-0">
+              <div className="tool-rows">{actionButtons}</div>
+            </CollapsibleCard>
           )}
           {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
           <TreeOptionsPanel
@@ -2309,7 +2310,7 @@ export default function Tree() {
                     key: "detail",
                     icon: <IconUser />,
                     title: t`Xem chi tiết`,
-                    desc: t`Mở hồ sơ đầy đủ ở ngăn bên cạnh: tiểu sử, quan hệ, ngày giỗ, ảnh… Bạn vẫn ở lại trang cây.`,
+                    desc: t`Mở hồ sơ đầy đủ`,
                     onSelect: () =>
                       openPanel("person-view", { pid: menuPersonId }),
                   },
@@ -2319,8 +2320,8 @@ export default function Tree() {
                   {
                     key: "focus",
                     icon: <IconTree />,
-                    title: t`Xem nhánh người này trên cây`,
-                    desc: t`Đưa người này vào giữa cây để thấy ngay tổ tiên và con cháu quanh họ.`,
+                    title: t`Xem nhánh trên cây`,
+                    desc: t`Đưa vào giữa cây`,
                     onSelect: () => {
                       if (mode === "3d")
                         return api3dRef.current?.focus(menuPersonId);
@@ -2339,7 +2340,7 @@ export default function Tree() {
                     key: "ladder",
                     icon: <IconLayers />,
                     title: t`Quan hệ và dòng dõi`,
-                    desc: t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`,
+                    desc: t`Tổ tiên và con cháu`,
                     onSelect: () =>
                       navigate(
                         `/clans/${clan.id}/people?view=ladder&p=${menuPersonId}`,
@@ -2366,14 +2367,14 @@ export default function Tree() {
                           key: "add",
                           icon: <IconUserPlus />,
                           title: t`Thêm người`,
-                          desc: t`Thêm con, vợ/chồng hoặc cha/mẹ cho người này, nhập nhanh vài thông tin.`,
+                          desc: t`Con, vợ/chồng, cha/mẹ`,
                           onSelect: () => setQuickAddPersonId(menuPersonId),
                         },
                         {
                           key: "edit",
                           icon: <IconPencil />,
                           title: t`Chỉnh sửa`,
-                          desc: t`Sửa tên, ngày sinh, ngày mất, nơi ở và các thông tin khác của người này.`,
+                          desc: t`Sửa thông tin`,
                           onSelect: () => setEditPersonId(menuPersonId),
                         },
                       ]

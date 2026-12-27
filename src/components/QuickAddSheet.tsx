@@ -1,3 +1,5 @@
+import { ActionRows } from "@/components/ActionRows";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { OptionSelect } from "@/components/ui/select";
@@ -12,7 +14,7 @@ import {
   IconPlus,
   IconUser,
   IconUsers,
-  IconUserPlus,
+  IconLink,
   IconX,
 } from "@/components/icons";
 import { RelationSheet } from "@/components/RelationSheet";
@@ -205,7 +207,7 @@ export function QuickAddSheet({
     parent: t`Thêm cha/mẹ`,
   };
   const title = relation ? titleByRelation[relation] : t`Thêm người`;
-  const subtitle = focal ? `Cho ${focal.full_name}` : undefined;
+  const subtitle = focal?.full_name;
 
   const content = (
     <>
@@ -314,57 +316,17 @@ function focusAtEnd(el: HTMLInputElement | null) {
 
 function RelationPicker({ onPick }: { onPick: (r: Relation) => void }) {
   return (
-    <div className="space-y-3 pb-6">
-      <p className="text-sm text-muted-foreground">
-        {t`Chọn quan hệ với người này:`}
-      </p>
-      <RelationCard
-        label={t`Con`}
-        hint={t`Thêm một hoặc nhiều con`}
-        icon={<IconUsers className="h-5 w-5" />}
-        onClick={() => onPick("child")}
-      />
-      <RelationCard
-        label={t`Vợ / chồng`}
-        hint={t`Gắn bạn đời cho người này`}
-        icon={<IconUserPlus className="h-5 w-5" />}
-        onClick={() => onPick("spouse")}
-      />
-      <RelationCard
-        label={t`Cha / mẹ`}
-        hint={t`Thêm đời trên`}
-        icon={<IconPlus className="h-5 w-5" />}
-        onClick={() => onPick("parent")}
-      />
+    <div className="pb-6">
+      <CollapsibleCard title={t`Chọn quan hệ`} description="" contentClassName="p-0 sm:p-0">
+        <ActionRows
+          rows={[
+            { key: "child", icon: <IconUser />, title: t`Con`, desc: t`Thêm một hoặc nhiều con`, onSelect: () => onPick("child") },
+            { key: "spouse", icon: <IconLink />, title: t`Vợ / chồng`, desc: t`Gắn bạn đời cho người này`, onSelect: () => onPick("spouse") },
+            { key: "parent", icon: <IconUsers />, title: t`Cha / mẹ`, desc: t`Thêm đời trên`, onSelect: () => onPick("parent") },
+          ]}
+        />
+      </CollapsibleCard>
     </div>
-  );
-}
-
-function RelationCard({
-  label,
-  hint,
-  icon,
-  onClick,
-}: {
-  label: string;
-  hint: string;
-  icon: React.ReactNode;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full flex items-center gap-3 rounded-xl border bg-card shadow-sm px-4 py-3 text-left hover:bg-soft transition-colors"
-    >
-      <div className="h-10 w-10 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
-        {icon}
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="font-medium">{label}</div>
-        <div className="text-sm text-muted-foreground">{hint}</div>
-      </div>
-    </button>
   );
 }
 

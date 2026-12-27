@@ -49,3 +49,12 @@
 .dark .tree-card-surface {
   --tree-card-outline: hsl(var(--border));
 }
+
+/* Ngăn Tuỳ chọn trên điện thoại: Xuất sổ, Chia sẻ thành hàng trong thẻ "Công cụ". */
+.tool-rows > div { display: grid; width: 100%; gap: 0; }
+.tool-rows div.relative { width: 100%; }
+.tool-rows :is(a, button) { display: flex; width: 100%; min-height: 48px; justify-content: flex-start; gap: 10px; border: 0; border-radius: 0; padding-inline: 12px; font-weight: 400; }
+.tool-rows :is(a, button) > span { display: inline !important; flex: 1; text-align: left; }
+.tool-rows :is(a, button) > svg { color: var(--primary-text, hsl(var(--primary))); }
+.tool-rows :is(a, button)::after { content: "›"; font-size: 22px; line-height: 1; color: hsl(var(--muted-foreground)); }
+.tool-rows > div > * + * { border-top: .5px solid var(--ke); }

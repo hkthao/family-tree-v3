@@ -159,7 +159,7 @@ const originalGuides = {
               task(
                 t`Mở hồ sơ hoặc xem một nhánh`,
                 t`Nếu có dòng “Chạm để di chuyển / phóng to cây” giữa hình, chạm vào đó trước.`,
-                t`Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh người này trên cây” để xem nhánh của người đó.`,
+                t`Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem chi tiết” để mở hồ sơ hoặc “Xem nhánh trên cây” để xem nhánh của người đó.`,
               ),
               moveFlat(),
               showOverview &&

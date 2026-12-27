@@ -1,11 +1,9 @@
-import { CheckControl } from "@/components/ui/check-control";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import {
   IconAward,
   IconChevronDown,
   IconLink,
-  IconTag,
   IconLayers,
   IconLayoutHorizontal,
   IconLayoutVertical,
@@ -15,7 +13,10 @@ import {
   IconUser,
 } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
-import { Select } from "@/components/ui/select";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import {
   CARD_COLOR_PRESETS,
   CARD_ROLES,
@@ -44,7 +45,14 @@ export type TreeView = "tree" | "lineage";
 /** Các mức "số đời quanh người làm tâm" (0 = tất cả). Dùng chung hai trang. */
 export const TREE_DEPTH_OPTIONS = [3, 4, 5, 8, 0] as const;
 
-const SELECT = "w-full";
+/** Một thẻ thu gọn được chứa các hàng chọn. */
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <CollapsibleCard title={title} description="" contentClassName="p-0 sm:p-0">
+      <FormSection className="[&_.field-group]:rounded-none">{children}</FormSection>
+    </CollapsibleCard>
+  );
+}
 
 /**
  * Nội dung ngăn kéo "Tuỳ chọn cây" — MỘT nơi duy nhất cho cả trang Cây và trang Chia sẻ.
@@ -90,13 +98,15 @@ export function TreeOptionsPanel({
   const treeView = (view ?? "tree") === "tree";
   return (
     <div className="flex flex-col gap-3">
+      <Group title={t`Phạm vi hiển thị`}>
       {!hideMode && (
-        <Select
-          aria-label={t`Kiểu hiển thị cây`}
+        <SelectRow
+          id="tree-kind"
+            label={t`Kiểu hiển thị`}
+            aria-label={t`Kiểu hiển thị cây`}
           icon={<IconTree />}
           value={mode}
           onChange={(e) => onModeChange(e.target.value as TreeMode)}
-          className={SELECT}
         >
           {modes.includes("2d") && <option value="2d">{t`Cây 2D`}</option>}
           {modes.includes("3d") && <option value="3d">{t`Cây 3D`}</option>}
@@ -104,11 +114,13 @@ export function TreeOptionsPanel({
             <option value="folder">{t`Thư mục`}</option>
           )}
           {modes.includes("fan") && <option value="fan">{t`Quạt`}</option>}
-        </Select>
+        </SelectRow>
       )}
       {mode === "fan" && fan && (
         <>
-          <Select
+          <SelectRow
+            id="fan-dir"
+            label={t`Hướng`}
             aria-label={t`Hướng biểu đồ quạt`}
             icon={<IconTree />}
             value={fan.dir}
@@ -116,46 +128,51 @@ export function TreeOptionsPanel({
               const dir = e.target.value as FanDirection;
               fan.onChange({ dir, gens: clampFanGens(dir, fan.gens) });
             }}
-            className={SELECT}
           >
             <option value="ancestors">{t`Quạt tổ tiên`}</option>
             <option value="descendants">{t`Quạt con cháu`}</option>
-          </Select>
-          <Select
+          </SelectRow>
+          <SelectRow
+            id="fan-gens"
+            label={t`Số đời`}
             aria-label={t`Số đời trong biểu đồ quạt`}
             icon={<IconLayers />}
             value={fan.gens}
             onChange={(e) =>
               fan.onChange({ dir: fan.dir, gens: Number(e.target.value) })
             }
-            className={SELECT}
           >
             {fanGenChoices(fan.dir).map((g) => (
               <option key={g} value={g}>
-                {t`Số đời: ${g}`}
+                {g}
               </option>
             ))}
-          </Select>
+          </SelectRow>
         </>
       )}
       {mode !== "folder" && mode !== "fan" && (
-        <Select
-          aria-label={t`Số đời hiển thị quanh người làm tâm`}
+        <SelectRow
+          id="tree-depth"
+            label={t`Số đời`}
+            aria-label={t`Số đời hiển thị quanh người làm tâm`}
           icon={<IconLayers />}
           value={depth}
           onChange={(e) => onDepthChange(Number(e.target.value))}
-          className={SELECT}
         >
           {TREE_DEPTH_OPTIONS.map((d) => (
             <option key={d} value={d}>
-              {d === 0 ? t`Tất cả các đời` : t`Số đời: ${d}`}
+              {d === 0 ? t`Tất cả các đời` : String(d)}
             </option>
           ))}
-        </Select>
+        </SelectRow>
       )}
+      </Group>
       {mode === "2d" && treeView && (
         <>
-          <Select
+          <Group title={t`Giao diện cây`}>
+          <SelectRow
+            id="tree-orient"
+            label={t`Hướng cây`}
             aria-label={t`Hướng cây`}
             icon={
               orientation === "vertical" ? (
@@ -168,110 +185,102 @@ export function TreeOptionsPanel({
             onChange={(e) =>
               onOrientationChange(e.target.value as TreeOrientation)
             }
-            className={SELECT}
           >
             <option value="vertical">{t`Hướng dọc`}</option>
             <option value="horizontal">{t`Hướng ngang`}</option>
-          </Select>
-          <Select
+          </SelectRow>
+          <SelectRow
+            id="tree-backdrop"
+            label={t`Hình nền cây`}
             aria-label={t`Hình nền cây`}
             icon={<IconSparkles />}
             value={prefs.backdrop}
             onChange={(e) => prefs.setBackdrop(e.target.value as Backdrop)}
-            className={SELECT}
           >
-            <option value="phoenix">{t`Nền: Phượng`}</option>
-            <option value="dragon">{t`Nền: Rồng`}</option>
+            <option value="phoenix">{t`Phượng`}</option>
+            <option value="dragon">{t`Rồng`}</option>
             <option value="none">{t`Tắt nền`}</option>
-          </Select>
-          <Select
+          </SelectRow>
+          <SelectRow
+            id="tree-frame"
+            label={t`Khung viền thẻ`}
             aria-label={t`Khung viền thẻ`}
             icon={<IconAward />}
             value={prefs.cardFrame}
             onChange={(e) => prefs.setCardFrame(e.target.value as CardFrame)}
-            className={SELECT}
           >
-            <option value="royal">{t`Khung: Hoàng gia`}</option>
-            <option value="simple">{t`Khung: Đơn giản`}</option>
-          </Select>
-          <Select
+            <option value="royal">{t`Hoàng gia`}</option>
+            <option value="simple">{t`Đơn giản`}</option>
+          </SelectRow>
+          <SelectRow
+            id="tree-layout"
+            label={t`Kiểu thẻ`}
             aria-label={t`Kiểu thẻ`}
             icon={<IconLayoutVertical />}
             value={prefs.cardLayout}
             onChange={(e) => prefs.setCardLayout(e.target.value as CardLayout)}
-            className={SELECT}
           >
-            <option value="wide">{t`Thẻ: Ngang`}</option>
-            <option value="tall">{t`Thẻ: Dọc (xem được nhiều người hơn)`}</option>
-          </Select>
+            <option value="wide">{t`Ngang`}</option>
+            <option value="tall">{t`Dọc (xem được nhiều người hơn)`}</option>
+          </SelectRow>
           <LinkModeFields prefs={prefs} />
+          </Group>
           <CardColorFields prefs={prefs} />
         </>
       )}
-      {mode === "2d" && treeView && (
-        <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
-          <CheckControl
-            type="checkbox"
-            className="mt-0.5"
-            checked={prefs.showUnlinked}
-            onChange={(e) => prefs.setShowUnlinked(e.target.checked)}
-          />
-          <span className="min-w-0">
-            <span className="block font-medium">{t`Hiện nhánh chưa nối`}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t`Gom những người chưa nối tới Thuỷ tổ vào thẻ "Chưa rõ", bấm +N để mở.`}
-            </span>
-          </span>
-        </label>
-      )}
-      {paternalOption && treeView && (
-        // Cùng kiểu ô chọn của form (checkbox h-5, tiêu đề đậm, mô tả text-sm), đặt trong khung cùng chiều cao hàng với các ô chọn.
-        <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-background px-3 py-2.5">
-          <CheckControl
-            type="checkbox"
-            className="mt-0.5"
-            checked={prefs.paternalOnly}
-            onChange={(e) => prefs.setPaternalOnly(e.target.checked)}
-          />
-          <span className="min-w-0">
-            <span className="block font-medium">{t`Phả đồ nội tộc`}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t`Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các con gái. Vợ, chồng vẫn hiện. Cần đặt một người làm Thuỷ tổ.`}
-            </span>
-          </span>
-        </label>
+      {treeView && (mode === "2d" || paternalOption) && (
+        <Group title={t`Tuỳ chọn hiển thị`}>
+          {mode === "2d" && (
+            <CheckRow
+              label={t`Hiện nhánh chưa nối`}
+              note={t`Gom những người chưa nối tới Thuỷ tổ vào thẻ "Chưa rõ", bấm +N để mở.`}
+              checked={prefs.showUnlinked}
+              onChange={(e) => prefs.setShowUnlinked(e.target.checked)}
+            />
+          )}
+          {paternalOption && (
+            <CheckRow
+              label={t`Phả đồ nội tộc`}
+              note={t`Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các con gái. Vợ, chồng vẫn hiện. Cần đặt một người làm Thuỷ tổ.`}
+              checked={prefs.paternalOnly}
+              onChange={(e) => prefs.setPaternalOnly(e.target.checked)}
+            />
+          )}
+        </Group>
       )}
       {/* Font tên + avatar mặc định áp dụng cho 2D, 3D và Thư mục; biểu đồ quạt không dùng hai ô này nên ẩn. */}
       {mode !== "fan" && (
-        <>
-          <Select
+        <Group title={t`Font chữ`}>
+          <SelectRow
+            id="tree-font"
+            label={t`Font tên`}
             aria-label={t`Font tên`}
             icon={<IconPencil />}
             value={prefs.nameFont}
             onChange={(e) => prefs.setNameFont(e.target.value)}
-            className={SELECT}
           >
             {NAME_FONTS.map((f) => (
               <option key={f.id} value={f.id}>
-                Font: {f.label}
+                {f.label}
               </option>
             ))}
-          </Select>
+          </SelectRow>
           {!(mode === "2d" && prefs.cardLayout === "tall") && (
-            <Select
-              aria-label={t`Avatar mặc định`}
+            <SelectRow
+              id="tree-avatar"
+            label={t`Avatar mặc định`}
+            aria-label={t`Avatar mặc định`}
               icon={<IconUser />}
               value={prefs.avatarStyle}
               onChange={(e) =>
                 prefs.setAvatarStyle(e.target.value as "royal" | "classic")
               }
-              className={SELECT}
             >
-              <option value="royal">{t`Avatar: Hoàng gia`}</option>
-              <option value="classic">{t`Avatar: Cổ điển`}</option>
-            </Select>
+              <option value="royal">{t`Hoàng gia`}</option>
+              <option value="classic">{t`Cổ điển`}</option>
+            </SelectRow>
           )}
-        </>
+        </Group>
       )}
     </div>
   );
@@ -296,15 +305,14 @@ function CardColorFields({ prefs }: { prefs: TreeViewPrefs }) {
   // Mặc định thu gọn để ngăn Tuỳ chọn gọn; bấm tiêu đề để mở rộng.
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-lg border">
+    <div className="overflow-hidden rounded-[18px] bg-card">
       <button
         type="button"
-        className="flex h-11 w-full items-center justify-between gap-2 px-3 text-left text-base"
+        className="flex min-h-12 w-full items-center justify-between gap-2 px-3.5 text-left text-[17px] font-semibold"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
         <span className="flex items-center gap-3">
-          <IconTag className="h-4 w-4 text-muted-foreground" />
           {t`Màu thẻ theo vai`}
           {any && (
             <span className="ml-2 text-xs font-normal text-muted-foreground">
@@ -395,6 +403,8 @@ function LinkModeFields({ prefs }: { prefs: TreeViewPrefs }) {
   );
   return (
     <RichSelect<LinkMode>
+      variant="row"
+      label={t`Màu đường nối`}
       icon={<IconLink />}
       ariaLabel={t`Màu đường nối trên cây`}
       searchable
