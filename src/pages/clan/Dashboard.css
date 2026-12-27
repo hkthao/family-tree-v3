@@ -29,6 +29,15 @@ main.container.app-frame:has(> .clan-overview) {
   height: 100%;
 }
 
+.overview-top { display: grid; gap: 12px; min-width: 0; }
+.overview-top:not(:has(> :not(:empty))),
+.overview-top > [data-home-card]:empty { display: none; }
+@media (min-width: 1024px) {
+  .overview-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+  .overview-top > div:not([data-home-card]) { flex: 1 1 14rem; min-width: 0; }
+  .overview-top .overview-shortcuts > * { flex: none; }
+}
+
 .overview-pair:not(:has(> :not(:empty))),
 .overview-group [data-home-card]:empty,
 .clan-overview [data-home-card]:has(> .overview-shortcuts:empty) {
@@ -49,11 +58,11 @@ main.container.app-frame:has(> .clan-overview) {
   padding: 0;
 }
 
-.clan-overview [data-section-card] > header > button:first-child {
+.clan-overview [data-section-card] > header > :is(button, div):first-child {
   padding-inline: 14px 0;
 }
 
-.clan-overview [data-section-card="card"] > header > button:first-child > span:first-child {
+.clan-overview [data-section-card="card"] > header > :is(button, div):first-child > span:first-child {
   display: none;
 }
 
@@ -87,11 +96,11 @@ main.container.app-frame:has(> .clan-overview) {
   min-height: 56px;
 }
 
-.clan-overview [data-section-card="row"] > header > button:first-child {
+.clan-overview [data-section-card="row"] > header > :is(button, div):first-child {
   padding-block: 8px;
 }
 
-.clan-overview [data-section-card="row"] > header > button:first-child > span:first-child {
+.clan-overview [data-section-card="row"] > header > :is(button, div):first-child > span:first-child {
   width: 32px;
   height: 32px;
   border-radius: 9px;
@@ -162,7 +171,7 @@ main.container.app-frame:has(> .clan-overview) {
 
 /* Dòng có chữ phụ: biểu tượng nằm ngang tên mục, mũi tên vẫn giữa dòng. */
 .overview-row:has([data-section-subtitle]),
-.clan-overview [data-section-card="row"] > header > button:first-child:has([data-section-subtitle]) {
+.clan-overview [data-section-card="row"] > header > :is(button, div):first-child:has([data-section-subtitle]) {
   align-items: flex-start;
 }
 .overview-row:has([data-section-subtitle]) > svg:last-child { align-self: center; }
@@ -215,7 +224,7 @@ main.container.app-frame:has(> .clan-overview) {
     align-items: start;
   }
   .overview-columns > *::before { right: 14px !important; }
-  .overview-columns > :nth-child(2 of :not(:empty))::before { display: none !important; }
+  .overview-columns:not(:has([data-open="true"])) > :nth-child(2 of :not(:empty))::before { display: none !important; }
   .overview-columns > :has([data-open="true"], details[open]) { grid-column: 1 / -1; }
   /* Mục lẻ cuối cùng (kể cả khi chỉ có một mục) trải hết hàng, không để trống nửa thẻ. */
   .overview-columns > :nth-child(odd of :not(:empty)):not(:has(~ :not(:empty))) { grid-column: 1 / -1; }
@@ -235,7 +244,7 @@ main.container.app-frame:has(> .clan-overview) {
 .overview-col > [data-home-card]:not([data-home-card="stats"])::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 60px;
+  inset: 0 14px auto 60px;
   border-top: 0.5px solid var(--ke);
   pointer-events: none;
 }
@@ -284,7 +293,7 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 }
 .overview-disclosure > summary::before {
   position: absolute;
-  inset: 0 0 auto 60px;
+  inset: 0 14px auto 60px;
   border-top: .5px solid var(--ke);
   content: "";
 }

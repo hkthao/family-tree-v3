@@ -72,7 +72,7 @@ it("keeps the invite action and uses the grouped side column on desktop", () => 
         </QueryClientProvider>
       </MemoryRouter>,
     );
-    const invite = screen.getByRole("button", { name: "Mời góp ảnh" });
+    const invite = screen.getByRole("button", { name: "Góp ảnh" });
     // Nút đứng đầu trang, không nằm trong thẻ Ảnh và đóng góp.
     expect(invite.closest(".overview-shortcuts")).toBeTruthy();
     fireEvent.click(invite);

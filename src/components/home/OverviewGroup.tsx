@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { DividedList } from "@/components/DividedList";
-import { SectionCardRowContext } from "@/components/SectionCard";
+import { SectionCardFixedContext, SectionCardRowContext } from "@/components/SectionCard";
 
+/** Nhóm thẻ trên Tổng quan: các mục bên trong luôn mở sẵn, không thu gọn. */
 export function OverviewGroup({ title, columns = false, split = false, children }: {
   title: string;
   /** Thẻ rộng cả hàng: máy tính xếp các dòng thành hai cột. */
   columns?: boolean;
-  /** Các mục xếp sẵn vào hai `.overview-col`; máy tính đặt hai cột cạnh nhau. */
+  /** Các mục xếp sẵn vào hai `.overview-col` (máy tính đặt cạnh nhau) . */
   split?: boolean;
   children: ReactNode;
 }) {
@@ -18,7 +19,9 @@ export function OverviewGroup({ title, columns = false, split = false, children 
       <CollapsibleCard title={title} description="" keepMounted contentClassName="p-0 sm:p-0">
         <DividedList inset="icon" className={cn("rounded-none", columns && "overview-columns", split && "overview-split")}>
           <SectionCardRowContext.Provider value>
-            {children}
+            <SectionCardFixedContext.Provider value>
+              {children}
+            </SectionCardFixedContext.Provider>
           </SectionCardRowContext.Provider>
         </DividedList>
       </CollapsibleCard>

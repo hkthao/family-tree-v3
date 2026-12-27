@@ -5398,6 +5398,7 @@ msgstr "Chia cắt ở vĩ tuyến 17"
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/Quiz.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -12889,6 +12890,10 @@ msgstr "Gộp"
 msgid "Gộp “{0}” vào người này"
 msgstr "Gộp “{0}” vào người này"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Góp ảnh"
+msgstr "Góp ảnh"
+
 #: src/pages/site/SiteContribute.tsx
 msgid "Góp ảnh cũ"
 msgstr "Góp ảnh cũ"
@@ -13070,7 +13075,6 @@ msgstr "Gửi link trả lời"
 #: src/lib/globalSearchStatic.ts
 #: src/lib/quickCatalog.tsx
 #: src/lib/quickCatalog.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Gửi link xem"
 msgstr "Gửi link xem"
 
@@ -17910,6 +17914,7 @@ msgstr "Mốc này được chọn từ gia phả nên sẽ hiện lại trong p
 msgid "Mới"
 msgstr "Mới"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời"
 msgstr "Mời"
@@ -18000,10 +18005,6 @@ msgstr "Mỗi file tối đa {MAX_FILE_PEOPLE} người, hãy chia nhỏ."
 #: src/pages/clan/ShareHub.tsx
 msgid "Mời góp"
 msgstr "Mời góp"
-
-#: src/pages/clan/Dashboard.tsx
-msgid "Mời góp ảnh"
-msgstr "Mời góp ảnh"
 
 #: src/lib/globalSearchStatic.ts
 msgid "Mời góp ảnh, thông tin"
@@ -18183,7 +18184,6 @@ msgstr "Mới tạo"
 
 #: src/lib/globalSearchStatic.ts
 #: src/lib/pageGuide/clan.ts
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời thành viên"

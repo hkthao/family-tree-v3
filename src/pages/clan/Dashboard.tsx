@@ -415,6 +415,8 @@ export default function Dashboard() {
 
       {!loadingTree && clan.description && <ClanDescription text={clan.description} />}
 
+      {/* Máy tính đủ rộng: ô tìm và ba nút chung một hàng, chật thì tự xuống dòng. */}
+      <div className="overview-top">
       {/* Ô tìm người ở ĐẦU trang: tìm người là thao tác dùng nhiều thứ hai của app. */}
       {tree &&
         tree.persons.length > 0 &&
@@ -434,8 +436,24 @@ export default function Dashboard() {
 
       {/* Ba việc hay dùng (gửi link, mời góp ảnh, mời thành viên) đứng đầu trang. */}
       {!loadingTree && shortcuts}
+      </div>
 
-      {/* Tư liệu dòng họ đứng đầu, rồi Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
+      {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
+          âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
+      {/* Mỗi hàng một chủ đề. Hàng 1: sự kiện và việc nhắc — quan trọng nhất nên đứng đầu. */}
+      <div className="overview-pair overview-pair--stretch">
+        {tree && tree.persons.length > 0 && show("today") && (
+          <TrackedCard card="today">
+            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" canOpenEvents={canEvents} eventsStatus={eventsStatus} />
+          </TrackedCard>
+        )}
+        {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
+          <TrackedCard card="follow">
+            <SubscriptionSettings key={`${clan.id}:${userId}`} clanId={clan.id} variant="home" />
+          </TrackedCard>
+        )}
+      </div>
+      {/* Sau đó tới Tư liệu dòng họ, Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
         <OverviewGroup title={t`Tư liệu dòng họ`} split>
           {/* Máy tính: hai cột độc lập để mục đang mở không chiếm cả hàng; điện thoại: một cột. */}
@@ -591,21 +609,6 @@ export default function Dashboard() {
         />
       )}
 
-      {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
-          âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
-      {/* Mỗi hàng một chủ đề. Hàng 1: sự kiện và việc nhắc. */}
-      <div className="overview-pair overview-pair--stretch">
-        {tree && tree.persons.length > 0 && show("today") && (
-          <TrackedCard card="today">
-            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" canOpenEvents={canEvents} eventsStatus={eventsStatus} />
-          </TrackedCard>
-        )}
-        {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
-          <TrackedCard card="follow">
-            <SubscriptionSettings key={`${clan.id}:${userId}`} clanId={clan.id} variant="home" />
-          </TrackedCard>
-        )}
-      </div>
       {/* Empty-state check uses the tree query (which goes through the
           masked view for non-members of public clans) — `stats` runs
           as security_invoker so it'd return 0 for non-members even
@@ -791,7 +794,7 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
 
 // Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
-  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-soft lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
+  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-soft lg:h-[38px] lg:min-h-0 lg:flex-row lg:gap-2 lg:rounded-full lg:px-3.5 lg:py-0 lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;
@@ -842,7 +845,7 @@ export function DashboardShortcuts({
           trigger={(open) => (
             <button type="button" className={SHORTCUT_TILE} onClick={open}>
               <IconShare2 className="h-5 w-5 text-primary" />
-              {t`Gửi link xem`}
+              {t`Chia sẻ`}
             </button>
           )}
         />
@@ -851,7 +854,7 @@ export function DashboardShortcuts({
       {canManage && (
         <Link className={SHORTCUT_TILE} to={`/clans/${clan.id}/members?moi=1`}>
           <IconUserPlus className="h-5 w-5 text-primary" />
-          {t`Mời thành viên`}
+          {t`Mời`}
         </Link>
       )}
     </div>
@@ -866,7 +869,7 @@ function ContributionShortcut({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" className={SHORTCUT_TILE} onClick={onClick}>
       <IconCamera />
-      {t`Mời góp ảnh`}
+      {t`Góp ảnh`}
     </button>
   );
 }

@@ -5398,6 +5398,7 @@ msgstr "Partition at the 17th parallel"
 #: src/features/community-tree/ShareLinkButton.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/Quiz.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -12889,6 +12890,10 @@ msgstr "Merge"
 msgid "Gộp “{0}” vào người này"
 msgstr "Merge “{0}” into this person"
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Góp ảnh"
+msgstr "Add photos"
+
 #: src/pages/site/SiteContribute.tsx
 msgid "Góp ảnh cũ"
 msgstr "Share old photos"
@@ -13070,7 +13075,6 @@ msgstr "Send answer link"
 #: src/lib/globalSearchStatic.ts
 #: src/lib/quickCatalog.tsx
 #: src/lib/quickCatalog.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Gửi link xem"
 msgstr "Send viewing link"
 
@@ -17910,6 +17914,7 @@ msgstr "This milestone was picked from the family tree, so it will reappear in t
 msgid "Mới"
 msgstr "New"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời"
 msgstr "Invite"
@@ -18000,10 +18005,6 @@ msgstr "Each file can hold at most {MAX_FILE_PEOPLE} people; please split it."
 #: src/pages/clan/ShareHub.tsx
 msgid "Mời góp"
 msgstr "Invite"
-
-#: src/pages/clan/Dashboard.tsx
-msgid "Mời góp ảnh"
-msgstr "Ask for photos"
 
 #: src/lib/globalSearchStatic.ts
 msgid "Mời góp ảnh, thông tin"
@@ -18183,7 +18184,6 @@ msgstr "Newest"
 
 #: src/lib/globalSearchStatic.ts
 #: src/lib/pageGuide/clan.ts
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
 msgid "Mời thành viên"

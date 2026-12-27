@@ -36,20 +36,20 @@ function renderShortcuts(overrides: Partial<ClanDetail> = {}) {
 describe("Lối tắt Tổng quan", () => {
   it("mở luồng link xem, báo mở ngăn mời góp và dẫn tới ngăn mời thành viên", () => {
     renderShortcuts();
-    fireEvent.click(screen.getByRole("button", { name: "Gửi link xem" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
     expect(openShare).toHaveBeenCalledOnce();
-    fireEvent.click(screen.getByRole("button", { name: "Mời góp ảnh" }));
+    fireEvent.click(screen.getByRole("button", { name: "Góp ảnh" }));
     // Ngăn mời góp do trang Tổng quan giữ; lối tắt chỉ báo mở.
     expect(openInvite).toHaveBeenCalledOnce();
-    expect(screen.getByRole("link", { name: "Mời thành viên" }))
+    expect(screen.getByRole("link", { name: "Mời" }))
       .toHaveAttribute("href", "/clans/c1/members?moi=1");
   });
 
   it.each(["viewer", "editor"] as const)("vai trò %s chỉ mời góp", (myRole) => {
     renderShortcuts({ myRole });
-    expect(screen.getByRole("button", { name: "Mời góp ảnh" })).toBeVisible();
-    expect(screen.queryByRole("button", { name: "Gửi link xem" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Mời thành viên" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Góp ảnh" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Chia sẻ" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Mời" })).toBeNull();
   });
 
   it("khách ngoài họ không có lối tắt", () => {
@@ -59,8 +59,8 @@ describe("Lối tắt Tổng quan", () => {
 
   it("quản trị hệ thống có quyền quản trị họ", () => {
     renderShortcuts({ myRole: null, isPlatformAdmin: true, kind: "historical" });
-    expect(screen.getByRole("link", { name: "Mời thành viên" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Gửi link xem" })).toBeVisible();
-    expect(screen.queryByRole("button", { name: "Mời góp ảnh" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Mời" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Chia sẻ" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Góp ảnh" })).toBeNull();
   });
 });
