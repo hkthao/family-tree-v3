@@ -279,7 +279,7 @@ export function SidePanel({
         } ${className ?? ""}`}
       >
         <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 sm:hidden" />
-        <header className="flex shrink-0 items-center gap-1.5 px-[16px] pb-2 pt-3.5 sm:px-[20px]">
+        <header className="flex shrink-0 items-center gap-1.5 px-[12px] pb-2 pt-3.5 sm:px-[14px]">
           <div className="min-w-0 flex-1">
             <h2
               id={`${id}-title`}
@@ -311,7 +311,7 @@ export function SidePanel({
           className={
             bare
               ? "flex min-h-0 flex-auto flex-col"
-              : "side-panel-body mx-[12px] mt-1 min-h-0 flex-auto overflow-y-auto rounded-t-[18px] px-[4px] sm:mx-[16px] sm:flex-1"
+              : "side-panel-body mx-[8px] mt-1 min-h-0 flex-auto overflow-y-auto rounded-t-[18px] px-[4px] sm:mx-[10px] sm:flex-1"
           }
           onInput={() => {
             dirty.current = true;

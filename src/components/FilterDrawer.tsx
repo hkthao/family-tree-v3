@@ -164,7 +164,7 @@ export function FilterDrawer({
           </button>
         </header>
         <ActionArea>
-          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain px-3.5", noFooter ? "pb-3.5" : "pb-1")}>
+          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain px-3.5", noFooter ? "mb-3.5 rounded-b-[18px]" : "pb-1")}>
             {children}
           </div>
           {noFooter ? null : footer ? (

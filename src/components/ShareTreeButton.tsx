@@ -1,5 +1,7 @@
 import { ActionRows } from "@/components/ActionRows";
 import { DividedList } from "@/components/DividedList";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { ShareTargets } from "@/components/share/ShareTargets";
 import { currentIntlTag } from "@/lib/i18n";
@@ -134,48 +136,49 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
         guard={false}
         className={overview ? "overview-link-panel" : undefined}
       >
-        <div className="space-y-2 pb-3.5">
+        <div className="space-y-2">
           {linkM.isPending && !linkM.data && (
             <p className="text-muted-foreground">{t`Đang tạo link…`}</p>
           )}
 
           {shareUrl && (
             <>
-              <div className="flex min-w-0 items-center gap-1 rounded-[18px] bg-card py-1.5 pl-3.5 pr-1.5">
-                <IconLink aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
-                <input
-                  aria-label={t`Link chia sẻ`}
-                  readOnly
-                  value={shareUrl}
-                  onFocus={(event) => event.currentTarget.select()}
-                  className="h-11 min-w-0 flex-1 truncate border-0 bg-transparent px-1.5 text-[15px]"
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="size-11 shrink-0 rounded-full text-primary"
-                  aria-label={copied ? t`Đã chép` : t`Chép`}
-                  title={copied ? t`Đã chép` : t`Chép`}
-                  onClick={copyLink}
-                >
-                  {copied ? <IconCheck className="size-5" /> : <IconCopy className="size-5" />}
-                </Button>
-                <OpenLinkButton url={shareUrl} variant="ghost" className="size-11 shrink-0 rounded-full text-primary" />
-              </div>
-
-              {expiresAt && (
-                <p className="text-sm text-muted-foreground">
-                  <Trans>
-                    Link hết hạn ngày{" "}
-                    {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
-                    <a href={`/clans/${clanId}/settings`} className="text-primary underline">
-                      Cài đặt
-                    </a>
-                    .
-                  </Trans>
-                </p>
-              )}
+              <FormSection>
+                <FieldRow id="share-tree-url" label={t`Link chia sẻ`} icon={<IconLink />}
+                  note={expiresAt && (
+                    <Trans>
+                      Link hết hạn ngày{" "}
+                      {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
+                      <a href={`/clans/${clanId}/settings`} className="text-primary underline">
+                        Cài đặt
+                      </a>
+                      .
+                    </Trans>
+                  )}>
+                  <input
+                    id="share-tree-url"
+                    readOnly
+                    aria-describedby={expiresAt ? "share-tree-url-note" : undefined}
+                    value={shareUrl}
+                    onFocus={(event) => event.currentTarget.select()}
+                    className="truncate"
+                  />
+                  <div className="-my-2 -mr-3 flex shrink-0">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-11 rounded-full text-primary"
+                      aria-label={copied ? t`Đã chép` : t`Chép`}
+                      title={copied ? t`Đã chép` : t`Chép`}
+                      onClick={copyLink}
+                    >
+                      {copied ? <IconCheck className="size-5" /> : <IconCopy className="size-5" />}
+                    </Button>
+                    <OpenLinkButton url={shareUrl} variant="ghost" className="size-11 rounded-full text-primary" />
+                  </div>
+                </FieldRow>
+              </FormSection>
 
               <ShareHeading>{t`Gửi tới`}</ShareHeading>
               <ShareTargets url={shareUrl} title={shareTitle} text={shareText} onNative={hasNativeShare ? nativeShare : undefined} />
@@ -190,6 +193,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                     <ActionRows
                       rows={[{
                         key: "invite",
+                        iconTop: true,
                         icon: (
                           <span className="flex size-9 items-center justify-center rounded-[10px] bg-soft">
                             <IconQrCode className="size-5" />

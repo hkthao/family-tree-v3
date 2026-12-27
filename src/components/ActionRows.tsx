@@ -6,6 +6,8 @@ import { IconChevronRight } from "@/components/icons";
 export interface ActionRow {
   key: string;
   icon: ReactNode;
+  /** Icon ngang dòng tiêu đề thay vì giữa hàng (hàng có chú thích dài). */
+  iconTop?: boolean;
   title: string;
   desc?: string;
   onSelect: () => void;
@@ -22,7 +24,7 @@ export function ActionRows({ rows }: { rows: ActionRow[] }) {
             onClick={r.onSelect}
             className="flex min-h-[52px] w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-soft focus-visible:bg-soft focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >
-            <span aria-hidden="true" className="shrink-0 text-primary [&>svg]:size-5">{r.icon}</span>
+            <span aria-hidden="true" className={`shrink-0 text-primary [&>svg]:size-5 ${r.iconTop ? "self-start" : ""}`}>{r.icon}</span>
             <span className="min-w-0 flex-1">
               <span className="block">{r.title}</span>
               {r.desc && <span className="block text-[15px] text-muted-foreground">{r.desc}</span>}
