@@ -1,5 +1,6 @@
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import { isPersonRole, type PersonRole } from "@/lib/personRoles";
@@ -11,19 +12,18 @@ import { FormGroup } from "@/components/FormGroup";
 import {
   IconBook,
   IconBriefcase,
+  IconFlame,
   IconGraduation,
   IconGrave,
   IconHourglass,
   IconMapPin,
   IconPencil,
-  IconScroll,
   IconSeal,
   IconUser,
 } from "@/components/icons";
 import { PersonAddressCard } from "@/components/PersonAddressCard";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import {
   buildDeathAnniversary,
   buildPersonDateColumns,
@@ -347,12 +347,10 @@ export function PersonFormFields({
                 onChange={(e) => onChange({ lifespanYears: e.target.value })}
                 note={t`Để trống thì hệ thống tự tính từ năm sinh – năm mất (nếu có đủ). Từ 60 tuổi hiển thị "hưởng thọ", dưới 60 là "hưởng dương".`}
               />
-            </FormSection>
-            <div className="space-y-2">
-              <Label htmlFor="death_circumstance">{t`Hoàn cảnh mất`}</Label>
-              <Select
+              <SelectRow
                 id="death_circumstance"
-                icon={<IconScroll />}
+                label={t`Hoàn cảnh mất`}
+                icon={<IconFlame />}
                 value={v.deathCircumstance}
                 onChange={(e) =>
                   onChange({
@@ -365,9 +363,7 @@ export function PersonFormFields({
                 <option value="hy_sinh">{t`Hy sinh trong chiến đấu`}</option>
                 <option value="chet_tran">{t`Chết trận`}</option>
                 <option value="mat_tich">{t`Mất tích`}</option>
-              </Select>
-            </div>
-            <FormSection>
+              </SelectRow>
               <TextField
                 label={t`Nơi an táng`}
                 icon={<IconGrave />}
@@ -381,13 +377,12 @@ export function PersonFormFields({
           </>
         )}
 
-        <PersonRoleSelect
-          id="person-role"
-          role={v.role}
-          onChange={(role) => onChange({ role })}
-        />
-
         <FormSection>
+          <PersonRoleSelect
+            id="person-role"
+            role={v.role}
+            onChange={(role) => onChange({ role })}
+          />
           <CheckRow
             data-testid="person-is-root-checkbox"
             label={t`Thuỷ tổ`}

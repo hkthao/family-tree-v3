@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { OptionSelect } from "@/components/ui/select";
+import { IconSliders } from "@/components/icons";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   PERSON_ROLE_CODES,
   isPersonRole,
@@ -17,7 +18,10 @@ export function PersonRoleSelect({
   onChange: (role: PersonRole | null) => void;
 }) {
   return (
-    <OptionSelect<PersonRole | "none">
+    <RichSelect<PersonRole | "none">
+      variant="row"
+      searchable
+      icon={<IconSliders />}
       id={id}
       label={t`Vai trò`}
       ariaLabel={t`Vai trò`}

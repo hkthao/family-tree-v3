@@ -1,3 +1,4 @@
+import { FormSection } from "@/components/form/FormSection";
 import { CheckControl } from "@/components/ui/check-control";
 import { i18n } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
@@ -215,11 +216,13 @@ export function PersonFormFields({
             )}
 
           {canSetRole && !readOnly && !unknown && (
-            <PersonRoleSelect
-              id="ct-role"
-              role={values.role}
-              onChange={(role) => onChange({ role })}
-            />
+            <FormSection>
+              <PersonRoleSelect
+                id="ct-role"
+                role={values.role}
+                onChange={(role) => onChange({ role })}
+              />
+            </FormSection>
           )}
 
           {!unknown && (

@@ -46,7 +46,7 @@
   min-height: 44px;
 }
 
-.field-row-control input {
+.field-row-control > input {
   flex: 1;
   min-width: 0;
   height: 42px;
@@ -59,12 +59,12 @@
   caret-color: var(--field-accent, var(--primary-text, hsl(var(--primary))));
 }
 
-.field-row-control input::placeholder {
+.field-row-control > input::placeholder {
   color: color-mix(in srgb, hsl(var(--muted-foreground)) 76%, hsl(var(--card)));
   opacity: 1;
 }
 
-.field-row-control input[readonly] { color: hsl(var(--muted-foreground)); }
+.field-row-control > input[readonly] { color: hsl(var(--muted-foreground)); }
 
 /* Nút xoá: vùng bấm 44px, vòng tròn đặc 20px, chỉ hiện khi đang nhập ô đó. */
 .field-row-clear {
@@ -109,7 +109,7 @@
 
 /* Máy bảng cảm ứng rộng: dưới 16px thì Safari tự phóng to khi chạm vào ô. */
 @media (min-width: 1024px) and (pointer: coarse) {
-  .field-row-control input { font-size: 16px; }
+  .field-row-control > input { font-size: 16px; }
 }
 
 /* Form trong app (bản vẽ: nhóm .ig-nhom): nhãn 15px, icon màu son đứng giữa hàng, giá trị màu phụ. */
@@ -121,7 +121,7 @@
 }
 .field-group--app .field-row { padding-block: 8px; }
 .field-group--app .field-row-control { min-height: 28px; }
-.field-group--app .field-row-control input {
+.field-group--app .field-row-control > input {
   height: 28px;
   font-size: 17px;
   color: color-mix(in srgb, hsl(var(--foreground)) 68%, hsl(var(--card)));
@@ -181,3 +181,24 @@
   color: hsl(var(--foreground));
   box-shadow: none;
 }
+
+/* Hàng chọn: ô chọn phẳng, chiếm hết hàng, mũi tên hai chiều bên phải. */
+.field-row-control > select,
+.field-row-control > div > button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  text-align: left;
+  font-size: 17px;
+  color: color-mix(in srgb, hsl(var(--foreground)) 68%, hsl(var(--card)));
+}
+.field-row-control:has(> select) { position: relative; }
+.field-row-control > select { padding-right: 22px; height: 28px; outline: 0; }
+.field-row-control > select:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+/* Danh sách xổ xuống không bị mép thẻ cắt. */
+.field-group:has([role="listbox"]) { overflow: visible; }
+.read-view .field-row-control > span[aria-hidden],
+.read-view .field-row-control > div > button > span[aria-hidden] { display: none; }
