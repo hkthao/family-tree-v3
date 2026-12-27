@@ -40,6 +40,8 @@ export function FilterableSelect({
   filterPlaceholder = t`Gõ để tìm (không cần dấu)`,
   filterLabel,
   className,
+  placeholder,
+  displayDescription = true,
   rightSlot,
   required = false,
   withinDialog = false,
@@ -58,6 +60,8 @@ export function FilterableSelect({
   filterLabel: string;
   /** Ghi đè lớp của ô bấm (vd. `h-10 text-sm` để thấp bằng nút `size="sm"`). */
   className?: string;
+  placeholder?: string;
+  displayDescription?: boolean;
   /** Nút nhỏ (h-8 w-8) nằm TRONG ô, sau mũi tên — vd. Tuỳ chọn, Làm mới. Nhớ chừa `pr-*` ở className. */
   rightSlot?: ReactNode;
   /** Ô bắt buộc: không có dòng rỗng "bỏ chọn" trong danh sách (emptyLabel chỉ là chữ khi chưa chọn). */
@@ -244,7 +248,7 @@ export function FilterableSelect({
         )}
       >
         <span className={cn("truncate", !current && "text-muted-foreground")}>
-          {current ? [current.label, current.description].filter(Boolean).join(" · ") : emptyLabel}
+          {current ? [current.label, displayDescription && current.description].filter(Boolean).join(" · ") : placeholder ?? emptyLabel}
         </span>
       </button>
       {icon && (

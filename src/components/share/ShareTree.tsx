@@ -1210,6 +1210,7 @@ export function ShareTree({
               />
               {/* Cách xem: mở sẵn trên máy tính, thu gọn thành nút trên điện thoại để khỏi che cây. */}
               <TreeGuide
+                corner
                 cardColors={cardColors}
                 linkMode={linkMode}
                 clickAction={hasProfileMenu ? "menu" : "center"}

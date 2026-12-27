@@ -1110,7 +1110,7 @@ export function Tree3DView({
     >
       <TreeBackdrop backdrop={backdrop} />
       <TreeMiniMap
-        className="right-2 top-2"
+        className="left-2.5 top-2.5"
         getScene={() => miniRef.current?.scene() ?? null}
         onJump={(p) => miniRef.current?.jump(p)}
       />
@@ -1133,7 +1133,7 @@ export function Tree3DView({
 
       {/* Hướng dẫn + chú thích màu — góc dưới trái, tắt được cho đỡ chiếm chỗ. */}
       {showGuide ? (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur">
+        <div className="pointer-events-none absolute bottom-[60px] right-2.5 z-10 max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="font-medium text-foreground">{t`Cách xem`}</span>
             <button
@@ -1236,14 +1236,13 @@ export function Tree3DView({
         <button
           type="button"
           onClick={() => setShowGuide(true)}
-          className="pointer-events-auto absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-lg border border-border bg-background/85 px-2.5 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur hover:text-foreground"
+          className="pointer-events-auto absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft"
           aria-label={t`Hiện hướng dẫn`}
           title={t`Hiện hướng dẫn`}
         >
           <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
             ?
           </span>
-          <span className="hidden sm:inline">{t`Cách xem`}</span>
         </button>
       )}
     </div>

@@ -64,7 +64,8 @@ export function ClanLayout() {
       "members", "inlaws", "chia-se", "settings", "ket-noi-ai", "menu", "do-vui",
     ].includes(sidePage ?? ""));
   // Thanh trên và nội dung dùng chung một khung để thẳng mép nhau.
-  const frame = homeWide ? "app-frame max-w-[1440px] px-6" : "app-frame max-w-4xl px-4";
+  const isTreePage = sidePage === "tree";
+  const frame = isTreePage ? "app-frame max-w-none px-4 lg:pl-5 lg:pr-5" : homeWide ? "app-frame max-w-[1440px] px-6" : "app-frame max-w-4xl px-4";
 
   // refetchOnMount: "always" — the clan-detail row is small and always
   // re-checking it on entry prevents stale persisted-IndexedDB data from
@@ -213,7 +214,7 @@ export function ClanLayout() {
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main className={`container ${frame} py-6 overflow-x-clip`}>
+      <main className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "py-6"} overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>

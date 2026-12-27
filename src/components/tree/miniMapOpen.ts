@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-/** Bật / tắt bản đồ thu nhỏ: nút ở cụm góc dưới và bản đồ ở góc trên dùng chung. Mặc định bật. */
+/** Bật / tắt bản đồ thu nhỏ: nút ở cụm góc dưới và bản đồ ở góc dưới dùng chung. Mặc định tắt. */
 const OPEN_KEY = "tree.minimap";
 const listeners = new Set<() => void>();
-let fallback = true;
+let fallback = false;
 
 function read() {
   try {
@@ -32,6 +32,6 @@ export function useMiniMapOpen() {
       return () => listeners.delete(l);
     },
     read,
-    () => true,
+    () => false,
   );
 }

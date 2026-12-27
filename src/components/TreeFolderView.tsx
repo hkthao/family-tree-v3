@@ -391,7 +391,7 @@ export function TreeFolderView({
             </div>
           </div>
           <div
-            className="relative isolate min-h-[440px] rounded-lg border border-[#B8862A]/60 p-2 sm:p-3"
+            className="relative isolate min-h-[440px] overflow-x-auto rounded-[24px] border border-border p-2 sm:p-3"
             style={{ fontFamily: nameFontStack() }}
           >
             {/* Lớp nền nằm dưới danh sách (z âm trong khung `isolate`). */}
@@ -416,7 +416,7 @@ export function TreeFolderView({
               </div>
             )}
             {focus && !searching && (
-              <ul className="space-y-1">
+              <ul className="min-w-[640px] space-y-1 sm:min-w-0">
                 <PersonNode
                   key={focus.id}
                   clanId={clanId}
@@ -451,7 +451,7 @@ export function TreeFolderView({
                   )}
                 </div>
               )}
-              <ul className="space-y-1">
+              <ul className="min-w-[640px] space-y-1 sm:min-w-0">
                 {roots.map((r) => (
                   <PersonNode
                     key={r.id}
@@ -639,7 +639,7 @@ function PersonNode({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? t`Thu gọn ${person.name}` : t`Mở ${person.name}`}
-            className="mt-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
           >
             <IconChevronDown
               className={`h-4 w-4 transition-transform ${open ? "" : "-rotate-90"}`}
@@ -720,7 +720,7 @@ function PersonNode({
               onClick={() => focusCtx.onFocus!(person)}
               aria-label={t`Xem riêng nhánh ${person.name}`}
               title={t`Xem riêng nhánh này trở xuống`}
-              className="mt-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
+              className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
             >
               <IconTree className="h-4 w-4" />
             </button>

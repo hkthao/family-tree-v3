@@ -13,7 +13,6 @@ import {
   IconSparkles,
   IconTree,
   IconUser,
-  IconUsers,
 } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
 import { Select } from "@/components/ui/select";
@@ -60,7 +59,6 @@ export function TreeOptionsPanel({
   depth,
   onDepthChange,
   view,
-  onViewChange,
   orientation,
   onOrientationChange,
   paternalOption = false,
@@ -76,7 +74,6 @@ export function TreeOptionsPanel({
   onDepthChange: (d: number) => void;
   /** Cả cây / Trực hệ — chỉ truyền khi trang hỗ trợ (cần đăng nhập). */
   view?: TreeView;
-  onViewChange?: (v: TreeView) => void;
   orientation: TreeOrientation;
   onOrientationChange: (o: TreeOrientation) => void;
   /** Hiện ô "Phả đồ nội tộc" — chỉ trang Cây (cần dữ liệu thuỷ tổ + quan hệ để lọc). */
@@ -154,18 +151,6 @@ export function TreeOptionsPanel({
               {d === 0 ? t`Tất cả các đời` : t`Số đời: ${d}`}
             </option>
           ))}
-        </Select>
-      )}
-      {mode === "2d" && onViewChange && (
-        <Select
-          aria-label={t`Chế độ xem`}
-          icon={<IconUsers />}
-          value={view ?? "tree"}
-          onChange={(e) => onViewChange(e.target.value as TreeView)}
-          className={SELECT}
-        >
-          <option value="tree">{t`Cả cây`}</option>
-          <option value="lineage">{t`Trực hệ`}</option>
         </Select>
       )}
       {mode === "2d" && treeView && (

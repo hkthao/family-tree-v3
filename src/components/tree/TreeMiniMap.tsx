@@ -145,14 +145,15 @@ export function TreeMiniMap({
           else ctx.moveTo(m.x, m.y);
         });
       ctx.stroke();
-      ctx.globalAlpha = 1;
-      const size = Math.min(Math.max(fit.scale * 90, 2.5), 6);
+      const nodeWidth = Math.min(Math.max(fit.scale * 108, 3), 28);
+      const nodeHeight = Math.min(Math.max(fit.scale * 38, 2), 10);
       for (const n of scene.nodes) {
         const p = toMini(n, fit);
-        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+        ctx.fillRect(p.x - nodeWidth / 2, p.y - nodeHeight / 2, nodeWidth, nodeHeight);
       }
 
       // Khung đang xem mượn màu viền (đỏ) khai ở class của canvas. Chỉ vẽ viền: tô bên trong sẽ làm đổi màu nền bản đồ.
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = style.borderTopColor;
       ctx.lineWidth = 2;
       const r = miniViewRect(scene.view, fit);
@@ -217,11 +218,11 @@ export function TreeMiniMap({
       data-no-export
       className={cn("print-hide absolute z-10", !ready && "hidden", className)}
     >
-      <div className="relative rounded-lg border bg-card shadow-sm">
+      <div className="relative rounded-[18px] border bg-card p-2 shadow-sm">
         <canvas
           ref={canvasRef}
           // border-0 + border-primary: chỉ để lấy màu cho khung đang xem.
-          className="block h-24 w-40 cursor-grab touch-none rounded-lg border-0 border-primary text-foreground active:cursor-grabbing sm:h-32 sm:w-56"
+          className="block h-[70px] w-[108px] cursor-grab touch-none rounded-lg border-0 border-primary text-foreground active:cursor-grabbing"
           role="img"
           aria-label={t`Bản đồ thu nhỏ: bấm hoặc kéo để di chuyển trên cây`}
           onPointerDown={press}

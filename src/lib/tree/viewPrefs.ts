@@ -38,11 +38,11 @@ export type CardFrame = "royal" | "simple";
 export const CARD_FRAME_KEY = "family-tree:card-frame";
 export function readCardFrame(): CardFrame {
   try {
-    return localStorage.getItem(CARD_FRAME_KEY) === "simple"
-      ? "simple"
-      : "royal";
+    return localStorage.getItem(CARD_FRAME_KEY) === "royal"
+      ? "royal"
+      : "simple";
   } catch {
-    return "royal";
+    return "simple";
   }
 }
 

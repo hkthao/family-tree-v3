@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 
 import { FilterableSelect, type FilterableOption } from "@/components/FilterableSelect";
+import { cn } from "@/lib/utils";
 import { IconUser } from "@/components/icons";
 
 /**
@@ -18,6 +19,9 @@ export function PersonSelect({
   slots = 1,
   emptyLabel,
   filterLabel,
+  className,
+  placeholder,
+  displayDescription,
 }: {
   id: string;
   value: string;
@@ -28,18 +32,23 @@ export function PersonSelect({
   /** Dòng đầu (giá trị rỗng); mặc định "Chọn người để xem". */
   emptyLabel?: string;
   filterLabel?: string;
+  className?: string;
+  placeholder?: string;
+  displayDescription?: boolean;
 }) {
   return (
     <FilterableSelect
       id={id}
       icon={<IconUser />}
       value={value}
-      onChange={(v) => v && onChange(v)}
+      onChange={(v) => { if (v || placeholder !== undefined) onChange(v); }}
       options={options}
       emptyLabel={emptyLabel ?? t`Chọn người để xem`}
+      placeholder={placeholder}
+      displayDescription={displayDescription}
       filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
       filterLabel={filterLabel ?? t`Tìm người`}
-      className={`h-10 text-sm ${slots >= 2 ? "pr-[6.25rem]" : "pr-12"}`}
+      className={cn("h-10 text-sm", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
       rightSlot={rightSlot}
     />
   );

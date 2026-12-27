@@ -18,6 +18,7 @@ export function UnderlineTabs<T extends string>({
   onChange,
   ariaLabel,
   rightSlot,
+  treeStyle = false,
   className,
 }: {
   tabs: readonly UnderlineTab<T>[];
@@ -25,6 +26,7 @@ export function UnderlineTabs<T extends string>({
   onChange: (id: T) => void;
   ariaLabel: string;
   rightSlot?: ReactNode;
+  treeStyle?: boolean;
   className?: string;
 }) {
   // Chỉ thu chữ / xếp dọc khi tab nào cũng có icon riêng, kẻo còn lại những ô không biết là gì.
@@ -54,7 +56,8 @@ export function UnderlineTabs<T extends string>({
         className={cn(
           "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto rounded-full bg-muted p-[3px] [scrollbar-width:none]",
           stacked && "max-sm:rounded-[22px]",
-          rightSlot && "max-sm:basis-full",
+          rightSlot && !treeStyle && "max-sm:basis-full",
+          treeStyle && "tree-tab-list",
         )}
       >
         <SlidingSelection />
@@ -81,7 +84,8 @@ export function UnderlineTabs<T extends string>({
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
                 "relative flex h-10 flex-1 basis-auto items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                selected ? "font-bold text-primary" : "hover:text-primary",
+                treeStyle && "h-[40px]",
+                selected ? "font-bold text-primary" : treeStyle ? "hover:bg-soft" : "hover:text-primary",
                 compact &&
                   (selected
                     ? "max-sm:flex-none max-sm:px-3.5"

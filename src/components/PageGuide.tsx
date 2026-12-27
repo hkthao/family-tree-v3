@@ -50,6 +50,7 @@ export function PageGuide({
   onConnectionHelp,
   related,
   row,
+  dialogOnly = false,
 }: {
   page: GuidePage;
   tab?: string;
@@ -59,7 +60,8 @@ export function PageGuide({
   onConnectionHelp?: () => void;
   related?: ReactNode;
   /** Vẽ nút mở hướng dẫn thành một hàng danh sách thay vì chữ liên kết. */
-  row?: { className: string; content: ReactNode };
+  row?: { className: string; content: ReactNode; label?: string };
+  dialogOnly?: boolean;
 }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -68,7 +70,7 @@ export function PageGuide({
   const wide = useMediaQuery(HOME_SIDE_QUERY);
   const [closed, setClosed] = useState(readClosed);
   // Cột giữ nguyên khi mở ngăn kéo: ngăn kéo phủ lên trên, nội dung trang không bị giật qua lại.
-  const column = wide;
+  const column = wide && !dialogOnly;
 
   function toggleColumn(next: boolean) {
     setClosed(next);
@@ -87,6 +89,7 @@ export function PageGuide({
         <button
           ref={trigger}
           type="button"
+          aria-label={row?.label}
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => {

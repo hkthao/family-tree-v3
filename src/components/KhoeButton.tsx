@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { IconSparkles } from "@/components/icons";
+import { IconSparkles, IconUpload } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
 
@@ -30,6 +30,7 @@ export function KhoeButton({
   size = "sm",
   className,
   iconOnly = false,
+  shareIcon = false,
   children,
 }: {
   clanId: string;
@@ -42,8 +43,10 @@ export function KhoeButton({
   className?: string;
   /** Chỉ hiện icon (dùng trong dòng danh bạ cạnh nút copy). */
   iconOnly?: boolean;
+  shareIcon?: boolean;
   children?: ReactNode;
 }) {
+  const Icon = shareIcon ? IconUpload : IconSparkles;
   const openDesigner = useOpenKhoeDesigner();
   const genLabel =
     person.generation !== null
@@ -75,7 +78,7 @@ export function KhoeButton({
       aria-label={t`Khoe — tạo thẻ cá nhân chia sẻ`}
       title={t`Tạo thẻ cá nhân để khoe lên Zalo/Facebook`}
     >
-      <IconSparkles className={iconOnly ? "h-4 w-4" : "h-4 w-4 mr-1.5"} />
+      <Icon className={iconOnly ? "h-4 w-4" : "h-4 w-4 mr-1.5"} />
       {iconOnly ? null : (children ?? "Khoe")}
     </Button>
   );

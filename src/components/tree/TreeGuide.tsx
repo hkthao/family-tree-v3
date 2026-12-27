@@ -1,3 +1,4 @@
+import { IconHelp } from "@/components/icons";
 import { useState, type ReactNode } from "react";
 
 import { branchColor, type CardColors, type LinkMode } from "@/lib/tree/cardColors";
@@ -17,6 +18,7 @@ export function TreeGuide({
   fanDirection = "ancestors",
   storageKey: storageKeyProp,
   extra,
+  corner = false,
 }: {
   defaultOpen?: boolean;
   /** Màu thẻ người xem đã chọn (trống = màu mặc định của giao diện). */
@@ -33,6 +35,7 @@ export function TreeGuide({
   storageKey?: string;
   /** Dòng hướng dẫn thêm riêng của từng trang (ví dụ chú giải vạch màu thời đại). */
   extra?: ReactNode;
+  corner?: boolean;
 }) {
   const storageKey = storageKeyProp ?? `family-tree:tree-guide:${variant}`;
   const [showGuide, setShowGuideState] = useState<boolean>(() => {
@@ -54,7 +57,7 @@ export function TreeGuide({
   return (
     <>
       {showGuide ? (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur print-hide">
+        <div className={`pointer-events-none absolute z-20 max-w-[16rem] space-y-1 rounded-lg border bg-card px-3 py-2 text-xs text-muted-foreground shadow-sm print-hide ${corner ? "bottom-[60px] right-2.5" : "bottom-3 left-3"}`}>
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="font-medium text-foreground">{t`Cách xem`}</span>
             <button
@@ -145,14 +148,14 @@ export function TreeGuide({
         <button
           type="button"
           onClick={() => setShowGuide(true)}
-          className="pointer-events-auto absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-lg border border-border bg-background/85 px-2.5 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur hover:text-foreground print-hide"
+          className={`pointer-events-auto absolute z-20 inline-flex items-center justify-center border bg-card text-foreground hover:bg-soft print-hide ${corner
+            ? "bottom-2.5 right-2.5 size-10 rounded-full"
+            : "bottom-3 left-3 gap-1 rounded-lg px-2.5 py-1.5 text-xs"}`}
           aria-label={t`Hiện hướng dẫn`}
           title={t`Hiện hướng dẫn`}
         >
-          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
-            ?
-          </span>
-          {t`Cách xem`}
+          <IconHelp aria-hidden="true" className="size-4" />
+          {!corner && t`Cách xem`}
         </button>
       )}
     </>

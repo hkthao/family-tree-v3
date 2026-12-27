@@ -902,20 +902,19 @@ function LadderGuide() {
         data-no-export
         type="button"
         onClick={() => set(true)}
-        className="pointer-events-auto absolute bottom-3 left-3 z-[60] inline-flex items-center gap-1 rounded-lg border border-border bg-background/85 px-2.5 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur hover:text-foreground"
+        className="pointer-events-auto absolute bottom-2.5 right-2.5 z-[60] inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft"
         aria-label={t`Hiện hướng dẫn`}
         title={t`Hiện hướng dẫn`}
       >
         <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-xs font-bold">
           ?
         </span>
-        {t`Cách xem`}
       </button>
     );
   return (
     <div
       data-no-export
-      className="pointer-events-none absolute bottom-3 left-3 z-[60] max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur"
+      className="pointer-events-none absolute bottom-[60px] right-2.5 z-[60] max-w-[16rem] space-y-1 rounded-lg border border-border bg-background/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur"
     >
       <div className="mb-1 flex items-center justify-between gap-2">
         <span className="font-medium text-foreground">{t`Cách xem`}</span>

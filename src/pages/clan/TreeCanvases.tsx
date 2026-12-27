@@ -13,7 +13,6 @@ import {
   IconTrash,
   IconTree,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SearchInput } from "@/components/SearchInput";
@@ -179,12 +178,6 @@ export default function TreeCanvases() {
           { label: t`Canvas phả đồ` },
         ]}
       />
-      <PageHeader
-        icon={<IconTree className="h-6 w-6" />}
-        title={t`Canvas phả đồ`}
-        description={t`Các cây tự thiết kế của dòng họ: kéo thả thẻ, nối đường, chọn nền rồi xuất PDF.`}
-      />
-
       {isLoading && (
         <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
       )}
@@ -264,11 +257,11 @@ export default function TreeCanvases() {
             return (
               <li
                 key={c.id}
-                className="flex flex-col rounded-xl border bg-card shadow-sm"
+                className="flex flex-col rounded-[20px] border bg-card shadow-sm"
               >
                 <Link
                   to={`${base}/tree-canvases/${c.id}`}
-                  className="flex-1 space-y-1 rounded-t-xl p-4 hover:bg-secondary/40"
+                  className="flex-1 space-y-1 rounded-t-[20px] p-4 hover:bg-soft"
                 >
                   <h2 className="line-clamp-2 text-base font-semibold">
                     {c.name}

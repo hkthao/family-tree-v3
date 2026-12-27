@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { t } from "@lingui/core/macro";
 
@@ -6,7 +6,6 @@ import {
   IconDownload,
   IconMaximize,
   IconMinimize,
-  IconOverview,
 } from "@/components/icons";
 import { FullscreenHint } from "@/components/tree/FullscreenHint";
 import { MiniMapToggle } from "@/components/tree/MiniMapToggle";
@@ -16,10 +15,10 @@ import { cn } from "@/lib/utils";
 export const SHOW_2D_IMAGE_EXPORT: boolean = false;
 
 export const TREE_CONTROL_CLASS =
-  "inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/90 border shadow-sm text-foreground hover:bg-card hover:border-primary backdrop-blur-sm disabled:opacity-40";
+  "inline-flex size-[40px] shrink-0 items-center justify-center rounded-full text-foreground hover:bg-soft disabled:opacity-40";
 
 /**
- * Cụm nút ở góc dưới phải của mọi kiểu xem cây (2D, 3D, Quạt, Bậc thang), cùng thứ tự như cây 2D trong app:
+ * Cụm nút ở góc dưới trái của mọi kiểu xem cây (2D, 3D, Quạt, Bậc thang), cùng thứ tự như cây 2D trong app:
  * xuất ảnh · nút riêng · bản đồ · toàn cảnh · toàn màn hình · phóng to · thu nhỏ. Nút nào không truyền thì ẩn.
  */
 export function TreeControls({
@@ -29,12 +28,14 @@ export function TreeControls({
   miniMap,
   fullscreen,
   onToggleFullscreen,
+  fullscreenButtonRef,
   onZoomIn,
   onZoomOut,
   zoomInDisabled,
   zoomOutDisabled,
   extra,
   className,
+  testIds,
 }: {
   onExport?: () => void;
   exporting?: boolean;
@@ -44,20 +45,23 @@ export function TreeControls({
   miniMap?: boolean;
   fullscreen: boolean;
   onToggleFullscreen: () => void;
+  fullscreenButtonRef?: Ref<HTMLButtonElement>;
   onZoomIn: () => void;
   onZoomOut: () => void;
   zoomInDisabled?: boolean;
   zoomOutDisabled?: boolean;
   extra?: ReactNode;
   className?: string;
+  testIds?: { fullscreen: string; zoomIn: string; zoomOut: string };
 }) {
   const fsLabel = fullscreen ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`;
   return (
     <div
       data-no-export
       className={cn(
-        "print-hide absolute bottom-2 right-2 z-10 flex flex-col gap-1",
+        "print-hide absolute bottom-2.5 left-2.5 z-10 flex items-center rounded-full border border-border bg-card",
         className,
+  testIds,
       )}
     >
       {fullscreen && <FullscreenHint onExit={onToggleFullscreen} />}
@@ -83,12 +87,16 @@ export function TreeControls({
           aria-label={t`Toàn cảnh`}
           title={t`Toàn cảnh`}
         >
-          <IconOverview className="h-4 w-4" />
+          <svg aria-hidden="true" className="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M9 9h6v6H9z" />
+          </svg>
         </button>
       )}
       <button
         type="button"
         className={TREE_CONTROL_CLASS}
+        ref={fullscreenButtonRef}
+        data-testid={testIds?.fullscreen}
         onClick={onToggleFullscreen}
         aria-label={fsLabel}
         title={fsLabel}
@@ -102,6 +110,7 @@ export function TreeControls({
       <button
         type="button"
         className={cn(TREE_CONTROL_CLASS, "text-lg font-medium")}
+        data-testid={testIds?.zoomIn}
         onClick={onZoomIn}
         disabled={zoomInDisabled}
         aria-label={t`Phóng to`}
@@ -112,6 +121,7 @@ export function TreeControls({
       <button
         type="button"
         className={cn(TREE_CONTROL_CLASS, "text-lg font-medium")}
+        data-testid={testIds?.zoomOut}
         onClick={onZoomOut}
         disabled={zoomOutDisabled}
         aria-label={t`Thu nhỏ`}

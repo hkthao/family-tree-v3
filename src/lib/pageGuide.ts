@@ -68,7 +68,7 @@ const ladder: Guide = {
       t`Giữ chuột trái và kéo khi hình đã phóng to.`,
       t`Trên điện thoại, chạm vào người để làm nổi tên.`,
       t`Dùng hai ngón kéo ra hoặc chụm lại để đổi cỡ hình.`,
-      t`Dùng các nút dấu cộng và dấu trừ ở góc dưới bên phải của hình nếu khó dùng hai ngón.`,
+      t`Dùng các nút dấu cộng và dấu trừ ở góc dưới bên trái của hình nếu khó dùng hai ngón.`,
       t`Trên máy tính, bấm “Tải hình” có mũi tên xuống, bên phải ô chọn người. Trên điện thoại, mở “Tuỳ chọn” rồi tìm nút này dưới “Hình ảnh”. Hình sẽ được lưu về máy.`,
     ),
   ],
@@ -165,13 +165,13 @@ const originalGuides = {
               showOverview &&
                 task(
                   t`Tìm lại toàn cảnh`,
-                  t`Ở góc dưới bên phải của cây, bấm nút hình vòng tròn có bốn vạch ngắn bên ngoài, tên “Toàn cảnh”. Phần cây đang mở sẽ thu lại vừa khung.`,
+                  t`Ở góc dưới bên trái của cây, bấm nút “Toàn cảnh”, hình ô vuông có bốn góc bao quanh. Phần cây đang mở sẽ thu lại vừa khung.`,
                   t`Nếu muốn vuốt để cuộn trang trên điện thoại, bấm “Khoá để cuộn trang” ở góc trên bên phải của cây khi nút này hiện.`,
                 ),
               showImageExport &&
                 task(
                   t`Lưu hình cây`,
-                  t`Ở góc dưới bên phải của cây, bấm nút hình mũi tên xuống để mở khung chọn ảnh.`,
+                  t`Ở góc dưới bên trái của cây, bấm nút hình mũi tên xuống để mở khung chọn ảnh.`,
                   t`Bấm “Ảnh PNG” để lưu phần đang xem hoặc “Ảnh vector (SVG)” để lưu cả cây và in khổ lớn.`,
                 ),
             ],
@@ -187,7 +187,7 @@ const originalGuides = {
           t`Lăn bánh xe chuột để phóng to hoặc thu nhỏ.`,
           t`Trên điện thoại, vuốt một ngón để xoay.`,
           t`Dùng hai ngón kéo ra hoặc chụm lại để đổi cỡ hình. Kéo cả hai ngón cùng chiều để dịch cây.`,
-          t`Nếu lạc hướng, trên máy tính bấm phím R để về toàn cảnh. Muốn xem lại cách dùng, tìm ô “Cách xem” hoặc dấu hỏi ở góc dưới bên trái cây.`,
+          t`Nếu lạc hướng, trên máy tính bấm phím R để về toàn cảnh. Muốn xem lại cách dùng, tìm ô “Cách xem” hoặc dấu hỏi ở góc dưới bên phải cây.`,
         ),
         task(
           t`Xem thông tin một người`,
@@ -227,7 +227,7 @@ const originalGuides = {
         moveFlat(),
         task(
           t`Đưa quạt về giữa khung`,
-          t`Ở góc dưới bên phải của hình, bấm nút “Vừa khung”, hình vòng tròn có bốn vạch ngắn bên ngoài. Hình quạt sẽ hiện vừa trong khung.`,
+          t`Ở góc dưới bên trái của hình, bấm nút “Vừa khung”, hình ô vuông có bốn góc bao quanh. Hình quạt sẽ hiện vừa trong khung.`,
         ),
       ],
     },

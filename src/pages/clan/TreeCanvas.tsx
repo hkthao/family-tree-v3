@@ -28,21 +28,16 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import {
   IconCheck,
-  IconCompass,
   IconLayoutHorizontal,
   IconTrash,
   IconDownload,
   IconLayers,
-  IconMaximize,
-  IconMinimize,
-  IconPlus,
   IconRefresh,
   IconSettings,
-  IconTree,
   IconUndo,
   IconUpload,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
+import { TreeControls } from "@/components/tree/TreeControls";
 import { useConfirm } from "@/components/ConfirmDialog";
 import {
   CanvasPalette,
@@ -559,7 +554,7 @@ function IconBtn({
   return (
     <Button size="icon-sm"
       variant={primary || active ? "default" : "outline"}
-      className="shrink-0"
+      className="shrink-0 rounded-full hover:bg-soft hover:text-foreground"
       onClick={onClick}
       disabled={disabled}
       title={label}
@@ -1744,12 +1739,6 @@ export default function TreeCanvas() {
           { label: canvasName.trim() || t`Cây tự xếp` },
         ]}
       />
-      <PageHeader
-        icon={<IconTree className="h-6 w-6" />}
-        title={t`Canvas phả đồ`}
-        description={t`Kéo thả thẻ thiết kế sẵn, nối đường, sửa chữ, chọn nền rồi xuất PDF khổ tuỳ ý.`}
-      />
-
       <div
         className={
           fs
@@ -1791,25 +1780,6 @@ export default function TreeCanvas() {
               disabled={futureRef.current.length === 0}
             >
               <IconUndo className="h-4 w-4 -scale-x-100" />
-            </IconBtn>
-            <IconBtn label={t`Thu nhỏ`} onClick={() => zoomBy(1 / 1.2)}>
-              <span className="text-lg leading-none">−</span>
-            </IconBtn>
-            <IconBtn label={t`Phóng to`} onClick={() => zoomBy(1.2)}>
-              <IconPlus className="h-4 w-4" />
-            </IconBtn>
-            <IconBtn label={t`Vừa khung`} onClick={fit}>
-              <IconCompass className="h-4 w-4" />
-            </IconBtn>
-            <IconBtn
-              label={fs ? t`Thoát toàn màn hình (Esc)` : t`Toàn màn hình`}
-              onClick={() => setFs((v) => !v)}
-            >
-              {fs ? (
-                <IconMinimize className="h-4 w-4" />
-              ) : (
-                <IconMaximize className="h-4 w-4" />
-              )}
             </IconBtn>
             <IconBtn label={t`Tuỳ chọn`} onClick={() => setTab("options")}>
               <IconSettings className="h-4 w-4" />
@@ -1868,7 +1838,7 @@ export default function TreeCanvas() {
           <div className={fs ? "flex h-full flex-col" : ""}>
             <div
               ref={wrapRef}
-              className={`relative overflow-hidden rounded-xl border ${fs ? "min-h-0 flex-1" : "h-[calc(100dvh-13rem)] min-h-[480px]"}`}
+              className={`relative overflow-hidden rounded-[24px] border ${fs ? "min-h-0 flex-1" : "h-[calc(100dvh-13rem)] min-h-[480px]"}`}
               style={{
                 background: bg.base,
                 touchAction: "none",
@@ -1894,6 +1864,14 @@ export default function TreeCanvas() {
                 }
               }}
             >
+              <TreeControls
+                fullscreen={fs}
+                onToggleFullscreen={() => setFs((value) => !value)}
+                onOverview={fit}
+                onZoomIn={() => zoomBy(1.2)}
+                onZoomOut={() => zoomBy(1 / 1.2)}
+              />
+
               {isLoading && (
                 <p className="p-4 text-sm text-muted-foreground">{t`Đang tải…`}</p>
               )}

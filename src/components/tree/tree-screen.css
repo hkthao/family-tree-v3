@@ -1,0 +1,51 @@
+.tree-screen {
+  background-image: radial-gradient(hsl(var(--border) / .48) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.tree-tab-list {
+  background-color: color-mix(in srgb, hsl(var(--border)) 80%, hsl(var(--muted)));
+}
+
+.tree-stage-height {
+  height: max(360px, calc(100dvh - 298px));
+}
+
+.tree-pending-height {
+  height: max(440px, calc(100dvh - 190px));
+}
+
+.tree-loading-cards {
+  max-height: 388px;
+}
+
+.tree-card-surface {
+  --tree-card-outline: rgb(60 40 20 / 14%);
+  filter: drop-shadow(0 1px 1px rgb(44 26 17 / 12%)) drop-shadow(0 6px 8px rgb(44 26 17 / 9%));
+}
+
+@media (min-width: 640px) {
+  .tree-stage-height {
+    height: max(440px, calc(100dvh - 238px));
+  }
+
+  .tree-pending-height {
+    height: max(440px, calc(100dvh - 136px));
+  }
+}
+
+@media print {
+  .tree-screen {
+    background-image: none;
+  }
+
+  .tree-frame {
+    height: auto;
+    overflow: visible;
+    border: 0;
+  }
+}
+
+.dark .tree-card-surface {
+  --tree-card-outline: hsl(var(--border));
+}

@@ -442,6 +442,7 @@ export function FanChartView({
         }
       />
       <TreeGuide
+        corner
         variant="fan"
         fanDirection={dir}
         cardColors={cardColors ?? {}}

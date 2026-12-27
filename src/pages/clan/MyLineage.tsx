@@ -1,13 +1,27 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Navigate } from "react-router-dom";
 
+import { ArrowUp } from "lucide-react";
+
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
-import { IconCheck, IconPencil, IconUsers } from "@/components/icons";
+import { IconChevronDown, IconSliders, IconUpDown, IconUser, IconUsers } from "@/components/icons";
+import { F3MiniMap } from "@/components/tree/F3MiniMap";
+import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
+import { TreeControls } from "@/components/tree/TreeControls";
+import { TREE_FRAME_CLASS, TREE_MINIMAP_POSITION, TreeLoading, TreeStatus } from "@/components/tree/TreeStage";
+import { lockBodyScroll } from "@/lib/scrollLock";
+import { isPersonRole } from "@/lib/personRoles";
+import { drawPersonRole } from "@/lib/tree/personRoleCard";
+import { fitTspan, tallNameLines } from "@/lib/tree/tallCard";
+import type { Backdrop } from "@/lib/tree/viewPrefs";
+import { zoomF3 } from "@/lib/tree/zoomF3";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { KhoeButton } from "@/components/KhoeButton";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { readAvatarStyle, toFamilyChart } from "@/lib/familyChartAdapter";
@@ -39,9 +53,20 @@ import { t } from "@lingui/core/macro";
 export function LineageContent({
   clanId,
   userId,
+  backdrop,
+  actions,
+  shareActions,
+  isPhone,
+  mobileGuide,
 }: {
   clanId: string;
   userId: string;
+  backdrop: Backdrop;
+  actions?: ReactNode;
+  /** Xuất sổ, Chia sẻ: cạnh ô chọn người (máy tính) hoặc trong ngăn Tuỳ chọn (điện thoại). */
+  shareActions?: ReactNode;
+  isPhone?: boolean;
+  mobileGuide?: ReactNode;
 }) {
   const { clan } = useClanContext();
   const isMember = effectiveRole(clan) !== null;
@@ -69,12 +94,18 @@ export function LineageContent({
 
   return (
     <div className="space-y-5">
+      {(!myMember?.self_person_id || !tree) && actions && (
+        <div className="print-hide flex items-center justify-end gap-1.5">{actions}</div>
+      )}
       {!myMember?.self_person_id && tree && (
+        <div className="relative">
         <ChoosePersonView
           clanId={clanId}
           userId={userId}
           persons={tree.persons}
         />
+        {mobileGuide}
+        </div>
       )}
       {myMember?.self_person_id && tree && (
         <LineageView
@@ -83,10 +114,14 @@ export function LineageContent({
           selfPersonId={myMember.self_person_id}
           tree={tree}
           verified={myMember.self_person_verified}
+          backdrop={backdrop}
+          shareActions={shareActions}
+          isPhone={isPhone}
+          mobileGuide={mobileGuide}
         />
       )}
       {treeLoading && (
-        <p className="text-muted-foreground">{t`Đang tải gia phả…`}</p>
+        <div className="tree-pending-height relative flex items-end"><TreeLoading />{mobileGuide}</div>
       )}
     </div>
   );
@@ -145,7 +180,7 @@ function ChoosePersonView({
     <div className="rounded-xl border bg-card shadow-sm py-8 sm:py-10 px-6">
       <div
         aria-hidden="true"
-        className="mx-auto h-20 w-20 rounded-full bg-muted/40 inline-flex items-center justify-center text-muted-foreground"
+        className="mx-auto h-20 w-20 rounded-full bg-muted/40 flex items-center justify-center text-muted-foreground"
       >
         <IconUsers className="h-12 w-12" />
       </div>
@@ -217,6 +252,7 @@ interface TreeShape {
     gender: "M" | "F";
     is_living: boolean;
     is_root: boolean;
+    role?: string | null;
     generation: number | null;
     birth_family_id: string | null;
     birth_date: string | null;
@@ -241,7 +277,7 @@ interface F3Chart {
   setOrientationVertical?: () => F3Chart;
   setTransitionTime: (n: number) => F3Chart;
   setSingleParentEmptyCard: (b: boolean) => F3Chart;
-  updateTree: (opts: { initial?: boolean }) => void;
+  updateTree: (opts: { initial?: boolean; tree_position?: "fit" }) => void;
   updateMainId?: (id: string) => void;
   setCardSvg?: () => F3Card;
 }
@@ -278,18 +314,50 @@ function LineageView({
   selfPersonId,
   tree,
   verified,
+  backdrop,
+  shareActions,
+  isPhone,
+  mobileGuide,
 }: {
   clanId: string;
   userId: string;
   selfPersonId: string;
   tree: TreeShape;
   verified: boolean;
+  backdrop: Backdrop;
+  shareActions?: ReactNode;
+  isPhone?: boolean;
+  mobileGuide?: ReactNode;
 }) {
   const { clan } = useClanContext();
   const qc = useQueryClient();
   const toast = useToast();
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<F3Chart | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const optionsButtonRef = useRef<HTMLButtonElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFullscreen = useRef(fullscreen);
+  useLayoutEffect(() => {
+    if (previousFullscreen.current !== fullscreen) {
+      previousFullscreen.current = fullscreen;
+      fullscreenButtonRef.current?.focus({ preventScroll: true });
+    }
+  }, [fullscreen]);
+  useEffect(() => {
+    if (!fullscreen) return;
+    const release = lockBodyScroll();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setFullscreen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      release();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [fullscreen]);
+
   // Per-child override keyed by the child's id. The toggle for "Đời N"
   // controls how the walk UP from displaySteps[i+1] (the child closer
   // to self) proceeds — so the key stored here is that child's id.
@@ -336,12 +404,14 @@ function LineageView({
   // siblings) are scrubbed so family-chart renders a clean chain.
   const f3Data = useMemo(() => {
     if (lineage.steps.length === 0) return null;
+    const roles = new Map(tree.persons.map((person) => [person.id, person.role]));
     const persons = lineage.steps.map((s) => ({
       id: s.person.id,
       full_name: s.person.full_name,
       gender: s.person.gender,
       is_living: s.person.is_living,
       is_root: s.person.is_root,
+      role: roles.get(s.person.id),
       generation: s.person.generation,
       birth_family_id: s.person.birth_family_id,
       birth_date: s.person.birth_date,
@@ -370,7 +440,7 @@ function LineageView({
       });
     }
     return toFamilyChart(persons, families, photoUrls, readAvatarStyle());
-  }, [lineage, photoUrls]);
+  }, [lineage, photoUrls, tree.persons]);
 
   // Build / rebuild the chart whenever the filtered slice changes
   // (initial mount or choices toggled).
@@ -405,48 +475,101 @@ function LineageView({
           return death ? `${b} - ${death}` : b;
         };
 
+        const people = new Map(lineage.steps.map(({ person }) => [person.id, person]));
+        const hasPhotos = lineage.steps.some(({ person }) => !!person.photo_path && photoUrls?.has(person.photo_path));
+        const photoSpace = hasPhotos ? 54 : 0;
+        const selfPerson = people.get(selfPersonId);
+        const selfRole = f3Data.find((person) => person.id === selfPersonId)?.data.role;
+        const selfBadgeSpace = selfPerson && !selfPerson.is_root && isPersonRole(selfRole) ? 24 : 0;
+        const cardHeight = selfBadgeSpace + photoSpace + Math.max(
+          166,
+          ...lineage.steps.map(({ person }) => 100 + tallNameLines(person.full_name).length * 22),
+        );
         card
           ?.setCardDisplay([
             (d) => String((d as DatumNode).data?.["full name"] ?? ""),
             (d) => lifespan(d as DatumNode),
           ])
           .setCardDim({
-            w: 220,
-            h: 64,
-            text_x: 64,
-            text_y: 18,
+            w: 108,
+            h: cardHeight,
+            text_x: 54,
+            text_y: 43 + photoSpace,
             img_w: 50,
             img_h: 50,
-            img_x: 8,
-            img_y: 7,
+            img_x: 29,
+            img_y: 29,
           })
           .setOnCardUpdate(function (d) {
             const datum = d.data as DatumNode | undefined;
             const fields = datum?.data ?? {};
             const personId = datum?.id;
-            const tspans = this.querySelectorAll<SVGTSpanElement>(
-              ".card-text text tspan",
-            );
-            const meta = tspans[1];
+            const person = personId ? people.get(personId) : undefined;
+            const surface = this.querySelector(".card-body > rect");
+            surface?.classList.add("tree-card-surface");
+            surface?.setAttribute("rx", "20");
+            surface?.setAttribute("stroke", personId === selfPersonId ? "#7A2E2E" : "var(--tree-card-outline)");
+            surface?.setAttribute("stroke-width", personId === selfPersonId ? "3" : "1");
+            const hasPhoto = !!person?.photo_path && photoUrls?.has(person.photo_path);
+            if (!hasPhoto) this.querySelector(".card_image")?.remove();
+            const outline = this.querySelector<SVGRectElement>(".card-outline");
+            outline?.setAttribute("rx", "20");
+            outline?.setAttribute("ry", "20");
+            if (outline && personId === selfPersonId) outline.style.stroke = "#7A2E2E";
+            const [name, meta] = this.querySelectorAll<SVGTSpanElement>(".card-text text tspan");
+            if (name && person) {
+              const lines = tallNameLines(person.full_name);
+              name.textContent = "";
+              // dy có sẵn của thư viện sẽ đẩy riêng dòng đầu xuống, đè lên dòng hai.
+              name.removeAttribute("dy");
+              name.setAttribute("text-anchor", "middle");
+              name.setAttribute("font-weight", "700");
+              lines.forEach((word, index) => {
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+                line.textContent = word;
+                line.setAttribute("x", "0");
+                line.setAttribute("y", String(4 + index * 22 - (hasPhoto ? 0 : photoSpace / 2)));
+                // CSS coi tspan thứ 2 trong .card-text là dòng năm (nhỏ, mờ): trả lại kiểu tên.
+                line.style.opacity = "1";
+                line.style.fontWeight = "700";
+                line.style.fill = "var(--tree-card-text)";
+                name.appendChild(line);
+                fitTspan(line, 94, 19);
+              });
+            }
             if (meta) {
-              meta.setAttribute("text-anchor", "start");
+              meta.removeAttribute("dy");
+              meta.setAttribute("text-anchor", "middle");
               meta.setAttribute("x", "0");
-              meta.setAttribute("dy", "18");
+              meta.setAttribute("y", String(cardHeight - 56 - photoSpace - selfBadgeSpace));
+              fitTspan(meta, 94, 13.5);
+            }
+            // Chip vai trò chỉ dùng phần bên trái, chừa góc phải cho số đời.
+            drawPersonRole(this, fields["role"], 80, true, false, person?.is_root === true);
+            this.querySelector(".me-mark")?.remove();
+            if (personId === selfPersonId && !person?.is_root) {
+              const badge = document.createElementNS("http://www.w3.org/2000/svg", "g");
+              badge.setAttribute("class", "me-mark");
+              if (selfBadgeSpace) {
+                badge.setAttribute("transform", `translate(32 ${cardHeight - 30})`);
+              }
+              badge.innerHTML = `
+                <rect x="6" y="6" width="32" height="20" rx="10" fill="#C8962E" />
+                <text x="22" y="20" text-anchor="middle"
+                      style="fill:white;font-size:11px;font-weight:700">${t`Tôi`}</text>`;
+              this.querySelector(".card-body")?.appendChild(badge);
             }
             const gen = fields["generation"];
             if (typeof gen === "number" && gen > 0) {
               this.querySelector(".gen-badge")?.remove();
-              const badge = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "g",
-              );
+              const badge = document.createElementNS("http://www.w3.org/2000/svg", "g");
               badge.setAttribute("class", "gen-badge");
+              badge.setAttribute("aria-label", t`Đời ${gen - clan.generation_offset}`);
               badge.innerHTML = `
-                <rect x="172" y="6" width="42" height="18" rx="9"
-                      fill="#7A2E2E" />
-                <text x="193" y="19" text-anchor="middle"
-                      fill="#FFFFFF" font-size="10" font-weight="700">
-                  ${t`Đời ${gen - clan.generation_offset}`}
+                <rect x="78" y="6" width="24" height="20" rx="10" fill="#7A2E2E" />
+                <text x="90" y="20" text-anchor="middle"
+                      fill="#FFFFFF" font-size="12" font-weight="700">
+                  ${gen - clan.generation_offset}
                 </text>`;
               this.querySelector(".card-body")?.appendChild(badge);
             }
@@ -462,7 +585,7 @@ function LineageView({
 
         built.setTransitionTime(200);
         built.setOrientationVertical?.();
-        built.setCardXSpacing(250).setCardYSpacing(132);
+        built.setCardXSpacing(130).setCardYSpacing(cardHeight + 24);
         // Suppress the "ghost" empty card slot family-chart draws when
         // only one parent is on a family — our synthetic families have
         // exactly one parent each by design.
@@ -473,7 +596,7 @@ function LineageView({
 
         await new Promise<void>((r) => requestAnimationFrame(() => r()));
         if (disposed) return;
-        built.updateTree({ initial: true });
+        built.updateTree({ initial: true, tree_position: "fit" });
         chartRef.current = built;
 
         if (typeof ResizeObserver !== "undefined") {
@@ -497,9 +620,9 @@ function LineageView({
       resizeObserver?.disconnect();
       node.innerHTML = "";
     };
-  }, [f3Data, selfPersonId, clanId, clan.generation_offset]);
+  }, [f3Data, selfPersonId, clanId, clan.generation_offset, lineage, fullscreen, photoUrls]);
 
-  // For the toolbar fork toggles. lineage.steps order is [self, ...,
+  // For the drawer fork selectors. lineage.steps order is [self, ...,
   // root]. A fork exists at step i (0 ≤ i < len-1) iff the child at
   // step i had both parents recorded. The toggle controls which
   // parent we walked up to → that's the arrivedVia of step i+1.
@@ -507,58 +630,127 @@ function LineageView({
     .map((s, i) => ({ child: s.person, parentStep: lineage.steps[i + 1] }))
     .filter((f) => f.parentStep?.bothParentsAvailable === true);
 
+  const self = tree.persons.find((p) => p.id === selfPersonId);
+  const frame = (
+    <div className={fullscreen ? "fixed inset-0 z-[60] overflow-hidden rounded-[24px] border bg-card" : TREE_FRAME_CLASS}>
+      <TreeBackdrop backdrop={backdrop} framed />
+      <div
+        ref={containerRef}
+        className="f3 relative h-full text-foreground"
+        style={{
+          "--male-color": "var(--tree-card-male)",
+          "--female-color": "var(--tree-card-female)",
+        } as React.CSSProperties}
+        aria-label={t`Đường trực hệ (chỉ xem)`}
+      />
+      <F3MiniMap rootRef={containerRef} className={TREE_MINIMAP_POSITION} />
+      <TreeControls
+        fullscreen={fullscreen}
+        fullscreenButtonRef={fullscreenButtonRef}
+        onToggleFullscreen={() => setFullscreen((value) => !value)}
+        miniMap
+        onOverview={() => chartRef.current?.updateTree({ tree_position: "fit" })}
+        onZoomIn={() => void zoomF3(containerRef.current, 1.3)}
+        onZoomOut={() => void zoomF3(containerRef.current, 1 / 1.3)}
+      />
+      {!fullscreen && mobileGuide}
+    </div>
+  );
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-primary/5 px-3 py-2 text-sm">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span>
-            {lineage.steps.length === 1
-              ? t`Chưa có thông tin tổ tiên trong gia phả.`
-              : lineage.reachedRoot
-                ? t`Lên đến thuỷ tổ (${lineage.steps.length} đời)`
-                : t`${lineage.steps.length} đời — chưa đến thuỷ tổ`}
-          </span>
-          {verified ? (
-            <span className="inline-flex items-center gap-1 text-xs text-accent">
-              <IconCheck className="h-3.5 w-3.5" />
-              {t`Admin đã xác nhận`}
-            </span>
-          ) : (
-            <span className="text-xs text-muted-foreground">
-              {t`Chờ admin xác nhận`}
-            </span>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          {(() => {
-            const self = tree.persons.find((p) => p.id === selfPersonId);
-            return self ? (
-              <KhoeButton
-                clanId={clanId}
-                clanName={clan.name}
-                genOffset={clan.generation_offset}
-                canCreateQr={effectiveRole(clan) !== null}
-                person={{
-                  id: self.id,
-                  full_name: self.full_name,
-                  generation: self.generation,
-                  photo_path: self.photo_path,
-                }}
-                size="sm"
-              />
-            ) : null;
-          })()}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => clearSelfM.mutate()}
-            disabled={clearSelfM.isPending}
-          >
-            <IconPencil className="h-4 w-4 mr-1.5" />
-            {t`Đổi người`}
-          </Button>
-        </div>
+    <div className="space-y-2">
+      <div className="flex items-center gap-1.5">
+      <div className="print-hide flex min-h-11 min-w-0 flex-1 items-center rounded-xl border bg-card pl-3 pr-1">
+        <button
+          type="button"
+          className="flex min-h-[42px] min-w-0 flex-1 items-center gap-2 rounded-lg py-1.5 text-left hover:bg-soft disabled:opacity-50"
+          onClick={() => clearSelfM.mutate()}
+          disabled={clearSelfM.isPending}
+          aria-label={self ? t`Đổi người: ${self.full_name}` : t`Đổi người`}
+          title={t`Đổi người`}
+        >
+          <IconUser aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{self?.full_name}</span>
+          <IconChevronDown aria-hidden="true" className="mx-2 size-4 shrink-0 text-muted-foreground" />
+        </button>
+        <button
+          ref={optionsButtonRef}
+          type="button"
+          className="grid size-10 shrink-0 place-items-center rounded-lg hover:bg-soft"
+          onClick={() => setOptionsOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={optionsOpen}
+          aria-label={t`Tuỳ chọn`}
+          title={t`Tuỳ chọn`}
+        >
+          <IconSliders aria-hidden="true" className="size-4" />
+        </button>
       </div>
+      {!isPhone && shareActions && <div className="print-hide flex items-center gap-1.5">{shareActions}</div>}
+      </div>
+      <FilterDrawer
+        open={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        anchorRef={optionsButtonRef}
+        title={t`Tuỳ chọn trực hệ`}
+        footer={self && (
+          <KhoeButton
+            clanId={clanId}
+            clanName={clan.name}
+            genOffset={clan.generation_offset}
+            canCreateQr={effectiveRole(clan) !== null}
+            person={self}
+            size="default"
+            className="min-h-11 rounded-full"
+            shareIcon
+          />
+        )}
+      >
+        {forks.map(({ child, parentStep }) => {
+          const current = choices[child.id] ?? (parentStep.arrivedVia === "mother" ? "maternal" : "paternal");
+          return (
+            <label key={child.id} className="relative flex min-h-[68px] items-center gap-3 rounded-2xl bg-card px-4 py-2 focus-within:ring-2 focus-within:ring-ring">
+              <ArrowUp aria-hidden="true" className="size-4 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-muted-foreground">
+                  {t`Đi lên theo`}
+                  {(forks.length > 1 || child.id !== selfPersonId) && <> · {child.full_name}</>}
+                </span>
+                <span aria-hidden="true" className="block">
+                  {current === "maternal"
+                    ? t`Bên ngoại (theo mẹ)`
+                    : t`Bên nội (theo cha)`}
+                </span>
+              </span>
+              <IconUpDown aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
+              <select
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                value={current}
+                onChange={(event) => {
+                  const via = event.target.value as LineageVia;
+                  setChoices((prev) => ({ ...prev, [child.id]: via }));
+                }}
+              >
+                <option value="paternal">{t`Bên nội (theo cha)`}</option>
+                <option value="maternal">{t`Bên ngoại (theo mẹ)`}</option>
+              </select>
+            </label>
+          );
+        })}
+        <MemoryRoomCtaButton clanId={clanId} />
+        {isPhone && shareActions && <div className="flex justify-end gap-1.5">{shareActions}</div>}
+      </FilterDrawer>
+      <TreeStatus>
+        <span>
+          {lineage.steps.length === 1
+            ? t`Chưa có thông tin tổ tiên trong gia phả.`
+            : lineage.reachedRoot
+              ? t`${lineage.steps.length} đời đến thuỷ tổ`
+              : t`${lineage.steps.length} đời — chưa đến thuỷ tổ`}
+          {" · "}
+          {verified ? t`Admin đã xác nhận` : t`Chờ admin xác nhận`}
+        </span>
+      </TreeStatus>
 
       {lineage.steps.length === 1 && (
         <Alert>
@@ -575,93 +767,9 @@ function LineageView({
         </Alert>
       )}
 
-      {forks.length > 0 && (
-        <div className="rounded-xl border bg-card shadow-sm p-3 space-y-2">
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-            Có {forks.length} điểm rẽ.
-            <span className="text-foreground">Bên nội</span> = họ cha ·{" "}
-            <span className="text-foreground">Bên ngoại</span> = họ mẹ.
-            </Trans>
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {forks.map((f) => {
-              const current: LineageVia =
-                choices[f.child.id] ??
-                (f.parentStep.arrivedVia === "mother"
-                  ? "maternal"
-                  : "paternal");
-              return (
-                <div
-                  key={f.child.id}
-                  className="inline-flex items-center gap-2 rounded-md border bg-background pl-3 pr-1 py-1"
-                >
-                  <span className="text-xs text-muted-foreground">
-                    {f.child.full_name}
-                    {f.child.generation !== null
-                      ? t` (Đời ${f.child.generation - clan.generation_offset})`
-                      : ""}
-                    :
-                  </span>
-                  <div
-                    className="inline-flex rounded-md overflow-hidden"
-                    role="group"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setChoices((prev) => ({
-                          ...prev,
-                          [f.child.id]: "paternal",
-                        }))
-                      }
-                      aria-pressed={current === "paternal"}
-                      className={`px-2.5 h-7 text-xs ${
-                        current === "paternal"
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-soft"
-                      }`}
-                    >
-                      {t`Bên nội`}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setChoices((prev) => ({
-                          ...prev,
-                          [f.child.id]: "maternal",
-                        }))
-                      }
-                      aria-pressed={current === "maternal"}
-                      className={`px-2.5 h-7 text-xs border-l ${
-                        current === "maternal"
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-soft"
-                      }`}
-                    >
-                      {t`Bên ngoại`}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      <div
-        ref={containerRef}
-        className="f3 rounded-md border bg-card text-foreground"
-        style={
-          {
-            height: "calc(100dvh - 320px)",
-            minHeight: "420px",
-            "--male-color": "var(--tree-card-male)",
-            "--female-color": "var(--tree-card-female)",
-          } as React.CSSProperties
-        }
-        aria-label={t`Đường trực hệ (chỉ xem)`}
-      />
+      <div className="!mt-6">
+        {fullscreen ? createPortal(frame, document.body) : frame}
+      </div>
     </div>
   );
 }
