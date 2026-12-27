@@ -668,6 +668,14 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
 }
 
+/* Thẻ menu trái rộng theo px (8 + 280), còn `pl-72` tính theo rem (cỡ chữ gốc 17px → 306px) nên lề trái
+ * của nội dung rộng hơn lề phải. Đệm đúng mép thẻ menu. */
+@media screen and (min-width: 1024px) {
+  html .lg\:pl-72 {
+    padding-left: 289px;
+  }
+}
+
 /* Menu trái ẩn trên máy tính (lib/sidebarHidden.ts): bỏ phần đệm trái dành cho menu của mọi trang. */
 @media (min-width: 1024px) {
   html[data-sidebar="hidden"] .lg\:pl-72 {
