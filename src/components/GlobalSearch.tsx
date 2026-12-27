@@ -1,11 +1,11 @@
+import { FormSection } from "@/components/form/FormSection";
+import { SearchInput } from "@/components/SearchInput";
 import { HDR_BTN } from "@/components/headerStyles";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { FieldRow } from "@/components/form/FieldRow";
-import { FormSection } from "@/components/form/FormSection";
 import {
   IconBook, IconBuildings, IconCalendar, IconChevronRight, IconFile, IconGrave,
   IconHeart, IconList, IconScroll, IconSearch, IconShield, IconTree, IconUser, IconUsers,
@@ -348,13 +348,12 @@ export function GlobalSearch({
               }
             }}
           >
-            <FormSection className="mx-3 mt-3 shrink-0 [&_.field-group]:rounded-[14px] [&_.field-row]:p-0 [&_.field-row]:hover:bg-card [&_.field-row]:focus-within:bg-card [&_.field-row]:focus-within:outline [&_.field-row]:focus-within:outline-2 [&_.field-row]:focus-within:-outline-offset-2 [&_.field-row]:focus-within:outline-ring [&_.field-row-label]:sr-only [&_.field-row-icon]:top-1/2 [&_.field-row-icon]:-translate-y-1/2 [&_.field-row-control]:min-h-[70px] [&_.field-row-control>input]:h-11 lg:[&_.field-row-control]:min-h-14 lg:[&_.field-row-control>input]:text-[15px]">
-              <FieldRow id={inputId} label={t`Từ khoá tìm kiếm`} icon={<IconSearch />}>
-                <input
+            <div className="shrink-0 px-3 pt-3">
+              <SearchInput
                   id={inputId}
                   ref={inputRef}
+                  label={t`Từ khoá tìm kiếm`}
                   autoFocus
-                  type="text"
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -370,12 +369,13 @@ export function GlobalSearch({
                     } else if (e.key === "Enter") pick(rows[focus]);
                   }}
                   placeholder={t`Tìm người, dòng họ…`}
-                />
-                <kbd className="hidden rounded border px-1.5 py-0.5 text-[12px] text-muted-foreground lg:inline">
-                  Esc
-                </kbd>
-              </FieldRow>
-            </FormSection>
+                  rightSlot={
+                    <kbd className="mr-1.5 hidden rounded border px-1.5 py-0.5 text-[12px] text-muted-foreground lg:inline">
+                      Esc
+                    </kbd>
+                  }
+              />
+            </div>
             {!searching && (
               <SearchHint><Trans>Gõ ít nhất 2 ký tự để tìm.</Trans></SearchHint>
             )}

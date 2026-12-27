@@ -131,7 +131,7 @@ it("giữ lời nhắc riêng và điều hướng bằng bàn phím qua hai nh�
   renderHeader(<GlobalSearch />);
   fireEvent.click(screen.getByRole("button", { name: "Tìm kiếm" }));
   const dialog = screen.getByRole("dialog", { name: "Tìm kiếm" });
-  const input = within(dialog).getByRole("textbox", { name: "Từ khoá tìm kiếm" });
+  const input = within(dialog).getByRole("searchbox", { name: "Từ khoá tìm kiếm" });
   expect(within(dialog).getByText("Gõ ít nhất 2 ký tự để tìm.")).toBeInTheDocument();
   fireEvent.change(input, { target: { value: "zyxw" } });
   expect(await within(dialog).findByRole("heading", { name: "Người" })).toBeInTheDocument();

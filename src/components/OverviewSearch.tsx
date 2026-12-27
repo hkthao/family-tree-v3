@@ -1,8 +1,8 @@
+import { SearchInput } from "@/components/SearchInput";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { IconSearch } from "@/components/icons";
 import { track } from "@/lib/analytics";
 
 /**
@@ -35,24 +35,15 @@ export function OverviewSearch({
 
   return (
     <div className="space-y-1.5">
-      <form onSubmit={submit} role="search" className="overview-search relative rounded-xl border bg-card lg:rounded-[10px]">
-        <label className="relative block">
-          <span className="sr-only">{t`Tìm người trong họ`}</span>
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground lg:size-4" />
-          <input
-            type="search"
-            enterKeyHint="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t`Tìm người trong họ…`}
-            className="block h-[42px] w-full min-w-0 rounded-[inherit] border-0 bg-transparent pl-10 pr-12 text-[17px] outline-none placeholder:text-ellipsis lg:h-9 lg:pl-9 lg:text-[15px]"
-          />
-        </label>
-        {rightSlot && (
-          <div className="absolute right-1 top-1/2 -translate-y-1/2">
-            {rightSlot}
-          </div>
-        )}
+      <form onSubmit={submit} role="search">
+        <SearchInput
+          label={t`Tìm người trong họ`}
+          enterKeyHint="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t`Tìm người trong họ…`}
+          rightSlot={rightSlot}
+        />
       </form>
     </div>
   );

@@ -57,12 +57,16 @@
   flex: none;
   align-items: center;
   gap: 8px;
-  height: 40px;
+  /* cùng cỡ với SearchInput: 44px điện thoại, 38px máy tính */
+  height: 44px;
   margin: 8px 8px 4px;
-  padding: 0 10px;
-  border-radius: 9px;
+  padding: 0 12px;
+  border-radius: 12px;
   background: hsl(var(--muted));
   color: hsl(var(--muted-foreground));
+}
+@media (min-width: 1024px) {
+  .select-popup-filter { height: 38px; padding: 0 10px; border-radius: 10px; }
 }
 .select-popup-filter svg { flex: none; }
 .select-popup-filter input {

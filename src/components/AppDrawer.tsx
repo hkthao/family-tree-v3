@@ -1,3 +1,4 @@
+import { SearchInput } from "@/components/SearchInput";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { NewBadge } from "@/components/NewBadge";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
@@ -11,7 +12,6 @@ import {
   IconFacebook,
   IconGlobe,
   IconLogOut,
-  IconSearch,
   IconX,
 } from "@/components/icons";
 import {
@@ -174,27 +174,19 @@ export function AppDrawer({ open, onClose }: Props) {
         </header>
 
         <div className="px-3 py-2">
-          <label className="relative block">
-            <span className="sr-only">{t`Tìm trong menu`}</span>
-            <IconSearch className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="search"
-              value={menuQuery}
-              onChange={(e) => setMenuQuery(e.target.value)}
-              placeholder={t`Tìm trong menu…`}
-              className="h-11 w-full rounded-[14px] border-0 bg-card pl-9 pr-9 text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-            />
-            {menuQuery && (
-              <button
-                type="button"
-                onClick={() => setMenuQuery("")}
-                aria-label={t`Xoá từ khoá`}
-                className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-soft"
-              >
-                <IconX className="h-4 w-4" />
-              </button>
-            )}
-          </label>
+          <SearchInput
+            label={t`Tìm trong menu`}
+            value={menuQuery}
+            onChange={(e) => setMenuQuery(e.target.value)}
+            placeholder={t`Tìm trong menu…`}
+            rightSlot={
+              menuQuery && (
+                <button type="button" onClick={() => setMenuQuery("")} aria-label={t`Xoá từ khoá`} className="inline-flex items-center justify-center text-muted-foreground hover:bg-soft">
+                  <IconX />
+                </button>
+              )
+            }
+          />
         </div>
 
         <nav className="mx-3 my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

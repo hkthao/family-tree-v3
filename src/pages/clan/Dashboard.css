@@ -127,21 +127,6 @@ main.container.app-frame:has(> .clan-overview) {
   box-shadow: none;
 }
 
-.overview-search:focus-within {
-  outline: 2px solid hsl(var(--ring));
-}
-.overview-search:has(button:focus-visible) {
-  outline: none;
-}
-.overview-search input:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
-
-.overview-search button:focus-visible {
-  outline-offset: -2px;
-}
-
 .overview-row {
   position: relative;
   display: flex;

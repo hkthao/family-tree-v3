@@ -1,7 +1,8 @@
+import { SearchInput } from "@/components/SearchInput";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconSearch, IconX } from "@/components/icons";
+import { IconX } from "@/components/icons";
 import { NewBadge } from "@/components/NewBadge";
 import {
   filterHubGroups,
@@ -98,27 +99,19 @@ export function HubView({
 
   return (
     <div className={cn(panel ? "space-y-4 pb-8" : "space-y-5")}>
-      <label className="relative block">
-        <span className="sr-only">{t`Tìm tính năng`}</span>
-        <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t`Tìm tính năng…`}
-          className="h-11 w-full rounded-lg border bg-card pl-9 pr-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        />
-        {q && (
-          <button
-            type="button"
-            onClick={() => setQ("")}
-            aria-label={t`Xoá từ khoá`}
-            className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-soft"
-          >
-            <IconX className="h-4 w-4" />
-          </button>
-        )}
-      </label>
+      <SearchInput
+        label={t`Tìm tính năng`}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder={t`Tìm tính năng…`}
+        rightSlot={
+              q && (
+                <button type="button" onClick={() => setQ("")} aria-label={t`Xoá từ khoá`} className="inline-flex items-center justify-center text-muted-foreground hover:bg-soft">
+                  <IconX />
+                </button>
+              )
+            }
+      />
 
       {groups.length === 0 && (
         <p className="py-6 text-center text-sm text-muted-foreground">
