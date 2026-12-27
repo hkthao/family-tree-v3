@@ -164,6 +164,19 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                 <OpenLinkButton url={shareUrl} variant="ghost" className="size-11 shrink-0 rounded-full text-primary" />
               </div>
 
+              {expiresAt && (
+                <p className="text-sm text-muted-foreground">
+                  <Trans>
+                    Link hết hạn ngày{" "}
+                    {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
+                    <a href={`/clans/${clanId}/settings`} className="text-primary underline">
+                      Cài đặt
+                    </a>
+                    .
+                  </Trans>
+                </p>
+              )}
+
               <ShareHeading>{t`Gửi tới`}</ShareHeading>
               <ShareTargets url={shareUrl} title={shareTitle} text={shareText} onNative={hasNativeShare ? nativeShare : undefined} />
 
@@ -200,19 +213,6 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                     {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
                   </p>
                 </>
-              )}
-
-              {expiresAt && (
-                <p className="text-sm text-muted-foreground">
-                  <Trans>
-                    Link hết hạn ngày{" "}
-                    {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
-                    <a href={`/clans/${clanId}/settings`} className="text-primary underline">
-                      Cài đặt
-                    </a>
-                    .
-                  </Trans>
-                </p>
               )}
             </>
           )}
