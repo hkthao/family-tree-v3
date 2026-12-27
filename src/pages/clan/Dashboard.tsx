@@ -663,8 +663,8 @@ export default function Dashboard() {
                     id="overview-inline-almanac"
                     icon={<IconMoon />}
                     title={t`Lịch ngày`}
-                    rowSummary={overviewLunar && t`Âm ${overviewLunar.day}/${overviewLunar.month}`}
-                    description={t`Xem ngày âm, ngày dương và các dịp trong ngày.`}
+                    description={overviewLunar ? t`Ngày âm ${overviewLunar.day}/${overviewLunar.month}` : t`Ngày âm, ngày dương`}
+                    rowSubtitle
                     bodyClassName="px-3.5 pb-3"
                   >
                     <TodayHubCard clanId={clan.id} events={cardEvents} part="almanac" />
@@ -739,8 +739,8 @@ export default function Dashboard() {
                     id="home-almanac"
                     icon={<IconMoon />}
                     title={t`Lịch ngày`}
-                    rowSummary={overviewLunar && t`Âm ${overviewLunar.day}/${overviewLunar.month}`}
-                    description={t`Xem ngày âm, ngày dương và các dịp trong ngày.`}
+                    description={overviewLunar ? t`Ngày âm ${overviewLunar.day}/${overviewLunar.month}` : t`Ngày âm, ngày dương`}
+                    rowSubtitle
                     bodyClassName=""
                   >
                     <DayCard
@@ -770,8 +770,11 @@ export default function Dashboard() {
 
 function CustomizeRow({ onOpen }: { onOpen: () => void }) {
   return (
-    <button type="button" className="overview-row" onClick={onOpen}>
-      <OverviewRowContent icon={<IconSliders />}>{t`Tuỳ chỉnh trang chủ`}</OverviewRowContent>
+    <button type="button" className="overview-row" aria-label={t`Tuỳ chỉnh trang chủ`} onClick={onOpen}>
+      <OverviewRowContent icon={<IconSliders />}>
+        {t`Tuỳ chỉnh trang chủ`}
+        <span data-section-subtitle className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t`Chọn thẻ và thao tác muốn hiện.`}</span>
+      </OverviewRowContent>
     </button>
   );
 }

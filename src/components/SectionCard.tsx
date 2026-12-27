@@ -33,6 +33,7 @@ export function SectionCard({
   description,
   action,
   rowSummary,
+  rowSubtitle = false,
   footer,
   defaultOpen = true,
   toggleStyle = "chevron",
@@ -46,6 +47,8 @@ export function SectionCard({
   /** Thông tin phụ, KHÔNG phải hành động, ở header (vd "3 sự kiện", dung lượng). */
   action?: ReactNode;
   rowSummary?: ReactNode;
+  /** Ở dạng dòng: hiện mô tả làm chữ phụ dưới tên, cả khi đang mở. */
+  rowSubtitle?: boolean;
   /** Hành động của thẻ (vd link "Xem tất cả →"): hàng căn phải dưới cùng thẻ. */
   footer?: ReactNode;
   defaultOpen?: boolean;
@@ -97,11 +100,11 @@ export function SectionCard({
             >
               {title}
             </span>
-            {!open && (
+            {(!open || (row && rowSubtitle)) && (
               <span
                 id={descriptionId}
-                data-section-description
-                className={row ? "sr-only" : "mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"}
+                {...(row && rowSubtitle ? { "data-section-subtitle": true } : { "data-section-description": true })}
+                className={row ? (rowSubtitle ? "mt-0.5 block text-[13px] leading-snug text-muted-foreground" : "sr-only") : "mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"}
               >
                 {description}
               </span>

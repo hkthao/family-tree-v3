@@ -37,12 +37,13 @@ export function QuizHomeCard({ clanId, clanName, userId, disabled }: { clanId: s
             ? t`Xem kết quả đố vui của bạn tuần này.`
             : t`Thử trả lời vài câu hỏi về dòng họ mình.`
       }
+      rowSubtitle
       toggleStyle="chevron"
       footer={
         <>
           {playable && !played && (
             <button type="button" className={`${CARD_TEXT_ACTION} -ml-2 mr-auto`} onClick={() => void shareInvite(clanName, teaser, `${window.location.origin}${to}`, questions.length)}>
-              {t`Rủ người nhà cùng chơi`}
+              {t`Rủ người nhà`}
             </button>
           )}
           <Link to={playable ? to : `/clans/${clanId}/people`} className={`${CARD_TEXT_ACTION} -mr-2`}>

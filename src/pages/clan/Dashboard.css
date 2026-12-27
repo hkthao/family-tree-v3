@@ -160,6 +160,13 @@ main.container.app-frame:has(> .clan-overview) {
 .overview-row-icon > svg { width: 18px; height: 18px; }
 .overview-row > svg:last-child { margin-inline-start: auto; }
 
+/* Dòng có chữ phụ: biểu tượng nằm ngang tên mục, mũi tên vẫn giữa dòng. */
+.overview-row:has([data-section-subtitle]),
+.clan-overview [data-section-card="row"] > header > button:first-child:has([data-section-subtitle]) {
+  align-items: flex-start;
+}
+.overview-row:has([data-section-subtitle]) > svg:last-child { align-self: center; }
+
 .overview-row:focus-visible,
 .overview-event:focus-visible {
   outline: 2px solid hsl(var(--ring));

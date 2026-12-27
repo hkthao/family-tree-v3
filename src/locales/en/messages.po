@@ -1690,13 +1690,6 @@ msgstr "Lunar"
 msgid "Ấm (kem)"
 msgstr "Warm (cream)"
 
-#. placeholder {0}: overviewLunar.day
-#. placeholder {1}: overviewLunar.month
-#: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
-msgid "Âm {0}/{1}"
-msgstr "Lunar {0}/{1}"
-
 #: src/components/community/InviteCardDialog.tsx
 msgid "Ấm áp"
 msgstr "Warm"
@@ -6199,6 +6192,10 @@ msgstr ""
 #: src/pages/clan/TimelineList.tsx
 msgid "Chọn thành viên"
 msgstr "Choose a member"
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Chọn thẻ và thao tác muốn hiện."
+msgstr "Choose which cards and actions to show."
 
 #: src/components/quiz/QuizBoard.tsx
 msgid "Chọn thời gian"
@@ -18956,6 +18953,13 @@ msgstr "Auspicious days & hours (Hoàng đạo)"
 msgid "Ngày âm"
 msgstr "Lunar date"
 
+#. placeholder {0}: overviewLunar.day
+#. placeholder {1}: overviewLunar.month
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Ngày âm {0}/{1}"
+msgstr "Lunar {0}/{1}"
+
 #: src/components/PersonFactsCard.tsx
 msgid "Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng."
 msgstr "Invalid lunar date: month 1–12, day 1–30, and a day or leap month needs a month."
@@ -18971,6 +18975,11 @@ msgstr ""
 #: src/components/calendar/ConvertDay.tsx
 msgid "Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100)."
 msgstr ""
+
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Ngày âm, ngày dương"
+msgstr "Lunar and solar dates"
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Ngày bắt đầu"
@@ -21242,13 +21251,10 @@ msgstr "Private"
 msgid "Rộng (cm)"
 msgstr "Width (cm)"
 
+#: src/components/quiz/QuizHomeCard.tsx
 #: src/pages/clan/Quiz.tsx
 msgid "Rủ người nhà"
-msgstr ""
-
-#: src/components/quiz/QuizHomeCard.tsx
-msgid "Rủ người nhà cùng chơi"
-msgstr ""
+msgstr "Invite family"
 
 #: src/lib/queries/heritage.ts
 msgid "Sắc phong, hoành phi, câu đối, gia phả cũ, kỷ vật quý của họ…"
@@ -26707,6 +26713,7 @@ msgstr "Customize page"
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Tuỳ chỉnh trang chủ"
 msgstr "Customize the home page"
 
@@ -28251,11 +28258,6 @@ msgstr ""
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày →"
 msgstr "See the day →"
-
-#: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
-msgid "Xem ngày âm, ngày dương và các dịp trong ngày."
-msgstr ""
 
 #: src/lib/pageGuide.ts
 msgid "Xem ngày giỗ, sinh nhật và các sự kiện của dòng họ."

@@ -38,6 +38,7 @@ export function WhatsNewCard({ item }: { item: Announcement }) {
       icon={<IconSparkles />}
       title={t`Có gì mới`}
       description={t`Đọc thông báo mới và xem thêm các thông báo trước.`}
+      rowSubtitle
       toggleStyle="window"
     >
       <p className="text-base font-medium">{item.title}</p>

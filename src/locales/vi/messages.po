@@ -1690,13 +1690,6 @@ msgstr "ÂL"
 msgid "Ấm (kem)"
 msgstr "Ấm (kem)"
 
-#. placeholder {0}: overviewLunar.day
-#. placeholder {1}: overviewLunar.month
-#: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
-msgid "Âm {0}/{1}"
-msgstr "Âm {0}/{1}"
-
 #: src/components/community/InviteCardDialog.tsx
 msgid "Ấm áp"
 msgstr "Ấm áp"
@@ -6199,6 +6192,10 @@ msgstr "Chọn tháng"
 #: src/pages/clan/TimelineList.tsx
 msgid "Chọn thành viên"
 msgstr "Chọn thành viên"
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Chọn thẻ và thao tác muốn hiện."
+msgstr "Chọn thẻ và thao tác muốn hiện."
 
 #: src/components/quiz/QuizBoard.tsx
 msgid "Chọn thời gian"
@@ -18956,6 +18953,13 @@ msgstr "Ngày & giờ hoàng đạo"
 msgid "Ngày âm"
 msgstr "Ngày âm"
 
+#. placeholder {0}: overviewLunar.day
+#. placeholder {1}: overviewLunar.month
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Ngày âm {0}/{1}"
+msgstr "Ngày âm {0}/{1}"
+
 #: src/components/PersonFactsCard.tsx
 msgid "Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng."
 msgstr "Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng."
@@ -18971,6 +18975,11 @@ msgstr "Ngày âm lịch của lễ Chạp"
 #: src/components/calendar/ConvertDay.tsx
 msgid "Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100)."
 msgstr "Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100)."
+
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+msgid "Ngày âm, ngày dương"
+msgstr "Ngày âm, ngày dương"
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Ngày bắt đầu"
@@ -21242,13 +21251,10 @@ msgstr "Riêng tư"
 msgid "Rộng (cm)"
 msgstr "Rộng (cm)"
 
+#: src/components/quiz/QuizHomeCard.tsx
 #: src/pages/clan/Quiz.tsx
 msgid "Rủ người nhà"
 msgstr "Rủ người nhà"
-
-#: src/components/quiz/QuizHomeCard.tsx
-msgid "Rủ người nhà cùng chơi"
-msgstr "Rủ người nhà cùng chơi"
 
 #: src/lib/queries/heritage.ts
 msgid "Sắc phong, hoành phi, câu đối, gia phả cũ, kỷ vật quý của họ…"
@@ -26707,6 +26713,7 @@ msgstr "Tuỳ chỉnh trang"
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Tuỳ chỉnh trang chủ"
 msgstr "Tuỳ chỉnh trang chủ"
 
@@ -28251,11 +28258,6 @@ msgstr "Xem năm sinh, năm mất và nguồn nếu có."
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày →"
 msgstr "Xem ngày →"
-
-#: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
-msgid "Xem ngày âm, ngày dương và các dịp trong ngày."
-msgstr "Xem ngày âm, ngày dương và các dịp trong ngày."
 
 #: src/lib/pageGuide.ts
 msgid "Xem ngày giỗ, sinh nhật và các sự kiện của dòng họ."
