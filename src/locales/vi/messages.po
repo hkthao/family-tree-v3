@@ -1613,6 +1613,10 @@ msgstr "AI chỉ làm việc trong dòng họ này, không vượt quá vai trò
 msgid "Ai có thể chơi?"
 msgstr "Ai có thể chơi?"
 
+#: src/pages/Clans.tsx
+msgid "Ai cũng có thể nối nhánh họ mình vào cây chung."
+msgstr "Ai cũng có thể nối nhánh họ mình vào cây chung."
+
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai."
 msgstr "Ai cũng xem được cây. Muốn thêm, sửa hoặc xoá, bạn cần đăng nhập. Khách xem được cả hồ sơ người còn sống mà chủ dòng họ đã chọn công khai."
@@ -4345,6 +4349,10 @@ msgstr "Cách mời"
 #: src/components/McpGuidePanel.tsx
 msgid "Cách này dùng token: bấm nút \"+\" để tạo token và chép lại ngay (chỉ hiện một lần). Ở các bước dưới, {tok} là token đó."
 msgstr "Cách này dùng token: bấm nút \"+\" để tạo token và chép lại ngay (chỉ hiện một lần). Ở các bước dưới, {tok} là token đó."
+
+#: src/pages/Clans.tsx
+msgid "Cách sử dụng trang này."
+msgstr "Cách sử dụng trang này."
 
 #: src/components/QuickAddSheet.tsx
 #: src/pages/clan/AddChild.tsx
@@ -12797,6 +12805,10 @@ msgstr "Gợi ý năm sinh"
 #: src/pages/clan/Inlaws.tsx
 msgid "Gợi ý người bên kia: {0}"
 msgstr "Gợi ý người bên kia: {0}"
+
+#: src/components/ClanQualityTip.tsx
+msgid "Gợi ý thêm người thân, ảnh và thông tin."
+msgstr "Gợi ý thêm người thân, ảnh và thông tin."
 
 #: src/pages/InlawsConfirm.tsx
 msgid "Gợi ý: ai trong dòng họ của bạn?"

@@ -584,11 +584,20 @@ export default function Clans() {
           {tab === "mine" && <ClanQualityTip />}
           {DAI_GIA_PHA_OPEN && (
             <Link to="/dai-gia-pha" className={CLAN_EXTRA_ROW}>
-              <ClanExtraLabel icon={<IconTree />}>{t`Xây Đại gia phả chung`}</ClanExtraLabel>
+              <ClanExtraLabel icon={<IconTree />} description={t`Ai cũng có thể nối nhánh họ mình vào cây chung.`}>
+                {t`Xây Đại gia phả chung`}
+              </ClanExtraLabel>
             </Link>
           )}
           <PageGuide
-            row={{ className: CLAN_EXTRA_ROW, content: <ClanExtraLabel icon={<IconHelp />}>{t`Xem hướng dẫn`}</ClanExtraLabel> }}
+            row={{
+              className: CLAN_EXTRA_ROW,
+              content: (
+                <ClanExtraLabel icon={<IconHelp />} description={t`Cách sử dụng trang này.`}>
+                  {t`Xem hướng dẫn`}
+                </ClanExtraLabel>
+              ),
+            }}
             page="clans"
             tab={tab}
             tabs={[

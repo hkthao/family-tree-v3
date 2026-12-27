@@ -39,6 +39,7 @@ export function ClanQualityTip() {
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={CLAN_EXTRA_ROW}>
         <ClanExtraLabel
           icon={<IconSparkles />}
+          description={t`Gợi ý thêm người thân, ảnh và thông tin.`}
           trailing={<IconChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />}
         >
           {t`Tăng chất lượng gia phả`}
