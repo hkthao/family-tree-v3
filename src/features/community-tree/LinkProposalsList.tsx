@@ -70,7 +70,7 @@ export function LinkProposalsList({
   return (
     <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
       {data.map((p) => (
-        <li key={p.id} className="p-3 transition-colors hover:bg-muted/40">
+        <li key={p.id} className="p-3 transition-colors hover:bg-soft">
           <div className="min-w-0 space-y-1.5">
             <button
               type="button"

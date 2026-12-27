@@ -267,7 +267,7 @@ function MosaicListItem({
     <li>
       <Link
         to={`/clans/${clanId}/mosaics/${mosaic.id}`}
-        className="flex items-start gap-3 p-3 transition-colors hover:bg-muted/40"
+        className="flex items-start gap-3 p-3 transition-colors hover:bg-soft"
       >
         <Preview urls={mosaic.previews} className="h-14 w-14" />
         <div className="min-w-0 flex-1">

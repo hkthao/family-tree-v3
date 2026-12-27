@@ -292,7 +292,7 @@ function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
       >
         {/* Có ảnh bìa mới hiện ảnh — không có thì không đặt ô icon thay. */}
         {room.cover_image_url && (

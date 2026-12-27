@@ -231,7 +231,7 @@ export default function Branches() {
               <button
                 type="button"
                 onClick={() => setPanel({ mode: "view", branch: b })}
-                className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+                className="block w-full p-3 text-left transition-colors hover:bg-soft"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block break-words font-semibold">{b.name}</span>

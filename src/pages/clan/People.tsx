@@ -592,7 +592,7 @@ function PeopleList({
                   clanId={clan.id}
                   cachedVersion={clan.data_version}
                   compact
-                  className="h-8 w-8 border-0 bg-transparent hover:bg-muted"
+                  className="h-8 w-8 border-0 bg-transparent hover:bg-soft"
                 />
                 {toggle}
               </>
@@ -1112,7 +1112,7 @@ function PersonListItem({
   const createdFull = formatDateTime(person.created_at) ?? "";
   const updatedFull = formatDateTime(person.updated_at) ?? "";
   return (
-    <li className="relative transition-colors hover:bg-muted/40">
+    <li className="relative transition-colors hover:bg-soft">
       <div className="flex items-start gap-2">
         {selectable && (
           <label className="pl-3 pt-[26px] cursor-pointer">
@@ -1231,7 +1231,7 @@ function PersonListItem({
               onClick={() => onInvite!(person)}
               aria-label={t`Mời người thân góp thông tin về ${person.full_name}`}
               title={t`Mời góp thông tin — còn thiếu: ${missing.join(", ")}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-primary hover:bg-muted"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-primary hover:bg-card hover:shadow-sm"
             >
               <IconSend className="h-4 w-4" />
             </button>
@@ -1241,7 +1241,7 @@ function PersonListItem({
               to={`/clans/${clanId}/people?view=relations&p=${person.id}`}
               aria-label={t`Tra cứu quan hệ của ${person.full_name}`}
               title={t`Tra cứu quan hệ`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
             >
               <IconTree className="h-4 w-4" />
             </Link>
@@ -1251,7 +1251,7 @@ function PersonListItem({
               to={`/clans/${clanId}/people?view=ladder&p=${person.id}`}
               aria-label={t`Quan hệ và dòng dõi của ${person.full_name}`}
               title={t`Quan hệ và dòng dõi`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
             >
               <IconLayers className="h-4 w-4" />
             </Link>
@@ -1270,7 +1270,7 @@ function PersonListItem({
                 generation: person.generation,
                 photo_path: person.photo_path,
               }}
-              className="h-8 w-8 p-0 text-muted-foreground hover:bg-muted hover:text-primary"
+              className="h-8 w-8 p-0 text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
             />
           )}
           {canCopy && (
@@ -1280,7 +1280,7 @@ function PersonListItem({
               panelParams={{ pfrom: person.id }}
               aria-label={t`Sao chép ${person.full_name}`}
               title={t`Sao chép thành người mới`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-primary"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
             >
               <IconCopy className="h-4 w-4" />
             </PanelLink>

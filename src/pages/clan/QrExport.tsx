@@ -382,7 +382,7 @@ function PersonRow({
     <li>
       <label
         className={`flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-colors ${
-          checked ? "bg-primary/5" : "hover:bg-muted/30"
+          checked ? "bg-primary/5" : "hover:bg-soft"
         }`}
       >
         <CheckControl

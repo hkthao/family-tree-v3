@@ -78,7 +78,7 @@ export function FeedRow({
     </>
   );
   const cls =
-    "flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-muted/40 sm:p-4";
+    "flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft sm:p-4";
   return (
     <li className={muted ? "opacity-80" : ""}>
       {to ? (

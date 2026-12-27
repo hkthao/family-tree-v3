@@ -163,7 +163,7 @@ export function SectionCard({
           aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
           aria-expanded={open}
           aria-describedby={!open ? descriptionId : undefined}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-soft"
         >
           {toggleStyle === "window" ? (
             <span aria-hidden="true">{open ? "–" : "□"}</span>

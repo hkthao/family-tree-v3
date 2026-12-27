@@ -135,7 +135,7 @@ function GroupMenu({
               role="menuitem"
               to={sitePagePath(base, p)}
               className={cn(
-                "flex min-h-11 items-center px-4 text-base hover:bg-muted",
+                "flex min-h-11 items-center px-4 text-base hover:bg-soft",
                 isActive(p) && "bg-primary/10 font-semibold",
               )}
             >

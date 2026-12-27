@@ -386,7 +386,7 @@ export default function SitePerson() {
               <div className="text-xs font-semibold uppercase tracking-wider text-accent">{t`Ngày giỗ sắp tới`}</div>
               <div className="clan-name my-1.5 text-2xl font-bold">{anniv || upcoming.date}</div>
               <div className="text-sm text-muted-foreground">{upcoming.daysUntil === 0 ? t`Hôm nay` : t`Còn ${upcoming.daysUntil} ngày`} · {upcoming.date.split("-").reverse().join("/")}</div>
-              <Link to={sitePagePath(base, "events")} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border bg-background px-3.5 text-sm font-semibold text-foreground hover:bg-muted">
+              <Link to={sitePagePath(base, "events")} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border bg-background px-3.5 text-sm font-semibold text-foreground hover:bg-soft">
                 <IconCalendar className="h-4 w-4" />
                 {t`Xem lịch giỗ`}
               </Link>

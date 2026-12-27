@@ -259,7 +259,7 @@ function ContributionRowItem({
     <li>
       <Link
         to={`/clans/${clanId}/contributions/${c.id}`}
-        className="block p-3 transition-colors hover:bg-muted/40"
+        className="block p-3 transition-colors hover:bg-soft"
       >
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 break-words font-medium">{submitterDisplay}</p>

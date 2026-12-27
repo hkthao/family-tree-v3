@@ -68,7 +68,7 @@ export function EventDetailDialog({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
           >
             <IconX className="h-4 w-4" />
           </button>

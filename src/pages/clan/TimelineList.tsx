@@ -234,7 +234,7 @@ export default function TimelineList() {
             {paging.paged.map((i) => (
               <li
                 key={i.key}
-                className="relative transition-colors hover:bg-muted/40"
+                className="relative transition-colors hover:bg-soft"
               >
                 <Link to={href(i)} className="flex items-start gap-3 p-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">

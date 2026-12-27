@@ -85,7 +85,7 @@ export function ContributorPanel({
                   <li key={r.id}>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between gap-2 p-3 text-left text-sm hover:bg-muted/40"
+                      className="flex w-full items-center justify-between gap-2 p-3 text-left text-sm hover:bg-soft"
                       onClick={() => onOpenPerson(r.id)}
                     >
                       <span className="truncate font-medium">{r.name}</span>

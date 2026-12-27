@@ -61,7 +61,7 @@ export function HelpButton() {
         onClick={() => setOpen(true)}
         aria-label={t`Hướng dẫn cho trang này`}
         title={t`Hướng dẫn`}
-        className="h-10 w-10 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="h-10 w-10 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
       >
         <IconHelp className="h-5 w-5" />
       </button>
@@ -99,7 +99,7 @@ export function HelpButton() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t`Đóng`}
-            className="h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-muted shrink-0"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-soft shrink-0"
           >
             <IconX className="h-5 w-5" />
           </button>

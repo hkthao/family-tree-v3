@@ -536,7 +536,7 @@ export default function RestingPlaceForm({
                     <li key={p.id}>
                       <button
                         type="button"
-                        className="w-full text-left px-2 py-2 flex items-center gap-2 hover:bg-muted/50"
+                        className="w-full text-left px-2 py-2 flex items-center gap-2 hover:bg-soft"
                         onClick={() => {
                           setOccupants((prev) => [
                             ...prev,

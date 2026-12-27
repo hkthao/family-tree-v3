@@ -296,7 +296,7 @@ function EpisodeRowItem({
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
       >
         {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người
             dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có

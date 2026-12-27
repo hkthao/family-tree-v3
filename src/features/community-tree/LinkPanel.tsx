@@ -124,7 +124,7 @@ export function LinkPanel({
                 <li key={i.id}>
                   <button
                     type="button"
-                    className="w-full p-3 text-left text-sm hover:bg-muted/40"
+                    className="w-full p-3 text-left text-sm hover:bg-soft"
                     onClick={() => setPicked(i)}
                   >
                     <span className="block font-medium">{i.full_name}</span>

@@ -100,7 +100,7 @@ const CardHeader = React.forwardRef<
           aria-expanded={ctx!.open}
           aria-label={ctx!.open ? t`Thu gọn` : t`Mở rộng`}
           aria-describedby={closed && collapsedDescription ? descriptionId : undefined}
-          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
         >
           <svg
             width="16"

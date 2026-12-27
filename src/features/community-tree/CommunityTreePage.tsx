@@ -502,7 +502,7 @@ export default function CommunityTreePage() {
               onClick={() => go({ p: null })}
               aria-label={t`Bỏ chọn người đang xem`}
               title={t`Bỏ chọn`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
             >
               <IconX className="h-4 w-4" />
             </button>
@@ -512,7 +512,7 @@ export default function CommunityTreePage() {
             onClick={refresh}
             aria-label={t`Làm mới`}
             title={t`Làm mới`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
           >
             <IconRefresh className="h-4 w-4" />
           </button>

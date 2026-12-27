@@ -217,7 +217,7 @@ export function ThemesAdminTab() {
               <button
                 type="button"
                 onClick={() => setPanel({ mode: "default" })}
-                className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+                className="block w-full p-3 text-left transition-colors hover:bg-soft"
               >
                 <p className="truncate font-medium">{t`Mặc định`}</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">
@@ -239,7 +239,7 @@ export function ThemesAdminTab() {
                 <button
                   type="button"
                   onClick={() => setPanel({ mode: "view", id: r.id })}
-                  className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+                  className="block w-full p-3 text-left transition-colors hover:bg-soft"
                 >
                   <p className="truncate font-medium">{r.name}</p>
                   <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">

@@ -325,7 +325,7 @@ export default function TetCardList() {
             return (
               <li
                 key={r.id}
-                className="transition-colors hover:bg-muted/40 sm:flex sm:items-center"
+                className="transition-colors hover:bg-soft sm:flex sm:items-center"
               >
                 {khoe ? (
                   <div className="flex min-w-0 flex-1 items-start gap-3 p-3">

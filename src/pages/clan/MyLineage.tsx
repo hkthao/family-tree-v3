@@ -177,7 +177,7 @@ function ChoosePersonView({
                   type="button"
                   onClick={() => setSelfM.mutate(p.id)}
                   disabled={setSelfM.isPending}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-muted/40 disabled:opacity-50"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-soft disabled:opacity-50"
                 >
                   <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
                   <div className="min-w-0 flex-1 text-left">
@@ -619,7 +619,7 @@ function LineageView({
                       className={`px-2.5 h-7 text-xs ${
                         current === "paternal"
                           ? "bg-primary text-primary-foreground"
-                          : "hover:bg-muted/50"
+                          : "hover:bg-soft"
                       }`}
                     >
                       {t`Bên nội`}
@@ -636,7 +636,7 @@ function LineageView({
                       className={`px-2.5 h-7 text-xs border-l ${
                         current === "maternal"
                           ? "bg-primary text-primary-foreground"
-                          : "hover:bg-muted/50"
+                          : "hover:bg-soft"
                       }`}
                     >
                       {t`Bên ngoại`}

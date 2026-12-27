@@ -77,7 +77,7 @@ function PersonPickField({
                   type="button"
                   aria-label={t`Bỏ chọn ${p?.full_name ?? ""}`}
                   onClick={() => onChange(selected.filter((x) => x !== id))}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-soft"
                 >
                   <IconX className="h-3.5 w-3.5" />
                 </button>

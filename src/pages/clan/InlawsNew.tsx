@@ -335,7 +335,7 @@ function PickLocalPersonStep({
               <button
                 type="button"
                 onClick={() => onPick(p)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-muted/40"
+                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
               >
                 <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
                 <div className="min-w-0 flex-1">
@@ -572,7 +572,7 @@ function PickPeerClanStep({
               <button
                 type="button"
                 onClick={() => onPick(c)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-muted/40"
+                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
               >
                 <IconBuildings className="h-5 w-5 text-primary shrink-0" />
                 <div className="min-w-0 flex-1">
@@ -658,7 +658,7 @@ function PickPeerPersonStep({
               <button
                 type="button"
                 onClick={() => onPick(p)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-muted/40"
+                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
               >
                 <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
                 <div className="min-w-0 flex-1">

@@ -43,7 +43,7 @@ export function HelpVideoButton({
           onClick={() => setOpen(true)}
           aria-label={`${label}: ${tutorial.title}`}
           title={`${label}: ${tutorial.title}`}
-          className="h-9 w-9 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground shrink-0"
+          className="h-9 w-9 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground shrink-0"
         >
           <IconHelp className="h-5 w-5" />
         </button>
@@ -121,7 +121,7 @@ export function VideoModal({
             ref={closeButton}
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="shrink-0 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-muted"
+            className="shrink-0 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-soft"
           >
             <IconX className="h-5 w-5" />
           </button>

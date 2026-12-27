@@ -214,7 +214,7 @@ export default function RestingPlaces() {
                   to={`/clans/${clan.id}/graves/${p.id}`}
                   panel="grave-view"
                   panelParams={{ pid: p.id }}
-                  className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-muted/40"
+                  className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-soft"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-2 break-words font-medium">

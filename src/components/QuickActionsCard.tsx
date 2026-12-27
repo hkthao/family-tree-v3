@@ -59,7 +59,7 @@ export function useQuickEntries(
 }
 
 const TILE =
-  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-muted";
+  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-soft";
 
 /** Một ô của lưới (liên kết). `tone="muted"`: ô lối tắt "Tất cả tính năng", viền nét đứt. */
 export function ActionTile({

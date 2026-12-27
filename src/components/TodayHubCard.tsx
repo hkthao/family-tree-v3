@@ -231,7 +231,7 @@ export function TodayHubCard({
           <Button size="icon-sm"
             type="button"
             variant="ghost"
-            className="text-muted-foreground hover:bg-muted"
+            className="text-muted-foreground hover:bg-soft"
             onClick={toggleCollapsed}
             aria-label={collapsed ? t`Mở rộng lịch` : t`Thu gọn lịch`}
             aria-expanded={!collapsed}
@@ -254,7 +254,7 @@ export function TodayHubCard({
           aria-expanded={false}
           aria-labelledby={dateLabelId}
           aria-describedby={descriptionId}
-          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/30"
+          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-soft"
         >
           <span className="min-w-0">
             <span id={dateLabelId}>
@@ -500,7 +500,7 @@ export function TodayHubCard({
           {/* Lối vào trang lịch — mở đúng NGÀY ĐANG XEM trên lịch tháng. */}
           <Link
             to={`/clans/${clanId}/xem-ngay?date=${iso}`}
-            className="group flex items-center justify-between gap-2 border-t bg-muted/20 px-4 py-3 hover:bg-muted/40"
+            className="group flex items-center justify-between gap-2 border-t bg-muted/20 px-4 py-3 hover:bg-soft"
           >
             <span className="flex items-center gap-2 text-sm font-medium">
               <IconSparkles className="h-4 w-4 text-primary" />

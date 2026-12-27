@@ -22,7 +22,7 @@ export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
   );
 }
 
-export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start text-[15px] leading-[1.4] hover:bg-muted/45`;
+export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start text-[15px] leading-[1.4] hover:bg-soft`;
 
 export function SideColumnRowContent({ icon, children, subtitle, subtitleId, expanded }: {
   icon: ReactNode;

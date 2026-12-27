@@ -708,7 +708,7 @@ function Inner({
                   aria-pressed={icon === k}
                   onClick={() => setIcon(k)}
                   className={`flex flex-col items-center gap-1 rounded-lg border p-2 text-sm transition-colors ${
-                    icon === k ? "border-primary bg-primary/10 text-primary" : "hover:bg-muted/50"
+                    icon === k ? "border-primary bg-primary/10 text-primary" : "hover:bg-soft"
                   }`}
                 >
                   <TimelineIcon name={k} className="h-8 w-8" />

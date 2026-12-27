@@ -508,7 +508,7 @@ export default function KhoeCardEditor({
                                 setPickedMemberId(m.id);
                                 setMemberSearch("");
                               }}
-                              className="w-full px-3 py-2 text-left text-sm hover:bg-muted/50"
+                              className="w-full px-3 py-2 text-left text-sm hover:bg-soft"
                             >
                               {m.full_name}
                               {!m.photo_path && (

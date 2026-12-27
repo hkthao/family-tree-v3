@@ -65,7 +65,7 @@ export function ModQueueList({
               <button
                 type="button"
                 onClick={() => onPick(p)}
-                className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+                className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
               >
                 <PersonAvatar gender={p.gender} size={44} />
                 <span className="min-w-0 flex-1 space-y-0.5">

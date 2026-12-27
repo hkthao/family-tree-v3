@@ -291,7 +291,7 @@ export function SidePanel({
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full bg-card text-muted-foreground hover:bg-soft hover:text-foreground"
           >
             <IconX className="size-[22px]" />
           </button>

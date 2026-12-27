@@ -305,7 +305,7 @@ export function ContributeDialog({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="absolute right-3 top-3 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground"
+            className="absolute right-3 top-3 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
           >
             <IconX className="h-5 w-5" />
           </button>
@@ -461,7 +461,7 @@ export function ContributeDialog({
                           className={`px-3 h-9 ${
                             addAs === "child"
                               ? "bg-primary text-primary-foreground"
-                              : "hover:bg-muted/50"
+                              : "hover:bg-soft"
                           }`}
                         >
                           {t`Là con của ${focalPerson.full_name}`}
@@ -473,7 +473,7 @@ export function ContributeDialog({
                           className={`px-3 h-9 border-l ${
                             addAs === "spouse"
                               ? "bg-primary text-primary-foreground"
-                              : "hover:bg-muted/50"
+                              : "hover:bg-soft"
                           }`}
                         >
                           {t`Là vợ / chồng`}
@@ -638,7 +638,7 @@ function ModeTab({
       onClick={onClick}
       aria-pressed={active}
       className={`px-3 h-9 border-l first:border-l-0 ${
-        active ? "bg-primary text-primary-foreground" : "hover:bg-muted/50"
+        active ? "bg-primary text-primary-foreground" : "hover:bg-soft"
       }`}
     >
       {label}

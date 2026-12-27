@@ -92,7 +92,7 @@ export function AlmanacDisplayToggles({
             className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
               on
                 ? "border-primary bg-primary text-primary-foreground"
-                : "bg-card text-muted-foreground hover:bg-muted/50"
+                : "bg-card text-muted-foreground hover:bg-soft"
             }`}
           >
             {on ? "✓ " : ""}

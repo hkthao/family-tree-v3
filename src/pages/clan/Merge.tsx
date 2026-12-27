@@ -387,7 +387,7 @@ function PersonPicker({
                     <button
                       type="button"
                       onClick={() => onSelect(p.id)}
-                      className="w-full text-left px-3 py-2 hover:bg-muted/40"
+                      className="w-full text-left px-3 py-2 hover:bg-soft"
                     >
                       <p className="font-medium truncate">{p.full_name}</p>
                       <p className="text-xs text-muted-foreground">

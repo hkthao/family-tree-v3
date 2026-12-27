@@ -608,7 +608,7 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+        className="flex w-full gap-3 p-3 text-left transition-colors hover:bg-soft"
       >
         {/* Không ô icon bên trái (cho gọn) — chỉ ảnh nhỏ khi đóng góp là ảnh. */}
         {m.kind === "photo" && m.media_url && !imgFailed && (

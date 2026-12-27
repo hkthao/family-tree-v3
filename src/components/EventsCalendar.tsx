@@ -226,7 +226,7 @@ export function EventsCalendar({
                   isToday
                     ? "bg-primary/10"
                     : isThisMonth
-                      ? "bg-card hover:bg-muted/40"
+                      ? "bg-card hover:bg-soft"
                       : "bg-muted/30"
                 } ${isSelected ? "z-10 outline outline-2 -outline-offset-2 outline-primary" : ""} ${isThisMonth ? "" : "opacity-50"}`}
               >

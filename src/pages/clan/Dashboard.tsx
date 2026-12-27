@@ -417,7 +417,7 @@ export default function Dashboard() {
                 clanId={clan.id}
                 cachedVersion={clan.data_version}
                 compact
-                className="size-10 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted lg:size-9"
+                className="size-10 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft lg:size-9"
               />
             }
           />
@@ -778,7 +778,7 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
 
 // Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
-  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-2 py-1.5 text-center text-[13px] leading-tight transition-colors hover:bg-muted/40 lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
+  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-2 py-1.5 text-center text-[13px] leading-tight transition-colors hover:bg-soft lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;
@@ -898,7 +898,7 @@ function ResourceTiles({
             key={item.to}
             to={item.to}
             className={cn(
-              "flex flex-col items-center rounded-md border bg-muted/20 px-2 py-2.5 text-center transition-colors hover:border-primary hover:bg-muted/40",
+              "flex flex-col items-center rounded-md border bg-muted/20 px-2 py-2.5 text-center transition-colors hover:border-primary hover:bg-soft",
               item.value === 0 && "border-dashed bg-transparent",
             )}
           >

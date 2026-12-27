@@ -192,7 +192,7 @@ export default function TimelineDetail() {
           rightSlot={
             <button
               type="button"
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${showOpts ? "text-primary" : "text-muted-foreground"}`}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
               onClick={() => setShowOpts((v) => !v)}
               aria-haspopup="dialog"
               aria-expanded={showOpts}

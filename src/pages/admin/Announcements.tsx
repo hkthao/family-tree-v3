@@ -282,7 +282,7 @@ function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => voi
       <button
         type="button"
         onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+        className="block w-full p-3 text-left transition-colors hover:bg-soft"
       >
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{row.title}</p>

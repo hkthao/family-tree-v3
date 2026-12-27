@@ -65,7 +65,7 @@ export function NextStepCard({
           track("next_step_click", { id: step.id, kind: step.kind });
           if (step.kind === "discover") snooze(clanId, step.id, 365);
         }}
-        className={sideColumn ? `${SIDE_COLUMN_LINK} min-w-0 flex-1 !pr-0` : "flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 hover:bg-muted/45 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"}
+        className={sideColumn ? `${SIDE_COLUMN_LINK} min-w-0 flex-1 !pr-0` : "flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"}
       >
         <span className={sideColumn ? "mt-0.5 shrink-0 text-primary [&>svg]:size-5" : "overview-row-icon"} aria-hidden="true"><IconSparkles /></span>
         <span className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ export function NextStepCard({
           snooze(clanId, step.id);
           setTick((n) => n + 1);
         }}
-        className={sideColumn ? "size-[46px] shrink-0 rounded-none text-muted-foreground hover:bg-muted/45 focus-visible:-outline-offset-2" : "absolute right-0 top-0 size-11 rounded-none rounded-bl-[14px] text-muted-foreground hover:bg-muted/45 hover:text-foreground focus-visible:-outline-offset-2"}
+        className={sideColumn ? "size-[46px] shrink-0 rounded-none text-muted-foreground hover:bg-soft focus-visible:-outline-offset-2" : "absolute right-0 top-0 size-11 rounded-none rounded-bl-[14px] text-muted-foreground hover:bg-soft hover:text-foreground focus-visible:-outline-offset-2"}
       >
         <IconX className="h-4 w-4" />
       </Button>

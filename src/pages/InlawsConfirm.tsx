@@ -416,7 +416,7 @@ function PickPerson({
               <button
                 type="button"
                 onClick={() => onPick(p)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-muted/40"
+                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
               >
                 <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
                 <div className="min-w-0 flex-1">

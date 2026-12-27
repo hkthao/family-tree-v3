@@ -75,7 +75,7 @@ export function BirthOrderPicker({
               className={`h-10 min-w-10 px-3 rounded-md border text-sm transition-colors ${
                 active
                   ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card hover:bg-muted/50"
+                  : "bg-card hover:bg-soft"
               }`}
             >
               {k === 1 ? t`Con cả` : k}
@@ -94,7 +94,7 @@ export function BirthOrderPicker({
           className={`h-10 px-3 rounded-md border text-sm transition-colors ${
             otherOpen || isOther
               ? "bg-primary text-primary-foreground border-primary"
-              : "bg-card hover:bg-muted/50"
+              : "bg-card hover:bg-soft"
           }`}
         >
           {t`Khác…`}

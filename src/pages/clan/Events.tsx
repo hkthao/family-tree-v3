@@ -280,7 +280,7 @@ export default function Events() {
                   clanId={clan.id}
                   cachedVersion={clan.data_version}
                   compact
-                  className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
+                  className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft"
                 />
                 {toggle}
               </>

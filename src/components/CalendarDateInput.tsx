@@ -331,7 +331,7 @@ function CanChiChip({
             className={`min-h-10 min-w-[4.5rem] rounded-lg border px-3 text-base ${
               y === pickedYear
                 ? "border-primary bg-primary font-semibold text-primary-foreground"
-                : "bg-card hover:bg-muted/50"
+                : "bg-card hover:bg-soft"
             }`}
           >
             {y}

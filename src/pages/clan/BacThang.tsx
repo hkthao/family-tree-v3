@@ -364,7 +364,7 @@ export function LadderView({
             rightSlot={
               <button
                 type="button"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-soft ${optionsOpen ? "text-primary" : "text-muted-foreground"}`}
                 onClick={() => setOptionsOpen(true)}
                 aria-haspopup="dialog"
                 aria-expanded={optionsOpen}
@@ -922,7 +922,7 @@ function LadderGuide() {
         <button
           type="button"
           onClick={() => set(false)}
-          className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-soft hover:text-foreground"
           aria-label={t`Ẩn hướng dẫn`}
           title={t`Ẩn hướng dẫn`}
         >

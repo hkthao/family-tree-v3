@@ -49,7 +49,7 @@ export function ClanPostCard({
 
   return (
     <article
-      className={`relative h-full overflow-hidden rounded-lg border bg-card shadow-sm transition-colors hover:bg-muted/30 ${
+      className={`relative h-full overflow-hidden rounded-lg border bg-card shadow-sm transition-colors hover:bg-soft ${
         isHidden ? "opacity-60" : ""
       }`}
     >

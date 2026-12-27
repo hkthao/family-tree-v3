@@ -439,7 +439,7 @@ function MemberRow({
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
       >
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">

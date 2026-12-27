@@ -86,7 +86,7 @@ export default function AdminHub() {
                 <li key={s.slug}>
                   <Link
                     to={adminPath(s.slug)}
-                    className="flex h-full min-h-[124px] flex-col gap-2 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/50"
+                    className="flex h-full min-h-[124px] flex-col gap-2 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-soft"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       {s.icon}

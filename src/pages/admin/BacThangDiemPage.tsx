@@ -206,7 +206,7 @@ function BackgroundList() {
                   to={`?${href}`}
                   panel="ladder-bg-view"
                   panelParams={{ pid: row.id }}
-                  className="block min-w-0 p-3 hover:bg-muted/40"
+                  className="block min-w-0 p-3 hover:bg-soft"
                 >
                   <div className="flex items-center gap-3">
                     {row.image_doc ? (

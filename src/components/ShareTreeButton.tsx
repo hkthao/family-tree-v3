@@ -311,7 +311,7 @@ function ShareTargetButton({
     <button
       type="button"
       onClick={onClick}
-      className="h-10 rounded-md border border-input bg-background hover:bg-muted text-sm font-medium"
+      className="h-10 rounded-md border border-input bg-background hover:bg-soft text-sm font-medium"
     >
       {label}
     </button>

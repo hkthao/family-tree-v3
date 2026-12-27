@@ -44,7 +44,7 @@ export function DescentClaimList({ claims, treePath, onOpen }: {
         {claims.map((claim) => (
           <li key={claim.clan_id}>
             <Link to={treePath + descentProfilePath(claim.clan_id)} onClick={onOpen}
-              className="flex min-h-12 items-center gap-2 px-4 py-2 hover:bg-muted/40">
+              className="flex min-h-12 items-center gap-2 px-4 py-2 hover:bg-soft">
               <IconBuildings className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 break-words">
                 <span className="block font-medium">{claim.clan_name}</span>

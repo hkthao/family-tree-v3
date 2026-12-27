@@ -120,7 +120,7 @@ export default function DanhMucDiaGioiPage() {
                   className={`min-h-[44px] flex-1 rounded-md border px-3 text-sm ${
                     tab === value
                       ? "border-primary bg-primary/5 font-medium"
-                      : "hover:bg-muted/40"
+                      : "hover:bg-soft"
                   }`}
                 >
                   {label}
@@ -227,7 +227,7 @@ function DivisionRow({
       <button
         type="button"
         onClick={onClick}
-        className="flex min-w-0 flex-1 items-start p-3 text-left transition-colors hover:bg-muted/40"
+        className="flex min-w-0 flex-1 items-start p-3 text-left transition-colors hover:bg-soft"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{title}</span>

@@ -351,7 +351,7 @@ function FeedbackRowItem({
       <button
         type="button"
         onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-muted/40"
+        className="block w-full p-3 text-left transition-colors hover:bg-soft"
       >
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 whitespace-pre-wrap break-words font-semibold">

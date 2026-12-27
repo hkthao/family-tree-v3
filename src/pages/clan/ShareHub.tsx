@@ -827,7 +827,7 @@ function CreateForm({
                   <li key={o.id}>
                     <button
                       type="button"
-                      className="min-h-11 w-full px-3 text-left text-sm hover:bg-muted/50"
+                      className="min-h-11 w-full px-3 text-left text-sm hover:bg-soft"
                       onClick={() => setTarget(o)}
                     >
                       {o.label}

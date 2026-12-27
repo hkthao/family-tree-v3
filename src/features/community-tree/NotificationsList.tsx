@@ -91,7 +91,7 @@ export function NotificationsList({
               type="button"
               disabled={!n.person_id}
               onClick={() => n.person_id && onOpenPerson(n.person_id)}
-              className={`flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-muted/40 ${
+              className={`flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft ${
                 n.read ? "" : "bg-primary/5"
               }`}
             >

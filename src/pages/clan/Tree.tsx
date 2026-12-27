@@ -1846,11 +1846,11 @@ export default function Tree() {
                       clanId={clan.id}
                       cachedVersion={clan.data_version}
                       compact
-                      className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-muted"
+                      className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft"
                     />
                     <button
                       type="button"
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-muted ${showOpts ? "text-primary" : "text-muted-foreground"}`}
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
                       onClick={() => setShowOpts((v) => !v)}
                       aria-haspopup="dialog"
                       aria-expanded={showOpts}
@@ -2233,7 +2233,7 @@ export default function Tree() {
                                       setExportMenuOpen(false);
                                       exportTreeImage();
                                     }}
-                                    className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-muted"
+                                    className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-soft"
                                   >
                                     <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                                     <span className="min-w-0">
@@ -2252,7 +2252,7 @@ export default function Tree() {
                                       setExportMenuOpen(false);
                                       exportTreeSvg();
                                     }}
-                                    className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-muted"
+                                    className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-soft"
                                   >
                                     <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                                     <span className="min-w-0">
@@ -2551,7 +2551,7 @@ function InlawBadgeDialog({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
           >
             ✕
           </button>

@@ -351,7 +351,7 @@ export function TreeFolderView({
                           <>
                             <button
                               type="button"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
                               onClick={() => bump("expand")}
                               aria-label={t`Mở rộng tất cả`}
                               title={t`Mở rộng tất cả (tới ${EXPAND_ALL_DEPTH} đời; sâu hơn thì bấm mũi tên từng người)`}
@@ -360,7 +360,7 @@ export function TreeFolderView({
                             </button>
                             <button
                               type="button"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
                               onClick={() => bump("collapse")}
                               aria-label={t`Thu gọn tất cả`}
                               title={t`Thu gọn tất cả`}
@@ -372,7 +372,7 @@ export function TreeFolderView({
                       {onOptions && (
                         <button
                           type="button"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
                           onClick={onOptions}
                           aria-haspopup="dialog"
                           aria-label={t`Tuỳ chọn`}
@@ -720,7 +720,7 @@ function PersonNode({
               onClick={() => focusCtx.onFocus!(person)}
               aria-label={t`Xem riêng nhánh ${person.name}`}
               title={t`Xem riêng nhánh này trở xuống`}
-              className="mt-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="mt-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
             >
               <IconTree className="h-4 w-4" />
             </button>
@@ -889,7 +889,7 @@ function UnlinkedSection({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex min-h-[44px] w-full items-center gap-2 rounded-md px-1 text-sm hover:bg-muted/50"
+        className="flex min-h-[44px] w-full items-center gap-2 rounded-md px-1 text-sm hover:bg-soft"
       >
         <IconChevronDown
           className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${

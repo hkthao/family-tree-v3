@@ -183,7 +183,7 @@ function EpisodeCard({
       <button
         type="button"
         onClick={onOpen}
-        className="group flex w-full items-center gap-3 p-3 text-left hover:bg-muted/40"
+        className="group flex w-full items-center gap-3 p-3 text-left hover:bg-soft"
       >
         <span className="relative shrink-0">
           <PodcastThumb

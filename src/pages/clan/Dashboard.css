@@ -190,7 +190,7 @@ main.container.app-frame:has(> .clan-overview) {
   .clan-overview [data-section-card] > header:has(button:hover),
     :is(button, a, summary).overview-row:hover,
   a.overview-event:hover {
-    background: hsl(var(--muted) / .45);
+    background: var(--soft);
   }
 
   .clan-overview [data-section-card] > header:has(button:hover) > button {
@@ -283,7 +283,7 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 }
 @media (hover: hover) {
   [data-filter-presentation="drawer"] .overview-choice:has(input:enabled):hover {
-    background: hsl(var(--muted) / .45);
+    background: var(--soft);
   }
 }
 [data-filter-presentation="drawer"] .overview-choice:has(input:focus-visible) {
@@ -370,7 +370,7 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 
 @media (hover: hover) {
   .overview-group > div > div:first-child > button:hover {
-    background: hsl(var(--muted) / .45);
+    background: var(--soft);
   }
   .overview-completion:hover .overview-cta { background: hsl(var(--primary) / .9); }
 }

@@ -355,7 +355,7 @@ function RelationCard({
     <button
       type="button"
       onClick={onClick}
-      className="w-full flex items-center gap-3 rounded-xl border bg-card shadow-sm px-4 py-3 text-left hover:bg-muted/40 transition-colors"
+      className="w-full flex items-center gap-3 rounded-xl border bg-card shadow-sm px-4 py-3 text-left hover:bg-soft transition-colors"
     >
       <div className="h-10 w-10 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
         {icon}
@@ -400,7 +400,7 @@ function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-md border text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+      className="shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-md border text-muted-foreground hover:bg-soft disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
     >
       {children}
     </button>

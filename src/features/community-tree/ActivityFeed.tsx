@@ -179,7 +179,7 @@ export function ActivityFeed({
             // Không có hình để hiện → không có ô icon / ảnh đầu dòng (cùng khung, cùng khoảng đệm với Danh bạ).
             <li
               key={`${i.kind}-${i.id}`}
-              className="p-3 transition-colors hover:bg-muted/40"
+              className="p-3 transition-colors hover:bg-soft"
             >
               <div className="min-w-0 space-y-1">
                 <p className="text-sm">

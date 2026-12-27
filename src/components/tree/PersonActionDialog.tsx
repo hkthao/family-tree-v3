@@ -71,7 +71,7 @@ export function PersonActionDialog({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
           >
             <IconX className="h-5 w-5" />
           </button>
@@ -85,7 +85,7 @@ export function PersonActionDialog({
                   onClose();
                   a.onSelect();
                 }}
-                className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
+                className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-soft focus-visible:bg-muted/60 focus-visible:outline-none"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary [&>svg]:h-5 [&>svg]:w-5">
                   {a.icon}

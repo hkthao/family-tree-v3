@@ -133,7 +133,7 @@ export function ConfigTab() {
               {publicClans.map((c) => (
                 <label
                   key={c.id}
-                  className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-muted/50"
+                  className="flex h-12 cursor-pointer items-center gap-3 px-3 hover:bg-soft"
                 >
                   <CheckControl
                     type="checkbox"

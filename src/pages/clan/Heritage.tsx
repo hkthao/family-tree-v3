@@ -170,7 +170,7 @@ export default function Heritage() {
                   className={`min-h-[44px] flex-1 rounded-md border px-3 text-sm ${
                     tab === value
                       ? "border-primary bg-primary/5 font-medium"
-                      : "hover:bg-muted/40"
+                      : "hover:bg-soft"
                   }`}
                 >
                   {label}
@@ -252,7 +252,7 @@ export default function Heritage() {
                       to={`/clans/${clan.id}/heritage/${i.id}`}
                       panel="heritage-view"
                       panelParams={{ pid: i.id }}
-                      className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-muted/40"
+                      className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-soft"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 break-words font-medium">{i.title}</p>

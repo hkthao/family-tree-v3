@@ -162,7 +162,7 @@ function FilterChip({
       className={`px-3 h-9 rounded-md border text-sm transition-colors ${
         active
           ? "bg-primary text-primary-foreground border-primary"
-          : "hover:bg-muted/40"
+          : "hover:bg-soft"
       }`}
     >
       {children}
@@ -184,7 +184,7 @@ function VideoCard({
     <button
       type="button"
       onClick={onPlay}
-      className="group flex flex-col h-full w-full text-left rounded-xl border bg-card shadow-sm hover:bg-muted/30 overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex flex-col h-full w-full text-left rounded-xl border bg-card shadow-sm hover:bg-soft overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative aspect-video bg-muted overflow-hidden shrink-0">
         <img

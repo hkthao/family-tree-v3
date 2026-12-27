@@ -114,7 +114,7 @@ export function FormGroup({
   return (
     <details open={defaultOpen} className={`group ${card}`}>
       <summary
-        className={`${headCls} cursor-pointer list-none ${grouped ? "hover:bg-primary/5 focus-visible:bg-primary/10 focus-visible:outline-none forced-colors:focus-visible:outline forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2" : "hover:bg-muted/60"} ${grouped ? "" : "group-open:border-b"} [&::-webkit-details-marker]:hidden`}
+        className={`${headCls} cursor-pointer list-none ${grouped ? "hover:bg-primary/5 focus-visible:bg-primary/10 focus-visible:outline-none forced-colors:focus-visible:outline forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2" : "hover:bg-soft"} ${grouped ? "" : "group-open:border-b"} [&::-webkit-details-marker]:hidden`}
       >
         {head}
         {/* Cùng kiểu nút chevron đơn của CardHeader thu gọn được (ui/card.tsx). */}

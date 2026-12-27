@@ -229,7 +229,7 @@ export function DatePicker({
                     "h-[36px] rounded-full text-[16px]",
                     selected
                       ? "bg-primary font-bold text-primary-foreground"
-                      : "hover:bg-muted",
+                      : "hover:bg-soft",
                     !selected && c.outside && "text-muted-foreground/50",
                     isToday && !selected && "ring-1 ring-primary",
                     !ok && "cursor-not-allowed opacity-30 hover:bg-transparent",

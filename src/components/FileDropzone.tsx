@@ -102,7 +102,7 @@ export function FileDropzone({
         <button
           type="button"
           className={cn(
-            "flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-background p-4 text-center transition-colors hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-background p-4 text-center transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50",
             dragging && !disabled && "border-primary bg-accent",
           )}
           disabled={disabled}

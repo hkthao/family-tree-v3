@@ -173,7 +173,7 @@ export function AppDrawer({ open, onClose }: Props) {
                 type="button"
                 onClick={() => setMenuQuery("")}
                 aria-label={t`Xoá từ khoá`}
-                className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted"
+                className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-soft"
               >
                 <IconX className="h-4 w-4" />
               </button>

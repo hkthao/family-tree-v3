@@ -283,7 +283,7 @@ function SidebarNav({ currentSlug }: { currentSlug: string }) {
                     `block rounded px-2 py-1.5 text-sm border-l-2 -ml-px ${
                       isActive || a.slug === currentSlug
                         ? "border-primary text-primary bg-primary/5 font-medium"
-                        : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                        : "border-transparent text-muted-foreground hover:text-foreground hover:bg-soft"
                     }`
                   }
                 >

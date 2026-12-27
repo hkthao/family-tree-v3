@@ -328,7 +328,7 @@ export default function GoodDays() {
                 <button
                   type="button"
                   onClick={() => jumpTo(h.date)}
-                  className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-muted/40"
+                  className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft"
                 >
                   <IconCalendar className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <span className="min-w-0 flex-1">
@@ -453,7 +453,7 @@ export default function GoodDays() {
                 className={`whitespace-nowrap rounded-lg border px-2 py-2.5 text-sm font-medium transition-colors sm:text-base ${
                   range === r.key
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "bg-card hover:bg-muted/50"
+                    : "bg-card hover:bg-soft"
                 }`}
               >
                 {r.label}
@@ -586,7 +586,7 @@ function MonthCalendar({
           type="button"
           onClick={() => goMonth(-1)}
           aria-label={t`Tháng trước`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-muted"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-soft"
         >
           <IconArrowLeft className="h-5 w-5" />
         </button>
@@ -625,7 +625,7 @@ function MonthCalendar({
           type="button"
           onClick={() => goMonth(1)}
           aria-label={t`Tháng sau`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-muted"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-soft"
         >
           <IconArrowRight className="h-5 w-5" />
         </button>
@@ -1094,7 +1094,7 @@ function ActivityButton({
       className={`flex items-center gap-2 rounded-lg border px-3 py-3 text-left text-sm font-medium transition-colors ${
         active
           ? "border-primary bg-primary text-primary-foreground"
-          : "bg-card hover:bg-muted/50"
+          : "bg-card hover:bg-soft"
       }`}
     >
       <Icon className="h-5 w-5 shrink-0" />
@@ -1151,7 +1151,7 @@ function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
               onClick={() => setShowWhy((v) => !v)}
               aria-label={t`Vì sao là ngày tốt?`}
               aria-expanded={showWhy}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-soft hover:text-primary"
             >
               <IconHelp className="h-4 w-4" />
             </button>

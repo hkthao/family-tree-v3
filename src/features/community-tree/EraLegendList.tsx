@@ -26,7 +26,7 @@ export function EraLegendList({
             key={e.idx}
             type="button"
             onClick={() => onPick(e.headId)}
-            className="flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm hover:border-primary hover:bg-muted/40"
+            className="flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm hover:border-primary hover:bg-soft"
           >
             <span
               className="h-3 w-3 shrink-0 rounded-full"

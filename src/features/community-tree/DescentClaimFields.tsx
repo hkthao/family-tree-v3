@@ -57,7 +57,7 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
                 <ul className="max-h-52 divide-y overflow-auto rounded-md border">
                   {lookup.data?.map((person) => (
                     <li key={person.id}>
-                      <button type="button" className="w-full px-3 py-2 text-left hover:bg-muted"
+                      <button type="button" className="w-full px-3 py-2 text-left hover:bg-soft"
                         onClick={() => {
                           setName(person.full_name);
                           onChange({ ...draft, ancestorId: person.id });
