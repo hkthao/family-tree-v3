@@ -16,7 +16,7 @@ describe("ClanQualityTip", () => {
     expect(screen.queryByText(/Danh sách xếp theo điểm/)).toBeNull();
     fireEvent.click(row);
     expect(screen.getByText(/Danh sách xếp theo điểm/)).toBeTruthy();
-    fireEvent.click(row);
+    fireEvent.click(screen.getByRole("button", { name: /Tăng chất lượng gia phả/ }));
     expect(screen.queryByText(/Danh sách xếp theo điểm/)).toBeNull();
   });
 
@@ -28,5 +28,20 @@ describe("ClanQualityTip", () => {
     unmount();
     render(<ClanQualityTip />);
     expect(screen.queryByText(/Tăng chất lượng gia phả/)).toBeNull();
+  });
+
+  it("đưa focus sang hàng hướng dẫn khi đóng thẻ gợi ý", () => {
+    render(
+      <ClanQualityTip
+        onDismiss={() => screen.getByRole("button", { name: "Xem hướng dẫn" }).focus()}
+        renderRows={(tip) => <nav>{tip}<button>Xem hướng dẫn</button></nav>}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Tăng chất lượng gia phả/ }));
+    expect(screen.getByRole("region", { name: "Tăng chất lượng gia phả" })).toBeInTheDocument();
+    const dismiss = screen.getByRole("button", { name: "Tắt gợi ý" });
+    dismiss.focus();
+    fireEvent.click(dismiss);
+    expect(screen.getByRole("button", { name: "Xem hướng dẫn" })).toHaveFocus();
   });
 });

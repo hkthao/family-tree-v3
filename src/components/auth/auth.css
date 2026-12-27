@@ -404,3 +404,13 @@
 
 .auth-link { border-radius: 999px; }
 .auth-link.auth-link--end { width: auto; align-self: flex-end; padding-inline: 10px; margin-right: -6px; }
+
+@media (max-width: 1023px) {
+  .auth-page--center-content .auth-column { flex: 1; }
+  .auth-centered-content {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    padding-block: 14px;
+  }
+}

@@ -21,7 +21,7 @@ export const FAB_POSITION = `app-fab print-hide fixed bottom-[calc(var(--tabbar-
 
 /** Ẩn khi cuộn xuống (chỉ điện thoại): trượt xuống dưới mép + mờ, không bấm được. */
 export const FAB_HIDDEN =
-  "max-lg:pointer-events-none max-lg:translate-y-[calc(100%_+_6rem)] max-lg:opacity-0";
+  "max-lg:[&:not(:focus-within)]:invisible max-lg:[&:not(:focus-within)]:pointer-events-none max-lg:[&:not(:focus-within)]:translate-y-[calc(100%_+_6rem)] max-lg:[&:not(:focus-within)]:opacity-0";
 
 /** Viên thuốc có chữ (bản vẽ ONutNoi). */
 export const FAB_SHAPE =

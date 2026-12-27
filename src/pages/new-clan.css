@@ -153,3 +153,13 @@
   .new-clan-actions > .ui-button-text:first-child,
   .new-clan-actions > .ui-button-text:last-child { flex: 0 1 200px; }
 }
+
+@media (max-width: 639px) {
+  .new-clan-page .new-clan-actions {
+    width: min(100%, 293px);
+    margin-inline-start: auto;
+    padding-block-start: 4px;
+  }
+
+  .new-clan-page .new-clan-actions > .ui-button { min-height: 48px; }
+}

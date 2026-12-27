@@ -3182,6 +3182,7 @@ msgstr "Bạn chưa viết gì"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Bạn có chắc muốn bỏ thay đổi chưa lưu?"
 msgstr "Bạn có chắc muốn bỏ thay đổi chưa lưu?"
 
@@ -4041,6 +4042,7 @@ msgstr "Bổ sung tiểu sử"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Bỏ thay đổi"
 msgstr "Bỏ thay đổi"
 
@@ -9646,6 +9648,7 @@ msgstr "đang tải…"
 #: src/components/BranchesSection.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/ClanApiTokensTab.tsx
+#: src/components/ClanListSkeleton.tsx
 #: src/components/ClanOgPanel.tsx
 #: src/components/community/PersonMemoriesSection.tsx
 #: src/components/DaiGiaPhaGate.tsx
@@ -10024,6 +10027,7 @@ msgid "Danh sách"
 msgstr "Danh sách"
 
 #: src/components/ErrorPage.tsx
+#: src/pages/Clans.tsx
 msgid "Danh sách dòng họ"
 msgstr "Danh sách dòng họ"
 
@@ -14421,7 +14425,6 @@ msgid "Khác…"
 msgstr "Khác…"
 
 #: src/pages/clan/Contributions.tsx
-#: src/pages/Clans.tsx
 msgid "Khách"
 msgstr "Khách"
 
@@ -14810,6 +14813,10 @@ msgstr "Không có dòng họ nào khớp"
 msgid "Không có dòng họ nào khớp \"{debounced}\""
 msgstr "Không có dòng họ nào khớp \"{debounced}\""
 
+#: src/pages/Clans.tsx
+msgid "Không có dòng họ nào khớp bộ lọc"
+msgstr "Không có dòng họ nào khớp bộ lọc"
+
 #: src/components/ClanPicker.tsx
 #: src/components/ClanSwitcher.tsx
 msgid "Không có dòng họ nào khớp."
@@ -15183,6 +15190,10 @@ msgstr "Không khung"
 #: src/components/CheckUpdateButton.tsx
 msgid "Không kiểm tra được"
 msgstr "Không kiểm tra được"
+
+#: src/pages/JoinClan.tsx
+msgid "Không kiểm tra được link mời"
+msgstr "Không kiểm tra được link mời"
 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Không kiểm tra được yêu cầu. Hãy bắt đầu lại từ ứng dụng AI."
@@ -16278,7 +16289,7 @@ msgstr "Lịch sử thay đổi"
 msgid "Lịch sử, sự kiện"
 msgstr "Lịch sử, sự kiện"
 
-#. placeholder {0}: tabCount(historicalQ.data.length)
+#. placeholder {0}: tabCount(historicalQ.data?.length)
 #: src/pages/Clans.tsx
 msgid "Lịch sử{0}"
 msgstr "Lịch sử{0}"
@@ -20107,6 +20118,7 @@ msgstr "Những dấu mốc trong cuộc đời."
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Những gì bạn vừa nhập sẽ mất."
 msgstr "Những gì bạn vừa nhập sẽ mất."
 
@@ -20961,6 +20973,7 @@ msgstr "Quản trị hệ thống"
 #: src/pages/admin/AdminHub.tsx
 #: src/pages/admin/AdminHub.tsx
 #: src/pages/admin/AdminShell.tsx
+#: src/pages/Clans.tsx
 msgid "Quản trị nền tảng"
 msgstr "Quản trị nền tảng"
 
@@ -21171,6 +21184,11 @@ msgstr "Quyền khi tham gia"
 #: src/pages/ConnectCalendarApp.tsx
 msgid "Quyền xem sẽ được gửi tới:"
 msgstr "Quyền xem sẽ được gửi tới:"
+
+#. placeholder {0}: ROLE_LABEL[peek.role ?? "viewer"] ?? t`Thành viên`
+#: src/pages/JoinClan.tsx
+msgid "Quyền: {0}"
+msgstr "Quyền: {0}"
 
 #: src/features/community-tree/types.ts
 msgid "Rác / quảng cáo"
@@ -22636,6 +22654,7 @@ msgstr "Tắt chế độ nối (Esc)"
 msgid "Tắt chủ đề trên thiết bị này"
 msgstr "Tắt chủ đề trên thiết bị này"
 
+#: src/components/ClanQualityTip.tsx
 #: src/components/ClanQualityTip.tsx
 msgid "Tắt gợi ý"
 msgstr "Tắt gợi ý"
@@ -24151,6 +24170,10 @@ msgstr "Thu (đóng góp)"
 msgid "thứ {0}"
 msgstr "thứ {0}"
 
+#: src/pages/Clans.tsx
+msgid "Thử bỏ bộ lọc hoặc dùng từ khoá khác."
+msgstr "Thử bỏ bộ lọc hoặc dùng từ khoá khác."
+
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
@@ -24184,10 +24207,6 @@ msgstr "Thử bỏ bớt từ khoá hoặc chọn nhóm khác."
 msgid "Thử bỏ bớt từ khoá hoặc đặt lại bộ lọc."
 msgstr "Thử bỏ bớt từ khoá hoặc đặt lại bộ lọc."
 
-#: src/pages/Clans.tsx
-msgid "Thử bỏ bớt từ khoá hoặc đổi sang tab Cộng đồng."
-msgstr "Thử bỏ bớt từ khoá hoặc đổi sang tab Cộng đồng."
-
 #: src/pages/clan/Contributions.tsx
 msgid "Thử bỏ bớt từ khoá hoặc đổi trạng thái."
 msgstr "Thử bỏ bớt từ khoá hoặc đổi trạng thái."
@@ -24206,12 +24225,9 @@ msgstr "Thử bỏ bớt từ khoá, đổi chi hoặc đời để mở rộng 
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/TimelineList.tsx
+#: src/pages/Clans.tsx
 msgid "Thử bỏ bớt từ khoá."
 msgstr "Thử bỏ bớt từ khoá."
-
-#: src/pages/Clans.tsx
-msgid "Thử bỏ bớt từ khoá. Dòng họ riêng tư không hiện trong tab Cộng đồng."
-msgstr "Thử bỏ bớt từ khoá. Dòng họ riêng tư không hiện trong tab Cộng đồng."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Thử đổi loại hoặc trạng thái đang lọc."
@@ -24321,6 +24337,7 @@ msgstr "Thu hồi link này?"
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"
 msgstr "Thử lại"
@@ -24541,6 +24558,7 @@ msgstr "Tiếp tục nghĩa là bạn đồng ý với"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Tiếp tục nhập"
 msgstr "Tiếp tục nhập"
 
@@ -25761,6 +25779,10 @@ msgstr "Tổng số người"
 #: src/pages/clan/ShareHub.tsx
 msgid "tổng từ trước đến nay"
 msgstr "tổng từ trước đến nay"
+
+#: src/components/ClanBadges.tsx
+msgid "Top {rank}"
+msgstr "Top {rank}"
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "tốt"
@@ -28677,6 +28699,7 @@ msgid "Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người)."
 msgstr "Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người)."
 
 #: src/pages/clan/People.tsx
+#: src/pages/Clans.tsx
 msgid "Xoá bộ lọc"
 msgstr "Xoá bộ lọc"
 

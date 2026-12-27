@@ -24,6 +24,7 @@ export interface SidePanelProps {
   title: string;
   subtitle?: string;
   onClose: () => void;
+  canClose?: () => boolean;
   /** Mobile full-width · sm: "md" 32rem / "lg" 40rem · desktop (lg+): 45% màn hình, tối thiểu bằng cỡ sm · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
   size?: "sm" | "md" | "lg" | "xl";
   /** Thân không padding / không tự cuộn — nội dung (vd. chat) tự quản bố cục. */
@@ -34,7 +35,7 @@ export interface SidePanelProps {
   className?: string;
   /** Tương thích với nơi gọi cũ: mọi ngăn kéo đều trượt từ dưới trên điện thoại. */
   mobileBottom?: boolean;
-  children: ReactNode;
+  children: ReactNode | ((requestClose: () => void) => ReactNode);
 }
 
 /**
@@ -51,6 +52,7 @@ export function SidePanel({
   title,
   subtitle,
   onClose,
+  canClose,
   size = "md",
   bare = false,
   guard = true,
@@ -73,6 +75,8 @@ export function SidePanel({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   // `guard` cũng hay đổi theo nội dung đang gõ (vd. `guard={!!name.trim()}` bật ở ký tự đầu tiên) — giữ qua ref vì cùng lý do.
+  const canCloseRef = useRef(canClose);
+  canCloseRef.current = canClose;
   const guardRef = useRef(guard);
   guardRef.current = guard;
 
@@ -101,7 +105,7 @@ export function SidePanel({
   );
 
   const requestClose = useCallback(async () => {
-    if (closeTimer.current !== undefined || confirmingClose.current) return;
+    if (closeTimer.current !== undefined || confirmingClose.current || canCloseRef.current?.() === false) return;
     if (guardRef.current && dirty.current) {
       confirmingClose.current = true;
       // Chạm nền để đóng thì focus đang ở ngoài ngăn kéo: đưa vào trong trước, để "Tiếp tục nhập" trả về đúng chỗ.
@@ -116,7 +120,7 @@ export function SidePanel({
       confirmingClose.current = false;
       if (!ok) return;
     }
-    animateClose();
+    if (canCloseRef.current?.() !== false) animateClose();
   }, [confirm, animateClose]);
 
   useEffect(() => {
@@ -196,6 +200,8 @@ export function SidePanel({
 
   // Portal ra <body>: panel lồng trong panel (vd. thêm quan hệ trong Chi tiết người)
   // không bị `transform` của panel cha làm lệch `position: fixed`.
+  const content = typeof children === "function" ? children(requestClose) : children;
+
   return createPortal(
     <div
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
@@ -229,14 +235,17 @@ export function SidePanel({
                 if (!panel.contains(event.target as Node)) return;
                 const items = Array.from(
                   panel.querySelectorAll<HTMLElement>(
-                    "a[href], button, input, textarea, select, [tabindex]",
+                    "a[href], button, input, textarea, select, summary, [tabindex]",
                   ),
                 ).filter(
-                  (item) =>
-                    item.tabIndex >= 0 &&
-                    !item.matches(":disabled") &&
-                    !item.closest("[hidden], [inert]") &&
-                    getComputedStyle(item).display !== "none",
+                  (item) => {
+                    const closedGroup = item.closest("details:not([open])");
+                    return (item.tabIndex >= 0 || item.matches("details > summary:first-child:not([tabindex])")) &&
+                      !item.matches(":disabled") &&
+                      !item.closest("[hidden], [inert]") &&
+                      (!closedGroup || closedGroup.querySelector(":scope > summary")?.contains(item)) &&
+                      getComputedStyle(item).display !== "none";
+                  },
                 );
                 const index = items.indexOf(
                   document.activeElement as HTMLElement,
@@ -310,18 +319,24 @@ export function SidePanel({
           onChange={() => {
             dirty.current = true;
           }}
+          onSubmitCapture={(e) => {
+            // Đang trượt ra thì form không được gửi nữa: người dùng đã chọn đóng.
+            if (closeTimer.current === undefined) return;
+            e.preventDefault();
+            e.stopPropagation();
+          }}
           onSubmit={() => {
             dirty.current = false;
           }}
         >
           {bare ? (
-            children
+            content
           ) : (
             // Cột flex cao tối thiểu bằng thân panel: gốc của form + <form> giãn hết
             // chiều cao để thanh nút (mt-auto) luôn nằm sát đáy ngăn kéo.
             <InSidePanelContext.Provider value>
               <div className="flex min-h-full flex-col [&>*]:flex [&>*]:flex-1 [&>*]:flex-col [&_form]:flex [&_form]:flex-1 [&_form]:flex-col">
-                {children}
+                {content}
               </div>
             </InSidePanelContext.Provider>
           )}

@@ -47,14 +47,14 @@ export function FormGroup({
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2">
-          <span className={grouped ? "text-lg font-semibold" : "text-base font-semibold"}>{title}</span>
+        <span className="flex flex-wrap items-center gap-x-1.5">
+          <span className={grouped ? "text-[17px] font-semibold" : "text-base font-semibold"}>{title}</span>
           {kind !== "none" && (
             <span
               className={
                 kind === "optional"
                   ? "rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
-                  : "rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"
+                  : "rounded-full bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
               }
             >
               {kind === "optional" ? t`Tuỳ chọn` : t`Bắt buộc`}
@@ -100,7 +100,7 @@ export function FormGroup({
     ? "overflow-clip rounded-[18px] bg-card text-card-foreground"
     : `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
   const headCls = grouped
-    ? "flex items-start gap-3 px-4 pb-3 pt-3.5"
+    ? "flex items-start gap-2.5 px-3.5 pb-3 pt-3.5"
     : `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[17px] group-[:not([open])]:rounded-b-[17px]" : ""}`;
   if (!collapsible) {
     return (
@@ -119,13 +119,13 @@ export function FormGroup({
         {head}
         {/* Cùng kiểu nút chevron đơn của CardHeader thu gọn được (ui/card.tsx). */}
         <span
-          className={`inline-flex h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:hidden ${grouped ? "w-6 self-center" : "w-8"}`}
+          className={`inline-flex h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:hidden ${grouped ? "w-5 self-center" : "w-8"}`}
           title={t`Mở rộng`}
         >
           <IconChevronDown className="h-4 w-4" />
         </span>
         <span
-          className={`hidden h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:inline-flex ${grouped ? "w-6 self-center" : "w-8"}`}
+          className={`hidden h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:inline-flex ${grouped ? "w-5 self-center" : "w-8"}`}
           title={t`Thu gọn`}
         >
           <IconChevronUp className="h-4 w-4" />

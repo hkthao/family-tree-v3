@@ -12,11 +12,12 @@ interface Props {
   title?: string;
   subtitle?: string;
   children: ReactNode;
+  centerContent?: boolean;
 }
 
-export function AuthLayout({ title, subtitle, children }: Props) {
+export function AuthLayout({ title, subtitle, children, centerContent }: Props) {
   return (
-    <main className="auth-page">
+    <main className={centerContent ? "auth-page auth-page--center-content" : "auth-page"}>
       <AuthBackground />
       <AuthPreferences />
       <div className="auth-column auth-stack">
@@ -28,7 +29,7 @@ export function AuthLayout({ title, subtitle, children }: Props) {
           {title && <h1>{title}</h1>}
           {subtitle && <p>{subtitle}</p>}
         </header>
-        {children}
+        {centerContent ? <div className="auth-centered-content">{children}</div> : children}
       </div>
       <AppFooter className="auth-footer" versionClassName="auth-version" />
     </main>

@@ -1,8 +1,9 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MutableRefObject } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { AppHeader } from "@/components/AppHeader";
 import { useToast } from "@/components/Toast";
 import { IconCheck, IconX } from "@/components/icons";
@@ -36,18 +37,37 @@ interface NewClanFormProps {
   /** Gọi sau khi tạo xong, nhận id dòng họ mới. */
   onDone: (clanId: string) => void;
   onCancel: () => void;
+  submitting?: MutableRefObject<boolean>;
 }
 
 /** Form tạo dòng họ — dùng cho trang /clans/new VÀ ngăn kéo phải (?panel=clan-new). */
-export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
+export function NewClanForm({ onDone, onCancel, submitting }: NewClanFormProps) {
   const idPrefix = useId();
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const toast = useToast();
+  const confirm = useConfirm();
+  const localSubmitting = useRef(false);
+  const pending = submitting ?? localSubmitting;
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      pending.current = false;
+    };
+  }, [pending]);
 
   // Cùng bộ ô với form Chỉnh sửa (ClanFormFields + BookMetaFields).
   const [values, setValues] = useState<ClanFormValues>(DEFAULT_CLAN_FORM);
   const [meta, setMeta] = useState<ClanBookTexts>(EMPTY_BOOK_TEXTS);
+
+  // Ô chọn tự vẽ (viền avatar…) không phát sự kiện `input`: báo thay để ngăn kéo biết form đã sửa.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (values !== DEFAULT_CLAN_FORM || meta !== EMPTY_BOOK_TEXTS)
+      formRef.current?.dispatchEvent(new Event("input", { bubbles: true }));
+  }, [values, meta]);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -64,29 +84,53 @@ export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
           });
         }
       }
-      return clan;
+      return { ...clan, name: values.name };
     },
     onSuccess: async (clan) => {
       await queryClient.invalidateQueries({
         predicate: (q) =>
           Array.isArray(q.queryKey) && q.queryKey[0] === "clans",
       });
-      toast.success(t`Đã tạo dòng họ`, { description: values.name });
-      onDone(clan.id);
+      toast.success(t`Đã tạo dòng họ`, { description: clan.name });
+      if (mounted.current) onDone(clan.id);
+    },
+    onSettled: () => {
+      if (mounted.current) pending.current = false;
     },
     onError: (e) =>
       toast.error(t`Không tạo được`, { description: (e as Error).message }),
   });
 
+  const cancel = async () => {
+    if (pending.current) return;
+    if (!submitting && (values !== DEFAULT_CLAN_FORM || meta !== EMPTY_BOOK_TEXTS)) {
+      const confirmed = await confirm({
+        title: t`Bạn có chắc muốn bỏ thay đổi chưa lưu?`,
+        description: t`Những gì bạn vừa nhập sẽ mất.`,
+        confirmLabel: t`Bỏ thay đổi`,
+        cancelLabel: t`Tiếp tục nhập`,
+        destructive: true,
+      });
+      if (!confirmed || !mounted.current || pending.current) return;
+    }
+    onCancel();
+  };
+
   return (
     <form
+      ref={formRef}
       onInvalidCapture={(e) => {
         const group = (e.target as HTMLElement).closest("details");
         if (group) group.open = true;
       }}
       onSubmit={(e) => {
         e.preventDefault();
-        if (user && !mutation.isPending && values.name.trim()) mutation.mutate();
+        // Giữ trạng thái đã sửa của ngăn kéo nếu lần lưu thất bại.
+        e.stopPropagation();
+        if (user && !pending.current && values.name.trim()) {
+          pending.current = true;
+          mutation.mutate();
+        }
       }}
       className="new-clan-form space-y-3"
     >
@@ -122,7 +166,7 @@ export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
       )}
 
       <FormActions className="new-clan-actions">
-        <Button size="sm" type="button" variant="outline" onClick={onCancel}>
+        <Button size="sm" type="button" variant="outline" onClick={() => void cancel()} disabled={mutation.isPending}>
           <IconX className="h-4 w-4 mr-1.5" />
           {t`Hủy`}
         </Button>
@@ -153,12 +197,14 @@ export default function NewClan() {
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader title={t`Tạo dòng họ`} />
       <main className="new-clan-page app-frame container max-w-4xl px-4 pb-4 pt-2" aria-label={t`Tạo dòng họ mới`}>
-        <Breadcrumb
-          items={[
-            { label: t`Dòng họ`, to: "/clans" },
-            { label: t`Tạo dòng họ mới` },
-          ]}
-        />
+        <div className="hidden sm:block">
+          <Breadcrumb
+            items={[
+              { label: t`Dòng họ`, to: "/clans" },
+              { label: t`Tạo dòng họ mới` },
+            ]}
+          />
+        </div>
         <p className="sr-only">{t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}</p>
         <NewClanForm
           onDone={(id) => navigate(`/clans/${id}`)}

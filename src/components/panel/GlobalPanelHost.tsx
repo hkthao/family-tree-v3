@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { SidePanel } from "@/components/SidePanel";
@@ -14,6 +14,7 @@ const NewClanForm = lazy(() =>
 export function GlobalPanelHost() {
   const { current, close } = usePanel();
   const navigate = useNavigate();
+  const submitting = useRef(false);
   if (current !== "clan-new") return null;
   return (
     <SidePanel
@@ -21,17 +22,21 @@ export function GlobalPanelHost() {
       title={t`Tạo dòng họ mới`}
       subtitle={t`Tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}
       onClose={close}
+      canClose={() => !submitting.current}
     >
-      <Suspense
-        fallback={
-          <p className="py-6 text-sm text-muted-foreground">{t`Đang tải…`}</p>
-        }
-      >
-        <NewClanForm
-          onDone={(id) => navigate(`/clans/${id}`, { replace: true })}
-          onCancel={close}
-        />
-      </Suspense>
+      {(requestClose) => (
+        <Suspense
+          fallback={
+            <p className="py-6 text-sm text-muted-foreground">{t`Đang tải…`}</p>
+          }
+        >
+          <NewClanForm
+            onDone={(id) => navigate(`/clans/${id}`, { replace: true })}
+            onCancel={requestClose}
+            submitting={submitting}
+          />
+        </Suspense>
+      )}
     </SidePanel>
   );
 }

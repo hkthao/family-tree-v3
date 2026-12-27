@@ -120,14 +120,14 @@ export function ClanBadges({
   if (!tier && !showTop && !isActive && !showDoi && !showComplete && !showGrow)
     return null;
 
-  // Mobile: một hàng cuộn ngang (không xuống 2–3 dòng làm thẻ phình cao).
+  // Cho huy hiệu tự xuống hàng để đọc đủ trên màn hình hẹp.
   return (
-    <div className="mt-[5px] flex items-center gap-[5px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 lg:flex-wrap lg:overflow-visible">
+    <div className="mt-[5px] flex flex-wrap items-center gap-[5px]">
       {showTop && (
         <Chip
           title={t`Hạng ${rank} theo số thành viên`}
         >
-          <IconShield className={ICON_CLS} /> Top {rank}
+          <IconShield className={ICON_CLS} /> {t`Top ${rank}`}
         </Chip>
       )}
       {tier && (

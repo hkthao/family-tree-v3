@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
-import { IconChevronDown, IconSparkles, IconX } from "@/components/icons";
+import { IconChevronDown, IconInfo, IconSparkles, IconX } from "@/components/icons";
 
 import { t } from "@lingui/core/macro";
 
@@ -20,11 +20,42 @@ function readDismissed(): boolean {
  * mặc định xếp theo điểm chất lượng hồ sơ (xem migration clan_quality_score) nên các gợi ý bám đúng các nhóm điểm:
  * quy mô, đầy đủ, cấu trúc, phong phú, sinh hoạt. Tắt được (nút X); nhớ lựa chọn trên máy.
  */
-export function ClanQualityTip() {
+export function ClanQualityTip({
+  visible = true,
+  onDismiss,
+  renderRows = (row) => row,
+}: {
+  visible?: boolean;
+  onDismiss?: () => void;
+  renderRows?: (tip: ReactNode) => ReactNode;
+}) {
   const [dismissed, setDismissed] = useState(readDismissed);
   const [open, setOpen] = useState(false);
 
-  if (dismissed) return null;
+  const contentId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const restoreToggleFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (restoreToggleFocus.current) toggleRef.current?.focus();
+    restoreToggleFocus.current = false;
+  }, [open]);
+
+  const showTip = visible && !dismissed;
+
+  const toggle = () => {
+    restoreToggleFocus.current = true;
+    setOpen((value) => !value);
+  };
+
+  const dismiss = () => {
+    onDismiss?.();
+    setDismissed(true);
+    try {
+      localStorage.setItem(DISMISS_KEY, "1");
+    } catch {
+      /* bỏ qua */
+    }
+  };
 
   const tips = [
     t`Thêm đủ thành viên các đời.`,
@@ -34,42 +65,54 @@ export function ClanQualityTip() {
     t`Mời người thân cùng cập nhật, và cập nhật thường xuyên.`,
   ];
 
+  const title = t`Tăng chất lượng gia phả`;
+
+  const collapsedRow = showTip && !open ? (
+    <button ref={toggleRef} type="button" onClick={toggle} aria-expanded={false} className={CLAN_EXTRA_ROW}>
+      <ClanExtraLabel icon={<IconSparkles />} description={t`Gợi ý thêm người thân, ảnh và thông tin.`}>
+        {title}
+      </ClanExtraLabel>
+    </button>
+  ) : null;
+
   return (
-    <div>
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={CLAN_EXTRA_ROW}>
-        <ClanExtraLabel
-          icon={<IconSparkles />}
-          description={t`Gợi ý thêm người thân, ảnh và thông tin.`}
-          trailing={<IconChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />}
-        >
-          {t`Tăng chất lượng gia phả`}
-        </ClanExtraLabel>
-      </button>
-      {open && (
-        <div className="mx-3.5 border-t-[0.5px] border-[color:var(--ke)] py-3 text-[15px]">
-          <p>{t`Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:`}</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {tips.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => {
-              setDismissed(true);
-              try {
-                localStorage.setItem(DISMISS_KEY, "1");
-              } catch {
-                /* bỏ qua */
-              }
-            }}
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
-          >
-            <IconX className="size-4" />
-            {t`Tắt gợi ý`}
-          </button>
-        </div>
+    <>
+      {showTip && open && (
+        <section className="rounded-[18px] bg-card px-3.5" aria-label={title}>
+          <div className="flex items-center border-b-[0.5px] border-[color:var(--ke)]">
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={toggle}
+              aria-expanded
+              aria-controls={contentId}
+              className="flex min-h-12 min-w-0 flex-1 items-center gap-2 text-left font-semibold text-primary"
+            >
+              <IconInfo className="size-4 shrink-0" />
+              {title}
+              <IconChevronDown className="ml-auto size-4 shrink-0 rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label={t`Tắt gợi ý`}
+              title={t`Tắt gợi ý`}
+              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground"
+            >
+              <IconX className="size-4" />
+            </button>
+          </div>
+          <div id={contentId} className="py-3 text-[15px]">
+            <p>{t`Danh sách xếp theo điểm chất lượng hồ sơ, tự cập nhật vài giờ một lần. Gia phả đầy đủ sẽ hiện lên trên:`}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {tips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
       )}
-    </div>
+      {renderRows(collapsedRow)}
+    </>
   );
 }

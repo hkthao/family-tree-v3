@@ -1,7 +1,7 @@
 import { formatBadge } from "@/lib/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useId, useState, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 
 import { Eye, ListOrdered } from "lucide-react";
 
@@ -22,6 +22,7 @@ import {
   IconTree,
   IconUsers, IconHelp, IconInfo, IconX } from "@/components/icons";
 import { ClanBadges } from "@/components/ClanBadges";
+import { ClanListSkeleton } from "@/components/ClanListSkeleton";
 import { ClanQualityTip } from "@/components/ClanQualityTip";
 import { RecordDates } from "@/components/RecordDates";
 import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
@@ -39,7 +40,6 @@ import {
   type HistoricalSort,
 } from "@/components/HistoricalClansSection";
 import { ErrorState } from "@/components/ErrorState";
-import { LoadingState } from "@/components/LoadingState";
 import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -85,21 +85,24 @@ export default function Clans() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
 
-  const { data: profile } = useQuery({
+  const profileQ = useQuery({
     queryKey: queryKeys.myProfile(userId),
     queryFn: () => getMyProfile(userId),
     enabled: !!userId,
   });
-  const isPlatformAdmin = !!profile?.is_platform_admin;
+  const isPlatformAdmin = !!profileQ.data?.is_platform_admin;
 
   // Filters live in the URL so Back from a clan detail restores the
   // tab + search instead of resetting them. See useUrlState.ts.
   const [sp] = useSearchParams();
+  const { key: locationKey } = useLocation();
+  const panelOpen = sp.get("panel") === "clan-new";
   const patch = useUrlPatch();
   const rawTab = sp.get("tab");
   const tab: Tab =
     rawTab === "community" || rawTab === "historical" ? rawTab : "mine";
-  const sizeBucket = (sp.get("size") ?? "") as ClanSizeBucket | "";
+  const rawSize = sp.get("size") ?? "";
+  const sizeBucket = Object.prototype.hasOwnProperty.call(CLAN_SIZE_BUCKETS, rawSize) ? rawSize as ClanSizeBucket : "";
   const rawSort = sp.get("sort");
   const sort: ClanSort =
     rawSort === "name" ||
@@ -115,15 +118,18 @@ export default function Clans() {
   // Người ngoài chỉ thấy dòng họ công khai ở tab Cộng đồng nên bộ lọc chỉ có nghĩa với tab "Của tôi" hoặc quản trị viên.
   const visibilityFilterShown =
     tab === "mine" || (tab === "community" && isPlatformAdmin);
-  const page = Math.max(1, Number(sp.get("page")) || 1);
+  const rawPage = Number(sp.get("page"));
+  const page = Number.isSafeInteger(rawPage) && rawPage > 1 ? rawPage : 1;
   const filterId = useId();
   const view: "list" | "grid" = sp.get("view") === "grid" ? "grid" : "list";
   // Lưới chỉ có trên máy tính; điện thoại luôn là danh sách một cột (bản vẽ 03).
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const useCreatePanel = useMediaQuery("(min-width: 640px)");
+  const createPanel = useCreatePanel ? { id: "clan-new" as const } : undefined;
   const grid = view === "grid" && isDesktop;
   const rawCategory = sp.get("nhom") ?? "";
   const histCategory =
-    rawCategory in HISTORICAL_CATEGORY_LABEL ? (rawCategory as HistoricalCategory) : null;
+    Object.prototype.hasOwnProperty.call(HISTORICAL_CATEGORY_LABEL, rawCategory) ? (rawCategory as HistoricalCategory) : null;
 
   // The text box keeps its own live value (seeded from the URL); only
   // the debounced value is pushed to the URL + used for the query.
@@ -153,15 +159,25 @@ export default function Clans() {
   const setView = (next: "list" | "grid") =>
     patch({ view: next === "list" ? null : "grid" });
 
-  useEffect(() => {
-    const h = setTimeout(() => {
-      // Skip the initial run (search === URL value) so a Back that
-      // restored ?page=2 isn't immediately reset to page 1.
-      if (search !== debounced) patch({ q: search || null, page: null });
-    }, 300);
-    return () => clearTimeout(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
+  useLayoutEffect(() => setSearch(debounced), [debounced]);
+  // Quay lại / Tiến: ô tìm theo đúng URL vừa khôi phục, bỏ chữ đang gõ dở.
+  const navigationType = useNavigationType();
+  const debouncedRef = useRef(debounced);
+  debouncedRef.current = debounced;
+  const panelWasOpen = useRef(panelOpen);
+  useLayoutEffect(() => {
+    // Đóng ngăn kéo cũng là lùi lịch sử: giữ chữ đang gõ dở trong trường hợp đó.
+    const closedPanel = panelWasOpen.current && !panelOpen;
+    panelWasOpen.current = panelOpen;
+    if (navigationType === "POP" && !closedPanel) setSearch(debouncedRef.current);
+  }, [navigationType, locationKey, panelOpen]);
+
+  useLayoutEffect(() => {
+    if (panelOpen || search === debounced) return;
+    // Hủy lịch ghi khi vị trí đổi để callback luôn dùng URL mới nhất.
+    const timer = window.setTimeout(() => patch({ q: search || null, page: null }), 300);
+    return () => window.clearTimeout(timer);
+  }, [search, debounced, patch, locationKey, panelOpen]);
 
   const params = {
     page,
@@ -187,21 +203,16 @@ export default function Clans() {
     placeholderData: keepPreviousData,
   });
 
-  // Count fetch for the inactive tab (so the tab label always carries
-  // an accurate total — a single 1-row request per refocus).
+  // Đếm theo toàn bộ danh sách của từng tab, kể cả khi đang tìm hoặc lọc.
+  const countParams = { page: 1, pageSize: 1 };
   const mineCount = useQuery({
-    queryKey: queryKeys.myClans(userId, { ...params, page: 1, _count: true }),
-    queryFn: () => listMyClans(userId, { ...params, page: 1, pageSize: 1 }),
+    queryKey: queryKeys.myClans(userId, countParams),
+    queryFn: () => listMyClans(userId, countParams),
     enabled: !!userId,
   });
   const communityCount = useQuery({
-    queryKey: queryKeys.communityClans(userId, {
-      ...params,
-      page: 1,
-      _count: true,
-    }),
-    queryFn: () =>
-      listCommunityClans(userId, { ...params, page: 1, pageSize: 1 }),
+    queryKey: queryKeys.communityClans(userId, countParams),
+    queryFn: () => listCommunityClans(userId, countParams),
     enabled: !!userId,
   });
 
@@ -212,15 +223,20 @@ export default function Clans() {
     queryFn: () => listHistoricalClans(),
     staleTime: 10 * 60 * 1000,
   });
+  const showHistorical = tab === "historical" || !historicalQ.isSuccess || !!historicalQ.data?.length;
+  const extrasRef = useRef<HTMLElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
   const active = tab === "mine" ? mineQ : communityQ;
   const refreshing =
-    active.isFetching ||
+    (tab !== "historical" && active.isFetching) ||
+    profileQ.isFetching ||
     mineCount.isFetching ||
     communityCount.isFetching ||
     historicalQ.isFetching;
   const refreshAll = () =>
     Promise.all([
-      active.refetch(),
+      ...(tab === "historical" ? [] : [active.refetch()]),
+      profileQ.refetch(),
       mineCount.refetch(),
       communityCount.refetch(),
       historicalQ.refetch(),
@@ -229,7 +245,8 @@ export default function Clans() {
   const histCategories = (
     Object.keys(HISTORICAL_CATEGORY_LABEL) as HistoricalCategory[]
   ).filter((c) => historicalQ.data?.some((d) => d.historical_category === c));
-  const data = tab === "historical" ? undefined : active.data;
+  const data = tab === "historical" || active.isError ? undefined : active.data;
+  const hasFilters = !!(params.sizeBucket || params.visibility);
   const isLoading = tab !== "historical" && active.isLoading;
   const error = tab === "historical" ? null : active.error;
 
@@ -268,16 +285,15 @@ export default function Clans() {
     (/range not satisfiable/i.test((activeQ.error as Error | null)?.message ?? "") ||
       (activeQ.data?.rows.length === 0 && !activeQ.isPlaceholderData));
   useEffect(() => {
-    if (pastEnd) patch({ page: null });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pastEnd]);
+    if (pastEnd && !panelOpen) patch({ page: null });
+  }, [pastEnd, panelOpen, patch]);
 
   // Huy chương thứ hạng chỉ có nghĩa khi đang xếp theo số thành viên ở tab
   // Cộng đồng (bảng "ganh đua" toàn nền tảng). Tab "Của tôi" / sắp theo
   // tên-mới-tạo thì không gắn medal (gây hiểu nhầm).
   const showMedals =
-    tab === "community" && (sort === "quality" || sort === "members");
-  const rankBase = (page - 1) * PAGE_SIZE;
+    tab === "community" && sort === "members" && !active.isPlaceholderData;
+  const rankBase = ((data?.page ?? 1) - 1) * PAGE_SIZE;
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
@@ -287,13 +303,32 @@ export default function Clans() {
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
         <div className="flex items-center gap-2">
           <div
-            className={`relative flex w-full min-w-0 gap-0.5 overflow-x-auto bg-muted p-[3px] [scrollbar-width:none] ${historicalQ.data?.length ? "rounded-[22px] sm:rounded-full" : "rounded-full"}`}
+            className={`relative flex w-full min-w-0 gap-0.5 overflow-x-auto bg-muted p-[3px] [scrollbar-width:none] ${showHistorical ? "rounded-[22px] sm:rounded-full" : "rounded-full"}`}
             role="tablist"
+            aria-label={t`Danh sách dòng họ`}
+            onKeyDown={(event) => {
+              const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+              const current = buttons.findIndex((button) => button === event.target);
+              if (current < 0) return;
+              const last = buttons.length - 1;
+              const next = {
+                ArrowLeft: current === 0 ? last : current - 1,
+                ArrowRight: current === last ? 0 : current + 1,
+                Home: 0,
+                End: last,
+              }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              buttons[next].focus();
+              buttons[next].click();
+            }}
           >
             <SlidingSelection />
             <TabButton
               icon={<IconHome />}
-              stacked={!!historicalQ.data?.length}
+              stacked={showHistorical}
+              id={`${filterId}-mine`}
+              controls={`${filterId}-results`}
               active={tab === "mine"}
               onClick={() => setTab("mine")}
               label={
@@ -305,7 +340,9 @@ export default function Clans() {
             />
             <TabButton
               icon={<IconUsers />}
-              stacked={!!historicalQ.data?.length}
+              stacked={showHistorical}
+              id={`${filterId}-community`}
+              controls={`${filterId}-results`}
               active={tab === "community"}
               onClick={() => setTab("community")}
               label={
@@ -315,17 +352,19 @@ export default function Clans() {
                 </>
               }
             />
-            {historicalQ.data && historicalQ.data.length > 0 && (
+            {showHistorical && (
               <TabButton
                 icon={<IconClock />}
                 stacked
+                id={`${filterId}-historical`}
+                controls={`${filterId}-results`}
                 active={tab === "historical"}
                 onClick={() => setTab("historical")}
                 label={
                   <>
                     <Trans>
                       Lịch sử
-                      {tabCount(historicalQ.data.length)}
+                      {tabCount(historicalQ.data?.length)}
                     </Trans>
                   </>
                 }
@@ -334,279 +373,305 @@ export default function Clans() {
           </div>
         </div>
 
-        <div className="space-y-2">
-          <CollapsibleFilters
-            onReset={() => {
-              patch({ sort: null, size: null, vis: null, nhom: null, page: null });
-              changeHistSort("era_asc");
-            }}
-            search={(toggle) => (
-              <div>
-                <SearchInput
-                  label={t`Tìm dòng họ`}
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t`Tìm dòng họ…`}
-                  rightSlot={
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => void refreshAll()}
-                        disabled={refreshing}
-                        aria-label={t`Làm mới`}
-                        title={t`Làm mới`}
-                        className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft disabled:opacity-60"
-                      >
-                        <IconRefresh
-                          className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
-                        />
-                      </button>
-                      {toggle}
-                    </>
-                  }
-                />
-              </div>
-            )}
-            activeCount={
-              (tab === "historical"
-                ? histSort !== "era_asc"
+        <div
+          role="tabpanel"
+          id={`${filterId}-results`}
+          aria-labelledby={`${filterId}-${tab}`}
+          className="space-y-3"
+        >
+          <div ref={searchRef} className="space-y-2">
+            <CollapsibleFilters
+              onReset={() => {
+                patch({ sort: null, size: null, vis: null, nhom: null, page: null });
+                changeHistSort("era_asc");
+              }}
+              search={(toggle) => (
+                <div>
+                  <SearchInput
+                    label={t`Tìm dòng họ`}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={t`Tìm dòng họ…`}
+                    rightSlot={
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => void refreshAll()}
+                          disabled={refreshing}
+                          aria-label={t`Làm mới`}
+                          title={t`Làm mới`}
+                          className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft disabled:opacity-60"
+                        >
+                          <IconRefresh
+                            className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
+                          />
+                        </button>
+                        {toggle}
+                      </>
+                    }
+                  />
+                </div>
+              )}
+              activeCount={
+                (tab === "historical"
+                  ? histSort !== "era_asc"
+                    ? 1
+                    : 0
+                  : sort !== "quality"
+                    ? 1
+                    : 0) +
+                (tab === "historical" && histCategory ? 1 : 0) +
+                (tab === "community" && sizeBucket ? 1 : 0) +
+                (tab !== "historical" && visibilityFilterShown && visibility
                   ? 1
-                  : 0
-                : sort !== "quality"
-                  ? 1
-                  : 0) +
-              (tab === "historical" && histCategory ? 1 : 0) +
-              (tab === "community" && sizeBucket ? 1 : 0) +
-              (tab !== "historical" && visibilityFilterShown && visibility
-                ? 1
-                : 0)
-            }
-          >
-            <FormSection className="clans-filter-group">
-              {tab === "historical" ? (
-                <RichSelect
-                  id={`${filterId}-sort`}
-                  variant="row"
-                  label={t`Sắp xếp`}
-                  ariaLabel={t`Sắp xếp`}
-                  icon={<ListOrdered />}
-                  value={histSort}
-                  onChange={changeHistSort}
-                  options={HISTORICAL_SORTS}
-                  searchable
-                />
-              ) : (
-                <RichSelect
-                  id={`${filterId}-sort`}
-                  variant="row"
-                  label={t`Sắp xếp`}
-                  ariaLabel={t`Sắp xếp`}
-                  icon={<ListOrdered />}
-                  value={sort}
-                  onChange={setSort}
-                  options={(Object.keys(CLAN_SORT_LABEL) as ClanSort[]).map((value) => ({
-                    value,
-                    label: value === "quality" ? t`Đầy đủ nhất` : CLAN_SORT_LABEL[value],
-                  }))}
-                  searchable
-                />
-              )}
-              {tab === "historical" && histCategories.length > 1 && (
-                <RichSelect
-                  id={`${filterId}-category`}
-                  variant="row"
-                  label={t`Nhóm`}
-                  ariaLabel={t`Lọc theo nhóm`}
-                  icon={<IconUsers />}
-                  value={histCategory ?? ""}
-                  onChange={(value) => setHistCategory(value || null)}
-                  options={[
-                    { value: "", label: t`Tất cả nhóm` },
-                    ...histCategories.map((value) => ({
-                      value,
-                      label: HISTORICAL_CATEGORY_LABEL[value],
-                    })),
-                  ]}
-                  searchable
-                />
-              )}
-              {tab !== "historical" && visibilityFilterShown && (
-                <SelectRow
-                  id={`${filterId}-visibility`}
-                  label={t`Hiển thị`}
-                  aria-label={t`Lọc theo chế độ hiển thị`}
-                  icon={<Eye />}
-                  value={visibility}
-                  onChange={(e) => setVisibility(e.target.value as ClanVisibilityFilter | "")}
-                >
-                  <option value="">{t`Tất cả`}</option>
-                  <option value="public">{t`Công khai`}</option>
-                  <option value="private">{t`Riêng tư`}</option>
-                </SelectRow>
-              )}
-              {tab === "community" && (
-                <RichSelect
-                  id={`${filterId}-size`}
-                  variant="row"
-                  label={t`Quy mô`}
-                  ariaLabel={t`Lọc theo quy mô`}
-                  icon={<IconUsers />}
-                  value={sizeBucket}
-                  onChange={setSizeBucket}
-                  options={[
-                    { value: "", label: t`Tất cả quy mô` },
-                    ...(Object.keys(CLAN_SIZE_BUCKETS) as ClanSizeBucket[]).map((value) => ({
-                      value,
-                      label: CLAN_SIZE_BUCKETS[value].label,
-                    })),
-                  ]}
-                  searchable
-                />
-              )}
-            </FormSection>
-            {isDesktop && (
+                  : 0)
+              }
+            >
               <FormSection className="clans-filter-group">
-                <SelectRow
-                  id={`${filterId}-view`}
-                  label={t`Cách xem`}
-                  icon={<IconGrid />}
-                  value={view}
-                  onChange={(e) => setView(e.target.value as typeof view)}
-                >
-                  <option value="list">{t`Danh sách`}</option>
-                  <option value="grid">{t`Lưới`}</option>
-                </SelectRow>
+                {tab === "historical" ? (
+                  <RichSelect
+                    id={`${filterId}-sort`}
+                    variant="row"
+                    label={t`Sắp xếp`}
+                    ariaLabel={t`Sắp xếp`}
+                    icon={<ListOrdered />}
+                    value={histSort}
+                    onChange={changeHistSort}
+                    options={HISTORICAL_SORTS}
+                    searchable
+                  />
+                ) : (
+                  <RichSelect
+                    id={`${filterId}-sort`}
+                    variant="row"
+                    label={t`Sắp xếp`}
+                    ariaLabel={t`Sắp xếp`}
+                    icon={<ListOrdered />}
+                    value={sort}
+                    onChange={setSort}
+                    options={(Object.keys(CLAN_SORT_LABEL) as ClanSort[]).map((value) => ({
+                      value,
+                      label: value === "quality" ? t`Đầy đủ nhất` : CLAN_SORT_LABEL[value],
+                    }))}
+                    searchable
+                  />
+                )}
+                {tab === "historical" && histCategories.length > 1 && (
+                  <RichSelect
+                    id={`${filterId}-category`}
+                    variant="row"
+                    label={t`Nhóm`}
+                    ariaLabel={t`Lọc theo nhóm`}
+                    icon={<IconUsers />}
+                    value={histCategory ?? ""}
+                    onChange={(value) => setHistCategory(value || null)}
+                    options={[
+                      { value: "", label: t`Tất cả nhóm` },
+                      ...histCategories.map((value) => ({
+                        value,
+                        label: HISTORICAL_CATEGORY_LABEL[value],
+                      })),
+                    ]}
+                    searchable
+                  />
+                )}
+                {tab !== "historical" && visibilityFilterShown && (
+                  <SelectRow
+                    id={`${filterId}-visibility`}
+                    label={t`Hiển thị`}
+                    aria-label={t`Lọc theo chế độ hiển thị`}
+                    icon={<Eye />}
+                    value={visibility}
+                    onChange={(e) => setVisibility(e.target.value as ClanVisibilityFilter | "")}
+                  >
+                    <option value="">{t`Tất cả`}</option>
+                    <option value="public">{t`Công khai`}</option>
+                    <option value="private">{t`Riêng tư`}</option>
+                  </SelectRow>
+                )}
+                {tab === "community" && (
+                  <RichSelect
+                    id={`${filterId}-size`}
+                    variant="row"
+                    label={t`Quy mô`}
+                    ariaLabel={t`Lọc theo quy mô`}
+                    icon={<IconUsers />}
+                    value={sizeBucket}
+                    onChange={setSizeBucket}
+                    options={[
+                      { value: "", label: t`Tất cả quy mô` },
+                      ...(Object.keys(CLAN_SIZE_BUCKETS) as ClanSizeBucket[]).map((value) => ({
+                        value,
+                        label: CLAN_SIZE_BUCKETS[value].label,
+                      })),
+                    ]}
+                    searchable
+                  />
+                )}
               </FormSection>
+              {isDesktop && (
+                <FormSection className="clans-filter-group">
+                  <SelectRow
+                    id={`${filterId}-view`}
+                    label={t`Cách xem`}
+                    icon={<IconGrid />}
+                    value={view}
+                    onChange={(e) => setView(e.target.value as typeof view)}
+                  >
+                    <option value="list">{t`Danh sách`}</option>
+                    <option value="grid">{t`Lưới`}</option>
+                  </SelectRow>
+                </FormSection>
+              )}
+            </CollapsibleFilters>
+          </div>
+
+          {tab === "community" && !isPlatformAdmin && (
+            <p className="flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
+              <IconInfo className="mt-0.5 size-4 shrink-0 text-primary" />
+              <span><Trans>
+                  Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn
+                  sống được ẩn.
+              </Trans></span>
+            </p>
+          )}
+
+          {tab === "historical" && (
+            <HistoricalClansSection
+              view={grid ? "grid" : "list"}
+              search={debounced}
+              sort={histSort}
+              category={histCategory}
+            />
+          )}
+
+          {isLoading && <ClanListSkeleton />}
+
+          {error && <ErrorState error={error} onRetry={() => active.refetch()} />}
+
+          {data &&
+            data.rows.length === 0 &&
+            (debounced || hasFilters ? (
+              <EmptyState
+                icon={<IconSearch className="h-10 w-10" />}
+                title={debounced ? t`Không có dòng họ nào khớp "${debounced}"` : t`Không có dòng họ nào khớp bộ lọc`}
+                description={
+                  hasFilters
+                    ? t`Thử bỏ bộ lọc hoặc dùng từ khoá khác.`
+                    : t`Thử bỏ bớt từ khoá.`
+                }
+                primary={{
+                  label: hasFilters ? t`Xoá bộ lọc` : t`Xoá tìm kiếm`,
+                  icon: <IconX className="size-4" />,
+                  onClick: () => {
+                    if (hasFilters) {
+                      patch({ size: null, vis: null, page: null });
+                    } else {
+                      setSearch("");
+                      patch({ q: null, page: null });
+                    }
+                  },
+                }}
+              />
+            ) : tab === "mine" ? (
+              <EmptyState
+                icon={<IconTree className="h-10 w-10" />}
+                title={t`Chưa có dòng họ nào`}
+                description={t`Tạo dòng họ đầu tiên — bạn sẽ là quản trị, có thể mời người thân vào sau. Hoặc duyệt các dòng họ công khai ở tab Cộng đồng.`}
+                primary={{
+                  label: t`Tạo dòng họ`,
+                  to: "/clans/new",
+                  panel: createPanel,
+                  icon: <IconPlus className="h-4 w-4 mr-1.5" />,
+                }}
+                secondary={{
+                  label: t`Xem cộng đồng`,
+                  onClick: () => setTab("community"),
+                  icon: <IconUsers className="h-4 w-4 mr-1.5" />,
+                }}
+              />
+            ) : (
+              <EmptyState
+                icon={<IconUsers className="h-10 w-10" />}
+                title={t`Chưa có dòng họ công khai để duyệt`}
+                description={t`Khi có dòng họ chuyển sang chế độ công khai, họ sẽ xuất hiện ở đây.`}
+              />
+            ))}
+
+          {data &&
+            data.rows.length > 0 &&
+            (
+              <ClanRecordList grid={grid}>
+                {data.rows.map((c, i) => (
+                  <ClanItem
+                    key={c.id}
+                    grid={grid}
+                    clan={c}
+                    rank={showMedals ? rankBase + i + 1 : undefined}
+                    stat={statsMap?.get(c.id)}
+                    inlaws={inlawMap?.get(c.id)}
+                    linked={linkedMap?.get(c.id)}
+                  />
+                ))}
+              </ClanRecordList>
             )}
-          </CollapsibleFilters>
+
+          {tab !== "historical" && data && (total > 0 || page > 1) && (
+            <Pagination
+              page={data.page}
+              totalPages={totalPages}
+              total={total}
+              pageSize={PAGE_SIZE}
+              unit={t`dòng họ`}
+              isFetching={active.isFetching}
+              onPageChange={setPage}
+            />
+          )}
+
         </div>
 
-        {tab === "community" && !isPlatformAdmin && (
-          <p className="flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
-            <IconInfo className="mt-0.5 size-4 shrink-0 text-primary" />
-            <span><Trans>
-                Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn
-                sống được ẩn.
-            </Trans></span>
-          </p>
-        )}
-
-        {tab === "historical" && (
-          <HistoricalClansSection
-            view={grid ? "grid" : "list"}
-            search={debounced}
-            sort={histSort}
-            category={histCategory}
-          />
-        )}
-
-        {isLoading && <LoadingState />}
-
-        {error && <ErrorState error={error} onRetry={() => active.refetch()} />}
-
-        {data &&
-          data.rows.length === 0 &&
-          (debounced ? (
-            <EmptyState
-              icon={<IconSearch className="h-10 w-10" />}
-              title={t`Không có dòng họ nào khớp "${debounced}"`}
-              description={
-                tab === "mine"
-                  ? t`Thử bỏ bớt từ khoá hoặc đổi sang tab Cộng đồng.`
-                  : t`Thử bỏ bớt từ khoá. Dòng họ riêng tư không hiện trong tab Cộng đồng.`
-              }
-              primary={{
-                label: t`Xoá tìm kiếm`,
-                icon: <IconX className="size-4" />,
-                onClick: () => setSearch(""),
-              }}
-            />
-          ) : tab === "mine" ? (
-            <EmptyState
-              icon={<IconTree className="h-10 w-10" />}
-              title={t`Chưa có dòng họ nào`}
-              description={t`Tạo dòng họ đầu tiên — bạn sẽ là quản trị, có thể mời người thân vào sau. Hoặc duyệt các dòng họ công khai ở tab Cộng đồng.`}
-              primary={{
-                label: t`Tạo dòng họ`,
-                to: "/clans/new",
-                panel: { id: "clan-new" },
-                icon: <IconPlus className="h-4 w-4 mr-1.5" />,
-              }}
-              secondary={{
-                label: t`Xem cộng đồng`,
-                onClick: () => setTab("community"),
-                icon: <IconUsers className="h-4 w-4 mr-1.5" />,
-              }}
-            />
-          ) : (
-            <EmptyState
-              icon={<IconUsers className="h-10 w-10" />}
-              title={t`Chưa có dòng họ công khai để duyệt`}
-              description={t`Khi có dòng họ chuyển sang chế độ công khai, họ sẽ xuất hiện ở đây.`}
-            />
-          ))}
-
-        {data &&
-          data.rows.length > 0 &&
-          (
-            <ClanRecordList grid={grid}>
-              {data.rows.map((c, i) => (
-                <ClanItem
-                  key={c.id}
-                  grid={grid}
-                  clan={c}
-                  rank={showMedals ? rankBase + i + 1 : undefined}
-                  stat={statsMap?.get(c.id)}
-                  inlaws={inlawMap?.get(c.id)}
-                  linked={linkedMap?.get(c.id)}
+        <ClanQualityTip
+          visible={tab === "mine" && (isLoading || !!data?.rows.length)}
+          onDismiss={() => {
+            const target = extrasRef.current?.querySelector<HTMLElement>("a, button")
+              ?? searchRef.current?.querySelector("input");
+            target?.focus();
+          }}
+          renderRows={(tip) => (
+            <nav ref={extrasRef} aria-label={t`Thêm`}>
+              <DividedList inset="icon">
+                {tip}
+                {DAI_GIA_PHA_OPEN && tab === "mine" && !error && !!mineCount.data?.total && (
+                  <Link to="/dai-gia-pha" className={CLAN_EXTRA_ROW}>
+                    <ClanExtraLabel icon={<IconTree />} description={t`Ai cũng có thể nối nhánh họ mình vào cây chung.`}>
+                      {t`Xây Đại gia phả chung`}
+                    </ClanExtraLabel>
+                  </Link>
+                )}
+                <PageGuide
+                  row={{
+                    className: CLAN_EXTRA_ROW,
+                    content: (
+                      <ClanExtraLabel icon={<IconHelp />} description={t`Cách sử dụng trang này.`}>
+                        {t`Xem hướng dẫn`}
+                      </ClanExtraLabel>
+                    ),
+                  }}
+                  page="clans"
+                  tab={tab}
+                  tabs={[
+                    { id: "mine", label: t`Của tôi` },
+                    { id: "community", label: t`Cộng đồng` },
+                    ...(showHistorical ? [{ id: "historical", label: t`Lịch sử` }] : []),
+                  ]}
                 />
-              ))}
-            </ClanRecordList>
+              </DividedList>
+            </nav>
           )}
-
-        {(total > 0 || page > 1) && (
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            total={total}
-            pageSize={PAGE_SIZE}
-            unit={t`dòng họ`}
-            isFetching={active.isFetching}
-            onPageChange={setPage}
-          />
-        )}
-
-        {/* Ba mục phụ gom cuối trang (bản vẽ: nhóm "Thêm"). */}
-        <DividedList as="nav" inset="icon" aria-label={t`Thêm`}>
-          {tab === "mine" && <ClanQualityTip />}
-          {DAI_GIA_PHA_OPEN && (
-            <Link to="/dai-gia-pha" className={CLAN_EXTRA_ROW}>
-              <ClanExtraLabel icon={<IconTree />} description={t`Ai cũng có thể nối nhánh họ mình vào cây chung.`}>
-                {t`Xây Đại gia phả chung`}
-              </ClanExtraLabel>
-            </Link>
-          )}
-          <PageGuide
-            row={{
-              className: CLAN_EXTRA_ROW,
-              content: (
-                <ClanExtraLabel icon={<IconHelp />} description={t`Cách sử dụng trang này.`}>
-                  {t`Xem hướng dẫn`}
-                </ClanExtraLabel>
-              ),
-            }}
-            page="clans"
-            tab={tab}
-            tabs={[
-              { id: "mine", label: t`Của tôi` },
-              { id: "community", label: t`Cộng đồng` },
-              ...(historicalQ.data?.length ? [{ id: "historical", label: t`Lịch sử` }] : []),
-            ]}
-          />
-        </DividedList>
+        />
         <Fab
           to="/clans/new"
-          panel={{ id: "clan-new" }}
+          panel={createPanel}
           label={t`Tạo dòng họ`}
           testId="create-clan-link"
         />
@@ -628,17 +693,24 @@ function TabButton({
   label,
   icon,
   stacked,
+  id,
+  controls,
 }: {
   active: boolean;
   onClick: () => void;
   label: ReactNode;
   icon: ReactNode;
   stacked: boolean;
+  id: string;
+  controls: string;
 }) {
   return (
     <button
       type="button"
       role="tab"
+      id={id}
+      aria-controls={controls}
+      tabIndex={active ? 0 : -1}
       aria-selected={active}
       onClick={onClick}
       className={`relative flex h-10 flex-1 items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
@@ -705,7 +777,7 @@ function ClanItem({
   linked?: LinkedClan[];
 }) {
   const count = clan.person_count.toLocaleString("vi-VN");
-  const role = clan.role ? roleLabel(clan.role) : t`Khách`;
+  const role = clan.role ? roleLabel(clan.role) : t`Quản trị nền tảng`;
   const visibility = clan.visibility === "public" ? t`Công khai` : t`Riêng tư`;
   // Khách xem dòng họ công khai: vai trò và chế độ hiển thị là hiển nhiên, chỉ giữ số người.
   const plain = !clan.role && clan.visibility === "public";

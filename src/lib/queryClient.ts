@@ -29,6 +29,11 @@ export const queryClient = new QueryClient({
   },
 });
 
+// Sau khi tạo hoặc tham gia dòng họ, danh sách đã bị invalidate cần tải lại khi quay về.
+queryClient.setQueryDefaults(["clans"], {
+  refetchOnMount: (query) => query.state.isInvalidated,
+});
+
 /**
  * Dữ liệu của trang dòng họ / link chia sẻ chứa URL ảnh KÝ SẴN, sống 1 giờ (share-view ký 3600s). Cache lâu hơn (staleTime 4h,
  * lưu bền 24h trong IndexedDB) thì mở lại sau >1 giờ là ảnh lỗi "exp claim timestamp check failed". Nên các truy vấn này:

@@ -103,11 +103,12 @@ async function isPlatformAdmin(
   userId: string,
   client: Client,
 ): Promise<boolean> {
-  const { data } = await client
+  const { data, error } = await client
     .from("profiles")
     .select("is_platform_admin")
     .eq("id", userId)
     .maybeSingle();
+  if (error) throw new Error(error.message);
   return !!data?.is_platform_admin;
 }
 
@@ -152,6 +153,7 @@ export async function listMyClans(
     .order(sort.col, { ascending: sort.ascending })
     .order("person_count", { ascending: false })
     .order("name_unaccent", { ascending: true })
+    .order("id", { ascending: true })
     .range(from, to);
 
   if (params.visibility) q = q.eq("visibility", params.visibility);
@@ -190,10 +192,11 @@ export async function listCommunityClans(
   const pa = await isPlatformAdmin(userId, client);
 
   // Get the ids the caller is already a member of so we can subtract them.
-  const { data: mem } = await client
+  const { data: mem, error: memErr } = await client
     .from("clan_members")
     .select("clan_id")
     .eq("user_id", userId);
+  if (memErr) throw new Error(memErr.message);
   const memberIds = (mem ?? []).map((r) => r.clan_id);
 
   const sort = sortColumn(params.sort);
@@ -203,6 +206,7 @@ export async function listCommunityClans(
     .order(sort.col, { ascending: sort.ascending })
     .order("person_count", { ascending: false })
     .order("name_unaccent", { ascending: true })
+    .order("id", { ascending: true })
     .range(from, to);
 
   // Platform admin sees every non-member clan (public + private).
@@ -221,7 +225,7 @@ export async function listCommunityClans(
     q = q.ilike("name_unaccent", needle);
   }
 
-  if (params.sizeBucket) {
+  if (params.sizeBucket && Object.prototype.hasOwnProperty.call(CLAN_SIZE_BUCKETS, params.sizeBucket)) {
     const b = CLAN_SIZE_BUCKETS[params.sizeBucket];
     q = q.gte("person_count", b.min);
     if (b.max !== null) q = q.lte("person_count", b.max);

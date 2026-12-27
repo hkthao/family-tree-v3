@@ -3182,6 +3182,7 @@ msgstr "You haven't written anything"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Bạn có chắc muốn bỏ thay đổi chưa lưu?"
 msgstr "Are you sure you want to discard unsaved changes?"
 
@@ -4041,6 +4042,7 @@ msgstr "Add a biography"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Bỏ thay đổi"
 msgstr "Discard changes"
 
@@ -9646,6 +9648,7 @@ msgstr "loading…"
 #: src/components/BranchesSection.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/ClanApiTokensTab.tsx
+#: src/components/ClanListSkeleton.tsx
 #: src/components/ClanOgPanel.tsx
 #: src/components/community/PersonMemoriesSection.tsx
 #: src/components/DaiGiaPhaGate.tsx
@@ -10024,6 +10027,7 @@ msgid "Danh sách"
 msgstr "List"
 
 #: src/components/ErrorPage.tsx
+#: src/pages/Clans.tsx
 msgid "Danh sách dòng họ"
 msgstr "List of clans"
 
@@ -14421,7 +14425,6 @@ msgid "Khác…"
 msgstr "Other…"
 
 #: src/pages/clan/Contributions.tsx
-#: src/pages/Clans.tsx
 msgid "Khách"
 msgstr "Guest"
 
@@ -14810,6 +14813,10 @@ msgstr "No matching clans"
 msgid "Không có dòng họ nào khớp \"{debounced}\""
 msgstr "No clans match \"{debounced}\""
 
+#: src/pages/Clans.tsx
+msgid "Không có dòng họ nào khớp bộ lọc"
+msgstr "No clans match these filters"
+
 #: src/components/ClanPicker.tsx
 #: src/components/ClanSwitcher.tsx
 msgid "Không có dòng họ nào khớp."
@@ -15183,6 +15190,10 @@ msgstr "No frame"
 #: src/components/CheckUpdateButton.tsx
 msgid "Không kiểm tra được"
 msgstr "Could not check"
+
+#: src/pages/JoinClan.tsx
+msgid "Không kiểm tra được link mời"
+msgstr "Could not check the invite link"
 
 #: src/pages/ConnectAiAuthorize.tsx
 msgid "Không kiểm tra được yêu cầu. Hãy bắt đầu lại từ ứng dụng AI."
@@ -16278,7 +16289,7 @@ msgstr "Change history"
 msgid "Lịch sử, sự kiện"
 msgstr ""
 
-#. placeholder {0}: tabCount(historicalQ.data.length)
+#. placeholder {0}: tabCount(historicalQ.data?.length)
 #: src/pages/Clans.tsx
 msgid "Lịch sử{0}"
 msgstr "History{0}"
@@ -20107,6 +20118,7 @@ msgstr "Milestones from a lifetime."
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Những gì bạn vừa nhập sẽ mất."
 msgstr "What you just entered will be lost."
 
@@ -20961,6 +20973,7 @@ msgstr "System administration"
 #: src/pages/admin/AdminHub.tsx
 #: src/pages/admin/AdminHub.tsx
 #: src/pages/admin/AdminShell.tsx
+#: src/pages/Clans.tsx
 msgid "Quản trị nền tảng"
 msgstr "Platform administration"
 
@@ -21171,6 +21184,11 @@ msgstr "Permission when joining"
 #: src/pages/ConnectCalendarApp.tsx
 msgid "Quyền xem sẽ được gửi tới:"
 msgstr "Access will be sent to:"
+
+#. placeholder {0}: ROLE_LABEL[peek.role ?? "viewer"] ?? t`Thành viên`
+#: src/pages/JoinClan.tsx
+msgid "Quyền: {0}"
+msgstr "Access: {0}"
 
 #: src/features/community-tree/types.ts
 msgid "Rác / quảng cáo"
@@ -22636,6 +22654,7 @@ msgstr "Turn off connect mode (Esc)"
 msgid "Tắt chủ đề trên thiết bị này"
 msgstr "Turn off themes on this device"
 
+#: src/components/ClanQualityTip.tsx
 #: src/components/ClanQualityTip.tsx
 msgid "Tắt gợi ý"
 msgstr ""
@@ -24151,6 +24170,10 @@ msgstr "Income (contribution)"
 msgid "thứ {0}"
 msgstr "No. {0}"
 
+#: src/pages/Clans.tsx
+msgid "Thử bỏ bộ lọc hoặc dùng từ khoá khác."
+msgstr "Try removing filters or use another search term."
+
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
@@ -24184,10 +24207,6 @@ msgstr "Try removing some keywords or choosing another group."
 msgid "Thử bỏ bớt từ khoá hoặc đặt lại bộ lọc."
 msgstr "Try removing some keywords or resetting the filters."
 
-#: src/pages/Clans.tsx
-msgid "Thử bỏ bớt từ khoá hoặc đổi sang tab Cộng đồng."
-msgstr "Try removing some keywords or switching to the Community tab."
-
 #: src/pages/clan/Contributions.tsx
 msgid "Thử bỏ bớt từ khoá hoặc đổi trạng thái."
 msgstr "Try removing some keywords or changing the status."
@@ -24206,12 +24225,9 @@ msgstr "Try removing some keywords, or change the branch or generation to widen 
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/TimelineList.tsx
+#: src/pages/Clans.tsx
 msgid "Thử bỏ bớt từ khoá."
 msgstr "Try removing some keywords."
-
-#: src/pages/Clans.tsx
-msgid "Thử bỏ bớt từ khoá. Dòng họ riêng tư không hiện trong tab Cộng đồng."
-msgstr "Try removing some keywords. Private clans don't appear in the Community tab."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Thử đổi loại hoặc trạng thái đang lọc."
@@ -24321,6 +24337,7 @@ msgstr "Revoke this link?"
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"
 msgstr "Try again"
@@ -24541,6 +24558,7 @@ msgstr "By continuing you agree to the"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
+#: src/pages/NewClan.tsx
 msgid "Tiếp tục nhập"
 msgstr "Keep editing"
 
@@ -25761,6 +25779,10 @@ msgstr ""
 #: src/pages/clan/ShareHub.tsx
 msgid "tổng từ trước đến nay"
 msgstr "all time"
+
+#: src/components/ClanBadges.tsx
+msgid "Top {rank}"
+msgstr "Top {rank}"
 
 #: src/pages/admin/PodcastPage.tsx
 msgid "tốt"
@@ -28677,6 +28699,7 @@ msgid "Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người)."
 msgstr "Deletes the grave / ashes record (the person's profile is not deleted)."
 
 #: src/pages/clan/People.tsx
+#: src/pages/Clans.tsx
 msgid "Xoá bộ lọc"
 msgstr "Clear filters"
 

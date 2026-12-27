@@ -91,7 +91,8 @@ function render() {
             //     (InvalidJWT). Bust để bỏ bản cũ; từ nay các truy vấn này KHÔNG lưu bền (hasSignedUrls) và hết hạn sau 30 phút.
             // v13: chỉ mục xưng hô (kinship-index) thêm spouse_ids + birth_order. Cache cũ thiếu vợ / chồng nên dâu rể
             //     vẫn báo "không tìm thấy liên hệ".
-            buster: "v13",
+            // v14: danh sách Cộng đồng trước đây lưu cả khi đọc quyền / thành viên bị lỗi, nên có thể thiếu hoặc thừa dòng họ.
+            buster: "v14",
             dehydrateOptions: {
               shouldDehydrateQuery: (q) =>
                 q.state.status === "success" &&

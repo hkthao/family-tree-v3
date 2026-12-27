@@ -1,7 +1,8 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { friendlyError } from "@/components/ErrorState";
 import { AuthLayout } from "@/components/AuthLayout";
 import {
   IconAlertTriangle,
@@ -33,6 +34,7 @@ export default function JoinClan() {
   const { token } = useParams<{ token: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [err, setErr] = useState<string | null>(null);
 
   const peekQ = useQuery({
@@ -43,23 +45,26 @@ export default function JoinClan() {
 
   const joinM = useMutation({
     mutationFn: () => redeemClanInvite(token!),
-    onSuccess: (clanId) => navigate(`/clans/${clanId}?welcome=1`),
+    onSuccess: async (clanId) => {
+      await queryClient.invalidateQueries({ queryKey: ["clans"] });
+      navigate(`/clans/${clanId}?welcome=1`);
+    },
     onError: (e) => setErr((e as Error).message),
   });
 
   const next = `/join/${token}`;
   const peek = peekQ.data;
 
-  const invalid = !peekQ.isLoading && (!peek || !peek.valid);
-  const Icon = invalid ? IconAlertTriangle : IconUsers;
+  const invalid = !peekQ.isError && !peekQ.isLoading && (!peek || !peek.valid);
+  const Icon = invalid || peekQ.isError ? IconAlertTriangle : IconUsers;
 
   return (
-    <AuthLayout>
+    <AuthLayout centerContent>
       <div className="flex w-full flex-col items-center gap-4 rounded-3xl bg-card px-5 pb-[22px] pt-7 text-center">
         <span
           aria-hidden="true"
           className={`grid size-[60px] place-items-center rounded-full ${
-            invalid ? "bg-[rgba(214,140,20,.2)] text-[#8A5200] dark:text-[#F0C060]" : "bg-primary/10 text-primary"
+            invalid || peekQ.isError ? "bg-[rgba(214,140,20,.2)] text-[#8A5200] dark:text-[#F0C060]" : "bg-primary/10 text-primary"
           }`}
         >
           <Icon className="size-[30px]" />
@@ -67,6 +72,16 @@ export default function JoinClan() {
 
         {peekQ.isLoading && (
           <p className="text-muted-foreground">{t`Đang kiểm tra link mời…`}</p>
+        )}
+
+        {peekQ.isError && (
+          <>
+            <h1 className="font-serif text-2xl font-bold">{t`Không kiểm tra được link mời`}</h1>
+            <p role="alert" className="text-muted-foreground">{friendlyError(peekQ.error)}</p>
+            <Button className="h-12 w-full" disabled={peekQ.isFetching} onClick={() => void peekQ.refetch()}>
+              {t`Thử lại`}
+            </Button>
+          </>
         )}
 
         {invalid && (
@@ -78,7 +93,7 @@ export default function JoinClan() {
                 họ gửi lại link mới.
               </Trans>
             </p>
-            <Button asChild variant="outline" className="w-full">
+            <Button asChild variant="outline" className="h-12 w-full">
               <Link to="/">
                 <IconHome className="h-4 w-4 mr-1.5" />
                 {t`Về trang chủ`}
@@ -87,7 +102,7 @@ export default function JoinClan() {
           </>
         )}
 
-        {peek && peek.valid && (
+        {!peekQ.isError && peek?.valid && (
           <>
             <div className="space-y-1">
               <p className="text-muted-foreground">{t`Lời mời tham gia`}</p>
@@ -95,7 +110,7 @@ export default function JoinClan() {
                 {peek.clan_name}
               </h1>
               <p className="text-muted-foreground">
-                Quyền: {ROLE_LABEL[peek.role ?? "viewer"] ?? t`Thành viên`}
+                {t`Quyền: ${ROLE_LABEL[peek.role ?? "viewer"] ?? t`Thành viên`}`}
               </p>
             </div>
 
@@ -107,7 +122,7 @@ export default function JoinClan() {
 
             {user ? (
               <Button
-                className="w-full"
+                className="h-12 w-full"
                 disabled={joinM.isPending}
                 onClick={() => {
                   setErr(null);
@@ -122,13 +137,13 @@ export default function JoinClan() {
                 <p className="text-muted-foreground">
                   {t`Đăng nhập hoặc tạo tài khoản để tham gia.`}
                 </p>
-                <Button asChild className="w-full">
+                <Button asChild className="h-12 w-full">
                   <Link to={`/signup?next=${encodeURIComponent(next)}`}>
                     <IconUserPlus className="h-4 w-4 mr-1.5" />
                     {t`Tạo tài khoản`}
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="w-full">
+                <Button asChild variant="outline" className="h-12 w-full">
                   <Link to={`/login?next=${encodeURIComponent(next)}`}>
                     <IconLogIn className="h-4 w-4 mr-1.5" />
                     {t`Tôi đã có tài khoản`}

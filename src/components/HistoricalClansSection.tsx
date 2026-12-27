@@ -1,3 +1,5 @@
+import { ErrorState } from "@/components/ErrorState";
+import { ClanListSkeleton } from "@/components/ClanListSkeleton";
 import { currentIntlTag } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -7,7 +9,6 @@ import { Pagination } from "@/components/Pagination";
 import { RecordDates } from "@/components/RecordDates";
 import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
 import { IconSearch } from "@/components/icons";
-import { LoadingState } from "@/components/LoadingState";
 import {
   HISTORICAL_CATEGORY_LABEL,
   listHistoricalClans,
@@ -69,7 +70,7 @@ export function HistoricalClansSection({
   sort: HistoricalSort;
   category: HistoricalCategory | null;
 }) {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["historical-clans"],
     queryFn: () => listHistoricalClans(),
     staleTime: 10 * 60 * 1000,
@@ -116,7 +117,8 @@ export function HistoricalClansSection({
   });
   const stats = statsQ.data;
   // Hook ở trên phải chạy ở MỌI lần vẽ, nên chỉ trả sớm sau khi đã gọi hết.
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <ClanListSkeleton />;
+  if (error) return <ErrorState error={error} onRetry={() => void refetch()} />;
   if (!data) return null;
 
   return (
