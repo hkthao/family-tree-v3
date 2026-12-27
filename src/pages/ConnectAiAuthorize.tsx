@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -12,7 +12,6 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { mcpUrl, type ApiTokenScope } from "@/lib/queries/api-tokens";
 import { supabase } from "@/lib/supabase";
-import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 
@@ -284,34 +283,22 @@ export default function ConnectAiAuthorize() {
 
                 <fieldset className="space-y-2">
                   <legend className="mb-1 text-sm font-medium">{t`Quyền cho AI`}</legend>
-                  {scopes.map((s) => {
-                    const m = scopeMeta(s);
-                    return (
-                      <label
-                        key={s}
-                        className={cn(
-                          "flex cursor-pointer gap-3 rounded-lg border p-3 transition-colors",
-                          scope === s
-                            ? "border-primary bg-primary/5"
-                            : "hover:bg-muted/40",
-                        )}
-                      >
-                        <CheckControl
+                  <div>
+                    {scopes.map((s) => {
+                      const m = scopeMeta(s);
+                      return (
+                        <ChoiceRow
+                          key={s}
                           type="radio"
                           name="scope"
-                          className="mt-0.5"
                           checked={scope === s}
                           onChange={() => setScope(s)}
+                          label={m.label}
+                          note={m.hint}
                         />
-                        <span className="min-w-0">
-                          <span className="block font-medium">{m.label}</span>
-                          <span className="block text-sm text-muted-foreground">
-                            {m.hint}
-                          </span>
-                        </span>
-                      </label>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </fieldset>
 
                 <p className="text-sm text-muted-foreground">

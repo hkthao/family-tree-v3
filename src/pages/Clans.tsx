@@ -1,9 +1,12 @@
 import { formatBadge } from "@/lib/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
-import { ViewModeSelect } from "@/components/ViewModeSelect";
+import { Eye, ListOrdered } from "lucide-react";
+
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import { GlobalPanelHost } from "@/components/panel/GlobalPanelHost";
 import { Fab } from "@/components/Fab";
 import { AppHeader } from "@/components/AppHeader";
@@ -12,9 +15,8 @@ import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout
 import {
   IconClock,
   IconHome,
-  IconGlobe,
+  IconGrid,
   IconLink,
-  IconList,
   IconPlus,
   IconSearch,
   IconTree,
@@ -42,7 +44,9 @@ import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SlidingSelection } from "@/components/ui/sliding-selection";
-import { Select } from "@/components/ui/select";
+import { RichSelect } from "@/components/ui/rich-select";
+
+import "./ClansFilters.css";
 import { useAuth } from "@/hooks/useAuth";
 import { useUrlPatch } from "@/hooks/useUrlState";
 import {
@@ -112,6 +116,7 @@ export default function Clans() {
   const visibilityFilterShown =
     tab === "mine" || (tab === "community" && isPlatformAdmin);
   const page = Math.max(1, Number(sp.get("page")) || 1);
+  const filterId = useId();
   const view: "list" | "grid" = sp.get("view") === "grid" ? "grid" : "list";
   // Lưới chỉ có trên máy tính; điện thoại luôn là danh sách một cột (bản vẽ 03).
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
@@ -329,19 +334,11 @@ export default function Clans() {
           </div>
         </div>
 
-        {/* Filter row — single line on sm+. No external labels; the
-            search icon + placeholder, and the dropdown's own default
-            label, carry the meaning. h-10 is denser than the default
-            h-12 since we're not the primary tap target on this page. */}
         <div className="space-y-2">
-          {/* Sắp xếp + quy mô + kiểu hiển thị: nằm trong ngăn kéo bên phải (phễu). */}
           <CollapsibleFilters
             onReset={() => {
-              setSort("quality");
-              setSizeBucket("");
-              setVisibility("");
+              patch({ sort: null, size: null, vis: null, nhom: null, page: null });
               changeHistSort("era_asc");
-              setHistCategory(null);
             }}
             search={(toggle) => (
               <div>
@@ -385,102 +382,102 @@ export default function Clans() {
                 : 0)
             }
           >
-            {/* Bề ngang các ô chọn: KHÔNG dùng `min-w-*` với `flex-none`.
-              Khung bọc của <Select> luôn có `w-full`, nên khi không co
-              được (flex-none) mỗi ô đòi 100% bề ngang của hàng → hai ô
-              cộng lại tràn khỏi khung. Từ lg mới chốt bề ngang cố định;
-              hẹp hơn thì để flex-1 chia đều và co được. */}
-            <div className="flex flex-col gap-3">
-              {tab === "historical" && (
-                <Select
+            <FormSection className="clans-filter-group">
+              {tab === "historical" ? (
+                <RichSelect
+                  id={`${filterId}-sort`}
+                  variant="row"
+                  label={t`Sắp xếp`}
+                  ariaLabel={t`Sắp xếp`}
+                  icon={<ListOrdered />}
                   value={histSort}
-                  onChange={(e) => changeHistSort(e.target.value as HistoricalSort)}
-                  aria-label={t`Sắp xếp`}
-                  icon={<IconList />}
-                  className="w-full"
-                >
-                  {HISTORICAL_SORTS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </Select>
+                  onChange={changeHistSort}
+                  options={HISTORICAL_SORTS}
+                  searchable
+                />
+              ) : (
+                <RichSelect
+                  id={`${filterId}-sort`}
+                  variant="row"
+                  label={t`Sắp xếp`}
+                  ariaLabel={t`Sắp xếp`}
+                  icon={<ListOrdered />}
+                  value={sort}
+                  onChange={setSort}
+                  options={(Object.keys(CLAN_SORT_LABEL) as ClanSort[]).map((value) => ({
+                    value,
+                    label: value === "quality" ? t`Đầy đủ nhất` : CLAN_SORT_LABEL[value],
+                  }))}
+                  searchable
+                />
               )}
               {tab === "historical" && histCategories.length > 1 && (
-                <Select
-                  value={histCategory ?? ""}
-                  onChange={(e) => setHistCategory((e.target.value || null) as HistoricalCategory | null)}
-                  aria-label={t`Lọc theo nhóm`}
+                <RichSelect
+                  id={`${filterId}-category`}
+                  variant="row"
+                  label={t`Nhóm`}
+                  ariaLabel={t`Lọc theo nhóm`}
                   icon={<IconUsers />}
-                  className="w-full"
-                >
-                  <option value="">{t`Tất cả nhóm`}</option>
-                  {histCategories.map((c) => (
-                    <option key={c} value={c}>
-                      {HISTORICAL_CATEGORY_LABEL[c]}
-                    </option>
-                  ))}
-                </Select>
-              )}
-              {tab !== "historical" && (
-                <Select
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value as ClanSort)}
-                  aria-label={t`Sắp xếp`}
-                  icon={<IconList />}
-                  className="w-full"
-                >
-                  {(Object.keys(CLAN_SORT_LABEL) as ClanSort[]).map((k) => (
-                    <option key={k} value={k}>
-                      {CLAN_SORT_LABEL[k]}
-                    </option>
-                  ))}
-                </Select>
+                  value={histCategory ?? ""}
+                  onChange={(value) => setHistCategory(value || null)}
+                  options={[
+                    { value: "", label: t`Tất cả nhóm` },
+                    ...histCategories.map((value) => ({
+                      value,
+                      label: HISTORICAL_CATEGORY_LABEL[value],
+                    })),
+                  ]}
+                  searchable
+                />
               )}
               {tab !== "historical" && visibilityFilterShown && (
-                <Select
-                  value={visibility}
-                  onChange={(e) =>
-                    setVisibility(e.target.value as ClanVisibilityFilter | "")
-                  }
+                <SelectRow
+                  id={`${filterId}-visibility`}
+                  label={t`Hiển thị`}
                   aria-label={t`Lọc theo chế độ hiển thị`}
-                  icon={<IconGlobe />}
-                  className="w-full"
+                  icon={<Eye />}
+                  value={visibility}
+                  onChange={(e) => setVisibility(e.target.value as ClanVisibilityFilter | "")}
                 >
-                  <option value="">{t`Tất cả (công khai và riêng tư)`}</option>
+                  <option value="">{t`Tất cả`}</option>
                   <option value="public">{t`Công khai`}</option>
                   <option value="private">{t`Riêng tư`}</option>
-                </Select>
+                </SelectRow>
               )}
               {tab === "community" && (
-                <Select
-                  value={sizeBucket}
-                  onChange={(e) =>
-                    setSizeBucket(e.target.value as ClanSizeBucket | "")
-                  }
-                  aria-label={t`Lọc theo quy mô`}
+                <RichSelect
+                  id={`${filterId}-size`}
+                  variant="row"
+                  label={t`Quy mô`}
+                  ariaLabel={t`Lọc theo quy mô`}
                   icon={<IconUsers />}
-                  className="w-full"
-                >
-                  <option value="">{t`Tất cả quy mô`}</option>
-                  {(Object.keys(CLAN_SIZE_BUCKETS) as ClanSizeBucket[]).map(
-                    (k) => (
-                      <option key={k} value={k}>
-                        {CLAN_SIZE_BUCKETS[k].label}
-                      </option>
-                    ),
-                  )}
-                </Select>
+                  value={sizeBucket}
+                  onChange={setSizeBucket}
+                  options={[
+                    { value: "", label: t`Tất cả quy mô` },
+                    ...(Object.keys(CLAN_SIZE_BUCKETS) as ClanSizeBucket[]).map((value) => ({
+                      value,
+                      label: CLAN_SIZE_BUCKETS[value].label,
+                    })),
+                  ]}
+                  searchable
+                />
               )}
-              {isDesktop && <ViewModeSelect
-                value={view}
-                onChange={setView}
-                options={[
-                  { value: "list", label: t`Danh sách` },
-                  { value: "grid", label: t`Lưới` },
-                ]}
-              />}
-            </div>
+            </FormSection>
+            {isDesktop && (
+              <FormSection className="clans-filter-group">
+                <SelectRow
+                  id={`${filterId}-view`}
+                  label={t`Cách xem`}
+                  icon={<IconGrid />}
+                  value={view}
+                  onChange={(e) => setView(e.target.value as typeof view)}
+                >
+                  <option value="list">{t`Danh sách`}</option>
+                  <option value="grid">{t`Lưới`}</option>
+                </SelectRow>
+              </FormSection>
+            )}
           </CollapsibleFilters>
         </div>
 

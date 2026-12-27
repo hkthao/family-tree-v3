@@ -1,4 +1,6 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { useId } from "react";
+
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { IconCheck } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { hslToHex } from "@/lib/themes/color";
@@ -35,6 +37,7 @@ export function ClanThemeFields({
   onChange: (next: ClanThemeValue) => void;
 }) {
   const { themes, assets } = usePublishedThemes();
+  const modeId = useId();
   // Hai cách: Tự động theo lịch, hoặc chọn MỘT chủ đề cố định trong thư viện — trong đó có "Mặc định" (giao diện gốc của app).
   const picking = value.mode !== "auto";
   const options: ["auto" | "pick", string, string][] = [
@@ -60,29 +63,24 @@ export function ClanThemeFields({
       <p className="text-sm text-muted-foreground">
         {t`Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn.`}
       </p>
-      <div className="space-y-2" role="radiogroup">
+      <div role="radiogroup" aria-label={t`Cách áp dụng chủ đề`}>
         {options.map(([v, title, desc]) => (
-          <label key={v} className="flex cursor-pointer items-start gap-3">
-            <CheckControl
-              type="radio"
-              name="clan-theme-mode"
-              checked={(v === "pick") === picking}
-              onChange={() =>
-                onChange(
-                  v === "auto"
-                    ? { mode: "auto", themeId: null, background: null }
-                    : { mode: "off", themeId: null, background: null },
-                )
-              }
-              className="mt-0.5"
-            />
-            <span>
-              <span className="block font-medium">{title}</span>
-              <span className="block text-sm text-muted-foreground">
-                {desc}
-              </span>
-            </span>
-          </label>
+          <ChoiceRow
+            key={v}
+            type="radio"
+            name={modeId}
+            value={v}
+            checked={(v === "pick") === picking}
+            onChange={() =>
+              onChange(
+                v === "auto"
+                  ? { mode: "auto", themeId: null, background: null }
+                  : { mode: "off", themeId: null, background: null },
+              )
+            }
+            label={title}
+            note={desc}
+          />
         ))}
       </div>
 

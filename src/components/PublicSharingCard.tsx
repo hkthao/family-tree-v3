@@ -1,3 +1,4 @@
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -144,34 +145,32 @@ export function PublicSharingCard({
       <CardContent className="space-y-5">
         <fieldset className="space-y-3">
           <legend className="mb-2 text-base font-medium">{t`Chế độ hiển thị`}</legend>
-          {(
-            [
-              {
-                v: "private",
-                label: t`Riêng tư`,
-                desc: t`Chỉ thành viên được mời xem được.`,
-              },
-              {
-                v: "public",
-                label: t`Công khai`,
-                desc: t`Mọi người xem được, kể cả khách chưa đăng nhập; người còn sống bị ẩn thông tin nhạy cảm.`,
-              },
-            ] as const
-          ).map((o) => (
-            <label key={o.v} className="flex cursor-pointer items-start gap-3">
-              <CheckControl
+          <div>
+            {(
+              [
+                {
+                  v: "private",
+                  label: t`Riêng tư`,
+                  desc: t`Chỉ thành viên được mời xem được.`,
+                },
+                {
+                  v: "public",
+                  label: t`Công khai`,
+                  desc: t`Mọi người xem được, kể cả khách chưa đăng nhập; người còn sống bị ẩn thông tin nhạy cảm.`,
+                },
+              ] as const
+            ).map((o) => (
+              <ChoiceRow
+                key={o.v}
                 type="radio"
                 name="visibility"
                 checked={visibility === o.v}
                 onChange={() => setVisibility(o.v)}
-                className="mt-0.5"
+                label={o.label}
+                note={o.desc}
               />
-              <div>
-                <p className="font-medium">{o.label}</p>
-                <p className="text-sm text-muted-foreground">{o.desc}</p>
-              </div>
-            </label>
-          ))}
+            ))}
+          </div>
         </fieldset>
 
         <fieldset>

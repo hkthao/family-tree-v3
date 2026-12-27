@@ -1,0 +1,154 @@
+.container.app-frame.new-clan-page {
+  max-width: 896px;
+  padding-inline: 16px;
+}
+
+.new-clan-form {
+  --clan-text-inset: 44px;
+  --clan-control-size: 17px;
+  --clan-note-size: 15px;
+}
+
+.new-clan-form .clan-card-body { padding-bottom: 8px; }
+.new-clan-form .clan-card-body > .field-group {
+  border-radius: 0;
+  background: transparent;
+}
+
+.new-clan-form .field-row { padding-block: 7px; }
+.new-clan-form .field-row :is(.field-row-label, .field-row-control, .field-row-note) {
+  padding-inline: var(--clan-text-inset) 12px;
+}
+.new-clan-form .field-row-label { font-size: var(--clan-control-size); font-weight: 400; }
+.new-clan-form .field-row-icon { left: 14px; top: 18px; }
+.new-clan-form .field-row-icon svg { width: 18px; height: 18px; }
+.new-clan-form .field-row-control { min-height: 0; }
+.new-clan-form .field-row-control > input { height: 28px; font-size: var(--clan-control-size); }
+.new-clan-form .field-row + .field-row { margin-top: 0; }
+.new-clan-form .field-row:has(.clan-description) { padding-block: 12px 10px; }
+.new-clan-form .field-row:has(.clan-description) .field-row-label { font-weight: 600; }
+.new-clan-form .clan-description textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--clan-control-size);
+  resize: none;
+}
+.new-clan-form .clan-description textarea::placeholder { color: hsl(var(--muted-foreground)); }
+
+.new-clan-form .clan-card-body > * + *,
+.new-clan-form .clan-display-fields > fieldset + fieldset,
+.new-clan-form .clan-book-texts > div + div {
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent var(--clan-text-inset), var(--ke) var(--clan-text-inset)) 1;
+}
+
+.new-clan-form .clan-display-fields fieldset { min-width: 0; }
+.new-clan-form .clan-display-fields fieldset > legend {
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  font-weight: 600;
+}
+.new-clan-form .clan-display-fields fieldset > legend + * { clear: both; }
+.new-clan-form .clan-display-fields fieldset > * + * { margin-block-start: 0; }
+.new-clan-form .clan-display-fields fieldset > p { padding-inline: 12px; }
+.new-clan-form .clan-display-fields .choice-row {
+  --choice-gutter: 12px;
+  --choice-size: 24px;
+  padding-block: 9px;
+}
+.new-clan-form .clan-display-fields .choice-row-copy { line-height: 1.45; }
+.new-clan-form :is(.clan-field-note, .clan-display-fields p, .check-row-note) {
+  color: hsl(var(--muted-foreground));
+  font-size: var(--clan-note-size);
+  line-height: 1.4;
+}
+
+.new-clan-form :is(.clan-book-texts > div, .clan-avatar-field, .clan-depth) {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.new-clan-form :is(.clan-book-texts, .clan-avatar-field, .clan-depth) label {
+  font-size: var(--clan-control-size);
+  line-height: 1.4;
+}
+.new-clan-form :is(.clan-book-texts, .clan-avatar-field) label { font-weight: 400; }
+.new-clan-form .clan-book-texts > div > * { margin-block-start: 0; }
+
+.new-clan-form :is(.clan-inline-select, .clan-surface-select) {
+  color: hsl(var(--foreground));
+  font-size: var(--clan-control-size);
+}
+.new-clan-form .clan-inline-select {
+  height: 44px;
+  padding-inline-start: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.new-clan-form .clan-inline-select:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.new-clan-form .clan-avatar-field div:has(> .clan-inline-select) > span:first-child { left: 0; }
+.new-clan-form .clan-surface-select {
+  border-color: hsl(var(--border));
+  background: hsl(var(--background));
+  text-overflow: ellipsis;
+}
+
+.new-clan-actions > .ui-button-text:first-child { flex: 1 1 0%; }
+.new-clan-actions > .ui-button-text:last-child { flex: 1.5 1 0%; }
+.new-clan-actions > .ui-button { min-height: 48px; }
+
+.new-clan-form .clan-book-texts .big-md {
+  --md-editor-font-family: inherit;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.new-clan-form .clan-book-texts .w-md-editor {
+  --color-canvas-default: hsl(var(--card));
+  --color-fg-default: hsl(var(--foreground));
+  --color-border-default: var(--ke);
+  box-shadow: none;
+}
+.new-clan-form .clan-book-texts .w-md-editor-toolbar {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: 0;
+}
+.new-clan-form .clan-book-texts .w-md-editor-toolbar::-webkit-scrollbar { display: none; }
+.new-clan-form .clan-book-texts .w-md-editor-toolbar ul { flex: none; flex-wrap: nowrap; gap: 0; }
+.new-clan-form .clan-book-texts .w-md-editor-toolbar li > button {
+  min-width: 44px;
+  height: 44px;
+  border: 0;
+}
+.new-clan-form .clan-book-texts .w-md-editor-toolbar li > button:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+.new-clan-form .clan-book-texts .big-md:has(.w-md-editor-text-input:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+}
+.new-clan-form .clan-book-texts .w-md-editor-text { padding: 12px 14px; }
+.new-clan-form .clan-book-texts :is(.w-md-editor-text-pre > code, .w-md-editor-text-input, .w-md-editor-text-pre) {
+  font-size: var(--clan-control-size) !important;
+  line-height: 1.45 !important;
+}
+
+@media (min-width: 1024px) {
+  .new-clan-form { --clan-control-size: 15px; --clan-note-size: 13px; }
+  .new-clan-actions > .ui-button-text:first-child,
+  .new-clan-actions > .ui-button-text:last-child { flex: 0 1 200px; }
+}

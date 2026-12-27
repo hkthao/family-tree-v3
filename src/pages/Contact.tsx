@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useRef, useState } from "react";
@@ -164,31 +164,18 @@ export default function Contact() {
           </div>
           <fieldset className="space-y-2">
             <legend className="text-base font-medium">{t`Loại phản hồi`}</legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
               {CATEGORIES.map((opt) => (
-                <label
+                <ChoiceRow
                   key={opt.value}
-                  className={`flex items-start gap-3 rounded-md border p-3 cursor-pointer ${
-                    category === opt.value
-                      ? "border-primary bg-primary/5"
-                      : "hover:bg-muted/40"
-                  }`}
-                >
-                  <CheckControl
-                    type="radio"
-                    name="contact-category"
-                    value={opt.value}
-                    checked={category === opt.value}
-                    onChange={() => setCategory(opt.value)}
-                    className="mt-0.5"
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-medium">{opt.label}</span>
-                    <span className="block text-xs text-muted-foreground mt-0.5">
-                      {opt.hint}
-                    </span>
-                  </span>
-                </label>
+                  type="radio"
+                  name="contact-category"
+                  value={opt.value}
+                  checked={category === opt.value}
+                  onChange={() => setCategory(opt.value)}
+                  label={opt.label}
+                  note={opt.hint}
+                />
               ))}
             </div>
           </fieldset>

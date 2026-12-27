@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -120,20 +120,18 @@ export function InviteLinkCard({
     <>
       <fieldset className="space-y-2">
         <legend className="text-base font-medium mb-1">{t`Quyền khi tham gia`}</legend>
-        {(["viewer", "editor"] as InviteRole[]).map((r) => (
-          <label key={r} className="flex items-start gap-3 cursor-pointer">
-            <CheckControl
+        <div>
+          {(["viewer", "editor"] as InviteRole[]).map((r) => (
+            <ChoiceRow
+              key={r}
               type="radio"
               checked={role === r}
               onChange={() => setRole(r)}
-              className="mt-0.5"
+              label={ROLE_LABEL[r]}
+              note={ROLE_DESC[r]}
             />
-            <div>
-              <p className="font-medium">{ROLE_LABEL[r]}</p>
-              <p className="text-sm text-muted-foreground">{ROLE_DESC[r]}</p>
-            </div>
-          </label>
-        ))}
+          ))}
+        </div>
       </fieldset>
 
       {invites && invites.length > 0 && (

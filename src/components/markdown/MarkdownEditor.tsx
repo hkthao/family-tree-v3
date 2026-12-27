@@ -17,8 +17,10 @@ function hinted(cmd: ICommand, hint: string, icon?: ICommand["icon"]): ICommand 
 /** Nút tiêu đề gốc là nhãn chữ ("Heading 2") rộng hơn các nút khác, làm lệch hàng: thay bằng ký hiệu H2 gọn. */
 const H2_ICON = <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1 }}>H2</span>;
 
+const GROUPED_H2 = hinted(commands.title2, "Tiêu đề mục (##)", H2_ICON);
+
 const TOOLBAR: ICommand[] = [
-  hinted(commands.title2, "Tiêu đề mục (##)", H2_ICON),
+  GROUPED_H2,
   hinted(commands.bold, "Chữ đậm"),
   hinted(commands.italic, "Chữ nghiêng"),
   hinted(commands.unorderedListCommand, "Danh sách gạch đầu dòng"),
@@ -28,6 +30,8 @@ const TOOLBAR: ICommand[] = [
   hinted(commands.image, "Chèn ảnh bằng địa chỉ"),
   hinted(commands.table, "Chèn bảng"),
 ];
+
+const COMPACT_TOOLBAR = [...TOOLBAR.slice(1, 3), GROUPED_H2, ...TOOLBAR.slice(3)];
 
 /**
  * Trình soạn Markdown có thanh công cụ và xem trước trực tiếp (@uiw/react-md-editor). Xem trước cho phép HTML an toàn
@@ -39,12 +43,18 @@ export default function MarkdownEditor({
   onChange,
   height = 520,
   placeholder,
+  textareaId,
+  describedBy,
+  compactToolbar = false,
   preview = "live",
 }: {
   value: string;
   onChange: (v: string) => void;
   height?: number;
   placeholder?: string;
+  textareaId?: string;
+  describedBy?: string;
+  compactToolbar?: boolean;
   /** "live": soạn + xem trước cạnh nhau; "edit": chỉ soạn (chỗ hẹp như ngăn kéo — vẫn có nút bật xem trước). */
   preview?: "live" | "edit";
 }) {
@@ -55,9 +65,10 @@ export default function MarkdownEditor({
         onChange={(v) => onChange(v ?? "")}
         height={height}
         preview={preview}
-        commands={TOOLBAR}
+        commands={compactToolbar ? COMPACT_TOOLBAR : TOOLBAR}
         visibleDragbar={false}
-        textareaProps={{ placeholder }}
+        defaultTabEnable={compactToolbar}
+        textareaProps={{ id: textareaId, placeholder, "aria-describedby": describedBy }}
         previewOptions={{ rehypePlugins: [rehypeRaw, [rehypeSanitize, markdownSanitizeSchema]] }}
       />
     </div>

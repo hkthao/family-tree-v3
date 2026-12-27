@@ -1,12 +1,11 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
-import { AppHeader } from "@/components/AppHeader";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AppHeader } from "@/components/AppHeader";
 import { useToast } from "@/components/Toast";
-import { IconCheck, IconPlus, IconX } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
+import { IconCheck, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
@@ -30,6 +29,9 @@ import {
 } from "@/lib/queries/clan-book";
 
 import { t } from "@lingui/core/macro";
+
+import "./new-clan.css";
+
 interface NewClanFormProps {
   /** Gọi sau khi tạo xong, nhận id dòng họ mới. */
   onDone: (clanId: string) => void;
@@ -38,6 +40,7 @@ interface NewClanFormProps {
 
 /** Form tạo dòng họ — dùng cho trang /clans/new VÀ ngăn kéo phải (?panel=clan-new). */
 export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
+  const idPrefix = useId();
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const toast = useToast();
@@ -77,27 +80,34 @@ export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
 
   return (
     <form
+      onInvalidCapture={(e) => {
+        const group = (e.target as HTMLElement).closest("details");
+        if (group) group.open = true;
+      }}
       onSubmit={(e) => {
         e.preventDefault();
-        if (values.name.trim()) mutation.mutate();
+        if (user && !mutation.isPending && values.name.trim()) mutation.mutate();
       }}
-      className="space-y-5"
+      className="new-clan-form space-y-3"
     >
       <ClanMainGroup
         value={values}
         onChange={setValues}
-        idPrefix="new"
+        idPrefix={idPrefix}
         withVisibility
+        grouped
         desc={t`Chỉ cần tên dòng họ là tạo được; các nhóm bên dưới điền sau cũng được.`}
       />
       <ClanBookGroup
         meta={meta}
         onChange={setMeta}
         clanName={values.name}
-        idPrefix="new"
+        grouped
+        idPrefix={idPrefix}
       />
       <ClanDisplayGroup
         step={3}
+        grouped
         value={values}
         onChange={setValues}
         desc={t`Có giá trị mặc định, đổi sau ở Cài đặt dòng họ.`}
@@ -111,7 +121,7 @@ export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
         </Alert>
       )}
 
-      <FormActions>
+      <FormActions className="new-clan-actions">
         <Button size="sm" type="button" variant="outline" onClick={onCancel}>
           <IconX className="h-4 w-4 mr-1.5" />
           {t`Hủy`}
@@ -121,7 +131,7 @@ export function NewClanForm({ onDone, onCancel }: NewClanFormProps) {
           type="submit"
           variant="default"
           data-testid="clan-submit-button"
-          disabled={mutation.isPending || !values.name.trim()}
+          disabled={!user || mutation.isPending || !values.name.trim()}
         >
           {mutation.isPending ? (
             t`Đang tạo…`
@@ -141,21 +151,15 @@ export default function NewClan() {
   const navigate = useNavigate();
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="app-frame container max-w-4xl py-6 px-4 space-y-3">
+      <AppHeader title={t`Tạo dòng họ`} />
+      <main className="new-clan-page app-frame container max-w-4xl px-4 pb-4 pt-2" aria-label={t`Tạo dòng họ mới`}>
         <Breadcrumb
           items={[
             { label: t`Dòng họ`, to: "/clans" },
             { label: t`Tạo dòng họ mới` },
           ]}
         />
-
-        <PageHeader
-          icon={<IconPlus className="h-7 w-7" />}
-          title={t`Tạo dòng họ mới`}
-          description={t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}
-        />
-
+        <p className="sr-only">{t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}</p>
         <NewClanForm
           onDone={(id) => navigate(`/clans/${id}`)}
           onCancel={() => navigate("/clans")}

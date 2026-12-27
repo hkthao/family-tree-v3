@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useEffect, useState } from "react";
 
 import { SidePanel } from "@/components/SidePanel";
@@ -53,39 +53,32 @@ export function NewCanvasPanel({
         </label>
         <fieldset className="space-y-2 text-sm">
           <legend className="font-medium">{t`Bắt đầu với`}</legend>
-          {(
-            [
+          <div>
+            {(
               [
-                "members",
-                t`Mặc định có thành viên`,
-                t`Tự xếp toàn bộ gia phả theo đời, bạn chỉnh tiếp.`,
-              ],
-              [
-                "blank",
-                t`Trang trống hoàn toàn`,
-                t`Không có thẻ nào; kéo thành viên hoặc thẻ thiết kế sẵn từ bảng công cụ vào.`,
-              ],
-            ] as const
-          ).map(([v, label, desc]) => (
-            <label
-              key={v}
-              className={`flex cursor-pointer items-start gap-2 rounded-lg border p-3 ${kind === v ? "border-primary bg-primary/10" : ""}`}
-            >
-              <CheckControl
+                [
+                  "members",
+                  t`Mặc định có thành viên`,
+                  t`Tự xếp toàn bộ gia phả theo đời, bạn chỉnh tiếp.`,
+                ],
+                [
+                  "blank",
+                  t`Trang trống hoàn toàn`,
+                  t`Không có thẻ nào; kéo thành viên hoặc thẻ thiết kế sẵn từ bảng công cụ vào.`,
+                ],
+              ] as const
+            ).map(([v, label, desc]) => (
+              <ChoiceRow
+                key={v}
                 type="radio"
                 name="new-kind"
-                className="mt-0.5"
                 checked={kind === v}
                 onChange={() => setKind(v)}
+                label={label}
+                note={desc}
               />
-              <span>
-                <span className="block font-medium">{label}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {desc}
-                </span>
-              </span>
-            </label>
-          ))}
+            ))}
+          </div>
         </fieldset>
         {warnUnsaved && (
           <p className="text-xs text-amber-600">{t`Thay đổi chưa lưu ở cây hiện tại sẽ không được giữ.`}</p>

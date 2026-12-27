@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
@@ -129,7 +129,6 @@ export function useGedcomImport(
             </p>
             {vnPreview.existing.persons > 0 && (
               <fieldset
-                className="space-y-1.5 text-sm"
                 aria-label={t`Cách xử lý người đã có`}
               >
                 {(
@@ -142,16 +141,14 @@ export function useGedcomImport(
                     ],
                   ] as const
                 ).map(([value, label]) => (
-                  <label key={value} className="flex items-start gap-2">
-                    <CheckControl
-                      type="radio"
-                      name="gedcom-import-mode"
-                      className="mt-0.5"
-                      checked={importMode === value}
-                      onChange={() => setImportMode(value)}
-                    />
-                    <span>{label}</span>
-                  </label>
+                  <ChoiceRow
+                    key={value}
+                    type="radio"
+                    name="gedcom-import-mode"
+                    checked={importMode === value}
+                    onChange={() => setImportMode(value)}
+                    label={label}
+                  />
                 ))}
               </fieldset>
             )}

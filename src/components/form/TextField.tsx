@@ -13,10 +13,11 @@ export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   error?: ReactNode;
   /** Ghi "(bắt buộc)" sau nhãn khi ô có `required`. */
   markRequired?: boolean;
+  markRequiredWithStar?: boolean;
 };
 
 /** Ô một dòng trong FormSection; có nội dung thì hiện nút xoá. */
-export function TextField({ label, icon, note, error, markRequired, ...props }: TextFieldProps) {
+export function TextField({ label, icon, note, error, markRequired, markRequiredWithStar, ...props }: TextFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   // Gán qua setter gốc rồi phát sự kiện input để onChange của React vẫn chạy.
   const clear = () => {
@@ -30,11 +31,13 @@ export function TextField({ label, icon, note, error, markRequired, ...props }: 
   const clearable = !props.disabled && !props.readOnly && props.value !== undefined && props.value !== "";
   return (
     <FieldRow id={props.id} icon={icon} note={note} error={error} disabled={props.disabled}
-      label={markRequired && props.required ? t`${label} (bắt buộc)` : label}>
+      label={markRequired && props.required ? t`${label} (bắt buộc)` : <>
+        {label}{markRequiredWithStar && props.required && <span aria-hidden="true" className="ml-1.5 text-primary">*</span>}
+      </>}>
       <input ref={input} {...props} aria-describedby={describedBy || undefined}
         aria-invalid={error ? true : props["aria-invalid"]} />
       {clearable && (
-        <button type="button" tabIndex={-1} className="field-row-clear" aria-label={t`Xoá ${label}`}
+        <button type="button" className="field-row-clear" aria-label={t`Xoá ${label}`}
           onPointerDown={(e) => e.preventDefault()} onClick={clear}>
           <IconX />
         </button>

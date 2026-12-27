@@ -1728,6 +1728,10 @@ msgstr "Ẩn"
 msgid "Ẩn ảnh thật khi xem qua link công khai"
 msgstr "Ẩn ảnh thật khi xem qua link công khai"
 
+#: src/components/ClanFormFields.tsx
+msgid "Ẩn ảnh thật ở link công khai"
+msgstr "Ẩn ảnh thật ở link công khai"
+
 #: src/pages/clan/BoardPostDetail.tsx
 msgid "Ẩn bài"
 msgstr "Ẩn bài"
@@ -2054,6 +2058,10 @@ msgstr "Áp dụng giao diện Mặc định ngay?"
 #: src/components/ClanFormFields.tsx
 msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
 msgstr "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô \"Số đời\" trên cây."
+
+#: src/components/ClanFormFields.tsx
+msgid "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm trên cây."
+msgstr "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm trên cây."
 
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/ThemesAdmin.tsx
@@ -3723,6 +3731,10 @@ msgstr "Bắt đầu xây dựng dòng họ"
 msgid "Bật để chỉ nhận thông báo sự kiện của một chi cụ thể. Dùng kèm hoặc thay cho cài đặt toàn dòng họ ở trên."
 msgstr "Bật để chỉ nhận thông báo sự kiện của một chi cụ thể. Dùng kèm hoặc thay cho cài đặt toàn dòng họ ở trên."
 
+#: src/components/ClanFormFields.tsx
+msgid "Bật để người xem qua link thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
+msgstr "Bật để người xem qua link thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
+
 #: src/pages/Account.tsx
 msgid "Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt."
 msgstr "Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt."
@@ -4250,6 +4262,10 @@ msgstr "Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi c
 msgid "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
 msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
 
+#: src/components/BookTextsSection.tsx
+msgid "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa. Ngày giỗ, mộ phần được sổ tự lập."
+msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa. Ngày giỗ, mộ phần được sổ tự lập."
+
 #: src/pages/clan/Cemeteries.tsx
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
@@ -4296,6 +4312,10 @@ msgstr "Các vai trò và quyền trong dòng họ"
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Các ý của bối cảnh"
 msgstr "Các ý của bối cảnh"
+
+#: src/components/ClanThemeFields.tsx
+msgid "Cách áp dụng chủ đề"
+msgstr "Cách áp dụng chủ đề"
 
 #: src/pages/clan/Quiz.tsx
 msgid "Cách chơi"
@@ -4380,6 +4400,7 @@ msgstr "Cách vẽ cây gia phả và chia trang để in."
 #: src/components/ViewModeSelect.tsx
 #: src/pages/clan/BacThang.tsx
 #: src/pages/clan/BacThang.tsx
+#: src/pages/Clans.tsx
 msgid "Cách xem"
 msgstr "Cách xem"
 
@@ -5904,8 +5925,6 @@ msgid "Chọn lý do báo cáo."
 msgstr "Chọn lý do báo cáo."
 
 #: src/components/BookTextsSection.tsx
-#: src/components/BookTextsSection.tsx
-#: src/components/BookTextsSection.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn mẫu"
@@ -5920,6 +5939,10 @@ msgstr "Chọn mẫu ({0} mẫu)"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chọn màu bất kỳ"
 msgstr "Chọn màu bất kỳ"
+
+#: src/components/BookTextsSection.tsx
+msgid "Chọn mẫu cho {label}"
+msgstr "Chọn mẫu cho {label}"
 
 #: src/components/AvatarCropDialog.tsx
 msgid "Chọn màu khác"
@@ -10132,6 +10155,10 @@ msgstr "Đầy đủ {pct}%"
 msgid "Đầy đủ {pctBirth}%"
 msgstr "Đầy đủ {pctBirth}%"
 
+#: src/pages/Clans.tsx
+msgid "Đầy đủ nhất"
+msgstr "Đầy đủ nhất"
+
 #. placeholder {0}: memory.face_count
 #: src/components/community/MemoryCard.tsx
 msgid "Đây là ai? · đã khoanh {0} người"
@@ -10424,8 +10451,16 @@ msgid "Địa chí quê hương; đình, chùa, miếu mạo; chợ, bến đò;
 msgstr "Địa chí quê hương; đình, chùa, miếu mạo; chợ, bến đò; nghề truyền thống…"
 
 #: src/components/BookTextsSection.tsx
+msgid "Địa chí quê hương; đình, chùa…"
+msgstr "Địa chí quê hương; đình, chùa…"
+
+#: src/components/BookTextsSection.tsx
 msgid "Địa chí xóm ấp từ xưa đến nay, đình làng, chợ, bến đò, nghề truyền thống. Di sản đã nhập ở mục Di sản sẽ tự in kèm."
 msgstr "Địa chí xóm ấp từ xưa đến nay, đình làng, chợ, bến đò, nghề truyền thống. Di sản đã nhập ở mục Di sản sẽ tự in kèm."
+
+#: src/components/BookTextsSection.tsx
+msgid "Địa chí xóm ấp, đình làng, chợ, bến đò, nghề truyền thống. Di sản đã nhập sẽ tự in kèm."
+msgstr "Địa chí xóm ấp, đình làng, chợ, bến đò, nghề truyền thống. Di sản đã nhập sẽ tự in kèm."
 
 #: src/components/BookMetaFields.tsx
 msgid "Địa danh dưới tựa sách"
@@ -11018,7 +11053,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FilterDrawer.tsx
-#: src/components/FilterDrawer.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
@@ -11588,11 +11622,6 @@ msgstr "Dung lượng"
 #: src/pages/Login.tsx
 msgid "Dùng mật khẩu"
 msgstr "Dùng mật khẩu"
-
-#: src/components/BookTextsSection.tsx
-#: src/components/BookTextsSection.tsx
-msgid "Dùng mẫu"
-msgstr "Dùng mẫu"
 
 #: src/components/RelationshipGroup.tsx
 msgid "Dùng mũi tên để xếp thứ tự (vợ cả lên trên cùng)."
@@ -13281,6 +13310,10 @@ msgstr "Hiện có"
 msgid "Hiện đầy đủ tên"
 msgstr "Hiện đầy đủ tên"
 
+#: src/components/ClanFormFields.tsx
+msgid "Hiện đủ ngày sinh người sống"
+msgstr "Hiện đủ ngày sinh người sống"
+
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Hiện đường nối cha–con, vợ–chồng tự động"
 msgstr "Hiện đường nối cha–con, vợ–chồng tự động"
@@ -13342,6 +13375,10 @@ msgstr "Hiện menu"
 msgid "Hiện năm sinh"
 msgstr "Hiện năm sinh"
 
+#: src/components/ClanFormFields.tsx
+msgid "Hiện ngày giỗ và tuổi thọ"
+msgstr "Hiện ngày giỗ và tuổi thọ"
+
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Hiện nhánh chưa nối"
 msgstr "Hiện nhánh chưa nối"
@@ -13372,6 +13409,11 @@ msgstr "Hiện thêm cha mẹ và con cháu của người này ngay trên cây 
 #: src/pages/clan/Tree.tsx
 msgid "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm."
 msgstr "Hiện thêm cha mẹ và con cháu của người này ngay trên cây đang xem, không đổi người trung tâm."
+
+#: src/components/ClanFormGroups.tsx
+#: src/pages/Clans.tsx
+msgid "Hiển thị"
+msgstr "Hiển thị"
 
 #: src/components/ClanFormGroups.tsx
 msgid "Hiển thị & quyền xem"
@@ -14162,6 +14204,10 @@ msgstr "In ngày {0}"
 #: src/components/ClanFormGroups.tsx
 msgid "In ở bìa và các trang của sổ PDF; chọn mẫu để có sẵn bài rồi sửa lại. Điền sau cũng được."
 msgstr "In ở bìa và các trang của sổ PDF; chọn mẫu để có sẵn bài rồi sửa lại. Điền sau cũng được."
+
+#: src/components/ClanFormGroups.tsx
+msgid "In ở bìa và các trang sổ PDF; điền sau cũng được."
+msgstr "In ở bìa và các trang sổ PDF; điền sau cũng được."
 
 #: src/lib/nextSteps.ts
 msgid "In thành cuốn sổ có bìa"
@@ -15023,6 +15069,11 @@ msgstr "Không dùng Can Chi nữa"
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Không dùng được ảnh này"
 msgstr "Không dùng được ảnh này"
+
+#: src/components/BookTextsSection.tsx
+#: src/components/BookTextsSection.tsx
+msgid "Không dùng mẫu"
+msgstr "Không dùng mẫu"
 
 #: src/pages/clan/AddSpouse.tsx
 msgid "Không được chọn tổ tiên hoặc con cháu (app sẽ chặn). Người đã chọn sẽ tạo family mới hoặc tái dùng nếu cặp đã ghép."
@@ -16203,6 +16254,10 @@ msgstr "Lịch sử cải táng"
 msgid "Lịch sử dòng họ: phát tích, vị tổ khai cơ và tiểu sử; tổ quán (địa lý, lịch sử xóm ấp, đình miếu); truyền thống lao động, văn hoá, yêu nước; đặc điểm dòng họ và phương hướng xây dựng dòng họ văn hoá. Số liệu nam/nữ, số đời, từng chi được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown (## tiêu đề, - danh sách, > trích dẫn, **đậm**); xuống dòng để tách đoạn."
 msgstr "Lịch sử dòng họ: phát tích, vị tổ khai cơ và tiểu sử; tổ quán (địa lý, lịch sử xóm ấp, đình miếu); truyền thống lao động, văn hoá, yêu nước; đặc điểm dòng họ và phương hướng xây dựng dòng họ văn hoá. Số liệu nam/nữ, số đời, từng chi được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown (## tiêu đề, - danh sách, > trích dẫn, **đậm**); xuống dòng để tách đoạn."
 
+#: src/components/BookTextsSection.tsx
+msgid "Lịch sử dòng họ: phát tích, vị tổ khai cơ, tổ quán, truyền thống. Số liệu được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown."
+msgstr "Lịch sử dòng họ: phát tích, vị tổ khai cơ, tổ quán, truyền thống. Số liệu được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown."
+
 #: src/pages/clan/Audit.tsx
 msgid "Lịch sử mọi thay đổi với người, gia đình và chi. Editor/admin có thể khôi phục."
 msgstr "Lịch sử mọi thay đổi với người, gia đình và chi. Editor/admin có thể khôi phục."
@@ -16445,6 +16500,10 @@ msgstr "Link trong bài viết"
 #: src/pages/clan/ShareHub.tsx
 msgid "Link và mã QR đã in sẽ không mở được nữa, không khôi phục lại được."
 msgstr "Link và mã QR đã in sẽ không mở được nữa, không khôi phục lại được."
+
+#: src/components/ClanFormFields.tsx
+msgid "Link xem được người còn sống"
+msgstr "Link xem được người còn sống"
 
 #: src/lib/queries/restingPlaces.ts
 msgid "Lô – hàng – số"
@@ -17140,6 +17199,10 @@ msgid "Mặc định (theo lựa chọn ở trên)"
 msgstr "Mặc định (theo lựa chọn ở trên)"
 
 #: src/components/ClanFormFields.tsx
+msgid "Mặc định chỉ hiện năm sinh."
+msgstr "Mặc định chỉ hiện năm sinh."
+
+#: src/components/ClanFormFields.tsx
 msgid "Mặc định chỉ hiện năm sinh. Bật để hiện đủ ngày/tháng/năm trên cây và trong sách PDF."
 msgstr "Mặc định chỉ hiện năm sinh. Bật để hiện đủ ngày/tháng/năm trên cây và trong sách PDF."
 
@@ -17162,6 +17225,10 @@ msgstr "Mặc định người còn sống chỉ hiện tên và đời. Bật �
 #: src/components/ClanFormFields.tsx
 msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
 msgstr "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
+
+#: src/components/ClanFormFields.tsx
+msgid "Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị."
+msgstr "Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị."
 
 #: src/pages/clan/Quiz.tsx
 msgid "Mảng bị mờ là chưa đủ dữ liệu."
@@ -17312,6 +17379,7 @@ msgid "Màu trơn"
 msgstr "Màu trơn"
 
 #. placeholder {0}: tpl.name
+#: src/components/BookTextsSection.tsx
 #: src/components/BookTextsSection.tsx
 msgid "Mẫu: {0}"
 msgstr "Mẫu: {0}"
@@ -17712,6 +17780,7 @@ msgstr "Mở Sổ tay đầy đủ →"
 msgid "Mô tả"
 msgstr "Mô tả"
 
+#: src/components/ClanFormFields.tsx
 #: src/components/ClanFormFields.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -18259,6 +18328,10 @@ msgstr "Mục di sản này không còn."
 #: src/pages/clan/ClanFund.tsx
 msgid "Mục đích (tuỳ chọn)"
 msgstr "Mục đích (tuỳ chọn)"
+
+#: src/components/BookTextsSection.tsx
+msgid "Mục đích, lý do làm phả; ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì."
+msgstr "Mục đích, lý do làm phả; ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì."
 
 #: src/components/BookTextsSection.tsx
 msgid "Mục đích, lý do làm phả; ai làm, làm thế nào; ưu khuyết và lời kêu gọi hậu duệ bổ sung; lời cảm ơn, ngày viết, người chủ trì. Nên ngắn gọn, súc tích."
@@ -19568,6 +19641,10 @@ msgstr "Người và đời"
 msgid "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
 msgstr "Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật."
 
+#: src/components/ClanFormFields.tsx
+msgid "Người vào bằng link chỉ thấy ảnh mặc định. Thành viên đăng nhập vẫn thấy ảnh thật."
+msgstr "Người vào bằng link chỉ thấy ảnh mặc định. Thành viên đăng nhập vẫn thấy ảnh thật."
+
 #: src/lib/timeline/eras.ts
 msgid "Người Việt mở đất về phương Nam"
 msgstr "Người Việt mở đất về phương Nam"
@@ -19692,6 +19769,10 @@ msgstr "Nhà thờ của {0} ở đâu?"
 #: src/components/BookMetaFields.tsx
 msgid "Nhà thờ họ"
 msgstr "Nhà thờ họ"
+
+#: src/components/BookTextsSection.tsx
+msgid "Nhà thờ họ, các lễ cúng chính…"
+msgstr "Nhà thờ họ, các lễ cúng chính…"
 
 #: src/components/BookTextsSection.tsx
 msgid "Nhà thờ họ, hội đồng gia tộc; các lễ cúng chính và văn khấn; ruộng hương hỏa, quỹ họ; mộ phần…"
@@ -19965,6 +20046,10 @@ msgstr "Nhờ nhớ lại"
 #: src/pages/clan/People.tsx
 msgid "Nhờ quản trị viên hoặc người biên tập của dòng họ bổ sung."
 msgstr "Nhờ quản trị viên hoặc người biên tập của dòng họ bổ sung."
+
+#: src/pages/Clans.tsx
+msgid "Nhóm"
+msgstr "Nhóm"
 
 #: src/components/AppDrawer.tsx
 msgid "Nhóm Facebook"
@@ -21034,6 +21119,10 @@ msgstr "Quỹ dòng họ"
 msgid "Quỹ họ"
 msgstr "Quỹ họ"
 
+#: src/pages/Clans.tsx
+msgid "Quy mô"
+msgstr "Quy mô"
+
 #: src/features/community-tree/CommunityChart.tsx
 #: src/lib/queries/historical.ts
 msgid "Quý tộc"
@@ -21232,6 +21321,8 @@ msgstr "Sắp tới trong họ"
 #: src/pages/clan/TreeCanvases.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
+#: src/pages/Clans.tsx
+#: src/pages/Clans.tsx
 msgid "Sắp xếp"
 msgstr "Sắp xếp"
 
@@ -21416,6 +21507,10 @@ msgstr "Số cuộc hôn nhân"
 #: src/components/BookMetaFields.tsx
 msgid "Số điện thoại / email người giữ phả"
 msgstr "Số điện thoại / email người giữ phả"
+
+#: src/components/BookMetaFields.tsx
+msgid "Số điện thoại, email"
+msgstr "Số điện thoại, email"
 
 #: src/pages/clan/Tree.tsx
 msgid "Sơ đồ cây"
@@ -22188,6 +22283,7 @@ msgstr "Tạo cây mới"
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 #: src/pages/NewClan.tsx
+#: src/pages/NewClan.tsx
 msgid "Tạo dòng họ"
 msgstr "Tạo dòng họ"
 
@@ -22412,6 +22508,7 @@ msgstr "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này.
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
+#: src/pages/Clans.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteGraves.tsx
 #: src/pages/site/SiteHeritage.tsx
@@ -22423,10 +22520,6 @@ msgstr "Tất cả"
 #: src/pages/Videos.tsx
 msgid "Tất cả ({0})"
 msgstr "Tất cả ({0})"
-
-#: src/pages/Clans.tsx
-msgid "Tất cả (công khai và riêng tư)"
-msgstr "Tất cả (công khai và riêng tư)"
 
 #: src/components/ClanFormFields.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
@@ -22655,6 +22748,7 @@ msgid "Tên dịp"
 msgstr "Tên dịp"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormFields.tsx
 #: src/pages/admin/Clans.tsx
 msgid "Tên dòng họ"
 msgstr "Tên dòng họ"
@@ -22799,6 +22893,10 @@ msgstr "Tên vợ / chồng"
 #: src/components/HistoricalClansSection.tsx
 msgid "Tên Z → A"
 msgstr "Tên Z → A"
+
+#: src/components/BookMetaFields.tsx
+msgid "Tên, địa chỉ nhà thờ"
+msgstr "Tên, địa chỉ nhà thờ"
 
 #: src/components/ShareSectionsCard.tsx
 msgid "Tên, khu vực, người an nghỉ đã mất — không có toạ độ."
@@ -23122,6 +23220,10 @@ msgstr "Thẻ thành viên"
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Thẻ thiết kế sẵn"
 msgstr "Thẻ thiết kế sẵn"
+
+#: src/components/ClanFormFields.tsx
+msgid "Thẻ trên cây và sách PDF hiện thêm ngày giỗ (âm lịch) và tuổi thọ."
+msgstr "Thẻ trên cây và sách PDF hiện thêm ngày giỗ (âm lịch) và tuổi thọ."
 
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Thẻ trống"
@@ -23861,6 +23963,10 @@ msgstr "Thời nay"
 msgid "Thôn La Cầu, xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 msgstr "Thôn La Cầu, xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam"
 
+#: src/components/BookMetaFields.tsx
+msgid "Thôn, xã, huyện, tỉnh"
+msgstr "Thôn, xã, huyện, tỉnh"
+
 #: src/pages/Announcements.tsx
 msgid "thông báo"
 msgstr "thông báo"
@@ -24323,12 +24429,17 @@ msgid "Thuỷ tổ của dòng họ là ai?"
 msgstr "Thuỷ tổ của dòng họ là ai?"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormFields.tsx
 msgid "Thủy tổ là Đời 0"
 msgstr "Thủy tổ là Đời 0"
 
 #: src/components/BookTextsSection.tsx
 msgid "Thuỷ tổ và tổ quán; các chi, các đời; truyền thống lao động, văn hoá, học tập, yêu nước; đặc điểm và phương hướng của dòng họ…"
 msgstr "Thuỷ tổ và tổ quán; các chi, các đời; truyền thống lao động, văn hoá, học tập, yêu nước; đặc điểm và phương hướng của dòng họ…"
+
+#: src/components/BookTextsSection.tsx
+msgid "Thuỷ tổ và tổ quán; các chi, các đời…"
+msgstr "Thuỷ tổ và tổ quán; các chi, các đời…"
 
 #: src/components/timeline/TimelineIcon.tsx
 msgid "Thuyền"
@@ -26702,6 +26813,7 @@ msgid "Vài dòng giới thiệu phòng…"
 msgstr "Vài dòng giới thiệu phòng…"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormFields.tsx
 msgid "Vài dòng giới thiệu về dòng họ"
 msgstr "Vài dòng giới thiệu về dòng họ"
 
@@ -26823,6 +26935,10 @@ msgstr "vd: 1975"
 #: src/features/community-tree/PersonFormFields.tsx
 msgid "Vd: 2001"
 msgstr "Vd: 2001"
+
+#: src/components/BookMetaFields.tsx
+msgid "Vd: 2026"
+msgstr "Vd: 2026"
 
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
@@ -26946,6 +27062,7 @@ msgstr "Vd: ghi thêm chi tiết nếu cần"
 msgid "Vd: Gia phả họ Nguyễn bản 1962"
 msgstr "Vd: Gia phả họ Nguyễn bản 1962"
 
+#: src/components/ClanFormFields.tsx
 #: src/components/ClanFormFields.tsx
 msgid "Vd: Họ Nguyễn Hữu"
 msgstr "Vd: Họ Nguyễn Hữu"
@@ -27306,6 +27423,10 @@ msgstr "Vì sao là ngày tốt?"
 #: src/components/BookTextsSection.tsx
 msgid "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
 msgstr "Vì sao làm phả, ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì…"
+
+#: src/components/BookTextsSection.tsx
+msgid "Vì sao làm phả, ai làm, làm thế nào…"
+msgstr "Vì sao làm phả, ai làm, làm thế nào…"
 
 #: src/pages/clan/Kinship.tsx
 msgid "Vì sao: {reason}"

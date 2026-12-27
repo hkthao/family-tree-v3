@@ -17,6 +17,7 @@ export function FormGroup({
   footer,
   allowOverflow,
   plain,
+  variant = "default",
   children,
 }: {
   /** Số thứ tự; bỏ trống khi card đứng một mình (vd. trang Cài đặt). */
@@ -33,19 +34,21 @@ export function FormGroup({
   allowOverflow?: boolean;
   /** Theo bản vẽ OTheDau: chỉ tên nhóm (và mũi tên), không khung, không số bước; các hàng nằm thẳng trên nền. */
   plain?: boolean;
+  variant?: "default" | "grouped";
   children: React.ReactNode;
 }) {
   const kind = badge ?? (collapsible ? "optional" : "required");
+  const grouped = variant === "grouped";
   const head = (
     <>
       {step !== undefined && (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ${grouped ? "text-sm font-bold" : "text-xs font-semibold"}`}>
           {step}
         </span>
       )}
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2">
-          <span className="text-base font-semibold">{title}</span>
+          <span className={grouped ? "text-lg font-semibold" : "text-base font-semibold"}>{title}</span>
           {kind !== "none" && (
             <span
               className={
@@ -58,7 +61,7 @@ export function FormGroup({
             </span>
           )}
         </span>
-        <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+        <span className={`mt-0.5 block font-normal text-muted-foreground ${grouped ? "text-[15px] lg:text-[13px]" : "text-xs"}`}>
           {desc}
         </span>
       </span>
@@ -92,13 +95,18 @@ export function FormGroup({
       </div>
     </ActionArea>
   ) : null;
-  const card = `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
-  const headCls = `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[17px] group-[:not([open])]:rounded-b-[17px]" : ""}`;
+  const bodyCls = grouped ? "clan-card-body" : "space-y-5 p-4";
+  const card = grouped
+    ? "rounded-[18px] bg-card text-card-foreground"
+    : `${allowOverflow ? "" : "overflow-hidden "}rounded-xl border bg-card text-card-foreground shadow-sm`;
+  const headCls = grouped
+    ? "flex items-start gap-3 rounded-[18px] px-4 pb-3 pt-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+    : `flex items-start gap-3 bg-muted/30 px-4 py-3${allowOverflow ? " rounded-t-[17px] group-[:not([open])]:rounded-b-[17px]" : ""}`;
   if (!collapsible) {
     return (
       <section className={card}>
         <div className={`${headCls} border-b`}>{head}</div>
-        <div className="space-y-5 p-4">{children}</div>
+        <div className={bodyCls}>{children}</div>
         {footerEl}
       </section>
     );
@@ -106,24 +114,24 @@ export function FormGroup({
   return (
     <details open={defaultOpen} className={`group ${card}`}>
       <summary
-        className={`${headCls} cursor-pointer list-none hover:bg-muted/60 group-open:border-b [&::-webkit-details-marker]:hidden`}
+        className={`${headCls} cursor-pointer list-none hover:bg-muted/60 ${grouped ? "" : "group-open:border-b"} [&::-webkit-details-marker]:hidden`}
       >
         {head}
         {/* Cùng kiểu nút chevron đơn của CardHeader thu gọn được (ui/card.tsx). */}
         <span
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:hidden"
+          className={`inline-flex h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:hidden ${grouped ? "w-6 self-center" : "w-8"}`}
           title={t`Mở rộng`}
         >
           <IconChevronDown className="h-4 w-4" />
         </span>
         <span
-          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:inline-flex"
+          className={`hidden h-8 shrink-0 items-center justify-center rounded-md text-muted-foreground group-open:inline-flex ${grouped ? "w-6 self-center" : "w-8"}`}
           title={t`Thu gọn`}
         >
           <IconChevronUp className="h-4 w-4" />
         </span>
       </summary>
-      <div className="space-y-5 p-4">{children}</div>
+      <div className={bodyCls}>{children}</div>
       {footerEl}
     </details>
   );

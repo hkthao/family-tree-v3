@@ -1,7 +1,13 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { useId } from "react";
+
+import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { Select } from "@/components/ui/select";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
-import { IconBuildings, IconScroll } from "@/components/icons";
+import { IconBuildings, IconScroll, IconTree } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -88,9 +94,52 @@ export function ClanBasicFields({
   disabled,
   idPrefix = "clan",
   showFrame = true,
-}: FieldsProps & { showFrame?: boolean }) {
+  grouped = false,
+}: FieldsProps & { showFrame?: boolean; grouped?: boolean }) {
   const set = (patch: Partial<ClanFormValues>) =>
     onChange({ ...value, ...patch });
+  if (grouped) {
+    return (
+      <FormSection>
+        <TextField
+          id={`${idPrefix}-name`}
+          label={t`Tên dòng họ`}
+          markRequiredWithStar
+          icon={<IconBuildings />}
+          data-testid="clan-name-input"
+          required
+          maxLength={100}
+          disabled={disabled}
+          value={value.name}
+          onChange={(e) => set({ name: e.target.value })}
+          placeholder={t`Vd: Họ Nguyễn Hữu`}
+        />
+        <FieldRow
+          id={`${idPrefix}-description`}
+          label={t`Mô tả (tuỳ chọn)`}
+          icon={<IconScroll />}
+          disabled={disabled}
+        >
+          <div className="clan-description w-full min-w-0">
+            <textarea
+              id={`${idPrefix}-description`}
+              data-testid="clan-description-input"
+              maxLength={500}
+              rows={3}
+              disabled={disabled}
+              value={value.description}
+              onChange={(e) => set({ description: e.target.value })}
+              placeholder={t`Vài dòng giới thiệu về dòng họ`}
+              aria-describedby={`${idPrefix}-description-count`}
+            />
+            <p id={`${idPrefix}-description-count`} className="clan-field-note pt-2 text-right">
+              {value.description.length}/500
+            </p>
+          </div>
+        </FieldRow>
+      </FormSection>
+    );
+  }
   return (
     <div className="space-y-5">
       <div className="space-y-2">
@@ -176,138 +225,147 @@ const DISPLAY_OPTIONS = lazyMessages([
   },
 ]);
 
+const GROUPED_DISPLAY_COPY = lazyMessages({
+  root_is_gen_zero: {
+    label: msg`Thủy tổ là Đời 0`,
+    desc: msg`Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị.`,
+  },
+  display_death_details: {
+    label: msg`Hiện ngày giỗ và tuổi thọ`,
+    desc: msg`Thẻ trên cây và sách PDF hiện thêm ngày giỗ (âm lịch) và tuổi thọ.`,
+  },
+  display_living_full_dob: {
+    label: msg`Hiện đủ ngày sinh người sống`,
+    desc: msg`Mặc định chỉ hiện năm sinh.`,
+  },
+  share_show_living: {
+    label: msg`Link xem được người còn sống`,
+    desc: msg`Bật để người xem qua link thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý.`,
+  },
+  hide_photos_in_share: {
+    label: msg`Ẩn ảnh thật ở link công khai`,
+    desc: msg`Người vào bằng link chỉ thấy ảnh mặc định. Thành viên đăng nhập vẫn thấy ảnh thật.`,
+  },
+});
+
 /** Chế độ hiển thị, phần người ngoài được xem, đánh số đời, tuỳ chọn hiển thị. */
 export function ClanDisplayFields({
   value,
   onChange,
   disabled,
   part = "all",
+  grouped = false,
 }: FieldsProps & {
+  grouped?: boolean;
   /** `visibility`: chỉ Riêng tư/Công khai (form tạo đặt lên nhóm chính); `rest`: phần còn lại. */
   part?: "all" | "visibility" | "rest" | "internal";
 }) {
   const set = (patch: Partial<ClanFormValues>) =>
     onChange({ ...value, ...patch });
+  const id = useId();
+  const depthId = `${id}-tree-default-depth`;
+  const DepthSelect = grouped ? Select : "select";
   const isPrivate = value.visibility === "private";
   return (
-    <div className="space-y-5">
+    <div className={grouped ? "clan-display-fields" : "space-y-5"}>
       {part !== "rest" && part !== "internal" && (
         <fieldset className="space-y-3" disabled={disabled}>
           <legend className="text-base font-medium mb-2">{t`Chế độ hiển thị`}</legend>
-          {(
-            [
-              {
-                v: "private",
-                label: t`Riêng tư`,
-                desc: t`Chỉ thành viên được mời xem được.`,
-              },
-              {
-                v: "public",
-                label: t`Công khai`,
-                desc: t`Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm.`,
-              },
-            ] as const
-          ).map((o) => (
-            <label key={o.v} className="flex items-start gap-3 cursor-pointer">
-              <CheckControl
+          <div>
+            {(
+              [
+                {
+                  v: "private",
+                  label: t`Riêng tư`,
+                  desc: t`Chỉ thành viên được mời xem được.`,
+                },
+                {
+                  v: "public",
+                  label: t`Công khai`,
+                  desc: t`Mọi tài khoản đăng nhập xem được; người còn sống bị ẩn thông tin nhạy cảm.`,
+                },
+              ] as const
+            ).map((o) => (
+              <ChoiceRow
+                key={o.v}
                 type="radio"
-                name="visibility"
+                name={`${id}-visibility`}
+                value={o.v}
                 checked={value.visibility === o.v}
                 onChange={() => set({ visibility: o.v })}
-                className="mt-0.5"
+                label={o.label}
+                note={o.desc}
               />
-              <div>
-                <p className="font-medium">{o.label}</p>
-                <p className="text-sm text-muted-foreground">{o.desc}</p>
-              </div>
-            </label>
-          ))}
+            ))}
+          </div>
         </fieldset>
       )}
 
       {part !== "visibility" && (
         <>
           {part !== "internal" && (
-          <fieldset className="space-y-3" disabled={disabled}>
-            <legend className="text-base font-medium mb-1">{t`Người xem công khai được xem`}</legend>
-            <p className="text-sm text-muted-foreground">
-              {t`Chọn phần nào người ngoài (đã đăng nhập, không phải thành viên) xem được.`}
-              {isPrivate ? t` Cần chọn chế độ Công khai ở trên trước.` : ""}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {t`Di sản, Mộ phần, Sự kiện, Bảng tin… chọn ở thẻ "Trang dòng họ hiển thị gì" trong Cài đặt dòng họ (áp cho cả người xem công khai lẫn link chia sẻ).`}
-            </p>
-            <div
-              className={
-                isPrivate
-                  ? "space-y-3 opacity-50 pointer-events-none"
-                  : "space-y-3"
-              }
-            >
-              {PUBLIC_OPTIONS.map((o) => (
-                <label
-                  key={o.key}
-                  className="flex items-start gap-3 cursor-pointer"
-                >
-                  <CheckControl
-                    type="checkbox"
+            <fieldset className="space-y-3" disabled={disabled}>
+              <legend className="text-base font-medium mb-1">{t`Người xem công khai được xem`}</legend>
+              <p className="text-sm text-muted-foreground">
+                {t`Chọn phần nào người ngoài (đã đăng nhập, không phải thành viên) xem được.`}
+                {isPrivate ? t` Cần chọn chế độ Công khai ở trên trước.` : ""}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {t`Di sản, Mộ phần, Sự kiện, Bảng tin… chọn ở thẻ "Trang dòng họ hiển thị gì" trong Cài đặt dòng họ (áp cho cả người xem công khai lẫn link chia sẻ).`}
+              </p>
+              <div>
+                {PUBLIC_OPTIONS.map((o) => (
+                  <ChoiceRow
+                    key={o.key}
                     checked={value[o.key]}
                     disabled={isPrivate}
                     onChange={(e) => set({ [o.key]: e.target.checked })}
-                    className="mt-0.5"
+                    label={o.label}
+                    note={o.desc}
                   />
-                  <div>
-                    <p className="font-medium">{o.label}</p>
-                    <p className="text-sm text-muted-foreground">{o.desc}</p>
-                  </div>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+                ))}
+              </div>
+            </fieldset>
           )}
 
           <fieldset className="space-y-3" disabled={disabled}>
             <legend className="text-base font-medium mb-1">{t`Cách hiển thị`}</legend>
-            {DISPLAY_OPTIONS.filter(
-              (o) =>
-                part !== "internal" ||
-                (o.key !== "share_show_living" &&
-                  o.key !== "hide_photos_in_share"),
-            ).map((o) => (
-              <label
-                key={o.key}
-                className="flex items-start gap-3 cursor-pointer"
-              >
-                <CheckControl
-                  type="checkbox"
+            <div>
+              {DISPLAY_OPTIONS.filter(
+                (o) =>
+                  part !== "internal" ||
+                  (o.key !== "share_show_living" &&
+                    o.key !== "hide_photos_in_share"),
+              ).map((o) => (
+                <ChoiceRow
+                  key={o.key}
                   checked={value[o.key]}
                   onChange={(e) => set({ [o.key]: e.target.checked })}
-                  className="mt-0.5"
+                  label={grouped ? GROUPED_DISPLAY_COPY[o.key].label : o.label}
+                  note={grouped ? GROUPED_DISPLAY_COPY[o.key].desc : o.desc}
                 />
-                <div>
-                  <p className="font-medium">{o.label}</p>
-                  <p className="text-sm text-muted-foreground">{o.desc}</p>
-                </div>
-              </label>
-            ))}
-            <div className="space-y-1.5 pt-1">
-              <Label htmlFor="tree-default-depth" className="font-medium">
+              ))}
+            </div>
+            <div className={grouped ? "clan-depth" : "space-y-1.5 pt-1"}>
+              <Label htmlFor={depthId} className="font-medium">
                 {t`Số đời hiển thị mặc định trên Cây gia phả`}
               </Label>
-              <select
-                id="tree-default-depth"
+              <DepthSelect
+                id={depthId}
+                aria-describedby={`${depthId}-note`}
                 value={value.tree_default_depth}
                 onChange={(e) => set({ tree_default_depth: Number(e.target.value) })}
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                {...(grouped ? { icon: <IconTree /> } : {})}
+                className={grouped ? "clan-surface-select h-[50px]" : "h-10 w-full rounded-md border border-input bg-background px-3 text-sm"}
               >
                 {[3, 4, 5, 8, 0].map((d) => (
                   <option key={d} value={d}>
                     {d === 0 ? t`Tất cả các đời` : t`${d} đời quanh người làm tâm`}
                   </option>
                 ))}
-              </select>
-              <p className="text-sm text-muted-foreground">
-                {t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô "Số đời" trên cây.`}
+              </DepthSelect>
+              <p id={`${depthId}-note`} className="text-sm text-muted-foreground">
+                {grouped ? t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm trên cây.` : t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô "Số đời" trên cây.`}
               </p>
             </div>
           </fieldset>

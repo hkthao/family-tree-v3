@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { IconSliders } from "@/components/icons";
@@ -6,7 +6,7 @@ import { IconSliders } from "@/components/icons";
 import { t } from "@lingui/core/macro";
 /**
  * Bộ lọc / tuỳ chọn của màn danh sách: chỉ còn một icon thanh trượt (kèm số lọc đang
- * áp dụng); bấm mở ngăn kéo bên phải chứa các ô chọn (xem FilterDrawer) — mọi
+ * áp dụng); bấm mở bảng chứa các ô chọn (xem FilterDrawer) — mọi
  * cỡ màn hình, danh sách không bị chiếm chỗ. `children` nên xếp DỌC (flex-col).
  *
  * `search` nhận nút phễu để nhét vào TRONG ô tìm kiếm (rightSlot); nếu không
@@ -33,8 +33,10 @@ export function CollapsibleFilters({
   title?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const anchorRef = useRef<HTMLButtonElement>(null);
   const toggle = (
     <button
+      ref={anchorRef}
       type="button"
       onClick={() => setOpen(true)}
       aria-haspopup="dialog"
@@ -76,6 +78,7 @@ export function CollapsibleFilters({
         </div>
       )}
       <FilterDrawer
+        anchorRef={anchorRef}
         open={open}
         onClose={() => setOpen(false)}
         onReset={onReset}

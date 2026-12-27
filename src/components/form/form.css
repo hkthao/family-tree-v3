@@ -202,3 +202,69 @@
 .field-group:has([role="listbox"]) { overflow: visible; }
 .read-view .field-row-control > span[aria-hidden],
 .read-view .field-row-control > div > button > span[aria-hidden] { display: none; }
+
+.choice-row {
+  --choice-gutter: 14px;
+  --choice-size: 26px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 52px;
+  padding: 13px var(--choice-gutter);
+  cursor: pointer;
+}
+.choice-row + .choice-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto calc(var(--choice-gutter) + var(--choice-size) + 12px);
+  border-top: .5px solid var(--ke);
+}
+.choice-row > :is(.check-control, .choice-row-mark) {
+  flex: 0 0 var(--choice-size);
+  width: var(--choice-size);
+  height: var(--choice-size);
+  margin: 0;
+}
+.choice-row-mark {
+  display: grid;
+  place-items: center;
+  color: var(--primary-text, hsl(var(--primary)));
+}
+.choice-row-mark svg { width: 20px; height: 20px; stroke-width: 3; visibility: hidden; }
+.choice-row > input[type="radio"] + .choice-row-mark::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+}
+.choice-row > input[type="radio"]:checked + .choice-row-mark::before { visibility: hidden; }
+.choice-row-mark svg { grid-area: 1 / 1; }
+.choice-row input:checked + .choice-row-mark svg { visibility: visible; }
+.choice-row:has(input:focus-visible) { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.choice-row:has(input:disabled) { cursor: not-allowed; }
+.choice-row:has(input:disabled) > :is(.choice-row-mark, .choice-row-copy) { opacity: .55; }
+.choice-row-copy { display: grid; min-width: 0; gap: 2px; font-size: 17px; line-height: 26px; }
+.choice-row-copy .check-row-note { line-height: 1.4; }
+@media (min-width: 1024px) {
+  .choice-row-copy { font-size: 15px; }
+}
+@media (forced-colors: active) {
+  .choice-row-mark { color: CanvasText; }
+  .choice-row > input[type="radio"] + .choice-row-mark::before { forced-color-adjust: none; }
+  .choice-row:has(input:focus-visible) { outline-color: Highlight; }
+}
+
+.field-row:has(.field-row-control > input:focus-visible, .clan-description > textarea:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .field-row:has(.field-row-control > input:focus-visible, .clan-description > textarea:focus-visible) {
+    outline-color: Highlight;
+  }
+}
+/* Nút chọn trong hàng: cả hàng được tô khi đang chọn, không kẻ viền quanh riêng phần chữ. */
+.field-row button[aria-haspopup]:focus-visible { outline: none !important; box-shadow: none !important; }
+.field-row:has(button[aria-haspopup]:focus-visible) { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }

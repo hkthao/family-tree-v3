@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -989,27 +989,17 @@ function ModerationPanel({
         <div
           role="radiogroup"
           aria-label={t`Cách duyệt đóng góp`}
-          className="space-y-2"
         >
           {options.map((o) => (
-            <label
+            <ChoiceRow
               key={o.v}
-              className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${value === o.v ? "border-primary bg-primary/5" : ""}`}
-            >
-              <CheckControl
-                type="radio"
-                name="memory-moderation"
-                className="mt-0.5"
-                checked={value === o.v}
-                onChange={() => setChoice(o.v)}
-              />
-              <span>
-                <span className="block font-medium">{o.title}</span>
-                <span className="block text-sm text-muted-foreground">
-                  {o.hint}
-                </span>
-              </span>
-            </label>
+              type="radio"
+              name="memory-moderation"
+              checked={value === o.v}
+              onChange={() => setChoice(o.v)}
+              label={o.title}
+              note={o.hint}
+            />
           ))}
         </div>
         <p className="text-sm text-muted-foreground">

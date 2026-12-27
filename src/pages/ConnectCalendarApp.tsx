@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -10,7 +10,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { appReturnUrl, parseAppLinkRequest } from "@/lib/calendarAppLink";
 import { calendarApiUrl, createCalendarAppToken } from "@/lib/queries/calendar-app-tokens";
 import { listMyClans } from "@/lib/queries/clans";
-import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 
@@ -99,23 +98,18 @@ export default function ConnectCalendarApp() {
             ) : (
               <fieldset className="max-h-72 min-w-0 space-y-2 overflow-y-auto">
                 <legend className="mb-1 text-sm font-medium">{t`Chọn dòng họ`}</legend>
-                {clans.map((c) => (
-                  <label
-                    key={c.id}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-3 rounded-lg border p-3",
-                      clanId === c.id ? "border-primary bg-primary/5" : "hover:bg-muted/40",
-                    )}
-                  >
-                    <CheckControl
+                <div>
+                  {clans.map((c) => (
+                    <ChoiceRow
+                      key={c.id}
                       type="radio"
                       name="clan"
                       checked={clanId === c.id}
                       onChange={() => setPicked(c.id)}
+                      label={<span className="block truncate">{c.name}</span>}
                     />
-                    <span className="min-w-0 truncate font-medium">{c.name}</span>
-                  </label>
-                ))}
+                  ))}
+                </div>
               </fieldset>
             )}
 

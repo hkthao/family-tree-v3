@@ -1,17 +1,13 @@
-import { lockBodyScroll } from "@/lib/scrollLock";
-import { useEffect, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
-import { IconX } from "@/components/icons";
+import { IconCheck, IconUndo, IconX } from "@/components/icons";
 import { ActionArea, Button } from "@/components/ui/button";
+import { DESKTOP_QUERY } from "@/hooks/useMediaQuery";
+import { lockBodyScroll } from "@/lib/scrollLock";
 
 import { t } from "@lingui/core/macro";
-/**
- * Ngăn kéo bên phải chứa bộ lọc / tuỳ chọn của một màn hình. Mở bằng icon phễu
- * (xem CollapsibleFilters), nên danh sách/cây phía sau không bị các ô chọn
- * chiếm chỗ. Esc, bấm nền mờ hoặc "Xong" để đóng; `onReset` (nếu có) thêm nút
- * "Đặt lại".
- */
+
 export function FilterDrawer({
   open,
   onClose,
@@ -19,91 +15,154 @@ export function FilterDrawer({
   onReset,
   footer,
   noFooter,
+  anchorRef,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title?: string;
   onReset?: () => void;
-  /** Nút thao tác ở thanh đáy (chia đều, như Đặt lại / Xong) — có thì thay hẳn Đặt lại / Xong. */
+  /** Nội dung thay thế cho các nút mặc định ở chân bảng. */
   footer?: ReactNode;
-  /** Bỏ hẳn thanh đáy (đóng bằng ✕, Esc hoặc bấm nền mờ). */
   noFooter?: boolean;
+  /** Nút mở bảng. Mặc định dùng phần tử đang có focus khi mở. */
+  anchorRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
   const heading = title ?? t`Bộ lọc & tuỳ chọn`;
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    // Khoá cuộn trang phía sau (iOS: trang cuộn dưới ngăn kéo làm thanh công cụ co giãn, lệch khung).
-    const releaseScroll = lockBodyScroll();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      releaseScroll();
-    };
-  }, [open, onClose]);
+  const titleId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
-  // Portal ra <body> (giống SidePanel): nằm trong trang có `transform` (hiệu ứng chuyển trang, lớp GPU)
-  // thì `position: fixed` bị tính theo khung đó → ngăn kéo lệch xuống, hở phía trên.
-  if (typeof document === "undefined") return null;
+  useLayoutEffect(() => {
+    if (!open || !panelRef.current) return;
+    const panel = panelRef.current;
+    const focused = document.activeElement;
+    const opener = anchorRef?.current ??
+      (focused instanceof HTMLElement && focused !== document.body ? focused : null);
+    const releaseScroll = lockBodyScroll();
+
+    const body = panel.querySelector("[data-filter-body]");
+    const place = (event?: Event) => {
+      if (event?.target instanceof Node && panel.contains(event.target)) return;
+      if (!window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
+      const anchor = opener.getBoundingClientRect();
+      const gap = 8;
+      const right = Math.min(window.innerWidth - panel.offsetWidth - gap, window.innerWidth - anchor.right - 4);
+      const anchorTop = Math.max(gap, Math.min(anchor.top, window.innerHeight - gap));
+      const anchorBottom = Math.max(gap, Math.min(anchor.bottom, window.innerHeight - gap));
+      const below = window.innerHeight - anchorBottom - 2 * gap;
+      const above = anchorTop - 2 * gap;
+      const height = panel.offsetHeight + (body ? body.scrollHeight - body.clientHeight : 0);
+      const placeAbove = below < height && above > below;
+      panel.style.setProperty("--filter-top", placeAbove ? "auto" : `${anchorBottom + gap}px`);
+      panel.style.setProperty("--filter-bottom", placeAbove ? `${window.innerHeight - anchorTop + gap}px` : "auto");
+      panel.style.setProperty("--filter-right", `${Math.max(gap, right)}px`);
+      panel.style.setProperty("--filter-height", `${Math.max(0, placeAbove ? above : below)}px`);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented ||
+          (!panel.contains(document.activeElement) && document.activeElement !== document.body)) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeRef.current();
+      }
+    };
+
+    place();
+    panel.focus({ preventScroll: true });
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("keydown", onKeyDown);
+      releaseScroll();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [open, anchorRef]);
+
+  if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div
-      // 100dvh thay `inset-0`: Safari iOS có thanh công cụ dưới che đáy khung `inset-0` (xem SidePanel).
-      className={`print-hide fixed inset-x-0 top-0 z-50 h-[100dvh] ${open ? "" : "pointer-events-none"}`}
-      aria-hidden={!open}
-    >
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-label={t`Đóng`}
-        onClick={onClose}
-        className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
-      />
+    <div className="print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]">
+      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/40 lg:bg-transparent" />
       <aside
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={heading}
-        className={`absolute right-0 top-0 flex h-full w-[min(22rem,90vw)] flex-col border-l bg-background shadow-xl transition-transform duration-200 ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
-        style={{
-          paddingTop: "env(safe-area-inset-top)",
-          paddingBottom: "env(safe-area-inset-bottom)",
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onKeyDown={(event) => {
+          const panel = event.currentTarget;
+          if (event.defaultPrevented || !panel.contains(event.target as Node)) return;
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            onClose();
+            return;
+          }
+          if (event.key !== "Tab") return;
+          const candidates = Array.from(panel.querySelectorAll<HTMLElement>(
+            "a[href], button, input, textarea, select, [tabindex]",
+          )).filter((item) => item.tabIndex >= 0 && !item.matches(":disabled") &&
+            !item.closest("[inert]") && item.getClientRects().length &&
+            getComputedStyle(item).visibility !== "hidden");
+          const items = candidates.filter((item) => {
+            if (!(item instanceof HTMLInputElement) || item.type !== "radio" || !item.name) return true;
+            const group = candidates.filter((other): other is HTMLInputElement =>
+              other instanceof HTMLInputElement && other.type === "radio" &&
+              other.name === item.name && other.form === item.form,
+            );
+            return item === (group.find((radio) => radio.checked) ??
+              group.find((radio) => radio === document.activeElement) ??
+              group[event.shiftKey ? group.length - 1 : 0]);
+          });
+          const index = items.indexOf(document.activeElement as HTMLElement);
+          if (index === -1 || (event.shiftKey ? index === 0 : index === items.length - 1)) {
+            event.preventDefault();
+            (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
+          }
         }}
+        className="absolute inset-x-5 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border"
+        style={{
+          "--filter-top": "72px",
+          "--filter-bottom": "auto",
+          "--filter-right": "14px",
+          "--filter-height": "calc(100% - 80px)",
+        } as CSSProperties}
       >
-        <header className="flex items-center justify-between gap-2 border-b px-4 h-14 shrink-0">
-          <h2 className="text-base font-semibold">{heading}</h2>
+        <header className="flex shrink-0 items-center justify-between gap-2 pb-3 pl-5 pr-3 pt-3.5 lg:pb-4">
+          <h2 id={titleId} className="font-serif text-[24px] font-bold leading-tight">{heading}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-muted"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <IconX className="h-5 w-5" />
+            <IconX className="size-5" />
           </button>
         </header>
         <ActionArea>
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
-            {open ? children : null}
+          <div data-filter-body className="min-h-0 space-y-3 overflow-y-auto overscroll-contain px-3.5 pb-1">
+            {children}
           </div>
           {noFooter ? null : footer ? (
-            <footer className="flex gap-2 border-t p-3 shrink-0 overflow-x-auto [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:gap-1.5 [&>*]:px-2.5">
+            <footer className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-4 pt-3 [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:gap-1.5 [&>*]:px-2.5">
               {footer}
             </footer>
           ) : (
-            <footer className="flex gap-2 border-t p-3 shrink-0">
+            <footer className="flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:px-[18px] lg:pt-3">
               {onReset && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="flex-1"
-                  onClick={onReset}
-                >
+                <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
+                  <IconUndo className="size-[18px]" />
                   {t`Đặt lại`}
                 </Button>
               )}
-              <Button type="button" className="flex-1" onClick={onClose}>
+              <Button type="button" className="flex-1 lg:min-h-[44px]" onClick={onClose}>
+                <IconCheck className="size-[18px]" />
                 {t`Xong`}
               </Button>
             </footer>

@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -118,29 +118,24 @@ export function ApplyMemoryPanel({
           apply.mutate();
         }}
       >
-        <div role="radiogroup" aria-label={t`Đưa vào đâu`} className="space-y-2">
+        <div role="radiogroup" aria-label={t`Đưa vào đâu`}>
           {options
             .filter((o) => o.ok)
             .map((o) => (
-              <label
+              <ChoiceRow
                 key={o.v}
-                className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${target === o.v ? "border-primary bg-primary/5" : ""}`}
-              >
-                <CheckControl
-                  type="radio"
-                  name="apply-target"
-                  className="mt-0.5"
-                  checked={target === o.v}
-                  onChange={() => setTarget(o.v)}
-                />
-                <span>
-                  <span className="flex items-center gap-1.5 font-medium">
+                type="radio"
+                name="apply-target"
+                checked={target === o.v}
+                onChange={() => setTarget(o.v)}
+                label={
+                  <span className="flex items-center gap-1.5">
                     {o.icon}
                     {o.title}
                   </span>
-                  <span className="block text-sm text-muted-foreground">{o.hint}</span>
-                </span>
-              </label>
+                }
+                note={o.hint}
+              />
             ))}
         </div>
 

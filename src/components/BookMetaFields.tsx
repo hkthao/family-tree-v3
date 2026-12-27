@@ -1,4 +1,6 @@
-import { msg } from "@lingui/core/macro";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { msg, t } from "@lingui/core/macro";
 import { lazyAs } from "@/lib/i18n/lazy";
 import {
   IconBuildings,
@@ -96,12 +98,40 @@ export function BookMetaFields({
   onChange,
   disabled,
   idPrefix = "meta",
+  grouped = false,
 }: {
   value: ClanBookTexts;
   onChange: (next: ClanBookTexts) => void;
   disabled?: boolean;
   idPrefix?: string;
+  grouped?: boolean;
 }) {
+  if (grouped) {
+    const placeholders: Partial<Record<keyof ClanBookTexts, string>> = {
+      place_line: t`Thôn, xã, huyện, tỉnh`,
+      ancestral_hall: t`Tên, địa chỉ nhà thờ`,
+      compiled_year: t`Vd: 2026`,
+      contact: t`Số điện thoại, email`,
+    };
+    return (
+      <FormSection>
+        {FIELDS.map((f) => (
+          <TextField
+            key={f.key}
+            id={`${idPrefix}-${f.key}`}
+            label={f.label}
+            note={f.hint}
+            icon={FIELD_ICON[f.key]}
+            maxLength={f.max}
+            disabled={disabled}
+            placeholder={placeholders[f.key] ?? f.placeholder}
+            value={value[f.key] ?? ""}
+            onChange={(e) => onChange({ ...value, [f.key]: e.target.value })}
+          />
+        ))}
+      </FormSection>
+    );
+  }
   return (
     <div className="space-y-6">
       {FIELDS.map((f) => (

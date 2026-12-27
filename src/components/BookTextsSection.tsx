@@ -7,12 +7,13 @@ import {
   IconScroll,
 } from "@/components/icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useState, type Dispatch, type SetStateAction } from "react";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { BOOK_TEMPLATES, fillTemplate } from "@/lib/bookTemplates";
@@ -87,12 +88,32 @@ const FIELD_ICON: Record<TextKey, JSX.Element> = {
   phu_khao: <IconList />,
 };
 
+const GROUPED_TEXT = lazyAs<Record<TextKey, { hint: string; placeholder: string }>>({
+  preface: {
+    hint: msg`Mục đích, lý do làm phả; ai làm, làm thế nào; lời kêu gọi con cháu bổ sung; lời cảm ơn, ngày viết, người chủ trì.`,
+    placeholder: msg`Vì sao làm phả, ai làm, làm thế nào…`,
+  },
+  phaky: {
+    hint: msg`Lịch sử dòng họ: phát tích, vị tổ khai cơ, tổ quán, truyền thống. Số liệu được sổ tự thêm từ dữ liệu. Hỗ trợ Markdown.`,
+    placeholder: msg`Thuỷ tổ và tổ quán; các chi, các đời…`,
+  },
+  ngoai_pha: {
+    hint: msg`Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa. Ngày giỗ, mộ phần được sổ tự lập.`,
+    placeholder: msg`Nhà thờ họ, các lễ cúng chính…`,
+  },
+  phu_khao: {
+    hint: msg`Địa chí xóm ấp, đình làng, chợ, bến đò, nghề truyền thống. Di sản đã nhập sẽ tự in kèm.`,
+    placeholder: msg`Địa chí quê hương; đình, chùa…`,
+  },
+});
+
 export function BookTextsSection({
   clanId,
   clanName,
   canEdit,
   value,
   onChange,
+  grouped = false,
 }: {
   /** Chưa có khi đang tạo dòng họ: không lưu riêng, không dùng được AI. */
   clanId?: string;
@@ -100,57 +121,12 @@ export function BookTextsSection({
   canEdit: boolean;
   /** Có truyền thì là ô điều khiển từ ngoài (form tạo mới): không tự lưu. */
   value?: ClanBookTexts;
-  onChange?: (next: ClanBookTexts) => void;
+  onChange?: Dispatch<SetStateAction<ClanBookTexts>>;
+  grouped?: boolean;
 }) {
+  const id = useId();
   const controlled = value !== undefined && !!onChange;
   const confirm = useConfirm();
-  const [tplPick, setTplPick] = useState<Record<string, string>>({});
-
-  async function applyTemplate(field: TextKey) {
-    const id = tplPick[field] ?? BOOK_TEMPLATES[0].id;
-    const tpl = BOOK_TEMPLATES.find((x) => x.id === id);
-    if (!tpl) return;
-    if (form[field]?.trim()) {
-      const ok = await confirm({
-        title: t`Bạn có chắc muốn thay nội dung đang có bằng mẫu?`,
-        confirmLabel: t`Dùng mẫu`,
-        destructive: true,
-      });
-      if (!ok) return;
-    }
-    setForm((f) => ({ ...f, [field]: fillTemplate(tpl, clanName)[field] }));
-  }
-
-  const templatePicker = (field: TextKey) =>
-    canEdit ? (
-      <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <FilterableSelect
-            className="h-10"
-            icon={<IconLayers />}
-            aria-label={t`Chọn mẫu`}
-            value={tplPick[field] ?? BOOK_TEMPLATES[0].id}
-            onChange={(v) => setTplPick({ ...tplPick, [field]: v })}
-            options={BOOK_TEMPLATES.map((tpl) => ({
-              value: tpl.id,
-              label: t`Mẫu: ${tpl.name}`,
-            }))}
-            emptyLabel={t`Chọn mẫu`}
-            filterLabel={t`Chọn mẫu`}
-            required
-          />
-        </div>
-        <Button
-          size="sm"
-          type="button"
-          variant="outline"
-          className="shrink-0"
-          onClick={() => applyTemplate(field)}
-        >
-          {t`Dùng mẫu`}
-        </Button>
-      </div>
-    ) : null;
   const qc = useQueryClient();
   const toast = useToast();
   const key = ["clan-book-texts", clanId];
@@ -166,13 +142,33 @@ export function BookTextsSection({
   }, [data, controlled]);
 
   const form = controlled ? value! : inner;
-  const setForm = (
-    u: ClanBookTexts | ((f: ClanBookTexts) => ClanBookTexts),
-  ) => {
-    const next = typeof u === "function" ? u(form) : u;
-    if (controlled) onChange!(next);
-    else setInner(next);
-  };
+  const setForm = controlled ? onChange! : setInner;
+
+  const matchingTemplate = (field: TextKey) =>
+    BOOK_TEMPLATES.find((item) => fillTemplate(item, clanName)[field] === form[field]);
+
+  async function selectTemplate(field: TextKey, templateId: string) {
+    const template = BOOK_TEMPLATES.find((item) => item.id === templateId);
+    if (templateId && !template) return;
+
+    const current = form[field] ?? "";
+    const matchesTemplate = matchingTemplate(field);
+
+    if (template && current.trim() && !matchesTemplate) {
+      const ok = await confirm({
+        title: t`Bạn có chắc muốn thay nội dung đang có bằng mẫu?`,
+        destructive: true,
+      });
+      if (!ok) return;
+    }
+
+    if (template || matchesTemplate) {
+      const text = template ? fillTemplate(template, clanName)[field] : "";
+      setForm((fields) => ({ ...fields, [field]: text }));
+    }
+  }
+
+  const templatePickerLabel = (label: string) => t`Chọn mẫu cho ${label}`;
 
   const save = useMutation({
     mutationFn: () => {
@@ -198,7 +194,7 @@ export function BookTextsSection({
   const Root = controlled ? "div" : "form";
   return (
     <Root
-      className="space-y-6"
+      className={grouped ? "clan-book-texts" : "space-y-6"}
       {...(controlled
         ? {}
         : {
@@ -210,25 +206,57 @@ export function BookTextsSection({
     >
       {FIELDS.map((f) => (
         <div key={f.key} className="space-y-1.5">
-          <Label htmlFor={`book-${f.key}`} className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
+          <Label htmlFor={canEdit ? `${id}-${f.key}` : undefined} className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
             {FIELD_ICON[f.key]}
             {f.label}
           </Label>
-          <p className="text-xs text-muted-foreground">{f.hint}</p>
+          <p id={`${id}-${f.key}-hint`} className={grouped ? "clan-field-note" : "text-xs text-muted-foreground"}>
+            {grouped ? GROUPED_TEXT[f.key].hint : f.hint}
+          </p>
           <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
             {canEdit ? (
               <MarkdownEditor
                 value={form[f.key] ?? ""}
-                onChange={(v) => setForm({ ...form, [f.key]: v })}
-                height={Math.max(380, f.rows * 36)}
+                onChange={(v) => setForm((current) => ({ ...current, [f.key]: v }))}
+                height={grouped ? 180 : Math.max(380, f.rows * 36)}
                 preview="edit"
-                placeholder={f.placeholder}
+                placeholder={grouped ? GROUPED_TEXT[f.key].placeholder : f.placeholder}
+                textareaId={`${id}-${f.key}`}
+                describedBy={`${id}-${f.key}-hint`}
+                compactToolbar={grouped}
               />
             ) : (
               <MarkdownView source={normalizePostMarkdown(form[f.key] ?? "")} />
             )}
           </Suspense>
-          {templatePicker(f.key)}
+          {canEdit && (grouped ? (
+            <Select
+              className="clan-surface-select h-[50px]"
+              icon={<IconLayers />}
+              aria-label={templatePickerLabel(f.label)}
+              value={matchingTemplate(f.key)?.id ?? ""}
+              onChange={(e) => void selectTemplate(f.key, e.target.value)}
+            >
+              <option value="">{t`Không dùng mẫu`}</option>
+              {BOOK_TEMPLATES.map((tpl) => (
+                <option key={tpl.id} value={tpl.id}>{t`Mẫu: ${tpl.name}`}</option>
+              ))}
+            </Select>
+          ) : (
+            <FilterableSelect
+              className="h-10"
+              icon={<IconLayers />}
+              aria-label={templatePickerLabel(f.label)}
+              value={matchingTemplate(f.key)?.id ?? ""}
+              onChange={(v) => void selectTemplate(f.key, v)}
+              options={BOOK_TEMPLATES.map((tpl) => ({
+                value: tpl.id,
+                label: t`Mẫu: ${tpl.name}`,
+              }))}
+              emptyLabel={t`Không dùng mẫu`}
+              filterLabel={t`Chọn mẫu`}
+            />
+          ))}
         </div>
       ))}
       {canEdit && !controlled ? (

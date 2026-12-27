@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
 import { BookMetaFields } from "@/components/BookMetaFields";
 import { BookTextsSection } from "@/components/BookTextsSection";
@@ -24,6 +26,7 @@ export function ClanMainGroup({
   idPrefix,
   withVisibility,
   desc,
+  grouped = false,
 }: {
   value: ClanFormValues;
   onChange: (next: ClanFormValues) => void;
@@ -31,15 +34,25 @@ export function ClanMainGroup({
   idPrefix: string;
   withVisibility?: boolean;
   desc: string;
+  grouped?: boolean;
 }) {
   return (
-    <FormGroup step={1} title={t`Thông tin chính`} desc={desc}>
+    <FormGroup
+      step={1}
+      title={t`Thông tin chính`}
+      desc={desc}
+      collapsible={grouped}
+      defaultOpen={grouped}
+      badge="required"
+      variant={grouped ? "grouped" : "default"}
+    >
       <ClanBasicFields
         value={value}
         onChange={onChange}
         disabled={disabled}
         idPrefix={idPrefix}
         showFrame={false}
+        grouped={grouped}
       />
       {withVisibility && (
         <ClanDisplayFields
@@ -47,6 +60,7 @@ export function ClanMainGroup({
           onChange={onChange}
           disabled={disabled}
           part="visibility"
+          grouped={grouped}
         />
       )}
     </FormGroup>
@@ -61,14 +75,16 @@ export function ClanBookGroup({
   idPrefix,
   defaultOpen,
   canEdit = true,
+  grouped = false,
   footer,
 }: {
   meta: ClanBookTexts;
-  onChange: (next: ClanBookTexts) => void;
+  onChange: Dispatch<SetStateAction<ClanBookTexts>>;
   clanName: string;
   idPrefix: string;
   defaultOpen?: boolean;
   canEdit?: boolean;
+  grouped?: boolean;
   /** Hàng hành động ở đáy card (nút Lưu thay đổi). */
   footer?: React.ReactNode;
 }) {
@@ -76,15 +92,17 @@ export function ClanBookGroup({
     <FormGroup
       step={2}
       title={t`Sổ gia phả`}
-      desc={t`In ở bìa và các trang của sổ PDF; chọn mẫu để có sẵn bài rồi sửa lại. Điền sau cũng được.`}
+      variant={grouped ? "grouped" : "default"}
+      desc={grouped ? t`In ở bìa và các trang sổ PDF; điền sau cũng được.` : t`In ở bìa và các trang của sổ PDF; chọn mẫu để có sẵn bài rồi sửa lại. Điền sau cũng được.`}
       collapsible
       defaultOpen={defaultOpen}
       footer={footer}
     >
-      <BookMetaFields value={meta} onChange={onChange} idPrefix={idPrefix} />
+      <BookMetaFields value={meta} onChange={onChange} idPrefix={idPrefix} grouped={grouped} />
       <BookTextsSection
         clanName={clanName}
         canEdit={canEdit}
+        grouped={grouped}
         value={meta}
         onChange={onChange}
       />
@@ -106,6 +124,7 @@ export function ClanDisplayGroup({
   defaultOpen,
   footer,
   children,
+  grouped = false,
 }: {
   value: ClanFormValues;
   onChange: (next: ClanFormValues) => void;
@@ -119,15 +138,18 @@ export function ClanDisplayGroup({
   footer?: React.ReactNode;
   /** Mục thêm cuối card (vd. mục thêm của Cài đặt). */
   children?: React.ReactNode;
+  grouped?: boolean;
 }) {
   return (
     <FormGroup
       step={step}
-      title={internalOnly ? t`Cách hiển thị` : t`Hiển thị & quyền xem`}
+      title={grouped ? t`Hiển thị` : internalOnly ? t`Cách hiển thị` : t`Hiển thị & quyền xem`}
+      variant={grouped ? "grouped" : "default"}
       desc={desc}
       collapsible
       defaultOpen={defaultOpen}
       badge={step === undefined ? "none" : undefined}
+      allowOverflow
       footer={footer}
     >
       <AvatarFramePicker
@@ -140,6 +162,7 @@ export function ClanDisplayGroup({
       <ClanDisplayFields
         value={value}
         onChange={onChange}
+        grouped={grouped}
         part={internalOnly ? "internal" : withVisibility ? "all" : "rest"}
       />
       {children}
