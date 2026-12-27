@@ -258,9 +258,12 @@
   /* Base font size — 17px, scales with user system preference via rem */
   html {
     font-size: 17px;
-    /* Chừa sẵn chỗ thanh cuộn: mở ngăn kéo khoá cuộn trang (overflow:hidden)
-       làm thanh cuộn biến mất → layout giật sang phải. Có gutter thì không lệch. */
-    scrollbar-gutter: stable;
+    /* Không hiện thanh cuộn của trang: mở ngăn kéo (khoá cuộn) hay sang trang dài ngắn khác nhau
+       giao diện đều không xê dịch. Cuộn bằng chuột, bàn phím hoặc vuốt. */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   body {

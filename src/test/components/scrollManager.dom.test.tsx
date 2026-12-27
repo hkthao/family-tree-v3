@@ -141,3 +141,9 @@ describe("ScrollManager — ngăn kéo (?panel=) không làm trang giật lên �
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
   });
 });
+
+it("mở bài đọc ở trang Trợ giúp (?bai=) chỉ là mở ngăn kéo, không phải đổi trang", () => {
+  expect(
+    isOverlayOnlyChange({ pathname: "/docs", search: "" }, { pathname: "/docs", search: "?bai=vai-tro" }),
+  ).toBe(true);
+});

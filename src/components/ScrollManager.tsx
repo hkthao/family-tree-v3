@@ -25,8 +25,8 @@ import { useLocation, useNavigationType } from "react-router-dom";
 
 const STORE_KEY = "family-tree:scroll-positions-v2";
 
-/** Tham số URL chỉ để MỞ/ĐÓNG ngăn kéo (xem components/panel/usePanel.ts) — không phải đổi trang. */
-const OVERLAY_PARAMS = ["panel", "pid", "prel", "pfrom"] as const;
+/** Tham số URL chỉ để MỞ/ĐÓNG ngăn kéo (components/panel/usePanel.ts; `bai` là bài đọc ở trang Trợ giúp) — không phải đổi trang. */
+const OVERLAY_PARAMS = ["panel", "pid", "prel", "pfrom", "bai"] as const;
 
 /**
  * Hai vị trí chỉ khác nhau ở tham số ngăn kéo (cùng đường dẫn, các tham số còn lại như bộ lọc giống hệt)?
