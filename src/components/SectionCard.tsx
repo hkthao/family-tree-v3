@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, useState, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
+import { SIDE_COLUMN_LINK, SideColumnRowContent } from "@/components/SideColumn";
 import { ActionArea } from "@/components/ui/button";
 
 import { t } from "@lingui/core/macro";
@@ -37,6 +38,7 @@ export function SectionCard({
   footer,
   defaultOpen = true,
   toggleStyle = "chevron",
+  sideColumnSubtitle,
   bodyClassName = "p-3 sm:p-4",
   children,
 }: {
@@ -53,13 +55,15 @@ export function SectionCard({
   footer?: ReactNode;
   defaultOpen?: boolean;
   toggleStyle?: "chevron" | "window";
+  sideColumnSubtitle?: string;
   bodyClassName?: string;
   children: ReactNode;
 }) {
   const row = useContext(SectionCardRowContext);
   const titleId = useId();
   const descriptionId = useId();
-  const [open, setOpen] = useState(() => readOpen(id, row ? false : defaultOpen));
+  const sideColumn = sideColumnSubtitle !== undefined;
+  const [open, setOpen] = useState(() => readOpen(id, row || sideColumn ? false : defaultOpen));
   const toggle = () =>
     setOpen((o) => {
       try {
@@ -69,6 +73,42 @@ export function SectionCard({
       }
       return !o;
     });
+  if (sideColumn) {
+    return (
+      <section aria-label={title} data-open={open} data-section-card="side">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          aria-labelledby={titleId}
+          aria-describedby={`${titleId}-phu`}
+          aria-controls={descriptionId}
+          className={SIDE_COLUMN_LINK}
+        >
+          <SideColumnRowContent icon={icon} subtitle={sideColumnSubtitle} subtitleId={`${titleId}-phu`} expanded={open}>
+            <span id={titleId}>{title}</span>
+          </SideColumnRowContent>
+        </button>
+        <div id={descriptionId} hidden={!open}>
+          {open && (
+            <>
+              <div className={bodyClassName}>
+                <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+              </div>
+              {footer && (
+                <ActionArea>
+                  <footer className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/20 px-3 py-2 sm:px-4">
+                    {footer}
+                  </footer>
+                </ActionArea>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label={title}

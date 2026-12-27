@@ -214,10 +214,18 @@ main.container.app-frame:has(> .clan-overview) {
   display: none;
 }
 div:has(> main > .clan-overview [data-overview-side="open"]) {
-  --home-side-w: 290px;
+  --home-side-w: 308px;
 }
 div:has(> main > .clan-overview [data-overview-side="closed"]) {
   --home-side-w: 52px;
+}
+
+section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-card]:not(:empty))) {
+  display: none;
+}
+
+.overview-side-card > [data-home-card]:empty + [data-home-card]::before {
+  display: none;
 }
 
 .overview-disclosure {

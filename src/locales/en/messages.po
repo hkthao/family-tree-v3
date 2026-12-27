@@ -1267,6 +1267,12 @@ msgstr "{visibleCount} contributions"
 msgid "{visits} lượt ghé"
 msgstr ""
 
+#. placeholder {0}: info.solar.day
+#. placeholder {1}: info.solar.month
+#: src/components/calendar/DayCard.tsx
+msgid "{weekday}, {0}/{1}"
+msgstr "{weekday}, {0}/{1}"
+
 #: src/lib/eventWhen.ts
 msgid "{when} · hằng năm"
 msgstr "{when} · every year"
@@ -6194,6 +6200,10 @@ msgid "Chọn thành viên"
 msgstr "Choose a member"
 
 #: src/pages/clan/Dashboard.tsx
+msgid "Chọn thẻ và thao tác muốn hiện"
+msgstr "Choose which cards and actions to show"
+
+#: src/pages/clan/Dashboard.tsx
 msgid "Chọn thẻ và thao tác muốn hiện."
 msgstr "Choose which cards and actions to show."
 
@@ -9959,8 +9969,6 @@ msgid "Danh bạ tìm theo từ khoá. Nếu bạn không thấy ai, hãy thử 
 msgstr "Search People by keyword. Try entering just a family name or part of a hometown name for more results."
 
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Dành cho bạn"
 msgstr ""
 
@@ -12875,6 +12883,10 @@ msgstr "Suggested person on the other side: {0}"
 msgid "Gợi ý thêm người thân, ảnh và thông tin."
 msgstr "Tips for adding relatives, photos and details."
 
+#: src/pages/clan/Dashboard.tsx
+msgid "Gợi ý tiếp theo"
+msgstr "Next suggestion"
+
 #: src/pages/InlawsConfirm.tsx
 msgid "Gợi ý: ai trong dòng họ của bạn?"
 msgstr "Suggestion: who in your clan?"
@@ -14026,8 +14038,6 @@ msgstr "Tree direction"
 #: src/components/HelpVideoButton.tsx
 #: src/components/PageGuide.tsx
 #: src/components/PageGuide.tsx
-#: src/components/PageGuide.tsx
-#: src/components/PageGuide.tsx
 #: src/pages/Docs.tsx
 #: src/pages/Docs.tsx
 #: src/pages/Videos.tsx
@@ -14433,7 +14443,6 @@ msgstr ""
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Khác"
@@ -14465,6 +14474,7 @@ msgstr "Guests via link"
 msgid "Khai hậu duệ của một vị tổ (không bắt buộc)"
 msgstr "Claim descent from an ancestor (optional)"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Khám phá"
@@ -17588,7 +17598,6 @@ msgid "Mở công cụ quản trị"
 msgstr ""
 
 #: src/components/PageGuide.tsx
-#: src/components/PageGuide.tsx
 msgid "Mở cột hướng dẫn"
 msgstr ""
 
@@ -18907,6 +18916,11 @@ msgstr "Date (optional)"
 msgid "Ngày {0}"
 msgstr "Day {0}"
 
+#. placeholder {0}: info.canChi.day
+#: src/components/calendar/DayCard.tsx
+msgid "Ngày {0} · Giờ tốt: {goodHours}"
+msgstr "Day {0} · Good hours: {goodHours}"
+
 #. placeholder {0}: d.getDate()
 #. placeholder {0}: info.lunar.day
 #. placeholder {1}: d.getMonth() + 1
@@ -18956,7 +18970,6 @@ msgstr "Lunar date"
 #. placeholder {0}: overviewLunar.day
 #. placeholder {1}: overviewLunar.month
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Ngày âm {0}/{1}"
 msgstr "Lunar {0}/{1}"
 
@@ -18976,7 +18989,6 @@ msgstr ""
 msgid "Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100)."
 msgstr ""
 
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Ngày âm, ngày dương"
 msgstr "Lunar and solar dates"
@@ -19098,6 +19110,7 @@ msgid "Ngày nghỉ lễ."
 msgstr "Public holiday."
 
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DayCard.tsx
 msgid "Ngày sau"
 msgstr ""
 
@@ -19157,6 +19170,7 @@ msgstr "generally good day"
 msgid "Ngày tốt tính theo lịch cổ truyền (12 trực chỉ việc nên/kiêng, kết hợp ngày hoàng đạo). Đây là thông tin tham khảo theo phong tục, không phải lời khuyên bắt buộc — nên cân nhắc thêm tuổi của gia chủ khi làm việc lớn."
 msgstr "Good days follow the traditional calendar (the 12 trực indicate what to do / avoid, combined with Hoàng đạo days). This is reference information based on custom, not mandatory advice — also consider the household head's age for major undertakings."
 
+#: src/components/calendar/DayCard.tsx
 #: src/components/calendar/DayCard.tsx
 msgid "Ngày trước"
 msgstr ""
@@ -23074,10 +23088,12 @@ msgstr ""
 
 #. placeholder {0}: info.lunar.month
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DayCard.tsx
 msgid "Tháng {0} âm lịch"
 msgstr ""
 
 #. placeholder {0}: info.lunar.month
+#: src/components/calendar/DayCard.tsx
 #: src/components/calendar/DayCard.tsx
 msgid "Tháng {0} nhuận âm lịch"
 msgstr ""
@@ -24069,6 +24085,10 @@ msgstr "Push notifications (Web Push)"
 msgid "Thông báo hệ thống"
 msgstr "System announcements"
 
+#: src/components/home/WhatsNewCard.tsx
+msgid "Thông báo mới nhất"
+msgstr "Latest announcement"
+
 #: src/pages/AnnouncementDetail.tsx
 msgid "Thông báo này sẽ hết hạn vào"
 msgstr "This announcement will expire on"
@@ -24442,6 +24462,10 @@ msgstr ""
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Thứ tự trong năm"
 msgstr "Order within the year"
+
+#: src/components/quiz/QuizHomeCard.tsx
+msgid "Thử vài câu hỏi về họ mình"
+msgstr "Try a few questions about your clan"
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Thư viện hình (tranh minh hoạ)"
@@ -25906,6 +25930,7 @@ msgstr "Page {page} of {totalPages}"
 msgid "Trang chia sẻ & người xem công khai"
 msgstr "Share page & public viewers"
 
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang chủ"
@@ -26714,6 +26739,8 @@ msgstr "Customize page"
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 msgid "Tuỳ chỉnh trang chủ"
 msgstr "Customize the home page"
 
@@ -27390,6 +27417,7 @@ msgstr "Back to the top of the tree"
 msgid "Về Di sản"
 msgstr "Back to Heritage"
 
+#: src/components/calendar/DayCard.tsx
 #: src/components/calendar/DayCard.tsx
 #: src/components/TodayHubCard.tsx
 msgid "Về hôm nay"
@@ -28078,6 +28106,10 @@ msgstr "View details"
 #: src/pages/site/SiteHonor.tsx
 msgid "Xem chi tiết {0}"
 msgstr "View details of {0}"
+
+#: src/components/calendar/DayCard.tsx
+msgid "Xem chi tiết ngày"
+msgstr "See day details"
 
 #: src/components/calendar/DayCard.tsx
 msgid "Xem chi tiết ngày này"

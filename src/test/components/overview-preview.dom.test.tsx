@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, cleanup, screen } from "@testing-library/react";
+import { fireEvent, render, cleanup, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider, onlineManager } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { expect, it, vi } from "vitest";
@@ -21,7 +21,7 @@ const clan = {
   description: "Gia phả và tư liệu của Họ Nguyễn Thử. Các chi cùng góp ảnh, chuyện kể và ghi chép về các đời. Mời mọi người cùng bổ sung gia phả và giữ gìn kỷ niệm của cả nhà.",
 } as const;
 
-it("places the invite action in the populated card and above the empty state", () => {
+it("keeps the invite action and uses the grouped side column on desktop", () => {
   onlineManager.setOnline(false);
   for (const [name, width, populated] of [["mobile",360,true], ["desktop",1280,true], ["empty",360,false]] as const) {
     vi.stubGlobal("matchMedia", (query: string) => ({
@@ -44,6 +44,12 @@ it("places the invite action in the populated card and above the empty state", (
     client.setQueryData(queryKeys.clanCompletion(id, user), { percent: 72, total: 126, complete: 91 });
     client.setQueryData(queryKeys.clanTodoSummary(id, user), [{ category: "missing_parents", count: 12 }]);
     client.setQueryData(["community-summary", id], { recent: [], pending_memories: 0, pending_contributions: 0 });
+    if (name === "desktop") {
+      client.setQueryData(["home-news", user], [{
+        id: "news1", level: "update", published_at: "2000-01-01T00:00:00Z",
+        title: "Tin mới của dòng họ", body: "Nội dung thông báo",
+      }]);
+    }
     const dom = render(
       <MemoryRouter initialEntries={["/clans/c1"]}>
         <QueryClientProvider client={client}>
@@ -61,10 +67,54 @@ it("places the invite action in the populated card and above the empty state", (
       </MemoryRouter>,
     );
     const invite = screen.getByRole("button", { name: "Mời góp ảnh" });
-    expect(!!invite.closest('section[aria-label="Ảnh và đóng góp"]')).toBe(populated);
+    // Nút đứng đầu trang, không nằm trong thẻ Ảnh và đóng góp.
+    expect(invite.closest(".overview-shortcuts")).toBeTruthy();
     fireEvent.click(invite);
     expect(screen.getByRole("dialog", { name: "Mời người thân đóng góp" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
+    if (name === "desktop") {
+      const side = screen.getByRole("complementary", { name: "Dành cho bạn" });
+      const column = within(side);
+      expect(side.getAttribute("data-home-side")).toBe("open");
+      expect(side.getAttribute("data-overview-side")).toBe("open");
+      expect(column.queryByRole("heading", { name: "Khác" })).toBeNull();
+      expect(column.getByRole("heading", { name: "Lịch ngày" })).toBeTruthy();
+      expect(column.getByRole("heading", { name: "Khám phá" })).toBeTruthy();
+      expect(column.getByRole("heading", { name: "Trang chủ" })).toBeTruthy();
+
+      const dateLink = () => column.getByRole("link", { name: "Xem chi tiết ngày" }).getAttribute("href");
+      const todayHref = dateLink();
+      fireEvent.click(column.getByRole("button", { name: "Ngày trước" }));
+      expect(dateLink()).not.toBe(todayHref);
+      fireEvent.click(column.getByRole("button", { name: "Ngày sau" }));
+      expect(dateLink()).toBe(todayHref);
+      fireEvent.click(column.getByRole("button", { name: "Ngày sau" }));
+      fireEvent.click(column.getByRole("button", { name: "Về hôm nay" }));
+      expect(dateLink()).toBe(todayHref);
+
+      const news = column.getByRole("button", { name: "Có gì mới" });
+      expect(news.getAttribute("aria-expanded")).toBe("false");
+      fireEvent.click(news);
+      expect(news.getAttribute("aria-expanded")).toBe("true");
+      expect(column.getByRole("link", { name: "Xem thêm" }).getAttribute("href")).toBe("/announcements");
+      fireEvent.click(news);
+      expect(column.queryByRole("link", { name: "Xem thêm" })).toBeNull();
+
+      fireEvent.click(column.getByRole("button", { name: "Tuỳ chỉnh trang chủ" }));
+      expect(screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" })).toBeTruthy();
+      fireEvent.keyDown(document, { key: "Escape" });
+
+      fireEvent.click(column.getByRole("button", { name: "Thu gọn cột phụ" }));
+      const rail = screen.getByRole("button", { name: /^Mở cột phụ/ });
+      expect(rail.getAttribute("data-home-side")).toBe("closed");
+      expect(rail.getAttribute("data-overview-side")).toBe("closed");
+      expect(localStorage.getItem("home:side-closed")).toBe("1");
+      fireEvent.click(rail);
+      expect(screen.getByRole("complementary", { name: "Dành cho bạn" })).toBeTruthy();
+      expect(localStorage.getItem("home:side-closed")).toBe("0");
+    } else {
+      expect(screen.queryByRole("complementary", { name: "Dành cho bạn" })).toBeNull();
+    }
     if (name === "mobile") {
       fireEvent.click(screen.getByRole("button", { name: "Tuỳ chỉnh trang chủ" }));
       expect(screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" })).toBeTruthy();

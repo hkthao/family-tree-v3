@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 
 import { VideoModal } from "@/components/HelpVideoButton";
-import { IconChevronDown, IconChevronsRight, IconHelp } from "@/components/icons";
+import { IconChevronDown, IconHelp } from "@/components/icons";
+import { SideColumn } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { track } from "@/lib/analytics";
@@ -103,56 +104,27 @@ export function PageGuide({
           {row ? row.content : t`Xem hướng dẫn`}
         </button>
       )}
-      {column && closed && (
-        <div
-          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center py-2 before:!hidden"
+      {column && (
+        <SideColumn
+          title={t`Hướng dẫn`}
+          closed={closed}
+          onToggle={() => toggleColumn(!closed)}
+          openLabel={t`Mở cột hướng dẫn`}
+          closeLabel={t`Thu gọn cột hướng dẫn`}
+          collapsedIcon={<IconHelp className="size-[22px]" />}
         >
-          <button
-            type="button"
-            onClick={() => toggleColumn(false)}
-            data-home-side="closed"
-            aria-label={t`Mở cột hướng dẫn`}
-            title={t`Mở cột hướng dẫn`}
-            className="flex w-11 flex-col items-center gap-2.5 rounded-full border bg-card pb-4 pt-3 text-primary hover:bg-soft"
-          >
-            <IconHelp className="size-[22px]" />
-            <span className="whitespace-nowrap text-sm font-semibold [writing-mode:vertical-rl]">{t`Hướng dẫn`}</span>
-          </button>
-        </div>
-      )}
-      {column && !closed && (
-        <aside
-          data-home-side="open"
-          aria-label={t`Hướng dẫn`}
-          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] p-2 text-left text-base leading-normal text-foreground before:!hidden"
-        >
-          <div className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border-[0.5px] bg-[color-mix(in_srgb,hsl(var(--card))_55%,hsl(var(--background)))] shadow-[0_8px_24px_rgba(41,32,25,.10)]">
-            <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
-              <h2 className="flex-1 text-[22px] font-bold leading-tight">{t`Hướng dẫn`}</h2>
-              <button
-                type="button"
-                onClick={() => toggleColumn(true)}
-                aria-label={t`Thu gọn cột hướng dẫn`}
-                className="inline-flex size-11 items-center justify-center rounded-full bg-card hover:bg-soft"
-              >
-                <IconChevronsRight className="size-5" />
-              </button>
-            </header>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <PageGuideColumn
-                key={`${page}:${tab}`}
-                page={page}
-                tab={tab}
-                tabs={tabs}
-                options={options}
-                routeVideo={videoIdForRoute(pathname)}
-                related={related}
-                onConnectionHelp={onConnectionHelp}
-                onVideo={setVideo}
-              />
-            </div>
-          </div>
-        </aside>
+          <PageGuideColumn
+            key={`${page}:${tab}`}
+            page={page}
+            tab={tab}
+            tabs={tabs}
+            options={options}
+            routeVideo={videoIdForRoute(pathname)}
+            related={related}
+            onConnectionHelp={onConnectionHelp}
+            onVideo={setVideo}
+          />
+        </SideColumn>
       )}
       {open && !column && (
         <SidePanel

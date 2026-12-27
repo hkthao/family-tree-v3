@@ -7,6 +7,14 @@ import { ContributeLinkPanel } from "@/components/community/ContributeLinkPanel"
 import { ShareTreeButton } from "@/components/ShareTreeButton";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { HomeCustomizeDrawer } from "@/components/HomeCustomizeDrawer";
+import {
+  SIDE_COLUMN_CARD,
+  SIDE_COLUMN_DIVIDERS,
+  SIDE_COLUMN_LINK,
+  SideColumn,
+  SideColumnGroup,
+  SideColumnRowContent,
+} from "@/components/SideColumn";
 import { NextStepCard } from "@/components/NextStepCard";
 import { OverviewSearch } from "@/components/OverviewSearch";
 import {
@@ -17,7 +25,6 @@ import { useHomePrefs } from "@/hooks/useHomePrefs";
 import { PodcastTodayCard } from "@/components/PodcastTodayCard";
 import { upcomingFestivals } from "@/lib/festivals";
 import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 
 import {
@@ -54,7 +61,7 @@ import { TimelineOverviewCard } from "@/components/TimelineOverviewCard";
 import { RecentActivityPanel } from "@/components/RecentActivityPanel";
 import { SubscriptionSettings } from "@/components/SubscriptionSettings";
 import { TodayHubCard } from "@/components/TodayHubCard";
-import { DayCard } from "@/components/calendar/DayCard";
+import { SideDayCard } from "@/components/calendar/DayCard";
 import { QuizHomeCard } from "@/components/quiz/QuizHomeCard";
 import { TrackedCard } from "@/components/home/TrackedCard";
 import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
@@ -279,12 +286,13 @@ export default function Dashboard() {
       generationOffset: clan.generation_offset,
     }).filter((event) => event.date === selectedIso);
   }, [hasSide, hasToday, selectedIso, tree, events, anniversaries, clan.generation_offset]);
-  const nextStepCard = tree && tree.persons.length > 0 && isMember && show("nextstep") && (
+  const hasNextStep = tree && tree.persons.length > 0 && isMember && show("nextstep");
+  const nextStepCard = hasNextStep && (
     <TrackedCard card="nextstep"><NextStepCard clanId={clan.id} input={nextStepInput} wrap /></TrackedCard>
   );
   const quizCard = hasQuiz && (
     <TrackedCard card="quiz">
-      <QuizHomeCard clanId={clan.id} clanName={clan.name} userId={userId} disabled={clan.disabled_features} />
+      <QuizHomeCard clanId={clan.id} clanName={clan.name} userId={userId} disabled={clan.disabled_features} sideColumn={hasSide} />
     </TrackedCard>
   );
   function toggleSide() {
@@ -326,18 +334,13 @@ export default function Dashboard() {
       </SectionCard>
     );
   const hasCommunityCard = !!tree?.persons.length && communityOn && show("community");
-  const [communityInviteSlot, setCommunityInviteSlot] = useState<HTMLDivElement | null>(null);
   const openInvite = () => setInviteFor(clan.id);
   const shortcuts = (
     <TrackedCard card="shortcuts">
       <DashboardShortcuts
         key={clan.id}
         clan={clan}
-        inviteSlot={hasCommunityCard ? communityInviteSlot : null}
         onInvite={openInvite}
-        sharePinned={
-          showQuick && quick.shown.some((entry) => entry.special === "share")
-        }
       />
     </TrackedCard>
   );
@@ -420,7 +423,8 @@ export default function Dashboard() {
           />
         )}
 
-      {(!tree || tree.persons.length === 0) && shortcuts}
+      {/* Ba việc hay dùng (gửi link, mời góp ảnh, mời thành viên) đứng đầu trang. */}
+      {shortcuts}
 
       {showWelcome && (
         <section
@@ -536,7 +540,6 @@ export default function Dashboard() {
                 <CommunityCard
                   clanId={clan.id}
                   canModerate={canEdit}
-                  inviteAction={canInviteContribution(clan) && <div ref={setCommunityInviteSlot} />}
                 />
               </TrackedCard>
             )}
@@ -653,7 +656,6 @@ export default function Dashboard() {
               )}
             </OverviewGroup>
           </div>
-          {shortcuts}
           {!hasSide && nextStepCard}
           {!hasSide && (
             <OverviewGroup title={t`Khác`}>
@@ -702,48 +704,31 @@ export default function Dashboard() {
         shown={quick.shown}
         pinned={quick.pinned}
       />
-      {sideAvailable && sideClosed && (
-        <button
-          type="button"
-          onClick={toggleSide}
-          data-home-side="closed"
-          data-overview-side="closed"
-          aria-label={t`Mở cột phụ: ${sideItems}`}
-          title={t`Mở cột phụ`}
-          className="!mt-0 fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center border-l bg-background text-muted-foreground hover:bg-muted/50 hover:text-primary"
+      {sideAvailable && (
+        <SideColumn
+          overview
+          title={t`Dành cho bạn`}
+          closed={sideClosed}
+          onToggle={toggleSide}
+          openLabel={t`Mở cột phụ: ${sideItems}`}
+          openTitle={t`Mở cột phụ`}
+          closeLabel={t`Thu gọn cột phụ`}
         >
-          <span className="flex h-[65px] w-full shrink-0 items-center justify-center border-b text-xl leading-none" aria-hidden="true">□</span>
-          {news && <span className="mt-3 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />}
-          <span className="mt-3 min-h-0 overflow-hidden whitespace-nowrap text-base [writing-mode:vertical-rl]">
-            <span className="font-semibold text-foreground">{t`Dành cho bạn`}</span>
-            {" — "}
-            {sideItems}
-          </span>
-        </button>
-      )}
-      {hasSide && (
-        <aside data-home-side="open" data-overview-side="open" className="!mt-0 fixed bottom-0 top-16 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col border-l bg-background" aria-label={t`Dành cho bạn`}>
-          <header className="flex min-h-[54px] shrink-0 items-center justify-between px-3.5">
-            <h2 className="font-semibold">{t`Dành cho bạn`}</h2>
-            <button type="button" onClick={toggleSide} aria-label={t`Thu gọn cột phụ`} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted">
-              <span aria-hidden="true">–</span>
-            </button>
-          </header>
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-2.5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {nextStepCard}
-            <OverviewGroup title={t`Khác`}>
-              {hasToday && (
-                <TrackedCard card="almanac">
-                  {/* Cùng khung thẻ (tiêu đề + nút thu gọn) với các thẻ khác ở cột phụ. */}
-                  <SectionCard
-                    id="home-almanac"
-                    icon={<IconMoon />}
-                    title={t`Lịch ngày`}
-                    description={overviewLunar ? t`Ngày âm ${overviewLunar.day}/${overviewLunar.month}` : t`Ngày âm, ngày dương`}
-                    rowSubtitle
-                    bodyClassName=""
-                  >
-                    <DayCard
+          <div className="grid content-start gap-4 leading-[1.4]">
+            {hasNextStep && (
+              <SideColumnGroup title={t`Gợi ý tiếp theo`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
+                  <TrackedCard card="nextstep">
+                    <NextStepCard clanId={clan.id} input={nextStepInput} sideColumn />
+                  </TrackedCard>
+                </div>
+              </SideColumnGroup>
+            )}
+            {hasToday && (
+              <SideColumnGroup title={t`Lịch ngày`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
+                  <TrackedCard card="almanac">
+                    <SideDayCard
                       iso={selectedIso}
                       todayIso={todayIso}
                       onPrev={() => setDayOffset((offset) => offset - 1)}
@@ -752,17 +737,29 @@ export default function Dashboard() {
                       dayEvents={sideDayEvents}
                       detailHref={`/clans/${clan.id}/xem-ngay?date=${selectedIso}`}
                     />
-                  </SectionCard>
-                </TrackedCard>
-              )}
-              {quizCard}
-              {news && (
-                <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>
-              )}
-              <CustomizeRow onOpen={() => setCustomizeOpen(true)} />
-            </OverviewGroup>
+                  </TrackedCard>
+                </div>
+              </SideColumnGroup>
+            )}
+            {(hasQuiz || news) && (
+              <SideColumnGroup title={t`Khám phá`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD} ${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-[46px]`}>
+                  {quizCard}
+                  {news && <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>}
+                </div>
+              </SideColumnGroup>
+            )}
+            <SideColumnGroup title={t`Trang chủ`}>
+              <div className={SIDE_COLUMN_CARD}>
+                <button type="button" className={SIDE_COLUMN_LINK} aria-label={t`Tuỳ chỉnh trang chủ`} aria-describedby="side-customize-phu" onClick={() => setCustomizeOpen(true)}>
+                  <SideColumnRowContent icon={<IconSliders />} subtitle={t`Chọn thẻ và thao tác muốn hiện`} subtitleId="side-customize-phu">
+                    {t`Tuỳ chỉnh trang chủ`}
+                  </SideColumnRowContent>
+                </button>
+              </div>
+            </SideColumnGroup>
           </div>
-        </aside>
+        </SideColumn>
       )}
     </div>
   );
@@ -779,8 +776,9 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+// Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
-  "flex min-h-11 min-w-0 flex-1 basis-28 items-center justify-center gap-2 break-words rounded-full border bg-card px-3 py-2 text-center text-[15px] font-normal leading-tight transition-colors hover:bg-muted/40 [&>svg]:shrink-0";
+  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-2 py-1.5 text-center text-[13px] leading-tight transition-colors hover:bg-muted/40 lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;
@@ -811,13 +809,9 @@ function LinkedClanChips({ items }: { items: { key: string; id: string; label: s
 
 export function DashboardShortcuts({
   clan,
-  sharePinned,
-  inviteSlot,
   onInvite,
 }: {
   clan: ClanDetail;
-  sharePinned: boolean;
-  inviteSlot?: HTMLDivElement | null;
   onInvite: () => void;
 }) {
   const canManage = isClanAdmin(clan);
@@ -826,8 +820,8 @@ export function DashboardShortcuts({
   if (!canManage && !showInvite) return null;
 
   return (
-    <div className="overview-shortcuts flex flex-wrap gap-2">
-      {canManage && !sharePinned && (
+    <div className="overview-shortcuts flex gap-2">
+      {canManage && (
         <ShareTreeButton
           overview
           clanId={clan.id}
@@ -840,11 +834,7 @@ export function DashboardShortcuts({
           )}
         />
       )}
-      {showInvite && (
-        inviteSlot
-          ? createPortal(<ContributionShortcut onClick={onInvite} />, inviteSlot)
-          : <ContributionShortcut onClick={onInvite} />
-      )}
+      {showInvite && <ContributionShortcut onClick={onInvite} />}
       {canManage && (
         <Link className={SHORTCUT_TILE} to={`/clans/${clan.id}/members?moi=1`}>
           <IconUserPlus className="h-5 w-5 text-primary" />
@@ -862,7 +852,7 @@ function canInviteContribution(clan: ClanDetail) {
 function ContributionShortcut({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" className={SHORTCUT_TILE} onClick={onClick}>
-      <IconCamera className="size-4" />
+      <IconCamera />
       {t`Mời góp ảnh`}
     </button>
   );

@@ -21,12 +21,12 @@ const clan = {
   kind: "family",
 } as ClanDetail;
 
-function renderShortcuts(overrides: Partial<ClanDetail> = {}, sharePinned = false) {
+function renderShortcuts(overrides: Partial<ClanDetail> = {}) {
   return render(
     <MemoryRouter>
       <Routes>
         <Route path="/" element={
-          <DashboardShortcuts clan={{ ...clan, ...overrides }} sharePinned={sharePinned} onInvite={openInvite} />
+          <DashboardShortcuts clan={{ ...clan, ...overrides }} onInvite={openInvite} />
         } />
       </Routes>
     </MemoryRouter>,
@@ -57,10 +57,10 @@ describe("Lối tắt Tổng quan", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("quản trị hệ thống có quyền quản trị họ, và không lặp ô link xem đã ghim", () => {
-    renderShortcuts({ myRole: null, isPlatformAdmin: true, kind: "historical" }, true);
+  it("quản trị hệ thống có quyền quản trị họ", () => {
+    renderShortcuts({ myRole: null, isPlatformAdmin: true, kind: "historical" });
     expect(screen.getByRole("link", { name: "Mời thành viên" })).toBeVisible();
-    expect(screen.queryByRole("button", { name: "Gửi link xem" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Gửi link xem" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Mời góp ảnh" })).toBeNull();
   });
 });

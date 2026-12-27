@@ -1,0 +1,104 @@
+import type { ReactNode } from "react";
+
+import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
+
+const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] before:!hidden";
+
+export const SIDE_COLUMN_CARD = "overflow-hidden rounded-2xl bg-card";
+export const SIDE_COLUMN_DIVIDERS =
+  "[&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:right-0 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
+export const SIDE_COLUMN_ROW = "flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+
+export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
+  title: ReactNode;
+  heading?: "h3" | "h4";
+  children: ReactNode;
+}) {
+  return (
+    <section className="grid gap-1.5">
+      <Heading className="px-3.5 font-sans text-[13px] font-semibold text-muted-foreground">{title}</Heading>
+      {children}
+    </section>
+  );
+}
+
+export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start text-[15px] leading-[1.4] hover:bg-muted/45`;
+
+export function SideColumnRowContent({ icon, children, subtitle, subtitleId, expanded }: {
+  icon: ReactNode;
+  children: ReactNode;
+  subtitle?: string;
+  subtitleId?: string;
+  expanded?: boolean;
+}) {
+  const Chevron = expanded ? IconChevronDown : IconChevronRight;
+  return (
+    <>
+      <span aria-hidden="true" className="mt-0.5 shrink-0 text-primary [&>svg]:size-5">{icon}</span>
+      <span className="grid min-w-0 flex-1">
+        {children}
+        {subtitle && <span id={subtitleId} data-section-subtitle className="text-[13px] text-muted-foreground">{subtitle}</span>}
+      </span>
+      <Chevron aria-hidden="true" className="size-[18px] shrink-0 self-center text-muted-foreground" />
+    </>
+  );
+}
+
+export function SideColumn({
+  title, closed, onToggle, openLabel, openTitle, closeLabel, collapsedIcon, overview = false, children,
+}: {
+  title: string;
+  closed: boolean;
+  onToggle: () => void;
+  openLabel: string;
+  openTitle?: string;
+  closeLabel: string;
+  collapsedIcon?: ReactNode;
+  overview?: boolean;
+  children: ReactNode;
+}) {
+  if (closed) {
+    return (
+      <div className={`${POSITION} flex-col ${overview ? "items-start" : "items-center"} py-2`}>
+        <button
+          type="button"
+          onClick={onToggle}
+          data-home-side="closed"
+          data-overview-side={overview ? "closed" : undefined}
+          aria-label={openLabel}
+          title={openTitle ?? openLabel}
+          className="flex w-11 flex-col items-center gap-2.5 rounded-full border bg-card pb-4 pt-3 text-primary hover:bg-soft"
+        >
+          {collapsedIcon ?? <IconChevronsRight aria-hidden="true" className="size-5 rotate-180" />}
+          <span className="whitespace-nowrap text-sm font-semibold [writing-mode:vertical-rl]">{title}</span>
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <aside
+      data-home-side="open"
+      data-overview-side={overview ? "open" : undefined}
+      aria-label={title}
+      className={`${POSITION} ${overview ? "py-2 pr-2" : "p-2"} text-left text-base leading-normal text-foreground`}
+    >
+      <div className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border-[0.5px] bg-[color-mix(in_srgb,hsl(var(--card))_55%,hsl(var(--background)))] shadow-[0_8px_24px_rgba(41,32,25,.10)]">
+        <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
+          <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={closeLabel}
+            className="inline-flex size-11 items-center justify-center rounded-full bg-card hover:bg-soft"
+          >
+            <IconChevronsRight className="size-5" />
+          </button>
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {children}
+        </div>
+      </div>
+    </aside>
+  );
+}

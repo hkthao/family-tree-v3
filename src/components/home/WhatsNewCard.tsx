@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { cn } from "@/lib/utils";
 import { previewLines } from "@/lib/announcementFormat";
-import { IconSparkles } from "@/components/icons";
+import { IconBell } from "@/components/icons";
 import { listAnnouncements, type Announcement } from "@/lib/queries/announcements";
 
 /** Tin đang hiệu lực, loại giới thiệu (cảnh báo đã có dải riêng). Quản trị nền tảng đọc được cả nháp nên phải lọc. */
@@ -35,9 +35,10 @@ export function WhatsNewCard({ item }: { item: Announcement }) {
     <SectionCard
       key={item.id}
       id={`home-news:${item.id}`}
-      icon={<IconSparkles />}
+      icon={<IconBell />}
       title={t`Có gì mới`}
       description={t`Đọc thông báo mới và xem thêm các thông báo trước.`}
+      sideColumnSubtitle={t`Thông báo mới nhất`}
       rowSubtitle
       toggleStyle="window"
     >

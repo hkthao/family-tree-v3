@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconArrowLeft, IconArrowRight } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconCalendar, IconChevronRight } from "@/components/icons";
+import { SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_LINK, SideColumnRowContent } from "@/components/SideColumn";
 import { CARD_TEXT_ACTION } from "@/components/SectionCard";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { weekdayName } from "@/lib/formatDate";
@@ -246,31 +247,7 @@ export function DayCard({
 
       {/* Hiện tối đa hai sự kiện, phần còn lại gộp thành "+n". */}
       {(showSummary || dayEvents?.length === 0) && (
-        <div className="flex min-h-9 flex-wrap items-center justify-center gap-1.5 border-t px-3 py-1.5 text-center">
-          {dayEvents?.slice(0, 2).map((e) => (
-            <span
-              key={e.key}
-              className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400 min-w-0 max-w-full break-words"
-            >
-              {e.title}
-            </span>
-          ))}
-          {dayEvents?.length === 0 && (
-            <span className="text-xs italic text-muted-foreground">
-              {t`Không có giỗ hay sự kiện nào trong ngày`}
-            </span>
-          )}
-          {dayEvents === undefined && (
-            <span className="text-xs text-muted-foreground">
-              {t`Chưa có dữ liệu sự kiện`}
-            </span>
-          )}
-          {dayEvents && dayEvents.length > 2 && (
-            <span className="shrink-0 text-xs font-medium text-muted-foreground">
-              +{dayEvents.length - 2}
-            </span>
-          )}
-        </div>
+        <DayEvents events={dayEvents} />
       )}
       {detailHref && (
         <Link
@@ -281,5 +258,84 @@ export function DayCard({
         </Link>
       )}
     </section>
+  );
+}
+
+function DayEvents({ events, sideColumn = false }: { events?: UpcomingEvent[]; sideColumn?: boolean }) {
+  return (
+    <div className={cn("flex min-h-9 flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 text-center", !sideColumn && "border-t")}>
+      {events?.slice(0, 2).map((e) => (
+        <span
+          key={e.key}
+          className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400 min-w-0 max-w-full break-words"
+        >
+          {e.title}
+        </span>
+      ))}
+      {events?.length === 0 && (
+        <span className="text-xs italic text-muted-foreground">
+          {t`Không có giỗ hay sự kiện nào trong ngày`}
+        </span>
+      )}
+      {events === undefined && (
+        <span className="text-xs text-muted-foreground">
+          {t`Chưa có dữ liệu sự kiện`}
+        </span>
+      )}
+      {events && events.length > 2 && (
+        <span className="shrink-0 text-xs font-medium text-muted-foreground">
+          +{events.length - 2}
+        </span>
+      )}
+    </div>
+  );
+}
+
+const SIDE_DAY_NAV = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-soft";
+
+export function SideDayCard({ iso, todayIso, onPrev, onNext, onToday, dayEvents, detailHref }: {
+  iso: string;
+  todayIso: string;
+  onPrev: () => void;
+  onNext: () => void;
+  onToday: () => void;
+  dayEvents?: UpcomingEvent[];
+  detailHref: string;
+}) {
+  const info = describeDay(iso);
+  if (!info) return null;
+  const weekday = weekdayName(info.weekday);
+  const goodHours = info.aus.goodHours.slice(0, 3).map((hour) => hour.split(" (")[0]).join(", ");
+
+  return (
+    <div className={`${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-3.5`}>
+      <div className="grid justify-items-center gap-0.5 px-3.5 pb-3.5 pt-2.5 text-center leading-[1.4]">
+        <div className="flex w-full items-center justify-between text-sm font-semibold">
+          <button type="button" onClick={onPrev} aria-label={t`Ngày trước`} className={SIDE_DAY_NAV}>
+            <IconChevronRight aria-hidden="true" className="size-[18px] rotate-180" />
+          </button>
+          <span className="first-letter:uppercase">{t`${weekday}, ${info.solar.day}/${info.solar.month}`}</span>
+          <button type="button" onClick={onNext} aria-label={t`Ngày sau`} className={SIDE_DAY_NAV}>
+            <IconChevronRight aria-hidden="true" className="size-[18px]" />
+          </button>
+        </div>
+        <strong className="font-serif text-[46px] leading-[1.1] text-primary">{info.lunar.day}</strong>
+        <p className="text-[15px]">
+          {info.lunar.leap
+            ? t`Tháng ${info.lunar.month} nhuận âm lịch`
+            : t`Tháng ${info.lunar.month} âm lịch`}
+        </p>
+        <p className="text-[13px] text-muted-foreground">{t`Ngày ${info.canChi.day} · Giờ tốt: ${goodHours}`}</p>
+        {iso !== todayIso && (
+          <button type="button" onClick={onToday} className={CARD_TEXT_ACTION}>{t`Về hôm nay`}</button>
+        )}
+      </div>
+      <DayEvents events={dayEvents} sideColumn />
+      <div>
+        <Link to={detailHref} className={SIDE_COLUMN_LINK}>
+          <SideColumnRowContent icon={<IconCalendar />}>{t`Xem chi tiết ngày`}</SideColumnRowContent>
+        </Link>
+      </div>
+    </div>
   );
 }

@@ -13,12 +13,12 @@ import {
 } from "@/lib/pageGuide";
 import { formatDuration, VIDEO_BY_ID, type VideoTutorial } from "@/lib/videoTutorials";
 
-const CARD = "overflow-hidden rounded-2xl bg-card";
-/** Đường kẻ giữa các dòng, bắt đầu từ cột chữ. */
-const LINE =
-  "[&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:right-0 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
-const GROUP_TITLE = "px-3.5 font-sans text-[13px] font-semibold text-muted-foreground";
-const ROW = "flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+import {
+  SIDE_COLUMN_CARD as CARD,
+  SIDE_COLUMN_DIVIDERS as LINE,
+  SIDE_COLUMN_ROW as ROW,
+  SideColumnGroup,
+} from "@/components/SideColumn";
 
 /** Nội dung cột hướng dẫn trên máy tính (bản vẽ DsHuongDanMay): các mục và các bước nằm trong thẻ. */
 export function PageGuideColumn({
@@ -66,8 +66,7 @@ export function PageGuideColumn({
       </section>
 
       {!single && (
-        <section className="grid gap-1.5">
-          <h3 className={GROUP_TITLE}>{t`Các mục trong trang`}</h3>
+        <SideColumnGroup title={t`Các mục trong trang`}>
           <ul className={`${CARD} ${LINE} [&>*+*]:before:left-3.5`}>
             {tabs.map((entry) => {
               const item = getPageGuide(page, entry.id, options);
@@ -100,7 +99,7 @@ export function PageGuideColumn({
               );
             })}
           </ul>
-        </section>
+        </SideColumnGroup>
       )}
 
       {guide && (
@@ -114,8 +113,7 @@ export function PageGuideColumn({
         >
           <h3 className="sr-only">{tabs.find((entry) => entry.id === shownId)?.label}</h3>
           {guide.tasks.map((task) => (
-            <section key={task.title} className="grid gap-1.5">
-              <h4 className={GROUP_TITLE}><GuideText text={task.title} plain /></h4>
+            <SideColumnGroup key={task.title} heading="h4" title={<GuideText text={task.title} plain />}>
               <ol className={`${CARD} ${LINE} [counter-reset:buoc] [&>*+*]:before:left-[50px]`}>
                 {task.steps.map((step, index) => (
                   <li key={index} className="flex gap-3 px-3.5 py-[11px]">
@@ -137,7 +135,7 @@ export function PageGuideColumn({
                   </li>
                 ))}
               </ol>
-            </section>
+            </SideColumnGroup>
           ))}
 
           {(tutorial || guide.article) && (
