@@ -118,7 +118,7 @@ export function PageGuide({
           data-home-side="closed"
           aria-label={t`Mở cột hướng dẫn`}
           title={t`Mở cột hướng dẫn`}
-          className="print-hide !mt-0 fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center gap-3 border-l bg-background text-muted-foreground hover:bg-muted/50 hover:text-primary"
+          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col items-center gap-3 border-l bg-background text-muted-foreground hover:bg-muted/50 hover:text-primary"
         >
           <span
             className="flex h-[65px] w-full shrink-0 items-center justify-center border-b"
@@ -133,7 +133,7 @@ export function PageGuide({
         <aside
           data-home-side="open"
           aria-label={t`Hướng dẫn`}
-          className="print-hide !mt-0 fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col border-l bg-background text-left text-base leading-normal text-foreground"
+          className="print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] flex-col border-l bg-background text-left text-base leading-normal text-foreground"
         >
           <header className="flex h-[65px] shrink-0 items-center justify-between border-b px-4">
             <h2 className="text-lg font-semibold">{t`Hướng dẫn`}</h2>

@@ -64,7 +64,7 @@ export function ClanLayout() {
       "members", "inlaws", "chia-se", "settings", "ket-noi-ai", "menu", "do-vui",
     ].includes(sidePage ?? ""));
   // Thanh trên và nội dung dùng chung một khung để thẳng mép nhau.
-  const frame = homeWide ? "max-w-[1440px] px-6" : "max-w-4xl px-4";
+  const frame = homeWide ? "app-frame max-w-[1440px] px-6" : "app-frame max-w-4xl px-4";
 
   // refetchOnMount: "always" — the clan-detail row is small and always
   // re-checking it on entry prevents stale persisted-IndexedDB data from
@@ -177,8 +177,8 @@ export function ClanLayout() {
         <MilestoneWatcher clanId={clan.id} />
       )}
       <header className="sticky top-0 z-30 bg-background">
-        <div className={`container ${homeWide ? "max-w-[1440px]" : "max-w-4xl"} flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px]`}>
-          <div className={`${HDR_GROUP} xl:absolute xl:left-3 xl:top-2.5`}>
+        <div className={`app-frame container ${homeWide ? "max-w-[1440px]" : "max-w-4xl"} flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px]`}>
+          <div className={`${HDR_GROUP}`}>
             <button
               type="button"
               onClick={() => navigate(-1)}

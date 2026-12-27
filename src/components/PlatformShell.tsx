@@ -33,7 +33,7 @@ export function PlatformShell({
     return (
       <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
         <AppHeader pageGuide={pageGuide} />
-        <main className={`container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+        <main className={`app-frame container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           {children}
         </main>
       </div>

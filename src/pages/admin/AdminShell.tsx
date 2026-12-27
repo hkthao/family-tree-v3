@@ -76,7 +76,7 @@ export function AdminShell({
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         {/* Đường lui rõ ràng: trên điện thoại menu trái đang đóng, không
             có dòng này thì phải mở menu mới quay về được. */}
         <Link

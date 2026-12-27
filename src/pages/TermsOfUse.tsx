@@ -28,7 +28,7 @@ export default function TermsOfUse() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`container max-w-3xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-3xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader
           icon={<IconLock className="h-7 w-7" />}
           title="Chính sách & điều khoản"

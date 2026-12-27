@@ -31,8 +31,8 @@ export function AppHeader({
   return (
     <>
       <header className="sticky top-0 z-30 bg-background">
-        <div className={`container max-w-4xl flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
-          <div className={`${HDR_GROUP} xl:absolute xl:left-3 xl:top-2.5`}>
+        <div className={`app-frame container max-w-4xl flex items-center justify-between gap-1.5 px-2 sm:gap-2.5 sm:px-4 h-[64px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+          <div className={`${HDR_GROUP}`}>
             {!isHome && (
               <button
                 type="button"
