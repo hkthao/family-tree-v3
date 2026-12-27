@@ -1,4 +1,7 @@
+import { ActionRows } from "@/components/ActionRows";
+import { DividedList } from "@/components/DividedList";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { ShareTargets } from "@/components/share/ShareTargets";
 import { currentIntlTag } from "@/lib/i18n";
 import { shareLinkUrl } from "@/lib/shareUrls";
 import { useMutation } from "@tanstack/react-query";
@@ -10,13 +13,11 @@ import {
   IconCheck,
   IconCopy,
   IconLink,
-  IconShare2,
-  IconCamera,
+  IconQrCode,
 } from "@/components/icons";
 import { ShareSectionsPicker } from "@/components/ShareSectionsCard";
 import { SidePanel } from "@/components/SidePanel";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { getOrCreateShareLink } from "@/lib/queries/share-links";
 
@@ -99,10 +100,6 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
     }
   }
 
-  function openShareTarget(url: string) {
-    window.open(url, "_blank", "noopener,noreferrer,width=720,height=640");
-  }
-
   return (
     <>
       {trigger ? (
@@ -128,9 +125,6 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
 
   // Gọi như hàm (không phải <Component/>) để mỗi lần state đổi (đã chép…) panel không bị dựng lại.
   function renderShare() {
-    const encoded = encodeURIComponent(shareUrl);
-    const encodedText = encodeURIComponent(shareText);
-
     return (
       <SidePanel
         open
@@ -140,146 +134,80 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
         guard={false}
         className={overview ? "overview-link-panel" : undefined}
       >
-        <div className="space-y-4">
+        <div className="space-y-2">
           {linkM.isPending && !linkM.data && (
             <p className="text-muted-foreground">{t`Đang tạo link…`}</p>
           )}
 
           {shareUrl && (
             <>
-              <div className={overview ? "flex min-w-0 items-center gap-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1" : "flex gap-2"}>
-                {overview ? (
-                  <Input
-                    aria-label={t`Link chia sẻ`}
-                    icon={<IconLink />}
-                    readOnly
-                    value={shareUrl}
-                    onFocus={(event) => event.currentTarget.select()}
-                    action={<OpenLinkButton url={shareUrl} variant="ghost" />}
-                  />
-                ) : (
-                  <input
-                    readOnly
-                    value={shareUrl}
-                    onFocus={(event) => event.currentTarget.select()}
-                    className="flex-1 min-w-0 h-10 rounded-md border border-input bg-muted/30 px-3 text-sm font-mono"
-                  />
-                )}
+              <div className="flex min-w-0 items-center gap-1 rounded-[18px] bg-card py-1.5 pl-3.5 pr-1.5">
+                <IconLink aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+                <input
+                  aria-label={t`Link chia sẻ`}
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(event) => event.currentTarget.select()}
+                  className="h-11 min-w-0 flex-1 truncate border-0 bg-transparent px-1.5 text-[15px]"
+                />
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
-                  className="shrink-0"
+                  variant="ghost"
+                  size="icon"
+                  className="size-11 shrink-0 rounded-full text-primary"
                   aria-label={copied ? t`Đã chép` : t`Chép`}
+                  title={copied ? t`Đã chép` : t`Chép`}
                   onClick={copyLink}
                 >
-                  {copied ? (
-                    <>
-                      <IconCheck className="h-4 w-4 sm:mr-1.5" />
-                      <span className="hidden sm:inline">{t`Đã chép`}</span>
-                    </>
-                  ) : (
-                    <>
-                      <IconCopy className="h-4 w-4 sm:mr-1.5" />
-                      <span className="hidden sm:inline">{t`Chép`}</span>
-                    </>
-                  )}
+                  {copied ? <IconCheck className="size-5" /> : <IconCopy className="size-5" />}
                 </Button>
-                {!overview && <OpenLinkButton url={shareUrl} variant="outline" className="shrink-0" />}
+                <OpenLinkButton url={shareUrl} variant="ghost" className="size-11 shrink-0 rounded-full text-primary" />
               </div>
 
-              {hasNativeShare && (
-                <Button
-                  type="button"
-                  size="sm"
-                  className="w-full"
-                  onClick={nativeShare}
-                >
-                  <IconShare2 className="h-4 w-4 mr-1.5" />
-                  {t`Chia sẻ qua ứng dụng…`}
-                </Button>
-              )}
-
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">
-                  {t`Hoặc gửi trực tiếp tới:`}
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <ShareTargetButton
-                    label="Zalo"
-                    onClick={() =>
-                      openShareTarget(
-                        `https://zalo.me/share/link?url=${encoded}`,
-                      )
-                    }
-                  />
-                  <ShareTargetButton
-                    label="Facebook"
-                    onClick={() =>
-                      openShareTarget(
-                        `https://www.facebook.com/sharer/sharer.php?u=${encoded}`,
-                      )
-                    }
-                  />
-                  <ShareTargetButton
-                    label="Messenger"
-                    onClick={() =>
-                      openShareTarget(
-                        `https://www.facebook.com/dialog/send?app_id=140586622674265&link=${encoded}&redirect_uri=${encoded}`,
-                      )
-                    }
-                  />
-                  <ShareTargetButton
-                    label="Email"
-                    onClick={() => {
-                      window.location.href = `mailto:?subject=${encodeURIComponent(
-                        shareTitle,
-                      )}&body=${encodedText}%0A%0A${encoded}`;
-                    }}
-                  />
-                </div>
-              </div>
+              <ShareHeading>{t`Gửi tới`}</ShareHeading>
+              <ShareTargets url={shareUrl} title={shareTitle} text={shareText} onNative={hasNativeShare ? nativeShare : undefined} />
 
               {/* Ảnh mời góp (QR) để đăng nhóm gia đình — link mời góp riêng, người nhận gửi được câu chuyện / ảnh. */}
-              <div className="space-y-2 border-t pt-4">
-                <p className="text-sm font-medium">{t`Nhờ cả nhà góp chuyện, ảnh cũ:`}</p>
-                <InviteImageButton
-                  clanId={clanId}
-                  clanName={clanName}
-                  trigger={(open, busy) => (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      className="w-full"
-                      disabled={busy}
-                      onClick={open}
-                    >
-                      <IconCamera className="mr-1.5 h-4 w-4" />
-                      {busy ? t`Đang tạo link…` : t`Tạo ảnh mời góp (có mã QR)`}
-                    </Button>
-                  )}
-                />
-              </div>
+              <ShareHeading>{t`Nhờ cả nhà góp chuyện, ảnh cũ`}</ShareHeading>
+              <InviteImageButton
+                clanId={clanId}
+                clanName={clanName}
+                trigger={(open, busy) => (
+                  <DividedList>
+                    <ActionRows
+                      rows={[{
+                        key: "invite",
+                        icon: (
+                          <span className="flex size-9 items-center justify-center rounded-[10px] bg-soft">
+                            <IconQrCode className="size-5" />
+                          </span>
+                        ),
+                        title: busy ? t`Đang tạo link…` : t`Tạo ảnh mời góp`,
+                        desc: t`Kèm mã QR để đăng vào nhóm gia đình`,
+                        onSelect: () => { if (!busy) open(); },
+                      }]}
+                    />
+                  </DividedList>
+                )}
+              />
 
               {/* Chọn phần nào hiện ở tab Tổng quan của link (cài đặt cả họ, chỉ admin đổi được). */}
               {isClanAdmin(clan) && (
-                <div className="space-y-2 border-t pt-4">
-                  <p className="text-sm font-medium">{t`Người nhận xem được thêm (tick là lưu ngay):`}</p>
+                <>
+                  <ShareHeading>{t`Người nhận xem được thêm`}</ShareHeading>
                   <ShareSectionsPicker clanId={clanId} autoSave compact />
-                  <p className="text-xs text-muted-foreground">
-                    {t`Cây gia phả luôn có. Áp dụng cho mọi link chia sẻ của dòng họ.`}
+                  <p className="px-3.5 text-sm text-muted-foreground">
+                    {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
                   </p>
-                </div>
+                </>
               )}
 
               {expiresAt && (
-                <p className="text-xs text-muted-foreground">
+                <p className="px-3.5 text-sm text-muted-foreground">
                   <Trans>
                     Link hết hạn ngày{" "}
-                    {expiresAt.toLocaleDateString(currentIntlTag())}. Quản lý /
-                    thu hồi sớm trong{" "}
-                    <a href={`/clans/${clanId}/settings`} className="underline">
+                    {expiresAt.toLocaleDateString(currentIntlTag())}. Thu hồi sớm trong{" "}
+                    <a href={`/clans/${clanId}/settings`} className="text-primary underline">
                       Cài đặt
                     </a>
                     .
@@ -300,20 +228,6 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
   }
 }
 
-function ShareTargetButton({
-  label,
-  onClick,
-}: {
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="h-10 rounded-md border border-input bg-background hover:bg-soft text-sm font-medium"
-    >
-      {label}
-    </button>
-  );
+function ShareHeading({ children }: { children: ReactNode }) {
+  return <p className="px-3.5 pt-2 text-sm font-semibold text-muted-foreground">{children}</p>;
 }

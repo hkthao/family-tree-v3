@@ -4833,8 +4833,8 @@ msgid "Cây gia phả được chia sẻ"
 msgstr "Shared family tree"
 
 #: src/components/ShareTreeButton.tsx
-msgid "Cây gia phả luôn có. Áp dụng cho mọi link chia sẻ của dòng họ."
-msgstr "The family tree is always included. Applies to every share link of the clan."
+msgid "Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ."
+msgstr "The family tree is always included. Ticks save immediately and apply to every link of this family."
 
 #: src/pages/clan/Tree.tsx
 msgid "Cây gia phả tương tác"
@@ -5481,9 +5481,9 @@ msgstr "Share profile"
 msgid "Chia sẻ link"
 msgstr "Share link"
 
-#: src/components/ShareTreeButton.tsx
-msgid "Chia sẻ qua ứng dụng…"
-msgstr "Share via an app…"
+#: src/components/share/ShareTargets.tsx
+msgid "Chia sẻ qua ứng dụng khác"
+msgstr "Share with another app"
 
 #: src/lib/timeline/eras.ts
 msgid "Chiến thắng Bạch Đằng (1288)"
@@ -13128,6 +13128,10 @@ msgstr "Send a test notification"
 msgid "Gửi tin nhắn"
 msgstr "Send message"
 
+#: src/components/ShareTreeButton.tsx
+msgid "Gửi tới"
+msgstr "Send to"
+
 #: src/lib/queries/restingPlaces.ts
 msgid "Gửi tro cốt ở chùa"
 msgstr "Ashes kept at a pagoda"
@@ -13741,10 +13745,6 @@ msgstr "or paste a photo link (Google Photos, Drive) — uses no storage"
 msgid "Hoặc ghi tên người đó"
 msgstr "Or write the person's name"
 
-#: src/components/ShareTreeButton.tsx
-msgid "Hoặc gửi trực tiếp tới:"
-msgstr "Or send directly to:"
-
 #: src/components/FileDropzone.tsx
 msgid "Hoặc kéo thả một file vào đây ({formats})."
 msgstr "Or drop a file here ({formats})."
@@ -14300,6 +14300,10 @@ msgstr "Includes"
 msgid "Kèm cả thành viên chưa gắn vào cây"
 msgstr "Include members not yet linked to the tree"
 
+#: src/components/ShareTreeButton.tsx
+msgid "Kèm mã QR để đăng vào nhóm gia đình"
+msgstr "With a QR code to post in the family group"
+
 #: src/pages/clan/Tree.tsx
 msgid "Kèm mục “Dâu / rể kết hôn vào họ”"
 msgstr "Include the “In-laws” section"
@@ -14431,6 +14435,7 @@ msgid "Kết quả từng câu"
 msgstr ""
 
 #: src/components/McpGuidePanel.tsx
+#: src/components/share/ShareTargets.tsx
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/admin/Feedback.tsx
@@ -16501,8 +16506,8 @@ msgstr "Active links"
 
 #. placeholder {0}: expiresAt.toLocaleDateString(currentIntlTag())
 #: src/components/ShareTreeButton.tsx
-msgid "Link hết hạn ngày {0}. Quản lý / thu hồi sớm trong <0>Cài đặt</0>."
-msgstr "The link expires on {0}. Manage / revoke early in <0>Settings</0>."
+msgid "Link hết hạn ngày {0}. Thu hồi sớm trong <0>Cài đặt</0>."
+msgstr "The link expires on {0}. Revoke it early in <0>Settings</0>."
 
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Link khoe có hạn"
@@ -19644,8 +19649,8 @@ msgid "Người nhận xem được cây chỉ-đọc, không cần đăng nhậ
 msgstr "Recipients see a read-only tree, no sign-in needed."
 
 #: src/components/ShareTreeButton.tsx
-msgid "Người nhận xem được thêm (tick là lưu ngay):"
-msgstr "Recipients can also see (saved as you tick):"
+msgid "Người nhận xem được thêm"
+msgstr "Visitors can also see"
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Người nhỏ tuổi"
@@ -20085,8 +20090,8 @@ msgid "Nhỏ (5–19)"
 msgstr "Small (5–19)"
 
 #: src/components/ShareTreeButton.tsx
-msgid "Nhờ cả nhà góp chuyện, ảnh cũ:"
-msgstr "Ask the family for stories and old photos:"
+msgid "Nhờ cả nhà góp chuyện, ảnh cũ"
+msgstr "Ask the family for stories and old photos"
 
 #: src/components/community/MemoryForm.tsx
 msgid "Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)"
@@ -22302,8 +22307,8 @@ msgid "Tạo ảnh để đăng Facebook / Zalo"
 msgstr "Create an image for Facebook / Zalo"
 
 #: src/components/ShareTreeButton.tsx
-msgid "Tạo ảnh mời góp (có mã QR)"
-msgstr "Create invite image (with QR code)"
+msgid "Tạo ảnh mời góp"
+msgstr "Make an invite image"
 
 #: src/pages/clan/NewPerson.tsx
 msgid "Tạo bản sao thông tin — không sao chép quan hệ."

@@ -1,3 +1,4 @@
+import { DividedList } from "@/components/DividedList";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -167,18 +168,13 @@ function ShareSectionsList({
 }) {
   const { data, save, picked, toggle } = picker;
   return (
-    <div
-      className={
-        compact ? "grid grid-cols-1 gap-1.5 sm:grid-cols-2" : "grid min-w-0 rounded-[14px] bg-card"
-      }
-    >
+    <DividedList className={compact ? "[&>*+*]:before:left-[46px]" : "grid min-w-0 !rounded-[14px] [&>*+*]:before:hidden"}>
       {SHARE_SECTIONS.map((k) => {
         const l = sectionLabel(k);
         return (
           <CheckRow
             key={k}
             title={l.hint}
-            className={compact ? "rounded-[14px] border bg-card" : undefined}
           >
             <CheckControl
               type="checkbox"
@@ -197,7 +193,7 @@ function ShareSectionsList({
           </CheckRow>
         );
       })}
-    </div>
+    </DividedList>
   );
 }
 
