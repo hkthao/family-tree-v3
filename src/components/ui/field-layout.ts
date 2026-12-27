@@ -64,6 +64,6 @@ export const fieldInteraction =
 export const fieldPlaceholder =
   "placeholder:font-normal placeholder:text-muted-foreground/70 dark:placeholder:text-muted-foreground/85";
 
-export const selectRow = "select-row flex min-h-[52px] flex-wrap items-center gap-x-[10px] px-[14px] py-[4px]";
+export const selectRow = "select-row flex min-h-[48px] flex-wrap items-center gap-x-[10px] px-[14px] lg:min-h-[44px]";
 export const selectRowLabel =
   "flex min-w-0 max-w-full items-center gap-[10px] text-base font-normal text-foreground";

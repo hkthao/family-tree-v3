@@ -27,8 +27,8 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
         className={cn(
           "w-full min-w-0 appearance-none text-base font-normal text-muted-foreground",
           rowLabel
-            ? "h-[50px] bg-transparent pr-[20px] text-right focus:outline-none disabled:opacity-50"
-            : cn(fieldSurface, fieldInteraction, "h-[52px] py-[4px] pl-[14px] pr-[34px]", icon && "pl-[44px]"),
+            ? "h-[46px] lg:h-[42px] bg-transparent pr-[20px] text-right focus:outline-none disabled:opacity-50"
+            : cn(fieldSurface, fieldInteraction, "h-[48px] lg:h-[44px] pl-[14px] pr-[34px]", icon && "pl-[44px]"),
           split.field,
         )}
         ref={ref}

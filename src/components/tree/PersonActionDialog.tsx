@@ -7,7 +7,7 @@ import { t } from "@lingui/core/macro";
 export type PersonAction = ActionRow & { desc: string };
 
 /**
- * Ngăn kéo chọn việc cho một người khi bấm vào thẻ trên cây (cây trong app lẫn các trang chia sẻ). Thay cho dãy nút
+ * Hộp chọn việc (máy tính: giữa màn hình; điện thoại: ngăn kéo) cho một người khi bấm vào thẻ trên cây (cây trong app lẫn các trang chia sẻ). Thay cho dãy nút
  * tròn nhỏ trên thẻ (khó bấm, khó hiểu trên điện thoại): mỗi lựa chọn là một hàng lớn có biểu tượng + tên + mô tả.
  */
 export function PersonActionDialog({
@@ -24,10 +24,28 @@ export function PersonActionDialog({
   onClose: () => void;
 }) {
   return (
-    <FilterDrawer open={open} onClose={onClose} title={name} subtitle={subtitle} presentation="drawer" noFooter className="z-[80]">
-      <CollapsibleCard title={t`Thao tác`} description="" contentClassName="p-0 sm:p-0">
+    <FilterDrawer
+      open={open}
+      onClose={onClose}
+      title={name}
+      subtitle={subtitle}
+      presentation="dialog"
+      noFooter
+      className="z-[80]"
+    >
+      <CollapsibleCard
+        title={t`Thao tác`}
+        description=""
+        contentClassName="p-0 sm:p-0"
+      >
         <ActionRows
-          rows={actions.map((a) => ({ ...a, onSelect: () => { onClose(); a.onSelect(); } }))}
+          rows={actions.map((a) => ({
+            ...a,
+            onSelect: () => {
+              onClose();
+              a.onSelect();
+            },
+          }))}
         />
       </CollapsibleCard>
       <div className="pb-2.5" />

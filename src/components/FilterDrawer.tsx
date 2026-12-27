@@ -33,8 +33,9 @@ export function FilterDrawer({
   /** Nội dung thay thế cho các nút mặc định ở chân bảng. */
   footer?: ReactNode;
   noFooter?: boolean;
+  /** `dialog`: máy tính hiện giữa màn hình (điện thoại vẫn là ngăn kéo đáy). */
+  presentation?: "anchored" | "drawer" | "dialog";
   /** Nút mở bảng. Mặc định dùng phần tử đang có focus khi mở. */
-  presentation?: "anchored" | "drawer";
   anchorRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
@@ -55,7 +56,7 @@ export function FilterDrawer({
     const body = panel.querySelector("[data-filter-body]");
     const place = (event?: Event) => {
       if (event?.target instanceof Node && panel.contains(event.target)) return;
-      if (presentation === "drawer" || !window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
+      if (presentation !== "anchored" || !window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
       const anchor = opener.getBoundingClientRect();
       const gap = 8;
       const right = Math.min(window.innerWidth - panel.offsetWidth - gap, window.innerWidth - anchor.right - 4);
@@ -97,7 +98,7 @@ export function FilterDrawer({
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div data-filter-presentation={presentation} className={cn("print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]", className)}>
-      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/40 lg:bg-transparent" />
+      <div aria-hidden="true" onClick={onClose} className={cn("absolute inset-0 bg-black/40", presentation !== "dialog" && "lg:bg-transparent")} />
       <aside
         ref={panelRef}
         role="dialog"
@@ -135,7 +136,8 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className="absolute inset-x-5 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border"
+        className={cn("absolute inset-x-5 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "dialog" &&
+          "lg:left-1/2 lg:right-auto lg:top-1/2 lg:bottom-auto lg:max-h-[calc(100%-48px)] lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2")}
         style={{
           "--filter-top": "72px",
           "--filter-bottom": "auto",

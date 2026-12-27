@@ -45,6 +45,7 @@ test("thêm con cho thuỷ tổ, hai người nối với nhau", async ({ page }
   await page.goto(`/clans/${clanId}/people`);
   const dong = page.getByTestId("person-row");
   await dong.click();
+  await page.getByRole("dialog").getByRole("tab", { name: "Quan hệ" }).click();
   await page.getByTestId("add-child-button").click();
   await page.getByTestId("child-name-input").fill("Con Thử Một");
   await page.getByTestId("child-submit-button").click();

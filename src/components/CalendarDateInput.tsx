@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { CheckRow } from "@/components/form/CheckRow";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
-import { IconChevronRight } from "@/components/icons";
+import { IconChevronRight, IconX } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
@@ -239,19 +239,35 @@ export function CalendarDateInput({
       )}
       {!hideHelp &&
         (showCanChi ? (
-          <div className="border-t-[0.5px] border-[color:var(--ke)] p-2">
-            <RichSelect
-              searchable
-              label={t`Năm Can Chi`}
-              ariaLabel={t`Năm theo Can Chi`}
-              value={canChiName}
-              onChange={onCanChiPick}
-              searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
-              options={[
-                { value: "", label: t`Chọn Can Chi…` },
-                ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
-              ]}
-            />
+          // Ô chọn nằm liền trong thẻ ngày: bỏ viền riêng để cao bằng các hàng khác; nút tắt nằm cùng hàng.
+          <div className="flex items-center border-t-[0.5px] border-[color:var(--ke)] pr-2 [&_.select-row]:rounded-none [&_.select-row]:border-0 [&_.select-row]:bg-transparent">
+            <div className="min-w-0 flex-1">
+              <RichSelect
+                searchable
+                label={t`Năm Can Chi`}
+                ariaLabel={t`Năm theo Can Chi`}
+                value={canChiName}
+                onChange={onCanChiPick}
+                searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
+                options={[
+                  { value: "", label: t`Chọn Can Chi…` },
+                  ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
+                ]}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setCanChi(null);
+                setCanChiName("");
+                setCanChiUiOpen(false);
+              }}
+              aria-label={t`Không dùng Can Chi nữa`}
+              title={t`Không dùng Can Chi nữa`}
+              className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft lg:size-8"
+            >
+              <IconX className="size-[18px]" />
+            </button>
           </div>
         ) : (
           <button
@@ -282,11 +298,6 @@ export function CalendarDateInput({
               parts: { ...value.parts, year: String(y) },
             })
           }
-          onDismiss={() => {
-            setCanChi(null);
-            setCanChiName("");
-            setCanChiUiOpen(false);
-          }}
         />
       )}
     </div>
@@ -302,12 +313,10 @@ function CanChiChip({
   parsed,
   pickedYear,
   onPick,
-  onDismiss,
 }: {
   parsed: CanChi;
   pickedYear: number;
   onPick: (y: number) => void;
-  onDismiss: () => void;
 }) {
   const label = yearToCanChi(pickedYear);
   // Surface ±1 cycle (60y) on each side of the pick so users can
@@ -338,13 +347,6 @@ function CanChiChip({
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={onDismiss}
-        className="min-h-10 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
-      >
-        {t`Không dùng Can Chi nữa`}
-      </button>
     </div>
   );
 }

@@ -1017,6 +1017,10 @@ msgstr "{0}/{1} pieces"
 msgid "{0}/{1} mảnh · mỗi người góp tối đa {2}"
 msgstr "{0}/{1} pieces · each person may contribute at most {2}"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "{age} tuổi"
+msgstr "{age} years old"
+
 #: src/pages/site/TetSections.tsx
 msgid "{clanName} kính chúc toàn thể con cháu một mùa lễ an lành."
 msgstr "{clanName} wishes all descendants a peaceful holiday season."
@@ -1237,10 +1241,6 @@ msgstr "{shown} people · {0} extra cards / text boxes · {1} connectors"
 #: src/lib/eventDetail.ts
 msgid "{solar} (dương lịch)"
 msgstr ""
-
-#: src/pages/clan/PersonDetail.tsx
-msgid "{tho} tuổi"
-msgstr "{tho} years old"
 
 #: src/features/community-tree/ActivityFeed.tsx
 msgid "{total, plural, other {hoạt động}}"
@@ -6560,6 +6560,7 @@ msgid "Chưa có mộ phần / tro cốt"
 msgstr "No graves / ashes yet"
 
 #: src/components/timeline/PersonTimelineCard.tsx
+#: src/pages/clan/PersonDetail.tsx
 msgid "Chưa có mốc nào cho người này."
 msgstr "No milestones for this person yet."
 
@@ -6669,6 +6670,10 @@ msgstr ""
 #: src/pages/clan/MyLineage.tsx
 msgid "Chưa có thông tin tổ tiên trong gia phả."
 msgstr "There is no ancestor information in the family tree yet."
+
+#: src/pages/clan/PersonDetail.tsx
+msgid "Chưa có tin hay ký ức nào về người này."
+msgstr "No news or memories about this person yet."
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Chưa có tỉnh/thành nào"
@@ -8366,6 +8371,7 @@ msgstr "deceased"
 #: src/components/PersonFormFields.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/features/community-tree/PersonFormFields.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Đã mất"
@@ -9809,8 +9815,8 @@ msgid "Đang thêm…"
 msgstr "Adding…"
 
 #: src/components/SubscribeToggle.tsx
+#: src/components/SubscribeToggle.tsx
 #: src/components/SubscriptionSettings.tsx
-#: src/pages/clan/PersonDetail.tsx
 msgid "Đang theo dõi"
 msgstr "Following"
 
@@ -10815,6 +10821,10 @@ msgstr "Keep reading"
 msgid "Đọc tiếp hoặc chọn bài khác"
 msgstr ""
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Đọc tiểu sử của người này."
+msgstr "Read this person's biography."
+
 #: src/lib/pageGuide/general.ts
 msgid "Đọc tin và về danh sách"
 msgstr ""
@@ -10872,6 +10882,7 @@ msgstr "Gen."
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/MyLineage.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/Todo.tsx
@@ -13553,6 +13564,7 @@ msgid "Họ sẽ không hiện trong Việc cần làm nữa và không tính v�
 msgstr "They will no longer appear in To-do and won't count toward the completion %. You can change this per person on their edit page."
 
 #: src/pages/clan/People.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Hồ sơ"
 msgstr "Profile"
@@ -14104,6 +14116,7 @@ msgstr "Grave orientation (optional)"
 msgid "Hướng ngang"
 msgstr "Horizontal"
 
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/Relations.tsx
 msgid "Hưởng thọ"
 msgstr "Lifespan"
@@ -15987,6 +16000,10 @@ msgstr "Paternal great-great-grandfather"
 msgid "Ký tên"
 msgstr "Signature"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Ký ức"
+msgstr "Memories"
+
 #: src/pages/site/SitePerson.tsx
 msgid "Ký ức gia đình"
 msgstr "Family memories"
@@ -17180,6 +17197,7 @@ msgstr "Profile claim code"
 
 #: src/components/QrCodeModal.tsx
 #: src/components/QrCodeModal.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TimelineDetail.tsx
@@ -20635,6 +20653,10 @@ msgstr "Historical classification"
 msgid "Phần mộ của {0} ở đâu?"
 msgstr ""
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Phần thông tin"
+msgstr "Information sections"
+
 #: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
@@ -20850,6 +20872,7 @@ msgstr "Via link"
 #: src/features/community-tree/LinkPanel.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/Relations.tsx
 #: src/pages/clan/Relations.tsx
@@ -23677,7 +23700,7 @@ msgid "theo con {n} (trừ 25 năm)"
 msgstr ""
 
 #: src/components/SubscribeToggle.tsx
-#: src/pages/clan/PersonDetail.tsx
+#: src/components/SubscribeToggle.tsx
 msgid "Theo dõi"
 msgstr "Follow"
 
@@ -23927,6 +23950,7 @@ msgid "Thời Đổi Mới"
 msgstr "The Đổi Mới era"
 
 #: src/pages/admin/Feedback.tsx
+#: src/pages/clan/PersonDetail.tsx
 msgid "Thời gian"
 msgstr "Time"
 
@@ -24071,6 +24095,10 @@ msgstr "Details & Family book"
 msgid "thông tin bạn đã ghi"
 msgstr "the details you entered"
 
+#: src/pages/clan/PersonDetail.tsx
+msgid "Thông tin cá nhân"
+msgstr "Personal details"
+
 #: src/components/ClanFormGroups.tsx
 #: src/components/PersonFormFields.tsx
 #: src/features/community-tree/PersonFormFields.tsx
@@ -24081,7 +24109,6 @@ msgstr "Main information"
 msgid "Thông tin chung"
 msgstr "General"
 
-#: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Thông tin cơ bản"
 msgstr "Basic information"
@@ -28227,10 +28254,6 @@ msgstr "View previous day"
 msgid "Xem ngày này trên lịch"
 msgstr ""
 
-#: src/pages/clan/PersonDetail.tsx
-msgid "Xem ngày sinh, ngày mất và những tên khác của người này."
-msgstr ""
-
 #: src/lib/pageTitle.ts
 #: src/lib/quickCatalog.tsx
 msgid "Xem ngày tốt"
@@ -28309,6 +28332,10 @@ msgstr ""
 #: src/lib/pageGuide/platform.ts
 msgid "Xem những người đứng đầu các nhánh chưa rõ cha mẹ."
 msgstr ""
+
+#: src/pages/clan/PersonDetail.tsx
+msgid "Xem những tên khác, ngày âm lịch và nơi an táng của người này."
+msgstr "Other names, lunar dates and burial place of this person."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Xem những thay đổi gần đây trên cây chung."

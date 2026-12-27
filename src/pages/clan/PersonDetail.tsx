@@ -22,6 +22,8 @@ import { PersonRelationsPanel } from "@/components/PersonRelationsPanel";
 import {
   IconBell,
   IconChevronUp,
+  IconClock,
+  IconImage,
   IconLink,
   IconPencil,
   IconQrCode,
@@ -41,6 +43,8 @@ import { ContributeDialog } from "@/components/ContributeDialog";
 import { PersonMemoriesSection } from "@/components/community/PersonMemoriesSection";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { PersonAvatar } from "@/components/PersonAvatar";
+import { PersonCard } from "@/components/person/PersonCard";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { KhoeButton } from "@/components/KhoeButton";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
@@ -187,6 +191,12 @@ export default function PersonDetail({
 
   const [contribOpen, setContribOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
+  // Ngăn kéo đổi sang người khác thì quay về tab Hồ sơ.
+  const [tabState, setTabState] = useState<{ id?: string; tab: PersonTab }>({
+    tab: "profile",
+  });
+  const tab = tabState.id === personId ? tabState.tab : "profile";
+  const setTab = (next: PersonTab) => setTabState({ id: personId, tab: next });
   const qr = useShareQr(
     clanId,
     personId ? { kind: "person", id: personId } : null,
@@ -230,70 +240,100 @@ export default function PersonDetail({
 
         {person && (
           <>
-            <header className="flex items-center gap-3">
-              {photoUrl ? (
-                <button
-                  type="button"
-                  onClick={() => setPhotoOpen(true)}
-                  title={t`Xem ảnh lớn`}
-                  aria-label={t`Xem ảnh lớn`}
-                  className="shrink-0 cursor-zoom-in rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
+            <PersonCard
+              avatar={
+                photoUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setPhotoOpen(true)}
+                    title={t`Xem ảnh lớn`}
+                    aria-label={t`Xem ảnh lớn`}
+                    className="cursor-zoom-in rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <PersonAvatar
+                      gender={person.gender}
+                      photoUrl={photoUrl}
+                      size={88}
+                    />
+                  </button>
+                ) : (
                   <PersonAvatar
                     gender={person.gender}
-                    photoUrl={photoUrl}
-                    size={56}
+                    photoUrl={null}
+                    size={88}
                   />
-                </button>
-              ) : (
-                <PersonAvatar
-                  gender={person.gender}
-                  photoUrl={null}
-                  size={56}
-                />
-              )}
-              {photoOpen && photoUrl && (
-                <ImageLightbox
-                  images={[{ src: photoUrl, caption: person.full_name }]}
-                  index={0}
-                  onIndexChange={() => {}}
-                  onClose={() => setPhotoOpen(false)}
-                />
-              )}
-              <div className="space-y-0.5 min-w-0 flex-1">
-                <h1 className="clan-name text-xl sm:text-3xl font-semibold break-words">
-                  {person.full_name}
-                </h1>
-                <PersonRoleChips isRoot={person.is_root} role={person.role} />
-                <p className="text-sm text-muted-foreground">
-                  {person.generation !== null && (
-                    <>Đời {person.generation - clan.generation_offset}</>
-                  )}
-                  {!person.is_living && (
-                    <span>
-                      {person.generation !== null && " • "}
-                      đã mất
-                      {person.death_date?.slice(0, 4) &&
-                        ` • ${person.death_date.slice(0, 4)}`}
-                    </span>
-                  )}
-                </p>
-              </div>
-              {effectiveRole(clan) !== null && personId && (
-                <SubscribeToggle
-                  clanId={clan.id}
-                  scope="person"
-                  targetId={personId}
-                  icon={<IconBell className="h-4 w-4 sm:mr-1.5" />}
-                  labelOff={
-                    <span className="hidden sm:inline">{t`Theo dõi`}</span>
-                  }
-                  labelOn={
-                    <span className="hidden sm:inline">{t`Đang theo dõi`}</span>
-                  }
-                />
-              )}
-            </header>
+                )
+              }
+              name={person.full_name}
+              chips={
+                <div className="flex justify-center">
+                  <PersonRoleChips isRoot={person.is_root} role={person.role} />
+                </div>
+              }
+              subtitle={[
+                person.generation !== null
+                  ? t`Đời ${person.generation - clan.generation_offset}`
+                  : null,
+                person.is_living ? null : t`Đã mất`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+              corner={
+                effectiveRole(clan) !== null && (
+                  <SubscribeToggle
+                    iconOnly
+                    clanId={clan.id}
+                    scope="person"
+                    targetId={personId}
+                    icon={<IconBell className="h-5 w-5" />}
+                  />
+                )
+              }
+              fields={personCardFields(person)}
+              actions={
+                (canCreateQr || effectiveRole(clan) !== null) && (
+                  <>
+                    {canCreateQr && (
+                      <Button
+                        variant="ghost"
+                        data-testid="person-qr-button"
+                        onClick={() => {
+                          qr.show();
+                        }}
+                        aria-label={t`QR cá nhân`}
+                        title={t`QR cá nhân`}
+                      >
+                        <IconQrCode className="h-4 w-4 mr-1.5" />
+                        {t`Mã QR`}
+                      </Button>
+                    )}
+                    {effectiveRole(clan) !== null && (
+                      <KhoeButton
+                        clanId={clan.id}
+                        clanName={clan.name}
+                        genOffset={clan.generation_offset}
+                        canCreateQr={effectiveRole(clan) !== null}
+                        person={{
+                          id: person.id,
+                          full_name: person.full_name,
+                          generation: person.generation,
+                          photo_path: person.photo_path,
+                        }}
+                        variant="ghost"
+                      />
+                    )}
+                  </>
+                )
+              }
+            />
+            {photoOpen && photoUrl && (
+              <ImageLightbox
+                images={[{ src: photoUrl, caption: person.full_name }]}
+                index={0}
+                onIndexChange={() => {}}
+                onClose={() => setPhotoOpen(false)}
+              />
+            )}
 
             {canEdit && (
               <MissingFieldsHint
@@ -303,275 +343,277 @@ export default function PersonDetail({
               />
             )}
 
-            <CollapsibleCard
-              description={t`Xem ngày sinh, ngày mất và những tên khác của người này.`}
-              title={
-                <>
-                  <IconUser className="h-5 w-5" />
-                  {t`Thông tin cơ bản`}
-                </>
-              }
-              titleClassName="inline-flex items-center gap-2"
-              contentClassName="space-y-2 text-base"
-            >
-              <DetailRow
-                label={t`Giới tính`}
-                value={person.gender === "M" ? t`Nam` : t`Nữ`}
-              />
-              <DetailRow label={t`Tên tự`} value={person.courtesy_name} />
-              <DetailRow label={t`Tên húy`} value={person.nickname} />
-              <DetailRow label={t`Tên thụy`} value={person.posthumous_name} />
-              <DetailRow
-                label={t`Ngày sinh`}
-                value={
-                  formatPartialDate({
-                    date: person.birth_date,
-                    precision: person.birth_date_precision,
-                  }) || null
-                }
-              />
-              {/* Lunar birth: prefer the explicitly-stored lunar
+            <UnderlineTabs
+              ariaLabel={t`Phần thông tin`}
+              value={tab}
+              onChange={setTab}
+              tabs={[
+                { id: "profile", label: t`Hồ sơ`, icon: <IconUser /> },
+                { id: "relations", label: t`Quan hệ`, icon: <IconUsers /> },
+                { id: "timeline", label: t`Thời gian`, icon: <IconClock /> },
+                { id: "memories", label: t`Ký ức`, icon: <IconImage /> },
+              ]}
+            />
+
+            {tab === "profile" && (
+              <div role="tabpanel" className="space-y-3">
+                {person.bio && (
+                  <CollapsibleCard
+                    description={t`Đọc tiểu sử của người này.`}
+                    title={t`Tiểu sử`}
+                  >
+                    <CollapsibleBio text={person.bio} />
+                  </CollapsibleCard>
+                )}
+
+                <CollapsibleCard
+                  description={t`Xem những tên khác, ngày âm lịch và nơi an táng của người này.`}
+                  title={
+                    <>
+                      <IconUser className="h-5 w-5" />
+                      {t`Thông tin cá nhân`}
+                    </>
+                  }
+                  titleClassName="inline-flex items-center gap-2"
+                  contentClassName="space-y-2 text-base"
+                >
+                  <DetailRow label={t`Tên tự`} value={person.courtesy_name} />
+                  <DetailRow label={t`Tên húy`} value={person.nickname} />
+                  <DetailRow
+                    label={t`Tên thụy`}
+                    value={person.posthumous_name}
+                  />
+                  {/* Lunar birth: prefer the explicitly-stored lunar
                     fields (tombstones often record only lunar). If
                     those are absent but we have a full solar day, we
                     auto-derive — it's deterministic so showing both
                     helps elderly users orient by whichever calendar
                     they know. */}
-              <LunarDetailRow
-                historical={clan.kind === "historical"}
-                label={t`Ngày sinh (âm)`}
-                lunarYear={person.birth_lunar_year}
-                lunarMonth={person.birth_lunar_month}
-                lunarDay={person.birth_lunar_day}
-                fallbackSolar={
-                  person.birth_date_precision === "day"
-                    ? person.birth_date
-                    : null
-                }
-              />
-              {!person.is_living && (
-                <>
-                  <DetailRow
-                    label={t`Ngày mất`}
-                    value={
-                      formatPartialDate({
-                        date: person.death_date,
-                        precision: person.death_date_precision,
-                      }) || null
-                    }
-                  />
                   <LunarDetailRow
                     historical={clan.kind === "historical"}
-                    label={t`Ngày mất (âm)`}
-                    lunarYear={person.death_lunar_year}
-                    lunarMonth={person.death_lunar_month}
-                    lunarDay={person.death_lunar_day}
+                    label={t`Ngày sinh (âm)`}
+                    lunarYear={person.birth_lunar_year}
+                    lunarMonth={person.birth_lunar_month}
+                    lunarDay={person.birth_lunar_day}
                     fallbackSolar={
-                      person.death_date_precision === "day"
-                        ? person.death_date
+                      person.birth_date_precision === "day"
+                        ? person.birth_date
                         : null
                     }
                   />
+                  {!person.is_living && (
+                    <>
+                      <LunarDetailRow
+                        historical={clan.kind === "historical"}
+                        label={t`Ngày mất (âm)`}
+                        lunarYear={person.death_lunar_year}
+                        lunarMonth={person.death_lunar_month}
+                        lunarDay={person.death_lunar_day}
+                        fallbackSolar={
+                          person.death_date_precision === "day"
+                            ? person.death_date
+                            : null
+                        }
+                      />
+                    </>
+                  )}
                   <DetailRow
-                    label={t`Ngày giỗ`}
+                    label={t`Học vị, đỗ đạt`}
+                    value={person.education}
+                  />
+                  <DetailRow
+                    label={t`Nghề nghiệp, chức vụ`}
+                    value={person.occupation || "—"}
+                  />
+                  {!person.is_living && person.death_circumstance && (
+                    <DetailRow
+                      label={t`Hoàn cảnh mất`}
+                      value={
+                        {
+                          hy_sinh: t`Hy sinh trong chiến đấu`,
+                          chet_tran: t`Chết trận`,
+                          mat_tich: t`Mất tích`,
+                        }[person.death_circumstance]
+                      }
+                    />
+                  )}
+                  <DetailRow
+                    label={t`Nơi an táng`}
                     value={
-                      formatLunarAnniversary({
-                        month: person.death_anniv_lunar_month ?? undefined,
-                        day: person.death_anniv_lunar_day ?? undefined,
-                      }) || null
+                      person.burial_place || (person.is_living ? null : "—")
                     }
                   />
-                  {(() => {
-                    // ≥60 tuổi: "Hưởng thọ"; dưới 60: "Hưởng dương".
-                    const tho = computeLifespanYears(
-                      person.lifespan_years,
-                      person.birth_date,
-                      person.death_date,
-                    );
-                    return tho == null ? null : (
-                      <DetailRow
-                        label={lifespanLabel(tho)}
-                        value={t`${tho} tuổi`}
-                      />
-                    );
-                  })()}
-                </>
-              )}
-              <DetailRow label={t`Học vị, đỗ đạt`} value={person.education} />
-              <DetailRow
-                label={t`Nghề nghiệp, chức vụ`}
-                value={person.occupation}
-              />
-              <DetailRow label={t`Nơi sinh`} value={person.birth_place} />
-              {!person.is_living && person.death_circumstance && (
-                <DetailRow
-                  label={t`Hoàn cảnh mất`}
-                  value={
-                    {
-                      hy_sinh: t`Hy sinh trong chiến đấu`,
-                      chet_tran: t`Chết trận`,
-                      mat_tich: t`Mất tích`,
-                    }[person.death_circumstance]
-                  }
-                />
-              )}
-              <DetailRow label={t`Nơi an táng`} value={person.burial_place} />
-              {restingPlaces && restingPlaces.length > 0 && (
-                <DetailRow
-                  label={t`Mộ phần / tro cốt`}
-                  value={
-                    <span className="flex flex-col gap-0.5">
-                      {restingPlaces.map((rp) => (
-                        <Link
-                          key={rp.id}
-                          to={`/clans/${clanId}/graves/${rp.id}`}
-                          className="text-primary hover:underline"
-                        >
-                          {rp.name ||
-                            rp.location_name ||
-                            RESTING_PLACE_KIND_LABEL[rp.kind]}
-                          <span className="text-muted-foreground">
-                            {" "}
-                            · {RESTING_PLACE_KIND_LABEL[rp.kind]}
-                          </span>
-                        </Link>
-                      ))}
-                    </span>
-                  }
-                />
-              )}
-              {heritageItems && heritageItems.length > 0 && (
-                <DetailRow
-                  label={t`Di sản liên quan`}
-                  value={
-                    <span className="flex flex-col gap-0.5">
-                      {heritageItems.map((h) => (
-                        <Link
-                          key={h.id}
-                          to={`/clans/${clanId}/heritage/${h.id}`}
-                          className="text-primary hover:underline"
-                        >
-                          {h.title}
-                          <span className="text-muted-foreground">
-                            {" "}
-                            · {HERITAGE_CATEGORY_LABEL[h.category]}
-                          </span>
-                        </Link>
-                      ))}
-                    </span>
-                  }
-                />
-              )}
-              {person.bio && (
-                <div className="pt-2">
-                  <p className="text-sm text-muted-foreground mb-1">{t`Tiểu sử`}</p>
-                  <CollapsibleBio text={person.bio} />
-                </div>
-              )}
-            </CollapsibleCard>
+                  {restingPlaces && restingPlaces.length > 0 && (
+                    <DetailRow
+                      label={t`Mộ phần / tro cốt`}
+                      value={
+                        <span className="flex flex-col gap-0.5">
+                          {restingPlaces.map((rp) => (
+                            <Link
+                              key={rp.id}
+                              to={`/clans/${clanId}/graves/${rp.id}`}
+                              className="text-primary hover:underline"
+                            >
+                              {rp.name ||
+                                rp.location_name ||
+                                RESTING_PLACE_KIND_LABEL[rp.kind]}
+                              <span className="text-muted-foreground">
+                                {" "}
+                                · {RESTING_PLACE_KIND_LABEL[rp.kind]}
+                              </span>
+                            </Link>
+                          ))}
+                        </span>
+                      }
+                    />
+                  )}
+                  {heritageItems && heritageItems.length > 0 && (
+                    <DetailRow
+                      label={t`Di sản liên quan`}
+                      value={
+                        <span className="flex flex-col gap-0.5">
+                          {heritageItems.map((h) => (
+                            <Link
+                              key={h.id}
+                              to={`/clans/${clanId}/heritage/${h.id}`}
+                              className="text-primary hover:underline"
+                            >
+                              {h.title}
+                              <span className="text-muted-foreground">
+                                {" "}
+                                · {HERITAGE_CATEGORY_LABEL[h.category]}
+                              </span>
+                            </Link>
+                          ))}
+                        </span>
+                      }
+                    />
+                  )}
+                </CollapsibleCard>
 
-            {clan.kind === "historical" && (
-              <HistoricalPersonSections
-                personId={person.id}
-                clanId={clanId!}
-                userId={userId}
-                only="reign"
-              />
-            )}
-
-            {relationships && (
-              <CollapsibleCard
-                description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
-                title={
-                  <>
-                    <IconUsers className="h-5 w-5" />
-                    {t`Quan hệ`}
-                  </>
-                }
-                titleClassName="inline-flex items-center gap-2"
-                contentClassName="space-y-5"
-              >
-                <PersonRelationsPanel
-                  clanId={clanId!}
-                  personId={personId!}
-                  personName={person.full_name}
-                  canEdit={canEdit}
-                  LinkComponent={PersonLink}
-                />
-                {effectiveRole(clan) !== null && (
-                  <Link
-                    to={`/clans/${clanId}/people?view=ladder&p=${personId}`}
-                    className="flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-primary"
-                  >
-                    <IconLayers className="h-5 w-5 shrink-0 text-primary" />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium">
-                        {t`Quan hệ và dòng dõi`}
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`}
-                      </span>
-                    </span>
-                  </Link>
+                {clan.kind === "historical" && (
+                  <HistoricalPersonSections
+                    personId={person.id}
+                    clanId={clanId!}
+                    userId={userId}
+                    only="reign"
+                  />
                 )}
-              </CollapsibleCard>
+
+                {/* Nghề nghiệp, nơi ở, tôn giáo… — thông tin cá nhân: chỉ thành viên dòng họ (RLS), không có ở trang chia sẻ. */}
+                {effectiveRole(clan) !== null && (
+                  <PersonFactsCard
+                    clanId={clanId!}
+                    personId={person.id}
+                    canEdit={canEdit}
+                    birthYear={yearOf(person.birth_date) ?? undefined}
+                    deathYear={yearOf(person.death_date) ?? undefined}
+                  />
+                )}
+              </div>
             )}
+            {tab === "relations" && (
+              <div role="tabpanel" className="space-y-3">
+                {relationships && (
+                  <CollapsibleCard
+                    description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
+                    title={
+                      <>
+                        <IconUsers className="h-5 w-5" />
+                        {t`Quan hệ`}
+                      </>
+                    }
+                    titleClassName="inline-flex items-center gap-2"
+                    contentClassName="space-y-5"
+                  >
+                    <PersonRelationsPanel
+                      clanId={clanId!}
+                      personId={personId!}
+                      personName={person.full_name}
+                      canEdit={canEdit}
+                      LinkComponent={PersonLink}
+                    />
+                    {effectiveRole(clan) !== null && (
+                      <Link
+                        to={`/clans/${clanId}/people?view=ladder&p=${personId}`}
+                        className="flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-primary"
+                      >
+                        <IconLayers className="h-5 w-5 shrink-0 text-primary" />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium">
+                            {t`Quan hệ và dòng dõi`}
+                          </span>
+                          <span className="block text-xs text-muted-foreground">
+                            {t`Mở "bậc thang" các đời: tổ tiên đi lên, con cháu đi xuống của người này, mỗi bậc một thế hệ.`}
+                          </span>
+                        </span>
+                      </Link>
+                    )}
+                  </CollapsibleCard>
+                )}
 
-            {/* Nghề nghiệp, nơi ở, tôn giáo… — thông tin cá nhân: chỉ thành viên dòng họ (RLS), không có ở trang chia sẻ. */}
-            {effectiveRole(clan) !== null && (
-              <PersonFactsCard
-                clanId={clanId!}
-                personId={person.id}
-                canEdit={canEdit}
-                birthYear={yearOf(person.birth_date) ?? undefined}
-                deathYear={yearOf(person.death_date) ?? undefined}
-              />
-            )}
-
-            {/* Dòng thời gian của người: CÙNG kho dữ liệu, poster và form với dòng thời gian dòng họ. */}
-            <PersonTimelineCard
-              personId={person.id}
-              clanId={clanId!}
-              userId={userId}
-              canEdit={canEdit}
-              bio={clan.kind === "historical" ? person.bio : null}
-              birthDate={person.birth_date}
-              deathDate={person.death_date}
-              birthPlace={person.birth_place}
-              burialPlace={person.burial_place}
-              kids={relationships?.children}
-              parents={relationships?.parents}
-            />
-
-            <InLawLinksSection
-              personId={personId!}
-              userId={userId}
-              viewingClanId={clan.id}
-            />
-            <RelatedPostsSection personId={personId!} clanId={clan.id} />
-
-            {/* Ký ức cộng đồng (docs/plan-dong-gop-cong-dong.md): mọi thành viên kể / mời người khác kể. */}
-            {effectiveRole(clan) !== null &&
-              clan.kind !== "historical" &&
-              userId && (
-                <PersonMemoriesSection
-                  clanId={clan.id}
-                  clanName={clan.name}
-                  personId={person.id}
-                  personName={person.full_name}
+                <InLawLinksSection
+                  personId={personId!}
                   userId={userId}
-                  canModerate={canEdit}
-                  facts={{
-                    full_name: person.full_name,
-                    is_living: person.is_living,
-                    birth_date: person.birth_date,
-                    death_date: person.death_date,
-                    birth_place: person.birth_place,
-                    burial_place: person.burial_place,
-                    death_anniv_lunar_month: person.death_anniv_lunar_month,
-                    death_anniv_lunar_day: person.death_anniv_lunar_day,
-                  }}
+                  viewingClanId={clan.id}
                 />
-              )}
+              </div>
+            )}
+            {tab === "timeline" && (
+              <div role="tabpanel" className="space-y-3">
+                {/* Dòng thời gian của người: CÙNG kho dữ liệu, poster và form với dòng thời gian dòng họ. */}
+                <PersonTimelineCard
+                  personId={person.id}
+                  clanId={clanId!}
+                  userId={userId}
+                  canEdit={canEdit}
+                  bio={clan.kind === "historical" ? person.bio : null}
+                  birthDate={person.birth_date}
+                  deathDate={person.death_date}
+                  birthPlace={person.birth_place}
+                  burialPlace={person.burial_place}
+                  kids={relationships?.children}
+                  parents={relationships?.parents}
+                />
+
+                <p className="hidden px-3.5 text-sm text-muted-foreground only:block">
+                  {t`Chưa có mốc nào cho người này.`}
+                </p>
+              </div>
+            )}
+            {tab === "memories" && (
+              <div role="tabpanel" className="space-y-3">
+                <RelatedPostsSection personId={personId!} clanId={clan.id} />
+
+                {/* Ký ức cộng đồng (docs/plan-dong-gop-cong-dong.md): mọi thành viên kể / mời người khác kể. */}
+                {effectiveRole(clan) !== null &&
+                  clan.kind !== "historical" &&
+                  userId && (
+                    <PersonMemoriesSection
+                      clanId={clan.id}
+                      clanName={clan.name}
+                      personId={person.id}
+                      personName={person.full_name}
+                      userId={userId}
+                      canModerate={canEdit}
+                      facts={{
+                        full_name: person.full_name,
+                        is_living: person.is_living,
+                        birth_date: person.birth_date,
+                        death_date: person.death_date,
+                        birth_place: person.birth_place,
+                        burial_place: person.burial_place,
+                        death_anniv_lunar_month: person.death_anniv_lunar_month,
+                        death_anniv_lunar_day: person.death_anniv_lunar_day,
+                      }}
+                    />
+                  )}
+
+                <p className="hidden px-3.5 text-sm text-muted-foreground only:block">
+                  {t`Chưa có tin hay ký ức nào về người này.`}
+                </p>
+              </div>
+            )}
 
             {/* Actions row — desktop: nút rộng cố định 100px, dạt phải; mobile: các nút
                 chia đều bề ngang để cả hàng nằm gọn một dòng (cố định 100px thì 4 nút
@@ -614,38 +656,6 @@ export default function PersonDetail({
                     {t`Đề xuất`}
                   </Button>
                 )
-              )}
-              {effectiveRole(clan) !== null && (
-                <KhoeButton
-                  clanId={clan.id}
-                  clanName={clan.name}
-                  genOffset={clan.generation_offset}
-                  canCreateQr={effectiveRole(clan) !== null}
-                  person={{
-                    id: person.id,
-                    full_name: person.full_name,
-                    generation: person.generation,
-                    photo_path: person.photo_path,
-                  }}
-                  variant={embedded ? "outline" : undefined}
-                  className={embedded ? undefined : PAGE_BTN}
-                />
-              )}
-              {canCreateQr && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className={embedded ? undefined : PAGE_BTN}
-                  data-testid="person-qr-button"
-                  onClick={() => {
-                    qr.show();
-                  }}
-                  aria-label={t`QR cá nhân`}
-                  title={t`QR cá nhân`}
-                >
-                  <IconQrCode className="h-4 w-4 mr-1.5" />
-                  QR
-                </Button>
               )}
               {canEdit && (
                 <Button
@@ -746,6 +756,54 @@ export default function PersonDetail({
       </div>
     </EmbeddedPersonContext.Provider>
   );
+}
+
+type PersonTab = "profile" | "relations" | "timeline" | "memories";
+
+/** Các ô trên thẻ người; ô chưa nhập vẫn giữ chỗ. */
+function personCardFields(person: PersonDetailT) {
+  const date = (
+    value: string | null,
+    precision: PersonDetailT["birth_date_precision"],
+  ) => formatPartialDate({ date: value, precision }) || null;
+  const fields: { label: string; value: React.ReactNode }[] = [
+    {
+      label: t`Ngày sinh`,
+      value: date(person.birth_date, person.birth_date_precision),
+    },
+  ];
+  if (!person.is_living) {
+    fields.push(
+      {
+        label: t`Ngày mất`,
+        value: date(person.death_date, person.death_date_precision),
+      },
+      {
+        label: t`Ngày giỗ`,
+        value: formatLunarAnniversary({
+          month: person.death_anniv_lunar_month ?? undefined,
+          day: person.death_anniv_lunar_day ?? undefined,
+        }),
+      },
+    );
+  }
+  fields.push(
+    { label: t`Nơi sinh`, value: person.birth_place },
+    { label: t`Giới tính`, value: person.gender === "M" ? t`Nam` : t`Nữ` },
+  );
+  if (!person.is_living) {
+    // ≥60 tuổi: "Hưởng thọ"; dưới 60: "Hưởng dương".
+    const age = computeLifespanYears(
+      person.lifespan_years,
+      person.birth_date,
+      person.death_date,
+    );
+    fields.push({
+      label: age == null ? t`Hưởng thọ` : lifespanLabel(age),
+      value: age == null ? null : t`${age} tuổi`,
+    });
+  }
+  return fields;
 }
 
 /** Nút ở trang đầy đủ: điện thoại chia đều một hàng, máy tính rộng cố định 100px. */

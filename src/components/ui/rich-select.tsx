@@ -250,12 +250,12 @@ export function RichSelect<T extends string>({
         className={variant === "row" ? cn("flex min-h-7 items-center gap-2", className) : cn(
           "flex min-w-0 items-center text-base font-normal text-muted-foreground",
           label && !hint
-            ? "min-h-[44px] flex-[1_1_6rem] gap-[6px] text-right focus:outline-none disabled:opacity-50"
+            ? "min-h-[46px] flex-[1_1_6rem] gap-[6px] lg:min-h-[42px] text-right focus:outline-none disabled:opacity-50"
             : cn(
                 fieldSurface,
                 fieldInteraction,
                 "w-full text-left",
-                compact ? "min-h-[36px] gap-[4px] rounded-full bg-soft px-2" : "min-h-[52px] gap-[10px] px-[14px] py-[4px]",
+                compact ? "min-h-[36px] gap-[4px] rounded-full bg-soft px-2" : "min-h-[48px] gap-[10px] px-[14px] lg:min-h-[44px]",
               ),
           className,
         )}
@@ -272,6 +272,11 @@ export function RichSelect<T extends string>({
         ref={popupRef}
         data-rich-select-popup
         onKeyDown={onPopupKeyDown}
+        // Giữ tiêu điểm ở ô lọc khi bấm chuột vào một dòng: nếu để nó nhảy ra khung ngăn kéo (tabIndex=-1) thì
+        // danh sách đóng trước khi cú bấm kịp chọn.
+        onMouseDown={(e) => {
+          if (!(e.target instanceof HTMLInputElement)) e.preventDefault();
+        }}
         className="fixed inset-auto z-50 m-0"
       >
         <div className="select-popup-content">

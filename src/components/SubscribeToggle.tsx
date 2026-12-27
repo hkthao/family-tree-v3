@@ -23,6 +23,8 @@ interface Props {
   labelOff?: React.ReactNode;
   size?: "default" | "sm" | "lg";
   disabled?: boolean;
+  /** Chỉ hiện icon tròn (góc thẻ người); tên nút đọc bằng trình đọc màn hình. */
+  iconOnly?: boolean;
 }
 
 /**
@@ -44,6 +46,7 @@ export function SubscribeToggle({
   labelOff = t`Theo dõi`,
   size = "sm",
   disabled,
+  iconOnly = false,
 }: Props) {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -90,6 +93,23 @@ export function SubscribeToggle({
 
   // icon-audit: ok — icon do nơi gọi truyền qua prop `icon`
   const on = !!existing;
+  if (iconOnly) {
+    const label = on ? t`Đang theo dõi` : t`Theo dõi`;
+    return (
+      <Button
+        size="icon"
+        variant={on ? "default" : "ghost"}
+        disabled={disabled || m.isPending || !userId}
+        onClick={() => m.mutate()}
+        aria-pressed={on}
+        aria-label={label}
+        title={label}
+        className="size-11 rounded-full"
+      >
+        {icon}
+      </Button>
+    );
+  }
   return (
     <Button
       size={size}

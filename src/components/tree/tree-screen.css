@@ -34,6 +34,13 @@
   }
 }
 
+@media (min-width: 1024px) {
+  /* Đáy khung cây ngang đáy menu trái (menu cách mép màn hình 8px). */
+  .tree-stage-height {
+    height: max(440px, calc(100dvh - 234px));
+  }
+}
+
 @media print {
   .tree-screen {
     background-image: none;
