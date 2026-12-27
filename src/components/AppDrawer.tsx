@@ -122,17 +122,19 @@ export function AppDrawer({ open, onClose }: Props) {
         className={cn(
           // Điện thoại: cao theo khung nhìn thực (100dvh) + chừa vùng an toàn đáy, để mục cuối menu không bị thanh công
           // cụ Safari / thanh home che. Desktop giữ top-0 bottom-0.
-          "fixed top-0 left-0 z-40 h-[100dvh] w-72 max-w-[85vw] pb-[env(safe-area-inset-bottom)] lg:bottom-0 lg:h-auto lg:pb-0",
-          "bg-background border-r text-base shadow-lg lg:text-sm lg:shadow-none",
+          "fixed top-0 left-0 z-40 h-[100dvh] w-72 max-w-[85vw] pb-[env(safe-area-inset-bottom)] lg:h-auto lg:pb-0",
+          // Máy tính: thẻ nổi bo tròn, cách mép 8px (bản vẽ). 8px + 280px = 288px, khớp `lg:pl-72` của trang.
+          "lg:bottom-2 lg:left-2 lg:top-2 lg:w-[280px] lg:overflow-hidden lg:rounded-[28px] lg:border-0 lg:shadow-[0_4px_20px_rgba(0,0,0,.14)]",
+          "bg-background border-r text-base shadow-lg lg:text-sm",
           "flex flex-col",
           "transition-transform duration-200",
           open ? "translate-x-0" : "-translate-x-full",
           // ≥lg: luôn hiện (không phụ thuộc `open`), trừ khi người dùng ẩn bằng nút ☰ (sidebarHidden).
-          sidebarHidden ? "lg:-translate-x-full" : "lg:translate-x-0",
+          sidebarHidden ? "lg:-translate-x-[calc(100%_+_8px)] lg:!shadow-none" : "lg:translate-x-0",
         )}
       >
         {/* Header — cao bằng appbar: appbar là ruột 64px + viền 1px, ở đây viền nằm trong chiều cao nên ghi 65px. */}
-        <header className="flex h-[65px] items-center justify-between border-b pl-6 pr-3">
+        <header className="flex h-[65px] items-center justify-between border-b pl-6 pr-3 lg:border-b-0">
           <Link
             to="/clans"
             onClick={pick}
