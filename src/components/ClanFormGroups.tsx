@@ -152,13 +152,15 @@ export function ClanDisplayGroup({
       allowOverflow
       footer={footer}
     >
-      <AvatarFramePicker
-        value={value.avatar_frame}
-        onChange={(f) => onChange({ ...value, avatar_frame: f })}
-        gender="M"
-        label={t`Viền avatar cả dòng họ`}
-        hint={t`Áp cho avatar của mọi thành viên trong họ.`}
-      />
+      <div className={grouped ? "clan-avatar-field" : undefined}>
+        <AvatarFramePicker
+          value={value.avatar_frame}
+          onChange={(f) => onChange({ ...value, avatar_frame: f })}
+          gender="M"
+          label={t`Viền avatar cả dòng họ`}
+          hint={t`Áp cho avatar của mọi thành viên trong họ.`}
+        />
+      </div>
       <ClanDisplayFields
         value={value}
         onChange={onChange}
