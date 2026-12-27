@@ -581,7 +581,7 @@ export default function Dashboard() {
           className="space-y-3 rounded-[18px] bg-card p-3.5"
         >
           <div>
-            <p className="font-semibold">
+            <p className="font-bold">
               <Trans>Chào mừng bạn đến với dòng họ {clan.name}!</Trans>
             </p>
             <p className="text-sm text-muted-foreground">
@@ -590,7 +590,7 @@ export default function Dashboard() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button asChild size="sm" className="flex-1 whitespace-nowrap px-2 sm:flex-none sm:px-4">
+            <Button asChild className="min-h-11 flex-1 whitespace-nowrap rounded-full px-2 sm:flex-none sm:px-4">
               <Link
                 to={`/clans/${clan.id}/tree${treeEmpty ? "" : "?view=lineage"}`}
                 onClick={() => {
@@ -602,7 +602,7 @@ export default function Dashboard() {
                 {treeEmpty ? t`Xem cây gia phả` : t`Tôi là ai trong cây?`}
               </Link>
             </Button>
-            <Button variant="outline" size="sm" className="shrink-0 px-3" onClick={dismissWelcome}>
+            <Button variant="outline" className="min-h-11 shrink-0 rounded-full px-4" onClick={dismissWelcome}>
               <IconClock className="h-4 w-4 mr-1.5" />
               {t`Để sau`}
             </Button>

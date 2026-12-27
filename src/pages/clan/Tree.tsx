@@ -35,6 +35,7 @@ import {
 import { SHOW_2D_IMAGE_EXPORT, TreeControls, TREE_CONTROL_CLASS } from "@/components/tree/TreeControls";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { usePanel } from "@/components/panel/usePanel";
+import { SidePanel } from "@/components/SidePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import type { Tree3DApi } from "@/components/Tree3DView";
 import { useStageTop } from "@/hooks/useStageTop";
@@ -2373,57 +2374,14 @@ function InlawBadgeDialog({
   viewingClanId: string;
   onClose: () => void;
 }) {
-  const open = !!personId;
-
-  // ESC + body-scroll lock
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    const releaseScroll = lockBodyScroll();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      releaseScroll();
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-lg border bg-card shadow-lg overflow-hidden"
-      >
-        <header className="border-b px-5 py-3 flex items-center justify-between">
-          <h2 className="font-semibold inline-flex items-center gap-2">
-            <span aria-hidden="true">↔</span>
-            {t`Liên kết`}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t`Đóng`}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
-          >
-            ✕
-          </button>
-        </header>
-        <div className="p-5">
-          <InlawBadgeBody
-            personId={personId!}
-            userId={userId}
-            viewingClanId={viewingClanId}
-          />
-        </div>
-      </div>
-    </div>
+    <SidePanel open={!!personId} title={t`Liên kết`} onClose={onClose} size="sm" guard={false}>
+      <CollapsibleCard title={t`Dòng họ liên kết`} description="">
+        {personId && (
+          <InlawBadgeBody personId={personId} userId={userId} viewingClanId={viewingClanId} />
+        )}
+      </CollapsibleCard>
+    </SidePanel>
   );
 }
 

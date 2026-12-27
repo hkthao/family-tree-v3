@@ -11104,7 +11104,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/site/SiteHonor.tsx
 #: src/pages/site/SiteNotices.tsx
 msgid "Đóng"
@@ -11352,6 +11351,10 @@ msgstr "Dòng họ làng nghề / nghề truyền thống"
 #: src/components/HistoricalKindCard.tsx
 msgid "Dòng họ lịch sử"
 msgstr "Dòng họ lịch sử"
+
+#: src/pages/clan/Tree.tsx
+msgid "Dòng họ liên kết"
+msgstr "Dòng họ liên kết"
 
 #: src/pages/admin/Health.tsx
 msgid "Dòng họ mới (30d)"

@@ -11104,7 +11104,6 @@ msgstr "This unit is used in member addresses."
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
-#: src/pages/clan/Tree.tsx
 #: src/pages/site/SiteHonor.tsx
 #: src/pages/site/SiteNotices.tsx
 msgid "Đóng"
@@ -11352,6 +11351,10 @@ msgstr "Craft-village clan / traditional trades"
 #: src/components/HistoricalKindCard.tsx
 msgid "Dòng họ lịch sử"
 msgstr "Historical clan"
+
+#: src/pages/clan/Tree.tsx
+msgid "Dòng họ liên kết"
+msgstr "Linked clans"
 
 #: src/pages/admin/Health.tsx
 msgid "Dòng họ mới (30d)"
