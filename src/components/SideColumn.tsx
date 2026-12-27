@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
 
-const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-20 flex w-[var(--home-side-w)] before:!hidden";
+const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-[31] flex w-[var(--home-side-w)] before:!hidden";
 
 export const SIDE_COLUMN_CARD = "overflow-hidden rounded-2xl bg-card";
 export const SIDE_COLUMN_DIVIDERS =
@@ -111,7 +111,7 @@ export function SideColumn({
             <IconChevronsRight className="size-5" />
           </button>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mx-3 mb-3 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {children}
         </div>
       </div>
