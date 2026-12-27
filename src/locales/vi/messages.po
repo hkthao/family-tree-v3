@@ -453,7 +453,6 @@ msgid "({0} người)"
 msgstr "({0} người)"
 
 #: src/components/HistoricalPersonSections.tsx
-#: src/components/HistoricalPersonSections.tsx
 msgid "(ẩn)"
 msgstr "(ẩn)"
 
@@ -1988,6 +1987,10 @@ msgstr "Ảnh PNG"
 #: src/components/ImageLightbox.tsx
 msgid "Ảnh sau"
 msgstr "Ảnh sau"
+
+#: src/components/community/InviteCardDialog.tsx
+msgid "Ảnh sẽ tải về hoặc chia sẻ."
+msgstr "Ảnh sẽ tải về hoặc chia sẻ."
 
 #: src/pages/clan/Tree.tsx
 msgid "Ảnh thường — phần đang xem"
@@ -4898,8 +4901,8 @@ msgid "Cha mẹ quá trẻ khi sinh con"
 msgstr "Cha mẹ quá trẻ khi sinh con"
 
 #: src/components/HistoricalPersonSections.tsx
-msgid "Cha nuôi: "
-msgstr "Cha nuôi: "
+msgid "Cha nuôi"
+msgstr "Cha nuôi"
 
 #: src/pages/clan/People.tsx
 msgid "Cha:"
@@ -5740,10 +5743,6 @@ msgstr "Chọn cách sắp xếp, hoặc chọn “Danh sách” hay “Lưới�
 msgid "Chọn cách thêm người."
 msgstr "Chọn cách thêm người."
 
-#: src/components/CalendarDateInput.tsx
-msgid "Chọn Can Chi…"
-msgstr "Chọn Can Chi…"
-
 #: src/components/community/CommunitySharePanel.tsx
 msgid "Chọn câu hỏi · bấm Trả lời · viết (hoặc bấm 🎤 trên bàn phím để nói) · bấm Gửi. Không cần đăng ký."
 msgstr "Chọn câu hỏi · bấm Trả lời · viết (hoặc bấm 🎤 trên bàn phím để nói) · bấm Gửi. Không cần đăng ký."
@@ -5900,7 +5899,6 @@ msgstr "Chọn mẫu"
 
 #. placeholder {0}: templates.length
 #: src/components/community/InviteCardDialog.tsx
-#: src/components/community/InviteCardDialog.tsx
 msgid "Chọn mẫu ({0} mẫu)"
 msgstr "Chọn mẫu ({0} mẫu)"
 
@@ -5919,10 +5917,6 @@ msgstr "Chọn màu khác"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Chọn mẫu nền"
 msgstr "Chọn mẫu nền"
-
-#: src/components/community/InviteCardDialog.tsx
-msgid "Chọn mẫu ở cột ảnh thu nhỏ bên cạnh ảnh xem trước."
-msgstr "Chọn mẫu ở cột ảnh thu nhỏ bên cạnh ảnh xem trước."
 
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn mẫu rồi chỉ cần nhập năm. Bạn vẫn sửa được chữ và hình bên dưới."
@@ -6004,6 +5998,7 @@ msgstr "Chọn mục"
 msgid "Chọn năm"
 msgstr "Chọn năm"
 
+#: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 msgid "Chọn năm theo Can Chi"
 msgstr "Chọn năm theo Can Chi"
@@ -12464,6 +12459,10 @@ msgstr "Gõ \"@\" rồi chọn plugin; nên nói rõ tên plugin trong câu hỏ
 msgid "Gõ <0>XOA</0> để xác nhận"
 msgstr "Gõ <0>XOA</0> để xác nhận"
 
+#: src/components/CalendarDateInput.tsx
+msgid "Gõ Can Chi hoặc năm"
+msgstr "Gõ Can Chi hoặc năm"
+
 #: src/components/PersonFactsCard.tsx
 msgid "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
 msgstr "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
@@ -12485,10 +12484,6 @@ msgstr "Gõ để lọc tỉnh / thành (không cần dấu)"
 #: src/components/AddressPicker.tsx
 msgid "Gõ để lọc xã / phường (không cần dấu)"
 msgstr "Gõ để lọc xã / phường (không cần dấu)"
-
-#: src/components/CalendarDateInput.tsx
-msgid "Gõ để lọc, ví dụ: binh thin"
-msgstr "Gõ để lọc, ví dụ: binh thin"
 
 #: src/components/FilterableSelect.tsx
 msgid "Gõ để tìm (không cần dấu)"
@@ -12995,6 +12990,7 @@ msgid "GT"
 msgstr "GT"
 
 #: src/components/community/FaceTagger.tsx
+#: src/components/community/InviteCardDialog.tsx
 #: src/components/community/InviteCardDialog.tsx
 #: src/features/community-tree/PersonComments.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -15115,11 +15111,6 @@ msgstr "Không đổi tên được"
 msgid "Không đóng được"
 msgstr "Không đóng được"
 
-#: src/components/CalendarDateInput.tsx
-#: src/components/CalendarDateInput.tsx
-msgid "Không dùng Can Chi nữa"
-msgstr "Không dùng Can Chi nữa"
-
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Không dùng được ảnh này"
 msgstr "Không dùng được ảnh này"
@@ -15351,6 +15342,7 @@ msgstr "Không nhận được link"
 msgid "Không nhập được"
 msgstr "Không nhập được"
 
+#: src/components/CalendarDateInput.tsx
 #: src/components/PersonFactsCard.tsx
 msgid "Không nhớ năm"
 msgstr "Không nhớ năm"
@@ -15681,6 +15673,10 @@ msgstr "Không tìm thấy lần sửa này."
 msgid "Không tìm thấy mốc này (có thể đã bị xoá)."
 msgstr "Không tìm thấy mốc này (có thể đã bị xoá)."
 
+#: src/components/CalendarDateInput.tsx
+msgid "Không tìm thấy năm phù hợp"
+msgstr "Không tìm thấy năm phù hợp"
+
 #: src/pages/clan/GoodDays.tsx
 msgid "Không tìm thấy ngày đẹp phù hợp trong khoảng này."
 msgstr "Không tìm thấy ngày đẹp phù hợp trong khoảng này."
@@ -15976,6 +15972,7 @@ msgstr "Kiểu hiển thị cây"
 msgid "Kiểu thẻ"
 msgstr "Kiểu thẻ"
 
+#: src/components/community/InviteCardDialog.tsx
 #: src/components/community/InviteCardDialog.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid "Kiểu thiệp"
@@ -17421,6 +17418,8 @@ msgid "Màu theo con trai / con gái"
 msgstr "Màu theo con trai / con gái"
 
 #: src/components/community/InviteCardDialog.tsx
+#: src/components/community/InviteCardDialog.tsx
+#: src/components/community/InviteCardDialog.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -17482,8 +17481,8 @@ msgid "Mẹ mất"
 msgstr "Mẹ mất"
 
 #: src/components/HistoricalPersonSections.tsx
-msgid "Mẹ nuôi: "
-msgstr "Mẹ nuôi: "
+msgid "Mẹ nuôi"
+msgstr "Mẹ nuôi"
 
 #: src/pages/clan/People.tsx
 msgid "Mẹ:"
@@ -18542,10 +18541,6 @@ msgstr "năm {0}"
 msgid "Năm {0}"
 msgstr "Năm {0}"
 
-#: src/components/CalendarDateInput.tsx
-msgid "Năm {label} có thể là năm nào? Bấm vào năm đúng:"
-msgstr "Năm {label} có thể là năm nào? Bấm vào năm đúng:"
-
 #. placeholder {0}: sameYear.length
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Năm {yearNum} đã có {0} mốc khác. Số nhỏ hiện trước, đổi số để sắp xếp lại."
@@ -18567,10 +18562,6 @@ msgstr "Năm âm lịch (Can Chi)"
 #: src/components/BookMetaFields.tsx
 msgid "Năm biên soạn"
 msgstr "Năm biên soạn"
-
-#: src/components/CalendarDateInput.tsx
-msgid "Năm Can Chi"
-msgstr "Năm Can Chi"
 
 #: src/components/tree/TreeOptionsPanel.tsx
 msgid "Nam cùng huyết thống"
@@ -18643,10 +18634,6 @@ msgstr "Năm sinh không hợp lệ"
 #: src/components/PodcastTodayCard.tsx
 msgid "Năm tập mới nhất. Bấm vào một tập để nghe."
 msgstr "Năm tập mới nhất. Bấm vào một tập để nghe."
-
-#: src/components/CalendarDateInput.tsx
-msgid "Năm theo Can Chi"
-msgstr "Năm theo Can Chi"
 
 #: src/components/PersonFactsCard.tsx
 msgid "Năm từ 1900 đến 9999, và \"từ năm\" không lớn hơn \"đến năm\"."
@@ -20237,6 +20224,7 @@ msgstr "Nối dòng họ này với dòng họ khác qua một thành viên: th�
 
 #: src/components/BoardPostForm.tsx
 #: src/components/community/InviteCardDialog.tsx
+#: src/components/community/InviteCardDialog.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/CanvasPalette.tsx
@@ -20291,6 +20279,10 @@ msgstr "Nội dung sẽ được nối vào tiểu sử hiện tại. Tiếp t�
 #: src/pages/CustomsDetail.tsx
 msgid "Nội dung tham khảo; phong tục có thể khác nhau theo vùng/gia đình."
 msgstr "Nội dung tham khảo; phong tục có thể khác nhau theo vùng/gia đình."
+
+#: src/components/community/InviteCardDialog.tsx
+msgid "Nội dung thiệp"
+msgstr "Nội dung thiệp"
 
 #: src/pages/admin/Announcements.tsx
 msgid "Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)"
@@ -24698,6 +24690,10 @@ msgstr "Tìm các chi và xem thông tin như trưởng chi hoặc nhà thờ."
 msgid "Tìm các hồ sơ còn thiếu thông tin, chẳng hạn cha mẹ, năm sinh hoặc ảnh."
 msgstr "Tìm các hồ sơ còn thiếu thông tin, chẳng hạn cha mẹ, năm sinh hoặc ảnh."
 
+#: src/components/CalendarDateInput.tsx
+msgid "Tìm Can Chi hoặc năm"
+msgstr "Tìm Can Chi hoặc năm"
+
 #: src/pages/Changelog.tsx
 msgid "Tìm cập nhật"
 msgstr "Tìm cập nhật"
@@ -28596,6 +28592,10 @@ msgstr "Xem trên cây"
 #: src/components/quiz/QuizGame.tsx
 msgid "Xem trong gia phả"
 msgstr "Xem trong gia phả"
+
+#: src/components/community/InviteCardDialog.tsx
+msgid "Xem trước"
+msgstr "Xem trước"
 
 #: src/lib/pageGuide.ts
 msgid "Xem từng đời tổ tiên hoặc con cháu trên hình bậc thang."

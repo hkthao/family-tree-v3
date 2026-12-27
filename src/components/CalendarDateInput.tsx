@@ -5,15 +5,11 @@ import "@/components/form/form.css";
 import { CheckRow } from "@/components/form/CheckRow";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { IconCalendar, IconChevronRight, IconX } from "@/components/icons";
-import { RichSelect } from "@/components/ui/rich-select";
+import { SidePanel } from "@/components/SidePanel";
+import { SearchInput } from "@/components/SearchInput";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Label } from "@/components/ui/label";
-import {
-  canChiToYears,
-  parseCanChi,
-  yearToCanChi,
-  type CanChi,
-} from "@/lib/canChi";
+import { searchCanChiYearRows } from "@/lib/canChi";
 import {
   convertPartsAcrossCalendars,
   type CalendarDateValue,
@@ -80,44 +76,18 @@ export function CalendarDateInput({
   referenceYear,
 }: Props) {
   const isLunar = value.mode === "lunar";
-  // Can-chi: danh sách 60 năm Can Chi chọn được (có ô lọc không dấu), ẩn mặc định vì ô số mới là cách nhập chính
-  // (bàn phím số trên điện thoại). Chọn xong thì tự đặt năm gần `referenceYear` nhất, và chip cho đổi đời (±60 năm).
+  // Can Chi drawer is independent of the date form so nested panels preserve the form state.
   const [canChiUiOpen, setCanChiUiOpen] = useState(false);
-  const [canChiName, setCanChiName] = useState("");
-  // Giữ cặp đã phân tích để chip đưa ra các năm cùng Can Chi mà không phải phân tích lại.
-  const [canChi, setCanChi] = useState<CanChi | null>(null);
+  const [canChiQuery, setCanChiQuery] = useState("");
   const defaultReferenceYear = referenceYear ?? new Date().getFullYear() - 30;
-
-  function onCanChiPick(name: string) {
-    setCanChiName(name);
-    const parsed = name ? parseCanChi(name) : null;
-    if (!parsed) {
-      setCanChi(null);
-      return;
-    }
-    const years = canChiToYears(parsed);
-    if (years.length === 0) return;
-    let best = years[0];
-    let bestDist = Math.abs(best - defaultReferenceYear);
-    for (const y of years) {
-      const d = Math.abs(y - defaultReferenceYear);
-      if (d < bestDist) {
-        best = y;
-        bestDist = d;
-      }
-    }
-    setCanChi(parsed);
-    onChange({
-      ...value,
-      parts: { ...value.parts, year: String(best) },
-    });
-  }
+  const canChiRows = useMemo(
+    () => searchCanChiYearRows(canChiQuery, defaultReferenceYear),
+    [canChiQuery, defaultReferenceYear],
+  );
 
   const hasParts = !!(value.parts.day || value.parts.month || value.parts.year);
 
   function clearAll() {
-    setCanChi(null);
-    setCanChiName("");
     onChange({
       ...value,
       parts: { day: "", month: "", year: "" },
@@ -128,10 +98,6 @@ export function CalendarDateInput({
   }
 
   function clearPart(part: "day" | "month" | "year") {
-    if (part === "year") {
-      setCanChi(null);
-      setCanChiName("");
-    }
     // Bỏ tháng thì cờ "nhuận" của tháng cũ cũng bỏ theo.
     onChange({
       ...value,
@@ -186,7 +152,6 @@ export function CalendarDateInput({
   // the user orient.
   const preview = useMemo(() => buildPreview(value), [value]);
   const legendId = `${idPrefix}-legend`;
-  const showCanChi = !hideHelp && (canChiUiOpen || !!canChi);
 
   return (
     <div
@@ -311,43 +276,7 @@ export function CalendarDateInput({
           </div>
         </div>
 
-        {!hideHelp &&
-          (showCanChi ? (
-            // Ô chọn nằm liền trong thẻ ngày: bỏ viền riêng để cao bằng các hàng khác; nút tắt nằm cùng hàng.
-            <div className="date-sub flex items-center pl-8 pr-2 [&_.select-row]:rounded-none [&_.select-row]:border-0 [&_.select-row]:bg-transparent">
-              <div className="min-w-0 flex-1">
-                <RichSelect
-                  searchable
-                  label={t`Năm Can Chi`}
-                  ariaLabel={t`Năm theo Can Chi`}
-                  value={canChiName}
-                  onChange={onCanChiPick}
-                  searchPlaceholder={t`Gõ để lọc, ví dụ: binh thin`}
-                  options={[
-                    { value: "", label: t`Chọn Can Chi…` },
-                    ...CAN_CHI_NAMES.map((n) => ({ value: n, label: n })),
-                  ]}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setCanChi(null);
-                  setCanChiName("");
-                  setCanChiUiOpen(false);
-                  // Đợi hàng "Chọn năm theo Can Chi" hiện lại rồi chuyển con trỏ sang.
-                  requestAnimationFrame(() =>
-                    document.getElementById(`${idPrefix}-can-chi`)?.focus(),
-                  );
-                }}
-                aria-label={t`Không dùng Can Chi nữa`}
-                title={t`Không dùng Can Chi nữa`}
-                className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft lg:size-8"
-              >
-                <IconX className="size-[18px]" />
-              </button>
-            </div>
-          ) : (
+        {!hideHelp && (
             <button
               type="button"
               id={`${idPrefix}-can-chi`}
@@ -357,7 +286,7 @@ export function CalendarDateInput({
               {t`Chọn năm theo Can Chi`}
               <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
-          ))}
+          )}
 
         {/* Quy đổi lịch và câu hướng dẫn nằm trong thẻ, thẳng cột chữ. */}
         {(preview || !hideHelp) && (
@@ -368,65 +297,20 @@ export function CalendarDateInput({
         )}
       </div>
 
-      {showCanChi && canChi && /^\d+$/.test(value.parts.year) && (
-        <CanChiChip
-          parsed={canChi}
-          pickedYear={Number(value.parts.year)}
-          onPick={(y) =>
-            onChange({
-              ...value,
-              parts: { ...value.parts, year: String(y) },
-            })
-          }
-        />
-      )}
-    </div>
-  );
-}
-
-/** 60 năm Can Chi theo thứ tự chu kỳ (Giáp Tý … Quý Hợi), lấy từ chu kỳ bắt đầu 1984. */
-const CAN_CHI_NAMES = Array.from({ length: 60 }, (_, i) =>
-  yearToCanChi(1984 + i),
-);
-
-function CanChiChip({
-  parsed,
-  pickedYear,
-  onPick,
-}: {
-  parsed: CanChi;
-  pickedYear: number;
-  onPick: (y: number) => void;
-}) {
-  const label = yearToCanChi(pickedYear);
-  // Surface ±1 cycle (60y) on each side of the pick so users can
-  // bump to "đời trước" / "đời sau" without re-typing. Showing all
-  // 4-5 candidates in [1700, now+5] would be noisy.
-  const candidates = canChiToYears(parsed).filter(
-    (y) => Math.abs(y - pickedYear) <= 60,
-  );
-  return (
-    <div className="space-y-2 rounded-lg border bg-muted/30 p-3">
-      <p className="text-base">
-        {t`Năm ${label} có thể là năm nào? Bấm vào năm đúng:`}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {candidates.map((y) => (
-          <button
-            key={y}
-            type="button"
-            onClick={() => onPick(y)}
-            aria-pressed={y === pickedYear}
-            className={`min-h-10 min-w-[4.5rem] rounded-lg border px-3 text-base ${
-              y === pickedYear
-                ? "border-primary bg-primary font-semibold text-primary-foreground"
-                : "bg-card hover:bg-soft"
-            }`}
-          >
-            {y}
-          </button>
-        ))}
-      </div>
+      <SidePanel open={canChiUiOpen} onClose={() => setCanChiUiOpen(false)} size="narrow" title={t`Chọn năm theo Can Chi`} guard={false}>
+        <div className="space-y-2">
+          <SearchInput label={t`Tìm Can Chi hoặc năm`} placeholder={t`Gõ Can Chi hoặc năm`} value={canChiQuery} onChange={(e) => setCanChiQuery(e.target.value)} />
+          <div className="overflow-hidden rounded-2xl bg-card">
+            <button type="button" className="relative flex min-h-12 w-full items-center px-3 text-left text-base" onClick={() => { onChange({ ...value, parts: { ...value.parts, year: "" } }); setCanChiUiOpen(false); setCanChiQuery(""); }}>{t`Không nhớ năm`}</button>
+            {canChiRows.map(({ year, label }) => (
+              <button key={year} type="button" aria-pressed={value.parts.year === String(year)} className="relative flex min-h-12 w-full items-center justify-between px-3 text-left text-base before:absolute before:inset-y-0 before:left-3 before:right-3 before:border-t before:border-border/70" onClick={() => { onChange({ ...value, parts: { ...value.parts, year: String(year) } }); setCanChiUiOpen(false); setCanChiQuery(""); }}>
+                <span>{label}</span>{value.parts.year === String(year) && <span aria-hidden="true" className="text-primary">✓</span>}
+              </button>
+            ))}
+            {canChiRows.length === 0 && <p className="px-3 py-4 text-sm text-muted-foreground">{t`Không tìm thấy năm phù hợp`}</p>}
+          </div>
+        </div>
+      </SidePanel>
     </div>
   );
 }

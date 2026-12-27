@@ -42,45 +42,38 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-/** Thiệp mời góp có CÙNG ba bước như thiệp khoe: ① Chọn kiểu → ② Tuỳ chỉnh → ③ Chia sẻ. */
-describe("Thiệp mời góp — 3 bước", () => {
-  it("bước 1: khổ ảnh + người đọc; chưa có xưng hô / link / nút chia sẻ", () => {
+/** Drawer thiệp mời góp uses persistent segmented sections. */
+describe("Thiệp mời góp — một ngăn kéo", () => {
+  it("starts with the preview and Kiểu thiệp section, with persistent tabs and footer actions", () => {
     renderBody();
-    expect(screen.getByRole("list", { name: "Các bước" })).toBeInTheDocument();
+    expect(screen.getByRole("tablist", { name: "Nội dung thiệp" })).toBeInTheDocument();
     expect(screen.getByLabelText("Khổ ảnh")).toBeInTheDocument();
     expect(screen.getByLabelText("Người đọc")).toBeInTheDocument();
     expect(screen.queryByLabelText("Xưng hô")).toBeNull();
-    expect(screen.queryByLabelText("Link nằm ở đâu")).toBeNull();
-    expect(screen.queryByRole("button", { name: /Tải ảnh/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Quay lại/ })).toBeNull();
+    expect(screen.getByRole("button", { name: /Tải ảnh/ })).toBeInTheDocument();
   });
 
-  it("bước 2: xưng hô, mẫu chữ, hiện hướng dẫn, sửa chữ trên ảnh", () => {
+  it("switches tabs to Nội dung and Gửi while retaining the preview and actions", async () => {
     renderBody();
-    fireEvent.click(screen.getByRole("button", { name: /Tiếp: Tuỳ chỉnh/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Nội dung" }));
     expect(screen.getByLabelText("Xưng hô")).toBeInTheDocument();
     expect(screen.getByLabelText("Mẫu chữ trên ảnh")).toBeInTheDocument();
     expect(screen.getByText("Sửa chữ trên ảnh")).toBeInTheDocument();
     expect(screen.queryByLabelText("Khổ ảnh")).toBeNull();
-  });
-
-  it("bước 3: chỗ đặt link, tin nhắn đăng kèm, sao chép tin / tải ảnh / chia sẻ; bước 3 không còn nút Tiếp", async () => {
-    renderBody();
-    fireEvent.click(screen.getByRole("button", { name: /3\s*Chia sẻ/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Gửi" }));
     expect(screen.getByLabelText("Link nằm ở đâu")).toBeInTheDocument();
     expect(screen.getByLabelText(/Tin nhắn đăng kèm/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Tiếp:/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Sao chép tin nhắn|Chép tin/ }));
     await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.any(String)));
     fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
     await waitFor(() => expect(sharePngBlob).toHaveBeenCalled());
   });
 
-  it("giá trị đã chọn giữ nguyên khi đổi bước", () => {
+  it("values persist when switching sections", () => {
     renderBody();
     fireEvent.change(screen.getByLabelText("Khổ ảnh"), { target: { value: "vertical" } });
-    fireEvent.click(screen.getByRole("button", { name: /Tiếp: Tuỳ chỉnh/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Quay lại/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Nội dung" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Kiểu thiệp" }));
     expect(screen.getByLabelText("Khổ ảnh")).toHaveValue("vertical");
   });
 });

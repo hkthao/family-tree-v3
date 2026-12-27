@@ -2,7 +2,7 @@ import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
-import { IconScroll } from "@/components/icons";
+import { IconChevronRight, IconScroll } from "@/components/icons";
 import {
   REIGN_ROLE_LABEL,
   getPersonHistorical,
@@ -79,6 +79,18 @@ export function HistoricalPersonSections({
   );
 }
 
+function AdoptiveParentRow({ role, name }: { role: string; name: string }) {
+  return (
+    <>
+      <span className="min-w-0">
+        <span className="block text-sm text-muted-foreground">{role}</span>
+        <span className="block break-words">{name}</span>
+      </span>
+      <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />
+    </>
+  );
+}
+
 function ReignCard({
   data,
   clanId,
@@ -115,7 +127,7 @@ function ReignCard({
             {r.temple_name ? t` · miếu hiệu ${r.temple_name}` : ""}
           </p>
           {years(r.reign_start_year, r.reign_end_year) && (
-            <p className="text-muted-foreground">
+            <p>
               <Trans>
               Ở ngôi {years(r.reign_start_year, r.reign_end_year)}
               </Trans>
@@ -160,30 +172,29 @@ function ReignCard({
       {adoptiveParents.length > 0 && (
         <div>
           <p className="text-sm text-muted-foreground mb-1">{t`Cha mẹ nuôi / thừa tự`}</p>
-          <ul className="space-y-0.5">
-            {adoptiveParents.map((p) => (
-              <li key={p.person_id}>
-                <span className="text-muted-foreground">
-                  {p.role === "father" ? t`Cha nuôi: ` : t`Mẹ nuôi: `}
-                </span>
-                {onPersonClick ? (
-                  <button
-                    type="button"
-                    onClick={() => onPersonClick(p.person_id)}
-                    className="text-primary hover:underline"
-                  >
-                    {p.full_name ?? t`(ẩn)`}
-                  </button>
-                ) : (
-                  <Link
-                    to={`/clans/${clanId}/people/${p.person_id}`}
-                    className="text-primary hover:underline"
-                  >
-                    {p.full_name ?? t`(ẩn)`}
-                  </Link>
-                )}
-              </li>
-            ))}
+          <ul>
+            {adoptiveParents.map((p) => {
+              const row = (
+                <AdoptiveParentRow
+                  role={p.role === "father" ? t`Cha nuôi` : t`Mẹ nuôi`}
+                  name={p.full_name ?? t`(ẩn)`}
+                />
+              );
+              const rowClass = "flex min-h-12 w-full items-center justify-between gap-2 py-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+              return (
+                <li key={p.person_id} className="border-t border-border/70 first:border-t-0">
+                  {onPersonClick ? (
+                    <button type="button" onClick={() => onPersonClick(p.person_id)} className={rowClass}>
+                      {row}
+                    </button>
+                  ) : (
+                    <Link to={`/clans/${clanId}/people/${p.person_id}`} className={rowClass}>
+                      {row}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

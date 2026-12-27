@@ -6,12 +6,12 @@ import {
   CardDesignerShell,
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
-import {
-  CardStepFooter,
-  CardStepper,
-  type CardStep,
-} from "@/components/cards/CardSteps";
+import { type CardStep } from "@/components/cards/CardSteps";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { IconSend, IconSheet } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useToast } from "@/components/Toast";
 import {
   DEFAULT_THEME,
@@ -69,10 +69,6 @@ export interface InviteContext {
 const PREVIEW_MAX = 360;
 /** Chiều cao tối đa của ảnh xem trước cố định (desktop / điện thoại). */
 const PREVIEW_MAX_H = 380;
-const PREVIEW_MAX_H_NARROW = 230;
-const THUMB_W = 84;
-/** Viền + đệm nút (12) + đệm cột (16) + thanh cuộn dọc (~14). */
-const COL_EXTRA = 42;
 
 /**
  * "Tạo ảnh để đăng" (plan §4.3): ảnh infographic mời góp + tin nhắn soạn sẵn, cùng lựa chọn người đọc,
@@ -246,32 +242,16 @@ export function InviteCardBody({
   const [stageW, setStageW] = useState(0);
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => setStageW(e.contentRect.width));
     ro.observe(el);
     return () => ro.disconnect();
   }, [open]);
-  // Màn hẹp (điện thoại): ảnh lớn chiếm cả bề rộng, hàng mẫu nằm NGANG ngay dưới ảnh.
-  const narrow = stageW > 0 && stageW < 460;
-  // Khối ảnh cố định nên chặn cả chiều cao (khổ Story rất cao) để phần form bên dưới còn chỗ cuộn.
-  const maxH = narrow ? PREVIEW_MAX_H_NARROW : PREVIEW_MAX_H;
-  const heightCap = (maxH * dim.w) / dim.h;
   const previewW = Math.min(
-    heightCap,
-    narrow
-      ? Math.min(PREVIEW_MAX, stageW - 16)
-      : Math.max(
-          160,
-          Math.min(
-            PREVIEW_MAX,
-            (stageW || PREVIEW_MAX + THUMB_W + COL_EXTRA + 24) -
-              THUMB_W -
-              COL_EXTRA -
-              24,
-          ),
-        ),
+    PREVIEW_MAX,
+    stageW || PREVIEW_MAX,
+    (PREVIEW_MAX_H * dim.w) / dim.h,
   );
-  const scale = previewW / dim.w;
 
   async function render(): Promise<Blob> {
     await ensureCardFontsLoaded();
@@ -338,7 +318,7 @@ export function InviteCardBody({
       ? "grid grid-cols-1 gap-3"
       : "grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3";
   const actionsRow = (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+    <div className={layout === "page" ? "grid grid-cols-1 gap-2 sm:grid-cols-3" : "grid grid-cols-2 gap-2"}>
       <Button
         type="button"
         size="sm"
@@ -368,7 +348,7 @@ export function InviteCardBody({
       <Button
         type="button"
         size="sm"
-        className="w-full px-3 text-sm"
+        className={layout === "page" ? "w-full px-3 text-sm" : "col-span-2 w-full px-3 text-sm"}
         disabled={busy}
         onClick={() => void onShare()}
       >
@@ -438,7 +418,27 @@ export function InviteCardBody({
       {step === 1 && (
         <div className="space-y-4">
           {layout === "page" && typeSlot}
-          <div className={gridCls}>
+          {layout !== "page" && (
+            <div className="min-w-0 space-y-1.5">
+              <Label>{t`Mẫu thiệp`}</Label>
+              <RichSelect
+              searchable
+              ariaLabel={t`Mẫu thiệp`}
+              icon={<IconSheet />}
+              value={`${variant}|${theme}`}
+              onChange={(v) => {
+                const [nextVariant, nextTheme] = v.split("|") as [InviteVariant, InviteTheme];
+                setVariant(nextVariant);
+                setTheme(nextTheme);
+              }}
+              options={templates.map((tp) => ({
+                value: `${tp.variant}|${tp.theme}`,
+                label: `${VARIANT_LABEL[tp.variant]} · ${THEME_LABEL[tp.theme]}`,
+              }))}
+            />
+            </div>
+          )}
+          <div className="grid grid-cols-1 gap-3">
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="inv-format">{t`Khổ ảnh`}</Label>
               <Select
@@ -464,13 +464,7 @@ export function InviteCardBody({
               </Select>
             </div>
           </div>
-          {layout === "page" ? (
-            templateGrid
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              {t`Chọn mẫu ở cột ảnh thu nhỏ bên cạnh ảnh xem trước.`}
-            </p>
-          )}
+          {layout === "page" && templateGrid}
         </div>
       )}
 
@@ -658,115 +652,29 @@ export function InviteCardBody({
 
   return (
     <>
-      {/* Ảnh xem trước CỐ ĐỊNH ở trên; phần chỉnh sửa bên dưới cuộn riêng; thanh nút dính đáy. */}
+      {/* Một vùng cuộn chung: tab, phần chỉnh, ảnh xem trước; thanh nút dính đáy. */}
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="shrink-0 border-b px-4 py-3 sm:px-5">
-          {/* Ảnh lớn + cột mẫu DỌC bên phải (cuộn trong khung cao bằng ảnh); điện thoại: hàng mẫu ngang dưới ảnh. */}
-          <div
-            ref={stageRef}
-            className={`flex gap-2 rounded-lg border bg-muted/40 p-2 sm:gap-3 sm:p-3 ${narrow ? "flex-col" : ""}`}
-          >
-            <div className="flex min-w-0 flex-1 justify-center">
-              <div
-                className="rounded-xl shadow-sm"
-                style={{
-                  width: previewW,
-                  height: dim.h * scale,
-                  overflow: "hidden",
-                }}
-              >
-                <div
-                  style={{
-                    transform: `scale(${scale})`,
-                    transformOrigin: "top left",
-                    width: dim.w,
-                    height: dim.h,
-                  }}
-                >
-                  <InviteCard data={data} format={format} />
-                </div>
-              </div>
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-4 pt-1 [scrollbar-width:none]">
+          <UnderlineTabs
+            ariaLabel={t`Nội dung thiệp`}
+            value={String(step)}
+            onChange={(v) => setStep(Number(v) as CardStep)}
+            tabs={[
+              { id: "1", label: t`Kiểu thiệp`, icon: <IconSheet /> },
+              { id: "2", label: t`Nội dung`, icon: <IconPencil /> },
+              { id: "3", label: t`Gửi`, icon: <IconSend /> },
+            ]}
+          />
+          {stepBody}
+          <CollapsibleCard title={t`Xem trước`} description={t`Ảnh sẽ tải về hoặc chia sẻ.`} keepMounted>
+            <div ref={stageRef} className="flex justify-center">
+              <ScaledCard width={previewW} cardW={dim.w} cardH={dim.h} testId="invite-preview">
+                <InviteCard data={data} format={format} />
+              </ScaledCard>
             </div>
-            <div
-              role="listbox"
-              aria-label={t`Chọn mẫu (${templates.length} mẫu)`}
-              className={
-                narrow
-                  ? "flex snap-x gap-1.5 overflow-x-auto border-t pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  : "flex shrink-0 snap-y flex-col gap-1.5 overflow-y-auto overflow-x-hidden border-l pl-2 pr-1 sm:pl-3"
-              }
-              // rộng = ảnh thu nhỏ + viền/đệm nút (12) + đệm cột (≤16) + chỗ thanh cuộn dọc → không bao giờ cuộn ngang
-              style={
-                narrow
-                  ? undefined
-                  : { height: dim.h * scale, width: THUMB_W + COL_EXTRA }
-              }
-            >
-              {templates.map((tp) => {
-                const active = tp.variant === variant && tp.theme === theme;
-                return (
-                  <button
-                    key={`${tp.variant}-${tp.theme}`}
-                    type="button"
-                    role="option"
-                    aria-selected={active}
-                    onClick={() => {
-                      setVariant(tp.variant);
-                      setTheme(tp.theme);
-                    }}
-                    title={`${VARIANT_LABEL[tp.variant]} · ${THEME_LABEL[tp.theme]}`}
-                    style={narrow ? { width: THUMB_W + 12 } : undefined}
-                    className={`shrink-0 snap-start rounded-lg border-2 p-1 text-left transition-colors ${active ? "border-primary bg-background" : "border-transparent hover:border-muted-foreground/40"}`}
-                  >
-                    <div
-                      className="overflow-hidden rounded-md"
-                      style={{
-                        width: THUMB_W,
-                        height: dim.h * (THUMB_W / dim.w),
-                      }}
-                    >
-                      <div
-                        style={{
-                          transform: `scale(${THUMB_W / dim.w})`,
-                          transformOrigin: "top left",
-                          width: dim.w,
-                          height: dim.h,
-                          pointerEvents: "none",
-                        }}
-                      >
-                        <InviteCard
-                          data={{
-                            ...data,
-                            variant: tp.variant,
-                            theme: tp.theme,
-                          }}
-                          format={format}
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-1 truncate text-xs font-medium leading-tight">
-                      {VARIANT_LABEL[tp.variant]}
-                    </div>
-                    <div className="truncate text-xs leading-tight text-muted-foreground">
-                      {THEME_LABEL[tp.theme]}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          </CollapsibleCard>
         </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5 [scrollbar-gutter:stable]">
-          <div className="space-y-4">
-            <CardStepper step={step} onStep={setStep} />
-
-            {stepBody}
-            {step === 3 && actionsRow}
-          </div>
-        </div>
-
-        <CardStepFooter step={step} onStep={setStep} />
+        <div className="shrink-0 border-t bg-background px-4 py-3">{actionsRow}</div>
       </div>
 
       {exportNode}
@@ -786,7 +694,7 @@ export function InviteCardDialog(
     <SidePanel
       open={props.open}
       onClose={onClose}
-      size="lg"
+      size="narrow"
       title={t`Tạo ảnh để đăng`}
       subtitle={t`Ảnh + tin nhắn mời người thân góp`}
       guard={false}

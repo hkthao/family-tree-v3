@@ -5,6 +5,7 @@ import {
   canChiToYears,
   parseCanChi,
   yearToCanChi,
+  searchCanChiYearRows,
 } from "@/lib/canChi";
 
 describe("parseCanChi", () => {
@@ -61,6 +62,21 @@ describe("parseCanChi", () => {
     expect(parseCanChi("Bính Foo")).toBeNull();
     expect(parseCanChi("")).toBeNull();
     expect(parseCanChi("   ")).toBeNull();
+  });
+});
+
+describe("searchCanChiYearRows", () => {
+  it("shows nearby solar years by default and matches unaccented Can Chi or year digits", () => {
+    const nearby = searchCanChiYearRows("", 1935, 1900, 1960);
+    expect(nearby).toHaveLength(11);
+    expect(nearby.map((r) => r.year)).toContain(1935);
+    expect(searchCanChiYearRows("canh ngo", 1935, 1900, 1960)).toEqual([
+      { year: 1930, label: "Canh Ngọ (1930)" },
+    ]);
+    expect(searchCanChiYearRows("dinh mao", 1935, 1900, 1960)).toEqual([
+      { year: 1927, label: "Đinh Mão (1927)" },
+    ]);
+    expect(searchCanChiYearRows("1930", 1935, 1900, 1960)[0].label).toBe("Canh Ngọ (1930)");
   });
 });
 

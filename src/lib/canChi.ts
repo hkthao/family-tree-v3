@@ -158,6 +158,24 @@ export function canChiToYears(
   return out;
 }
 
+/** One searchable row per solar year; empty queries are centered on the likely year. */
+export function searchCanChiYearRows(
+  query: string,
+  referenceYear: number,
+  minYear = 1700,
+  maxYear = new Date().getFullYear() + 5,
+): Array<{ year: number; label: string }> {
+  const normalizeSearch = (s: string) => unaccent(s);
+  const all = Array.from({ length: maxYear - minYear + 1 }, (_, i) => {
+    const year = minYear + i;
+    return { year, label: `${yearToCanChi(year)} (${year})` };
+  });
+  const term = normalizeSearch(query);
+  if (term) return all.filter((row) => normalizeSearch(row.label).includes(term));
+  const start = Math.max(minYear, Math.min(maxYear - 10, referenceYear - 5));
+  return all.slice(start - minYear, start - minYear + 11);
+}
+
 /**
  * Most useful for "user typed Bính Thìn for a birth year" — return
  * the year nearest to a reference (usually current year minus the
