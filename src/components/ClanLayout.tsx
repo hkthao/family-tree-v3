@@ -278,7 +278,14 @@ function DrawerToggle({
   return (
     <button
       type="button"
-      onClick={isDesktop ? toggleSidebar : onOpen}
+      onClick={(event) => {
+        if (isDesktop) {
+          toggleSidebar();
+        } else {
+          event.currentTarget.focus({ preventScroll: true });
+          onOpen();
+        }
+      }}
       aria-label={label}
       title={isDesktop ? label : undefined}
       className={`${HDR_BTN} inline-flex lg:-order-1`}

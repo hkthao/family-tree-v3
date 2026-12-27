@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   loadTurnstile,
@@ -8,7 +8,12 @@ import {
 } from "@/lib/turnstile";
 
 import { i18n } from "@lingui/core";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { getTheme, subscribeTheme } from "@/lib/theme";
 import { t } from "@lingui/core/macro";
+
+const subscribeLocale = (listener: () => void) => i18n.on("change", listener);
+const getLanguage = () => i18n.locale === "en" ? "en" : "vi";
 
 export interface TurnstileHandle {
   /** Xin token mới (token chỉ dùng một lần) — gọi sau mỗi lần gửi form. */
@@ -23,6 +28,11 @@ export const TurnstileWidget = forwardRef<
   TurnstileHandle,
   { onToken: (token: string | null) => void; google?: boolean }
 >(function TurnstileWidget({ onToken, google = true }, ref) {
+  const language = useSyncExternalStore(subscribeLocale, getLanguage, getLanguage);
+  const [theme, setTheme] = useState(getTheme);
+  const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const dark = theme === "dark" || (theme === "system" && systemDark);
+  useEffect(() => subscribeTheme(setTheme), []);
   const box = useRef<HTMLDivElement>(null);
   const idRef = useRef<string | null>(null);
   const apiRef = useRef<TurnstileApi | null>(null);
@@ -41,6 +51,9 @@ export const TurnstileWidget = forwardRef<
   useEffect(() => {
     if (!turnstileEnabled()) return;
     let dead = false;
+    cb.current(null);
+    setBlocked(false);
+    setFailed(false);
     void loadTurnstile().then((api) => {
       if (dead) return;
       if (!api || !box.current) {
@@ -52,28 +65,30 @@ export const TurnstileWidget = forwardRef<
         sitekey: turnstileSiteKey(),
         appearance: "interaction-only",
         // Theo theme của APP (class `dark` trên <html>), không theo hệ điều hành; giãn bằng ô nhập.
-        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+        theme: dark ? "dark" : "light",
         size: "flexible",
-        language: i18n.locale === "en" ? "en" : "vi",
+        language,
         callback: (tok) => {
+          if (dead) return;
           setFailed(false);
           cb.current(tok);
         },
-        "expired-callback": () => cb.current(null),
+        "expired-callback": () => { if (!dead) cb.current(null); },
         "error-callback": () => {
+          if (dead) return;
           setFailed(true);
           cb.current(null);
         },
       });
     })
       // Tải hoặc vẽ widget ném lỗi cũng phải báo cho người dùng.
-      .catch(() => setBlocked(true));
+      .catch(() => { if (!dead) setBlocked(true); });
     return () => {
       dead = true;
       if (apiRef.current && idRef.current) apiRef.current.remove(idRef.current);
       idRef.current = null;
     };
-  }, []);
+  }, [dark, language]);
 
   if (!turnstileEnabled()) return null;
   return (

@@ -2,7 +2,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type MutableRefObj
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { AppHeader } from "@/components/AppHeader";
 import { useToast } from "@/components/Toast";
@@ -197,14 +196,6 @@ export default function NewClan() {
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader title={t`Tạo dòng họ`} />
       <main className="new-clan-page app-frame container max-w-4xl px-4 pb-4 pt-2" aria-label={t`Tạo dòng họ mới`}>
-        <div className="hidden sm:block">
-          <Breadcrumb
-            items={[
-              { label: t`Dòng họ`, to: "/clans" },
-              { label: t`Tạo dòng họ mới` },
-            ]}
-          />
-        </div>
         <p className="sr-only">{t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}</p>
         <NewClanForm
           onDone={(id) => navigate(`/clans/${id}`)}

@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 
-import { IconInfo } from "@/components/icons";
+import { EmptyTreeActions } from "@/components/EmptyTreeActions";
+import { ErrorState } from "@/components/ErrorState";
+import { StateCard } from "@/components/StateCard";
+import { IconInfo, IconTree } from "@/components/icons";
 
 import "./tree-screen.css";
 
@@ -37,6 +40,34 @@ export function TreeLoading({ label = t`Đang tải cây…` }: { label?: string
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function TreeFallback({ clanId, canEdit, loading, error, onRetry, corner }: {
+  clanId: string;
+  canEdit: boolean;
+  loading?: boolean;
+  error?: unknown;
+  onRetry: () => void;
+  corner?: ReactNode;
+}) {
+  return (
+    <div className="tree-pending-height relative grid place-items-center pb-7">
+      {loading ? <TreeLoading /> : error ? (
+        <ErrorState className="max-w-[400px]" error={error} onRetry={onRetry} />
+      ) : (
+        <StateCard
+          className="max-w-[400px]"
+          icon={<IconTree />}
+          title={t`Chưa có dữ liệu`}
+          description={canEdit
+            ? t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`
+            : t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
+          actions={canEdit && <EmptyTreeActions clanId={clanId} layout="tree" />}
+        />
+      )}
+      {corner}
     </div>
   );
 }

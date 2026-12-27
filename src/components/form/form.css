@@ -359,3 +359,5 @@
   .field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):hover) + *,
   .date-card > :is(.field-row, .check-row:not(.date-cal *)):hover + .date-sub { border-image: none; border-top-color: transparent; }
 }
+
+:is([data-filter-body], .side-panel-body) .field-section-caption { padding-inline: 0; }

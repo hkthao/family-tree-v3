@@ -2,6 +2,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { RichSelect } from "@/components/ui/rich-select";
 
@@ -95,4 +96,35 @@ describe("RichSelect", () => {
     expect(popup?.style.width).toBe("150px");
     expect(popup?.style.maxHeight).toBe("274px");
   });
+});
+
+it("giữ ô tìm của Chi họ trong ngăn kéo và chừa chỗ khi bàn phím mở", () => {
+  vi.stubGlobal("visualViewport", Object.assign(new EventTarget(), {
+    width: 320, height: 150, offsetTop: 20, offsetLeft: 0,
+  }));
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(16, 66, 280, 48));
+  const onClose = vi.fn();
+  render(
+    <FilterDrawer open title="Chi họ" onClose={onClose} noFooter>
+      <FilterableSelect
+        aria-label="Chi áp cho lựa chọn"
+        emptyLabel="Không có chi"
+        filterLabel="Tìm chi"
+        value=""
+        options={options}
+        onChange={vi.fn()}
+      />
+    </FilterDrawer>,
+  );
+  const trigger = screen.getByRole("combobox", { name: "Chi áp cho lựa chọn" });
+  fireEvent.click(trigger);
+  const search = screen.getByRole("textbox", { name: "Tìm chi" });
+  const popup = screen.getByRole("listbox").parentElement;
+  expect(screen.getByRole("dialog")).toContainElement(popup);
+  expect(search).toHaveFocus();
+  expect(popup).toHaveStyle({ maxHeight: "116px", top: "46px" });
+  fireEvent.keyDown(search, { key: "Escape" });
+  expect(trigger).toHaveFocus();
+  expect(screen.queryByRole("listbox")).toBeNull();
+  expect(onClose).not.toHaveBeenCalled();
 });

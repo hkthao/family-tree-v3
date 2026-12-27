@@ -28,10 +28,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/Toast";
 import { downloadBlob, sharePngBlob } from "@/lib/cards/exportCard";
-import { TreeStatus } from "@/components/tree/TreeStage";
+import { TreeFallback, TreeStatus } from "@/components/tree/TreeStage";
 import { TreeActions, TreeToolbar } from "@/components/tree/TreeToolbar";
 import { FormSection } from "@/components/form/FormSection";
-import { SelectRow } from "@/components/form/SelectRow";
 import { RichSelect } from "@/components/ui/rich-select";
 import { FocalPersonField } from "@/components/tree/FocalPersonField";
 import { FilterDrawer } from "@/components/FilterDrawer";
@@ -48,7 +47,7 @@ import {
   type ServerStepPoints,
   type StepPoints,
 } from "@/lib/ladder/themeLayout";
-import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
+import { canEditClan, effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { sceneToPng } from "@/lib/ladder/exportScene";
 import {
@@ -158,7 +157,7 @@ function stepPoint(L: Layout, slot: number): [number, number] {
 
 /** Tab Bậc thang: dựng từ người đang chọn (ô chọn người dùng chung với tab Quan hệ), hình theo tuổi + giới + thời đại. */
 export function BacThangContent() {
-  const { clan, idx, options, focal, isLoading, error, params, setParam } =
+  const { clan, idx, options, focal, isLoading, error, refetch, params, setParam } =
     usePersonFocus("youngest");
   const picked = params.get("s");
   const side: LadderSide =
@@ -171,15 +170,8 @@ export function BacThangContent() {
     return <Navigate to={`/clans/${clan.id}`} replace />;
   return (
     <div className="space-y-3">
-      {isLoading && (
-        <p className="text-sm text-muted-foreground">
-          <Trans>Đang tải…</Trans>
-        </p>
-      )}
-      {error && (
-        <p className="text-sm text-destructive">
-          <Trans>Không tải được dữ liệu.</Trans>
-        </p>
+      {(isLoading || !focal) && (
+        <TreeFallback clanId={clan.id} canEdit={canEditClan(clan)} loading={isLoading} error={error} onRetry={() => void refetch()} />
       )}
       {idx && focal && (
         <LadderView
@@ -435,21 +427,23 @@ export function LadderView({
         }
       >
         <FormSection>
-          <SelectRow
+          <RichSelect
+            variant="row"
             id="bac-thang-side"
             label={t`Đi lên theo`}
+            ariaLabel={t`Đi lên theo`}
             icon={<IconChevronsUp />}
             value={only ? "none" : side}
-            onChange={(e) => {
-              const v = e.target.value;
-              setOnly(v === "none");
-              if (v !== "none") onSide(v === "ngoai" ? "ngoai" : "noi");
+            onChange={(value) => {
+              setOnly(value === "none");
+              if (value !== "none") onSide(value);
             }}
-          >
-            <option value="noi">{t`Bên nội (theo cha)`}</option>
-            <option value="ngoai">{t`Bên ngoại (theo mẹ)`}</option>
-            <option value="none">{t`Không đi lên (chỉ xem con cháu)`}</option>
-          </SelectRow>
+            options={[
+              { value: "noi", label: t`Bên nội (theo cha)` },
+              { value: "ngoai", label: t`Bên ngoại (theo mẹ)` },
+              { value: "none", label: t`Không đi lên (chỉ xem con cháu)` },
+            ]}
+          />
           {kids.length > 0 && (
             <RichSelect
               variant="row"
@@ -482,7 +476,7 @@ export function LadderView({
           />
         </FormSection>
         {kids.length === 0 && (
-          <p className="px-4 text-[15px] text-muted-foreground">{t`Người này chưa được ghi con.`}</p>
+          <p className="text-[15px] text-muted-foreground">{t`Người này chưa được ghi con.`}</p>
         )}
       </FilterDrawer>
     </div>

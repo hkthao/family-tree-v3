@@ -6,7 +6,7 @@ import { fieldInteraction, fieldSurface, selectRow, selectRowLabel } from "@/com
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { IconX } from "@/components/icons";
-import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
+import { SelectPopup, SelectPopupEmpty, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { matchesName } from "@/lib/unaccent";
 
 import { t } from "@lingui/core/macro";
@@ -314,11 +314,7 @@ export function RichSelect<T extends string>({
               aria-label={t`Lọc danh sách`}
             />
           )}
-          {shown.length === 0 && (
-            <p role="status" className="px-3 py-3 text-sm italic text-muted-foreground">
-              {t`Không có kết quả khớp.`}
-            </p>
-          )}
+          {shown.length === 0 && <SelectPopupEmpty />}
           <ul
             id={`${id}-options`}
             ref={listRef}

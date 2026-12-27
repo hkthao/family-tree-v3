@@ -25,7 +25,7 @@ export interface SidePanelProps {
   subtitle?: string;
   onClose: () => void;
   canClose?: () => boolean;
-  /** Mobile full-width · sm: "md" 32rem / "lg" 40rem · desktop (lg+): 45% màn hình, tối thiểu bằng cỡ sm · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
+  /** Mobile full-width · desktop (lg+): 45% màn hình, tối thiểu 32rem cho "md" và 40rem cho "lg" · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
   size?: "sm" | "md" | "lg" | "xl";
   /** Thân không padding / không tự cuộn — nội dung (vd. chat) tự quản bố cục. */
   bare?: boolean;
@@ -152,7 +152,7 @@ export function SidePanel({
       openStack.length === 1 &&
       new URLSearchParams(window.location.search).has("panel") &&
       window.history.state?.usr?.panelOpened;
-    const mobile = window.matchMedia?.("(max-width: 639px)");
+    const mobile = window.matchMedia?.("(max-width: 1023px)");
     let watcher:
       | InstanceType<NonNullable<typeof browser.CloseWatcher>>
       | undefined;
@@ -206,7 +206,7 @@ export function SidePanel({
     <div
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
       // công cụ đã thu) nên khi thanh công cụ dưới đang hiện nó che mất đáy ngăn kéo (thanh nút, nội dung cuối).
-      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-4 pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] sm:px-0 sm:pr-[14px] sm:pt-[max(8px,env(safe-area-inset-top))] ${
+      className={`print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-4 pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] lg:px-0 lg:pr-[14px] lg:pt-[max(8px,env(safe-area-inset-top))] ${
         closing
           ? "animate-out fade-out duration-200 fill-mode-forwards"
           : "animate-in fade-in"
@@ -264,22 +264,22 @@ export function SidePanel({
               }
             : undefined
         }
-        className={`relative flex min-h-0 w-full max-h-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_12px_36px_rgba(0,0,0,.24)] outline-none duration-200 sm:h-full sm:w-[32rem] ${
+        className={`relative flex min-h-0 w-full max-h-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_12px_36px_rgba(0,0,0,.24)] outline-none duration-200 lg:h-full lg:w-[32rem] ${
           closing
-            ? "animate-out max-sm:slide-out-to-bottom sm:slide-out-to-right fill-mode-forwards"
-            : "animate-in max-sm:slide-in-from-bottom sm:slide-in-from-right"
+            ? "animate-out max-lg:slide-out-to-bottom lg:slide-out-to-right fill-mode-forwards"
+            : "animate-in max-lg:slide-in-from-bottom lg:slide-in-from-right"
         } ${
           size === "xl"
             ? "lg:w-[70vw]"
             : size === "lg"
-            ? "sm:w-[40rem] lg:w-[max(40rem,45vw)]"
+            ? "lg:w-[max(40rem,45vw)]"
             : size === "sm"
             ? ""
             : "lg:w-[max(32rem,45vw)]"
         } ${className ?? ""}`}
       >
-        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 sm:hidden" />
-        <header className="flex shrink-0 items-center gap-1.5 px-[12px] pb-2 pt-3.5 sm:px-[14px]">
+        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />
+        <header className="flex shrink-0 items-center gap-1.5 px-[12px] pb-2 pt-3.5 lg:px-[14px]">
           <div className="min-w-0 flex-1">
             <h2
               id={`${id}-title`}
@@ -290,7 +290,7 @@ export function SidePanel({
             {subtitle && (
               <p
                 id={`${id}-subtitle`}
-                className="mt-[3px] text-[17px] leading-[1.4] text-muted-foreground sm:text-[15px]"
+                className="mt-[3px] text-[17px] leading-[1.4] text-muted-foreground lg:text-[15px]"
               >
                 {subtitle}
               </p>
@@ -300,9 +300,9 @@ export function SidePanel({
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            className="max-sm:sr-only max-sm:focus:not-sr-only max-sm:focus:grid max-sm:focus:size-11 sm:grid size-11 shrink-0 place-items-center self-start rounded-full sm:relative sm:size-8 sm:before:absolute sm:before:-inset-1.5 sm:before:content-[''] bg-card text-muted-foreground hover:bg-soft hover:text-foreground"
+            className="grid size-11 shrink-0 place-items-center self-start rounded-full lg:relative lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-[''] bg-card text-muted-foreground hover:bg-soft hover:text-foreground"
           >
-            <IconX className="size-[22px] sm:size-4" />
+            <IconX className="size-[22px] lg:size-4" />
           </button>
         </header>
         {/* min-h-0 + flex-1: để thân cuộn được trong cột flex. Không padding đáy
@@ -311,7 +311,7 @@ export function SidePanel({
           className={
             bare
               ? "flex min-h-0 flex-auto flex-col"
-              : "side-panel-body mx-[8px] mt-1 min-h-0 flex-auto overflow-y-auto rounded-t-[18px] px-[4px] sm:mx-[10px] sm:flex-1"
+              : "side-panel-body mx-[8px] mt-1 min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[4px] [scrollbar-width:none] lg:mx-[10px] lg:flex-1"
           }
           onInput={() => {
             dirty.current = true;

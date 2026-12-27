@@ -17,6 +17,8 @@ export function UnderlineTabs<T extends string>({
   value,
   onChange,
   ariaLabel,
+  idPrefix,
+  panelId,
   rightSlot,
   treeStyle = false,
   className,
@@ -25,14 +27,16 @@ export function UnderlineTabs<T extends string>({
   value: T;
   onChange: (id: T) => void;
   ariaLabel: string;
+  idPrefix?: string;
+  panelId?: string;
   rightSlot?: ReactNode;
   treeStyle?: boolean;
   className?: string;
 }) {
-  // Chỉ thu chữ / xếp dọc khi tab nào cũng có icon riêng, kẻo còn lại những ô không biết là gì.
+  // Chỉ thu chữ khi tab nào cũng có icon riêng.
   const allIcons = tabs.every((x) => x.icon);
   const compact = allIcons && tabs.length >= 4;
-  const stacked = allIcons && tabs.length === 3;
+
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: KeyboardEvent, index: number) {
@@ -55,7 +59,6 @@ export function UnderlineTabs<T extends string>({
         aria-label={ariaLabel}
         className={cn(
           "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto rounded-full bg-muted p-[3px] [scrollbar-width:none]",
-          stacked && "max-sm:rounded-[22px]",
           rightSlot && !treeStyle && "max-sm:basis-full",
           treeStyle && "tree-tab-list",
         )}
@@ -70,6 +73,8 @@ export function UnderlineTabs<T extends string>({
                 refs.current[i] = el;
               }}
               role="tab"
+              id={idPrefix ? `${idPrefix}-${tab.id}` : undefined}
+              aria-controls={panelId}
               type="button"
               aria-selected={selected}
               aria-label={
@@ -83,28 +88,25 @@ export function UnderlineTabs<T extends string>({
               onClick={() => onChange(tab.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "relative flex h-10 flex-1 basis-auto items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                "relative flex h-10 min-w-0 flex-1 basis-auto items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-semibold focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                 treeStyle && "h-[40px]",
-                selected ? "font-bold text-primary" : treeStyle ? "hover:bg-soft" : "hover:text-primary",
-                compact &&
-                  (selected
-                    ? "max-sm:flex-none max-sm:px-3.5"
-                    : "max-sm:min-w-8 max-sm:basis-0 max-sm:px-0"),
-                stacked && "max-sm:h-[54px] max-sm:basis-0 max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight",
+                selected ? "text-primary" : treeStyle ? "hover:bg-soft" : "hover:text-primary",
+                "max-sm:gap-1 max-sm:px-1 max-sm:text-[14px]",
+                // Từ 4 tab: tab đang chọn giữ đủ chữ, các tab còn lại chia đều phần còn lại.
+                compact && (selected ? "max-sm:flex-none max-sm:px-3.5" : "max-sm:min-w-8 max-sm:basis-0 max-sm:px-0"),
               )}
             >
               {tab.icon && (
-                <span aria-hidden="true" className={cn("shrink-0 [&>svg]:size-[18px]", stacked && "max-sm:[&>svg]:size-[21px]")}>
+                <span aria-hidden="true" className="shrink-0 [&>svg]:size-[18px] max-sm:[&>svg]:size-4">
                   {tab.icon}
                 </span>
               )}
-              <span className={cn(compact && !selected && "max-sm:sr-only")}>{tab.label}</span>
+              <span className={cn("min-w-0 truncate", compact && !selected && "max-sm:sr-only")}>{tab.label}</span>
               {tab.count != null && (
                 <span className={cn(
                   "min-w-5 rounded-full bg-muted-foreground px-1.5 text-center text-xs font-bold leading-5 text-card",
                   selected && "bg-primary text-primary-foreground",
-                  compact && !selected && "max-sm:absolute max-sm:left-[calc(50%+4px)] max-sm:top-px",
-                  stacked && "max-sm:absolute max-sm:left-[calc(50%+12px)] max-sm:top-[3px] max-sm:min-w-[18px] max-sm:px-1 max-sm:leading-[18px]",
+                  "max-sm:min-w-0 max-sm:px-1 max-sm:text-[10px]",
                 )}>
                   {typeof tab.count === "number" ? formatBadge(tab.count) : tab.count}
                 </span>

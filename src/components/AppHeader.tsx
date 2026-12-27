@@ -36,9 +36,14 @@ export function AppHeader({
             {/* Điện thoại: mở ngăn kéo. Máy tính: ẩn / hiện menu trái. */}
             <button
               type="button"
-              onClick={() =>
-                isDesktop ? toggleSidebar() : setDrawerOpen(true)
-              }
+              onClick={(event) => {
+                if (isDesktop) {
+                  toggleSidebar();
+                } else {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setDrawerOpen(true);
+                }
+              }}
               aria-label={
                 isDesktop
                   ? sidebarHidden

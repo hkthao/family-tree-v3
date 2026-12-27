@@ -60,11 +60,11 @@ export default function JoinClan() {
 
   return (
     <AuthLayout centerContent>
-      <div className="flex w-full flex-col items-center gap-4 rounded-3xl bg-card px-5 pb-[22px] pt-7 text-center">
+      <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl bg-card px-5 pb-[22px] pt-7 text-center">
         <span
           aria-hidden="true"
           className={`grid size-[60px] place-items-center rounded-full ${
-            invalid || peekQ.isError ? "bg-[rgba(214,140,20,.2)] text-[#8A5200] dark:text-[#F0C060]" : "bg-primary/10 text-primary"
+            invalid || peekQ.isError ? "bg-[rgba(214,140,20,.2)] text-[#8A5200] dark:text-[#F0C060]" : "bg-soft text-primary"
           }`}
         >
           <Icon className="size-[30px]" />

@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
@@ -42,6 +43,7 @@ export function Fab({
   to,
   onClick,
   label,
+  iconOnly = false,
   active = false,
   icon,
   testId,
@@ -51,6 +53,7 @@ export function Fab({
   onClick?: () => void;
   /** Chữ trên nút. */
   label: string;
+  iconOnly?: boolean;
   active?: boolean;
   icon?: ReactNode;
   testId?: string;
@@ -59,11 +62,11 @@ export function Fab({
 }) {
   // Cuộn xuống thì ẩn, cuộn lên thì hiện (như app điện thoại); đang mở form (active) thì luôn hiện.
   const hidden = useHideOnScroll({ disabled: active });
-  const cls = `${FAB_POSITION} ${FAB_SHAPE} transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${hidden ? FAB_HIDDEN : ""}`;
+  const cls = `${FAB_POSITION} ${cn(FAB_SHAPE, iconOnly && "size-12 p-0")} transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${hidden ? FAB_HIDDEN : ""}`;
   const content = (
     <>
       {active ? <IconX /> : (icon ?? <IconPlus />)}
-      <span>{active ? t`Đóng` : label}</span>
+      {!iconOnly && <span>{active ? t`Đóng` : label}</span>}
     </>
   );
   if (to && panel && !active) {

@@ -1,17 +1,15 @@
-import { formatBadge } from "@/lib/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 
 import { Eye, ListOrdered } from "lucide-react";
 
 import { FormSection } from "@/components/form/FormSection";
-import { SelectRow } from "@/components/form/SelectRow";
 import { GlobalPanelHost } from "@/components/panel/GlobalPanelHost";
 import { Fab } from "@/components/Fab";
 import { AppHeader } from "@/components/AppHeader";
 import { PageGuide } from "@/components/PageGuide";
-import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
+import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import {
   IconClock,
   IconHome,
@@ -43,7 +41,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
-import { SlidingSelection } from "@/components/ui/sliding-selection";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { RichSelect } from "@/components/ui/rich-select";
 
 import "./ClansFilters.css";
@@ -292,86 +290,27 @@ export default function Clans() {
   // Cộng đồng (bảng "ganh đua" toàn nền tảng). Tab "Của tôi" / sắp theo
   // tên-mới-tạo thì không gắn medal (gây hiểu nhầm).
   const showMedals =
-    tab === "community" && sort === "members" && !active.isPlaceholderData;
+    tab === "community" && (sort === "quality" || sort === "members") && !active.isPlaceholderData;
   const rankBase = ((data?.page ?? 1) - 1) * PAGE_SIZE;
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} />
-      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain lg:!max-w-[896px]`}>
 
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
-        <div className="flex items-center gap-2">
-          <div
-            className={`relative flex w-full min-w-0 gap-0.5 overflow-x-auto bg-muted p-[3px] [scrollbar-width:none] ${showHistorical ? "rounded-[22px] sm:rounded-full" : "rounded-full"}`}
-            role="tablist"
-            aria-label={t`Danh sách dòng họ`}
-            onKeyDown={(event) => {
-              const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-              const current = buttons.findIndex((button) => button === event.target);
-              if (current < 0) return;
-              const last = buttons.length - 1;
-              const next = {
-                ArrowLeft: current === 0 ? last : current - 1,
-                ArrowRight: current === last ? 0 : current + 1,
-                Home: 0,
-                End: last,
-              }[event.key];
-              if (next === undefined) return;
-              event.preventDefault();
-              buttons[next].focus();
-              buttons[next].click();
-            }}
-          >
-            <SlidingSelection />
-            <TabButton
-              icon={<IconHome />}
-              stacked={showHistorical}
-              id={`${filterId}-mine`}
-              controls={`${filterId}-results`}
-              active={tab === "mine"}
-              onClick={() => setTab("mine")}
-              label={
-                <>
-                  {t`Của tôi`}
-                  {tabCount(mineCount.data?.total)}
-                </>
-              }
-            />
-            <TabButton
-              icon={<IconUsers />}
-              stacked={showHistorical}
-              id={`${filterId}-community`}
-              controls={`${filterId}-results`}
-              active={tab === "community"}
-              onClick={() => setTab("community")}
-              label={
-                <>
-                  {t`Cộng đồng`}
-                  {tabCount(communityCount.data?.total)}
-                </>
-              }
-            />
-            {showHistorical && (
-              <TabButton
-                icon={<IconClock />}
-                stacked
-                id={`${filterId}-historical`}
-                controls={`${filterId}-results`}
-                active={tab === "historical"}
-                onClick={() => setTab("historical")}
-                label={
-                  <>
-                    <Trans>
-                      Lịch sử
-                      {tabCount(historicalQ.data?.length)}
-                    </Trans>
-                  </>
-                }
-              />
-            )}
-          </div>
-        </div>
+        <UnderlineTabs<Tab>
+          value={tab}
+          onChange={setTab}
+          ariaLabel={t`Danh sách dòng họ`}
+          idPrefix={filterId}
+          panelId={`${filterId}-results`}
+          tabs={[
+            { id: "mine", label: t`Của tôi`, icon: <IconHome />, count: mineCount.data?.total || undefined },
+            { id: "community", label: t`Cộng đồng`, icon: <IconUsers />, count: communityCount.data?.total || undefined },
+            ...(showHistorical ? [{ id: "historical" as const, label: t`Lịch sử`, icon: <IconClock />, count: historicalQ.data?.length || undefined }] : []),
+          ]}
+        />
 
         <div
           role="tabpanel"
@@ -476,18 +415,20 @@ export default function Clans() {
                   />
                 )}
                 {tab !== "historical" && visibilityFilterShown && (
-                  <SelectRow
+                  <RichSelect
                     id={`${filterId}-visibility`}
                     label={t`Hiển thị`}
-                    aria-label={t`Lọc theo chế độ hiển thị`}
+                    ariaLabel={t`Lọc theo chế độ hiển thị`}
                     icon={<Eye />}
                     value={visibility}
-                    onChange={(e) => setVisibility(e.target.value as ClanVisibilityFilter | "")}
-                  >
-                    <option value="">{t`Tất cả`}</option>
-                    <option value="public">{t`Công khai`}</option>
-                    <option value="private">{t`Riêng tư`}</option>
-                  </SelectRow>
+                    variant="row"
+                    onChange={setVisibility}
+                    options={[
+                      { value: "", label: t`Tất cả` },
+                      { value: "public", label: t`Công khai` },
+                      { value: "private", label: t`Riêng tư` },
+                    ]}
+                  />
                 )}
                 {tab === "community" && (
                   <RichSelect
@@ -511,16 +452,19 @@ export default function Clans() {
               </FormSection>
               {isDesktop && (
                 <FormSection className="clans-filter-group">
-                  <SelectRow
+                  <RichSelect
                     id={`${filterId}-view`}
                     label={t`Cách xem`}
                     icon={<IconGrid />}
                     value={view}
-                    onChange={(e) => setView(e.target.value as typeof view)}
-                  >
-                    <option value="list">{t`Danh sách`}</option>
-                    <option value="grid">{t`Lưới`}</option>
-                  </SelectRow>
+                    ariaLabel={t`Cách xem`}
+                    variant="row"
+                    onChange={setView}
+                    options={[
+                      { value: "list", label: t`Danh sách` },
+                      { value: "grid", label: t`Lưới` },
+                    ]}
+                  />
                 </FormSection>
               )}
             </CollapsibleFilters>
@@ -554,11 +498,14 @@ export default function Clans() {
             (debounced || hasFilters ? (
               <EmptyState
                 icon={<IconSearch className="h-10 w-10" />}
-                title={debounced ? t`Không có dòng họ nào khớp "${debounced}"` : t`Không có dòng họ nào khớp bộ lọc`}
+                title={debounced ? t`Không có dòng họ nào khớp` : t`Không có dòng họ nào khớp bộ lọc`}
+                query={debounced}
                 description={
                   hasFilters
                     ? t`Thử bỏ bộ lọc hoặc dùng từ khoá khác.`
-                    : t`Thử bỏ bớt từ khoá.`
+                    : tab === "mine"
+                      ? t`Thử bỏ bớt từ khoá hoặc đổi sang tab Cộng đồng.`
+                      : t`Thử bỏ bớt từ khoá. Dòng họ riêng tư không hiện trong tab Cộng đồng.`
                 }
                 primary={{
                   label: hasFilters ? t`Xoá bộ lọc` : t`Xoá tìm kiếm`,
@@ -607,6 +554,7 @@ export default function Clans() {
                     key={c.id}
                     grid={grid}
                     clan={c}
+                    rankSort={sort === "quality" ? "quality" : "members"}
                     rank={showMedals ? rankBase + i + 1 : undefined}
                     stat={statsMap?.get(c.id)}
                     inlaws={inlawMap?.get(c.id)}
@@ -671,6 +619,7 @@ export default function Clans() {
         />
         <Fab
           to="/clans/new"
+          iconOnly
           panel={createPanel}
           label={t`Tạo dòng họ`}
           testId="create-clan-link"
@@ -678,50 +627,6 @@ export default function Clans() {
         <GlobalPanelHost />
       </main>
     </div>
-  );
-}
-
-/** Huy hiệu số lượng của tab. */
-function tabCount(n: number | undefined) {
-  if (!n) return null;
-  return <span title={n > 99 ? String(n) : undefined} className="clan-tab-count ml-1 inline-block min-w-5 rounded-full bg-muted-foreground px-1.5 text-xs font-bold leading-5 text-card">{formatBadge(n)}</span>;
-}
-
-function TabButton({
-  active,
-  onClick,
-  label,
-  icon,
-  stacked,
-  id,
-  controls,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: ReactNode;
-  icon: ReactNode;
-  stacked: boolean;
-  id: string;
-  controls: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      id={id}
-      aria-controls={controls}
-      tabIndex={active ? 0 : -1}
-      aria-selected={active}
-      onClick={onClick}
-      className={`relative flex h-10 flex-1 items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
-        active ? "font-bold text-primary [&_.clan-tab-count]:bg-primary [&_.clan-tab-count]:text-primary-foreground" : "hover:text-primary"
-      } ${
-        stacked ? "max-sm:h-[54px] max-sm:flex-col max-sm:gap-0.5 max-sm:px-0 max-sm:text-[14px] max-sm:leading-tight max-sm:[&_.clan-tab-count]:absolute max-sm:[&_.clan-tab-count]:left-[calc(50%+12px)] max-sm:[&_.clan-tab-count]:top-[3px]" : ""
-      }`}
-    >
-      <span aria-hidden="true" className={stacked ? "[&>svg]:size-[18px] max-sm:[&>svg]:size-[21px]" : "[&>svg]:size-[18px]"}>{icon}</span>
-      <span>{label}</span>
-    </button>
   );
 }
 
@@ -765,6 +670,7 @@ function ClanItem({
   clan,
   grid,
   rank,
+  rankSort,
   stat,
   inlaws,
   linked,
@@ -772,6 +678,7 @@ function ClanItem({
   clan: ClanSummary;
   grid: boolean;
   rank?: number;
+  rankSort: "quality" | "members";
   stat?: ClanLeaderboardStat;
   inlaws?: InlawLinkedClan[];
   linked?: LinkedClan[];
@@ -795,7 +702,7 @@ function ClanItem({
       }
       footnote={<RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="text-[13px] text-muted-foreground/80" />}
       links={<ClanLinksLine inlaws={inlaws} linked={linked} className="truncate text-[15px] text-muted-foreground" />}
-      chips={<ClanBadges clan={clan} rank={rank} stat={stat} />}
+      chips={<ClanBadges clan={clan} rank={rank} rankSort={rankSort} stat={stat} />}
     />
   );
 }

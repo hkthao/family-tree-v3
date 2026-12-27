@@ -93,7 +93,10 @@ describe("Danh sách dòng họ", () => {
     fireEvent.keyDown(screen.getByRole("tab", { name: "Của tôi" }), { key: "ArrowRight" });
     expect(screen.getByRole("tab", { name: "Cộng đồng", selected: true })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: /Bộ lọc/ }));
-    fireEvent.change(await screen.findByRole("combobox", { name: "Lọc theo chế độ hiển thị" }), { target: { value: "private" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Hiển thị" }));
+    const option = await screen.findByRole("option", { name: "Riêng tư" });
+    expect(screen.getByRole("dialog")).toContainElement(option);
+    fireEvent.click(option);
 
     await waitForDebounce();
     const params = new URLSearchParams(location().textContent?.split("?")[1]);

@@ -61,6 +61,10 @@ export function useQuickEntries(
 const TILE =
   "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-soft";
 
+function TileLabel({ text }: { text: string }) {
+  return <span title={text} className="max-w-full truncate text-[15px] font-normal leading-tight lg:text-[14px]">{text}</span>;
+}
+
 /** Một ô của lưới (liên kết). `tone="muted"`: ô lối tắt "Tất cả tính năng", viền nét đứt. */
 export function ActionTile({
   to,
@@ -93,9 +97,7 @@ export function ActionTile({
       >
         {icon}
       </span>
-      <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
-        {title}
-      </span>
+      <TileLabel text={title} />
       {n && (
         <span className="absolute right-1 top-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 leading-tight text-xs tabular-nums text-primary-foreground">
           {n}
@@ -151,9 +153,7 @@ function ExportPdfTile({
       >
         <IconDownload />
       </span>
-      <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
-        {busy ? exportStageLabel(stage) : t`Xuất PDF`}
-      </span>
+      <TileLabel text={busy ? exportStageLabel(stage) : t`Xuất PDF`} />
     </button>
   );
 }
@@ -191,9 +191,7 @@ function Tile({
             >
               {entry.icon}
             </span>
-            <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
-              {entry.short}
-            </span>
+            <TileLabel text={entry.short} />
           </button>
         )}
       />
@@ -220,9 +218,7 @@ function Tile({
             >
               {entry.icon}
             </span>
-            <span className="min-w-0 text-[15px] font-normal leading-tight [overflow-wrap:anywhere]">
-              {entry.short}
-            </span>
+            <TileLabel text={entry.short} />
           </button>
         )}
       />
@@ -268,9 +264,8 @@ export function QuickActionsCard({
       icon={<IconGrid />}
       title={t`Thao tác nhanh`}
       description={t`Mở nhanh những mục thường dùng của dòng họ.`}
-      bodyClassName="[container-type:inline-size]"
     >
-      <div className="grid grid-cols-3 gap-2 px-3.5 pb-3 [@container(min-width:560px)]:grid-cols-6">
+      <div className="grid grid-cols-3 gap-2 px-3.5 pb-3 lg:grid-cols-6">
         {shown.map((e) => (
           <Tile key={e.key} entry={e} clan={clan} onUse={onUse} />
         ))}

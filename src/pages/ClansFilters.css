@@ -4,18 +4,22 @@
 }
 
 .clans-filter-group .field-row {
-  padding-block: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 16px 8px 46px;
 }
 
 .clans-filter-group .field-row-label {
+  padding: 0;
   font-size: 15px;
   line-height: 21px;
 }
 
 .clans-filter-group .field-row-icon {
-  top: 32px;
+  top: 14px;
   left: 14px;
-  transform: translateY(-50%);
 }
 
 .clans-filter-group .field-row-icon > svg {
@@ -25,42 +29,14 @@
 
 .clans-filter-group .field-row-control {
   min-height: 28px;
-}
-
-.clans-filter-group .field-row-control > select,
-.clans-filter-group .field-row-control > div > button,
-.clans-filter-group .field-row-control > div > button [id] .truncate {
-  color: inherit;
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.clans-filter-group .field-row-control > select {
-  text-overflow: ellipsis;
-}
-
-.clans-filter-group .field-row-control > div {
-  flex-direction: column;
+  max-width: 100%;
+  margin-inline-start: auto;
+  padding: 0;
 }
 
 .clans-filter-group .field-row-control > div > button {
+  min-width: 0;
   text-align: left;
-}
-
-.clans-filter-group .field-row-control > select + span,
-.clans-filter-group .field-row-control > div > button > span:last-child {
-  position: absolute;
-  top: 3px;
-  right: 0;
-  transform: translateY(-50%);
-}
-
-.clans-filter-group .field-row-control > select + span {
-  right: 16px;
-}
-
-.clans-filter-group .field-row-control > div > button {
-  padding-right: 22px;
 }
 
 .clans-filter-group .field-group > * + * {

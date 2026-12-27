@@ -105,7 +105,9 @@ it("đăng nhập bằng mật khẩu, hiện lỗi máy chủ trả về", asyn
 it("không đổi mật khẩu khi hai ô không khớp", async () => {
   renderPage(<ResetPassword />, "/reset-password");
   fireEvent.change(screen.getByLabelText("Mật khẩu mới (bắt buộc)"), { target: { value: "a".repeat(8) } });
-  fireEvent.change(screen.getByLabelText("Nhập lại mật khẩu (bắt buộc)"), { target: { value: "b".repeat(8) } });
+  const confirm = screen.getByLabelText("Nhập lại mật khẩu (bắt buộc)");
+  expect(confirm).toHaveAttribute("minlength", "0");
+  fireEvent.change(confirm, { target: { value: "b".repeat(7) } });
   const nut = screen.getByRole("button", { name: "Đổi mật khẩu" });
   await waitFor(() => expect(nut).toBeEnabled());
   fireEvent.click(nut);

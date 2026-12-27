@@ -1,7 +1,7 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { NewBadge } from "@/components/NewBadge";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { AppLogo } from "@/components/AppLogo";
@@ -20,6 +20,7 @@ import {
   useCollapsedSections,
 } from "@/lib/navModel";
 import { Button } from "@/components/ui/button";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavSections } from "@/hooks/useNavSections";
 import { signOutAndClearCache } from "@/lib/auth-actions";
@@ -50,32 +51,28 @@ export function AppDrawer({ open, onClose }: Props) {
   const { user } = useAuth();
   const { profile, sections, drawerSections } = useNavSections();
 
-  // On mobile, lock body scroll while the drawer is open so the page
-  // doesn't scroll out from under the user on iOS. On desktop (≥lg) the
-  // drawer is part of the layout and never modal, so skip the lock.
-  useEffect(() => {
-    if (!open) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 1024px)").matches
-    ) {
-      return;
-    }
-    const releaseScroll = lockBodyScroll();
-    return () => {
-      releaseScroll();
-    };
-  }, [open]);
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const modal = !desktop && open;
+  const drawerRef = useRef<HTMLElement>(null);
+  const hidden = desktop ? sidebarHidden : !open;
 
-  // ESC đóng drawer (modal trên mobile) — bàn phím ngang tầm với chạm nền.
+  useLayoutEffect(() => {
+    drawerRef.current?.toggleAttribute("inert", hidden);
+  }, [hidden]);
+
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    if (!modal) return;
+    const opener = document.activeElement;
+    const drawer = drawerRef.current;
+    const release = lockBodyScroll();
+    drawer?.focus({ preventScroll: true });
+    return () => {
+      release();
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [modal]);
 
   // Close when the user navigates somewhere via a drawer link. We can't
   // attach this in items themselves cleanly because NavLink also re-renders
@@ -117,19 +114,38 @@ export function AppDrawer({ open, onClose }: Props) {
 
       {/* Drawer — modal slide-in on mobile, persistent sidebar on lg+. */}
       <aside
-        role="dialog"
-        aria-modal="true"
+        ref={drawerRef}
+        role={modal ? "dialog" : undefined}
+        aria-modal={modal || undefined}
+        aria-hidden={hidden || undefined}
+        tabIndex={modal ? -1 : undefined}
+        onKeyDown={(event) => {
+          if (!modal || event.defaultPrevented) return;
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            onClose();
+          }
+          if (event.key !== "Tab") return;
+          const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+            'a[href], button, input, [tabindex]',
+          )).filter((item) => item.tabIndex >= 0 && !item.matches(":disabled") && item.getClientRects().length);
+          const index = items.indexOf(document.activeElement as HTMLElement);
+          if (index < 0 || (event.shiftKey ? index === 0 : index === items.length - 1)) {
+            event.preventDefault();
+            (items[event.shiftKey ? items.length - 1 : 0] ?? event.currentTarget).focus();
+          }
+        }}
         aria-label={t`Điều hướng`}
         className={cn(
           // Điện thoại: cao theo khung nhìn thực (100dvh) + chừa vùng an toàn đáy, để mục cuối menu không bị thanh công
           // cụ Safari / thanh home che. Desktop giữ top-0 bottom-0.
-          "fixed top-0 left-0 z-40 h-[100dvh] w-72 max-w-[85vw] pb-[env(safe-area-inset-bottom)] lg:h-auto lg:pb-0",
+          "fixed bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(16px,env(safe-area-inset-left))] top-[max(8px,env(safe-area-inset-top))] z-40 w-72 max-w-[85vw] overflow-hidden rounded-[28px] outline-none",
           // Máy tính: thẻ nổi bo tròn, cách mép 8px (bản vẽ). 8px + 280px = 288px, khớp `lg:pl-72` của trang.
           "lg:bottom-2 lg:left-2 lg:top-2 lg:w-[280px] lg:overflow-hidden lg:rounded-[28px] lg:border-0 lg:shadow-[0_4px_20px_rgba(0,0,0,.14)]",
           "bg-background border-r text-base shadow-lg lg:text-sm",
           "flex flex-col",
           "transition-transform duration-200",
-          open ? "translate-x-0" : "-translate-x-full",
+          open ? "translate-x-0" : "-translate-x-[calc(100%+max(16px,env(safe-area-inset-left)))]",
           // ≥lg: luôn hiện (không phụ thuộc `open`), trừ khi người dùng ẩn bằng nút ☰ (sidebarHidden).
           sidebarHidden ? "lg:-translate-x-[calc(100%_+_0.5rem)] lg:!shadow-none" : "lg:translate-x-0",
         )}

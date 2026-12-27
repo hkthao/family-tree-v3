@@ -23,7 +23,7 @@ export function usePersonFocus(fallback: "root" | "youngest" = "root") {
   const [params, setParams] = useSearchParams();
   const off = clan.generation_offset ?? 0;
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["relations-data", clan.id, userId],
     queryFn: () => getRelationsData(clan.id),
     enabled: !!userId && isMember,
@@ -95,6 +95,7 @@ export function usePersonFocus(fallback: "root" | "youngest" = "root") {
     focal,
     isLoading,
     error,
+    refetch,
     params,
     setParams,
     setParam,

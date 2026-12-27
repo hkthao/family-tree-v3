@@ -362,7 +362,23 @@ export default function PersonDetail({
                     description={t`Đọc tiểu sử của người này.`}
                     title={t`Tiểu sử`}
                   >
-                    <CollapsibleBio text={person.bio} />
+                    <CollapsibleBio
+                      key={personId}
+                      text={person.bio}
+                      name={person.full_name}
+                      edit={canEdit ? (
+                        <Button asChild variant="outline">
+                          <PanelLink
+                            to={`/clans/${clanId}/people/${personId}/edit${fromQs}`}
+                            panel="person-edit"
+                            panelParams={{ pid: personId }}
+                          >
+                            <IconPencil />
+                            {t`Sửa`}
+                          </PanelLink>
+                        </Button>
+                      ) : undefined}
+                    />
                   </CollapsibleCard>
                 )}
 

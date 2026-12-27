@@ -75,7 +75,7 @@ it("Back hệ thống trên điện thoại đi qua luồng xác nhận của ng
     }
   });
   vi.stubGlobal("matchMedia", vi.fn((query: string) => ({
-    matches: query === "(max-width: 639px)",
+    matches: query === "(max-width: 1023px)",
   })));
   const onClose = renderPanel();
   fireEvent.input(screen.getByLabelText("Họ tên"), { target: { value: "Trần" } });

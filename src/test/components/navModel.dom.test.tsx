@@ -81,7 +81,7 @@ it("menu Đại gia phả hiển thị link Xem lại hướng dẫn", () => {
   });
   render(
     <MemoryRouter initialEntries={["/dai-gia-pha"]}>
-      <AppDrawer open={false} onClose={() => {}} />
+      <AppDrawer open onClose={() => {}} />
     </MemoryRouter>,
   );
   expect(
@@ -196,7 +196,7 @@ describe("buildSections — nhóm của dòng họ", () => {
     });
     render(
       <MemoryRouter initialEntries={[`/clans/c1/${path}`]}>
-        <AppDrawer open={false} onClose={() => {}} />
+        <AppDrawer open onClose={() => {}} />
       </MemoryRouter>,
     );
     // Nhóm Đại gia phả cũng có mục "Danh bạ": lấy link đầu (của dòng họ, đứng trên).

@@ -1,3 +1,4 @@
+import { HelpIndexControls, HelpNoResults } from "@/components/HelpIndexControls";
 import { useState } from "react";
 import {
   Link,
@@ -8,18 +9,13 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import { Select } from "@/components/ui/select";
 import { AppHeader } from "@/components/AppHeader";
 import { PageGuide } from "@/components/PageGuide";
-import { helpGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { Article, ArticleHeader } from "@/components/Article";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FeedRow } from "@/components/FeedRow";
-import { IconList, IconBook, IconScroll } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
-import { SearchInput } from "@/components/SearchInput";
+import { IconScroll } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { unaccent } from "@/lib/unaccent";
 
@@ -31,7 +27,6 @@ import {
 } from "./docs/registry";
 
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 /**
  * In-app documentation. Two modes driven by the URL:
  *
@@ -96,48 +91,8 @@ function Index() {
 
   return (
     <div className="space-y-4">
-      <PageHeader
-        icon={<IconBook className="h-7 w-7" />}
-        title={t`Trợ giúp`}
-        description={t`Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được).`}
-        helpLink={<PageGuide page="tro-giup" tab="docs" tabs={helpGuideTabs()} />}
-      />
-
-      {/* Ô tìm + icon Tuỳ chọn (Bài viết / Video) — kiểu chung các màn danh sách. */}
-      <CollapsibleFilters
-        title={t`Tuỳ chọn trợ giúp`}
-        search={(toggle) => (
-          <SearchInput
-            label={t`Tìm trợ giúp`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t`Tìm theo từ khoá…`}
-            rightSlot={toggle}
-          />
-        )}
-      >
-        <section className="flex flex-col gap-2">
-          <p className="text-base font-medium">{t`Loại hướng dẫn`}</p>
-          <Select
-            aria-label={t`Loại hướng dẫn`}
-            icon={<IconList />}
-            value={"bai-viet"}
-            onChange={(e) => {
-              if (e.target.value === "video") navigate("/huong-dan-video");
-            }}
-            className="w-full"
-          >
-            <option value="bai-viet">{t`Bài viết`}</option>
-            <option value="video">Video</option>
-          </Select>
-        </section>
-      </CollapsibleFilters>
-
-      {filtered.length === 0 && (
-        <p className="text-muted-foreground italic">
-          <Trans>Không có bài nào khớp "{query}". Thử từ khoá ngắn hơn.</Trans>
-        </p>
-      )}
+      <HelpIndexControls mode="docs" query={query} onQueryChange={setQuery} />
+      {filtered.length === 0 && <HelpNoResults query={query} />}
 
       {filtered.map((section) => (
         <section key={section.label} className="space-y-2">
@@ -191,7 +146,7 @@ function DocArticleContent({
         deck={standalone ? article.summary : undefined}
         helpLink={standalone ? <PageGuide page="tro-giup-bai-viet" /> : undefined}
       />
-      <div className="mt-5 text-base leading-8 sm:text-lg">
+      <div className="mt-5 text-[17px] leading-8 lg:text-lg">
         <article.Body />
       </div>
     </Article>

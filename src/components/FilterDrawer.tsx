@@ -136,7 +136,7 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className={cn("absolute inset-x-5 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "dialog" &&
+        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "dialog" &&
           "lg:left-1/2 lg:right-auto lg:top-1/2 lg:bottom-auto lg:max-h-[calc(100%-48px)] lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2")}
         style={{
           "--filter-top": "72px",
@@ -145,7 +145,7 @@ export function FilterDrawer({
           "--filter-height": "calc(100% - 80px)",
         } as CSSProperties}
       >
-        <header className="flex shrink-0 items-center justify-between gap-2 pb-3 pl-5 pr-3 pt-3.5 lg:pb-4">
+        <header className="flex shrink-0 items-center justify-between gap-2 px-4 pb-3 pt-3.5 lg:pb-4">
           <div className="min-w-0">
             <h2 id={titleId} className="break-words font-serif text-[24px] font-bold leading-tight">{heading}</h2>
             {subtitle && <p className="mt-0.5 text-[15px] text-muted-foreground">{subtitle}</p>}
@@ -164,15 +164,15 @@ export function FilterDrawer({
           </button>
         </header>
         <ActionArea>
-          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain px-3.5", noFooter ? "mb-3.5 rounded-b-[18px]" : "pb-1")}>
+          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-3.5 [scrollbar-width:none]", noFooter ? "mb-3.5" : "pb-3")}>
             {children}
           </div>
           {noFooter ? null : footer ? (
-            <footer className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-4 pt-3 [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:gap-1.5 [&>*]:px-2.5">
+            <footer className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-4 pt-3 [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:min-h-11 [&>*]:whitespace-nowrap [&>*]:gap-1.5 [&>*]:px-2.5">
               {footer}
             </footer>
           ) : (
-            <footer className="flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:px-[18px] lg:pt-3">
+            <footer className="flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:pt-3">
               {onReset && (
                 <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
                   <IconUndo className="size-[18px]" />

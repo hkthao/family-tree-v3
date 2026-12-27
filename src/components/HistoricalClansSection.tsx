@@ -128,10 +128,13 @@ export function HistoricalClansSection({
           icon={<IconSearch className="h-10 w-10" />}
           title={
             search
-              ? t`Không có mục lịch sử nào khớp "${search}"`
-              : t`Chưa có mục lịch sử`
+              ? t`Không có mục lịch sử nào khớp`
+              : category
+                ? t`Không có mục lịch sử nào khớp bộ lọc`
+                : t`Chưa có mục lịch sử`
           }
-          description={t`Thử bỏ bớt từ khoá hoặc chọn nhóm khác.`}
+          query={search}
+          description={search || category ? t`Thử bỏ bớt từ khoá hoặc chọn nhóm khác.` : undefined}
         />
       ) : (
         <ClanRecordList grid={view === "grid"}>

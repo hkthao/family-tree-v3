@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import { CollapsibleSection } from "@/components/form/CollapsibleSection";
 import { CheckRow } from "@/components/form/CheckRow";
-import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
 import { IconDownload, IconFile, IconFrame, IconImage, IconList, IconPencil, IconScroll, IconUsers, IconX } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
@@ -68,7 +67,7 @@ function loadExportPrefs(clanId: string) {
   }
 }
 
-export function ExportBookButton({ clan }: { clan: ClanDetail }) {
+export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail; showLabel?: boolean }) {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [stage, setStage] =
@@ -158,7 +157,7 @@ export function ExportBookButton({ clan }: { clan: ClanDetail }) {
         title={t`Xuất toàn bộ thông tin dòng họ thành sổ PDF`}
       >
         <IconDownload className="h-4 w-4 sm:mr-1.5" />
-        <span className="hidden sm:inline">
+        <span className={showLabel ? undefined : "hidden sm:inline"}>
           {busy ? exportStageLabel(stage) : t`Xuất sổ`}
         </span>
       </Button>
@@ -202,70 +201,64 @@ export function ExportBookButton({ clan }: { clan: ClanDetail }) {
                 placeholder={t`Ví dụ: ${clan.name}`}
               />
             )}
-            <SelectRow
+            <RichSelect
               id="book-border"
               label={t`Khung viền trang`}
               icon={<IconFrame />}
               value={border}
-              onChange={(e) => setBorder(e.target.value as "vine" | "fret")}
-            >
-              <option value="vine">{t`Hoa dây (mặc định)`}</option>
-              <option value="fret">{t`Hồi văn`}</option>
-            </SelectRow>
-            <SelectRow
+              ariaLabel={t`Khung viền trang`}
+              variant="row"
+              onChange={setBorder}
+              options={[{ value: "vine", label: t`Hoa dây (mặc định)` }, { value: "fret", label: t`Hồi văn` }]}
+            />
+            <RichSelect
               id="book-watermark"
               label={t`Hình nền`}
-              aria-label={t`Hình nền mờ của sổ`}
+              ariaLabel={t`Hình nền mờ của sổ`}
               icon={<IconImage />}
               value={watermark}
-              onChange={(e) => setWatermark(e.target.value as BookWatermarkId | "")}
-            >
-              <option value="">{t`Không có`}</option>
-              {Object.entries(BOOK_WATERMARKS).map(([id, w]) => (
-                <option key={id} value={id}>{w.label}</option>
-              ))}
-            </SelectRow>
+              variant="row"
+              onChange={setWatermark}
+              options={[{ value: "", label: t`Không có` }, ...Object.entries(BOOK_WATERMARKS).map(([value, item]) => ({ value: value as BookWatermarkId, label: item.label }))]}
+            />
           </CollapsibleSection>
           <CollapsibleSection title={t`Sơ đồ cây`}>
-            <SelectRow
+            <RichSelect
               id="book-tree-page"
               label={t`Trang sơ đồ cây`}
-              aria-label={t`Cách trình bày sơ đồ cây`}
+              ariaLabel={t`Cách trình bày sơ đồ cây`}
               icon={<IconFile />}
               value={singlePage ? "single" : "paged"}
-              onChange={(e) => setSinglePage(e.target.value === "single")}
-            >
-              <option value="paged">{t`Khổ A4 (mặc định)`}</option>
-              <option value="single">{t`Một trang lớn chứa cả cây`}</option>
-            </SelectRow>
+              variant="row"
+              onChange={(value) => setSinglePage(value === "single")}
+              options={[{ value: "paged", label: t`Khổ A4 (mặc định)` }, { value: "single", label: t`Một trang lớn chứa cả cây` }]}
+            />
             {!singlePage && (
-              <SelectRow
+              <RichSelect
                 id="book-per-page"
                 label={t`Số người mỗi trang sơ đồ`}
                 icon={<IconUsers />}
-                value={perPage}
-                onChange={(e) => setPerPage(Number(e.target.value))}
-              >
-                {EXPORT_DENSITY.map((o) => (
-                  <option key={o.v} value={o.v}>{o.label}</option>
-                ))}
-              </SelectRow>
+                value={String(perPage)}
+                ariaLabel={t`Số người mỗi trang sơ đồ`}
+                variant="row"
+                onChange={(value) => setPerPage(Number(value))}
+                options={EXPORT_DENSITY.map((item) => ({ value: String(item.v), label: item.label }))}
+              />
             )}
             <CheckRow label={t`Kèm sơ đồ cây gia phả`} note={t`Dạng thư mục.`} checked={folderTree} onChange={(e) => setFolderTree(e.target.checked)} />
             <CheckRow label={t`Kèm người chưa gắn vào cây`} checked={treeUnlinked} onChange={(e) => setTreeUnlinked(e.target.checked)} />
           </CollapsibleSection>
           <CollapsibleSection title={t`Nội dung trong sổ`}>
-            <SelectRow
+            <RichSelect
               id="book-order"
               label={t`Thứ tự trong danh bạ`}
               icon={<IconList />}
               value={directoryOrder}
-              onChange={(e) => setDirectoryOrder(e.target.value as typeof directoryOrder)}
-            >
-              <option value="generation">{t`Theo đời (hợp dựng)`}</option>
-              <option value="branch">{t`Theo chi (đơn dựng)`}</option>
-              <option value="combined">{t`Theo chi, trong chi theo đời`}</option>
-            </SelectRow>
+              ariaLabel={t`Thứ tự trong danh bạ`}
+              variant="row"
+              onChange={setDirectoryOrder}
+              options={[{ value: "generation", label: t`Theo đời (hợp dựng)` }, { value: "branch", label: t`Theo chi (đơn dựng)` }, { value: "combined", label: t`Theo chi, trong chi theo đời` }]}
+            />
             <CheckRow label={t`Kèm mục “Dâu / rể kết hôn vào họ”`} checked={inLaws} onChange={(e) => setInLaws(e.target.checked)} />
             <CheckRow label={t`Kèm trang “Dòng thời gian”`} checked={timeline} onChange={(e) => setTimeline(e.target.checked)} />
             <CheckRow label={t`Kèm trang “Số liệu dòng họ”`} checked={stats} onChange={(e) => setStats(e.target.checked)} />

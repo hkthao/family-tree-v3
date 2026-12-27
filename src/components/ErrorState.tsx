@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { IconAlertTriangle, IconRefresh } from "@/components/icons";
+import { IconRefresh } from "@/components/icons";
 import { StateCard } from "@/components/StateCard";
 
 import { t } from "@lingui/core/macro";
@@ -81,13 +81,13 @@ export function ErrorState({
     <StateCard
       role="alert"
       tone="error"
-      icon={<IconAlertTriangle />}
+      inlineError
       className={className}
       title={title}
       description={friendlyError(error)}
       actions={
         onRetry ? (
-          <Button onClick={onRetry}>
+          <Button variant="outline" onClick={onRetry}>
             <IconRefresh className="h-4 w-4 mr-1.5" />
             {t`Thử lại`}
           </Button>

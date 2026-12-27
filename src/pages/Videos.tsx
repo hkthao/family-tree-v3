@@ -1,14 +1,10 @@
+import { HelpIndexControls, HelpNoResults } from "@/components/HelpIndexControls";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { PageGuide } from "@/components/PageGuide";
-import { helpGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { VideoModal } from "@/components/HelpVideoButton";
-import { IconPlay } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { unaccent } from "@/lib/unaccent";
 import {
@@ -58,67 +54,28 @@ export default function Videos() {
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
       <main className={`app-frame container max-w-4xl py-6 px-4 space-y-4 ${PAGE_GUIDE_FRAME}`}>
-        <Breadcrumb
-          items={[{ label: t`Hướng dẫn`, to: "/docs" }, { label: "Video" }]}
-        />
-
-        <PageHeader
-          icon={<IconPlay className="h-7 w-7" />}
-          title={t`Trợ giúp`}
-          description={t`${VIDEO_TUTORIALS.length} video ngắn (~30-70 giây). Bấm card để xem.`}
-          helpLink={<PageGuide page="tro-giup" tab="videos" tabs={helpGuideTabs()} />}
-        />
-
-        <div className="flex gap-2">
-          <Link
-            to="/docs"
-            className="rounded-full border bg-card px-4 py-1.5 text-sm hover:border-primary"
-          >
-            {t`Bài viết`}
-          </Link>
-          <span className="rounded-full border border-primary bg-primary px-4 py-1.5 text-sm text-primary-foreground">
-            Video
-          </span>
-        </div>
-
-        {/* Search */}
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t`Tìm theo từ khoá…`}
-          className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
-        />
-
-        {/* Group filter chips */}
-        <div className="flex flex-wrap gap-1.5">
-          <FilterChip
-            active={activeGroup === "all"}
-            onClick={() => setActiveGroup("all")}
-          >
-            {t`Tất cả (${VIDEO_TUTORIALS.length})`}
-          </FilterChip>
-          {(Object.keys(VIDEO_GROUPS) as VideoGroup[]).map((g) => {
-            const count = VIDEO_TUTORIALS.filter((v) => v.group === g).length;
-            return (
-              <FilterChip
-                key={g}
-                active={activeGroup === g}
-                onClick={() => setActiveGroup(g)}
-              >
-                {VIDEO_GROUPS[g]} ({count})
-              </FilterChip>
-            );
-          })}
-        </div>
+        <HelpIndexControls mode="videos" query={query} onQueryChange={setQuery}>
+          <RichSelect
+            variant="row"
+            label={t`Chủ đề`}
+            ariaLabel={t`Chủ đề video`}
+            value={activeGroup}
+            onChange={setActiveGroup}
+            options={[
+              { value: "all", label: t`Tất cả (${VIDEO_TUTORIALS.length})` },
+              ...(Object.keys(VIDEO_GROUPS) as VideoGroup[]).map((value) => ({
+                value,
+                label: `${VIDEO_GROUPS[value]} (${VIDEO_TUTORIALS.filter((video) => video.group === value).length})`,
+              })),
+            ]}
+          />
+        </HelpIndexControls>
 
         {/* Grid — auto-rows-fr để mọi row trong grid có chiều cao
             bằng row tallest. flex-col bên trong card cho phần meta
             ở dưới cùng pinned khi description ngắn. */}
         {filtered.length === 0 ? (
-          <p className="text-muted-foreground italic py-8 text-center">
-            {t`Không có video nào khớp.`}
-          </p>
+          <HelpNoResults query={query} />
         ) : (
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-fr">
             {pageItems.map((v) => (
@@ -143,30 +100,6 @@ export default function Videos() {
         <VideoModal tutorial={playing} onClose={() => setPlaying(null)} />
       )}
     </div>
-  );
-}
-
-function FilterChip({
-  children,
-  active,
-  onClick,
-}: {
-  children: React.ReactNode;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`px-3 h-9 rounded-md border text-sm transition-colors ${
-        active
-          ? "bg-primary text-primary-foreground border-primary"
-          : "hover:bg-soft"
-      }`}
-    >
-      {children}
-    </button>
   );
 }
 

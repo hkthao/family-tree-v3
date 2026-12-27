@@ -29,6 +29,7 @@ const clan = {
 
 it("keeps the invite action and uses the grouped side column on desktop", () => {
   onlineManager.setOnline(false);
+  localStorage.removeItem("home:side-closed");
   for (const [name, width, populated] of [["mobile",360,true], ["desktop",1280,true], ["empty",360,false]] as const) {
     vi.stubGlobal("matchMedia", (query: string) => ({
       matches: query.startsWith("(min-width:") && width >= Number(query.match(/\d+/)?.[0]),
@@ -72,9 +73,9 @@ it("keeps the invite action and uses the grouped side column on desktop", () => 
         </QueryClientProvider>
       </MemoryRouter>,
     );
-    const invite = screen.getByRole("button", { name: "Góp ảnh: tạo link mời cả nhà" });
+    const invite = screen.getByRole("button", { name: populated ? "Góp ảnh: tạo link mời cả nhà" : "Mời góp ảnh" });
     // Nút đứng đầu trang, không nằm trong thẻ Ảnh và đóng góp.
-    expect(invite.closest(".overview-shortcuts")).toBeTruthy();
+    expect(!!invite.closest(".overview-shortcuts")).toBe(populated);
     fireEvent.click(invite);
     expect(screen.getByRole("dialog", { name: "Mời người thân đóng góp" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
@@ -107,10 +108,12 @@ it("keeps the invite action and uses the grouped side column on desktop", () => 
       expect(column.queryByRole("link", { name: "Xem thêm" })).toBeNull();
 
       fireEvent.click(column.getByRole("button", { name: "Tuỳ chỉnh trang chủ" }));
-      expect(screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" })).toBeTruthy();
-      fireEvent.keyDown(document, { key: "Escape" });
+      const settings = screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" });
+      expect(settings).toBeTruthy();
+      expect(screen.queryByRole("complementary", { name: "Dành cho bạn" })).toBeNull();
+      fireEvent.keyDown(settings, { key: "Escape" });
 
-      const close = column.getByRole("button", { name: "Thu gọn cột phụ" });
+      const close = screen.getByRole("button", { name: "Thu gọn cột phụ" });
       close.focus();
       fireEvent.click(close);
       const rail = screen.getByRole("button", { name: /^Mở cột phụ/ });
@@ -163,7 +166,7 @@ it("keeps loading after stats arrive and retries a failed tree query", async () 
     );
     await waitFor(() => expect(getTree).toHaveBeenCalledTimes(1));
     expect(screen.getByText("Đang tải…")).toBeInTheDocument();
-    expect(screen.getByText("Thao tác nhanh")).toBeInTheDocument();
+    expect(screen.queryByText("Thao tác nhanh")).not.toBeInTheDocument();
     expect(screen.queryByText("Chưa có ai trong dòng họ")).toBeNull();
 
     act(() => rejectTree(new Error("tree request failed")));

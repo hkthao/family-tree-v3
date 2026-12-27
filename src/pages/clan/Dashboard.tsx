@@ -65,7 +65,7 @@ import { TodayHubCard } from "@/components/TodayHubCard";
 import { SideDayCard } from "@/components/calendar/DayCard";
 import { QuizHomeCard } from "@/components/quiz/QuizHomeCard";
 import { TrackedCard } from "@/components/home/TrackedCard";
-import { DESKTOP_QUERY, HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useWhatsNew, WhatsNewCard } from "@/components/home/WhatsNewCard";
 import { RefreshButton } from "@/components/RefreshButton";
 import { Button } from "@/components/ui/button";
@@ -268,13 +268,18 @@ export default function Dashboard() {
   // Cột phụ chỉ có trên màn rộng; tạm ẩn khi ngăn kéo đang mở.
   const wide = useMediaQuery("(min-width: 1200px)");
   const desktop = useMediaQuery(DESKTOP_QUERY);
-  const [sideClosed, setSideClosed] = useState(() => localStorage.getItem(SIDE_KEY) === "1");
-  const loadNews = useMediaQuery(HOME_SIDE_QUERY);
-  const news = useWhatsNew(userId, loadNews);
+  const [sideChoice, setSideClosed] = useState<boolean | null>(() => {
+    const saved = localStorage.getItem(SIDE_KEY);
+    return saved === null ? null : saved === "1";
+  });
+  const news = useWhatsNew(userId, desktop);
+  const treeReady = !!tree?.persons.length;
+  const treeEmpty = tree?.persons.length === 0;
   const hasQuiz = tree && tree.persons.length > 0 && isMember && show("quiz");
   const hasToday = !!tree && tree.persons.length > 0 && show("today");
-  const sideAvailable = wide && !!(hasQuiz || hasToday || news);
-  const hasSide = sideAvailable && !sideClosed;
+  const sideAvailable = desktop && treeReady && !customizeOpen && !!(hasQuiz || hasToday || news);
+  const sideCollapsed = sideChoice ?? !wide;
+  const hasSide = sideAvailable && !sideCollapsed;
   const [dayOffset, setDayOffset] = useState(0);
   const now = new Date();
   const todayIso = toIso({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() });
@@ -306,7 +311,7 @@ export default function Dashboard() {
     </TrackedCard>
   );
   function toggleSide() {
-    const next = !sideClosed;
+    const next = !sideCollapsed;
     setSideClosed(next);
     localStorage.setItem(SIDE_KEY, next ? "1" : "0");
     track("home_side_toggle", { open: !next });
@@ -361,7 +366,7 @@ export default function Dashboard() {
     <div className="clan-overview">
       <h1 className="sr-only">{t`Tổng quan`}</h1>
       <p className="sr-only">{t`Trang chủ của ${clan.name}.`}</p>
-      {!showQuick && (
+      {!loadingTree && !showQuick && (
         <div className="flex items-center gap-1">
           <Button
             size="icon-sm"
@@ -438,7 +443,8 @@ export default function Dashboard() {
         )}
 
       {/* Ba việc hay dùng (gửi link, mời góp ảnh, mời thành viên) đứng đầu trang. */}
-      {!loadingTree && shortcuts}
+      {treeReady && shortcuts}
+      {treeEmpty && canEdit && canInviteContribution(clan) && <ContributionShortcut onClick={openInvite} emptyTree />}
       </div>
 
       {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
@@ -559,7 +565,7 @@ export default function Dashboard() {
           </div>
         </OverviewGroup>
       )}
-      {showQuick && (
+      {treeReady && showQuick && (
         <TrackedCard card="quick">
           <QuickActionsCard
             clan={clan}
@@ -569,7 +575,7 @@ export default function Dashboard() {
           />
         </TrackedCard>
       )}
-      {showWelcome && !!tree?.persons.length && (
+      {showWelcome && !loadingTree && (
         <section
           aria-label={t`Chào mừng`}
           className="space-y-3 rounded-[18px] bg-card p-3.5"
@@ -586,14 +592,14 @@ export default function Dashboard() {
           <div className="flex gap-2">
             <Button asChild size="sm" className="flex-1 whitespace-nowrap px-2 sm:flex-none sm:px-4">
               <Link
-                to={`/clans/${clan.id}/tree?view=lineage`}
+                to={`/clans/${clan.id}/tree${treeEmpty ? "" : "?view=lineage"}`}
                 onClick={() => {
                   track("onboarding_lineage_click");
                   dismissWelcome();
                 }}
               >
                 <IconTree className="h-4 w-4 mr-1.5" />
-                {t`Tôi là ai trong cây?`}
+                {treeEmpty ? t`Xem cây gia phả` : t`Tôi là ai trong cây?`}
               </Link>
             </Button>
             <Button variant="outline" size="sm" className="shrink-0 px-3" onClick={dismissWelcome}>
@@ -697,12 +703,12 @@ export default function Dashboard() {
         </>
       ) : null}
 
-      {!loadingTree && !hasSide && !tree?.persons.length && showQuick && (
+      {treeEmpty && showQuick && (
         <OverviewGroup title={t`Khác`}>
           <CustomizeRow onOpen={() => setCustomizeOpen(true)} />
         </OverviewGroup>
       )}
-      {!loadingTree && (!tree || tree.persons.length === 0) && linkedClans}
+      {treeEmpty && linkedClans}
       {!loadingTree && (!tree || tree.persons.length === 0 || hasSide) && (
         <div className="overview-help"><PageHelpVideo size="text" /></div>
       )}
@@ -729,7 +735,7 @@ export default function Dashboard() {
         <SideColumn
           overview
           title={t`Dành cho bạn`}
-          closed={sideClosed}
+          closed={sideCollapsed}
           onToggle={toggleSide}
           openLabel={t`Mở cột phụ: ${sideItems}`}
           openTitle={t`Mở cột phụ`}
@@ -870,7 +876,8 @@ function canInviteContribution(clan: ClanDetail) {
   return effectiveRole(clan) !== null && clan.kind !== "historical";
 }
 
-function ContributionShortcut({ onClick }: { onClick: () => void }) {
+function ContributionShortcut({ onClick, emptyTree = false }: { onClick: () => void; emptyTree?: boolean }) {
+  if (emptyTree) return <Button type="button" variant="outline" onClick={onClick}><IconCamera />{t`Mời góp ảnh`}</Button>;
   return (
     <button type="button" className={SHORTCUT_TILE} onClick={onClick} aria-label={t`Góp ảnh: tạo link mời cả nhà`}>
       <IconCamera />

@@ -29,6 +29,7 @@ interface Props {
    */
   icon?: React.ReactNode;
   title: string;
+  query?: string;
   /** Optional second line under the title; can include markup. */
   description?: React.ReactNode;
   /** Primary CTA (filled button). */
@@ -51,6 +52,7 @@ interface Props {
 export function EmptyState({
   icon,
   title,
+  query,
   description,
   primary,
   secondary,
@@ -61,7 +63,12 @@ export function EmptyState({
       data-testid="empty-state"
       icon={icon}
       title={title}
-      description={description}
+      description={query ? (
+        <>
+          <span className="mb-2 inline-block max-w-full break-words rounded-full bg-soft px-3 py-1 font-medium text-foreground" dir="auto">{query}</span>
+          {description && <span className="block">{description}</span>}
+        </>
+      ) : description}
       actions={
         primary || secondary || tertiary ? (
           <>

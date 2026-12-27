@@ -12,7 +12,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { IconChevronDown } from "@/components/icons";
-import { SelectPopup, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
+import { SelectPopup, SelectPopupEmpty, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { cn } from "@/lib/utils";
 import { unaccent } from "@/lib/unaccent";
 
@@ -86,6 +86,7 @@ export function FilterableSelect({
     () => (required ? options : [{ value: "", label: emptyLabel }, ...options]),
     [options, emptyLabel, required],
   );
+  const inDialog = withinDialog || !!triggerRef.current?.closest('[role="dialog"], dialog, [role="alertdialog"]');
   const showSearch = !!onQueryChange || all.length >= 5;
   const shown = useMemo(() => {
     const q = showSearch ? unaccent(query) : "";
@@ -110,16 +111,20 @@ export function FilterableSelect({
     const left = Math.max(viewportLeft, Math.min(r.left, viewportLeft + viewportWidth - 16 - width));
     const top = Math.max(viewportTop, r.bottom + 4);
     const bottom = Math.min(viewportBottom, r.top - 4);
-    const below = viewportBottom - top;
-    const above = bottom - viewportTop;
+    const below = Math.max(0, viewportBottom - top);
+    const above = Math.max(0, bottom - viewportTop);
     const up = below < 280 && above > below;
+    const room = Math.max(up ? above : below, Math.min(showSearch ? 116 : 64, viewportBottom - viewportTop));
+    const popupTop = up ? Math.min(bottom - room, viewportBottom - room) : Math.min(top, viewportBottom - room);
     setPosition({
       left,
       width,
-      maxHeight: Math.max(0, up ? above : below),
-      ...(up ? { bottom: window.innerHeight - bottom } : { top }),
+      maxHeight: Math.max(0, room),
+      ...(up && above >= room && bottom <= viewportBottom
+        ? { bottom: window.innerHeight - bottom }
+        : { top: Math.max(viewportTop, popupTop) }),
     });
-  }, []);
+  }, [showSearch]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -143,11 +148,11 @@ export function FilterableSelect({
   const popVisible = open && !!position;
   useLayoutEffect(() => {
     const popup = popRef.current;
-    if (!popVisible || !withinDialog || typeof popup?.showPopover !== "function") return;
+    if (!popVisible || !inDialog || typeof popup?.showPopover !== "function") return;
     popup.setAttribute("popover", "manual");
     popup.showPopover();
     return () => popup.hidePopover();
-  }, [popVisible, withinDialog]);
+  }, [popVisible, inDialog]);
 
   useEffect(() => {
     if (popVisible) (inputRef.current ?? listRef.current)?.focus({ preventScroll: true });
@@ -184,7 +189,13 @@ export function FilterableSelect({
   }, [open, query]);
 
   useEffect(() => {
-    listRef.current?.children[active]?.scrollIntoView?.({ block: "nearest" });
+    const list = listRef.current;
+    const item = list?.children[active];
+    if (!list || !item) return;
+    const bounds = list.getBoundingClientRect();
+    const row = item.getBoundingClientRect();
+    if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
+    else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
   }, [active, open]);
 
   function pick(v: string) {
@@ -209,11 +220,14 @@ export function FilterableSelect({
       e.preventDefault();
       const option = shown[active];
       if (option) pick(option.value);
+    } else if (e.key === "Tab") {
+      close();
+      triggerRef.current?.focus({ preventScroll: true });
     } else if (e.key === "Escape") {
       e.preventDefault();
       e.stopPropagation();
       close();
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     }
   }
 
@@ -242,7 +256,7 @@ export function FilterableSelect({
         aria-label={ariaLabel}
         onClick={() => (open ? close() : setOpen(true))}
         className={cn(
-          "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 pr-9 text-left text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 pr-9 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
           icon && "pl-10",
           className,
         )}
@@ -298,6 +312,7 @@ export function FilterableSelect({
             className="fixed inset-auto z-[100] m-0 flex flex-col"
           >
             {showSearch && <SelectPopupFilter {...filterProps} ref={inputRef} />}
+            {shown.length === 0 && <SelectPopupEmpty label={t`Không có kết quả`} />}
             <ul
               ref={listRef}
               id={listId}
@@ -307,14 +322,6 @@ export function FilterableSelect({
               aria-activedescendant={showSearch ? undefined : activeOptionId}
               className="select-popup-list select-popup-scroll outline-none"
             >
-              {shown.length === 0 && (
-                <li
-                  className={cn(
-                    "px-3 py-3 text-muted-foreground",
-                    withinDialog ? "text-base" : "text-sm",
-                  )}
-                >{t`Không có kết quả`}</li>
-              )}
               {shown.map((o, i) => {
                 const selected = o.value === value;
                 return (
@@ -335,7 +342,7 @@ export function FilterableSelect({
               })}
             </ul>
           </SelectPopup>,
-          (withinDialog && triggerRef.current?.closest('dialog, [role="dialog"], [role="alertdialog"]')) ||
+          (inDialog && triggerRef.current?.closest('dialog, [role="dialog"], [role="alertdialog"]')) ||
             document.body,
         )}
     </div>

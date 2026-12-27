@@ -69,12 +69,12 @@ export function AuthEmailField({ placeholder = "ban@example.com", autoComplete =
   );
 }
 
-export function AuthPasswordField({ autoComplete, ...props }: Omit<FieldProps, "type" | "icon"> & {
+export function AuthPasswordField({ autoComplete, minLength = 8, ...props }: Omit<FieldProps, "type" | "icon"> & {
   autoComplete: "current-password" | "new-password";
 }) {
   return (
     <AuthField {...props} icon={<IconLock />} type="password"
-      autoComplete={autoComplete} required minLength={8} />
+      autoComplete={autoComplete} required minLength={minLength} />
   );
 }
 

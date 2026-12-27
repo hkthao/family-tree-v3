@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-import { hasBioMarkdown, parseBio } from "@/lib/bio";
+import { bioToPlainText, hasBioMarkdown, parseBio } from "@/lib/bio";
 
+import { SidePanel } from "@/components/SidePanel";
+import { Button } from "@/components/ui/button";
+import { IconArrowLeft } from "@/components/icons";
 import { t } from "@lingui/core/macro";
 export { bioToPlainText, parseBio } from "@/lib/bio";
 
@@ -78,48 +81,58 @@ export function BioText({
   return <div className={className}>{nodes}</div>;
 }
 
-/** Chiều cao tối đa khi thu gọn (rem); tiểu sử ngắn hơn thì không hiện nút. */
-const BIO_COLLAPSED_REM = 14;
-
-/** Tiểu sử dài: mặc định thu gọn, bấm "Xem thêm" để đọc hết thay vì cuộn dài. */
-export function CollapsibleBio({ text }: { text: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+/** Xem trước tối đa năm dòng và đọc toàn văn trong một ngăn riêng. */
+export function CollapsibleBio({ text, name, edit }: { text: string; name: string; edit?: ReactNode }) {
+  const previewRef = useRef<HTMLParagraphElement>(null);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
+
   useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const limit =
-      BIO_COLLAPSED_REM *
-      parseFloat(getComputedStyle(document.documentElement).fontSize);
-    setOverflows(el.scrollHeight > limit + 8);
+    const preview = previewRef.current;
+    if (!preview) return;
+    const measure = () => setOverflows(preview.scrollHeight > preview.clientHeight);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(preview);
+    return () => observer?.disconnect();
   }, [text]);
-  const clamped = overflows && !open;
+
   return (
-    <div>
-      <div
-        ref={ref}
-        className="relative overflow-hidden"
-        style={clamped ? { maxHeight: `${BIO_COLLAPSED_REM}rem` } : undefined}
-      >
-        <BioText text={text} />
-        {clamped && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-card to-transparent"
-          />
-        )}
+    <>
+      <div className="relative">
+        <p
+          ref={previewRef}
+          aria-hidden={!overflows || undefined}
+          className={`line-clamp-5 whitespace-pre-line break-words leading-relaxed ${overflows ? "" : "pointer-events-none invisible absolute inset-x-0 top-0"}`}
+        >
+          {bioToPlainText(text)}
+        </p>
+        {!overflows && <BioText text={text} className="break-words leading-relaxed" />}
       </div>
       {overflows && (
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="mt-2 text-sm font-medium text-primary hover:underline"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          className="min-h-11 text-base font-medium text-primary hover:underline"
         >
-          {open ? t`Thu gọn` : t`Xem thêm`}
+          {t`Đọc toàn bộ`}
         </button>
       )}
-    </div>
+      <SidePanel open={open} title={t`Tiểu sử`} subtitle={name} guard={false} onClose={() => setOpen(false)}>
+        {(close) => (
+          <>
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-background py-2">
+              <Button type="button" variant="outline" onClick={close}>
+                <IconArrowLeft />
+                {t`Quay lại`}
+              </Button>
+              {edit}
+            </div>
+            <BioText text={text} className="break-words px-1 pb-6 text-[18px] leading-relaxed" />
+          </>
+        )}
+      </SidePanel>
+    </>
   );
 }

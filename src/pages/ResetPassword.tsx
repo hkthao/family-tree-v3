@@ -89,7 +89,7 @@ export default function ResetPassword() {
             <AuthPasswordField id="password" label={t`Mật khẩu mới`} autoComplete="new-password"
               value={password} onChange={(e) => setPassword(e.target.value)}
               placeholder={t`Ít nhất 8 ký tự`} />
-            <AuthPasswordField id="confirm" label={t`Nhập lại mật khẩu`} autoComplete="new-password"
+            <AuthPasswordField id="confirm" minLength={0} label={t`Nhập lại mật khẩu`} autoComplete="new-password"
               value={confirm} onChange={(e) => setConfirm(e.target.value)}
               placeholder={t`Nhập lại mật khẩu mới`} />
           </AuthFields>

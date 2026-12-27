@@ -1,5 +1,7 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from "react";
 
+import { t } from "@lingui/core/macro";
+
 import { IconCheck, IconSearch } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +23,15 @@ export const SelectPopupFilter = forwardRef<HTMLInputElement, ComponentPropsWith
   ),
 );
 SelectPopupFilter.displayName = "SelectPopupFilter";
+
+export function SelectPopupEmpty({ label = t`Không có kết quả khớp.` }: { label?: string }) {
+  return (
+    <div role="status" className="mx-2 mb-2 flex min-h-9 items-center justify-center gap-2 rounded-[9px] bg-card px-2 py-1 text-center text-sm text-muted-foreground">
+      <IconSearch aria-hidden="true" className="size-4 shrink-0" />
+      {label}
+    </div>
+  );
+}
 
 interface OptionContent {
   label: ReactNode;

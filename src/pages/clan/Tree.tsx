@@ -1,4 +1,4 @@
-import { EmptyTreeActions } from "@/components/EmptyTreeActions";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
 import { lockBodyScroll } from "@/lib/scrollLock";
@@ -37,7 +37,6 @@ import { FilterDrawer } from "@/components/FilterDrawer";
 import { usePanel } from "@/components/panel/usePanel";
 import { PersonActionDialog } from "@/components/tree/PersonActionDialog";
 import type { Tree3DApi } from "@/components/Tree3DView";
-import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { useStageTop } from "@/hooks/useStageTop";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PageGuide } from "@/components/PageGuide";
@@ -83,7 +82,7 @@ import {
 import { BacThangContent } from "@/pages/clan/BacThang";
 import { TreeActions, TreeToolbar } from "@/components/tree/TreeToolbar";
 import { FocalPersonField } from "@/components/tree/FocalPersonField";
-import { TREE_FRAME_CLASS, TreeLoading, TreeStatus } from "@/components/tree/TreeStage";
+import { TREE_FRAME_CLASS, TreeFallback, TreeLoading, TreeStatus } from "@/components/tree/TreeStage";
 import { readTreeTab, writeTreeTab, type TreeTab } from "@/lib/tree/treeTabs";
 import { useAuth } from "@/hooks/useAuth";
 import { listClanMembers } from "@/lib/queries/members";
@@ -425,7 +424,7 @@ export default function Tree() {
   // for visitors who aren't joined yet.
   const treeSource =
     effectiveRole(clan) === null ? "persons_public_safe" : "persons";
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: queryKeys.treeData(clan.id, userId, treeSource),
     queryFn: () => getTreeData(clan.id, treeSource),
     enabled: !!userId,
@@ -1739,16 +1738,23 @@ export default function Tree() {
   }, [data, myPersonId, personOptions, photoUrls]);
 
   // Xuất sổ và chia sẻ dùng chung giữa thanh công cụ và tuỳ chọn trên điện thoại.
-  const actionButtons = (
-    <TreeActions>
+  const treeDrawerFooter = !useMediaQuery("(min-width: 1024px)");
+  const renderActions = (placement: "toolbar" | "footer" | "tools" = "toolbar") => (
+    <TreeActions className={
+      placement === "footer"
+        ? "flex w-full [&>div]:flex-1 [&>div>button]:!w-full [&>button]:!w-auto [&>button]:flex-1 [&_button]:!min-h-11"
+        : placement === "tools"
+          ? "grid w-full gap-0 [&>div>button]:!w-full [&>button]:!w-full [&_button]:!min-h-11 [&_button]:!justify-start [&_button]:!rounded-none [&_button]:!border-0"
+          : undefined
+    }>
       {isMember && (
         <>
-          <ExportBookButton key={clan.id} clan={clan} />
+          <ExportBookButton key={clan.id} clan={clan} showLabel={placement !== "toolbar"} />
           <ShareTreeButton
             clanId={clan.id}
             clanName={clan.name}
             trigger={(openShare) => (
-              <Button type="button" variant="outline" size="sm" onClick={openShare} aria-label={t`Chia sẻ cây`}>
+              <Button type="button" variant={placement === "footer" ? "default" : "outline"} className={placement === "footer" ? "!bg-primary hover:!bg-primary/90" : undefined} size="sm" onClick={openShare} aria-label={t`Chia sẻ cây`}>
                 <IconShare2 className="size-4" />
                 <span>{t`Chia sẻ`}</span>
               </Button>
@@ -1759,10 +1765,12 @@ export default function Tree() {
     </TreeActions>
   );
 
+  const actionButtons = renderActions();
+
   // Ô "Đặt người trung tâm" — dùng CHUNG cho cả cây 2D và 3D.
   const focalSearch =
     data && data.persons.length > 0 ? (
-      <TreeToolbar actions={!isPhone && actionButtons}>
+      <TreeToolbar actions={!treeDrawerFooter && actionButtons}>
               <FocalPersonField
                 id="tree-focal"
                 value={focal ?? ""}
@@ -1878,11 +1886,12 @@ export default function Tree() {
           open={showOpts}
           onClose={() => setShowOpts(false)}
           title={t`Tuỳ chọn cây`}
+          footer={treeDrawerFooter && isMember ? renderActions("footer") : undefined}
+          noFooter={!treeDrawerFooter || !isMember}
         >
-          {isPhone && (
-            // Cùng các nút của hàng trên máy tính, hiện đủ nhãn, xếp dọc full chiều ngang.
-            <CollapsibleCard title={t`Công cụ`} description="" contentClassName="p-0 sm:p-0">
-              <div className="tool-rows">{actionButtons}</div>
+          {treeDrawerFooter && isMember && (
+            <CollapsibleCard title={t`Công cụ`} description="" contentClassName="overflow-hidden p-0 sm:p-0">
+              {renderActions("tools")}
             </CollapsibleCard>
           )}
           {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
@@ -1929,25 +1938,16 @@ export default function Tree() {
           </div>
         }
       >
-        {(tab === "2d" || tab === "3d" || tab === "fan") && isLoading ? (
-          <div className="tree-pending-height relative flex items-end justify-center">
-            <TreeLoading />
-            {guide("corner")}
-          </div>
-        ) : (tab === "2d" || tab === "3d" || tab === "fan") && data?.persons.length === 0 ? (
-          <div className="tree-pending-height relative grid place-items-center pb-7">
-            <div className="grid w-full max-w-[400px] justify-items-center gap-2 rounded-[18px] border bg-card px-3.5 py-5 text-center">
-              <IconTree aria-hidden="true" className="size-6 text-muted-foreground" />
-              <h2 className="font-serif text-lg font-bold">{t`Chưa có dữ liệu`}</h2>
-              <p className="text-base text-muted-foreground">
-                {canEdit
-                  ? t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`
-                  : t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
-              </p>
-              {canEdit && <EmptyTreeActions clanId={clanId} layout="tree" />}
-            </div>
-            {guide("corner")}
-          </div>
+        {(tab === "2d" || tab === "3d" || tab === "fan") &&
+          (isLoading || (!data && error) || data?.persons.length === 0) ? (
+          <TreeFallback
+            clanId={clanId}
+            canEdit={canEdit}
+            loading={isLoading}
+            error={!data ? error : undefined}
+            onRetry={() => void refetch()}
+            corner={guide("corner")}
+          />
         ) : mode === "ladder" ? (
           <BacThangContent />
         ) : mode === "folder" ? (

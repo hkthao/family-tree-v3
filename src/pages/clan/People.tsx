@@ -759,6 +759,7 @@ function PeopleList({
           </h3>
           <FilterableSelect
             icon={<IconGrid />}
+            withinDialog
             value={bulkBranch}
             onChange={setBulkBranch}
             aria-label={t`Chi áp cho lựa chọn`}

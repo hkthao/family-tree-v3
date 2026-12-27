@@ -87,10 +87,12 @@ function Chip({ title, children }: { title?: string; children: React.ReactNode }
 export function ClanBadges({
   clan,
   rank,
+  rankSort = "members",
   stat,
 }: {
   clan: ClanSummary;
   rank?: number;
+  rankSort?: "quality" | "members";
   stat?: ClanLeaderboardStat;
 }) {
   const tier = memberTier(clan.person_count);
@@ -125,7 +127,7 @@ export function ClanBadges({
     <div className="mt-[5px] flex flex-wrap items-center gap-[5px]">
       {showTop && (
         <Chip
-          title={t`Hạng ${rank} theo số thành viên`}
+          title={rankSort === "quality" ? t`Hạng ${rank} theo mức độ đầy đủ` : t`Hạng ${rank} theo số thành viên`}
         >
           <IconShield className={ICON_CLS} /> {t`Top ${rank}`}
         </Chip>

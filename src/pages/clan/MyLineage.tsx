@@ -1,3 +1,4 @@
+import { FormSection } from "@/components/form/FormSection";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -7,11 +8,11 @@ import { ArrowUp } from "lucide-react";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
-import { PersonAvatar } from "@/components/PersonAvatar";
 import { PersonSelect } from "@/components/PersonSelect";
-import { SearchInput } from "@/components/SearchInput";
+import { StateCard } from "@/components/StateCard";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useToast } from "@/components/Toast";
-import { IconUpDown, IconUsers } from "@/components/icons";
+import { IconUsers } from "@/components/icons";
 import { F3MiniMap } from "@/components/tree/F3MiniMap";
 import { TreeBackdrop } from "@/components/tree/TreeBackdrop";
 import { TreeControls } from "@/components/tree/TreeControls";
@@ -33,7 +34,6 @@ import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
 import { queryKeys } from "@/lib/queries/keys";
 import { listClanMembers, setMySelfPerson } from "@/lib/queries/members";
 import { getTreeData } from "@/lib/queries/tree";
-import { unaccent } from "@/lib/unaccent";
 
 import "family-chart/styles/family-chart.css";
 
@@ -102,22 +102,20 @@ export function LineageContent({
     <div className="space-y-2.5">
       {(!myMember?.self_person_id || !tree) && (
         <TreeToolbar actions={actions}>
-          {tree && <SelfPersonField cachedVersion={clan.data_version} panel={panel} clanId={clanId} userId={userId} persons={tree.persons} value="" />}
+          {!!tree?.persons.length && <SelfPersonField cachedVersion={clan.data_version} panel={panel} clanId={clanId} userId={userId} persons={tree.persons} value="" />}
         </TreeToolbar>
       )}
-      {!myMember?.self_person_id && !!tree?.persons.length && (
-        <TreeStatus>
-          <span>{t`Chọn người đại diện cho bạn để xem đường trực hệ.`}</span>
-        </TreeStatus>
-      )}
       {!myMember?.self_person_id && tree && (
-        <div className="relative">
-        <ChoosePersonView
-          clanId={clanId}
-          userId={userId}
-          persons={tree.persons}
-        />
-        {mobileGuide}
+        <div className={`${TREE_FRAME_CLASS} grid place-items-center`}>
+          <StateCard
+            className="max-w-[400px] border-0"
+            icon={<IconUsers />}
+            title={t`Bạn là ai trong gia phả này?`}
+            description={tree.persons.length
+              ? t`Chọn người đại diện trên thanh công cụ. Quản trị viên sẽ xác nhận trước khi hiển thị công khai.`
+              : t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
+          />
+          {mobileGuide}
         </div>
       )}
       {myMember?.self_person_id && tree && (
@@ -203,116 +201,6 @@ function SelfPersonField({
       filterLabel={t`Tìm theo tên`}
     />
     )
-  );
-}
-
-// ─── Choose-person view ─────────────────────────────────────────
-
-function ChoosePersonView({
-  clanId,
-  userId,
-  persons,
-}: {
-  clanId: string;
-  userId: string;
-  persons: Array<{
-    id: string;
-    full_name: string;
-    gender: "M" | "F";
-    is_living: boolean;
-    birth_date: string | null;
-    death_date: string | null;
-    generation: number | null;
-  }>;
-}) {
-  const { clan } = useClanContext();
-  const qc = useQueryClient();
-  const toast = useToast();
-  const [search, setSearch] = useState("");
-
-  const setSelfM = useMutation({
-    mutationFn: (personId: string) => setMySelfPerson(clanId, personId),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: queryKeys.clanMembers(clanId, userId) });
-      toast.success(t`Đã chọn — chờ admin xác nhận`);
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được`, { description: (e as Error).message }),
-  });
-
-  const matches = useMemo(() => {
-    const term = search.trim();
-    if (!term) return [];
-    const needle = unaccent(term);
-    return persons
-      .filter((p) => unaccent(p.full_name).includes(needle))
-      .slice(0, 10);
-  }, [persons, search]);
-
-  return (
-    <div className="rounded-xl border bg-card shadow-sm py-8 sm:py-10 px-6">
-      <div
-        aria-hidden="true"
-        className="mx-auto h-20 w-20 rounded-full bg-muted/40 flex items-center justify-center text-muted-foreground"
-      >
-        <IconUsers className="h-12 w-12" />
-      </div>
-      <h3 className="clan-name text-xl font-semibold text-primary text-center mt-4">
-        {t`Bạn là ai trong gia phả này?`}
-      </h3>
-      <p className="text-sm text-muted-foreground text-center max-w-md mx-auto mt-1.5">
-        <Trans>
-          <Trans>
-            <Trans>
-              Tìm và chọn người đại diện cho mình. Admin sẽ xác nhận trước khi
-              hiển thị công khai.
-            </Trans>
-          </Trans>
-        </Trans>
-      </p>
-      <div className="mt-5 mx-auto max-w-md w-full space-y-3">
-        <SearchInput
-          label={t`Tìm theo tên`}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t`Gõ tên của bạn trong gia phả…`}
-        />
-        {matches.length > 0 && (
-          <ul className="rounded-md border bg-background divide-y overflow-hidden text-left">
-            {matches.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelfM.mutate(p.id)}
-                  disabled={setSelfM.isPending}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-soft disabled:opacity-50"
-                >
-                  <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
-                  <div className="min-w-0 flex-1 text-left">
-                    <p className="font-medium truncate">{p.full_name}</p>
-                    <p className="text-xs text-muted-foreground truncate">
-                      {p.gender === "M" ? t`Nam` : t`Nữ`}
-                      {p.generation !== null &&
-                        t` · Đời ${p.generation - clan.generation_offset}`}
-                      {p.is_living && p.birth_date
-                        ? t` · sinh ${p.birth_date.slice(0, 4)}`
-                        : !p.is_living && p.death_date
-                          ? t` · đã mất ${p.death_date.slice(0, 4)}`
-                          : ""}
-                    </p>
-                  </div>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {search.trim() && matches.length === 0 && (
-          <p className="text-sm text-muted-foreground text-center">
-            {t`Không có ai khớp tên này.`}
-          </p>
-        )}
-      </div>
-    </div>
   );
 }
 
@@ -752,32 +640,20 @@ function LineageView({
         {forks.map(({ child, parentStep }) => {
           const current = choices[child.id] ?? (parentStep.arrivedVia === "mother" ? "maternal" : "paternal");
           return (
-            <label key={child.id} className="relative flex min-h-[68px] items-center gap-3 rounded-2xl bg-card px-4 py-2 focus-within:ring-2 focus-within:ring-ring">
-              <ArrowUp aria-hidden="true" className="size-4 shrink-0 text-primary" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-muted-foreground">
-                  {t`Đi lên theo`}
-                  {(forks.length > 1 || child.id !== selfPersonId) && <> · {child.full_name}</>}
-                </span>
-                <span aria-hidden="true" className="block">
-                  {current === "maternal"
-                    ? t`Bên ngoại (theo mẹ)`
-                    : t`Bên nội (theo cha)`}
-                </span>
-              </span>
-              <IconUpDown aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
-              <select
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            <FormSection key={child.id}>
+              <RichSelect<LineageVia>
+                variant="row"
+                label={forks.length > 1 || child.id !== selfPersonId ? t`Đi lên theo · ${child.full_name}` : t`Đi lên theo`}
+                ariaLabel={t`Đi lên theo`}
+                icon={<ArrowUp />}
                 value={current}
-                onChange={(event) => {
-                  const via = event.target.value as LineageVia;
-                  setChoices((prev) => ({ ...prev, [child.id]: via }));
-                }}
-              >
-                <option value="paternal">{t`Bên nội (theo cha)`}</option>
-                <option value="maternal">{t`Bên ngoại (theo mẹ)`}</option>
-              </select>
-            </label>
+                onChange={(via) => setChoices((prev) => ({ ...prev, [child.id]: via }))}
+                options={[
+                  { value: "paternal", label: t`Bên nội (theo cha)` },
+                  { value: "maternal", label: t`Bên ngoại (theo mẹ)` },
+                ]}
+              />
+            </FormSection>
           );
         })}
         <MemoryRoomCtaButton clanId={clanId} />
