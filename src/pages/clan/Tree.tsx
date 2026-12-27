@@ -603,8 +603,9 @@ export default function Tree() {
     setSearchParams(
       (prev) => {
         const p = new URLSearchParams(prev);
-        if (id === defaultFocal) p.delete("p");
-        else p.set("p", id);
+        // Đã từng chọn người khác thì giữ cả lựa chọn đích danh Thuỷ tổ: bậc thang và thư mục
+        // không lấy Thuỷ tổ làm mặc định, xoá `p` là đổi mất người đang xem.
+        if (id !== defaultFocal || p.has("p")) p.set("p", id);
         return p;
       },
       { replace: true },
@@ -1965,11 +1966,14 @@ export default function Tree() {
               key={`${nameFont}-${avatarStyle}`}
               clanId={clan.id}
               source={treeSource}
-              focusId={focal !== defaultFocal ? focal : null}
-              focusName={data?.persons.find((p) => p.id === focal)?.full_name}
+              focusId={focalParam === focal ? focal : null}
               onFocusChange={(id) => {
-                const next = id ?? defaultFocal;
-                if (next) setFocal(next);
+                if (id) return setFocal(id);
+                setSearchParams((prev) => {
+                  const p = new URLSearchParams(prev);
+                  p.delete("p");
+                  return p;
+                }, { replace: true });
               }}
               help={guide("corner")}
               personActions={{

@@ -23,6 +23,7 @@ import {
   TabFrame,
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
+import { useStageTop } from "@/hooks/useStageTop";
 import { BacThangContent } from "@/pages/clan/BacThang";
 import { SectionCard } from "@/components/SectionCard";
 import { SidePanel } from "@/components/SidePanel";
@@ -50,6 +51,7 @@ import { Trans } from "@lingui/react/macro";
  * Bấm tên bất kỳ để chuyển sang người đó; địa chỉ có `?p=<id>` nên chia sẻ / quay lại được.
  */
 export default function Relations() {
+  const stageRootRef = useStageTop();
   const { clan } = useClanContext();
   const [params, setParams] = useSearchParams();
   if (effectiveRole(clan) === null)
@@ -61,7 +63,7 @@ export default function Relations() {
   ];
 
   return (
-    <div className="space-y-3">
+    <div ref={stageRootRef} className="space-y-3">
       <Breadcrumb
         visible
         items={[

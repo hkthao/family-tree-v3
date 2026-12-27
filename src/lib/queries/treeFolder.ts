@@ -361,6 +361,21 @@ export async function loadFolderSearch(
   });
 }
 
+/** Đúng một người theo id, để xem riêng nhánh: tìm theo tên sẽ trượt khi trùng tên nhiều hơn số kết quả. */
+export async function loadFolderPerson(
+  clanId: string,
+  personId: string,
+  source: TreeSource = "persons",
+  client: Client = defaultClient,
+): Promise<FolderChild | null> {
+  const { data, error } = await personsFrom(client, source, clanId).eq("id", personId);
+  if (error) throw new Error(error.message);
+  const row = ((data ?? []) as PersonForTree[])[0];
+  if (!row) return null;
+  const ex = (await loadRowExtras(clanId, [row.id], source, client)).get(row.id);
+  return toFolderChild(row, ex?.hasChildren ?? false, ex?.spouses ?? []);
+}
+
 /** Danh sách người chưa gắn vào cây, phân trang. */
 export async function loadUnlinked(
   clanId: string,

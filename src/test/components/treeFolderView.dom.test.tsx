@@ -47,6 +47,10 @@ vi.mock("@/lib/queries/treeFolder", () => ({
   })),
   loadFolderNode: vi.fn(),
   loadUnlinked: vi.fn(),
+  loadFolderPerson: vi.fn(async () => ({
+    id: "p9", name: "Nguyễn Văn Cháu", gender: "M", generation: 4, birthYear: null,
+    deathYear: null, isLiving: true, photoPath: null, hasChildren: false, spouses: [],
+  })),
   loadFolderSearch: vi.fn(async () => [
     {
       person: {
@@ -93,7 +97,7 @@ describe("TreeFolderView với cache của bản cũ", () => {
     render(
       <QueryClientProvider client={qc}>
         <MemoryRouter>
-          <TreeFolderView clanId="c1" source="persons" focusId="p9" focusName="Nguyễn Văn Cháu" onFocusChange={onFocusChange} />
+          <TreeFolderView clanId="c1" source="persons" focusId="p9" onFocusChange={onFocusChange} />
         </MemoryRouter>
       </QueryClientProvider>,
     );

@@ -141,9 +141,12 @@ export function RichSelect<T extends string>({
       const roomBelow = bottomEdge - below;
       const roomAbove = above - topEdge;
       const opensUp = roomBelow < contentHeight && roomAbove > roomBelow;
-      const height = Math.min(contentHeight, opensUp ? roomAbove : roomBelow);
+      // Bàn phím điện thoại mở có thể chỉ chừa vài chục px hai phía: vẫn giữ đủ chỗ cho ô tìm và vài dòng,
+      // chấp nhận che nút mở.
+      const room = Math.max(opensUp ? roomAbove : roomBelow, Math.min(160, bottomEdge - topEdge));
+      const height = Math.min(contentHeight, room);
       popup.style.maxHeight = `${height}px`;
-      popup.style.top = `${opensUp ? above - height : below}px`;
+      popup.style.top = `${Math.max(topEdge, opensUp ? above - height : Math.min(below, bottomEdge - height))}px`;
     };
 
     place();
@@ -367,7 +370,11 @@ export function RichSelect<T extends string>({
               type="button"
               className="field-row-clear field-row-clear--value"
               aria-label={t`Bỏ chọn ${label ?? ariaLabel}`}
-              onClick={onClear}
+              // Bấm bằng bàn phím: nút này biến mất, trả focus về ô chọn để không rơi khỏi ngăn kéo.
+              onClick={(e) => {
+                onClear();
+                if (e.detail === 0) closeAndFocus();
+              }}
             >
               <IconX />
             </button>

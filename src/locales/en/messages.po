@@ -6043,6 +6043,10 @@ msgstr "Pick a day for a big occasion"
 msgid "Chọn người · viết hoặc góp ảnh cũ · bấm Gửi. Không cần đăng ký."
 msgstr "Choose a person · write or add an old photo · tap Send. No sign-up needed."
 
+#: src/pages/clan/BacThang.tsx
+msgid "Chọn người con"
+msgstr "Choose a child"
+
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -9640,6 +9644,10 @@ msgstr "Loading history…"
 #: src/features/community-tree/ImportClanPanel.tsx
 msgid "Đang tải lựa chọn công khai…"
 msgstr "Loading publishing choices…"
+
+#: src/components/TreeFolderView.tsx
+msgid "Đang tải nhánh…"
+msgstr "Loading branch…"
 
 #: src/components/TodayHubCard.tsx
 msgid "Đang tải thêm sự kiện…"

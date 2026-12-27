@@ -39,7 +39,7 @@ import { getInlawGhostSpouses } from "@/lib/queries/person-links";
 import {
   loadFolderNode,
   loadFolderRoots,
-  loadFolderSearch,
+  loadFolderPerson,
   loadUnlinked,
 } from "@/lib/queries/treeFolder";
 import type { TreeSource } from "@/lib/queries/tree";
@@ -111,13 +111,9 @@ function metaLine(p: {
  * một dòng họ chín nghìn người là chín nghìn lượt truy vấn.
  */
 const EXPAND_ALL_DEPTH = 6;
-const ExpandCtx = createContext<{
-  mode: "expand" | "collapse" | null;
-  tick: number;
-}>({
-  mode: null,
-  tick: 0,
-});
+type ExpandState = { mode: "expand" | "collapse" | null; tick: number };
+const NO_EXPAND: ExpandState = { mode: null, tick: 0 };
+const ExpandCtx = createContext<ExpandState>(NO_EXPAND);
 
 /** "Xem riêng nhánh": null khi không có chỗ để chuyển (ví dụ danh sách chưa gắn vào cây). */
 const FocusCtx = createContext<{
@@ -131,7 +127,6 @@ export function TreeFolderView({
   clanId,
   source,
   focusId = null,
-  focusName,
   onFocusChange,
   personActions,
   help,
@@ -146,7 +141,6 @@ export function TreeFolderView({
   backdrop?: Backdrop;
   /** Người đang chọn ở ô chọn chung của trang Cây: chỉ vẽ nhánh của người này (null = cả cây). */
   focusId?: string | null;
-  focusName?: string;
   onFocusChange?: (id: string | null) => void;
   personActions?: FolderActions;
   help?: ReactNode;
@@ -166,26 +160,24 @@ export function TreeFolderView({
     }),
     [focus, onFocusChange],
   );
-  // Chọn người ở ô chung: lấy đúng dòng của người đó (tìm theo tên, khớp theo id) rồi xem riêng nhánh.
+  // Chọn người ở ô chung: tải đúng người đó theo id rồi xem riêng nhánh.
   const pickedQ = useQuery({
-    queryKey: ["folder-search", clanId, source, focusName],
-    queryFn: () => loadFolderSearch(clanId, focusName!, source, undefined, 100),
-    enabled: !!focusId && !!focusName && focus?.id !== focusId,
+    queryKey: ["folder-person", clanId, source, focusId],
+    queryFn: () => loadFolderPerson(clanId, focusId!, source),
+    enabled: !!focusId && focus?.id !== focusId,
   });
   useEffect(() => {
     if (!focusId) return setFocus(null);
-    const found = pickedQ.data?.find((hit) => hit.person.id === focusId)?.person;
-    if (found) setFocus(found);
+    if (pickedQ.data?.id === focusId) setFocus(pickedQ.data);
   }, [focusId, pickedQ.data]);
-  const [expand, setExpand] = useState<{
-    mode: "expand" | "collapse" | null;
-    tick: number;
-  }>({
-    mode: null,
-    tick: 0,
-  });
+  // Chưa tải xong người vừa chọn thì không để nhánh cũ đứng dưới tên mới.
+  const waiting = !!focusId && focus?.id !== focusId;
+  // Cây đầy đủ và nhánh xem riêng giữ lệnh bung/thu riêng: bấm ở nhánh không đụng tới cây đang giấu.
+  const [rootExpand, setRootExpand] = useState<ExpandState>(NO_EXPAND);
+  const [branchExpand, setBranchExpand] = useState<ExpandState>(NO_EXPAND);
+  useEffect(() => setBranchExpand(NO_EXPAND), [focus?.id]);
   const bump = (mode: "expand" | "collapse") =>
-    setExpand((e) => ({ mode, tick: e.tick + 1 }));
+    (focus ? setBranchExpand : setRootExpand)((e) => ({ mode, tick: e.tick + 1 }));
 
   const rootsQ = useQuery({
     queryKey: ["folder-roots", clanId, source],
@@ -221,7 +213,7 @@ export function TreeFolderView({
 
   return (
     <GhostSpouseContext.Provider value={ghostsByPerson}>
-      <ExpandCtx.Provider value={expand}>
+      <ExpandCtx.Provider value={rootExpand}>
         <FocusCtx.Provider value={focusCtx}>
           <FolderActionsContext.Provider value={personActions ?? {}}>
             <section
@@ -254,7 +246,10 @@ export function TreeFolderView({
               <div data-stage="" className="folder-frame">
                 <TreeBackdrop backdrop={backdrop} folder />
                 <div className="folder-scroll" data-help={help ? "" : undefined}>
-                  {focus && (
+                  {waiting && (pickedQ.error
+                    ? <ErrorState error={pickedQ.error} onRetry={() => pickedQ.refetch()} />
+                    : <LoadingState label={t`Đang tải nhánh…`} />)}
+                  {!waiting && focus && (
                     <div className="folder-focus">
                       <IconTree className="size-4 shrink-0" />
                       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
@@ -272,20 +267,22 @@ export function TreeFolderView({
                       </button>
                     </div>
                   )}
-                  {focus && (
-                    <ul className="folder-list">
-                      <PersonNode
-                        key={focus.id}
-                        clanId={clanId}
-                        source={source}
-                        person={focus}
-                        reserveArrow={focus.hasChildren}
-                        defaultOpen
-                      />
-                    </ul>
+                  {!waiting && focus && (
+                    <ExpandCtx.Provider value={branchExpand}>
+                      <ul className="folder-list">
+                        <PersonNode
+                          key={focus.id}
+                          clanId={clanId}
+                          source={source}
+                          person={focus}
+                          reserveArrow={focus.hasChildren}
+                          defaultOpen
+                        />
+                      </ul>
+                    </ExpandCtx.Provider>
                   )}
                   {/* Giữ các nhánh đang mở khi chuyển sang xem riêng. */}
-                  <div className={focus ? "hidden" : "folder-default"}>
+                  <div className={focus || waiting ? "hidden" : "folder-default"}>
                     {roots.length === 0 && orphanCount === 0 && (
                       <div className="folder-empty">
                         <EmptyState

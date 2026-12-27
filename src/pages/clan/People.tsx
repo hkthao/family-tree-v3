@@ -4,6 +4,7 @@ import {
   TabFrame,
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
+import { useStageTop } from "@/hooks/useStageTop";
 import { BacThangContent } from "@/pages/clan/BacThang";
 import { RelationsContent } from "@/pages/clan/Relations";
 import { PersonRoleChip, PersonRoleChips } from "@/components/PersonRoleChip";
@@ -126,6 +127,7 @@ function readViewMode(): ViewMode {
 }
 
 export default function People() {
+  const stageRootRef = useStageTop();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const [sp, setParams] = useSearchParams();
@@ -147,7 +149,7 @@ export default function People() {
   ];
 
   return (
-    <div className="space-y-3">
+    <div ref={stageRootRef} className="space-y-3">
       <PageHeader
         icon={<IconUsers className="h-7 w-7" />}
         title={t`Danh bạ`}
