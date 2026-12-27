@@ -2,13 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
+import { AuthEntering } from "@/components/auth/AuthEntering";
 import { TermsConsentGate } from "@/components/TermsConsentGate";
 import { useAuth } from "@/hooks/useAuth";
 import { signOutAndClearCache } from "@/lib/auth-actions";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
 
-import { t } from "@lingui/core/macro";
 interface Props {
   children: React.ReactNode;
 }
@@ -44,11 +44,7 @@ export function RequireAuth({ children }: Props) {
   }, [orphaned]);
 
   if (loading || (user && profileLoading)) {
-    return (
-      <main className="min-h-dvh flex items-center justify-center">
-        <p className="text-muted-foreground">{t`Đang tải…`}</p>
-      </main>
-    );
+    return <AuthEntering />;
   }
 
   if (!user || orphaned) {

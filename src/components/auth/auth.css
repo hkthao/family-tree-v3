@@ -45,6 +45,8 @@
   text-wrap: balance;
 }
 
+.auth-entering { align-items: center; color: hsl(var(--muted-foreground)); }
+
 .auth-footer {
   display: flex;
   min-height: 40px;
@@ -214,8 +216,8 @@
   align-items: flex-start;
   gap: 12px;
   min-height: 52px;
-  padding: 14px;
-  border-radius: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
   background: hsl(var(--card));
   font-size: 15px;
   line-height: 1.5;

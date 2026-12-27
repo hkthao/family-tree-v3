@@ -6915,10 +6915,6 @@ msgstr "Chung"
 msgid "Chứng thực di chúc"
 msgstr "Chứng thực di chúc"
 
-#: src/components/TermsConsentGate.tsx
-msgid "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
-msgstr "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
-
 #: src/components/ErrorPage.tsx
 msgid "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
 msgstr "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
@@ -9639,6 +9635,7 @@ msgstr "đang tải…"
 
 #: src/App.tsx
 #: src/components/admin/ApiTokensAdminTab.tsx
+#: src/components/auth/AuthEntering.tsx
 #: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -9655,10 +9652,8 @@ msgstr "đang tải…"
 #: src/components/panel/CustomsPanelHost.tsx
 #: src/components/panel/GlobalPanelHost.tsx
 #: src/components/panel/PanelHost.tsx
-#: src/components/RequireAuth.tsx
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/components/share/ShareTree.tsx
-#: src/components/TermsConsentGate.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/TimelineOverviewCard.tsx
 #: src/components/Tree3DView.tsx
@@ -9959,6 +9954,7 @@ msgstr "Dành cho người dùng Claude Code (công cụ dòng lệnh)"
 msgid "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 msgstr "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 
+#: src/components/TermsConsentGate.tsx
 #: src/pages/Signup.tsx
 msgid "Đánh dấu đồng ý ở trên để tiếp tục."
 msgstr "Đánh dấu đồng ý ở trên để tiếp tục."
@@ -12877,7 +12873,6 @@ msgid "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa rõ
 msgstr "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa rõ\", bấm +N để mở."
 
 #: src/components/auth/AuthTerms.tsx
-#: src/components/TermsConsentGate.tsx
 msgid "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 msgstr "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 
@@ -15902,6 +15897,10 @@ msgstr "Kiểm tra lại rồi bấm “Lưu thay đổi” ở cuối phần đ
 #: src/lib/pageGuide/clan.ts
 msgid "Kiểm tra lại số tiền và loại thu hoặc chi."
 msgstr "Kiểm tra lại số tiền và loại thu hoặc chi."
+
+#: src/components/TermsConsentGate.tsx
+msgid "Kiểm tra mạng rồi thử lại."
+msgstr "Kiểm tra mạng rồi thử lại."
 
 #: src/lib/pageGuide/clan.ts
 msgid "Kiểm tra nội dung trước khi ghi vào gia phả."
@@ -25648,7 +25647,6 @@ msgid "Tôi đã đọc và đồng ý"
 msgstr "Tôi đã đọc và đồng ý"
 
 #: src/components/auth/AuthTerms.tsx
-#: src/components/TermsConsentGate.tsx
 msgid "Tôi đã đọc và đồng ý với"
 msgstr "Tôi đã đọc và đồng ý với"
 
@@ -28608,6 +28606,10 @@ msgstr "Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ n
 #: src/lib/pageGuide/general.ts
 msgid "Xem và đánh dấu các tin chưa đọc"
 msgstr "Xem và đánh dấu các tin chưa đọc"
+
+#: src/components/TermsConsentGate.tsx
+msgid "Xem và đồng ý điều khoản để tiếp tục."
+msgstr "Xem và đồng ý điều khoản để tiếp tục."
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."

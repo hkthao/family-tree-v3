@@ -6915,10 +6915,6 @@ msgstr "General"
 msgid "Chứng thực di chúc"
 msgstr "Probate"
 
-#: src/components/TermsConsentGate.tsx
-msgid "Chúng tôi cần bạn xem và đồng ý với điều khoản và chính sách của Dòng Họ Việt để tiếp tục sử dụng."
-msgstr ""
-
 #: src/components/ErrorPage.tsx
 msgid "Chúng tôi đang cập nhật hệ thống. Bạn quay lại sau ít phút nhé."
 msgstr "We're updating the system. Please come back in a few minutes."
@@ -9639,6 +9635,7 @@ msgstr "loading…"
 
 #: src/App.tsx
 #: src/components/admin/ApiTokensAdminTab.tsx
+#: src/components/auth/AuthEntering.tsx
 #: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -9655,10 +9652,8 @@ msgstr "loading…"
 #: src/components/panel/CustomsPanelHost.tsx
 #: src/components/panel/GlobalPanelHost.tsx
 #: src/components/panel/PanelHost.tsx
-#: src/components/RequireAuth.tsx
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/components/share/ShareTree.tsx
-#: src/components/TermsConsentGate.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/TimelineOverviewCard.tsx
 #: src/components/Tree3DView.tsx
@@ -9959,6 +9954,7 @@ msgstr "For Claude Code users (command-line tool)"
 msgid "Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm."
 msgstr ""
 
+#: src/components/TermsConsentGate.tsx
 #: src/pages/Signup.tsx
 msgid "Đánh dấu đồng ý ở trên để tiếp tục."
 msgstr "Check the box above to continue."
@@ -12877,7 +12873,6 @@ msgid "Gom những người chưa nối tới Thuỷ tổ vào thẻ \"Chưa rõ
 msgstr "Groups people not linked to the root ancestor under an \"Unknown\" card; tap +N to open."
 
 #: src/components/auth/AuthTerms.tsx
-#: src/components/TermsConsentGate.tsx
 msgid "gồm việc lưu dữ liệu trên máy chủ ngoài Việt Nam và xử lý dữ liệu nhạy cảm (tín ngưỡng, sức khoẻ, đời tư) nếu tôi nhập."
 msgstr "including storing data on servers outside Vietnam and processing sensitive data (beliefs, health, private life) if I enter it."
 
@@ -15902,6 +15897,10 @@ msgstr ""
 #: src/lib/pageGuide/clan.ts
 msgid "Kiểm tra lại số tiền và loại thu hoặc chi."
 msgstr ""
+
+#: src/components/TermsConsentGate.tsx
+msgid "Kiểm tra mạng rồi thử lại."
+msgstr "Check your connection and try again."
 
 #: src/lib/pageGuide/clan.ts
 msgid "Kiểm tra nội dung trước khi ghi vào gia phả."
@@ -25648,7 +25647,6 @@ msgid "Tôi đã đọc và đồng ý"
 msgstr "I’ve read and agree to the rules"
 
 #: src/components/auth/AuthTerms.tsx
-#: src/components/TermsConsentGate.tsx
 msgid "Tôi đã đọc và đồng ý với"
 msgstr "I have read and agree to the"
 
@@ -28608,6 +28606,10 @@ msgstr ""
 #: src/lib/pageGuide/general.ts
 msgid "Xem và đánh dấu các tin chưa đọc"
 msgstr ""
+
+#: src/components/TermsConsentGate.tsx
+msgid "Xem và đồng ý điều khoản để tiếp tục."
+msgstr "Review and accept the terms to continue."
 
 #: src/lib/navModel.tsx
 msgid "Xem và khám phá cây các đời."
