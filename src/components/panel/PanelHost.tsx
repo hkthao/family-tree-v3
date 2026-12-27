@@ -88,9 +88,8 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
       <SidePanel
         open
         title={t`Thông tin người`}
-        subtitle={person?.full_name}
         onClose={close}
-        size="lg"
+        size="narrow"
         guard={false}
       >
         <Suspense fallback={<Loading />}>

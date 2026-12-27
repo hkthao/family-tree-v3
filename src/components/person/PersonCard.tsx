@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 export function PersonCard({
   avatar,
   name,
-  chips,
   subtitle,
   corner,
   fields,
@@ -15,7 +14,6 @@ export function PersonCard({
 }: {
   avatar: ReactNode;
   name: string;
-  chips?: ReactNode;
   subtitle?: ReactNode;
   /** Nút ở góc trên phải, vd. theo dõi. */
   corner?: ReactNode;
@@ -31,14 +29,13 @@ export function PersonCard({
           <h1 className="clan-name break-words text-[21px] font-bold leading-tight">
             {name}
           </h1>
-          {chips}
           {subtitle && (
             <p className="text-[15px] text-muted-foreground">{subtitle}</p>
           )}
         </div>
         {corner && <div className="absolute right-2 top-2">{corner}</div>}
       </header>
-      <dl className="ml-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t py-3 pr-3.5">
+      <dl className="mx-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t py-3">
         {fields.map((f) => (
           <div key={f.label} className="min-w-0">
             <dt className="text-[15px] text-muted-foreground">{f.label}</dt>
@@ -47,7 +44,7 @@ export function PersonCard({
         ))}
       </dl>
       {actions && (
-        <div className="ml-3.5 flex divide-x border-t empty:hidden [&>*]:h-12 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:rounded-none [&>*]:border-y-0 [&>*]:border-r-0 [&>*]:bg-transparent [&>*]:text-[17px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none [&>*:first-child]:border-l-0">
+        <div className="mx-3.5 flex divide-x border-t empty:hidden [&>*]:h-12 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:rounded-none [&>*]:border-y-0 [&>*]:border-r-0 [&>*]:bg-transparent [&>*]:text-[17px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none [&>*:first-child]:border-l-0">
           {actions}
         </div>
       )}

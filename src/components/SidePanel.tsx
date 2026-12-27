@@ -30,7 +30,7 @@ export interface SidePanelProps {
   onClose: () => void;
   canClose?: () => boolean;
   /** Mobile full-width · desktop (lg+): 45% màn hình, tối thiểu 32rem cho "md" và 40rem cho "lg" · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "narrow" | "md" | "lg" | "xl";
   /** Thân không padding / không tự cuộn — nội dung (vd. chat) tự quản bố cục. */
   bare?: boolean;
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
@@ -266,7 +266,7 @@ export function SidePanel({
             ? "lg:w-[70vw]"
             : size === "lg"
               ? "lg:w-[max(40rem,45vw)]"
-              : size === "md" ? "lg:w-[max(32rem,45vw)]" : undefined,
+              : size === "md" ? "lg:w-[max(32rem,45vw)]" : size === "narrow" ? "lg:w-[430px]" : undefined,
           compact && "lg:w-[420px] dark:border dark:border-[#60534D]",
           className,
         )}

@@ -1,4 +1,4 @@
-import { PersonRoleChips } from "@/components/PersonRoleChip";
+import { roleText, rootRoleText } from "@/lib/personRoleText";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { CollapsibleBio } from "@/components/BioText";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -265,15 +265,12 @@ export default function PersonDetail({
                 )
               }
               name={person.full_name}
-              chips={
-                <div className="flex justify-center">
-                  <PersonRoleChips isRoot={person.is_root} role={person.role} />
-                </div>
-              }
               subtitle={[
                 person.generation !== null
                   ? t`Đời ${person.generation - clan.generation_offset}`
                   : null,
+                person.is_root ? rootRoleText() : null,
+                roleText(person.role),
                 person.is_living ? null : t`Đã mất`,
               ]
                 .filter(Boolean)
