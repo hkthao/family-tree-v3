@@ -207,6 +207,20 @@ main.container.app-frame:has(> .clan-overview) {
   .overview-cta { width: fit-content; margin-inline-start: auto; }
 }
 
+/* Thẻ rộng cả hàng: hai cột; dòng đang mở chiếm cả hàng. */
+@media (min-width: 1024px) {
+  .overview-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .overview-columns > *::before { right: 14px !important; }
+  .overview-columns > :nth-child(2 of :not(:empty))::before { display: none !important; }
+  .overview-columns > :has([data-open="true"], details[open]) { grid-column: 1 / -1; }
+  /* Mục lẻ cuối cùng (kể cả khi chỉ có một mục) trải hết hàng, không để trống nửa thẻ. */
+  .overview-columns > :nth-child(odd of :not(:empty)):not(:has(~ :not(:empty))) { grid-column: 1 / -1; }
+}
+
 .app-frame:has(> .clan-overview [data-overview-side]) {
   max-width: 1440px;
 }
@@ -214,7 +228,7 @@ main.container.app-frame:has(> .clan-overview) {
   display: none;
 }
 div:has(> main > .clan-overview [data-overview-side="open"]) {
-  --home-side-w: 308px;
+  --home-side-w: 288px;
 }
 div:has(> main > .clan-overview [data-overview-side="closed"]) {
   --home-side-w: 52px;

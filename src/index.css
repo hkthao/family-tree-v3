@@ -177,7 +177,7 @@
 
   /* Lớp nổi: ngăn kéo, hộp thoại, menu sáng hơn màn chính một bậc. */
   /* Chủ đề mùa (data-theme) giữ bộ màu phẳng của chủ đề. */
-  html.dark:not([data-theme]) :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]) {
+  html.dark:not([data-theme]) :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [data-side-card]) {
     --background: 20 12% 10%;             /* #1C1816 */
     --card: 15 10% 16%;                   /* #2D2725 */
     --popover: 15 10% 16%;                /* #2D2725 */
@@ -693,7 +693,8 @@ html[data-bg="on"] .min-h-dvh.bg-background {
   background-color: transparent;
 }
 html[data-bg="on"] header.bg-background,
-html[data-bg="on"] aside.bg-background {
+html[data-bg="on"] aside.bg-background,
+html[data-bg="on"] [data-side-card] {
   background-color: hsl(var(--background) / 0.88);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);

@@ -4,11 +4,16 @@ import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { DividedList } from "@/components/DividedList";
 import { SectionCardRowContext } from "@/components/SectionCard";
 
-export function OverviewGroup({ title, children }: { title: string; children: ReactNode }) {
+export function OverviewGroup({ title, columns = false, children }: {
+  title: string;
+  /** Thẻ rộng cả hàng: máy tính xếp các dòng thành hai cột. */
+  columns?: boolean;
+  children: ReactNode;
+}) {
   return (
     <div className="overview-group">
       <CollapsibleCard title={title} description="" keepMounted contentClassName="p-0 sm:p-0">
-        <DividedList inset="icon" className="rounded-none">
+        <DividedList inset="icon" className={columns ? "overview-columns rounded-none" : "rounded-none"}>
           <SectionCardRowContext.Provider value>
             {children}
           </SectionCardRowContext.Provider>

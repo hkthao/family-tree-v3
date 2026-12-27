@@ -466,86 +466,10 @@ export default function Dashboard() {
         </section>
       )}
 
-      {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
-          âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
-      {/* Mỗi hàng một chủ đề. Hàng 1: sự kiện và việc nhắc. */}
-      <div className="overview-pair overview-pair--stretch">
-        {tree && tree.persons.length > 0 && show("today") && (
-          <TrackedCard card="today">
-            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" />
-          </TrackedCard>
-        )}
-        {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
-          <TrackedCard card="follow">
-            <SubscriptionSettings key={`${clan.id}:${userId}`} clanId={clan.id} variant="home" />
-          </TrackedCard>
-        )}
-      </div>
-      {isLoading && (
-        <div className="space-y-3">
-          <LoadingState label={t`Đang tải…`} className="min-h-11" />
-          {!tree && (
-            <div className="overview-pair">
-              <Skeleton className="h-36 rounded-[18px]" />
-              <Skeleton className="h-36 rounded-[18px]" />
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Empty-state check uses the tree query (which goes through the
-          masked view for non-members of public clans) — `stats` runs
-          as security_invoker so it'd return 0 for non-members even
-          when the clan has people, producing a misleading "no one in
-          this clan yet" message on real, populated public clans. */}
-      {tree && tree.persons.length === 0 ? (
-        canEdit ? (
-          <VideoEmptyState
-            videoId="them-thuy-to"
-            title={t`Chưa có ai trong dòng họ`}
-            description={t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`}
-            actions={<EmptyTreeActions clanId={clan.id} overview />}
-          />
-        ) : (
-          <StateCard
-            className="items-start border-0 p-3.5 text-left"
-            title={t`Chưa có ai trong dòng họ`}
-            description={t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
-          />
-        )
-      ) : tree && tree.persons.length > 0 ? (
+      {/* Tư liệu dòng họ đứng đầu, rồi Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
+      {tree && tree.persons.length > 0 && (
         <>
-          {showQuick && (
-            <TrackedCard card="quick">
-              <QuickActionsCard
-                clan={clan}
-                canEdit={canEdit}
-                isMember={isMember}
-                onCustomize={() => setCustomizeOpen(true)}
-              />
-            </TrackedCard>
-          )}
-          <div className="overview-pair overview-pair--stretch">
-            {completion && completion.total > 0 && show("completion") && (
-              <TrackedCard card="completion">
-                <CompletionTile
-                  clanId={clan.id}
-                  completion={completion}
-                  summary={todoSummary ?? []}
-                />
-              </TrackedCard>
-            )}
-            {hasCommunityCard && (
-              <TrackedCard card="community">
-                <CommunityCard
-                  clanId={clan.id}
-                  canModerate={canEdit}
-                />
-              </TrackedCard>
-            )}
-          </div>
-          <div className="overview-pair">
-            <OverviewGroup title={t`Tư liệu dòng họ`}>
+            <OverviewGroup title={t`Tư liệu dòng họ`} columns>
               {show("stats") &&
                 (() => {
                   const useStatsRpc = isMember && stats && stats.total_persons > 0;
@@ -638,7 +562,88 @@ export default function Dashboard() {
                   <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
                 )}
             </OverviewGroup>
-            <OverviewGroup title={t`Của tôi`}>
+          {showQuick && (
+            <TrackedCard card="quick">
+              <QuickActionsCard
+                clan={clan}
+                canEdit={canEdit}
+                isMember={isMember}
+                onCustomize={() => setCustomizeOpen(true)}
+              />
+            </TrackedCard>
+          )}
+        </>
+      )}
+
+      {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
+          âm/ngày tốt xấu, giỗ & sinh nhật & lễ tết hôm nay / 7 ngày / 30 ngày. Đổi mỗi ngày → lý do mở app hằng ngày. */}
+      {/* Mỗi hàng một chủ đề. Hàng 1: sự kiện và việc nhắc. */}
+      <div className="overview-pair overview-pair--stretch">
+        {tree && tree.persons.length > 0 && show("today") && (
+          <TrackedCard card="today">
+            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" />
+          </TrackedCard>
+        )}
+        {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
+          <TrackedCard card="follow">
+            <SubscriptionSettings key={`${clan.id}:${userId}`} clanId={clan.id} variant="home" />
+          </TrackedCard>
+        )}
+      </div>
+      {isLoading && (
+        <div className="space-y-3">
+          <LoadingState label={t`Đang tải…`} className="min-h-11" />
+          {!tree && (
+            <div className="overview-pair">
+              <Skeleton className="h-36 rounded-[18px]" />
+              <Skeleton className="h-36 rounded-[18px]" />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Empty-state check uses the tree query (which goes through the
+          masked view for non-members of public clans) — `stats` runs
+          as security_invoker so it'd return 0 for non-members even
+          when the clan has people, producing a misleading "no one in
+          this clan yet" message on real, populated public clans. */}
+      {tree && tree.persons.length === 0 ? (
+        canEdit ? (
+          <VideoEmptyState
+            videoId="them-thuy-to"
+            title={t`Chưa có ai trong dòng họ`}
+            description={t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân, hoặc nhập gia phả từ tệp.`}
+            actions={<EmptyTreeActions clanId={clan.id} overview />}
+          />
+        ) : (
+          <StateCard
+            className="items-start border-0 p-3.5 text-left"
+            title={t`Chưa có ai trong dòng họ`}
+            description={t`Quản trị/biên tập viên sẽ thêm thành viên trước.`}
+          />
+        )
+      ) : tree && tree.persons.length > 0 ? (
+        <>
+          <div className="overview-pair overview-pair--stretch">
+            {completion && completion.total > 0 && show("completion") && (
+              <TrackedCard card="completion">
+                <CompletionTile
+                  clanId={clan.id}
+                  completion={completion}
+                  summary={todoSummary ?? []}
+                />
+              </TrackedCard>
+            )}
+            {hasCommunityCard && (
+              <TrackedCard card="community">
+                <CommunityCard
+                  clanId={clan.id}
+                  canModerate={canEdit}
+                />
+              </TrackedCard>
+            )}
+          </div>
+            <OverviewGroup title={t`Của tôi`} columns>
               {isMember && userId && show("profile") && (
                 <TrackedCard card="profile">
                   <MyProfileCard
@@ -655,7 +660,6 @@ export default function Dashboard() {
                 <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
               )}
             </OverviewGroup>
-          </div>
           {!hasSide && nextStepCard}
           {!hasSide && (
             <OverviewGroup title={t`Khác`}>

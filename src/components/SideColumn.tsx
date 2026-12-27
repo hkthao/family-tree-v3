@@ -81,9 +81,10 @@ export function SideColumn({
       data-home-side="open"
       data-overview-side={overview ? "open" : undefined}
       aria-label={title}
-      className={`${POSITION} ${overview ? "py-2 pr-2" : "p-2"} text-left text-base leading-normal text-foreground`}
+      className={`${POSITION} py-2 pr-2 text-left text-base leading-normal text-foreground`}
     >
-      <div className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border-[0.5px] bg-[color-mix(in_srgb,hsl(var(--card))_55%,hsl(var(--background)))] shadow-[0_8px_24px_rgba(41,32,25,.10)]">
+      {/* Cùng dáng thẻ menu trái (280px, cách mép 8px) để hai bên cân nhau. */}
+      <div data-side-card className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_4px_20px_rgba(0,0,0,.14)]">
         <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
           <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
           <button
