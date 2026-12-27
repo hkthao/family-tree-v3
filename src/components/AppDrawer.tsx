@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavSections } from "@/hooks/useNavSections";
 import { signOutAndClearCache } from "@/lib/auth-actions";
+import { UserCardMenu } from "@/components/UserCardMenu";
 import { unaccent } from "@/lib/unaccent";
 import { cn } from "@/lib/utils";
 
@@ -267,9 +268,7 @@ export function AppDrawer({ open, onClose }: Props) {
           })}
         </nav>
 
-        {/* Footer — user identity + logout in a single row to keep the
-            nav body roomy. Logout is icon-only with a tooltip; the row
-            itself is the visible "I'm signed in as X" cue. */}
+        {/* Chân menu: ai đang đăng nhập + nút ⋮ cho các việc của tài khoản. */}
         <footer className="space-y-2 px-3 pb-2 pt-2.5">
           {profile ? (
             <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1">
@@ -302,19 +301,7 @@ export function AppDrawer({ open, onClose }: Props) {
                   </p>
                 </div>
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  void signOutAndClearCache();
-                }}
-                className="h-11 w-11 inline-flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground hover:text-foreground shrink-0"
-                data-testid="drawer-logout-button"
-                aria-label={t`Đăng xuất`}
-                title={t`Đăng xuất`}
-              >
-                <LogoutIcon />
-              </button>
+              <UserCardMenu onPick={onClose} />
             </div>
           ) : (
             <Button
@@ -370,22 +357,3 @@ function initialOf(name: string): string {
   return tail.charAt(0).toUpperCase();
 }
 
-function LogoutIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden="true"
-    >
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" y1="12" x2="9" y2="12" />
-    </svg>
-  );
-}

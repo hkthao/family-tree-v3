@@ -9491,6 +9491,7 @@ msgid "Đăng nhập nhanh (quét mã QR)"
 msgstr "Quick sign-in (scan a QR code)"
 
 #: src/components/QrSignInButton.tsx
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 msgid "Đăng nhập trên điện thoại"
 msgstr "Sign in on your phone"
@@ -9858,9 +9859,8 @@ msgid "Đang xử lý…"
 msgstr "Working…"
 
 #: src/components/AppDrawer.tsx
-#: src/components/AppDrawer.tsx
-#: src/components/AppDrawer.tsx
 #: src/components/TermsConsentGate.tsx
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 msgid "Đăng xuất"
@@ -10921,6 +10921,7 @@ msgstr "Change email"
 msgid "Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình."
 msgstr "Changes the scenery around the ladder, including downloaded or shared images."
 
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Đổi mật khẩu"
@@ -22002,6 +22003,10 @@ msgstr "Your account has restricted contribution access to the National Family T
 msgid "Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được."
 msgstr "Your account can view the tree. Adding records and reporting are restricted."
 
+#: src/components/UserCardMenu.tsx
+msgid "Tài khoản của tôi"
+msgstr "My account"
+
 #: src/features/community-tree/api.ts
 msgid "Tài khoản đang bị khoá."
 msgstr "Your account is locked."
@@ -26606,6 +26611,11 @@ msgstr "Podcast options"
 #: src/pages/clan/ClanFund.tsx
 msgid "Tuỳ chọn sổ quỹ"
 msgstr "Fund ledger options"
+
+#: src/components/UserCardMenu.tsx
+#: src/components/UserCardMenu.tsx
+msgid "Tuỳ chọn tài khoản"
+msgstr "Account options"
 
 #: src/pages/Docs.tsx
 msgid "Tuỳ chọn trợ giúp"

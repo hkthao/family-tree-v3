@@ -9491,6 +9491,7 @@ msgid "Đăng nhập nhanh (quét mã QR)"
 msgstr "Đăng nhập nhanh (quét mã QR)"
 
 #: src/components/QrSignInButton.tsx
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 msgid "Đăng nhập trên điện thoại"
 msgstr "Đăng nhập trên điện thoại"
@@ -9858,9 +9859,8 @@ msgid "Đang xử lý…"
 msgstr "Đang xử lý…"
 
 #: src/components/AppDrawer.tsx
-#: src/components/AppDrawer.tsx
-#: src/components/AppDrawer.tsx
 #: src/components/TermsConsentGate.tsx
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 msgid "Đăng xuất"
@@ -10921,6 +10921,7 @@ msgstr "Đổi email"
 msgid "Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình."
 msgstr "Đổi khung cảnh hai bên bậc thang, áp dụng cả khi tải hoặc chia sẻ hình."
 
+#: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Đổi mật khẩu"
@@ -22002,6 +22003,10 @@ msgstr "Tài khoản của bạn đang bị giới hạn quyền đóng góp và
 msgid "Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được."
 msgstr "Tài khoản của bạn đang bị giới hạn: chỉ xem được, chưa thêm hoặc báo cáo được."
 
+#: src/components/UserCardMenu.tsx
+msgid "Tài khoản của tôi"
+msgstr "Tài khoản của tôi"
+
 #: src/features/community-tree/api.ts
 msgid "Tài khoản đang bị khoá."
 msgstr "Tài khoản đang bị khoá."
@@ -26606,6 +26611,11 @@ msgstr "Tuỳ chọn podcast"
 #: src/pages/clan/ClanFund.tsx
 msgid "Tuỳ chọn sổ quỹ"
 msgstr "Tuỳ chọn sổ quỹ"
+
+#: src/components/UserCardMenu.tsx
+#: src/components/UserCardMenu.tsx
+msgid "Tuỳ chọn tài khoản"
+msgstr "Tuỳ chọn tài khoản"
 
 #: src/pages/Docs.tsx
 msgid "Tuỳ chọn trợ giúp"

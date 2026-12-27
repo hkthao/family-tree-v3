@@ -2,7 +2,7 @@ import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
 import { QrSignInButton } from "@/components/QrSignInButton";
@@ -63,6 +63,11 @@ export default function Account() {
   const userId = user?.id ?? "";
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  // Menu tài khoản ở menu trái mở thẳng một mục (vd. #mat-khau): router không tự cuộn tới.
+  const { hash, key: visit } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash, visit]); // chọn lại đúng mục đó cũng cuộn về
 
   const { data: profile } = useQuery({
     queryKey: queryKeys.myProfile(userId),
@@ -163,7 +168,7 @@ export default function Account() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card id="dang-nhap-dien-thoai" className="scroll-mt-20">
           <CardHeader>
             <CardTitle>{t`Đăng nhập trên điện thoại`}</CardTitle>
             <CardDescription>
@@ -520,7 +525,7 @@ function PasswordCard() {
   });
 
   return (
-    <Card>
+    <Card id="mat-khau" className="scroll-mt-20">
       <CardHeader>
         <CardTitle>{t`Mật khẩu`}</CardTitle>
         <CardDescription>{t`Ít nhất 8 ký tự.`}</CardDescription>
