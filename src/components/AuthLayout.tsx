@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 
 import { AppLogo } from "@/components/AppLogo";
 import { AuthBackground } from "@/components/AuthBackground";
-import { AppVersion } from "@/components/AppVersion";
+import { AppFooter } from "@/components/AppFooter";
 import { AuthPreferences } from "@/components/auth/AuthPreferences";
 import "@/components/auth/auth.css";
 
@@ -29,11 +29,7 @@ export function AuthLayout({ title, subtitle, children }: Props) {
         </header>
         {children}
       </div>
-      <footer className="auth-footer">
-        <span>{t`© 2026 Dòng Họ Việt`}</span>
-        <span aria-hidden="true">·</span>
-        <AppVersion className="auth-version" />
-      </footer>
+      <AppFooter className="auth-footer" versionClassName="auth-version" />
     </main>
   );
 }

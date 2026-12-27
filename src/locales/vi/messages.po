@@ -1291,7 +1291,7 @@ msgstr "{who} đúng"
 msgid "{who} đúng {0}/{1} câu về dòng họ {clanName}. Bạn hơn được không?"
 msgstr "{who} đúng {0}/{1} câu về dòng họ {clanName}. Bạn hơn được không?"
 
-#: src/components/AuthLayout.tsx
+#: src/components/AppFooter.tsx
 msgid "© 2026 Dòng Họ Việt"
 msgstr "© 2026 Dòng Họ Việt"
 
@@ -4496,10 +4496,6 @@ msgstr "Cần email/sđt liên hệ hoặc ghi chú"
 #: src/components/ContributeDialog.tsx
 msgid "Cần ghi quan hệ của bạn với người này"
 msgstr "Cần ghi quan hệ của bạn với người này"
-
-#: src/components/ErrorPage.tsx
-msgid "Cần giúp? Gửi thư cho"
-msgstr "Cần giúp? Gửi thư cho"
 
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cần ít nhất tên hoặc nơi (nghĩa trang / chùa…)."
@@ -9078,10 +9074,6 @@ msgstr "Đăng bài"
 msgid "Đăng bài mới"
 msgstr "Đăng bài mới"
 
-#: src/components/ErrorPage.tsx
-msgid "Đang bảo trì"
-msgstr "Đang bảo trì"
-
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "Đang bật"
@@ -11648,8 +11640,8 @@ msgid "Đường dẫn"
 msgstr "Đường dẫn"
 
 #: src/components/ErrorPage.tsx
-msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
-msgstr "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
+msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ."
+msgstr "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ."
 
 #: src/components/KinshipPathCard.tsx
 #: src/components/KinshipPathCard.tsx
@@ -16237,6 +16229,10 @@ msgstr "Liên hệ"
 msgid "Liên hệ / phản hồi"
 msgstr "Liên hệ / phản hồi"
 
+#: src/components/ErrorPage.tsx
+msgid "Liên hệ hỗ trợ"
+msgstr "Liên hệ hỗ trợ"
+
 #: src/pages/clan/Tree.tsx
 msgid "Liên kết"
 msgstr "Liên kết"
@@ -16741,7 +16737,6 @@ msgstr "Lọc xã / phường"
 msgid "Lọc, sắp xếp hoặc đổi cách xem"
 msgstr "Lọc, sắp xếp hoặc đổi cách xem"
 
-#: src/components/ErrorPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Import.tsx
 msgid "Lỗi"
@@ -16751,14 +16746,6 @@ msgstr "Lỗi"
 #: src/pages/MyFeedback.tsx
 msgid "Lỗi / sự cố"
 msgstr "Lỗi / sự cố"
-
-#: src/components/ErrorPage.tsx
-msgid "Lỗi 403"
-msgstr "Lỗi 403"
-
-#: src/components/ErrorPage.tsx
-msgid "Lỗi 404"
-msgstr "Lỗi 404"
 
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -17203,10 +17190,6 @@ msgstr "Mất"
 #: src/pages/InlawsConfirm.tsx
 msgid "mất {0}"
 msgstr "mất {0}"
-
-#: src/components/ErrorPage.tsx
-msgid "Mất kết nối"
-msgstr "Mất kết nối"
 
 #: src/pages/Account.tsx
 #: src/pages/Login.tsx

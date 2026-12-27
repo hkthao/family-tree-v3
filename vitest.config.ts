@@ -3,6 +3,12 @@ import { reactWithLingui } from "./vite.i18n";
 import path from "node:path";
 
 export default defineConfig({
+  // Hằng số phiên bản do vite.config chèn lúc build; test dùng giá trị giả.
+  define: {
+    __APP_VERSION__: JSON.stringify("0.0.0"),
+    __APP_COMMIT__: JSON.stringify("test"),
+    __APP_BUILD_DATE__: JSON.stringify("2026-01-01"),
+  },
   plugins: [...reactWithLingui()],
   resolve: {
     alias: [

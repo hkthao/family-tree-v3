@@ -1291,7 +1291,7 @@ msgstr ""
 msgid "{who} đúng {0}/{1} câu về dòng họ {clanName}. Bạn hơn được không?"
 msgstr ""
 
-#: src/components/AuthLayout.tsx
+#: src/components/AppFooter.tsx
 msgid "© 2026 Dòng Họ Việt"
 msgstr "© 2026 Dòng Họ Việt"
 
@@ -4497,10 +4497,6 @@ msgstr "An email / phone number or a note is required"
 msgid "Cần ghi quan hệ của bạn với người này"
 msgstr "Please state your relationship to this person"
 
-#: src/components/ErrorPage.tsx
-msgid "Cần giúp? Gửi thư cho"
-msgstr "Need help? Email"
-
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cần ít nhất tên hoặc nơi (nghĩa trang / chùa…)."
 msgstr "At least a name or a place (cemetery / pagoda…) is required."
@@ -6014,7 +6010,7 @@ msgstr ""
 
 #: src/components/CalendarDateInput.tsx
 msgid "Chọn năm theo Can Chi"
-msgstr ""
+msgstr "Pick the year by Can Chi"
 
 #: src/components/ui/date-picker.tsx
 msgid "Chọn ngày"
@@ -9078,10 +9074,6 @@ msgstr ""
 msgid "Đăng bài mới"
 msgstr "New post"
 
-#: src/components/ErrorPage.tsx
-msgid "Đang bảo trì"
-msgstr "Under maintenance"
-
 #: src/pages/admin/Config.tsx
 msgid "Đang bật"
 msgstr "On"
@@ -11648,8 +11640,8 @@ msgid "Đường dẫn"
 msgstr "Breadcrumb"
 
 #: src/components/ErrorPage.tsx
-msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ. Bạn kiểm tra lại, hoặc đi tiếp từ một trong các chỗ dưới đây."
-msgstr "The link may have changed or been mistyped. Check it, or continue from one of the places below."
+msgid "Đường dẫn có thể đã đổi hoặc gõ thiếu chữ."
+msgstr "The link may have changed or been mistyped."
 
 #: src/components/KinshipPathCard.tsx
 #: src/components/KinshipPathCard.tsx
@@ -16237,6 +16229,10 @@ msgstr "Contact"
 msgid "Liên hệ / phản hồi"
 msgstr "Contact / feedback"
 
+#: src/components/ErrorPage.tsx
+msgid "Liên hệ hỗ trợ"
+msgstr "Contact support"
+
 #: src/pages/clan/Tree.tsx
 msgid "Liên kết"
 msgstr "Links"
@@ -16741,7 +16737,6 @@ msgstr "Filter wards / communes"
 msgid "Lọc, sắp xếp hoặc đổi cách xem"
 msgstr ""
 
-#: src/components/ErrorPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Import.tsx
 msgid "Lỗi"
@@ -16751,14 +16746,6 @@ msgstr "Errors"
 #: src/pages/MyFeedback.tsx
 msgid "Lỗi / sự cố"
 msgstr "Bug / problem"
-
-#: src/components/ErrorPage.tsx
-msgid "Lỗi 403"
-msgstr "Error 403"
-
-#: src/components/ErrorPage.tsx
-msgid "Lỗi 404"
-msgstr "Error 404"
 
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -17203,10 +17190,6 @@ msgstr "Died"
 #: src/pages/InlawsConfirm.tsx
 msgid "mất {0}"
 msgstr "died {0}"
-
-#: src/components/ErrorPage.tsx
-msgid "Mất kết nối"
-msgstr "Connection lost"
 
 #: src/pages/Account.tsx
 #: src/pages/Login.tsx
