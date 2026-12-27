@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
@@ -140,7 +141,11 @@ export function FilterDrawer({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            // Điện thoại có nút Xong ở chân thì chỉ giữ X cho bàn phím và trình đọc màn hình; chân riêng hoặc không có chân thì X vẫn hiện.
+            className={cn(
+              "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring",
+              !noFooter && !footer && "max-lg:sr-only max-lg:focus:not-sr-only max-lg:focus:grid max-lg:focus:size-11",
+            )}
           >
             <IconX className="size-5" />
           </button>

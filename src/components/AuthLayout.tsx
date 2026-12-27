@@ -8,7 +8,8 @@ import { AuthPreferences } from "@/components/auth/AuthPreferences";
 import "@/components/auth/auth.css";
 
 interface Props {
-  title: string;
+  /** Bỏ trống khi tiêu đề nằm trong thẻ (trang lời mời). */
+  title?: string;
   subtitle?: string;
   children: ReactNode;
 }
@@ -24,7 +25,7 @@ export function AuthLayout({ title, subtitle, children }: Props) {
             <AppLogo size={64} />
             <span>{t`Dòng Họ Việt`}</span>
           </div>
-          <h1>{title}</h1>
+          {title && <h1>{title}</h1>}
           {subtitle && <p>{subtitle}</p>}
         </header>
         {children}

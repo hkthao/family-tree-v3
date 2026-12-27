@@ -31,7 +31,7 @@ export function StateCard({
       <h3 className="clan-name text-balance text-[19px] font-bold leading-[1.3] text-foreground [overflow-wrap:anywhere]">{title}</h3>
       {description && <p className="max-w-[440px] text-[15px] leading-[1.45]">{description}</p>}
       {actions && (
-        <div className="mt-1 flex w-full max-w-[360px] flex-wrap justify-center gap-2 [&>*]:min-h-11 [&>*]:min-w-[120px] [&>*]:flex-1 [&>*]:gap-[7px] [&>*]:rounded-full [&>*]:text-[15px] [&>*]:font-semibold">
+        <div className="mt-1 flex w-full max-w-[360px] flex-wrap justify-center gap-2 [&>*]:min-h-11 [&>*]:min-w-[120px] [&>*]:flex-auto [&>*]:gap-[7px] [&>*]:rounded-full [&>*]:text-[15px] [&>*]:font-semibold">
           {actions}
         </div>
       )}

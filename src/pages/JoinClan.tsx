@@ -2,7 +2,9 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { AuthLayout } from "@/components/AuthLayout";
 import {
+  IconAlertTriangle,
   IconHome,
   IconLogIn,
   IconUserPlus,
@@ -48,28 +50,32 @@ export default function JoinClan() {
   const next = `/join/${token}`;
   const peek = peekQ.data;
 
+  const invalid = !peekQ.isLoading && (!peek || !peek.valid);
+  const Icon = invalid ? IconAlertTriangle : IconUsers;
+
   return (
-    <div className="min-h-dvh bg-background grid place-items-center px-4 py-10">
-      <div className="w-full max-w-sm rounded-xl border bg-card p-6 shadow-sm space-y-5 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
-          <IconUsers className="h-7 w-7" />
+    <AuthLayout>
+      <div className="flex w-full flex-col items-center gap-4 rounded-3xl bg-card px-5 pb-[22px] pt-7 text-center">
+        <span
+          aria-hidden="true"
+          className={`grid size-[60px] place-items-center rounded-full ${
+            invalid ? "bg-[rgba(214,140,20,.2)] text-[#8A5200] dark:text-[#F0C060]" : "bg-primary/10 text-primary"
+          }`}
+        >
+          <Icon className="size-[30px]" />
         </span>
 
         {peekQ.isLoading && (
           <p className="text-muted-foreground">{t`Đang kiểm tra link mời…`}</p>
         )}
 
-        {!peekQ.isLoading && (!peek || !peek.valid) && (
-          <div className="space-y-3">
-            <h1 className="text-xl font-semibold">{t`Link mời không hợp lệ`}</h1>
+        {invalid && (
+          <>
+            <h1 className="font-serif text-2xl font-bold">{t`Link mời không hợp lệ`}</h1>
             <p className="text-muted-foreground">
               <Trans>
-                <Trans>
-                  <Trans>
-                    Link có thể đã hết hạn hoặc bị thu hồi. Hãy xin người trong
-                    họ gửi lại link mới.
-                  </Trans>
-                </Trans>
+                Link có thể đã hết hạn hoặc bị thu hồi. Hãy xin người trong
+                họ gửi lại link mới.
               </Trans>
             </p>
             <Button asChild variant="outline" className="w-full">
@@ -78,17 +84,17 @@ export default function JoinClan() {
                 {t`Về trang chủ`}
               </Link>
             </Button>
-          </div>
+          </>
         )}
 
         {peek && peek.valid && (
-          <div className="space-y-4">
+          <>
             <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">{t`Lời mời tham gia`}</p>
-              <h1 className="text-2xl font-semibold clan-name">
+              <p className="text-muted-foreground">{t`Lời mời tham gia`}</p>
+              <h1 className="clan-name font-serif text-2xl font-bold">
                 {peek.clan_name}
               </h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground">
                 Quyền: {ROLE_LABEL[peek.role ?? "viewer"] ?? t`Thành viên`}
               </p>
             </div>
@@ -112,8 +118,8 @@ export default function JoinClan() {
                 {joinM.isPending ? t`Đang tham gia…` : t`Tham gia dòng họ`}
               </Button>
             ) : (
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">
+              <div className="flex w-full flex-col gap-2.5">
+                <p className="text-muted-foreground">
                   {t`Đăng nhập hoặc tạo tài khoản để tham gia.`}
                 </p>
                 <Button asChild className="w-full">
@@ -130,9 +136,9 @@ export default function JoinClan() {
                 </Button>
               </div>
             )}
-          </div>
+          </>
         )}
       </div>
-    </div>
+    </AuthLayout>
   );
 }
