@@ -70,8 +70,14 @@ export function TodayHubCard({
   clanId,
   events,
   part,
+  canOpenEvents = true,
+  canOpenDay = true,
+  eventsStatus = "ready",
 }: {
   clanId: string;
+  canOpenEvents?: boolean;
+  canOpenDay?: boolean;
+  eventsStatus?: "ready" | "loading" | "error";
   /** Hai thẻ tách riêng: "events" (giỗ, sinh nhật, sự kiện) luôn đứng trước "almanac" (lịch ngày). */
   part: "events" | "almanac";
   /** Sự kiện 30 ngày tới (giỗ, sinh nhật, sự kiện tuỳ chỉnh, lễ tết), đã sắp theo ngày — trang cha tính sẵn. */
@@ -126,12 +132,12 @@ export function TodayHubCard({
   const tip =
     customs && customs.length ? customs[dayOfYear % customs.length] : null;
 
-  const calendarLink = (
+  const calendarLink = canOpenEvents && (
     <Link to={`/clans/${clanId}/events`} className="overview-row [&>.overview-row-icon]:mx-2">
       <OverviewRowContent icon={<IconCalendar />}>
-      {upcoming.length > MAX_EVENTS
-        ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện`
-        : t`Xem toàn bộ lịch`}
+        {upcoming.length > MAX_EVENTS
+          ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện`
+          : t`Xem toàn bộ lịch`}
       </OverviewRowContent>
     </Link>
   );
@@ -143,15 +149,24 @@ export function TodayHubCard({
           {upcoming.slice(0, MAX_EVENTS).map((e) => (
             <UpcomingCompactRow key={e.key} event={e} clanId={clanId} />
           ))}
-          <li>{calendarLink}</li>
+          {calendarLink && <li>{calendarLink}</li>}
         </DividedList>
       ) : (
         <>
-          <p className="px-3.5 py-2 text-sm text-muted-foreground">
-            {t`Không có sự kiện nào trong 30 ngày tới.`}
-          </p>
+          {eventsStatus === "ready" && (
+            <p className="px-3.5 py-2 text-sm text-muted-foreground">
+              {t`Không có sự kiện nào trong 30 ngày tới.`}
+            </p>
+          )}
           {calendarLink}
         </>
+      )}
+      {eventsStatus !== "ready" && (
+        <p role="status" className="px-3.5 py-2 text-sm text-muted-foreground">
+          {eventsStatus === "loading"
+            ? t`Đang tải thêm sự kiện…`
+            : t`Không tải được đầy đủ sự kiện.`}
+        </p>
       )}
     </>
   );
@@ -498,16 +513,18 @@ export function TodayHubCard({
           </div>
 
           {/* Lối vào trang lịch — mở đúng NGÀY ĐANG XEM trên lịch tháng. */}
-          <Link
-            to={`/clans/${clanId}/xem-ngay?date=${iso}`}
-            className="group flex items-center justify-between gap-2 border-t bg-muted/20 px-4 py-3 hover:bg-soft"
-          >
-            <span className="flex items-center gap-2 text-sm font-medium">
-              <IconSparkles className="h-4 w-4 text-primary" />
-              {t`Mở lịch & xem chi tiết ngày này`}
-            </span>
-            <IconArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          {canOpenDay && (
+            <Link
+              to={`/clans/${clanId}/xem-ngay?date=${iso}`}
+              className="group flex items-center justify-between gap-2 border-t bg-muted/20 px-4 py-3 hover:bg-soft"
+            >
+              <span className="flex items-center gap-2 text-sm font-medium">
+                <IconSparkles className="h-4 w-4 text-primary" />
+                {t`Mở lịch & xem chi tiết ngày này`}
+              </span>
+              <IconArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
         </>
       )}
     </section>

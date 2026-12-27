@@ -24,7 +24,7 @@ import {
 import { useHomePrefs } from "@/hooks/useHomePrefs";
 import { PodcastTodayCard } from "@/components/PodcastTodayCard";
 import { upcomingFestivals } from "@/lib/festivals";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import {
@@ -53,7 +53,7 @@ import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { PageHelpVideo } from "@/components/PageHelpVideo";
 import { OverviewRowContent } from "@/components/home/OverviewRow";
 import { OverviewGroup } from "@/components/home/OverviewGroup";
-import { LoadingState, Skeleton } from "@/components/LoadingState";
+import { Skeleton } from "@/components/LoadingState";
 import { StateCard } from "@/components/StateCard";
 import "./Dashboard.css";
 import { MapOverviewCard } from "@/components/MapOverviewCard";
@@ -77,6 +77,7 @@ import {
   isClanAdmin,
   useClanContext,
 } from "@/hooks/useClanContext";
+import { clanAccess } from "@/lib/clanHubs";
 import { cn } from "@/lib/utils";
 import { getClanContentCounts, getClanStats } from "@/lib/queries/clan-stats";
 import { getClansInlawLinks } from "@/lib/queries/clans";
@@ -121,6 +122,7 @@ export default function Dashboard() {
   // non-member visitors of a public clan — they shouldn't see the
   // progress tile anyway, and the 403s pollute the console.
   const isMember = effectiveRole(clan) !== null;
+  const { canEvents } = clanAccess(clan);
   const quick = useQuickEntries(clan, canEdit, isMember);
   const [searchParams, setSearchParams] = useSearchParams();
   const showWelcome = searchParams.get("welcome") === "1" && isMember;
@@ -130,7 +132,7 @@ export default function Dashboard() {
     setSearchParams(n, { replace: true });
   }
 
-  const { data: stats, isLoading } = useQuery({
+  const { data: stats } = useQuery({
     queryKey: queryKeys.clanStats(clan.id, userId),
     queryFn: () => getClanStats(clan.id),
     enabled: !!userId,
@@ -159,17 +161,19 @@ export default function Dashboard() {
   // RLS would return zero rows for them. Same pattern as /tree.
   const treeSource =
     effectiveRole(clan) === null ? "persons_public_safe" : "persons";
-  const { data: tree } = useQuery({
+  const { data: tree, isPending: treePending, isError: treeError, refetch: refetchTree } = useQuery({
     queryKey: queryKeys.treeData(clan.id, userId, treeSource),
     queryFn: () => getTreeData(clan.id, treeSource),
     enabled: !!userId,
   });
-  const { data: events } = useQuery({
+  const loadingTree = !!userId && !tree && treePending;
+  const eventsQuery = useQuery({
     queryKey: queryKeys.events(clan.id, userId),
     queryFn: () => listEvents(clan.id),
-    enabled: !!userId,
+    enabled: !!userId && canEvents,
   });
-  const { data: anniversaries } = useQuery({
+  const events = canEvents ? eventsQuery.data : undefined;
+  const anniversariesQuery = useQuery({
     queryKey: [
       ...queryKeys.anniversaries(clan.id, userId),
       treeSource,
@@ -177,6 +181,11 @@ export default function Dashboard() {
     queryFn: () => listAnniversaryCandidates(clan.id, undefined, treeSource),
     enabled: !!userId,
   });
+  const anniversaries = anniversariesQuery.data;
+  const eventsStatus =
+    (canEvents && eventsQuery.isError) || anniversariesQuery.isError ? "error"
+      : (canEvents && eventsQuery.isPending) || anniversariesQuery.isPending ? "loading"
+        : "ready";
   const { data: completion } = useQuery({
     queryKey: queryKeys.clanCompletion(clan.id, userId),
     queryFn: () => getClanCompletion(clan.id),
@@ -206,18 +215,17 @@ export default function Dashboard() {
   // Sự kiện 30 ngày tới cho thẻ "Hôm nay". Lễ tết ghép ở TẦNG HIỂN THỊ (không nằm trong computeUpcomingEvents —
   // hàm đó là nguồn cho cron gửi mail, mà không ai đăng ký nhận thư nhắc Trung Thu).
   const cardEvents: UpcomingEvent[] = useMemo(() => {
-    if (!tree || !events || !anniversaries) return [];
     const today = new Date();
     const a = computeUpcomingEvents({
       today,
       daysAhead: 30,
-      persons: tree.persons,
-      events,
+      persons: tree?.persons ?? [],
+      events: events ?? [],
     });
     const b = computeUpcomingAnniversaries({
       today,
       daysAhead: 30,
-      anniversaries,
+      anniversaries: anniversaries ?? [],
       generationOffset: clan.generation_offset,
     });
     const pad = (n: number) => String(n).padStart(2, "0");
@@ -276,13 +284,13 @@ export default function Dashboard() {
   });
   const overviewLunar = hasToday ? describeDay(hasSide ? selectedIso : todayIso)?.lunar : undefined;
   const sideDayEvents = useMemo(() => {
-    if (!hasSide || !hasToday || !tree || !events || !anniversaries) return undefined;
+    if (!hasSide || !hasToday || !tree) return undefined;
     return computeClanUpcoming({
       today: new Date(`${selectedIso}T12:00:00`),
       daysAhead: 0,
       persons: tree.persons,
-      events,
-      anniversaries,
+      events: events ?? [],
+      anniversaries: anniversaries ?? [],
       generationOffset: clan.generation_offset,
     }).filter((event) => event.date === selectedIso);
   }, [hasSide, hasToday, selectedIso, tree, events, anniversaries, clan.generation_offset]);
@@ -404,7 +412,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {clan.description && <ClanDescription text={clan.description} />}
+      {!loadingTree && clan.description && <ClanDescription text={clan.description} />}
 
       {/* Ô tìm người ở ĐẦU trang: tìm người là thao tác dùng nhiều thứ hai của app. */}
       {tree &&
@@ -424,9 +432,9 @@ export default function Dashboard() {
         )}
 
       {/* Ba việc hay dùng (gửi link, mời góp ảnh, mời thành viên) đứng đầu trang. */}
-      {shortcuts}
+      {!loadingTree && shortcuts}
 
-      {showWelcome && (
+      {!loadingTree && showWelcome && (
         <section
           aria-label={t`Chào mừng`}
           className="space-y-3 rounded-[18px] bg-card p-3.5"
@@ -468,111 +476,118 @@ export default function Dashboard() {
 
       {/* Tư liệu dòng họ đứng đầu, rồi Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
-        <>
-            <OverviewGroup title={t`Tư liệu dòng họ`} columns>
-              {show("stats") &&
-                (() => {
-                  const useStatsRpc = isMember && stats && stats.total_persons > 0;
-                  const counts = useStatsRpc
-                    ? {
-                        total: stats!.total_persons,
-                        maxGen: stats!.max_generation,
-                        males: stats!.males,
-                        females: stats!.females,
-                        living: stats!.living,
-                        deceased: stats!.deceased,
-                      }
-                    : {
-                        total: tree.persons.length,
-                        maxGen: tree.persons.reduce<number | null>(
-                          (m, p) =>
-                            p.generation == null
-                              ? m
-                              : m == null || p.generation > m
-                                ? p.generation
-                                : m,
-                          null,
-                        ),
-                        males: tree.persons.filter((p) => p.gender === "M").length,
-                        females: tree.persons.filter((p) => p.gender === "F")
-                          .length,
-                        living: tree.persons.filter((p) => p.is_living).length,
-                        deceased: tree.persons.filter((p) => !p.is_living).length,
-                      };
-                  return (
-                    <TrackedCard card="stats">
-                    <ClanStatsPanel
-                      counts={counts}
-                      persons={tree.persons}
-                      footer={
-                        isMember ? (
-                          <Link
-                            to={`/clans/${clan.id}/du-lieu?muc=thong-ke`}
-                            className={`${CARD_TEXT_ACTION} -mr-2`}
-                          >
-                            {t`Xem thống kê và kiểm tra dữ liệu`}
-                            <IconArrowRight className="h-4 w-4" />
-                          </Link>
-                        ) : undefined
-                      }
-                    >
-                      {isMember && contentCounts && (
-                        <ResourceTiles
-                          canEdit={canEdit}
-                          items={[
-                            {
-                              to: `/clans/${clan.id}/graves`,
-                              label: t`Mộ phần & tro cốt`,
-                              value: contentCounts.resting_places,
-                            },
-                            {
-                              to: `/clans/${clan.id}/heritage`,
-                              label: t`Di sản văn hoá`,
-                              value: contentCounts.heritage_items,
-                            },
-                            {
-                              to: `/clans/${clan.id}/memory-room`,
-                              label: t`Phòng ký ức`,
-                              value: contentCounts.memory_rooms,
-                            },
-                          ]}
-                        />
-                      )}
-                      {isMember && <GenealogyStatsTiles clanId={clan.id} />}
-                      {communityOn && community && (
-                        <div className="border-t pt-2">
-                          <StatRow
-                            to={`/clans/${clan.id}/dong-gop`}
-                            label={weekSummary(community)}
-                          />
-                        </div>
-                      )}
-                    </ClanStatsPanel>
-                    </TrackedCard>
-                  );
-                })()}
-              {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
-              {isMember && show("timeline") && (
-                <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
-              )}
-              {isMember &&
-                userId &&
-                show("photos") &&
-                isFeatureEnabled(clan.disabled_features, "mosaic") && (
-                  <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
-                )}
-            </OverviewGroup>
-          {showQuick && (
-            <TrackedCard card="quick">
-              <QuickActionsCard
-                clan={clan}
-                canEdit={canEdit}
-                isMember={isMember}
-                onCustomize={() => setCustomizeOpen(true)}
-              />
-            </TrackedCard>
+        <OverviewGroup title={t`Tư liệu dòng họ`} columns>
+          {show("stats") &&
+            (() => {
+              const useStatsRpc = isMember && stats && stats.total_persons > 0;
+              const counts = useStatsRpc
+                ? {
+                    total: stats!.total_persons,
+                    maxGen: stats!.max_generation,
+                    males: stats!.males,
+                    females: stats!.females,
+                    living: stats!.living,
+                    deceased: stats!.deceased,
+                  }
+                : {
+                    total: tree.persons.length,
+                    maxGen: tree.persons.reduce<number | null>(
+                      (m, p) =>
+                        p.generation == null
+                          ? m
+                          : m == null || p.generation > m
+                            ? p.generation
+                            : m,
+                      null,
+                    ),
+                    males: tree.persons.filter((p) => p.gender === "M").length,
+                    females: tree.persons.filter((p) => p.gender === "F")
+                      .length,
+                    living: tree.persons.filter((p) => p.is_living).length,
+                    deceased: tree.persons.filter((p) => !p.is_living).length,
+                  };
+              return (
+                <TrackedCard card="stats">
+                <ClanStatsPanel
+                  counts={counts}
+                  persons={tree.persons}
+                  footer={
+                    isMember ? (
+                      <Link
+                        to={`/clans/${clan.id}/du-lieu?muc=thong-ke`}
+                        className={`${CARD_TEXT_ACTION} -mr-2`}
+                      >
+                        {t`Xem thống kê và kiểm tra dữ liệu`}
+                        <IconArrowRight className="h-4 w-4" />
+                      </Link>
+                    ) : undefined
+                  }
+                >
+                  {isMember && contentCounts && (
+                    <ResourceTiles
+                      canEdit={canEdit}
+                      items={[
+                        {
+                          to: `/clans/${clan.id}/graves`,
+                          label: t`Mộ phần & tro cốt`,
+                          value: contentCounts.resting_places,
+                        },
+                        {
+                          to: `/clans/${clan.id}/heritage`,
+                          label: t`Di sản văn hoá`,
+                          value: contentCounts.heritage_items,
+                        },
+                        {
+                          to: `/clans/${clan.id}/memory-room`,
+                          label: t`Phòng ký ức`,
+                          value: contentCounts.memory_rooms,
+                        },
+                      ]}
+                    />
+                  )}
+                  {isMember && <GenealogyStatsTiles clanId={clan.id} />}
+                  {communityOn && community && (
+                    <div className="border-t pt-2">
+                      <StatRow
+                        to={`/clans/${clan.id}/dong-gop`}
+                        label={weekSummary(community)}
+                      />
+                    </div>
+                  )}
+                </ClanStatsPanel>
+                </TrackedCard>
+              );
+            })()}
+          {isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>}
+          {isMember && show("timeline") && (
+            <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
           )}
-        </>
+          {isMember &&
+            userId &&
+            show("photos") &&
+            isFeatureEnabled(clan.disabled_features, "mosaic") && (
+              <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
+            )}
+        </OverviewGroup>
+      )}
+      {showQuick && (
+        <TrackedCard card="quick">
+          <QuickActionsCard
+            clan={clan}
+            canEdit={canEdit}
+            isMember={isMember}
+            onCustomize={() => setCustomizeOpen(true)}
+          />
+        </TrackedCard>
+      )}
+      {loadingTree && <OverviewLoading />}
+      {!tree && treeError && (
+        <StateCard
+          role="alert"
+          tone="error"
+          title={t`Không tải được gia phả`}
+          actions={<Button type="button" onClick={() => void refetchTree()}>{t`Thử lại`}</Button>}
+        />
       )}
 
       {/* Thẻ "Hôm nay" — GỘP trang Hôm nay cũ, đặt ngay dưới phần tiêu đề, mô tả và gợi ý: lịch
@@ -581,7 +596,7 @@ export default function Dashboard() {
       <div className="overview-pair overview-pair--stretch">
         {tree && tree.persons.length > 0 && show("today") && (
           <TrackedCard card="today">
-            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" />
+            <TodayHubCard clanId={clan.id} events={cardEvents} part="events" canOpenEvents={canEvents} eventsStatus={eventsStatus} />
           </TrackedCard>
         )}
         {userId && isMember && tree && tree.persons.length > 0 && show("follow") && (
@@ -590,18 +605,6 @@ export default function Dashboard() {
           </TrackedCard>
         )}
       </div>
-      {isLoading && (
-        <div className="space-y-3">
-          <LoadingState label={t`Đang tải…`} className="min-h-11" />
-          {!tree && (
-            <div className="overview-pair">
-              <Skeleton className="h-36 rounded-[18px]" />
-              <Skeleton className="h-36 rounded-[18px]" />
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Empty-state check uses the tree query (which goes through the
           masked view for non-members of public clans) — `stats` runs
           as security_invoker so it'd return 0 for non-members even
@@ -673,7 +676,7 @@ export default function Dashboard() {
                     rowSubtitle
                     bodyClassName="px-3.5 pb-3"
                   >
-                    <TodayHubCard clanId={clan.id} events={cardEvents} part="almanac" />
+                    <TodayHubCard clanId={clan.id} events={cardEvents} part="almanac" canOpenDay={isMember} />
                   </SectionCard>
                 </TrackedCard>
               )}
@@ -685,8 +688,13 @@ export default function Dashboard() {
         </>
       ) : null}
 
-      {(!tree || tree.persons.length === 0) && linkedClans}
-      {(!tree || tree.persons.length === 0 || hasSide) && (
+      {!loadingTree && !hasSide && !tree?.persons.length && showQuick && (
+        <OverviewGroup title={t`Khác`}>
+          <CustomizeRow onOpen={() => setCustomizeOpen(true)} />
+        </OverviewGroup>
+      )}
+      {!loadingTree && (!tree || tree.persons.length === 0) && linkedClans}
+      {!loadingTree && (!tree || tree.persons.length === 0 || hasSide) && (
         <div className="overview-help"><PageHelpVideo size="text" /></div>
       )}
 
@@ -738,8 +746,8 @@ export default function Dashboard() {
                       onPrev={() => setDayOffset((offset) => offset - 1)}
                       onNext={() => setDayOffset((offset) => offset + 1)}
                       onToday={() => setDayOffset(0)}
-                      dayEvents={sideDayEvents}
-                      detailHref={`/clans/${clan.id}/xem-ngay?date=${selectedIso}`}
+                      dayEvents={eventsStatus === "ready" || !!sideDayEvents?.length ? sideDayEvents : undefined}
+                      detailHref={isMember ? `/clans/${clan.id}/xem-ngay?date=${selectedIso}` : undefined}
                     />
                   </TrackedCard>
                 </div>
@@ -782,7 +790,7 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
 
 // Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
-  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-2 py-1.5 text-center text-[13px] leading-tight transition-colors hover:bg-soft lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
+  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-soft lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;
@@ -937,22 +945,77 @@ function ResourceTiles({
  */
 function ClanDescription({ text }: { text: string }) {
   const [expanded, setExpanded] = useState(false);
+  const [overflow, setOverflow] = useState(false);
+  const preview = useRef<HTMLParagraphElement>(null);
+  const id = useId();
+  const typography = "text-[15px] leading-[1.45] text-muted-foreground whitespace-pre-line [overflow-wrap:anywhere]";
+
+  useLayoutEffect(() => {
+    const node = preview.current;
+    if (!node) return;
+    const measure = () => setOverflow(node.scrollHeight > node.clientHeight);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(node);
+    // A font change can alter wrapping without changing the clamped height.
+    document.fonts?.addEventListener("loadingdone", measure);
+    return () => {
+      observer?.disconnect();
+      document.fonts?.removeEventListener("loadingdone", measure);
+    };
+  }, [text]);
+
   return (
-    <div>
-      <p
-        className={`text-[15px] leading-[1.45] text-muted-foreground whitespace-pre-line [overflow-wrap:anywhere] ${
-          expanded ? "" : "line-clamp-3 sm:line-clamp-none"
-        }`}
-      >
+    <div className="relative">
+      <p ref={preview} aria-hidden="true" className={`pointer-events-none invisible absolute inset-x-0 top-0 line-clamp-3 ${typography}`}>
         {text}
       </p>
-      <button
-        type="button"
-        onClick={() => setExpanded((x) => !x)}
-        className="min-h-11 text-[15px] text-primary hover:underline sm:hidden"
-      >
-        {expanded ? t`Thu gọn` : t`Xem thêm`}
-      </button>
+      <p id={id} className={`${typography} ${expanded ? "" : "line-clamp-3 sm:line-clamp-none"}`}>{text}</p>
+      {overflow && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setExpanded((value) => !value)}
+          className="text-[15px] font-semibold text-primary hover:underline sm:hidden"
+        >
+          {expanded ? t`Thu gọn` : t`Xem thêm`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function OverviewLoading() {
+  return (
+    <div role="status" className="space-y-3">
+      <span className="sr-only">{t`Đang tải…`}</span>
+      <div aria-hidden="true" className="flex h-7 items-center justify-center">
+        <span className="size-6 rounded-full border-[3px] border-dotted border-muted-foreground/45 border-t-muted-foreground motion-safe:animate-spin" />
+      </div>
+      <Skeleton className="h-3.5 w-11/12 rounded-full" />
+      <Skeleton className="h-3.5 w-7/12 rounded-full" />
+      <Skeleton className="h-11 rounded-xl" />
+      <div aria-hidden="true" className="space-y-3.5 rounded-[18px] bg-card p-4">
+        <Skeleton className="h-[18px] w-28 rounded-lg" />
+        {[0, 1].map((row) => (
+          <div key={row} className="flex items-center gap-3">
+            <Skeleton className="size-11 shrink-0 rounded-full" />
+            <div className="w-3/5 space-y-2">
+              <Skeleton className="h-4 rounded-full" />
+              <Skeleton className="h-3 w-2/3 rounded-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div aria-hidden="true" className="space-y-3.5 rounded-[18px] bg-card p-4">
+        <Skeleton className="h-[18px] w-24 rounded-lg" />
+        <div className="grid grid-cols-3 gap-2">
+          <Skeleton className="h-20 rounded-2xl" />
+          <Skeleton className="h-20 rounded-2xl" />
+          <Skeleton className="h-20 rounded-2xl" />
+        </div>
+      </div>
     </div>
   );
 }

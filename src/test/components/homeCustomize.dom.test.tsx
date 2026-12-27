@@ -59,6 +59,22 @@ describe("tuỳ chỉnh trang chủ", () => {
     expect(result.current.prefs.pins).toBeNull();
   });
 
+  it("giữ ô ghim ở họ khác khi sắp xếp, bỏ hoặc thêm ô ở họ hiện tại", () => {
+    const { result } = renderHook(() => useHomePrefs());
+    act(() => result.current.setPins(["tree", "add-person", "people", "todo"]));
+    const drawer = open(catalog.slice(0, 3), true);
+    fireEvent.click(screen.getAllByLabelText("Chuyển xuống")[0]);
+    expect(result.current.prefs.pins).toEqual(["people", "add-person", "tree", "todo"]);
+
+    drawer.rerender(
+      <HomeCustomizeDrawer open onClose={() => {}} catalog={catalog}
+        shown={[catalog[1], catalog[0], catalog[2]]} pinned />,
+    );
+    fireEvent.click(screen.getByLabelText("Cây gia phả"));
+    fireEvent.click(screen.getByLabelText("Mộ phần"));
+    expect(result.current.prefs.pins).toEqual(["people", "add-person", "todo", "graves"]);
+  });
+
   it("chế độ tự động không hiện nút chuyển lên/xuống", () => {
     open(catalog.slice(0, 3), false);
     expect(screen.queryAllByLabelText("Chuyển xuống")).toHaveLength(0);

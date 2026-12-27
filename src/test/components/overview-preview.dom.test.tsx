@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, cleanup, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, cleanup, screen, within, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider, onlineManager } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { expect, it, vi } from "vitest";
@@ -7,12 +7,18 @@ import { ClanContextProvider } from "@/hooks/useClanContext";
 import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
 import { ToastProvider } from "@/components/Toast";
 import { queryKeys } from "@/lib/queries/keys";
+import { getTreeData } from "@/lib/queries/tree";
 import Dashboard from "@/pages/clan/Dashboard";
 
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 vi.mock("@/lib/queries/community", async (original) => ({
   ...await original<typeof import("@/lib/queries/community")>(),
   recordMemberVisit: async () => undefined,
+}));
+
+vi.mock("@/lib/queries/tree", async (original) => ({
+  ...await original<typeof import("@/lib/queries/tree")>(),
+  getTreeData: vi.fn(),
 }));
 
 const clan = {
@@ -104,18 +110,22 @@ it("keeps the invite action and uses the grouped side column on desktop", () => 
       expect(screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" })).toBeTruthy();
       fireEvent.keyDown(document, { key: "Escape" });
 
-      fireEvent.click(column.getByRole("button", { name: "Thu gọn cột phụ" }));
+      const close = column.getByRole("button", { name: "Thu gọn cột phụ" });
+      close.focus();
+      fireEvent.click(close);
       const rail = screen.getByRole("button", { name: /^Mở cột phụ/ });
+      expect(rail).toHaveFocus();
       expect(rail.getAttribute("data-home-side")).toBe("closed");
       expect(rail.getAttribute("data-overview-side")).toBe("closed");
       expect(localStorage.getItem("home:side-closed")).toBe("1");
       fireEvent.click(rail);
       expect(screen.getByRole("complementary", { name: "Dành cho bạn" })).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Thu gọn cột phụ" })).toHaveFocus();
       expect(localStorage.getItem("home:side-closed")).toBe("0");
     } else {
       expect(screen.queryByRole("complementary", { name: "Dành cho bạn" })).toBeNull();
     }
-    if (name === "mobile") {
+    if (name === "mobile" || name === "empty") {
       fireEvent.click(screen.getByRole("button", { name: "Tuỳ chỉnh trang chủ" }));
       expect(screen.getByRole("dialog", { name: "Tuỳ chỉnh trang chủ" })).toBeTruthy();
     }
@@ -125,4 +135,46 @@ it("keeps the invite action and uses the grouped side column on desktop", () => 
   }
   onlineManager.setOnline(true);
   vi.unstubAllGlobals();
+});
+
+
+it("keeps loading after stats arrive and retries a failed tree query", async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+  const getTree = vi.mocked(getTreeData);
+  let rejectTree!: (error: Error) => void;
+  getTree
+    .mockImplementationOnce(() => new Promise((_, reject) => { rejectTree = reject; }))
+    .mockResolvedValueOnce({ persons: [], families: [] });
+  client.setQueryData(queryKeys.clanStats("c1", "u1"), { total_persons: 0 });
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false, addEventListener() {}, removeEventListener() {},
+  }));
+  try {
+    render(
+      <MemoryRouter>
+        <QueryClientProvider client={client}>
+          <ConfirmDialogProvider><ToastProvider>
+            <ClanContextProvider value={{ clan: clan as any }}>
+              <Dashboard />
+            </ClanContextProvider>
+          </ToastProvider></ConfirmDialogProvider>
+        </QueryClientProvider>
+      </MemoryRouter>,
+    );
+    await waitFor(() => expect(getTree).toHaveBeenCalledTimes(1));
+    expect(screen.getByText("Đang tải…")).toBeInTheDocument();
+    expect(screen.getByText("Thao tác nhanh")).toBeInTheDocument();
+    expect(screen.queryByText("Chưa có ai trong dòng họ")).toBeNull();
+
+    act(() => rejectTree(new Error("tree request failed")));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không tải được gia phả");
+    expect(screen.queryByText("Đang tải…")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
+    expect(await screen.findByText("Chưa có ai trong dòng họ")).toBeInTheDocument();
+    expect(getTree).toHaveBeenCalledTimes(2);
+  } finally {
+    cleanup();
+    client.clear();
+    vi.unstubAllGlobals();
+  }
 });

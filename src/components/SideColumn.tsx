@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
 
@@ -57,12 +57,26 @@ export function SideColumn({
   overview?: boolean;
   children: ReactNode;
 }) {
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  const handleToggle = () => {
+    restoreFocus.current = document.activeElement === toggleRef.current;
+    onToggle();
+  };
+  useLayoutEffect(() => {
+    if (restoreFocus.current) {
+      toggleRef.current?.focus();
+      restoreFocus.current = false;
+    }
+  }, [closed]);
+
   if (closed) {
     return (
       <div className={`${POSITION} flex-col ${overview ? "items-start" : "items-center"} py-2`}>
         <button
           type="button"
-          onClick={onToggle}
+          ref={toggleRef}
+          onClick={handleToggle}
           data-home-side="closed"
           data-overview-side={overview ? "closed" : undefined}
           aria-label={openLabel}
@@ -89,7 +103,8 @@ export function SideColumn({
           <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
           <button
             type="button"
-            onClick={onToggle}
+            ref={toggleRef}
+            onClick={handleToggle}
             aria-label={closeLabel}
             className="inline-flex size-11 items-center justify-center rounded-full bg-card hover:bg-soft"
           >

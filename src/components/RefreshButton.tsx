@@ -62,6 +62,7 @@ export function RefreshButton({
   if (block) {
     return (
       <Button
+        type="button"
         variant="outline"
         className={cn("w-full justify-start text-left", className)}
         onClick={async () => setFlash(await refresh())}
@@ -84,6 +85,7 @@ export function RefreshButton({
   if (compact) {
     return (
       <Button
+        type="button"
         variant="outline"
         size="icon-sm"
         className={className}
@@ -108,6 +110,7 @@ export function RefreshButton({
         {flashedStatus}
       </span>
       <Button
+        type="button"
         variant="outline"
         size="sm"
         onClick={async () => {

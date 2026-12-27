@@ -9638,6 +9638,10 @@ msgstr "Đang tải lịch sử…"
 msgid "Đang tải lựa chọn công khai…"
 msgstr "Đang tải lựa chọn công khai…"
 
+#: src/components/TodayHubCard.tsx
+msgid "Đang tải thêm sự kiện…"
+msgstr "Đang tải thêm sự kiện…"
+
 #: src/components/Pagination.tsx
 msgid "đang tải…"
 msgstr "đang tải…"
@@ -14415,6 +14419,7 @@ msgstr "Kết quả từng câu"
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Khác"
@@ -15405,6 +15410,10 @@ msgstr "Không tải được danh sách hình nền."
 msgid "Không tải được danh sách:"
 msgstr "Không tải được danh sách:"
 
+#: src/components/TodayHubCard.tsx
+msgid "Không tải được đầy đủ sự kiện."
+msgstr "Không tải được đầy đủ sự kiện."
+
 #: src/components/ClanSwitcher.tsx
 msgid "Không tải được dòng họ công khai."
 msgstr "Không tải được dòng họ công khai."
@@ -15420,6 +15429,10 @@ msgstr "Không tải được dữ liệu"
 #: src/pages/clan/BacThang.tsx
 msgid "Không tải được dữ liệu."
 msgstr "Không tải được dữ liệu."
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Không tải được gia phả"
+msgstr "Không tải được gia phả"
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Không tải được lời khai hậu duệ."
@@ -24337,6 +24350,7 @@ msgstr "Thu hồi link này?"
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"

@@ -409,5 +409,5 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 }
 
 @media (max-width: 639px) {
-  .overview-community-actions > * { flex: 1 1 0; }
+  .overview-community-actions { justify-content: flex-start; }
 }

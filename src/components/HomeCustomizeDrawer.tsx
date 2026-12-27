@@ -66,22 +66,26 @@ export function HomeCustomizeDrawer({
   /** Người dùng đã ghim (khác chế độ tự động). */
   pinned: boolean;
 }) {
-  const { show, setPins, toggleHidden, reset } = useHomePrefs();
+  const { prefs, show, setPins, toggleHidden, reset } = useHomePrefs();
   const max = MAX_QUICK - 1; // chừa ô "Tất cả tính năng"
   const keys = shown.map((e) => e.key);
+  const allPins = prefs.pins ?? keys;
   const rest = catalog.filter((e) => !keys.includes(e.key));
 
   const toggle = (key: string) => {
-    if (keys.includes(key)) setPins(keys.filter((k) => k !== key));
-    else if (keys.length < max) setPins([...keys, key]);
+    if (keys.includes(key)) setPins(allPins.filter((k) => k !== key));
+    else if (keys.length < max && !allPins.includes(key)) {
+      // Danh sách ghim dùng chung các họ, không quá `max`: hết chỗ thì bỏ một ô đang bị ẩn theo quyền ở họ này.
+      const hidden = allPins.filter((k) => !keys.includes(k));
+      const kept = new Set(hidden.slice(0, max - keys.length - 1));
+      setPins([...allPins.filter((k) => keys.includes(k) || kept.has(k)), key]);
+    }
   };
   const move = (key: string, dir: -1 | 1) => {
     const i = keys.indexOf(key);
     const j = i + dir;
     if (i < 0 || j < 0 || j >= keys.length) return;
-    const next = [...keys];
-    [next[i], next[j]] = [next[j], next[i]];
-    setPins(next);
+    setPins(allPins.map((pin) => pin === keys[i] ? keys[j] : pin === keys[j] ? keys[i] : pin));
   };
 
   return (

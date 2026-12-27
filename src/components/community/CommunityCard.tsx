@@ -82,7 +82,7 @@ export function CommunityCard({
       footer={
         <div className="overview-community-actions">
           {inviteAction}
-          <Button asChild variant="outline" className="min-h-11 whitespace-nowrap px-3">
+          <Button asChild variant="outline" className="min-h-11 whitespace-nowrap px-7 sm:px-3">
             <Link to={`/clans/${clanId}/dong-gop`} title={t`Xem tất cả đóng góp →`}>
               <IconBook className="size-4" />
               {t`Xem ảnh`}

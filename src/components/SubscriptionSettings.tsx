@@ -106,8 +106,8 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         target_id: null,
         channels,
         event_types: types,
-        lead_days: leadDays.length > 0 ? leadDays.sort((a, b) => b - a) : [0],
-        is_enabled: true,
+        lead_days: leadDays.length > 0 ? [...leadDays].sort((a, b) => b - a) : [0],
+        is_enabled: current?.is_enabled ?? true,
       });
     },
     onSuccess: () => {
@@ -125,11 +125,12 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
       if (!current) throw new Error("no subscription");
       return setSubscriptionEnabled(current.id, enabled);
     },
-    onSuccess: (_data, enabled) => {
-      qc.invalidateQueries({
+    onSuccess: async (_data, enabled) => {
+      toast.success(enabled ? t`Đã bật theo dõi` : t`Đã tạm tắt theo dõi`);
+      // Chờ tải lại xong mới mở nút Lưu, kẻo lưu đè bằng trạng thái bật / tắt cũ.
+      await qc.invalidateQueries({
         queryKey: queryKeys.subscriptions(clanId, userId),
       });
-      toast.success(enabled ? t`Đã bật theo dõi` : t`Đã tạm tắt theo dõi`);
     },
     onError: (e) =>
       toast.error(t`Không cập nhật được`, {
@@ -164,7 +165,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         type="button"
         variant={isHome ? "link" : "outline"}
         className={isHome ? `${CARD_TEXT_ACTION} font-normal` : undefined}
-        disabled={toggleM.isPending}
+        disabled={toggleM.isPending || saveM.isPending}
         onClick={() => toggleM.mutate(!current.is_enabled)}
       >
         {current.is_enabled ? (
@@ -319,7 +320,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
       type="button"
       variant={isHome ? "link" : "default"}
       className={isHome ? `${CARD_TEXT_ACTION} -mr-2 font-normal` : undefined}
-      disabled={!hasValid || saveM.isPending}
+      disabled={!hasValid || saveM.isPending || toggleM.isPending}
       onClick={() => saveM.mutate()}
     >
       {!isHome && <IconCheck className="h-4 w-4 mr-1.5" />}

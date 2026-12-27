@@ -300,7 +300,7 @@ export function SideDayCard({ iso, todayIso, onPrev, onNext, onToday, dayEvents,
   onNext: () => void;
   onToday: () => void;
   dayEvents?: UpcomingEvent[];
-  detailHref: string;
+  detailHref?: string;
 }) {
   const info = describeDay(iso);
   if (!info) return null;
@@ -331,11 +331,13 @@ export function SideDayCard({ iso, todayIso, onPrev, onNext, onToday, dayEvents,
         )}
       </div>
       <DayEvents events={dayEvents} sideColumn />
-      <div>
-        <Link to={detailHref} className={SIDE_COLUMN_LINK}>
-          <SideColumnRowContent icon={<IconCalendar />}>{t`Xem chi tiết ngày`}</SideColumnRowContent>
-        </Link>
-      </div>
+      {detailHref && (
+        <div>
+          <Link to={detailHref} className={SIDE_COLUMN_LINK}>
+            <SideColumnRowContent icon={<IconCalendar />}>{t`Xem chi tiết ngày`}</SideColumnRowContent>
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

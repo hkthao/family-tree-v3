@@ -9638,6 +9638,10 @@ msgstr "Loading history…"
 msgid "Đang tải lựa chọn công khai…"
 msgstr "Loading publishing choices…"
 
+#: src/components/TodayHubCard.tsx
+msgid "Đang tải thêm sự kiện…"
+msgstr "Loading more events…"
+
 #: src/components/Pagination.tsx
 msgid "đang tải…"
 msgstr "loading…"
@@ -14415,6 +14419,7 @@ msgstr ""
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/Contact.tsx
 #: src/pages/MyFeedback.tsx
 msgid "Khác"
@@ -15405,6 +15410,10 @@ msgstr ""
 msgid "Không tải được danh sách:"
 msgstr "Could not load the list:"
 
+#: src/components/TodayHubCard.tsx
+msgid "Không tải được đầy đủ sự kiện."
+msgstr "Some events could not be loaded."
+
 #: src/components/ClanSwitcher.tsx
 msgid "Không tải được dòng họ công khai."
 msgstr ""
@@ -15420,6 +15429,10 @@ msgstr "Could not load the data"
 #: src/pages/clan/BacThang.tsx
 msgid "Không tải được dữ liệu."
 msgstr "Could not load the data."
+
+#: src/pages/clan/Dashboard.tsx
+msgid "Không tải được gia phả"
+msgstr "Could not load the family tree"
 
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Không tải được lời khai hậu duệ."
@@ -24337,6 +24350,7 @@ msgstr "Revoke this link?"
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
+#: src/pages/clan/Dashboard.tsx
 #: src/pages/JoinClan.tsx
 #: src/pages/KhoeCard.tsx
 msgid "Thử lại"
