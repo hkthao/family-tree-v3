@@ -19,9 +19,9 @@
   max-height: 388px;
 }
 
+/* Không dùng filter: drop-shadow ở đây — hàng trăm thẻ SVG phải dựng lại bóng mỗi lần kéo / zoom, cây treo. */
 .tree-card-surface {
   --tree-card-outline: rgb(60 40 20 / 14%);
-  filter: drop-shadow(0 1px 1px rgb(44 26 17 / 12%)) drop-shadow(0 6px 8px rgb(44 26 17 / 9%));
 }
 
 @media (min-width: 640px) {
