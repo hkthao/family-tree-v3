@@ -103,7 +103,7 @@ export default function PodcastPage() {
         (!needle || unaccent(ep.title).includes(needle)),
     );
   }, [episodes, search, visibility]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const status = statusQ.data;
   const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null;

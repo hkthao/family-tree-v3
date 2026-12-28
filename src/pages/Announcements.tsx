@@ -109,7 +109,7 @@ export default function Announcements() {
         (!q || unaccent(`${r.title} ${r.body}`).toLowerCase().includes(q)),
     );
   }, [rows, search, levelFilter, unreadOnly, reads]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
   const filtering = !!search.trim() || !!levelFilter || unreadOnly;
 
   const tabs = announcementGuideTabs();

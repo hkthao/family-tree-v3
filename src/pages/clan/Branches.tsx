@@ -133,7 +133,7 @@ export default function Branches() {
         )
       : rows;
   }, [branches, search, sort, nameById, countByBranch]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const delM = useMutation({
     mutationFn: (id: string) => deleteBranch(id),

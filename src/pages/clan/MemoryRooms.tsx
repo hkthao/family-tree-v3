@@ -105,7 +105,7 @@ export default function MemoryRooms() {
         : a.name.localeCompare(b.name, "vi"),
     );
   }, [rooms, search, sort]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () =>
     qc.invalidateQueries({ queryKey: ["memory-rooms", clan.id] });

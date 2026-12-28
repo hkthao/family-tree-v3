@@ -67,7 +67,7 @@ export function ClansTab() {
         (!visibility || c.visibility === visibility) && (!needle || unaccent(c.name).includes(needle)),
     );
   }, [clans, q, visibility]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
   const pageIds = paging.paged.map((c) => c.id);
   const { data: managers } = useQuery({
     queryKey: [...queryKeys.adminClans(), "managers", pageIds],

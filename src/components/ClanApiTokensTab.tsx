@@ -57,7 +57,7 @@ export function ClanApiTokensTab({ clanId }: { clanId: string }) {
         (!needle || unaccent(`${r.name} ${r.user_name}`).includes(needle)),
     );
   }, [listQ.data, search, status]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
   const open = (listQ.data ?? []).find((r) => r.id === openId) ?? null;
 
   if (listQ.error) return <ErrorState error={listQ.error} />;

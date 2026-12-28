@@ -98,7 +98,7 @@ export default function QrExport() {
   }, [rows, nameQ]);
 
   // Phân trang ở máy (như Danh bạ): ô đầu danh sách chọn cả TRANG, link "Chọn cả N" chọn mọi kết quả.
-  const paging = useClientPaging(shown ?? [], 20);
+  const paging = useClientPaging(shown ?? []);
   const allSelectedOnPage = useMemo(() => {
     if (paging.paged.length === 0) return false;
     return paging.paged.every((r) => selected.has(r.id));

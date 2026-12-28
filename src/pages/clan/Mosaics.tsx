@@ -100,7 +100,7 @@ export default function Mosaics() {
           .includes(q),
     );
   }, [data, search]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   return (
     <div className="space-y-3">

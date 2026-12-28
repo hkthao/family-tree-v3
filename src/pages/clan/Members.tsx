@@ -153,7 +153,7 @@ export default function Members() {
             .includes(q)),
     );
   }, [members, memberSearch, roleFilter]);
-  const paging = useClientPaging(filteredMembers, 20);
+  const paging = useClientPaging(filteredMembers);
 
   if (!clanId) return null;
   // Treat platform admin as clan admin everywhere.

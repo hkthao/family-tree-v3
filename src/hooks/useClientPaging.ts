@@ -11,7 +11,7 @@ export const LIST_PAGE_SIZE_OPTIONS = [10, 20, 50] as const;
  * Đổi tìm kiếm / bộ lọc (cũng nằm trên URL) thì gọi `patchAndResetPage({ q: "…" })` để ghi
  * bộ lọc và về trang đầu trong MỘT lần cập nhật URL — hai setter liền nhau sẽ ghi đè nhau.
  */
-export function useClientPaging<T>(items: T[], defaultSize = 20) {
+export function useClientPaging<T>(items: T[], defaultSize = 10) {
   const [pageRaw, setPageRaw] = useUrlState("trang", "");
   const patch = useUrlPatch();
   const [pageSize, setPageSizeState] = useState(defaultSize);

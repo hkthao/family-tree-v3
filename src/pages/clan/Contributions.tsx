@@ -129,7 +129,7 @@ export default function Contributions() {
           .includes(q),
     );
   }, [rows, search]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   if (!canEdit) {
     return <Navigate to={`/clans/${clan.id}`} replace />;

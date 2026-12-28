@@ -94,7 +94,7 @@ export default function RestingPlaces() {
     setPage,
     setPageSize,
     patchAndResetPage,
-  } = useClientPaging(places ?? [], 20);
+  } = useClientPaging(places ?? []);
 
   return (
     <div className="space-y-3">

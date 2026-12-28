@@ -78,7 +78,7 @@ export function UsersTab({ callerId }: { callerId: string }) {
       );
     });
   }, [profiles, q, status]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () => qc.invalidateQueries({ queryKey: queryKeys.adminProfiles() });
 

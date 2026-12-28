@@ -119,7 +119,7 @@ export function AnnouncementsAdminTab() {
         (!needle || unaccent(`${r.title} ${r.body}`).includes(needle)),
     );
   }, [listQ.data, search, statusFilter]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: queryKeys.adminAnnouncements() });

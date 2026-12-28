@@ -120,7 +120,7 @@ export default function HonorBook() {
             .includes(q)),
     );
   }, [entries, search, catFilter]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () =>
     qc.invalidateQueries({ queryKey: ["honor", clan.id] });

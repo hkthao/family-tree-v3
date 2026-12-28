@@ -130,7 +130,7 @@ export function ThemesAdminTab() {
           : b.priority - a.priority || a.slug.localeCompare(b.slug),
     );
   }, [rows, search, statusFilter, sort]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const open =
     panel && (panel.mode === "view" || panel.mode === "edit")

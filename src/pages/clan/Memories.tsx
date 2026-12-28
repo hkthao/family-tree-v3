@@ -182,7 +182,7 @@ export default function Memories() {
             .includes(q)),
     );
   }, [rows, status, kind, source, search]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
   const pendingCount = (rows ?? []).filter(
     (m) => m.status === "pending",
   ).length;

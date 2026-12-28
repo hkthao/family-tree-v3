@@ -98,7 +98,7 @@ export default function Heritage() {
     setPage,
     setPageSize,
     patchAndResetPage,
-  } = useClientPaging(items ?? [], 20);
+  } = useClientPaging(items ?? []);
 
   return (
     <div className="space-y-3">

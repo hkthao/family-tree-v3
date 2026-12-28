@@ -131,7 +131,7 @@ export function FeedbackTab() {
       ).includes(needle);
     });
   }, [data, q, statusFilter]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const counts = useMemo(() => {
     const c: Record<FeedbackStatus, number> = { new: 0, seen: 0, resolved: 0, spam: 0 };

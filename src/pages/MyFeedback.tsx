@@ -139,7 +139,7 @@ export default function MyFeedback() {
       );
     });
   }, [data, search, status, category]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["my-feedback"] });
 

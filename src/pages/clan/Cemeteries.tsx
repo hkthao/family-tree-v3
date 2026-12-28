@@ -86,7 +86,7 @@ export default function Cemeteries() {
         .includes(q),
     );
   }, [cemeteries, search]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const deleteM = useMutation({
     mutationFn: (id: string) => deleteCemetery(id),

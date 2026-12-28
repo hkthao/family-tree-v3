@@ -111,7 +111,7 @@ export default function ClanFund() {
             .includes(q)),
     );
   }, [txs, search, dirFilter, fundFilter]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   const invalidate = () =>
     qc.invalidateQueries({ queryKey: ["clan-fund", clan.id] });

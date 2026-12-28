@@ -125,7 +125,7 @@ export default function TimelineList() {
         Number(!!a.personId) - Number(!!b.personId) || b.count - a.count,
     );
   }, [items, query, sort]);
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
 
   // Người chưa có dòng thời gian riêng → có thể tạo.
   const withTimeline = useMemo(
