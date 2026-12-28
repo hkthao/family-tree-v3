@@ -166,6 +166,7 @@ export function ClanLayout() {
       to: `/clans/${clanId}/menu`,
       label: t`Tính năng`,
       icon: <IconGrid className="h-5 w-5" />,
+      activePaths: [`/clans/${clanId}/thiep`],
     },
   ];
 

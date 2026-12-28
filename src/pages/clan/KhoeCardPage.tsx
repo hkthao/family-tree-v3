@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { InviteCardEditor } from "@/components/community/InviteCardDialog";
-import { getOrCreateGeneralInviteUrl } from "@/components/community/inviteLink";
-import { IconArrowLeft, IconSparkles } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { getOrCreateGeneralInviteUrl } from "@/components/community/inviteLink";
+import { IconSparkles, IconArrowLeft } from "@/components/icons";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
@@ -81,21 +81,7 @@ export default function KhoeCardPage() {
   ) : null;
 
   return (
-    <div className="space-y-4">
-      <div>
-        <Button asChild variant="ghost" size="sm" className="-ml-2">
-          <Link to={`/clans/${clan.id}/thiep`}>
-            <IconArrowLeft className="mr-1.5 h-4 w-4" />
-            {t`Danh sách thiệp`}
-          </Link>
-        </Button>
-        <PageHeader
-          icon={<IconSparkles className="h-7 w-7" />}
-          title={t`Tạo thiệp chia sẻ`}
-          description={t`Chọn kiểu, chỉnh nội dung; thiệp xem trước cập nhật ngay. Chia sẻ lên Zalo, Facebook để giới thiệu gia phả hoặc mời người thân góp.`}
-        />
-      </div>
-
+    <div>
       {mode === "share" && (
         <KhoeCardEditor
           clanId={clan.id}
@@ -103,7 +89,16 @@ export default function KhoeCardPage() {
           seed={seed}
           members={members}
           typeSlot={typeSlot}
+          backTo={`/clans/${clan.id}/thiep`}
         />
+      )}
+      {mode === "invite" && isMember && (
+        <div className="mb-3 flex items-center gap-3">
+          <Button asChild variant="ghost" size="icon-sm" aria-label={t`Quay lại danh sách`}>
+            <Link to={`/clans/${clan.id}/thiep`}><IconArrowLeft className="h-5 w-5" /></Link>
+          </Button>
+          <h1 className="text-2xl font-bold">{t`Mời người thân góp thông tin`}</h1>
+        </div>
       )}
       {mode === "invite" &&
         isMember &&

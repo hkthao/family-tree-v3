@@ -1,9 +1,11 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import type { MouseEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { IconArrowLeft, IconArrowRight } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconEye, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 import { t } from "@lingui/core/macro";
 
@@ -61,6 +63,8 @@ export function CardDesignerShell({
   lastActions,
   children,
   offscreen,
+  title,
+  backTo,
 }: {
   steps: string[];
   step: number;
@@ -72,25 +76,23 @@ export function CardDesignerShell({
   children: ReactNode;
   /** Node ẩn ngoài màn hình (bản đủ cỡ để xuất ảnh…). */
   offscreen?: ReactNode;
+  title?: string;
+  backTo?: string;
 }) {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const panelRef = useRef<HTMLDivElement>(null);
-  const chipsRef = useRef<HTMLOListElement>(null);
   const first = useRef(true);
   const last = steps.length - 1;
-
-  // Mọi lúc đổi bước (kể cả lần đầu, vd mở ở bước 2 khi sửa thiệp) cuộn chấm bước đang chọn vào giữa hàng chip.
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+  const openPreview = (e: MouseEvent<HTMLElement>) => {
+    opener.current = e.currentTarget;
+    setPreviewOpen(true);
+  };
   useEffect(() => {
-    const el = chipsRef.current?.querySelector<HTMLElement>(
-      `[data-step="${step}"]`,
-    );
-    const box = chipsRef.current;
-    if (el && box)
-      box.scrollTo?.({
-        left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2,
-        behavior: "smooth",
-      });
-  }, [step]);
+    // Đóng xem trước thì trả tiêu điểm về nút đã mở.
+    if (!previewOpen) opener.current?.focus({ preventScroll: true });
+  }, [previewOpen]);
 
   useEffect(() => {
     // Đổi bước: cuộn tới đầu thẻ điều khiển (chừa chỗ thanh thiệp dính ở điện thoại) để nội dung mới không nằm khuất.
@@ -102,52 +104,56 @@ export function CardDesignerShell({
   }, [step]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-8">
+    <div className="space-y-3">
+    {title && <div className="flex items-center gap-3">
+      {backTo && <Button asChild variant="ghost" size="icon-sm" aria-label={t`Quay lại danh sách`}><Link to={backTo}><IconArrowLeft className="h-5 w-5" /></Link></Button>}
+      <h1 className="text-2xl font-bold">{title}</h1>
+    </div>}
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:gap-5">
       <div
         className={cn(
           desktop
             ? "flex justify-center lg:sticky lg:top-20 lg:items-start lg:self-start"
-            : "sticky top-[64px] z-20 -mx-3 flex items-center gap-3 border-b bg-background/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4",
+            : "flex items-center gap-3 bg-transparent py-1",
         )}
       >
-        {renderPreview(
-          desktop ? DESIGNER_PREVIEW_W.desktop : DESIGNER_PREVIEW_W.mobile,
-        )}
+        <button type="button" onClick={openPreview} aria-label={t`Xem trước thiệp`} className="relative cursor-zoom-in rounded-lg focus-visible:outline-none">
+          {renderPreview(desktop ? DESIGNER_PREVIEW_W.desktop : 96)}
+          {!desktop && <span className="absolute bottom-1 right-1 grid size-7 place-items-center rounded-full bg-black/70 text-white"><IconEye className="size-4" /></span>}
+        </button>
         {!desktop && mobileNote && (
-          <div className="min-w-0 flex-1 space-y-2">{mobileNote}</div>
+          <div className="min-w-0 flex-1 space-y-2">{mobileNote}<Button type="button" variant="outline" size="sm" className="whitespace-nowrap" onClick={openPreview}><IconEye className="size-4" />{t`Xem trước`}</Button></div>
         )}
       </div>
 
       <div
         ref={panelRef}
-        className="flex min-w-0 scroll-mt-60 flex-col gap-4 rounded-lg border bg-card p-4 lg:scroll-mt-24"
+        className="flex min-w-0 flex-col gap-3 rounded-2xl border bg-card p-3 lg:p-4"
       >
-        {/* Chấm bước: rộng cố định, cuộn ngang được; bước đang chọn tự cuộn vào giữa khung. */}
+        {/* Chia đều chiều rộng để mọi bước và nhãn cùng hiện trên màn nhỏ. */}
         <ol
-          ref={chipsRef}
-          className="-mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="grid w-full min-w-0 items-start pb-1"
+          style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
           aria-label={t`Các bước`}
         >
           {steps.map((label, i) => (
-            <li key={label} className="shrink-0">
+            <li key={label} className="relative min-w-0">
+              {i < steps.length - 1 && <span aria-hidden="true" className={cn("absolute left-[calc(50%+26px)] top-[17px] h-0.5 w-[calc(100%-52px)] rounded-full", i < step ? "bg-primary" : "bg-border")} />}
               <button
                 type="button"
                 data-step={i}
+                aria-label={`${i + 1} ${label}`}
                 aria-current={i === step ? "step" : undefined}
                 onClick={() => onStep(i)}
                 className={cn(
-                  "inline-flex min-h-9 w-36 items-center gap-1.5 rounded-full border px-3 text-sm",
-                  i === step
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : i < step
-                      ? "border-primary/50 text-foreground"
-                      : "text-muted-foreground hover:border-primary",
+                  "relative z-[1] flex min-h-14 w-full min-w-0 flex-col items-center justify-start gap-1 px-0.5 text-center text-xs leading-tight",
+                  i === step ? "font-semibold text-primary" : i < step ? "text-foreground" : "text-muted-foreground",
                 )}
               >
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-background/20 text-xs font-semibold">
-                  {i + 1}
+                <span className={cn("grid size-9 shrink-0 place-items-center rounded-full border-2 bg-background text-base font-semibold", i === step ? "border-primary bg-primary text-primary-foreground" : i < step ? "border-primary bg-primary/15 text-primary" : "border-current")}>
+                  {i < step ? "✓" : i + 1}
                 </span>
-                <span className="min-w-0 truncate">{label}</span>
+                <span className="block max-w-full truncate text-[11px] sm:text-xs">{label}</span>
               </button>
             </li>
           ))}
@@ -182,7 +188,16 @@ export function CardDesignerShell({
         </div>
       </div>
 
+      {previewOpen && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#14100ef2] p-4" role="dialog" aria-modal="true" aria-label={t`Xem trước thiệp`} onKeyDown={(e) => {
+        // Hộp chỉ có một nút: Esc đóng, Tab giữ tiêu điểm tại chỗ.
+        if (e.key === "Tab") e.preventDefault();
+        if (e.key === "Escape") setPreviewOpen(false);
+      }}>
+        <Button type="button" variant="secondary" className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap bg-white/20 text-white hover:bg-white/30" autoFocus onClick={() => setPreviewOpen(false)}><IconX className="size-4" />{t`Đóng xem trước`}</Button>
+        <div className="w-[min(328px,100%)]">{renderPreview(328)}</div>
+      </div>}
       {offscreen}
+    </div>
     </div>
   );
 }

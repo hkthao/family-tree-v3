@@ -7,11 +7,11 @@ import {
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
 import { IconCopy, IconDownload, IconShare2 } from "@/components/icons";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RichSelect } from "@/components/ui/rich-select";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
@@ -276,11 +276,11 @@ export default function TetCardEditor({
     typeof navigator !== "undefined" && "share" in navigator;
 
   const btnSize = "sm" as const;
-  const btnClass = "flex-1 whitespace-nowrap px-3 text-sm";
+  const btnClass = "w-full justify-center whitespace-nowrap px-3 text-sm";
   const label = (text: string) => text;
   const iconCls = "mr-1 h-4 w-4 shrink-0 sm:mr-1.5";
   const actionsRow = (
-    <div className="flex flex-wrap gap-2">
+    <div className="grid w-full grid-cols-1 gap-2">
       <Button
         type="button"
         variant="outline"
@@ -335,6 +335,8 @@ export default function TetCardEditor({
 
   return (
     <CardDesignerShell
+      title={cardId ? t`Sửa thiệp` : t`Tạo thiệp mới`}
+      backTo={`/clans/${clan.id}/thiep`}
       steps={STEPS}
       step={step}
       onStep={setStep}
@@ -379,24 +381,27 @@ export default function TetCardEditor({
 
           {data && (
             <div className="grid grid-cols-1 gap-3">
-              <RichSelect
-                label={t`Người gửi`}
-                ariaLabel={t`Người gửi`}
+              <div className="space-y-1.5"><Label htmlFor="tet-from">{t`Người gửi`}</Label><FilterableSelect
+                id="tet-from"
                 value={fromId}
                 onChange={setFromId}
                 options={personOptions}
-                searchable
-                searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                emptyLabel={t`Chọn người…`}
+                filterLabel={t`Tìm người gửi`}
+                filterPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                aria-label={t`Người gửi`}
               />
-              <RichSelect
-                label={t`Người nhận`}
-                ariaLabel={t`Người nhận`}
+              </div><div className="space-y-1.5"><Label htmlFor="tet-to">{t`Người nhận`}</Label><FilterableSelect
+                id="tet-to"
                 value={toId}
                 onChange={setToId}
                 options={personOptions}
-                searchable
-                searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                emptyLabel={t`Chọn người…`}
+                filterLabel={t`Tìm người nhận`}
+                filterPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                aria-label={t`Người nhận`}
               />
+              </div>
             </div>
           )}
 
@@ -458,17 +463,15 @@ export default function TetCardEditor({
             {options.length > 1 && (
               <div className="space-y-1.5">
                 <Label>{t`Lời chúc gợi ý`}</Label>
-                <Select
+                <FilterableSelect
                   value={String(Math.min(pick, options.length - 1))}
-                  onChange={(e) => setPick(Number(e.target.value))}
+                  onChange={(value) => setPick(Number(value))}
+                  options={options.map((o, i) => ({ value: String(i), label: `${i + 1}. ${o}` }))}
+                  emptyLabel={t`Chọn lời chúc`}
+                  filterLabel={t`Tìm lời chúc gợi ý`}
+                  required
                   aria-label={t`Lời chúc gợi ý`}
-                >
-                  {options.map((o, i) => (
-                    <option key={o} value={i}>
-                      {`${i + 1}. ${o.length > 48 ? `${o.slice(0, 48)}…` : o}`}
-                    </option>
-                  ))}
-                </Select>
+                />
               </div>
             )}
           </div>

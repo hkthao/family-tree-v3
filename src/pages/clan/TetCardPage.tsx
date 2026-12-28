@@ -1,9 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-import { PageHeader } from "@/components/PageHeader";
-import { IconArrowLeft, IconSparkles } from "@/components/icons";
-import { Button } from "@/components/ui/button";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { parseGreetingDesign } from "@/lib/cards/greetingDesign";
 import { supabase } from "@/lib/supabase";
@@ -36,15 +33,6 @@ export default function TetCardPage() {
     },
   });
 
-  const back = (
-    <Button asChild variant="ghost" size="sm" className="-ml-2">
-      <Link to={`/clans/${clan.id}/thiep`}>
-        <IconArrowLeft className="mr-1.5 h-4 w-4" />
-        {t`Danh sách thiệp`}
-      </Link>
-    </Button>
-  );
-
   let body;
   if (!cardId) {
     body = <TetCardEditor />;
@@ -68,17 +56,5 @@ export default function TetCardPage() {
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <div>
-        {back}
-        <PageHeader
-          icon={<IconSparkles className="h-7 w-7" />}
-          title={cardId ? t`Sửa thiệp` : t`Tạo thiệp mới`}
-          description={t`Chọn người gửi, người nhận, chỉnh lời chúc và mẫu; thiệp xem trước cập nhật ngay.`}
-        />
-      </div>
-      {body}
-    </div>
-  );
+  return <div>{body}</div>;
 }

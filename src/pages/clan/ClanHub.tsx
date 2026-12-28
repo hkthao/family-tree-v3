@@ -120,12 +120,12 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   if (def.bare) {
     return (
       <div className="space-y-3">
-        <PageHeader
+        {key !== "thiep" && <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}
           description={def.hint}
           helpLink={helpLink}
-        />
+        />}
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
             <Page key={active.id} />

@@ -6,6 +6,7 @@ import {
   CardDesignerShell,
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { KhoeOgImage } from "@/components/cards/KhoeOgImage";
 import {
   IconCamera,
@@ -72,6 +73,7 @@ export default function KhoeCardEditor({
   seed,
   members,
   typeSlot,
+  backTo,
 }: {
   clanId: string;
   clanName: string;
@@ -79,6 +81,7 @@ export default function KhoeCardEditor({
   members?: KhoeMember[];
   /** Ô chọn loại thiệp (Khoe / Mời góp) do trang cấp, đặt ở đầu bước 1. */
   typeSlot?: ReactNode;
+  backTo: string;
 }) {
   const toast = useToast();
   const qc = useQueryClient();
@@ -281,12 +284,12 @@ export default function KhoeCardEditor({
   const canNativeShare =
     typeof navigator !== "undefined" && "share" in navigator;
   const actions = (
-    <div className="flex flex-wrap gap-2">
+    <div className="grid grid-cols-1 gap-2">
       <Button
         type="button"
         variant="outline"
         size="sm"
-        className="w-max flex-auto"
+        className="w-full whitespace-nowrap"
         disabled={busy}
         onClick={() => void run("download")}
       >
@@ -298,7 +301,7 @@ export default function KhoeCardEditor({
           type="button"
           variant={canNativeShare ? "outline" : "default"}
           size="sm"
-          className="w-max flex-auto"
+          className="w-full whitespace-nowrap"
           disabled={busy}
           onClick={() => void run("link")}
         >
@@ -312,7 +315,7 @@ export default function KhoeCardEditor({
       <Button
         type="button"
         size="sm"
-        className="w-max flex-auto"
+        className="w-full whitespace-nowrap"
         disabled={busy}
         onClick={() => void run("share")}
       >
@@ -326,6 +329,8 @@ export default function KhoeCardEditor({
 
   return (
     <CardDesignerShell
+      title={t`Tạo thiệp mới`}
+      backTo={backTo}
       steps={STEPS}
       step={step}
       onStep={setStep}
@@ -384,18 +389,16 @@ export default function KhoeCardEditor({
           <div className="grid grid-cols-1 gap-3">
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="card-genre">{t`Bạn muốn khoe điều gì?`}</Label>
-              <Select
+              <FilterableSelect
                 id="card-genre"
-                icon={<IconTag />}
                 value={genre}
-                onChange={(e) => setGenre(e.target.value as CardGenre)}
-              >
-                {GENRES.map((g) => (
-                  <option key={g} value={g}>
-                    {CARD_GENRE_LABEL[g]}
-                  </option>
-                ))}
-              </Select>
+                onChange={(value) => setGenre(value as CardGenre)}
+                options={GENRES.map((g) => ({ value: g, label: CARD_GENRE_LABEL[g] }))}
+                emptyLabel={t`Chọn thể loại`}
+                filterLabel={t`Tìm thể loại thiệp`}
+                required
+                aria-label={t`Bạn muốn khoe điều gì?`}
+              />
             </div>
             <div className="min-w-0 space-y-1.5">
               <Label htmlFor="card-format">{t`Khổ thiệp`}</Label>

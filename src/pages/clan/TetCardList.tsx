@@ -1,4 +1,3 @@
-import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -14,11 +13,12 @@ import {
   IconList,
   IconSparkles,
   IconTrash,
+  IconMoreHorizontal,
+  IconExternalLink,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
@@ -200,6 +200,24 @@ export default function TetCardList() {
     if (ok) del.mutate(row);
   }
 
+  // Menu ⋯ đóng khi chạm ra ngoài, bấm Esc hoặc chọn một mục.
+  useEffect(() => {
+    const close = (e: Event) => {
+      for (const menu of document.querySelectorAll<HTMLDetailsElement>("details[data-row-menu][open]")) {
+        const target = e.target as Element;
+        const pickedItem = e.type === "click" && menu.contains(target) && !target.closest("summary");
+        const outside = e.type === "pointerdown" && !menu.contains(target);
+        const escape = e.type === "keydown" && (e as KeyboardEvent).key === "Escape";
+        if (pickedItem || outside || escape) menu.open = false;
+      }
+    };
+    const events = ["pointerdown", "click", "keydown"];
+    for (const name of events) document.addEventListener(name, close);
+    return () => {
+      for (const name of events) document.removeEventListener(name, close);
+    };
+  }, []);
+
   return (
     <div className="space-y-4">
       <CollapsibleFilters
@@ -291,6 +309,7 @@ export default function TetCardList() {
             const left = daysLeft(r.expires_at);
             const expired = left <= 0;
             const khoe = r.kind === "khoe";
+            const menuName = (khoe ? r.title : r.to_name) || t`thiệp`;
             const editHref = `/clans/${clan.id}/thiep/${r.id}/edit`;
             const head = (
               <div className="min-w-0 flex-1">
@@ -335,55 +354,22 @@ export default function TetCardList() {
                   <Link
                     to={editHref}
                     className="flex min-w-0 flex-1 items-start gap-3 p-3"
-                    aria-label={t`Sửa thiệp`}
                   >
                     {head}
                   </Link>
                 )}
-                <div className="flex shrink-0 items-center gap-1.5 px-3 pb-3 sm:pb-0">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    className="shrink-0"
-                    disabled={expired}
-                    aria-label={t`Sao chép link`}
-                    title={t`Sao chép link`}
-                    onClick={() => void copy(r.token)}
-                  >
-                    <IconCopy className="h-4 w-4" />
-                  </Button>
-                  <OpenLinkButton
-                    url={`${window.location.origin}/khoe/${r.token}`}
-                  />
-                  {!khoe && (
-                    <Button
-                      asChild
-                      variant="ghost"
-                      size="icon-sm"
-                      className="shrink-0"
-                    >
-                      <Link
-                        to={editHref}
-                        aria-label={t`Sửa thiệp`}
-                        title={t`Sửa thiệp`}
-                      >
-                        <IconPencil className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                  )}
-                  <Button
-                    type="button"
-                    variant="destructive-ghost"
-                    size="icon-sm"
-                    className="shrink-0"
-                    aria-label={khoe ? t`Gỡ thiệp giới thiệu gia phả` : t`Xoá thiệp`}
-                    title={khoe ? t`Gỡ thiệp giới thiệu gia phả` : t`Xoá thiệp`}
-                    disabled={del.isPending}
-                    onClick={() => void remove(r)}
-                  >
-                    <IconTrash className="h-4 w-4" />
-                  </Button>
+                <div className="relative flex shrink-0 items-center px-2">
+                  <details className="group relative" data-row-menu>
+                    <summary role="button" className="grid size-11 cursor-pointer list-none place-items-center rounded-full text-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" aria-label={t`Thao tác với ${menuName}`} title={t`Thao tác`}>
+                      <IconMoreHorizontal className="size-5" />
+                    </summary>
+                    <div className="absolute right-0 top-full z-30 mt-1 min-w-48 overflow-hidden rounded-xl border bg-card p-1 shadow-xl">
+                      <button type="button" disabled={expired} onClick={() => void copy(r.token)} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left hover:bg-soft disabled:opacity-50"><IconCopy className="size-4" />{t`Sao chép link`}</button>
+                      <a href={`/khoe/${r.token}`} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-soft"><IconExternalLink className="size-4" />{t`Mở link`}</a>
+                      {!khoe && <Link to={editHref} className="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-soft"><IconPencil className="size-4" />{t`Sửa thiệp`}</Link>}
+                      <button type="button" disabled={del.isPending} onClick={() => void remove(r)} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-primary hover:bg-del"><IconTrash className="size-4" />{khoe ? t`Gỡ thiệp` : t`Xoá thiệp`}</button>
+                    </div>
+                  </details>
                 </div>
               </li>
             );

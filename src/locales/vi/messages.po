@@ -3460,6 +3460,7 @@ msgid "Bạn muốn đóng góp về ai?"
 msgstr "Bạn muốn đóng góp về ai?"
 
 #: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/KhoeCardEditor.tsx
 msgid "Bạn muốn khoe điều gì?"
 msgstr "Bạn muốn khoe điều gì?"
 
@@ -5805,10 +5806,6 @@ msgstr "Chọn kiểu quạt và số đời"
 msgid "Chọn kiểu rồi rê chuột vào thẻ/đường, kéo chấm xanh sang nơi cần nối. Chọn sẵn một đường để đổi kiểu của nó."
 msgstr "Chọn kiểu rồi rê chuột vào thẻ/đường, kéo chấm xanh sang nơi cần nối. Chọn sẵn một đường để đổi kiểu của nó."
 
-#: src/pages/clan/KhoeCardPage.tsx
-msgid "Chọn kiểu, chỉnh nội dung; thiệp xem trước cập nhật ngay. Chia sẻ lên Zalo, Facebook để giới thiệu gia phả hoặc mời người thân góp."
-msgstr "Chọn kiểu, chỉnh nội dung; thiệp xem trước cập nhật ngay. Chia sẻ lên Zalo, Facebook để giới thiệu gia phả hoặc mời người thân góp."
-
 #: src/pages/clan/KinshipTab.tsx
 #: src/pages/clan/Merge.tsx
 msgid "Chọn lại"
@@ -5837,6 +5834,10 @@ msgstr "Chọn loại thông tin hiện ở chi tiết ngày."
 #: src/pages/clan/ShareHub.tsx
 msgid "Chọn loại, đích và thời hạn"
 msgstr "Chọn loại, đích và thời hạn"
+
+#: src/pages/clan/TetCardEditor.tsx
+msgid "Chọn lời chúc"
+msgstr "Chọn lời chúc"
 
 #: src/features/community-tree/api.ts
 msgid "Chọn lý do báo cáo."
@@ -6002,10 +6003,6 @@ msgstr "Chọn người giữ lại và người gộp vào. Mọi quan hệ tr�
 msgid "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế."
 msgstr "Chọn người gửi và người nhận, app suy ra cách xưng hô và gợi ý lời chúc theo vai vế."
 
-#: src/pages/clan/TetCardPage.tsx
-msgid "Chọn người gửi, người nhận, chỉnh lời chúc và mẫu; thiệp xem trước cập nhật ngay."
-msgstr "Chọn người gửi, người nhận, chỉnh lời chúc và mẫu; thiệp xem trước cập nhật ngay."
-
 #: src/features/community-tree/CommunityShareRoot.tsx
 msgid "Chọn người làm trung tâm"
 msgstr "Chọn người làm trung tâm"
@@ -6055,6 +6052,8 @@ msgid "Chọn người và xem từng đời"
 msgstr "Chọn người và xem từng đời"
 
 #: src/pages/clan/TetCardEditor.tsx
+#: src/pages/clan/TetCardEditor.tsx
+#: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn người…"
 msgstr "Chọn người…"
 
@@ -6098,6 +6097,10 @@ msgstr "Chọn tháng"
 #: src/pages/clan/TimelineList.tsx
 msgid "Chọn thành viên"
 msgstr "Chọn thành viên"
+
+#: src/pages/clan/KhoeCardEditor.tsx
+msgid "Chọn thể loại"
+msgstr "Chọn thể loại"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Chọn thẻ và thao tác muốn hiện"
@@ -9998,8 +10001,6 @@ msgid "Danh sách thành viên"
 msgstr "Danh sách thành viên"
 
 #: src/lib/clanHubs.ts
-#: src/pages/clan/KhoeCardPage.tsx
-#: src/pages/clan/TetCardPage.tsx
 msgid "Danh sách thiệp"
 msgstr "Danh sách thiệp"
 
@@ -11427,6 +11428,10 @@ msgstr "Dòng thời gian dòng họ"
 msgid "Đóng thông báo"
 msgstr "Đóng thông báo"
 
+#: src/components/cards/CardDesignerShell.tsx
+msgid "Đóng xem trước"
+msgstr "Đóng xem trước"
+
 #: src/components/ConfirmDialog.tsx
 msgid "Đồng ý"
 msgstr "Đồng ý"
@@ -12695,13 +12700,9 @@ msgstr "Gõ tháng"
 
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardList.tsx
+#: src/pages/clan/TetCardList.tsx
 msgid "Gỡ thiệp"
 msgstr "Gỡ thiệp"
-
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/clan/TetCardList.tsx
-msgid "Gỡ thiệp giới thiệu gia phả"
-msgstr "Gỡ thiệp giới thiệu gia phả"
 
 #: src/pages/clan/TetCardList.tsx
 msgid "Gỡ thiệp giới thiệu gia phả này?"
@@ -17634,6 +17635,7 @@ msgid "Mở lịch sự kiện"
 msgstr "Mở lịch sự kiện"
 
 #: src/components/OpenLinkButton.tsx
+#: src/pages/clan/TetCardList.tsx
 msgid "Mở link"
 msgstr "Mở link"
 
@@ -18079,6 +18081,7 @@ msgstr "Mời người thân đóng góp"
 msgid "Mời người thân góp"
 msgstr "Mời người thân góp"
 
+#: src/pages/clan/KhoeCardPage.tsx
 #: src/pages/clan/KhoeCardPage.tsx
 msgid "Mời người thân góp thông tin"
 msgstr "Mời người thân góp thông tin"
@@ -21008,6 +21011,11 @@ msgstr "Quạt tổ tiên"
 msgid "Quay lại"
 msgstr "Quay lại"
 
+#: src/components/cards/CardDesignerShell.tsx
+#: src/pages/clan/KhoeCardPage.tsx
+msgid "Quay lại danh sách"
+msgstr "Quay lại danh sách"
+
 #: src/components/ClanLayout.tsx
 msgid "Quay lại danh sách dòng họ"
 msgstr "Quay lại danh sách dòng họ"
@@ -21281,7 +21289,6 @@ msgstr "Sao chép liên kết"
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
-#: src/pages/clan/TetCardList.tsx
 #: src/pages/clan/TetCardList.tsx
 msgid "Sao chép link"
 msgstr "Sao chép link"
@@ -21895,10 +21902,8 @@ msgstr "Sửa tên hoặc mô tả trong khung thông tin ở đầu trang."
 msgid "Sửa thành viên"
 msgstr "Sửa thành viên"
 
+#: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardList.tsx
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/clan/TetCardPage.tsx
 msgid "Sửa thiệp"
 msgstr "Sửa thiệp"
 
@@ -22435,7 +22440,6 @@ msgstr "Tạo thiệp"
 
 #: src/components/EventDetailDialog.tsx
 #: src/components/UpcomingEventRow.tsx
-#: src/pages/clan/KhoeCardPage.tsx
 msgid "Tạo thiệp chia sẻ"
 msgstr "Tạo thiệp chia sẻ"
 
@@ -22444,7 +22448,8 @@ msgid "Tạo thiệp chúc"
 msgstr "Tạo thiệp chúc"
 
 #: src/lib/pageGuide.ts
-#: src/pages/clan/TetCardPage.tsx
+#: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/TetCardEditor.tsx
 msgid "Tạo thiệp mới"
 msgstr "Tạo thiệp mới"
 
@@ -23133,6 +23138,7 @@ msgid "Thành viên mới"
 msgstr "Thành viên mới"
 
 #: src/components/tree/PersonActionDialog.tsx
+#: src/pages/clan/TetCardList.tsx
 msgid "Thao tác"
 msgstr "Thao tác"
 
@@ -23158,6 +23164,10 @@ msgstr "Thao tác sự kiện"
 #: src/pages/clan/PersonActionsMenu.tsx
 msgid "Thao tác với {0}"
 msgstr "Thao tác với {0}"
+
+#: src/pages/clan/TetCardList.tsx
+msgid "Thao tác với {menuName}"
+msgstr "Thao tác với {menuName}"
 
 #: src/components/tree/FolderPersonRow.tsx
 msgid "Thao tác với {name}"
@@ -23743,6 +23753,7 @@ msgstr "Thích bài gốc"
 msgid "Thiên tổ"
 msgstr "Thiên tổ"
 
+#: src/pages/clan/TetCardList.tsx
 #: src/pages/clan/TetCardList.tsx
 msgid "thiệp"
 msgstr "thiệp"
@@ -24801,6 +24812,10 @@ msgstr "Tìm kiểu màu…"
 msgid "Tìm lại toàn cảnh"
 msgstr "Tìm lại toàn cảnh"
 
+#: src/pages/clan/TetCardEditor.tsx
+msgid "Tìm lời chúc gợi ý"
+msgstr "Tìm lời chúc gợi ý"
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Tìm mẫu bối cảnh thời đại"
 msgstr "Tìm mẫu bối cảnh thời đại"
@@ -24901,11 +24916,19 @@ msgstr "Tìm người để xem cây"
 msgid "Tìm người dùng theo tên hoặc email"
 msgstr "Tìm người dùng theo tên hoặc email"
 
+#: src/pages/clan/TetCardEditor.tsx
+msgid "Tìm người gửi"
+msgstr "Tìm người gửi"
+
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Tìm người làm trung tâm"
 msgstr "Tìm người làm trung tâm"
+
+#: src/pages/clan/TetCardEditor.tsx
+msgid "Tìm người nhận"
+msgstr "Tìm người nhận"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Tìm người thân / cụ tổ"
@@ -25019,6 +25042,10 @@ msgstr "Tìm thành viên"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Tìm thấy {0} Trang — chọn một Trang"
 msgstr "Tìm thấy {0} Trang — chọn một Trang"
+
+#: src/pages/clan/KhoeCardEditor.tsx
+msgid "Tìm thể loại thiệp"
+msgstr "Tìm thể loại thiệp"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Tìm theo họ và quê gốc"
@@ -28526,9 +28553,15 @@ msgstr "Xem trên cây"
 msgid "Xem trong gia phả"
 msgstr "Xem trong gia phả"
 
+#: src/components/cards/CardDesignerShell.tsx
 #: src/components/community/InviteCardDialog.tsx
 msgid "Xem trước"
 msgstr "Xem trước"
+
+#: src/components/cards/CardDesignerShell.tsx
+#: src/components/cards/CardDesignerShell.tsx
+msgid "Xem trước thiệp"
+msgstr "Xem trước thiệp"
 
 #: src/lib/pageGuide.ts
 msgid "Xem từng đời tổ tiên hoặc con cháu trên hình bậc thang."
@@ -28770,7 +28803,6 @@ msgstr "Xoá tài khoản vĩnh viễn"
 msgid "Xoá thất bại"
 msgstr "Xoá thất bại"
 
-#: src/pages/clan/TetCardList.tsx
 #: src/pages/clan/TetCardList.tsx
 #: src/pages/clan/TetCardList.tsx
 msgid "Xoá thiệp"
