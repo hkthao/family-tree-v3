@@ -658,22 +658,26 @@ export default function Dashboard() {
               </TrackedCard>
             )}
           </div>
-            <OverviewGroup title={t`Của tôi`} columns>
-              {isMember && userId && show("profile") && (
-                <TrackedCard card="profile">
-                  <MyProfileCard
-                    clanId={clan.id}
-                    userId={userId}
-                    persons={tree?.persons}
-                  />
-                </TrackedCard>
-              )}
-              {linkedClans}
-              {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
-
-              {effectiveRole(clan) !== null && show("activity") && (
-                <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
-              )}
+            <OverviewGroup title={t`Của tôi`} split>
+              {/* Máy tính: hai cột độc lập; điện thoại: một cột theo đúng thứ tự. */}
+              <div className="overview-col overview-col-mine overview-col-dau">
+                {isMember && userId && show("profile") && (
+                  <TrackedCard card="profile">
+                    <MyProfileCard
+                      clanId={clan.id}
+                      userId={userId}
+                      persons={tree?.persons}
+                    />
+                  </TrackedCard>
+                )}
+                {linkedClans && <div data-home-card="linked">{linkedClans}</div>}
+              </div>
+              <div className="overview-col overview-col-mine">
+                {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
+                {effectiveRole(clan) !== null && show("activity") && (
+                  <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
+                )}
+              </div>
             </OverviewGroup>
           {!hasSide && nextStepCard}
           {!hasSide && (

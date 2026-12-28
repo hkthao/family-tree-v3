@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 import { Chip } from "@/components/Chip";
-import { IconUser } from "@/components/icons";
+import { IconArrowRight, IconUser } from "@/components/icons";
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { queryKeys } from "@/lib/queries/keys";
 import { listClanMembers } from "@/lib/queries/members";
@@ -82,13 +82,13 @@ export function MyProfileCard({
         // Liên kết chữ như các thẻ khác ở Tổng quan.
         <>
           <Link to={lineageTo} className={`${CARD_TEXT_ACTION} -ml-2 mr-auto`}>
-            {t`Đường trực hệ`}
+            {t`Đường trực hệ`} <IconArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to={`/clans/${clanId}/people/${mine.self_person_id}`}
             className={`${CARD_TEXT_ACTION} -mr-2`}
           >
-            {t`Cập nhật hồ sơ`}
+            {t`Cập nhật hồ sơ`} <IconArrowRight className="h-4 w-4" />
           </Link>
         </>
       }

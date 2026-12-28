@@ -232,13 +232,17 @@ main.container.app-frame:has(> .clan-overview) {
   inset: 0 14px auto 60px;
   border-top: 0.5px solid var(--ke);
   pointer-events: none;
+  z-index: 1;
 }
+.overview-col-dau > :nth-child(1 of :not(:empty))::before { content: none; }
 
 @media (min-width: 1024px) {
   /* Hai cột chỉ khi mỗi cột đủ 22rem; hẹp hơn thì xuống một cột, số liệu không bị ép. */
   .overview-split { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
   .overview-col { display: block; flex: 1 1 22rem; min-width: 0; }
   .overview-col:not(:has(> :not(:empty))) { display: none; }
+  /* "Của tôi" ít chữ hơn nên chia đôi được cả ở khung hẹp. */
+  .overview-col-mine { flex-basis: 18rem; }
   .overview-col + .overview-col:not(:first-child) { border-inline-start: 0.5px solid var(--ke); }
   .overview-col > [data-home-card]::before { right: 14px !important; }
   .overview-col > :nth-child(1 of :not(:empty))::before { content: none !important; }
