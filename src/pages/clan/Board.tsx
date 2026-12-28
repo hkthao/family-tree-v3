@@ -9,7 +9,7 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { formatRelative } from "@/components/ClanPostCard";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
-import { EmptyState } from "@/components/EmptyState";
+import { DividedList } from "@/components/DividedList";
 import { Fab } from "@/components/Fab";
 import {
   IconAward,
@@ -27,6 +27,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { SearchInput } from "@/components/SearchInput";
+import { StateCard } from "@/components/StateCard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
@@ -45,6 +46,7 @@ import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import "./Board.css";
 const DEFAULT_PAGE_SIZE = 20;
 
 const TYPE_LABEL: Record<ClanPostType, string> = lazyMessages({
@@ -118,12 +120,11 @@ export default function Board() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="board-page space-y-3">
       <PageHeader
         helpLink={<PageGuide page="board" options={{ isMember: isMember && !!user, canModerate: admin && !!pendingQ.data?.length }} />}
         icon={<IconScroll className="h-7 w-7" />}
         title={t`Bảng tin`}
-        description={t`Tin tức, sự kiện, sinh, mất, thông báo — cho cả họ cùng đọc.`}
         actionsBelow
         actions={
           <>
@@ -205,7 +206,7 @@ export default function Board() {
       )}
 
       {total === 0 && !postsQ.isLoading && !postsQ.error && (
-        <EmptyState
+        <StateCard
           icon={
             filtering ? (
               <IconSearch className="h-10 w-10" />
@@ -225,7 +226,7 @@ export default function Board() {
       )}
 
       {rows.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="board-post-list">
           {rows.map((post) => (
             <PostRow
               key={post.id}
@@ -235,7 +236,7 @@ export default function Board() {
               admin={admin}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       <Pagination
@@ -277,8 +278,9 @@ function PostRow({
         to={`/clans/${clanId}/board/${post.id}`}
         panel="board-view"
         panelParams={{ pid: post.id }}
-        className="block p-3 transition-colors hover:bg-soft"
+        className="board-post-row block transition-colors hover:bg-soft"
       >
+        <span className="board-post-icon" aria-hidden="true"><TypeIcon /></span>
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 break-words font-medium">{post.title || postDisplayTitle(null, post.body)}</p>
           {post.title && (
@@ -312,6 +314,7 @@ function PostRow({
             </Chip>
           </ChipRow>
         </div>
+        <span className="board-post-chevron" aria-hidden="true">›</span>
       </PanelLink>
     </li>
   );

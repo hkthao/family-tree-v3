@@ -1,5 +1,5 @@
 import { PageGuide } from "@/components/PageGuide";
-import { Select } from "@/components/ui/select";
+import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -11,7 +11,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import {
-  IconList,
   IconCheck,
   IconCopy,
   IconLink,
@@ -182,17 +181,19 @@ export default function Inlaws() {
         }
       />
 
-      <Select
-        aria-label={t`Tab trạng thái`}
-        icon={<IconList />}
-        value={tab}
-        onChange={(e) => setTab(e.target.value as typeof tab)}
-        className="w-full"
+      <TabFrame
+        bar={
+          <UnderlineTabs
+            tabs={guideTabs}
+            value={tab}
+            onChange={(id) => setTab(id)}
+            ariaLabel={t`Tab trạng thái`}
+            idPrefix="inlaws-tab"
+            panelId="inlaws-panel"
+          />
+        }
       >
-        {guideTabs.map(({ id, label }) => (
-          <option key={id} value={id}>{label}</option>
-        ))}
-      </Select>
+      <div id="inlaws-panel" className="inlaws-panel">
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -320,6 +321,8 @@ export default function Inlaws() {
           </AlertDescription>
         </Alert>
       )}
+      </div>
+      </TabFrame>
     </div>
   );
 }

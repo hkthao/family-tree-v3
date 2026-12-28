@@ -1,0 +1,27 @@
+.post-form {
+  min-width: 0;
+}
+
+.post-form > div.space-y-2 {
+  min-width: 0;
+}
+
+.post-form :is(input, textarea, button, [role="combobox"]) {
+  max-width: 100%;
+}
+
+.post-form :is(input, [role="combobox"]) {
+  min-height: 44px;
+}
+
+.post-form .ui-button-text {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .post-form {
+    padding: 12px;
+  }
+
+}

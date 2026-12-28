@@ -35,6 +35,7 @@ import { normalizePostMarkdown, postExcerpt } from "@/lib/postMarkdown";
 import { Trans } from "@lingui/react/macro";
 import { t, msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import "./BoardPostForm.css";
 // Trình soạn / hiển thị Markdown kéo theo thư viện lớn → chỉ nạp khi mở form hoặc đọc bài.
 const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
@@ -139,7 +140,7 @@ export function BoardPostForm({
         if (body.trim()) saveM.mutate();
       }}
       // Trong ngăn kéo: không khung thẻ (panel đã có tiêu đề + nền); trên trang: giữ thẻ.
-      className={`space-y-4 ${inPanel ? "" : "rounded-xl border bg-card p-4 shadow-sm"}`}
+      className={`post-form space-y-4 ${inPanel ? "" : "rounded-xl border bg-card p-4 shadow-sm"}`}
     >
       {!admin && !isEdit && !readOnly && (
         <Alert>
