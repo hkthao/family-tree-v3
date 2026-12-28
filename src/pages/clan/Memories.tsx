@@ -504,14 +504,13 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
       : m.kind === "audio"
         ? t`(một đoạn ghi âm)`
         : "");
-  // Một dòng chữ thay cho dãy nhãn (nhãn chiếm hết bề ngang điện thoại): đã duyệt thì người góp · ngày,
-  // chưa duyệt / đã ẩn thì nói trạng thái trước.
+  // Một dòng chữ thay cho dãy nhãn (nhãn chiếm hết bề ngang điện thoại). Người góp và ngày luôn hiện.
   const author = m.author_relation ? `${m.author_label}, ${m.author_relation}` : m.author_label;
   const meta = [
     m.status === "visible" ? null : st.label,
     m.is_guest ? t`Qua link` : null,
-    m.status === "visible" || !m.is_guest ? author : null,
-    m.status === "visible" ? new Date(m.created_at).toLocaleDateString("vi-VN") : null,
+    author,
+    new Date(m.created_at).toLocaleDateString("vi-VN"),
     (m.applied?.length ?? 0) > 0 ? t`Đã vào gia phả` : null,
     m.question_id ? t`Trả lời` : null,
     m.identify ? t`Nhờ nhận diện` : null,
