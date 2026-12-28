@@ -1,7 +1,7 @@
 /** Kiểu chung của thanh trên và các menu thả xuống (bản vẽ OThanhApp, OMenuThem). */
 
 export const HDR_FRAME =
-  "app-frame container flex h-[64px] items-center justify-between gap-[3px] px-[5px] sm:gap-2.5 sm:px-4";
+  "app-frame container flex h-[64px] items-center justify-between gap-2 px-[5px] sm:gap-2.5 sm:px-4";
 
 /** Cụm nút nổi hình viên thuốc. */
 export const HDR_GROUP =

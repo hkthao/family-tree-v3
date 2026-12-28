@@ -14,6 +14,7 @@ export function UpcomingEventList({
   onOpenEvent,
   onCreateCard,
   onOpenDetail,
+  eventPageStyle,
 }: {
   events: UpcomingEvent[];
   clanId: string;
@@ -23,11 +24,12 @@ export function UpcomingEventList({
   onOpenEvent?: (eventId: string) => void;
   onCreateCard?: (ev: UpcomingEvent) => void;
   onOpenDetail?: (ev: UpcomingEvent) => void;
+  eventPageStyle?: boolean;
 }) {
   return (
     <ul
       className={
-        view === "grid" ? "grid grid-cols-2 lg:grid-cols-3 gap-2" : "space-y-2"
+        view === "grid" ? "grid grid-cols-2 lg:grid-cols-3 gap-2" : eventPageStyle ? "overflow-hidden rounded-2xl border bg-card shadow-sm divide-y" : "space-y-2"
       }
     >
       {events.map((e) => (
@@ -40,6 +42,7 @@ export function UpcomingEventList({
             onOpenEvent={onOpenEvent}
             onCreateCard={onCreateCard}
             onOpenDetail={onOpenDetail}
+            eventPageStyle={eventPageStyle}
           />
         </li>
       ))}

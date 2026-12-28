@@ -38,11 +38,7 @@ import { SubscriptionSettings } from "@/components/SubscriptionSettings";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
   CardDescription,
-  CardFooter,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -218,7 +214,7 @@ export default function Events() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 pb-4">
       <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
@@ -228,38 +224,11 @@ export default function Events() {
       <PageHeader
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Sự kiện`}
-        description={t`Giỗ, sinh nhật, sự kiện chung của dòng họ.`}
       />
-
-      <Card>
-        <CardHeader collapsedDescription={t`Xem những ngày giỗ trong 30 ngày tới.`}>
-          <CardTitle>{t`Giỗ sắp tới`}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {!tree || !events || !anniversaries ? (
-            <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
-          ) : upcomingMemorials.length ? (
-            <UpcomingEventList
-              events={upcomingMemorials}
-              clanId={clan.id}
-              onOpenEvent={setDetailEventId}
-            />
-          ) : (
-            <p className="text-sm text-muted-foreground">{t`Không có ngày giỗ trong 30 ngày tới.`}</p>
-          )}
-        </CardContent>
-        {canEdit && (
-          <CardFooter className="justify-end border-t pt-4">
-            <Button size="sm" onClick={() => setAddOpen(true)}>
-              <IconPlus className="h-4 w-4" />
-              {t`Thêm sự kiện`}
-            </Button>
-          </CardFooter>
-        )}
-      </Card>
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô (ngăn kéo bên phải), cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters
+        toggleClassName="!h-11 !w-11"
         activeCount={
           (view !== "list" ? 1 : 0) +
           (view !== "calendar" && daysAhead !== 90 ? 1 : 0)
@@ -280,7 +249,7 @@ export default function Events() {
                   clanId={clan.id}
                   cachedVersion={clan.data_version}
                   compact
-                  className="h-8 w-8 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft"
+                  className="h-11 w-11 border-0 bg-transparent hover:bg-soft"
                 />
                 {toggle}
               </>
@@ -331,7 +300,7 @@ export default function Events() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full justify-start whitespace-normal text-left"
+                  className="min-h-11 w-full justify-start whitespace-nowrap text-left"
                   onClick={() => {
                     close();
                     setFeedOpen(true);
@@ -343,7 +312,7 @@ export default function Events() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full justify-start whitespace-normal text-left"
+                  className="min-h-11 w-full justify-start whitespace-nowrap text-left"
                   onClick={() => {
                     close();
                     handleExportIcs();
@@ -361,7 +330,7 @@ export default function Events() {
 
       {/* Upcoming list / calendar */}
       {!tree || !events || !anniversaries ? (
-        <div className="rounded-xl border bg-card p-4 shadow-sm">
+          <div className="rounded-2xl border bg-card p-4 shadow-sm">
           <p className="text-muted-foreground">{t`Đang tải…`}</p>
         </div>
       ) : view === "calendar" ? (
@@ -399,6 +368,7 @@ export default function Events() {
                 defaultGenre: upcomingGenre(ev.kind),
               })
             }
+            eventPageStyle={view === "list"}
           />
           <Pagination
             page={paging.page}
@@ -413,15 +383,37 @@ export default function Events() {
         </>
       )}
 
+      <details open data-slot="card" className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0">
+            <span className="block font-semibold">{t`Giỗ sắp tới`}</span>
+            <span className="block text-sm text-muted-foreground">{t`Xem những ngày giỗ trong 30 ngày tới.`}</span>
+          </span>
+          <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
+        </summary>
+        <div className="border-t px-4 py-3">
+          {!tree || !events || !anniversaries ? (
+            <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
+          ) : upcomingMemorials.length ? (
+            <UpcomingEventList events={upcomingMemorials} clanId={clan.id} onOpenEvent={setDetailEventId} />
+          ) : (
+            <p className="text-sm text-muted-foreground">{t`Không có ngày giỗ trong 30 ngày tới.`}</p>
+          )}
+        </div>
+        {canEdit && <div className="flex justify-end border-t px-4 py-3"><Button size="sm" className="min-h-11 whitespace-nowrap" onClick={() => setAddOpen(true)}><IconPlus className="h-4 w-4" />{t`Thêm sự kiện`}</Button></div>}
+      </details>
+
       {/* Custom events management */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t`Sự kiện tuỳ chỉnh`}</CardTitle>
-          <CardDescription>
-            {t`Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch.`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <details open className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0">
+            <span className="block font-semibold">{t`Sự kiện tuỳ chỉnh`}</span>
+            <span className="block text-sm text-muted-foreground">{t`Họp họ, ngày kỷ niệm dòng họ.`}</span>
+          </span>
+          <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
+        </summary>
+        <div className="space-y-4 border-t p-4">
+          <p className="text-sm text-muted-foreground">{t`Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch.`}</p>
           {canEdit && (
             <>
               <LunarFestivalsQuickAdd
@@ -463,17 +455,21 @@ export default function Events() {
               {t`Chưa có sự kiện tuỳ chỉnh nào.`}
             </p>
           )}
-        </CardContent>
-      </Card>
+        </div>
+        {canEdit && <div className="flex justify-end border-t px-4 py-3"><Button size="sm" className="min-h-11 whitespace-nowrap" onClick={() => setAddOpen(true)}><IconPlus className="h-4 w-4" />{t`Thêm sự kiện`}</Button></div>}
+      </details>
 
       {/* Subscription / notification preferences */}
       {effectiveRole(clan) !== null && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+        <details open className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <CardTitle className="flex items-center gap-2 text-base">
               <IconBell className="h-5 w-5" />
               {t`Theo dõi sự kiện`}
             </CardTitle>
+            <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="border-t px-4 py-3">
             <CardDescription>
               <Trans>
                 <Trans>
@@ -484,9 +480,9 @@ export default function Events() {
                 </Trans>
               </Trans>
             </CardDescription>
-          </CardHeader>
-          <SubscriptionSettings clanId={clan.id} />
-        </Card>
+            <div className="mt-3"><SubscriptionSettings clanId={clan.id} /></div>
+          </div>
+        </details>
       )}
 
       <EventDetailDialog

@@ -11025,7 +11025,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/AvatarPresetDrawer.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
-#: src/components/EventDetailDialog.tsx
 #: src/components/Fab.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
@@ -12284,10 +12283,6 @@ msgstr "Giỗ, sinh nhật & sự kiện"
 msgid "Giỗ, sinh nhật, lễ tết, họp họ; lịch âm dương và ngày tốt xấu."
 msgstr "Giỗ, sinh nhật, lễ tết, họp họ; lịch âm dương và ngày tốt xấu."
 
-#: src/pages/clan/Events.tsx
-msgid "Giỗ, sinh nhật, sự kiện chung của dòng họ."
-msgstr "Giỗ, sinh nhật, sự kiện chung của dòng họ."
-
 #: src/features/community-tree/ModerationPanel.tsx
 #: src/pages/clan/Settings.tsx
 msgid "Giới hạn"
@@ -13140,6 +13135,10 @@ msgstr "Hạng {rank} theo số thành viên"
 msgid "Hàng chờ xử lý"
 msgstr "Hàng chờ xử lý"
 
+#: src/components/EventDetailDialog.tsx
+msgid "Hằng năm"
+msgstr "Hằng năm"
+
 #: src/components/WipeDirectoryCard.tsx
 msgid "Hành động không thể hoàn tác."
 msgstr "Hành động không thể hoàn tác."
@@ -13942,6 +13941,10 @@ msgstr "Họp họ, giỗ Tổ"
 #: src/pages/clan/Events.tsx
 msgid "Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch."
 msgstr "Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch."
+
+#: src/pages/clan/Events.tsx
+msgid "Họp họ, ngày kỷ niệm dòng họ."
+msgstr "Họp họ, ngày kỷ niệm dòng họ."
 
 #: src/pages/clan/Events.tsx
 msgid "Họp họ, tảo mộ, chạp họ, kỷ niệm…"
@@ -15169,6 +15172,10 @@ msgstr "Không kiểm tra được link mời"
 msgid "Không kiểm tra được yêu cầu. Hãy bắt đầu lại từ ứng dụng AI."
 msgstr "Không kiểm tra được yêu cầu. Hãy bắt đầu lại từ ứng dụng AI."
 
+#: src/components/EventDetailDialog.tsx
+msgid "Không lặp lại"
+msgstr "Không lặp lại"
+
 #. placeholder {0}: (error as Error).message
 #: src/components/InlawFamilyCard.tsx
 msgid "Không lấy được dữ liệu — {0}"
@@ -16081,6 +16088,10 @@ msgstr "Lập / xây năm (tuỳ chọn)"
 msgid "Lập gia đình"
 msgstr "Lập gia đình"
 
+#: src/components/EventDetailDialog.tsx
+msgid "Lặp lại"
+msgstr "Lặp lại"
+
 #: src/pages/clan/Events.tsx
 msgid "Lặp lại hằng năm"
 msgstr "Lặp lại hằng năm"
@@ -16511,6 +16522,7 @@ msgstr "Link xem được người còn sống"
 msgid "Lô – hàng – số"
 msgstr "Lô – hàng – số"
 
+#: src/components/EventDetailDialog.tsx
 #: src/components/HistoricalKindCard.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PersonFactsCard.tsx
@@ -18817,6 +18829,7 @@ msgstr "ngày"
 #: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
 #: src/components/CalendarDateInput.tsx
+#: src/components/EventDetailDialog.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/TetCountdown.tsx
 #: src/pages/site/SiteHonor.tsx
@@ -22412,6 +22425,7 @@ msgstr "Tạo thẻ cá nhân để khoe lên Zalo/Facebook"
 msgid "Tạo thêm"
 msgstr "Tạo thêm"
 
+#: src/components/UpcomingEventRow.tsx
 #: src/pages/clan/TetCardList.tsx
 msgid "Tạo thiệp"
 msgstr "Tạo thiệp"
@@ -23133,6 +23147,10 @@ msgstr "Thao tác không hợp lệ."
 msgid "Thao tác nhanh"
 msgstr "Thao tác nhanh"
 
+#: src/components/UpcomingEventRow.tsx
+msgid "Thao tác sự kiện"
+msgstr "Thao tác sự kiện"
+
 #. placeholder {0}: person.full_name
 #: src/pages/clan/PersonActionsMenu.tsx
 msgid "Thao tác với {0}"
@@ -23546,6 +23564,7 @@ msgstr "Thêm nhanh lễ tiết truyền thống"
 msgid "Thêm nơi an nghỉ"
 msgstr "Thêm nơi an nghỉ"
 
+#: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 msgid "Thêm sự kiện"
@@ -28005,6 +28024,7 @@ msgid "Xem cha mẹ, vợ chồng, anh chị em và con của người này."
 msgstr "Xem cha mẹ, vợ chồng, anh chị em và con của người này."
 
 #: src/components/tree/FolderPersonRow.tsx
+#: src/components/UpcomingEventRow.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Tree.tsx
 msgid "Xem chi tiết"

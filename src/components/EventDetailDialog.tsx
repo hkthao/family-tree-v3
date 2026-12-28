@@ -1,18 +1,16 @@
-import { lockBodyScroll } from "@/lib/scrollLock";
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { IconMapPin, IconSparkles, IconUser, IconX } from "@/components/icons";
-import { EventDetailBody } from "@/components/EventDetailBody";
-import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { IconCalendar, IconChevronRight, IconMapPin, IconSparkles, IconUser } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
+import { lazyMessages } from "@/lib/i18n/lazy";
 import { eventWhenText } from "@/lib/eventWhen";
 import type { EventRow } from "@/lib/queries/events";
 
-import { t } from "@lingui/core/macro";
-import { msg } from "@lingui/core/macro";
-import { lazyMessages } from "@/lib/i18n/lazy";
+import { msg, t } from "@lingui/core/macro";
+
 const EVENT_TYPE_LABEL: Record<string, string> = lazyMessages({
   custom: msg`Sự kiện`,
   reunion: msg`Họp họ`,
@@ -20,109 +18,47 @@ const EVENT_TYPE_LABEL: Record<string, string> = lazyMessages({
   tomb_visit: msg`Tảo mộ / Chạp họ`,
 }) as Record<string, string>;
 
-export function EventDetailDialog({
-  open,
-  onClose,
-  event,
-  clanId,
-}: {
+export function EventDetailDialog({ open, onClose, event, clanId }: {
   open: boolean;
   onClose: () => void;
   event: EventRow | null;
   clanId: string;
 }) {
   const openDesigner = useOpenKhoeDesigner();
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    const releaseScroll = lockBodyScroll();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      releaseScroll();
-    };
-  }, [open, onClose]);
-
-  if (!open || !event) return null;
-
-  const cardDate = eventWhenText(event, {
-    lunarLabel: t`Âm lịch`,
-    withYearly: true,
-  });
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
+  if (!event) return null;
+  const cardDate = eventWhenText(event, { lunarLabel: t`Âm lịch`, withYearly: false });
+  return (
+    <FilterDrawer
+      open={open}
+      onClose={onClose}
+      title={t`Chi tiết sự kiện`}
+      presentation="dialog"
+      footer={
+        <Button className="w-full whitespace-nowrap" onClick={() => openDesigner(clanId, {
+          initialTitle: event.title,
+          initialExcerpt: event.notes ?? "",
+          dateText: cardDate,
+          defaultGenre: "event",
+        })}>
+          <IconSparkles className="size-4" />{t`Tạo thiệp chia sẻ`}
+        </Button>
+      }
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-lg border bg-card shadow-lg overflow-hidden"
-      >
-        <header className="border-b px-5 py-3 flex items-center justify-between">
-          <h2 className="font-semibold">{t`Chi tiết sự kiện`}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t`Đóng`}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
-          >
-            <IconX className="h-4 w-4" />
-          </button>
-        </header>
-
-        <div className="p-5">
-          <EventDetailBody
-            kicker={EVENT_TYPE_LABEL[event.event_type] ?? t`Sự kiện`}
-            title={event.title}
-            dateLines={[cardDate]}
-            notes={event.notes}
-            links={
-              <>
-                {event.related_person_id && (
-                  <Link
-                    to={`/clans/${clanId}/people/${event.related_person_id}`}
-                    className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-                    onClick={onClose}
-                  >
-                    <IconUser className="h-4 w-4" /> {t`Người liên quan`}
-                  </Link>
-                )}
-                {event.resting_place_id && (
-                  <Link
-                    to={`/clans/${clanId}/graves/${event.resting_place_id}`}
-                    className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-                    onClick={onClose}
-                  >
-                    <IconMapPin className="h-4 w-4" />{" "}
-                    {t`Nơi an nghỉ liên quan`}
-                  </Link>
-                )}
-              </>
-            }
-            footer={
-              <Button
-                className="w-full"
-                onClick={() =>
-                  openDesigner(clanId, {
-                    initialTitle: event.title,
-                    initialExcerpt: event.notes ?? "",
-                    dateText: cardDate,
-                    defaultGenre: "event",
-                  })
-                }
-              >
-                <IconSparkles className="h-4 w-4 mr-1.5" />{" "}
-                {t`Tạo thiệp chia sẻ`}
-              </Button>
-            }
-          />
+      <div className="space-y-4">
+        <h3 className="break-words text-xl font-semibold">{event.title}</h3>
+        {event.notes && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{event.notes}</p>}
+        <div className="divide-y rounded-2xl border px-3">
+          <DetailRow icon={<IconCalendar />} label={t`Loại`} value={EVENT_TYPE_LABEL[event.event_type] ?? t`Sự kiện`} />
+          <DetailRow icon={<IconCalendar />} label={t`Ngày`} value={cardDate} />
+          <DetailRow icon={<IconCalendar />} label={t`Lặp lại`} value={event.is_yearly ? t`Hằng năm` : t`Không lặp lại`} />
         </div>
+        {event.related_person_id && <Link to={`/clans/${clanId}/people/${event.related_person_id}`} onClick={onClose} className="flex min-h-11 items-center gap-2 text-sm hover:text-primary"><IconUser className="size-4 shrink-0" />{t`Người liên quan`}<IconChevronRight className="ml-auto size-4" /></Link>}
+        {event.resting_place_id && <Link to={`/clans/${clanId}/graves/${event.resting_place_id}`} onClick={onClose} className="flex min-h-11 items-center gap-2 text-sm hover:text-primary"><IconMapPin className="size-4 shrink-0" />{t`Nơi an nghỉ liên quan`}<IconChevronRight className="ml-auto size-4" /></Link>}
       </div>
-    </div>,
-    document.body,
+    </FilterDrawer>
   );
+}
+
+function DetailRow({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
+  return <div className="flex min-h-12 items-center gap-2 text-sm"><span className="text-muted-foreground [&_svg]:size-4">{icon}</span><span className="text-muted-foreground">{label}</span><span className="ml-auto text-right">{value}</span></div>;
 }

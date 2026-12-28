@@ -146,20 +146,20 @@ export function EventsCalendar({
   return (
     <div className="space-y-4">
       {/* Lịch tháng kiểu tờ lịch: thanh tiêu đề tháng (mũi tên + Hôm nay), hàng thứ, ô có ngày dương (to), ngày âm (nhỏ, giữa), can chi ngày. */}
-      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
-        <div className="flex items-center justify-between gap-2 bg-primary px-2 py-2 text-primary-foreground">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex items-center justify-between gap-2 bg-card px-2 py-2 text-foreground">
           <button
             type="button"
             onClick={() =>
               setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))
             }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/15"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-soft"
             aria-label={t`Tháng trước`}
           >
             <IconArrowLeft className="h-5 w-5" />
           </button>
           <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
-            <h3 className="truncate text-center text-sm font-bold uppercase tracking-wide sm:text-base">
+            <h3 className="truncate text-center text-base font-bold sm:text-lg">
               {VN_MONTHS[view.getMonth()]} {view.getFullYear()}
             </h3>
             <button
@@ -170,7 +170,7 @@ export function EventsCalendar({
                 setView(t);
                 setSelected(todayIso);
               }}
-              className="shrink-0 rounded-sm border border-white/40 px-2 py-0.5 text-xs hover:bg-white/15"
+              className="min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold text-primary hover:bg-soft"
             >
               {t`Hôm nay`}
             </button>
@@ -180,17 +180,17 @@ export function EventsCalendar({
             onClick={() =>
               setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))
             }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/15"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-soft"
             aria-label={t`Tháng sau`}
           >
             <IconArrowRight className="h-5 w-5" />
           </button>
         </div>
-        <div className="grid grid-cols-7 bg-primary/85 text-primary-foreground">
+        <div className="grid grid-cols-7 border-y bg-primary/10 text-muted-foreground">
           {VN_WEEKDAYS.map(([short, long], i) => (
             <div
               key={long}
-              className={`py-1.5 text-center text-[11px] font-bold uppercase tracking-wide sm:text-[0.75rem]/[1rem] ${i === 6 ? "text-amber-200" : ""}`}
+              className={`border-r border-border/70 py-1.5 text-center text-xs font-bold uppercase tracking-wide last:border-r-0 ${i === 6 ? "text-primary" : ""}`}
             >
               <span className="sm:hidden">{short}</span>
               <span className="hidden sm:inline">{long}</span>
@@ -222,12 +222,12 @@ export function EventsCalendar({
                 }}
                 aria-pressed={isSelected}
                 aria-label={`${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`}
-                className={`relative flex min-h-[3.75rem] flex-col items-center px-1 pb-1 pt-0.5 text-left sm:min-h-[5.25rem] ${
+                className={`relative flex min-h-[3.8rem] flex-col items-center px-1 pb-1 pt-1 text-left sm:min-h-[5.25rem] ${
                   isToday
                     ? "bg-primary/10"
                     : isThisMonth
-                      ? "bg-card hover:bg-soft"
-                      : "bg-muted/30"
+                      ? "bg-card hover:bg-primary/10"
+                      : "bg-muted/30 hover:bg-muted/50"
                 } ${isSelected ? "z-10 outline outline-2 -outline-offset-2 outline-primary" : ""} ${isThisMonth ? "" : "opacity-50"}`}
               >
                 <span className="flex w-full items-start justify-between">

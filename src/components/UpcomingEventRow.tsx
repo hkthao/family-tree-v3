@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { IconSparkles } from "@/components/icons";
 import { formatCanChiShort, getCanChiForSolarDate } from "@/lib/lunarDate";
@@ -34,6 +34,8 @@ interface Props {
   readOnly?: boolean;
   /** Bấm cả dòng để xem chi tiết (hoạt động cả ở chế độ chỉ xem — trang dòng họ công khai mở ngăn kéo). */
   onOpenDetail?: (ev: UpcomingEvent) => void;
+  /** Compact editorial rows used by the Events page. */
+  eventPageStyle?: boolean;
 }
 
 /** Lớp màu cho nhãn "Còn N ngày" theo độ gấp. */
@@ -60,7 +62,9 @@ export function UpcomingEventRow({
   onCreateCard,
   readOnly,
   onOpenDetail,
+  eventPageStyle,
 }: Props) {
+  const navigate = useNavigate();
   const renderThiep = (full?: boolean) =>
     onCreateCard && !readOnly ? (
       <button
@@ -87,7 +91,6 @@ export function UpcomingEventRow({
         ? t`Ngày mai`
         : t`Còn ${event.daysUntil} ngày`;
   const canChi = getCanChiForSolarDate(event.date);
-
   const wrap = (node: ReactNode, className = "block h-full") => {
     if (onOpenDetail)
       return (
@@ -127,6 +130,35 @@ export function UpcomingEventRow({
       );
     return <div className={className}>{node}</div>;
   };
+
+  if (eventPageStyle) {
+    const isoParts = event.date.split("-");
+    const dateLabel = isoParts.length === 3 ? `${isoParts[2]}/${isoParts[1]}/${isoParts[0]}` : event.date;
+    return (
+      <div className="flex min-h-[76px] items-center gap-2 px-3 py-2.5">
+        {wrap(
+          <>
+            <div className="w-[50px] shrink-0 rounded-xl bg-primary/10 py-1 text-center text-primary">
+              <div className="text-2xl font-semibold leading-7">{day}</div>
+              <div className="text-xs">Th{String(month).padStart(2, "0")}</div>
+            </div>
+            <div className="min-w-0 flex-1 py-0.5 text-left">
+              <p className="line-clamp-2 text-[17px] font-medium leading-snug">{event.title}</p>
+              <p className="text-sm text-muted-foreground">{[dateLabel, kindLabel(event.kind), event.subtitle, canChi && formatCanChiShort(canChi)].filter(Boolean).join(" · ")}</p>
+              <p className={`text-sm ${countdownClass(event.daysUntil)}`}>{countdown}</p>
+            </div>
+          </>,
+          "flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left",
+        )}
+        {!readOnly && <UpcomingEventMenu onOpen={() => {
+          if (event.eventId && onOpenEvent) onOpenEvent(event.eventId);
+          else if (onOpenDetail) onOpenDetail(event);
+          else if (event.restingPlaceId) navigate(`/clans/${clanId}/graves/${event.restingPlaceId}`);
+          else if (event.personId) navigate(`/clans/${clanId}/people/${event.personId}`);
+        }} onCreateCard={onCreateCard ? () => onCreateCard(event) : undefined} />}
+      </div>
+    );
+  }
 
   // ── Card dọc (chế độ lưới) ──────────────────────────────────────
   if (variant === "card") {
@@ -244,6 +276,30 @@ export function UpcomingEventRow({
       </div>
     </div>
   );
+}
+
+function UpcomingEventMenu({ onOpen, onCreateCard }: { onOpen: () => void; onCreateCard?: () => void }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (!menu.current?.contains(e.target as Node) && !trigger.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", outside); window.removeEventListener("keydown", key); };
+  }, [open]);
+  const item = "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm hover:bg-muted";
+  return <div className="relative shrink-0">
+    <button ref={trigger} type="button" aria-label={t`Thao tác sự kiện`} aria-expanded={open} onClick={() => setOpen(v => !v)} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-xl text-muted-foreground hover:bg-soft">···</button>
+    {open && <div ref={menu} className="absolute right-0 top-10 z-20 min-w-48 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
+      <button type="button" className={item} onClick={() => { setOpen(false); onOpen(); }}>{t`Xem chi tiết`}</button>
+      {onCreateCard && <button type="button" className={item} onClick={() => { setOpen(false); onCreateCard(); }}><IconSparkles className="size-4" />{t`Tạo thiệp`}</button>}
+    </div>}
+  </div>;
 }
 
 export function kindLabel(k: UpcomingEvent["kind"]): string {
