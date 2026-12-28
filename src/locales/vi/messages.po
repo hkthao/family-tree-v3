@@ -4181,6 +4181,10 @@ msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng g
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 
+#: src/components/sideTabs.tsx
+msgid "Các mục"
+msgstr "Các mục"
+
 #: src/components/PageGuide.tsx
 #: src/components/PageGuideColumn.tsx
 msgid "Các mục trong trang"
@@ -4301,7 +4305,6 @@ msgstr "Cách trình bày sơ đồ cây"
 #: src/components/Tree3DView.tsx
 #: src/components/ViewModeSelect.tsx
 #: src/pages/clan/LadderHelp.tsx
-#: src/pages/clan/People.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Cách xem"
@@ -5929,6 +5932,7 @@ msgstr "Chọn một người làm tâm để vẽ biểu đồ quạt."
 msgid "Chọn một nhánh trước"
 msgstr "Chọn một nhánh trước"
 
+#: src/pages/clan/ClanHub.tsx
 #: src/pages/clan/ClanHub.tsx
 #: src/pages/clan/ClanHub.tsx
 msgid "Chọn mục"

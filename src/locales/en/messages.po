@@ -4181,6 +4181,10 @@ msgstr "Major ancestral rites, ritual prayers, the clan ancestral hall, the clan
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Graves linked to this site will be unlinked (the graves are not deleted)."
 
+#: src/components/sideTabs.tsx
+msgid "Các mục"
+msgstr "Sections"
+
 #: src/components/PageGuide.tsx
 #: src/components/PageGuideColumn.tsx
 msgid "Các mục trong trang"
@@ -4301,7 +4305,6 @@ msgstr "How the tree diagram is laid out"
 #: src/components/Tree3DView.tsx
 #: src/components/ViewModeSelect.tsx
 #: src/pages/clan/LadderHelp.tsx
-#: src/pages/clan/People.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Cách xem"
@@ -5929,6 +5932,7 @@ msgstr ""
 msgid "Chọn một nhánh trước"
 msgstr "Select a branch first"
 
+#: src/pages/clan/ClanHub.tsx
 #: src/pages/clan/ClanHub.tsx
 #: src/pages/clan/ClanHub.tsx
 msgid "Chọn mục"
