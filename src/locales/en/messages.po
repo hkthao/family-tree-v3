@@ -106,10 +106,6 @@ msgstr " · b. {0}"
 msgid " · sinh {birthYear}"
 msgstr " · b. {birthYear}"
 
-#: src/pages/clan/MosaicDetail.tsx
-msgid " (chỉ kéo được mảnh của bạn vào ô trống)"
-msgstr " (you can only drag your own piece into an empty slot)"
-
 #: src/pages/clan/KhoeCardEditor.tsx
 msgid " (chưa có ảnh)"
 msgstr " (no photo yet)"
@@ -131,10 +127,6 @@ msgstr " (leap)"
 #: src/components/tree/FolderPersonRow.tsx
 msgid " (nữ)"
 msgstr " (female)"
-
-#: src/pages/clan/MosaicDetail.tsx
-msgid " (thả lên mảnh khác sẽ đổi chỗ)"
-msgstr " (dropping onto another piece swaps them)"
 
 #: src/pages/clan/Events.tsx
 msgid " • lặp hằng năm"
@@ -1001,9 +993,15 @@ msgstr "{0}/{1} lunar"
 #. placeholder {0}: mosaic.tileCount
 #. placeholder {1}: mosaic.slots
 #: src/pages/clan/Mosaics.tsx
-#: src/pages/clan/Mosaics.tsx
 msgid "{0}/{1} mảnh"
 msgstr "{0}/{1} pieces"
+
+#. placeholder {0}: mosaic.tileCount
+#. placeholder {1}: mosaic.slots
+#. placeholder {2}: mosaic.status === "open" ? t`Đang nhận` : t`Đã đóng`
+#: src/pages/clan/Mosaics.tsx
+msgid "{0}/{1} mảnh · {2}"
+msgstr "{0}/{1} pieces · {2}"
 
 #. placeholder {0}: tiles.length
 #. placeholder {1}: mosaic.slots
@@ -1803,7 +1801,6 @@ msgstr "photo"
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
-#: src/pages/clan/MosaicDetail.tsx
 msgid "Ảnh"
 msgstr "Photo"
 
@@ -1878,10 +1875,6 @@ msgstr ""
 #: src/components/community/MemoryCard.tsx
 msgid "Ảnh đóng góp"
 msgstr "Contributed photo"
-
-#: src/pages/clan/MosaicDetail.tsx
-msgid "Ảnh được tự cắt vuông và nén nhỏ (≈360 px, dưới 40 KB) để tiết kiệm dung lượng."
-msgstr "Photos are automatically cropped square and compressed (≈360 px, under 40 KB) to save storage."
 
 #: src/lib/clanHubs.ts
 #: src/pages/clan/MosaicDetail.tsx
@@ -5663,6 +5656,7 @@ msgid "Chọn ai xem được dòng họ và xem được những phần nào. �
 msgstr "Choose who can see the clan and which parts. Applies to the public share page and to share links (/share/…). By default nothing is shared beyond the family tree."
 
 #: src/components/community/MemoryForm.tsx
+#: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Chọn ảnh"
 msgstr "Choose an image"
@@ -7952,6 +7946,7 @@ msgstr "Display name changed"
 
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Mosaics.tsx
+#: src/pages/clan/Mosaics.tsx
 msgid "Đã đóng"
 msgstr "Closed"
 
@@ -9389,6 +9384,7 @@ msgstr "Excluding…"
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/Quiz.tsx
@@ -9434,6 +9430,10 @@ msgstr "Publish right away, hide later if needed"
 #: src/lib/timeline/eras.ts
 msgid "Đàng Ngoài, Đàng Trong chia cắt"
 msgstr "Đàng Ngoài and Đàng Trong divided"
+
+#: src/pages/clan/Mosaics.tsx
+msgid "Đang nhận"
+msgstr "Open"
 
 #: src/pages/clan/Mosaics.tsx
 msgid "Đang nhận mảnh"
@@ -9778,6 +9778,7 @@ msgstr "Creating PDF…"
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/NewClan.tsx
@@ -11564,6 +11565,11 @@ msgstr "Stop & listen back"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Dùng ảnh của đóng góp này làm ảnh chân dung trên cây và hồ sơ."
 msgstr "Use this contribution's photo as the portrait on the tree and profile."
+
+#. placeholder {0}: avatar?.name
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Dùng ảnh đại diện của <0>{0}</0> trên cây. Khi bạn đổi avatar, mảnh này tự đổi theo."
+msgstr "Uses <0>{0}</0>'s photo from the tree. When the avatar changes, this piece updates too."
 
 #: src/components/AvatarCropDialog.tsx
 msgid "Dùng ảnh gốc"
@@ -13449,8 +13455,8 @@ msgstr "Display & viewing permissions"
 
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
-msgid "Hiển thị ở màn Tổng quan"
-msgstr "Show on the Overview screen"
+msgid "Hiển thị ở Tổng quan"
+msgstr "Show on Overview"
 
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Hiển thị trên trang chủ"
@@ -14352,6 +14358,11 @@ msgstr "Drag to move the photo, use the slider to zoom in / out. The photo is cr
 msgid "Kéo để nhìn quanh · WASD/phím mũi tên (hoặc joystick) để đi · chạm khung để xem ảnh."
 msgstr "Drag to look around · WASD / arrow keys (or the joystick) to walk · tap a frame to view the photo."
 
+#. placeholder {0}: canEdit ? " (thả lên mảnh khác sẽ đổi chỗ)" : " (chỉ kéo được mảnh của bạn vào ô trống)"
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Kéo một mảnh thả vào ô khác để di chuyển{0}."
+msgstr "Drag a piece onto another cell to move it{0}."
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Kéo nhìn · <0>chạm đúp sàn</0> để đi"
 msgstr "Drag to look · <0>double-tap the floor</0> to walk"
@@ -14725,11 +14736,6 @@ msgstr "Couldn’t copy automatically. Copy the code manually."
 #: src/pages/CustomsDetail.tsx
 msgid "Không chia sẻ được"
 msgstr "Could not share"
-
-#: src/pages/clan/MosaicDetail.tsx
-#: src/pages/clan/Mosaics.tsx
-msgid "Không chọn bức nào thì Tổng quan lấy bức đầu tiên trong danh sách."
-msgstr "If none is chosen, the Overview uses the first mosaic in the list."
 
 #: src/pages/clan/People.tsx
 msgid "Không chọn được"
@@ -17297,6 +17303,7 @@ msgstr ""
 msgid "Mảng câu hỏi"
 msgstr ""
 
+#: src/components/mosaic/MosaicBoard.tsx
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh ghép"
 msgstr "Mosaic piece"
@@ -17304,6 +17311,10 @@ msgstr "Mosaic piece"
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Mảnh này đang bị ẩn với người khác."
 msgstr "This piece is currently hidden from others."
+
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Mảnh này sẽ bị gỡ khỏi bức ảnh."
+msgstr "This piece will be removed from the picture."
 
 #: src/lib/personTimeline.ts
 #: src/pages/clan/Import.tsx
@@ -18008,10 +18019,6 @@ msgstr "All clans"
 msgid "Mỗi dòng họ có thể có nhiều cây (bố cục) riêng."
 msgstr "Each clan can have several of its own trees (layouts)."
 
-#: src/pages/clan/Mosaics.tsx
-msgid "Mỗi dòng họ tạo được nhiều bức."
-msgstr "Each clan can create several mosaics."
-
 #: src/lib/navModel.tsx
 msgid "Mọi dòng họ trên nền tảng."
 msgstr "Every clan on the platform."
@@ -18107,10 +18114,6 @@ msgstr "One A6 card per person — 4 cards per A4 page. Print and cut along the 
 msgid "Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú."
 msgstr "You can report each item once. If you disagree with information, include a source that explains the correction."
 
-#: src/pages/clan/Mosaics.tsx
-msgid "Mỗi người có ảnh đại diện trên cây thành một mảnh; đổi avatar thì mảnh tự đổi theo."
-msgstr "Each person who has a profile photo on the tree becomes one piece; when the avatar changes, the piece changes with it."
-
 #: src/pages/clan/Memories.tsx
 msgid "Mọi người đóng góp"
 msgstr "All contributors"
@@ -18122,6 +18125,11 @@ msgstr "all users"
 #: src/pages/clan/People.tsx
 msgid "Mỗi người được xoá mềm và có thể khôi phục từ Nhật ký trong 30 ngày."
 msgstr ""
+
+#: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/Mosaics.tsx
+msgid "Mỗi người góp"
+msgstr "Pieces per person"
 
 #: src/lib/nextSteps.ts
 msgid "Mỗi người góp một mảnh ảnh"
@@ -19757,7 +19765,6 @@ msgid "Nguồn / tác giả (tuỳ chọn)"
 msgstr "Source / author (optional)"
 
 #: src/pages/clan/MosaicDetail.tsx
-#: src/pages/clan/MosaicDetail.tsx
 msgid "Nguồn ảnh"
 msgstr "Photo source"
 
@@ -20861,6 +20868,10 @@ msgstr "Public — shown at /changelog"
 msgid "Push không gửi được — thử tắt rồi bật lại."
 msgstr "Push could not be sent — try turning it off and on again."
 
+#: src/pages/clan/MosaicDetail.tsx
+msgid "Puzzle"
+msgstr "Puzzle"
+
 #. placeholder {0}: person.full_name
 #: src/pages/clan/PersonDetail.tsx
 msgid "QR · {0}"
@@ -21661,13 +21672,8 @@ msgstr "Clan statistics"
 
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
-msgid "Số mảnh của bức (số ô ghép)"
-msgstr "Number of pieces in the mosaic (slots)"
-
-#: src/pages/clan/MosaicDetail.tsx
-#: src/pages/clan/Mosaics.tsx
-msgid "Số mảnh mỗi người được góp"
-msgstr "Number of pieces each person may contribute"
+msgid "Số mảnh"
+msgstr "Number of pieces"
 
 #: src/components/tree/ExportBookButton.tsx
 #: src/components/tree/ExportBookButton.tsx
@@ -22286,6 +22292,7 @@ msgstr ""
 
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/admin/Announcements.tsx
+#: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/PersonListRow.tsx
 msgid "Tạo"
 msgstr "Create"
@@ -22323,10 +22330,6 @@ msgstr "Make an invite image"
 #: src/pages/clan/NewPerson.tsx
 msgid "Tạo bản sao thông tin — không sao chép quan hệ."
 msgstr "Create a copy of the information — relationships are not copied."
-
-#: src/pages/clan/Mosaics.tsx
-msgid "Tạo bức ảnh"
-msgstr "Create a mosaic"
 
 #: src/components/mosaic/FamilyPhotoCard.tsx
 msgid "Tạo bức ảnh →"
@@ -23540,6 +23543,11 @@ msgstr "Add link"
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Thêm mảnh của tôi"
 msgstr "Add my piece"
+
+#. placeholder {0}: i + 1
+#: src/components/mosaic/MosaicBoard.tsx
+msgid "Thêm mảnh vào ô {0}"
+msgstr "Add a piece to cell {0}"
 
 #: src/lib/pageTitle.ts
 #: src/pages/clan/RestingPlaces.tsx
@@ -26937,11 +26945,8 @@ msgstr "and"
 msgid "Vạch phân cách"
 msgstr "Divider"
 
-#: src/pages/clan/Mosaics.tsx
-msgid "Vài dòng giới thiệu bức ảnh (tuỳ chọn)…"
-msgstr "A few lines introducing the mosaic (optional)…"
-
 #: src/pages/clan/MosaicDetail.tsx
+#: src/pages/clan/Mosaics.tsx
 msgid "Vài dòng giới thiệu bức ảnh…"
 msgstr "A few lines introducing the mosaic…"
 
@@ -27078,11 +27083,6 @@ msgstr "E.g., 2001"
 msgid "Vd: 2026"
 msgstr "E.g., 2026"
 
-#: src/pages/clan/MosaicDetail.tsx
-#: src/pages/clan/Mosaics.tsx
-msgid "VD: 24 (tối đa 150)"
-msgstr "E.g. 24 (up to 150)"
-
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Vd: 3F9A2-C71BD"
 msgstr "E.g., 3F9A2-C71BD"
@@ -27090,10 +27090,6 @@ msgstr "E.g., 3F9A2-C71BD"
 #: src/components/PersonFactsCard.tsx
 msgid "Vd: 5"
 msgstr "e.g. 5"
-
-#: src/pages/clan/MosaicDetail.tsx
-msgid "VD: 6 (từ 3 đến 12)"
-msgstr "E.g. 6 (from 3 to 12)"
 
 #: src/components/community/MemoryForm.tsx
 msgid "vd: 7"

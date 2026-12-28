@@ -1,8 +1,8 @@
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
 
-import { FormActions } from "@/components/ui/form-actions";
 import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { DetailRows } from "@/components/DetailRows";
 import { FormSection } from "@/components/form/FormSection";
@@ -427,22 +427,22 @@ function HonorForm({
       </ReadOnlyFieldset>
       {readOnly ? (
         canEdit && (
-          <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
+          <DrawerFormActions>
             <Button type="button" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
               {t`Sửa`}
             </Button>
-          </FormActions>
+          </DrawerFormActions>
         )
       ) : (
-        <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
+        <DrawerFormActions>
           {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
           <Button type="button" variant="outline" onClick={onCancel}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button>
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}
           </Button>
-        </FormActions>
+        </DrawerFormActions>
       )}
     </form>
   );

@@ -172,6 +172,10 @@ export function ClanLayout() {
         `/clans/${clanId}/graves`,
         `/clans/${clanId}/fund`,
         `/clans/${clanId}/honor`,
+        `/clans/${clanId}/memory-room`,
+        `/clans/${clanId}/mosaics`,
+        `/clans/${clanId}/dong-gop`,
+        `/clans/${clanId}/contributions`,
       ],
     },
   ];

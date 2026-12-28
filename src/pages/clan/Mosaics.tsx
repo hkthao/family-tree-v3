@@ -1,12 +1,14 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { FormSection } from "@/components/form/FormSection";
+import { CheckRow } from "@/components/form/CheckRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { MAX_SLOTS, normalizeSlots } from "@/components/mosaic/jigsaw";
-import { IconTextarea } from "@/components/mosaic/IconTextarea";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -18,17 +20,17 @@ import {
   IconScroll,
   IconSearch,
   IconUsers,
+  IconX,
+  IconCheck,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
-import { SidePanel } from "@/components/SidePanel";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -59,6 +61,7 @@ function readViewMode(): ViewMode {
 }
 
 export default function Mosaics() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -101,23 +104,17 @@ export default function Mosaics() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Ảnh ghép` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconPuzzle className="h-7 w-7" />}
         title={t`Ảnh ghép`}
         description={t`Mỗi thành viên góp một tấm ảnh — tất cả ghép lại thành một bức tranh chung của dòng họ.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab onClick={() => setCreating(true)} label={t`Tạo bức ghép`} />
-          ) : undefined
-        }
-      />
+      />}
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô; cách xem (danh sách / thẻ) nằm trong ngăn kéo, cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters
@@ -144,6 +141,8 @@ export default function Mosaics() {
           ]}
         />
       </CollapsibleFilters>
+
+      {canEdit && <Fab onClick={() => setCreating(true)} label={t`Tạo bức ghép`} />}
 
       {isLoading ? (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -198,17 +197,17 @@ export default function Mosaics() {
         />
       )}
 
-      <SidePanel
+      <FilterDrawer
         open={creating}
         title={t`Tạo bức ảnh ghép`}
-        subtitle={t`Mỗi dòng họ tạo được nhiều bức.`}
         onClose={() => setCreating(false)}
         guard
+        noFooter
       >
         {creating && (
           <NewMosaicForm clanId={clan.id} onCancel={() => setCreating(false)} />
         )}
-      </SidePanel>
+      </FilterDrawer>
     </div>
   );
 }
@@ -237,11 +236,7 @@ function Preview({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div key={i} className="grid place-items-center">
-            {urls.length === 0 && i === 0 && (
-              <IconPuzzle className="h-4 w-4 text-muted-foreground" />
-            )}
-          </div>
+          <div key={i} className={["bg-stone-300 dark:bg-stone-700", "bg-rose-100 dark:bg-rose-950", "bg-emerald-100 dark:bg-emerald-950", "bg-stone-300 dark:bg-stone-700"][i]} />
         ),
       )}
     </div>
@@ -267,30 +262,10 @@ function MosaicListItem({
     <li>
       <Link
         to={`/clans/${clanId}/mosaics/${mosaic.id}`}
-        className="flex items-start gap-3 p-3 transition-colors hover:bg-soft"
+        className="block transition-colors hover:bg-soft"
       >
-        <Preview urls={mosaic.previews} className="h-14 w-14" />
-        <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words font-medium">{mosaic.title}</p>
-          <p className="text-sm text-muted-foreground">
-            <Trans>
-              {mosaic.tileCount}/{mosaic.slots} mảnh
-            </Trans>
-          </p>
-          {mosaic.description && (
-            <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-              {mosaic.description}
-            </p>
-          )}
-          <RecordDates
-            createdAt={mosaic.created_at}
-            updatedAt={mosaic.updated_at}
-            className="mt-1 text-xs text-muted-foreground/80"
-          />
-          <ChipRow>
-            <StatusChip mosaic={mosaic} />
-          </ChipRow>
-        </div>
+        <HeritageHubRow icon={<Preview urls={mosaic.previews} className="size-11 rounded-xl" />} tone="rose" title={mosaic.title}
+          lines={[mosaic.description, <Trans key="count">{mosaic.tileCount}/{mosaic.slots} mảnh · {mosaic.status === "open" ? t`Đang nhận` : t`Đã đóng`}</Trans>]} />
       </Link>
     </li>
   );
@@ -391,99 +366,30 @@ function NewMosaicForm({
         createM.mutate();
       }}
     >
-      <div className="space-y-1.5">
-        <Label htmlFor="mosaic-title">{t`Tên bức ảnh`}</Label>
-        <Input
-          id="mosaic-title"
-          icon={<IconPuzzle />}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder={t`VD: Đại gia đình Tết 2027`}
-        />
-      </div>
-      <IconTextarea
-        id="mosaic-desc"
-        icon={<IconScroll />}
-        label={t`Mô tả (tuỳ chọn)`}
-        placeholder={t`Vài dòng giới thiệu bức ảnh (tuỳ chọn)…`}
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
-      <div className="space-y-1.5">
-        <Label htmlFor="mosaic-slots">{t`Số mảnh của bức (số ô ghép)`}</Label>
-        <Input
-          id="mosaic-slots"
-          icon={<IconGrid />}
-          placeholder={t`VD: 24 (tối đa 150)`}
-          type="number"
-          min={4}
-          max={MAX_SLOTS}
-          value={slots}
-          onChange={(e) =>
-            setSlots(
-              Math.min(MAX_SLOTS, Math.max(4, Number(e.target.value) || 4)),
-            )
-          }
-        />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="mosaic-per">{t`Số mảnh mỗi người được góp`}</Label>
-        <Input
-          id="mosaic-per"
-          icon={<IconUsers />}
-          placeholder="VD: 1"
-          type="number"
-          min={1}
-          max={50}
-          value={perMember}
-          onChange={(e) =>
-            setPerMember(Math.min(50, Math.max(1, Number(e.target.value) || 1)))
-          }
-        />
-      </div>
-      <label className="flex items-start gap-3">
-        <CheckControl
-          type="checkbox"
-          checked={onDash}
-          onChange={(e) => setOnDash(e.target.checked)}
-          className="mt-0.5"
-        />
-        <span>
-          <span className="font-medium">{t`Hiển thị ở màn Tổng quan`}</span>
-          <span className="block text-sm text-muted-foreground">
-            {t`Không chọn bức nào thì Tổng quan lấy bức đầu tiên trong danh sách.`}
-          </span>
-        </span>
-      </label>
-      <label className="flex items-start gap-3">
-        <CheckControl
-          type="checkbox"
-          checked={seed}
-          onChange={(e) => setSeed(e.target.checked)}
-          className="mt-0.5"
-        />
-        <span>
-          <span className="font-medium">{t`Nạp sẵn avatar thành viên`}</span>
-          <span className="block text-sm text-muted-foreground">
-            <Trans>
-              <Trans>
-                <Trans>
-                  Mỗi người có ảnh đại diện trên cây thành một mảnh; đổi avatar
-                  thì mảnh tự đổi theo.
-                </Trans>
-              </Trans>
-            </Trans>
-          </span>
-        </span>
-      </label>
-      <FormActions>
+      <FormSection>
+        <TextField id="mosaic-title" label={t`Tên bức ảnh`} icon={<IconPuzzle />} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t`VD: Đại gia đình Tết 2027`} />
+      </FormSection>
+      <FormSection>
+        <FieldRow id="mosaic-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
+          <textarea id="mosaic-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </FieldRow>
+      </FormSection>
+      <FormSection>
+        <TextField id="mosaic-slots" label={t`Số mảnh`} icon={<IconGrid />} type="number" inputMode="numeric" min={4} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Math.min(MAX_SLOTS, Math.max(4, Number(e.target.value) || 4)))} />
+        <TextField id="mosaic-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} />
+      </FormSection>
+      <FormSection>
+        <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
+        <CheckRow label={t`Nạp sẵn avatar thành viên`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />
+      </FormSection>
+      <DrawerFormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
-          {t`Huỷ`}
+          <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={createM.isPending}>
-          {t`Tạo bức ảnh`}
+          <IconCheck className="size-[18px]" />{createM.isPending ? t`Đang tạo…` : t`Tạo`}
         </Button>
-      </FormActions>
+      </DrawerFormActions>
     </form>
   );
 }

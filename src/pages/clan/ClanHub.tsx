@@ -165,7 +165,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   const tabBar =
     tabs.length > 1 ? (
-      key === "di-san" || key === "quy" ? (
+      key === "di-san" || key === "quy" || key === "ky-uc" ? (
         <HubSegmentTabs tabs={tabs} activeId={active.id} variant={key === "di-san" ? "heritage" : "fund"}
           onSelect={(id) => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)} />
       ) : (
@@ -183,7 +183,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && key !== "quy" && (
+      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}

@@ -31,11 +31,20 @@ function CornerL({ className, d }: { className: string; d: string }) {
 export function MosaicFrame({
   children,
   wide = false,
+  plain = false,
 }: {
   children: ReactNode;
   /** true = rộng hết khung chứa (trang chia sẻ); mặc định giới hạn 5xl và căn giữa (trong app). */
   wide?: boolean;
+  /** true = khung trơn theo bản vẽ màn chi tiết (trang chia sẻ vẫn giữ khung trang trí). */
+  plain?: boolean;
 }) {
+  if (plain)
+    return (
+      <figure className="mx-auto w-full max-w-5xl">
+        <div className="rounded-[18px] border bg-card p-2 shadow-sm sm:p-3">{children}</div>
+      </figure>
+    );
   const card = {
     background: "var(--tree-card-male)",
     color: "var(--tree-card-text)",

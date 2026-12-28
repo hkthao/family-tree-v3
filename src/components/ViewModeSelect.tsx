@@ -1,8 +1,8 @@
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import { useId } from "react";
 
 import { IconGrid } from "@/components/icons";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 
 import { t } from "@lingui/core/macro";
 
@@ -23,21 +23,14 @@ export function ViewModeSelect<T extends string>({
 }) {
   const id = useId();
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Select
-        id={id}
-        icon={<IconGrid />}
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-        className="w-full"
-      >
+    <FormSection>
+      <SelectRow id={id} label={label} icon={<IconGrid />} value={value} onChange={(e) => onChange(e.target.value as T)}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </Select>
-    </div>
+      </SelectRow>
+    </FormSection>
   );
 }

@@ -125,10 +125,19 @@ export function MosaicBoard({
   };
 
   const cells = Array.from({ length: total }, (_, i) => i);
+  const grid = variant === "grid";
+  /** Lưới: ô vuông bo góc, chừa khe; puzzle: viền răng cưa. */
+  const shape = (r: number, c: number) => {
+    if (!grid) return cellPath(variant, seed, r, c, rows, cols, total);
+    const x = c * CELL + 3, y = r * CELL + 3, w = CELL - 6, q = 9;
+    return `M${x + q} ${y}h${w - 2 * q}a${q} ${q} 0 0 1 ${q} ${q}v${w - 2 * q}a${q} ${q} 0 0 1 ${-q} ${q}h${-(w - 2 * q)}a${q} ${q} 0 0 1 ${-q} ${-q}v${-(w - 2 * q)}a${q} ${q} 0 0 1 ${q} ${-q}z`;
+  };
   const inView = (r: number) => r >= r0 - 1 && r <= r0 + viewRows;
   // Lề chừa cho răng cưa chỉ cần ở dạng puzzle; dạng lưới không có răng nên ảnh phủ kín khung.
   const m = variant === "puzzle" ? CELL * TAB_MARGIN : 0;
 
+  // `t` bên dưới là mảnh ghép, nên dịch nhãn trước ở đây.
+  const tileLabel = t`Mảnh ghép`;
   const renderTile = (t: MosaicTile) => {
     const r = Math.floor(t.position / cols);
     const c = t.position % cols;
@@ -146,13 +155,21 @@ export function MosaicBoard({
           cursor: movable ? (dragging ? "grabbing" : "grab") : "pointer",
           touchAction: movable ? "none" : undefined,
         }}
+        role={movable ? undefined : "button"}
+        tabIndex={movable ? undefined : 0}
+        aria-label={movable ? undefined : t.caption || tileLabel}
+        onKeyDown={(e) => {
+          if (movable || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          onSelect(t);
+        }}
         onPointerDown={(e) => startDrag(e, t)}
         onClick={() => {
           if (!movable) onSelect(t);
         }}
       >
         <clipPath id={clipId}>
-          <path d={cellPath(variant, seed, r, c, rows, cols, total)} />
+          <path d={shape(r, c)} />
         </clipPath>
         <g clipPath={`url(#${clipId})`}>
           <rect
@@ -182,14 +199,14 @@ export function MosaicBoard({
           <>
             {/* Viền: bóng mờ bên dưới + nét kem sáng bên trên */}
             <path
-              d={cellPath(variant, seed, r, c, rows, cols, total)}
+              d={shape(r, c)}
               fill="none"
               stroke="rgba(40,25,10,0.4)"
               strokeWidth={2.8}
               strokeLinejoin="round"
             />
             <path
-              d={cellPath(variant, seed, r, c, rows, cols, total)}
+              d={shape(r, c)}
               fill="none"
               stroke="rgba(255,246,228,0.92)"
               strokeWidth={1.4}
@@ -198,10 +215,12 @@ export function MosaicBoard({
           </>
         ) : (
           <path
-            d={cellPath(variant, seed, r, c, rows, cols, total)}
+            d={shape(r, c)}
             fill="none"
-            stroke="rgba(0,0,0,0.25)"
-            strokeWidth={0.8}
+            className={movable ? "stroke-primary" : undefined}
+            stroke={movable ? undefined : "rgba(0,0,0,0.25)"}
+            strokeWidth={movable ? 3 : 0.8}
+            strokeDasharray={movable ? "9 6" : undefined}
           />
         )}
       </g>
@@ -220,7 +239,7 @@ export function MosaicBoard({
           setDrag(null);
           setHover(null);
         }}
-        role="img"
+        role="group"
         aria-label={t`Bức ảnh đại gia đình ghép mảnh`}
       >
         <defs>
@@ -237,27 +256,37 @@ export function MosaicBoard({
               const r = Math.floor(i / cols);
               const c = i % cols;
               const isTarget = hover === i && drag?.moved;
+              const addable = canAdd && !arrange;
               return (
                 <g
                   key={i}
-                  style={{ cursor: canAdd && !arrange ? "pointer" : "default" }}
-                  onClick={() => canAdd && !arrange && onAdd(i)}
+                  role={addable ? "button" : undefined}
+                  tabIndex={addable ? 0 : undefined}
+                  aria-label={addable ? t`Thêm mảnh vào ô ${i + 1}` : undefined}
+                  style={{ cursor: addable ? "pointer" : "default" }}
+                  onClick={() => addable && onAdd(i)}
+                  onKeyDown={(e) => {
+                    if (!addable || (e.key !== "Enter" && e.key !== " ")) return;
+                    e.preventDefault();
+                    onAdd(i);
+                  }}
                 >
                   <path
-                    d={cellPath(variant, seed, r, c, rows, cols, total)}
-                    fill={isTarget ? "#c9a46b" : "#a9824f"}
-                    fillOpacity={isTarget ? 0.9 : 0.55}
-                    stroke="rgba(0,0,0,0.3)"
-                    strokeWidth={1}
+                    d={shape(r, c)}
+                    className={grid ? (isTarget ? "fill-primary/20 stroke-primary" : "fill-muted/40 stroke-border") : undefined}
+                    fill={grid ? undefined : isTarget ? "#c9a46b" : "#a9824f"}
+                    fillOpacity={grid ? undefined : isTarget ? 0.9 : 0.55}
+                    stroke={grid ? undefined : "rgba(0,0,0,0.3)"}
+                    strokeWidth={grid ? 1.5 : 1}
+                    strokeDasharray={grid ? "7 6" : undefined}
                   />
-                  {canAdd && !arrange && i === firstEmpty && (
+                  {addable && (grid || i === firstEmpty) && (
                     <text
                       x={c * CELL + CELL / 2}
-                      y={r * CELL + CELL / 2 + 8}
+                      y={r * CELL + CELL / 2 + 13}
                       textAnchor="middle"
-                      fontSize={26}
-                      fill="#fff"
-                      fillOpacity={0.85}
+                      fontSize={38}
+                      className={grid ? "fill-primary" : "fill-white"}
                     >
                       +
                     </text>

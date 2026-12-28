@@ -1,11 +1,14 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { FormSection } from "@/components/form/FormSection";
+import { CheckRow } from "@/components/form/CheckRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { OptionSelect } from "@/components/ui/select";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { ViewModeSelect } from "@/components/ViewModeSelect";
-import { IconTextarea } from "@/components/mosaic/IconTextarea";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -21,6 +24,10 @@ import {
   IconTrash,
   IconUnlock,
   IconUsers,
+  IconPlus,
+  IconX,
+  IconEye,
+  IconImage,
 } from "@/components/icons";
 import { MosaicBoard } from "@/components/mosaic/MosaicBoard";
 import { MosaicFrame } from "@/components/mosaic/MosaicFrame";
@@ -29,13 +36,8 @@ import {
   normalizeSlots,
   type MosaicVariant,
 } from "@/components/mosaic/jigsaw";
-import { PageHeader } from "@/components/PageHeader";
-import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { uploadMosaicPhoto } from "@/lib/photoUpload";
@@ -199,21 +201,20 @@ export default function MosaicDetail() {
           { label: mosaic.title },
         ]}
       />
-      <PageHeader
-        icon={<IconPuzzle className="h-7 w-7" />}
-        title={mosaic.title}
-        description={
-          mosaic.description ||
-          t`${tiles.length}/${mosaic.slots} mảnh · mỗi người góp tối đa ${mosaic.max_per_member}` +
-            (mosaic.status === "closed" ? t` · đã đóng` : "")
-        }
-      />
+      <header className="px-1">
+        <h1 className="text-2xl font-bold leading-tight break-words">{mosaic.title}</h1>
+        <p className="text-sm text-muted-foreground">
+          {t`${tiles.length}/${mosaic.slots} mảnh · mỗi người góp tối đa ${mosaic.max_per_member}` +
+            (mosaic.status === "closed" ? t` · đã đóng` : "")}
+        </p>
+        {mosaic.description && <p className="mt-1 text-sm">{mosaic.description}</p>}
+      </header>
 
       {/* Một hàng gọn: Sắp xếp + icon Tuỳ chọn. Kiểu hiển thị và Sửa / Hoàn tất / Xoá nằm trong ngăn kéo Tuỳ chọn. */}
-      <div className="flex items-center gap-2">
+      <div className="grid grid-flow-col auto-cols-fr gap-2">
         {canMoveAny && tiles.length > 0 && (
           <Button
-            size="sm"
+            className="min-h-12 text-base"
             variant={arrange ? "default" : "outline"}
             onClick={() => setArrange((v) => !v)}
           >
@@ -226,9 +227,8 @@ export default function MosaicDetail() {
           </Button>
         )}
         <Button
-          size="sm"
           variant="outline"
-          className="ml-auto shrink-0 gap-1.5 px-3"
+          className="min-h-12 gap-1.5 text-base"
           onClick={() => setShowOpts(true)}
           aria-haspopup="dialog"
           aria-expanded={showOpts}
@@ -305,22 +305,22 @@ export default function MosaicDetail() {
           onChange={pickVariant}
           options={[
             { value: "grid", label: t`Lưới` },
-            { value: "puzzle", label: "Puzzle" },
+            { value: "puzzle", label: t`Puzzle` },
           ]}
         />
       </FilterDrawer>
 
       {arrange && (
         <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">
-          Kéo một mảnh thả vào ô khác để di chuyển
-          {canEdit
-            ? t` (thả lên mảnh khác sẽ đổi chỗ)`
-            : t` (chỉ kéo được mảnh của bạn vào ô trống)`}
-          .
+          <Trans>
+            Kéo một mảnh thả vào ô khác để di chuyển{canEdit
+              ? " (thả lên mảnh khác sẽ đổi chỗ)"
+              : " (chỉ kéo được mảnh của bạn vào ô trống)"}.
+          </Trans>
         </p>
       )}
 
-      <MosaicFrame>
+      <MosaicFrame plain>
         <MosaicBoard
           seed={mosaic.id}
           variant={variant}
@@ -336,12 +336,13 @@ export default function MosaicDetail() {
         />
       </MosaicFrame>
 
-      <SidePanel
+      <FilterDrawer
         open={editing}
         title={t`Sửa bức ảnh`}
         subtitle={mosaic.title}
         onClose={() => setEditing(false)}
         guard
+        noFooter
       >
         {editing && (
           <EditMosaicForm
@@ -356,14 +357,15 @@ export default function MosaicDetail() {
             }}
           />
         )}
-      </SidePanel>
+      </FilterDrawer>
 
-      <SidePanel
+      <FilterDrawer
         open={adding}
         title={t`Thêm mảnh của tôi`}
         subtitle={mosaic.title}
         onClose={() => setAdding(false)}
         guard
+        noFooter
       >
         {adding && (
           <AddTileForm
@@ -377,13 +379,14 @@ export default function MosaicDetail() {
             }}
           />
         )}
-      </SidePanel>
+      </FilterDrawer>
 
-      <SidePanel
+      <FilterDrawer
         open={!!selected}
         title={selected?.caption || t`Mảnh ghép`}
         subtitle={mosaic.title}
         onClose={() => setSelected(null)}
+        noFooter
       >
         {selected && (
           <div className="space-y-3">
@@ -399,23 +402,15 @@ export default function MosaicDetail() {
                 {t`Mảnh này đang bị ẩn với người khác.`}
               </p>
             )}
-            <FormActions>
-              {canEdit && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => hideTileM.mutate(selected)}
-                >
-                  {selected.status === "hidden" ? t`Hiện mảnh` : t`Ẩn mảnh`}
-                </Button>
-              )}
+            <DrawerFormActions>
               {canMove(selected) && (
                 <Button
-                  size="sm"
-                  variant="outline"
+                  variant="destructive-outline"
+                 
                   onClick={async () => {
                     const ok = await confirm({
                       title: t`Bạn có chắc muốn xoá mảnh này?`,
+                      description: t`Mảnh này sẽ bị gỡ khỏi bức ảnh.`,
                       confirmLabel: t`Xoá`,
                       destructive: true,
                     });
@@ -426,10 +421,16 @@ export default function MosaicDetail() {
                   {t`Xoá`}
                 </Button>
               )}
-            </FormActions>
+              {canEdit && (
+                <Button variant="outline" onClick={() => hideTileM.mutate(selected)}>
+                  <IconEye className="mr-1.5 h-4 w-4" />
+                  {selected.status === "hidden" ? t`Hiện mảnh` : t`Ẩn mảnh`}
+                </Button>
+              )}
+            </DrawerFormActions>
           </div>
         )}
-      </SidePanel>
+      </FilterDrawer>
     </div>
   );
 }
@@ -513,105 +514,76 @@ function AddTileForm({
       }}
     >
       {/* Nguồn ảnh: một nhóm chia đều một hàng (ba nút rời rớt dòng trên điện thoại). */}
-      <OptionSelect
+      <SegmentedRadio
+        name="tile-source"
         label={t`Nguồn ảnh`}
-        ariaLabel={t`Nguồn ảnh`}
         value={mode}
         onChange={setMode}
         options={[
-          ...(avatar ? [{ value: "avatar" as const, label: t`Avatar` }] : []),
-          { value: "file" as const, label: t`Tải ảnh lên` },
-          { value: "url" as const, label: t`Dán link` },
+          ...(avatar ? [["avatar", t`Avatar`] as const] : []),
+          ["file", t`Tải ảnh lên`] as const,
+          ["url", t`Dán link`] as const,
         ]}
       />
 
-      {mode === "avatar" ? (
-        <p className="text-xs text-muted-foreground">
-          Dùng ảnh đại diện của <strong>{avatar?.name}</strong> trên cây. Khi
-          bạn đổi avatar, mảnh này tự đổi theo.
+      {preview && (
+        <img src={preview} alt="" className="mx-auto aspect-square w-40 rounded-2xl border object-cover" />
+      )}
+
+      {mode === "avatar" && (
+        <p className="px-1 text-sm text-muted-foreground">
+          <Trans>Dùng ảnh đại diện của <strong>{avatar?.name}</strong> trên cây. Khi bạn đổi avatar, mảnh này tự đổi theo.</Trans>
         </p>
-      ) : mode === "file" ? (
-        <div className="space-y-1.5">
+      )}
+      {mode === "file" && (
+        <>
           {!avatar && (
-            <p className="text-xs text-muted-foreground">
-              <Trans>
-                <Trans>
-                  <Trans>
-                    Chọn vị trí của bạn trên cây và có ảnh avatar để dùng nó làm
-                    mảnh mặc định.
-                  </Trans>
-                </Trans>
-              </Trans>
+            <p className="px-1 text-sm text-muted-foreground">
+              <Trans>Chọn vị trí của bạn trên cây và có ảnh avatar để dùng nó làm mảnh mặc định.</Trans>
             </p>
           )}
-          <Label htmlFor="tile-file">{t`Ảnh`}</Label>
-          <input
-            id="tile-file"
-            type="file"
-            accept="image/*"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="block w-full text-sm"
-          />
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-              <Trans>
-                <Trans>
-                  Ảnh được tự cắt vuông và nén nhỏ (≈360 px, dưới 40 KB) để tiết
-                  kiệm dung lượng.
-                </Trans>
-              </Trans>
-            </Trans>
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-1.5">
-          <Label htmlFor="tile-url">{t`Link ảnh (https://…)`}</Label>
-          <Input
+          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border bg-card px-4 font-semibold focus-within:ring-2 focus-within:ring-ring">
+            <IconImage className="size-5" />
+            <span className="truncate">{file ? file.name : t`Chọn ảnh`}</span>
+            <input id="tile-file" type="file" accept="image/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          </label>
+        </>
+      )}
+
+      <FormSection>
+        {mode === "url" && (
+          <TextField
             id="tile-url"
+            label={t`Link ảnh (https://…)`}
             icon={<IconLink />}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://…/anh.jpg"
           />
-          <p className="text-xs text-muted-foreground">
-            {t`Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống.`}
-          </p>
-        </div>
-      )}
-
-      {preview && (
-        <img
-          src={preview}
-          alt=""
-          className="mx-auto aspect-square w-40 rounded-lg border object-cover"
-        />
-      )}
-
-      <div className="space-y-1.5">
-        <Label htmlFor="tile-caption">{t`Chú thích (tuỳ chọn)`}</Label>
-        <Input
+        )}
+        <TextField
           id="tile-caption"
+          label={t`Chú thích (tuỳ chọn)`}
           icon={<IconPencil />}
-          placeholder={
-            mode === "avatar" && avatar
-              ? t`Bỏ trống sẽ dùng tên: ${avatar.name}`
-              : t`VD: Cả nhà ngày Tết 2026`
-          }
+          placeholder={mode === "avatar" && avatar ? t`Bỏ trống sẽ dùng tên: ${avatar.name}` : t`VD: Cả nhà ngày Tết 2026`}
           value={caption}
           maxLength={200}
           onChange={(e) => setCaption(e.target.value)}
         />
-      </div>
+      </FormSection>
+      {mode === "url" && (
+        <p className="px-1 text-sm text-muted-foreground">{t`Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống.`}</p>
+      )}
 
       {err && <p className="text-sm text-destructive">{err}</p>}
-      <FormActions>
+      <DrawerFormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
-          {t`Huỷ`}
+          <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={saveM.isPending}>
-          {saveM.isPending ? t`Đang xử lý…` : t`Thêm`}
+          <IconPlus className="size-[18px]" />{saveM.isPending ? t`Đang xử lý…` : t`Thêm`}
         </Button>
-      </FormActions>
+      </DrawerFormActions>
     </form>
   );
 }
@@ -668,88 +640,30 @@ function EditMosaicForm({
         saveM.mutate();
       }}
     >
-      <div className="space-y-1.5">
-        <Label htmlFor="edit-title">{t`Tên bức ảnh`}</Label>
-        <Input
-          id="edit-title"
-          icon={<IconPuzzle />}
-          placeholder={t`VD: Đại gia đình Tết 2027`}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-      </div>
-      <IconTextarea
-        id="edit-desc"
-        icon={<IconScroll />}
-        label={t`Mô tả (tuỳ chọn)`}
-        placeholder={t`Vài dòng giới thiệu bức ảnh…`}
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
-      <div className="space-y-1.5">
-        <Label htmlFor="edit-slots">{t`Số mảnh của bức (số ô ghép)`}</Label>
-        <Input
-          id="edit-slots"
-          icon={<IconGrid />}
-          placeholder={t`VD: 24 (tối đa 150)`}
-          type="number"
-          min={minSlots}
-          max={MAX_SLOTS}
-          value={slots}
-          onChange={(e) => setSlots(Number(e.target.value) || minSlots)}
-        />
-        <p className="text-xs text-muted-foreground">
-          <Trans>Tối thiểu {minSlots} (đang có mảnh ở ô xa nhất).</Trans>
-        </p>
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="edit-cols">{t`Số cột`}</Label>
-        <Input
-          id="edit-cols"
-          icon={<IconGrid />}
-          placeholder={t`VD: 6 (từ 3 đến 12)`}
-          type="number"
-          min={3}
-          max={12}
-          value={cols}
-          onChange={(e) => setCols(Number(e.target.value) || 3)}
-        />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="edit-per">{t`Số mảnh mỗi người được góp`}</Label>
-        <Input
-          id="edit-per"
-          icon={<IconUsers />}
-          placeholder="VD: 1"
-          type="number"
-          min={1}
-          max={50}
-          value={perMember}
-          onChange={(e) => setPerMember(Number(e.target.value) || 1)}
-        />
-      </div>
-      <label className="flex items-start gap-3">
-        <CheckControl
-          type="checkbox"
-          checked={onDash}
-          onChange={(e) => setOnDash(e.target.checked)}
-          className="mt-0.5"
-        />
-        <span>
-          <span className="font-medium">{t`Hiển thị ở màn Tổng quan`}</span>
-          <span className="block text-sm text-muted-foreground">
-            {t`Không chọn bức nào thì Tổng quan lấy bức đầu tiên trong danh sách.`}
-          </span>
-        </span>
-      </label>
-      <FormActions>
+      <FormSection>
+        <TextField id="edit-title" label={t`Tên bức ảnh`} icon={<IconPuzzle />} placeholder={t`VD: Đại gia đình Tết 2027`} value={title} onChange={(e) => setTitle(e.target.value)} />
+      </FormSection>
+      <FormSection>
+        <FieldRow id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
+          <textarea id="edit-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </FieldRow>
+      </FormSection>
+      <FormSection>
+        <TextField id="edit-slots" label={t`Số mảnh`} icon={<IconGrid />} note={t`Tối thiểu ${minSlots} (đang có mảnh ở ô xa nhất).`} type="number" inputMode="numeric" min={minSlots} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Number(e.target.value) || minSlots)} />
+        <TextField id="edit-cols" label={t`Số cột`} icon={<IconGrid />} type="number" inputMode="numeric" min={3} max={12} value={cols} onChange={(e) => setCols(Number(e.target.value) || 3)} />
+        <TextField id="edit-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Number(e.target.value) || 1)} />
+      </FormSection>
+      <FormSection>
+        <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
+      </FormSection>
+      <DrawerFormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
-          {t`Huỷ`}
+          <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={saveM.isPending}>
-          {t`Lưu`}
+          <IconCheck className="size-[18px]" />{saveM.isPending ? t`Đang lưu…` : t`Lưu`}
         </Button>
-      </FormActions>
+      </DrawerFormActions>
     </form>
   );
 }
