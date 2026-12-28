@@ -6,13 +6,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
@@ -164,23 +162,10 @@ export default function Members() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clanId}` },
-          { label: t`Cấp quyền gia phả` },
-        ]}
-      />
-
-      <PageHeader
-        helpLink={<PageGuide page="members" />}
-        icon={<IconUserPlus className="h-7 w-7" />}
-        title={t`Cấp quyền gia phả`}
-        description={t`Mời người, đổi vai trò, gỡ thành viên.`}
-        actionsBelow
-        actions={
-          <Fab onClick={() => setInvite("1")} label={t`Mời thành viên`} />
-        }
-      />
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        <PageGuide page="members" />
+        <Fab onClick={() => setInvite("1")} label={t`Mời thành viên`} />
+      </div>
 
       {/* Mời người: nút "+" nổi mở ngăn kéo có hai tab (link / email) thay cho hai thẻ dài trên trang. */}
       <SidePanel
@@ -454,7 +439,7 @@ function MemberRow({
           </p>
           {m.self_person_id && (
             <p className="mt-0.5 truncate text-sm text-muted-foreground">
-              Tự xưng: {m.self_person_full_name ?? t`(người đã xoá)`}
+              {t`Gia phả:`} {m.self_person_full_name ?? t`(người đã xoá)`}
             </p>
           )}
           <div className="mt-2 flex flex-wrap justify-end gap-1.5">
@@ -608,7 +593,7 @@ function MemberForm({
         {(m.self_person_id || !readOnly) && (
           <>
             <div className="space-y-1.5">
-              <Label htmlFor="mem-self">{t`Tự xưng là`}</Label>
+              <Label htmlFor="mem-self">{t`Là ai`}</Label>
               {readOnly ? (
                 <Input
                   id="mem-self"
@@ -645,7 +630,7 @@ function MemberForm({
                   className="mt-0.5"
                 />
                 <span>
-                  <span className="font-medium">{t`Đã xác nhận tự xưng`}</span>
+                  <span className="font-medium">{t`Xác nhận đúng người`}</span>
                   <span className="block text-sm text-muted-foreground">
                     {t`Bật khi bạn chắc người này đúng là người trong cây.`}
                   </span>

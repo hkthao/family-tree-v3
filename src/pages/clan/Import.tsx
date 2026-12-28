@@ -6,14 +6,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queries/keys";
 import { getClanCompletion } from "@/lib/queries/todo";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { FileDropzone } from "@/components/FileDropzone";
-import { PageHeader } from "@/components/PageHeader";
 import {
   IconCheck,
   IconDownload,
   IconList,
-  IconSheet,
   IconUpload,
 } from "@/components/icons";
 import { downloadIssuesCsv } from "@/lib/csv/exportImportIssues";
@@ -114,18 +111,6 @@ export default function Import() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clanId}` },
-          { label: t`Nhập từ Excel` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconSheet className="h-7 w-7" />}
-        title={t`Nhập từ Excel`}
-        description={t`Import gia phả lớn từ file .xlsx hoặc .csv.`}
-      />
-
       <Card>
         <CardHeader>
           <CardTitle>{t`1. Chọn file Excel / CSV`}</CardTitle>
@@ -162,6 +147,7 @@ export default function Import() {
             file={file}
             onFileSelect={onPickFile}
             disabled={parsing || importM.isPending}
+            desktopDropzone
           />
           {parsing && (
             <p className="mt-2 text-sm text-muted-foreground">{t`Đang phân tích file…`}</p>

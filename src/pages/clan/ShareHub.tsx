@@ -5,7 +5,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -25,7 +24,6 @@ import {
   IconUser,
 } from "@/components/icons";
 import { useHubEmbedded } from "@/components/hubEmbed";
-import { PageHeader } from "@/components/PageHeader";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Fab } from "@/components/Fab";
@@ -63,7 +61,6 @@ import {
   type HubStatus,
   type StatusFilter,
 } from "@/lib/shareHub";
-import { menuHubPath } from "@/lib/navModel";
 import { cn } from "@/lib/utils";
 
 const KIND_LABEL = (k: HubKind): string =>
@@ -206,23 +203,11 @@ export default function ShareHub({
 
   return (
     <div className="space-y-4">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Tất cả tính năng`, to: menuHubPath(clan.id) },
-          { label: t`Chia sẻ` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconShare2 className="h-7 w-7" />}
-        title={t`Trung tâm chia sẻ`}
-        description={t`Mọi liên kết và mã QR của dòng họ ở một nơi. Chỉ quản trị viên thấy trang này.`}
-        actions={
-          presetKind ? undefined : (
-            <Fab onClick={() => setCreating(true)} label={t`Tạo liên kết mới`} />
-          )
-        }
-      />
+      {!presetKind && (
+        <div className="flex justify-end">
+          <Fab onClick={() => setCreating(true)} label={t`Tạo liên kết mới`} />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat

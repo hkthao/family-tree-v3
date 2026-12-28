@@ -8,20 +8,20 @@ import {
 import { useEffect, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
+import { DividedList } from "@/components/DividedList";
 import { useToast } from "@/components/Toast";
 import {
   IconArrowRight,
   IconChevronUp,
+  IconMore,
   IconPencil,
   IconRefresh,
   IconUndo,
   IconUsers,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -124,19 +124,6 @@ export default function Audit({
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Nhật ký` },
-        ]}
-      />
-
-      <PageHeader
-        icon={<IconRefresh className="h-7 w-7" />}
-        title={t`Nhật ký`}
-        description={t`Lịch sử mọi thay đổi với người, gia đình và chi. Editor/admin có thể khôi phục.`}
-      />
-
       {/* Tìm theo tên + icon Tuỳ chọn trong ô; lọc đối tượng / hành động nằm trong ngăn kéo (kiểu chung của app). */}
       <CollapsibleFilters
         activeCount={(entityType ? 1 : 0) + (action ? 1 : 0)}
@@ -195,7 +182,7 @@ export default function Audit({
           description={t`Mỗi lần thêm / sửa / xoá người, gia đình hay chi sẽ xuất hiện ở đây. Editor có thể khôi phục bằng một nút bấm.`}
         />
       ) : (
-        <ul className="rounded-xl border bg-card shadow-sm divide-y overflow-hidden">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {data.rows.map((r) => (
             <AuditItem
               key={r.id}
@@ -209,7 +196,7 @@ export default function Audit({
               }}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       <Pagination
@@ -293,13 +280,17 @@ function AuditItem({
           {dateShort}
         </time>
 
-        {/* Action buttons */}
-        <div className="flex items-center gap-0.5 shrink-0">
+        {/* Gộp các thao tác vào menu để hàng nhật ký dễ đọc trên điện thoại. */}
+        <details className="group relative shrink-0">
+          <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground [&::-webkit-details-marker]:hidden" aria-label={t`Thao tác nhật ký`}>
+            <IconMore className="h-5 w-5" />
+          </summary>
+          <div className="absolute right-0 top-full z-20 mt-1 min-w-48 rounded-xl border bg-card p-1 shadow-lg">
           {canViewDetail && (
-            <Button size="icon-sm"
+            <Button size="sm"
               asChild
               variant="ghost"
-              className="text-muted-foreground hover:text-foreground"
+              className="min-h-11 w-full justify-start whitespace-nowrap text-muted-foreground hover:text-foreground"
             >
               <Link
                 to={`/clans/${row.clan_id}/people/${row.entity_id}`}
@@ -311,7 +302,7 @@ function AuditItem({
             </Button>
           )}
           {canRestoreEntry && (
-            <Button size="icon-sm"
+            <Button size="sm"
               variant="ghost"
               data-testid="audit-restore-button"
               disabled={restoreM.isPending}
@@ -331,26 +322,29 @@ function AuditItem({
                   ? t`Đang khôi phục…`
                   : t`Khôi phục về trạng thái trước`
               }
-              className="text-primary disabled:opacity-50"
+              className="min-h-11 w-full justify-start whitespace-nowrap text-primary disabled:opacity-50"
             >
               <IconUndo className="h-4 w-4" />
+              {t`Khôi phục`}
             </Button>
           )}
-          <Button size="icon-sm"
+          <Button size="sm"
             variant="ghost"
             onClick={() => setExpanded((x) => !x)}
             aria-label={expanded ? t`Thu gọn` : "Xem JSON diff"}
             title={expanded ? t`Thu gọn` : t`Xem JSON diff trước/sau`}
             aria-expanded={expanded}
-            className="text-muted-foreground hover:text-foreground"
+            className="min-h-11 w-full justify-start whitespace-nowrap text-muted-foreground hover:text-foreground"
           >
             <IconChevronUp
               className={`h-4 w-4 transition-transform ${
                 expanded ? "" : "rotate-180"
               }`}
             />
+            {expanded ? t`Thu gọn` : t`Xem chi tiết`}
           </Button>
-        </div>
+          </div>
+        </details>
       </div>
 
       {restoreM.isSuccess && (

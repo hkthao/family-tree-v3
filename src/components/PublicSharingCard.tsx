@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { friendlyError } from "@/components/ErrorState";
+import { FoldCard } from "@/components/FoldCard";
 import { IconCheck } from "@/components/icons";
 import {
   SHARE_SECTIONS,
@@ -12,14 +13,6 @@ import {
 } from "@/components/ShareSectionsCard";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { updateClan } from "@/lib/queries/clan-update";
 import { queryKeys } from "@/lib/queries/keys";
@@ -135,14 +128,8 @@ export function PublicSharingCard({
   });
 
   return (
-    <Card id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
-      <CardHeader>
-        <CardTitle>{t`Trang chia sẻ & người xem công khai`}</CardTitle>
-        <CardDescription>
-          {t`Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả.`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
+    <div id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
+      <FoldCard title={t`Trang chia sẻ & người xem công khai`} subtitle={t`Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả.`} bodyClassName="space-y-5 px-4 py-3">
         <fieldset className="space-y-3">
           <legend className="mb-2 text-base font-medium">{t`Chế độ hiển thị`}</legend>
           <div>
@@ -239,13 +226,13 @@ export function PublicSharingCard({
             <span>{t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`}</span>
           </label>
         )}
-      </CardContent>
-      <CardFooter className="justify-end">
+      <div className="flex justify-end border-t pt-3">
         <Button disabled={m.isPending || needsConsent} onClick={() => m.mutate()}>
           <IconCheck className="mr-1.5 h-4 w-4" />
           {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+      </FoldCard>
+    </div>
   );
 }

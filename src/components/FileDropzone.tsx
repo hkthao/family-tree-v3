@@ -12,6 +12,8 @@ type FileDropzoneProps = {
   onFileSelect: (file: File) => void;
   disabled?: boolean;
   label?: string;
+  /** Dùng nút chọn file gọn trên điện thoại và vùng kéo thả trên màn rộng. */
+  desktopDropzone?: boolean;
 };
 
 function formatFileSize(bytes: number, locale: string) {
@@ -32,6 +34,7 @@ export function FileDropzone({
   onFileSelect,
   disabled,
   label,
+  desktopDropzone = false,
 }: FileDropzoneProps) {
   const { i18n } = useLingui();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -102,7 +105,7 @@ export function FileDropzone({
         <button
           type="button"
           className={cn(
-            "flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-background p-4 text-center transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50",
+            `flex w-full items-center justify-center gap-2 rounded-lg border-input bg-background p-3 text-center transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50 ${desktopDropzone ? "min-h-11 border lg:min-h-40 lg:flex-col lg:gap-2 lg:border-2 lg:p-4" : "min-h-40 flex-col gap-2 border-2 p-4"}`,
             dragging && !disabled && "border-primary bg-accent",
           )}
           disabled={disabled}
@@ -111,13 +114,13 @@ export function FileDropzone({
           onClick={() => inputRef.current?.click()}
         >
           <IconUpload
-            className="h-7 w-7 shrink-0 text-muted-foreground"
+            className={desktopDropzone ? "h-5 w-5 shrink-0 text-muted-foreground lg:h-7 lg:w-7" : "h-7 w-7 shrink-0 text-muted-foreground"}
             aria-hidden="true"
           />
           <span className="font-medium">{label ?? t`Chọn file`}</span>
           <span
             id={hintId}
-            className="break-words text-sm text-muted-foreground"
+            className={`break-words text-sm text-muted-foreground ${desktopDropzone ? "hidden lg:block" : ""}`}
           >
             {t`Hoặc kéo thả một file vào đây (${formats}).`}
           </span>

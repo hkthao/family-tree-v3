@@ -187,7 +187,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && key !== "ban-do" && (
+      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && key !== "ban-do" && key !== "du-lieu" && key !== "chia-se" && key !== "cai-dat" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}

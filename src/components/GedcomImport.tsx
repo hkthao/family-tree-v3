@@ -98,6 +98,7 @@ export function useGedcomImport(
     <FileDropzone
       extensions={[".ged", ".gedcom", ".gpvn"]}
       file={file}
+      desktopDropzone
       disabled={previewVnM.isPending || importVnM.isPending}
       label={previewVnM.isPending ? t`Đang đọc…` : t`Nhập GEDCOM`}
       onFileSelect={(selected) => {

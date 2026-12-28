@@ -2,14 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { PageHeader } from "@/components/PageHeader";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import {
   IconArrowRight,
   IconCheck,
-  IconCopy,
   IconList,
   IconSearch,
   IconX,
@@ -104,17 +101,6 @@ export default function Merge() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Gộp người trùng` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconCopy className="h-7 w-7" />}
-        title={t`Gộp người trùng`}
-      />
-
       {candidates.length > 0 && (
         <SuggestionPanel
           candidates={candidates}
@@ -466,63 +452,25 @@ function Comparison({
           </Trans>
         </p>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b text-left">
-              <th className="py-2 pr-3 font-medium text-muted-foreground">
-                {t`Trường`}
-              </th>
-              <th className="py-2 pr-3 font-medium">{t`Giữ lại`}</th>
-              <th className="py-2 font-medium">{t`Gộp vào`}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => {
-              const conflict =
-                !!r.w && !!r.l && r.w !== r.l && r.label !== "Họ và tên";
-              const willFill = !r.w && !!r.l;
-              return (
-                <tr key={r.label} className="border-b last:border-b-0">
-                  <td className="py-2 pr-3 text-muted-foreground">{r.label}</td>
-                  <td className="py-2 pr-3">
-                    {r.w || (
-                      <span className="text-muted-foreground italic">
-                        {t`(trống)`}
-                      </span>
-                    )}
-                  </td>
-                  <td
-                    className={`py-2 ${
-                      conflict
-                        ? "text-destructive"
-                        : willFill
-                          ? "text-primary"
-                          : ""
-                    }`}
-                  >
-                    {r.l || (
-                      <span className="text-muted-foreground italic">
-                        {t`(trống)`}
-                      </span>
-                    )}
-                    {willFill && (
-                      <span className="ml-2 text-xs text-primary">
-                        {t`→ sẽ lấp`}
-                      </span>
-                    )}
-                    {conflict && (
-                      <span className="ml-2 text-xs text-destructive">
-                        {t`≠ xung đột`}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+        {rows.map((r) => {
+          const conflict =
+            !!r.w && !!r.l && r.w !== r.l && r.label !== "Họ và tên";
+          const willFill = !r.w && !!r.l;
+          const display = (value: string | null) => value || t`(trống)`;
+          return (
+            <li key={r.label} className="px-3 py-3">
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <span className="font-medium">{r.label}</span>
+                {willFill && <span className="shrink-0 text-xs text-primary">{t`Sẽ lấp`}</span>}
+                {conflict && <span className="shrink-0 text-xs text-destructive">{t`Xung đột`}</span>}
+              </div>
+              <p className="break-words text-sm"><span className="text-muted-foreground">{t`Giữ lại`}: </span>{display(r.w)}</p>
+              <p className={`break-words text-sm ${conflict ? "text-destructive" : willFill ? "text-primary" : ""}`}><span className="text-muted-foreground">{t`Gộp vào`}: </span>{display(r.l)}</p>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

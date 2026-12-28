@@ -3,13 +3,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import {
   ClanThemeFields,
   type ClanThemeValue,
 } from "@/components/ClanThemeFields";
 import { PublicSharingCard } from "@/components/PublicSharingCard";
-import { PageHeader } from "@/components/PageHeader";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import {
@@ -17,16 +15,9 @@ import {
   isFeatureEnabled,
   type ClanFeatureKey,
 } from "@/lib/clanFeatures";
-import { IconCheck, IconSettings } from "@/components/icons";
+import { IconCheck } from "@/components/icons";
+import { FoldCard } from "@/components/FoldCard";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { ClanDisplayGroup } from "@/components/ClanFormGroups";
@@ -105,18 +96,6 @@ export default function Settings() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Cài đặt dòng họ` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconSettings className="h-7 w-7" />}
-        title={t`Cài đặt dòng họ`}
-        description={t`Cấu hình, share links, xuất dữ liệu, xoá dòng họ.`}
-      />
-
       <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
       <PublicSharingCard clan={clan} userId={userId} />
@@ -179,18 +158,12 @@ export default function Settings() {
         ></ClanDisplayGroup>
       </form>
 
-      <Card>
-        <CardHeader collapsedDescription={t`Xem dòng họ được thêm tối đa bao nhiêu người và bao nhiêu tài khoản.`}>
-          <CardTitle>{t`Giới hạn`}</CardTitle>
-          <CardDescription>
-            {t`Do quản trị nền tảng đặt, không sửa được ở đây.`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-1 text-sm">
+      <FoldCard title={t`Giới hạn`} subtitle={t`Do quản trị nền tảng đặt, không sửa được ở đây.`}>
+        <div className="space-y-1 text-sm">
           <p>{t`Số người tối đa trong cây: ${clan.max_persons}`}</p>
           <p>{t`Số tài khoản tối đa: ${clan.max_users}`}</p>
-        </CardContent>
-      </Card>
+        </div>
+      </FoldCard>
     </div>
   );
 }
@@ -238,10 +211,7 @@ function FeaturesCard({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Tính năng hiển thị`}</CardTitle>
-        <CardDescription>
+    <FoldCard title={t`Tính năng hiển thị`} subtitle={
           <Trans>
             <Trans>
               <Trans>
@@ -251,9 +221,7 @@ function FeaturesCard({
               </Trans>
             </Trans>
           </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+        } bodyClassName="space-y-3 px-4 py-3">
         {CLAN_FEATURES.map((f) => {
           const on = isFeatureEnabled(disabled, f.key);
           return (
@@ -275,8 +243,7 @@ function FeaturesCard({
             </label>
           );
         })}
-      </CardContent>
-      <CardFooter className="justify-end gap-2">
+      <div className="flex justify-end gap-2 border-t pt-3">
         {dirty && (
           <Button
             type="button"
@@ -295,8 +262,8 @@ function FeaturesCard({
           <IconCheck className="mr-1.5 h-4 w-4" />
           {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </FoldCard>
   );
 }
 
@@ -346,17 +313,9 @@ function ThemeCard({
       toast.error(t`Không lưu được`, { description: friendlyError(e) }),
   });
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Chủ đề`}</CardTitle>
-        <CardDescription>
-          {t`Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ.`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <FoldCard title={t`Chủ đề`} subtitle={t`Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ.`} bodyClassName="px-4 py-3">
         <ClanThemeFields value={draft} onChange={setDraft} />
-      </CardContent>
-      <CardFooter className="justify-end gap-2">
+      <div className="mt-3 flex justify-end gap-2 border-t pt-3">
         {dirty && (
           <Button
             type="button"
@@ -375,7 +334,7 @@ function ThemeCard({
           <IconCheck className="mr-1.5 h-4 w-4" />
           {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </FoldCard>
   );
 }

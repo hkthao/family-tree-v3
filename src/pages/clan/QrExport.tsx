@@ -1,5 +1,6 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckRow } from "@/components/form/CheckRow";
+import { DividedList } from "@/components/DividedList";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -8,14 +9,11 @@ import { Navigate } from "react-router-dom";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { SearchInput } from "@/components/SearchInput";
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { EmptyState } from "@/components/EmptyState";
 import { useToast } from "@/components/Toast";
 import {
   IconDownload,
-  IconQrCode,
   IconTree,
   IconLayers,
 } from "@/components/icons";
@@ -161,19 +159,6 @@ export default function QrExport() {
 
   return (
     <div className="space-y-5">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Xuất QR cá nhân` },
-        ]}
-      />
-
-      <PageHeader
-        icon={<IconQrCode className="h-7 w-7" />}
-        title={t`Xuất QR cá nhân hàng loạt`}
-        description={t`Mỗi người 1 thẻ A6 — 4 thẻ / trang A4. In ra cắt theo đường viền.`}
-      />
-
       {/* Tìm theo tên + icon Tuỳ chọn trong ô; chi, khoảng đời, "chỉ người đã mất" nằm trong ngăn kéo (kiểu chung). */}
       <CollapsibleFilters
         activeCount={
@@ -240,25 +225,6 @@ export default function QrExport() {
               onChange={(e) => setDeceasedOnly(e.target.checked)}
             />
           </FilterGroup>
-          {/* Xuất PDF: thao tác của trang, nằm trong Tuỳ chọn cho đầu trang gọn (chọn người ở danh sách trước). */}
-          <div className="space-y-2 border-t pt-4">
-            <p className="text-base font-medium">{t`Xuất thẻ QR`}</p>
-            <Button
-              className="w-full justify-start"
-              onClick={() => exportM.mutate()}
-              disabled={selected.size === 0 || exportM.isPending}
-            >
-              <IconDownload className="mr-1.5 h-4 w-4" />
-              {exportM.isPending
-                ? t`Đang tạo PDF…`
-                : t`Xuất PDF (${selected.size} người đã chọn)`}
-            </Button>
-            {selected.size === 0 && (
-              <p className="text-sm text-muted-foreground">
-                {t`Đánh dấu người cần in ở danh sách rồi bấm Xuất PDF.`}
-              </p>
-            )}
-          </div>
         </CollapsibleFilters>
 
       {error && (
@@ -293,9 +259,9 @@ export default function QrExport() {
       )}
 
       {shown && shown.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[88px]">
           {/* Hàng chọn gọn như Danh bạ: ô "Chọn tất cả (N)" + nút Xuất PDF ở cùng dòng đầu danh sách. */}
-          <li className="flex items-center gap-3 bg-muted/30 px-3 py-1.5">
+          <li className="flex min-h-12 flex-wrap items-center gap-2 bg-muted/30 px-3 py-1.5">
             <label className="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm">
               <CheckControl
                 type="checkbox"
@@ -323,17 +289,15 @@ export default function QrExport() {
                 </button>
               )}
             {selected.size > 0 && (
-              <button
-                type="button"
-                onClick={() => exportM.mutate()}
-                disabled={exportM.isPending}
-                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline disabled:opacity-50"
-              >
-                <IconDownload className="h-3.5 w-3.5" />
-                {exportM.isPending
-                  ? t`Đang tạo PDF…`
-                  : t`Xuất PDF (${selected.size})`}
-              </button>
+              <div className="flex shrink-0 items-center gap-1">
+                <Button type="button" variant="ghost" size="sm" className="min-h-11 px-2" onClick={() => setSelected(new Set())}>
+                  {t`Bỏ chọn`}
+                </Button>
+                <Button type="button" size="sm" className="min-h-11 whitespace-nowrap px-3" onClick={() => exportM.mutate()} disabled={exportM.isPending}>
+                  <IconDownload className="mr-1 h-4 w-4" />
+                  {exportM.isPending ? t`Đang tạo…` : t`Xuất PDF`}
+                </Button>
+              </div>
             )}
           </li>
           {paging.paged.map((p) => (
@@ -345,7 +309,7 @@ export default function QrExport() {
               onToggle={() => toggleOne(p.id)}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {shown && shown.length > 0 && (

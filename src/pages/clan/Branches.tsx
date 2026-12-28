@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 
 import { ChipRow } from "@/components/ChipRow";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -20,7 +19,6 @@ import {
   IconUser,
   IconUsers,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
@@ -151,26 +149,11 @@ export default function Branches() {
 
   return (
     <div className="space-y-4">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Chi (nhánh)` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconTree className="h-7 w-7" />}
-        title={t`Chi (nhánh)`}
-        description={t`Các chi/nhánh của dòng họ. Mỗi người có thể thuộc một chi.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Thêm chi`}
-            />
-          ) : undefined
-        }
-      />
+      {canEdit && (
+        <div className="flex justify-end">
+          <Fab onClick={() => setPanel({ mode: "new" })} label={t`Thêm chi`} />
+        </div>
+      )}
 
       <CollapsibleFilters
         activeCount={sort !== "name" ? 1 : 0}

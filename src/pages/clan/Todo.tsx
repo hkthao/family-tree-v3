@@ -5,13 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 
 import { usePanel } from "@/components/panel/usePanel";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { useConfirm } from "@/components/ConfirmDialog";
-import { PageHeader } from "@/components/PageHeader";
 import { EmptyState } from "@/components/EmptyState";
+import { DividedList } from "@/components/DividedList";
 import { QuickAddSheet } from "@/components/QuickAddSheet";
 import { QuickDateFixSheet } from "@/components/QuickDateFixSheet";
-import { IconCheck, IconScroll, IconX } from "@/components/icons";
+import { IconCheck, IconMore, IconX } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { useToast } from "@/components/Toast";
@@ -278,45 +277,8 @@ export default function Todo() {
     navigate(`/clans/${clan.id}/people/${item.person_id}`);
   }
 
-  const totalLoadBearing =
-    (countByCategory.get("missing_parents") ?? 0) +
-    (countByCategory.get("missing_dates") ?? 0) +
-    (countByCategory.get("dead_end") ?? 0);
-
   return (
     <div className="space-y-5">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Việc cần làm` },
-        ]}
-      />
-
-      <PageHeader
-        icon={<IconScroll className="h-7 w-7" />}
-        title={t`Việc cần làm`}
-        description={
-          <>
-            {t`App tự dò chỗ thiếu trong gia phả — cả họ cùng bổ sung.`}{" "}
-            {canEdit
-              ? t`Bấm vào một người để sửa thẳng.`
-              : t`Bấm vào một người để đề xuất bổ sung.`}
-            {summary && (
-              <>
-                {" "}
-                <Trans>
-                  Tổng{" "}
-                  <strong>
-                    {totalLoadBearing.toLocaleString(currentIntlTag())}
-                  </strong>{" "}
-                  mục cần xử lý trong họ.
-                </Trans>
-              </>
-            )}
-          </>
-        }
-      />
-
       {completion && completion.total > 0 && completion.percent !== null && (
         <CompletionProgress completion={completion} />
       )}
@@ -426,7 +388,7 @@ export default function Todo() {
       )}
 
       {rows && rows.length > 0 && (
-        <ul className="divide-y rounded-md border bg-card">
+        <DividedList as="ul" inset={canEdit ? "icon" : "text"} className={canEdit ? "border [&>*+*]:before:left-[88px]" : "border"}>
           {rows.map((row) => (
             <li
               key={row.person_id}
@@ -489,20 +451,33 @@ export default function Todo() {
                 </span>
               </button>
               {canEdit && (
-                <button
-                  type="button"
-                  onClick={() => excludeMutation.mutate(row.person_id)}
-                  disabled={excludeMutation.isPending}
-                  className="shrink-0 mr-2 inline-flex items-center gap-1 px-2 py-1.5 text-xs text-muted-foreground rounded-md hover:bg-background hover:text-foreground"
-                  title={t`Loại khỏi danh sách (không hiện ở đây nữa)`}
-                >
-                  <IconX className="h-3.5 w-3.5" />
-                  {t`Bỏ qua`}
-                </button>
+                <details className="group relative mr-1 shrink-0">
+                  <summary
+                    className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md text-muted-foreground hover:bg-background hover:text-foreground [&::-webkit-details-marker]:hidden"
+                    aria-label={t`Thao tác với ${row.full_name}`}
+                    title={t`Thao tác`}
+                  >
+                    <IconMore className="h-5 w-5" />
+                  </summary>
+                  <div className="absolute right-0 top-full z-20 mt-1 min-w-44 rounded-xl border bg-card p-1 shadow-lg">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.currentTarget.closest("details")?.removeAttribute("open");
+                        excludeMutation.mutate(row.person_id);
+                      }}
+                      disabled={excludeMutation.isPending}
+                      className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm hover:bg-soft disabled:opacity-50"
+                    >
+                      <IconX className="h-4 w-4" />
+                      {t`Bỏ qua`}
+                    </button>
+                  </div>
+                </details>
               )}
             </li>
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {totalForCategory > 0 && (

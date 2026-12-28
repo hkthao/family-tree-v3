@@ -1,9 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { useGedcomImport } from "@/components/GedcomImport";
-import { PageHeader } from "@/components/PageHeader";
-import { IconFileTree } from "@/components/icons";
 import {
   Card,
   CardContent,
@@ -28,18 +25,6 @@ export default function ImportGedcom() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clanId}` },
-          { label: t`Nhập từ GEDCOM` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconFileTree className="h-7 w-7" />}
-        title={t`Nhập từ GEDCOM`}
-        description={t`Chuyển gia phả từ phần mềm khác vào đây mà không phải gõ lại.`}
-      />
-
       <Card>
         <CardHeader>
           <CardTitle>{t`Nhập từ GEDCOM`}</CardTitle>

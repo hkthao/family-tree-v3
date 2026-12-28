@@ -3,6 +3,8 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { EmptyState } from "@/components/EmptyState";
+import { DividedList } from "@/components/DividedList";
+import { FoldCard } from "@/components/FoldCard";
 import { ErrorState } from "@/components/ErrorState";
 import { IconCopy } from "@/components/icons";
 import { PanelLink } from "@/components/panel/PanelLink";
@@ -149,16 +151,15 @@ export default function DataCheck() {
 
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t`Thống kê gia phả`}</h2>
-        <p className="text-sm text-muted-foreground">
+      <FoldCard title={t`Thống kê gia phả`} subtitle={t`${s.total} người`} bodyClassName="px-3 py-3 sm:px-4">
+        <p className="mb-3 text-sm text-muted-foreground">
           {t`Các chỉ số theo giáo trình gia phả học, tính từ dữ liệu đang có trong cây. Càng điền đủ năm sinh, năm mất, học vị, nghề nghiệp thì số liệu càng đúng.`}
         </p>
-        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {cards.map((c) => (
-            <div key={c.label} className="rounded-xl border bg-card px-4 py-3">
-              <dt className="text-sm text-muted-foreground">{c.label}</dt>
-              <dd className="mt-0.5 text-2xl font-semibold tabular-nums">
+            <div key={c.label} className="min-w-0 rounded-xl border bg-background px-3 py-3">
+              <dt className="text-xs leading-snug text-muted-foreground">{c.label}</dt>
+              <dd className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">
                 {c.value}
               </dd>
               {c.hint && (
@@ -167,12 +168,11 @@ export default function DataCheck() {
             </div>
           ))}
         </dl>
-      </section>
+      </FoldCard>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t`Dữ liệu cần xem lại`}</h2>
+      <FoldCard title={t`Dữ liệu cần xem lại`} subtitle={t`${anomalies.length} mục`} bodyClassName="px-3 py-3 sm:px-4">
         {canEdit && (
-          <Button asChild size="sm" variant="outline">
+          <Button asChild size="sm" variant="outline" className="mb-3 min-h-11">
             <PanelLink
               to={`/clans/${clan.id}/du-lieu?muc=thong-ke&panel=merge-persons`}
               panel="merge-persons"
@@ -189,7 +189,7 @@ export default function DataCheck() {
             <p className="text-sm text-muted-foreground">
               {t`${anomalies.length} chỗ có thể nhập nhầm. Hệ thống chỉ cảnh báo, không tự sửa.`}
             </p>
-            <ul className="divide-y rounded-xl border bg-card">
+            <DividedList as="ul" inset="text" className="border">
               {anomalies.slice(0, 100).map((a, i) => (
                 <li
                   key={`${a.personId}-${a.kind}-${i}`}
@@ -220,27 +220,26 @@ export default function DataCheck() {
                   </span>
                 </li>
               ))}
-            </ul>
+            </DividedList>
             {anomalies.length > 100 && (
               <p className="text-sm text-muted-foreground">{t`Chỉ hiện 100 chỗ đầu. Sửa bớt rồi tải lại để xem tiếp.`}</p>
             )}
           </>
         )}
-      </section>
+      </FoldCard>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t`Gợi ý năm sinh`}</h2>
+      <FoldCard title={t`Gợi ý năm sinh`} subtitle={t`${estimates.length} người`} bodyClassName="px-3 py-3 sm:px-4">
         <p className="text-sm text-muted-foreground">
           {t`Với người chưa có năm sinh, suy ra từ người thân đã biết năm: hai anh em liền nhau cách khoảng 2 năm, cha và con trưởng cách khoảng 25 năm. Chỉ là ước chừng, khi áp dụng sẽ ghi dấu "khoảng".`}
         </p>
         {estimates.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t`Chưa có gợi ý nào: cần có người thân đã biết năm sinh.`}</p>
         ) : (
-          <ul className="divide-y rounded-xl border bg-card">
+          <DividedList as="ul" inset="text" className="border">
             {estimates.slice(0, 100).map((e) => (
               <li
                 key={e.personId}
-                className="flex items-center justify-between gap-3 px-4 py-3"
+                    className="flex items-center justify-between gap-3 px-3 py-3"
               >
                 <div className="min-w-0">
                   <p className="font-medium">
@@ -261,6 +260,7 @@ export default function DataCheck() {
                   <Button
                     size="sm"
                     variant="outline"
+                    className="min-h-11 shrink-0"
                     disabled={apply.isPending}
                     onClick={() =>
                       apply.mutate({ personId: e.personId, year: e.year })
@@ -271,9 +271,9 @@ export default function DataCheck() {
                 )}
               </li>
             ))}
-          </ul>
+          </DividedList>
         )}
-      </section>
+      </FoldCard>
     </div>
   );
 }

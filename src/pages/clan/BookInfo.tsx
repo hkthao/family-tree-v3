@@ -8,10 +8,8 @@ import {
   clanFormToColumns,
   type ClanFormValues,
 } from "@/components/ClanFormFields";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { friendlyError } from "@/components/ErrorState";
-import { IconBook, IconCheck } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
+import { IconCheck } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -116,18 +114,6 @@ export default function BookInfo() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Thông tin & Sổ gia phả` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconBook className="h-7 w-7" />}
-        title={t`Thông tin & Sổ gia phả`}
-        description={t`Sửa thông tin dòng họ và soạn nội dung cho sổ gia phả PDF. Chi (nhánh) ở mục riêng trong Tính năng.`}
-      />
-
       {/* Cùng bộ card với form Tạo dòng họ (ClanFormGroups); tuỳ chọn hiển thị + viền avatar ở Cài đặt dòng họ. */}
       <form
         className="space-y-5"
