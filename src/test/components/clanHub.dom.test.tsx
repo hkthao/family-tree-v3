@@ -65,7 +65,7 @@ describe("clanHubs: khai báo", () => {
 
   it("địa chỉ của mục = địa chỉ cũ của tab đầu (link và ô Thao tác nhanh đã ghim không hỏng), trừ mục Dữ liệu và Thiệp (mới)", () => {
     for (const h of clanHubs()) {
-      if (h.key === "du-lieu" || h.key === "thiep") continue;
+      if (h.key === "du-lieu" || h.key === "thiep" || h.key === "lich") continue;
       expect(h.tabs[0].legacyPath).toBe(h.path);
     }
   });
@@ -141,19 +141,19 @@ describe("LegacyHubRedirect", () => {
 describe("ClanHub", () => {
   it("mặc định mở tab đầu, đổi tab bằng hàng tab và ghi vào ?muc=", async () => {
     renderAt("/clans/c1/events");
-    expect(await screen.findByText("TRANG-SU-KIEN")).toBeTruthy();
+    expect(await screen.findByText("TRANG-AM-DUONG")).toBeTruthy();
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((x) => x.textContent)).toEqual(["Sự kiện", "Lịch âm dương"]);
+    expect(tabs.map((x) => x.textContent)).toEqual(["Lịch", "Sự kiện"]);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
 
     fireEvent.click(tabs[1]);
-    expect(await screen.findByText("TRANG-AM-DUONG")).toBeTruthy();
-    expect(screen.getByTestId("loc").textContent).toBe("/clans/c1/events?muc=am-duong");
+    expect(await screen.findByText("TRANG-SU-KIEN")).toBeTruthy();
+    expect(screen.getByTestId("loc").textContent).toBe("/clans/c1/events?muc=su-kien");
   });
 
   it("?muc= trỏ tab không xem được thì rơi về tab đầu", async () => {
     renderAt("/clans/c1/events?muc=khong-co");
-    expect(await screen.findByText("TRANG-SU-KIEN")).toBeTruthy();
+    expect(await screen.findByText("TRANG-AM-DUONG")).toBeTruthy();
   });
 
   it("không còn tab nào xem được thì về Tổng quan", () => {
@@ -176,7 +176,7 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");
     expect(top("viec can lam")[0]).toBe("Dữ liệu › Cần bổ sung → /clans/c1/du-lieu?muc=can-bo-sung");
     expect(top("su kien")).toContain("Lịch › Sự kiện → /clans/c1/events?muc=su-kien");
-    expect(top("xem ngay")[0]).toBe("Lịch › Lịch âm dương → /clans/c1/events?muc=am-duong");
+    expect(top("xem ngay")[0]).toBe("Lịch › Lịch → /clans/c1/events?muc=am-duong");
     expect(top("tro cot")[0]).toBe("Di sản & mộ phần › Mộ phần → /clans/c1/heritage?muc=mo-phan");
     expect(top("bang vang")[0]).toBe("Quỹ & công đức › Bảng vàng → /clans/c1/fund?muc=bang-vang");
     expect(top("qr ca nhan")[0]).toBe("Chia sẻ & Mã QR › QR cá nhân → /clans/c1/chia-se?muc=qr-ca-nhan");

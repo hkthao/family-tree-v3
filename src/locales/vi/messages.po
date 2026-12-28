@@ -1011,6 +1011,16 @@ msgstr "{0}/{1} mảnh"
 msgid "{0}/{1} mảnh · mỗi người góp tối đa {2}"
 msgstr "{0}/{1} mảnh · mỗi người góp tối đa {2}"
 
+#. placeholder {0}: c.day
+#. placeholder {1}: c.info?.solar.month ?? m + 1
+#. placeholder {2}: c.info?.solar.year ?? y
+#. placeholder {3}: c.info?.lunar.day ?? 0
+#. placeholder {4}: c.info?.lunar.month ?? 0
+#. placeholder {5}: c.info?.canChi.day ?? ""
+#: src/pages/clan/GoodDays.tsx
+msgid "{0}/{1}/{2}, âm lịch {3}/{4}, {5}"
+msgstr "{0}/{1}/{2}, âm lịch {3}/{4}, {5}"
+
 #: src/pages/clan/PersonDetail.tsx
 msgid "{age} tuổi"
 msgstr "{age} tuổi"
@@ -4996,10 +5006,6 @@ msgstr "cháu nội, em họ, khách…"
 msgid "Chế độ hiển thị"
 msgstr "Chế độ hiển thị"
 
-#: src/pages/clan/Events.tsx
-msgid "Chế độ Lịch luôn hiển thị cả năm. Chuyển sang Danh sách hoặc Lưới để chọn khoảng thời gian."
-msgstr "Chế độ Lịch luôn hiển thị cả năm. Chuyển sang Danh sách hoặc Lưới để chọn khoảng thời gian."
-
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chế độ màu"
 msgstr "Chế độ màu"
@@ -5019,14 +5025,6 @@ msgstr "Chế độ sáng"
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chế độ tối"
 msgstr "Chế độ tối"
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Chế độ xem"
-msgstr "Chế độ xem"
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Chế độ xem lịch"
-msgstr "Chế độ xem lịch"
 
 #: src/components/McpGuidePanel.tsx
 #: src/components/ShareTreeButton.tsx
@@ -6506,6 +6504,10 @@ msgstr "Chưa có hoạt động nào"
 msgid "Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định."
 msgstr "Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định."
 
+#: src/components/calendar/MobileDaySummary.tsx
+msgid "Chưa có lễ hoặc sự kiện trong ngày này."
+msgstr "Chưa có lễ hoặc sự kiện trong ngày này."
+
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Chưa có liên kết nào"
@@ -6971,6 +6973,7 @@ msgid "Client MCP khác (Claude Desktop, ChatGPT…): địa chỉ {url}, header
 msgstr "Client MCP khác (Claude Desktop, ChatGPT…): địa chỉ {url}, header Authorization: Bearer <token>."
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "CN"
 msgstr "CN"
 
@@ -7051,6 +7054,7 @@ msgstr "Có gia phả cổ (dịch từ chữ Hán)"
 msgid "Có giá trị mặc định, đổi sau ở Cài đặt dòng họ."
 msgstr "Có giá trị mặc định, đổi sau ở Cài đặt dòng họ."
 
+#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Có giỗ / sinh nhật / sự kiện dòng họ"
 msgstr "Có giỗ / sinh nhật / sự kiện dòng họ"
@@ -10938,8 +10942,8 @@ msgid "Đổi Mới (1986), kinh tế khởi sắc"
 msgstr "Đổi Mới (1986), kinh tế khởi sắc"
 
 #: src/pages/clan/GoodDays.tsx
-msgid "Đổi ngày"
-msgstr "Đổi ngày"
+msgid "Đổi ngày âm dương"
+msgstr "Đổi ngày âm dương"
 
 #: src/lib/pageGuide.ts
 msgid "Đổi ngày âm và ngày dương"
@@ -16194,20 +16198,12 @@ msgstr "Lên lịch"
 
 #: src/components/ClanLayout.tsx
 #: src/lib/clanHubs.ts
+#: src/lib/clanHubs.ts
 #: src/lib/pageTitle.ts
 #: src/lib/quickCatalog.tsx
-#: src/pages/clan/Events.tsx
 #: src/pages/site/SiteEvents.tsx
 msgid "Lịch"
 msgstr "Lịch"
-
-#: src/lib/clanHubs.ts
-msgid "Lịch âm dương"
-msgstr "Lịch âm dương"
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Lịch âm dương & xem ngày"
-msgstr "Lịch âm dương & xem ngày"
 
 #: src/pages/clan/Dashboard.tsx
 msgid "Lịch âm, ngày tốt"
@@ -16247,7 +16243,6 @@ msgstr "Lịch hôm nay"
 
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Lịch ngày"
 msgstr "Lịch ngày"
 
@@ -16281,10 +16276,6 @@ msgstr "Lịch sử thay đổi"
 #: src/components/quiz/domainLabel.ts
 msgid "Lịch sử, sự kiện"
 msgstr "Lịch sử, sự kiện"
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Lịch tháng"
-msgstr "Lịch tháng"
 
 #: src/components/TodayHubCard.tsx
 msgid "Lịch vạn niên"
@@ -18496,6 +18487,7 @@ msgstr "năm {0}"
 #. placeholder {0}: info.canChi.year
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/MobileDaySummary.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
@@ -18842,8 +18834,11 @@ msgid "Ngày (tuỳ chọn)"
 msgstr "Ngày (tuỳ chọn)"
 
 #. placeholder {0}: formatDmy(iso)
+#. placeholder {0}: formatDmy(selectedIso)
 #. placeholder {0}: info.canChi.day
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/MobileDaySummary.tsx
+#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày {0}"
@@ -19090,6 +19085,7 @@ msgstr "Ngày tháng, nơi chốn của người còn sống không hiển thị
 msgid "Ngày tốt"
 msgstr "Ngày tốt"
 
+#: src/components/calendar/MobileDaySummary.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày tốt (Hoàng đạo)"
@@ -19108,6 +19104,7 @@ msgstr "Ngày tốt tính theo lịch cổ truyền (12 trực chỉ việc nên
 msgid "Ngày trước"
 msgstr "Ngày trước"
 
+#: src/components/calendar/MobileDaySummary.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày xấu (Hắc đạo)"
@@ -21958,26 +21955,32 @@ msgid "Sum họp nhiều thế hệ"
 msgstr "Sum họp nhiều thế hệ"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T2"
 msgstr "T2"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T3"
 msgstr "T3"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T4"
 msgstr "T4"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T5"
 msgstr "T5"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T6"
 msgstr "T6"
 
 #: src/components/ui/date-picker.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "T7"
 msgstr "T7"
 
@@ -23564,9 +23567,11 @@ msgstr "Thêm nhanh lễ tiết truyền thống"
 msgid "Thêm nơi an nghỉ"
 msgstr "Thêm nơi an nghỉ"
 
+#: src/components/calendar/MobileDaySummary.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
+#: src/pages/clan/GoodDays.tsx
 msgid "Thêm sự kiện"
 msgstr "Thêm sự kiện"
 
@@ -25472,6 +25477,10 @@ msgstr "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ của t
 #: src/lib/adminScreens.tsx
 msgid "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ."
 msgstr "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ."
+
+#: src/pages/clan/GoodDays.tsx
+msgid "Tờ lịch ngày"
+msgstr "Tờ lịch ngày"
 
 #: src/lib/queries/person-links.ts
 msgid "Tổ tiên – hậu duệ"
@@ -28038,6 +28047,7 @@ msgid "Xem chi tiết {0}"
 msgstr "Xem chi tiết {0}"
 
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/MobileDaySummary.tsx
 msgid "Xem chi tiết ngày"
 msgstr "Xem chi tiết ngày"
 
@@ -28184,10 +28194,6 @@ msgstr "Xem lịch"
 #: src/lib/pageGuide.ts
 msgid "Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc."
 msgstr "Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc."
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, và tìm ngày đẹp cho việc lớn."
-msgstr "Xem lịch âm–dương từng tháng, chi tiết ngày tốt/xấu, và tìm ngày đẹp cho việc lớn."
 
 #: src/pages/site/SitePerson.tsx
 msgid "Xem lịch giỗ"

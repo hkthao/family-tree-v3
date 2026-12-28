@@ -106,7 +106,7 @@ export function ConvertDay({
 
       <section className="space-y-3 rounded-md border bg-card p-3 sm:p-4">
         <h2 className="text-base font-semibold">{t`Âm lịch → Dương lịch`}</h2>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <Select
             aria-label={t`Ngày âm`}
             icon={<IconMoon />}
@@ -131,15 +131,17 @@ export function ConvertDay({
               </option>
             ))}
           </Select>
-          <Input
-            aria-label={t`Năm âm lịch`}
-            icon={<IconCalendar />}
-            inputMode="numeric"
-            value={ly}
-            onChange={(e) =>
-              setLy(e.target.value.replace(/\D/g, "").slice(0, 4))
-            }
-          />
+          <div className="col-span-2">
+            <Input
+              aria-label={t`Năm âm lịch`}
+              icon={<IconCalendar />}
+              inputMode="numeric"
+              value={ly}
+              onChange={(e) =>
+                setLy(e.target.value.replace(/\D/g, "").slice(0, 4))
+              }
+            />
+          </div>
         </div>
         <label className="flex items-center gap-2 text-sm">
           <CheckControl

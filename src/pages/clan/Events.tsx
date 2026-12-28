@@ -2,6 +2,7 @@ import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import {
   IconBell,
@@ -32,7 +33,6 @@ import { CalendarFeedPanel } from "@/components/CalendarFeedPanel";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { useToast } from "@/components/Toast";
-import { EventsCalendar } from "@/components/EventsCalendar";
 import { RefreshButton } from "@/components/RefreshButton";
 import { SubscriptionSettings } from "@/components/SubscriptionSettings";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -88,6 +88,7 @@ const LOOKAHEAD_OPTIONS = lazyMessages([
 ]);
 
 export default function Events() {
+  const [searchParams] = useSearchParams();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -101,10 +102,9 @@ export default function Events() {
   const [daysRaw] = useUrlState("ngay", "90");
   const daysAhead = Number(daysRaw) > 0 ? Number(daysRaw) : 90;
   const [viewRaw, setView] = useUrlState("kieu", "list");
-  const view: "list" | "grid" | "calendar" =
-    viewRaw === "grid" || viewRaw === "calendar" ? viewRaw : "list";
+  const view: "list" | "grid" = viewRaw === "grid" ? "grid" : "list";
   const [feedOpen, setFeedOpen] = useState(false);
-  const [addOpen, setAddOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(() => searchParams.get("add") === "1");
   const { q: query, text: queryText, setText: setQueryText } = useSearchBox();
 
   // Non-members of a public clan need the masked view; raw `persons`
@@ -130,9 +130,7 @@ export default function Events() {
     enabled: !!userId,
   });
 
-  // Calendar view needs a wider window so users can flip months. List
-  // view honours the chosen "Trong:" pill instead.
-  const effectiveDays = view === "calendar" ? 365 : daysAhead;
+  const effectiveDays = daysAhead;
 
   const upcoming: UpcomingEvent[] = useMemo(() => {
     if (!tree) return [];
@@ -231,7 +229,7 @@ export default function Events() {
         toggleClassName="!h-11 !w-11"
         activeCount={
           (view !== "list" ? 1 : 0) +
-          (view !== "calendar" && daysAhead !== 90 ? 1 : 0)
+          (daysAhead !== 90 ? 1 : 0)
         }
         onReset={() => {
           setDaysAhead(90);
@@ -265,17 +263,12 @@ export default function Events() {
               options={[
                 { value: "list", label: t`Danh sách` },
                 { value: "grid", label: t`Lưới` },
-                { value: "calendar", label: t`Lịch` },
               ]}
             />
 
             <section className="flex flex-col gap-2">
               <p className="text-base font-medium">{t`Khoảng thời gian`}</p>
-              {view === "calendar" ? (
-                <p className="text-sm text-muted-foreground">
-                  {t`Chế độ Lịch luôn hiển thị cả năm. Chuyển sang Danh sách hoặc Lưới để chọn khoảng thời gian.`}
-                </p>
-              ) : (
+              {
                 <Select
                   aria-label={t`Khoảng thời gian`}
                   icon={<IconClock />}
@@ -291,7 +284,7 @@ export default function Events() {
                     </option>
                   ))}
                 </Select>
-              )}
+              }
             </section>
 
             {effectiveRole(clan) !== null && (
@@ -333,12 +326,6 @@ export default function Events() {
           <div className="rounded-2xl border bg-card p-4 shadow-sm">
           <p className="text-muted-foreground">{t`Đang tải…`}</p>
         </div>
-      ) : view === "calendar" ? (
-        <EventsCalendar
-          events={filtered}
-          clanId={clan.id}
-          onOpenEvent={setDetailEventId}
-        />
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<IconBellOff className="h-10 w-10" />}
@@ -432,6 +419,7 @@ export default function Events() {
               <AddEventForm
                 clanId={clan.id}
                 open={addOpen}
+                initialDate={searchParams.get("date") ?? undefined}
                 onClose={() => setAddOpen(false)}
                 onCreated={() => invalidateClanData(qc, clan.id)}
               />
@@ -706,11 +694,13 @@ function LunarFestivalsQuickAdd({
 // ─── Add form ───────────────────────────────────────────────────────
 
 function AddEventForm({
+  initialDate,
   clanId,
   onCreated,
   open,
   onClose,
 }: {
+  initialDate?: string;
   clanId: string;
   onCreated: () => void;
   open: boolean;
@@ -721,7 +711,7 @@ function AddEventForm({
   const [eventType, setEventType] = useState<EventType>("custom");
   const [restingPlaceId, setRestingPlaceId] = useState("");
   const [calendar, setCalendar] = useState<"solar" | "lunar">("solar");
-  const [dateSolar, setDateSolar] = useState("");
+  const [dateSolar, setDateSolar] = useState(() => (/^\d{4}-\d{2}-\d{2}$/.test(initialDate ?? "") ? initialDate! : ""));
   const [lunarMonth, setLunarMonth] = useState("");
   const [lunarDay, setLunarDay] = useState("");
   const [isYearly, setIsYearly] = useState(true);

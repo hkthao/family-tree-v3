@@ -150,12 +150,14 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      <PageHeader
-        icon={hubIcon(key, "h-7 w-7")}
-        title={def.label}
-        description={def.hint}
-        helpLink={helpLink}
-      />
+      {key !== "lich" && (
+        <PageHeader
+          icon={hubIcon(key, "h-7 w-7")}
+          title={def.label}
+          description={def.hint}
+          helpLink={helpLink}
+        />
+      )}
       <TabFrame bar={tabBar}>
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>

@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { ConvertDay } from "@/components/calendar/ConvertDay";
 import { DayCard } from "@/components/calendar/DayCard";
+import { MonthCalendar } from "@/pages/clan/GoodDays";
 
 // jsdom không có matchMedia (thẻ ngày dùng để chọn ảnh theo cỡ màn hình và sáng/tối).
 beforeAll(() => {
@@ -73,5 +74,29 @@ describe("Đổi ngày", () => {
     // Tháng nhuận không có ở 2027.
     fireEvent.click(screen.getByLabelText("Tháng nhuận"));
     expect(container.textContent).toContain("không có thật");
+    expect(screen.getByLabelText("Năm âm lịch").closest(".col-span-2")).not.toBeNull();
+  });
+});
+
+describe("Lịch tháng hợp nhất", () => {
+  it("hiện ngày âm và can chi, dùng nút ngày đủ lớn và đánh dấu ngày đã chọn", () => {
+    const onSelect = vi.fn();
+    render(
+      <MonthCalendar
+        cursor={{ y: 2026, m: 11 }}
+        setCursor={() => {}}
+        selectedIso="2026-12-25"
+        todayIso="2026-12-13"
+        onSelect={onSelect}
+        eventsByDay={new Map()}
+      />,
+    );
+    const day = screen.getByRole("button", { name: /25\/12\/2026/ });
+    expect(day.getAttribute("aria-pressed")).toBe("true");
+    expect(day.className).toContain("min-h-[68px]");
+    expect(day.textContent).toMatch(/25/);
+    expect(day.textContent).toMatch(/Quý Dậu/);
+    fireEvent.click(day);
+    expect(onSelect).toHaveBeenCalledWith("2026-12-25");
   });
 });
