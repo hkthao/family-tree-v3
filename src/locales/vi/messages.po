@@ -1855,10 +1855,6 @@ msgstr "ảnh đại diện"
 msgid "Ảnh đại diện"
 msgstr "Ảnh đại diện"
 
-#: src/pages/clan/MemoryRooms.tsx
-msgid "Ảnh đại diện (tuỳ chọn)"
-msgstr "Ảnh đại diện (tuỳ chọn)"
-
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
 msgid "Ảnh đại gia đình"
@@ -2047,7 +2043,6 @@ msgstr "Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có th
 msgid "Áp dụng ngay"
 msgstr "Áp dụng ngay"
 
-#: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 msgid "Áp dụng URL này"
 msgstr "Áp dụng URL này"
@@ -4525,6 +4520,10 @@ msgstr "Cáo phó"
 msgid "Cao tổ"
 msgstr "Cao tổ"
 
+#: src/pages/clan/MemoryRooms.tsx
+msgid "cập nhật"
+msgstr "cập nhật"
+
 #: src/components/BoardPostForm.tsx
 #: src/components/UpdateBanner.tsx
 #: src/lib/announcementFormat.ts
@@ -4882,6 +4881,11 @@ msgstr "cha/mẹ"
 #: src/pages/clan/Tree.tsx
 msgid "Chạm để di chuyển / phóng to cây"
 msgstr "Chạm để di chuyển / phóng to cây"
+
+#: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/MemoryRooms.tsx
+msgid "Chạm để nhập"
+msgstr "Chạm để nhập"
 
 #: src/components/tree/TreeGuide.tsx
 msgid "Chạm một ô để đặt làm gốc"
@@ -7449,6 +7453,7 @@ msgstr "công khai"
 #: src/pages/admin/Config.tsx
 #: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/Clans.tsx
 #: src/pages/Clans.tsx
 msgid "Công khai"
@@ -9035,20 +9040,8 @@ msgid "Dân tộc / quốc tịch"
 msgstr "Dân tộc / quốc tịch"
 
 #: src/pages/clan/MemoryRooms.tsx
-msgid "Dán URL ảnh (https://…) — bỏ trống dùng ảnh mặc định"
-msgstr "Dán URL ảnh (https://…) — bỏ trống dùng ảnh mặc định"
-
-#: src/components/gallery/GalleryScene.tsx
-msgid "Dán URL ảnh hoặc video (https://…)"
-msgstr "Dán URL ảnh hoặc video (https://…)"
-
-#: src/components/gallery/GalleryScene.tsx
-msgid "Dán URL ảnh hợp lệ (https://…)"
-msgstr "Dán URL ảnh hợp lệ (https://…)"
-
-#: src/components/gallery/GalleryScene.tsx
-msgid "Dán URL file .glb / .gltf (https://…)"
-msgstr "Dán URL file .glb / .gltf (https://…)"
+msgid "Dán URL ảnh đại diện"
+msgstr "Dán URL ảnh đại diện"
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Dán vào Zalo hoặc Facebook để gửi. Link có hiệu lực {TTL_DAYS} ngày."
@@ -9384,6 +9377,7 @@ msgstr "Đang loại…"
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/NewPerson.tsx
@@ -11059,7 +11053,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/FilterDrawer.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
-#: src/components/gallery/GalleryScene.tsx
 #: src/components/HelpButton.tsx
 #: src/components/HelpVideoButton.tsx
 #: src/components/ImageLightbox.tsx
@@ -11704,6 +11697,14 @@ msgstr "Dương lịch"
 #: src/components/calendar/ConvertDay.tsx
 msgid "Dương lịch → Âm lịch"
 msgstr "Dương lịch → Âm lịch"
+
+#: src/components/gallery/GalleryScene.tsx
+msgid "Đường link"
+msgstr "Đường link"
+
+#: src/components/gallery/GalleryScene.tsx
+msgid "Đường link ảnh hoặc video"
+msgstr "Đường link ảnh hoặc video"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Đường nối"
@@ -13735,10 +13736,6 @@ msgstr "Hoặc tải ảnh từ máy"
 msgid "hoặc tiếp tục với"
 msgstr "hoặc tiếp tục với"
 
-#: src/components/gallery/GalleryScene.tsx
-msgid "Hoặc tìm thành viên (có ảnh) để thay…"
-msgstr "Hoặc tìm thành viên (có ảnh) để thay…"
-
 #: src/components/VideoPlayer.tsx
 msgid "hoặc xem trang"
 msgstr "hoặc xem trang"
@@ -14147,6 +14144,7 @@ msgstr "Hưởng thọ"
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
@@ -14355,17 +14353,13 @@ msgid "Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. 
 msgstr "Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook."
 
 #: src/pages/clan/MemoryRoom.tsx
-msgid "Kéo để nhìn quanh · WASD/phím mũi tên (hoặc joystick) để đi · chạm khung để xem ảnh."
-msgstr "Kéo để nhìn quanh · WASD/phím mũi tên (hoặc joystick) để đi · chạm khung để xem ảnh."
+msgid "Kéo để nhìn quanh, chạm khung để xem ảnh, chạm đúp sàn để đi."
+msgstr "Kéo để nhìn quanh, chạm khung để xem ảnh, chạm đúp sàn để đi."
 
 #. placeholder {0}: canEdit ? " (thả lên mảnh khác sẽ đổi chỗ)" : " (chỉ kéo được mảnh của bạn vào ô trống)"
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Kéo một mảnh thả vào ô khác để di chuyển{0}."
 msgstr "Kéo một mảnh thả vào ô khác để di chuyển{0}."
-
-#: src/components/gallery/GalleryScene.tsx
-msgid "Kéo nhìn · <0>chạm đúp sàn</0> để đi"
-msgstr "Kéo nhìn · <0>chạm đúp sàn</0> để đi"
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Kéo nhìn · WASD/<0>nhấp đúp sàn</0> để đi · chạm khung xem"
@@ -15944,6 +15938,7 @@ msgstr "Kiểu"
 msgid "Kiểu ảnh"
 msgstr "Kiểu ảnh"
 
+#: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 msgid "Kiểu bục"
 msgstr "Kiểu bục"
@@ -17853,6 +17848,7 @@ msgid "Mở Sổ tay đầy đủ →"
 msgstr "Mở Sổ tay đầy đủ →"
 
 #: src/pages/admin/Clans.tsx
+#: src/pages/clan/MemoryRooms.tsx
 msgid "Mô tả"
 msgstr "Mô tả"
 
@@ -23719,6 +23715,10 @@ msgstr "Thêm vào Đại gia phả"
 msgid "Thêm vào Google Calendar"
 msgstr "Thêm vào Google Calendar"
 
+#: src/components/gallery/GalleryScene.tsx
+msgid "Thêm vật"
+msgstr "Thêm vật"
+
 #: src/components/PersonRelationsPanel.tsx
 #: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/AddSpouse.tsx
@@ -23884,6 +23884,10 @@ msgstr "Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia h
 #: src/pages/KhoeCard.tsx
 msgid "Thiệp này đã hết hạn hoặc đã được người chia sẻ gỡ xuống. Hãy nhờ người gửi chia sẻ lại cho bạn."
 msgstr "Thiệp này đã hết hạn hoặc đã được người chia sẻ gỡ xuống. Hãy nhờ người gửi chia sẻ lại cho bạn."
+
+#: src/pages/clan/MemoryRoom.tsx
+msgid "Thiết bị không hỗ trợ 3D."
+msgstr "Thiết bị không hỗ trợ 3D."
 
 #: src/pages/clan/MemoryRoom.tsx
 msgid "Thiết bị không hỗ trợ 3D. Thêm ảnh cho phòng để xem ở dạng danh sách."
@@ -25124,6 +25128,10 @@ msgstr "Tìm tên…"
 msgid "Tìm thành viên"
 msgstr "Tìm thành viên"
 
+#: src/components/gallery/GalleryScene.tsx
+msgid "Tìm thành viên (có ảnh) để thay"
+msgstr "Tìm thành viên (có ảnh) để thay"
+
 #. placeholder {0}: r.pages?.length ?? 0
 #: src/pages/admin/PodcastPage.tsx
 msgid "Tìm thấy {0} Trang — chọn một Trang"
@@ -25849,6 +25857,8 @@ msgstr "Tổng công đức bằng tiền"
 msgid "Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app."
 msgstr "Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app."
 
+#: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Tông phòng"
 msgstr "Tông phòng"
@@ -26950,10 +26960,6 @@ msgstr "Vạch phân cách"
 msgid "Vài dòng giới thiệu bức ảnh…"
 msgstr "Vài dòng giới thiệu bức ảnh…"
 
-#: src/pages/clan/MemoryRooms.tsx
-msgid "Vài dòng giới thiệu phòng…"
-msgstr "Vài dòng giới thiệu phòng…"
-
 #: src/components/ClanFormFields.tsx
 #: src/components/ClanFormFields.tsx
 msgid "Vài dòng giới thiệu về dòng họ"
@@ -27094,10 +27100,6 @@ msgstr "Vd: 5"
 #: src/components/community/MemoryForm.tsx
 msgid "vd: 7"
 msgstr "vd: 7"
-
-#: src/pages/clan/MemoryRooms.tsx
-msgid "VD: Ảnh kỷ niệm dòng họ"
-msgstr "VD: Ảnh kỷ niệm dòng họ"
 
 #: src/features/community-tree/AccountPanel.tsx
 msgid "Vd: Bác Hai"
@@ -28735,6 +28737,7 @@ msgstr "Xem việc"
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx

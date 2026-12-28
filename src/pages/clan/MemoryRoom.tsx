@@ -5,7 +5,6 @@ import { useParams } from "react-router-dom";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EmptyState } from "@/components/EmptyState";
 import { IconCube } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -162,18 +161,17 @@ export default function MemoryRoom() {
           { label: room?.name ?? "…" },
         ]}
       />
-      <PageHeader
-        icon={<IconCube className="h-7 w-7" />}
-        title={room?.name ?? t`Phòng ký ức`}
-        description={t`Kéo để nhìn quanh · WASD/phím mũi tên (hoặc joystick) để đi · chạm khung để xem ảnh.`}
-      />
+      <header className="px-1">
+        <h1 className="break-words text-2xl font-bold leading-tight">{room?.name ?? t`Phòng ký ức`}</h1>
+        <p className="text-sm text-muted-foreground">{t`Kéo để nhìn quanh, chạm khung để xem ảnh, chạm đúp sàn để đi.`}</p>
+      </header>
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải ảnh…`}</p>}
 
       {!isLoading && (
         <>
           {webgl ? (
-            <div className="h-[calc(100dvh-210px)] min-h-[440px] overflow-hidden rounded-xl border">
+            <div className="h-[min(68dvh,720px)] min-h-[440px] overflow-hidden rounded-2xl border bg-card shadow-sm lg:h-[calc(100dvh-240px)]">
               <Suspense
                 fallback={
                   <div className="grid h-full place-items-center text-muted-foreground">
@@ -205,7 +203,9 @@ export default function MemoryRoom() {
               </Suspense>
             </div>
           ) : photos.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            <>
+              <div className="mb-3 text-sm text-muted-foreground">{t`Thiết bị không hỗ trợ 3D.`}</div>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
               {photos.map((p) => (
                 <li
                   key={p.id}
@@ -227,7 +227,8 @@ export default function MemoryRoom() {
                   </div>
                 </li>
               ))}
-            </ul>
+              </ul>
+            </>
           ) : (
             <EmptyState
               icon={<IconCube className="h-10 w-10" />}

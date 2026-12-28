@@ -3,7 +3,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CanvasTexture, SRGBColorSpace, Vector3 } from "three";
 
 import { useConfirm } from "@/components/ConfirmDialog";
-import { IconMaximize, IconMinimize } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { RichSelect } from "@/components/ui/rich-select";
+import { IconCheck, IconChevronRight, IconList, IconSearch, IconSend, IconTrash, IconLink, IconMaximize, IconMinimize, IconPlus, IconX } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { isVideoUrl } from "@/lib/queries/galleryPhotos";
 import type { GalleryPhoto } from "@/lib/queries/galleryPhotos";
 import { matchesName } from "@/lib/unaccent";
@@ -423,7 +427,7 @@ export function GalleryScene({
 
   const frame = layout.frames[near];
   const btn =
-    "pointer-events-auto inline-flex h-8 items-center justify-center rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card";
+    "pointer-events-auto inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border bg-card/95 px-2.5 text-[13px] font-semibold text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card";
 
   return (
     <div
@@ -529,68 +533,46 @@ export function GalleryScene({
 
       {/* Thêm hiện vật 3D (admin): panel dán URL GLB/GLTF */}
       {canEdit && onAddModel && addModelUrl !== null && (
-        <div
+        <form
           data-ui
-          className="absolute left-1/2 top-14 z-20 w-[min(22rem,80%)] -translate-x-1/2 space-y-2 rounded-xl border bg-card p-3 text-card-foreground shadow-xl"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const u = (addModelUrl ?? "").trim();
+            if (!/^https?:\/\/.+/.test(u)) return;
+            const halfW = layout.width / 2 + 0.12;
+            const [fx, fz] = frontRef.current;
+            onAddModel(u, [clamp(fx, -halfW + 0.5, halfW - 0.5), clamp(fz, -0.5, layout.length + 0.5)]);
+            setAddModelUrl(null);
+          }}
+          className="absolute left-1/2 top-[124px] z-20 w-[min(22rem,94%)] -translate-x-1/2 space-y-2 rounded-2xl border bg-card p-3 text-card-foreground shadow-xl"
         >
-          <div className="text-sm font-medium">{t`Thêm hiện vật 3D (GLB/GLTF)`}</div>
-          <input
-            value={addModelUrl}
-            onChange={(e) => setAddModelUrl(e.target.value)}
-            placeholder={t`Dán URL file .glb / .gltf (https://…)`}
-            className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
-          />
+          <div className="text-base font-bold">{t`Thêm hiện vật 3D (GLB/GLTF)`}</div>
+          <FormSection>
+            <TextField id="model-url" label={t`Đường link`} icon={<IconLink />} value={addModelUrl} onChange={(e) => setAddModelUrl(e.target.value)} placeholder="https://…/hien-vat.glb" />
+          </FormSection>
           <p className="text-xs leading-snug text-muted-foreground">
-            <Trans>
-              <Trans>
-                File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận
-                link trang, chỉ link file .glb/.gltf trực tiếp.
-              </Trans>
-            </Trans>
+            {t`File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận link trang, chỉ link file .glb/.gltf trực tiếp.`}
           </p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={!/^https?:\/\/.+/.test((addModelUrl ?? "").trim())}
-              onClick={() => {
-                const u = (addModelUrl ?? "").trim();
-                if (/^https?:\/\/.+/.test(u)) {
-                  const halfW = layout.width / 2 + 0.12;
-                  const [fx, fz] = frontRef.current;
-                  const pos: [number, number] = [
-                    clamp(fx, -halfW + 0.5, halfW - 0.5),
-                    clamp(fz, -0.5, layout.length + 0.5),
-                  ];
-                  onAddModel(u, pos);
-                  setAddModelUrl(null);
-                }
-              }}
-              className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm text-primary-foreground disabled:opacity-50"
-            >
-              {t`Thêm`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setAddModelUrl(null)}
-              className="inline-flex h-8 items-center rounded-md border px-3 text-sm"
-            >
-              {t`Huỷ`}
-            </button>
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => setAddModelUrl(null)}>
+              <IconX className="mr-1.5 size-[18px]" />{t`Huỷ`}
+            </Button>
+            <Button type="submit" className="min-h-11" disabled={!/^https?:\/\/.+/.test((addModelUrl ?? "").trim())}>
+              <IconPlus className="mr-1.5 size-[18px]" />{t`Thêm`}
+            </Button>
           </div>
-        </div>
+        </form>
       )}
 
       {/* Góc trên phải: chọn tông phòng + toàn màn hình */}
-      <div
-        data-ui
-        className="absolute right-3 top-3 z-10 flex items-center gap-2"
-      >
+      <div data-ui className="absolute inset-x-2 top-2 z-10 flex flex-col items-center gap-1.5 sm:inset-x-3">
+        <div className="flex max-w-full items-center justify-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {canEdit && onExpand && (
           <button
             type="button"
             onClick={() => onExpand()}
             title={t`Mở rộng phòng — thêm khung trống ở cuối`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
+            className={btn}
           >
             {t`+ Mở rộng`}
           </button>
@@ -600,13 +582,20 @@ export function GalleryScene({
             type="button"
             onClick={() => setAddModelUrl((v) => (v === null ? "" : null))}
             title={t`Thêm hiện vật 3D`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
+            className={btn}
           >
-            + 3D
+            {t`Thêm vật`}
           </button>
         )}
+        {canEdit && onRoomColor && (
+          <button type="button" onClick={() => setShowRoomColors((v) => !v)} title={t`Màu phòng tuỳ chỉnh`} className={btn}>{t`Màu`}</button>
+        )}
+        <button type="button" onClick={() => setFs((v) => !v)} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border bg-card/95 text-foreground shadow-sm backdrop-blur hover:border-primary" aria-label={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`} title={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}>
+          {fs ? <IconMinimize className="size-5" /> : <IconMaximize className="size-5" />}
+        </button>
+        </div>
         {presets.length > 0 && (
-          <div className="flex items-center gap-1 rounded-md border bg-card/90 px-1.5 py-1 shadow-sm backdrop-blur">
+          <div className="flex max-w-full items-center justify-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {presets.map((p) => (
               <button
                 key={p.id}
@@ -614,39 +603,15 @@ export function GalleryScene({
                 onClick={() => onPreset?.(p.id)}
                 title={p.name}
                 aria-label={t`Tông phòng: ${p.name}`}
-                className={`h-4 w-4 rounded-full border transition ${
+                className={`grid size-11 shrink-0 place-items-center rounded-full border-2 transition ${
                   p.id === presetId
-                    ? "ring-2 ring-primary ring-offset-1 ring-offset-card"
-                    : "border-border hover:scale-110"
+                    ? "border-primary ring-2 ring-primary/20"
+                    : "border-transparent hover:scale-105"
                 }`}
-                style={{ background: p.swatch }}
-              />
+              ><span className="size-8 rounded-full shadow-sm" style={{ background: p.swatch }} /></button>
             ))}
           </div>
         )}
-        {canEdit && onRoomColor && (
-          <button
-            type="button"
-            onClick={() => setShowRoomColors((v) => !v)}
-            title={t`Màu phòng tuỳ chỉnh`}
-            className="inline-flex h-8 items-center rounded-md border bg-card/90 px-2.5 text-[0.75rem]/[1rem] text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
-          >
-            {t`Màu`}
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={() => setFs((v) => !v)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border bg-card/90 text-foreground shadow-sm backdrop-blur hover:border-primary hover:bg-card"
-          aria-label={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
-          title={fs ? t`Thoát toàn màn hình` : t`Xem toàn màn hình`}
-        >
-          {fs ? (
-            <IconMinimize className="h-4 w-4" />
-          ) : (
-            <IconMaximize className="h-4 w-4" />
-          )}
-        </button>
       </div>
 
       {/* Bảng màu phòng tuỳ chỉnh (admin) */}
@@ -690,24 +655,18 @@ export function GalleryScene({
       {/* Hướng dẫn */}
       <div
         data-ui
-        className="pointer-events-none absolute left-3 top-3 max-w-[40%] rounded-lg border bg-background/85 px-2.5 py-1.5 text-[0.75rem]/[1rem] leading-snug text-muted-foreground shadow-sm backdrop-blur"
+        className="pointer-events-none absolute bottom-[104px] left-3 hidden max-w-[40%] sm:block rounded-lg border bg-background/85 px-2.5 py-1.5 text-[0.75rem]/[1rem] leading-snug text-muted-foreground shadow-sm backdrop-blur"
       >
-        <span className="hidden sm:inline">
-          <Trans>
+        <Trans>
           Kéo nhìn · WASD/<b className="text-foreground">nhấp đúp sàn</b>{" "}
           để đi · chạm khung xem
-          </Trans>
-        </span>
-        <span className="sm:hidden">
-          <Trans>
-          Kéo nhìn · <b className="text-foreground">chạm đúp sàn</b> để đi
-          </Trans>
-        </span>
+        </Trans>
       </div>
 
       {/* Caption + ◀ ▶ */}
       {frame && (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col items-center gap-2 px-3">
+          {(frame.photo.title || frame.photo.subtitle) && (
           <div
             data-ui
             className="pointer-events-auto max-w-full truncate rounded-lg border bg-background/85 px-3 py-1 text-center text-[0.75rem]/[1rem] shadow-sm backdrop-blur"
@@ -721,6 +680,7 @@ export function GalleryScene({
               </span>
             )}
           </div>
+          )}
           <div data-ui className="pointer-events-auto flex items-center gap-2">
             <button
               type="button"
@@ -728,7 +688,7 @@ export function GalleryScene({
               onClick={() => go(-1)}
               aria-label={t`Bức trước`}
             >
-              ◀
+              <IconChevronRight className="size-5 rotate-180" />
             </button>
             <span className="rounded-md bg-background/80 px-2 py-1 text-[0.75rem]/[1rem] tabular-nums text-muted-foreground backdrop-blur">
               {near + 1}/{total}
@@ -767,7 +727,7 @@ export function GalleryScene({
               onClick={() => go(1)}
               aria-label={t`Bức sau`}
             >
-              ▶
+              <IconChevronRight className="size-5" />
             </button>
           </div>
         </div>
@@ -849,19 +809,9 @@ export function GalleryScene({
       {editModel && (
         <div
           data-ui
-          className="absolute bottom-3 left-1/2 z-20 w-[min(24rem,90%)] -translate-x-1/2 space-y-3 rounded-xl border bg-card p-3 text-card-foreground shadow-2xl"
+          className="absolute bottom-3 left-1/2 z-20 max-h-[calc(100%-24px)] w-[min(24rem,94%)] -translate-x-1/2 space-y-3 overflow-y-auto rounded-2xl border bg-card p-3 text-card-foreground shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">{t`Chỉnh hiện vật 3D`}</span>
-            <button
-              type="button"
-              onClick={() => setEditModel(null)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-soft hover:text-foreground"
-              aria-label={t`Đóng`}
-            >
-              ✕
-            </button>
-          </div>
+          <div className="text-base font-bold">{t`Chỉnh hiện vật 3D`}</div>
 
           {/* Xoay */}
           <div>
@@ -887,27 +837,18 @@ export function GalleryScene({
           </div>
 
           {/* Kiểu bục */}
-          <div>
-            <div className="mb-1 text-xs text-muted-foreground">{t`Kiểu bục`}</div>
-            <div className="flex flex-wrap gap-1.5">
-              {PEDESTAL_STYLES.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() =>
-                    setEditModel((m) => (m ? { ...m, pedStyle: s.id } : m))
-                  }
-                  className={`inline-flex h-7 items-center rounded-sm border px-2.5 text-xs ${
-                    editModel.pedStyle === s.id
-                      ? "border-primary text-primary"
-                      : "hover:border-primary/60"
-                  }`}
-                >
-                  {s.name}
-                </button>
-              ))}
-            </div>
-          </div>
+          <FormSection>
+            <RichSelect
+              variant="row"
+              id="pedestal-style"
+              label={t`Kiểu bục`}
+              ariaLabel={t`Kiểu bục`}
+              icon={<IconList />}
+              value={editModel.pedStyle}
+              onChange={(value) => setEditModel((m) => (m ? { ...m, pedStyle: value } : m))}
+              options={PEDESTAL_STYLES.map((s) => ({ value: s.id, label: s.name }))}
+            />
+          </FormSection>
 
           {/* Màu / chất liệu bục */}
           <div>
@@ -923,7 +864,7 @@ export function GalleryScene({
                     )
                   }
                   title={o.name}
-                  className={`h-6 w-6 rounded-full border transition ${
+                  className={`size-11 rounded-full border transition ${
                     editModel.pedestalColor === o.color
                       ? "ring-2 ring-primary ring-offset-1 ring-offset-card"
                       : "hover:scale-110"
@@ -941,7 +882,7 @@ export function GalleryScene({
                   )
                 }
                 title={t`Chọn màu bất kỳ`}
-                className="h-6 w-8 cursor-pointer rounded border bg-transparent"
+                className="size-11 cursor-pointer rounded-lg border bg-transparent"
               />
             </div>
           </div>
@@ -955,7 +896,7 @@ export function GalleryScene({
                 onClick={() =>
                   setEditModel((s) => (s ? { ...s, pedestalTexture: null } : s))
                 }
-                className={`rounded border px-2 py-0.5 ${
+                className={`min-h-11 rounded-full border px-4 text-sm ${
                   editModel.pedestalTexture === null
                     ? "border-primary text-primary"
                     : ""
@@ -992,18 +933,13 @@ export function GalleryScene({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant={placing ? "default" : "outline"} className="min-h-11" onClick={() => setPlacing((v) => !v)}>
+              <IconSend className="mr-1.5 size-[18px]" />{placing ? t`Chạm sàn để đặt…` : t`Di chuyển`}
+            </Button>
+            <Button
               type="button"
-              onClick={() => setPlacing((v) => !v)}
-              className={`inline-flex h-8 items-center rounded-md border px-3 text-sm ${
-                placing ? "border-primary text-primary" : ""
-              }`}
-            >
-              {placing ? t`Chạm sàn để đặt…` : t`Di chuyển`}
-            </button>
-            <button
-              type="button"
+              className="min-h-11"
               onClick={async () => {
                 await onSaveModel?.(editModel.itemId, {
                   rotY: editModel.rotY,
@@ -1015,12 +951,13 @@ export function GalleryScene({
                 });
                 setEditModel(null);
               }}
-              className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm text-primary-foreground"
             >
-              {t`Lưu`}
-            </button>
-            <button
+              <IconCheck className="mr-1.5 size-[18px]" />{t`Lưu`}
+            </Button>
+            <Button
               type="button"
+              variant="destructive-outline"
+              className="min-h-11"
               onClick={async () => {
                 const ok = await confirm({
                   title: t`Bạn có chắc muốn xoá hiện vật 3D này?`,
@@ -1032,17 +969,12 @@ export function GalleryScene({
                   setEditModel(null);
                 }
               }}
-              className="inline-flex h-8 items-center rounded-md border px-3 text-sm text-destructive hover:bg-destructive/10"
             >
-              {t`Xoá`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setEditModel(null)}
-              className="inline-flex h-8 items-center rounded-md border px-3 text-sm"
-            >
-              {t`Đóng`}
-            </button>
+              <IconTrash className="mr-1.5 size-[18px]" />{t`Xoá`}
+            </Button>
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => setEditModel(null)}>
+              <IconX className="mr-1.5 size-[18px]" />{t`Đóng`}
+            </Button>
           </div>
         </div>
       )}
@@ -1095,39 +1027,12 @@ function EditItemPanel({
         {t`Thay ảnh / video cho khung này`}
       </div>
 
-      {/* Dán URL ảnh ngoài — nút Áp dụng là icon outline nằm TRONG ô input */}
-      <div className="relative">
-        <input
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder={t`Dán URL ảnh hoặc video (https://…)`}
-          className="h-9 w-full rounded-md border border-input bg-background pl-2.5 pr-9 text-sm outline-none focus:border-primary"
-        />
-        <button
-          type="button"
-          disabled={!urlOk || busy}
-          onClick={() => run({ image_url: url.trim(), person_id: null })}
-          title={urlOk ? t`Áp dụng URL này` : t`Dán URL ảnh hợp lệ (https://…)`}
-          aria-label={t`Áp dụng URL này`}
-          className={`absolute right-1 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded transition-colors ${
-            urlOk
-              ? "text-red-600 hover:bg-red-500/15 dark:text-red-500"
-              : "cursor-not-allowed text-muted-foreground/40"
-          }`}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-4 w-4"
-          >
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </button>
-      </div>
+      <FormSection>
+        <TextField id="item-url" label={t`Đường link ảnh hoặc video`} icon={<IconLink />} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />
+      </FormSection>
+      <Button type="button" className="min-h-11 w-full" disabled={!urlOk || busy} onClick={() => run({ image_url: url.trim(), person_id: null })}>
+        <IconCheck className="mr-1.5 size-[18px]" />{t`Áp dụng URL này`}
+      </Button>
       <p className="text-xs leading-snug text-muted-foreground">
         <Trans>
         Video nên dùng <b>link .mp4 trực tiếp</b> (chuột phải video đang
@@ -1138,12 +1043,9 @@ function EditItemPanel({
 
       {/* Hoặc chọn ảnh thành viên khác — dropdown NỔI (absolute) để không đẩy panel */}
       <div className="relative">
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t`Hoặc tìm thành viên (có ảnh) để thay…`}
-          className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
-        />
+        <FormSection>
+          <TextField id="item-member" label={t`Tìm thành viên (có ảnh) để thay`} icon={<IconSearch />} value={q} onChange={(e) => setQ(e.target.value)} />
+        </FormSection>
         {matches.length > 0 && (
           <ul className="absolute bottom-full left-0 right-0 z-10 mb-1 max-h-52 divide-y overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-lg">
             {matches.map((m) => (
@@ -1152,7 +1054,7 @@ function EditItemPanel({
                   type="button"
                   disabled={busy}
                   onClick={() => run({ person_id: m.id, image_url: null })}
-                  className="w-full px-3 py-2 text-left text-sm hover:bg-soft disabled:opacity-50"
+                  className="min-h-11 w-full px-3 py-2 text-left text-sm hover:bg-soft disabled:opacity-50"
                 >
                   {m.full_name}
                 </button>
@@ -1202,7 +1104,7 @@ function Joystick({ onMove }: { onMove: (f: number, s: number) => void }) {
       onPointerMove={(e) => active.current && handle(e)}
       onPointerUp={end}
       onPointerCancel={end}
-      className="pointer-events-auto absolute bottom-3 left-3 z-10 h-28 w-28 touch-none rounded-full border bg-background/60 backdrop-blur sm:hidden"
+      className="pointer-events-auto absolute bottom-[104px] left-3 z-10 h-28 w-28 touch-none rounded-full border bg-background/60 backdrop-blur sm:hidden"
     >
       <div
         className="absolute left-1/2 top-1/2 h-12 w-12 rounded-full bg-primary/70"

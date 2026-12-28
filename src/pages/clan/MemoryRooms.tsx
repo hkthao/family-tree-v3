@@ -1,39 +1,42 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
-import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
+import { DetailRows } from "@/components/DetailRows";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { GALLERY_PRESETS } from "@/components/gallery/palettes";
 import {
   IconArrowRight,
   IconCube,
-  IconGlobe,
   IconList,
   IconLink,
   IconPencil,
   IconSearch,
+  IconImage,
+  IconX,
+  IconCheck,
+  IconTrash,
+  IconSparkles,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
-import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
-import { Textarea } from "@/components/ui/textarea";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -61,10 +64,8 @@ const themeName = (theme: string) =>
   theme.trim().startsWith("{")
     ? t`Tuỳ chỉnh`
     : (GALLERY_PRESETS.find((p) => p.id === theme)?.name ?? theme);
-const themeWall = (theme: string) =>
-  GALLERY_PRESETS.find((p) => p.id === theme)?.pal.wall ?? "#EAEAEE";
-
 export default function MemoryRooms() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -122,26 +123,19 @@ export default function MemoryRooms() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Phòng ký ức` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconCube className="h-7 w-7" />}
         title={t`Phòng ký ức`}
         description={t`Các phòng trưng bày ảnh 3D của dòng họ — đi dạo và ngắm như một triển lãm.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Tạo phòng`}
-            />
-          ) : undefined
-        }
-      />
+      />}
+
+      {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Tạo phòng`} />}
 
       <CollapsibleFilters
         activeCount={sort !== "name" ? 1 : 0}
@@ -224,24 +218,26 @@ export default function MemoryRooms() {
         />
       )}
 
-      <SidePanel
+      <FilterDrawer
         open={panel !== null}
         title={
           panel?.mode === "new"
             ? t`Tạo phòng ký ức`
             : panel?.mode === "edit"
               ? t`Sửa phòng`
-              : t`Phòng ký ức`
+              : panel?.room.name ?? ""
         }
         subtitle={
           panel?.mode === "new"
             ? t`Phòng trưng bày ảnh 3D của dòng họ.`
-            : panel
-              ? panel.room.name
-              : undefined
+            : panel?.mode === "view"
+              ? t`Phòng ký ức`
+              : panel?.room.name
         }
         onClose={closePanel}
         guard={panel?.mode !== "view"}
+        presentation="drawer"
+        noFooter
       >
         {panel && (
           <RoomForm
@@ -281,7 +277,7 @@ export default function MemoryRooms() {
             }
           />
         )}
-      </SidePanel>
+      </FilterDrawer>
     </div>
   );
 }
@@ -292,52 +288,9 @@ function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
+        className="w-full text-left transition-colors hover:bg-soft"
       >
-        {/* Có ảnh bìa mới hiện ảnh — không có thì không đặt ô icon thay. */}
-        {room.cover_image_url && (
-          <img
-            src={room.cover_image_url}
-            alt=""
-            loading="lazy"
-            className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover"
-          />
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words font-medium">{room.name}</p>
-          {room.description && (
-            <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-              {room.description}
-            </p>
-          )}
-          <RecordDates
-            createdAt={room.created_at}
-            updatedAt={room.updated_at}
-            className="mt-0.5 text-xs text-muted-foreground/80"
-          />
-          <ChipRow>
-            {room.is_public && (
-              <Chip tone="primary" icon={<IconGlobe />}>
-                {t`Công khai`}
-              </Chip>
-            )}
-            <Chip
-              tone="neutral"
-              icon={
-                <span
-                  className="inline-block rounded-full border"
-                  style={{
-                    background: themeWall(room.theme),
-                    width: 12,
-                    height: 12,
-                  }}
-                />
-              }
-            >
-              {themeName(room.theme)}
-            </Chip>
-          </ChipRow>
-        </div>
+        <HeritageHubRow icon={room.cover_image_url ? <img src={room.cover_image_url} alt="" className="size-11 rounded-xl object-cover" loading="lazy" /> : <IconImage />} tone="rose" title={room.name} lines={[room.description, <span key="meta">{room.is_public ? `${t`Công khai`} · ` : ""}{themeName(room.theme)}</span>]} />
       </button>
     </li>
   );
@@ -427,48 +380,43 @@ function RoomForm({
         saveM.mutate();
       }}
     >
-      <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="room-name">{t`Tên phòng`}</Label>
-          <Input
-            id="room-name"
-            icon={<IconCube />}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t`VD: Ảnh kỷ niệm dòng họ`}
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor="room-desc">{t`Mô tả (tuỳ chọn)`}</Label>
-          <Textarea
-            id="room-desc"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder={t`Vài dòng giới thiệu phòng…`}
-          />
-        </div>
-
-        <fieldset className="space-y-1.5">
-          <legend className="text-sm font-medium">{t`Tông phòng`}</legend>
-          <div role="group" className="flex flex-wrap gap-2">
+      {readOnly && room && <div className="space-y-3">
+        <DetailHeaderCard>
+          <div className="mb-3 overflow-hidden rounded-xl bg-muted">
+            {room.cover_image_url ? <img src={room.cover_image_url} alt="" className="aspect-[4/3] w-full object-cover" /> : <div className="grid aspect-[4/3] place-items-center text-muted-foreground"><IconImage className="size-10" /></div>}
+          </div>
+          {room.description && <p className="mt-1 text-sm text-muted-foreground">{room.description}</p>}
+          <p className="mt-2 text-xs text-muted-foreground">{room.is_public ? `${t`Công khai`} · ` : ""}{t`cập nhật`} {new Date(room.updated_at).toLocaleDateString("vi-VN")}</p>
+        </DetailHeaderCard>
+        <DetailRows rows={[{ icon: <IconCube />, label: t`Tông phòng`, value: themeName(room.theme) }]} />
+      </div>}
+      {!readOnly && <div className="min-w-0 space-y-3">
+        <FormSection>
+          <TextField id="room-name" label={t`Tên phòng`} icon={<IconCube />} value={name} onChange={(e) => setName(e.target.value)} placeholder={t`Chạm để nhập`} />
+        </FormSection>
+        <FormSection>
+          <FieldRow id="room-desc" label={t`Mô tả`} icon={<IconList />}>
+            <textarea id="room-desc" rows={2} placeholder={t`Mô tả (tuỳ chọn)`} value={description} onChange={(e) => setDescription(e.target.value)} />
+          </FieldRow>
+        </FormSection>
+        <FormSection>
+          <div className="flex items-center gap-3 px-4 pt-3 pb-1"><IconSparkles className="size-5 text-primary" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{t`Tông phòng`} <span className="text-muted-foreground">· {themeName(theme)}</span></span></div>
+          <div role="group" aria-label={t`Tông phòng`} className="flex justify-around px-3 pb-3">
             {GALLERY_PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={theme === p.id}
                 onClick={() => setTheme(p.id)}
-                className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-sm transition ${
+                aria-label={p.name}
+                className={`size-11 shrink-0 rounded-full border-2 transition ${
                   theme === p.id
-                    ? "border-primary ring-1 ring-primary"
-                    : "hover:border-primary/60"
+                    ? "border-primary ring-2 ring-primary/20"
+                    : "border-background shadow-sm hover:border-primary/60"
                 }`}
+                title={p.name}
               >
-                <span
-                  className="h-4 w-4 rounded-full border"
-                  style={{ background: p.pal.wall }}
-                />
-                {p.name}
+                <span className="sr-only">{p.name}</span><span className="mx-auto block size-8 rounded-full" style={{ background: p.pal.wall }} />
               </button>
             ))}
           </div>
@@ -477,58 +425,21 @@ function RoomForm({
               {t`Phòng đang dùng bảng màu tuỳ chỉnh (đổi ngay trong phòng). Chọn một tông ở đây sẽ thay thế.`}
             </p>
           )}
-        </fieldset>
-
-        {/* Xem: ảnh đại diện trống thì bỏ cả mục (không hiện ô gợi ý "Dán URL…"). */}
-        {(!readOnly || coverUrl.trim()) && (
-          <div className="space-y-1.5">
-            <Label htmlFor="room-cover">{t`Ảnh đại diện (tuỳ chọn)`}</Label>
-            <div className="flex items-center gap-2">
-              <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-md border bg-muted">
-                {coverUrl.trim() ? (
-                  <img
-                    src={coverUrl.trim()}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <IconCube className="h-5 w-5 text-muted-foreground" />
-                )}
-              </div>
-              <Input
-                id="room-cover"
-                icon={<IconLink />}
-                value={coverUrl}
-                onChange={(e) => setCoverUrl(e.target.value)}
-                placeholder={t`Dán URL ảnh (https://…) — bỏ trống dùng ảnh mặc định`}
-                className="min-w-0 flex-1"
-              />
-            </div>
-          </div>
-        )}
+          <TextField id="room-cover" label={t`Dán URL ảnh đại diện`} icon={<IconLink />} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder={t`Chạm để nhập`} />
+          {coverUrl.trim() && (
+            <img src={coverUrl.trim()} alt="" className="mx-4 mb-3 h-24 w-32 rounded-xl border object-cover" />
+          )}
+        </FormSection>
 
         {!room && (
-          <label className="flex items-start gap-3">
-            <CheckControl
-              type="checkbox"
-              checked={seed}
-              onChange={(e) => setSeed(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>
-              <span className="font-medium">{t`Nạp sẵn ảnh thành viên`}</span>
-              <span className="block text-sm text-muted-foreground">
-                {t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`}
-              </span>
-            </span>
-          </label>
+          <FormSection><CheckRow label={t`Nạp sẵn ảnh thành viên`} note={t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`} checked={seed} onChange={(e) => setSeed(e.target.checked)} /></FormSection>
         )}
-      </ReadOnlyFieldset>
+      </div>}
 
       {err && <p className="text-sm text-destructive">{err}</p>}
 
       {readOnly ? (
-        <FormActions>
+        <DrawerFormActions>
           {canEdit && (
             <Button type="button" variant="outline" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
@@ -542,16 +453,13 @@ function RoomForm({
               {t`Vào phòng`}
             </Link>
           </Button>
-        </FormActions>
+        </DrawerFormActions>
       ) : (
-        <ViewEditActions
-          readOnly={false}
-          onEdit={onEdit}
-          onCancel={onCancel}
-          onDelete={onDelete}
-          saving={saveM.isPending}
-          saveLabel={room ? t`Lưu` : t`Tạo phòng`}
-        />
+        <DrawerFormActions>
+          {room && onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="size-[18px]" />{t`Xoá`}</Button>}
+          <Button type="button" variant="outline" onClick={onCancel}><IconX className="size-[18px]" />{t`Huỷ`}</Button>
+          <Button type="submit" disabled={saveM.isPending}><IconCheck className="size-[18px]" />{saveM.isPending ? t`Đang lưu…` : room ? t`Lưu` : t`Tạo phòng`}</Button>
+        </DrawerFormActions>
       )}
     </form>
   );
