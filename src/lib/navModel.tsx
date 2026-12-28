@@ -734,7 +734,7 @@ export function menuHubPath(clanId: string): string {
 }
 
 /**
- * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Quan hệ và dòng dõi, Lịch, Thiệp)
+ * Menu trái rút gọn: CHỈ nhóm lõi của dòng họ (Tổng quan, Cây, Danh bạ, Lịch, Thiệp)
  * + một mục "Tất cả tính năng" mở trang hub chứa các mục còn lại. Thứ tự menu trái: Gia phả → Chung → Quản trị
  * hệ thống (hai nhóm sau ở lại menu trái, không đưa vào hub). Menu trước đây dài ~25 mục, trên điện thoại
  * phải cuộn mới thấy cuối; trang hub thì nhóm theo việc, mỗi ô một icon, dễ nhìn và dễ tìm hơn.
@@ -781,7 +781,12 @@ export function toDrawerSections(
     {
       ...core,
       items: [
-        ...core.items,
+        // Menu trái không lặp "Quan hệ và dòng dõi": Danh bạ đã có tab Quan hệ và Bậc thang; mở /relations thì Danh bạ sáng.
+        ...core.items
+          .filter((i) => i.to !== `/clans/${clanId}/relations`)
+          .map((i) => i.to === `/clans/${clanId}/people`
+            ? { ...i, alsoActive: [...(i.alsoActive ?? []), `/clans/${clanId}/relations`] }
+            : i),
         {
           to: menuHubPath(clanId),
           label: t`Tất cả tính năng`,

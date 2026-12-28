@@ -149,8 +149,8 @@ export function PageGuideColumn({
                     </span>
                     <IconChevronDown aria-hidden="true" className={`size-[18px] shrink-0 text-muted-foreground ${open ? "rotate-180" : ""}`} />
                   </button>
-                  {/* Thẻ bên trong đổi sang màu nền cột để còn tách khỏi thẻ danh sách. */}
-                  {open && <div className="px-2.5 pb-3 pt-1 [&_.apple-lines]:bg-background">{detail}</div>}
+                  {/* Các bước nằm thẳng trong thẻ mục, không lồng thêm thẻ thứ hai. */}
+                  {open && <div className="pb-2 [&_.apple-lines]:rounded-none [&_.apple-lines]:bg-transparent">{detail}</div>}
                 </li>
               );
             })}

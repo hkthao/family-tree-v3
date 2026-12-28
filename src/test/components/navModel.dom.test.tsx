@@ -183,8 +183,8 @@ describe("buildSections — nhóm của dòng họ", () => {
   });
 
   it.each([
-    ["relations?p=person-1", "Quan hệ và dòng dõi", "Danh bạ"],
-    ["people?view=relations&p=person-1", "Danh bạ", "Quan hệ và dòng dõi"],
+    ["relations?p=person-1", "Danh bạ", "Tổng quan"],
+    ["people?view=relations&p=person-1", "Danh bạ", "Tổng quan"],
   ])("menu sáng đúng khi mở %s", (path, active, inactive) => {
     const sections = build();
     vi.mocked(useNavSections).mockReturnValue({
@@ -200,8 +200,9 @@ describe("buildSections — nhóm của dòng họ", () => {
       </MemoryRouter>,
     );
     // Nhóm Đại gia phả cũng có mục "Danh bạ": lấy link đầu (của dòng họ, đứng trên).
-    expect(screen.getAllByRole("link", { name: active })[0]).toHaveAttribute("aria-current", "page");
-    expect(screen.getAllByRole("link", { name: inactive })[0]).not.toHaveAttribute("aria-current");
+    // /relations không còn mục riêng: Danh bạ sáng nhờ alsoActive (đổi lớp, không có aria-current của NavLink).
+    expect(screen.getAllByRole("link", { name: active })[0]).toHaveClass("text-primary");
+    expect(screen.getAllByRole("link", { name: inactive })[0]).not.toHaveClass("text-primary");
     expect(screen.getByRole("link", { name: "Tất cả tính năng" })).not.toHaveClass("border-primary");
   });
 
@@ -628,7 +629,7 @@ describe("menu trái rút gọn + trang hub", () => {
     expect(drawer.map((x) => x.id)).toEqual(["clan-core", "global", "dai-gia-pha"]); // người thường
     expect(drawer[0].id).toBe("clan-core");
     const core = sections.find((x) => x.id === "clan-core")!;
-    expect(drawer[0].items).toHaveLength(core.items.length + 1);
+    expect(drawer[0].items).toHaveLength(core.items.length); // bỏ "Quan hệ và dòng dõi", thêm "Tất cả tính năng"
     expect(drawer[0].items[drawer[0].items.length - 1]?.to).toBe(
       menuHubPath("c1"),
     );
@@ -703,6 +704,7 @@ describe("menu trái rút gọn + trang hub", () => {
           ),
       )
       .flatMap((x) => x.items.map((i) => i.to));
-    expect([...inDrawer, ...inHub].sort()).toEqual(all);
+    // "Quan hệ và dòng dõi" mở qua tab của Danh bạ nên không nằm trong menu.
+    expect([...inDrawer, ...inHub, "/clans/c1/relations"].sort()).toEqual(all);
   });
 });
