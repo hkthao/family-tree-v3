@@ -25411,10 +25411,6 @@ msgstr "News from the system and your clan; new features."
 msgid "Tin từ hệ thống, tính năng mới và sửa lỗi."
 msgstr "System news, new features and fixes."
 
-#: src/pages/clan/Board.tsx
-msgid "Tin tức, sự kiện, sinh, mất, thông báo — cho cả họ cùng đọc."
-msgstr "News, events, births, deaths, announcements — for the whole clan to read."
-
 #: src/lib/navModel.tsx
 msgid "Tin tức, tin vui, thông báo chung của họ."
 msgstr "News, good news and announcements for the clan."
