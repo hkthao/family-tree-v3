@@ -19881,7 +19881,7 @@ msgstr "Claim your profile"
 msgid "Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại."
 msgstr "Get death-anniversary / birthday notifications pushed straight to your phone."
 
-#: src/pages/clan/Events.tsx
+#: src/components/calendar/FollowEventsCard.tsx
 msgid "Nhận thông báo qua email khi có sinh nhật, ngày giỗ hoặc sự kiện sắp đến. Chỉ áp dụng cho riêng bạn."
 msgstr "Get email notifications for upcoming birthdays, death anniversaries and events. Applies to you only."
 
@@ -23756,9 +23756,9 @@ msgstr "Follow by branch"
 msgid "Theo dõi riêng theo chi"
 msgstr "Follow separately by branch"
 
+#: src/components/calendar/FollowEventsCard.tsx
 #: src/components/HomeCustomizeDrawer.tsx
 #: src/components/SubscriptionSettings.tsx
-#: src/pages/clan/Events.tsx
 msgid "Theo dõi sự kiện"
 msgstr "Follow events"
 

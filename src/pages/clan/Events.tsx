@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import {
-  IconBell,
   IconCalendar,
   IconGrave,
   IconMoon,
@@ -34,13 +33,8 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { useToast } from "@/components/Toast";
 import { RefreshButton } from "@/components/RefreshButton";
-import { SubscriptionSettings } from "@/components/SubscriptionSettings";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -225,7 +219,12 @@ export default function Events() {
         title={t`Sự kiện`}
       />
 
-      <GoodDayFinder clanId={clan.id} />
+      {/* Màn rộng: sự kiện bên trái, tiện ích lịch bên phải; hẹp hơn thì một cột, tiện ích ở trên. */}
+      <div className="grid items-start gap-3 min-[1100px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="min-w-0 min-[1100px]:col-start-2 min-[1100px]:row-start-1">
+        <GoodDayFinder clanId={clan.id} />
+      </div>
+      <div className="min-w-0 space-y-3 min-[1100px]:col-start-1 min-[1100px]:row-start-1">
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô (ngăn kéo bên phải), cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters
@@ -450,31 +449,8 @@ export default function Events() {
         {canEdit && <div className="flex justify-end border-t px-4 py-3"><Button size="sm" className="min-h-11 whitespace-nowrap" onClick={() => setAddOpen(true)}><IconPlus className="h-4 w-4" />{t`Thêm sự kiện`}</Button></div>}
       </details>
 
-      {/* Subscription / notification preferences */}
-      {effectiveRole(clan) !== null && (
-        <details open className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <IconBell className="h-5 w-5" />
-              {t`Theo dõi sự kiện`}
-            </CardTitle>
-            <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
-          </summary>
-          <div className="border-t px-4 py-3">
-            <CardDescription>
-              <Trans>
-                <Trans>
-                  <Trans>
-                    Nhận thông báo qua email khi có sinh nhật, ngày giỗ hoặc sự
-                    kiện sắp đến. Chỉ áp dụng cho riêng bạn.
-                  </Trans>
-                </Trans>
-              </Trans>
-            </CardDescription>
-            <div className="mt-3"><SubscriptionSettings clanId={clan.id} /></div>
-          </div>
-        </details>
-      )}
+      </div>
+      </div>
 
       <EventDetailDialog
         open={detailEventId !== null}

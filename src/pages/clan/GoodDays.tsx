@@ -3,6 +3,8 @@ import { DayCard } from "@/components/calendar/DayCard";
 import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
 import { festivalShort, WEEKDAY_TONE } from "@/lib/calendarView";
+import { FollowEventsCard } from "@/components/calendar/FollowEventsCard";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -224,6 +226,10 @@ export default function GoodDays() {
     return out;
   }, [q, eventsByDay, today]);
 
+  // Máy tính: dưới sự kiện của ngày ở cột phải; điện thoại: sau tờ lịch.
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const follow = effectiveRole(clan) !== null && <FollowEventsCard clanId={clan.id} />;
+
   const dayEvents = calendarEventsByDay.get(selectedIso) ?? [];
 
   return (
@@ -288,6 +294,7 @@ export default function GoodDays() {
       <section className="min-w-0 rounded-md border bg-card p-4">
         <SelectedDayEvents clanId={clan.id} canEdit={canEdit} iso={selectedIso} events={dayEvents} onOpenEvent={setDetailEventId} />
       </section>
+          {desktop && follow}
         </div>
       <section className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-2">
         <h2 className="font-serif text-xl font-bold">{t`Tờ lịch ngày`}</h2>
@@ -297,6 +304,8 @@ export default function GoodDays() {
           <DayDetail iso={selectedIso} prefs={prefs} clanId={clan.id} dayEvents={[]} embedded />
         </div>
       </section>
+
+      {!desktop && follow && <div className="min-w-0">{follow}</div>}
 
       <EventDetailDialog open={detailEventId !== null} onClose={() => setDetailEventId(null)} event={(events ?? []).find((e) => e.id === detailEventId) ?? null} clanId={clan.id} />
       </div>
