@@ -28730,6 +28730,11 @@ msgstr "Remove from the canvas"
 msgid "Xoá khung"
 msgstr "Delete box"
 
+#: src/components/FilterableSelect.tsx
+#: src/components/ui/select.tsx
+msgid "Xoá lựa chọn"
+msgstr "Clear selection"
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Xoá mốc"
 msgstr "Delete milestone"

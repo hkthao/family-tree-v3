@@ -1,9 +1,11 @@
 import * as React from "react";
 
 import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
+import { IconX } from "@/components/icons";
 import { fieldInteraction, fieldSurface, selectRow, selectRowLabel, splitFieldClasses } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { t } from "@lingui/core/macro";
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   /** Icon trong ô, sát mép trái. Xem docs/design-language.md. */
@@ -22,17 +24,43 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
     // Xem field-layout.ts: class chiều ngang thuộc về khung bọc, nếu
     // không mũi tên và icon sẽ trôi ra xa ô khi ô bị giới hạn bề ngang.
     const split = splitFieldClasses(className);
+    const selectRef = React.useRef<HTMLSelectElement | null>(null);
+    const emptyOption = React.Children.toArray(children).find((child) => {
+      if (!React.isValidElement<{ value?: string; children?: React.ReactNode }>(child) || child.type !== "option") return false;
+      const label = typeof child.props.children === "string" ? child.props.children.trim().toLocaleLowerCase() : "";
+      return child.props.value === "" || label.startsWith("tất cả") || label.startsWith("tat ca") || label.startsWith("không") || label.startsWith("khong");
+    });
+    const clearValue = React.isValidElement<{ value?: string }>(emptyOption) ? emptyOption.props.value ?? "" : "";
+    // Ô không kiểm soát: nhớ giá trị đang chọn để ẩn nút xoá sau khi xoá.
+    const [picked, setPicked] = React.useState(props.defaultValue);
+    const currentValue = props.value ?? picked ?? "";
+    const canClear = !props.required && currentValue !== clearValue && !!emptyOption;
+    const clear = canClear ? (
+      <button type="button" aria-label={t`Xoá lựa chọn`} className="absolute right-7 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => {
+        const select = selectRef.current;
+        if (!select) return;
+        const setValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set;
+        if (setValue) setValue.call(select, clearValue);
+        else select.value = clearValue;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }}><IconX className="size-4" /></button>
+    ) : null;
     const field = (
       <select
         className={cn(
           "w-full min-w-0 appearance-none text-base font-normal text-muted-foreground",
           rowLabel
             ? "h-[46px] lg:h-[42px] bg-transparent pr-[20px] text-right focus:outline-none disabled:opacity-50"
-            : cn(fieldSurface, fieldInteraction, "h-[48px] lg:h-[44px] pl-[14px] pr-[34px]", icon && "pl-[44px]"),
+            : cn(fieldSurface, fieldInteraction, "h-[48px] lg:h-[44px] pl-[14px]", emptyOption ? "pr-[66px]" : "pr-[34px]", icon && "pl-[44px]"),
           split.field,
         )}
-        ref={ref}
+        ref={(node) => {
+          selectRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
         {...props}
+        onChange={(e) => { setPicked(e.target.value); props.onChange?.(e); }}
       >
         {children}
       </select>
@@ -51,6 +79,7 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
             style={{ flexBasis: `calc(${valueText?.length ?? 8}ch + 28px)` }}
           >
             {field}
+            {clear}
             <SelectChevron className="absolute right-0 top-1/2 -translate-y-1/2" />
           </div>
         </div>
@@ -65,6 +94,7 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
           </FieldIcon>
         )}
         {field}
+        {clear}
         <SelectChevron className="absolute right-[14px] top-1/2 -translate-y-1/2" />
       </div>
     );

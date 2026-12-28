@@ -11,7 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { IconChevronDown } from "@/components/icons";
+import { IconChevronDown, IconX } from "@/components/icons";
 import { SelectPopup, SelectPopupEmpty, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { cn } from "@/lib/utils";
 import { unaccent } from "@/lib/unaccent";
@@ -259,7 +259,8 @@ export function FilterableSelect({
         aria-label={ariaLabel}
         onClick={() => (open ? close() : setOpen(true))}
         className={cn(
-          "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 pr-9 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          required || value === "" ? "pr-9" : "pr-[5.5rem]",
           icon && "pl-10",
           open && openClassName,
           className,
@@ -276,6 +277,16 @@ export function FilterableSelect({
         >
           {icon}
         </span>
+      )}
+      {!required && value !== "" && (
+        <button
+          type="button"
+          aria-label={t`Xoá lựa chọn`}
+          className="absolute right-8 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+          onClick={(event) => { event.stopPropagation(); pick(""); }}
+        >
+          <IconX className="size-4" />
+        </button>
       )}
       {rightSlot ? (
         // pointer-events-none: vùng này nằm đè lên ô chọn, nếu nhận bấm thì bấm vào mũi tên không mở được danh sách.

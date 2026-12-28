@@ -34,7 +34,7 @@ export function FilterDrawer({
   footer?: ReactNode;
   noFooter?: boolean;
   /** `dialog`: máy tính hiện giữa màn hình (điện thoại vẫn là ngăn kéo đáy). */
-  presentation?: "anchored" | "drawer" | "dialog";
+  presentation?: "anchored" | "drawer" | "dialog" | "popover";
   /** Nút mở bảng. Mặc định dùng phần tử đang có focus khi mở. */
   anchorRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
@@ -51,12 +51,13 @@ export function FilterDrawer({
     const focused = document.activeElement;
     const opener = anchorRef?.current ??
       (focused instanceof HTMLElement && focused !== document.body ? focused : null);
-    const releaseScroll = lockBodyScroll();
+    const desktopPopover = presentation === "popover" && window.matchMedia?.(DESKTOP_QUERY).matches;
+    const releaseScroll = desktopPopover ? () => {} : lockBodyScroll();
 
     const body = panel.querySelector("[data-filter-body]");
     const place = (event?: Event) => {
       if (event?.target instanceof Node && panel.contains(event.target)) return;
-      if (presentation !== "anchored" || !window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
+      if ((presentation !== "anchored" && presentation !== "popover") || !window.matchMedia?.(DESKTOP_QUERY).matches || !opener?.isConnected) return;
       const anchor = opener.getBoundingClientRect();
       const gap = 8;
       const right = Math.min(window.innerWidth - panel.offsetWidth - gap, window.innerWidth - anchor.right - 4);
@@ -64,7 +65,11 @@ export function FilterDrawer({
       const anchorBottom = Math.max(gap, Math.min(anchor.bottom, window.innerHeight - gap));
       const below = window.innerHeight - anchorBottom - 2 * gap;
       const above = anchorTop - 2 * gap;
-      const height = panel.offsetHeight + (body ? body.scrollHeight - body.clientHeight : 0);
+      const header = panel.querySelector("header");
+      const footer = panel.querySelector("footer");
+      const height = presentation === "popover"
+        ? (body?.scrollHeight ?? panel.scrollHeight) + (header?.offsetHeight ?? 0) + (footer?.offsetHeight ?? 0)
+        : panel.offsetHeight + (body ? body.scrollHeight - body.clientHeight : 0);
       const placeAbove = below < height && above > below;
       panel.style.setProperty("--filter-top", placeAbove ? "auto" : `${anchorBottom + gap}px`);
       panel.style.setProperty("--filter-bottom", placeAbove ? `${window.innerHeight - anchorTop + gap}px` : "auto");
@@ -136,7 +141,7 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "dialog" &&
+        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[320px] lg:rounded-2xl", presentation === "dialog" &&
           "lg:left-1/2 lg:right-auto lg:top-1/2 lg:bottom-auto lg:max-h-[calc(100%-48px)] lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2")}
         style={{
           "--filter-top": "72px",
@@ -157,6 +162,7 @@ export function FilterDrawer({
             // Điện thoại có nút Xong ở chân thì chỉ giữ X cho bàn phím và trình đọc màn hình; chân riêng hoặc không có chân thì X vẫn hiện.
             className={cn(
               "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-soft sm:relative sm:size-8 sm:before:absolute sm:before:-inset-1.5 sm:before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring",
+              presentation === "popover" && "lg:hidden",
               !noFooter && !footer && "max-lg:sr-only max-lg:focus:not-sr-only max-lg:focus:grid max-lg:focus:size-11",
             )}
           >
@@ -172,7 +178,7 @@ export function FilterDrawer({
               {footer}
             </footer>
           ) : (
-            <footer className="flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:pt-3">
+            <footer className={cn("flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:pt-3", presentation === "popover" && "lg:hidden")}>
               {onReset && (
                 <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
                   <IconUndo className="size-[18px]" />

@@ -17,7 +17,6 @@ export function CollapsibleFilters({
   activeCount = 0,
   actions,
   search,
-  onReset,
   title,
   toggleClassName,
 }: {
@@ -29,7 +28,7 @@ export function CollapsibleFilters({
   actions?: ReactNode;
   /** Ô tìm kiếm, nhận nút phễu để nhét vào rightSlot. */
   search?: (toggle: ReactNode) => ReactNode;
-  /** Có thì ngăn kéo hiện nút "Đặt lại". */
+  /** Kept for source compatibility; filter panels do not expose reset actions. */
   onReset?: () => void;
   title?: string;
   /** Additional classes for the filter trigger, e.g. a larger touch target. */
@@ -84,8 +83,8 @@ export function CollapsibleFilters({
         anchorRef={anchorRef}
         open={open}
         onClose={() => setOpen(false)}
-        onReset={onReset}
         title={title}
+        presentation="popover"
       >
         {typeof children === "function"
           ? children(() => setOpen(false))

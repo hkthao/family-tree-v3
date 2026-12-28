@@ -209,6 +209,7 @@ export default function TimelineDetail() {
         open={showOpts}
         onClose={() => setShowOpts(false)}
         title={t`Tuỳ chọn dòng thời gian`}
+        presentation="popover"
       >
         <div className="space-y-6">
           <section className="space-y-2">

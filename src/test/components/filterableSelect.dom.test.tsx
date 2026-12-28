@@ -84,4 +84,21 @@ describe("FilterableSelect", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(screen.getByTestId("val").textContent).toBe("02");
   });
+
+  it("nút xoá chỉ xuất hiện sau khi chọn và trả về lựa chọn rỗng", () => {
+    render(<Harness />);
+    expect(screen.queryByRole("button", { name: "Xoá lựa chọn" })).toBeNull();
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByText("Hà Nội"));
+    const clear = screen.getByRole("button", { name: "Xoá lựa chọn" });
+    expect(clear).toHaveClass("size-11");
+    fireEvent.click(clear);
+    expect(screen.getByTestId("val")).toHaveTextContent("");
+    expect(screen.queryByRole("button", { name: "Xoá lựa chọn" })).toBeNull();
+  });
+
+  it("không hiện nút xoá cho select bắt buộc", () => {
+    render(<FilterableSelect required value="01" onChange={() => {}} options={OPTIONS} emptyLabel="Chưa chọn" filterLabel="Lọc tỉnh" />);
+    expect(screen.queryByRole("button", { name: "Xoá lựa chọn" })).toBeNull();
+  });
 });

@@ -1887,6 +1887,7 @@ export default function Tree() {
           open={showOpts}
           onClose={() => setShowOpts(false)}
           title={t`Tuỳ chọn cây`}
+          presentation="popover"
           footer={treeDrawerFooter && isMember ? renderActions("footer") : undefined}
           noFooter={!treeDrawerFooter || !isMember}
         >

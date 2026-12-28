@@ -1087,6 +1087,7 @@ export function ShareTree({
         open={showOpts}
         onClose={() => setShowOpts(false)}
         title={t`Tuỳ chọn cây`}
+        presentation="popover"
       >
         <TreeOptionsPanel
           prefs={prefs}

@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { FilterDrawer } from "@/components/FilterDrawer";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { RichSelect } from "@/components/ui/rich-select";
+import { Select } from "@/components/ui/select";
 
 const options = ["Tên", "Mới nhất", "Cũ nhất", "Quy mô", "Đầy đủ nhất"].map((label) => ({
   label,
@@ -96,6 +98,53 @@ describe("RichSelect", () => {
     expect(popup?.style.width).toBe("150px");
     expect(popup?.style.maxHeight).toBe("274px");
   });
+});
+
+describe("Select clear button", () => {
+  it("returns an optional select to its empty option", () => {
+    const onChange = vi.fn();
+    render(
+      <Select aria-label="Lọc" value="active" onChange={(event) => onChange(event.currentTarget.value)}>
+        <option value="">Tất cả</option>
+        <option value="active">Đang hoạt động</option>
+      </Select>,
+    );
+    const clear = screen.getByRole("button", { name: "Xoá lựa chọn" });
+    expect(clear).toHaveClass("size-11");
+    fireEvent.click(clear);
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("");
+  });
+
+  it("does not render for required or non-optional selects", () => {
+    const { rerender } = render(
+      <Select aria-label="Sắp xếp" value="name" onChange={() => {}}>
+        <option value="name">Tên</option>
+        <option value="date">Ngày</option>
+      </Select>,
+    );
+    expect(screen.queryByRole("button", { name: "Xoá lựa chọn" })).toBeNull();
+    rerender(
+      <Select aria-label="Bắt buộc" required value="name" onChange={() => {}}>
+        <option value="">Chọn</option>
+        <option value="name">Tên</option>
+      </Select>,
+    );
+    expect(screen.queryByRole("button", { name: "Xoá lựa chọn" })).toBeNull();
+  });
+});
+
+it("renders shared filter panels as desktop popovers without reset controls", () => {
+  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+  render(<CollapsibleFilters onReset={vi.fn()}><div>Filter contents</div></CollapsibleFilters>);
+  fireEvent.click(screen.getByRole("button", { name: "Bộ lọc & tuỳ chọn" }));
+  const layer = document.querySelector<HTMLElement>('[data-filter-presentation="popover"]');
+  expect(layer).not.toBeNull();
+  expect(screen.getByRole("dialog")).toHaveClass("lg:w-[320px]", "lg:rounded-2xl");
+  expect(screen.getByRole("button", { name: "Đóng" })).toHaveClass("lg:hidden");
+  expect(screen.queryByRole("button", { name: "Đặt lại" })).toBeNull();
+  fireEvent.click(layer!.firstElementChild!);
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 it("giữ ô tìm của Chi họ trong ngăn kéo và chừa chỗ khi bàn phím mở", () => {

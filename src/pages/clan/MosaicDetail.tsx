@@ -248,6 +248,7 @@ export default function MosaicDetail() {
         open={showOpts}
         onClose={() => setShowOpts(false)}
         title={t`Tuỳ chọn bức ảnh`}
+        presentation="popover"
         // Quản lý bức ảnh: thanh nút đáy chia đều như ngăn kéo Danh bạ (Xoá → Hoàn tất → Sửa), không còn nút Xong.
         footer={
           canEdit ? (

@@ -332,6 +332,7 @@ function ShareTreePage() {
         open={showOpts}
         onClose={() => setShowOpts(false)}
         title={t`Tuỳ chọn cây`}
+        presentation="popover"
       >
         <div className="flex flex-col gap-4">
           <TreeOptionsPanel

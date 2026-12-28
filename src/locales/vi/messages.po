@@ -28730,6 +28730,11 @@ msgstr "Xoá khỏi canvas"
 msgid "Xoá khung"
 msgstr "Xoá khung"
 
+#: src/components/FilterableSelect.tsx
+#: src/components/ui/select.tsx
+msgid "Xoá lựa chọn"
+msgstr "Xoá lựa chọn"
+
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Xoá mốc"
 msgstr "Xoá mốc"

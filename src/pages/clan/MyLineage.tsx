@@ -624,6 +624,7 @@ function LineageView({
         onClose={() => setOptionsOpen(false)}
         anchorRef={optionsButtonRef}
         title={t`Tuỳ chọn trực hệ`}
+        presentation="popover"
         footer={self && (
           <KhoeButton
             clanId={clanId}

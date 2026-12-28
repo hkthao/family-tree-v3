@@ -411,6 +411,7 @@ export function LadderView({
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
         title={t`Tuỳ chọn bậc thang`}
+        presentation="popover"
         noFooter={desktop}
         footer={
           desktop ? undefined : (
