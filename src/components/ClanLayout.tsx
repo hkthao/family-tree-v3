@@ -170,6 +170,8 @@ export function ClanLayout() {
         `/clans/${clanId}/thiep`,
         `/clans/${clanId}/heritage`,
         `/clans/${clanId}/graves`,
+        `/clans/${clanId}/fund`,
+        `/clans/${clanId}/honor`,
       ],
     },
   ];

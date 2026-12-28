@@ -1,37 +1,31 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChipRow } from "@/components/ChipRow";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
 
 import { FormActions } from "@/components/ui/form-actions";
-import { SidePanel } from "@/components/SidePanel";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
+import { DetailRows } from "@/components/DetailRows";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip, type ChipTone } from "@/components/Chip";
+import type { ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
-import {
-  IconAward,
-  IconCheck,
-  IconPencil,
-  IconSearch,
-  IconTag,
-  IconTrash,
-  IconUser,
-  IconUsers,
-  IconWallet,
-} from "@/components/icons";
+import { IconAward, IconCheck, IconPencil, IconSearch, IconTag, IconTrash, IconUser, IconUsers, IconWallet, IconCalendar, IconFile } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
-import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -79,6 +73,7 @@ const CAT_STYLE: Record<
 };
 
 export default function HonorBook() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const canEdit = canEditClan(clan);
@@ -87,6 +82,7 @@ export default function HonorBook() {
   const confirm = useConfirm();
   // Ngăn kéo: thêm mới / xem (chỉ đọc) / sửa. Bấm dòng = xem; "Sửa" mới mở form sửa.
   const [panel, setPanel] = useState<PanelState>(null);
+  const [summaryOpen, setSummaryOpen] = useState(true);
   const closePanel = () => setPanel(null);
 
   const { data: entries = [], isLoading } = useQuery({
@@ -140,27 +136,18 @@ export default function HonorBook() {
   });
 
   return (
-    <div className="space-y-4">
-      <Breadcrumb
+    <div className="space-y-3">
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Bảng vàng công đức` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconAward className="h-7 w-7" />}
         title={t`Bảng vàng công đức`}
         description={t`Vinh danh tấm lòng đóng góp & thành tích của con cháu dòng họ.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Ghi công đức`}
-            />
-          ) : undefined
-        }
-      />
+      />}
 
       {/* Loại ghi nhận nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm) — như Danh bạ. */}
       <CollapsibleFilters
@@ -182,38 +169,34 @@ export default function HonorBook() {
         )}
       >
         <div className="flex flex-col gap-3">
-          <Select
+          <FilterableSelect
             value={catFilter}
-            onChange={(e) => {
-              setCatFilter(e.target.value as HonorCategory | "");
-            }}
+            onChange={(value) => setCatFilter(value as HonorCategory | "")}
             aria-label={t`Lọc theo loại`}
             icon={<IconTag />}
             className="w-full"
-          >
-            <option value="">{t`Mọi loại`}</option>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {HONOR_CATEGORY_LABEL[c]}
-              </option>
-            ))}
-          </Select>
+            options={CATEGORIES.map((c) => ({ value: c, label: HONOR_CATEGORY_LABEL[c] }))}
+            emptyLabel={t`Mọi loại`}
+            filterLabel={t`Lọc theo loại`}
+          />
         </div>
       </CollapsibleFilters>
 
+      {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Ghi công đức`} />}
+
       {/* Tổng công đức bằng tiền */}
       {totalMoney > 0 && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {t`Tổng công đức bằng tiền`}
-          </p>
-          <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+        <div className="overflow-hidden rounded-2xl border bg-card">
+          <button type="button" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between border-b px-4 py-2.5 text-left text-sm font-semibold">
+            {t`Tổng công đức bằng tiền`}<span aria-hidden="true" className="text-muted-foreground">{summaryOpen ? "⌃" : "⌄"}</span>
+          </button>
+          {summaryOpen && <p className="px-4 py-2.5 text-center text-3xl font-bold tabular-nums">
             {formatVnd(totalMoney)}
-          </p>
+          </p>}
         </div>
       )}
 
-      <SidePanel
+      <FilterDrawer
         open={panel !== null}
         title={
           panel?.mode === "new"
@@ -223,12 +206,14 @@ export default function HonorBook() {
               : t`Công đức`
         }
         subtitle={
-          panel?.mode === "new"
+          panel?.mode
             ? t`Vinh danh đóng góp hoặc thành tích của con cháu dòng họ.`
             : undefined
         }
         onClose={closePanel}
         guard={panel?.mode !== "view"}
+        presentation="drawer"
+        noFooter
       >
         {panel && (
           <HonorForm
@@ -268,7 +253,7 @@ export default function HonorBook() {
             }
           />
         )}
-      </SidePanel>
+      </FilterDrawer>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -297,7 +282,7 @@ export default function HonorBook() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {paging.paged.map((e) => (
             <HonorRow
               key={e.id}
@@ -324,43 +309,19 @@ export default function HonorBook() {
   );
 }
 
-function HonorRow({
-  entry,
-  onOpen,
-}: {
-  entry: HonorEntry;
-  onOpen: () => void;
-}) {
+function HonorRow({ entry, onOpen }: { entry: HonorEntry; onOpen: () => void }) {
   const style = CAT_STYLE[entry.category];
   const CatIcon = style.icon;
+  const tone = style.tone === "warning" ? "rose" : style.tone === "success" ? "green" : style.tone === "primary" ? "amber" : "blue";
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold">{entry.honoree_name}</p>
-          {entry.note && (
-            <p className="mt-0.5 text-sm text-muted-foreground">{entry.note}</p>
-          )}
-          {entry.occurred_on && (
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {entry.occurred_on.split("-").reverse().join("/")}
-            </p>
-          )}
-          <ChipRow>
-            <Chip tone={style.tone} icon={<CatIcon />}>
-              {HONOR_CATEGORY_LABEL[entry.category]}
-            </Chip>
-            {entry.amount != null && (
-              <Chip tone="warning" icon={<IconWallet />}>
-                {formatVnd(entry.amount)}
-              </Chip>
-            )}
-          </ChipRow>
-        </div>
+      <button type="button" onClick={onOpen} className="block w-full text-left transition-colors hover:bg-soft">
+        <HeritageHubRow
+          icon={<CatIcon />}
+          tone={tone}
+          title={entry.honoree_name}
+          lines={[entry.note ? `${HONOR_CATEGORY_LABEL[entry.category]} · ${entry.note}` : HONOR_CATEGORY_LABEL[entry.category], [entry.amount != null ? formatVnd(entry.amount) : null, entry.occurred_on?.split("-").reverse().join("/")].filter(Boolean).join(" · ")]}
+        />
       </button>
     </li>
   );
@@ -432,74 +393,41 @@ function HonorForm({
       className="space-y-3"
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="honor-name" required>
-            {t`Người được vinh danh`}
-          </Label>
-          <Input
-            id="honor-name"
-            icon={<IconUser />}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t`Vd: Ông Lê Văn A, hoặc cháu Lê Thị B`}
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="honor-cat">{t`Loại`}</Label>
-            <Select
-              id="honor-cat"
-              icon={<IconTag />}
-              value={category}
-              onChange={(e) => setCategory(e.target.value as HonorCategory)}
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {HONOR_CATEGORY_LABEL[c]}
-                </option>
-              ))}
-            </Select>
-          </div>
-          {category === "donation_money" && (
-            <div className="space-y-1.5">
-              <Label htmlFor="honor-amount">{t`Số tiền (đ)`}</Label>
-              {readOnly ? (
-                // Xem: số tiền có dấu phân cách (vd 5.000.000 đ) thay cho ô số "5000000".
-                <p className="text-base font-medium tabular-nums">
-                  {amount ? formatVnd(Number(amount)) : "—"}
-                </p>
-              ) : (
-                <Input
-                  id="honor-amount"
-                  icon={<IconWallet />}
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  placeholder="Vd: 2000000"
-                />
-              )}
-            </div>
+        {readOnly && entry ? <>
+          <DetailHeaderCard>
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">{HONOR_CATEGORY_LABEL[entry.category]}</p>
+            <p className="mt-1 font-serif text-xl font-bold">{entry.honoree_name}</p>
+            {entry.occurred_on && <p className="mt-1 text-sm text-muted-foreground">{entry.occurred_on.split("-").reverse().join("/")}</p>}
+          </DetailHeaderCard>
+          <DetailRows rows={[
+            ...(entry.amount != null ? [{ icon: <IconWallet />, label: t`Số tiền`, value: formatVnd(entry.amount) }] : []),
+            { icon: <IconTag />, label: t`Loại`, value: HONOR_CATEGORY_LABEL[entry.category] },
+          ]} />
+          {entry.note && (
+            <section className="space-y-2">
+              <h2 className="px-3 text-base font-bold">{t`Ghi chú`}</h2>
+              <p className="whitespace-pre-wrap rounded-2xl bg-card px-4 py-3 text-[15px]">{entry.note}</p>
+            </section>
           )}
-          <div className="space-y-1.5">
-            <Label htmlFor="honor-date">{t`Ngày (tuỳ chọn)`}</Label>
-            <DatePicker id="honor-date" value={occurredOn} onChange={setOccurredOn} />
-          </div>
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="honor-note">{t`Ghi chú (tuỳ chọn)`}</Label>
-          <Textarea
-            id="honor-note"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder={t`Vd: Ủng hộ xây từ đường / Đỗ Đại học Bách Khoa`}
-          />
-        </div>
+        </> : <>
+        <FormSection>
+          <TextField id="honor-name" label={t`Người được vinh danh`} required markRequiredWithStar icon={<IconUser />} value={name} onChange={(e) => setName(e.target.value)} placeholder={t`Vd: Ông Nguyễn Văn A`} />
+          <SelectRow id="honor-cat" label={t`Loại`} icon={<IconTag />} value={category} onChange={(e) => setCategory(e.target.value as HonorCategory)}>
+            {CATEGORIES.map((c) => <option key={c} value={c}>{HONOR_CATEGORY_LABEL[c]}</option>)}
+          </SelectRow>
+          {category === "donation_money" && <TextField id="honor-amount" label={t`Số tiền (đ)`} icon={<IconWallet />} type="number" inputMode="numeric" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Vd: 2000000" />}
+          <FieldRow id="honor-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="honor-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
+        </FormSection>
+        <FormSection>
+          <FieldRow id="honor-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
+            <textarea id="honor-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Vd: Ủng hộ xây từ đường / Đỗ Đại học Bách Khoa`} />
+          </FieldRow>
+        </FormSection>
+        </>}
       </ReadOnlyFieldset>
       {readOnly ? (
         canEdit && (
-          <FormActions>
+          <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
             <Button type="button" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
               {t`Sửa`}
@@ -507,20 +435,9 @@ function HonorForm({
           </FormActions>
         )
       ) : (
-        <FormActions>
-          {onDelete && (
-            <Button
-              type="button"
-              variant="destructive-outline"
-              onClick={onDelete}
-            >
-              <IconTrash className="mr-1.5 h-4 w-4" />
-              {t`Xoá`}
-            </Button>
-          )}
-          <Button type="button" variant="outline" onClick={onCancel}>
-            {t`Hủy`}
-          </Button>
+        <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
+          {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
+          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}

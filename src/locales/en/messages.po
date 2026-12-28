@@ -1394,12 +1394,6 @@ msgstr "<0><1/>Good day (Hoàng đạo)</0><2><3/>Bad day (Hắc đạo)</2><4><
 msgid "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
 msgstr "<0><1>{0}</1> Permanently delete <2>{1}</2> in this clan — this CANNOT be restored from the activity log. The clan, its members and settings are kept. Use only when you want to re-import from scratch.</0>"
 
-#. placeholder {0}: formatVnd(summary.totalIn)
-#. placeholder {1}: formatVnd(summary.totalOut)
-#: src/pages/clan/ClanFund.tsx
-msgid "<0><1>Tổng thu: </1><2>{0}</2></0><3><4>Tổng chi: </4><5>{1}</5></3>"
-msgstr "<0><1>Total income: </1><2>{0}</2></0><3><4>Total expenses: </4><5>{1}</5></3>"
-
 #: src/pages/Account.tsx
 msgid "<0>Bạn còn sở hữu {blockingCount} dòng họ có thành viên. Phải chuyển quyền hoặc xoá dòng họ trước khi xoá tài khoản.</0>"
 msgstr "<0>You still own {blockingCount} clans that have members. You must transfer ownership or delete those clans before deleting your account.</0>"
@@ -11906,7 +11900,9 @@ msgstr "Enter the evidence (up to 500 characters) and, if known, the number of m
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ContributionDetail.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -14140,7 +14136,9 @@ msgstr "Lifespan"
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/HeritageForm.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -14173,10 +14171,8 @@ msgstr "Cancel"
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
-#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/NewClan.tsx
@@ -14579,6 +14575,14 @@ msgstr "Lock information (source required)"
 #: src/pages/admin/Users.tsx
 msgid "Khoá tài khoản"
 msgstr "Lock the account"
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Khoản chi"
+msgstr "Expense"
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Khoản thu"
+msgstr "Income"
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Khoản thu / chi của quỹ họ."
@@ -16563,6 +16567,7 @@ msgstr "Plot – row – number"
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Loại"
 msgstr "Type"
@@ -16597,7 +16602,6 @@ msgstr "Clan type"
 msgid "Loại dòng họ (quản trị hệ thống)"
 msgstr "Clan type (system admin)"
 
-#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
 msgid "Loại giao dịch"
 msgstr "Transaction type"
@@ -16778,6 +16782,7 @@ msgstr "Filter by type"
 
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/Heritage.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/MyFeedback.tsx
@@ -18381,6 +18386,10 @@ msgstr "heritage entries"
 #: src/pages/site/SiteHeritageItem.tsx
 msgid "Mục di sản này không còn."
 msgstr "This heritage item no longer exists."
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Mục đích"
+msgstr "Purpose"
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Mục đích (tuỳ chọn)"
@@ -21171,6 +21180,7 @@ msgid "Quốc tế Lao động"
 msgstr "International Workers' Day"
 
 #: src/pages/clan/ClanFund.tsx
+#: src/pages/clan/ClanFund.tsx
 msgid "Quỹ"
 msgstr "Fund"
 
@@ -21738,6 +21748,7 @@ msgstr "A transparent income and expense ledger and an honor roll recognizing co
 msgid "Sổ thu/chi minh bạch — mọi thành viên đều xem được."
 msgstr "A transparent income / expense ledger — every member can see it."
 
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/site/SiteHonor.tsx
 msgid "Số tiền"
 msgstr "Amount"
@@ -25818,6 +25829,10 @@ msgstr "Religion"
 msgid "Tổng <0>{0}</0> mục cần xử lý trong họ."
 msgstr "Total <0>{0}</0> items to handle in the clan."
 
+#: src/pages/clan/ClanFund.tsx
+msgid "Tổng chi"
+msgstr "Total spent"
+
 #: src/pages/clan/HonorBook.tsx
 msgid "Tổng công đức bằng tiền"
 msgstr "Total monetary merit"
@@ -25852,6 +25867,10 @@ msgstr "Enlisting and heading off to serve"
 #: src/pages/clan/DataCheck.tsx
 msgid "Tổng số người"
 msgstr ""
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Tổng thu"
+msgstr "Total received"
 
 #: src/pages/clan/ShareHub.tsx
 msgid "tổng từ trước đến nay"
@@ -27170,8 +27189,8 @@ msgid "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
 msgstr "E.g. Đỗ Thị B, born 1975, from Hà Nội"
 
 #: src/pages/clan/ClanFund.tsx
-msgid "Vd: Đóng góp giỗ tổ / Mua vật liệu"
-msgstr "E.g. Contribution to the founding ancestor's memorial / Buying materials"
+msgid "Vd: Đóng góp giỗ Tổ"
+msgstr "e.g. Ancestor memorial contribution"
 
 #: src/components/PersonFactsCard.tsx
 msgid "Vd: ghi thêm chi tiết nếu cần"
@@ -27280,13 +27299,13 @@ msgstr "e.g. House and land, ancestral-worship rice field"
 msgid "Vd: Nhà thờ họ, làng Mẫu"
 msgstr "e.g. Clan ancestral hall, Mẫu village"
 
-#: src/pages/clan/HonorBook.tsx
-msgid "Vd: Ông Lê Văn A, hoặc cháu Lê Thị B"
-msgstr "E.g. Mr. Lê Văn A, or the child Lê Thị B"
-
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Vd: Ông mất năm 1962 theo bia mộ, không phải 1952"
 msgstr "E.g., the gravestone gives 1962 as the year of death, rather than 1952"
+
+#: src/pages/clan/HonorBook.tsx
+msgid "Vd: Ông Nguyễn Văn A"
+msgstr "e.g. Mr. Nguyen Van A"
 
 #: src/components/community/FaceTagger.tsx
 msgid "vd: ông Tư, bác Hai Lành"

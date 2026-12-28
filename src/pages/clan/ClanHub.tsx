@@ -26,6 +26,7 @@ import {
   type ClanHubKey,
 } from "@/lib/clanHubs";
 import { hubIcon } from "@/lib/navModel";
+import type { ClanHubTab } from "@/lib/clanHubs";
 
 import { t } from "@lingui/core/macro";
 
@@ -62,6 +63,31 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "cai-dat:so-gia-pha": lazy(() => import("@/pages/clan/BookInfo")),
   "cai-dat:chi": lazy(() => import("@/pages/clan/Branches")),
 };
+
+function HubSegmentTabs({ tabs, activeId, onSelect, variant }: {
+  tabs: ClanHubTab[];
+  activeId: string;
+  onSelect: (id: string) => void;
+  variant: "heritage" | "fund";
+}) {
+  const heritage = variant === "heritage";
+  return (
+    <div role="tablist" aria-label={t`Chọn mục`} className={heritage
+      ? "grid grid-cols-3 gap-1 rounded-[22px] border bg-card p-1 shadow-sm"
+      : "flex gap-0.5 rounded-full bg-muted p-1 shadow-sm"}>
+      {tabs.map((tab) => (
+        <button key={tab.id} type="button" role="tab" aria-selected={activeId === tab.id}
+          onClick={() => onSelect(tab.id)}
+          className={heritage
+            ? `flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 py-1 text-center text-xs font-semibold leading-tight sm:text-sm ${activeId === tab.id ? "bg-soft text-primary shadow-sm" : "text-muted-foreground hover:bg-soft/60"}`
+            : `flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium whitespace-nowrap transition-colors ${activeId === tab.id ? "bg-card font-bold text-primary shadow-sm" : "text-foreground hover:bg-card/60"}`}>
+          {tab.icon && <span className={heritage ? "[&>svg]:size-5" : "shrink-0 [&>svg]:size-[18px]"} aria-hidden="true">{tab.icon}</span>}
+          <span className={heritage ? "whitespace-nowrap" : ""}>{tab.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const { clan } = useClanContext();
@@ -139,22 +165,9 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   const tabBar =
     tabs.length > 1 ? (
-      key === "di-san" ? (
-        <div role="tablist" aria-label={t`Chọn mục`} className="grid grid-cols-3 gap-1 rounded-[22px] border bg-card p-1 shadow-sm">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active.id === tab.id}
-              onClick={() => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${tab.id}`)}
-          className={`flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 py-1 text-center text-xs font-semibold leading-tight sm:text-sm ${active.id === tab.id ? "bg-soft text-primary shadow-sm" : "text-muted-foreground hover:bg-soft/60"}`}
-            >
-              {tab.icon && <span className="[&>svg]:size-5" aria-hidden="true">{tab.icon}</span>}
-              <span className="whitespace-nowrap">{tab.label}</span>
-            </button>
-          ))}
-        </div>
+      key === "di-san" || key === "quy" ? (
+        <HubSegmentTabs tabs={tabs} activeId={active.id} variant={key === "di-san" ? "heritage" : "fund"}
+          onSelect={(id) => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)} />
       ) : (
         <UnderlineTabs
           ariaLabel={t`Chọn mục`}
@@ -170,7 +183,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && (
+      {key !== "lich" && key !== "di-san" && key !== "quy" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}

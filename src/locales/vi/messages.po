@@ -1394,12 +1394,6 @@ msgstr "<0><1/>Ngày tốt (hoàng đạo)</0><2><3/>Ngày xấu (hắc đạo)<
 msgid "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
 msgstr "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
 
-#. placeholder {0}: formatVnd(summary.totalIn)
-#. placeholder {1}: formatVnd(summary.totalOut)
-#: src/pages/clan/ClanFund.tsx
-msgid "<0><1>Tổng thu: </1><2>{0}</2></0><3><4>Tổng chi: </4><5>{1}</5></3>"
-msgstr "<0><1>Tổng thu: </1><2>{0}</2></0><3><4>Tổng chi: </4><5>{1}</5></3>"
-
 #: src/pages/Account.tsx
 msgid "<0>Bạn còn sở hữu {blockingCount} dòng họ có thành viên. Phải chuyển quyền hoặc xoá dòng họ trước khi xoá tài khoản.</0>"
 msgstr "<0>Bạn còn sở hữu {blockingCount} dòng họ có thành viên. Phải chuyển quyền hoặc xoá dòng họ trước khi xoá tài khoản.</0>"
@@ -11906,7 +11900,9 @@ msgstr "Ghi căn cứ (tối đa 500 ký tự) và số đời thất truyền t
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ContributionDetail.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -14140,7 +14136,9 @@ msgstr "Hưởng thọ"
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/HeritageForm.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -14173,10 +14171,8 @@ msgstr "Huỷ"
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
-#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/NewClan.tsx
@@ -14579,6 +14575,14 @@ msgstr "Khoá dữ kiện (cần có nguồn)"
 #: src/pages/admin/Users.tsx
 msgid "Khoá tài khoản"
 msgstr "Khoá tài khoản"
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Khoản chi"
+msgstr "Khoản chi"
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Khoản thu"
+msgstr "Khoản thu"
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Khoản thu / chi của quỹ họ."
@@ -16563,6 +16567,7 @@ msgstr "Lô – hàng – số"
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Loại"
 msgstr "Loại"
@@ -16597,7 +16602,6 @@ msgstr "Loại dòng họ"
 msgid "Loại dòng họ (quản trị hệ thống)"
 msgstr "Loại dòng họ (quản trị hệ thống)"
 
-#: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
 msgid "Loại giao dịch"
 msgstr "Loại giao dịch"
@@ -16778,6 +16782,7 @@ msgstr "Lọc theo hình thức"
 
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/Heritage.tsx
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/MyFeedback.tsx
@@ -18381,6 +18386,10 @@ msgstr "mục di sản"
 #: src/pages/site/SiteHeritageItem.tsx
 msgid "Mục di sản này không còn."
 msgstr "Mục di sản này không còn."
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Mục đích"
+msgstr "Mục đích"
 
 #: src/pages/clan/ClanFund.tsx
 msgid "Mục đích (tuỳ chọn)"
@@ -21171,6 +21180,7 @@ msgid "Quốc tế Lao động"
 msgstr "Quốc tế Lao động"
 
 #: src/pages/clan/ClanFund.tsx
+#: src/pages/clan/ClanFund.tsx
 msgid "Quỹ"
 msgstr "Quỹ"
 
@@ -21738,6 +21748,7 @@ msgstr "Sổ thu chi minh bạch và bảng vàng ghi nhận công đức."
 msgid "Sổ thu/chi minh bạch — mọi thành viên đều xem được."
 msgstr "Sổ thu/chi minh bạch — mọi thành viên đều xem được."
 
+#: src/pages/clan/HonorBook.tsx
 #: src/pages/site/SiteHonor.tsx
 msgid "Số tiền"
 msgstr "Số tiền"
@@ -25818,6 +25829,10 @@ msgstr "Tôn giáo"
 msgid "Tổng <0>{0}</0> mục cần xử lý trong họ."
 msgstr "Tổng <0>{0}</0> mục cần xử lý trong họ."
 
+#: src/pages/clan/ClanFund.tsx
+msgid "Tổng chi"
+msgstr "Tổng chi"
+
 #: src/pages/clan/HonorBook.tsx
 msgid "Tổng công đức bằng tiền"
 msgstr "Tổng công đức bằng tiền"
@@ -25852,6 +25867,10 @@ msgstr "Tòng quân, lên đường nhập ngũ"
 #: src/pages/clan/DataCheck.tsx
 msgid "Tổng số người"
 msgstr "Tổng số người"
+
+#: src/pages/clan/ClanFund.tsx
+msgid "Tổng thu"
+msgstr "Tổng thu"
 
 #: src/pages/clan/ShareHub.tsx
 msgid "tổng từ trước đến nay"
@@ -27170,8 +27189,8 @@ msgid "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
 msgstr "Vd: Đỗ Thị B, sinh 1975, quê Hà Nội"
 
 #: src/pages/clan/ClanFund.tsx
-msgid "Vd: Đóng góp giỗ tổ / Mua vật liệu"
-msgstr "Vd: Đóng góp giỗ tổ / Mua vật liệu"
+msgid "Vd: Đóng góp giỗ Tổ"
+msgstr "Vd: Đóng góp giỗ Tổ"
 
 #: src/components/PersonFactsCard.tsx
 msgid "Vd: ghi thêm chi tiết nếu cần"
@@ -27280,13 +27299,13 @@ msgstr "Vd: Nhà đất, ruộng hương hoả"
 msgid "Vd: Nhà thờ họ, làng Mẫu"
 msgstr "Vd: Nhà thờ họ, làng Mẫu"
 
-#: src/pages/clan/HonorBook.tsx
-msgid "Vd: Ông Lê Văn A, hoặc cháu Lê Thị B"
-msgstr "Vd: Ông Lê Văn A, hoặc cháu Lê Thị B"
-
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Vd: Ông mất năm 1962 theo bia mộ, không phải 1952"
 msgstr "Vd: Ông mất năm 1962 theo bia mộ, không phải 1952"
+
+#: src/pages/clan/HonorBook.tsx
+msgid "Vd: Ông Nguyễn Văn A"
+msgstr "Vd: Ông Nguyễn Văn A"
 
 #: src/components/community/FaceTagger.tsx
 msgid "vd: ông Tư, bác Hai Lành"

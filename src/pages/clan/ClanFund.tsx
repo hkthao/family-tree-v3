@@ -1,38 +1,31 @@
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChipRow } from "@/components/ChipRow";
 import { DatePicker } from "@/components/ui/date-picker";
-import { OptionSelect } from "@/components/ui/select";
 import { useMemo, useState } from "react";
 
 import { FormActions } from "@/components/ui/form-actions";
-import { SidePanel } from "@/components/SidePanel";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
+import { DetailRows } from "@/components/DetailRows";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
-import {
-  IconCheck,
-  IconDownload,
-  IconPencil,
-  IconSearch,
-  IconTag,
-  IconTrash,
-  IconUpload,
-  IconWallet,
-} from "@/components/icons";
+import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, IconUpload, IconWallet, IconCalendar, IconFile } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -56,7 +49,6 @@ import {
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
-import { Trans } from "@lingui/react/macro";
 /** Trạng thái ngăn kéo: thêm mới, xem (chỉ đọc) hoặc sửa một giao dịch. */
 type PanelState =
   { mode: "new" } | { mode: "view" | "edit"; tx: FundTransaction } | null;
@@ -73,6 +65,7 @@ function formatVnd(n: number): string {
 }
 
 export default function ClanFund() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const canEdit = canEditClan(clan);
@@ -83,6 +76,7 @@ export default function ClanFund() {
   const [panel, setPanel] = useState<PanelState>(null);
   const closePanel = () => setPanel(null);
   const [showAudit, setShowAudit] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(true);
   const [exporting, setExporting] = useState(false);
 
   const { data: txs = [], isLoading } = useQuery({
@@ -152,27 +146,18 @@ export default function ClanFund() {
   });
 
   return (
-    <div className="space-y-4">
-      <Breadcrumb
+    <div className="space-y-3">
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Quỹ họ` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconWallet className="h-7 w-7" />}
         title={t`Quỹ họ`}
         description={t`Sổ thu/chi minh bạch — mọi thành viên đều xem được.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Ghi giao dịch`}
-            />
-          ) : undefined
-        }
-      />
+      />}
 
       {/* Tìm kiếm đặt TRÊN thẻ số dư. Lọc thu/chi, quỹ và Xuất PDF nằm trong ngăn kéo Tuỳ chọn (icon trong ô). */}
       <CollapsibleFilters
@@ -234,13 +219,17 @@ export default function ClanFund() {
         </div>
       </CollapsibleFilters>
 
+      {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Ghi giao dịch`} />}
+
       {/* Số dư + tổng thu/chi */}
-      <div className="rounded-xl border bg-card shadow-sm p-4">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
-          {t`Số dư hiện tại`}
-        </p>
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <button type="button" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between border-b px-4 py-2.5 text-left">
+        <span className="text-sm font-semibold">{t`Số dư hiện tại`}</span><span aria-hidden="true" className="text-muted-foreground">{summaryOpen ? "⌃" : "⌄"}</span>
+        </button>
+        {summaryOpen && <>
+        <div className="border-b px-4 py-2.5 text-center">
         <p
-          className={`text-3xl font-bold tabular-nums ${
+          className={`mt-1 text-3xl font-bold tabular-nums ${
             summary.balance >= 0
               ? "text-emerald-600 dark:text-emerald-400"
               : "text-destructive"
@@ -248,28 +237,27 @@ export default function ClanFund() {
         >
           {formatVnd(summary.balance)}
         </p>
-        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          <Trans>
-            <span>
-              <span className="text-muted-foreground">Tổng thu: </span>
+        </div>
+        <div className="grid grid-cols-2 text-center">
+            <span className="px-2 py-2.5">
               <b className="text-emerald-600 dark:text-emerald-400 tabular-nums">
                 {formatVnd(summary.totalIn)}
               </b>
+              <span className="block text-sm text-muted-foreground">{t`Tổng thu`}</span>
             </span>
-            <span>
-              <span className="text-muted-foreground">Tổng chi: </span>
+            <span className="relative px-2 py-2.5 before:absolute before:bottom-2 before:left-0 before:top-2 before:border-l">
               <b className="text-destructive tabular-nums">
                 {formatVnd(summary.totalOut)}
               </b>
+              <span className="block text-sm text-muted-foreground">{t`Tổng chi`}</span>
             </span>
-          </Trans>
         </div>
-        {summary.byFund.length > 1 && (
-          <div className="mt-3 space-y-1 border-t pt-3 text-sm">
+        {summary.byFund.length > 0 && (
+          <div className="mx-4 border-t text-sm">
             {summary.byFund.map((f) => (
               <div
                 key={f.fund}
-                className="flex items-center justify-between gap-2"
+                className="flex items-center justify-between gap-2 border-b last:border-0 py-2"
               >
                 <span className="truncate text-muted-foreground">{f.fund}</span>
                 <b className="shrink-0 tabular-nums">{formatVnd(f.balance)}</b>
@@ -277,9 +265,10 @@ export default function ClanFund() {
             ))}
           </div>
         )}
+        </>}
       </div>
 
-      <SidePanel
+      <FilterDrawer
         open={panel !== null}
         title={
           panel?.mode === "new"
@@ -289,10 +278,12 @@ export default function ClanFund() {
               : t`Giao dịch`
         }
         subtitle={
-          panel?.mode === "new" ? t`Khoản thu / chi của quỹ họ.` : undefined
+          panel?.mode ? t`Khoản thu / chi của quỹ họ.` : undefined
         }
         onClose={closePanel}
         guard={panel?.mode !== "view"}
+        presentation="drawer"
+        noFooter
       >
         {panel && (
           <FundForm
@@ -328,7 +319,7 @@ export default function ClanFund() {
             }
           />
         )}
-      </SidePanel>
+      </FilterDrawer>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -357,7 +348,7 @@ export default function ClanFund() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {paging.paged.map((t) => (
             <FundRow
               key={t.id}
@@ -382,25 +373,25 @@ export default function ClanFund() {
       )}
 
       {/* Nhật ký thay đổi — minh bạch ai thêm/sửa/xoá khi nào. */}
-      <div className="border-t pt-3">
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
         <button
           type="button"
           onClick={() => setShowAudit((v) => !v)}
-          className="text-sm text-primary hover:underline"
+          className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold"
         >
           {showAudit ? t`Ẩn nhật ký thay đổi` : t`Xem nhật ký thay đổi`}
         </button>
         {showAudit && (
-          <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-            {audit.length === 0 && <li>{t`Chưa có thay đổi nào được ghi.`}</li>}
+          <ul className="divide-y border-t px-4 text-sm text-muted-foreground">
+            {audit.length === 0 && <li className="py-3">{t`Chưa có thay đổi nào được ghi.`}</li>}
             {audit.map((a) => (
-              <li key={a.id}>
+              <li key={a.id} className="py-2.5">
                 <b className="text-foreground">
                   {AUDIT_ACTION_LABEL[a.action]}
                 </b>
                 {a.amount != null ? ` ${formatVnd(a.amount)}` : ""}
                 {a.fund ? ` · ${a.fund}` : ""} — {a.actor_name ?? "—"} ·{" "}
-                {new Date(a.at).toLocaleString("vi-VN")}
+                <span className="block text-xs">{new Date(a.at).toLocaleString("vi-VN")}</span>
               </li>
             ))}
           </ul>
@@ -414,45 +405,13 @@ function FundRow({ tx, onOpen }: { tx: FundTransaction; onOpen: () => void }) {
   const isIn = tx.direction === "in";
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p
-            className={`text-base font-semibold tabular-nums ${
-              isIn
-                ? "text-emerald-600 dark:text-emerald-400"
-                : "text-destructive"
-            }`}
-          >
-            {isIn ? "+" : "−"}
-            {formatVnd(tx.amount)}
-          </p>
-          {tx.note && (
-            <p className="mt-0.5 text-sm text-muted-foreground">{tx.note}</p>
-          )}
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {tx.occurred_on.split("-").reverse().join("/")}
-          </p>
-          <ChipRow>
-            <Chip
-              tone={isIn ? "success" : "danger"}
-              icon={isIn ? <IconDownload /> : <IconUpload />}
-            >
-              {isIn ? "Thu" : "Chi"}
-            </Chip>
-            <Chip tone="teal" icon={<IconWallet />}>
-              {tx.fund}
-            </Chip>
-            {tx.category && (
-              <Chip tone="violet" icon={<IconTag />}>
-                {tx.category}
-              </Chip>
-            )}
-          </ChipRow>
-        </div>
+      <button type="button" onClick={onOpen} className="block w-full text-left transition-colors hover:bg-soft">
+        <HeritageHubRow
+          icon={isIn ? <IconDownload /> : <IconUpload />}
+          tone={isIn ? "green" : "rose"}
+          title={<span className={isIn ? "text-emerald-700 dark:text-emerald-400" : "text-destructive"}>{isIn ? "+" : "−"}{formatVnd(tx.amount)}</span>}
+          lines={[tx.note, `${tx.occurred_on.split("-").reverse().join("/")} · ${tx.fund}${tx.category ? ` · ${tx.category}` : ""}`]}
+        />
       </button>
     </li>
   );
@@ -524,84 +483,42 @@ function FundForm({
       className="space-y-3"
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <OptionSelect
-          label={t`Loại giao dịch`}
-          ariaLabel={t`Loại giao dịch`}
-          value={direction}
-          onChange={setDirection}
-          options={[
-            { value: "in", label: t`Thu (đóng góp)` },
-            { value: "out", label: t`Chi` },
-          ]}
-        />
+        {readOnly && tx ? <>
+          <DetailHeaderCard>
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">{tx.direction === "in" ? t`Khoản thu` : t`Khoản chi`}</p>
+            <p className={`mt-1 text-xl font-bold tabular-nums ${tx.direction === "in" ? "text-emerald-700 dark:text-emerald-400" : "text-destructive"}`}>{tx.direction === "in" ? "+" : "−"}{formatVnd(tx.amount)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{tx.occurred_on.split("-").reverse().join("/")}</p>
+          </DetailHeaderCard>
+          <DetailRows rows={[
+            { icon: <IconWallet />, label: t`Quỹ`, value: tx.fund },
+            { icon: <IconTag />, label: t`Mục đích`, value: tx.category },
+          ]} />
+          {tx.note && (
+            <section className="space-y-2">
+              <h2 className="px-3 text-base font-bold">{t`Ghi chú`}</h2>
+              <p className="whitespace-pre-wrap rounded-2xl bg-card px-4 py-3 text-[15px]">{tx.note}</p>
+            </section>
+          )}
+        </> : <>
+        <SegmentedRadio name="fund-direction" label={t`Loại giao dịch`} value={direction} options={[["in", t`Thu (đóng góp)`], ["out", t`Chi`]] as const} onChange={setDirection} />
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="fund-amount" required>
-              {t`Số tiền (đ)`}
-            </Label>
-            {readOnly ? (
-              // Xem: số tiền có dấu phân cách (vd 5.000.000 đ) thay cho ô số "5000000".
-              <p className="text-base font-medium tabular-nums">
-                {amount ? formatVnd(Number(amount)) : "—"}
-              </p>
-            ) : (
-              <Input
-                id="fund-amount"
-                icon={<IconWallet />}
-                type="number"
-                inputMode="numeric"
-                min="1"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="Vd: 500000"
-              />
-            )}
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="fund-name">{t`Quỹ`}</Label>
-            <Input
-              id="fund-name"
-              icon={<IconWallet />}
-              value={fund}
-              onChange={(e) => setFund(e.target.value)}
-              list="fund-list"
-              placeholder={t`Quỹ chung`}
-            />
-            <datalist id="fund-list">
-              {knownFunds.map((f) => (
-                <option key={f} value={f} />
-              ))}
-            </datalist>
-          </div>
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="fund-cat">{t`Mục đích (tuỳ chọn)`}</Label>
-          <Input
-            id="fund-cat"
-            icon={<IconTag />}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            placeholder={t`Vd: Đóng góp giỗ tổ / Mua vật liệu`}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="fund-date">{t`Ngày (tuỳ chọn)`}</Label>
-          <DatePicker id="fund-date" value={occurredOn} onChange={setOccurredOn} />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="fund-note">{t`Ghi chú (tuỳ chọn)`}</Label>
-          <Textarea
-            id="fund-note"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder={t`Người đóng góp / chi tiết khoản chi…`}
-          />
-        </div>
+        <FormSection>
+          <TextField id="fund-amount" label={t`Số tiền (đ)`} required markRequiredWithStar icon={<IconWallet />} type="number" inputMode="numeric" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Vd: 500000" />
+          <TextField id="fund-name" label={t`Quỹ`} icon={<IconWallet />} value={fund} onChange={(e) => setFund(e.target.value)} list="fund-list" placeholder={t`Quỹ chung`} />
+          <datalist id="fund-list">{knownFunds.map((f) => <option key={f} value={f} />)}</datalist>
+          <TextField id="fund-cat" label={t`Mục đích (tuỳ chọn)`} icon={<IconTag />} value={category} onChange={(e) => setCategory(e.target.value)} placeholder={t`Vd: Đóng góp giỗ Tổ`} />
+          <FieldRow id="fund-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="fund-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
+        </FormSection>
+        <FormSection>
+          <FieldRow id="fund-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
+            <textarea id="fund-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Người đóng góp / chi tiết khoản chi…`} />
+          </FieldRow>
+        </FormSection>
+        </>}
       </ReadOnlyFieldset>
       {readOnly ? (
         canEdit && (
-          <FormActions>
+          <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
             <Button type="button" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
               {t`Sửa`}
@@ -609,20 +526,9 @@ function FundForm({
           </FormActions>
         )
       ) : (
-        <FormActions>
-          {onDelete && (
-            <Button
-              type="button"
-              variant="destructive-outline"
-              onClick={onDelete}
-            >
-              <IconTrash className="mr-1.5 h-4 w-4" />
-              {t`Xoá`}
-            </Button>
-          )}
-          <Button type="button" variant="outline" onClick={onCancel}>
-            {t`Hủy`}
-          </Button>
+        <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
+          {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
+          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}

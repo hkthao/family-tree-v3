@@ -65,6 +65,24 @@
   caret-color: var(--field-accent, var(--primary-text, hsl(var(--primary))));
 }
 
+/* Ô chọn ngày đặt trong hàng: bỏ khung riêng, icon nằm ở cột icon của hàng. */
+.field-row-control > div:has(input[aria-haspopup="dialog"]) { flex: 1; min-width: 0; }
+.field-row-control input[aria-haspopup="dialog"] { height: 42px; padding-left: 0; border: 0; background: transparent; box-shadow: none; }
+.field-row-control div:has(> input[aria-haspopup="dialog"]) > span[aria-hidden="true"] { display: none; }
+
+.field-row-control > textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.field-row-control > textarea::placeholder,
 .field-row-control > input::placeholder {
   color: color-mix(in srgb, hsl(var(--muted-foreground)) 76%, hsl(var(--card)));
   opacity: 1;
