@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
@@ -185,6 +186,7 @@ export default function Branches() {
           />
         )}
       >
+          <FilterGroup>
         <FilterableSelect
           value={sort}
           onChange={(v) => setSort(v as "name" | "size")}
@@ -198,7 +200,9 @@ export default function Branches() {
           className="h-11 text-base"
           required
         />
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

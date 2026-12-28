@@ -88,12 +88,9 @@ export function CollapsibleFilters({
         presentation="popover"
       >
         <FilterFormContext.Provider value>
-          {/* `.filter-form`: mỗi cụm hàng liền nhau là một nhóm, dòng chữ đậm đứng trước là tiêu đề nhóm (form.css). */}
-          <div className="filter-form">
-            {typeof children === "function"
-              ? children(() => setOpen(false))
-              : children}
-          </div>
+          {typeof children === "function"
+            ? children(() => setOpen(false))
+            : children}
         </FilterFormContext.Provider>
       </FilterDrawer>
     </>

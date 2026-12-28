@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckControl } from "@/components/ui/check-control";
 import { PageGuide } from "@/components/PageGuide";
 import { useUrlState } from "@/hooks/useUrlState";
@@ -298,7 +299,8 @@ export default function Members() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={roleFilter}
             onChange={(e) => {
@@ -315,8 +317,10 @@ export default function Members() {
               </option>
             ))}
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

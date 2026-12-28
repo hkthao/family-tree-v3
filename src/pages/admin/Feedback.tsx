@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -178,7 +179,8 @@ export function FeedbackTab() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={statusFilter}
             onChange={(e) => paging.patchAndResetPage({ status: e.target.value })}
@@ -195,8 +197,10 @@ export function FeedbackTab() {
           {(data?.length ?? 0) >= 500 && (
             <p className="text-xs text-muted-foreground">{t`Đang giới hạn 500 góp ý mới nhất.`}</p>
           )}
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {filtered.length === 0 && (
         <EmptyState

@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { PageGuide } from "@/components/PageGuide";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -175,7 +176,8 @@ export default function Board() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <FilterableSelect
             value={type}
             onChange={(v) => patch({ loai: v || null, trang: null })}
@@ -186,8 +188,10 @@ export default function Board() {
             filterLabel={t`Lọc theo loại bài`}
             className="h-11 text-base"
           />
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {postsQ.isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

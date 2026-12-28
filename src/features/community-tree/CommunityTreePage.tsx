@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { PageGuide } from "@/components/PageGuide";
 import { ShareLinkButton } from "./ShareLinkButton";
 import { personDisplayName } from "./displayText";
@@ -600,7 +601,10 @@ export default function CommunityTreePage() {
           }
           search={searchBox}
         >
+          <FilterGroup>
           {optionsNode}
+        
+          </FilterGroup>
         </CollapsibleFilters>
       )}
       {searchable && !hasOptions && searchBox(null)}
@@ -610,7 +614,10 @@ export default function CommunityTreePage() {
           activeCount={activeCount}
           onReset={() => patch({ hd: null, trang: null })}
         >
+          <FilterGroup>
           {optionsNode}
+        
+          </FilterGroup>
         </CollapsibleFilters>
       )}
 

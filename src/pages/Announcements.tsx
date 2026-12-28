@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -167,6 +168,7 @@ export default function Announcements() {
             />
           )}
         >
+          <FilterGroup>
           <div>
             <Select
               value={levelFilter}
@@ -197,6 +199,7 @@ export default function Announcements() {
                 />
             )}
           </div>
+          </FilterGroup>
           {user && unreadCount > 0 && (
             <div className="mt-2 border-t pt-2">
               <Button

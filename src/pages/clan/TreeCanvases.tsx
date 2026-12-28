@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -222,6 +223,7 @@ export default function TreeCanvases() {
             />
           )}
         >
+          <FilterGroup>
           <Select
             aria-label={t`Sắp xếp`}
             value={sort}
@@ -231,6 +233,8 @@ export default function TreeCanvases() {
             <option value="recent">{t`Mới cập nhật`}</option>
             <option value="name">{t`Tên A → Z`}</option>
           </Select>
+        
+          </FilterGroup>
         </CollapsibleFilters>
       )}
 

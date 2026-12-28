@@ -426,13 +426,3 @@
 /* Nhóm lồng trong nhóm (ô "Cách xem" tự mang nhóm riêng) không vẽ thêm khung. */
 .field-group .field-group { background: transparent; border-radius: 0; }
 
-/* Ngăn Bộ lọc kiểu Apple, nhiều nhóm: các hàng liền nhau gộp thành một khung; dòng chữ đậm là tiêu đề nhóm. */
-.filter-form div:has(> .field-row) { gap: 0; }
-.filter-form div:has(> .field-row) > :not(.field-row):not(:first-child) { margin-top: 14px; }
-.filter-form p.font-semibold {
-  margin-bottom: 6px; padding-inline: 14px;
-  font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: hsl(var(--muted-foreground));
-}
-.filter-form :not(.field-group) > .field-row { background: hsl(var(--card)); }
-.filter-form :not(.field-group) > .field-row:not(.field-row + .field-row) { border-top-left-radius: 16px; border-top-right-radius: 16px; }
-.filter-form :not(.field-group) > .field-row:not(:has(+ .field-row)) { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }

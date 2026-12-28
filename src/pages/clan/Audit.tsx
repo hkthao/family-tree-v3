@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import {
   keepPreviousData,
   useMutation,
@@ -151,7 +152,8 @@ export default function Audit({
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             aria-label={t`Lọc theo đối tượng`}
             value={entityType}
@@ -179,8 +181,10 @@ export default function Audit({
             <option value="update">{t`Sửa`}</option>
             <option value="delete">{t`Xoá`}</option>
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {!data ? (
         <p className="text-muted-foreground">{t`Đang tải…`}</p>

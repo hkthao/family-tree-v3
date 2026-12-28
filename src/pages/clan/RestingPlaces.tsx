@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -131,7 +132,8 @@ export default function RestingPlaces() {
             />
           )}
         >
-          <div className="flex flex-col gap-3">
+          <FilterGroup>
+          
             <FilterableSelect
               value={kind}
               onChange={(v) => patchAndResetPage({ kind: v })}
@@ -157,7 +159,9 @@ export default function RestingPlaces() {
                 filterLabel={t`Lọc theo cơ sở`}
               />
             )}
-          </div>
+          
+        
+          </FilterGroup>
         </CollapsibleFilters>
       </div>
 

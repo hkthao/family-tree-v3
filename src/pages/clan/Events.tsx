@@ -13,6 +13,7 @@ import {
   IconX,
 } from "@/components/icons";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormActions } from "@/components/ui/form-actions";
 import { SidePanel } from "@/components/SidePanel";
 import { GioHoiSuggestion } from "@/components/GioHoiSuggestion";
@@ -234,7 +235,7 @@ export default function Events() {
         )}
       >
         {(close) => (
-          <div className="flex flex-col gap-5">
+          <>
             <ViewModeSelect
               value={view}
               onChange={setView}
@@ -244,9 +245,7 @@ export default function Events() {
               ]}
             />
 
-            <section className="flex flex-col gap-2">
-              <p className="text-base font-medium">{t`Khoảng thời gian`}</p>
-              {
+            <FilterGroup title={t`Khoảng thời gian`}>
                 <Select
                   aria-label={t`Khoảng thời gian`}
                   icon={<IconClock />}
@@ -262,8 +261,7 @@ export default function Events() {
                     </option>
                   ))}
                 </Select>
-              }
-            </section>
+            </FilterGroup>
 
             {effectiveRole(clan) !== null && (
               <section className="flex flex-col gap-2">
@@ -295,7 +293,7 @@ export default function Events() {
                 </Button>
               </section>
             )}
-          </div>
+          </>
         )}
       </CollapsibleFilters>
 

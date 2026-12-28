@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckControl } from "@/components/ui/check-control";
 import { PodcastThumb } from "@/components/PodcastThumb";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -139,7 +140,7 @@ export default function PodcastPage() {
             />
           )}
         >
-          <div className="flex flex-col gap-3">
+          <FilterGroup>
             <Select
               value={visibility}
               onChange={(e) => {
@@ -154,6 +155,7 @@ export default function PodcastPage() {
               <option value="visible">{t`Đang hiện`}</option>
               <option value="hidden">{t`Đang ẩn`}</option>
             </Select>
+          </FilterGroup>
             <FacebookConnection />
             <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
               <div className="p-3 text-sm">
@@ -183,7 +185,6 @@ export default function PodcastPage() {
                 </Button>
               </div>
             </section>
-          </div>
         </CollapsibleFilters>
 
         {status?.lastError && (

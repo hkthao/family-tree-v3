@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -150,6 +151,7 @@ export default function MemoryRooms() {
           />
         )}
       >
+          <FilterGroup>
         <FilterableSelect
           value={sort}
           onChange={(v) => setSort(v as "name" | "recent")}
@@ -163,7 +165,9 @@ export default function MemoryRooms() {
           className="h-11 text-base"
           required
         />
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

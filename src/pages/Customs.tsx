@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -102,7 +103,8 @@ export default function Customs() {
             />
           )}
         >
-          <div className="flex flex-col gap-3">
+          <FilterGroup>
+          
             <FilterableSelect
               value={category}
               onChange={setCat}
@@ -130,7 +132,9 @@ export default function Customs() {
                 </option>
               ))}
             </Select>
-          </div>
+          
+        
+          </FilterGroup>
         </CollapsibleFilters>
       </div>
 

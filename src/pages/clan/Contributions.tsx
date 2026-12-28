@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
@@ -20,7 +21,6 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { RichSelect } from "@/components/ui/rich-select";
-import { FormSection } from "@/components/form/FormSection";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { useHubEmbedded } from "@/components/hubEmbed.ts";
 import { useAuth } from "@/hooks/useAuth";
@@ -169,7 +169,7 @@ export default function Contributions() {
           />
         )}
       >
-        <FormSection>
+        <FilterGroup>
           <RichSelect
             id="contribution-status"
             variant="row"
@@ -180,7 +180,7 @@ export default function Contributions() {
             onChange={(value) => setStatus(value)}
             options={STATUS_FILTERS}
           />
-        </FormSection>
+        </FilterGroup>
       </CollapsibleFilters>
 
       {error && (

@@ -1,3 +1,5 @@
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -142,39 +144,17 @@ export default function Heritage() {
         )}
       >
         <div className="flex flex-col gap-3">
-          <fieldset className="space-y-2">
-            <legend className="text-base font-medium">{t`Nguồn`}</legend>
-            <div role="tablist" className="flex gap-2">
-              {(
-                [
-                  ["clan", t`Của dòng họ`],
-                  ["sotay", t`Sổ tay Văn hoá`],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  role="tab"
-                  type="button"
-                  aria-selected={tab === value}
-                  onClick={() =>
-                    patchAndResetPage({
-                      tab: value === "clan" ? null : value,
-                      sp: null,
-                    })
-                  }
-                  className={`min-h-[44px] flex-1 rounded-md border px-3 text-sm ${
-                    tab === value
-                      ? "border-primary bg-primary/5 font-medium"
-                      : "hover:bg-soft"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <SegmentedRadio
+            name="heritage-source"
+            label={t`Nguồn`}
+            showLabel
+            value={tab}
+            options={[["clan", t`Của dòng họ`], ["sotay", t`Sổ tay Văn hoá`]] as const}
+            onChange={(value) => patchAndResetPage({ tab: value === "clan" ? null : value, sp: null })}
+          />
           {tab === "clan" && (
-            <FilterableSelect
+            <FilterGroup>
+              <FilterableSelect
               value={category}
               onChange={(value) => patchAndResetPage({ loai: value })}
               aria-label={t`Lọc theo loại`}
@@ -183,10 +163,11 @@ export default function Heritage() {
               options={CATEGORIES.map((c) => ({ value: c, label: HERITAGE_CATEGORY_LABEL[c] }))}
               emptyLabel={t`Mọi loại`}
               filterLabel={t`Lọc theo loại`}
-            />
+              />
+            </FilterGroup>
           )}
         </div>
-      </CollapsibleFilters>
+        </CollapsibleFilters>
 
       {tab === "clan" && canEdit && (
         <Fab

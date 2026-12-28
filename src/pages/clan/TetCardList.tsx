@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -233,7 +234,8 @@ export default function TetCardList() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             icon={<IconSparkles />}
             value={kind}
@@ -274,8 +276,10 @@ export default function TetCardList() {
             <option value="old">{t`Sắp: Cũ nhất`}</option>
             <option value="views">{t`Sắp: Nhiều lượt mở`}</option>
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {q.isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
       {q.isError && (

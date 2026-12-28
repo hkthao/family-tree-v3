@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -168,7 +169,8 @@ export default function HonorBook() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <FilterableSelect
             value={catFilter}
             onChange={(value) => setCatFilter(value as HonorCategory | "")}
@@ -179,8 +181,10 @@ export default function HonorBook() {
             emptyLabel={t`Mọi loại`}
             filterLabel={t`Lọc theo loại`}
           />
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Ghi công đức`} />}
 

@@ -1,10 +1,10 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 
 import { Eye, ListOrdered } from "lucide-react";
 
-import { FormSection } from "@/components/form/FormSection";
 import { GlobalPanelHost } from "@/components/panel/GlobalPanelHost";
 import { Fab } from "@/components/Fab";
 import { AppHeader } from "@/components/AppHeader";
@@ -366,7 +366,7 @@ export default function Clans() {
                   : 0)
               }
             >
-              <FormSection className="clans-filter-group">
+              <FilterGroup>
                 {tab === "historical" ? (
                   <RichSelect
                     id={`${filterId}-sort`}
@@ -449,9 +449,9 @@ export default function Clans() {
                     searchable
                   />
                 )}
-              </FormSection>
+              </FilterGroup>
               {isDesktop && (
-                <FormSection className="clans-filter-group">
+                <FilterGroup>
                   <RichSelect
                     id={`${filterId}-view`}
                     label={t`Cách xem`}
@@ -465,7 +465,7 @@ export default function Clans() {
                       { value: "grid", label: t`Lưới` },
                     ]}
                   />
-                </FormSection>
+                </FilterGroup>
               )}
             </CollapsibleFilters>
           </div>

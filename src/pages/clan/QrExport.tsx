@@ -1,3 +1,5 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
+import { CheckRow } from "@/components/form/CheckRow";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -196,7 +198,7 @@ export default function QrExport() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
           <FilterableSelect
             value={branchId}
             onChange={setBranchId}
@@ -232,14 +234,12 @@ export default function QrExport() {
               aria-label={t`Đời đến`}
             />
           </div>
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-base">
-            <CheckControl
-              type="checkbox"
+          <CheckRow
+              label={t`Chỉ người đã mất`}
               checked={deceasedOnly}
               onChange={(e) => setDeceasedOnly(e.target.checked)}
             />
-            {t`Chỉ người đã mất`}
-          </label>
+          </FilterGroup>
           {/* Xuất PDF: thao tác của trang, nằm trong Tuỳ chọn cho đầu trang gọn (chọn người ở danh sách trước). */}
           <div className="space-y-2 border-t pt-4">
             <p className="text-base font-medium">{t`Xuất thẻ QR`}</p>
@@ -259,8 +259,7 @@ export default function QrExport() {
               </p>
             )}
           </div>
-        </div>
-      </CollapsibleFilters>
+        </CollapsibleFilters>
 
       {error && (
         <Alert variant="destructive">

@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
@@ -119,7 +120,8 @@ function BackgroundList() {
           />
         )}
       >
-        <div className="space-y-3">
+          <FilterGroup>
+        
           <Select
             aria-label={t`Trạng thái hiển thị`}
             icon={<IconLayers />}
@@ -150,8 +152,10 @@ function BackgroundList() {
             <option value="recent">{t`Cập nhật gần đây`}</option>
             <option value="name">{t`Theo tên hình`}</option>
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {query.isPending ? (
         <p

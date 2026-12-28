@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DateTimePicker } from "@/components/ui/date-picker";
@@ -162,7 +163,8 @@ export function AnnouncementsAdminTab() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={statusFilter}
             onChange={(e) => {
@@ -180,8 +182,10 @@ export function AnnouncementsAdminTab() {
               </option>
             ))}
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {listQ.isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

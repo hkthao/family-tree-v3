@@ -1,10 +1,10 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { t } from "@lingui/core/macro";
 
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
-import { FormSection } from "@/components/form/FormSection";
 import { IconBook, IconList, IconSearch } from "@/components/icons";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
@@ -40,7 +40,7 @@ export function HelpIndexControls({ mode, query, onQueryChange, children }: {
         )}
       >
         {(close) => (
-          <FormSection>
+          <FilterGroup>
             <RichSelect
               variant="row"
               label={t`Loại hướng dẫn`}
@@ -55,7 +55,7 @@ export function HelpIndexControls({ mode, query, onQueryChange, children }: {
               options={[{ value: "docs", label: t`Bài viết` }, { value: "videos", label: t`Video` }]}
             />
             {children}
-          </FormSection>
+          </FilterGroup>
         )}
       </CollapsibleFilters>
     </>

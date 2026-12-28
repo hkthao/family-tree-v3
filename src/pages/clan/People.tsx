@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   TAB_BAR_IN_FRAME,
@@ -524,7 +525,7 @@ function PeopleList({
         }
       >
         {() => (
-          <div className="flex flex-col gap-3">
+          <>
             <ViewModeSelect
               value={viewMode}
               onChange={setViewMode}
@@ -533,7 +534,7 @@ function PeopleList({
                 { value: "grid", label: t`Thẻ` },
               ]}
             />
-            <p className="pt-1 text-sm font-semibold">{t`Lọc`}</p>
+            <FilterGroup title={t`Lọc`}>
             <FilterableSelect
               icon={<IconGrid />}
               value={branchId}
@@ -563,7 +564,8 @@ function PeopleList({
                   ))
                 : null}
             </Select>
-            <p className="pt-1 text-sm font-semibold">{t`Sắp xếp`}</p>
+            </FilterGroup>
+            <FilterGroup title={t`Sắp xếp`}>
             <Select
               icon={<IconList />}
               value={sort}
@@ -575,11 +577,12 @@ function PeopleList({
               <option value="name">{t`Sắp: Tên`}</option>
               <option value="birth">{t`Sắp: Năm sinh`}</option>
             </Select>
+            </FilterGroup>
             {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
             {!wideSide && <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />}
-          </div>
+          </>
         )}
-      </CollapsibleFilters>
+        </CollapsibleFilters>
       {canEdit && actionButtons}
       {!canEdit && data && data.rows.length > 0 && <div className="font-semibold text-muted-foreground">{total} {t`người`}</div>}
 

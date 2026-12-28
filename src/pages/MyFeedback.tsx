@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -250,7 +251,8 @@ export default function MyFeedback() {
             />
           )}
         >
-          <div className="flex flex-col gap-3">
+          <FilterGroup>
+          
             <Select
               value={status}
               onChange={(e) => {
@@ -284,7 +286,9 @@ export default function MyFeedback() {
                 </option>
               ))}
             </Select>
-          </div>
+          
+        
+          </FilterGroup>
         </CollapsibleFilters>
 
         {isLoading && (

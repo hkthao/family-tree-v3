@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { PodcastThumb } from "@/components/PodcastThumb";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -96,6 +97,7 @@ export default function Podcast() {
           />
         )}
       >
+          <FilterGroup>
         <Select
           aria-label={t`Thứ tự`}
           icon={<IconList />}
@@ -106,7 +108,9 @@ export default function Podcast() {
           <option value="">{t`Sắp: Mới nhất`}</option>
           <option value="cu">{t`Sắp: Cũ nhất`}</option>
         </Select>
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && <LoadingState label={t`Đang tải danh sách tập…`} />}
       {error && <ErrorState error={error} onRetry={() => refetch()} />}

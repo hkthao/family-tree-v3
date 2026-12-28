@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -205,6 +206,7 @@ export default function TimelineList() {
           />
         )}
       >
+          <FilterGroup>
         <FilterableSelect
           value={sort}
           onChange={(v) => setSort(v as "name" | "count")}
@@ -218,7 +220,9 @@ export default function TimelineList() {
           className="h-11 text-base"
           required
         />
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading ? (
         <p className="text-muted-foreground">{t`Đang tải…`}</p>

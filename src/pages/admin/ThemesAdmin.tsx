@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -155,7 +156,8 @@ export function ThemesAdminTab() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={statusFilter}
             onChange={(e) =>
@@ -183,8 +185,10 @@ export function ThemesAdminTab() {
             <option value="name">{t`Tên A → Z`}</option>
             <option value="updated">{t`Cập nhật gần đây`}</option>
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {q.isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

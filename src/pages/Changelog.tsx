@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
@@ -118,6 +119,7 @@ export default function Changelog() {
           />
         )}
       >
+          <FilterGroup>
         <FilterableSelect
           value={level}
           onChange={setLevel}
@@ -127,7 +129,9 @@ export default function Changelog() {
           filterLabel={t`Lọc theo mức độ`}
           className="h-11 text-base"
         />
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
       {error && (

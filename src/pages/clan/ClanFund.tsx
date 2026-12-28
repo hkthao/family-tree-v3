@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -178,7 +179,8 @@ export default function ClanFund() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={dirFilter}
             onChange={(e) => {
@@ -204,7 +206,8 @@ export default function ClanFund() {
             filterLabel={t`Lọc theo quỹ`}
             className="h-11 text-base"
           />
-        </div>
+        
+          </FilterGroup>
         {/* Xuất PDF: thao tác phụ, nằm trong ngăn kéo cho đầu trang gọn. */}
         <div className="border-t pt-4">
           <Button
@@ -217,7 +220,7 @@ export default function ClanFund() {
             {exporting ? t`Đang xuất…` : t`Xuất PDF sổ quỹ`}
           </Button>
         </div>
-      </CollapsibleFilters>
+        </CollapsibleFilters>
 
       {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Ghi giao dịch`} />}
 

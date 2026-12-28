@@ -140,7 +140,7 @@ export default function Mosaics() {
             { value: "grid", label: t`Thẻ` },
           ]}
         />
-      </CollapsibleFilters>
+        </CollapsibleFilters>
 
       {canEdit && <Fab onClick={() => setCreating(true)} label={t`Tạo bức ghép`} />}
 

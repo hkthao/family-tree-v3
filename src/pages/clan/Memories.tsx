@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -293,12 +294,12 @@ export default function Memories() {
           />
         )}
       >
-        <FormSection>
+        <FilterGroup>
           <RichSelect variant="row" label={t`Trạng thái`} ariaLabel={t`Lọc theo trạng thái`} icon={<IconClock />} value={status} onChange={(v) => setStatus(v as StatusFilter)} options={[{value:"all",label:t`Mọi trạng thái`},{value:"pending",label:t`Chờ duyệt`},{value:"visible",label:t`Đã duyệt`},{value:"hidden",label:t`Đã ẩn`}]} />
           <RichSelect variant="row" label={t`Loại`} ariaLabel={t`Lọc theo loại`} icon={<IconTag />} value={kind} onChange={(v) => setKind(v as KindFilter)} options={[{value:"all",label:t`Mọi loại`},{value:"story",label:t`Câu chuyện`},{value:"photo",label:t`Ảnh`},{value:"audio",label:t`Ghi âm`},{value:"answer",label:t`Trả lời câu hỏi`},...(PHOTO_IDENTIFY_ENABLED ? [{value:"identify" as const,label:t`Ảnh nhờ nhận diện`}] : [])]} />
           <RichSelect variant="row" label={t`Người góp`} ariaLabel={t`Lọc theo người đóng góp`} icon={<IconUser />} value={source} onChange={(v) => setSource(v as SourceFilter)} options={[{value:"all",label:t`Mọi người`},{value:"member",label:t`Thành viên`},{value:"guest",label:t`Khách qua link`}]}/>
           <RichSelect variant="row" label={t`Vào gia phả`} ariaLabel={t`Lọc theo đã đưa vào gia phả`} icon={<IconBook />} value={applied} onChange={(v) => setApplied(v as "all"|"yes"|"no")} options={[{value:"all",label:t`Đã và chưa`},{value:"no",label:t`Chưa`},{value:"yes",label:t`Đã`}]} />
-        </FormSection>
+        </FilterGroup>
       </CollapsibleFilters>
 
       {error && (

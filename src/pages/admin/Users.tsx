@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -117,7 +118,8 @@ export function UsersTab({ callerId }: { callerId: string }) {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <Select
             value={status}
             onChange={(e) => {
@@ -132,8 +134,10 @@ export function UsersTab({ callerId }: { callerId: string }) {
             <option value="admin">Platform admin</option>
             <option value="suspended">{t`Đã khoá`}</option>
           </Select>
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

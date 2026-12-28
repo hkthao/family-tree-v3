@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -106,7 +107,8 @@ export default function DanhMucDiaGioiPage() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
+          <FilterGroup>
+        
           <fieldset className="space-y-2">
             <legend className="text-base font-medium">{t`Danh mục`}</legend>
             <div role="tablist" className="flex gap-2">
@@ -134,6 +136,7 @@ export default function DanhMucDiaGioiPage() {
               <Label htmlFor="prov-filter-region">{t`Vùng miền`}</Label>
               <Select
                 id="prov-filter-region"
+                aria-label={t`Vùng miền`}
                 icon={<IconMapPin />}
                 value={region}
                 onChange={(e) => setRegion(e.target.value as VnRegion | "")}
@@ -166,6 +169,7 @@ export default function DanhMucDiaGioiPage() {
               <Label htmlFor="ward-kind-filter">{t`Loại đơn vị`}</Label>
               <Select
                 id="ward-kind-filter"
+                aria-label={t`Loại đơn vị`}
                 icon={<IconTag />}
                 value={kind}
                 onChange={(e) => setKind(e.target.value as VnWardKind | "")}
@@ -180,8 +184,10 @@ export default function DanhMucDiaGioiPage() {
               </Select>
             </>
           )}
-        </div>
-      </CollapsibleFilters>
+        
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {isProvinces ? (
         <ProvincesTab search={search} region={region} />

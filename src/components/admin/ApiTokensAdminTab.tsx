@@ -1,3 +1,4 @@
+import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -84,6 +85,7 @@ export function ApiTokensAdminTab() {
           />
         )}
       >
+          <FilterGroup>
         <Select
           value={status}
           onChange={(e) => {
@@ -101,7 +103,9 @@ export function ApiTokensAdminTab() {
             </option>
           ))}
         </Select>
-      </CollapsibleFilters>
+      
+          </FilterGroup>
+        </CollapsibleFilters>
 
       {listQ.isLoading && (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

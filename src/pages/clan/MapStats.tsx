@@ -1,4 +1,5 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { FilterGroup } from "@/components/form/FilterGroup";
+import { CheckRow } from "@/components/form/CheckRow";
 import { lazyAs } from "@/lib/i18n/lazy";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -326,10 +327,9 @@ export default function MapStats() {
             setIncludeDeceased(true);
           }}
         >
-          <div className="flex flex-col gap-5">
-            <label className="flex flex-col gap-1.5 text-sm font-medium">
-              {t`Lớp bản đồ`}
+          <FilterGroup title={t`Lớp bản đồ`}>
               <Select
+                aria-label={t`Lớp bản đồ`}
                 value={layer}
                 onChange={(e) => {
                   setLayer(e.target.value as MapLayer);
@@ -343,18 +343,14 @@ export default function MapStats() {
                   </option>
                 ))}
               </Select>
-            </label>
             {layer === "people" && (
-              <label className="flex min-h-11 items-center gap-2 text-sm">
-                <CheckControl
-                  type="checkbox"
+              <CheckRow
+                  label={t`Loại trừ người đã mất`}
                   checked={!includeDeceased}
                   onChange={(e) => setIncludeDeceased(!e.target.checked)}
                 />
-                {t`Loại trừ người đã mất`}
-              </label>
             )}
-          </div>
+          </FilterGroup>
         </CollapsibleFilters>
       </div>
 
