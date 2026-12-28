@@ -225,7 +225,7 @@ export function ClanLayout() {
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "py-6"} overflow-x-clip`}>
+      <main className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "pb-6 pt-2"} overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>

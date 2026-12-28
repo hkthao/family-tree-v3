@@ -1,9 +1,11 @@
 import * as React from "react";
 
 import { IconSearch } from "@/components/icons";
+import { ClearButton } from "@/components/ui/clear-button";
 import { FieldIcon } from "@/components/ui/field-decoration";
 import { fieldPlaceholder, fieldSurface } from "@/components/ui/field-layout";
 import { cn } from "@/lib/utils";
+import { t } from "@lingui/core/macro";
 
 interface Props extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -46,11 +48,26 @@ export const SearchInput = React.forwardRef<HTMLInputElement, Props>(
           aria-label={label}
           className={cn(
             fieldPlaceholder,
+            // ✕ mặc định của trình duyệt mỗi nơi một kiểu: ẩn đi, dùng ClearButton chung.
+            "[&::-webkit-search-cancel-button]:appearance-none",
             "h-full min-w-0 flex-1 truncate bg-transparent text-base font-normal focus:outline-none disabled:cursor-not-allowed disabled:opacity-[.55]",
             className,
           )}
           {...rest}
         />
+        {!!rest.value && !rest.disabled && (
+          <ClearButton
+            aria-label={t`Xoá nội dung tìm`}
+            className="static translate-y-0 shrink-0"
+            onClick={() => {
+              const input = document.getElementById(inputId) as HTMLInputElement;
+              // Đặt giá trị qua setter gốc rồi phát "input" để onChange của nơi dùng chạy như khi gõ.
+              Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
+              input.dispatchEvent(new Event("input", { bubbles: true }));
+              input.focus();
+            }}
+          />
+        )}
         {rightSlot && (
           <div className="flex shrink-0 items-center [&_button]:size-[42px] [&_button]:min-h-0 [&_button]:min-w-0 [&_button]:rounded-full [&_button]:p-0 [&_button[aria-expanded=true]]:bg-soft [&_button_svg]:size-[20px] lg:[&_button]:size-[36px] lg:[&_button_svg]:size-[18px]">
             {rightSlot}

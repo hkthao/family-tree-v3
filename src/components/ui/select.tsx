@@ -1,7 +1,7 @@
+import { ClearButton } from "@/components/ui/clear-button";
 import * as React from "react";
 
 import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
-import { IconX } from "@/components/icons";
 import { fieldInteraction, fieldSurface, selectRow, selectRowLabel, splitFieldClasses } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -36,14 +36,14 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
     const currentValue = props.value ?? picked ?? "";
     const canClear = !props.required && currentValue !== clearValue && !!emptyOption;
     const clear = canClear ? (
-      <button type="button" aria-label={t`Xoá lựa chọn`} className="absolute right-7 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => {
+      <ClearButton aria-label={t`Xoá lựa chọn`} className="right-7" onClick={() => {
         const select = selectRef.current;
         if (!select) return;
         const setValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set;
         if (setValue) setValue.call(select, clearValue);
         else select.value = clearValue;
         select.dispatchEvent(new Event("change", { bubbles: true }));
-      }}><IconX className="size-4" /></button>
+      }} />
     ) : null;
     const field = (
       <select

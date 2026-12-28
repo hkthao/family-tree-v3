@@ -1,3 +1,4 @@
+import { ClearButton } from "@/components/ui/clear-button";
 import { t } from "@lingui/core/macro";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -125,8 +126,11 @@ export function SiteSearchInput({ value, onSearch, label, placeholder }: { value
         maxLength={80}
         enterKeyHint="search"
         autoComplete="off"
-        className="h-11 w-full rounded-full border bg-card pl-9 pr-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="h-11 w-full rounded-full border bg-card pl-9 pr-12 text-base [&::-webkit-search-cancel-button]:appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
+      {text && (
+        <ClearButton aria-label={t`Xoá nội dung tìm`} className="right-0.5" onClick={() => { setText(""); onSearch(""); }} />
+      )}
     </form>
   );
 }

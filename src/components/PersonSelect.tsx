@@ -45,10 +45,13 @@ export function PersonSelect({
       options={options}
       emptyLabel={emptyLabel ?? t`Chọn người để xem`}
       placeholder={placeholder}
+      // Màn luôn phải có người đang xem thì không có nút × (bấm cũng không bỏ được).
+      required={placeholder === undefined}
       displayDescription={displayDescription}
       filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
       filterLabel={filterLabel ?? t`Tìm người`}
-      className={cn("h-11 rounded-full bg-card text-base sm:h-[38px] sm:text-sm", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
+      // Cùng dáng với thanh tìm kiếm chung (SearchInput).
+      className={cn("h-11 rounded-full border-0 bg-card text-base dark:bg-card", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
       rightSlot={rightSlot}
     />
   );

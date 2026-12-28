@@ -118,7 +118,7 @@ function PersonField({
       emptyLabel={step === 1 ? t`Chọn người thứ nhất` : t`Chọn người thứ hai`}
       displayDescription={false} filterLabel={t`Tìm theo tên`} filterPlaceholder={t`Tìm theo tên`} required
       openClassName="border-primary"
-      className="h-11 min-w-0 flex-1 rounded-xl border-input bg-card text-base font-normal lg:h-[38px] lg:rounded-[10px]" />
+      className="h-11 min-w-0 flex-1 rounded-full border-input bg-card text-base font-normal" />
   </div>;
 }
 

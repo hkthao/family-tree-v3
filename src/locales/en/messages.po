@@ -182,14 +182,6 @@ msgstr "— set as center"
 msgid "— di chuyển"
 msgstr "— pan"
 
-#: src/pages/clan/BacThang.tsx
-msgid "— đi lên theo cha hoặc theo mẹ"
-msgstr "— go up through the father or the mother"
-
-#: src/pages/clan/BacThang.tsx
-msgid "— đổi người đang chọn"
-msgstr "— change the selected person"
-
 #: src/components/tree/TreeGuide.tsx
 msgid "— kể cả con của con gái; không có vợ/chồng"
 msgstr ""
@@ -200,10 +192,6 @@ msgstr ""
 msgid "— Không gắn —"
 msgstr "— None —"
 
-#: src/pages/clan/BacThang.tsx
-msgid "— làm nổi người đó và biển tên"
-msgstr "— highlight that person and their name plaque"
-
 #: src/components/tree/TreeGuide.tsx
 msgid "— một đời con cháu"
 msgstr ""
@@ -211,14 +199,6 @@ msgstr ""
 #: src/components/tree/TreeGuide.tsx
 msgid "— một đời tổ tiên, càng ra ngoài càng xa"
 msgstr ""
-
-#: src/pages/clan/BacThang.tsx
-msgid "— một đời, từ Thuỷ tổ xuống Nhĩ tôn"
-msgstr "— one generation, from the founding ancestor down to the 8th descendant"
-
-#: src/pages/clan/BacThang.tsx
-msgid "— người đang chọn ở ô phía trên"
-msgstr "— the person selected in the box above"
 
 #: src/components/tree/TreeGuide.tsx
 msgid "— người gốc"
@@ -234,7 +214,7 @@ msgstr ""
 msgid "— phóng to / thu nhỏ"
 msgstr "— zoom in / out"
 
-#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/LadderHelp.tsx
 msgid "— phóng to / thu nhỏ, kéo để di chuyển"
 msgstr "— zoom in / out, drag to move"
 
@@ -1742,8 +1722,6 @@ msgstr ""
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 msgid "Ẩn hướng dẫn"
 msgstr "Hide guide"
 
@@ -2926,7 +2904,7 @@ msgstr ""
 msgid "Bấm vào hình rồi lăn bánh xe chuột để nhìn gần hơn."
 msgstr ""
 
-#: src/pages/clan/BacThang.tsx
+#: src/pages/clan/LadderHelp.tsx
 msgid "Bấm vào hình rồi lăn chuột"
 msgstr "Click the picture, then scroll"
 
@@ -3757,7 +3735,6 @@ msgstr "Maternal side (through the mother)"
 msgid "Bên nội (theo cha)"
 msgstr "Paternal side (through the father)"
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/LadderHelp.tsx
 msgid "Bên nội / Bên ngoại"
 msgstr "Paternal / Maternal side"
@@ -4328,7 +4305,6 @@ msgstr "How the tree diagram is laid out"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/ViewModeSelect.tsx
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/LadderHelp.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/Clans.tsx
@@ -13361,8 +13337,6 @@ msgstr "Show activity by"
 #: src/components/tree/TreeGuide.tsx
 #: src/components/Tree3DView.tsx
 #: src/components/Tree3DView.tsx
-#: src/pages/clan/BacThang.tsx
-#: src/pages/clan/BacThang.tsx
 msgid "Hiện hướng dẫn"
 msgstr "Show guide"
 
@@ -17957,7 +17931,6 @@ msgstr "New"
 msgid "Mời"
 msgstr "Invite"
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/LadderHelp.tsx
 msgid "Mỗi bậc"
 msgstr "Each step"
@@ -20518,7 +20491,6 @@ msgstr ""
 msgid "Ở Authentication chọn \"OAuth\""
 msgstr "Under Authentication choose \"OAuth\""
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/LadderHelp.tsx
 msgid "Ô chọn người"
 msgstr "Person box"
@@ -21271,7 +21243,6 @@ msgstr "Full moon of the 4th lunar month — the Buddha's birthday."
 msgid "Rành gia phả"
 msgstr ""
 
-#: src/pages/clan/BacThang.tsx
 #: src/pages/clan/LadderHelp.tsx
 msgid "Rê chuột / chạm"
 msgstr "Hover / tap"
@@ -27640,10 +27611,6 @@ msgstr "Avatar frame for the whole clan"
 msgid "Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”."
 msgstr "Avatar frame, generation numbering, death anniversaries, default tree depth. Who can see what is chosen in the “Share page & public viewers” card. Name, description and the genealogy book are edited on the “Info & Genealogy book” page."
 
-#: src/pages/clan/BacThang.tsx
-msgid "Viền đỏ"
-msgstr "Red outline"
-
 #: src/lib/ladder/ladder.ts
 msgid "Viễn tổ"
 msgstr "Ancestor, 8 generations up"
@@ -28894,6 +28861,11 @@ msgstr "Delete this person"
 msgid "Xoá nơi an nghỉ này?"
 msgstr "Delete this resting place?"
 
+#: src/components/SearchInput.tsx
+#: src/pages/site/SiteListParts.tsx
+msgid "Xoá nội dung tìm"
+msgstr "Clear search"
+
 #: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
 msgid "Xoá tài khoản"
@@ -28927,11 +28899,6 @@ msgstr "Delete the whole People list"
 #: src/components/WipeDirectoryCard.tsx
 msgid "Xoá toàn bộ danh bạ (nguy hiểm)"
 msgstr "Delete the whole People list (dangerous)"
-
-#: src/components/AppDrawer.tsx
-#: src/components/HubView.tsx
-msgid "Xoá từ khoá"
-msgstr "Clear search"
 
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá video"

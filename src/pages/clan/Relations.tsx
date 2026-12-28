@@ -217,7 +217,7 @@ export function RelationsContent({
               type="button"
               variant="outline"
               size="sm"
-              className="min-h-11 shrink-0 whitespace-nowrap px-3 sm:min-h-[38px]"
+              className="h-11 min-h-11 shrink-0 whitespace-nowrap rounded-full px-3"
               onClick={() => setExportOpen(true)}
               disabled={pdfM.isPending || !report}
               aria-label={t`Xuất PDF`}

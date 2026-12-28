@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export function TreeActions({ children, className = "flex" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`${className} shrink-0 items-center gap-2 [&_button]:rounded-full [&_button]:bg-card [&_button]:whitespace-nowrap [&_button:hover]:bg-soft sm:[&>button]:h-[38px] sm:[&>button]:w-[120px] sm:[&>button]:min-h-0 sm:[&>div>button]:h-[38px] sm:[&>div>button]:w-[120px] sm:[&>div>button]:min-h-0`}
+      className={`${className} shrink-0 items-center gap-2 [&_button]:rounded-full [&_button]:bg-card [&_button]:whitespace-nowrap [&_button:hover]:bg-soft sm:[&>button]:h-11 sm:[&>button]:w-[120px] sm:[&>button]:min-h-0 sm:[&>div>button]:h-11 sm:[&>div>button]:w-[120px] sm:[&>div>button]:min-h-0`}
     >
       {children}
     </div>

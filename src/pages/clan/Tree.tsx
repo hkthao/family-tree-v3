@@ -1845,7 +1845,7 @@ export default function Tree() {
           ? `absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft sm:hidden`
           : placement === "legend"
             ? "pointer-events-auto rounded px-1 py-1 text-primary hover:bg-soft sm:hidden"
-            : `hidden h-[38px] shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium hover:bg-soft sm:inline-flex`,
+            : `hidden h-11 shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium hover:bg-soft sm:inline-flex`,
         content: placement === "corner"
           ? <IconHelp aria-hidden="true" className="size-4" />
           : placement === "legend" ? t`Xem hướng dẫn` : <><IconBook aria-hidden="true" className="size-[18px]" />{t`Hướng dẫn`}</>,

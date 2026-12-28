@@ -2,7 +2,6 @@ import { SearchInput } from "@/components/SearchInput";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconX } from "@/components/icons";
 import { NewBadge } from "@/components/NewBadge";
 import {
   filterHubGroups,
@@ -104,13 +103,6 @@ export function HubView({
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={t`Tìm tính năng…`}
-        rightSlot={
-              q && (
-                <button type="button" onClick={() => setQ("")} aria-label={t`Xoá từ khoá`} className="inline-flex items-center justify-center text-muted-foreground hover:bg-soft">
-                  <IconX />
-                </button>
-              )
-            }
       />
 
       {groups.length === 0 && (

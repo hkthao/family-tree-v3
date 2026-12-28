@@ -12,7 +12,6 @@ import {
   IconFacebook,
   IconGlobe,
   IconLogOut,
-  IconX,
 } from "@/components/icons";
 import {
   isItemActive,
@@ -179,13 +178,6 @@ export function AppDrawer({ open, onClose }: Props) {
             value={menuQuery}
             onChange={(e) => setMenuQuery(e.target.value)}
             placeholder={t`Tìm trong menu…`}
-            rightSlot={
-              menuQuery && (
-                <button type="button" onClick={() => setMenuQuery("")} aria-label={t`Xoá từ khoá`} className="inline-flex items-center justify-center text-muted-foreground hover:bg-soft">
-                  <IconX />
-                </button>
-              )
-            }
           />
         </div>
 

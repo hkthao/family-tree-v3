@@ -11,7 +11,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { IconChevronDown, IconX } from "@/components/icons";
+import { IconChevronDown } from "@/components/icons";
+import { ClearButton } from "@/components/ui/clear-button";
 import { SelectPopup, SelectPopupEmpty, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { cn } from "@/lib/utils";
 import { unaccent } from "@/lib/unaccent";
@@ -279,14 +280,7 @@ export function FilterableSelect({
         </span>
       )}
       {!required && value !== "" && (
-        <button
-          type="button"
-          aria-label={t`Xoá lựa chọn`}
-          className="absolute right-8 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
-          onClick={(event) => { event.stopPropagation(); pick(""); }}
-        >
-          <IconX className="size-4" />
-        </button>
+        <ClearButton aria-label={t`Xoá lựa chọn`} className="right-8" onClick={(event) => { event.stopPropagation(); pick(""); }} />
       )}
       {rightSlot ? (
         // pointer-events-none: vùng này nằm đè lên ô chọn, nếu nhận bấm thì bấm vào mũi tên không mở được danh sách.

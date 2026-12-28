@@ -37,6 +37,7 @@ export function LadderHelp() {
             <li><strong>{t`Mỗi bậc`}</strong> — {t`một đời, từ Thuỷ tổ xuống Nhị tôn`}</li>
             <li><strong>{t`Mũi tên`}</strong> — {t`người đang chọn ở ô phía trên`}</li>
             <li><strong>{t`Rê chuột / chạm`}</strong> — {t`làm nổi người đó và biển tên`}</li>
+            <li className="hidden sm:list-item"><strong>{t`Bấm vào hình rồi lăn chuột`}</strong> {t`— phóng to / thu nhỏ, kéo để di chuyển`}</li>
             <li><strong>{t`Ô chọn người`}</strong> — {t`đổi người đang chọn`}</li>
             <li><strong>{t`Bên nội / Bên ngoại`}</strong> — {t`đổi nhánh tổ tiên`}</li>
           </ul>
