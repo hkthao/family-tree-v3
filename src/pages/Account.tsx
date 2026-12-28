@@ -22,6 +22,7 @@ import {
   IconX,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
+import { FoldCard } from "@/components/FoldCard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,6 +55,7 @@ import {
   type SubScope,
 } from "@/lib/queries/subscriptions";
 import { supabase } from "@/lib/supabase";
+import "./account.css";
 
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
@@ -78,7 +80,7 @@ export default function Account() {
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader />
-      <main className="app-frame container max-w-4xl py-6 px-4 space-y-3">
+      <main data-account-page className="app-frame container max-w-4xl px-4 py-4 pb-28 space-y-4 lg:py-6">
         <PageHeader
           icon={<IconUser className="h-7 w-7" />}
           title={t`Tài khoản`}
@@ -111,63 +113,61 @@ export default function Account() {
           </Card>
         )}
 
-        <DisplayNameCard
-          userId={userId}
-          current={profile?.display_name ?? null}
-          queryClient={queryClient}
-        />
+        <FoldCard title={t`Hồ sơ`} bodyClassName="account-fold-body p-3 space-y-3">
+          <DisplayNameCard
+            userId={userId}
+            current={profile?.display_name ?? null}
+            queryClient={queryClient}
+          />
+          <EmailCard currentEmail={user?.email ?? null} />
+          <PasswordCard />
+        </FoldCard>
 
-        <WeeklyDigestCard
-          userId={userId}
-          enabled={profile?.notify_weekly_digest ?? true}
-          queryClient={queryClient}
-        />
+        <FoldCard title={t`Thông báo`} bodyClassName="account-fold-body p-3 space-y-3">
+          <WeeklyDigestCard
+            userId={userId}
+            enabled={profile?.notify_weekly_digest ?? true}
+            queryClient={queryClient}
+          />
+          <MonthlyLunarCard
+            userId={userId}
+            enabled={profile?.notify_monthly_lunar ?? false}
+            queryClient={queryClient}
+          />
+          <PushNotifyCard
+            userId={userId}
+            enabled={profile?.notify_via_push ?? false}
+            queryClient={queryClient}
+          />
+        </FoldCard>
 
-        <MonthlyLunarCard
-          userId={userId}
-          enabled={profile?.notify_monthly_lunar ?? false}
-          queryClient={queryClient}
-        />
+        <FoldCard title={t`Dòng họ đang theo dõi`} bodyClassName="account-fold-body p-3">
+          <FollowedClansCard userId={userId} />
+        </FoldCard>
 
-        <PushNotifyCard
-          userId={userId}
-          enabled={profile?.notify_via_push ?? false}
-          queryClient={queryClient}
-        />
+        <FoldCard title={t`Tuỳ chọn`} bodyClassName="account-fold-body p-3 space-y-3">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t`Ngôn ngữ`}</CardTitle>
+              <CardDescription>
+                {t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}
+              </CardDescription>
+            </CardHeader>
+            <CardContent><LanguageSelect /></CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t`Giao diện`}</CardTitle>
+              <CardDescription>{t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ThemeToggle />
+              <div className="mt-5 border-t pt-5"><SeasonToggle /></div>
+            </CardContent>
+          </Card>
+        </FoldCard>
 
-        <FollowedClansCard userId={userId} />
-
-        <EmailCard currentEmail={user?.email ?? null} />
-
-        <PasswordCard />
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t`Ngôn ngữ`}</CardTitle>
-            <CardDescription>
-              {t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <LanguageSelect />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t`Giao diện`}</CardTitle>
-            <CardDescription>
-              {t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ThemeToggle />
-            <div className="mt-5 border-t pt-5">
-              <SeasonToggle />
-            </div>
-          </CardContent>
-        </Card>
-
+        <FoldCard title={t`Đăng nhập trên điện thoại`} bodyClassName="p-3" >
         <Card id="dang-nhap-dien-thoai" className="scroll-mt-20">
           <CardHeader>
             <CardTitle>{t`Đăng nhập trên điện thoại`}</CardTitle>
@@ -187,7 +187,9 @@ export default function Account() {
             <QrSignInButton />
           </CardFooter>
         </Card>
+        </FoldCard>
 
+        <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-3 space-y-3">
         <Card>
           <CardHeader>
             <CardTitle>{t`Đăng xuất`}</CardTitle>
@@ -215,6 +217,7 @@ export default function Account() {
             navigate("/login", { replace: true });
           }}
         />
+        </FoldCard>
       </main>
     </div>
   );
@@ -717,7 +720,7 @@ function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
             }}
           >
             <IconX className="h-4 w-4 mr-1.5" />
-            {t`Hủy`}
+            {t`Huỷ`}
           </Button>
         </CardFooter>
       )}

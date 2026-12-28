@@ -1,0 +1,38 @@
+[data-account-page] > [data-slot="card"] {
+  min-width: 0;
+}
+
+[data-account-page] .account-fold-body > .rounded-xl.border {
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-account-page] .account-fold-body > .rounded-xl.border + .rounded-xl.border {
+  border-top: 1px solid hsl(var(--border));
+  border-radius: 0;
+  padding-top: 0.5rem;
+}
+
+[data-account-page] .account-fold-body > .rounded-xl.border > * {
+  padding-inline: 0.75rem;
+  background: transparent;
+}
+
+[data-account-page] .account-fold-body > .rounded-xl.border > .relative.flex.flex-col {
+  padding-block: 0.5rem;
+  border-bottom: 0;
+}
+
+[data-account-page] .account-fold-body > .rounded-xl.border > .px-4,
+[data-account-page] .account-fold-body > .rounded-xl.border > .p-4,
+[data-account-page] .account-fold-body > .rounded-xl.border > .flex {
+  padding-block: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  [data-account-page] {
+    padding-bottom: 2rem;
+  }
+}
