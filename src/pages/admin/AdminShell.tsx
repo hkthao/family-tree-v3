@@ -17,6 +17,7 @@ import { getMyProfile } from "@/lib/queries/profile";
 import type { GuidePage } from "@/lib/pageGuide";
 
 import { t } from "@lingui/core/macro";
+import "@/pages/admin/admin-screens.css";
 /**
  * Khung chung cho MỌI màn quản trị.
  *
@@ -74,9 +75,9 @@ export function AdminShell({
   if (!profile?.is_platform_admin) return <ErrorPage variant="forbidden" />;
 
   return (
-    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+    <div className={`admin-screen min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-[1200px] py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
         {/* Đường lui rõ ràng: trên điện thoại menu trái đang đóng, không
             có dòng này thì phải mở menu mới quay về được. */}
         <Link
@@ -101,7 +102,7 @@ export function AdminShell({
           actions={actions}
           actionsBelow="mobile"
         />
-        {children}
+        <div className="admin-content min-w-0 space-y-3">{children}</div>
       </main>
     </div>
   );

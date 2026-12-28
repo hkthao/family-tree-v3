@@ -11,7 +11,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { useAuth } from "@/hooks/useAuth";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import {
-  ADMIN_AREA_HINT,
   ADMIN_AREA_LABEL,
   adminPath,
   pathForLegacyTab,
@@ -22,6 +21,7 @@ import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
 
 import { t } from "@lingui/core/macro";
+import "@/pages/admin/admin-screens.css";
 /**
  * Trang chủ khu quản trị — LƯỚI các màn, kiểu màn hình chính điện thoại.
  *
@@ -65,7 +65,7 @@ export default function AdminHub() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-5 ${PAGE_GUIDE_FRAME}`}>
+        <main className={`app-frame container max-w-[1200px] py-6 px-4 space-y-5 ${PAGE_GUIDE_FRAME} admin-hub`}>
         <PageHeader
           icon={<IconShield className="h-7 w-7" />}
           title={t`Quản trị nền tảng`}
@@ -74,27 +74,22 @@ export default function AdminHub() {
         />
         {(["report", "settings"] as AdminArea[]).map((area) => (
           <section key={area} className="space-y-3">
-            <div>
-              <h2 className="text-lg font-semibold">{ADMIN_AREA_LABEL[area]}</h2>
-              <p className="text-sm text-muted-foreground">
-                {ADMIN_AREA_HINT[area]}
-              </p>
-            </div>
-            {/* 2 cột ở điện thoại (ô vẫn đủ to để nhắm), 3–4 ở màn rộng. */}
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <h2 className="px-3 text-sm font-semibold text-muted-foreground">{ADMIN_AREA_LABEL[area]}</h2>
+            <ul className="admin-hub-list overflow-hidden rounded-2xl border bg-card">
               {screensByArea(area).map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={adminPath(s.slug)}
-                    className="flex h-full min-h-[124px] flex-col gap-2 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-soft"
+                    className="admin-hub-row flex min-h-[68px] items-center gap-3 px-3 py-2 transition-colors hover:bg-soft"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                       {s.icon}
                     </span>
-                    <span className="font-medium leading-tight">{s.label}</span>
-                    <span className="text-xs leading-snug text-muted-foreground">
-                      {s.description}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium leading-tight">{s.label}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{s.description}</span>
                     </span>
+                    <span aria-hidden="true" className="shrink-0 text-2xl leading-none text-muted-foreground">›</span>
                   </Link>
                 </li>
               ))}

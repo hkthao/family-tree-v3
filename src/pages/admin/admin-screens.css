@@ -1,0 +1,77 @@
+/* Visual rules for the platform administration screens only. */
+.admin-screen main,
+.admin-hub {
+  min-width: 0;
+}
+
+.admin-screen .admin-content ul.divide-y {
+  border-radius: 18px;
+  background: hsl(var(--card));
+  overflow: hidden;
+}
+
+.admin-screen .admin-content ul.divide-y > li + li {
+  border-top: 0;
+  position: relative;
+}
+
+.admin-screen .admin-content ul.divide-y > li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 58px;
+  border-top: 1px solid hsl(var(--border) / .72);
+  pointer-events: none;
+}
+
+.admin-screen .admin-content ul.divide-y > li > button {
+  min-height: 68px;
+  padding: 12px 14px;
+}
+
+.admin-hub .admin-hub-list {
+  border-color: hsl(var(--border) / .8);
+  box-shadow: 0 2px 8px hsl(var(--foreground) / .04);
+}
+
+.admin-hub li + li .admin-hub-row {
+  position: relative;
+}
+
+.admin-hub li + li .admin-hub-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 64px;
+  border-top: 1px solid hsl(var(--border) / .72);
+}
+
+.admin-hub section > h2 {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 1024px) {
+  .admin-hub {
+    max-width: 1200px;
+  }
+  .admin-hub > section {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(50% - 10px);
+  }
+  .admin-hub > section + section {
+    margin-left: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .admin-hub .admin-hub-row {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+  .admin-hub .admin-hub-row > span:nth-child(2) > span:last-child {
+    font-size: 13px;
+  }
+}
