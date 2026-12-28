@@ -4645,6 +4645,7 @@ msgstr "trees"
 #: src/components/timeline/TimelineIcon.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/lib/navModel.tsx
+#: src/pages/site/ClanSiteLayout.tsx
 msgid "Cây"
 msgstr "Tree"
 
@@ -5099,6 +5100,7 @@ msgstr "Read only"
 msgid "Chỉ dòng họ công khai (đang bật hiện cây ở trang công khai) mới thêm vào được."
 msgstr "A clan must be public and show its tree on its public page before it can be added."
 
+#: src/components/HeritageArticle.tsx
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/HeritageDetail.tsx
@@ -10290,6 +10292,10 @@ msgstr ""
 msgid "Di sản liên quan"
 msgstr "Related heritage"
 
+#: src/pages/site/SiteHeritage.tsx
+msgid "Di sản nổi bật"
+msgstr "Featured heritage"
+
 #: src/pages/clan/Dashboard.tsx
 msgid "Di sản văn hoá"
 msgstr "Cultural heritage"
@@ -10307,6 +10313,7 @@ msgstr "Heritage, culture and keepsakes."
 msgid "Đi xuống theo"
 msgstr "Go down via"
 
+#: src/components/HeritageArticle.tsx
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -10437,6 +10444,10 @@ msgstr "Navigation"
 #: src/components/BottomTabBar.tsx
 msgid "Điều hướng chính"
 msgstr "Main navigation"
+
+#: src/pages/site/ClanSiteLayout.tsx
+msgid "Điều hướng trang dòng họ"
+msgstr "Family site navigation"
 
 #: src/components/CaptchaNotice.tsx
 msgid "Điều khoản dịch vụ"
@@ -11290,7 +11301,6 @@ msgid "Đóng khung để xem kết quả."
 msgstr ""
 
 #: src/components/AppDrawer.tsx
-#: src/pages/site/ClanSiteLayout.tsx
 msgid "Đóng menu"
 msgstr "Close menu"
 
@@ -16009,6 +16019,7 @@ msgid "Làng, xã, thành phố…"
 msgstr "Village, commune, city…"
 
 #: src/components/HeritageArticle.tsx
+#: src/components/HeritageArticle.tsx
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Lập / xây năm"
 msgstr "Founded / built in"
@@ -16672,6 +16683,10 @@ msgstr "Filter by type"
 #: src/pages/clan/Board.tsx
 msgid "Lọc theo loại bài"
 msgstr "Filter by post type"
+
+#: src/pages/site/SiteEvents.tsx
+msgid "Lọc theo loại sự kiện"
+msgstr "Filter by event type"
 
 #: src/pages/clan/TetCardList.tsx
 msgid "Lọc theo loại thiệp"
@@ -17585,7 +17600,6 @@ msgstr "Open the link in a new tab"
 
 #: src/components/AppHeader.tsx
 #: src/components/ClanLayout.tsx
-#: src/pages/site/ClanSiteLayout.tsx
 msgid "Mở menu"
 msgstr "Open menu"
 
@@ -18267,8 +18281,13 @@ msgid "Mức độ"
 msgstr "Level"
 
 #: src/pages/Docs.tsx
+#: src/pages/site/SitePost.tsx
 msgid "Mục lục"
 msgstr "Contents"
+
+#: src/pages/site/SitePost.tsx
+msgid "Mục lục bài viết"
+msgstr "Article contents"
 
 #: src/components/GedcomImport.tsx
 msgid "mục nghề nghiệp, nơi ở, tôn giáo… (chỉ thành viên dòng họ xem được)."
@@ -20393,6 +20412,7 @@ msgid "Ở cuối phần “Xử lý”, bấm “Duyệt + áp dụng” có d�
 msgstr ""
 
 #: src/components/HeritageArticle.tsx
+#: src/components/HeritageArticle.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageForm.tsx
 msgid "Ở đâu"
@@ -21659,6 +21679,7 @@ msgstr "events"
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
+#: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/postUi.tsx
 msgid "Sự kiện"
 msgstr "Events"
@@ -22438,6 +22459,7 @@ msgstr "Turn off secondary features to keep this clan's menu tidy. The core (Tre
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/Clans.tsx
 #: src/pages/site/SiteBoard.tsx
+#: src/pages/site/SiteEvents.tsx
 #: src/pages/site/SiteGraves.tsx
 #: src/pages/site/SiteHeritage.tsx
 #: src/pages/site/SiteHonor.tsx
@@ -24025,6 +24047,7 @@ msgstr "Reunification on 30 April 1975"
 
 #: src/components/HeritageArticle.tsx
 #: src/components/HeritageArticle.tsx
+#: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -24211,6 +24234,10 @@ msgstr "Collapse {0}"
 #: src/components/SectionCard.tsx
 msgid "Thu gọn {title}"
 msgstr "Collapse {title}"
+
+#: src/components/EventsCalendar.tsx
+msgid "Thu gọn còn một tuần"
+msgstr "Collapse to one week"
 
 #: src/components/PageGuide.tsx
 msgid "Thu gọn cột hướng dẫn"
@@ -27911,6 +27938,10 @@ msgstr "View the mosaic →"
 msgid "Xem cả cây"
 msgstr "View the whole tree"
 
+#: src/components/EventsCalendar.tsx
+msgid "Xem cả tháng"
+msgstr "View whole month"
+
 #: src/lib/pageGuide/general.ts
 msgid "Xem các cập nhật đã công bố về tính năng, sửa lỗi và bảo trì."
 msgstr ""
@@ -28407,6 +28438,8 @@ msgstr ""
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
 #: src/pages/clan/Dashboard.tsx
+#: src/pages/site/ClanSiteLayout.tsx
+#: src/pages/site/ClanSiteLayout.tsx
 msgid "Xem thêm"
 msgstr "Show more"
 
