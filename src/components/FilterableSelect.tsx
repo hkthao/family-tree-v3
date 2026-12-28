@@ -111,7 +111,8 @@ export function FilterableSelect({
     const viewportTop = (viewport?.offsetTop ?? 0) + 8;
     const viewportWidth = viewport?.width ?? (document.documentElement.clientWidth || window.innerWidth);
     const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight) - 16;
-    const width = Math.max(0, Math.min(r.width, viewportWidth - 16));
+    // Ô hẹp vẫn mở danh sách đủ rộng để đọc hết tên và năm sinh.
+    const width = Math.max(0, Math.min(Math.max(r.width, 300), viewportWidth - 16));
     const left = Math.max(viewportLeft, Math.min(r.left, viewportLeft + viewportWidth - 16 - width));
     const top = Math.max(viewportTop, r.bottom + 4);
     const bottom = Math.min(viewportBottom, r.top - 4);
@@ -279,13 +280,17 @@ export function FilterableSelect({
           {icon}
         </span>
       )}
-      {!required && value !== "" && (
+      {!rightSlot && !required && value !== "" && (
         <ClearButton aria-label={t`Xoá lựa chọn`} className="right-8" onClick={(event) => { event.stopPropagation(); pick(""); }} />
       )}
       {rightSlot ? (
         // pointer-events-none: vùng này nằm đè lên ô chọn, nếu nhận bấm thì bấm vào mũi tên không mở được danh sách.
         // Chỉ cụm nút nhỏ (rightSlot) bật lại pointer-events.
         <div className="pointer-events-none absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+          {/* Có nút phụ thì × nằm cùng hàng (không đặt tuyệt đối) để không đè lên chúng. */}
+          {!required && value !== "" && (
+            <ClearButton aria-label={t`Xoá lựa chọn`} className="pointer-events-auto static translate-y-0" onClick={(event) => { event.stopPropagation(); pick(""); }} />
+          )}
           <span
             className={cn(
               "pointer-events-none px-1.5 text-muted-foreground transition-transform",

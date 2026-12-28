@@ -296,7 +296,7 @@ export default function Clans() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} />
-      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain lg:!max-w-[896px]`}>
+      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain`}>
 
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
         <UnderlineTabs<Tab>

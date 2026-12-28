@@ -1,16 +1,22 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip, type ChipTone } from "@/components/Chip";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { DetailRows } from "@/components/DetailRows";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { FabGroup } from "@/components/FabGroup";
+import { useHubEmbedded } from "@/components/hubEmbed";
+import { RichSelect } from "@/components/ui/rich-select";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { Chip, type ChipTone } from "@/components/Chip";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { FabGroup } from "@/components/FabGroup";
 import { MemoryFaces } from "@/components/community/MemoryFaces";
 import { ApplyMemoryPanel } from "@/components/community/ApplyMemoryPanel";
 import { QuestionPanel } from "@/components/community/QuestionPanel";
@@ -43,9 +49,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { DrawerViewActions, FormActions } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import { DrawerViewActions } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -124,6 +128,7 @@ type PanelState =
  * duyệt / ẩn / xoá ở thanh nút đáy ngăn kéo. Link mời góp và cách duyệt cũng mở ngăn kéo.
  */
 export default function Memories() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -224,14 +229,14 @@ export default function Memories() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Đóng góp nội dung` },
         ]}
-      />
+      />}
 
-      <PageHeader
+      {!embedded && <PageHeader
         icon={<IconBook className="h-7 w-7" />}
         title={t`Đóng góp nội dung`}
         description={
@@ -269,13 +274,14 @@ export default function Memories() {
             )}
           </div>
         }
-      />
+      />}
 
+      {embedded && <div className="flex gap-2">
+        <Button variant="outline" className="h-12 flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "links" })}><IconLink className="mr-2 size-4" />{t`Link đã gửi`}</Button>
+        {admin && <Button variant="outline" className="h-12 flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "settings" })}><IconSettings className="mr-2 size-4" />{t`Cách duyệt`}</Button>}
+      </div>}
       <CollapsibleFilters
         activeCount={activeFilters}
-        onReset={() =>
-          paging.patchAndResetPage({ tt: null, loai: null, nguon: null, dua: null })
-        }
         title={t`Lọc đóng góp`}
         search={(toggle) => (
           <SearchInput
@@ -287,56 +293,12 @@ export default function Memories() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
-          <Select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            aria-label={t`Lọc theo trạng thái`}
-            icon={<IconTag />}
-            className="w-full"
-          >
-            <option value="all">{t`Mọi trạng thái`}</option>
-            <option value="pending">{t`Chờ duyệt`}</option>
-            <option value="visible">{t`Đã duyệt`}</option>
-            <option value="hidden">{t`Đã ẩn`}</option>
-          </Select>
-          <Select
-            value={kind}
-            onChange={(e) => setKind(e.target.value as KindFilter)}
-            aria-label={t`Lọc theo loại`}
-            icon={<IconBook />}
-            className="w-full"
-          >
-            <option value="all">{t`Mọi loại`}</option>
-            <option value="story">{t`Câu chuyện`}</option>
-            <option value="photo">{t`Ảnh`}</option>
-            <option value="audio">{t`Ghi âm`}</option>
-            <option value="answer">{t`Trả lời câu hỏi`}</option>
-            {PHOTO_IDENTIFY_ENABLED && <option value="identify">{t`Ảnh nhờ nhận diện`}</option>}
-          </Select>
-          <Select
-            value={source}
-            onChange={(e) => setSource(e.target.value as SourceFilter)}
-            aria-label={t`Lọc theo người đóng góp`}
-            icon={<IconUser />}
-            className="w-full"
-          >
-            <option value="all">{t`Mọi người đóng góp`}</option>
-            <option value="member">{t`Thành viên`}</option>
-            <option value="guest">{t`Khách qua link`}</option>
-          </Select>
-          <Select
-            value={applied}
-            onChange={(e) => setApplied(e.target.value as "all" | "yes" | "no")}
-            aria-label={t`Lọc theo đã đưa vào gia phả`}
-            icon={<IconBook />}
-            className="w-full"
-          >
-            <option value="all">{t`Đã / chưa đưa vào gia phả`}</option>
-            <option value="no">{t`Chưa đưa vào gia phả`}</option>
-            <option value="yes">{t`Đã đưa vào gia phả`}</option>
-          </Select>
-        </div>
+        <FormSection>
+          <RichSelect variant="row" label={t`Trạng thái`} ariaLabel={t`Lọc theo trạng thái`} icon={<IconClock />} value={status} onChange={(v) => setStatus(v as StatusFilter)} options={[{value:"all",label:t`Mọi trạng thái`},{value:"pending",label:t`Chờ duyệt`},{value:"visible",label:t`Đã duyệt`},{value:"hidden",label:t`Đã ẩn`}]} />
+          <RichSelect variant="row" label={t`Loại`} ariaLabel={t`Lọc theo loại`} icon={<IconTag />} value={kind} onChange={(v) => setKind(v as KindFilter)} options={[{value:"all",label:t`Mọi loại`},{value:"story",label:t`Câu chuyện`},{value:"photo",label:t`Ảnh`},{value:"audio",label:t`Ghi âm`},{value:"answer",label:t`Trả lời câu hỏi`},...(PHOTO_IDENTIFY_ENABLED ? [{value:"identify" as const,label:t`Ảnh nhờ nhận diện`}] : [])]} />
+          <RichSelect variant="row" label={t`Người góp`} ariaLabel={t`Lọc theo người đóng góp`} icon={<IconUser />} value={source} onChange={(v) => setSource(v as SourceFilter)} options={[{value:"all",label:t`Mọi người`},{value:"member",label:t`Thành viên`},{value:"guest",label:t`Khách qua link`}]}/>
+          <RichSelect variant="row" label={t`Vào gia phả`} ariaLabel={t`Lọc theo đã đưa vào gia phả`} icon={<IconBook />} value={applied} onChange={(v) => setApplied(v as "all"|"yes"|"no")} options={[{value:"all",label:t`Đã và chưa`},{value:"no",label:t`Chưa`},{value:"yes",label:t`Đã`}]} />
+        </FormSection>
       </CollapsibleFilters>
 
       {error && (
@@ -400,26 +362,11 @@ export default function Memories() {
         />
       )}
 
-      <FabGroup
-        label={t`Thêm`}
-        actions={[
-          {
-            label: t`Đóng góp về một người`,
-            icon: <IconPlus />,
-            onClick: () => setPanel({ mode: "new" }),
-          },
-          {
-            label: t`Hỏi ông bà`,
-            icon: <IconHelp />,
-            onClick: () => setPanel({ mode: "question", existing: null }),
-          },
-          {
-            label: t`Mời người thân góp`,
-            icon: <IconSend />,
-            onClick: () => setPanel({ mode: "invite" }),
-          },
-        ]}
-      />
+      <FabGroup label={t`Thêm`} actions={[
+        { label: t`Đóng góp về một người`, icon: <IconPlus />, onClick: () => setPanel({ mode: "new" }) },
+        { label: t`Hỏi ông bà`, icon: <IconHelp />, onClick: () => setPanel({ mode: "question", existing: null }) },
+        { label: t`Mời người thân góp`, icon: <IconSend />, onClick: () => setPanel({ mode: "invite" }) },
+      ]} />
 
       {panel.mode === "apply" && (
         <ApplyMemoryPanel
@@ -453,61 +400,16 @@ export default function Memories() {
           // bên trong gốc (như các ngăn kéo xem khác) mới giữ hàng ngang và dính đáy (mt-auto).
           <div>
             <div className="space-y-4">
-              <MemoryCard memory={viewing} />
+              <DetailHeaderCard><MemoryCard memory={viewing} /></DetailHeaderCard>
               {PHOTO_IDENTIFY_ENABLED && viewing.identify && viewing.media_url && !viewing.is_external && (
                 <MemoryFaces memory={viewing} canModerate={canModerate} />
               )}
-              <dl className="grid grid-cols-1 gap-2 text-sm">
-                <div>
-                  <dt className="text-xs text-muted-foreground">{t`Trạng thái`}</dt>
-                  <dd>{STATUS_STYLE[viewing.status].label}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">{t`Hiện ở trang chia sẻ`}</dt>
-                  <dd>
-                    {viewing.visibility === "share"
-                      ? t`Có (nếu người được nhắc đã mất)`
-                      : t`Không, chỉ người trong họ`}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">{t`Đưa vào gia phả`}</dt>
-                  <dd>
-                    {!viewing.applied?.length
-                      ? t`Chưa`
-                      : viewing.applied
-                          .map((a) =>
-                            [
-                              a.type === "bio"
-                                ? t`Tiểu sử`
-                                : a.type === "photo"
-                                  ? t`Ảnh đại diện`
-                                  : a.type === "contribution"
-                                    ? t`Qua đề xuất đã duyệt`
-                                    : t`Đã dùng`,
-                              a.note,
-                              a.at ? new Date(a.at).toLocaleDateString("vi-VN") : null,
-                            ]
-                              .filter(Boolean)
-                              .join(" · "),
-                          )
-                          .join("; ")}
-                  </dd>
-                </div>
-                {viewing.person_id && (
-                  <div>
-                    <dt className="text-xs text-muted-foreground">{t`Người được nhắc`}</dt>
-                    <dd>
-                      <Link
-                        to={`/clans/${clan.id}/people/${viewing.person_id}`}
-                        className="text-primary hover:underline"
-                      >
-                        {viewing.person_name}
-                      </Link>
-                    </dd>
-                  </div>
-                )}
-              </dl>
+              <DetailRows rows={[
+                {icon:<IconClock/>,label:t`Trạng thái`,value:STATUS_STYLE[viewing.status].label},
+                {icon:<IconLink/>,label:t`Trang chia sẻ`,value:viewing.visibility === "share" ? t`Có (nếu người được nhắc đã mất)` : t`Chỉ người trong họ`},
+                {icon:<IconBook/>,label:t`Vào gia phả`,value:!viewing.applied?.length ? t`Chưa` : viewing.applied.map((a) => [a.type === "bio" ? t`Tiểu sử` : a.type === "photo" ? t`Ảnh đại diện` : a.type === "contribution" ? t`Qua đề xuất đã duyệt` : t`Đã dùng`, a.note, a.at ? new Date(a.at).toLocaleDateString("vi-VN") : null].filter(Boolean).join(" · ")).join("; ")},
+                ...(viewing.person_id ? [{icon:<IconUser/>,label:t`Xem hồ sơ`,value:viewing.person_name,href:`/clans/${clan.id}/people/${viewing.person_id}`}] : []),
+              ]} />
             </div>
             {/* Thanh nút chuẩn của ngăn kéo XEM (dính đáy, thẳng lề như các ngăn kéo khác):
                 phá huỷ → phụ → chính. */}
@@ -594,7 +496,6 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
   const [imgFailed, setImgFailed] = useState(false);
   const k = KIND_STYLE[m.kind] ?? KIND_STYLE.story;
   const st = STATUS_STYLE[m.status];
-  const StatusIcon = st.icon;
   const KindIcon = k.icon;
   const excerpt =
     m.body?.trim() ||
@@ -603,66 +504,30 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
       : m.kind === "audio"
         ? t`(một đoạn ghi âm)`
         : "");
+  // Một dòng chữ thay cho dãy nhãn (nhãn chiếm hết bề ngang điện thoại): đã duyệt thì người góp · ngày,
+  // chưa duyệt / đã ẩn thì nói trạng thái trước.
+  const author = m.author_relation ? `${m.author_label}, ${m.author_relation}` : m.author_label;
+  const meta = [
+    m.status === "visible" ? null : st.label,
+    m.is_guest ? t`Qua link` : null,
+    m.status === "visible" || !m.is_guest ? author : null,
+    m.status === "visible" ? new Date(m.created_at).toLocaleDateString("vi-VN") : null,
+    (m.applied?.length ?? 0) > 0 ? t`Đã vào gia phả` : null,
+    m.question_id ? t`Trả lời` : null,
+    m.identify ? t`Nhờ nhận diện` : null,
+  ].filter(Boolean).join(" · ");
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="flex w-full gap-3 p-3 text-left transition-colors hover:bg-soft"
-      >
-        {/* Không ô icon bên trái (cho gọn) — chỉ ảnh nhỏ khi đóng góp là ảnh. */}
-        {m.kind === "photo" && m.media_url && !imgFailed && (
-          <img
-            src={m.media_url}
-            alt=""
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="h-14 w-14 shrink-0 rounded-lg border object-cover"
-          />
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words font-medium">
-            {m.person_name ?? t`Chuyện chung của họ`}
-          </p>
-          {excerpt && (
-            <p className="line-clamp-2 text-sm text-muted-foreground">
-              {excerpt}
-            </p>
-          )}
-          <p className="mt-0.5 text-xs text-muted-foreground/80">
-            {m.author_label}
-            {m.author_relation ? ` · ${m.author_relation}` : ""} ·{" "}
-            {new Date(m.created_at).toLocaleDateString("vi-VN")}
-          </p>
-          <ChipRow>
-            {m.is_guest && (
-              <Chip tone="orange" icon={<IconLink />}>
-                {t`Qua link`}
-              </Chip>
-            )}
-            {(m.applied?.length ?? 0) > 0 && (
-              <Chip tone="success" icon={<IconBook />}>
-                {t`Đã vào gia phả`}
-              </Chip>
-            )}
-            {m.question_id && (
-              <Chip tone="indigo" icon={<IconHelp />}>
-                {t`Trả lời`}
-              </Chip>
-            )}
-            {m.identify && (
-              <Chip tone="rose" icon={<IconUser />}>
-                {t`Nhờ nhận diện`}
-              </Chip>
-            )}
-            <Chip tone={k.tone} icon={<KindIcon />}>
-              {k.label}
-            </Chip>
-            <Chip tone={st.tone} icon={<StatusIcon />}>
-              {st.label}
-            </Chip>
-          </ChipRow>
-        </div>
+      <button type="button" onClick={onOpen} className="w-full text-left transition-colors hover:bg-soft">
+        <span className="sr-only">{k.label}</span>
+        <HeritageHubRow
+          icon={m.kind === "photo" && m.media_url && !imgFailed
+            ? <img src={m.media_url} alt="" loading="lazy" onError={() => setImgFailed(true)} className="size-11 rounded-xl object-cover" />
+            : <KindIcon />}
+          tone={m.kind === "photo" ? "amber" : m.kind === "audio" ? "blue" : "rose"}
+          title={m.person_name ?? t`Chuyện chung của họ`}
+          lines={[excerpt, meta]}
+        />
       </button>
     </li>
   );
@@ -704,11 +569,10 @@ function NewMemoryPanel({
   return (
     <SidePanel open={open} onClose={finish} size="lg" title={t`Đóng góp về một người`}>
       <div className="space-y-4">
-        <div className="space-y-1.5">
-          <Label htmlFor="memory-person">{t`Đóng góp về ai?`}</Label>
+        <FormSection>
+          <FieldRow id="memory-person" label={t`Về ai?`} icon={<IconUser />}>
           <FilterableSelect
             id="memory-person"
-            icon={<IconUser />}
             value={personId}
             onChange={setPersonId}
             options={persons.map((p) => ({
@@ -719,7 +583,8 @@ function NewMemoryPanel({
             filterLabel={t`Tìm người`}
             filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
           />
-        </div>
+          </FieldRow>
+        </FormSection>
         <MemoryForm
           key={personId || "clan"}
           mode="member"
@@ -1005,15 +870,16 @@ function ModerationPanel({
         <p className="text-sm text-muted-foreground">
           {t`Khách gửi qua link luôn chờ duyệt cho tới khi đã được duyệt 3 lần.`}
         </p>
-        <FormActions>
+        <DrawerFormActions>
           <Button type="button" variant="outline" onClick={onClose}>
+            <IconX className="mr-1.5 h-4 w-4" />
             {t`Huỷ`}
           </Button>
           <Button type="submit" disabled={save.isPending}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {t`Lưu`}
           </Button>
-        </FormActions>
+        </DrawerFormActions>
       </form>
     </SidePanel>
   );

@@ -71,20 +71,13 @@ export function MyProfileCard({
   if (me && !me.photo_path) missing.push(t`ảnh đại diện`);
   if (me && !me.birth_date) missing.push(t`ngày sinh`);
 
+  // Một lần duy nhất: tên, đời, tình trạng; chỉ giải thích thêm khi hồ sơ còn thiếu.
   return (
     <SectionCard
       id="my-profile"
       icon={<IconUser />}
       title={t`Hồ sơ của tôi`}
-      rowSummary={me?.generation != null ? t`Đời ${me.generation}` : undefined}
       description={t`Xem hồ sơ của bạn và tình trạng xác nhận trong dòng họ.`}
-      action={
-        mine.self_person_verified ? (
-          <Chip tone="success">{t`Đã xác nhận`}</Chip>
-        ) : (
-          <Chip tone="warning">{t`Chờ quản trị xác nhận`}</Chip>
-        )
-      }
       footer={
         // Liên kết chữ như các thẻ khác ở Tổng quan.
         <>
@@ -100,39 +93,18 @@ export function MyProfileCard({
         </>
       }
     >
-      <p className="text-sm">
-        {t`Bạn là`}{" "}
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <strong>{me?.full_name ?? mine.self_person_full_name ?? "—"}</strong>
-        {me?.generation ? <> · đời {me.generation}</> : null}.
+        {me?.generation != null && <span className="text-sm text-muted-foreground">{t`Đời ${me.generation}`}</span>}
+        {mine.self_person_verified ? (
+          <Chip tone="success">{t`Đã xác nhận`}</Chip>
+        ) : (
+          <Chip tone="warning">{t`Chờ quản trị xác nhận`}</Chip>
+        )}
       </p>
-      {/* Đầu thẻ đã dành cho số đời nên tình trạng xác nhận nằm ở đây. */}
-      {me?.generation != null && (
-        <p className="mt-1.5">
-          {mine.self_person_verified ? (
-            <Chip tone="success">{t`Đã xác nhận`}</Chip>
-          ) : (
-            <Chip tone="warning">{t`Chờ quản trị xác nhận`}</Chip>
-          )}
-        </p>
-      )}
-      {missing.length > 0 ? (
+      {missing.length > 0 && (
         <p className="mt-1 text-sm text-muted-foreground">
-          <Trans>
-            Hồ sơ của bạn còn thiếu {missing.join(", ")}. Bổ sung để người thân
-            dễ nhận ra bạn; thông tin sẽ được quản trị duyệt trước khi hiện lên
-            cây.
-          </Trans>
-        </p>
-      ) : (
-        <p className="mt-1 text-sm text-muted-foreground">
-          <Trans>
-            <Trans>
-              <Trans>
-                Hồ sơ của bạn đã đủ ảnh và ngày sinh. Có gì thay đổi (em bé mới
-                chào đời, đổi nơi ở…) bạn cứ cập nhật, quản trị sẽ duyệt.
-              </Trans>
-            </Trans>
-          </Trans>
+          {t`Còn thiếu ${missing.join(", ")}.`}
         </p>
       )}
     </SectionCard>

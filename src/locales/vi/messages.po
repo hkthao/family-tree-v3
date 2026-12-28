@@ -716,11 +716,6 @@ msgstr "{0} giờ"
 msgid "{0} gọi {1} là gì?"
 msgstr "{0} gọi {1} là gì?"
 
-#. placeholder {0}: inlaws.length + linked.length
-#: src/pages/clan/Dashboard.tsx
-msgid "{0} họ"
-msgstr "{0} họ"
-
 #. placeholder {0}: Math.round(res.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
 msgid "{0} KB sau khi nén."
@@ -3406,10 +3401,6 @@ msgstr "Bạn không có quyền sửa bài này."
 msgid "Bạn không có quyền thực hiện thao tác này."
 msgstr "Bạn không có quyền thực hiện thao tác này."
 
-#: src/components/MyProfileCard.tsx
-msgid "Bạn là"
-msgstr "Bạn là"
-
 #: src/pages/clan/MyLineage.tsx
 msgid "Bạn là ai trong gia phả này?"
 msgstr "Bạn là ai trong gia phả này?"
@@ -4240,6 +4231,7 @@ msgstr "Cách chơi"
 msgid "Cách đề nghị"
 msgstr "Cách đề nghị"
 
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Cách duyệt"
 msgstr "Cách duyệt"
@@ -5223,6 +5215,10 @@ msgstr "Chỉ người điều hành làm được việc này."
 msgid "Chỉ người quản trị hoặc biên tập viên mới sửa được dòng thời gian."
 msgstr "Chỉ người quản trị hoặc biên tập viên mới sửa được dòng thời gian."
 
+#: src/pages/clan/Memories.tsx
+msgid "Chỉ người trong họ"
+msgstr "Chỉ người trong họ"
+
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
@@ -5553,7 +5549,6 @@ msgstr "Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ ni�
 msgid "Cho phép thông báo"
 msgstr "Cho phép thông báo"
 
-#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 msgid "Chờ quản trị xác nhận"
 msgstr "Chờ quản trị xác nhận"
@@ -6254,6 +6249,7 @@ msgid "Chúa"
 msgstr "Chúa"
 
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/Memories.tsx
 msgid "Chưa"
 msgstr "Chưa"
 
@@ -6687,10 +6683,6 @@ msgstr "Chưa đồng bộ lần nào"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Chưa đưa vào được"
 msgstr "Chưa đưa vào được"
-
-#: src/pages/clan/Memories.tsx
-msgid "Chưa đưa vào gia phả"
-msgstr "Chưa đưa vào gia phả"
 
 #: src/components/ApiTokenPanels.tsx
 msgid "chưa dùng"
@@ -7363,6 +7355,11 @@ msgstr "Còn sống hay đã mất"
 msgid "Còn sống nhưng quá cao tuổi"
 msgstr "Còn sống nhưng quá cao tuổi"
 
+#. placeholder {0}: missing.join(", ")
+#: src/components/MyProfileCard.tsx
+msgid "Còn thiếu {0}."
+msgstr "Còn thiếu {0}."
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Còn thiếu nhiều"
 msgstr "Còn thiếu nhiều"
@@ -7613,14 +7610,14 @@ msgstr "Cuộn xuống phần có các lựa chọn về viền ảnh và cách 
 msgid "Cuộn xuống phần soạn sổ bên dưới thông tin dòng họ."
 msgstr "Cuộn xuống phần soạn sổ bên dưới thông tin dòng họ."
 
+#: src/pages/clan/Memories.tsx
+msgid "Đã"
+msgstr "Đã"
+
 #. placeholder {0}: Math.floor(staleDays)
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đã {0} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN."
 msgstr "Đã {0} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN."
-
-#: src/pages/clan/Memories.tsx
-msgid "Đã / chưa đưa vào gia phả"
-msgstr "Đã / chưa đưa vào gia phả"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -7951,7 +7948,6 @@ msgid "Đã đưa hồ sơ của dòng họ lên Đại gia phả."
 msgstr "Đã đưa hồ sơ của dòng họ lên Đại gia phả."
 
 #: src/components/community/ApplyMemoryPanel.tsx
-#: src/pages/clan/Memories.tsx
 msgid "Đã đưa vào gia phả"
 msgstr "Đã đưa vào gia phả"
 
@@ -8741,10 +8737,13 @@ msgid "Đã từ chối đề xuất."
 msgstr "Đã từ chối đề xuất."
 
 #: src/pages/clan/Memories.tsx
+msgid "Đã và chưa"
+msgstr "Đã và chưa"
+
+#: src/pages/clan/Memories.tsx
 msgid "Đã vào gia phả"
 msgstr "Đã vào gia phả"
 
-#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 #: src/pages/clan/Members.tsx
 msgid "Đã xác nhận"
@@ -9963,6 +9962,7 @@ msgstr "Danh nhân"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/Clans.tsx
 #: src/pages/site/SiteEvents.tsx
 msgid "Danh sách"
@@ -11169,10 +11169,6 @@ msgid "Đóng góp về {personName}"
 msgstr "Đóng góp về {personName}"
 
 #: src/pages/clan/Memories.tsx
-msgid "Đóng góp về ai?"
-msgstr "Đóng góp về ai?"
-
-#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Đóng góp về một người"
 msgstr "Đóng góp về một người"
@@ -11503,7 +11499,6 @@ msgstr "Đưa vào đâu"
 
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/components/community/ApplyMemoryPanel.tsx
-#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Đưa vào gia phả"
 msgstr "Đưa vào gia phả"
@@ -13396,10 +13391,6 @@ msgstr "Hiện nhánh chưa nối"
 msgid "Hiện nơi sinh"
 msgstr "Hiện nơi sinh"
 
-#: src/pages/clan/Memories.tsx
-msgid "Hiện ở trang chia sẻ"
-msgstr "Hiện ở trang chia sẻ"
-
 #: src/components/ContributionDiffView.tsx
 msgid "Hiện tại"
 msgstr "Hiện tại"
@@ -13559,15 +13550,6 @@ msgstr "Hồ sơ"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Hồ sơ còn thiếu"
 msgstr "Hồ sơ còn thiếu"
-
-#. placeholder {0}: missing.join(", ")
-#: src/components/MyProfileCard.tsx
-msgid "Hồ sơ của bạn còn thiếu {0}. Bổ sung để người thân dễ nhận ra bạn; thông tin sẽ được quản trị duyệt trước khi hiện lên cây."
-msgstr "Hồ sơ của bạn còn thiếu {0}. Bổ sung để người thân dễ nhận ra bạn; thông tin sẽ được quản trị duyệt trước khi hiện lên cây."
-
-#: src/components/MyProfileCard.tsx
-msgid "Hồ sơ của bạn đã đủ ảnh và ngày sinh. Có gì thay đổi (em bé mới chào đời, đổi nơi ở…) bạn cứ cập nhật, quản trị sẽ duyệt."
-msgstr "Hồ sơ của bạn đã đủ ảnh và ngày sinh. Có gì thay đổi (em bé mới chào đời, đổi nơi ở…) bạn cứ cập nhật, quản trị sẽ duyệt."
 
 #: src/components/HomeCustomizeDrawer.tsx
 #: src/components/MyProfileCard.tsx
@@ -15814,10 +15796,6 @@ msgstr "Không xuất được PDF"
 msgid "Không xuất được SVG. Thử lại hoặc dùng chức năng In."
 msgstr "Không xuất được SVG. Thử lại hoặc dùng chức năng In."
 
-#: src/pages/clan/Memories.tsx
-msgid "Không, chỉ người trong họ"
-msgstr "Không, chỉ người trong họ"
-
 #: src/lib/queries/historical.ts
 msgid "Khớp nhiều nguồn"
 msgstr "Khớp nhiều nguồn"
@@ -16396,7 +16374,6 @@ msgstr "Liên kết thông gia"
 
 #. placeholder {0}: inlaws.length + linked.length
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Liên kết với {0} dòng họ"
 msgstr "Liên kết với {0} dòng họ"
 
@@ -16467,6 +16444,7 @@ msgstr "Link có thể đã hết hạn hoặc bị thu hồi. Hãy xin người
 msgid "Link cũ ngừng hoạt động; bạn cần đăng ký lại lịch bằng link mới."
 msgstr "Link cũ ngừng hoạt động; bạn cần đăng ký lại lịch bằng link mới."
 
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Link đã gửi"
 msgstr "Link đã gửi"
@@ -16547,6 +16525,7 @@ msgstr "Lô – hàng – số"
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Loại"
 msgstr "Loại"
@@ -18079,6 +18058,10 @@ msgstr "Mọi mức độ"
 msgid "Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp dụng cho tài khoản này, không phụ thuộc dòng họ nào."
 msgstr "Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp dụng cho tài khoản này, không phụ thuộc dòng họ nào."
 
+#: src/pages/clan/Memories.tsx
+msgid "Mọi người"
+msgstr "Mọi người"
+
 #: src/pages/clan/QrExport.tsx
 msgid "Mỗi người 1 thẻ A6 — 4 thẻ / trang A4. In ra cắt theo đường viền."
 msgstr "Mỗi người 1 thẻ A6 — 4 thẻ / trang A4. In ra cắt theo đường viền."
@@ -18086,10 +18069,6 @@ msgstr "Mỗi người 1 thẻ A6 — 4 thẻ / trang A4. In ra cắt theo đư�
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú."
 msgstr "Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú."
-
-#: src/pages/clan/Memories.tsx
-msgid "Mọi người đóng góp"
-msgstr "Mọi người đóng góp"
 
 #: src/pages/admin/Config.tsx
 msgid "mọi người dùng"
@@ -19469,10 +19448,6 @@ msgstr "Người được đề nghị nối:"
 msgid "Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động."
 msgstr "Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động."
 
-#: src/pages/clan/Memories.tsx
-msgid "Người được nhắc"
-msgstr "Người được nhắc"
-
 #: src/pages/clan/HonorBook.tsx
 msgid "Người được vinh danh"
 msgstr "Người được vinh danh"
@@ -19492,6 +19467,10 @@ msgstr "người gốc"
 #: src/components/tree/TreeGuide.tsx
 msgid "Người gốc"
 msgstr "Người gốc"
+
+#: src/pages/clan/Memories.tsx
+msgid "Người góp"
+msgstr "Người góp"
 
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -25965,6 +25944,10 @@ msgstr "Trang 'Việc cần làm' tự dò chỗ thiếu năm sinh / cha mẹ �
 msgid "Trang {page} / {totalPages}"
 msgstr "Trang {page} / {totalPages}"
 
+#: src/pages/clan/Memories.tsx
+msgid "Trang chia sẻ"
+msgstr "Trang chia sẻ"
+
 #: src/components/PublicSharingCard.tsx
 msgid "Trang chia sẻ & người xem công khai"
 msgstr "Trang chia sẻ & người xem công khai"
@@ -26221,6 +26204,7 @@ msgstr "Trang tạm nghỉ để nâng cấp"
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Contributions.tsx
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -27001,6 +26985,11 @@ msgstr "Vàng"
 msgid "Vàng đồng"
 msgstr "Vàng đồng"
 
+#: src/pages/clan/Memories.tsx
+#: src/pages/clan/Memories.tsx
+msgid "Vào gia phả"
+msgstr "Vào gia phả"
+
 #: src/lib/pageGuide/clan.ts
 msgid "Vào một phòng xem ảnh"
 msgstr "Vào một phòng xem ảnh"
@@ -27384,6 +27373,10 @@ msgstr "Về {0}"
 #: src/components/community/ContributeLinkPanel.tsx
 msgid "Về {personName}"
 msgstr "Về {personName}"
+
+#: src/pages/clan/Memories.tsx
+msgid "Về ai?"
+msgstr "Về ai?"
 
 #: src/pages/site/SitePost.tsx
 msgid "Về Bảng tin"
@@ -28224,6 +28217,7 @@ msgstr "Xem hình nền"
 
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/clan/Memories.tsx
 msgid "Xem hồ sơ"
 msgstr "Xem hồ sơ"
 
@@ -28836,6 +28830,7 @@ msgstr "Xoá khỏi canvas"
 msgid "Xoá khung"
 msgstr "Xoá khung"
 
+#: src/components/FilterableSelect.tsx
 #: src/components/FilterableSelect.tsx
 #: src/components/ui/select.tsx
 msgid "Xoá lựa chọn"

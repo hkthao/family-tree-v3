@@ -93,9 +93,10 @@ describe("RichSelect", () => {
     render(<RichSelect ariaLabel="Sắp xếp" value="Tên" options={options} onChange={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Sắp xếp" }));
     const popup = screen.getByRole("listbox").closest<HTMLElement>("[data-rich-select-popup]");
-    expect(popup?.style.left).toBe("162px");
+    expect(popup?.style.left).toBe("12px");
     expect(popup?.style.top).toBe("28px");
-    expect(popup?.style.width).toBe("150px");
+    // Ô hẹp 150px vẫn mở danh sách rộng 300px (đọc đủ tên), không vượt vùng nhìn.
+    expect(popup?.style.width).toBe("300px");
     expect(popup?.style.maxHeight).toBe("274px");
   });
 });
@@ -140,8 +141,8 @@ it("renders shared filter panels as desktop popovers without reset controls", ()
   fireEvent.click(screen.getByRole("button", { name: "Bộ lọc & tuỳ chọn" }));
   const layer = document.querySelector<HTMLElement>('[data-filter-presentation="popover"]');
   expect(layer).not.toBeNull();
-  expect(screen.getByRole("dialog")).toHaveClass("lg:w-[320px]", "lg:rounded-2xl");
-  expect(screen.getByRole("button", { name: "Đóng" })).toHaveClass("lg:hidden");
+  expect(screen.getByRole("dialog")).toHaveClass("lg:w-[400px]", "lg:rounded-2xl");
+  expect(screen.getByRole("button", { name: "Đóng" })).not.toHaveClass("lg:hidden");
   expect(screen.queryByRole("button", { name: "Đặt lại" })).toBeNull();
   fireEvent.click(layer!.firstElementChild!);
   expect(screen.queryByRole("dialog")).toBeNull();

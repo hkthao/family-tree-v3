@@ -51,7 +51,7 @@ export function PersonSelect({
       filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
       filterLabel={filterLabel ?? t`Tìm người`}
       // Cùng dáng với thanh tìm kiếm chung (SearchInput).
-      className={cn("h-11 rounded-full border-0 bg-card text-base dark:bg-card", slots >= 2 ? "pr-[6.25rem]" : "pr-12", className)}
+      className={cn("h-11 rounded-full border-0 bg-card text-base dark:bg-card", slots >= 2 ? (placeholder !== undefined && value ? "pr-[10.5rem]" : "pr-[6.25rem]") : slots === 1 && placeholder !== undefined && value ? "pr-[7.5rem]" : "pr-12", className)}
       rightSlot={rightSlot}
     />
   );

@@ -330,11 +330,7 @@ export default function Dashboard() {
         icon={<IconLink />}
         title={t`Liên kết dòng họ`}
         description={t`Liên kết với ${inlaws.length + linked.length} dòng họ`}
-        rowSummary={t`${inlaws.length + linked.length} họ`}
       >
-        <p className="mb-2 text-sm text-muted-foreground">
-          {t`Liên kết với ${inlaws.length + linked.length} dòng họ`}
-        </p>
         <LinkedClanChips
           items={[
             ...inlaws.map((c) => ({ key: `inlaw-${c.clan_id}`, id: c.clan_id, label: t`Thông gia`, name: c.clan_name })),
@@ -462,7 +458,18 @@ export default function Dashboard() {
           </TrackedCard>
         )}
       </div>
-      {/* Sau đó tới Tư liệu dòng họ, Thao tác nhanh; các thẻ còn lại xếp bên dưới. */}
+      {/* Thao tác nhanh đứng trước Tư liệu dòng họ. */}
+      {treeReady && showQuick && (
+        <TrackedCard card="quick">
+          <QuickActionsCard
+            clan={clan}
+            canEdit={canEdit}
+            isMember={isMember}
+            onCustomize={() => setCustomizeOpen(true)}
+          />
+        </TrackedCard>
+      )}
+      {/* Sau đó tới Tư liệu dòng họ; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
         <OverviewGroup title={t`Tư liệu dòng họ`} split>
           {/* Máy tính: hai cột độc lập để mục đang mở không chiếm cả hàng; điện thoại: một cột. */}
@@ -548,11 +555,7 @@ export default function Dashboard() {
                 </TrackedCard>
               );
             })()}
-          {/* Điện thoại gộp một cột: bản đồ đứng trước dòng thời gian cả trên màn hình lẫn thứ tự Tab. */}
           {!desktop && mapCard}
-          {isMember && show("timeline") && (
-            <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
-          )}
           </div>
           <div className="overview-col">
           {desktop && mapCard}
@@ -565,15 +568,9 @@ export default function Dashboard() {
           </div>
         </OverviewGroup>
       )}
-      {treeReady && showQuick && (
-        <TrackedCard card="quick">
-          <QuickActionsCard
-            clan={clan}
-            canEdit={canEdit}
-            isMember={isMember}
-            onCustomize={() => setCustomizeOpen(true)}
-          />
-        </TrackedCard>
+      {/* Dòng thời gian là thẻ riêng, trọn một hàng: poster ngang cần bề rộng. */}
+      {tree && tree.persons.length > 0 && isMember && show("timeline") && (
+        <TrackedCard card="timeline"><TimelineOverviewCard clanId={clan.id} /></TrackedCard>
       )}
       {showWelcome && !loadingTree && (
         <section
@@ -805,7 +802,7 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
 
 // Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
-  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-soft lg:h-[38px] lg:min-h-0 lg:flex-row lg:gap-2 lg:rounded-full lg:px-3.5 lg:py-0 lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
+  "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-soft lg:h-11 lg:min-h-0 lg:flex-row lg:gap-2 lg:rounded-full lg:px-3.5 lg:py-0 lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
 
 /** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
 const LINKED_CLANS_SHOWN = 2;

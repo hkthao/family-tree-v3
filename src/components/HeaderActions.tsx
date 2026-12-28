@@ -33,7 +33,10 @@ import { forceRefreshAll } from "@/lib/queryClient";
  *    phần còn lại, như các app điện thoại.
  */
 export function HeaderActions() {
-  const wide = useMediaQuery(DESKTOP_QUERY);
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  // Máy tính hẹp (menu trái + cột phụ cùng mở) thì thanh không đủ chỗ cho tên dòng họ: gom Ngôn ngữ, Sáng/Tối vào menu ⋮.
+  const roomy = useMediaQuery("(min-width: 1280px)");
+  const wide = desktop && roomy;
   const [qrOpen, setQrOpen] = useState(false);
   // Gắn ở đây (luôn mounted) chứ không trong menu: sự kiện beforeinstallprompt chỉ phát một lần lúc tải trang.
   const install = useInstallApp();

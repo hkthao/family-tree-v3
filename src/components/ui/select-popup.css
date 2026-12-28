@@ -29,6 +29,8 @@
   margin: 0 8px 8px;
   border-radius: 14px;
 }
+/* Không có ô tìm phía trên: chừa lề trên bằng lề dưới, dòng đầu không dính mép khung. */
+.select-popup-list:first-child { margin-top: 8px; }
 .select-popup, .select-popup-list, .select-popup-option {
   --select-row-height: 44px;
   --select-font-size: 17px;

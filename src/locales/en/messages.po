@@ -716,11 +716,6 @@ msgstr "{0}h"
 msgid "{0} gọi {1} là gì?"
 msgstr ""
 
-#. placeholder {0}: inlaws.length + linked.length
-#: src/pages/clan/Dashboard.tsx
-msgid "{0} họ"
-msgstr "{0} clans"
-
 #. placeholder {0}: Math.round(res.bytes / 1024)
 #: src/components/PhotoUploadField.tsx
 msgid "{0} KB sau khi nén."
@@ -3406,10 +3401,6 @@ msgstr "You don't have permission to edit this post."
 msgid "Bạn không có quyền thực hiện thao tác này."
 msgstr "You don't have permission to do this."
 
-#: src/components/MyProfileCard.tsx
-msgid "Bạn là"
-msgstr "You are"
-
 #: src/pages/clan/MyLineage.tsx
 msgid "Bạn là ai trong gia phả này?"
 msgstr "Who are you in this family tree?"
@@ -4240,6 +4231,7 @@ msgstr ""
 msgid "Cách đề nghị"
 msgstr "How to request"
 
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Cách duyệt"
 msgstr "Review mode"
@@ -5223,6 +5215,10 @@ msgstr "Only moderators can do this."
 msgid "Chỉ người quản trị hoặc biên tập viên mới sửa được dòng thời gian."
 msgstr "Only admins or editors can change the timeline."
 
+#: src/pages/clan/Memories.tsx
+msgid "Chỉ người trong họ"
+msgstr "Family members only"
+
 #: src/components/CalendarDateInput.tsx
 #: src/components/PersonFormFields.tsx
 #: src/components/PersonFormFields.tsx
@@ -5553,7 +5549,6 @@ msgstr "Allow using this contribution when writing family biographies / memory v
 msgid "Cho phép thông báo"
 msgstr "Allow notifications"
 
-#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 msgid "Chờ quản trị xác nhận"
 msgstr "Waiting for admin confirmation"
@@ -6254,6 +6249,7 @@ msgid "Chúa"
 msgstr "Lord (Chúa)"
 
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/Memories.tsx
 msgid "Chưa"
 msgstr "Not yet"
 
@@ -6687,10 +6683,6 @@ msgstr "Never synced"
 #: src/components/community/ApplyMemoryPanel.tsx
 msgid "Chưa đưa vào được"
 msgstr "Couldn't add it"
-
-#: src/pages/clan/Memories.tsx
-msgid "Chưa đưa vào gia phả"
-msgstr "Not yet in the family tree"
 
 #: src/components/ApiTokenPanels.tsx
 msgid "chưa dùng"
@@ -7363,6 +7355,11 @@ msgstr "Living or deceased"
 msgid "Còn sống nhưng quá cao tuổi"
 msgstr ""
 
+#. placeholder {0}: missing.join(", ")
+#: src/components/MyProfileCard.tsx
+msgid "Còn thiếu {0}."
+msgstr "Still missing: {0}."
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Còn thiếu nhiều"
 msgstr "Much still missing"
@@ -7613,14 +7610,14 @@ msgstr ""
 msgid "Cuộn xuống phần soạn sổ bên dưới thông tin dòng họ."
 msgstr ""
 
+#: src/pages/clan/Memories.tsx
+msgid "Đã"
+msgstr "Yes"
+
 #. placeholder {0}: Math.floor(staleDays)
 #: src/pages/admin/PodcastPage.tsx
 msgid "Đã {0} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN."
 msgstr "It has been {0} days without any episode syncing. The Facebook token may have expired — check the FB_PAGE_TOKEN variable."
-
-#: src/pages/clan/Memories.tsx
-msgid "Đã / chưa đưa vào gia phả"
-msgstr "In / not in the family tree"
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/BoardPostDetail.tsx
@@ -7951,7 +7948,6 @@ msgid "Đã đưa hồ sơ của dòng họ lên Đại gia phả."
 msgstr "This clan has contributed profiles to the National Family Tree."
 
 #: src/components/community/ApplyMemoryPanel.tsx
-#: src/pages/clan/Memories.tsx
 msgid "Đã đưa vào gia phả"
 msgstr "Added to the family tree"
 
@@ -8741,10 +8737,13 @@ msgid "Đã từ chối đề xuất."
 msgstr "Proposal declined."
 
 #: src/pages/clan/Memories.tsx
+msgid "Đã và chưa"
+msgstr "All"
+
+#: src/pages/clan/Memories.tsx
 msgid "Đã vào gia phả"
 msgstr "In family tree"
 
-#: src/components/MyProfileCard.tsx
 #: src/components/MyProfileCard.tsx
 #: src/pages/clan/Members.tsx
 msgid "Đã xác nhận"
@@ -9963,6 +9962,7 @@ msgstr "Notable person"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/Clans.tsx
 #: src/pages/site/SiteEvents.tsx
 msgid "Danh sách"
@@ -11169,10 +11169,6 @@ msgid "Đóng góp về {personName}"
 msgstr "Contributions about {personName}"
 
 #: src/pages/clan/Memories.tsx
-msgid "Đóng góp về ai?"
-msgstr "Contribute about whom?"
-
-#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Đóng góp về một người"
 msgstr "Contribute about a person"
@@ -11503,7 +11499,6 @@ msgstr "Add to where"
 
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/components/community/ApplyMemoryPanel.tsx
-#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Đưa vào gia phả"
 msgstr "Add to family tree"
@@ -13396,10 +13391,6 @@ msgstr "Show unlinked branches"
 msgid "Hiện nơi sinh"
 msgstr "Show birthplaces"
 
-#: src/pages/clan/Memories.tsx
-msgid "Hiện ở trang chia sẻ"
-msgstr "Shown on the shared page"
-
 #: src/components/ContributionDiffView.tsx
 msgid "Hiện tại"
 msgstr "Current"
@@ -13559,15 +13550,6 @@ msgstr "Profile"
 #: src/components/community/InviteCardDialog.tsx
 msgid "Hồ sơ còn thiếu"
 msgstr "Missing profile details"
-
-#. placeholder {0}: missing.join(", ")
-#: src/components/MyProfileCard.tsx
-msgid "Hồ sơ của bạn còn thiếu {0}. Bổ sung để người thân dễ nhận ra bạn; thông tin sẽ được quản trị duyệt trước khi hiện lên cây."
-msgstr "Your profile is still missing {0}. Add it so relatives can recognize you; the information will be reviewed by an admin before it appears on the tree."
-
-#: src/components/MyProfileCard.tsx
-msgid "Hồ sơ của bạn đã đủ ảnh và ngày sinh. Có gì thay đổi (em bé mới chào đời, đổi nơi ở…) bạn cứ cập nhật, quản trị sẽ duyệt."
-msgstr "Your profile already has a photo and a birth date. If anything changes (a new baby, a new home…), just update it and an admin will review."
 
 #: src/components/HomeCustomizeDrawer.tsx
 #: src/components/MyProfileCard.tsx
@@ -15814,10 +15796,6 @@ msgstr "Could not export the PDF"
 msgid "Không xuất được SVG. Thử lại hoặc dùng chức năng In."
 msgstr "Could not export the SVG. Try again or use Print."
 
-#: src/pages/clan/Memories.tsx
-msgid "Không, chỉ người trong họ"
-msgstr "No, clan members only"
-
 #: src/lib/queries/historical.ts
 msgid "Khớp nhiều nguồn"
 msgstr "Matches several sources"
@@ -16396,7 +16374,6 @@ msgstr "In-law link"
 
 #. placeholder {0}: inlaws.length + linked.length
 #: src/pages/clan/Dashboard.tsx
-#: src/pages/clan/Dashboard.tsx
 msgid "Liên kết với {0} dòng họ"
 msgstr "Linked with {0} clans"
 
@@ -16467,6 +16444,7 @@ msgstr "The link may have expired or been revoked. Ask someone in the clan to se
 msgid "Link cũ ngừng hoạt động; bạn cần đăng ký lại lịch bằng link mới."
 msgstr "The old link stops working; you'll need to subscribe to the calendar again with the new link."
 
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Link đã gửi"
 msgstr "Sent links"
@@ -16547,6 +16525,7 @@ msgstr "Plot – row – number"
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/HonorBook.tsx
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Loại"
 msgstr "Type"
@@ -18079,6 +18058,10 @@ msgstr "All levels"
 msgid "Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp dụng cho tài khoản này, không phụ thuộc dòng họ nào."
 msgstr "On the 1st and 15th of each lunar month, the app emails an incense-burning reminder. Applies to this account, regardless of any clan."
 
+#: src/pages/clan/Memories.tsx
+msgid "Mọi người"
+msgstr "Everyone"
+
 #: src/pages/clan/QrExport.tsx
 msgid "Mỗi người 1 thẻ A6 — 4 thẻ / trang A4. In ra cắt theo đường viền."
 msgstr "One A6 card per person — 4 cards per A4 page. Print and cut along the border."
@@ -18086,10 +18069,6 @@ msgstr "One A6 card per person — 4 cards per A4 page. Print and cut along the 
 #: src/features/community-tree/ReportPanel.tsx
 msgid "Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú."
 msgstr "You can report each item once. If you disagree with information, include a source that explains the correction."
-
-#: src/pages/clan/Memories.tsx
-msgid "Mọi người đóng góp"
-msgstr "All contributors"
 
 #: src/pages/admin/Config.tsx
 msgid "mọi người dùng"
@@ -19469,10 +19448,6 @@ msgstr "The person proposed for the connection:"
 msgid "Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động."
 msgstr "The invited person must already have an account (registered with that email). There is no automatic invitation email yet."
 
-#: src/pages/clan/Memories.tsx
-msgid "Người được nhắc"
-msgstr "Person mentioned"
-
 #: src/pages/clan/HonorBook.tsx
 msgid "Người được vinh danh"
 msgstr "Honoree"
@@ -19492,6 +19467,10 @@ msgstr "the original person"
 #: src/components/tree/TreeGuide.tsx
 msgid "Người gốc"
 msgstr ""
+
+#: src/pages/clan/Memories.tsx
+msgid "Người góp"
+msgstr "Contributor"
 
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/TetCardEditor.tsx
@@ -25965,6 +25944,10 @@ msgstr "The 'To-do' page automatically finds missing birth years / parents — t
 msgid "Trang {page} / {totalPages}"
 msgstr "Page {page} of {totalPages}"
 
+#: src/pages/clan/Memories.tsx
+msgid "Trang chia sẻ"
+msgstr "Share page"
+
 #: src/components/PublicSharingCard.tsx
 msgid "Trang chia sẻ & người xem công khai"
 msgstr "Share page & public viewers"
@@ -26221,6 +26204,7 @@ msgstr "Down for an upgrade"
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Contributions.tsx
+#: src/pages/clan/Memories.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -27001,6 +26985,11 @@ msgstr "Gold"
 msgid "Vàng đồng"
 msgstr "Bronze gold"
 
+#: src/pages/clan/Memories.tsx
+#: src/pages/clan/Memories.tsx
+msgid "Vào gia phả"
+msgstr "Added to tree"
+
 #: src/lib/pageGuide/clan.ts
 msgid "Vào một phòng xem ảnh"
 msgstr ""
@@ -27384,6 +27373,10 @@ msgstr "About {0}"
 #: src/components/community/ContributeLinkPanel.tsx
 msgid "Về {personName}"
 msgstr "About {personName}"
+
+#: src/pages/clan/Memories.tsx
+msgid "Về ai?"
+msgstr "About whom?"
 
 #: src/pages/site/SitePost.tsx
 msgid "Về Bảng tin"
@@ -28224,6 +28217,7 @@ msgstr ""
 
 #: src/components/share/ShareTree.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
+#: src/pages/clan/Memories.tsx
 msgid "Xem hồ sơ"
 msgstr "View profile"
 
@@ -28836,6 +28830,7 @@ msgstr "Remove from the canvas"
 msgid "Xoá khung"
 msgstr "Delete box"
 
+#: src/components/FilterableSelect.tsx
 #: src/components/FilterableSelect.tsx
 #: src/components/ui/select.tsx
 msgid "Xoá lựa chọn"

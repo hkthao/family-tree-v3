@@ -6,9 +6,10 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { InviteCardDialog, type InviteContext } from "@/components/community/InviteCardDialog";
 import type { InviteVariant } from "@/components/community/InviteCard";
-import { IconCamera, IconCopy, IconLink, IconSend, IconShare2, IconUser } from "@/components/icons";
+import { IconCamera, IconCopy, IconLink, IconSend, IconShare2, IconUser, IconX, IconPlus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -140,15 +141,16 @@ export function ContributeLinkPanel({
               placeholder={t`Bác Ba, cô Hoa, nhóm Zalo họ…`}
             />
           </div>
-          <FormActions>
+          <DrawerFormActions>
             <Button type="button" variant="outline" onClick={close}>
+              <IconX className="mr-1.5 h-4 w-4" />
               {t`Huỷ`}
             </Button>
             <Button type="submit" disabled={create.isPending}>
-              <IconLink className="mr-1.5 h-4 w-4" />
+              <IconPlus className="mr-1.5 h-4 w-4" />
               {create.isPending ? t`Đang tạo…` : t`Tạo link mời`}
             </Button>
-          </FormActions>
+          </DrawerFormActions>
         </form>
       ) : (
         <div className="space-y-4">

@@ -1,9 +1,9 @@
 .clan-overview {
   display: grid;
+  /* Cột co được: một dòng dài bên trong không được kéo cột rộng hơn khung (chui xuống dưới cột phụ). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   min-width: 0;
-  max-width: 1120px;
-  margin-inline: auto;
   --overview-row-size: 17px;
   overflow-wrap: anywhere;
 }
@@ -235,8 +235,9 @@ main.container.app-frame:has(> .clan-overview) {
 }
 
 @media (min-width: 1024px) {
-  .overview-split { flex-direction: row; align-items: stretch; }
-  .overview-col { display: block; flex: 1 1 0; min-width: 0; }
+  /* Hai cột chỉ khi mỗi cột đủ 22rem; hẹp hơn thì xuống một cột, số liệu không bị ép. */
+  .overview-split { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .overview-col { display: block; flex: 1 1 22rem; min-width: 0; }
   .overview-col:not(:has(> :not(:empty))) { display: none; }
   .overview-col + .overview-col:not(:first-child) { border-inline-start: 0.5px solid var(--ke); }
   .overview-col > [data-home-card]::before { right: 14px !important; }

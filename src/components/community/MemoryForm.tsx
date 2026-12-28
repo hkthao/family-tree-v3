@@ -11,13 +11,14 @@ import {
   IconMapPin,
   IconLink,
   IconPencil,
-  IconSend,
   IconUser,
   IconUsers,
+  IconX,
+  IconCheck,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { FormActions } from "@/components/ui/form-actions";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -765,21 +766,22 @@ export function MemoryForm(props: Props) {
       )}
 
       {isGuest && <CaptchaNotice />}
-      <FormActions>
+      <DrawerFormActions>
         {props.onCancel && (
           <Button type="button" variant="outline" onClick={props.onCancel}>
+            <IconX className="mr-1.5 h-4 w-4" />
             {t`Huỷ`}
           </Button>
         )}
         <Button type="submit" disabled={mutation.isPending}>
-          <IconSend className="mr-1.5 h-4 w-4" />
+          <IconCheck className="mr-1.5 h-4 w-4" />
           {mutation.isPending
             ? t`Đang gửi…`
             : answerMode
               ? t`Gửi câu trả lời`
               : t`Gửi đóng góp`}
         </Button>
-      </FormActions>
+      </DrawerFormActions>
     </form>
   );
 }

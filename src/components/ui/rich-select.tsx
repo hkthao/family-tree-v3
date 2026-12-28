@@ -122,7 +122,7 @@ export function RichSelect<T extends string>({
       const viewportWidth = viewport?.width ?? document.documentElement.clientWidth;
       const viewportHeight = viewport?.height ?? window.innerHeight;
       const bounds = anchor.getBoundingClientRect();
-      const width = Math.max(0, Math.min(Math.max(bounds.width, 128), viewportWidth - 2 * gap));
+      const width = Math.max(0, Math.min(Math.max(bounds.width, 300), viewportWidth - 2 * gap));
       const left = Math.max(offsetX + gap, Math.min(bounds.left, offsetX + viewportWidth - gap - width));
       const topEdge = offsetY + gap;
       const bottomEdge = offsetY + viewportHeight - gap;
@@ -261,7 +261,7 @@ export function RichSelect<T extends string>({
             }
           }
         }}
-        className={variant === "row" ? cn("flex min-h-7 items-center gap-2 text-[17px]", className) : cn(
+        className={variant === "row" ? cn("flex min-h-7 w-full min-w-0 items-center gap-2 text-left text-[17px]", className) : cn(
           "flex min-w-0 items-center text-base font-normal text-muted-foreground",
           label && !hint
             ? "min-h-[46px] flex-[1_1_6rem] gap-[6px] lg:min-h-[42px] text-right focus:outline-none disabled:opacity-50"
@@ -277,7 +277,10 @@ export function RichSelect<T extends string>({
         {icon && variant !== "row" && (!label || hint) && (
           <FieldIcon className="text-primary">{icon}</FieldIcon>
         )}
-        {current && <span id={`${id}-value`} className="flex min-w-0 flex-1 items-center gap-2">{current.leading?.(32)}<span className="min-w-0 flex-1 truncate text-base">{current.label}</span></span>}
+        {current && <span id={`${id}-value`} className="flex min-w-0 flex-1 items-center gap-2">{current.leading?.(32)}{variant === "row" && current.leading
+          // Ô chọn người: hiện đủ tên (xuống dòng nếu cần) và năm sinh bên dưới.
+          ? <span className="min-w-0 flex-1 py-0.5"><span className="block break-words text-base leading-snug">{current.label}</span>{current.description && <span className="block text-sm text-muted-foreground">{current.description}</span>}</span>
+          : <span className="min-w-0 flex-1 truncate text-base">{current.label}</span>}</span>}
         <SelectChevron className="ml-auto" />
       </button>
   );

@@ -169,7 +169,7 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[320px] lg:rounded-2xl", presentation === "dialog" &&
+        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[400px] lg:rounded-2xl", presentation === "dialog" &&
           "lg:left-1/2 lg:right-auto lg:top-1/2 lg:bottom-auto lg:max-h-[calc(100%-48px)] lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2")}
         style={{
           "--filter-top": "72px",
@@ -190,7 +190,6 @@ export function FilterDrawer({
             // Điện thoại có nút Xong ở chân thì chỉ giữ X cho bàn phím và trình đọc màn hình; chân riêng hoặc không có chân thì X vẫn hiện.
             className={cn(
               "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-soft sm:relative sm:size-8 sm:before:absolute sm:before:-inset-1.5 sm:before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring",
-              presentation === "popover" && "lg:hidden",
               !noFooter && !footer && "max-lg:sr-only max-lg:focus:not-sr-only max-lg:focus:grid max-lg:focus:size-11",
             )}
           >
