@@ -99,7 +99,8 @@ export function FilterableSelect({
   const listId = useId();
 
   const all = useMemo<FilterableOption[]>(
-    () => (required ? options : [{ value: "", label: emptyLabel }, ...options]),
+    // Nơi gọi đã tự đưa dòng rỗng vào danh sách thì không thêm dòng nữa.
+    () => (required || options.some((o) => o.value === "") ? options : [{ value: "", label: emptyLabel }, ...options]),
     [options, emptyLabel, required],
   );
   const inDialog = withinDialog || !!triggerRef.current?.closest('[role="dialog"], dialog, [role="alertdialog"]');
