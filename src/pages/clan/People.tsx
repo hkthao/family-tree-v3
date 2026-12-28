@@ -525,7 +525,6 @@ function PeopleList({
       >
         {() => (
           <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold">{t`Cách xem`}</p>
             <ViewModeSelect
               value={viewMode}
               onChange={setViewMode}

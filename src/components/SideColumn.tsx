@@ -2,12 +2,12 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
 
+import { SIDE_COLUMN_CARD, SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_ROW } from "@/components/sideColumnStyles";
+import { sideTabsSlot } from "@/lib/sideTabsSlot";
+
 const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-[31] flex w-[var(--home-side-w)] before:!hidden";
 
-export const SIDE_COLUMN_CARD = "overflow-hidden rounded-2xl bg-card";
-export const SIDE_COLUMN_DIVIDERS =
-  "apple-lines [&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:right-3.5 [&>*+*]:before:top-0 [&>*+*]:before:border-t-[0.5px] [&>*+*]:before:border-[color:var(--ke)] [&>*+*]:before:content-['']";
-export const SIDE_COLUMN_ROW = "flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+export { SIDE_COLUMN_CARD, SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_ROW };
 
 export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
   title: ReactNode;
@@ -99,6 +99,8 @@ export function SideColumn({
     >
       {/* Cùng dáng thẻ menu trái (280px, cách mép 8px) để hai bên cân nhau. */}
       <div data-side-card className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_4px_20px_rgba(0,0,0,.14)]">
+        {/* Tab của trang nằm ở đây khi cột đang mở; thu gọn cột thì trang hiện lại hàng tab ngang. */}
+        <div ref={sideTabsSlot.set} data-side-tabs className="mx-3 mt-3 shrink-0 empty:hidden" />
         <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
           <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
           <button

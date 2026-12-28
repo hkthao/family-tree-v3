@@ -6,13 +6,17 @@ import {
   useMemo,
   useRef,
   useState,
+  useContext,
   type ReactNode,
   type KeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
 
 import { IconChevronDown } from "@/components/icons";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FilterFormContext } from "@/components/form/FilterFormContext";
 import { ClearButton } from "@/components/ui/clear-button";
+import { shortFilterLabel } from "@/components/ui/select";
 import { SelectPopup, SelectPopupEmpty, SelectPopupFilter, SelectPopupOption } from "@/components/ui/select-popup";
 import { cn } from "@/lib/utils";
 import { unaccent } from "@/lib/unaccent";
@@ -48,6 +52,8 @@ export function FilterableSelect({
   required = false,
   withinDialog = false,
   onQueryChange,
+  variant,
+  label,
   "aria-label": ariaLabel,
 }: {
   id?: string;
@@ -74,8 +80,14 @@ export function FilterableSelect({
   withinDialog?: boolean;
   /** Có thì danh sách được lọc ở nơi khác (tìm phía máy chủ): báo chữ đang gõ, không tự lọc. */
   onQueryChange?: (query: string) => void;
+  /** Flat labeled row for a FormSection. */
+  variant?: "row";
+  label?: string;
   "aria-label"?: string;
 }) {
+  const inFilterForm = useContext(FilterFormContext);
+  variant = variant ?? (inFilterForm ? "row" : undefined);
+  label = label ?? (variant === "row" ? shortFilterLabel(ariaLabel) : undefined);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -247,8 +259,8 @@ export function FilterableSelect({
     autoComplete: "off",
   };
 
-  return (
-    <div className="relative w-full">
+  const control = (
+    <div className="relative w-full min-w-0">
       <button
         ref={triggerRef}
         id={id}
@@ -258,10 +270,10 @@ export function FilterableSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        aria-label={ariaLabel}
+        aria-label={variant === "row" ? undefined : ariaLabel}
         onClick={() => (open ? close() : setOpen(true))}
         className={cn(
-          "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          cn("flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", variant === "row" && "h-11 border-0 bg-transparent px-0 text-[16px] shadow-none hover:bg-transparent focus-visible:ring-0"),
           required || value === "" ? "pr-9" : "pr-[5.5rem]",
           icon && "pl-10",
           open && openClassName,
@@ -272,7 +284,7 @@ export function FilterableSelect({
           {current ? [current.label, displayDescription && current.description].filter(Boolean).join(" · ") : placeholder ?? emptyLabel}
         </span>
       </button>
-      {icon && (
+      {icon && variant !== "row" && (
         <span
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground [&>svg]:h-4 [&>svg]:w-4"
           aria-hidden="true"
@@ -361,4 +373,5 @@ export function FilterableSelect({
         )}
     </div>
   );
+  return variant === "row" ? <FieldRow id={id ?? listId} label={label ?? ariaLabel} icon={icon} disabled={disabled}>{control}</FieldRow> : control;
 }

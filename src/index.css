@@ -1069,3 +1069,6 @@ div[data-color-mode] .w-md-editor {
 }
 html.selection-bar-active .bottom-tab-navigation { display: none; }
 html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
+
+/* Cột phụ đã có tab của trang thì không lặp lại danh sách mục trong phần hướng dẫn. */
+[data-side-card]:has([data-side-tabs]:not(:empty)) [data-guide-sections] { display: none; }

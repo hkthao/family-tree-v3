@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
+import { FilterFormContext } from "@/components/form/FilterFormContext";
 import { IconSliders } from "@/components/icons";
 
 import { t } from "@lingui/core/macro";
@@ -86,9 +87,14 @@ export function CollapsibleFilters({
         title={title}
         presentation="popover"
       >
-        {typeof children === "function"
-          ? children(() => setOpen(false))
-          : children}
+        <FilterFormContext.Provider value>
+          {/* `.filter-form`: mỗi cụm hàng liền nhau là một nhóm, dòng chữ đậm đứng trước là tiêu đề nhóm (form.css). */}
+          <div className="filter-form">
+            {typeof children === "function"
+              ? children(() => setOpen(false))
+              : children}
+          </div>
+        </FilterFormContext.Provider>
       </FilterDrawer>
     </>
   );

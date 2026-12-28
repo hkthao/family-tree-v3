@@ -4,12 +4,22 @@ import * as React from "react";
 import { FieldIcon, SelectChevron } from "@/components/ui/field-decoration";
 import { fieldInteraction, fieldSurface, selectRow, selectRowLabel, splitFieldClasses } from "@/components/ui/field-layout";
 import { Label } from "@/components/ui/label";
+import { FilterFormContext } from "@/components/form/FilterFormContext";
+import { SelectRow } from "@/components/form/SelectRow";
 import { cn } from "@/lib/utils";
 import { t } from "@lingui/core/macro";
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   /** Icon trong ô, sát mép trái. Xem docs/design-language.md. */
   icon?: React.ReactNode;
+  /** Nhãn ngắn hiển thị trong hàng; aria-label vẫn giữ tên truy cập đầy đủ. */
+  rowLabel?: string;
+}
+
+/** "Lọc theo chi" → "Chi". */
+export function shortFilterLabel(label?: string) {
+  const s = label?.replace(/^(lọc theo|sắp xếp theo|chọn)\s+/i, "");
+  return s && s.charAt(0).toLocaleUpperCase("vi") + s.slice(1);
 }
 
 /**
@@ -21,6 +31,8 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
  */
 const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel?: string; valueText?: string }>(
   ({ className, icon, children, rowLabel, valueText, ...props }, ref) => {
+    const inFilterForm = React.useContext(FilterFormContext);
+    const selectId = React.useId();
     // Xem field-layout.ts: class chiều ngang thuộc về khung bọc, nếu
     // không mũi tên và icon sẽ trôi ra xa ô khi ô bị giới hạn bề ngang.
     const split = splitFieldClasses(className);
@@ -45,8 +57,20 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
         select.dispatchEvent(new Event("change", { bubbles: true }));
       }} />
     ) : null;
+    // Trong ngăn Bộ lọc: cùng một kiểu hàng với các ô chọn khác; tên truy cập giữ nguyên aria-label.
+    if (inFilterForm) {
+      const name = rowLabel ?? shortFilterLabel(props["aria-label"]);
+      if (name) {
+        return (
+          <SelectRow {...props} id={props.id ?? selectId} label={name} icon={icon}>
+            {children}
+          </SelectRow>
+        );
+      }
+    }
     const field = (
       <select
+        id={props.id ?? (rowLabel ? selectId : undefined)}
         className={cn(
           "w-full min-w-0 appearance-none text-base font-normal text-muted-foreground",
           rowLabel
@@ -71,7 +95,7 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
         <div className={cn(fieldSurface, selectRow, "py-0", split.wrapper)}>
           <div className={cn(selectRowLabel, "py-[6px]")}>
             {icon && <FieldIcon className="text-primary">{icon}</FieldIcon>}
-            <Label htmlFor={props.id} className="min-w-0 break-words font-normal">{rowLabel}</Label>
+            <Label htmlFor={props.id ?? selectId} className="min-w-0 break-words font-normal">{rowLabel}</Label>
           </div>
           {/* Bề rộng theo giá trị ĐANG chọn (không theo lựa chọn dài nhất), dài quá mới xuống dòng. */}
           <div

@@ -187,13 +187,10 @@ export function FilterDrawer({
             type="button"
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
-            // Điện thoại có nút Xong ở chân thì chỉ giữ X cho bàn phím và trình đọc màn hình; chân riêng hoặc không có chân thì X vẫn hiện.
-            className={cn(
-              "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-soft sm:relative sm:size-8 sm:before:absolute sm:before:-inset-1.5 sm:before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring",
-              !noFooter && !footer && "max-lg:sr-only max-lg:focus:not-sr-only max-lg:focus:grid max-lg:focus:size-11",
-            )}
+            // hình tròn 30px cho gọn, vùng bấm vẫn 44px
+            className="relative grid size-[30px] shrink-0 place-items-center rounded-full bg-card text-muted-foreground before:absolute before:-inset-[7px] before:content-[''] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <IconX className="size-5 sm:size-4" />
+            <IconX className="size-4" />
           </button>
         </header>
         <ActionArea>

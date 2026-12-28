@@ -120,6 +120,7 @@ export function PageGuideColumn({
       </section>
 
       {!single && (
+        <div data-guide-sections>
         <SideColumnGroup title={t`Các mục trong trang`}>
           <ul className={`${CARD} ${LINE} [&>*+*]:before:left-3.5`}>
             {tabs.map((entry) => {
@@ -156,6 +157,7 @@ export function PageGuideColumn({
             })}
           </ul>
         </SideColumnGroup>
+        </div>
       )}
 
       {single && detail}

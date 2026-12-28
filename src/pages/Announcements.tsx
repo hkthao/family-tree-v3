@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -11,6 +10,7 @@ import { FeedRow, TONE_TEXT } from "@/components/FeedRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { CheckRow } from "@/components/form/CheckRow";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBell,
@@ -167,7 +167,7 @@ export default function Announcements() {
             />
           )}
         >
-          <div className="flex flex-col gap-3">
+          <div>
             <Select
               value={levelFilter}
               onChange={(e) => {
@@ -186,25 +186,19 @@ export default function Announcements() {
               ))}
             </Select>
             {user && (
-              <label className="flex items-start gap-3">
-                <CheckControl
-                  type="checkbox"
+              <CheckRow
+                  label={t`Chỉ chưa đọc`}
+                  note={t`Ẩn các thông báo bạn đã đọc.`}
                   checked={unreadOnly}
                   onChange={(e) => {
                     setUnreadOnly(e.target.checked);
                     paging.patchAndResetPage({});
                   }}
-                  className="mt-0.5"
                 />
-                <span>
-                  <span className="font-medium">{t`Chỉ chưa đọc`}</span>
-                  <span className="block text-sm text-muted-foreground">{t`Ẩn các thông báo bạn đã đọc.`}</span>
-                </span>
-              </label>
             )}
           </div>
           {user && unreadCount > 0 && (
-            <div className="border-t pt-4">
+            <div className="mt-2 border-t pt-2">
               <Button
                 variant="outline"
                 className="w-full justify-start"

@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
+import { PageBarContext, SideTabList, useSideTabsSlot } from "@/components/sideTabs";
 import { SlidingSelection } from "@/components/ui/sliding-selection";
 import { cn, formatBadge } from "@/lib/utils";
 
@@ -39,6 +40,8 @@ export function UnderlineTabs<T extends string>({
 
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const sideSlot = useSideTabsSlot();
+
   function onKeyDown(e: KeyboardEvent, index: number) {
     let next = index;
     if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
@@ -50,6 +53,15 @@ export function UnderlineTabs<T extends string>({
     e.preventDefault();
     onChange(tabs[next].id);
     refs.current[next]?.focus();
+  }
+
+  if (sideSlot) {
+    return (
+      <>
+        <SideTabList slot={sideSlot} tabs={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} idPrefix={idPrefix} panelId={panelId} />
+        {rightSlot && <div className="flex items-center justify-end gap-2">{rightSlot}</div>}
+      </>
+    );
   }
 
   return (
@@ -137,7 +149,7 @@ export function TabFrame({
 }) {
   return (
     <div>
-      {bar}
+      <PageBarContext.Provider value>{bar}</PageBarContext.Provider>
       <div
         role={bar ? "tabpanel" : undefined}
         className={cn("space-y-3", bar ? "pt-3" : "", contentClassName)}

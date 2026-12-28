@@ -11,12 +11,14 @@ import { HubEmbedContext } from "@/components/hubEmbed";
 import { LoadingState } from "@/components/LoadingState";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
+import { SideTabList, useSideTabsSlot } from "@/components/sideTabs";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
 import { useClanContext } from "@/hooks/useClanContext";
+import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   clanAccess,
   clanHubs,
@@ -72,6 +74,8 @@ function HubSegmentTabs({ tabs, activeId, onSelect, variant }: {
   variant: "heritage" | "fund";
 }) {
   const heritage = variant === "heritage";
+  const sideSlot = useSideTabsSlot();
+  if (sideSlot) return <SideTabList slot={sideSlot} tabs={tabs} value={activeId} onChange={onSelect} ariaLabel={t`Chọn mục`} />;
   return (
     <div role="tablist" aria-label={t`Chọn mục`} className={heritage
       ? "grid grid-cols-3 gap-1 rounded-[22px] border bg-card p-1 shadow-sm"
@@ -97,6 +101,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const { hash } = useLocation();
   const routeParams = useParams();
   const [canRestore, setCanRestore] = useState(false);
+  const wideSide = useMediaQuery(HOME_SIDE_QUERY);
 
   // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & Mã QR) → danh sách thiệp, lọc loại "Thiệp khoe".
   if (key === "chia-se" && sp.get(HUB_PARAM) === "thiep-khoe") {
@@ -192,6 +197,8 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
           helpLink={helpLink}
         />
       )}
+      {/* Mục không có đầu trang: màn rộng vẫn dựng cột phụ để tab và hướng dẫn nằm ở đó. */}
+      {wideSide && (key === "lich" || key === "di-san" || key === "quy" || key === "ky-uc" || key === "dong-gop") && helpLink}
       <TabFrame bar={tabBar}>
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
