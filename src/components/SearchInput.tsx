@@ -30,7 +30,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, Props>(
       <div
         className={cn(
           fieldSurface,
-          "flex h-[44px] min-w-0 items-center rounded-[12px] pl-[12px] pr-[3px] hover:border-muted-foreground/60 focus-within:border-primary focus-within:ring-1 focus-within:ring-inset focus-within:ring-primary lg:h-[38px] lg:rounded-[10px] lg:pl-[10px]",
+          "flex h-11 min-w-0 items-center rounded-full border-0 bg-card dark:bg-card pl-[12px] pr-[3px] ring-0 focus-within:ring-2 focus-within:ring-primary/70 lg:h-11 lg:rounded-full",
         )}
       >
         {/* nhãn trang trí: chạm vào kính lúp cũng đưa con trỏ vào ô */}

@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -7,27 +6,21 @@ import {
 import { useStageTop } from "@/hooks/useStageTop";
 import { BacThangContent } from "@/pages/clan/BacThang";
 import { RelationsContent } from "@/pages/clan/Relations";
-import { PersonRoleChip, PersonRoleChips } from "@/components/PersonRoleChip";
-import { rootRoleText } from "@/lib/personRoleText";
-import { formatDate, formatDateTime, formatRelative } from "@/lib/formatDate";
 import {
   useMutation,
   useQuery,
   useQueryClient,
   keepPreviousData,
 } from "@tanstack/react-query";
-import { Callout } from "@/components/ui/callout";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { invalidateClanData } from "@/lib/cache";
-import { displayGen } from "@/lib/displayGeneration";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { FabGroup } from "@/components/FabGroup";
-import { RecordDates } from "@/components/RecordDates";
 import {
   deletePersonsBulk,
   listMatchingPersonIds,
@@ -35,49 +28,29 @@ import {
   updatePersonsBranchBulk,
 } from "@/lib/queries/persons";
 import { BranchesSection } from "@/components/BranchesSection";
-import { AddressPicker } from "@/components/AddressPicker";
-import { EMPTY_PERSON_ADDRESS } from "@/components/PersonAddressCard";
 import { FilterDrawer } from "@/components/FilterDrawer";
-import { Input } from "@/components/ui/input";
-import {
-  savePersonAddressesBulk,
-  type PersonAddressInput,
-} from "@/lib/queries/personAddresses";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { SelectionBar } from "@/components/SelectionBar";
 
 import {
-  IconBook,
-  IconClock,
   IconLayers,
-  IconMale,
-  IconFemale,
-  IconCake,
-  IconStar,
-  IconSend,
-  IconCopy,
   IconFileTree,
   IconGrid,
-  IconHelp,
   IconList,
-  IconMapPin,
   IconPlus,
   IconSearch,
   IconSheet,
-  IconTrash,
   IconTree,
   IconUsers,
-  IconX,
 } from "@/components/icons";
-import { Chip } from "@/components/Chip";
 import { ContributeLinkPanel } from "@/components/community/ContributeLinkPanel";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { PageGuide } from "@/components/PageGuide";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
-import { PersonAvatar } from "@/components/PersonAvatar";
+import { PersonListRow, PersonGridCard } from "@/pages/clan/PersonListRow";
 import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
 import { RefreshButton } from "@/components/RefreshButton";
 import { SearchInput } from "@/components/SearchInput";
@@ -93,12 +66,10 @@ import {
 import { listBranches } from "@/lib/queries/branches";
 import {
   getCommunityInfoByPerson,
-  type PersonCommunityInfo,
 } from "@/lib/queries/community";
 import { getClanStats } from "@/lib/queries/clan-stats";
 import { queryKeys } from "@/lib/queries/keys";
 import { savePersonNav } from "@/lib/personNav";
-import { getClanCompletion, type ClanCompletion } from "@/lib/queries/todo";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
 import {
   clanHasRoot,
@@ -107,10 +78,8 @@ import {
 } from "@/lib/queries/persons";
 import {
   getRelativesIndex,
-  type RelativesIndex,
 } from "@/lib/queries/relatives-index";
 import { KinshipContent } from "@/pages/clan/Kinship";
-import { KhoeButton } from "@/components/KhoeButton";
 
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -143,27 +112,13 @@ export default function People() {
       : "people";
   const tabs = [
     { id: "people", label: t`Danh sách`, icon: <IconList /> },
-    { id: "relations", label: t`Quan hệ`, icon: <IconUsers /> },
+    { id: "relations", label: t`Quan hệ`, icon: <IconTree /> },
     { id: "ladder", label: t`Bậc thang`, icon: <IconLayers /> },
-    { id: "kinship", label: t`Xưng hô`, icon: <IconHelp /> },
+    { id: "kinship", label: t`Xưng hô`, icon: <IconUsers /> },
   ];
 
   return (
     <div ref={stageRootRef} className="space-y-3">
-      <PageHeader
-        icon={<IconUsers className="h-7 w-7" />}
-        title={t`Danh bạ`}
-        helpLink={
-          <PageGuide
-            page="people"
-            tab={view}
-            tabs={isMember ? tabs : tabs.slice(0, 1)}
-            options={{ canEdit: canEditClan(clan), hasSelection }}
-          />
-        }
-        // Cùng tiêu đề + phụ đề cho cả ba tab, cả trên điện thoại: đổi tab không làm khung tab nhảy.
-        description={t`Danh sách thành viên với lọc, tìm kiếm và import hàng loạt.`}
-      />
       <TabFrame
         bar={
           isMember && (
@@ -183,6 +138,9 @@ export default function People() {
           )
         }
       >
+        {view !== "people" && <div className="flex justify-end -mb-2">
+          <PageGuide page="people" tab={view} tabs={tabs} options={{ canEdit: canEditClan(clan), hasSelection }} row={{ className: "text-xs text-muted-foreground hover:text-primary", content: t`Hướng dẫn`, label: t`Mở hướng dẫn` }} />
+        </div>}
         {view === "relations" && <RelationsContent />}
         {view === "ladder" && <BacThangContent />}
         {view === "kinship" && (
@@ -223,7 +181,7 @@ function PeopleList({
 
   const setPage = (n: number) => patch({ page: n <= 1 ? null : String(n) });
   const setPageSize = (n: number) =>
-    patch({ ps: n === 50 ? null : String(n), page: null });
+    patch({ ps: String(n), page: null });
   const setBranchId = (v: string) => patch({ branch: v || null, page: null });
   const setGeneration = (v: string) => patch({ gen: v || null, page: null });
   const setSort = (v: "name" | "generation" | "birth") =>
@@ -317,39 +275,15 @@ function PeopleList({
       toast.error(t`Không chọn được`, { description: (e as Error).message }),
   });
 
-  // Đặt cùng một nơi ở cho nhiều người (cả nhà ở chung) → hiện trên Bản đồ.
-  const [addrOpen, setAddrOpen] = useState(false);
-  const [bulkAddr, setBulkAddr] =
-    useState<PersonAddressInput>(EMPTY_PERSON_ADDRESS);
-  const bulkAddressM = useMutation({
-    mutationFn: () => savePersonAddressesBulk([...selected], bulkAddr),
-    onSuccess: async (n) => {
-      await invalidateClanData(qc, clan.id);
-      toast.success(
-        bulkAddr.province_code || bulkAddr.ward_code || bulkAddr.street_detail
-          ? t`Đã đặt nơi ở cho ${n} người`
-          : t`Đã xoá nơi ở của ${n} người`,
-        { description: t`Bản đồ sẽ cập nhật ngay.` },
-      );
-      setAddrOpen(false);
-      setBulkAddr(EMPTY_PERSON_ADDRESS);
-      setSelected(new Set());
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được nơi ở`, {
-        description: (e as Error).message,
-      }),
-  });
-
   const [deleteProgress, setDeleteProgress] = useState<{
     done: number;
     total: number;
   } | null>(null);
   const bulkDeleteM = useMutation({
-    mutationFn: async () => {
-      setDeleteProgress({ done: 0, total: selected.size });
+    mutationFn: async (ids: string[]) => {
+      setDeleteProgress({ done: 0, total: ids.length });
       try {
-        return await deletePersonsBulk(clan.id, [...selected], {
+        return await deletePersonsBulk(clan.id, ids, {
           onProgress: (done, total) => setDeleteProgress({ done, total }),
         });
       } finally {
@@ -367,6 +301,20 @@ function PeopleList({
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
+  async function deleteWithPreview(ids: string[], names: string) {
+    let impact = "";
+    let severe = false;
+    try {
+      const p = await previewDeletePersons(clan.id, ids);
+      const lines: string[] = [];
+      if (p.includes_root) { severe = true; lines.push(t`Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới.`); }
+      if (p.orphaned_children > 0) lines.push(t`${p.orphaned_children} người ở lại sẽ mất cha mẹ trên cây (con của ${p.parents_with_children_left} người trong nhóm xoá).`);
+      impact = lines.join(" ");
+    } catch { /* vẫn cho xoá nếu không xem trước được */ }
+    const ok = await confirm({ title: severe ? t`Xoá ${names}, gồm cả Thuỷ tổ?` : t`Xoá ${names}?`, description: `${impact ? impact + " " : ""}${t`Mỗi người được xoá mềm và có thể khôi phục từ Nhật ký trong 30 ngày.`}`, confirmLabel: t`Xoá`, destructive: true });
+    if (ok) bulkDeleteM.mutate(ids);
+  }
+
   function toggleSelected(id: string) {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -375,17 +323,7 @@ function PeopleList({
       return next;
     });
   }
-  function toggleAllOnPage(rows: PersonRow[] | undefined, on: boolean) {
-    if (!rows) return;
-    setSelected((prev) => {
-      const next = new Set(prev);
-      for (const r of rows) {
-        if (on) next.add(r.id);
-        else next.delete(r.id);
-      }
-      return next;
-    });
-  }
+
 
   // Non-members of a public clan read through the masked view; everyone
   // else (admin/editor/viewer + platform admin) reads the raw table.
@@ -439,15 +377,6 @@ function PeopleList({
   });
   const maxGen = stats?.max_generation ?? null;
 
-  // Member-only RPC; skip for non-members of public clans to avoid
-  // a 403 in the console (they don't see the strip anyway).
-  const { data: completion } = useQuery({
-    queryKey: queryKeys.clanCompletion(clan.id, userId),
-    queryFn: () => getClanCompletion(clan.id),
-    enabled: !!userId && effectiveRole(clan) !== null,
-    staleTime: 60_000,
-  });
-
   // Chưa có Thuỷ tổ thì cây không biết bắt đầu từ ai → nhắc người trong họ.
   const { data: hasRoot } = useQuery({
     queryKey: ["persons", clan.id, "has-root"],
@@ -455,7 +384,6 @@ function PeopleList({
     enabled: !!userId && effectiveRole(clan) !== null,
     staleTime: 60_000,
   });
-  const missingRoot = hasRoot === false && (completion?.total ?? 0) > 0;
 
   // Clan-wide relatives lookup (father / mother / spouses by id).
   // Only members + platform admin should see relatives; non-members of a
@@ -491,11 +419,8 @@ function PeopleList({
     staleTime: 60_000,
   });
   const [invitePerson, setInvitePerson] = useState<PersonRow | null>(null);
-  const pendingCommunity = communityInfo
-    ? [...communityInfo.values()].reduce((n, i) => n + i.pending, 0)
-    : 0;
-
   const total = data?.total ?? 0;
+  const missingRoot = hasRoot === false && total > 0;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const canEdit = canEditClan(clan);
 
@@ -505,6 +430,7 @@ function PeopleList({
       {canEdit && (
         <FabGroup
           label={t`Thêm`}
+          variant="card"
           actions={[
             {
               label: t`Thêm người`,
@@ -531,24 +457,6 @@ function PeopleList({
 
   return (
     <div className="space-y-3">
-      {isMember &&
-        completion &&
-        completion.total > 0 &&
-        completion.percent !== null && (
-          <CompactCompletion clanId={clan.id} completion={completion} />
-        )}
-
-      {/* Có đóng góp cộng đồng chờ duyệt → nhắc admin ngay ở Danh bạ. */}
-      {canEdit && pendingCommunity > 0 && (
-        <Link
-          to={`/clans/${clan.id}/dong-gop?tt=pending`}
-          className="flex min-h-11 items-center gap-2 rounded-xl border bg-card px-3 text-sm shadow-sm hover:border-primary"
-        >
-          <IconClock className="h-4 w-4 shrink-0 text-primary" />
-          {t`${pendingCommunity} đóng góp nội dung đang chờ duyệt — xem và đưa vào gia phả →`}
-        </Link>
-      )}
-
       {isMember && missingRoot && (
         <Alert>
           <AlertDescription>
@@ -577,7 +485,10 @@ function PeopleList({
 
       {/* Hàng tìm kiếm (icon Tuỳ chọn + làm mới trong ô); kiểu xem nằm trong ngăn kéo Tuỳ chọn như mọi màn. */}
       <CollapsibleFilters
+        toggleClassName="!h-11 !w-11"
         onReset={() => {
+          setSearch("");
+          patch({ q: null, page: null });
           setBranchId("");
           setGeneration("");
           setSort("generation");
@@ -587,14 +498,14 @@ function PeopleList({
             label={t`Tìm theo tên`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={t`Tìm theo tên, biệt danh, nơi sinh, tiểu sử…`}
+            placeholder={t`Tìm tên, nơi sinh…`}
             rightSlot={
               <>
                 <RefreshButton
                   clanId={clan.id}
                   cachedVersion={clan.data_version}
                   compact
-                  className="h-8 w-8 border-0 bg-transparent hover:bg-soft"
+                  className="h-11 w-11 border-0 bg-transparent hover:bg-soft"
                 />
                 {toggle}
               </>
@@ -609,6 +520,7 @@ function PeopleList({
       >
         {() => (
           <div className="flex flex-col gap-3">
+            <p className="text-sm font-semibold">{t`Cách xem`}</p>
             <ViewModeSelect
               value={viewMode}
               onChange={setViewMode}
@@ -617,6 +529,7 @@ function PeopleList({
                 { value: "grid", label: t`Thẻ` },
               ]}
             />
+            <p className="pt-1 text-sm font-semibold">{t`Lọc`}</p>
             <FilterableSelect
               icon={<IconGrid />}
               value={branchId}
@@ -646,6 +559,7 @@ function PeopleList({
                   ))
                 : null}
             </Select>
+            <p className="pt-1 text-sm font-semibold">{t`Sắp xếp`}</p>
             <Select
               icon={<IconList />}
               value={sort}
@@ -658,96 +572,17 @@ function PeopleList({
               <option value="birth">{t`Sắp: Năm sinh`}</option>
             </Select>
             {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
+            <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />
           </div>
         )}
       </CollapsibleFilters>
-      {actionButtons}
+      {canEdit && actionButtons}
+      {!canEdit && data && data.rows.length > 0 && <div className="font-semibold text-muted-foreground">{total} {t`người`}</div>}
 
       {/* Results — guard against the (rare but real) state where the
       query is briefly disabled (e.g. while a sibling useAuth() is
       still settling), so `data` is undefined and `isLoading` is
       false at the same time. */}
-      {/* Bulk-action toolbar — shows when ≥ 1 person is selected. */}
-      {canEdit && selected.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-primary/5 px-3 py-2 text-sm">
-          <span className="font-medium">
-            {deleteProgress
-              ? t`Đang xoá ${deleteProgress.done} / ${deleteProgress.total} người…`
-              : `Đã chọn ${selected.size}${total > 0 ? ` / ${total}` : ""} người`}
-          </span>
-          {/* Chỉ icon cho gọn — nhãn nằm ở title / aria-label. */}
-          <div className="flex items-center gap-1.5">
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              onClick={() => setBranchOpen(true)}
-              aria-label={t`Đổi chi / quản lý chi`}
-              title={t`Đổi chi / quản lý chi`}
-            >
-              <IconGrid className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              onClick={() => setAddrOpen(true)}
-              aria-label={t`Đặt nơi ở`}
-              title={t`Đặt nơi ở`}
-            >
-              <IconMapPin className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon-sm"
-              variant="destructive-ghost"
-              disabled={bulkDeleteM.isPending}
-              aria-label={t`Xoá`}
-              title={t`Xoá`}
-              onClick={async () => {
-                // Báo trước hậu quả: người còn lại mất cha mẹ trên cây, xoá cả Thuỷ tổ…
-                let impact = "";
-                let severe = false;
-                try {
-                  const p = await previewDeletePersons(clan.id, [...selected]);
-                  const lines: string[] = [];
-                  if (p.includes_root) {
-                    severe = true;
-                    lines.push(
-                      t`Trong nhóm có Thuỷ tổ: cây sẽ không vẽ được cho tới khi đặt Thuỷ tổ mới.`,
-                    );
-                  }
-                  if (p.orphaned_children > 0) {
-                    lines.push(
-                      t`${p.orphaned_children} người ở lại sẽ mất cha mẹ trên cây (con của ${p.parents_with_children_left} người trong nhóm xoá).`,
-                    );
-                  }
-                  impact = lines.join(" ");
-                } catch {
-                  /* không xem trước được thì vẫn cho xoá, chỉ thiếu phần cảnh báo */
-                }
-                const ok = await confirm({
-                  title: severe
-                    ? t`Xoá ${selected.size} người, gồm cả Thuỷ tổ?`
-                    : t`Xoá ${selected.size} người?`,
-                  description: `${impact ? impact + " " : ""}${t`Mỗi người được xoá mềm và có thể khôi phục từ Nhật ký trong 30 ngày.`}`,
-                  confirmLabel: t`Xoá`,
-                  destructive: true,
-                });
-                if (ok) bulkDeleteM.mutate();
-              }}
-            >
-              <IconTrash className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              onClick={() => setSelected(new Set())}
-              aria-label={t`Bỏ chọn`}
-              title={t`Bỏ chọn`}
-            >
-              <IconX className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      )}
       <FilterDrawer
         open={branchOpen}
         onClose={() => setBranchOpen(false)}
@@ -787,51 +622,6 @@ function PeopleList({
           <BranchesSection clanId={clan.id} canEdit={canEdit} />
         </section>
       </FilterDrawer>
-      <FilterDrawer
-        open={addrOpen}
-        onClose={() => setAddrOpen(false)}
-        title={t`Nơi ở cho ${selected.size} người`}
-        onReset={() => setBulkAddr(EMPTY_PERSON_ADDRESS)}
-      >
-        <Callout>
-          <Trans>
-            Đặt <strong>cùng một nơi ở</strong> cho {selected.size} người đã
-            chọn (ví dụ cả nhà), ghi đè địa chỉ cũ. Để trống rồi lưu thì{" "}
-            <strong>xoá</strong> nơi ở của họ.
-          </Trans>
-        </Callout>
-        <AddressPicker
-          idPrefix="bulk-addr"
-          value={{
-            province_code: bulkAddr.province_code,
-            ward_code: bulkAddr.ward_code,
-          }}
-          onChange={(a) => setBulkAddr({ ...bulkAddr, ...a })}
-        />
-        <Input
-          icon={<IconMapPin />}
-          maxLength={300}
-          value={bulkAddr.street_detail ?? ""}
-          onChange={(e) =>
-            setBulkAddr({
-              ...bulkAddr,
-              street_detail: e.target.value || null,
-            })
-          }
-          placeholder={t`Số nhà, thôn / xóm (tuỳ chọn)`}
-          aria-label={t`Số nhà, thôn / xóm`}
-        />
-        <Button
-          type="button"
-          className="w-full"
-          disabled={bulkAddressM.isPending || selected.size === 0}
-          onClick={() => bulkAddressM.mutate()}
-        >
-          {bulkAddressM.isPending
-            ? t`Đang lưu…`
-            : t`Lưu cho ${selected.size} người`}
-        </Button>
-      </FilterDrawer>
       {(bulkChangeBranchM.error || bulkDeleteM.error) && (
         <Alert variant="destructive">
           <AlertDescription>
@@ -848,21 +638,21 @@ function PeopleList({
         debounced || branchId || generation ? (
           <EmptyState
             icon={<IconSearch className="h-10 w-10" />}
-            title={t`Không tìm thấy ai khớp bộ lọc`}
-            description={t`Thử bỏ bớt từ khoá, đổi chi hoặc đời để mở rộng kết quả.`}
+            title={t`Không khớp bộ lọc`}
+            description={t`Thử xoá bộ lọc để xem lại danh sách.`}
             primary={{
               label: t`Xoá bộ lọc`,
               onClick: () => {
                 setSearch("");
-                patch({ q: null, branch: null, gen: null, page: null });
+                patch({ q: null, branch: null, gen: null, sort: null, page: null });
               },
             }}
           />
         ) : (
           <EmptyState
             icon={<IconUsers className="h-10 w-10" />}
-            title={t`Chưa có ai trong dòng họ`}
-            description={t`Thêm thuỷ tổ trước, các thế hệ con cháu nối vào dễ hơn. Nếu đã có dữ liệu sẵn ở file Excel, dùng nhập hàng loạt.`}
+            title={t`Chưa có ai`}
+            description={t`Thêm người đầu tiên vào gia phả.`}
             primary={
               canEdit
                 ? {
@@ -885,36 +675,9 @@ function PeopleList({
           />
         )
       ) : viewMode === "list" ? (
-        <ul className="divide-y rounded-xl border bg-card shadow-sm overflow-hidden">
-          {canEdit && (
-            <li className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-1.5 bg-muted/30">
-              <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
-                <CheckControl
-                  type="checkbox"
-                  checked={
-                    data.rows.length > 0 &&
-                    data.rows.every((r) => selected.has(r.id))
-                  }
-                  onChange={(e) => toggleAllOnPage(data.rows, e.target.checked)}
-                />
-                {t`Chọn cả trang (${data.rows.length})`}
-              </label>
-              {total > data.rows.length && selected.size < total && (
-                <button
-                  type="button"
-                  onClick={() => selectAllMatchingM.mutate()}
-                  disabled={selectAllMatchingM.isPending}
-                  className="text-sm text-primary hover:underline underline-offset-2"
-                >
-                  {selectAllMatchingM.isPending
-                    ? t`Đang chọn…`
-                    : t`Chọn cả ${total} kết quả`}
-                </button>
-              )}
-            </li>
-          )}
+        <ul className="divide-y rounded-xl border bg-card shadow-sm">
           {data.rows.map((p) => (
-            <PersonListItem
+            <PersonListRow
               key={p.id}
               person={p}
               clanId={clan.id}
@@ -932,11 +695,9 @@ function PeopleList({
               canCopy={canEdit}
               community={communityInfo?.get(p.id)}
               showPending={canEdit}
-              onInvite={
-                isMember && clan.kind !== "historical"
-                  ? setInvitePerson
-                  : undefined
-              }
+              onInvite={isMember && clan.kind !== "historical" && !p.is_living && personFacts(p).some((fact) => !fact.done) ? setInvitePerson : undefined}
+              onDelete={canEdit ? (person) => { void deleteWithPreview([person.id], person.full_name); } : undefined}
+              onBranch={canEdit ? (person) => { setSelected(new Set([person.id])); setBulkBranch(person.branch_id ?? ""); setBranchOpen(true); } : undefined}
             />
           ))}
         </ul>
@@ -947,6 +708,8 @@ function PeopleList({
               key={p.id}
               person={p}
               clanId={clan.id}
+              clanName={clan.name}
+              canCreateQr={isMember}
               genOffset={clan.generation_offset}
               relatives={relatives}
               photoUrl={
@@ -958,6 +721,10 @@ function PeopleList({
               canCopy={canEdit}
               canRelate={isMember}
               community={communityInfo?.get(p.id)}
+              showPending={canEdit}
+              onInvite={isMember && clan.kind !== "historical" && !p.is_living && personFacts(p).some((fact) => !fact.done) ? setInvitePerson : undefined}
+              onDelete={canEdit ? (person) => { void deleteWithPreview([person.id], person.full_name); } : undefined}
+              onBranch={canEdit ? (person) => { setSelected(new Set([person.id])); setBulkBranch(person.branch_id ?? ""); setBranchOpen(true); } : undefined}
             />
           ))}
         </ul>
@@ -974,6 +741,7 @@ function PeopleList({
         pageSizeOptions={PAGE_SIZE_OPTIONS}
         onPageSizeChange={setPageSize}
       />
+      {canEdit && selected.size > 0 && <SelectionBar count={selected.size} total={total} onSelectAll={() => selectAllMatchingM.mutate()} onClear={() => setSelected(new Set())} onBranch={() => setBranchOpen(true)} onDelete={() => { void deleteWithPreview([...selected], t`${selected.size} người`); }} deleting={bulkDeleteM.isPending} progress={deleteProgress ? t`Đang xoá ${deleteProgress.done} / ${deleteProgress.total}` : undefined} />}
       {invitePerson && (
         <ContributeLinkPanel
           open
@@ -1004,523 +772,15 @@ function PeopleList({
   );
 }
 
-// ---------------------------------------------------------------------------
-
-function lifespan(person: PersonRow): string {
-  const by = person.birth_date?.slice(0, 4);
-  const dy = person.death_date?.slice(0, 4);
-  if (!person.is_living) {
-    if (by && dy) return `${by}–${dy}`;
-    if (dy) return `?–${dy}`;
-    if (by) return `${by}–?`;
-    return t`đã mất`;
-  }
-  return by ? t`sinh ${by}` : "";
-}
-
-function genderLabel(g: "M" | "F"): string {
-  return g === "M" ? t`♂ Nam` : t`♀ Nữ`;
-}
-
-function spouseLabel(g: "M" | "F"): string {
-  return g === "M" ? t`Vợ` : t`Chồng`;
-}
-
-interface RelativeNames {
-  father: string | null;
-  mother: string | null;
-  spouses: string[];
-}
-
-function lookupRelatives(
-  personId: string,
-  index: RelativesIndex | undefined,
-): RelativeNames {
-  if (!index) return { father: null, mother: null, spouses: [] };
-  const fId = index.fatherOf.get(personId);
-  const mId = index.motherOf.get(personId);
-  const sIds = index.spousesOf.get(personId) ?? [];
-  return {
-    father: fId ? (index.byId.get(fId)?.full_name ?? null) : null,
-    mother: mId ? (index.byId.get(mId)?.full_name ?? null) : null,
-    spouses: sIds
-      .map((id) => index.byId.get(id)?.full_name)
-      .filter((n): n is string => !!n),
-  };
-}
-
-/** Dòng "Tạo … • Cập nhật …" cho một người — ẩn khi không có ngày
- *  (vd: khách xem qua view công khai không nhận được metadata này). */
-function PersonDates({
-  person,
-  className,
-}: {
-  person: PersonRow;
-  className: string;
-}) {
-  return (
-    <RecordDates
-      createdAt={person.created_at}
-      updatedAt={person.updated_at}
-      className={className}
-    />
-  );
-}
-
-function PersonListItem({
-  person,
-  clanId,
-  clanName,
-  genOffset,
-  canCreateQr,
-  showKhoe,
-  relatives,
-  photoUrl,
-  selectable,
-  selected,
-  onToggleSelect,
-  canCopy,
-  community,
-  showPending,
-  onInvite,
-}: {
-  person: PersonRow;
-  clanId: string;
-  clanName: string;
-  genOffset: number;
-  canCreateQr: boolean;
-  showKhoe?: boolean;
-  relatives: RelativesIndex | undefined;
-  photoUrl: string | null;
-  selectable?: boolean;
-  selected?: boolean;
-  onToggleSelect?: () => void;
-  canCopy?: boolean;
-  community?: PersonCommunityInfo;
-  showPending?: boolean;
-  /** Người đã mất còn thiếu thông tin → nút "Mời góp thông tin" (tạo link + ảnh "Hồ sơ còn thiếu"). */
-  onInvite?: (p: PersonRow) => void;
-}) {
-  const rel = lookupRelatives(person.id, relatives);
-  const missing =
-    onInvite && !person.is_living && person.birth_place !== undefined
-      ? personFacts(person)
-          .filter((f) => !f.done)
-          .map((f) => f.label)
-      : [];
-  const life = lifespan(person);
-  const dispGen = displayGen(person.generation, genOffset);
-  const created = formatDate(person.created_at);
-  const updated = formatRelative(person.updated_at);
-  const createdFull = formatDateTime(person.created_at) ?? "";
-  const updatedFull = formatDateTime(person.updated_at) ?? "";
-  return (
-    <li className="relative transition-colors hover:bg-soft">
-      <div className="flex items-start gap-2">
-        {selectable && (
-          <label className="pl-3 pt-[26px] cursor-pointer">
-            <CheckControl
-              type="checkbox"
-              checked={!!selected}
-              onChange={onToggleSelect}
-              aria-label={t`Chọn ${person.full_name}`}
-            />
-          </label>
-        )}
-        <PanelLink
-          to={`/clans/${clanId}/people/${person.id}`}
-          panel="person-view"
-          panelParams={{ pid: person.id }}
-          data-testid="person-row"
-          className="flex flex-1 min-w-0 flex-wrap items-start gap-x-3 gap-y-1.5 p-3"
-        >
-          <PersonAvatar
-            gender={person.gender}
-            photoUrl={photoUrl}
-            size={44}
-            className={person.is_living ? "" : "opacity-80"}
-          />
-          {/* Avatar, ô chọn và các nút cùng một đường ngang với tên; hàng chip ở dòng dưới, rộng hết mục. */}
-          <div className="contents">
-            <div
-              className={`flex min-h-11 min-w-0 flex-1 basis-0 flex-col justify-center ${canCopy || showKhoe || missing.length > 0 ? "sm:pr-36" : ""}`}
-            >
-              <p className="break-words font-medium">{person.full_name}</p>
-              {(rel.father || rel.mother || rel.spouses.length > 0) && (
-                <div className="text-xs text-muted-foreground mt-0.5 space-y-0.5">
-                  {(rel.father || rel.mother) && (
-                    <p className="break-words">
-                      {rel.father && (
-                        <>
-                          <span className="font-medium">{t`Cha:`}</span>{" "}
-                          {rel.father}
-                        </>
-                      )}
-                      {rel.father && rel.mother && (
-                        <span className="mx-1.5 text-muted-foreground/60">
-                          ·
-                        </span>
-                      )}
-                      {rel.mother && (
-                        <>
-                          <span className="font-medium">{t`Mẹ:`}</span>{" "}
-                          {rel.mother}
-                        </>
-                      )}
-                    </p>
-                  )}
-                  {rel.spouses.length > 0 && (
-                    <p className="break-words">
-                      <span className="font-medium">
-                        {spouseLabel(person.gender)}:
-                      </span>{" "}
-                      {rel.spouses.join(", ")}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-            {/* Hàng chip LUÔN ở dưới cùng, căn phải, một dòng (chật thì vuốt ngang) — tên cha mẹ có trọn bề ngang, không bị cắt. */}
-            <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&>:first-child]:ml-auto [&>*]:shrink-0 [&::-webkit-scrollbar]:hidden">
-              {person.is_root && (
-                <Chip tone="violet" icon={<IconStar />}>
-                  {rootRoleText()}
-                </Chip>
-              )}
-              <PersonRoleChip role={person.role} />
-              <Chip
-                tone={person.gender === "M" ? "info" : "rose"}
-                icon={person.gender === "M" ? <IconMale /> : <IconFemale />}
-              >
-                {person.gender === "M" ? t`Nam` : t`Nữ`}
-              </Chip>
-              {life && (
-                <Chip tone="neutral" icon={<IconCake />}>
-                  {life}
-                </Chip>
-              )}
-              {dispGen !== null && (
-                <Chip tone="indigo" icon={<IconLayers />}>
-                  {t`Đời ${dispGen}`}
-                </Chip>
-              )}
-              <CommunityBadges info={community} showPending={showPending} />
-              {/* Chỉ hiện ngày tạo cho gọn; rê chuột thấy cả ngày giờ cập nhật. */}
-              {(created || updated) && (
-                <span
-                  title={[
-                    created && t`Tạo ${createdFull}`,
-                    updated && t`Cập nhật ${updatedFull}`,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                >
-                  <Chip tone="neutral" icon={<IconClock />}>
-                    {created || updated}
-                  </Chip>
-                </span>
-              )}
-            </div>
-          </div>
-        </PanelLink>
-      </div>
-      {/* Hành động của người: MỘT hàng ngang. Máy tính: góc trên bên phải, ngang dòng tên, để hàng chip dưới cùng rộng hết
-          mục; điện thoại: dòng riêng ở đáy. Không bao giờ đè lên chip. */}
-      {(canCopy || showKhoe || missing.length > 0) && (
-        <div className="-mt-1 flex items-center justify-end gap-0.5 px-3 pb-2 sm:absolute sm:right-2 sm:top-[18px] sm:m-0 sm:p-0">
-          {missing.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onInvite!(person)}
-              aria-label={t`Mời người thân góp thông tin về ${person.full_name}`}
-              title={t`Mời góp thông tin — còn thiếu: ${missing.join(", ")}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-primary hover:bg-card hover:shadow-sm"
-            >
-              <IconSend className="h-4 w-4" />
-            </button>
-          )}
-          {showKhoe && (
-            <Link
-              to={`/clans/${clanId}/people?view=relations&p=${person.id}`}
-              aria-label={t`Tra cứu quan hệ của ${person.full_name}`}
-              title={t`Tra cứu quan hệ`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
-            >
-              <IconTree className="h-4 w-4" />
-            </Link>
-          )}
-          {showKhoe && (
-            <Link
-              to={`/clans/${clanId}/people?view=ladder&p=${person.id}`}
-              aria-label={t`Quan hệ và dòng dõi của ${person.full_name}`}
-              title={t`Quan hệ và dòng dõi`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
-            >
-              <IconLayers className="h-4 w-4" />
-            </Link>
-          )}
-          {showKhoe && (
-            <KhoeButton
-              iconOnly
-              variant="ghost"
-              clanId={clanId}
-              clanName={clanName}
-              genOffset={genOffset}
-              canCreateQr={canCreateQr}
-              person={{
-                id: person.id,
-                full_name: person.full_name,
-                generation: person.generation,
-                photo_path: person.photo_path,
-              }}
-              className="h-8 w-8 p-0 text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
-            />
-          )}
-          {canCopy && (
-            <PanelLink
-              to={`/clans/${clanId}/people/new?from=${person.id}`}
-              panel="person-new"
-              panelParams={{ pfrom: person.id }}
-              aria-label={t`Sao chép ${person.full_name}`}
-              title={t`Sao chép thành người mới`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-card hover:shadow-sm hover:text-primary"
-            >
-              <IconCopy className="h-4 w-4" />
-            </PanelLink>
-          )}
-        </div>
-      )}
-    </li>
-  );
-}
-
-/** Các mục hồ sơ của người đã mất (năm sinh / mất, ngày giỗ, quê, nơi an táng) — dùng cho nút "Mời góp thông tin". */
 function personFacts(p: PersonRow): { label: string; done: boolean }[] {
   return [
     { label: t`Năm sinh`, done: !!p.birth_date },
     { label: t`Năm mất`, done: !!p.death_date },
     { label: t`Ngày giỗ (âm lịch)`, done: !!p.death_anniv_lunar_day },
-    { label: t`Quê quán`, done: !!p.birth_place },
+    ...(p.birth_place === undefined ? [] : [{ label: t`Quê quán`, done: !!p.birth_place }]),
     { label: t`Nơi an táng`, done: !!p.burial_place },
   ];
 }
 
-/**
- * Chip đóng góp cộng đồng của một người: số đóng góp (+ số chờ duyệt cho editor+). LUÔN một dòng, không xuống
- * hàng (`whitespace-nowrap`, `shrink-0`) nên nhiều đóng góp cũng không làm vỡ bố cục. Dòng Danh bạ đặt ở góc
- * trên bên phải; thẻ lưới đặt ở đáy thẻ.
- */
-function CommunityBadges({
-  info,
-  showPending,
-}: {
-  info: PersonCommunityInfo | undefined;
-  showPending?: boolean;
-}) {
-  if (!info || info.total === 0) return null;
-  const pending = showPending ? info.pending : 0;
-  return (
-    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
-      <Chip tone="rose" icon={<IconBook />}>
-        {t`${info.total} đóng góp`}
-      </Chip>
-      {pending > 0 && (
-        <Chip tone="warning" icon={<IconClock />}>
-          {t`${pending} chờ duyệt`}
-        </Chip>
-      )}
-    </span>
-  );
-}
+// ---------------------------------------------------------------------------
 
-/** Thẻ lưới: chỉ chip số lượng, căn phải ở đáy thẻ. */
-function CommunityHint({
-  info,
-  showPending,
-}: {
-  info: PersonCommunityInfo | undefined;
-  showPending?: boolean;
-}) {
-  if (!info || info.total === 0) return null;
-  return (
-    <div className="mt-1.5 flex justify-end">
-      <CommunityBadges info={info} showPending={showPending} />
-    </div>
-  );
-}
-
-function PersonGridCard({
-  person,
-  clanId,
-  genOffset,
-  relatives,
-  photoUrl,
-  selectable,
-  selected,
-  onToggleSelect,
-  canCopy,
-  canRelate,
-  community,
-}: {
-  person: PersonRow;
-  clanId: string;
-  genOffset: number;
-  relatives: RelativesIndex | undefined;
-  photoUrl: string | null;
-  canRelate?: boolean;
-  selectable?: boolean;
-  selected?: boolean;
-  onToggleSelect?: () => void;
-  canCopy?: boolean;
-  community?: PersonCommunityInfo;
-}) {
-  const rel = lookupRelatives(person.id, relatives);
-  const life = lifespan(person);
-  const dispGen = displayGen(person.generation, genOffset);
-
-  return (
-    <li className="relative">
-      {selectable && (
-        <label className="absolute top-2 left-2 z-10 cursor-pointer rounded bg-card/80 p-0.5 backdrop-blur">
-          <CheckControl
-            type="checkbox"
-            checked={!!selected}
-            onChange={onToggleSelect}
-            className="block"
-            aria-label={t`Chọn ${person.full_name}`}
-          />
-        </label>
-      )}
-      {canCopy && (
-        <PanelLink
-          to={`/clans/${clanId}/people/new?from=${person.id}`}
-          panel="person-new"
-          panelParams={{ pfrom: person.id }}
-          aria-label={t`Sao chép ${person.full_name}`}
-          title={t`Sao chép thành người mới`}
-          className="absolute top-2 right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/80 text-muted-foreground hover:text-primary backdrop-blur"
-        >
-          <IconCopy className="h-4 w-4" />
-        </PanelLink>
-      )}
-      {canRelate && (
-        <Link
-          to={`/clans/${clanId}/people?view=relations&p=${person.id}`}
-          aria-label={t`Tra cứu quan hệ của ${person.full_name}`}
-          title={t`Tra cứu quan hệ`}
-          className={`absolute right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/80 text-muted-foreground backdrop-blur hover:text-primary ${
-            canCopy ? "top-12" : "top-2"
-          }`}
-        >
-          <IconTree className="h-4 w-4" />
-        </Link>
-      )}
-      {canRelate && (
-        <Link
-          to={`/clans/${clanId}/people?view=ladder&p=${person.id}`}
-          aria-label={t`Quan hệ và dòng dõi của ${person.full_name}`}
-          title={t`Quan hệ và dòng dõi`}
-          className={`absolute right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-md bg-card/80 text-muted-foreground backdrop-blur hover:text-primary ${
-            canCopy ? "top-[5.5rem]" : "top-12"
-          }`}
-        >
-          <IconLayers className="h-4 w-4" />
-        </Link>
-      )}
-      <PanelLink
-        to={`/clans/${clanId}/people/${person.id}`}
-        panel="person-view"
-        panelParams={{ pid: person.id }}
-        data-testid="person-row"
-        className={`flex flex-col items-center text-center gap-2 rounded-xl border bg-card shadow-sm p-3 hover:border-primary transition-colors h-full ${
-          selected ? "border-primary ring-1 ring-primary/30" : ""
-        }`}
-      >
-        <PersonAvatar
-          gender={person.gender}
-          photoUrl={photoUrl}
-          size={64}
-          className={person.is_living ? "" : "opacity-80"}
-        />
-        <div className="min-w-0 w-full">
-          <p className="font-medium text-sm leading-tight truncate">
-            {person.full_name}
-          </p>
-          <PersonRoleChips isRoot={person.is_root} role={person.role} />
-          <p className="text-xs text-muted-foreground mt-1 truncate">
-            {genderLabel(person.gender)}
-            {life ? ` · ${life}` : ""}
-          </p>
-          {dispGen !== null && (
-            <p className="text-xs text-muted-foreground truncate">
-              <Trans>Đời {dispGen}</Trans>
-            </p>
-          )}
-          {rel.spouses.length > 0 && (
-            <p className="text-xs text-muted-foreground mt-1 truncate">
-              <span className="font-medium">{spouseLabel(person.gender)}:</span>{" "}
-              {rel.spouses[0]}
-              {rel.spouses.length > 1 ? ` +${rel.spouses.length - 1}` : ""}
-            </p>
-          )}
-          <PersonDates
-            person={person}
-            className="text-xs text-muted-foreground/80 mt-1 sm:truncate"
-          />
-          <CommunityHint info={community} />
-        </div>
-      </PanelLink>
-    </li>
-  );
-}
-
-// Single-line inline strip — fills the width above the search row.
-// Intentionally NO card chrome: too much visual weight here competes
-// with the action buttons and the filter row. Whole strip is the
-// link so the target area is generous.
-function CompactCompletion({
-  clanId,
-  completion,
-}: {
-  clanId: string;
-  completion: ClanCompletion;
-}) {
-  const { percent, withGaps } = completion;
-  if (percent === null) return null;
-  const tone =
-    percent >= 90
-      ? "bg-emerald-500"
-      : percent >= 50
-        ? "bg-primary"
-        : "bg-amber-500";
-  return (
-    <Link
-      to={`/clans/${clanId}/todo`}
-      aria-label={t`Hồ sơ đầy đủ ${percent}%, ${withGaps} người còn thiếu thông tin. Mở việc cần làm`}
-      className="flex items-center gap-x-3 rounded-md border bg-card px-3 py-1.5 text-sm hover:border-primary transition-colors"
-    >
-      <span className="shrink-0">
-        <span className="max-sm:hidden">{t`Hồ sơ đầy đủ`}</span>
-        <span className="sm:hidden">{t`Hồ sơ`}</span>{" "}
-        <span className="tabular-nums font-semibold">{percent}%</span>
-      </span>
-      <div className="h-1.5 min-w-[40px] flex-1 overflow-hidden rounded-full bg-muted">
-        <div
-          className={`h-full ${tone} transition-[width] duration-500`}
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-      {withGaps > 0 ? (
-        <span className="shrink-0 text-xs text-muted-foreground">
-          <span className="tabular-nums">{withGaps}</span>{" "}
-          <span className="max-sm:hidden">
-            {t`người còn thiếu thông tin`} ·{" "}
-          </span>
-          <span className="text-primary">{t`Bổ sung →`}</span>
-        </span>
-      ) : (
-        <span className="shrink-0 text-xs text-emerald-600">{t`Tất cả đã đầy đủ ✓`}</span>
-      )}
-    </Link>
-  );
-}

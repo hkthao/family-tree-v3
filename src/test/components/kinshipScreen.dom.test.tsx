@@ -54,11 +54,11 @@ describe("màn Xưng hô", () => {
     renderAt("/");
     expect(
       await screen.findByRole("combobox", {
-        name: "1. Chọn người thứ nhất (A)",
+        name: "Chọn người thứ nhất",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("combobox", { name: "2. Chọn người thứ hai (B)" }),
+      screen.getByRole("combobox", { name: "Chọn người thứ hai" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(
@@ -66,14 +66,16 @@ describe("màn Xưng hô", () => {
     ).toBeInTheDocument();
   });
 
-  it("đủ hai người: tên kèm đời, hai thẻ gọi nhau, đổi chỗ", async () => {
+  it("đủ hai người: ô chọn gọn tên, hai thẻ gọi nhau, đổi chỗ", async () => {
     renderAt("/?a=a&b=b");
     expect(
       await screen.findByRole("region", { name: "Kết quả" }),
     ).toHaveTextContent("con gái");
-    expect(
-      screen.getByRole("combobox", { name: "1. Chọn người thứ nhất (A)" }),
-    ).toHaveTextContent("Trần Cha (Đời 3)");
+    const first = screen.getByRole("combobox", { name: "Chọn người thứ nhất" });
+    expect(first).toHaveTextContent("Trần Cha");
+    expect(first).not.toHaveTextContent("Đời 3");
+    fireEvent.click(first);
+    expect(await screen.findByRole("option", { name: /Trần Cha.*sinh 1960 · Đời 3/ })).toBeInTheDocument();
     // In sẵn cả ba miền, không phải bấm chọn; từ giống nhau thì chỉ ghi một lần.
     for (const term of ["bố", "ba"])
       expect(screen.getAllByText(term).length).toBeGreaterThan(0);

@@ -39,6 +39,8 @@ export interface KinshipPerson {
   gender: "M" | "F";
   /** Used for anh/chị/em comparisons and bác (older) vs chú (younger). */
   birth_year: number | null;
+  death_year?: number | null;
+  is_root?: boolean;
   /** Thứ tự con trong gia đình sinh ra; thiếu thì so theo năm sinh. */
   birth_order?: number | null;
   /** From birth_family_id → husband_id. Null = unknown father. */

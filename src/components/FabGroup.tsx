@@ -28,11 +28,13 @@ export function FabGroup({
   label = t`Thêm`,
   open: controlledOpen,
   onOpenChange,
+  variant = "pills",
 }: {
   actions: FabAction[];
   label?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  variant?: "pills" | "card";
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
@@ -79,6 +81,12 @@ export function FabGroup({
         className={`${FAB_POSITION} flex flex-col items-end gap-2 transition duration-200 ${hidden ? FAB_HIDDEN : ""}`}
       >
         {open && (
+        variant === "card" ? <div className="fixed bottom-24 right-4 z-40 w-[min(300px,calc(100vw-32px))] rounded-2xl border bg-card p-2 shadow-xl">
+          <h3 className="px-3 pb-2 pt-1 font-semibold">{label}</h3>
+          <ul role="menu" aria-label={label} className="divide-y">
+            {actions.map(a => <li key={a.label} role="none">{a.to && a.panel ? <PanelLink to={a.to} panel={a.panel.id} panelParams={a.panel.params} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-soft" onClick={() => setOpen(false)}>{a.icon}{a.label}</PanelLink> : a.to ? <Link to={a.to} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-soft" onClick={() => setOpen(false)}>{a.icon}{a.label}</Link> : <button role="menuitem" type="button" className="flex min-h-12 w-full items-center gap-3 px-3" onClick={() => { setOpen(false); a.onClick?.(); }}>{a.icon}{a.label}</button>}</li>)}
+          </ul>
+        </div> :
           <ul
             className="flex flex-col-reverse items-end gap-2 animate-in fade-in slide-in-from-bottom-2"
             role="menu"

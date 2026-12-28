@@ -19,6 +19,7 @@ export function CollapsibleFilters({
   search,
   onReset,
   title,
+  toggleClassName,
 }: {
   /** Nội dung ngăn kéo; truyền hàm để lấy `close` (đóng ngăn kéo sau khi bấm một thao tác). */
   children: ReactNode | ((close: () => void) => ReactNode);
@@ -31,6 +32,8 @@ export function CollapsibleFilters({
   /** Có thì ngăn kéo hiện nút "Đặt lại". */
   onReset?: () => void;
   title?: string;
+  /** Additional classes for the filter trigger, e.g. a larger touch target. */
+  toggleClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLButtonElement>(null);
@@ -46,7 +49,7 @@ export function CollapsibleFilters({
         search
           ? "h-8 w-8 text-muted-foreground hover:bg-soft"
           : "h-10 gap-1.5 border bg-card px-3"
-      }`}
+      } ${toggleClassName ?? ""}`}
     >
       <IconSliders className="h-4 w-4" />
       {!search && t`Tuỳ chọn`}

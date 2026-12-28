@@ -40,6 +40,7 @@ export function FilterableSelect({
   filterPlaceholder = t`Gõ để tìm (không cần dấu)`,
   filterLabel,
   className,
+  openClassName,
   placeholder,
   displayDescription = true,
   rightSlot,
@@ -60,6 +61,8 @@ export function FilterableSelect({
   filterLabel: string;
   /** Ghi đè lớp của ô bấm (vd. `h-10 text-sm` để thấp bằng nút `size="sm"`). */
   className?: string;
+  /** Optional trigger styling while its popup is open. */
+  openClassName?: string;
   placeholder?: string;
   displayDescription?: boolean;
   /** Nút nhỏ (h-8 w-8) nằm TRONG ô, sau mũi tên — vd. Tuỳ chọn, Làm mới. Nhớ chừa `pr-*` ở className. */
@@ -258,6 +261,7 @@ export function FilterableSelect({
         className={cn(
           "flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 pr-9 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
           icon && "pl-10",
+          open && openClassName,
           className,
         )}
       >

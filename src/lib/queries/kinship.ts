@@ -28,7 +28,7 @@ export async function getKinshipIndex(
   const [pq, fq] = await Promise.all([
     client
       .from("persons")
-      .select("id, full_name, gender, birth_date, birth_family_id, birth_order, generation")
+      .select("id, full_name, gender, birth_date, death_date, is_root, birth_family_id, birth_order, generation")
       .eq("clan_id", clanId)
       .is("deleted_at", null)
       .order("full_name", { ascending: true })
@@ -48,6 +48,8 @@ export async function getKinshipIndex(
     full_name: string;
     gender: "M" | "F";
     birth_date: string | null;
+    death_date: string | null;
+    is_root: boolean;
     birth_family_id: string | null;
     birth_order: number | null;
     generation: number | null;
@@ -69,6 +71,8 @@ export async function getKinshipIndex(
       full_name: p.full_name,
       gender: p.gender,
       birth_year: p.birth_date ? Number(p.birth_date.slice(0, 4)) : null,
+      death_year: p.death_date ? Number(p.death_date.slice(0, 4)) : null,
+      is_root: p.is_root,
       birth_order: p.birth_order,
       father_id: fam?.husband_id ?? null,
       mother_id: fam?.wife_id ?? null,

@@ -60,6 +60,7 @@ import {
   type LadderSide,
   type LadderSlot,
 } from "@/lib/ladder/ladder";
+import { LadderHelp } from "@/pages/clan/LadderHelp";
 
 /**
  * Bố cục hai phông nền. Toạ độ đo trên ảnh gốc (px): tâm vòng tròn của bậc thứ 1, 11 và 18 (bậc nào cũng có vòng tròn
@@ -700,6 +701,7 @@ function Scene({
         zoomInDisabled={zoom >= 4}
         zoomOutDisabled={zoom <= 1}
       />
+      <LadderHelp />
       <div
         ref={scrollRef}
         className={`overflow-auto rounded-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${

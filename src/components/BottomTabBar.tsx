@@ -57,7 +57,7 @@ export function BottomTabBar({ tabs }: Props) {
       ref={ref}
       // Ẩn ở lg+ (menu trái đã ghim). Nền trong suốt, chỉ viên thuốc nhận chạm. translateZ: iOS Safari vẽ phần `fixed`
       // đồng bộ với cuộn.
-      className="pointer-events-none fixed bottom-0 left-0 right-0 z-20 pb-[env(safe-area-inset-bottom)] [transform:translateZ(0)] [backface-visibility:hidden] lg:hidden"
+      className="bottom-tab-navigation pointer-events-none fixed bottom-0 left-0 right-0 z-20 pb-[env(safe-area-inset-bottom)] [transform:translateZ(0)] [backface-visibility:hidden] lg:hidden"
       aria-label={t`Điều hướng chính`}
     >
       <div className="px-2 pb-2.5 pt-1.5">

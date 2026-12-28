@@ -1069,3 +1069,5 @@ div[data-color-mode] .w-md-editor {
   .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)),
   .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)) + * { border-image: none !important; border-top-color: transparent !important; }
 }
+html.selection-bar-active .bottom-tab-navigation { display: none; }
+html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }

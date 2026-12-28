@@ -64,6 +64,9 @@ interface Props {
   /** Ghi đè viền của dòng họ (xem trước). undefined = theo dòng họ; null = không viền. */
   frame?: string | null;
   className?: string;
+  /** Optional name for a compact, gender-colored initials fallback. */
+  name?: string;
+  initialsFallback?: boolean;
 }
 
 /**
@@ -77,6 +80,8 @@ export function PersonAvatar({
   size = 40,
   frame: frameProp,
   className,
+  name,
+  initialsFallback = false,
 }: Props) {
   const clanFrame = useContext(ClanAvatarFrameContext);
   const frame = frameProp !== undefined ? frameProp : clanFrame;
@@ -89,6 +94,12 @@ export function PersonAvatar({
         ? "/avatars/male-royal.svg"
         : "/avatars/female-royal.svg";
   const framed = isAvatarFrame(frame);
+  if (!photoUrl && initialsFallback) {
+    const initials = (name ?? "?").trim().split(/\s+/).slice(-2).map((part) => part[0]).join("").toLocaleUpperCase("vi");
+    const content = <span className={`relative grid shrink-0 place-items-center rounded-full font-semibold ${gender === "M" ? "bg-sky-100 text-sky-900" : "bg-rose-100 text-rose-900"} ${className ?? ""}`} style={{ width: size, height: size, fontSize: Math.max(12, size * .34) }} aria-hidden="true">{initials}<span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full bg-background text-[10px]">{gender === "M" ? "♂" : "♀"}</span></span>;
+    if (!framed) return content;
+    return <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>{content}<svg viewBox="0 0 100 100" width={size} height={size} className="pointer-events-none absolute inset-0 overflow-visible"><FrameArt frame={frame} /></svg></span>;
+  }
   // Khung chiếm ~10% mỗi bên; ảnh nằm gọn trong vòng.
   const inner = framed ? Math.round(size * 0.8) : size;
   const img = (
