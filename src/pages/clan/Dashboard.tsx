@@ -111,7 +111,8 @@ import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 const SIDE_KEY = "home:side-closed";
 
-export default function Dashboard() {
+/** `sideOnly`: chỉ vẽ cột "Dành cho bạn" — `ClanLayout` dùng cho mọi trang khác của dòng họ. */
+export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) {
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -152,12 +153,12 @@ export default function Dashboard() {
     !!userId && communityOn,
   );
   useEffect(() => {
-    if (!userId || !isMember) return;
+    if (!userId || !isMember || sideOnly) return;
     // Server bỏ qua admin dòng họ / admin hệ thống; client chỉ gọi 1 lần / ngày.
     recordMemberVisit(clan.id).catch(() => {
       /* đếm lượt không quan trọng bằng trang */
     });
-  }, [clan.id, userId, isMember]);
+  }, [clan.id, userId, isMember, sideOnly]);
   // Non-members of a public clan need the masked view; raw `persons`
   // RLS would return zero rows for them. Same pattern as /tree.
   const treeSource =
@@ -357,6 +358,76 @@ export default function Dashboard() {
   );
 
   const mapCard = isMember && show("map") && <TrackedCard card="map"><MapOverviewCard clanId={clan.id} /></TrackedCard>;
+
+  const side = (
+    <>
+      <HomeCustomizeDrawer
+        open={customizeOpen}
+        onClose={() => setCustomizeOpen(false)}
+        catalog={quick.catalog}
+        shown={quick.shown}
+        pinned={quick.pinned}
+      />
+      {sideAvailable && (
+        <SideColumn
+          overview
+          title={t`Dành cho bạn`}
+          closed={sideCollapsed}
+          onToggle={toggleSide}
+          openLabel={t`Mở cột phụ: ${sideItems}`}
+          openTitle={t`Mở cột phụ`}
+          closeLabel={t`Thu gọn cột phụ`}
+        >
+          <div className="grid content-start gap-4 leading-[1.4]">
+            {hasNextStep && (
+              <SideColumnGroup title={t`Gợi ý tiếp theo`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
+                  <TrackedCard card="nextstep">
+                    <NextStepCard clanId={clan.id} input={nextStepInput} sideColumn />
+                  </TrackedCard>
+                </div>
+              </SideColumnGroup>
+            )}
+            {hasToday && (
+              <SideColumnGroup title={t`Lịch ngày`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
+                  <TrackedCard card="almanac">
+                    <SideDayCard
+                      iso={selectedIso}
+                      todayIso={todayIso}
+                      onPrev={() => setDayOffset((offset) => offset - 1)}
+                      onNext={() => setDayOffset((offset) => offset + 1)}
+                      onToday={() => setDayOffset(0)}
+                      dayEvents={eventsStatus === "ready" || !!sideDayEvents?.length ? sideDayEvents : undefined}
+                      detailHref={isMember ? `/clans/${clan.id}/xem-ngay?date=${selectedIso}` : undefined}
+                    />
+                  </TrackedCard>
+                </div>
+              </SideColumnGroup>
+            )}
+            {(hasQuiz || news) && (
+              <SideColumnGroup title={t`Khám phá`}>
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD} ${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-[46px]`}>
+                  {quizCard}
+                  {news && <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>}
+                </div>
+              </SideColumnGroup>
+            )}
+            <SideColumnGroup title={t`Trang chủ`}>
+              <div className={SIDE_COLUMN_CARD}>
+                <button type="button" className={SIDE_COLUMN_LINK} aria-label={t`Tuỳ chỉnh trang chủ`} aria-describedby="side-customize-phu" onClick={() => setCustomizeOpen(true)}>
+                  <SideColumnRowContent icon={<IconSliders />} subtitle={t`Chọn thẻ và thao tác muốn hiện`} subtitleId="side-customize-phu">
+                    {t`Tuỳ chỉnh trang chủ`}
+                  </SideColumnRowContent>
+                </button>
+              </div>
+            </SideColumnGroup>
+          </div>
+        </SideColumn>
+      )}
+    </>
+  );
+  if (sideOnly) return side;
 
   return (
     <div className="clan-overview">
@@ -725,70 +796,7 @@ export default function Dashboard() {
         />
       )}
 
-      <HomeCustomizeDrawer
-        open={customizeOpen}
-        onClose={() => setCustomizeOpen(false)}
-        catalog={quick.catalog}
-        shown={quick.shown}
-        pinned={quick.pinned}
-      />
-      {sideAvailable && (
-        <SideColumn
-          overview
-          title={t`Dành cho bạn`}
-          closed={sideCollapsed}
-          onToggle={toggleSide}
-          openLabel={t`Mở cột phụ: ${sideItems}`}
-          openTitle={t`Mở cột phụ`}
-          closeLabel={t`Thu gọn cột phụ`}
-        >
-          <div className="grid content-start gap-4 leading-[1.4]">
-            {hasNextStep && (
-              <SideColumnGroup title={t`Gợi ý tiếp theo`}>
-                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
-                  <TrackedCard card="nextstep">
-                    <NextStepCard clanId={clan.id} input={nextStepInput} sideColumn />
-                  </TrackedCard>
-                </div>
-              </SideColumnGroup>
-            )}
-            {hasToday && (
-              <SideColumnGroup title={t`Lịch ngày`}>
-                <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
-                  <TrackedCard card="almanac">
-                    <SideDayCard
-                      iso={selectedIso}
-                      todayIso={todayIso}
-                      onPrev={() => setDayOffset((offset) => offset - 1)}
-                      onNext={() => setDayOffset((offset) => offset + 1)}
-                      onToday={() => setDayOffset(0)}
-                      dayEvents={eventsStatus === "ready" || !!sideDayEvents?.length ? sideDayEvents : undefined}
-                      detailHref={isMember ? `/clans/${clan.id}/xem-ngay?date=${selectedIso}` : undefined}
-                    />
-                  </TrackedCard>
-                </div>
-              </SideColumnGroup>
-            )}
-            {(hasQuiz || news) && (
-              <SideColumnGroup title={t`Khám phá`}>
-                <div className={`overview-side-card ${SIDE_COLUMN_CARD} ${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-[46px]`}>
-                  {quizCard}
-                  {news && <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>}
-                </div>
-              </SideColumnGroup>
-            )}
-            <SideColumnGroup title={t`Trang chủ`}>
-              <div className={SIDE_COLUMN_CARD}>
-                <button type="button" className={SIDE_COLUMN_LINK} aria-label={t`Tuỳ chỉnh trang chủ`} aria-describedby="side-customize-phu" onClick={() => setCustomizeOpen(true)}>
-                  <SideColumnRowContent icon={<IconSliders />} subtitle={t`Chọn thẻ và thao tác muốn hiện`} subtitleId="side-customize-phu">
-                    {t`Tuỳ chỉnh trang chủ`}
-                  </SideColumnRowContent>
-                </button>
-              </div>
-            </SideColumnGroup>
-          </div>
-        </SideColumn>
-      )}
+      {side}
     </div>
   );
 }

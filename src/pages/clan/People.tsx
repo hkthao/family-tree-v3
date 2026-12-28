@@ -1,5 +1,4 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -104,7 +103,6 @@ export default function People() {
   const [sp, setParams] = useSearchParams();
   const [hasSelection, setHasSelection] = useState(false);
   const isMember = effectiveRole(clan) !== null;
-  const wideSide = useMediaQuery(HOME_SIDE_QUERY);
   const requested = sp.get("view");
   const view =
     isMember &&
@@ -142,7 +140,6 @@ export default function People() {
         }
       >
         {/* Màn rộng: cột hướng dẫn phải có sẵn cả ở tab Danh sách (bản trong ngăn Tuỳ chọn chỉ hiện khi mở ngăn). */}
-        {view === "people" && wideSide && <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit: canEditClan(clan), hasSelection }} />}
         {view !== "people" && <div className="flex justify-end -mb-2">
           <PageGuide page="people" tab={view} tabs={tabs} options={{ canEdit: canEditClan(clan), hasSelection }} row={{ className: "text-xs text-muted-foreground hover:text-primary", content: t`Hướng dẫn`, label: t`Mở hướng dẫn` }} />
         </div>}
@@ -166,7 +163,6 @@ function PeopleList({
 }) {
   const { clan } = useClanContext();
   const { user } = useAuth();
-  const wideSide = useMediaQuery(HOME_SIDE_QUERY);
   const userId = user?.id ?? "";
 
   // Filters / paging live in the URL so Back from a person detail
@@ -579,7 +575,7 @@ function PeopleList({
             </Select>
             </FilterGroup>
             {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
-            {!wideSide && <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />}
+            <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />
           </>
         )}
         </CollapsibleFilters>

@@ -18,7 +18,6 @@ import {
   UnderlineTabs,
 } from "@/components/ui/underline-tabs";
 import { useClanContext } from "@/hooks/useClanContext";
-import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   clanAccess,
   clanHubs,
@@ -101,7 +100,6 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const { hash } = useLocation();
   const routeParams = useParams();
   const [canRestore, setCanRestore] = useState(false);
-  const wideSide = useMediaQuery(HOME_SIDE_QUERY);
 
   // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & Mã QR) → danh sách thiệp, lọc loại "Thiệp khoe".
   if (key === "chia-se" && sp.get(HUB_PARAM) === "thiep-khoe") {
@@ -189,7 +187,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && (
+      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && key !== "ban-do" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}
@@ -197,8 +195,6 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
           helpLink={helpLink}
         />
       )}
-      {/* Mục không có đầu trang: màn rộng vẫn dựng cột phụ để tab và hướng dẫn nằm ở đó. */}
-      {wideSide && (key === "lich" || key === "di-san" || key === "quy" || key === "ky-uc" || key === "dong-gop") && helpLink}
       <TabFrame bar={tabBar}>
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>

@@ -99,8 +99,6 @@ export function SideColumn({
     >
       {/* Cùng dáng thẻ menu trái (280px, cách mép 8px) để hai bên cân nhau. */}
       <div data-side-card className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_4px_20px_rgba(0,0,0,.14)]">
-        {/* Tab của trang nằm ở đây khi cột đang mở; thu gọn cột thì trang hiện lại hàng tab ngang. */}
-        <div ref={sideTabsSlot.set} data-side-tabs className="mx-3 mt-3 shrink-0 empty:hidden" />
         <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
           <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
           <button
@@ -115,6 +113,8 @@ export function SideColumn({
           </button>
         </header>
         <div className="mx-3 mb-3 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Tab của trang nằm ở đây khi cột đang mở; thu gọn cột thì trang hiện lại hàng tab ngang. */}
+          <div ref={sideTabsSlot.set} data-side-tabs className="mb-4 empty:hidden" />
           {children}
         </div>
       </div>

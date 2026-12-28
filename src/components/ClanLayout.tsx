@@ -1,7 +1,9 @@
 import { HDR_BTN, HDR_FRAME, HDR_GROUP } from "@/components/headerStyles";
 import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
+import { ClanSideContext } from "@/components/clanSideContext";
+import { ClanContextProvider } from "@/hooks/useClanContext";
 import { useQuery } from "@tanstack/react-query";
-import { Suspense, useEffect, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useState, type CSSProperties, lazy } from "react";
 import { ClanAvatarFrameProvider } from "@/components/PersonAvatar";
 import {
   Link,
@@ -42,6 +44,8 @@ import { clanAccess } from "@/lib/clanHubs";
 import { countClanTodo } from "@/lib/queries/todo";
 
 import { t } from "@lingui/core/macro";
+
+const HomeSide = lazy(() => import("@/pages/clan/Dashboard"));
 interface OutletContext {
   clan: ClanDetail;
 }
@@ -230,11 +234,21 @@ export function ClanLayout() {
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>
           <ClanAvatarFrameProvider value={clan.avatar_frame}>
-            <Outlet context={{ clan } satisfies OutletContext} />
+            <ClanSideContext.Provider value>
+              <Outlet context={{ clan } satisfies OutletContext} />
+            </ClanSideContext.Provider>
           </ClanAvatarFrameProvider>
         </Suspense>
       </main>
 
+      {/* Cột "Dành cho bạn" ở mọi trang của dòng họ; trang Tổng quan tự vẽ cột của nó. */}
+      {!isHome && (
+        <Suspense fallback={null}>
+          <ClanContextProvider value={{ clan }}>
+            <HomeSide sideOnly />
+          </ClanContextProvider>
+        </Suspense>
+      )}
       <BottomTabBar tabs={tabs} />
       {/* Ngăn kéo bên phải điều khiển bằng ?panel= (thêm / sửa người…). */}
       <PanelHost clan={clan} />

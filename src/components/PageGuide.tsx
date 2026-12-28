@@ -3,7 +3,8 @@ import { GuideLink } from "@/components/GuideLink";
 import { GuideText } from "@/components/GuideText";
 import { PageGuideColumn } from "@/components/PageGuideColumn";
 import { t } from "@lingui/core/macro";
-import { useId, useRef, useState } from "react";
+import { useContext, useId, useRef, useState } from "react";
+import { ClanSideContext } from "@/components/clanSideContext";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 
@@ -70,7 +71,8 @@ export function PageGuide({
   const wide = useMediaQuery(HOME_SIDE_QUERY);
   const [closed, setClosed] = useState(readClosed);
   // Cột giữ nguyên khi mở ngăn kéo: ngăn kéo phủ lên trên, nội dung trang không bị giật qua lại.
-  const column = wide && !dialogOnly;
+  const inClan = useContext(ClanSideContext);
+  const column = wide && !dialogOnly && !inClan;
 
   function toggleColumn(next: boolean) {
     setClosed(next);
