@@ -501,6 +501,7 @@ msgid "(tiểu sử hiện tại đang trống)"
 msgstr "(tiểu sử hiện tại đang trống)"
 
 #: src/components/ContributionDiffView.tsx
+#: src/components/ContributionDiffView.tsx
 #: src/features/community-tree/ActivityFeed.tsx
 #: src/features/community-tree/PersonHistory.tsx
 #: src/pages/clan/Merge.tsx
@@ -4459,7 +4460,6 @@ msgstr "Cần tên người gửi"
 msgid "Cần thêm"
 msgstr "Cần thêm"
 
-#: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Cần thêm thông tin"
 msgstr "Cần thêm thông tin"
@@ -13861,6 +13861,10 @@ msgstr "Hỏi ông bà"
 msgid "hỏi ông bà, cha mẹ"
 msgstr "hỏi ông bà, cha mẹ"
 
+#: src/pages/clan/ContributionDetail.tsx
+msgid "Hỏi thêm"
+msgstr "Hỏi thêm"
+
 #: src/components/tree/ExportBookButton.tsx
 msgid "Hồi văn"
 msgstr "Hồi văn"
@@ -20877,6 +20881,7 @@ msgstr "QR tại mộ"
 msgid "Qua đề xuất đã duyệt"
 msgstr "Qua đề xuất đã duyệt"
 
+#: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Qua link"
 msgstr "Qua link"
@@ -26215,6 +26220,7 @@ msgstr "Trang tạm nghỉ để nâng cấp"
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -26229,10 +26235,6 @@ msgstr "Trạng thái dữ liệu"
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Trạng thái hiển thị"
 msgstr "Trạng thái hiển thị"
-
-#: src/pages/clan/ContributionDetail.tsx
-msgid "Trạng thái:"
-msgstr "Trạng thái:"
 
 #: src/components/community/InviteCardDialog.tsx
 #: src/pages/clan/TetCardEditor.tsx

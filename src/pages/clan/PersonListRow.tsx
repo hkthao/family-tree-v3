@@ -57,7 +57,7 @@ export function PersonListRow({
   const generation = displayGen(person.generation, genOffset);
   const hasActions = canCopy || showKhoe || onInvite || onDelete;
   const relations = [father && `${t`Cha:`} ${father}`, mother && `${t`Mẹ:`} ${mother}`, spouses.length > 0 && `${person.gender === "M" ? t`Vợ:` : t`Chồng:`} ${spouses.join(", ")}`].filter(Boolean).join(" · ");
-  return <li className={`relative border-b border-border/70 first:rounded-t-[11px] last:rounded-b-[11px] last:border-b-0 ${selected ? "bg-primary/10" : "hover:bg-soft"}`}>
+  return <li className={`relative border-b border-border/70 first:rounded-t-[inherit] last:rounded-b-[inherit] last:border-b-0 ${selected ? "bg-primary/10" : "hover:bg-soft"}`}>
     <div className="flex min-w-0 items-start gap-2 lg:items-center">
       {selectable && <label className="flex min-h-11 shrink-0 items-center pl-3"><CheckControl type="checkbox" checked={!!selected} onChange={onToggleSelect} aria-label={t`Chọn ${person.full_name}`} /></label>}
       <PanelLink to={`/clans/${clanId}/people/${person.id}`} panel="person-view" panelParams={{ pid: person.id }} data-testid="person-row"

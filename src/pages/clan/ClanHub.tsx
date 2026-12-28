@@ -80,7 +80,7 @@ function HubSegmentTabs({ tabs, activeId, onSelect, variant }: {
           onClick={() => onSelect(tab.id)}
           className={heritage
             ? `flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 py-1 text-center text-xs font-semibold leading-tight sm:text-sm ${activeId === tab.id ? "bg-soft text-primary shadow-sm" : "text-muted-foreground hover:bg-soft/60"}`
-            : `flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium whitespace-nowrap transition-colors ${activeId === tab.id ? "bg-card font-bold text-primary shadow-sm" : "text-foreground hover:bg-card/60"}`}>
+            : `flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium whitespace-nowrap transition-colors ${activeId === tab.id ? "bg-card font-bold text-primary shadow-sm" : "text-foreground hover:bg-card/60"}`}>
           {tab.icon && <span className={heritage ? "[&>svg]:size-5" : "shrink-0 [&>svg]:size-[18px]"} aria-hidden="true">{tab.icon}</span>}
           <span className={heritage ? "whitespace-nowrap" : ""}>{tab.label}</span>
         </button>
@@ -165,7 +165,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   const tabBar =
     tabs.length > 1 ? (
-      key === "di-san" || key === "quy" || key === "ky-uc" ? (
+      key === "di-san" || key === "quy" || key === "ky-uc" || key === "dong-gop" ? (
         <HubSegmentTabs tabs={tabs} activeId={active.id} variant={key === "di-san" ? "heritage" : "fund"}
           onSelect={(id) => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)} />
       ) : (
@@ -183,7 +183,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && (
+      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}

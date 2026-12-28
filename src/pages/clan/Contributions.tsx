@@ -2,9 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -14,7 +12,6 @@ import {
   IconPencil,
   IconScroll,
   IconSearch,
-  IconTag,
   IconUserPlus,
   IconX,
 } from "@/components/icons";
@@ -22,7 +19,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Select } from "@/components/ui/select";
+import { RichSelect } from "@/components/ui/rich-select";
+import { FormSection } from "@/components/form/FormSection";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed.ts";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -68,15 +68,17 @@ const TYPE_ICON: Record<ContributionRow["contribution_type"], Icon> = {
   add_person: IconUserPlus,
 };
 
+const TYPE_TONE = { edit_person: "rose", add_note: "green", add_person: "amber" } as const;
+
 /** Chờ duyệt = vàng (cần xử lý); đã duyệt = xanh; từ chối = đỏ; cần thêm = xanh dương. */
 const STATUS_STYLE: Record<
   ContributionStatus,
-  { label: string; tone: ChipTone; icon: Icon }
+  { label: string; icon: Icon }
 > = {
-  pending: { label: t`Chờ duyệt`, tone: "warning", icon: IconClock },
-  approved: { label: t`Đã duyệt`, tone: "success", icon: IconCheck },
-  rejected: { label: t`Đã từ chối`, tone: "danger", icon: IconX },
-  needs_info: { label: t`Cần thêm`, tone: "info", icon: IconHelp },
+  pending: { label: t`Chờ duyệt`, icon: IconClock },
+  approved: { label: t`Đã duyệt`, icon: IconCheck },
+  rejected: { label: t`Đã từ chối`, icon: IconX },
+  needs_info: { label: t`Cần thêm`, icon: IconHelp },
 };
 
 /**
@@ -95,6 +97,7 @@ export default function Contributions() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
+  const embedded = useHubEmbedded();
 
   const [status, setStatus] = useUrlFilter<ContributionStatus | "all">(
     "tt",
@@ -134,25 +137,25 @@ export default function Contributions() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Đóng góp` },
-        ]}
-      />
-
-      <PageHeader
-        icon={<IconScroll className="h-7 w-7" />}
-        title={t`Đóng góp từ cộng đồng`}
-        description={t`Người xem đề xuất sửa hoặc thêm thông tin — admin duyệt trước khi áp dụng vào gia phả.`}
-      />
+      {!embedded && (
+        <>
+          <Breadcrumb
+            items={[
+              { label: clan.name, to: `/clans/${clan.id}` },
+              { label: t`Đóng góp` },
+            ]}
+          />
+          <PageHeader
+            icon={<IconScroll className="h-7 w-7" />}
+            title={t`Đóng góp từ cộng đồng`}
+            description={t`Người xem đề xuất sửa hoặc thêm thông tin — admin duyệt trước khi áp dụng vào gia phả.`}
+          />
+        </>
+      )}
 
       {/* Trạng thái nằm trong ngăn kéo của phễu (mặc định "Chờ duyệt") — như Danh bạ. */}
       <CollapsibleFilters
         activeCount={status !== "pending" ? 1 : 0}
-        onReset={() => {
-          paging.patchAndResetPage({ tt: null });
-        }}
         title={t`Lọc đóng góp`}
         search={(toggle) => (
           <SearchInput
@@ -166,23 +169,18 @@ export default function Contributions() {
           />
         )}
       >
-        <div className="flex flex-col gap-3">
-          <Select
+        <FormSection>
+          <RichSelect
+            id="contribution-status"
+            variant="row"
+            label={t`Trạng thái`}
+            ariaLabel={t`Lọc theo trạng thái`}
+            icon={<IconClock />}
             value={status}
-            onChange={(e) => {
-              setStatus(e.target.value as ContributionStatus | "all");
-            }}
-            aria-label={t`Lọc theo trạng thái`}
-            icon={<IconTag />}
-            className="w-full"
-          >
-            {STATUS_FILTERS.map((f) => (
-              <option key={f.value} value={f.value}>
-                {f.label}
-              </option>
-            ))}
-          </Select>
-        </div>
+            onChange={(value) => setStatus(value)}
+            options={STATUS_FILTERS}
+          />
+        </FormSection>
       </CollapsibleFilters>
 
       {error && (
@@ -220,7 +218,7 @@ export default function Contributions() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <ul className="overflow-hidden rounded-2xl border bg-card shadow-sm">
           {paging.paged.map((c) => (
             <ContributionRowItem key={c.id} c={c} clanId={clan.id} />
           ))}
@@ -251,36 +249,25 @@ function ContributionRowItem({
   clanId: string;
 }) {
   const st = STATUS_STYLE[c.status];
-  const StatusIcon = st.icon;
   const TypeIcon = TYPE_ICON[c.contribution_type];
   const submitterDisplay =
     c.submitter_name ?? (c.submitter_user_id ? t`Thành viên` : t`Khách`);
+  const via = c.submitter_user_id === null ? t`Qua link` : "";
   return (
-    <li>
+    <li className="relative before:absolute before:left-[68px] before:right-3 before:top-0 before:border-t before:border-border first:before:hidden">
       <Link
         to={`/clans/${clanId}/contributions/${c.id}`}
-        className="block p-3 transition-colors hover:bg-soft"
+        className="block transition-colors hover:bg-soft"
       >
-        <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words font-medium">{submitterDisplay}</p>
-          {c.submitter_relation && (
-            <p className="truncate text-sm text-muted-foreground">
-              {c.submitter_relation}
-            </p>
-          )}
-          <p className="mt-0.5 text-xs text-muted-foreground/80">
-            {new Date(c.created_at).toLocaleString("vi-VN")}
-            {c.submitter_user_id === null && " · qua link chia sẻ"}
-          </p>
-          <ChipRow>
-            <Chip tone="neutral" icon={<TypeIcon />}>
-              {TYPE_LABEL[c.contribution_type]}
-            </Chip>
-            <Chip tone={st.tone} icon={<StatusIcon />}>
-              {st.label}
-            </Chip>
-          </ChipRow>
-        </div>
+        <HeritageHubRow
+          icon={<TypeIcon className="size-5" />}
+          tone={TYPE_TONE[c.contribution_type]}
+          title={submitterDisplay}
+          lines={[
+            [TYPE_LABEL[c.contribution_type], c.submitter_relation].filter(Boolean).join(" · "),
+            [st.label, via || new Date(c.created_at).toLocaleDateString("vi-VN")].join(" · "),
+          ]}
+        />
       </Link>
     </li>
   );

@@ -77,12 +77,7 @@ const EDIT_LABELS: Record<keyof EditPersonChanges, string> = lazyMessages({
   bio: msg`Tiểu sử`,
 }) as Record<keyof EditPersonChanges, string>;
 
-/**
- * One row per changed field: label on top, current value with
- * strikethrough next to an arrow, then the proposed value in
- * primary tint. Bio + place fields with long content get a
- * vertical layout so each value has full width.
- */
+/** Mỗi trường đổi một khối: nhãn, giá trị cũ gạch ngang, giá trị đề xuất bên dưới (bản vẽ DxChiTiet). */
 function EditPersonDiff({
   payload,
   currentPerson,
@@ -100,90 +95,27 @@ function EditPersonDiff({
     );
   }
   return (
-    <ul className="rounded-xl border bg-card shadow-sm divide-y">
-      {keys.map((k) => {
-        const currentVal = formatVal(
-          currentPerson?.[k as keyof PersonDetail] ?? null,
-        );
-        const proposedVal = formatVal(changes[k] ?? null);
-        const longField =
-          k === "bio" || currentVal.length > 50 || proposedVal.length > 50;
-        return (
-          <li key={k} className="px-3 py-3">
-            <p className="text-xs text-muted-foreground mb-1.5">
-              {EDIT_LABELS[k] ?? k}
-            </p>
-            {longField ? (
-              <div className="space-y-1.5">
-                <DiffCell tone="old" value={currentVal} />
-                <DiffCell tone="new" value={proposedVal} />
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 flex-wrap text-sm">
-                <DiffCell tone="old" value={currentVal} inline />
-                <span aria-hidden="true" className="text-muted-foreground">
-                  →
-                </span>
-                <DiffCell tone="new" value={proposedVal} inline />
-              </div>
-            )}
-          </li>
-        );
-      })}
+    <ul className="divide-y">
+      {keys.map((k) => (
+        <li key={k} className="space-y-0.5 py-2.5 first:pt-0 last:pb-0">
+          <p className="text-sm text-muted-foreground">{EDIT_LABELS[k] ?? k}</p>
+          <s className="block whitespace-pre-wrap break-words text-muted-foreground">
+            <span className="sr-only">{t`Hiện tại`}: </span>
+            {formatVal(currentPerson?.[k as keyof PersonDetail] ?? null) || t`(trống)`}
+          </s>
+          <p className="whitespace-pre-wrap break-words font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="sr-only">{t`Đề xuất`}: </span>
+            {formatVal(changes[k] ?? null) || t`(trống)`}
+          </p>
+        </li>
+      ))}
     </ul>
-  );
-}
-
-function DiffCell({
-  tone,
-  value,
-  inline,
-}: {
-  tone: "old" | "new";
-  value: string;
-  inline?: boolean;
-}) {
-  const empty = !value;
-  const display = empty ? t`(trống)` : value;
-  const old = tone === "old";
-  return (
-    <span
-      className={
-        inline
-          ? // Inline pill — strikethrough for old, solid primary tint
-            // for new. Same height as surrounding text.
-            `inline-flex items-center px-2 py-0.5 rounded text-sm ${
-              old
-                ? "bg-muted/60 text-muted-foreground line-through decoration-1"
-                : "bg-primary/15 text-foreground font-medium"
-            } ${empty ? "italic" : ""}`
-          : // Block — used for bio / long places. The strikethrough on
-            // multi-line text is awkward, so for old we just dim it
-            // heavily; the visual contrast with the highlighted new
-            // block makes the change obvious.
-            `block whitespace-pre-wrap rounded-md px-3 py-2 text-sm ${
-              old
-                ? "bg-muted/40 text-muted-foreground"
-                : "bg-primary/10 text-foreground border-l-4 border-primary"
-            } ${empty ? "italic" : ""}`
-      }
-    >
-      {!inline && (
-        <span
-          className={`block text-xs uppercase tracking-wider mb-0.5 ${
-            old ? "text-muted-foreground" : "text-primary"
-          }`}
-        >
-          {old ? t`Hiện tại` : t`Đề xuất`}
-        </span>
-      )}
-      {display}
-    </span>
   );
 }
 
 function formatVal(v: unknown): string {
   if (v === null || v === undefined || v === "") return "";
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) return formatDateOnly(v) ?? v;
   if (typeof v === "boolean") return v ? t`Có` : t`Không`;
   return String(v);
 }

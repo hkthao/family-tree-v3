@@ -501,6 +501,7 @@ msgid "(tiểu sử hiện tại đang trống)"
 msgstr "(the current biography is empty)"
 
 #: src/components/ContributionDiffView.tsx
+#: src/components/ContributionDiffView.tsx
 #: src/features/community-tree/ActivityFeed.tsx
 #: src/features/community-tree/PersonHistory.tsx
 #: src/pages/clan/Merge.tsx
@@ -4459,7 +4460,6 @@ msgstr "The sender's name is required"
 msgid "Cần thêm"
 msgstr "Needs more"
 
-#: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Cần thêm thông tin"
 msgstr "More information needed"
@@ -13861,6 +13861,10 @@ msgstr "Ask the elders"
 msgid "hỏi ông bà, cha mẹ"
 msgstr "ask our grandparents and parents"
 
+#: src/pages/clan/ContributionDetail.tsx
+msgid "Hỏi thêm"
+msgstr "Ask for more"
+
 #: src/components/tree/ExportBookButton.tsx
 msgid "Hồi văn"
 msgstr "Key fret"
@@ -20877,6 +20881,7 @@ msgstr "QR at the grave"
 msgid "Qua đề xuất đã duyệt"
 msgstr "Via an approved suggestion"
 
+#: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Qua link"
 msgstr "Via link"
@@ -26215,6 +26220,7 @@ msgstr "Down for an upgrade"
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
+#: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -26229,10 +26235,6 @@ msgstr "Data status"
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "Trạng thái hiển thị"
 msgstr ""
-
-#: src/pages/clan/ContributionDetail.tsx
-msgid "Trạng thái:"
-msgstr "Status:"
 
 #: src/components/community/InviteCardDialog.tsx
 #: src/pages/clan/TetCardEditor.tsx

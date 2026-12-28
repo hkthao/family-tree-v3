@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { ContributionDiffView } from "@/components/ContributionDiffView";
 import { useToast } from "@/components/Toast";
 import { IconCheck, IconHelp, IconScroll, IconX } from "@/components/icons";
@@ -13,7 +14,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -132,7 +132,7 @@ export default function ContributionDetail() {
   const [rejectNote, setRejectNote] = useState("");
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
@@ -155,40 +155,25 @@ export default function ContributionDetail() {
 
       {contribution && (
         <>
-          <header className="space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">
+          <DetailHeaderCard>
+            <p className="text-sm font-bold uppercase tracking-wide text-primary">
               {TYPE_LABEL[contribution.contribution_type]}
             </p>
-            <h1 className="clan-name text-xl sm:text-2xl font-semibold">
+            <h1 className="clan-name font-serif text-xl font-bold">
               {contribution.person_id && currentPerson
                 ? currentPerson.full_name
                 : ((contribution.proposed_data as { full_name?: string })
                     .full_name ?? t`Người mới`)}
             </h1>
-            <p className="text-sm">
-              {t`Trạng thái:`}{" "}
-              <span
-                className={
-                  contribution.status === "approved"
-                    ? "text-accent font-medium"
-                    : contribution.status === "rejected"
-                      ? "text-destructive font-medium"
-                      : contribution.status === "needs_info"
-                        ? "text-muted-foreground font-medium"
-                        : "text-amber-600 dark:text-amber-400 font-medium"
-                }
-              >
-                {STATUS_LABEL[contribution.status]}
-              </span>
-            </p>
-          </header>
+            <p className="text-sm text-muted-foreground">{STATUS_LABEL[contribution.status]}</p>
+          </DetailHeaderCard>
 
           {/* Submitter info */}
           <Card>
             <CardHeader collapsedDescription={t`Xem tên, cách liên lạc và lúc người này gửi đóng góp.`}>
               <CardTitle>{t`Người đóng góp`}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-1 text-sm">
+            <CardContent className="text-[15px]">
               <Row
                 label={t`Tên`}
                 value={
@@ -225,13 +210,17 @@ export default function ContributionDetail() {
           </Card>
 
           {/* Diff */}
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">{t`So sánh`}</h2>
-            <ContributionDiffView
-              contribution={contribution}
-              currentPerson={currentPerson ?? null}
-            />
-          </section>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t`So sánh`}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ContributionDiffView
+                contribution={contribution}
+                currentPerson={currentPerson ?? null}
+              />
+            </CardContent>
+          </Card>
 
           {/* If already resolved, show the review note */}
           {contribution.status !== "pending" && (
@@ -281,45 +270,13 @@ export default function ContributionDetail() {
                   rows={2}
                 />
               </CardContent>
-              {/* Ba hành động của thẻ, xếp phá huỷ → phụ → chính. */}
-              <CardFooter className="flex-wrap justify-end gap-2 border-t pt-4">
+            </Card>
+          )}
+
+          {contribution.status === "pending" && canAct && (
+            <div className="grid grid-cols-2 gap-2">
                 <Button
-                  variant="destructive-outline"
-                  size="sm"
-                  disabled={approveM.isPending || rejectM.isPending}
-                  onClick={async () => {
-                    const ok = await askConfirm({
-                      title: t`Từ chối đóng góp?`,
-                      description: t`Đóng góp sẽ bị đánh dấu rejected. Người gửi vẫn thấy nó.`,
-                      confirmLabel: t`Từ chối`,
-                      destructive: true,
-                    });
-                    if (ok)
-                      rejectM.mutate({
-                        status: "rejected",
-                        note: rejectNote.trim(),
-                      });
-                  }}
-                >
-                  <IconX className="h-4 w-4 mr-1.5" />
-                  {t`Từ chối`}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={approveM.isPending || rejectM.isPending}
-                  onClick={() =>
-                    rejectM.mutate({
-                      status: "needs_info",
-                      note: rejectNote.trim(),
-                    })
-                  }
-                >
-                  <IconHelp className="h-4 w-4 mr-1.5" />
-                  {t`Cần thêm thông tin`}
-                </Button>
-                <Button
-                  size="sm"
+                  className="min-h-12 col-span-2 order-first"
                   disabled={approveM.isPending || rejectM.isPending}
                   onClick={async () => {
                     const ok = await askConfirm({
@@ -335,11 +292,45 @@ export default function ContributionDetail() {
                     if (ok) approveM.mutate();
                   }}
                 >
-                  <IconCheck className="h-4 w-4 mr-1.5" />
+                  <IconCheck className="mr-1.5 size-[18px]" />
                   {approveM.isPending ? t`Đang duyệt…` : t`Duyệt + áp dụng`}
                 </Button>
-              </CardFooter>
-            </Card>
+                <Button
+                  variant="destructive-outline"
+                  className="min-h-12 "
+                  disabled={approveM.isPending || rejectM.isPending}
+                  onClick={async () => {
+                    const ok = await askConfirm({
+                      title: t`Từ chối đóng góp?`,
+                      description: t`Đóng góp sẽ bị đánh dấu rejected. Người gửi vẫn thấy nó.`,
+                      confirmLabel: t`Từ chối`,
+                      destructive: true,
+                    });
+                    if (ok)
+                      rejectM.mutate({
+                        status: "rejected",
+                        note: rejectNote.trim(),
+                      });
+                  }}
+                >
+                  <IconX className="mr-1.5 size-[18px]" />
+                  {t`Từ chối`}
+                </Button>
+                <Button
+                  variant="outline"
+                  className="min-h-12 "
+                  disabled={approveM.isPending || rejectM.isPending}
+                  onClick={() =>
+                    rejectM.mutate({
+                      status: "needs_info",
+                      note: rejectNote.trim(),
+                    })
+                  }
+                >
+                  <IconHelp className="mr-1.5 size-[18px]" />
+                  {t`Hỏi thêm`}
+                </Button>
+            </div>
           )}
 
           {contribution.status === "pending" && !canAct && (
@@ -364,9 +355,9 @@ export default function ContributionDetail() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid grid-cols-[110px_1fr] gap-2 items-start">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="break-words">{value}</span>
+    <div className="flex min-h-12 items-center justify-between gap-3 border-b py-2 last:border-b-0">
+      <span className="shrink-0 text-muted-foreground">{label}</span>
+      <span className="min-w-0 break-words text-right font-medium">{value}</span>
     </div>
   );
 }
