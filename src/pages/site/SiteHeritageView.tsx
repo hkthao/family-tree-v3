@@ -81,6 +81,7 @@ export function SiteHeritageView({ h }: { h: SiteHeritageDetail }) {
           people: h.people.map((p, i) => ({ key: String(i), full_name: p.full_name, gender: p.gender, role_note: p.role_note, meta: p.is_living ? null : personMetaLine({ is_root: p.is_root, generation: p.generation, is_living: false }, off) })),
         }}
         slots={{
+          infoFirst: true,
           cover: h.photo_urls[0] ? { src: h.photo_urls[0], onOpen: () => setLightboxIdx(0) } : undefined,
           media,
         }}

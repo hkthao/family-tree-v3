@@ -68,6 +68,8 @@ export interface HeritageArticleSlots {
   wrapPerson?: (p: HeritageArticlePerson, content: ReactNode) => ReactNode;
   /** Ảnh / ghi âm / video cuối bài (trang quản trị: có công cụ thêm/xoá; trang chia sẻ: chỉ xem). */
   media?: ReactNode;
+  /** Trang công khai đặt hộp thông tin ngay dưới phần mở đầu bài. */
+  infoFirst?: boolean;
 }
 
 const secId = (i: number) => `hsec-${i}`;
@@ -109,6 +111,16 @@ export function HeritageArticle({ data, slots = {} }: { data: HeritageArticleDat
       />
         )}
 
+      {slots.infoFirst && data.category === "place" && <ArticleFactBox
+        title={t`Thông tin`}
+        rows={[
+          { label: t`Ở đâu`, value: data.location_name },
+          { label: t`Địa chỉ`, value: data.address },
+          { label: t`Lập / xây năm`, value: data.built_year ? String(data.built_year) : null },
+        ]}
+        footer={data.directionsUrl ? <Button size="sm" variant="outline" asChild><a href={data.directionsUrl} target="_blank" rel="noopener noreferrer"><IconMapPin className="mr-1 h-4 w-4" />{t`Chỉ đường`}</a></Button> : undefined}
+      />}
+
       {slots.cover && (
         <ArticleFigure
           src={slots.cover.src}
@@ -135,7 +147,7 @@ export function HeritageArticle({ data, slots = {} }: { data: HeritageArticleDat
         </ArticleSection>
       ))}
 
-      {(data.category === "place" || slots.detailRows) && (
+      {(data.category === "place" && !slots.infoFirst || slots.detailRows) && (
         slots.detailRows ? <section className="space-y-2"><h2 className="px-4 font-sans text-base font-bold">{t`Thông tin`}</h2>{slots.detailRows}</section> : <ArticleFactBox
           title={t`Thông tin`}
           rows={[

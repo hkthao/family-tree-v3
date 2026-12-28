@@ -22,6 +22,7 @@ export default function SiteEvents() {
   const [view, setView] = useState<"calendar" | "list">("calendar");
   const [sp, setSp] = useSearchParams();
   const search = (sp.get("q") ?? "").trim();
+  const kind = sp.get("kind") ?? "";
   const setSearch = useCallback(
     (v: string) => {
       const next = new URLSearchParams(sp);
@@ -44,12 +45,20 @@ export default function SiteEvents() {
   // Tìm không dấu theo tên, ghi chú phụ (đời…) và loại sự kiện.
   const upcoming = useMemo(() => {
     const term = foldVi(search);
-    if (!term) return all;
-    return all.filter((e) => foldVi([e.title, e.subtitle, kindLabel(e.kind), e.eventId ? notes.get(e.eventId) : ""].filter(Boolean).join(" ")).includes(term));
-  }, [all, notes, search]);
+    return all.filter((e) => (!kind || e.kind === kind) && (!term || foldVi([e.title, e.subtitle, kindLabel(e.kind), e.eventId ? notes.get(e.eventId) : ""].filter(Boolean).join(" ")).includes(term)));
+  }, [all, notes, search, kind]);
   const pages = Math.max(1, Math.ceil(upcoming.length / PER));
   const safePage = Math.min(page, pages);
   const pageItems = upcoming.slice((safePage - 1) * PER, safePage * PER);
+  const monthGroups = useMemo(() => {
+    const groups = new Map<string, UpcomingEvent[]>();
+    for (const event of pageItems) {
+      const date = new Date(`${event.date}T12:00:00`);
+      const key = new Intl.DateTimeFormat("vi-VN", { month: "long", year: "numeric" }).format(date);
+      groups.set(key, [...(groups.get(key) ?? []), event]);
+    }
+    return [...groups.entries()];
+  }, [pageItems]);
   // Ngăn kéo chi tiết: giữ sự kiện đang xem; bấm sự kiện khác thì đổi nội dung.
   const [open, setOpen] = useState<UpcomingEvent | null>(null);
 
@@ -81,16 +90,25 @@ export default function SiteEvents() {
           {t`Danh sách`}
         </Button>
       </div>
+      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label={t`Lọc theo loại sự kiện`}>
+        {["", "anniversary", "birthday", "festival", "tomb_visit", "custom"].map((value) => (
+          <button key={value || "all"} type="button" aria-pressed={kind === value} onClick={() => { const next = new URLSearchParams(sp); value ? next.set("kind", value) : next.delete("kind"); next.delete("page"); setSp(next, { replace: true }); }} className={`min-h-11 rounded-full border px-3 text-sm font-medium ${kind === value ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
+            {value ? kindLabel(value as UpcomingEvent["kind"]) : t`Tất cả`}
+          </button>
+        ))}
+      </div>
       {view === "calendar" ? (
         // Lịch tự có khung (thanh tháng + lưới ô): không bọc thêm card để khỏi lồng nhiều lớp viền.
         <div>
-          <EventsCalendar events={upcoming} clanId="" readOnly onOpenDetail={setOpen} />
+          <EventsCalendar events={upcoming} clanId="" readOnly allowWeekView onOpenDetail={setOpen} />
         </div>
       ) : upcoming.length === 0 ? (
         <p className="rounded-2xl border bg-card py-12 text-center text-muted-foreground">{search ? t`Không tìm thấy sự kiện nào khớp.` : t`Chưa có sự kiện hoặc ngày giỗ nào.`}</p>
       ) : (
         <>
-          <UpcomingEventList events={pageItems} clanId="" readOnly view="grid" onOpenDetail={setOpen} />
+          <div className="space-y-6">
+            {monthGroups.map(([month, events]) => <section key={month} aria-label={month}><h2 className="mb-3 text-lg font-semibold">{month}</h2><UpcomingEventList events={events} clanId="" readOnly view="grid" onOpenDetail={setOpen} /></section>)}
+          </div>
           <SitePager page={safePage} pages={pages} onPage={setPage} />
         </>
       )}

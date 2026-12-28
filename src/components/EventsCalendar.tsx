@@ -21,6 +21,8 @@ interface Props {
   readOnly?: boolean;
   /** Bấm một sự kiện trong ngày để xem chi tiết (cả ở chế độ chỉ xem). */
   onOpenDetail?: (ev: UpcomingEvent) => void;
+  /** Trang công khai cho phép thu lịch tháng gọn còn một tuần. */
+  allowWeekView?: boolean;
 }
 
 const VN_MONTHS = [
@@ -99,6 +101,7 @@ export function EventsCalendar({
   onOpenEvent,
   readOnly,
   onOpenDetail,
+  allowWeekView = false,
 }: Props) {
   const today = useMemo(() => new Date(), []);
   const todayIso = isoOf(today);
@@ -110,6 +113,7 @@ export function EventsCalendar({
   });
   const [selected, setSelected] = useState<string | null>(todayIso);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [weekView, setWeekView] = useState(false);
 
   const eventsByDay = useMemo(() => {
     const m = new Map<string, UpcomingEvent[]>();
@@ -128,15 +132,15 @@ export function EventsCalendar({
     const firstOfMonth = new Date(year, month, 1);
     const offset = vnWeekday(firstOfMonth); // 0..6 leading days to fill from prev month
     const start = new Date(year, month, 1 - offset);
-    return Array.from({ length: 42 }, (_, i) => {
-      const d = new Date(
-        start.getFullYear(),
-        start.getMonth(),
-        start.getDate() + i,
-      );
+    const anchor = selected ? new Date(`${selected}T12:00:00`) : today;
+    const weekStart = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - vnWeekday(anchor));
+    const total = allowWeekView && weekView ? 7 : 42;
+    const base = allowWeekView && weekView ? weekStart : start;
+    return Array.from({ length: total }, (_, i) => {
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
       return d;
     });
-  }, [view]);
+  }, [view, selected, today, allowWeekView, weekView]);
 
   const dayEvents = selected ? (eventsByDay.get(selected) ?? []) : [];
   const selectedLunar = selected
@@ -145,6 +149,13 @@ export function EventsCalendar({
 
   return (
     <div className="space-y-4">
+      {allowWeekView && (
+        <div className="flex justify-end">
+          <button type="button" onClick={() => setWeekView((v) => !v)} className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold text-primary hover:bg-soft">
+            {weekView ? t`Xem cả tháng` : t`Thu gọn còn một tuần`}
+          </button>
+        </div>
+      )}
       {/* Lịch tháng kiểu tờ lịch: thanh tiêu đề tháng (mũi tên + Hôm nay), hàng thứ, ô có ngày dương (to), ngày âm (nhỏ, giữa), can chi ngày. */}
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="flex items-center justify-between gap-2 bg-card px-2 py-2 text-foreground">
@@ -197,7 +208,7 @@ export function EventsCalendar({
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-px bg-border">
+        <div className={`grid grid-cols-7 gap-px bg-border ${weekView ? "week-view" : ""}`}>
           {cells.map((d, i) => {
             const iso = isoOf(d);
             const isThisMonth = d.getMonth() === view.getMonth();

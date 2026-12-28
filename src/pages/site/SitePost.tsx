@@ -89,6 +89,17 @@ export default function SitePost() {
   const others = (more?.items ?? [])
     .filter((p) => p.id !== post.id)
     .slice(0, 6);
+  const headingSlugs = new Map<string, number>();
+  const headings = normalizePostMarkdown(post.body).split("\n").flatMap((line) => {
+    const match = /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!match) return [];
+    const label = match[2].replace(/[`*_~]/g, "").trim();
+    const baseId = label.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, "").replace(/ /g, "-");
+    const seen = headingSlugs.get(baseId);
+    const id = seen == null ? baseId : `${baseId}-${seen + 1}`;
+    headingSlugs.set(baseId, (seen ?? 0) + 1);
+    return [{ label, id, depth: match[1].length }];
+  });
 
   return (
     <div className="container flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-10 py-8 md:py-10">
@@ -113,6 +124,13 @@ export default function SitePost() {
           <span>{t`Đăng ${formatPostDate(post.created_at)}`}</span>
           <span>{t`${post.read_minutes} phút đọc`}</span>
         </div>
+
+        {headings.length > 1 && <nav aria-label={t`Mục lục bài viết`} className="my-6 rounded-2xl border bg-card p-4 sm:p-5">
+          <h2 className="mb-2 font-semibold">{t`Mục lục`}</h2>
+          <ol className="grid gap-1.5 text-sm sm:grid-cols-2">
+            {headings.map((h, i) => <li key={`${h.id}-${i}`} className={cn("min-w-0", h.depth === 3 && "pl-4")}><a href={`#${h.id}`} className="block min-h-9 break-words py-1 text-primary hover:underline">{h.label}</a></li>)}
+          </ol>
+        </nav>}
 
         <div className="site-prose mt-6 break-words">
           <Suspense

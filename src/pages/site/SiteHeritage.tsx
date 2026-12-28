@@ -31,17 +31,16 @@ export default function SiteHeritage() {
         options={[{ value: "", label: t`Tất cả` }, ...CATEGORIES.map((c) => ({ value: c, label: HERITAGE_CATEGORY_LABEL[c] }))]}
       />
       <ListState loading={isLoading} error={error as Error | null} empty={!data?.items.length} emptyText={list.search ? t`Không tìm thấy di sản nào khớp.` : t`Chưa có mục di sản nào.`}>
-        <Reveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {data?.items.map((h) => (
-            <Link key={h.id} to={sitePagePath(base, "heritage", h.id)} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary">
-              {h.photo_url ? (
-                <img src={h.photo_url} alt="" loading="lazy" className="h-36 w-full object-cover" />
-              ) : (
-                <div aria-hidden="true" className={cn("h-36 w-full bg-gradient-to-br", coverFallbackClass(h.id))} />
-              )}
-              <div className="flex flex-1 flex-col gap-1.5 p-5">
-                <h3 className="clan-name line-clamp-2 min-h-[2.7em] break-words text-lg font-semibold leading-snug">{h.title}</h3>
-                <p className="line-clamp-2 min-h-[2.5em] overflow-hidden [overflow-wrap:anywhere] text-sm text-muted-foreground">{h.summary}</p>
+        <Reveal className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {data?.items.map((h, index) => {
+            const featured = index === 0 && list.page === 1 && !list.filter;
+            const image = h.photo_url ? <img src={h.photo_url} alt="" loading="lazy" className="h-full w-full object-cover" /> : <div aria-hidden="true" className={cn("h-full w-full bg-gradient-to-br", coverFallbackClass(h.id))} />;
+            return <Link key={h.id} to={sitePagePath(base, "heritage", h.id)} className={cn("flex min-w-0 items-stretch overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary", featured ? "lg:col-span-3 lg:min-h-64 lg:flex-row" : "lg:flex-col")}>
+              <div className={cn("aspect-square w-24 shrink-0 overflow-hidden sm:w-28 lg:aspect-[16/10] lg:w-full", featured && "lg:aspect-auto lg:w-2/5")}>{image}</div>
+              <div className={cn("flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:p-5", featured && "lg:justify-center lg:p-8")}>
+                {featured && <span className="text-xs font-semibold uppercase tracking-wider text-accent">{t`Di sản nổi bật`}</span>}
+                <h3 className={cn("clan-name line-clamp-2 break-words text-lg font-semibold leading-snug", featured && "lg:text-2xl")}>{h.title}</h3>
+                <p className="line-clamp-2 overflow-hidden [overflow-wrap:anywhere] text-sm text-muted-foreground">{h.summary}</p>
                 {/* Thông tin phụ ở chân thẻ (như ngày đăng ở Bảng tin): loại · nơi chốn · năm. */}
                 <div className="mt-auto border-t pt-2.5 text-xs text-muted-foreground">
                   <span className="line-clamp-2 break-words">
@@ -55,8 +54,8 @@ export default function SiteHeritage() {
                   </span>
                 </div>
               </div>
-            </Link>
-          ))}
+            </Link>;
+          })}
         </Reveal>
         <SitePager page={list.page} pages={list.pages} onPage={list.setPage} />
       </ListState>

@@ -15,7 +15,7 @@ export default function SiteTree() {
   const [sp] = useSearchParams();
   const navigate = useNavigate();
   return (
-    <div className="flex h-[calc(100dvh-4rem)] min-h-[34rem] flex-col">
+    <div className="flex h-[calc(100dvh-9rem)] min-h-[28rem] flex-col lg:h-[calc(100dvh-4rem)] lg:min-h-[34rem]">
       <ShareTree
         data={data}
         initialFocal={sp.get("p")}

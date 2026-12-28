@@ -33,7 +33,7 @@ export default function SiteTimeline() {
   }, [q.data]);
 
   return (
-    <div className="container max-w-6xl py-8">
+    <div className="site-timeline container max-w-[1120px] py-8">
       <SiteCrumbs items={[{ label: t`Dòng thời gian` }]} />
       <SitePageHead title={t`Dòng thời gian`} intro={t`Câu chuyện dòng họ qua các thế hệ.`} />
       {q.isLoading ? (

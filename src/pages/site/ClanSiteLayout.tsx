@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { AppLogo } from "@/components/AppLogo";
-import { IconChevronDown, IconPlus, IconX } from "@/components/icons";
+import { IconBook, IconCalendar, IconChevronDown, IconHome, IconMoreHorizontal, IconPlus, IconTree } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { ScrollTopButton } from "@/components/site/ScrollTopButton";
@@ -190,7 +190,7 @@ export function ClanSiteLayout({
   return (
     <div className={`flex min-h-dvh flex-col bg-background text-foreground ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
       <header className="sticky top-0 z-30 border-b bg-background print-hide">
-        <div className={`container max-w-6xl ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
+        <div className={`container max-w-[1120px] ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           <div className="flex min-h-16 items-center gap-x-6">
             <Link
               to={base}
@@ -228,30 +228,6 @@ export function ClanSiteLayout({
             <div className="ml-auto flex shrink-0 items-center gap-1">
               {!focus && <SiteSearch pageLabel={pageLabel} />}
               <ThemeQuickToggle />
-              <button
-                type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border bg-card lg:hidden"
-                aria-label={mobileOpen ? t`Đóng menu` : t`Mở menu`}
-                aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen((v) => !v)}
-              >
-                {mobileOpen ? (
-                  <IconX className="h-5 w-5" />
-                ) : (
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                )}
-              </button>
             </div>
           </div>
 
@@ -298,7 +274,9 @@ export function ClanSiteLayout({
 
       <SiteNotices />
 
-      <main className="flex-1">{children}</main>
+      <main className="site-main flex-1 pb-20 lg:pb-0">{children}</main>
+
+      {!focus && <MobileSiteTabs menu={menu} active={isActive} base={base} onMore={() => setMobileOpen((v) => !v)} moreOpen={mobileOpen} />}
 
       <ScrollTopButton />
       <SiteFooter name={name} />
@@ -349,7 +327,7 @@ function SiteFooter({ name }: { name: string }) {
   return (
     <footer
       className={cn(
-        "print-hide",
+        "print-hide pb-20 lg:pb-0",
         tet.active || themed
           ? "dark relative overflow-hidden bg-background text-foreground"
           : "border-t bg-background",
@@ -360,7 +338,7 @@ function SiteFooter({ name }: { name: string }) {
       <div className="relative">
         {tet.active && <TetGreeting />}
         {themed && <ThemeGreeting />}
-        <div className="container grid max-w-6xl grid-cols-1 gap-x-12 gap-y-8 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="container grid max-w-[1120px] grid-cols-1 gap-x-12 gap-y-8 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <Link
               to={base}
@@ -422,7 +400,7 @@ function SiteFooter({ name }: { name: string }) {
             </Link>
           </nav>
         </div>
-        <div className="container flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t py-4 pb-7 text-xs text-muted-foreground">
+        <div className="container flex max-w-[1120px] flex-wrap justify-between gap-x-6 gap-y-2 border-t py-4 pb-7 text-xs text-muted-foreground">
           <span className="min-w-0 break-words">
             © {new Date().getFullYear()} {name}
           </span>
@@ -430,5 +408,41 @@ function SiteFooter({ name }: { name: string }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+function MobileSiteTabs({
+  menu,
+  active,
+  base,
+  onMore,
+  moreOpen,
+}: {
+  menu: SiteMenuEntry[];
+  active: (page: SitePageKey) => boolean;
+  base: string;
+  onMore: () => void;
+  moreOpen: boolean;
+}) {
+  const primary = ["home", "board", "tree", "events"] as const;
+  const entries = primary.filter((p) => menu.some((e) => e.kind === "page" ? e.page === p : e.pages.includes(p)));
+  const extras = menu.flatMap((e) => e.kind === "group" ? e.pages : [e.page]).filter((p) => !primary.includes(p as typeof primary[number]) && p !== "contribute");
+  return (
+    <>
+      {moreOpen && extras.length > 0 && (
+        <nav aria-label={t`Xem thêm`} className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 rounded-2xl border bg-card p-2 shadow-xl lg:hidden">
+          {extras.map((p) => <Link key={p} to={sitePagePath(base, p)} onClick={onMore} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-soft">{pageLabel(p)}</Link>)}
+          {menu.some((e) => e.kind === "page" && e.page === "contribute") && <Link to={sitePagePath(base, "contribute")} onClick={onMore} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-soft">{pageLabel("contribute")}</Link>}
+        </nav>
+      )}
+      <nav aria-label={t`Điều hướng trang dòng họ`} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgba(0,0,0,.06)] backdrop-blur lg:hidden">
+        {entries.map((p) => {
+          const Icon = p === "home" ? IconHome : p === "tree" ? IconTree : p === "events" ? IconCalendar : IconBook;
+          const label = p === "tree" ? t`Cây` : p === "events" ? t`Sự kiện` : pageLabel(p);
+          return <Link key={p} to={sitePagePath(base, p)} aria-current={active(p) ? "page" : undefined} className={cn("flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium", active(p) ? "text-primary" : "text-muted-foreground")}><Icon className="h-5 w-5" /><span className="whitespace-nowrap">{label}</span></Link>;
+        })}
+        <button type="button" aria-expanded={moreOpen} onClick={onMore} className={cn("flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium", moreOpen || extras.some(active) ? "text-primary" : "text-muted-foreground")}><IconMoreHorizontal className="h-5 w-5" />{t`Xem thêm`}</button>
+      </nav>
+    </>
   );
 }
