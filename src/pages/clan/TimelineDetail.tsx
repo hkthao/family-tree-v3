@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -7,8 +6,12 @@ import { Select } from "@/components/ui/select";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useUrlState } from "@/hooks/useUrlState";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FilterFormContext } from "@/components/form/FilterFormContext";
+import { FormSection } from "@/components/form/FormSection";
+import { Skeleton } from "@/components/LoadingState";
 import { usePanel } from "@/components/panel/usePanel";
 import { useTimelineActions } from "@/hooks/useTimelineActions";
 import { getPerson } from "@/lib/queries/persons";
@@ -20,7 +23,6 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { IconList, IconCalendar, IconDownload, IconSliders, IconSparkles } from "@/components/icons";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
-import { PageHeader } from "@/components/PageHeader";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
 import { ActionArea, Button } from "@/components/ui/button";
 import { useClanShareUrl } from "@/hooks/useClanShareUrl";
@@ -91,7 +93,19 @@ export default function TimelineDetail() {
   const appThemeId = useAppPosterThemeId();
   const nen = nenChosen || appThemeId;
   const themeOptions = useMemo(
-    () => getPosterThemes().map((x) => ({ value: x.id, label: `${x.label} — ${x.hint}` })),
+    () =>
+      getPosterThemes().map((x) => ({
+        value: x.id,
+        label: x.label,
+        description: x.hint,
+        leading: () => (
+          <span
+            aria-hidden="true"
+            className="inline-block size-9 shrink-0 rounded-[10px] border border-[color:var(--line,hsl(var(--border)))]"
+            style={{ background: x.bg }}
+          />
+        ),
+      })),
     [],
   );
   const [showOpts, setShowOpts] = useState(false);
@@ -156,53 +170,35 @@ export default function TimelineDetail() {
 
 
   return (
-    <div className="space-y-4">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Dòng thời gian`, to: `/clans/${clan.id}/timeline` },
-          { label: personId ? (subject || "…") : t`Cả dòng họ` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconCalendar className="h-7 w-7" />}
-        title={personId ? t`Dòng thời gian của ${subject}` : t`Dòng thời gian dòng họ`}
-        description={
-          canEdit
-            ? t`Bấm vào một mốc để sửa, hoặc dùng nút + để thêm mốc.`
-            : personId
-              ? t`Những dấu mốc trong cuộc đời.`
-              : t`Câu chuyện dòng họ qua các thế hệ.`
-        }
-      />
-
-      {/* Mẫu nền: full chiều ngang; nút Tuỳ chọn nằm trong ô (như ô chọn người ở màn Cây). */}
-      <div className="print-hide">
-        <FilterableSelect
-          id="timeline-theme"
-          icon={<IconSparkles />}
-          value={nen}
-          onChange={(v) => v && setNen(v)}
-          options={themeOptions}
-          emptyLabel={t`Chọn mẫu nền`}
-          filterPlaceholder={t`Gõ tên mẫu để tìm`}
-          filterLabel={t`Tìm mẫu nền poster`}
-          required
-          className="h-10 pr-12 text-sm"
-          rightSlot={
-            <button
-              type="button"
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
-              onClick={() => setShowOpts((v) => !v)}
-              aria-haspopup="dialog"
-              aria-expanded={showOpts}
-              aria-label={t`Tuỳ chọn`}
-              title={t`Tuỳ chọn`}
-            >
-              <IconSliders className="h-4 w-4" />
-            </button>
-          }
-        />
+    <div className="space-y-3">
+      {/* Mẫu nền + nút Tuỳ chọn (bản vẽ PsDongHo / PsDongHoMay). */}
+      <div className="print-hide flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <FilterableSelect
+            id="timeline-theme"
+            icon={<IconSparkles />}
+            value={nen}
+            onChange={(v) => v && setNen(v)}
+            options={themeOptions}
+            emptyLabel={t`Chọn mẫu nền`}
+            filterPlaceholder={t`Gõ tên mẫu để tìm`}
+            filterLabel={t`Tìm mẫu nền poster`}
+            displayDescription={false}
+            required
+            className="h-12 rounded-full text-base"
+          />
+        </div>
+        <button
+          type="button"
+          className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full border bg-card transition-colors hover:bg-soft ${showOpts ? "border-primary text-primary" : "text-foreground"}`}
+          onClick={() => setShowOpts((v) => !v)}
+          aria-haspopup="dialog"
+          aria-expanded={showOpts}
+          aria-label={t`Tuỳ chọn`}
+          title={t`Tuỳ chọn`}
+        >
+          <IconSliders className="h-5 w-5" />
+        </button>
       </div>
 
       <FilterDrawer
@@ -211,117 +207,122 @@ export default function TimelineDetail() {
         title={t`Tuỳ chọn dòng thời gian`}
         presentation="popover"
       >
-        <div className="space-y-6">
-          <section className="space-y-2">
-            <p className="text-base font-medium">{t`Kiểu xem`}</p>
-            <Select
-              aria-label={t`Kiểu xem`}
-              icon={<IconList />}
-              value={layout === "vertical" ? "doc" : "ngang"}
-              onChange={(e) => setHuong(e.target.value as "ngang" | "doc")}
-              className="w-full"
-            >
-              <option value="ngang">{t`Cuộn ngang`}</option>
-              <option value="doc">{t`Cuộn dọc`}</option>
-            </Select>
-          </section>
+        <FilterFormContext.Provider value>
+          <div className="space-y-4">
+            <FormSection>
+              <Select
+                aria-label={t`Kiểu xem`}
+                rowLabel={t`Kiểu xem`}
+                icon={<IconList />}
+                value={layout === "vertical" ? "doc" : "ngang"}
+                onChange={(e) => setHuong(e.target.value as "ngang" | "doc")}
+                className="w-full"
+              >
+                <option value="ngang">{t`Cuộn ngang`}</option>
+                <option value="doc">{t`Cuộn dọc`}</option>
+              </Select>
+            </FormSection>
 
-          <section className="space-y-2">
-            <p className="text-base font-medium">{t`Mã QR`}</p>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3">
-              <CheckControl
-                type="checkbox"
-                className="mt-0.5"
+            <FormSection>
+              <CheckRow
+                label={t`In mã QR xem dòng thời gian ở chân poster`}
+                note={t`Quét mã để mở dòng thời gian của dòng họ trên điện thoại. Mã cũng có trong file PDF / ảnh xuất ra.`}
                 checked={showQr}
                 onChange={(e) => setQr(e.target.checked ? "1" : "0")}
               />
-              <span>
-                <span className="block text-base">{t`In mã QR xem dòng thời gian ở chân poster`}</span>
-                <span className="block text-sm text-muted-foreground">
-                  {t`Quét mã để mở dòng thời gian của dòng họ trên điện thoại. Mã cũng có trong file PDF / ảnh xuất ra.`}
-                </span>
-              </span>
-            </label>
-          </section>
+            </FormSection>
 
-          <section className="space-y-2">
-            <p className="text-base font-medium">{t`Xuất file`}</p>
-            <p className="text-sm text-muted-foreground">
-              {t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}
-            </p>
-            <ActionArea>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Button
-                className="w-full sm:w-auto sm:flex-1"
-                disabled={!!exporting || chosen.length === 0}
-                onClick={() => doExport("pdf")}
-              >
-                <IconDownload className="mr-1.5 h-4 w-4" />
-                {exporting === "pdf" ? t`Đang tạo PDF…` : t`Tải file PDF`}
-              </Button>
-              <Button
-                className="w-full sm:w-auto sm:flex-1"
-                variant="outline"
-                disabled={!!exporting || chosen.length === 0}
-                onClick={() => doExport("png")}
-              >
-                <IconDownload className="mr-1.5 h-4 w-4" />
-                {exporting === "png" ? t`Đang tạo ảnh…` : t`Tải ảnh PNG`}
-              </Button>
-            </div>
-            </ActionArea>
-          </section>
-        </div>
+            <section className="space-y-2">
+              <h3 className="px-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                {t`Xuất file`}
+              </h3>
+              <ActionArea>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    className="min-h-12 w-full rounded-full whitespace-nowrap"
+                    disabled={!!exporting || chosen.length === 0}
+                    onClick={() => doExport("pdf")}
+                  >
+                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
+                    {exporting === "pdf" ? t`Đang tạo PDF…` : t`Tải file PDF`}
+                  </Button>
+                  <Button
+                    className="min-h-12 w-full rounded-full whitespace-nowrap"
+                    variant="outline"
+                    disabled={!!exporting || chosen.length === 0}
+                    onClick={() => doExport("png")}
+                  >
+                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
+                    {exporting === "png" ? t`Đang tạo ảnh…` : t`Tải ảnh PNG`}
+                  </Button>
+                </div>
+              </ActionArea>
+              <p className="px-3 text-[14px] text-muted-foreground">
+                {t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}
+              </p>
+            </section>
+          </div>
+        </FilterFormContext.Provider>
       </FilterDrawer>
 
-      {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
-
-      {milestones.length === 0 && !isLoading ? (
-        <div className="rounded-xl border bg-card p-8 text-center">
-          <p className="text-lg font-semibold">{t`Dòng thời gian chưa có mốc nào`}</p>
-          <p className="mx-auto mt-1 max-w-md text-base text-muted-foreground">
-            {canEdit
-              ? t`Bấm nút + để thêm mốc đầu tiên, hoặc chọn từ dữ liệu dòng họ trong form thêm mốc.`
-              : t`Chưa có mốc nào được thêm.`}
-          </p>
-          {canEdit && personId && bioRows.length > 0 && (
-            <div className="mt-4 flex justify-center">
-              <Button disabled={importBio.isPending} onClick={() => importBio.mutate()}>
-                {t`Thêm ${bioRows.length} mốc từ tiểu sử`}
-              </Button>
-            </div>
-          )}
-          {canEdit && !personId && suggestions.some((c) => c.recommended) && (
-            <div className="mt-4 flex justify-center">
-              <Button variant="outline" disabled={addHighlights.isPending} onClick={() => addHighlights.mutate()}>
-                {t`Thêm các mốc nổi bật từ gia phả`}
-              </Button>
-            </div>
-          )}
+      {isLoading ? (
+        <div
+          role="status"
+          aria-label={t`Đang tải…`}
+          className="space-y-3 rounded-[18px] border bg-card p-4 shadow-sm"
+        >
+          <Skeleton className="mx-auto h-8 w-56" />
+          <Skeleton className="mx-auto h-5 w-40" />
+          <Skeleton className="h-[320px] w-full rounded-xl" />
         </div>
+      ) : milestones.length === 0 ? (
+        <EmptyState
+          icon={<IconCalendar className="h-10 w-10" />}
+          title={t`Dòng thời gian chưa có mốc nào`}
+          description={
+            canEdit
+              ? t`Bấm nút + để thêm mốc đầu tiên, hoặc chọn từ dữ liệu dòng họ trong form thêm mốc.`
+              : t`Chưa có mốc nào được thêm.`
+          }
+          primary={
+            canEdit && personId && bioRows.length > 0
+              ? {
+                  label: importBio.isPending
+                    ? t`Đang thêm…`
+                    : t`Thêm ${bioRows.length} mốc từ tiểu sử`,
+                  onClick: () => importBio.mutate(),
+                  icon: <IconSparkles className="h-4 w-4" />,
+                }
+              : canEdit && !personId && suggestions.some((c) => c.recommended)
+                ? {
+                    label: t`Thêm các mốc nổi bật từ gia phả`,
+                    onClick: () => addHighlights.mutate(),
+                    icon: <IconSparkles className="h-4 w-4" />,
+                  }
+                : null
+          }
+        />
       ) : (
-        <>
-          <div className="overflow-hidden rounded-xl border shadow-sm">
+        <div className="overflow-hidden rounded-[18px] border shadow-sm">
           <div ref={posterRef}>
-          <TimelinePoster
-            qrUrl={qrUrl}
-            clanName={clan.name}
-            title={personId ? subject : undefined}
-            subtitle={personId ? t`Dòng thời gian cuộc đời` : undefined}
-            quote={personId ? t`Một đời người, những dấu mốc còn lại.` : undefined}
-            iconFrames={!personId}
-            onSelect={
-              canEdit
-                ? (c) => openPanel("timeline-edit", { pid: c.key.replace(/^row:/, ""), pfrom: personId })
-                : undefined
-            }
-            items={posterItems}
-            layout={layout}
-            themeId={nen}
-          />
+            <TimelinePoster
+              qrUrl={qrUrl}
+              clanName={clan.name}
+              title={personId ? subject : undefined}
+              subtitle={personId ? t`Dòng thời gian cuộc đời` : undefined}
+              quote={personId ? t`Một đời người, những dấu mốc còn lại.` : undefined}
+              iconFrames={!personId}
+              onSelect={
+                canEdit
+                  ? (c) => openPanel("timeline-edit", { pid: c.key.replace(/^row:/, ""), pfrom: personId })
+                  : undefined
+              }
+              items={posterItems}
+              layout={layout}
+              themeId={nen}
+            />
           </div>
-          </div>
-        </>
+        </div>
       )}
       {canEdit && (
         <Fab label={t`Thêm mốc`} onClick={() => openPanel("timeline-new", { pfrom: personId })} />

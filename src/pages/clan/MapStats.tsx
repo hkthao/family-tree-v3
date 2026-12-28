@@ -4,23 +4,22 @@ import { lazyAs } from "@/lib/i18n/lazy";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
 import { EmptyState } from "@/components/EmptyState";
+import { FoldCard } from "@/components/FoldCard";
 import {
+  IconChevronRight,
   IconGrave,
-  IconMapPin,
   IconScroll,
   IconUsers,
 } from "@/components/icons";
+import { Skeleton } from "@/components/LoadingState";
 import { usePanel } from "@/components/panel/usePanel";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/PageHeader";
 import { ProvinceMap, type MapMarker } from "@/components/ProvinceMap";
 import { SearchInput } from "@/components/SearchInput";
-import { SectionCard } from "@/components/SectionCard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select } from "@/components/ui/select";
 import { useClanContext } from "@/hooks/useClanContext";
@@ -296,18 +295,6 @@ export default function MapStats() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Bản đồ` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconMapPin className="h-7 w-7" />}
-        title={t`Bản đồ dòng họ`}
-        description={t`Con cháu, mộ phần và di sản phân bố theo tỉnh/thành. Chỉ thành viên dòng họ xem được.`}
-      />
-
       <div>
         <CollapsibleFilters
           title={t`Tuỳ chọn bản đồ`}
@@ -327,30 +314,33 @@ export default function MapStats() {
             setIncludeDeceased(true);
           }}
         >
-          <FilterGroup title={t`Lớp bản đồ`}>
-              <Select
-                aria-label={t`Lớp bản đồ`}
-                value={layer}
-                onChange={(e) => {
-                  setLayer(e.target.value as MapLayer);
-                  setSelected(null);
-                }}
-                className="font-normal"
-              >
-                {layers.map((l) => (
-                  <option key={l} value={l}>
-                    {MAP_LAYER_LABEL[l]}
-                  </option>
-                ))}
-              </Select>
-            {layer === "people" && (
-              <CheckRow
-                  label={t`Loại trừ người đã mất`}
-                  checked={!includeDeceased}
-                  onChange={(e) => setIncludeDeceased(!e.target.checked)}
-                />
-            )}
+          <FilterGroup>
+            <Select
+              aria-label={t`Lớp bản đồ`}
+              rowLabel={t`Lớp bản đồ`}
+              value={layer}
+              onChange={(e) => {
+                setLayer(e.target.value as MapLayer);
+                setSelected(null);
+              }}
+              className="font-normal"
+            >
+              {layers.map((l) => (
+                <option key={l} value={l}>
+                  {MAP_LAYER_LABEL[l]}
+                </option>
+              ))}
+            </Select>
           </FilterGroup>
+          {layer === "people" && (
+            <FilterGroup>
+              <CheckRow
+                label={t`Loại trừ người đã mất`}
+                checked={!includeDeceased}
+                onChange={(e) => setIncludeDeceased(!e.target.checked)}
+              />
+            </FilterGroup>
+          )}
         </CollapsibleFilters>
       </div>
 
@@ -360,8 +350,15 @@ export default function MapStats() {
         </Alert>
       )}
       {statsQ.isLoading && (
-        <div className="rounded-xl border bg-card p-4 shadow-sm">
-          <p className="text-muted-foreground">{t`Đang tải…`}</p>
+        <div
+          role="status"
+          aria-label={t`Đang tải…`}
+          className="space-y-3 rounded-[18px] border bg-card p-4 shadow-sm"
+        >
+          <Skeleton className="h-6 w-48" />
+          <Skeleton className="h-[300px] w-full rounded-xl" />
+          <Skeleton className="h-12 w-full rounded-xl" />
+          <Skeleton className="h-12 w-full rounded-xl" />
         </div>
       )}
 
@@ -375,148 +372,159 @@ export default function MapStats() {
             />
           )}
 
-          <SectionCard
-            id={`map-${layer}`}
-            icon={<IconMapPin />}
-            title={t`Phân bố ${unit} theo tỉnh`}
-            description={t`Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu ${unit} ở đó.`}
-            bodyClassName="p-2 sm:p-4"
-          >
-            <ProvinceMap
-              counts={counts}
-              selected={selected}
-              onSelect={setSelected}
-              unit={unit}
-              markers={markers}
-            />
-            <p className="mt-2 text-center text-sm text-muted-foreground">
-              {selected ? (
-                <>
-                  <strong className="text-foreground">
-                    {nameOf(selected)}
-                  </strong>
-                  : {counts[selected] ?? 0} {unit}
-                </>
-              ) : (
-                t`Bấm một tỉnh hoặc ghim để xem số lượng.`
-              )}
-            </p>
-            {layer !== "people" && (
-              <p className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <Trans>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />{" "}
-                    Ghim đỏ: vị trí GPS
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-muted-foreground" />{" "}
-                    Ghim xám: chỉ biết tỉnh
-                  </span>
-                </Trans>
-              </p>
-            )}
-          </SectionCard>
-
-          <SectionCard
-            id={`map-top-${layer}`}
-            icon={<LayerIcon />}
-            title={t`Tỉnh có nhiều nhất`}
-            description={t`Xem những tỉnh có nhiều ${unit} nhất và số lượng ở từng tỉnh.`}
-          >
-            {top.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t`Chưa có dữ liệu.`}</p>
-            ) : (
-              <ol className="space-y-2">
-                {top.map((t, i) => (
-                  <li key={t.code}>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelected(selected === t.code ? null : t.code)
-                      }
-                      className="w-full text-left"
-                    >
-                      <div className="flex items-center justify-between gap-2 text-sm">
-                        <span className="truncate">
-                          <span className="mr-2 text-muted-foreground">
-                            {i + 1}.
-                          </span>
-                          {nameOf(t.code)}
-                        </span>
-                        <span className="shrink-0 tabular-nums">
-                          {t.n} {unit}
-                        </span>
-                      </div>
-                      <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
-                        <div
-                          className="h-full rounded-full bg-primary"
-                          style={{ width: `${(t.n / maxTop) * 100}%` }}
-                        />
-                      </div>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </SectionCard>
-
-          <SectionCard
-            id={`map-region-${layer}`}
-            icon={<IconMapPin />}
-            title={t`Theo vùng miền`}
-            description={t`Xem số ${unit} ở miền Bắc, miền Trung và miền Nam.`}
-          >
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
-                <Chip
-                  key={r}
-                  tone={
-                    r === "bac" ? "info" : r === "trung" ? "warning" : "success"
-                  }
-                  icon={<IconMapPin />}
-                >
-                  {VN_REGION_LABEL[r]}: {byRegion[r]}
-                </Chip>
-              ))}
-            </div>
-          </SectionCard>
-
-          <SectionCard
-            id={`map-data-${layer}`}
-            icon={<LayerIcon />}
-            title={t`Trạng thái dữ liệu`}
-            description={t`Xem có bao nhiêu ${unit} đã ghi hoặc còn thiếu thông tin về khu vực.`}
-          >
-            <div className="space-y-2">
-              <div className="flex flex-wrap gap-2">
-                <Chip tone="success" icon={<IconMapPin />}>
-                  {t`Có khu vực: ${have}`}
-                </Chip>
-                <Chip
-                  tone={missing > 0 ? "warning" : "neutral"}
-                  icon={<IconMapPin />}
-                >
-                  {t`Thiếu khu vực: ${missing}`}
-                </Chip>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary"
-                  style={{ width: `${total > 0 ? (have / total) * 100 : 0}%` }}
+          <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="min-w-0 space-y-3">
+              <FoldCard
+                title={t`Phân bố ${unit} theo tỉnh`}
+                bodyClassName="p-2 sm:p-3"
+              >
+                <ProvinceMap
+                  counts={counts}
+                  selected={selected}
+                  onSelect={setSelected}
+                  unit={unit}
+                  markers={markers}
+                  className="block h-[340px] w-full lg:h-[520px]"
                 />
-              </div>
-              {missing > 0 && (
-                <p className="text-sm text-muted-foreground">
-                  {MISSING_HINT[layer]}
+                <p className="mt-1.5 text-center text-[15px] text-muted-foreground">
+                  {selected ? (
+                    <strong className="text-[17px] text-foreground">
+                      {nameOf(selected)}: {counts[selected] ?? 0} {unit}
+                    </strong>
+                  ) : (
+                    t`Bấm một tỉnh hoặc ghim để xem số lượng.`
+                  )}
                 </p>
-              )}
-              {layer === "people" && (
-                <p className="text-xs text-muted-foreground">
-                  {t`Người ở nước ngoài không được tính vào bản đồ tỉnh.`}
-                </p>
-              )}
+                {layer !== "people" && (
+                  <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14px] text-muted-foreground">
+                    <Trans>
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />{" "}
+                        Ghim đỏ: vị trí GPS
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#6b625c]" />{" "}
+                        Ghim xám: chỉ biết tỉnh
+                      </span>
+                    </Trans>
+                  </p>
+                )}
+              </FoldCard>
             </div>
-          </SectionCard>
+
+            <div className="min-w-0 space-y-3">
+              <FoldCard
+                title={t`Tỉnh có nhiều nhất`}
+                bodyClassName="p-0"
+              >
+                {top.length === 0 ? (
+                  <p className="px-3.5 py-3 text-[15px] text-muted-foreground">
+                    {t`Chưa có dữ liệu.`}
+                  </p>
+                ) : (
+                  <ol className="list-none divide-y divide-[color:var(--ke)]">
+                    {top.map((item, i) => (
+                      <li key={item.code}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelected(selected === item.code ? null : item.code)
+                          }
+                          className="grid min-h-[52px] w-full grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-3.5 py-2 text-left transition-colors hover:bg-soft"
+                        >
+                          <span className="text-[15px] text-muted-foreground tabular-nums">
+                            {i + 1}
+                          </span>
+                          <span className="truncate text-[16px] text-foreground">
+                            {nameOf(item.code)}
+                          </span>
+                          <span className="shrink-0 whitespace-nowrap text-[15px] text-muted-foreground tabular-nums">
+                            {item.n} {unit}
+                          </span>
+                          <span className="col-start-2 col-end-4 h-1.5 overflow-hidden rounded-full bg-border/60">
+                            <span
+                              className="block h-full rounded-full bg-primary"
+                              style={{ width: `${(item.n / maxTop) * 100}%` }}
+                            />
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </FoldCard>
+
+              <FoldCard
+                title={t`Theo vùng miền`}
+                bodyClassName="p-0"
+              >
+                <div className="grid grid-cols-3 divide-x divide-[color:var(--ke)] py-3 text-center">
+                  {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
+                    <div key={r} className="flex flex-col px-1">
+                      <b
+                        className={`text-[24px] font-bold leading-[1.2] tabular-nums ${
+                          r === "bac"
+                            ? "text-[#1d4ed8] dark:text-[#60a5fa]"
+                            : r === "trung"
+                              ? "text-[#b45309] dark:text-[#fbbf24]"
+                              : "text-[#15803d] dark:text-[#4ade80]"
+                        }`}
+                      >
+                        {byRegion[r]}
+                      </b>
+                      <span className="whitespace-nowrap text-[14px] text-muted-foreground">
+                        {VN_REGION_LABEL[r]}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </FoldCard>
+
+              <FoldCard
+                title={t`Trạng thái dữ liệu`}
+                bodyClassName="p-0"
+              >
+                <div className="grid grid-cols-2 divide-x divide-[color:var(--ke)] py-3 text-center">
+                  <div className="flex flex-col px-1">
+                    <b className="text-[24px] font-bold leading-[1.2] tabular-nums text-[#15803d] dark:text-[#4ade80]">
+                      {have}
+                    </b>
+                    <span className="whitespace-nowrap text-[14px] text-muted-foreground">
+                      {t`Có khu vực`}
+                    </span>
+                  </div>
+                  <div className="flex flex-col px-1">
+                    <b
+                      className={`text-[24px] font-bold leading-[1.2] tabular-nums ${
+                        missing > 0
+                          ? "text-[#b45309] dark:text-[#fbbf24]"
+                          : "text-foreground"
+                      }`}
+                    >
+                      {missing}
+                    </b>
+                    <span className="whitespace-nowrap text-[14px] text-muted-foreground">
+                      {t`Thiếu khu vực`}
+                    </span>
+                  </div>
+                </div>
+                <div className="mx-3.5 mb-3.5 h-1.5 overflow-hidden rounded-full bg-border/60">
+                  <div
+                    className="h-full rounded-full bg-primary"
+                    style={{ width: `${total > 0 ? (have / total) * 100 : 0}%` }}
+                  />
+                </div>
+                {(missing > 0 || layer === "people") && (
+                  <div className="space-y-1 px-3.5 pb-3.5 text-[15px] leading-[1.4] text-muted-foreground">
+                    {missing > 0 && <p>{MISSING_HINT[layer]}</p>}
+                    {layer === "people" && (
+                      <p>{t`Người ở nước ngoài không được tính vào bản đồ tỉnh.`}</p>
+                    )}
+                  </div>
+                )}
+              </FoldCard>
+            </div>
+          </div>
         </>
       )}
 
@@ -529,43 +537,49 @@ export default function MapStats() {
         guard={false}
       >
         {listLoading ? (
-          <p className="py-4 text-sm text-muted-foreground">{t`Đang tải…`}</p>
+          <div className="space-y-2 py-2" role="status" aria-label={t`Đang tải…`}>
+            <Skeleton className="h-14 w-full rounded-xl" />
+            <Skeleton className="h-14 w-full rounded-xl" />
+            <Skeleton className="h-14 w-full rounded-xl" />
+          </div>
         ) : listItems.length === 0 ? (
-          <p className="py-4 text-sm text-muted-foreground">
+          <p className="py-2 text-[15px] text-muted-foreground">
             <Trans>Chưa có {unit} nào ở tỉnh này.</Trans>
           </p>
         ) : (
           <div className="space-y-3 pb-4">
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+            <DividedList as="ul" inset="text" className="border">
               {listItems.slice(0, shown).map((it) => (
                 <li key={it.id}>
                   <button
                     type="button"
                     onClick={it.open}
-                    className="block w-full p-3 text-left transition-colors hover:bg-soft"
+                    className="flex min-h-[60px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-soft"
                   >
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{it.title}</p>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[17px] text-foreground">
+                        {it.title}
+                      </span>
                       {it.subtitle && (
-                        <p className="truncate text-sm text-muted-foreground">
+                        <span className="block truncate text-[15px] text-muted-foreground">
                           {it.subtitle}
-                        </p>
+                        </span>
                       )}
-                    </div>
+                    </span>
+                    <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
                   </button>
                 </li>
               ))}
-            </ul>
+            </DividedList>
             {listItems.length > shown && (
-              <div className="text-center">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setShown((n) => n + 30)}
-                >
-                  {t`Hiện thêm (${listItems.length - shown})`}
-                </Button>
-              </div>
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-[48px] w-full rounded-full"
+                onClick={() => setShown((n) => n + 30)}
+              >
+                {t`Hiện thêm (${listItems.length - shown})`}
+              </Button>
             )}
           </div>
         )}

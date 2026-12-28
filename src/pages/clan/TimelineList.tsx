@@ -1,31 +1,32 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { DividedList } from "@/components/DividedList";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconCalendar,
-  IconClock,
+  IconChevronRight,
+  IconEye,
   IconList,
   IconTrash,
   IconTree,
   IconUser,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
+import { Skeleton } from "@/components/LoadingState";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import {
   LIST_PAGE_SIZE_OPTIONS,
   useClientPaging,
@@ -179,21 +180,38 @@ export default function TimelineList() {
   const href = (i: TimelineItem) =>
     `/clans/${clan.id}/timeline/${i.personId ? `p/${i.personId}` : "clan"}`;
 
-  return (
-    <div className="space-y-4">
-      <Breadcrumb
-        items={[
-          { label: clan.name, to: `/clans/${clan.id}` },
-          { label: t`Dòng thời gian` },
-        ]}
-      />
-      <PageHeader
-        icon={<IconCalendar className="h-7 w-7" />}
-        title={t`Dòng thời gian`}
-        description={t`Mỗi dòng thời gian là một poster: của cả dòng họ hoặc của từng thành viên. Bấm vào một dòng để xem poster.`}
-      />
+  const [openMenuKey, setOpenMenuKey] = useState<string | null>(null);
+  const menuWrapRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!openMenuKey) return;
+    const onDown = (e: PointerEvent) => {
+      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target as Node)) {
+        setOpenMenuKey(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenuKey(null);
+    };
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openMenuKey]);
 
+  const iconTone = (i: TimelineItem, idx: number) => {
+    if (!i.personId) return "bg-soft text-primary";
+    const mod = idx % 3;
+    if (mod === 1) return "bg-[var(--ok,#dcead5)] text-foreground";
+    if (mod === 2) return "bg-[var(--warn,#f6e4bc)] text-foreground";
+    return "bg-muted text-foreground";
+  };
+
+  return (
+    <div className="space-y-3">
       <CollapsibleFilters
+        title={t`Sắp xếp dòng thời gian`}
         activeCount={sort !== "name" ? 1 : 0}
         onReset={() => paging.patchAndResetPage({ sx: null })}
         search={(toggle) => (
@@ -206,26 +224,30 @@ export default function TimelineList() {
           />
         )}
       >
-          <FilterGroup>
-        <FilterableSelect
-          value={sort}
-          onChange={(v) => setSort(v as "name" | "count")}
-          icon={<IconList />}
-          options={[
-            { value: "name", label: t`Tên A → Z` },
-            { value: "count", label: t`Nhiều mốc nhất` },
-          ]}
-          emptyLabel={t`Sắp xếp`}
-          filterLabel={t`Sắp xếp`}
-          className="h-11 text-base"
-          required
-        />
-      
-          </FilterGroup>
-        </CollapsibleFilters>
+        <FilterGroup>
+          <Select
+            aria-label={t`Sắp xếp`}
+            rowLabel={t`Sắp xếp`}
+            icon={<IconList />}
+            value={sort}
+            onChange={(e) => setSort(e.target.value as "name" | "count")}
+          >
+            <option value="name">{t`Tên A → Z`}</option>
+            <option value="count">{t`Nhiều mốc nhất`}</option>
+          </Select>
+        </FilterGroup>
+      </CollapsibleFilters>
 
       {isLoading ? (
-        <p className="text-muted-foreground">{t`Đang tải…`}</p>
+        <div
+          role="status"
+          aria-label={t`Đang tải…`}
+          className="space-y-2 rounded-[18px] border bg-card p-3 shadow-sm"
+        >
+          <Skeleton className="h-14 w-full rounded-xl" />
+          <Skeleton className="h-14 w-full rounded-xl" />
+          <Skeleton className="h-14 w-full rounded-xl" />
+        </div>
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<IconCalendar className="h-10 w-10" />}
@@ -234,64 +256,105 @@ export default function TimelineList() {
         />
       ) : (
         <>
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-            {paging.paged.map((i) => (
-              <li
-                key={i.key}
-                className="relative transition-colors hover:bg-soft"
-              >
-                <Link to={href(i)} className="flex items-start gap-3 p-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {i.personId ? (
-                      <IconUser className="h-5 w-5" />
-                    ) : (
-                      <IconTree className="h-5 w-5" />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    {/* chừa chỗ cho nút xoá ở góc; hàng chip bên dưới dùng trọn bề ngang */}
-                    <span
-                      className={`flex min-h-11 items-center break-words font-semibold ${canEdit && i.personId ? "pr-11" : ""}`}
-                    >
-                      {i.personId ? i.title : t`Cả dòng họ ${i.title}`}
-                    </span>
-                    <span className="mt-1.5 flex flex-wrap justify-end gap-1.5">
-                      <Chip
-                        tone={i.count > 0 ? "success" : "neutral"}
-                        icon={<IconClock />}
-                      >{t`${i.count} mốc`}</Chip>
-                      {i.from !== null && (
-                        <Chip tone="neutral" icon={<IconCalendar />}>
-                          {i.from === i.to
-                            ? `${i.from}`
-                            : `${i.from} – ${i.to}`}
-                        </Chip>
-                      )}
-                      {i.personId && i.onClanCount > 0 && (
-                        <Chip
-                          tone="info"
-                          icon={<IconTree />}
-                        >{t`${i.onClanCount} mốc trên poster dòng họ`}</Chip>
-                      )}
-                    </span>
-                  </span>
-                </Link>
-                {canEdit && i.personId && (
-                  <Button
-                    size="icon-sm"
-                    variant="destructive-ghost"
-                    className="absolute right-2 top-3"
-                    aria-label={t`Xoá dòng thời gian của ${i.title}`}
-                    title={t`Xoá`}
-                    disabled={remove.isPending}
-                    onClick={() => onDelete(i)}
+          <DividedList as="ul" inset="icon" className="border shadow-sm">
+            {paging.paged.map((i, idx) => {
+              const range =
+                i.from !== null
+                  ? i.from === i.to
+                    ? `${i.from}`
+                    : `${i.from} – ${i.to}`
+                  : null;
+              const summary = [t`${i.count} mốc`, range].filter(Boolean).join(" · ");
+              const hasMenu = canEdit && !!i.personId;
+              const menuOpen = openMenuKey === i.key;
+              return (
+                <li
+                  key={i.key}
+                  className="relative flex min-h-[60px] items-center transition-colors hover:bg-soft"
+                >
+                  <Link
+                    to={href(i)}
+                    className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5"
                   >
-                    <IconTrash className="h-4 w-4" />
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ul>
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] ${iconTone(i, idx)}`}
+                    >
+                      {i.personId ? (
+                        <IconUser className="h-5 w-5" />
+                      ) : (
+                        <IconTree className="h-5 w-5" />
+                      )}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-4">
+                      <span className="truncate text-[17px] font-medium leading-[1.35] text-foreground lg:col-start-1">
+                        {i.personId ? i.title : t`Cả dòng họ ${i.title}`}
+                      </span>
+                      <span className="truncate text-[15px] leading-[1.35] text-muted-foreground lg:col-start-1">
+                        {summary}
+                      </span>
+                      {i.personId && i.onClanCount > 0 && (
+                        <span className="truncate text-[14px] leading-[1.35] text-muted-foreground lg:col-start-2 lg:row-span-2 lg:justify-self-end">
+                          {t`${i.onClanCount} mốc trên poster dòng họ`}
+                        </span>
+                      )}
+                    </span>
+                    {!hasMenu && (
+                      <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
+                    )}
+                  </Link>
+                  {hasMenu && (
+                    <div
+                      ref={menuOpen ? menuWrapRef : undefined}
+                      className="relative shrink-0 pr-1.5"
+                    >
+                      <button
+                        type="button"
+                        aria-haspopup="menu"
+                        aria-expanded={menuOpen}
+                        aria-label={t`Thêm thao tác`}
+                        title={t`Thêm thao tác`}
+                        onClick={() => setOpenMenuKey(menuOpen ? null : i.key)}
+                        className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-soft hover:text-foreground"
+                      >
+                        <span aria-hidden="true" className="text-[20px] leading-none">
+                          ⋯
+                        </span>
+                      </button>
+                      {menuOpen && (
+                        <div
+                          role="menu"
+                          className="absolute right-1.5 top-11 z-30 min-w-[210px] overflow-hidden rounded-2xl border bg-card py-1 shadow-lg"
+                        >
+                          <Link
+                            role="menuitem"
+                            to={href(i)}
+                            onClick={() => setOpenMenuKey(null)}
+                            className="flex min-h-11 items-center gap-2.5 whitespace-nowrap px-3.5 text-[15px] text-foreground hover:bg-soft"
+                          >
+                            <IconEye className="size-4 shrink-0 text-muted-foreground" />
+                            <span>{t`Xem poster`}</span>
+                          </Link>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            disabled={remove.isPending}
+                            onClick={() => {
+                              setOpenMenuKey(null);
+                              onDelete(i);
+                            }}
+                            className="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap border-t border-[color:var(--ke)] px-3.5 text-left text-[15px] text-destructive hover:bg-soft"
+                          >
+                            <IconTrash className="size-4 shrink-0" />
+                            <span>{t`Xoá dòng thời gian`}</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </DividedList>
           <Pagination
             page={paging.page}
             totalPages={paging.totalPages}
@@ -306,7 +369,7 @@ export default function TimelineList() {
       )}
 
       {canEdit && (
-        <Fab label={t`Thêm dòng thời gian`} onClick={() => setCreating(true)} />
+        <Fab label={t`Thêm`} onClick={() => setCreating(true)} />
       )}
       <SidePanel
         open={creating}
@@ -316,10 +379,17 @@ export default function TimelineList() {
         guard={false}
       >
         <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="tl-create-person" required>{t`Thành viên`}</Label>
+          <FormSection
+            footer={
+              createOptions.length === 0
+                ? t`Mọi thành viên đều đã có dòng thời gian.`
+                : t`Chỉ hiện những thành viên chưa có dòng thời gian riêng.`
+            }
+          >
             <FilterableSelect
               id="tl-create-person"
+              variant="row"
+              label={t`Thành viên`}
               icon={<IconUser />}
               value={pick}
               onChange={setPick}
@@ -327,14 +397,8 @@ export default function TimelineList() {
               emptyLabel={t`Chọn thành viên`}
               filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
               filterLabel={t`Tìm thành viên`}
-              className="h-12 text-base"
             />
-            <p className="text-sm text-muted-foreground">
-              {createOptions.length === 0
-                ? t`Mọi thành viên đều đã có dòng thời gian.`
-                : t`Chỉ hiện những thành viên chưa có dòng thời gian riêng.`}
-            </p>
-          </div>
+          </FormSection>
           <FormActions>
             <Button
               type="button"
@@ -342,7 +406,7 @@ export default function TimelineList() {
               variant="outline"
               onClick={() => setCreating(false)}
             >
-              {t`Hủy`}
+              {t`Huỷ`}
             </Button>
             <Button
               type="button"
