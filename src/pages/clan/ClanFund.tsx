@@ -17,7 +17,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
-import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, IconUpload, IconWallet, IconCalendar, IconFile } from "@/components/icons";
+import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, IconUpload, IconWallet, IconCalendar, IconFile, IconX } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -528,7 +528,7 @@ function FundForm({
       ) : (
         <FormActions className="!mt-0 -mx-3.5 sticky bottom-0 z-10 bg-background px-3.5 pb-3 pt-2 flex-nowrap">
           {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
-          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
+          <Button type="button" variant="outline" onClick={onCancel}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button>
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}
