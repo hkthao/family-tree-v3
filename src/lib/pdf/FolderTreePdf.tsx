@@ -1,6 +1,6 @@
 import { Circle, Image, Page, Path, Svg, Text, View } from "@react-pdf/renderer";
 
-import { generationColor } from "@/lib/tree/folderModel";
+import { generationColor } from "@/lib/tree/generationColor";
 
 import { PageNumber, SectionTitle } from "./bookPages";
 import { COLORS, VineBorder } from "./ClanBookPdf";
