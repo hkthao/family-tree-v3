@@ -12,7 +12,7 @@ import {
 } from "@/components/icons";
 import { PersonActionsMenu } from "@/pages/clan/PersonActionsMenu";
 import { displayGen } from "@/lib/displayGeneration";
-import { formatDate, formatDateTime, formatRelative } from "@/lib/formatDate";
+import { formatDate } from "@/lib/formatDate";
 import { rootRoleText } from "@/lib/personRoleText";
 import type { PersonCommunityInfo } from "@/lib/queries/community";
 import type { PersonRow } from "@/lib/queries/persons";
@@ -29,6 +29,13 @@ function lifespan(person: PersonRow): string {
     return t`đã mất`;
   }
   return by ? t`sinh ${by}` : "";
+}
+
+function PersonDates({ person, className = "" }: { person: PersonRow; className?: string }) {
+  return <div className={`text-xs leading-tight text-muted-foreground ${className}`}>
+    <p>{t`Tạo`} {formatDate(person.created_at) ?? "—"}</p>
+    <p>{t`Cập nhật`} {formatDate(person.updated_at) ?? "—"}</p>
+  </div>;
 }
 
 export function PersonListRow({
@@ -48,32 +55,38 @@ export function PersonListRow({
   const spouses = spouseIds.map((id) => relatives?.byId.get(id)?.full_name).filter((name): name is string => !!name);
   const life = lifespan(person);
   const generation = displayGen(person.generation, genOffset);
+  const hasActions = canCopy || showKhoe || onInvite || onDelete;
+  const relations = [father && `${t`Cha:`} ${father}`, mother && `${t`Mẹ:`} ${mother}`, spouses.length > 0 && `${person.gender === "M" ? t`Vợ:` : t`Chồng:`} ${spouses.join(", ")}`].filter(Boolean).join(" · ");
   return <li className={`relative border-b border-border/70 first:rounded-t-[11px] last:rounded-b-[11px] last:border-b-0 ${selected ? "bg-primary/10" : "hover:bg-soft"}`}>
-    <div className="flex min-w-0 items-start gap-2">
+    <div className="flex min-w-0 items-start gap-2 lg:items-center">
       {selectable && <label className="flex min-h-11 shrink-0 items-center pl-3"><CheckControl type="checkbox" checked={!!selected} onChange={onToggleSelect} aria-label={t`Chọn ${person.full_name}`} /></label>}
       <PanelLink to={`/clans/${clanId}/people/${person.id}`} panel="person-view" panelParams={{ pid: person.id }} data-testid="person-row"
-        className={`flex min-h-[76px] min-w-0 flex-1 items-start gap-3 py-2.5 pr-[52px] ${selectable ? "" : "pl-3"}`}>
-        <span className="relative mt-0.5 shrink-0"><PersonAvatar gender={person.gender} name={person.full_name} initialsFallback photoUrl={photoUrl} size={42} /><span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border bg-card text-muted-foreground" aria-label={person.gender === "M" ? t`Nam` : t`Nữ`}>{person.gender === "M" ? <IconMale className="size-2.5" /> : <IconFemale className="size-2.5" />}</span></span>
-      <div className="min-w-0 flex-1 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_130px] lg:items-center lg:gap-3">
-        <div className="min-w-0">
-          <p className="truncate whitespace-nowrap font-semibold leading-tight">{person.full_name}</p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm leading-tight">
-            {generation !== null && <span className="whitespace-nowrap rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{t`Đời ${generation}`}</span>}
-            <span className="whitespace-nowrap">{life}</span>
-            {person.is_root && <Chip tone="rose">{rootRoleText()}</Chip>}
-            {person.role && <PersonRoleChip role={person.role} />}
-          </p>
-        </div>
-        <div className="mt-1 min-w-0 space-y-0.5 text-sm text-muted-foreground lg:mt-0">
-          {(father || mother) && <p className="whitespace-pre-line break-words">{[father && `${t`Cha:`} ${father}`, mother && `${t`Mẹ:`} ${mother}`].filter(Boolean).join("\n")}</p>}
-          {spouses.length > 0 && <p className="break-words"><span className="font-medium">{person.gender === "M" ? t`Vợ:` : t`Chồng:`}</span> {spouses.join(", ")}</p>}
-        </div>
-        {showPending && community?.pending ? <div className="mt-1 lg:mt-0 lg:flex lg:justify-end"><Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip></div> : <div className="hidden lg:block" />}
+        className={`flex min-h-[76px] min-w-0 flex-1 items-start gap-3 py-2.5 pr-[52px] lg:min-h-[56px] lg:items-center lg:gap-3 lg:py-1.5 lg:pr-[56px] ${selectable ? "" : "pl-3"}`}>
+        <span className="relative mt-0.5 shrink-0 lg:mt-0"><PersonAvatar gender={person.gender} name={person.full_name} initialsFallback photoUrl={photoUrl} size={36} /><span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border bg-card text-muted-foreground" aria-label={person.gender === "M" ? t`Nam` : t`Nữ`}>{person.gender === "M" ? <IconMale className="size-2.5" /> : <IconFemale className="size-2.5" />}</span></span>
+        <div className="min-w-0 flex-1 lg:flex lg:items-center lg:gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 lg:flex-nowrap">
+              <p className="min-w-0 truncate whitespace-nowrap font-semibold leading-tight">{person.full_name}</p>
+              {generation !== null && <span className="whitespace-nowrap rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{t`Đời ${generation}`}</span>}
+              <span className="whitespace-nowrap text-sm">{life}</span>
+              {person.is_root && <Chip tone="rose">{rootRoleText()}</Chip>}
+              {person.role && <PersonRoleChip role={person.role} />}
+            </div>
+            {relations && <p title={relations} className="mt-0.5 min-w-0 truncate text-sm text-muted-foreground lg:hidden">{relations}</p>}
+            {relations && <p title={relations} className="hidden min-w-0 truncate text-xs leading-tight text-muted-foreground lg:block">{relations}</p>}
+          </div>
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
+            {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
+            {hasActions && <PersonDates person={person} className="w-[156px] whitespace-nowrap text-right" />}
+          </div>
+          <div className="mt-1 flex flex-col items-start gap-0.5 lg:hidden">
+            {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
+            {hasActions && <PersonDates person={person} />}
+          </div>
         </div>
       </PanelLink>
     </div>
-    {(canCopy || showKhoe || onInvite || onDelete) && <PersonActionsMenu person={person} clanId={clanId} clanName={clanName} genOffset={genOffset} canCreateQr={canCreateQr} canEdit={!!onDelete} showKhoe={!!showKhoe} canCopy={!!canCopy} community={community} onInvite={onInvite} onDelete={onDelete} onBranch={onBranch} />}
-    <span className="sr-only">{formatDate(person.created_at)} {formatRelative(person.updated_at)} {formatDateTime(person.updated_at)}</span>
+    {hasActions && <PersonActionsMenu person={person} clanId={clanId} clanName={clanName} genOffset={genOffset} canCreateQr={canCreateQr} canEdit={!!onDelete} showKhoe={!!showKhoe} canCopy={!!canCopy} community={community} onInvite={onInvite} onDelete={onDelete} onBranch={onBranch} />}
   </li>;
 }
 
@@ -97,6 +110,7 @@ export function PersonGridCard({ person, clanId, clanName, genOffset, canCreateQ
       {spouse && <p className="text-sm text-muted-foreground">{person.gender === "M" ? t`Vợ:` : t`Chồng:`} {spouse}{(relatives?.spousesOf.get(person.id)?.length ?? 0) > 1 && ` +${(relatives?.spousesOf.get(person.id)?.length ?? 0) - 1}`}</p>}
       {(father || mother) && <p className="text-sm text-muted-foreground">{father && <span className="block">{t`Cha:`} {father}</span>}{mother && <span className="block">{t`Mẹ:`} {mother}</span>}</p>}
       {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
+      {(canCopy || canRelate || onInvite || onDelete) && <PersonDates person={person} className="mt-auto pt-2 text-center" />}
     </PanelLink>
     {(canCopy || canRelate || onInvite || onDelete) && <PersonActionsMenu person={person} clanId={clanId} clanName={clanName} genOffset={genOffset} canCreateQr={canCreateQr} canEdit={!!onDelete} showKhoe={!!canRelate} canCopy={!!canCopy} community={community} onDelete={onDelete} onBranch={onBranch} onInvite={onInvite} />}
   </li>;

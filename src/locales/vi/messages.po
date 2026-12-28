@@ -682,6 +682,7 @@ msgstr "{0} chỗ có thể nhập nhầm. Hệ thống chỉ cảnh báo, khôn
 #: src/components/community/CommunityCard.tsx
 #: src/pages/clan/PersonListRow.tsx
 #: src/pages/clan/PersonListRow.tsx
+#: src/pages/clan/PersonListRow.tsx
 msgid "{0} chờ duyệt"
 msgstr "{0} chờ duyệt"
 
@@ -4529,7 +4530,7 @@ msgstr "Cao tổ"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/AnnouncementDetail.tsx
-#: src/pages/clan/PersonActionsMenu.tsx
+#: src/pages/clan/PersonListRow.tsx
 #: src/pages/Customs.tsx
 msgid "Cập nhật"
 msgstr "Cập nhật"
@@ -22191,7 +22192,7 @@ msgstr "Tăng chất lượng gia phả"
 
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/admin/Announcements.tsx
-#: src/pages/clan/PersonActionsMenu.tsx
+#: src/pages/clan/PersonListRow.tsx
 msgid "Tạo"
 msgstr "Tạo"
 

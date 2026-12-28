@@ -7,7 +7,6 @@ import { PanelLink } from "@/components/panel/PanelLink";
 import type { PersonRow } from "@/lib/queries/persons";
 import type { PersonCommunityInfo } from "@/lib/queries/community";
 import { t } from "@lingui/core/macro";
-import { formatDate } from "@/lib/formatDate";
 
 export function PersonActionsMenu({ person, clanId, clanName, genOffset, canCreateQr, canEdit, showKhoe, canCopy, community, onInvite, onDelete, onBranch }: {
   person: PersonRow; clanId: string; clanName: string; genOffset: number; canCreateQr: boolean;
@@ -50,10 +49,6 @@ export function PersonActionsMenu({ person, clanId, clanName, genOffset, canCrea
       {canEdit && onDelete && action(t`Xoá`, <IconTrash className="size-4" />, () => onDelete(person), true)}
       <div className="my-1 border-t" />
       <p className="px-3 py-1 text-xs text-muted-foreground">{community?.total ?? 0} {t`đóng góp`}{community?.pending ? ` · ${community.pending} ${t`chờ duyệt`}` : ""}</p>
-      <div className="px-3 py-1 text-xs text-muted-foreground">
-        <p>{t`Tạo`} {formatDate(person.created_at) ?? "—"}</p>
-        <p>{t`Cập nhật`} {formatDate(person.updated_at) ?? "—"}</p>
-      </div>
     </div>, document.body)}
   </>;
 }

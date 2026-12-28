@@ -682,6 +682,7 @@ msgstr ""
 #: src/components/community/CommunityCard.tsx
 #: src/pages/clan/PersonListRow.tsx
 #: src/pages/clan/PersonListRow.tsx
+#: src/pages/clan/PersonListRow.tsx
 msgid "{0} chờ duyệt"
 msgstr "{0} pending"
 
@@ -4529,7 +4530,7 @@ msgstr "Ancestor, 5 generations up"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/AnnouncementDetail.tsx
-#: src/pages/clan/PersonActionsMenu.tsx
+#: src/pages/clan/PersonListRow.tsx
 #: src/pages/Customs.tsx
 msgid "Cập nhật"
 msgstr "Update"
@@ -22191,7 +22192,7 @@ msgstr ""
 
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/admin/Announcements.tsx
-#: src/pages/clan/PersonActionsMenu.tsx
+#: src/pages/clan/PersonListRow.tsx
 msgid "Tạo"
 msgstr "Create"
 
