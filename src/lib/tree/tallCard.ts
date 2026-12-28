@@ -38,13 +38,43 @@ export function tallChipShift(padTop: number, showAvatar: boolean): number {
   return showAvatar ? 0 : Math.max(0, Math.ceil(19 - padTop));
 }
 
-/** Thu nhỏ cỡ chữ cho vừa bề ngang thẻ (tên gộp, ngày sinh đầy đủ) thay vì bị cắt ở mép. */
-export function fitTspan(el: SVGTSpanElement, maxWidth: number, size: number) {
-  el.style.fontSize = `${size}px`;
+type FitJob = { maxWidth: number; size?: number; min: number };
+const fitJobs = new Map<SVGTSpanElement, FitJob>();
+
+/**
+ * Đo chữ buộc trình duyệt tính lại bố cục; đo xen kẽ với sửa thẻ thì mỗi thẻ tính lại một lần và cây đứng hình.
+ * Vì vậy gom hết lại: sửa cỡ gốc → đo một lượt → thu nhỏ một lượt (chạy ngay sau khi vẽ xong, trước khi hiện hình).
+ */
+function flushFits() {
+  const jobs = [...fitJobs];
+  fitJobs.clear();
+  for (const [el, job] of jobs) {
+    if (job.size) el.style.fontSize = `${job.size}px`;
+    else el.removeAttribute("font-size");
+  }
+  const measured = jobs.map(([el, job]) => ({
+    el,
+    job,
+    width: el.getComputedTextLength(),
+    current: job.size ?? (parseFloat(getComputedStyle(el).fontSize || "") || 15),
+  }));
+  for (const { el, job, width, current } of measured) {
+    if (width <= job.maxWidth || job.maxWidth <= 0) continue;
+    const next = (current * job.maxWidth) / width;
+    if (job.size) el.style.fontSize = `${Math.max(job.min, Math.floor(next * 10) / 10)}px`;
+    else el.setAttribute("font-size", String(Math.max(job.min, Math.floor(next))));
+  }
+}
+
+/**
+ * Thu nhỏ cỡ chữ cho vừa bề ngang thẻ (tên gộp, ngày sinh đầy đủ) thay vì bị cắt ở mép.
+ * Không truyền `size` thì lấy cỡ đang đặt bằng CSS.
+ */
+export function fitTspan(el: SVGTSpanElement, maxWidth: number, size?: number, min = 9) {
+  if (size) el.style.fontSize = `${size}px`;
   if (typeof el.getComputedTextLength !== "function") return;
-  const width = el.getComputedTextLength();
-  if (width > maxWidth)
-    el.style.fontSize = `${Math.max(9, Math.floor(((size * maxWidth) / width) * 10) / 10)}px`;
+  if (!fitJobs.size) queueMicrotask(flushFits);
+  fitJobs.set(el, { maxWidth, size, min });
 }
 
 /** Phần đáy thẻ dọc chừa cho nút "+N" / "Thu gọn", để không đè lên dòng năm. */

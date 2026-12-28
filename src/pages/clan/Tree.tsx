@@ -123,6 +123,8 @@ import "family-chart/styles/family-chart.css";
 
 import { t } from "@lingui/core/macro";
 interface F3Chart {
+  /** Bố cục vừa tính: người làm tâm đứng đầu `data`, `dim` là khổ cả cây. */
+  store: { getTree: () => { data: { x: number; y: number }[]; dim: { width: number; height: number } } | undefined };
   setCardYSpacing: (n: number) => F3Chart;
   setCardXSpacing: (n: number) => F3Chart;
   setOrientationHorizontal?: () => F3Chart;
@@ -1006,18 +1008,7 @@ export default function Tree() {
                     ? cardW - 46
                     : cardW - 8;
               const avail = tall ? cardW - 12 : badgeLeft - 64 - 4; // text_x=64, chừa 4px
-              nameTspan.removeAttribute("font-size"); // reset trước khi đo
-              const len = nameTspan.getComputedTextLength();
-              if (len > avail && avail > 0) {
-                const cur =
-                  parseFloat(
-                    (typeof getComputedStyle === "function"
-                      ? getComputedStyle(nameTspan).fontSize
-                      : "") || "",
-                  ) || 15;
-                const next = Math.max(10, Math.floor((cur * avail) / len));
-                nameTspan.setAttribute("font-size", String(next));
-              }
+              fitTspan(nameTspan, avail, undefined, 10);
             }
             if (tall && nameTspan)
               nameTspan.setAttribute("text-anchor", "middle");
@@ -1104,23 +1095,8 @@ export default function Tree() {
                 tag.setAttribute("class", "ghost-clan-tag");
                 const tagW = 10 + clanName.length * 6;
                 const tagX = tall ? 4 : cardW - tagW - 6;
-                if (
-                  nameTspan &&
-                  typeof nameTspan.getComputedTextLength === "function"
-                ) {
-                  const availG = tall ? cardW - 12 : tagX - 64 - 4;
-                  nameTspan.removeAttribute("font-size");
-                  const lenG = nameTspan.getComputedTextLength();
-                  if (lenG > availG && availG > 0) {
-                    const curG =
-                      parseFloat(getComputedStyle(nameTspan).fontSize || "") ||
-                      15;
-                    nameTspan.setAttribute(
-                      "font-size",
-                      String(Math.max(9, Math.floor((curG * availG) / lenG))),
-                    );
-                  }
-                }
+                if (nameTspan)
+                  fitTspan(nameTspan, tall ? cardW - 12 : tagX - 64 - 4);
                 const tagY = 6;
                 const bg = document.createElementNS(ns, "rect");
                 bg.setAttribute("x", String(tagX));
@@ -1487,6 +1463,10 @@ export default function Tree() {
         // SVG via getBoundingClientRect. Wait one paint frame so the
         // browser has actually laid the container out — otherwise the
         // initial fit anchors at the top-left and cards stay tiny.
+        const [{ zoomIdentity, zoomTransform }, { select }] = await Promise.all([
+          import("d3-zoom"),
+          import("d3-selection"),
+        ]);
         await new Promise<void>((resolve) =>
           requestAnimationFrame(() => resolve()),
         );
@@ -1511,51 +1491,39 @@ export default function Tree() {
         // Dữ liệu đã đổi trong lúc cây đang được dựng.
         redrawRef.current();
 
-        // Cây đông người thì "vừa khít" làm chữ nhỏ không đọc được: nếu tỉ lệ vừa
-        // khít dưới ngưỡng đọc được thì phóng lên ngưỡng đó và đặt người làm tâm
-        // giữa khung (kéo/lăn chuột để xem phần còn lại).
-        const currentK = async (): Promise<number> => {
-          const svgEl = node.querySelector("svg.main_svg") as
-            (SVGSVGElement & { __zoomObj?: unknown }) | null;
-          if (!svgEl) return 1;
-          const listener = (
-            svgEl.__zoomObj ? svgEl : svgEl.parentElement
-          ) as Element;
-          const { zoomTransform } = await import("d3-zoom");
-          return zoomTransform(listener).k;
-        };
+        // Cây đông người thì "vừa khít" làm chữ nhỏ không đọc được: khi đó đặt zoom ở ngưỡng đọc được, người làm
+        // tâm giữa khung (kéo/lăn chuột để xem phần còn lại). Chỉ đổi zoom, KHÔNG gọi vẽ lại: vẽ lại lần hai làm
+        // đứng máy và cắt ngang hiệu ứng hiện dần từng thẻ.
         const READABLE_K = 0.85;
-        const k0 = await currentK();
-        if (disposed) return;
-        if (k0 < READABLE_K) {
-          built.updateTree({
-            initial: false,
-            tree_position: "main_to_middle",
-            scale: READABLE_K,
-            transition_time: 0,
-          });
-        }
-
+        type ZoomEl = Element & { __zoomObj?: { transform: unknown } };
+        const zoomListener = (): ZoomEl | null => {
+          const svgEl = node.querySelector("svg.main_svg") as ZoomEl | null;
+          return svgEl?.__zoomObj ? svgEl : ((svgEl?.parentElement as ZoomEl | undefined) ?? null);
+        };
+        const setView = (k: number, x: number, y: number) => {
+          const listener = zoomListener();
+          if (!listener?.__zoomObj) return;
+          // `interrupt`: bỏ lệnh "vừa khít" thư viện đang xếp hàng, kẻo nó đè lên sau.
+          select(listener).interrupt().call(
+            listener.__zoomObj.transform as never,
+            zoomIdentity.translate(x, y).scale(k),
+          );
+        };
+        const centerMain = (k: number) => {
+          const main = built.store.getTree()?.data[0];
+          if (!main) return;
+          const box = node.getBoundingClientRect();
+          setView(k, box.width / 2 - main.x * k, box.height / 2 - main.y * k);
+        };
+        const fitsReadably = () => {
+          const dim = built.store.getTree()?.dim;
+          const box = node.getBoundingClientRect();
+          return !dim || Math.min(box.width / dim.width, box.height / dim.height) >= READABLE_K;
+        };
         // Khôi phục vị trí đang xem (sau khi sửa người rồi lưu cây dựng lại): về đúng chỗ cũ, không nhảy về thuỷ tổ.
         const snap = readViewSnap(clanId, viewSig);
-        if (snap) {
-          const svgEl = node.querySelector("svg.main_svg") as
-            (SVGSVGElement & { __zoomObj?: { transform: unknown } }) | null;
-          const listener = (svgEl?.__zoomObj ? svgEl : svgEl?.parentElement) as
-            (Element & { __zoomObj?: { transform: unknown } }) | null;
-          const zoomObj = svgEl?.__zoomObj ?? listener?.__zoomObj;
-          if (listener && zoomObj) {
-            const [{ zoomIdentity }, { select }] = await Promise.all([
-              import("d3-zoom"),
-              import("d3-selection"),
-            ]);
-            if (disposed) return;
-            select(listener).call(
-              zoomObj.transform as never,
-              zoomIdentity.translate(snap.x, snap.y).scale(snap.k),
-            );
-          }
-        }
+        if (snap) setView(snap.k, snap.x, snap.y);
+        else if (!fitsReadably()) centerMain(READABLE_K);
 
         // Tô link ngay + vài frame sau (phòng updateTree dựng path trễ trong
         // rAF/transition). Observer ở trên lo các lần cập nhật về sau.
@@ -1573,18 +1541,10 @@ export default function Tree() {
             if (Math.abs(next - last) < 1) return; // ignore sub-pixel noise
             last = next;
             // Giữ mức zoom đang xem, chỉ đặt lại người tâm giữa khung.
-            void currentK().then((k) =>
-              chart?.updateTree(
-                k < READABLE_K
-                  ? {
-                      initial: false,
-                      tree_position: "main_to_middle",
-                      scale: Math.max(k, 0.2),
-                      transition_time: 0,
-                    }
-                  : { initial: false },
-              ),
-            );
+            const listener = zoomListener();
+            const k = listener ? zoomTransform(listener).k : 1;
+            if (k < READABLE_K) centerMain(Math.max(k, 0.2));
+            else chart?.updateTree({ initial: false });
           });
           resizeObserver.observe(node);
         }
