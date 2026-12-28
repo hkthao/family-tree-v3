@@ -120,7 +120,7 @@ msgid " (nam)"
 msgstr " (male)"
 
 #: src/components/calendar/ConvertDay.tsx
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid " (nhuận)"
 msgstr " (leap)"
 
@@ -944,6 +944,14 @@ msgstr "{0} is still in the clan; they are just no longer a child of {name}. You
 msgid "{0} vẫn còn trong dòng họ. Nếu hai người đã có con, các con vẫn giữ liên kết với {name}."
 msgstr "{0} is still in the clan. If the two already have children, the children stay linked to {name}."
 
+#. placeholder {0}: weekdayName(info.weekday)
+#. placeholder {1}: info.solar.day
+#. placeholder {2}: info.solar.month
+#. placeholder {3}: info.solar.year
+#: src/pages/clan/GoodDays.tsx
+msgid "{0}, {1}/{2}/{3}"
+msgstr "{0}, {1}/{2}/{3}"
+
 #. placeholder {0}: nameOf(code)
 #. placeholder {1}: LAYER_UNIT[layer]
 #: src/pages/clan/MapStats.tsx
@@ -965,6 +973,14 @@ msgstr "{0}. The clan was created; enter these again on the Details & Family boo
 #: src/pages/clan/Events.tsx
 msgid "{0}/{1} âm lịch"
 msgstr "{0}/{1} lunar"
+
+#. placeholder {0}: info.lunar.day
+#. placeholder {1}: info.lunar.month
+#. placeholder {2}: info.canChi.day
+#. placeholder {3}: info.canChi.year
+#: src/pages/clan/GoodDays.tsx
+msgid "{0}/{1} âm lịch · {2} · {3}"
+msgstr "Lunar {0}/{1} · {2} · {3}"
 
 #. placeholder {0}: mosaic.tileCount
 #. placeholder {1}: mosaic.slots
@@ -1441,9 +1457,9 @@ msgstr "1 week"
 msgid "1. Bấm nút Chia sẻ của Safari (hình ô vuông có mũi tên đi lên)."
 msgstr ""
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "1. Bạn muốn xem ngày cho việc gì?"
-msgstr "1. What do you want to check a day for?"
+msgstr ""
 
 #: src/pages/clan/Import.tsx
 msgid "1. Chọn file Excel / CSV"
@@ -1474,9 +1490,9 @@ msgstr ""
 msgid "2. Kiểm tra dữ liệu"
 msgstr "2. Check the data"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "2. Trong khoảng thời gian nào?"
-msgstr "2. Over what time range?"
+msgstr ""
 
 #: src/lib/festivals.ts
 msgid "2/9 — ngày nghỉ lễ."
@@ -1490,7 +1506,7 @@ msgstr "23rd of the 12th lunar month — seeing the Kitchen Gods off to heaven."
 msgid "3 ngày trước"
 msgstr "3 days before"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "3 tháng"
@@ -1504,8 +1520,8 @@ msgstr ""
 msgid "3. Xem trước (10 dòng đầu)"
 msgstr "3. Preview (first 10 rows)"
 
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "30 ngày"
 msgstr "30 days"
 
@@ -1517,7 +1533,7 @@ msgstr "30 April — public holiday."
 msgid "4. Nhập vào dòng họ"
 msgstr "4. Import into the clan"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "7 ngày"
 msgstr "7 days"
 
@@ -1657,7 +1673,7 @@ msgstr "Lunar calendar"
 #. placeholder {0}: day.lunar.day
 #. placeholder {1}: day.lunar.month
 #. placeholder {2}: day.lunar.leap ? t` (nhuận)` : ""
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Âm lịch {0}/{1}{2}"
 msgstr "Lunar {0}/{1}{2}"
 
@@ -4566,8 +4582,8 @@ msgstr "Update token"
 msgid "Cấp quyền gia phả"
 msgstr "Family tree access"
 
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "cát tinh"
 msgstr "auspicious star"
@@ -6157,7 +6173,7 @@ msgstr ""
 msgid "chọn việc muốn làm"
 msgstr "choose an action"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp."
 msgstr "Choose the task and the time range, and the system lists the good days for you."
 
@@ -6489,10 +6505,6 @@ msgstr "No activity yet"
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định."
 msgstr "No date range yet: the theme is only used when a clan fixes it."
-
-#: src/components/calendar/MobileDaySummary.tsx
-msgid "Chưa có lễ hoặc sự kiện trong ngày này."
-msgstr "No holidays or events on this day."
 
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -10235,9 +10247,9 @@ msgstr "Gold night"
 msgid "Đen"
 msgstr "Black"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "đến"
-msgstr "to"
+msgstr ""
 
 #: src/components/HistoricalPersonSections.tsx
 #: src/lib/queries/personFacts.ts
@@ -10934,7 +10946,7 @@ msgstr "Change password"
 msgid "Đổi Mới (1986), kinh tế khởi sắc"
 msgstr "Đổi Mới (1986) and a growing economy"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Đổi ngày âm dương"
 msgstr "Convert solar and lunar dates"
 
@@ -12283,7 +12295,7 @@ msgid "Giờ tốt (hoàng đạo):"
 msgstr "Auspicious hours (Hoàng đạo):"
 
 #. placeholder {0}: goodChi.join(" · ")
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Giờ tốt: {0}"
 msgstr "Auspicious hours: {0}"
 
@@ -14100,6 +14112,7 @@ msgstr "Lifespan"
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
+#: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -14136,7 +14149,6 @@ msgstr "Cancel"
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/EditPerson.tsx
-#: src/pages/clan/Events.tsx
 #: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/NewClan.tsx
@@ -14912,6 +14924,10 @@ msgstr "There is no payload to import."
 msgid "Không có phòng nào khớp"
 msgstr "No matching rooms"
 
+#: src/pages/clan/GoodDays.tsx
+msgid "Không có sự kiện hay ngày giỗ"
+msgstr "No events or memorial days"
+
 #: src/pages/clan/Events.tsx
 msgid "Không có sự kiện nào khớp"
 msgstr "No matching events"
@@ -15628,7 +15644,7 @@ msgstr "This milestone was not found (it may have been deleted)."
 msgid "Không tìm thấy năm phù hợp"
 msgstr "No matching year"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Không tìm thấy ngày đẹp phù hợp trong khoảng này."
 msgstr "No suitable good days were found in this range."
 
@@ -18516,9 +18532,8 @@ msgstr ""
 #. placeholder {0}: info.canChi.year
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
-#: src/components/calendar/MobileDaySummary.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 #: src/pages/site/SiteHeritage.tsx
 #: src/pages/site/SiteHeritageOthers.tsx
@@ -18864,11 +18879,8 @@ msgid "Ngày (tuỳ chọn)"
 msgstr "Date (optional)"
 
 #. placeholder {0}: formatDmy(iso)
-#. placeholder {0}: formatDmy(selectedIso)
 #. placeholder {0}: info.canChi.day
 #: src/components/calendar/DayCard.tsx
-#: src/components/calendar/MobileDaySummary.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày {0}"
@@ -19111,17 +19123,16 @@ msgstr "Joined on"
 msgid "Ngày tháng, nơi chốn của người còn sống không hiển thị ở bản xem này."
 msgstr "Dates and places of living people are not shown in this view."
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Ngày tốt"
 msgstr "Good day"
 
-#: src/components/calendar/MobileDaySummary.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày tốt (Hoàng đạo)"
 msgstr "Auspicious day (Hoàng đạo)"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "ngày tốt chung"
 msgstr "generally good day"
 
@@ -19134,7 +19145,6 @@ msgstr "Good days follow the traditional calendar (the 12 trực indicate what t
 msgid "Ngày trước"
 msgstr ""
 
-#: src/components/calendar/MobileDaySummary.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày xấu (Hắc đạo)"
@@ -21739,7 +21749,6 @@ msgstr "events"
 #: src/components/EventsCalendar.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
-#: src/lib/clanHubs.ts
 #: src/lib/queries/global-search.ts
 #: src/lib/timeline/suggestions.ts
 #: src/pages/clan/Board.tsx
@@ -21758,6 +21767,10 @@ msgstr "Events"
 #: src/pages/site/SiteEvents.tsx
 msgid "Sự kiện & giỗ"
 msgstr "Events & death anniversaries"
+
+#: src/lib/clanHubs.ts
+msgid "Sự kiện & tiện ích"
+msgstr "Events & tools"
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Sự kiện dòng họ ngày này"
@@ -22587,7 +22600,7 @@ msgstr ""
 msgid "Tất cả mọi người"
 msgstr "Everyone"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Tất cả ngày tốt"
 msgstr "All good days"
 
@@ -23609,10 +23622,10 @@ msgstr "Quickly add traditional festivals"
 msgid "Thêm nơi an nghỉ"
 msgstr "Add resting place"
 
-#: src/components/calendar/MobileDaySummary.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
+#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Thêm sự kiện"
 msgstr "Add event"
@@ -24376,9 +24389,9 @@ msgstr "Revoke this link?"
 msgid "Thử lại"
 msgstr "Try again"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Thử mở rộng khoảng thời gian hoặc chọn việc khác. Những ngày còn lại là ngày bình thường hoặc nên tránh cho việc này."
-msgstr "Try widening the time range or choosing another task. The remaining days are ordinary or best avoided for this task."
+msgstr ""
 
 #: src/components/tree/TreeOptionsPanel.tsx
 #: src/pages/clan/Tree.tsx
@@ -24615,8 +24628,8 @@ msgstr "Next: Customize"
 #. placeholder {0}: info.tietKhi
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Tiết {0}"
 msgstr "Solar term {0}"
@@ -24909,7 +24922,7 @@ msgstr "Find the option to add a custom MCP server / connector and enter two thi
 msgid "Tìm ngày đẹp cho một việc"
 msgstr ""
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Tìm ngày đẹp cho việc lớn"
 msgstr "Find a good day for a major event"
 
@@ -26478,8 +26491,8 @@ msgstr "In Options on the Calendar page"
 #. placeholder {0}: info.truc.name
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Trực {0}"
 msgstr "Trực {0}"
@@ -26565,9 +26578,9 @@ msgstr "Legend"
 msgid "Truyền thuyết, công trạng, giai thoại về tổ tiên, người có công…"
 msgstr "Legends, merit and anecdotes about ancestors and people of merit…"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Từ"
-msgstr "From"
+msgstr ""
 
 #. placeholder {0}: new Date(data.since).toLocaleDateString(currentIntlTag(), { month: "2-digit", year: "numeric", })
 #. placeholder {0}: r.from_name
@@ -26785,7 +26798,7 @@ msgstr "Customize the home page"
 msgid "Tuỳ chọn"
 msgstr "Options"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Tùy chọn"
 msgstr "Custom"
 
@@ -27513,11 +27526,11 @@ msgstr "Why do you think these people are related? Give the other owner enough d
 msgid "Vì sao chưa hiện hết"
 msgstr "Why not everyone is shown"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Vì sao đẹp?"
 msgstr "Why is it good?"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 msgid "Vì sao là ngày tốt?"
 msgstr "Why is it a good day?"
 
@@ -28135,7 +28148,6 @@ msgid "Xem chi tiết {0}"
 msgstr "View details of {0}"
 
 #: src/components/calendar/DayCard.tsx
-#: src/components/calendar/MobileDaySummary.tsx
 msgid "Xem chi tiết ngày"
 msgstr "See day details"
 

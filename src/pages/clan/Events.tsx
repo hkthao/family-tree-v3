@@ -76,6 +76,7 @@ import {
 import { useUrlState } from "@/hooks/useUrlState";
 import { unaccent } from "@/lib/unaccent";
 import { EventDetailDialog } from "@/components/EventDetailDialog";
+import { GoodDayFinder } from "@/components/calendar/GoodDayFinder";
 import { computeClanUpcoming, type UpcomingEvent } from "@/lib/upcomingEvents";
 
 import { Trans } from "@lingui/react/macro";
@@ -223,6 +224,8 @@ export default function Events() {
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Sự kiện`}
       />
+
+      <GoodDayFinder clanId={clan.id} />
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô (ngăn kéo bên phải), cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters
@@ -904,7 +907,7 @@ function AddEventForm({
             onClick={onClose}
           >
             <IconX className="h-4 w-4 mr-1.5" />
-            {t`Hủy`}
+            {t`Huỷ`}
           </Button>
           <Button type="submit" disabled={!canSubmit || m.isPending}>
             <IconPlus className="h-4 w-4 mr-1.5" />

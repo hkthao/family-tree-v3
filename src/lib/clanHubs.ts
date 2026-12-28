@@ -136,7 +136,7 @@ export function clanHubs(): ClanHubDef[] {
         {
           id: "su-kien",
           icon: createElement(IconList),
-          label: t`Sự kiện`,
+          label: t`Sự kiện & tiện ích`,
           legacyPath: "events",
           aliases: ["Sự kiện", "giỗ", "sinh nhật", "họp họ", "lễ tết"],
           visible: (a) => a.canEvents,

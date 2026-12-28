@@ -140,7 +140,7 @@ export function DayCard({
             type="button"
             onClick={onPrev}
             aria-label={t`Ngày trước`}
-            className="inline-flex items-center justify-center justify-self-start rounded-full border bg-card/90 hover:bg-soft h-9 w-9"
+            className="inline-flex items-center justify-center justify-self-start rounded-full border bg-card/90 hover:bg-soft h-11 w-11"
           >
             <IconArrowLeft className="h-4 w-4" />
           </button>
@@ -161,7 +161,7 @@ export function DayCard({
             type="button"
             onClick={onNext}
             aria-label={t`Ngày sau`}
-            className="inline-flex items-center justify-center justify-self-end rounded-full border bg-card/90 hover:bg-soft h-9 w-9"
+            className="inline-flex items-center justify-center justify-self-end rounded-full border bg-card/90 hover:bg-soft h-11 w-11"
           >
             <IconArrowRight className="h-4 w-4" />
           </button>

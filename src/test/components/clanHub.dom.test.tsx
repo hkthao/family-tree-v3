@@ -143,7 +143,7 @@ describe("ClanHub", () => {
     renderAt("/clans/c1/events");
     expect(await screen.findByText("TRANG-AM-DUONG")).toBeTruthy();
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((x) => x.textContent)).toEqual(["Lịch", "Sự kiện"]);
+    expect(tabs.map((x) => x.textContent)).toEqual(["Lịch", "Sự kiện & tiện ích"]);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
 
     fireEvent.click(tabs[1]);
@@ -175,7 +175,7 @@ describe("tìm kiếm toàn cục với mục gộp", () => {
     expect(top("thiep khoe")).toContain("Thiệp → /clans/c1/thiep");
     expect(top("nhat ky")[0]).toBe("Dữ liệu › Nhật ký → /clans/c1/du-lieu?muc=nhat-ky");
     expect(top("viec can lam")[0]).toBe("Dữ liệu › Cần bổ sung → /clans/c1/du-lieu?muc=can-bo-sung");
-    expect(top("su kien")).toContain("Lịch › Sự kiện → /clans/c1/events?muc=su-kien");
+    expect(top("su kien")).toContain("Lịch › Sự kiện & tiện ích → /clans/c1/events?muc=su-kien");
     expect(top("xem ngay")[0]).toBe("Lịch › Lịch → /clans/c1/events?muc=am-duong");
     expect(top("tro cot")[0]).toBe("Di sản & mộ phần › Mộ phần → /clans/c1/heritage?muc=mo-phan");
     expect(top("bang vang")[0]).toBe("Quỹ & công đức › Bảng vàng → /clans/c1/fund?muc=bang-vang");

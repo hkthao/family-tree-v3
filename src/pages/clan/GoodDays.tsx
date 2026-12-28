@@ -1,12 +1,9 @@
 import { weekdayName } from "@/lib/formatDate";
-import { ConvertDay } from "@/components/calendar/ConvertDay";
 import { DayCard } from "@/components/calendar/DayCard";
 import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
 import { festivalShort, WEEKDAY_TONE } from "@/lib/calendarView";
-import { DatePicker } from "@/components/ui/date-picker";
 import { useQuery } from "@tanstack/react-query";
-import type { ComponentType } from "react";
 import { useId, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
@@ -28,57 +25,27 @@ import {
 import {
   IconArrowLeft,
   IconArrowRight,
-  IconBuildings,
   IconCake,
   IconCalendar,
-  IconChevronDown,
   IconFlame,
   IconGrave,
-  IconHelp,
-  IconHome,
   IconLantern,
-  IconMapPin,
   IconPin,
-  IconScroll,
-  IconUsers,
-  IconWallet,
 } from "@/components/icons";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SearchInput } from "@/components/SearchInput";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
-  ACTIVITIES,
-  type ActivityKey,
   type DayInfo,
   describeDay,
-  findGoodDays,
 } from "@/lib/almanac";
 import { festivalsOn, hasFestival, upcomingFestivals } from "@/lib/festivals";
 import { unaccent } from "@/lib/unaccent";
-import { FilterDrawer } from "@/components/FilterDrawer";
-import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
-import { MobileDaySummary } from "@/components/calendar/MobileDaySummary";
+import { EventDetailDialog } from "@/components/EventDetailDialog";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
-/** Icon outline cho từng loại việc (thay emoji) — dùng bộ icon của app. */
-const ACTIVITY_ICON: Record<
-  ActivityKey | "all",
-  ComponentType<{ className?: string }>
-> = {
-  all: IconCalendar,
-  "cuoi-hoi": IconUsers,
-  "nhap-trach": IconHome,
-  "dong-tho": IconBuildings,
-  "khai-truong": IconWallet,
-  "xuat-hanh": IconMapPin,
-  "an-tang": IconGrave,
-  "cung-le": IconFlame,
-  "ky-ket": IconScroll,
-};
-
 /** "2026-11-20" → "20/11/2026". */
 function formatDmy(iso: string) {
   const [y, m, d] = iso.split("-");
@@ -96,15 +63,6 @@ function addDays(iso: string, n: number): string {
   return isoOf(new Date(y, m - 1, d + n));
 }
 
-type RangeMode = "7" | "30" | "90" | "custom";
-
-const RANGE_OPTIONS: { key: RangeMode; label: string }[] = lazyMessages([
-  { key: "7", label: msg`7 ngày` },
-  { key: "30", label: msg`30 ngày` },
-  { key: "90", label: msg`3 tháng` },
-  { key: "custom", label: msg`Tùy chọn` },
-]) as unknown as { key: RangeMode; label: string }[];
-
 /**
  * Trang "Xem ngày tốt" — liệt kê các NGÀY ĐẸP cho một việc lớn (cưới hỏi,
  * làm nhà, khai trương…) trong khoảng thời gian chọn (7/30/90 ngày tới hoặc
@@ -117,7 +75,6 @@ export default function GoodDays() {
   const today = useMemo(() => isoOf(new Date()), []);
   const { clan } = useClanContext();
   const canEdit = canEditClan(clan);
-  const desktop = useMediaQuery(DESKTOP_QUERY);
   const { user } = useAuth();
   const userId = user?.id ?? "";
 
@@ -141,6 +98,14 @@ export default function GoodDays() {
     ] as const,
     queryFn: () => listAnniversaryCandidates(clan.id, undefined, treeSource),
     enabled: !!userId,
+  });
+
+  const [searchParams] = useSearchParams();
+  const dateParam = searchParams.get("date");
+  const initialIso = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : today;
+  const [cursor, setCursor] = useState(() => {
+    const [y, m] = initialIso.split("-").map(Number);
+    return { y, m: m - 1 };
   });
 
   // Sự kiện dòng họ theo NGÀY DƯƠNG (giỗ/sinh nhật/sự kiện) — dùng cho lịch.
@@ -169,27 +134,40 @@ export default function GoodDays() {
     }
     return map;
   }, [tree, events, anniversaries, clan.generation_offset]);
+  const calendarEventsByDay = useMemo(() => {
+    const map = new Map<string, UpcomingEvent[]>();
+    if (!tree || !events || !anniversaries) return map;
+    // Cả năm đang xem (kể cả ngày đã qua), thêm mấy ngày của năm kề mà lưới tháng 1 / 12 còn hiện.
+    const windows = [
+      { from: new Date(cursor.y - 1, 11, 20), days: 11 },
+      { from: new Date(cursor.y, 0, 1), days: 366 },
+      { from: new Date(cursor.y + 1, 0, 1), days: 14 },
+    ];
+    const seen = new Set<string>();
+    for (const { from, days } of windows) {
+      const all = [
+        ...computeUpcomingEvents({ today: from, daysAhead: days, persons: tree.persons, events }),
+        ...computeUpcomingAnniversaries({ today: from, daysAhead: days, anniversaries, generationOffset: clan.generation_offset }),
+      ];
+      for (const event of all) {
+        const id = `${event.key}|${event.date}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const items = map.get(event.date) ?? [];
+        items.push(event);
+        map.set(event.date, items);
+      }
+    }
+    return map;
+  }, [tree, events, anniversaries, cursor.y, clan.generation_offset]);
 
-  const [activity, setActivity] = useState<ActivityKey | "all">("cuoi-hoi");
-  const [range, setRange] = useState<RangeMode>("30");
-  const [customFrom, setCustomFrom] = useState(today);
-  const [customTo, setCustomTo] = useState(addDays(today, 60));
   const { prefs, toggle } = useAlmanacPrefs();
   const [q, setQ] = useState("");
 
   // Lịch tháng + ngày đang xem chi tiết. Nhận ?date=YYYY-MM-DD (từ trang Sự
   // kiện / thẻ Hôm nay) để mở đúng ngày.
-  const [searchParams] = useSearchParams();
-  const dateParam = searchParams.get("date");
-  const initialIso =
-    dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : today;
   const [selectedIso, setSelectedIso] = useState(initialIso);
-  const [dayDrawerOpen, setDayDrawerOpen] = useState(false);
-  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
-  const [cursor, setCursor] = useState(() => {
-    const [y, m] = initialIso.split("-").map(Number);
-    return { y, m: m - 1 };
-  });
+  const [detailEventId, setDetailEventId] = useState<string | null>(null);
 
   // Nhảy tới một ngày: chọn ngày đó + lật lịch sang tháng của nó, xoá ô tìm.
   const jumpTo = (iso: string) => {
@@ -200,8 +178,6 @@ export default function GoodDays() {
   };
   const chooseDay = (iso: string) => {
     setSelectedIso(iso);
-    setMobileDetailOpen(false);
-    if (!desktop) setDayDrawerOpen(true);
   };
   // Nguồn tìm: sự kiện dòng họ (400 ngày tới) + lễ tết; gõ "20/11" hoặc "20/11/2026" thì ra đúng ngày đó.
   const searchHits = useMemo(() => {
@@ -248,25 +224,7 @@ export default function GoodDays() {
     return out;
   }, [q, eventsByDay, today]);
 
-  const { startIso, endIso } = useMemo(() => {
-    if (range === "custom") {
-      return { startIso: customFrom, endIso: customTo };
-    }
-    return { startIso: today, endIso: addDays(today, Number(range) - 1) };
-  }, [range, customFrom, customTo, today]);
-
-  const results = useMemo(
-    () =>
-      findGoodDays(startIso, endIso, activity === "all" ? undefined : activity),
-    [startIso, endIso, activity],
-  );
-
-  const dayEvents = eventsByDay.get(selectedIso) ?? [];
-
-  const activityLabel =
-    activity === "all"
-      ? t`ngày tốt chung`
-      : ACTIVITIES.find((a) => a.key === activity)?.label.toLowerCase();
+  const dayEvents = calendarEventsByDay.get(selectedIso) ?? [];
 
   return (
     <div className="space-y-3">
@@ -277,9 +235,9 @@ export default function GoodDays() {
           selectedIso={selectedIso}
           todayIso={today}
           onSelect={chooseDay}
-          eventsByDay={eventsByDay}
+          eventsByDay={calendarEventsByDay}
         />
-        <div className="min-w-0 space-y-3">
+        <div className="min-w-0 space-y-3 lg:row-span-2">
           <CollapsibleFilters
             title={t`Tuỳ chọn hiển thị`}
             search={(toggle) => (
@@ -327,149 +285,20 @@ export default function GoodDays() {
         </ul>
       )}
 
-      <div className="hidden lg:block">
-        <DayDetail
-          iso={selectedIso}
-          prefs={prefs}
-          clanId={clan.id}
-          dayEvents={dayEvents}
-        />
-      </div>
-
-      <FilterDrawer open={dayDrawerOpen} onClose={() => setDayDrawerOpen(false)} title={t`Ngày ${formatDmy(selectedIso)}`} presentation="drawer" noFooter>
-        <MobileDaySummary iso={selectedIso} dayEvents={dayEvents} onClose={() => { setMobileDetailOpen(true); setDayDrawerOpen(false); }} />
-      </FilterDrawer>
-
-      {mobileDetailOpen && <div className="lg:hidden"><DayDetail iso={selectedIso} prefs={prefs} clanId={clan.id} dayEvents={dayEvents} /></div>}
-
-      {/* ─── Công cụ tìm ngày đẹp cho một việc: gom trong MỘT thẻ (chọn việc → khoảng thời gian → kết quả). */}
-      <details open className="group space-y-5 rounded-md border bg-card p-4 shadow-sm sm:p-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-          <h2 className="clan-name text-xl font-semibold">{t`Tìm ngày đẹp cho việc lớn`}</h2>
-          <IconChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
-        </summary>
-        <div>
-          <p className="text-sm text-muted-foreground">
-            {t`Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp.`}
-          </p>
-        </div>
-
-        {/* BƯỚC 1 — Chọn việc. Nút to, có emoji, dễ bấm. */}
-        <section className="space-y-2">
-          <p className="text-sm font-semibold text-muted-foreground">
-            {t`1. Bạn muốn xem ngày cho việc gì?`}
-          </p>
-          <div className="grid grid-cols-1 gap-0">
-            <ActivityButton
-              active={activity === "all"}
-              onClick={() => setActivity("all")}
-              Icon={ACTIVITY_ICON.all}
-              label={t`Tất cả ngày tốt`}
-            />
-            {ACTIVITIES.map((a) => (
-              <ActivityButton
-                key={a.key}
-                active={activity === a.key}
-                onClick={() => setActivity(a.key)}
-                Icon={ACTIVITY_ICON[a.key]}
-                label={a.label}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* BƯỚC 2 — Chọn khoảng thời gian. */}
-        <section className="space-y-2">
-          <p className="text-sm font-semibold text-muted-foreground">
-            {t`2. Trong khoảng thời gian nào?`}
-          </p>
-          <div className="grid grid-cols-4 gap-2">
-            {RANGE_OPTIONS.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                onClick={() => setRange(r.key)}
-                aria-pressed={range === r.key}
-                className={`min-h-11 min-w-0 whitespace-nowrap rounded-lg border px-0.5 text-sm font-medium transition-colors sm:px-2 ${
-                  range === r.key
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "bg-card hover:bg-soft"
-                }`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-
-          {range === "custom" && (
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:flex">
-              <span className="shrink-0 text-muted-foreground">{t`Từ`}</span>
-              <div className="min-w-0 flex-1">
-                <DatePicker
-                  value={customFrom}
-                  max={customTo}
-                  onChange={setCustomFrom}
-                />
-              </div>
-              <span className="shrink-0 text-muted-foreground">{t`đến`}</span>
-              <div className="min-w-0 flex-1">
-                <DatePicker
-                  value={customTo}
-                  min={customFrom}
-                  onChange={setCustomTo}
-                />
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* KẾT QUẢ */}
-        <section className="space-y-3">
-          <p className="text-base">
-            {results.length > 0 ? (
-              <>
-                Có <strong className="text-primary">{results.length}</strong>{" "}
-                ngày đẹp cho <strong>{activityLabel}</strong>.
-              </>
-            ) : (
-              <>{t`Không tìm thấy ngày đẹp phù hợp trong khoảng này.`}</>
-            )}
-          </p>
-
-          {results.length === 0 ? (
-            <Alert>
-              <AlertDescription>
-                <Trans>
-                  <Trans>
-                    <Trans>
-                      Thử mở rộng khoảng thời gian hoặc chọn việc khác. Những
-                      ngày còn lại là ngày bình thường hoặc nên tránh cho việc
-                      này.
-                    </Trans>
-                  </Trans>
-                </Trans>
-              </AlertDescription>
-            </Alert>
-          ) : (
-            <ul className="space-y-2.5">
-              {results.map((d) => (
-                <GoodDayRow key={d.iso} day={d} prefs={prefs} />
-              ))}
-            </ul>
-          )}
-        </section>
-      </details>
-
-      <section className="space-y-3">
-        <h2 className="font-serif text-xl font-bold">{t`Đổi ngày âm dương`}</h2>
-        <ConvertDay todayIso={today} onOpen={(iso) => { jumpTo(iso); setDayDrawerOpen(!desktop); }} />
+      <section className="min-w-0 rounded-md border bg-card p-4">
+        <SelectedDayEvents clanId={clan.id} canEdit={canEdit} iso={selectedIso} events={dayEvents} onOpenEvent={setDetailEventId} />
       </section>
-
-      <section className="space-y-3">
+        </div>
+      <section className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-2">
         <h2 className="font-serif text-xl font-bold">{t`Tờ lịch ngày`}</h2>
-        <DayCard iso={selectedIso} todayIso={today} onPrev={() => jumpTo(addDays(selectedIso, -1))} onNext={() => jumpTo(addDays(selectedIso, 1))} onToday={() => jumpTo(today)} dayEvents={dayEvents} />
-      </section>
+        {/* Tờ lịch và chi tiết ngày chung một khung: ngày chỉ ghi một lần. */}
+        <div className="overflow-hidden rounded-md border bg-card">
+          <DayCard iso={selectedIso} todayIso={today} onPrev={() => jumpTo(addDays(selectedIso, -1))} onNext={() => jumpTo(addDays(selectedIso, 1))} onToday={() => jumpTo(today)} showSummary={false} />
+          <DayDetail iso={selectedIso} prefs={prefs} clanId={clan.id} dayEvents={[]} embedded />
         </div>
+      </section>
+
+      <EventDetailDialog open={detailEventId !== null} onClose={() => setDetailEventId(null)} event={(events ?? []).find((e) => e.id === detailEventId) ?? null} clanId={clan.id} />
       </div>
 
       <Callout>
@@ -496,6 +325,26 @@ export default function GoodDays() {
     </div>
   );
 }
+
+function SelectedDayEvents({ clanId, canEdit, iso, events, onOpenEvent }: { clanId: string; canEdit: boolean; iso: string; events: UpcomingEvent[]; onOpenEvent: (id: string) => void }) {
+  const info = describeDay(iso);
+  if (!info) return null;
+  return <div className="space-y-3">
+    <header className="border-b pb-2">
+      <h2 className="font-serif text-xl font-bold">{t`${weekdayName(info.weekday)}, ${info.solar.day}/${info.solar.month}/${info.solar.year}`}</h2>
+      <p className="text-sm text-muted-foreground">{t`${info.lunar.day}/${info.lunar.month} âm lịch · ${info.canChi.day} · ${info.canChi.year}`}</p>
+    </header>
+    {events.length ? <ul className="divide-y">
+      {events.map((event) => <li key={event.key}>
+        {event.eventId ? <button type="button" onClick={() => onOpenEvent(event.eventId!)} className="flex min-h-11 w-full items-center gap-2 py-2 text-left hover:text-primary"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></button>
+          : event.personId ? <Link to={`/clans/${clanId}/people/${event.personId}`} className="flex min-h-11 items-center gap-2 py-2 hover:text-primary"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></Link>
+          : <div className="flex min-h-11 items-center gap-2 py-2"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></div>}
+      </li>)}
+    </ul> : <p className="py-5 text-center font-serif text-lg font-semibold">{t`Không có sự kiện hay ngày giỗ`}</p>}
+    {canEdit && <Link to={`/clans/${clanId}/events?muc=su-kien&add=1&date=${iso}`} className="hidden min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground lg:inline-flex">+ {t`Thêm sự kiện`}</Link>}
+  </div>;
+}
+
 
 // ─── Lịch tháng âm–dương ──────────────────────────────────────────
 
@@ -1018,133 +867,7 @@ function DayDetail({
   );
 }
 
-// ─── Nút chọn việc ────────────────────────────────────────────────
 
-function ActivityButton({
-  active,
-  onClick,
-  Icon,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  Icon: ComponentType<{ className?: string }>;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`flex min-h-12 w-full items-center gap-3 border-x-0 border-t-0 px-1.5 py-2 text-left text-sm font-medium transition-colors last:border-b-0 ${
-        active
-          ? "border-primary/30 bg-primary/10 text-primary"
-          : "bg-card hover:bg-soft"
-      }`}
-    >
-      <Icon className="h-5 w-5 shrink-0" />
-      <span className="min-w-0 flex-1 border-l border-border/70 pl-3 leading-tight">{label}</span>
-      {active && <span aria-hidden="true" className="px-2 text-primary">✓</span>}
-    </button>
-  );
-}
-
-// ─── Một hàng ngày đẹp ────────────────────────────────────────────
-
-function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
-  // Giờ tốt rút gọn còn TÊN CHI ("Tý (23h–1h)" → "Tý") cho danh sách gọn.
-  const goodChi = day.aus.goodHours.map((h) => h.split(" (")[0]);
-  const [showWhy, setShowWhy] = useState(false);
-
-  // Dòng thông tin phụ ghép theo tuỳ chọn hiển thị.
-  const meta = [
-    t`Âm lịch ${day.lunar.day}/${day.lunar.month}${day.lunar.leap ? t` (nhuận)` : ""}`,
-    prefs.truc ? t`Trực ${day.truc.name}` : null,
-    prefs.tu ? `Sao ${day.tu.short}` : null,
-    prefs.tietKhi && day.tietKhi ? t`Tiết ${day.tietKhi}` : null,
-    t`Năm ${day.canChi.year}`,
-  ].filter(Boolean);
-
-  return (
-    <li className="flex gap-3 rounded-md border bg-card shadow-sm p-3">
-      {/* Tờ lịch dương — gọn */}
-      <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-primary/5 py-1 text-primary">
-        <span className="text-xs font-semibold uppercase tracking-wide">
-          {weekdayName(day.weekday, "short")}
-        </span>
-        <span className="text-2xl font-bold leading-none tabular-nums">
-          {day.solar.day}
-        </span>
-        <span className="text-xs text-muted-foreground">
-          Th{day.solar.month}
-        </span>
-      </div>
-
-      {/* Chi tiết — mỗi thông tin 1 dòng, không ô bọc */}
-      <div className="min-w-0 flex-1 space-y-0.5">
-        <div className="flex items-start gap-1">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 pt-0.5">
-          <span className="font-semibold">
-            {weekdayName(day.weekday)}, {day.solar.day}/{day.solar.month}
-          </span>
-          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-            {t`Ngày tốt`}
-          </span>
-
-          </div>
-
-          {/* Nút (?) — bấm để xem lý do vì sao là ngày tốt (tooltip). */}
-          <span className="relative -mr-2 -mt-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowWhy((v) => !v)}
-              aria-label={t`Vì sao là ngày tốt?`}
-              aria-expanded={showWhy}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft hover:text-primary"
-            >
-              <IconHelp className="h-4 w-4" />
-            </button>
-            {showWhy && (
-              <>
-                {/* Nền trong suốt bắt click ra ngoài để đóng. */}
-                <button
-                  type="button"
-                  aria-hidden="true"
-                  tabIndex={-1}
-                  onClick={() => setShowWhy(false)}
-                  className="fixed inset-0 z-10 cursor-default"
-                />
-                <div
-                  role="tooltip"
-                  className="absolute left-0 top-7 z-20 w-64 rounded-md border bg-card p-3 text-sm leading-relaxed shadow-lg"
-                >
-                  <span className="mb-0.5 block font-semibold text-primary">
-                    {t`Vì sao đẹp?`}
-                  </span>
-                  {day.reason}
-                  {prefs.tu && (
-                    <span className="mt-1.5 block text-muted-foreground">
-                      Sao {day.tu.name} (
-                      {day.tu.good ? t`cát tinh` : "hung tinh"}) — {day.tu.note}
-                    </span>
-                  )}
-                </div>
-              </>
-            )}
-          </span>
-        </div>
-
-        <p className="text-sm text-muted-foreground">{meta.join(" · ")}</p>
-
-        {prefs.hoangDao && goodChi.length > 0 && (
-          <p className="text-sm text-muted-foreground">
-            <Trans>Giờ tốt: {goodChi.join(" · ")}</Trans>
-          </p>
-        )}
-      </div>
-    </li>
-  );
-}
 
 function KindIcon({ kind }: { kind: UpcomingEvent["kind"] }) {
   const Icon = EVENT_KIND_ICON[kind];
