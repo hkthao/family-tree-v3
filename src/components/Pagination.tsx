@@ -1,4 +1,4 @@
-import { IconArrowLeft, IconArrowRight, IconList } from "@/components/icons";
+import { IconChevronRight } from "@/components/icons";
 import { Select } from "@/components/ui/select";
 
 import { t } from "@lingui/core/macro";
@@ -48,29 +48,29 @@ export function Pagination({
       ? `${Math.min((page - 1) * pageSize + 1, total)}–${Math.min(page * pageSize, total)}/${total}${unit ? ` ${unit}` : ""}`
       : "—";
   const arrow =
-    "grid size-11 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:size-9 lg:bg-transparent lg:text-muted-foreground lg:hover:bg-soft";
+    "grid size-11 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-soft lg:disabled:bg-card";
 
   return (
-    <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-4">
+    <div className="flex flex-col items-center gap-2 lg:flex-row lg:justify-end lg:gap-3">
       {showPages && (
         <nav
           aria-label={t`Phân trang`}
-          className="grid w-full max-w-[360px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 rounded-full border bg-card p-[3px] text-muted-foreground shadow-[0_2px_8px_rgba(44,26,17,.08)] lg:flex lg:w-auto lg:max-w-none lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+          className="grid w-full max-w-[360px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 rounded-full border bg-card p-[3px] text-muted-foreground shadow-[0_2px_8px_rgba(44,26,17,.08)] lg:flex lg:w-auto lg:max-w-none lg:gap-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
         >
-          <button type="button" className={arrow} disabled={page <= 1} onClick={() => onPageChange(Math.max(1, Math.min(page - 1, totalPages)))} aria-label={t`Trang trước`} title={t`Trang trước`}>
-            <IconArrowLeft className="size-[22px] lg:size-[18px]" />
+          <button type="button" className={`${arrow} lg:order-2 lg:rounded-l-lg`} disabled={page <= 1} onClick={() => onPageChange(Math.max(1, Math.min(page - 1, totalPages)))} aria-label={t`Trang trước`} title={t`Trang trước`}>
+            <IconChevronRight className="size-[22px] rotate-180 lg:size-[18px]" />
           </button>
-          <p className="text-center leading-tight tabular-nums lg:flex lg:items-baseline lg:gap-1.5">
-            <strong className="block whitespace-nowrap text-[16px] text-foreground lg:text-[15px] lg:text-muted-foreground">
+          <p className="text-center leading-tight tabular-nums lg:order-1 lg:mr-3 lg:flex lg:items-baseline lg:gap-1.5">
+            <strong className="block whitespace-nowrap text-[16px] text-foreground lg:text-[13px] lg:font-medium lg:text-muted-foreground">
               {t`Trang ${page} / ${totalPages}`}
             </strong>
-            <small className="block text-[14px] lg:text-[15px] lg:before:content-['·_']">
+            <small className="block text-[14px] lg:text-[13px] lg:before:content-['·_']">
               {range}
               {isFetching && ` · ${t`đang tải…`}`}
             </small>
           </p>
-          <button type="button" className={arrow} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} aria-label={t`Trang sau`} title={t`Trang sau`}>
-            <IconArrowRight className="size-[22px] lg:size-[18px]" />
+          <button type="button" className={`${arrow} lg:order-3 lg:rounded-r-lg lg:border-l-0`} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} aria-label={t`Trang sau`} title={t`Trang sau`}>
+            <IconChevronRight className="size-[22px] lg:size-[18px]" />
           </button>
         </nav>
       )}
@@ -80,8 +80,7 @@ export function Pagination({
           <Select
             value={pageSize}
             onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
-            icon={<IconList />}
-            className="w-auto"
+            className="w-auto lg:h-8 lg:min-h-8 lg:rounded-lg lg:text-[13px]"
           >
             {pageSizeOptions?.map((n) => (
               <option key={n} value={n}>
