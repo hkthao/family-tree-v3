@@ -10816,13 +10816,6 @@ msgstr "Đổi"
 msgid "đời"
 msgstr "đời"
 
-#: src/pages/clan/RelationsLookup.tsx
-#: src/pages/clan/RelationsLookup.tsx
-#: src/pages/clan/RelationsLookup.tsx
-#: src/pages/clan/RelationsLookup.tsx
-msgid "Đời"
-msgstr "Đời"
-
 #. placeholder {0}: g - clan.generation_offset
 #. placeholder {0}: g.gen
 #. placeholder {0}: gen - (data?.generation_offset ?? 0)
@@ -10845,6 +10838,10 @@ msgstr "Đời"
 #: src/pages/clan/People.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/RelationsLookup.tsx
+#: src/pages/clan/RelationsLookup.tsx
+#: src/pages/clan/RelationsLookup.tsx
+#: src/pages/clan/RelationsLookup.tsx
 #: src/pages/clan/RelationsLookup.tsx
 #: src/pages/clan/RelationsLookup.tsx
 #: src/pages/clan/TimelineList.tsx
