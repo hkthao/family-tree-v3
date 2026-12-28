@@ -1,9 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
+import { DetailRows } from "@/components/DetailRows";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
+import { DividedList } from "@/components/DividedList";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
@@ -12,13 +17,14 @@ import {
   IconCompass,
   IconGrave,
   IconMapPin,
+  IconPencil,
   IconSearch,
+  IconTrash,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
-import { SidePanel } from "@/components/SidePanel";
+import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,6 +54,7 @@ type PanelState =
   { mode: "new" } | { mode: "view" | "edit"; item: CemeteryListItem } | null;
 
 export default function Cemeteries() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -63,6 +70,11 @@ export default function Cemeteries() {
   });
 
   const [panel, setPanel] = useState<PanelState>(null);
+  const [formState, setFormState] = useState({ key: "", saving: false, valid: false });
+  const formKey = panel?.mode === "new" ? "new" : panel ? `${panel.mode}:${panel.item.id}` : "closed";
+  const activeFormState = formState.key === formKey
+    ? formState
+    : { key: formKey, saving: false, valid: false };
   const closePanel = () => setPanel(null);
   const invalidate = () =>
     qc.invalidateQueries({ queryKey: ["cemeteries", clan.id] });
@@ -97,14 +109,14 @@ export default function Cemeteries() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Mộ phần & tro cốt`, to: `/clans/${clan.id}/graves` },
           { label: t`Cơ sở / nghĩa trang` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconMapPin className="h-7 w-7" />}
         title={t`Cơ sở / nghĩa trang`}
         description={t`Nghĩa trang, chùa, hoa viên, tháp lưu tro… để gom các mộ phần theo cơ sở.`}
@@ -117,7 +129,7 @@ export default function Cemeteries() {
             />
           ) : undefined
         }
-      />
+      />}
 
       <SearchInput
         label={t`Tìm cơ sở`}
@@ -147,42 +159,19 @@ export default function Cemeteries() {
           }
         />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[72px]">
           {paging.paged.map((c) => (
             <li key={c.id}>
               <button
                 type="button"
                 onClick={() => setPanel({ mode: "view", item: c })}
-                className="block w-full p-3 text-left transition-colors hover:bg-soft"
+                className="w-full text-left transition-colors hover:bg-soft"
               >
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{c.name}</p>
-                  {c.address && (
-                    <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <IconMapPin className="h-3.5 w-3.5 shrink-0" />
-                      <span className="line-clamp-2 min-w-0">{c.address}</span>
-                    </p>
-                  )}
-                  <RecordDates
-                    createdAt={c.created_at}
-                    updatedAt={c.updated_at}
-                    className="mt-0.5 truncate text-xs text-muted-foreground/80"
-                  />
-                  <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-                    {c.latitude != null && c.longitude != null && (
-                      <Chip tone="info" icon={<IconMapPin />}>
-                        {t`Có vị trí`}
-                      </Chip>
-                    )}
-                    <Chip tone="violet" icon={<IconGrave />}>
-                      {t`${c.place_count} nơi an nghỉ`}
-                    </Chip>
-                  </div>
-                </div>
+                <HeritageHubRow tone="blue" icon={<IconBuildings className="size-5" />} title={c.name} lines={[c.address, [c.latitude != null && c.longitude != null ? t`Có vị trí` : "", t`${c.place_count} nơi an nghỉ`].filter(Boolean).join(" · ")]} />
               </button>
             </li>
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (
@@ -198,16 +187,47 @@ export default function Cemeteries() {
         />
       )}
 
-      <p className="pt-2 text-xs text-muted-foreground">
+      {!embedded && <p className="pt-2 text-xs text-muted-foreground">
         <Link
           to={`/clans/${clan.id}/graves`}
           className="inline-flex items-center gap-1 text-primary hover:underline"
         >
           <IconGrave className="h-3.5 w-3.5" /> {t`Về danh sách mộ phần`}
         </Link>
-      </p>
+      </p>}
 
-      <SidePanel
+      {panel?.mode === "view" ? (
+      <FilterDrawer
+        open
+        title={t`Chi tiết cơ sở`}
+        onClose={closePanel}
+        presentation="drawer"
+        footer={canEdit ? <>
+          <Button variant="destructive-outline" onClick={() => askConfirm({ title: t`Xoá cơ sở "${panel.item.name}"?`, description: t`Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ).`, confirmLabel: t`Xoá`, destructive: true }).then((ok) => ok && deleteM.mutate(panel.item.id))}><IconTrash className="size-4" />{t`Xoá`}</Button>
+          <Button onClick={() => setPanel({ mode: "edit", item: panel.item })}><IconPencil className="size-4" />{t`Sửa`}</Button>
+        </> : undefined}
+      >
+        <div className="space-y-5 pb-2">
+          <section className="rounded-2xl border-t-[3px] border-primary bg-card px-4 py-4 text-center">
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t`Cơ sở / nghĩa trang`}</p>
+            <h3 className="mt-1 font-serif text-2xl font-bold">{panel.item.name}</h3>
+            <p className="mt-1 text-muted-foreground">{panel.item.name}</p>
+          </section>
+          <h3 className="px-2 font-semibold">{t`Thông tin`}</h3>
+          <DetailRows rows={[
+            { icon: <IconBuildings />, label: t`Tên cơ sở`, value: panel.item.name },
+            { icon: <IconMapPin />, label: t`Địa chỉ`, value: panel.item.address },
+          ]} />
+          <h3 className="px-2 font-semibold">{t`Toạ độ GPS`}</h3>
+          <DetailRows rows={[
+            { icon: <IconCompass />, label: t`Vĩ độ`, value: panel.item.latitude?.toFixed(4) ?? "" },
+            { icon: <IconCompass />, label: t`Kinh độ`, value: panel.item.longitude?.toFixed(4) ?? "" },
+          ]} />
+          {panel.item.notes && <><h3 className="px-2 font-semibold">{t`Ghi chú`}</h3><DetailRows rows={[{ icon: <IconMapPin />, label: t`Ghi chú`, value: panel.item.notes }]} /></>}
+          <DetailRows rows={[{ icon: <IconGrave />, label: t`Mộ phần ở cơ sở này`, value: panel.item.place_count, href: `/clans/${clan.id}/graves?cemetery=${panel.item.id}` }]} />
+        </div>
+      </FilterDrawer>
+      ) : <FilterDrawer
         open={panel !== null}
         title={
           panel?.mode === "new"
@@ -218,7 +238,9 @@ export default function Cemeteries() {
         }
         subtitle={panel && panel.mode !== "new" ? panel.item.name : undefined}
         onClose={closePanel}
-        guard={panel?.mode !== "view"}
+        presentation="drawer"
+        guard
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}>{t`Huỷ`}</Button><Button type="submit" form="cemetery-form" disabled={activeFormState.saving || !activeFormState.valid}>{activeFormState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         {panel && (
           <CemeteryForm
@@ -227,12 +249,9 @@ export default function Cemeteries() {
             }
             clanId={clan.id}
             initial={panel.mode === "new" ? null : panel.item}
-            readOnly={panel.mode === "view"}
+            readOnly={false}
             canEdit={canEdit}
-            onEdit={() =>
-              panel.mode === "view" &&
-              setPanel({ mode: "edit", item: panel.item })
-            }
+            onEdit={() => undefined}
             onCancel={() =>
               setPanel(
                 panel.mode === "edit"
@@ -244,6 +263,7 @@ export default function Cemeteries() {
               closePanel();
               invalidate();
             }}
+            onFormStateChange={(state) => setFormState({ key: formKey, ...state })}
             onDelete={
               panel.mode === "edit"
                 ? async () => {
@@ -259,7 +279,7 @@ export default function Cemeteries() {
             }
           />
         )}
-      </SidePanel>
+      </FilterDrawer>}
     </div>
   );
 }
@@ -273,6 +293,7 @@ function CemeteryForm({
   onCancel,
   onSaved,
   onDelete,
+  onFormStateChange,
 }: {
   clanId: string;
   /** null = thêm mới. */
@@ -283,6 +304,7 @@ function CemeteryForm({
   onCancel: () => void;
   onSaved: () => void;
   onDelete?: () => void;
+  onFormStateChange: (state: { saving: boolean; valid: boolean }) => void;
 }) {
   const toast = useToast();
   const [name, setName] = useState(initial?.name ?? "");
@@ -294,7 +316,6 @@ function CemeteryForm({
     initial?.longitude != null ? String(initial.longitude) : "",
   );
   const [notes, setNotes] = useState(initial?.notes ?? "");
-
   const m = useMutation({
     mutationFn: () => {
       const fields = {
@@ -315,6 +336,9 @@ function CemeteryForm({
     onError: (e) =>
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
+  useEffect(() => {
+    onFormStateChange({ saving: m.isPending, valid: !!name.trim() });
+  }, [m.isPending, name, onFormStateChange]);
 
   function useCurrentLocation() {
     if (!navigator.geolocation)
@@ -331,6 +355,7 @@ function CemeteryForm({
 
   return (
     <form
+      id="cemetery-form"
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
@@ -338,29 +363,27 @@ function CemeteryForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-2">
-          <Label htmlFor="cem-name" required>
-            {t`Tên cơ sở`}
-          </Label>
-          <Input
+        <div className="merged-card">
+        <FormSection>
+        <TextField
             id="cem-name"
+            label={t`Tên cơ sở`}
+            required
+            markRequiredWithStar
             icon={<IconBuildings />}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t`vd: Nghĩa trang Lạc Hồng, Chùa Vĩnh Nghiêm`}
             maxLength={200}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="cem-addr">{t`Địa chỉ`}</Label>
-          <Input
+        <TextField
             id="cem-addr"
+            label={t`Địa chỉ`}
             icon={<IconMapPin />}
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder={t`vd: xã …, huyện …, tỉnh …`}
           />
-        </div>
         <div className="space-y-2">
           <Label>{t`Toạ độ GPS (tuỳ chọn)`}</Label>
           <div className="flex flex-wrap items-center gap-2">
@@ -398,6 +421,8 @@ function CemeteryForm({
             onChange={(e) => setNotes(e.target.value)}
           />
         </div>
+        </FormSection>
+        </div>
       </ReadOnlyFieldset>
 
       {readOnly && initial && (
@@ -410,16 +435,18 @@ function CemeteryForm({
         </Link>
       )}
 
-      <ViewEditActions
+      {readOnly && <ViewEditActions
+        className="!flex-nowrap [&>*]:flex-1"
         readOnly={readOnly}
         canEdit={canEdit}
         onEdit={onEdit}
         onCancel={onCancel}
         onDelete={onDelete}
+        cancelLabel={t`Huỷ`}
         saving={m.isPending}
         canSave={!!name.trim()}
-        saveLabel={initial ? t`Lưu` : t`Thêm`}
-      />
+        saveLabel={t`Lưu`}
+      />}
     </form>
   );
 }

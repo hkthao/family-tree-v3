@@ -11,12 +11,18 @@ import { PanelLink } from "@/components/panel/PanelLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { personMetaLine } from "@/lib/personMeta";
 import { RestingPlaceArticle, type RestingPlaceArticleData } from "@/components/RestingPlaceArticle";
+import { DetailRows } from "@/components/DetailRows";
 import { PersonViewLink } from "@/components/panel/PersonViewLink";
 import { useConfirm } from "@/components/ConfirmDialog";
 import {
   IconBell,
   IconCalendar,
   IconCheck,
+  IconCompass,
+  IconBuildings,
+  IconGrave,
+  IconHome,
+  IconLayers,
   IconMapPin,
   IconPencil,
   IconPlus,
@@ -53,6 +59,7 @@ import {
   removePhoto,
   removeRelocation,
   RESTING_PLACE_KIND_LABEL,
+  RESTING_PLACE_STATUS_LABEL,
 } from "@/lib/queries/restingPlaces";
 
 import { Trans } from "@lingui/react/macro";
@@ -219,7 +226,7 @@ export default function RestingPlaceDetail({
   const title =
     place.name || place.location_name || RESTING_PLACE_KIND_LABEL[place.kind];
 
-  const canEditMedia = canEdit && !embedded;
+  const canEditMedia = canEdit;
   const articleData: RestingPlaceArticleData = {
     kind: place.kind,
     name: place.name,
@@ -449,20 +456,9 @@ export default function RestingPlaceDetail({
           
   );
 
-  // Thanh dính đáy (Xoá → QR → Sửa): ngăn kéo — DrawerViewActions; trang đầy đủ — ArticleActionBar.
+  // Thanh dính đáy (Xoá → Sửa): ngăn kéo — DrawerViewActions; trang đầy đủ — ArticleActionBar.
   const actionButtons = (
     <>
-      {canAdmin && (
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            qr.show();
-          }}
-        >
-          <IconQrCode className="h-4 w-4 mr-1" /> QR
-        </Button>
-      )}
       <Button size="sm" className="order-last" asChild>
         <PanelLink
           to={`/clans/${clan.id}/graves/${place.id}/edit`}
@@ -505,6 +501,19 @@ export default function RestingPlaceDetail({
       <RestingPlaceArticle
         data={articleData}
         slots={{
+          expandableDescription: true,
+          detailRows: <DetailRows rows={[
+            { icon: <IconGrave />, label: t`Hình thức`, value: RESTING_PLACE_KIND_LABEL[place.kind] },
+            { icon: <IconBuildings />, label: t`Cơ sở`, value: place.cemetery_name, ...(place.cemetery_id ? { href: `/clans/${clan.id}/graves?cemetery=${place.cemetery_id}` } : {}) },
+            { icon: <IconMapPin />, label: t`Nơi`, value: place.location_name },
+            { icon: <IconMapPin />, label: t`Vị trí chi tiết`, value: place.location_detail },
+            { icon: <IconHome />, label: t`Địa chỉ`, value: place.address },
+            { icon: <IconCheck />, label: t`Trạng thái`, value: RESTING_PLACE_STATUS_LABEL[place.status] },
+            ...(place.built_year ? [{ icon: <IconCalendar />, label: t`Năm xây`, value: String(place.built_year) }] : []),
+            ...(place.material ? [{ icon: <IconLayers />, label: t`Vật liệu`, value: place.material }] : []),
+            ...(place.latitude != null && place.longitude != null ? [{ icon: <IconCompass />, label: t`Toạ độ`, value: `${place.latitude.toFixed(6)}, ${place.longitude.toFixed(6)}` }] : []),
+          ]} />,
+          headerActions: canAdmin ? <Button variant="ghost" onClick={() => qr.show()}><IconQrCode className="mr-1 size-4" />{t`Mã QR`}</Button> : undefined,
           occupantsEmptyText: t`Chưa gắn người nào. Bấm Sửa để thêm.`,
           wrapOccupant: (o, content) => (
             <PersonViewLink
@@ -561,7 +570,9 @@ export default function RestingPlaceDetail({
       />
       {canEdit &&
         (embedded ? (
-          <DrawerViewActions>{actionButtons}</DrawerViewActions>
+          <DrawerViewActions className="!flex-nowrap [&>*]:min-w-0 [&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
+            {actionButtons}
+          </DrawerViewActions>
         ) : (
           <ArticleActionBar>{actionButtons}</ArticleActionBar>
         ))}

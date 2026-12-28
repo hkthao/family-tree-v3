@@ -204,6 +204,7 @@ msgstr ""
 
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
+#: src/pages/clan/RestingPlaceForm.tsx
 msgid "— Không gắn —"
 msgstr "— None —"
 
@@ -3150,6 +3151,7 @@ msgstr "You are not following any clan yet. Open a clan's Events page and turn o
 msgid "Bạn chưa viết gì"
 msgstr "You haven't written anything"
 
+#: src/components/FilterDrawer.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 #: src/pages/NewClan.tsx
@@ -3996,6 +3998,7 @@ msgstr ""
 msgid "Bổ sung tiểu sử"
 msgstr "Add a biography"
 
+#: src/components/FilterDrawer.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 #: src/pages/NewClan.tsx
@@ -4220,6 +4223,7 @@ msgstr "Main ritual offerings and prayers; the clan ancestral hall and family co
 msgid "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa. Ngày giỗ, mộ phần được sổ tự lập."
 msgstr "Major ancestral rites, ritual prayers, the clan ancestral hall, the clan council, and land reserved for ancestor worship. The book automatically compiles death anniversaries and burial sites."
 
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 msgid "Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ)."
 msgstr "Graves linked to this site will be unlinked (the graves are not deleted)."
@@ -4552,7 +4556,9 @@ msgid "Cập nhật {0}"
 msgstr "Updated {0}"
 
 #: src/components/HeritageArticle.tsx
+#: src/components/HeritageArticle.tsx
 #: src/components/RecordDates.tsx
+#: src/components/RestingPlaceArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 msgid "Cập nhật {updated}"
 msgstr "Updated {updated}"
@@ -5169,6 +5175,7 @@ msgstr "A clan must be public and show its tree on its public page before it can
 
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/HeritageDetail.tsx
 msgid "Chỉ đường"
 msgstr "Directions"
 
@@ -5319,6 +5326,17 @@ msgstr "Details"
 msgid "Chi tiết bổ sung"
 msgstr "Additional details"
 
+#: src/pages/clan/Cemeteries.tsx
+msgid "Chi tiết cơ sở"
+msgstr "Facility details"
+
+#: src/components/panel/PanelHost.tsx
+#: src/components/panel/PanelHost.tsx
+msgid "Chi tiết di sản"
+msgstr "Heritage details"
+
+#: src/components/panel/PanelHost.tsx
+#: src/components/panel/PanelHost.tsx
 #: src/pages/site/SiteGraves.tsx
 msgid "Chi tiết nơi an nghỉ"
 msgstr ""
@@ -5946,6 +5964,7 @@ msgstr ""
 msgid "Chọn một nhánh trước"
 msgstr "Select a branch first"
 
+#: src/pages/clan/ClanHub.tsx
 #: src/pages/clan/ClanHub.tsx
 msgid "Chọn mục"
 msgstr "Choose a section"
@@ -7138,9 +7157,11 @@ msgid "cơ sở"
 msgstr "sites"
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Cơ sở"
 msgstr "Site"
 
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -9345,6 +9366,8 @@ msgstr "Excluding…"
 #: src/components/CriticalBanner.tsx
 #: src/components/HistoricalKindCard.tsx
 #: src/components/NotificationBell.tsx
+#: src/components/panel/PanelHost.tsx
+#: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/PublicSharingCard.tsx
 #: src/components/QuickDateFixSheet.tsx
@@ -9366,6 +9389,7 @@ msgstr "Excluding…"
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/BookInfo.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/HeritageDetail.tsx
@@ -10378,6 +10402,9 @@ msgstr "Go down via"
 #: src/components/HeritageArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/HeritageDetail.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Địa chỉ"
 msgstr "Address"
 
@@ -11876,6 +11903,8 @@ msgstr "Enter the evidence (up to 500 characters) and, if known, the number of m
 #: src/components/PersonFactsCard.tsx
 #: src/features/community-tree/LinkPanel.tsx
 #: src/features/community-tree/ReportPanel.tsx
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/InlawsNew.tsx
@@ -13499,6 +13528,7 @@ msgid "Hình quạt quanh {0}, mỗi vòng là một đời. Chọn tổ tiên, 
 msgstr ""
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Hình thức"
 msgstr "Type"
@@ -14104,8 +14134,13 @@ msgstr "Lifespan"
 #: src/components/ContributeDialog.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/GedcomImport.tsx
+#: src/components/panel/PanelHost.tsx
+#: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/MosaicDetail.tsx
@@ -14113,6 +14148,7 @@ msgstr "Lifespan"
 #: src/pages/clan/Mosaics.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
+#: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Huỷ"
@@ -14140,10 +14176,8 @@ msgstr "Cancel"
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/NewPerson.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/NewClan.tsx
 msgid "Hủy"
@@ -15449,6 +15483,7 @@ msgid "Không tạo được bức ảnh"
 msgstr "Could not create the mosaic"
 
 #: src/components/ShareTreeButton.tsx
+#: src/pages/clan/HeritageDetail.tsx
 msgid "Không tạo được link chia sẻ"
 msgstr "Could not create the share link"
 
@@ -15952,10 +15987,14 @@ msgid "Kính chúc con cháu một năm mới an khang, thịnh vượng, sum h�
 msgstr "Wishing all descendants a peaceful, prosperous New Year and a full, happy reunion."
 
 #: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "kinh độ"
 msgstr "longitude"
+
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/HeritageForm.tsx
+#: src/pages/clan/RestingPlaceForm.tsx
+msgid "Kinh độ"
+msgstr "Longitude"
 
 #: src/lib/relations.ts
 msgid "Kỵ"
@@ -16082,6 +16121,7 @@ msgid "Làng, xã, thành phố…"
 msgstr "Village, commune, city…"
 
 #: src/components/HeritageArticle.tsx
+#: src/pages/clan/HeritageDetail.tsx
 msgid "Lập / xây năm"
 msgstr "Founded / built in"
 
@@ -16102,6 +16142,7 @@ msgid "Lặp lại hằng năm"
 msgstr "Repeats every year"
 
 #. placeholder {0}: data.built_year
+#: src/components/HeritageArticle.tsx
 #: src/components/HeritageArticle.tsx
 msgid "Lập năm {0}"
 msgstr "Built in {0}"
@@ -16520,6 +16561,7 @@ msgstr "Plot – row – number"
 #: src/components/PersonFactsCard.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/Events.tsx
+#: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Todo.tsx
 msgid "Loại"
@@ -16623,6 +16665,10 @@ msgstr "Filter updates"
 msgid "Lọc chủ đề"
 msgstr "Filter themes"
 
+#: src/pages/clan/RestingPlaceForm.tsx
+msgid "Lọc cơ sở"
+msgstr "Filter facilities"
+
 #: src/pages/clan/HonorBook.tsx
 msgid "Lọc công đức"
 msgstr "Filter merits"
@@ -16693,6 +16739,7 @@ msgid "Lọc theo chủ đề"
 msgstr "Filter by topic"
 
 #: src/pages/clan/RestingPlaces.tsx
+#: src/pages/clan/RestingPlaces.tsx
 msgid "Lọc theo cơ sở"
 msgstr "Filter by site"
 
@@ -16729,6 +16776,7 @@ msgstr "Filter by visibility"
 msgid "Lọc theo hình thức"
 msgstr "Filter by type"
 
+#: src/pages/clan/Heritage.tsx
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/HonorBook.tsx
 #: src/pages/clan/Memories.tsx
@@ -16926,6 +16974,8 @@ msgstr ""
 #: src/components/BranchesSection.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
+#: src/components/panel/PanelHost.tsx
+#: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/components/QuickAddSheet.tsx
@@ -16941,6 +16991,7 @@ msgstr ""
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/Branches.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/EditPerson.tsx
@@ -17156,7 +17207,9 @@ msgstr "Profile claim code"
 
 #: src/components/QrCodeModal.tsx
 #: src/components/QrCodeModal.tsx
+#: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/TimelineDetail.tsx
@@ -17496,6 +17549,10 @@ msgstr "Open {0}"
 msgid "Mộ / chôn cất"
 msgstr "Grave / burial"
 
+#: src/pages/clan/HeritageDetail.tsx
+msgid "Mở bản đồ"
+msgstr "Open map"
+
 #: src/lib/pageGuide/clan.ts
 msgid "Mở bức ảnh đã ghép"
 msgstr ""
@@ -17723,6 +17780,10 @@ msgstr "Grave / ashes"
 #: src/pages/site/SiteHome.tsx
 msgid "Mộ phần & tro cốt"
 msgstr "Graves & ashes"
+
+#: src/pages/clan/Cemeteries.tsx
+msgid "Mộ phần ở cơ sở này"
+msgstr "Graves at this facility"
 
 #: src/lib/nextSteps.ts
 msgid "Mộ phần, chỉ đường, ảnh mộ"
@@ -18317,10 +18378,6 @@ msgstr "entries are not stored in the app yet (family events such as divorce or 
 msgid "mục di sản"
 msgstr "heritage entries"
 
-#: src/components/panel/PanelHost.tsx
-msgid "Mục di sản"
-msgstr "Heritage entry"
-
 #: src/pages/site/SiteHeritageItem.tsx
 msgid "Mục di sản này không còn."
 msgstr "This heritage item no longer exists."
@@ -18602,6 +18659,7 @@ msgid "Nam về làm rể"
 msgstr "Male, married in"
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Năm xây"
 msgstr "Year built"
 
@@ -20082,6 +20140,7 @@ msgstr "Short stories to listen to in your spare time — each episode asks a qu
 msgid "Những dấu mốc trong cuộc đời."
 msgstr "Milestones from a lifetime."
 
+#: src/components/FilterDrawer.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 #: src/pages/NewClan.tsx
@@ -20114,6 +20173,7 @@ msgstr "Christmas"
 
 #: src/components/PersonFactsCard.tsx
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nơi"
 msgstr "Place"
 
@@ -20125,7 +20185,6 @@ msgstr "Link or propose a link"
 msgid "nơi an nghỉ"
 msgstr "resting places"
 
-#: src/components/panel/PanelHost.tsx
 #: src/lib/queries/restingPlaces.ts
 #: src/pages/clan/MapStats.tsx
 #: src/pages/site/SitePerson.tsx
@@ -20133,6 +20192,7 @@ msgid "Nơi an nghỉ"
 msgstr "Resting place"
 
 #. placeholder {0}: names.join(", ")
+#: src/components/RestingPlaceArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 msgid "Nơi an nghỉ của {0}."
 msgstr "Resting place of {0}."
@@ -20473,6 +20533,7 @@ msgid "Ở cuối phần “Xử lý”, bấm “Duyệt + áp dụng” có d�
 msgstr ""
 
 #: src/components/HeritageArticle.tsx
+#: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageForm.tsx
 msgid "Ở đâu"
 msgstr "Where"
@@ -21759,6 +21820,7 @@ msgstr "Custom event"
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/BoardPostEdit.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/Contributions.tsx
@@ -22717,6 +22779,7 @@ msgid "Tên chùa"
 msgstr "Pagoda name"
 
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
 msgid "Tên cơ sở"
 msgstr "Site name"
 
@@ -23274,7 +23337,6 @@ msgstr "Blank card"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
-#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Heritage.tsx
@@ -24074,8 +24136,11 @@ msgid "Thống nhất ngày 30/4/1975"
 msgstr "Reunification on 30 April 1975"
 
 #: src/components/HeritageArticle.tsx
+#: src/components/HeritageArticle.tsx
+#: src/components/RestingPlaceArticle.tsx
 #: src/components/RestingPlaceArticle.tsx
 #: src/pages/clan/BoardPostDetail.tsx
+#: src/pages/clan/Cemeteries.tsx
 msgid "Thông tin"
 msgstr "Information"
 
@@ -24239,6 +24304,7 @@ msgstr "Try a shorter search or remove a filter."
 
 #: src/components/CollapsibleCard.tsx
 #: src/components/community/MemoryCard.tsx
+#: src/components/ExpandableDescription.tsx
 #: src/components/FormGroup.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/TodayHubCard.tsx
@@ -24543,6 +24609,7 @@ msgstr ""
 msgid "Tiếp tục nghĩa là bạn đồng ý với"
 msgstr "By continuing you agree to the"
 
+#: src/components/FilterDrawer.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
 #: src/pages/NewClan.tsx
@@ -25533,6 +25600,14 @@ msgstr "Ancestors and descendants of anyone"
 msgid "Tổ tiên, anh em, con cháu một người — dạng bảng hoặc bậc thang."
 msgstr "A person's ancestors, siblings and descendants — as a table or a staircase."
 
+#: src/pages/clan/RestingPlaceDetail.tsx
+msgid "Toạ độ"
+msgstr "Coordinates"
+
+#: src/pages/clan/Cemeteries.tsx
+msgid "Toạ độ GPS"
+msgstr "GPS coordinates"
+
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Toạ độ GPS (tuỳ chọn)"
@@ -26133,6 +26208,7 @@ msgstr "Down for an upgrade"
 #: src/pages/admin/Feedback.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Memories.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/ShareHub.tsx
 msgid "Trạng thái"
@@ -26935,6 +27011,7 @@ msgid "Vào ứng dụng"
 msgstr "Open the app"
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Vật liệu"
 msgstr "Material"
 
@@ -27390,10 +27467,14 @@ msgid "Về trang chủ"
 msgstr "Back to the home page"
 
 #: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "vĩ độ"
 msgstr "latitude"
+
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/HeritageForm.tsx
+#: src/pages/clan/RestingPlaceForm.tsx
+msgid "Vĩ độ"
+msgstr "Latitude"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Ví dụ họ Huỳnh, quê Quảng Nam."
@@ -27483,6 +27564,7 @@ msgid "Vị tổ trong dòng họ lịch sử"
 msgstr "Ancestor in a historical clan"
 
 #: src/components/RestingPlaceArticle.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Vị trí chi tiết"
 msgstr "Detailed position"
 
@@ -28451,6 +28533,7 @@ msgid "Xem thành viên và mời người mới."
 msgstr ""
 
 #: src/components/community/MemoryCard.tsx
+#: src/components/ExpandableDescription.tsx
 #: src/components/home/WhatsNewCard.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/timeline/TimelinePoster.tsx
@@ -28623,6 +28706,8 @@ msgstr "View tasks"
 #: src/pages/clan/Audit.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
@@ -28710,6 +28795,7 @@ msgid "Xoá cả ảnh và ghi âm kèm theo."
 msgstr "Also deletes the attached photos and recordings."
 
 #. placeholder {0}: panel.item.name
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 msgid "Xoá cơ sở \"{0}\"?"
 msgstr "Delete the site \"{0}\"?"

@@ -2,33 +2,27 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { DividedList } from "@/components/DividedList";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
 import {
   HERITAGE_CATEGORY_ICON,
-  HERITAGE_CATEGORY_TONE,
 } from "@/components/heritageCategoryStyle";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
-  IconCamera,
-  IconMapPin,
-  IconMicrophone,
-  IconPlay,
   IconPlus,
   IconScroll,
   IconSearch,
   IconTag,
-  IconUsers,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
-import { Select } from "@/components/ui/select";
 import { CustomCard } from "@/pages/Customs";
 import { listCustomEntries } from "@/lib/queries/customs";
 import { useAuth } from "@/hooks/useAuth";
@@ -54,6 +48,7 @@ import { t } from "@lingui/core/macro";
 const CATEGORIES = Object.keys(HERITAGE_CATEGORY_LABEL) as HeritageCategory[];
 
 export default function Heritage() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -107,17 +102,17 @@ export default function Heritage() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Di sản dòng họ` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconScroll className="h-7 w-7" />}
         title={t`Di sản dòng họ`}
         description={t`Từ đường, tục lệ, giai thoại, tư liệu — gìn giữ giá trị tinh thần của dòng họ.`}
-      />
+      />}
 
       {/* Nguồn (Của dòng họ / Sổ tay Văn hoá) và loại di sản nằm trong ngăn kéo bên phải
           (phễu trong ô tìm kiếm) — như Danh bạ. */}
@@ -179,20 +174,16 @@ export default function Heritage() {
             </div>
           </fieldset>
           {tab === "clan" && (
-            <Select
+            <FilterableSelect
               value={category}
-              onChange={(e) => patchAndResetPage({ loai: e.target.value })}
+              onChange={(value) => patchAndResetPage({ loai: value })}
               aria-label={t`Lọc theo loại`}
               icon={<IconTag />}
-              className="w-full"
-            >
-              <option value="">{t`Mọi loại`}</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {HERITAGE_CATEGORY_LABEL[c]}
-                </option>
-              ))}
-            </Select>
+              className="h-11 w-full text-base"
+              options={CATEGORIES.map((c) => ({ value: c, label: HERITAGE_CATEGORY_LABEL[c] }))}
+              emptyLabel={t`Mọi loại`}
+              filterLabel={t`Lọc theo loại`}
+            />
           )}
         </div>
       </CollapsibleFilters>
@@ -244,7 +235,7 @@ export default function Heritage() {
           )}
 
           {items && items.length > 0 && (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+            <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[72px]">
               {paged.map((i) => {
                 return (
                   <li key={i.id}>
@@ -252,64 +243,22 @@ export default function Heritage() {
                       to={`/clans/${clan.id}/heritage/${i.id}`}
                       panel="heritage-view"
                       panelParams={{ pid: i.id }}
-                      className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-soft"
+                    className="transition-colors hover:bg-soft"
                     >
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 break-words font-medium">{i.title}</p>
-                        {i.summary && (
-                          <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
-                            {i.summary}
-                          </p>
-                        )}
-                        <RecordDates
-                          createdAt={i.created_at}
-                          updatedAt={i.updated_at}
-                          className="text-xs text-muted-foreground/80 mt-0.5 truncate"
-                        />
-                        <ChipRow>
-                          {(() => {
-                            const CatIcon = HERITAGE_CATEGORY_ICON[i.category];
-                            return (
-                              <Chip
-                                tone={HERITAGE_CATEGORY_TONE[i.category]}
-                                icon={<CatIcon />}
-                              >
-                                {HERITAGE_CATEGORY_LABEL[i.category]}
-                              </Chip>
-                            );
-                          })()}
-                          {i.location_name && (
-                            <Chip tone="teal" icon={<IconMapPin />}>
-                              {i.location_name}
-                            </Chip>
-                          )}
-                          {i.photo_count > 0 && (
-                            <Chip tone="rose" icon={<IconCamera />}>
-                              {t`${i.photo_count} ảnh`}
-                            </Chip>
-                          )}
-                          {i.audio_count > 0 && (
-                            <Chip tone="orange" icon={<IconMicrophone />}>
-                              {t`${i.audio_count} ghi âm`}
-                            </Chip>
-                          )}
-                          {i.video_count > 0 && (
-                            <Chip tone="indigo" icon={<IconPlay />}>
-                              {i.video_count} video
-                            </Chip>
-                          )}
-                          {i.people_count > 0 && (
-                            <Chip tone="success" icon={<IconUsers />}>
-                              {t`${i.people_count} người`}
-                            </Chip>
-                          )}
-                        </ChipRow>
-                      </div>
+                      <HeritageHubRow
+                        tone={i.category === "custom" ? "green" : "rose"}
+                        icon={(() => { const CategoryIcon = HERITAGE_CATEGORY_ICON[i.category]; return <CategoryIcon className="size-5" />; })()}
+                        title={i.title}
+                        lines={[
+                          [HERITAGE_CATEGORY_LABEL[i.category], i.location_name].filter(Boolean).join(" · "),
+                          [i.photo_count ? t`${i.photo_count} ảnh` : "", i.audio_count ? t`${i.audio_count} ghi âm` : "", i.video_count ? `${i.video_count} video` : "", i.people_count ? t`${i.people_count} người` : ""].filter(Boolean).join(" · "),
+                        ]}
+                      />
                     </PanelLink>
                   </li>
                 );
               })}
-            </ul>
+            </DividedList>
           )}
 
           {items && items.length > 0 && (

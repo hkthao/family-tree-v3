@@ -27,9 +27,11 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
@@ -40,8 +42,8 @@ import {
   createHeritageItem,
   getHeritageItem,
   type HeritageSection,
-  HERITAGE_CATEGORY_HINT,
   HERITAGE_CATEGORY_LABEL,
+  HERITAGE_CATEGORY_HINT,
   HERITAGE_CATEGORY_PROMPTS,
   removeHeritagePerson,
   updateHeritageItem,
@@ -198,6 +200,9 @@ export default function HeritageForm({
     onError: (e) =>
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
+  useEffect(() => {
+    embedded?.onFormStateChange?.({ saving: save.isPending, valid: !!title.trim() });
+  }, [embedded, save.isPending, title]);
 
   function useCurrentLocation() {
     if (!navigator.geolocation) {
@@ -239,6 +244,7 @@ export default function HeritageForm({
       )}
 
       <form
+        id="heritage-form"
         onSubmit={(e) => {
           e.preventDefault();
           setFormError(null);
@@ -252,13 +258,14 @@ export default function HeritageForm({
       >
         <fieldset
           disabled={readOnly}
-          className={`m-0 min-w-0 space-y-6 border-0 p-0 ${readOnly ? "[&_:disabled]:!cursor-default [&_:disabled]:!opacity-100 [&_[data-edit-only]]:hidden" : ""}`}
+          className={`m-0 min-w-0 border-0 p-0 ${readOnly ? "[&_:disabled]:!cursor-default [&_:disabled]:!opacity-100 [&_[data-edit-only]]:hidden" : ""}`}
         >
+          <div className="merged-card">
+          <FormSection>
           {/* Loại */}
-          <div className="space-y-2">
-            <Label htmlFor="category">{t`Loại di sản`}</Label>
-            <Select
+          <SelectRow
               id="category"
+              label={t`Loại di sản`}
               icon={<IconTag />}
               value={category}
               onChange={(e) => setCategory(e.target.value as HeritageCategory)}
@@ -268,17 +275,15 @@ export default function HeritageForm({
                   {HERITAGE_CATEGORY_LABEL[c]}
                 </option>
               ))}
-            </Select>
-            <p className="text-sm text-muted-foreground">
-              {HERITAGE_CATEGORY_HINT[category]}
-            </p>
-          </div>
+            </SelectRow>
+            <p className="px-3 py-2 text-sm text-muted-foreground">{HERITAGE_CATEGORY_HINT[category]}</p>
 
           {/* Tiêu đề */}
-          <div className="space-y-2">
-            <Label htmlFor="title" required>{t`Tên / tiêu đề`}</Label>
-            <Input
+          <TextField
               id="title"
+              label={t`Tên / tiêu đề`}
+              required
+              markRequiredWithStar
               icon={<IconScroll />}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -289,74 +294,55 @@ export default function HeritageForm({
               }
               maxLength={200}
             />
-          </div>
 
           {/* Nơi (chỉ place) */}
           {isPlace && (
             <>
-              <div className="space-y-2">
-                <Label htmlFor="loc-name">{t`Ở đâu`}</Label>
-                <Input
+              <TextField
                   id="loc-name"
+                  label={t`Ở đâu`}
                   icon={<IconMapPin />}
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                   placeholder={t`vd: thôn …, xã …`}
                 />
-              </div>
               <div className="space-y-2">
-                <Label>{t`Khu vực (hiện trên Bản đồ)`}</Label>
+                <Label className="block px-3 pt-2">{t`Khu vực (hiện trên Bản đồ)`}</Label>
                 <AddressPicker
+                  rows
                   idPrefix="heritage-area"
                   value={area}
                   onChange={setArea}
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="address">{t`Địa chỉ chi tiết (tuỳ chọn)`}</Label>
-                <Input
+              <TextField
                   id="address"
+                  label={t`Địa chỉ chi tiết (tuỳ chọn)`}
                   icon={<IconMapPin />}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={t`vd: xã …, huyện …, tỉnh …`}
                 />
-              </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="year">{t`Lập / xây năm (tuỳ chọn)`}</Label>
-                  <Input
+                <TextField
                     id="year"
+                    label={t`Lập / xây năm (tuỳ chọn)`}
                     icon={<IconCalendar />}
                     inputMode="numeric"
                     value={builtYear}
                     onChange={(e) => setBuiltYear(e.target.value)}
                     placeholder="vd: 1920"
                   />
-                </div>
               </div>
               <div className="space-y-2">
-                <Label>{t`Vị trí trên bản đồ (tuỳ chọn)`}</Label>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Input
-                    className="w-32"
-                    inputMode="decimal"
-                    value={lat}
-                    onChange={(e) => setLat(e.target.value)}
-                    placeholder={t`vĩ độ`}
-                    icon={<IconCompass />}
-                  />
-                  <Input
-                    className="w-32"
-                    inputMode="decimal"
-                    value={lng}
-                    onChange={(e) => setLng(e.target.value)}
-                    placeholder={t`kinh độ`}
-                    icon={<IconCompass />}
-                  />
+                <Label className="block px-3 pt-2">{t`Vị trí trên bản đồ (tuỳ chọn)`}</Label>
+                <div className="grid grid-cols-2 gap-2 [&>button]:col-span-2">
+                  <TextField id="heritage-lat" label={t`Vĩ độ`} icon={<IconCompass />} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
+                  <TextField id="heritage-lng" label={t`Kinh độ`} icon={<IconCompass />} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
                   <Button
                     type="button"
                     variant="outline"
+                    className="mx-3 whitespace-nowrap"
                     onClick={useCurrentLocation}
                     data-edit-only
                   >
@@ -632,6 +618,8 @@ export default function HeritageForm({
               <AlertDescription>{formError}</AlertDescription>
             </Alert>
           )}
+          </FormSection>
+          </div>
         </fieldset>
 
         {/* Ảnh chỉ thêm được khi mục đã có (đã lưu); thêm/gỡ lưu ngay, không chờ nút Lưu. */}
@@ -656,14 +644,14 @@ export default function HeritageForm({
               </Button>
             </FormActions>
           )
-        ) : (
-          <FormActions>
+        ) : embedded ? null : (
+          <FormActions className="!flex-nowrap [&>*]:flex-1">
             <Button
               type="button"
               variant="outline"
-              onClick={() => (embedded ? embedded.onCancel() : navigate(back))}
+              onClick={() => navigate(back)}
             >
-              <IconX className="h-4 w-4 mr-1.5" /> {t`Hủy`}
+              <IconX className="h-4 w-4 mr-1.5" /> {t`Huỷ`}
             </Button>
             <Button type="submit" disabled={save.isPending}>
               <IconCheck className="h-4 w-4 mr-1.5" />

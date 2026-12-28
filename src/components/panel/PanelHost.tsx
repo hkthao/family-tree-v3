@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useMemo, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { HubEmbedContext } from "@/components/hubEmbed";
 import { QuickAddSheet } from "@/components/QuickAddSheet";
 import { SidePanel } from "@/components/SidePanel";
+import { FilterDrawer } from "@/components/FilterDrawer";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { canEditClan, ClanContextProvider, isClanAdmin } from "@/hooks/useClanContext";
@@ -68,10 +71,26 @@ export function PanelHost({ clan }: { clan: ClanDetail }) {
 
 function PanelHostInner({ clan }: { clan: ClanDetail }) {
   const clanId = clan.id;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const routeParams = useParams();
   const { current, params, close } = usePanel();
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const pid = params.pid;
+  const formKey = `${current}:${pid ?? ""}`;
+  const [savedFormState, setSavedFormState] = useState({ key: "", saving: false, valid: false });
+  const formState = savedFormState.key === formKey
+    ? savedFormState
+    : { key: formKey, saving: false, valid: false };
+  const updateFormState = (state: { saving: boolean; valid: boolean }) =>
+    setSavedFormState({ key: formKey, ...state });
+  const directHeritageId = /\/heritage\/[^/]+$/.test(location.pathname) ? routeParams.itemId : undefined;
+  const directGraveId = /\/graves\/[^/]+$/.test(location.pathname) ? routeParams.graveId : undefined;
+  const closeDirectDetail = () => navigate(
+    `/clans/${clanId}/heritage?muc=${directHeritageId ? "di-san" : "mo-phan"}`,
+    { replace: true },
+  );
 
   const { data: person } = useQuery({
     queryKey: queryKeys.person(pid ?? "", userId),
@@ -81,6 +100,20 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
       !!userId &&
       (current === "person-edit" || current === "person-view"),
   });
+
+  if (directHeritageId || directGraveId) {
+    const isHeritage = !!directHeritageId;
+    const id = directHeritageId ?? directGraveId!;
+    return (
+      <FilterDrawer open onClose={closeDirectDetail} title={isHeritage ? t`Chi tiết di sản` : t`Chi tiết nơi an nghỉ`} presentation="drawer" noFooter>
+        <Suspense fallback={<Loading />}>
+          {isHeritage
+            ? <HeritageDetail embedded={{ id, onClose: closeDirectDetail }} />
+            : <RestingPlaceDetail embedded={{ id, onClose: closeDirectDetail }} />}
+        </Suspense>
+      </FilterDrawer>
+    );
+  }
 
   // Xem nhanh: trang chi tiết dạng đọc (ảnh, thông tin, quan hệ, tiểu sử); bấm người thân mở ngăn kéo người đó.
   if (current === "person-view" && pid) {
@@ -160,44 +193,34 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
   // Xem: trang chi tiết dạng đọc; nút "Sửa" trong đó mở ngăn kéo sửa.
   if (current === "grave-view" && pid) {
     return (
-      <SidePanel
-        open
-        title={t`Nơi an nghỉ`}
-        onClose={close}
-        size="lg"
-        guard={false}
-      >
+      <FilterDrawer open title={t`Chi tiết nơi an nghỉ`} onClose={close} presentation="drawer" noFooter>
         <Suspense fallback={<Loading />}>
           <RestingPlaceDetail embedded={{ id: pid, onClose: close }} />
         </Suspense>
-      </SidePanel>
+      </FilterDrawer>
     );
   }
 
   if (current === "heritage-view" && pid) {
     return (
-      <SidePanel
-        open
-        title={t`Mục di sản`}
-        onClose={close}
-        size="lg"
-        guard={false}
-      >
+      <FilterDrawer open title={t`Chi tiết di sản`} onClose={close} presentation="drawer" noFooter>
         <Suspense fallback={<Loading />}>
           <HeritageDetail embedded={{ id: pid, onClose: close }} />
         </Suspense>
-      </SidePanel>
+      </FilterDrawer>
     );
   }
 
   if (current === "grave-new" || (current === "grave-edit" && pid)) {
     const isEdit = current === "grave-edit";
     return (
-      <SidePanel
+      <FilterDrawer
         open
         title={isEdit ? t`Sửa nơi an nghỉ` : t`Thêm nơi an nghỉ`}
         onClose={close}
-        size="lg"
+        presentation="drawer"
+        guard
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}>{t`Huỷ`}</Button><Button type="submit" form="resting-place-form" disabled={formState.saving || !formState.valid}>{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         <Suspense fallback={<Loading />}>
           <RestingPlaceForm
@@ -205,21 +228,24 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
               id: isEdit ? pid : undefined,
               onDone: close,
               onCancel: close,
+              onFormStateChange: updateFormState,
             }}
           />
         </Suspense>
-      </SidePanel>
+      </FilterDrawer>
     );
   }
 
   if (current === "heritage-new" || (current === "heritage-edit" && pid)) {
     const isEdit = current === "heritage-edit";
     return (
-      <SidePanel
+      <FilterDrawer
         open
         title={isEdit ? t`Sửa mục di sản` : t`Thêm mục di sản`}
         onClose={close}
-        size="lg"
+        presentation="drawer"
+        guard
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}>{t`Huỷ`}</Button><Button type="submit" form="heritage-form" disabled={formState.saving || !formState.valid}>{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         <Suspense fallback={<Loading />}>
           <HeritageForm
@@ -227,10 +253,11 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
               id: isEdit ? pid : undefined,
               onDone: close,
               onCancel: close,
+              onFormStateChange: updateFormState,
             }}
           />
         </Suspense>
-      </SidePanel>
+      </FilterDrawer>
     );
   }
 

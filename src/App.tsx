@@ -1,11 +1,13 @@
 import { ErrorPage } from "@/components/ErrorPage";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import {
   BrowserRouter,
   Navigate,
   Outlet,
   Route,
   Routes,
+  useNavigate,
+  useParams,
 } from "react-router-dom";
 
 import { ClanLayout } from "@/components/ClanLayout";
@@ -81,8 +83,6 @@ const ContributionDetail = lazy(
 );
 const Dashboard = lazy(() => import("@/pages/clan/Dashboard"));
 const EditPerson = lazy(() => import("@/pages/clan/EditPerson"));
-const HeritageDetail = lazy(() => import("@/pages/clan/HeritageDetail"));
-const HeritageForm = lazy(() => import("@/pages/clan/HeritageForm"));
 const Inlaws = lazy(() => import("@/pages/clan/Inlaws"));
 const InlawsNew = lazy(() => import("@/pages/clan/InlawsNew"));
 const Kinship = lazy(() => import("@/pages/clan/Kinship"));
@@ -94,10 +94,6 @@ const Members = lazy(() => import("@/pages/clan/Members"));
 const MemoryRoom = lazy(() => import("@/pages/clan/MemoryRoom"));
 const MosaicDetail = lazy(() => import("@/pages/clan/MosaicDetail"));
 const TimelineDetail = lazy(() => import("@/pages/clan/TimelineDetail"));
-const RestingPlaceDetail = lazy(
-  () => import("@/pages/clan/RestingPlaceDetail"),
-);
-const RestingPlaceForm = lazy(() => import("@/pages/clan/RestingPlaceForm"));
 const MyLineage = lazy(() => import("@/pages/clan/MyLineage"));
 const NewPerson = lazy(() => import("@/pages/clan/NewPerson"));
 const People = lazy(() => import("@/pages/clan/People"));
@@ -121,6 +117,26 @@ const ConnectCalendarApp = lazy(() => import("@/pages/ConnectCalendarApp"));
 const Signup = lazy(() => import("@/pages/Signup"));
 const ForgotPassword = lazy(() => import("@/pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
+
+function FormPanelRedirect({
+  base,
+  panel,
+  idParam,
+}: {
+  base: "graves" | "heritage";
+  panel: "grave-new" | "grave-edit" | "heritage-new" | "heritage-edit";
+  idParam?: "graveId" | "itemId";
+}) {
+  const { clanId, graveId, itemId } = useParams();
+  const navigate = useNavigate();
+  const id = idParam === "graveId" ? graveId : idParam === "itemId" ? itemId : undefined;
+  useEffect(() => {
+    const query = new URLSearchParams({ panel });
+    if (id) query.set("pid", id);
+    navigate(`/clans/${clanId}/${base}?${query}`, { replace: true });
+  }, [base, clanId, id, navigate, panel]);
+  return null;
+}
 
 /** Fallback nhẹ trong khi tải chunk trang (spinner giữa màn hình). */
 function PageLoader() {
@@ -336,7 +352,7 @@ export default function App() {
                   path="graves/new"
                   element={
                     <FeatureGuard feature="graves">
-                      <RestingPlaceForm />
+                      <FormPanelRedirect base="graves" panel="grave-new" />
                     </FeatureGuard>
                   }
                 />
@@ -344,7 +360,7 @@ export default function App() {
                   path="graves/:graveId"
                   element={
                     <FeatureGuard feature="graves">
-                      <RestingPlaceDetail />
+                      <ClanHub hub="di-san" />
                     </FeatureGuard>
                   }
                 />
@@ -352,7 +368,7 @@ export default function App() {
                   path="graves/:graveId/edit"
                   element={
                     <FeatureGuard feature="graves">
-                      <RestingPlaceForm />
+                      <FormPanelRedirect base="graves" panel="grave-edit" idParam="graveId" />
                     </FeatureGuard>
                   }
                 />
@@ -375,7 +391,7 @@ export default function App() {
                   path="heritage/new"
                   element={
                     <FeatureGuard feature="heritage">
-                      <HeritageForm />
+                      <FormPanelRedirect base="heritage" panel="heritage-new" />
                     </FeatureGuard>
                   }
                 />
@@ -383,7 +399,7 @@ export default function App() {
                   path="heritage/:itemId"
                   element={
                     <FeatureGuard feature="heritage">
-                      <HeritageDetail />
+                      <ClanHub hub="di-san" />
                     </FeatureGuard>
                   }
                 />
@@ -391,7 +407,7 @@ export default function App() {
                   path="heritage/:itemId/edit"
                   element={
                     <FeatureGuard feature="heritage">
-                      <HeritageForm />
+                      <FormPanelRedirect base="heritage" panel="heritage-edit" idParam="itemId" />
                     </FeatureGuard>
                   }
                 />

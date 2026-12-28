@@ -27,6 +27,10 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -209,6 +213,12 @@ export default function RestingPlaceForm({
     onError: (e) =>
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
+  useEffect(() => {
+    embedded?.onFormStateChange?.({
+      saving: save.isPending,
+      valid: !!(locationName.trim() || name.trim()),
+    });
+  }, [embedded, locationName, name, save.isPending]);
 
   function useCurrentLocation() {
     if (!navigator.geolocation) {
@@ -249,6 +259,7 @@ export default function RestingPlaceForm({
       )}
 
       <form
+        id="resting-place-form"
         onSubmit={(e) => {
           e.preventDefault();
           setFormError(null);
@@ -262,14 +273,15 @@ export default function RestingPlaceForm({
       >
         <fieldset
           disabled={readOnly}
-          className={`m-0 min-w-0 space-y-6 border-0 p-0 ${readOnly ? "[&_:disabled]:!cursor-default [&_:disabled]:!opacity-100 [&_[data-edit-only]]:hidden" : ""}`}
+          className={`m-0 min-w-0 border-0 p-0 ${readOnly ? "[&_:disabled]:!cursor-default [&_:disabled]:!opacity-100 [&_[data-edit-only]]:hidden" : ""}`}
         >
+          <div className="merged-card">
+          <FormSection>
           {/* Hình thức + Trạng thái — 2 trường ngắn, ghép 1 hàng */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="kind">{t`Hình thức`}</Label>
-              <Select
+            <SelectRow
                 id="kind"
+                label={t`Hình thức`}
                 icon={<IconGrave />}
                 value={kind}
                 onChange={(e) => setKind(e.target.value as RestingPlaceKind)}
@@ -279,12 +291,10 @@ export default function RestingPlaceForm({
                     {RESTING_PLACE_KIND_LABEL[k]}
                   </option>
                 ))}
-              </Select>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="status">{t`Trạng thái`}</Label>
-              <Select
+              </SelectRow>
+            <SelectRow
                 id="status"
+                label={t`Trạng thái`}
                 icon={<IconCheck />}
                 value={status}
                 onChange={(e) =>
@@ -296,21 +306,18 @@ export default function RestingPlaceForm({
                     {RESTING_PLACE_STATUS_LABEL[s]}
                   </option>
                 ))}
-              </Select>
-            </div>
+              </SelectRow>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="name">{t`Tên gọi (tuỳ chọn)`}</Label>
-            <Input
+          <TextField
               id="name"
+              label={t`Tên gọi (tuỳ chọn)`}
               icon={<IconGrave />}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t`vd: Mộ cụ Tổ, Tháp họ Cao`}
               maxLength={200}
             />
-          </div>
 
           {/* Nơi + vị trí chi tiết — ghép 1 hàng khi có cả hai */}
           <div
@@ -320,65 +327,72 @@ export default function RestingPlaceForm({
                 : "space-y-2"
             }
           >
-            <div className="space-y-2">
-              <Label htmlFor="loc-name">{labels.name}</Label>
-              <Input
+            <TextField
                 id="loc-name"
+                label={labels.name}
                 icon={<IconMapPin />}
                 value={locationName}
                 onChange={(e) => setLocationName(e.target.value)}
                 placeholder={labels.namePh}
               />
-            </div>
             {labels.detail && (
-              <div className="space-y-2">
-                <Label htmlFor="loc-detail">{labels.detail}</Label>
-                <Input
+              <TextField
                   id="loc-detail"
+                  label={labels.detail}
                   icon={<IconMapPin />}
                   value={locationDetail}
                   onChange={(e) => setLocationDetail(e.target.value)}
                   placeholder={labels.detailPh}
                 />
-              </div>
             )}
           </div>
 
           <div className="space-y-2">
-            <Label>{t`Khu vực (hiện trên Bản đồ)`}</Label>
+            <Label className="block px-3 pt-2">{t`Khu vực (hiện trên Bản đồ)`}</Label>
             <AddressPicker
+                  rows
               idPrefix="grave-area"
               value={area}
               onChange={setArea}
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="address">{t`Địa chỉ chi tiết`}</Label>
-            <Input
+          <TextField
               id="address"
+              label={t`Địa chỉ chi tiết`}
               icon={<IconMapPin />}
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder={t`vd: xã …, huyện …, tỉnh …`}
             />
-          </div>
 
           <div className="space-y-2">
             <Label htmlFor="cemetery">{t`Cơ sở / nghĩa trang (tuỳ chọn)`}</Label>
-            <Select
-              id="cemetery"
-              icon={<IconBuildings />}
-              value={cemeteryId}
-              onChange={(e) => setCemeteryId(e.target.value)}
-            >
-              <option value="">{t`— Không gắn —`}</option>
-              {(cemeteries ?? []).map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </Select>
+            {(cemeteries?.length ?? 0) >= 4 ? (
+              <FilterableSelect
+                id="cemetery"
+                icon={<IconBuildings />}
+                value={cemeteryId}
+                onChange={setCemeteryId}
+                options={(cemeteries ?? []).map((c) => ({ value: c.id, label: c.name }))}
+                emptyLabel={t`— Không gắn —`}
+                filterLabel={t`Lọc cơ sở`}
+              />
+            ) : (
+              <Select
+                id="cemetery"
+                icon={<IconBuildings />}
+                value={cemeteryId}
+                onChange={(e) => setCemeteryId(e.target.value)}
+              >
+                <option value="">{t`— Không gắn —`}</option>
+                {(cemeteries ?? []).map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </Select>
+            )}
             <p className="text-xs text-muted-foreground">
               {t`Quản lý danh sách cơ sở ở`}{" "}
               <Link
@@ -394,22 +408,8 @@ export default function RestingPlaceForm({
           <div className="space-y-2">
             <Label>{t`Toạ độ GPS (tuỳ chọn)`}</Label>
             <div className="flex flex-wrap items-center gap-2">
-              <Input
-                className="w-32"
-                inputMode="decimal"
-                value={lat}
-                onChange={(e) => setLat(e.target.value)}
-                placeholder={t`vĩ độ`}
-                icon={<IconCompass />}
-              />
-              <Input
-                className="w-32"
-                inputMode="decimal"
-                value={lng}
-                onChange={(e) => setLng(e.target.value)}
-                placeholder={t`kinh độ`}
-                icon={<IconCompass />}
-              />
+              <TextField id="grave-lat" label={t`Vĩ độ`} icon={<IconCompass />} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
+              <TextField id="grave-lng" label={t`Kinh độ`} icon={<IconCompass />} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
               <Button
                 type="button"
                 variant="outline"
@@ -578,6 +578,8 @@ export default function RestingPlaceForm({
               <AlertDescription>{formError}</AlertDescription>
             </Alert>
           )}
+          </FormSection>
+          </div>
         </fieldset>
 
         {/* Ảnh chỉ thêm được khi nơi an nghỉ đã có (đã lưu); thêm/gỡ lưu ngay, không chờ nút Lưu. */}
@@ -602,14 +604,14 @@ export default function RestingPlaceForm({
               </Button>
             </FormActions>
           )
-        ) : (
-          <FormActions>
+        ) : embedded ? null : (
+          <FormActions className="!flex-nowrap [&>*]:flex-1">
             <Button
               type="button"
               variant="outline"
-              onClick={() => (embedded ? embedded.onCancel() : navigate(back))}
+              onClick={() => navigate(back)}
             >
-              <IconX className="h-4 w-4 mr-1.5" /> {t`Hủy`}
+              <IconX className="h-4 w-4 mr-1.5" /> {t`Huỷ`}
             </Button>
             <Button type="submit" disabled={save.isPending}>
               <IconCheck className="h-4 w-4 mr-1.5" />

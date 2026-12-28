@@ -170,3 +170,8 @@ export function useConfirm() {
   }
   return ctx;
 }
+
+/** Optional variant for shared UI that only opens a confirmation when explicitly guarded. */
+export function useOptionalConfirm() {
+  return useContext(Ctx);
+}

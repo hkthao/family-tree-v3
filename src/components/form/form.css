@@ -328,6 +328,33 @@
 
 /* Một thẻ chung cho cả nhóm: các thẻ con bỏ nền và góc bo, ngăn nhau bằng đường kẻ từ cột chữ. */
 .merged-card { border-radius: 16px; background: hsl(var(--card)); }
+.merged-card .field-group > .space-y-2:not(:has(.field-row)) {
+  position: relative;
+  padding: 8px 14px 4px 46px;
+}
+.merged-card .field-group > .space-y-2:not(:has(.field-row)) > label {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 400;
+}
+.merged-card .field-group > .space-y-2:not(:has(.field-row)) :is(input, select, textarea) {
+  height: 34px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  box-shadow: none;
+  font-size: 16px;
+}
+.merged-card .field-group > .space-y-2:not(:has(.field-row)) [aria-hidden="true"] {
+  left: -30px;
+}
+.merged-card .field-group > .space-y-2:not(:has(.field-row)) .text-sm.text-muted-foreground {
+  padding-bottom: 6px;
+}
 .merged-card > * + * {
   border-top: .5px solid transparent;
   border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;

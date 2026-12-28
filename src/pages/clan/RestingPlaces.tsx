@@ -1,31 +1,27 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { ChipRow } from "@/components/ChipRow";
+import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
+import { DividedList } from "@/components/DividedList";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBuildings,
   IconGrave,
-  IconMapPin,
   IconPlus,
   IconSearch,
-  IconUsers,
 } from "@/components/icons";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { PageHeader } from "@/components/PageHeader";
 import { PanelLink } from "@/components/panel/PanelLink";
 import {
   RESTING_PLACE_KIND_STYLE as KIND_STYLE,
-  RESTING_PLACE_STATUS_STYLE as STATUS_STYLE,
 } from "@/components/restingPlaceStyle";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
-import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import {
@@ -46,6 +42,7 @@ import { t } from "@lingui/core/macro";
 const KINDS = Object.keys(RESTING_PLACE_KIND_LABEL) as RestingPlaceKind[];
 
 export default function RestingPlaces() {
+  const embedded = useHubEmbedded();
   const { clan } = useClanContext();
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -101,17 +98,17 @@ export default function RestingPlaces() {
 
   return (
     <div className="space-y-3">
-      <Breadcrumb
+      {!embedded && <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
           { label: t`Mộ phần & tro cốt` },
         ]}
-      />
-      <PageHeader
+      />}
+      {!embedded && <PageHeader
         icon={<IconGrave className="h-7 w-7" />}
         title={t`Mộ phần & tro cốt`}
         description={t`Nơi an nghỉ của các cụ: mộ phần, tro cốt gửi chùa / tháp họ.`}
-      />
+      />}
       {canEdit && (
         <Fab
           label={t`Thêm mộ phần`}
@@ -149,22 +146,16 @@ export default function RestingPlaces() {
               className="h-11 text-base"
             />
             {(cemeteries ?? []).length > 0 && (
-              <Select
+              <FilterableSelect
                 value={cemeteryId}
-                onChange={(e) =>
-                  patchAndResetPage({ cemetery: e.target.value })
-                }
+                onChange={(value) => patchAndResetPage({ cemetery: value })}
                 aria-label={t`Lọc theo cơ sở`}
                 icon={<IconBuildings />}
-                className="w-full"
-              >
-                <option value="">{t`Mọi cơ sở`}</option>
-                {(cemeteries ?? []).map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
+                className="h-11 w-full text-base"
+                options={(cemeteries ?? []).map((c) => ({ value: c.id, label: c.name }))}
+                emptyLabel={t`Mọi cơ sở`}
+                filterLabel={t`Lọc theo cơ sở`}
+              />
             )}
           </div>
         </CollapsibleFilters>
@@ -205,7 +196,7 @@ export default function RestingPlaces() {
       )}
 
       {places && places.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[72px]">
           {paged.map((p) => {
             const dir = directionsUrl(p.latitude, p.longitude);
             return (
@@ -214,63 +205,22 @@ export default function RestingPlaces() {
                   to={`/clans/${clan.id}/graves/${p.id}`}
                   panel="grave-view"
                   panelParams={{ pid: p.id }}
-                  className="flex min-w-0 items-stretch gap-3 p-3 transition-colors hover:bg-soft"
+                  className="transition-colors hover:bg-soft"
                 >
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 break-words font-medium">
-                      {p.name ||
-                        p.location_name ||
-                        RESTING_PLACE_KIND_LABEL[p.kind]}
-                    </p>
-                    {(p.cemetery_name || p.location_name) && (
-                      <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                        <IconBuildings className="h-3.5 w-3.5 shrink-0" />
-                        <span className="line-clamp-2 min-w-0">
-                          {p.cemetery_name ?? p.location_name}
-                        </span>
-                      </p>
-                    )}
-                    <RecordDates
-                      createdAt={p.created_at}
-                      updatedAt={p.updated_at}
-                      className="text-xs text-muted-foreground/80 mt-1 truncate"
-                    />
-                    <ChipRow>
-                      {(() => {
-                        const KindIcon = KIND_STYLE[p.kind].icon;
-                        const StatusIcon = STATUS_STYLE[p.status].icon;
-                        return (
-                          <>
-                            <Chip
-                              tone={KIND_STYLE[p.kind].tone}
-                              icon={<KindIcon />}
-                            >
-                              {RESTING_PLACE_KIND_LABEL[p.kind]}
-                            </Chip>
-                            <Chip
-                              tone={STATUS_STYLE[p.status].tone}
-                              icon={<StatusIcon />}
-                            >
-                              {RESTING_PLACE_STATUS_LABEL[p.status]}
-                            </Chip>
-                          </>
-                        );
-                      })()}
-                      <Chip tone="success" icon={<IconUsers />}>
-                        {t`${p.occupant_count} người an nghỉ`}
-                      </Chip>
-                      {dir && (
-                        <Chip tone="info" icon={<IconMapPin />}>
-                          {t`Có vị trí`}
-                        </Chip>
-                      )}
-                    </ChipRow>
-                  </div>
+                  <HeritageHubRow
+                    tone="amber"
+                    icon={(() => { const KindIcon = KIND_STYLE[p.kind].icon; return <KindIcon className="size-5" />; })()}
+                    title={p.name || p.location_name || RESTING_PLACE_KIND_LABEL[p.kind]}
+                    lines={[
+                      [RESTING_PLACE_KIND_LABEL[p.kind], p.cemetery_name ?? p.location_name].filter(Boolean).join(" · "),
+                      [RESTING_PLACE_STATUS_LABEL[p.status], t`${p.occupant_count} người an nghỉ`, dir ? t`Có vị trí` : ""].filter(Boolean).join(" · "),
+                    ]}
+                  />
                 </PanelLink>
               </li>
             );
           })}
-        </ul>
+        </DividedList>
       )}
 
       {places && places.length > 0 && (

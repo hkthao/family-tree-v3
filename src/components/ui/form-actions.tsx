@@ -46,8 +46,14 @@ export const PANEL_ACTIONS_CLASS = cn(
   "sm:[&>.ui-button-text]:min-w-[min(120px,100%)] sm:[&>.ui-button-text]:flex-none sm:[&>.ui-button-text]:px-4",
 );
 
-export function DrawerViewActions({ children }: { children: React.ReactNode }) {
-  return <PanelActionBar>{children}</PanelActionBar>;
+export function DrawerViewActions({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return <PanelActionBar className={className}>{children}</PanelActionBar>;
 }
 
 /**

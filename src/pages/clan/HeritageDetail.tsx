@@ -5,12 +5,14 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ArticleActionBar, ArticleSection } from "@/components/Article";
 import { personMetaLine } from "@/lib/personMeta";
 import { HeritageArticle } from "@/components/HeritageArticle";
+import { DetailRows } from "@/components/DetailRows";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PersonViewLink } from "@/components/panel/PersonViewLink";
 import { useConfirm } from "@/components/ConfirmDialog";
 import {
   IconCamera,
+  IconCalendar,
   IconCheck,
   IconLink,
   IconMicrophone,
@@ -19,15 +21,13 @@ import {
   IconPlus,
   IconQrCode,
   IconScroll,
+  IconTag,
   IconSparkles,
   IconTrash,
-  IconX,
-} from "@/components/icons";
+  IconX, IconMapPin } from "@/components/icons";
 import { ImageLightbox, type LightboxImage } from "@/components/ImageLightbox";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
-import { getOrCreateShareLink } from "@/lib/queries/share-links";
-import { shareLinkUrl } from "@/lib/shareUrls";
 import type { CardGenre } from "@/lib/cards/types";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -46,6 +46,8 @@ import {
   isAudioRecordingSupported,
 } from "@/lib/audioRecord";
 import { useShareQr } from "@/hooks/useShareQr";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
+import { shareLinkUrl } from "@/lib/shareUrls";
 import {
   getSignedPhotoUrlMap,
   PHOTO_URL_STALE_MS,
@@ -59,6 +61,7 @@ import {
   deleteHeritageItem,
   formatBytes,
   getHeritageItem,
+  HERITAGE_CATEGORY_LABEL,
   heritageDirectionsUrl,
   HERITAGE_CLAN_QUOTA_BYTES,
   removeMedia,
@@ -657,54 +660,11 @@ export default function HeritageDetail({
   );
 
   // Nút có nhãn, nằm ở thanh dính đáy — ngăn kéo: DrawerViewActions; trang đầy đủ: ArticleActionBar
-  // (Xoá → Thiệp → QR → Sửa).
+  // (Xoá → Sửa).
   const iconCls = "h-4 w-4 mr-1.5 shrink-0";
   const labelCls = undefined;
   const actionButtons = (
     <>
-      {canAdmin && (
-        <>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={async () => {
-              // QR trên thiệp trỏ về trang di sản này: lấy / tạo link chia sẻ trước rồi mở trang thiết kế.
-              let shareUrl = qr.url;
-              if (!shareUrl && itemId) {
-                try {
-                  const link = await getOrCreateShareLink(clan.id, {
-                    kind: "heritage",
-                    id: itemId,
-                  });
-                  shareUrl = shareLinkUrl(window.location.origin, link);
-                } catch {
-                  shareUrl = "";
-                }
-              }
-              openKhoeDesigner(clan.id, {
-                initialTitle: item.title,
-                initialExcerpt: cardExcerpt,
-                photoUrls: cardPhotoUrls,
-                defaultGenre: cardGenre,
-                shareUrl,
-              });
-            }}
-          >
-            <IconSparkles className={iconCls} />
-            <span className={labelCls}>{t`Thiệp`}</span>
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              qr.show();
-            }}
-          >
-            <IconQrCode className={iconCls} />
-            <span className={labelCls}>QR</span>
-          </Button>
-        </>
-      )}
       {canEdit && (
         <>
           <Button size="sm" className="order-last" asChild>
@@ -772,6 +732,25 @@ export default function HeritageDetail({
           })),
         }}
         slots={{
+          expandableDescription: true,
+          detailRows: <DetailRows rows={[
+            { icon: <IconTag />, label: t`Loại`, value: HERITAGE_CATEGORY_LABEL[item.category] },
+            { icon: <IconMapPin />, label: t`Ở đâu`, value: item.location_name },
+            { icon: <IconMapPin />, label: t`Địa chỉ`, value: item.address },
+            { icon: <IconCalendar />, label: t`Lập / xây năm`, value: item.built_year ? String(item.built_year) : "" },
+            ...(dir ? [{ icon: <IconMapPin />, label: t`Chỉ đường`, value: t`Mở bản đồ`, href: dir }] : []),
+          ]} />,
+          headerActions: canAdmin ? <>
+            <Button variant="ghost" onClick={() => qr.show()}><IconQrCode className="mr-1 size-4" />{t`Mã QR`}</Button>
+            <Button variant="ghost" onClick={async () => {
+              try {
+                const link = await getOrCreateShareLink(clan.id, { kind: "heritage", id: item.id });
+                openKhoeDesigner(clan.id, { initialTitle: item.title, initialExcerpt: cardExcerpt, photoUrls: cardPhotoUrls, defaultGenre: cardGenre, shareUrl: shareLinkUrl(window.location.origin, link) });
+              } catch (error) {
+                toast.error(t`Không tạo được link chia sẻ`, { description: (error as Error).message });
+              }
+            }}><IconSparkles className="mr-1 size-4" />{t`Thiệp`}</Button>
+          </> : undefined,
           cover:
             cover && coverSrc
               ? {
@@ -811,9 +790,11 @@ export default function HeritageDetail({
           onClose={() => setLightboxIdx(null)}
         />
       )}
-      {(canAdmin || canEdit) &&
+      {canEdit &&
         (embedded ? (
-          <DrawerViewActions>{actionButtons}</DrawerViewActions>
+          <DrawerViewActions className="!flex-nowrap [&>*]:min-w-0 [&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
+            {actionButtons}
+          </DrawerViewActions>
         ) : (
           <ArticleActionBar>{actionButtons}</ArticleActionBar>
         ))}

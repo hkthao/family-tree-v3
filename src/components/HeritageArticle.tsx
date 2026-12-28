@@ -11,6 +11,8 @@ import {
   ArticleToc,
 } from "@/components/Article";
 import { IconMapPin } from "@/components/icons";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
+import { ExpandableDescription } from "@/components/ExpandableDescription";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/formatDate";
@@ -57,6 +59,10 @@ export interface HeritageArticleData {
 }
 
 export interface HeritageArticleSlots {
+  /** App detail layout can render the shared aligned info rows; public views keep the article fact box. */
+  detailRows?: ReactNode;
+  headerActions?: ReactNode;
+  expandableDescription?: boolean;
   /** Ảnh lớn đầu bài; `onOpen` mở bộ xem ảnh của nơi dùng. */
   cover?: { src: string; caption?: string | null; onOpen?: () => void };
   wrapPerson?: (p: HeritageArticlePerson, content: ReactNode) => ReactNode;
@@ -75,7 +81,9 @@ export function HeritageArticle({ data, slots = {} }: { data: HeritageArticleDat
   const updated = data.updated_at ? formatDate(data.updated_at) : "";
   return (
     <Article>
-      <ArticleHeader
+      {slots.expandableDescription ? (
+          <DetailHeaderCard actions={slots.headerActions}>
+            <ArticleHeader
         kicker={HERITAGE_CATEGORY_LABEL[data.category]}
         title={data.title}
         deck={data.summary}
@@ -86,6 +94,20 @@ export function HeritageArticle({ data, slots = {} }: { data: HeritageArticleDat
           updated ? t`Cập nhật ${updated}` : null,
         ]}
       />
+          </DetailHeaderCard>
+        ) : (
+          <ArticleHeader
+        kicker={HERITAGE_CATEGORY_LABEL[data.category]}
+        title={data.title}
+        deck={data.summary}
+        meta={[
+          // Mục "nơi" đã có hộp Thông tin (nơi, năm lập) — dòng thông tin không lặp lại.
+          data.category === "place" ? null : data.location_name,
+          data.category !== "place" && data.built_year ? t`Lập năm ${data.built_year}` : null,
+          updated ? t`Cập nhật ${updated}` : null,
+        ]}
+      />
+        )}
 
       {slots.cover && (
         <ArticleFigure
@@ -104,17 +126,17 @@ export function HeritageArticle({ data, slots = {} }: { data: HeritageArticleDat
       {/* Kiểu cũ: 1 ô body (khi chưa chia đoạn). Kiểu mới: nhiều đoạn, hiện đầy đủ. */}
       {sections.length === 0 && data.body && (
         <ArticleSection>
-          <HeritageMarkdown source={data.body} />
+          {slots.expandableDescription ? <ExpandableDescription><HeritageMarkdown source={data.body} /></ExpandableDescription> : <HeritageMarkdown source={data.body} />}
         </ArticleSection>
       )}
       {sections.map((s, i) => (
         <ArticleSection key={i} id={secId(i)} title={s.heading || (sections.length > 1 ? t`Đoạn ${i + 1}` : undefined)}>
-          <HeritageMarkdown source={s.body} />
+          {slots.expandableDescription && i === 0 ? <ExpandableDescription><HeritageMarkdown source={s.body} /></ExpandableDescription> : <HeritageMarkdown source={s.body} />}
         </ArticleSection>
       ))}
 
-      {data.category === "place" && (
-        <ArticleFactBox
+      {(data.category === "place" || slots.detailRows) && (
+        slots.detailRows ? <section className="space-y-2"><h2 className="px-4 font-sans text-base font-bold">{t`Thông tin`}</h2>{slots.detailRows}</section> : <ArticleFactBox
           title={t`Thông tin`}
           rows={[
             { label: t`Ở đâu`, value: data.location_name },

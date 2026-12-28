@@ -11,6 +11,8 @@ import {
   ArticleSection,
 } from "@/components/Article";
 import { IconGrave, IconMapPin } from "@/components/icons";
+import { DetailHeaderCard } from "@/components/DetailHeaderCard";
+import { ExpandableDescription } from "@/components/ExpandableDescription";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { Button } from "@/components/ui/button";
@@ -64,6 +66,10 @@ export interface RestingPlaceArticleData {
 }
 
 export interface RestingPlaceArticleSlots {
+  /** App detail layout can render the shared aligned info rows; public views keep the article fact box. */
+  detailRows?: ReactNode;
+  headerActions?: ReactNode;
+  expandableDescription?: boolean;
   /** Bọc nội dung một người an nghỉ (vd liên kết sang hồ sơ). Mặc định: không bọc. */
   wrapOccupant?: (o: RestingPlaceArticleOccupant, content: ReactNode) => ReactNode;
   occupantsEmptyText?: string;
@@ -108,7 +114,9 @@ export function RestingPlaceArticle({ data, slots = {} }: { data: RestingPlaceAr
   return (
     <>
       <Article>
-        <ArticleHeader
+        {slots.expandableDescription ? (
+          <DetailHeaderCard actions={slots.headerActions}>
+            <ArticleHeader
           kicker={RESTING_PLACE_KIND_LABEL[data.kind]}
           title={title}
           deck={names.length > 0 ? t`Nơi an nghỉ của ${names.join(", ")}.` : undefined}
@@ -118,6 +126,19 @@ export function RestingPlaceArticle({ data, slots = {} }: { data: RestingPlaceAr
             updated ? t`Cập nhật ${updated}` : null,
           ]}
         />
+          </DetailHeaderCard>
+        ) : (
+          <ArticleHeader
+          kicker={RESTING_PLACE_KIND_LABEL[data.kind]}
+          title={title}
+          deck={names.length > 0 ? t`Nơi an nghỉ của ${names.join(", ")}.` : undefined}
+          meta={[
+            data.location_name !== title ? data.location_name : null,
+            RESTING_PLACE_STATUS_LABEL[data.status],
+            updated ? t`Cập nhật ${updated}` : null,
+          ]}
+        />
+        )}
 
         {cover?.src && (
           <ArticleFigure
@@ -133,13 +154,13 @@ export function RestingPlaceArticle({ data, slots = {} }: { data: RestingPlaceAr
           <ArticleSection>
             <div className="site-prose break-words">
               <Suspense fallback={<ArticleProse>…</ArticleProse>}>
-                <MarkdownView source={normalizePostMarkdown(data.notes)} />
+                {slots.expandableDescription ? <ExpandableDescription><MarkdownView source={normalizePostMarkdown(data.notes)} /></ExpandableDescription> : <MarkdownView source={normalizePostMarkdown(data.notes)} />}
               </Suspense>
             </div>
           </ArticleSection>
         )}
 
-        <ArticleFactBox
+        {slots.detailRows ? <section className="space-y-2"><h2 className="px-4 font-sans text-base font-bold">{t`Thông tin`}</h2>{slots.detailRows}</section> : <ArticleFactBox
           title={t`Thông tin`}
           rows={[
             { label: t`Hình thức`, value: RESTING_PLACE_KIND_LABEL[data.kind] },
@@ -161,7 +182,7 @@ export function RestingPlaceArticle({ data, slots = {} }: { data: RestingPlaceAr
               </Button>
             ) : undefined
           }
-        />
+        />}
 
         <ArticleSection title={t`Người an nghỉ`} aside={String(data.occupants.length)}>
           {data.occupants.length === 0 ? (

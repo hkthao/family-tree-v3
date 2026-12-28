@@ -6,6 +6,7 @@ import { IconCheck, IconUndo, IconX } from "@/components/icons";
 import { ActionArea, Button } from "@/components/ui/button";
 import { DESKTOP_QUERY } from "@/hooks/useMediaQuery";
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { useOptionalConfirm } from "@/components/ConfirmDialog";
 
 import { t } from "@lingui/core/macro";
 
@@ -20,6 +21,7 @@ export function FilterDrawer({
   noFooter,
   anchorRef,
   presentation = "anchored",
+  guard = false,
   children,
 }: {
   open: boolean;
@@ -31,10 +33,12 @@ export function FilterDrawer({
   className?: string;
   onReset?: () => void;
   /** Nội dung thay thế cho các nút mặc định ở chân bảng. */
-  footer?: ReactNode;
+  footer?: ReactNode | ((requestClose: () => void) => ReactNode);
   noFooter?: boolean;
   /** `dialog`: máy tính hiện giữa màn hình (điện thoại vẫn là ngăn kéo đáy). */
   presentation?: "anchored" | "drawer" | "dialog" | "popover";
+  /** Ask before discarding edits made inside this drawer. */
+  guard?: boolean;
   /** Nút mở bảng. Mặc định dùng phần tử đang có focus khi mở. */
   anchorRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
@@ -44,9 +48,31 @@ export function FilterDrawer({
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  const guardRef = useRef(guard);
+  guardRef.current = guard;
+  const dirty = useRef(false);
+  const confirming = useRef(false);
+  const confirm = useOptionalConfirm();
+  const requestClose = async () => {
+    if (confirming.current) return;
+    if (guardRef.current && dirty.current) {
+      confirming.current = true;
+      const ok = confirm ? await confirm({
+        title: t`Bạn có chắc muốn bỏ thay đổi chưa lưu?`,
+        description: t`Những gì bạn vừa nhập sẽ mất.`,
+        confirmLabel: t`Bỏ thay đổi`,
+        cancelLabel: t`Tiếp tục nhập`,
+        destructive: true,
+      }) : false;
+      confirming.current = false;
+      if (!ok) return;
+    }
+    closeRef.current();
+  };
 
   useLayoutEffect(() => {
     if (!open || !panelRef.current) return;
+    dirty.current = false;
     const panel = panelRef.current;
     const focused = document.activeElement;
     const opener = anchorRef?.current ??
@@ -82,7 +108,7 @@ export function FilterDrawer({
           (!panel.contains(document.activeElement) && document.activeElement !== document.body)) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        closeRef.current();
+        void requestClose();
       }
     };
 
@@ -103,20 +129,22 @@ export function FilterDrawer({
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div data-filter-presentation={presentation} className={cn("print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]", className)}>
-      <div aria-hidden="true" onClick={onClose} className={cn("absolute inset-0 bg-black/40", presentation !== "dialog" && "lg:bg-transparent")} />
+      <div aria-hidden="true" onClick={() => void requestClose()} className={cn("absolute inset-0 bg-black/40", presentation !== "dialog" && "lg:bg-transparent")} />
       <aside
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        onInputCapture={() => { dirty.current = true; }}
+        onChangeCapture={() => { dirty.current = true; }}
         onKeyDown={(event) => {
           const panel = event.currentTarget;
           if (event.defaultPrevented || !panel.contains(event.target as Node)) return;
           if (event.key === "Escape") {
             event.preventDefault();
             event.stopPropagation();
-            onClose();
+            void requestClose();
             return;
           }
           if (event.key !== "Tab") return;
@@ -157,7 +185,7 @@ export function FilterDrawer({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => void requestClose()}
             aria-label={t`Đóng`}
             // Điện thoại có nút Xong ở chân thì chỉ giữ X cho bàn phím và trình đọc màn hình; chân riêng hoặc không có chân thì X vẫn hiện.
             className={cn(
@@ -175,17 +203,17 @@ export function FilterDrawer({
           </div>
           {noFooter ? null : footer ? (
             <footer className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-4 pt-3 [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:min-h-11 [&>*]:whitespace-nowrap [&>*]:gap-1.5 [&>*]:px-2.5">
-              {footer}
+              {typeof footer === "function" ? footer(() => void requestClose()) : footer}
             </footer>
           ) : (
             <footer className={cn("flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:pt-3", presentation === "popover" && "lg:hidden")}>
-              {onReset && (
+            {onReset && (
                 <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
                   <IconUndo className="size-[18px]" />
                   {t`Đặt lại`}
                 </Button>
               )}
-              <Button type="button" className="flex-1 lg:min-h-[44px]" onClick={onClose}>
+              <Button type="button" className="flex-1 lg:min-h-[44px]" onClick={() => void requestClose()}>
                 <IconCheck className="size-[18px]" />
                 {t`Xong`}
               </Button>

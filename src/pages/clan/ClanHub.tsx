@@ -68,6 +68,7 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const navigate = useNavigate();
   const [sp] = useSearchParams();
   const { hash } = useLocation();
+  const routeParams = useParams();
   const [canRestore, setCanRestore] = useState(false);
 
   // Link cũ của tab "Thiệp khoe" (từng nằm trong Chia sẻ & Mã QR) → danh sách thiệp, lọc loại "Thiệp khoe".
@@ -95,8 +96,9 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   }
   // Hai tab nhập cũ đã gộp.
   const muc = sp.get(HUB_PARAM);
+  const deepDetailTab = routeParams.itemId ? "di-san" : routeParams.graveId ? "mo-phan" : null;
   const want =
-    muc === "nhap-excel" || muc === "nhap-gedcom" ? "nhap-xuat" : muc;
+    muc === "nhap-excel" || muc === "nhap-gedcom" ? "nhap-xuat" : (muc ?? deepDetailTab);
   const active = tabs.find((x) => x.id === want) ?? tabs[0];
   const Page = TAB_PAGES[`${key}:${active.id}`];
 
@@ -137,20 +139,38 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   const tabBar =
     tabs.length > 1 ? (
-      <UnderlineTabs
-        ariaLabel={t`Chọn mục`}
-        className={TAB_BAR_IN_FRAME}
-        tabs={tabs}
-        value={active.id}
-        onChange={(id) =>
-          navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)
-        }
-      />
+      key === "di-san" ? (
+        <div role="tablist" aria-label={t`Chọn mục`} className="grid grid-cols-3 gap-1 rounded-[22px] border bg-card p-1 shadow-sm">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active.id === tab.id}
+              onClick={() => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${tab.id}`)}
+          className={`flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 py-1 text-center text-xs font-semibold leading-tight sm:text-sm ${active.id === tab.id ? "bg-soft text-primary shadow-sm" : "text-muted-foreground hover:bg-soft/60"}`}
+            >
+              {tab.icon && <span className="[&>svg]:size-5" aria-hidden="true">{tab.icon}</span>}
+              <span className="whitespace-nowrap">{tab.label}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <UnderlineTabs
+          ariaLabel={t`Chọn mục`}
+          className={TAB_BAR_IN_FRAME}
+          tabs={tabs}
+          value={active.id}
+          onChange={(id) =>
+            navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)
+          }
+        />
+      )
     ) : undefined;
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && (
+      {key !== "lich" && key !== "di-san" && (
         <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}

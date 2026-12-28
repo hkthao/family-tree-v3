@@ -19,7 +19,9 @@ export function ViewEditActions({
   saving,
   canSave = true,
   saveLabel = t`Lưu`,
+  cancelLabel = t`Hủy`,
   extra,
+  className,
 }: {
   readOnly: boolean;
   canEdit?: boolean;
@@ -30,12 +32,14 @@ export function ViewEditActions({
   saving: boolean;
   canSave?: boolean;
   saveLabel?: string;
+  cancelLabel?: string;
   /** Nút phụ của riêng màn, nằm bên trái khi sửa. */
   extra?: React.ReactNode;
+  className?: string;
 }) {
   if (readOnly) {
     return canEdit ? (
-      <FormActions>
+      <FormActions className={className}>
         <Button type="button" onClick={onEdit}>
           <IconPencil className="size-[20px]" />
           {t`Sửa`}
@@ -44,7 +48,7 @@ export function ViewEditActions({
     ) : null;
   }
   return (
-    <FormActions>
+    <FormActions className={className}>
       {extra && <div className="mr-auto flex flex-wrap gap-2">{extra}</div>}
       {onDelete && (
         <Button
@@ -58,7 +62,7 @@ export function ViewEditActions({
         </Button>
       )}
       <Button type="button" variant="outline" onClick={onCancel}>
-        {t`Hủy`}
+        {cancelLabel}
       </Button>
       <Button type="submit" disabled={saving || !canSave}>
         <IconCheck className="size-[20px]" />
