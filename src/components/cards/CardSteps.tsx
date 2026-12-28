@@ -14,23 +14,26 @@ const STEPS: { n: CardStep; label: () => string }[] = [
 ];
 
 /** Thanh ba bước ① Chọn kiểu → ② Tuỳ chỉnh → ③ Chia sẻ — dùng chung cho thiệp khoe và thiệp mời góp để hai tab giống hệt nhau. */
-export function CardStepper({ step, onStep }: { step: CardStep; onStep: (s: CardStep) => void }) {
+export function CardStepper({ step, onStep, labels }: { step: CardStep; onStep: (s: CardStep) => void; labels?: [string, string, string] }) {
   return (
-    <ol aria-label={t`Các bước`} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+    <ol aria-label={t`Các bước`} className="flex items-center gap-2 text-sm">
       {STEPS.map((s) => (
-        <li key={s.n}>
+        <li key={s.n} className={s.n === 1 ? "" : "flex min-w-0 flex-1 items-center gap-2"}>
+          {/* Đường nối từ bước trước, tô màu khi đã đi tới bước này. */}
+          {s.n > 1 && <span aria-hidden="true" className={`h-0.5 min-w-3 flex-1 rounded-full ${step >= s.n ? "bg-primary" : "bg-border"}`} />}
           <button
             type="button"
             onClick={() => onStep(s.n)}
             aria-current={step === s.n ? "step" : undefined}
-            className="inline-flex min-h-11 items-center gap-2"
+            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap sm:gap-2"
           >
             <span
-              className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold ${step >= s.n ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold ${step >= s.n ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}
             >
               {s.n}
             </span>
-            <span className={step === s.n ? "font-semibold" : "text-muted-foreground"}>{s.label()}</span>
+            {/* Màn hẹp: chỉ bước đang đứng hiện chữ, để ba bước vừa một hàng. */}
+            <span className={step === s.n ? "font-semibold" : "sr-only text-muted-foreground sm:not-sr-only"}>{labels?.[s.n - 1] ?? s.label()}</span>
           </button>
         </li>
       ))}

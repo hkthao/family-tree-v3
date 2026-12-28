@@ -1,7 +1,7 @@
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import {
@@ -9,9 +9,7 @@ import {
   IconGrave,
   IconMoon,
   IconPlus,
-  IconSparkles,
   IconTag,
-  IconTrash,
   IconX,
 } from "@/components/icons";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
@@ -20,16 +18,13 @@ import { SidePanel } from "@/components/SidePanel";
 import { GioHoiSuggestion } from "@/components/GioHoiSuggestion";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
-import { eventWhenText } from "@/lib/eventWhen";
 import type { CardGenre } from "@/lib/cards/types";
 import { PageHeader } from "@/components/PageHeader";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
-import { RecordDates } from "@/components/RecordDates";
 import { IconBellOff, IconClock, IconDownload } from "@/components/icons";
 import { CalendarFeedPanel } from "@/components/CalendarFeedPanel";
-import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { useToast } from "@/components/Toast";
 import { RefreshButton } from "@/components/RefreshButton";
@@ -47,7 +42,6 @@ import {
 import { invalidateClanData } from "@/lib/cache";
 import {
   createEvent,
-  deleteEvent,
   listAnniversaryCandidates,
   listEvents,
   type EventRow,
@@ -61,6 +55,7 @@ import { downloadClanIcs, type IcsPerson } from "@/lib/icalExport";
 import { queryKeys } from "@/lib/queries/keys";
 import { track } from "@/lib/analytics";
 import { getTreeData } from "@/lib/queries/tree";
+import { Fab } from "@/components/Fab";
 import { UpcomingEventList } from "@/components/UpcomingEventList";
 import {
   LIST_PAGE_SIZE_OPTIONS,
@@ -70,7 +65,6 @@ import {
 import { useUrlState } from "@/hooks/useUrlState";
 import { unaccent } from "@/lib/unaccent";
 import { EventDetailDialog } from "@/components/EventDetailDialog";
-import { GoodDayFinder } from "@/components/calendar/GoodDayFinder";
 import { computeClanUpcoming, type UpcomingEvent } from "@/lib/upcomingEvents";
 
 import { Trans } from "@lingui/react/macro";
@@ -138,17 +132,6 @@ export default function Events() {
     });
   }, [tree, events, anniversaries, effectiveDays]);
 
-  const memorialIds = new Set(
-    events?.filter((event) => event.event_type === "memorial").map((event) => event.id),
-  );
-  const upcomingMemorials = upcoming
-    .filter(
-      (event) =>
-        event.daysUntil < 30 &&
-        (event.kind === "anniversary" || (event.eventId && memorialIds.has(event.eventId))),
-    )
-    .slice(0, 6);
-
   // Tìm theo tên sự kiện / dòng phụ, không phân biệt dấu.
   const filtered = useMemo(() => {
     const q = unaccent(query.trim()).toLowerCase();
@@ -161,7 +144,7 @@ export default function Events() {
 
   // Phân trang danh sách sự kiện sắp tới (họ lớn có thể hàng trăm sinh nhật / ngày giỗ). Số trang
   // nằm trên URL; đổi khoảng ngày thì về trang đầu trong cùng một lần ghi URL.
-  const paging = useClientPaging(filtered, 20);
+  const paging = useClientPaging(filtered);
   const setDaysAhead = (v: number) =>
     paging.patchAndResetPage({ ngay: v === 90 ? null : String(v) });
   const pagedUpcoming = paging.paged;
@@ -207,7 +190,7 @@ export default function Events() {
   }
 
   return (
-    <div className="space-y-3 pb-4">
+    <div className="space-y-3 pb-20">
       <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },
@@ -218,13 +201,6 @@ export default function Events() {
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Sự kiện`}
       />
-
-      {/* Màn rộng: sự kiện bên trái, tiện ích lịch bên phải; hẹp hơn thì một cột, tiện ích ở trên. */}
-      <div className="grid items-start gap-3 min-[1100px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <div className="min-w-0 min-[1100px]:col-start-2 min-[1100px]:row-start-1">
-        <GoodDayFinder clanId={clan.id} />
-      </div>
-      <div className="min-w-0 space-y-3 min-[1100px]:col-start-1 min-[1100px]:row-start-1">
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô (ngăn kéo bên phải), cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters
@@ -339,7 +315,7 @@ export default function Events() {
           description={
             query.trim()
               ? t`Thử bỏ bớt từ khoá hoặc mở rộng khoảng thời gian.`
-              : t`Trong ${daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc tạo sự kiện tuỳ chỉnh ở dưới.`
+              : t`Trong ${daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc bấm nút “Thêm sự kiện”.`
           }
         />
       ) : (
@@ -372,91 +348,41 @@ export default function Events() {
         </>
       )}
 
-      <details open data-slot="card" className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-          <span className="min-w-0">
-            <span className="block font-semibold">{t`Giỗ sắp tới`}</span>
-            <span className="block text-sm text-muted-foreground">{t`Xem những ngày giỗ trong 30 ngày tới.`}</span>
-          </span>
-          <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
-        </summary>
-        <div className="border-t px-4 py-3">
-          {!tree || !events || !anniversaries ? (
-            <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
-          ) : upcomingMemorials.length ? (
-            <UpcomingEventList events={upcomingMemorials} clanId={clan.id} onOpenEvent={setDetailEventId} />
-          ) : (
-            <p className="text-sm text-muted-foreground">{t`Không có ngày giỗ trong 30 ngày tới.`}</p>
-          )}
-        </div>
-        {canEdit && <div className="flex justify-end border-t px-4 py-3"><Button size="sm" className="min-h-11 whitespace-nowrap" onClick={() => setAddOpen(true)}><IconPlus className="h-4 w-4" />{t`Thêm sự kiện`}</Button></div>}
-      </details>
 
-      {/* Custom events management */}
-      <details open className="group overflow-hidden rounded-2xl border bg-card shadow-sm">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-          <span className="min-w-0">
-            <span className="block font-semibold">{t`Sự kiện tuỳ chỉnh`}</span>
-            <span className="block text-sm text-muted-foreground">{t`Họp họ, ngày kỷ niệm dòng họ.`}</span>
-          </span>
-          <span aria-hidden="true" className="text-xl text-muted-foreground transition-transform group-open:rotate-180">⌄</span>
-        </summary>
-        <div className="space-y-4 border-t p-4">
-          <p className="text-sm text-muted-foreground">{t`Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch.`}</p>
-          {canEdit && (
-            <>
-              <LunarFestivalsQuickAdd
+      {canEdit && (
+        <>
+          <Fab label={t`Thêm sự kiện`} onClick={() => setAddOpen(true)} active={false} />
+          <AddEventForm
+            clanId={clan.id}
+            open={addOpen}
+            initialDate={searchParams.get("date") ?? undefined}
+            onClose={() => setAddOpen(false)}
+            onCreated={() => invalidateClanData(qc, clan.id)}
+          >
+            {/* Lối thêm nhanh nằm đầu ngăn kéo, trên phần tự điền. */}
+            <LunarFestivalsQuickAdd
+              clanId={clan.id}
+              existing={events ?? []}
+              onCreated={() => invalidateClanData(qc, clan.id)}
+            />
+            {tree && (
+              <GioHoiSuggestion
                 clanId={clan.id}
+                persons={tree.persons}
                 existing={events ?? []}
                 onCreated={() => invalidateClanData(qc, clan.id)}
               />
-              {tree && (
-                <GioHoiSuggestion
-                  clanId={clan.id}
-                  persons={tree.persons}
-                  existing={events ?? []}
-                  onCreated={() => invalidateClanData(qc, clan.id)}
-                />
-              )}
-              <AddEventForm
-                clanId={clan.id}
-                open={addOpen}
-                initialDate={searchParams.get("date") ?? undefined}
-                onClose={() => setAddOpen(false)}
-                onCreated={() => invalidateClanData(qc, clan.id)}
-              />
-            </>
-          )}
-          {events && events.length > 0 ? (
-            <ul className="divide-y">
-              {events.map((e) => (
-                <CustomEventItem
-                  key={e.id}
-                  event={e}
-                  clanId={clan.id}
-                  canDelete={canEdit}
-                  onOpen={() => setDetailEventId(e.id)}
-                  onDeleted={() => invalidateClanData(qc, clan.id)}
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              {t`Chưa có sự kiện tuỳ chỉnh nào.`}
-            </p>
-          )}
-        </div>
-        {canEdit && <div className="flex justify-end border-t px-4 py-3"><Button size="sm" className="min-h-11 whitespace-nowrap" onClick={() => setAddOpen(true)}><IconPlus className="h-4 w-4" />{t`Thêm sự kiện`}</Button></div>}
-      </details>
-
-      </div>
-      </div>
+            )}
+          </AddEventForm>
+        </>
+      )}
 
       <EventDetailDialog
         open={detailEventId !== null}
         onClose={() => setDetailEventId(null)}
         event={(events ?? []).find((e) => e.id === detailEventId) ?? null}
         clanId={clan.id}
+        onDeleted={canEdit ? () => invalidateClanData(qc, clan.id) : undefined}
       />
 
       {userId && (
@@ -487,104 +413,6 @@ function upcomingGenre(kind: UpcomingEvent["kind"]): CardGenre {
 function upcomingDateText(ev: UpcomingEvent): string {
   const d = new Date(ev.date + "T00:00:00");
   return t`Ngày ${d.getDate()} tháng ${d.getMonth() + 1}`;
-}
-
-// ─── Items ──────────────────────────────────────────────────────────
-
-function CustomEventItem({
-  event,
-  clanId,
-  canDelete,
-  onOpen,
-  onDeleted,
-}: {
-  event: EventRow;
-  clanId: string;
-  canDelete: boolean;
-  onOpen: () => void;
-  onDeleted: () => void;
-}) {
-  const confirm = useConfirm();
-  const toast = useToast();
-  const openKhoeDesigner = useOpenKhoeDesigner();
-  const delM = useMutation({
-    mutationFn: () => deleteEvent(event.id),
-    onSuccess: () => {
-      onDeleted();
-      toast.success(t`Đã xoá sự kiện "${event.title}"`);
-    },
-    onError: (e) =>
-      toast.error(t`Không xoá được`, { description: (e as Error).message }),
-  });
-
-  const when = eventWhenText(event);
-  // Ngày in lên thiệp: gọn + có "hằng năm" nếu lặp.
-  const cardDate = eventWhenText(event, { withYearly: true });
-  // Thiệp sự kiện: thể loại "Sự kiện / Kính mời" (có cả mẫu Kính mời lẫn
-  // mẫu Giỗ/tảo mộ trang nghiêm để người dùng chọn).
-  const cardGenre: CardGenre = "event";
-
-  return (
-    <li className="py-3 first:pt-0 last:pb-0">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <button
-          type="button"
-          onClick={onOpen}
-          className="min-w-0 text-left w-full sm:flex-1 hover:opacity-80"
-        >
-          <p className="font-semibold line-clamp-2 text-base">{event.title}</p>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            {when}
-            {event.is_yearly ? t` • lặp hằng năm` : ""}
-          </p>
-          <RecordDates
-            createdAt={event.created_at}
-            updatedAt={event.updated_at}
-            className="text-xs text-muted-foreground/80 mt-0.5 truncate"
-          />
-        </button>
-        {/* Mobile: nút thành hàng đầy đủ chiều rộng bên dưới (không bóp
-            cột chữ gây rớt dòng). Desktop: nằm bên phải, co theo nội dung. */}
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            size="sm"
-            variant="outline"
-            className="flex-1 sm:flex-none"
-            onClick={() =>
-              openKhoeDesigner(clanId, {
-                initialTitle: event.title,
-                initialExcerpt: event.notes ?? "",
-                dateText: cardDate,
-                defaultGenre: cardGenre,
-              })
-            }
-          >
-            <IconSparkles className="h-4 w-4 mr-1" />
-            {t`Thiệp`}
-          </Button>
-          {canDelete && (
-            <Button
-              size="sm"
-              variant="destructive-outline"
-              className="flex-1 sm:flex-none"
-              disabled={delM.isPending}
-              onClick={async () => {
-                const ok = await confirm({
-                  title: t`Bạn có chắc muốn xoá sự kiện "${event.title}"?`,
-                  confirmLabel: t`Xoá`,
-                  destructive: true,
-                });
-                if (ok) delM.mutate();
-              }}
-            >
-              <IconTrash className="h-4 w-4 mr-1" />
-              {t`Xoá`}
-            </Button>
-          )}
-        </div>
-      </div>
-    </li>
-  );
 }
 
 // ─── Thêm nhanh lễ tiết truyền thống ────────────────────────────────
@@ -678,12 +506,14 @@ function AddEventForm({
   onCreated,
   open,
   onClose,
+  children,
 }: {
   initialDate?: string;
   clanId: string;
   onCreated: () => void;
   open: boolean;
   onClose: () => void;
+  children?: ReactNode;
 }) {
   const toast = useToast();
   const [title, setTitle] = useState("");
@@ -749,6 +579,7 @@ function AddEventForm({
       subtitle={t`Sinh nhật, giỗ, lễ tết hoặc sự kiện riêng của dòng họ.`}
       onClose={onClose}
     >
+      {children && <div className="mb-4 space-y-4 border-b pb-4">{children}</div>}
       <form
         onSubmit={(e) => {
           e.preventDefault();

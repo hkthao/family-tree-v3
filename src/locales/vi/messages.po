@@ -128,10 +128,6 @@ msgstr " (nhuận)"
 msgid " (nữ)"
 msgstr " (nữ)"
 
-#: src/pages/clan/Events.tsx
-msgid " • lặp hằng năm"
-msgstr " • lặp hằng năm"
-
 #: src/components/ClanFormFields.tsx
 msgid " Cần chọn chế độ Công khai ở trên trước."
 msgstr " Cần chọn chế độ Công khai ở trên trước."
@@ -148,7 +144,6 @@ msgstr " ngày {0}"
 
 #: src/components/TodayHubCard.tsx
 #: src/lib/eventWhen.ts
-#: src/pages/clan/GoodDays.tsx
 msgid " nhuận"
 msgstr " nhuận"
 
@@ -1417,13 +1412,13 @@ msgstr "⏳ {0} chờ duyệt"
 msgid "✓ Đã khôi phục"
 msgstr "✓ Đã khôi phục"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "✓ Nên làm"
 msgstr "✓ Nên làm"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "✕ Nên tránh"
 msgstr "✕ Nên tránh"
 
@@ -1457,10 +1452,6 @@ msgstr "1 tuần"
 msgid "1. Bấm nút Chia sẻ của Safari (hình ô vuông có mũi tên đi lên)."
 msgstr "1. Bấm nút Chia sẻ của Safari (hình ô vuông có mũi tên đi lên)."
 
-#: src/components/calendar/GoodDayFinder.tsx
-msgid "1. Bạn muốn xem ngày cho việc gì?"
-msgstr "1. Bạn muốn xem ngày cho việc gì?"
-
 #: src/pages/clan/Import.tsx
 msgid "1. Chọn file Excel / CSV"
 msgstr "1. Chọn file Excel / CSV"
@@ -1489,10 +1480,6 @@ msgstr "2. Chọn “Thêm vào Màn hình chính”."
 #: src/pages/clan/Import.tsx
 msgid "2. Kiểm tra dữ liệu"
 msgstr "2. Kiểm tra dữ liệu"
-
-#: src/components/calendar/GoodDayFinder.tsx
-msgid "2. Trong khoảng thời gian nào?"
-msgstr "2. Trong khoảng thời gian nào?"
 
 #: src/lib/festivals.ts
 msgid "2/9 — ngày nghỉ lễ."
@@ -1653,6 +1640,10 @@ msgstr "Âm"
 msgid "Ấm (kem)"
 msgstr "Ấm (kem)"
 
+#: src/components/calendar/ConvertDay.tsx
+msgid "Âm → Dương"
+msgstr "Âm → Dương"
+
 #: src/components/community/InviteCardDialog.tsx
 msgid "Ấm áp"
 msgstr "Ấm áp"
@@ -1666,7 +1657,6 @@ msgstr "Ấm áp, truyền thống — mặc định"
 #: src/components/EventDetailDialog.tsx
 #: src/components/TodayHubCard.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Âm lịch"
 msgstr "Âm lịch"
 
@@ -1676,10 +1666,6 @@ msgstr "Âm lịch"
 #: src/components/calendar/GoodDayFinder.tsx
 msgid "Âm lịch {0}/{1}{2}"
 msgstr "Âm lịch {0}/{1}{2}"
-
-#: src/components/calendar/ConvertDay.tsx
-msgid "Âm lịch → Dương lịch"
-msgstr "Âm lịch → Dương lịch"
 
 #: src/components/CalendarDateInput.tsx
 msgid "Âm lịch, tháng nhuận"
@@ -2272,6 +2258,10 @@ msgstr "Bấm “Vào phòng” có mũi tên sang phải ở cuối khung để
 msgid "Bấm “Xem chi tiết” để mở hồ sơ người đó. Khung hồ sơ sẽ mở bên cạnh cây."
 msgstr "Bấm “Xem chi tiết” để mở hồ sơ người đó. Khung hồ sơ sẽ mở bên cạnh cây."
 
+#: src/lib/pageGuide.ts
+msgid "Bấm “Xem ngày này trên lịch” để mở ngày đó ở tab Lịch."
+msgstr "Bấm “Xem ngày này trên lịch” để mở ngày đó ở tab Lịch."
+
 #: src/components/tree/CardCapNote.tsx
 msgid "Bấm +N trên thẻ để mở thêm nhánh."
 msgstr "Bấm +N trên thẻ để mở thêm nhánh."
@@ -2580,6 +2570,10 @@ msgstr "Bấm mũi tên để mở nhánh con."
 msgid "Bấm mũi tên nhỏ bên trái tên người có con. Tên các con sẽ hiện bên dưới, lùi vào một chút."
 msgstr "Bấm mũi tên nhỏ bên trái tên người có con. Tên các con sẽ hiện bên dưới, lùi vào một chút."
 
+#: src/lib/pageGuide.ts
+msgid "Bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng."
+msgstr "Bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng."
+
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Bấm nút '+' để dựng phòng trưng bày ảnh đầu tiên."
 msgstr "Bấm nút '+' để dựng phòng trưng bày ảnh đầu tiên."
@@ -2676,10 +2670,6 @@ msgstr "Bấm nút dấu cộng “Gửi góp ý” ở góc dưới bên phải
 msgid "Bấm nút dấu cộng “Tạo thiệp” ở góc dưới bên phải màn hình. Hai lựa chọn sẽ hiện phía trên nút."
 msgstr "Bấm nút dấu cộng “Tạo thiệp” ở góc dưới bên phải màn hình. Hai lựa chọn sẽ hiện phía trên nút."
 
-#: src/lib/pageGuide.ts
-msgid "Bấm nút dấu cộng “Thêm sự kiện” ở góc dưới bên phải khung “Giỗ sắp tới”. Khung viết sự kiện sẽ mở ra."
-msgstr "Bấm nút dấu cộng “Thêm sự kiện” ở góc dưới bên phải khung “Giỗ sắp tới”. Khung viết sự kiện sẽ mở ra."
-
 #: src/lib/pageGuide/general.ts
 msgid "Bấm nút đó để đánh dấu các tin cùng lúc."
 msgstr "Bấm nút đó để đánh dấu các tin cùng lúc."
@@ -2710,10 +2700,6 @@ msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm để chọn
 msgstr "Bấm nút hình các thanh trượt ở mép phải ô tìm để chọn loại thiệp hoặc chọn “Còn hạn”."
 
 #: src/lib/pageGuide.ts
-msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm để mở “Tuỳ chọn hiển thị”. Ở “Chế độ xem”, chọn “Lịch ngày” hoặc “Lịch tháng”, rồi đóng khung."
-msgstr "Bấm nút hình các thanh trượt ở mép phải ô tìm để mở “Tuỳ chọn hiển thị”. Ở “Chế độ xem”, chọn “Lịch ngày” hoặc “Lịch tháng”, rồi đóng khung."
-
-#: src/lib/pageGuide.ts
 #: src/lib/pageGuide.ts
 #: src/lib/pageGuide/general.ts
 msgid "Bấm nút hình các thanh trượt ở mép phải ô tìm."
@@ -2735,10 +2721,6 @@ msgstr "Bấm nút hình hai tờ giấy “Sao chép liên kết” ở cuối 
 #: src/lib/pageGuide.ts
 msgid "Bấm nút hình lịch “Đăng ký lịch Google / Apple (tự cập nhật)” để mở khung đăng ký, hoặc bấm nút mũi tên xuống “Tải file .ics để nhập vào lịch” để lưu tệp về máy."
 msgstr "Bấm nút hình lịch “Đăng ký lịch Google / Apple (tự cập nhật)” để mở khung đăng ký, hoặc bấm nút mũi tên xuống “Tải file .ics để nhập vào lịch” để lưu tệp về máy."
-
-#: src/lib/pageGuide.ts
-msgid "Bấm nút hình lịch “Xem ngày này trên lịch” dưới kết quả để mở tờ lịch của ngày vừa đổi."
-msgstr "Bấm nút hình lịch “Xem ngày này trên lịch” dưới kết quả để mở tờ lịch của ngày vừa đổi."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm nút hình ô vuông nhỏ “Đổi chi / quản lý chi” hoặc nút hình ghim “Đặt nơi ở”. Khung vừa mở cho bạn chọn chi hoặc nhập nơi ở cho những người đã chọn."
@@ -2771,6 +2753,10 @@ msgstr "Bấm nút hình thanh trượt ở mép phải ô tìm. Trong phần �
 #: src/lib/pageGuide/platform.ts
 msgid "Bấm nút mũi tên vòng “Làm mới” ở hàng đầu bảng số liệu."
 msgstr "Bấm nút mũi tên vòng “Làm mới” ở hàng đầu bảng số liệu."
+
+#: src/lib/pageGuide.ts
+msgid "Bấm nút nổi “Thêm sự kiện” ở góc dưới bên phải màn hình. Khung viết sự kiện sẽ mở ra."
+msgstr "Bấm nút nổi “Thêm sự kiện” ở góc dưới bên phải màn hình. Khung viết sự kiện sẽ mở ra."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm nút nổi hình dấu cộng “Thêm” ở góc dưới bên phải màn hình."
@@ -2937,8 +2923,8 @@ msgid "Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu {unit}
 msgstr "Bấm vào một tỉnh trên bản đồ để xem có bao nhiêu {unit} ở đó."
 
 #: src/lib/pageGuide.ts
-msgid "Bấm vào ô ngày cần xem rồi đọc chi tiết bên dưới."
-msgstr "Bấm vào ô ngày cần xem rồi đọc chi tiết bên dưới."
+msgid "Bấm vào ô ngày cần xem. Sự kiện của ngày đó hiện ở khung bên cạnh lịch, hoặc bên dưới lịch trên điện thoại."
+msgstr "Bấm vào ô ngày cần xem. Sự kiện của ngày đó hiện ở khung bên cạnh lịch, hoặc bên dưới lịch trên điện thoại."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm vào ô ngày trên lịch để mở khung sự kiện của ngày đó."
@@ -2955,10 +2941,6 @@ msgstr "Bấm vào thẻ tên trên cây. Trong khung vừa mở, chọn “Xem 
 #: src/components/tree/CardCapNote.tsx
 msgid "Bấm vào thẻ, chọn mở thêm nhánh."
 msgstr "Bấm vào thẻ, chọn mở thêm nhánh."
-
-#: src/lib/pageGuide.ts
-msgid "Bấm vào việc cần xem rồi chọn khoảng thời gian bên dưới. Danh sách ngày phù hợp sẽ hiện ở cuối khung."
-msgstr "Bấm vào việc cần xem rồi chọn khoảng thời gian bên dưới. Danh sách ngày phù hợp sẽ hiện ở cuối khung."
 
 #: src/components/ClanPostCard.tsx
 #: src/features/community-tree/PersonComments.tsx
@@ -3300,7 +3282,7 @@ msgid "Bạn có chắc muốn xoá phòng \"{0}\"?"
 msgstr "Bạn có chắc muốn xoá phòng \"{0}\"?"
 
 #. placeholder {0}: event.title
-#: src/pages/clan/Events.tsx
+#: src/components/EventDetailDialog.tsx
 msgid "Bạn có chắc muốn xoá sự kiện \"{0}\"?"
 msgstr "Bạn có chắc muốn xoá sự kiện \"{0}\"?"
 
@@ -3449,6 +3431,10 @@ msgstr "Bạn muốn nói gì?"
 #: src/features/community-tree/onboarding.ts
 msgid "Bạn muốn tìm ai?"
 msgstr "Bạn muốn tìm ai?"
+
+#: src/components/calendar/GoodDayFinder.tsx
+msgid "Bạn muốn xem ngày cho việc gì?"
+msgstr "Bạn muốn xem ngày cho việc gì?"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
@@ -4582,9 +4568,9 @@ msgstr "Cập nhật token"
 msgid "Cấp quyền gia phả"
 msgstr "Cấp quyền gia phả"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "cát tinh"
 msgstr "cát tinh"
 
@@ -5421,6 +5407,10 @@ msgstr "Chiến thắng Điện Biên Phủ (1954)"
 msgid "Chiến trận"
 msgstr "Chiến trận"
 
+#: src/components/calendar/ConvertDay.tsx
+msgid "Chiều đổi ngày"
+msgstr "Chiều đổi ngày"
+
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
 msgid "Chỉnh ảnh"
@@ -5615,10 +5605,6 @@ msgid "Chọn “Danh sách” hoặc “Thẻ”. Nếu chỉ muốn xem một 
 msgstr "Chọn “Danh sách” hoặc “Thẻ”. Nếu chỉ muốn xem một chi hay một đời, bấm ô “Tất cả chi” hoặc “Tất cả đời” rồi chọn dòng cần xem."
 
 #: src/lib/pageGuide.ts
-msgid "Chọn “Đổi ngày” trong “Chế độ xem”, rồi đóng khung."
-msgstr "Chọn “Đổi ngày” trong “Chế độ xem”, rồi đóng khung."
-
-#: src/lib/pageGuide.ts
 msgid "Chọn “Quạt tổ tiên” hoặc “Quạt con cháu”, rồi chọn dòng “Số đời” theo ý bạn. Mỗi vòng của quạt là một đời."
 msgstr "Chọn “Quạt tổ tiên” hoặc “Quạt con cháu”, rồi chọn dòng “Số đời” theo ý bạn. Mỗi vòng của quạt là một đời."
 
@@ -5791,6 +5777,10 @@ msgstr "Chọn khổ ảnh trong ô “Khổ ảnh”. Bấm hoặc chạm vào 
 msgid "Chọn khổ giấy"
 msgstr "Chọn khổ giấy"
 
+#: src/lib/pageGuide.ts
+msgid "Chọn khoảng thời gian rồi bấm “Xem kết quả”."
+msgstr "Chọn khoảng thời gian rồi bấm “Xem kết quả”."
+
 #: src/components/cards/CardSteps.tsx
 msgid "Chọn kiểu"
 msgstr "Chọn kiểu"
@@ -5823,10 +5813,6 @@ msgstr "Chọn loại bài"
 #: src/lib/pageGuide.ts
 msgid "Chọn loại thiệp bạn muốn làm."
 msgstr "Chọn loại thiệp bạn muốn làm."
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Chọn loại thông tin hiện ở chi tiết ngày."
-msgstr "Chọn loại thông tin hiện ở chi tiết ngày."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "Chọn loại, đích và thời hạn"
@@ -6165,6 +6151,10 @@ msgstr "Chọn vị trí của bạn trên cây và có ảnh avatar để dùng
 msgid "Chọn vị trí của tôi trên cây →"
 msgstr "Chọn vị trí của tôi trên cây →"
 
+#: src/components/calendar/GoodDayFinder.tsx
+msgid "Chọn việc"
+msgstr "Chọn việc"
+
 #: src/features/community-tree/CommunityOnboardingPage.tsx
 msgid "Chọn việc bạn muốn làm để bắt đầu."
 msgstr "Chọn việc bạn muốn làm để bắt đầu."
@@ -6172,10 +6162,6 @@ msgstr "Chọn việc bạn muốn làm để bắt đầu."
 #: src/components/Tree3DView.tsx
 msgid "chọn việc muốn làm"
 msgstr "chọn việc muốn làm"
-
-#: src/components/calendar/GoodDayFinder.tsx
-msgid "Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp."
-msgstr "Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp."
 
 #: src/components/OtherParentPicker.tsx
 #: src/components/OtherParentPicker.tsx
@@ -6588,10 +6574,6 @@ msgstr "Chưa có phòng ký ức"
 #: src/pages/site/SiteEvents.tsx
 msgid "Chưa có sự kiện hoặc ngày giỗ nào."
 msgstr "Chưa có sự kiện hoặc ngày giỗ nào."
-
-#: src/pages/clan/Events.tsx
-msgid "Chưa có sự kiện tuỳ chỉnh nào."
-msgstr "Chưa có sự kiện tuỳ chỉnh nào."
 
 #: src/pages/admin/Users.tsx
 msgid "Chưa có tài khoản nào"
@@ -8862,8 +8844,8 @@ msgstr "Đã xoá mốc"
 msgid "Đã xoá phòng"
 msgstr "Đã xoá phòng"
 
-#. placeholder {0}: event.title
-#: src/pages/clan/Events.tsx
+#. placeholder {0}: target.title
+#: src/components/EventDetailDialog.tsx
 msgid "Đã xoá sự kiện \"{0}\""
 msgstr "Đã xoá sự kiện \"{0}\""
 
@@ -9604,6 +9586,7 @@ msgstr "đang tải…"
 #: src/components/auth/AuthEntering.tsx
 #: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
+#: src/components/calendar/UpcomingMemorialsCard.tsx
 #: src/components/CalendarFeedPanel.tsx
 #: src/components/ClanApiTokensTab.tsx
 #: src/components/ClanListSkeleton.tsx
@@ -9667,7 +9650,6 @@ msgstr "đang tải…"
 #: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/EditPerson.tsx
-#: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/Heritage.tsx
@@ -10248,8 +10230,8 @@ msgid "Đen"
 msgstr "Đen"
 
 #: src/components/calendar/GoodDayFinder.tsx
-msgid "đến"
-msgstr "đến"
+msgid "Đến"
+msgstr "Đến"
 
 #: src/components/HistoricalPersonSections.tsx
 #: src/lib/queries/personFacts.ts
@@ -10946,13 +10928,10 @@ msgstr "Đổi mật khẩu"
 msgid "Đổi Mới (1986), kinh tế khởi sắc"
 msgstr "Đổi Mới (1986), kinh tế khởi sắc"
 
-#: src/components/calendar/GoodDayFinder.tsx
+#: src/components/calendar/ConvertDay.tsx
+#: src/lib/pageGuide.ts
 msgid "Đổi ngày âm dương"
 msgstr "Đổi ngày âm dương"
-
-#: src/lib/pageGuide.ts
-msgid "Đổi ngày âm và ngày dương"
-msgstr "Đổi ngày âm và ngày dương"
 
 #: src/pages/clan/LadderHelp.tsx
 msgid "đổi người đang chọn"
@@ -11654,6 +11633,10 @@ msgstr "Đụng vào vài lần rồi thôi — và đụng nhầm thì hỏng t
 msgid "Dương"
 msgstr "Dương"
 
+#: src/components/calendar/ConvertDay.tsx
+msgid "Dương → Âm"
+msgstr "Dương → Âm"
+
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/pages/clan/TreeCanvas.tsx
 msgid "Đường cong"
@@ -11676,10 +11659,6 @@ msgstr "Đường đi quan hệ"
 #: src/pages/clan/Events.tsx
 msgid "Dương lịch"
 msgstr "Dương lịch"
-
-#: src/components/calendar/ConvertDay.tsx
-msgid "Dương lịch → Âm lịch"
-msgstr "Dương lịch → Âm lịch"
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Đường link"
@@ -12251,7 +12230,7 @@ msgstr "Giỗ của {0} vào ngày nào?"
 msgid "Giờ hắc đạo"
 msgstr "Giờ hắc đạo"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Giờ hắc đạo (tránh)"
 msgstr "Giờ hắc đạo (tránh)"
 
@@ -12260,7 +12239,7 @@ msgstr "Giờ hắc đạo (tránh)"
 msgid "Giờ hoàng đạo"
 msgstr "Giờ hoàng đạo"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Giờ hoàng đạo (tốt)"
 msgstr "Giờ hoàng đạo (tốt)"
 
@@ -12278,7 +12257,7 @@ msgstr "Giỗ hội theo ngày giỗ Thuỷ tổ ({0}/{1} âm lịch)"
 msgid "Giỗ hội và tảo mộ tháng Chạp"
 msgstr "Giỗ hội và tảo mộ tháng Chạp"
 
-#: src/pages/clan/Events.tsx
+#: src/components/calendar/UpcomingMemorialsCard.tsx
 msgid "Giỗ sắp tới"
 msgstr "Giỗ sắp tới"
 
@@ -13945,14 +13924,6 @@ msgid "Họp họ, giỗ Tổ"
 msgstr "Họp họ, giỗ Tổ"
 
 #: src/pages/clan/Events.tsx
-msgid "Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch."
-msgstr "Họp họ, ngày kỷ niệm dòng họ — thêm theo dương lịch hoặc âm lịch."
-
-#: src/pages/clan/Events.tsx
-msgid "Họp họ, ngày kỷ niệm dòng họ."
-msgstr "Họp họ, ngày kỷ niệm dòng họ."
-
-#: src/pages/clan/Events.tsx
 msgid "Họp họ, tảo mộ, chạp họ, kỷ niệm…"
 msgstr "Họp họ, tảo mộ, chạp họ, kỷ niệm…"
 
@@ -13960,7 +13931,7 @@ msgstr "Họp họ, tảo mộ, chạp họ, kỷ niệm…"
 msgid "https://photos.google.com/… hoặc link Google Drive"
 msgstr "https://photos.google.com/… hoặc link Google Drive"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "hung tinh"
 msgstr "hung tinh"
 
@@ -14376,6 +14347,7 @@ msgstr "Kết nối Facebook"
 msgid "Kết nối ngày {0}"
 msgstr "Kết nối ngày {0}"
 
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/pages/clan/KinshipTab.tsx
 msgid "Kết quả"
 msgstr "Kết quả"
@@ -14482,10 +14454,6 @@ msgstr "Khi đã có kết quả, bấm nút mũi tên xuống “Xuất PDF” 
 #: src/lib/pageGuide/clan.ts
 msgid "Khi đang xem “Của dòng họ”, bấm dấu cộng “Thêm di sản” ở góc dưới bên phải để mở khung viết di sản."
 msgstr "Khi đang xem “Của dòng họ”, bấm dấu cộng “Thêm di sản” ở góc dưới bên phải để mở khung viết di sản."
-
-#: src/lib/pageGuide.ts
-msgid "Khi đang xem “Lịch ngày” hoặc “Lịch tháng”, cuộn xuống “Tìm ngày đẹp cho việc lớn”."
-msgstr "Khi đang xem “Lịch ngày” hoặc “Lịch tháng”, cuộn xuống “Tìm ngày đẹp cho việc lớn”."
 
 #: src/components/PageGuide.tsx
 msgid "Khi đọc xong, bạn bấm dấu X ở góc trên bên phải khung “Hướng dẫn” để quay lại trang. Trên máy tính, bạn cũng có thể bấm phím Esc."
@@ -14894,7 +14862,7 @@ msgstr "Không có mục nào khớp \"{menuQuery}\"."
 msgid "Không có mục nào khớp."
 msgstr "Không có mục nào khớp."
 
-#: src/pages/clan/Events.tsx
+#: src/components/calendar/UpcomingMemorialsCard.tsx
 msgid "Không có ngày giỗ trong 30 ngày tới."
 msgstr "Không có ngày giỗ trong 30 ngày tới."
 
@@ -15722,6 +15690,7 @@ msgstr "Không xem trước được ảnh này nên chưa căn được, đã d
 
 #: src/components/BranchesSection.tsx
 #: src/components/community/MemoryFaces.tsx
+#: src/components/EventDetailDialog.tsx
 #: src/components/HeritagePhotosSection.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/pages/Account.tsx
@@ -15736,7 +15705,6 @@ msgstr "Không xem trước được ảnh này nên chưa căn được, đã d
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
-#: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx
@@ -16136,7 +16104,7 @@ msgstr "Lập Văn Miếu (1070), Quốc Tử Giám (1076)"
 msgid "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 msgstr "Lấy ảnh từ danh sách thành viên (chỉ người có ảnh)."
 
-#. placeholder {0}: import { CheckControl } from "@/components/ui/check-control"; import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered, 20); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell guide="admin-podcast" icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="w-full" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <CheckControl type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-0.5" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
+#. placeholder {0}: import { CheckControl } from "@/components/ui/check-control"; import { PodcastThumb } from "@/components/PodcastThumb"; import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"; import { useMemo, useState } from "react"; import { Chip } from "@/components/Chip"; import { CollapsibleFilters } from "@/components/CollapsibleFilters"; import { EmptyState } from "@/components/EmptyState"; import { IconTile } from "@/components/IconTile"; import { IconBellOff, IconCalendar, IconCheck, IconClock, IconMicrophone, IconPencil, IconRefresh, IconSearch, IconTag, } from "@/components/icons"; import { Pagination } from "@/components/Pagination"; import { SearchInput } from "@/components/SearchInput"; import { SidePanel } from "@/components/SidePanel"; import { useToast } from "@/components/Toast"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset"; import { Select } from "@/components/ui/select"; import { ViewEditActions } from "@/components/ui/view-edit-actions"; import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, } from "@/hooks/useClientPaging"; import { unaccent } from "@/lib/unaccent"; import { formatDateOnly, formatRelative } from "@/lib/formatDate"; import { checkFacebookConnection, connectFacebookPage, formatDuration, getFbCredentialStatus, getPodcastSyncStatus, listAllPodcastEpisodes, syncPodcastNow, updatePodcastEpisode, type PodcastEpisode, } from "@/lib/queries/podcast"; import { AdminShell } from "@/pages/admin/AdminShell"; import { t } from "@lingui/core/macro"; import { Trans } from "@lingui/react/macro"; /** * Quản trị Podcast: xem các tập đã kéo về, ẩn tập không phù hợp, sửa tiêu * đề, và bấm đồng bộ tay khi không muốn chờ cron. * * Phần quan trọng nhất lại là dòng nhỏ nhất: MỐC ĐỒNG BỘ GẦN NHẤT. Token * Facebook chết là chuyện sẽ xảy ra (đổi mật khẩu, gỡ app, Meta đổi luật) * — và nó chết âm thầm: app vẫn chạy, chỉ là không bao giờ có tập mới. * Không hiện mốc này thì vài tháng sau mới có người để ý. */ /** Quá số ngày này không đồng bộ được thì coi như hỏng, không phải "chưa tới giờ". */ const STALE_DAYS = 3; export default function PodcastPage() { const qc = useQueryClient(); const toast = useToast(); const episodesQ = useQuery({ queryKey: ["podcast-admin-episodes"], queryFn: () => listAllPodcastEpisodes(), }); const statusQ = useQuery({ queryKey: ["podcast-sync-status"], queryFn: () => getPodcastSyncStatus(), }); const syncM = useMutation({ mutationFn: () => syncPodcastNow(), onSuccess: (r) => { toast.success( t`Đã đồng bộ: ${r.inserted} tập mới, ${r.updated} tập cập nhật`, ); qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-sync-status"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); }, onError: (e) => toast.error(t`Đồng bộ hỏng`, { description: (e as Error).message }), }); const [search, setSearch] = useState(""); const [visibility, setVisibility] = useState<"" | "visible" | "hidden">(""); const [panel, setPanel] = useState<EpisodePanel>(null); const episodes = episodesQ.data ?? []; const filtered = useMemo(() => { const needle = unaccent(search.trim()); return episodes.filter( (ep) => (visibility === "" || (visibility === "visible") === ep.is_visible) && (!needle || unaccent(ep.title).includes(needle)), ); }, [episodes, search, visibility]); const paging = useClientPaging(filtered); const status = statusQ.data; const lastSync = status?.lastSyncAt ? new Date(status.lastSyncAt) : null; const staleDays = lastSync ? (Date.now() - lastSync.getTime()) / 86_400_000 : Infinity; return ( <AdminShell guide="admin-podcast" icon={<IconMicrophone className="h-7 w-7" />} title="Podcast" description={t`Các tập kéo về từ Trang Facebook. Ẩn tập không phù hợp, sửa tiêu đề, đồng bộ lại.`} > <div className="space-y-4"> <CollapsibleFilters activeCount={visibility ? 1 : 0} onReset={() => { setVisibility(""); paging.patchAndResetPage({}); }} title={t`Tuỳ chọn`} search={(toggle) => ( <SearchInput label={t`Tìm tập`} value={search} onChange={(e) => { setSearch(e.target.value); paging.patchAndResetPage({}); }} placeholder={t`Tìm theo tiêu đề tập…`} rightSlot={toggle} /> )} > <div className="flex flex-col gap-3"> <Select value={visibility} onChange={(e) => { setVisibility(e.target.value as "" | "visible" | "hidden"); paging.patchAndResetPage({}); }} aria-label={t`Lọc theo hiển thị`} icon={<IconTag />} className="w-full" > <option value="">{t`Cả hiện và ẩn`}</option> <option value="visible">{t`Đang hiện`}</option> <option value="hidden">{t`Đang ẩn`}</option> </Select> <FacebookConnection /> <section className="overflow-hidden rounded-xl border bg-card shadow-sm"> <div className="p-3 text-sm"> <p className="font-medium"> {lastSync ? t`Đồng bộ gần nhất: ${formatRelative(status!.lastSyncAt!) ?? "?"}` : t`Chưa đồng bộ lần nào`} </p> {lastSync && ( <p className="text-xs text-muted-foreground"> {lastSync.toLocaleString("vi-VN")} </p> )} </div> {/* Hành động của cả thẻ nằm ở chân thẻ — docs/design-language.md. */} <div className="flex justify-end gap-2 border-t p-3"> <Button size="sm" type="button" onClick={() => syncM.mutate()} disabled={syncM.isPending} > <IconRefresh className={`mr-1.5 h-4 w-4 ${syncM.isPending ? "animate-spin" : ""}`} /> {syncM.isPending ? t`Đang đồng bộ…` : t`Đồng bộ ngay`} </Button> </div> </section> </div> </CollapsibleFilters> {status?.lastError && ( <Alert variant="destructive"> <AlertDescription> {t`Lần đồng bộ gần nhất báo lỗi: ${status.lastError}`} </AlertDescription> </Alert> )} {!status?.lastError && staleDays > STALE_DAYS && ( <Alert variant="destructive"> <AlertDescription> {lastSync ? t`Đã ${Math.floor(staleDays)} ngày không đồng bộ được tập nào. Token Facebook có thể đã hết hạn — kiểm tra biến FB_PAGE_TOKEN.` : t`Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron.`} </AlertDescription> </Alert> )} {episodesQ.isLoading && ( <div className="rounded-xl border bg-card p-4 shadow-sm"> <p className="text-muted-foreground">{t`Đang tải…`}</p> </div> )} {!episodesQ.isLoading && filtered.length === 0 && ( <EmptyState icon={<IconSearch className="h-10 w-10" />} title={ episodes.length === 0 ? t`Chưa có tập nào trong kho` : t`Không có tập nào khớp` } description={ episodes.length === 0 ? t`Mở Tuỳ chọn trong ô tìm rồi bấm "Đồng bộ ngay" để kéo về.` : t`Thử bỏ bớt bộ lọc hoặc từ khoá.` } /> )} {filtered.length > 0 && ( <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm"> {paging.paged.map((ep) => ( <EpisodeRowItem key={ep.id} episode={ep} onOpen={() => setPanel({ mode: "view", episode: ep })} /> ))} </ul> )} {filtered.length > 0 && ( <Pagination page={paging.page} totalPages={paging.totalPages} total={paging.total} pageSize={paging.pageSize} unit={t`tập`} onPageChange={paging.setPage} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} onPageSizeChange={paging.setPageSize} /> )} <SidePanel open={panel !== null} title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`} subtitle={panel?.episode.title} onClose={() => setPanel(null)} guard={panel?.mode === "edit"} > {panel && ( <EpisodeForm key={`${panel.mode}-${panel.episode.id}`} episode={panel.episode} readOnly={panel.mode === "view"} onEdit={() => setPanel({ mode: "edit", episode: panel.episode })} onCancel={() => setPanel( panel.mode === "edit" ? { mode: "view", episode: panel.episode } : null, ) } onSaved={() => setPanel(null)} /> )} </SidePanel> </div> </AdminShell> ); } /** Trạng thái ngăn kéo: xem (chỉ đọc) hoặc sửa một tập. */ type EpisodePanel = { mode: "view" | "edit"; episode: PodcastEpisode } | null; function EpisodeRowItem({ episode, onOpen, }: { episode: PodcastEpisode; onOpen: () => void; }) { const duration = formatDuration(episode.duration_seconds); return ( <li className={episode.is_visible ? "" : "bg-muted/30"}> <button type="button" onClick={onOpen} className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft" > {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */} <PodcastThumb src={episode.thumbnail_url} className="min-h-14 w-14 shrink-0 self-stretch rounded-lg border object-cover" fallback={<IconTile icon={IconMicrophone} tone="violet" />} /> <div className="min-w-0 flex-1"> <p className="line-clamp-2 font-medium leading-snug"> {episode.title} </p> <p className="mt-0.5 text-xs text-muted-foreground/80"> {[formatDateOnly(episode.published_at), duration] .filter(Boolean) .join(" · ")} </p> <div className="mt-2 flex flex-wrap justify-end gap-1.5"> {episode.title_edited && ( <Chip tone="warning" icon={<IconPencil />}> {t`Tiêu đề đã sửa tay`} </Chip> )} <Chip tone={episode.is_visible ? "success" : "neutral"} icon={episode.is_visible ? <IconCheck /> : <IconBellOff />} > {episode.is_visible ? t`Đang hiện` : t`Đang ẩn`} </Chip> </div> </div> </button> </li> ); } function EpisodeForm({ episode, readOnly, onEdit, onCancel, onSaved, }: { episode: PodcastEpisode; readOnly: boolean; onEdit: () => void; onCancel: () => void; onSaved: () => void; }) { const qc = useQueryClient(); const toast = useToast(); const [title, setTitle] = useState(episode.title); const [visible, setVisible] = useState(episode.is_visible); const changed = title.trim() !== episode.title || visible !== episode.is_visible; const saveM = useMutation({ mutationFn: () => updatePodcastEpisode(episode.id, { ...(title.trim() !== episode.title ? { title: title.trim() } : {}), ...(visible !== episode.is_visible ? { is_visible: visible } : {}), }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["podcast-admin-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-episodes"] }); qc.invalidateQueries({ queryKey: ["podcast-latest"] }); toast.success(t`Đã cập nhật tập`); onSaved(); }, onError: (e) => toast.error(t`Không lưu được`, { description: (e as Error).message }), }); return ( <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (changed && title.trim()) saveM.mutate(); }} > <ReadOnlyFieldset readOnly={readOnly}> <div className="space-y-1.5"> <Label htmlFor="ep-title" required> {t`Tiêu đề tập`} </Label> <Input id="ep-title" icon={<IconMicrophone />} value={title} onChange={(e) => setTitle(e.target.value)} /> </div> <div className="grid grid-cols-2 gap-3"> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-date">{t`Ngày đăng`}</Label> <Input id="ep-date" icon={<IconCalendar />} value={formatDateOnly(episode.published_at) ?? ""} readOnly /> </div> <div className="min-w-0 space-y-1.5"> <Label htmlFor="ep-dur">{t`Thời lượng`}</Label> <Input id="ep-dur" icon={<IconClock />} value={formatDuration(episode.duration_seconds) ?? ""} readOnly /> </div> </div> <label className="flex items-start gap-3"> <CheckControl type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="mt-0.5" /> <span> <span className="font-medium">{t`Hiện trên trang Podcast`}</span> <span className="block text-sm text-muted-foreground"> {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} </span> </span> </label> </ReadOnlyFieldset> <a href={episode.permalink_url} target="_blank" rel="noreferrer" className="inline-block text-sm text-primary hover:underline" > {t`Mở trên Facebook →`} </a> <ViewEditActions readOnly={readOnly} onEdit={onEdit} onCancel={onCancel} saving={saveM.isPending} canSave={changed && !!title.trim()} /> </form> ); } /** * Kết nối Facebook. * * Admin dán App ID + App Secret + token ngắn lấy từ Graph API Explorer; * máy chủ đổi sang token dài rồi lưu ở dạng mã hoá. Token KHÔNG bao giờ * quay ngược ra trình duyệt, và App Secret không được lưu lại ở đâu — nó * chỉ cần cho đúng lần đổi đó. * * Vì sao cho cắm trong app thay vì để env: đổi token là việc sẽ phải làm * lại nhiều lần (đổi mật khẩu Facebook là token chết), mà mỗi lần lại * phải ssh vào máy chủ thì sớm muộn cũng có lần không ai làm. */ function FacebookConnection() { const qc = useQueryClient(); const toast = useToast(); const [appId, setAppId] = useState(""); const [appSecret, setAppSecret] = useState(""); const [userToken, setUserToken] = useState(""); const [pages, setPages] = useState<{ id: string; name: string }[]>([]); const [open, setOpen] = useState(false); const statusQ = useQuery({ queryKey: ["fb-credential-status"], queryFn: () => getFbCredentialStatus(), }); const active = statusQ.data?.find((c) => c.is_active); const connectM = useMutation({ mutationFn: (pageId?: string) => connectFacebookPage({ appId, appSecret, userToken, pageId }), onSuccess: (r) => { if (r.needPage) { setPages(r.pages ?? []); toast.success( t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`, ); return; } toast.success(t`Đã nối Trang ${r.pageName ?? ""}`); // Xoá khỏi bộ nhớ trình duyệt ngay khi xong việc. setAppSecret(""); setUserToken(""); setPages([]); setOpen(false); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => toast.error(t`Không nối được`, { description: (e as Error).message }), }); const checkM = useMutation({ mutationFn: () => checkFacebookConnection(), onSuccess: (r) => { toast.success(t`Token còn tốt — Trang ${r.pageName}`); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, onError: (e) => { toast.error(t`Token không dùng được`, { description: (e as Error).message, }); qc.invalidateQueries({ queryKey: ["fb-credential-status"] }); }, }); return ( <section className="space-y-3 rounded-xl border bg-card shadow-sm p-3"> <div className="flex flex-wrap items-start justify-between gap-3"> <div className="min-w-0 text-sm"> <p className="font-medium">{t`Kết nối Facebook`}</p> {active ? ( <> <p className="text-muted-foreground"> Trang{" "} <span className="text-foreground">{active.page_name}</span> · token {active.hint} ·{" "} {active.token_expires_at ? t`hết hạn ${formatDateOnly(active.token_expires_at) ?? "?"}` : t`không hết hạn`} </p> {active.last_check_at && ( <p className="text-xs text-muted-foreground"> Kiểm tra gần nhất: {formatRelative(active.last_check_at)} —{" "} {active.last_check_ok ? t`tốt` : t`hỏng (${active.last_check_error ?? "?"})`} </p> )} </> ) : ( <p className="text-muted-foreground"> {t`Chưa nối Trang nào. Đồng bộ sẽ không chạy cho tới khi nối.`} </p> )} </div> </div> {active && !active.last_check_ok && active.last_check_error && ( <Alert variant="destructive"> <AlertDescription>{active.last_check_error}</AlertDescription> </Alert> )} {open && ( <div className="space-y-3 border-t pt-3"> <p className="text-xs text-muted-foreground"> <Trans> Lấy ở <span className="font-mono">developers.facebook.com</span>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh {t`ở Graph API Explorer với quyền`}{" "} <span className="font-mono">pages_show_list</span>,{" "} <span className="font-mono">pages_read_engagement</span>,{" "} <span className="font-mono">pages_read_user_content</span>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn. </Trans> </p> <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"> <label className="block space-y-1"> <span className="text-sm font-medium">App ID</span> <Input value={appId} onChange={(e) => setAppId(e.target.value)} placeholder="1671135124582219" /> </label> <label className="block space-y-1"> <span className="text-sm font-medium">App Secret</span> <Input type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`không được lưu lại`} /> </label> </div> <label className="block space-y-1"> <span className="text-sm font-medium">{t`Token người dùng`}</span> <Input type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder="EAA…" /> </label> {pages.length > 0 && ( <div className="space-y-2"> <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p> <ul className="space-y-1"> {pages.map((pg) => ( <li key={pg.id}> <Button size="sm" variant="outline" className="w-full justify-start" onClick={() => connectM.mutate(pg.id)} disabled={connectM.isPending} > {pg.name} </Button> </li> ))} </ul> </div> )} {pages.length === 0 && ( <Button size="sm" onClick={() => connectM.mutate(undefined)} disabled={ connectM.isPending || !appId || !appSecret || !userToken } > {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`} </Button> )} </div> )} <div className="flex flex-wrap justify-end gap-2 border-t pt-3"> {active && ( <Button size="sm" variant="outline" onClick={() => checkM.mutate()} disabled={checkM.isPending} > {checkM.isPending ? t`Đang kiểm tra…` : t`Kiểm tra token`} </Button> )} <Button size="sm" variant={active ? "outline" : "default"} onClick={() => setOpen((v) => !v)} > {open ? t`Đóng` : active ? t`Cập nhật token` : t`Nối Trang`} </Button> </div> </section> ); } 
 #: src/pages/admin/PodcastPage.tsx
 msgid "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
 msgstr "Lấy ở <0>developers.facebook.com</0>: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh{0} <1>pages_show_list</1>, <2>pages_read_engagement</2>, <3>pages_read_user_content</3>. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn."
@@ -16193,11 +16161,10 @@ msgstr "Lễ Tết theo mùa"
 
 #: src/components/EventsCalendar.tsx
 #: src/components/UpcomingEventRow.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Lễ, tết"
 msgstr "Lễ, tết"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Lễ, tết ngày này"
 msgstr "Lễ, tết ngày này"
 
@@ -17655,10 +17622,6 @@ msgstr "Mở khung đề nghị nối hai họ"
 msgid "Mở lại"
 msgstr "Mở lại"
 
-#: src/lib/pageGuide.ts
-msgid "Mở lại khung bằng nút hình các thanh trượt ở mép phải ô tìm."
-msgstr "Mở lại khung bằng nút hình các thanh trượt ở mép phải ô tìm."
-
 #: src/pages/clan/Memories.tsx
 msgid "Mở lại nhận đóng góp"
 msgstr "Mở lại nhận đóng góp"
@@ -18437,6 +18400,10 @@ msgid "Muốn tìm bài về phong tục, bấm nút hình thanh trượt ở m�
 msgstr "Muốn tìm bài về phong tục, bấm nút hình thanh trượt ở mép phải ô tìm."
 
 #: src/lib/pageGuide.ts
+msgid "Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp ở đầu mục."
+msgstr "Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp ở đầu mục."
+
+#: src/lib/pageGuide.ts
 msgid "Muốn tra chiều ngược lại, bấm “Đổi chỗ”, nút có hai mũi tên dưới hai ô. Muốn bỏ cả hai tên và bắt đầu lại, bấm “Chọn lại” có dấu X cạnh đó."
 msgstr "Muốn tra chiều ngược lại, bấm “Đổi chỗ”, nút có hai mũi tên dưới hai ô. Muốn bỏ cả hai tên và bắt đầu lại, bấm “Chọn lại” có dấu X cạnh đó."
 
@@ -18532,9 +18499,9 @@ msgstr "năm {0}"
 #. placeholder {0}: info.canChi.year
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DaySheet.tsx
 #: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/site/SiteHeritage.tsx
 #: src/pages/site/SiteHeritageOthers.tsx
 msgid "Năm {0}"
@@ -18879,9 +18846,11 @@ msgid "Ngày (tuỳ chọn)"
 msgstr "Ngày (tuỳ chọn)"
 
 #. placeholder {0}: formatDmy(iso)
+#. placeholder {0}: i + 1
 #. placeholder {0}: info.canChi.day
+#: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Ngày {0}"
 msgstr "Ngày {0}"
@@ -18919,10 +18888,6 @@ msgstr "Ngày {0} tháng {1}{2} ({lunarLabel})"
 msgid "Ngày {0}{1}"
 msgstr "Ngày {0}{1}"
 
-#: src/components/calendar/ConvertDay.tsx
-msgid "Ngày {d}"
-msgstr "Ngày {d}"
-
 #: src/lib/quiz/generate.ts
 msgid "Ngày {d} tháng {m} âm lịch"
 msgstr "Ngày {d} tháng {m} âm lịch"
@@ -18931,6 +18896,7 @@ msgstr "Ngày {d} tháng {m} âm lịch"
 msgid "Ngày & giờ hoàng đạo"
 msgstr "Ngày & giờ hoàng đạo"
 
+#: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/ConvertDay.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -18987,6 +18953,10 @@ msgstr "Ngày diễn ra"
 msgid "Ngày diễn ra (tuỳ chọn)"
 msgstr "Ngày diễn ra (tuỳ chọn)"
 
+#: src/components/calendar/ConvertDay.tsx
+msgid "Ngày dương"
+msgstr "Ngày dương"
+
 #: src/pages/clan/Events.tsx
 msgid "Ngày dương lịch"
 msgstr "Ngày dương lịch"
@@ -19002,7 +18972,6 @@ msgstr "Ngày Giải phóng miền Nam"
 #: src/components/SubscriptionSettings.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
 msgid "Ngày giỗ"
@@ -19127,8 +19096,8 @@ msgstr "Ngày tháng, nơi chốn của người còn sống không hiển thị
 msgid "Ngày tốt"
 msgstr "Ngày tốt"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Ngày tốt (Hoàng đạo)"
 msgstr "Ngày tốt (Hoàng đạo)"
 
@@ -19145,8 +19114,8 @@ msgstr "Ngày tốt tính theo lịch cổ truyền (12 trực chỉ việc nên
 msgid "Ngày trước"
 msgstr "Ngày trước"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Ngày xấu (Hắc đạo)"
 msgstr "Ngày xấu (Hắc đạo)"
 
@@ -19192,8 +19161,8 @@ msgstr "Nghe thử trước khi lưu ({0}):"
 msgid "Nghỉ hưu"
 msgstr "Nghỉ hưu"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Nghỉ lễ"
 msgstr "Nghỉ lễ"
 
@@ -19250,7 +19219,7 @@ msgid "Ngôn ngữ giao diện"
 msgstr "Ngôn ngữ giao diện"
 
 #. placeholder {0}: info.napAm
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Ngũ hành {0}"
 msgstr "Ngũ hành {0}"
 
@@ -19876,6 +19845,10 @@ msgstr "Nhận hồ sơ"
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Nhận hồ sơ của bạn"
 msgstr "Nhận hồ sơ của bạn"
+
+#: src/lib/pageGuide.ts
+msgid "Nhận nhắc sự kiện"
+msgstr "Nhận nhắc sự kiện"
 
 #: src/pages/Account.tsx
 msgid "Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại."
@@ -20552,8 +20525,16 @@ msgid "ở Graph API Explorer với quyền"
 msgstr "ở Graph API Explorer với quyền"
 
 #: src/lib/pageGuide.ts
-msgid "Ở khung trên “Dương lịch → Âm lịch”, chọn ngày dương để xem ngày âm ngay bên dưới. Ở khung dưới “Âm lịch → Dương lịch”, chọn ngày, tháng và điền năm âm. Nếu là tháng nhuận, đánh dấu “Tháng nhuận”. Ngày dương hiện bên dưới khi ngày đã nhập hợp lệ."
-msgstr "Ở khung trên “Dương lịch → Âm lịch”, chọn ngày dương để xem ngày âm ngay bên dưới. Ở khung dưới “Âm lịch → Dương lịch”, chọn ngày, tháng và điền năm âm. Nếu là tháng nhuận, đánh dấu “Tháng nhuận”. Ngày dương hiện bên dưới khi ngày đã nhập hợp lệ."
+msgid "Ở khung “Đổi ngày âm dương”, chọn “Dương → Âm” hoặc “Âm → Dương” rồi nhập ngày."
+msgstr "Ở khung “Đổi ngày âm dương”, chọn “Dương → Âm” hoặc “Âm → Dương” rồi nhập ngày."
+
+#: src/lib/pageGuide.ts
+msgid "Ở khung “Theo dõi sự kiện”, chọn dịp muốn được nhắc rồi bấm “Bật theo dõi”."
+msgstr "Ở khung “Theo dõi sự kiện”, chọn dịp muốn được nhắc rồi bấm “Bật theo dõi”."
+
+#: src/lib/pageGuide.ts
+msgid "Ở khung “Tìm ngày đẹp cho việc lớn”, chọn việc bạn định làm rồi bấm “Tiếp: Thời gian”."
+msgstr "Ở khung “Tìm ngày đẹp cho việc lớn”, chọn việc bạn định làm rồi bấm “Tiếp: Thời gian”."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Ở mỗi dòng trong danh sách, xem phần có hình người dưới tên dòng họ để biết ai phụ trách."
@@ -20571,6 +20552,10 @@ msgstr "Ở ngôi {0}"
 #: src/lib/pageGuide.ts
 msgid "Ở phần “1. Chọn file Excel / CSV”, bấm “Tải file mẫu (.xlsx)” bên dưới chỗ chọn tệp."
 msgstr "Ở phần “1. Chọn file Excel / CSV”, bấm “Tải file mẫu (.xlsx)” bên dưới chỗ chọn tệp."
+
+#: src/lib/pageGuide.ts
+msgid "Ở tờ lịch, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau."
+msgstr "Ở tờ lịch, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Ở trang vừa mở, bấm “Quản trị nền tảng” có mũi tên sang trái phía trên tiêu đề để về lại lưới."
@@ -21043,6 +21028,7 @@ msgstr "Quạt tổ tiên"
 #: src/components/AppHeader.tsx
 #: src/components/BackLink.tsx
 #: src/components/BioText.tsx
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/cards/CardDesignerShell.tsx
 #: src/components/cards/CardSteps.tsx
 #: src/components/ClanLayout.tsx
@@ -21518,7 +21504,6 @@ msgstr "Sinh link mời, bạn gửi cho admin bên kia qua Zalo/email. Hoạt �
 #: src/components/SubscriptionSettings.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Sinh nhật"
 msgstr "Sinh nhật"
 
@@ -21749,13 +21734,13 @@ msgstr "sự kiện"
 #: src/components/EventsCalendar.tsx
 #: src/components/UpcomingCompactRow.tsx
 #: src/components/UpcomingEventRow.tsx
+#: src/lib/clanHubs.ts
 #: src/lib/queries/global-search.ts
 #: src/lib/timeline/suggestions.ts
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/site/postUi.tsx
 msgid "Sự kiện"
 msgstr "Sự kiện"
@@ -21768,14 +21753,6 @@ msgstr "Sự kiện"
 msgid "Sự kiện & giỗ"
 msgstr "Sự kiện & giỗ"
 
-#: src/lib/clanHubs.ts
-msgid "Sự kiện & tiện ích"
-msgstr "Sự kiện & tiện ích"
-
-#: src/pages/clan/GoodDays.tsx
-msgid "Sự kiện dòng họ ngày này"
-msgstr "Sự kiện dòng họ ngày này"
-
 #: src/lib/queries/personFacts.ts
 msgid "Sự kiện khác"
 msgstr "Sự kiện khác"
@@ -21786,7 +21763,6 @@ msgstr "Sự kiện này không còn hoặc chưa tới kỳ."
 
 #: src/components/EventsCalendar.tsx
 #: src/components/SubscriptionSettings.tsx
-#: src/pages/clan/Events.tsx
 msgid "Sự kiện tuỳ chỉnh"
 msgstr "Sự kiện tuỳ chỉnh"
 
@@ -22428,7 +22404,6 @@ msgstr "Tảo mộ {title}"
 #: src/components/SubscriptionSettings.tsx
 #: src/components/UpcomingEventRow.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Tảo mộ / Chạp họ"
 msgstr "Tảo mộ / Chạp họ"
 
@@ -23048,9 +23023,10 @@ msgstr "Tháng (âm lịch)"
 #. placeholder {0}: i + 1
 #. placeholder {0}: info.canChi.month
 #: src/components/calendar/ConvertDay.tsx
+#: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DaySheet.tsx
 #: src/components/ui/date-picker.tsx
-#: src/pages/clan/GoodDays.tsx
 #: src/pages/clan/GoodDays.tsx
 msgid "Tháng {0}"
 msgstr "Tháng {0}"
@@ -23073,14 +23049,11 @@ msgstr "Tháng {0} âm lịch"
 msgid "Tháng {0} nhuận âm lịch"
 msgstr "Tháng {0} nhuận âm lịch"
 
-#: src/components/calendar/ConvertDay.tsx
-msgid "Tháng {m}"
-msgstr "Tháng {m}"
-
 #: src/components/treeCanvas/CanvasPalette.tsx
 msgid "Thẳng / gấp khúc"
 msgstr "Thẳng / gấp khúc"
 
+#: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/ConvertDay.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -23622,11 +23595,9 @@ msgstr "Thêm nhanh lễ tiết truyền thống"
 msgid "Thêm nơi an nghỉ"
 msgstr "Thêm nơi an nghỉ"
 
+#: src/components/calendar/AddEventButton.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
-#: src/pages/clan/Events.tsx
-#: src/pages/clan/GoodDays.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Thêm sự kiện"
 msgstr "Thêm sự kiện"
 
@@ -23809,7 +23780,6 @@ msgstr "thiệp"
 
 #: src/components/UpcomingEventRow.tsx
 #: src/lib/clanHubs.ts
-#: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Thiệp"
@@ -23994,6 +23964,7 @@ msgstr "Thời điểm"
 msgid "Thời Đổi Mới"
 msgstr "Thời Đổi Mới"
 
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/clan/PersonDetail.tsx
@@ -24564,6 +24535,10 @@ msgstr "Tiến độ hoàn thiện"
 msgid "Tiến độ hoàn thiện gia phả"
 msgstr "Tiến độ hoàn thiện gia phả"
 
+#: src/lib/clanHubs.ts
+msgid "Tiện ích"
+msgstr "Tiện ích"
+
 #: src/pages/clan/BacThang.tsx
 msgid "Tiên tổ"
 msgstr "Tiên tổ"
@@ -24620,6 +24595,10 @@ msgstr "Tiếp tục với Google"
 msgid "Tiếp: Chia sẻ"
 msgstr "Tiếp: Chia sẻ"
 
+#: src/components/calendar/GoodDayFinder.tsx
+msgid "Tiếp: Thời gian"
+msgstr "Tiếp: Thời gian"
+
 #: src/components/cards/CardSteps.tsx
 msgid "Tiếp: Tuỳ chỉnh"
 msgstr "Tiếp: Tuỳ chỉnh"
@@ -24628,9 +24607,9 @@ msgstr "Tiếp: Tuỳ chỉnh"
 #. placeholder {0}: info.tietKhi
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DaySheet.tsx
 #: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Tiết {0}"
 msgstr "Tiết {0}"
 
@@ -24925,6 +24904,10 @@ msgstr "Tìm ngày đẹp cho một việc"
 #: src/components/calendar/GoodDayFinder.tsx
 msgid "Tìm ngày đẹp cho việc lớn"
 msgstr "Tìm ngày đẹp cho việc lớn"
+
+#: src/lib/pageGuide.ts
+msgid "Tìm ngày đẹp cho việc lớn và đổi ngày âm dương."
+msgstr "Tìm ngày đẹp cho việc lớn và đổi ngày âm dương."
 
 #: src/pages/clan/GoodDays.tsx
 msgid "Tìm ngày, sự kiện, lễ tết"
@@ -25567,7 +25550,7 @@ msgstr "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ của t
 msgid "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ."
 msgstr "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ."
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Tờ lịch ngày"
 msgstr "Tờ lịch ngày"
 
@@ -26404,22 +26387,14 @@ msgstr "Trở về quê cũ"
 msgid "Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn."
 msgstr "Trong “Kết quả tuần này”, xem số câu đúng, sai và số điểm của bạn."
 
-#: src/lib/pageGuide.ts
-msgid "Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo."
-msgstr "Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo."
-
-#: src/lib/pageGuide.ts
-msgid "Trong “Lịch tháng”, bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng."
-msgstr "Trong “Lịch tháng”, bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng."
-
 #. placeholder {0}: s.lifespanKnown
 #: src/pages/clan/DataCheck.tsx
 msgid "Trong {0} người đã mất biết tuổi thọ"
 msgstr "Trong {0} người đã mất biết tuổi thọ"
 
 #: src/pages/clan/Events.tsx
-msgid "Trong {daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc tạo sự kiện tuỳ chỉnh ở dưới."
-msgstr "Trong {daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc tạo sự kiện tuỳ chỉnh ở dưới."
+msgid "Trong {daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc bấm nút “Thêm sự kiện”."
+msgstr "Trong {daysAhead} ngày tới chưa có sinh nhật, ngày giỗ hay sự kiện tuỳ chỉnh nào. Thêm ngày sinh / ngày giỗ cho thành viên hoặc bấm nút “Thêm sự kiện”."
 
 #: src/pages/clan/ShareHub.tsx
 msgid "trong 7 ngày"
@@ -26450,6 +26425,10 @@ msgstr "Trống đồng"
 #: src/lib/quiz/generate.ts
 msgid "Trong gia phả, {0} có mấy người con?"
 msgstr "Trong gia phả, {0} có mấy người con?"
+
+#: src/components/calendar/GoodDayFinder.tsx
+msgid "Trong khoảng thời gian nào?"
+msgstr "Trong khoảng thời gian nào?"
 
 #: src/lib/pageGuide.ts
 msgid "Trong khung “Lọc nhật ký”, chọn đối tượng hoặc hành động, chẳng hạn “Người” hoặc “Sửa”."
@@ -26491,9 +26470,9 @@ msgstr "Trong Tuỳ chọn của trang Lịch"
 #. placeholder {0}: info.truc.name
 #: src/components/calendar/ConvertDay.tsx
 #: src/components/calendar/DayCard.tsx
+#: src/components/calendar/DaySheet.tsx
 #: src/components/calendar/GoodDayFinder.tsx
 #: src/components/TodayHubCard.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Trực {0}"
 msgstr "Trực {0}"
 
@@ -26840,9 +26819,9 @@ msgstr "Tuỳ chọn chi"
 msgid "Tuỳ chọn dòng thời gian"
 msgstr "Tuỳ chọn dòng thời gian"
 
+#: src/components/calendar/DaySheet.tsx
 #: src/components/TodayHubCard.tsx
 #: src/components/tree/TreeOptionsPanel.tsx
-#: src/pages/clan/GoodDays.tsx
 msgid "Tuỳ chọn hiển thị"
 msgstr "Tuỳ chọn hiển thị"
 
@@ -28264,6 +28243,7 @@ msgstr "Xem hướng dẫn ở đây"
 msgid "Xem JSON diff trước/sau"
 msgstr "Xem JSON diff trước/sau"
 
+#: src/components/calendar/GoodDayFinder.tsx
 #: src/components/quiz/QuizGame.tsx
 msgid "Xem kết quả"
 msgstr "Xem kết quả"
@@ -28280,10 +28260,6 @@ msgstr "Xem kết quả đố vui của bạn tuần này."
 msgid "Xem kết quả và gửi cho người nhà"
 msgstr "Xem kết quả và gửi cho người nhà"
 
-#: src/lib/pageGuide.ts
-msgid "Xem khung “Giỗ sắp tới” ở đầu mục để biết ngày giỗ trong 30 ngày tới. Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp bên dưới khung."
-msgstr "Xem khung “Giỗ sắp tới” ở đầu mục để biết ngày giỗ trong 30 ngày tới. Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp bên dưới khung."
-
 #: src/lib/navModel.tsx
 msgid "Xem lại hướng dẫn"
 msgstr "Xem lại hướng dẫn"
@@ -28293,8 +28269,8 @@ msgid "Xem lịch"
 msgstr "Xem lịch"
 
 #: src/lib/pageGuide.ts
-msgid "Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc."
-msgstr "Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc."
+msgid "Xem lịch âm dương, sự kiện của từng ngày và ngày giỗ sắp tới."
+msgstr "Xem lịch âm dương, sự kiện của từng ngày và ngày giỗ sắp tới."
 
 #: src/pages/site/SitePerson.tsx
 msgid "Xem lịch giỗ"
@@ -28316,7 +28292,6 @@ msgstr "Xem mức độ của tin trên tiêu đề và ngày đăng bên dướ
 msgid "Xem năm sinh, năm mất và nguồn nếu có."
 msgstr "Xem năm sinh, năm mất và nguồn nếu có."
 
-#: src/components/UpcomingEventRow.tsx
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày →"
 msgstr "Xem ngày →"
@@ -28346,7 +28321,6 @@ msgstr "Xem ngày tốt"
 msgid "Xem ngày tốt, lịch âm"
 msgstr "Xem ngày tốt, lịch âm"
 
-#: src/components/UpcomingEventRow.tsx
 #: src/components/UpcomingEventRow.tsx
 msgid "Xem ngày tốt/xấu, giờ hoàng đạo của ngày này"
 msgstr "Xem ngày tốt/xấu, giờ hoàng đạo của ngày này"
@@ -28405,7 +28379,7 @@ msgstr "Xem những mốc đáng nhớ của dòng họ qua các đời."
 msgid "Xem những mốc đáng nhớ trong đời người này theo từng năm."
 msgstr "Xem những mốc đáng nhớ trong đời người này theo từng năm."
 
-#: src/pages/clan/Events.tsx
+#: src/components/calendar/UpcomingMemorialsCard.tsx
 msgid "Xem những ngày giỗ trong 30 ngày tới."
 msgstr "Xem những ngày giỗ trong 30 ngày tới."
 
@@ -28453,7 +28427,7 @@ msgstr "Xem riêng nhánh này trở xuống"
 msgid "Xem rõ tên hoặc lưu hình"
 msgstr "Xem rõ tên hoặc lưu hình"
 
-#: src/pages/clan/GoodDays.tsx
+#: src/components/calendar/DaySheet.tsx
 msgid "Xem sao này hợp với việc gì và nên tránh việc gì."
 msgstr "Xem sao này hợp với việc gì và nên tránh việc gì."
 
@@ -28481,6 +28455,10 @@ msgstr "Xem số người trong dòng họ và số người ở từng đời."
 #: src/pages/site/TetSections.tsx
 msgid "Xem sự kiện & giỗ"
 msgstr "Xem sự kiện & giỗ"
+
+#: src/lib/pageGuide.ts
+msgid "Xem sự kiện của một ngày"
+msgstr "Xem sự kiện của một ngày"
 
 #: src/components/AppDrawer.tsx
 msgid "Xem tài khoản"
@@ -28548,10 +28526,6 @@ msgstr "Xem thêm {0} sự kiện"
 msgid "Xem theo chi, theo đời hoặc đổi cách trình bày"
 msgstr "Xem theo chi, theo đời hoặc đổi cách trình bày"
 
-#: src/lib/pageGuide.ts
-msgid "Xem theo ngày hoặc theo tháng"
-msgstr "Xem theo ngày hoặc theo tháng"
-
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
 msgid "Xem thông báo trên Đại gia phả"
 msgstr "Xem thông báo trên Đại gia phả"
@@ -28580,6 +28554,10 @@ msgstr "Xem thông tin về nghĩa trang, chùa và các nơi an táng đã ghi.
 #: src/pages/Login.tsx
 msgid "Xem thử gia phả mẫu"
 msgstr "Xem thử gia phả mẫu"
+
+#: src/lib/pageGuide.ts
+msgid "Xem tờ lịch của một ngày"
+msgstr "Xem tờ lịch của một ngày"
 
 #: src/lib/pageGuide.ts
 msgid "Xem tổ tiên hoặc con cháu theo từng vòng quanh một người."
@@ -28675,6 +28653,8 @@ msgstr "Xem việc"
 
 #: src/components/BranchesSection.tsx
 #: src/components/BranchesSection.tsx
+#: src/components/EventDetailDialog.tsx
+#: src/components/EventDetailDialog.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
@@ -28703,8 +28683,6 @@ msgstr "Xem việc"
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
 #: src/pages/clan/ClanFund.tsx
-#: src/pages/clan/Events.tsx
-#: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HonorBook.tsx

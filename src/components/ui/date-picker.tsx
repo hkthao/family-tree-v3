@@ -158,7 +158,7 @@ export function DatePicker({
         <div
           role="dialog"
           aria-label={t`Chọn ngày`}
-          className="absolute left-0 z-30 mt-1 w-80 max-w-full rounded-[16px] border bg-card p-[8px] text-popover-foreground shadow-lg"
+          className="absolute left-0 z-30 mt-1 w-80 max-w-full rounded-[16px] border bg-card p-[8px] pt-[14px] text-popover-foreground shadow-lg"
         >
           <div className="mb-1 grid grid-cols-[32px_minmax(0,1.3fr)_minmax(0,1fr)_32px] items-center gap-1">
             <button

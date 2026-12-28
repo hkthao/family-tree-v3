@@ -1,19 +1,14 @@
 import { weekdayName } from "@/lib/formatDate";
-import { DayCard } from "@/components/calendar/DayCard";
 import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
 import { festivalShort, WEEKDAY_TONE } from "@/lib/calendarView";
+import { AddEventButton } from "@/components/calendar/AddEventButton";
 import { FollowEventsCard } from "@/components/calendar/FollowEventsCard";
-import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { UpcomingMemorialsCard } from "@/components/calendar/UpcomingMemorialsCard";
 import { useQuery } from "@tanstack/react-query";
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
-import {
-  AlmanacDisplayToggles,
-  type AlmanacPrefs,
-  useAlmanacPrefs,
-} from "@/components/AlmanacDisplayToggles";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { listAnniversaryCandidates, listEvents } from "@/lib/queries/events";
@@ -24,7 +19,7 @@ import {
   computeUpcomingEvents,
   type UpcomingEvent,
 } from "@/lib/upcomingEvents";
-import {
+import { IconChevronRight,
   IconArrowLeft,
   IconArrowRight,
   IconCake,
@@ -34,7 +29,6 @@ import {
   IconLantern,
   IconPin,
 } from "@/components/icons";
-import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SearchInput } from "@/components/SearchInput";
 import {
   type DayInfo,
@@ -46,8 +40,6 @@ import { EventDetailDialog } from "@/components/EventDetailDialog";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
-import { msg } from "@lingui/core/macro";
-import { lazyMessages } from "@/lib/i18n/lazy";
 /** "2026-11-20" → "20/11/2026". */
 function formatDmy(iso: string) {
   const [y, m, d] = iso.split("-");
@@ -59,10 +51,6 @@ function pad(n: number) {
 }
 function isoOf(d: Date) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-function addDays(iso: string, n: number): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return isoOf(new Date(y, m - 1, d + n));
 }
 
 /**
@@ -163,7 +151,6 @@ export default function GoodDays() {
     return map;
   }, [tree, events, anniversaries, cursor.y, clan.generation_offset]);
 
-  const { prefs, toggle } = useAlmanacPrefs();
   const [q, setQ] = useState("");
 
   // Lịch tháng + ngày đang xem chi tiết. Nhận ?date=YYYY-MM-DD (từ trang Sự
@@ -226,15 +213,11 @@ export default function GoodDays() {
     return out;
   }, [q, eventsByDay, today]);
 
-  // Máy tính: dưới sự kiện của ngày ở cột phải; điện thoại: sau tờ lịch.
-  const desktop = useMediaQuery(DESKTOP_QUERY);
-  const follow = effectiveRole(clan) !== null && <FollowEventsCard clanId={clan.id} />;
-
   const dayEvents = calendarEventsByDay.get(selectedIso) ?? [];
 
   return (
     <div className="space-y-3">
-      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,.95fr)]">
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
         <MonthCalendar
           cursor={cursor}
           setCursor={setCursor}
@@ -243,22 +226,13 @@ export default function GoodDays() {
           onSelect={chooseDay}
           eventsByDay={calendarEventsByDay}
         />
-        <div className="min-w-0 space-y-3 lg:row-span-2">
-          <CollapsibleFilters
-            title={t`Tuỳ chọn hiển thị`}
-            search={(toggle) => (
-              <SearchInput
-                label={t`Tìm ngày, sự kiện, lễ tết`}
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t`Tìm sự kiện, lễ tết, hoặc gõ ngày 20/11…`}
-                rightSlot={toggle}
-              />
-            )}
-          >
-            <p className="text-sm text-muted-foreground">{t`Chọn loại thông tin hiện ở chi tiết ngày.`}</p>
-            <AlmanacDisplayToggles prefs={prefs} toggle={toggle} list />
-          </CollapsibleFilters>
+        <div className="flex min-w-0 flex-col gap-3 lg:self-stretch">
+          <SearchInput
+            label={t`Tìm ngày, sự kiện, lễ tết`}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t`Tìm sự kiện, lễ tết, hoặc gõ ngày 20/11…`}
+          />
 
       {q.trim() && (
         <ul className="divide-y overflow-hidden rounded-md border bg-card shadow-sm">
@@ -291,21 +265,23 @@ export default function GoodDays() {
         </ul>
       )}
 
-      <section className="min-w-0 rounded-md border bg-card p-4">
+      <section className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm lg:flex-1">
         <SelectedDayEvents clanId={clan.id} canEdit={canEdit} iso={selectedIso} events={dayEvents} onOpenEvent={setDetailEventId} />
       </section>
-          {desktop && follow}
         </div>
-      <section className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-2">
-        <h2 className="font-serif text-xl font-bold">{t`Tờ lịch ngày`}</h2>
-        {/* Tờ lịch và chi tiết ngày chung một khung: ngày chỉ ghi một lần. */}
-        <div className="overflow-hidden rounded-md border bg-card">
-          <DayCard iso={selectedIso} todayIso={today} onPrev={() => jumpTo(addDays(selectedIso, -1))} onNext={() => jumpTo(addDays(selectedIso, 1))} onToday={() => jumpTo(today)} showSummary={false} />
-          <DayDetail iso={selectedIso} prefs={prefs} clanId={clan.id} dayEvents={[]} embedded />
-        </div>
-      </section>
 
-      {!desktop && follow && <div className="min-w-0">{follow}</div>}
+      {/* Hàng 2: hai thẻ cạnh nhau, cao bằng nhau khi đang mở (điện thoại: xếp dọc). */}
+      <div className="grid min-w-0 gap-3 lg:col-span-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)] lg:items-stretch lg:[&>[data-open=false]]:self-start">
+        <UpcomingMemorialsCard
+          clanId={clan.id}
+          persons={tree?.persons}
+          events={events}
+          anniversaries={anniversaries}
+          addTo={canEdit ? `/clans/${clan.id}/events?muc=su-kien&add=1` : undefined}
+          onOpenEvent={setDetailEventId}
+        />
+        {effectiveRole(clan) !== null && <FollowEventsCard clanId={clan.id} />}
+      </div>
 
       <EventDetailDialog open={detailEventId !== null} onClose={() => setDetailEventId(null)} event={(events ?? []).find((e) => e.id === detailEventId) ?? null} clanId={clan.id} />
       </div>
@@ -323,13 +299,10 @@ export default function GoodDays() {
         </Trans>
       </Callout>
       {canEdit && (
-        <Link
+        <AddEventButton
           to={`/clans/${clan.id}/events?muc=su-kien&add=1&date=${selectedIso}`}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-20 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg lg:hidden"
-        >
-          <span aria-hidden="true" className="text-lg leading-none">+</span>
-          {t`Thêm sự kiện`}
-        </Link>
+          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-20 shadow-lg lg:hidden"
+        />
       )}
     </div>
   );
@@ -338,22 +311,49 @@ export default function GoodDays() {
 function SelectedDayEvents({ clanId, canEdit, iso, events, onOpenEvent }: { clanId: string; canEdit: boolean; iso: string; events: UpcomingEvent[]; onOpenEvent: (id: string) => void }) {
   const info = describeDay(iso);
   if (!info) return null;
-  return <div className="space-y-3">
-    <header className="border-b pb-2">
-      <h2 className="font-serif text-xl font-bold">{t`${weekdayName(info.weekday)}, ${info.solar.day}/${info.solar.month}/${info.solar.year}`}</h2>
-      <p className="text-sm text-muted-foreground">{t`${info.lunar.day}/${info.lunar.month} âm lịch · ${info.canChi.day} · ${info.canChi.year}`}</p>
-    </header>
-    {events.length ? <ul className="divide-y">
-      {events.map((event) => <li key={event.key}>
-        {event.eventId ? <button type="button" onClick={() => onOpenEvent(event.eventId!)} className="flex min-h-11 w-full items-center gap-2 py-2 text-left hover:text-primary"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></button>
-          : event.personId ? <Link to={`/clans/${clanId}/people/${event.personId}`} className="flex min-h-11 items-center gap-2 py-2 hover:text-primary"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></Link>
-          : <div className="flex min-h-11 items-center gap-2 py-2"><KindIcon kind={event.kind} /><span className="min-w-0 flex-1 font-medium">{event.title}</span><span className="text-sm text-muted-foreground">{event.subtitle}</span></div>}
-      </li>)}
-    </ul> : <p className="py-5 text-center font-serif text-lg font-semibold">{t`Không có sự kiện hay ngày giỗ`}</p>}
-    {canEdit && <Link to={`/clans/${clanId}/events?muc=su-kien&add=1&date=${iso}`} className="hidden min-h-11 items-center justify-center rounded-full bg-primary px-5 font-semibold text-primary-foreground lg:inline-flex">+ {t`Thêm sự kiện`}</Link>}
-  </div>;
+  const rowClass = "flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left";
+  return (
+    <div className="flex h-full flex-col">
+      <header className="border-b px-4 py-3">
+        <h2 className="font-semibold">{t`${weekdayName(info.weekday)}, ${info.solar.day}/${info.solar.month}/${info.solar.year}`}</h2>
+        <p className="text-sm text-muted-foreground">{t`${info.lunar.day}/${info.lunar.month} âm lịch · ${info.canChi.day} · ${info.canChi.year}`}</p>
+      </header>
+      {events.length ? (
+        <ul className="flex-1">
+          {events.map((event) => {
+            const content = (
+              <>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10"><KindIcon kind={event.kind} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium leading-snug">{event.title}</span>
+                  {event.subtitle && <span className="block text-sm text-muted-foreground">{event.subtitle}</span>}
+                </span>
+              </>
+            );
+            const chevron = <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />;
+            return (
+              // Đường kẻ bắt đầu từ cột chữ, bỏ qua icon.
+              <li key={event.key} className="relative [&+li]:before:absolute [&+li]:before:left-16 [&+li]:before:right-4 [&+li]:before:top-0 [&+li]:before:border-t">
+                {event.eventId
+                  ? <button type="button" onClick={() => onOpenEvent(event.eventId!)} className={`${rowClass} hover:bg-soft`}>{content}{chevron}</button>
+                  : event.personId
+                    ? <Link to={`/clans/${clanId}/people/${event.personId}`} className={`${rowClass} hover:bg-soft`}>{content}{chevron}</Link>
+                    : <div className={rowClass}>{content}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="grid flex-1 place-items-center px-4 py-8 text-center text-muted-foreground">{t`Không có sự kiện hay ngày giỗ`}</p>
+      )}
+      {canEdit && (
+        <footer className="hidden justify-end border-t px-4 py-3 lg:flex">
+          <AddEventButton to={`/clans/${clanId}/events?muc=su-kien&add=1&date=${iso}`} />
+        </footer>
+      )}
+    </div>
+  );
 }
-
 
 // ─── Lịch tháng âm–dương ──────────────────────────────────────────
 
@@ -461,7 +461,7 @@ export function MonthCalendar({
         {CAL_WEEKDAY_ORDER.map((d) => (
           <div
             key={d}
-            className={`py-1.5 ${d === 0 || d === 6 ? WEEKDAY_TONE[d].text : ""}`}
+            className={`py-1.5 lg:py-2 lg:text-sm ${d === 0 || d === 6 ? WEEKDAY_TONE[d].text : ""}`}
           >
           {[t`CN`, t`T2`, t`T3`, t`T4`, t`T5`, t`T6`, t`T7`][d]}
           </div>
@@ -481,14 +481,14 @@ export function MonthCalendar({
               aria-label={t`${c.day}/${c.info?.solar.month ?? m + 1}/${c.info?.solar.year ?? y}, âm lịch ${c.info?.lunar.day ?? 0}/${c.info?.lunar.month ?? 0}, ${c.info?.canChi.day ?? ""}`}
               aria-description={c.info ? [...festivalsOn(c.iso).map((f) => f.name), eventsByDay.has(c.iso) ? t`Có giỗ / sinh nhật / sự kiện dòng họ` : ""].filter(Boolean).join(", ") || undefined : undefined}
               onClick={() => onSelect(c.iso)}
-              className={`relative flex min-h-[68px] flex-col items-center justify-center border-b border-r p-0.5 transition-colors ${!c.inMonth ? "opacity-40" : ""} ${
+              className={`relative flex min-h-[72px] flex-col items-center justify-center border-b border-r p-0.5 transition-colors lg:min-h-[104px] ${!c.inMonth ? "opacity-40" : ""} ${
                 good
                   ? "bg-emerald-500/10 hover:bg-emerald-500/20"
                   : "bg-rose-500/10 hover:bg-rose-500/20"
-              } ${selected ? "z-10 rounded-lg !bg-primary text-primary-foreground" : ""}`}
+              } ${selected ? "z-10 !bg-primary text-primary-foreground" : ""}`}
             >
               <span
-                className={`relative z-10 text-[0.875rem]/[1.25rem] font-bold leading-none tabular-nums sm:text-[1rem]/[1.5rem] ${
+                className={`relative z-10 text-[0.875rem]/[1.25rem] font-bold leading-none tabular-nums sm:text-[1rem]/[1.5rem] lg:text-[1.625rem]/[1.875rem] ${
                   selected
                     ? "text-primary-foreground"
                     : isToday
@@ -500,14 +500,14 @@ export function MonthCalendar({
               >
                 {c.day}
               </span>
-              <span className={`relative z-10 mt-0.5 text-[10px] leading-none ${selected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
+              <span className={`relative z-10 mt-0.5 text-[11px] leading-none lg:mt-1 lg:text-[15px] ${selected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
                 {c.info
                   ? c.info.lunar.day === 1
                     ? `1/${c.info.lunar.month}`
                     : c.info.lunar.day
                   : ""}
               </span>
-              <span className={`relative z-10 mt-0.5 max-w-full px-0.5 text-[8px] leading-none tracking-tight ${selected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
+              <span className={`relative z-10 mt-0.5 max-w-full px-0.5 text-[9px] leading-none tracking-tight lg:mt-1 lg:text-[13px] ${selected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
                 {c.info?.canChi.day}
               </span>
               {c.info && c.info.warnings.length > 0 && (
@@ -521,7 +521,7 @@ export function MonthCalendar({
               {c.info && hasFestival(c.iso) && <span className="absolute left-1 top-0.5 text-[9px] leading-none text-primary" title={festivalsOn(c.iso).map((f) => f.name).join(" · ")}>◇</span>}
               {c.info && hasFestival(c.iso) && (
                 // Nhãn lễ ngắn ngay trong ô (Giao Thừa, M.1 Tết, Rằm 15/1…) — nhìn lưới là biết ngày lễ, khỏi bấm từng ô.
-                <span className="absolute inset-x-0 bottom-0.5 z-10 truncate px-0.5 text-center text-[8px] font-semibold leading-none text-primary sm:text-[9px]">
+                <span className={`relative z-10 mt-0.5 max-w-full truncate px-0.5 text-center text-[9px] font-semibold leading-tight lg:mt-1 lg:text-[12px] ${selected ? "text-primary-foreground" : "text-primary"}`}>
                   {(() => {
                     const f = festivalsOn(c.iso)[0];
                     return f ? festivalShort(f.key, f.name) : "";
@@ -567,14 +567,6 @@ export function MonthCalendar({
 
 // ─── Chi tiết một ngày (tốt/xấu, giờ, ngũ hành, sao, sự kiện…) ──────
 
-const EVENT_KIND_LABEL: Record<UpcomingEvent["kind"], string> = lazyMessages({
-  birthday: msg`Sinh nhật`,
-  anniversary: msg`Ngày giỗ`,
-  tomb_visit: msg`Tảo mộ / Chạp họ`,
-  custom: msg`Sự kiện`,
-  festival: msg`Lễ, tết`,
-}) as Record<UpcomingEvent["kind"], string>;
-
 /** Icon SVG (không emoji) cho từng loại sự kiện — cùng bộ nét với icon cả app. */
 const EVENT_KIND_ICON: Record<
   UpcomingEvent["kind"],
@@ -586,297 +578,6 @@ const EVENT_KIND_ICON: Record<
   custom: IconPin,
   festival: IconLantern,
 };
-
-function DayDetail({
-  iso,
-  prefs,
-  clanId,
-  dayEvents,
-  embedded = false,
-}: {
-  iso: string;
-  prefs: AlmanacPrefs;
-  clanId: string;
-  dayEvents: UpcomingEvent[];
-  /** Chi tiết dùng chung khung với tờ lịch ngày, vốn đã có ngày dương và ngày âm. */
-  embedded?: boolean;
-}) {
-  const starTitleId = useId();
-  const starDescriptionId = useId();
-  const [starOpen, setStarOpen] = useState(false);
-  const info = describeDay(iso);
-  if (!info) return null;
-  const goodChi = info.aus.goodHours.map((h) => h.split(" (")[0]);
-  const badChi = info.aus.badHours.map((h) => h.split(" (")[0]);
-  const dayFestivals = festivalsOn(iso);
-  const meta = [
-    prefs.truc ? t`Trực ${info.truc.name}` : null,
-    prefs.tu ? `Sao ${info.tu.short}` : null,
-    prefs.tietKhi && info.tietKhi ? t`Tiết ${info.tietKhi}` : null,
-    t`Ngũ hành ${info.napAm}`,
-  ].filter(Boolean);
-
-  return (
-    <section className={embedded ? "min-w-0 space-y-3 p-4" : "space-y-3 rounded-md border bg-card p-3 sm:p-4"}>
-      {/* Đầu: hai ô ngày (dương | âm) cân đôi chiều ngang — điện thoại không bị ép thành 3 cột hẹp. */}
-      <div className={embedded ? "hidden" : "grid grid-cols-2 gap-2"}>
-        <div className="rounded-lg border bg-muted/30 px-2 py-2.5 text-center">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {weekdayName(info.weekday)}
-          </p>
-          <p className="my-0.5 text-4xl font-bold leading-none tabular-nums text-primary">
-            {info.solar.day}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Th{info.solar.month}/{info.solar.year} (DL)
-          </p>
-        </div>
-        <div className="rounded-lg border bg-muted/30 px-2 py-2.5 text-center">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {t`Âm lịch`}
-          </p>
-          <p className="my-0.5 text-4xl font-bold leading-none tabular-nums text-emerald-600 dark:text-emerald-400">
-            {info.lunar.day}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Th{info.lunar.month}
-            {info.lunar.leap ? t` nhuận` : ""} · {info.canChi.year}
-          </p>
-        </div>
-      </div>
-
-      {/* Tốt/xấu + cảnh báo kiêng: cùng một hàng thẻ nhỏ, tự xuống dòng gọn. */}
-      {(prefs.hoangDao || (prefs.kieng && info.warnings.length > 0)) && (
-        <div className="flex flex-wrap gap-1.5">
-          {prefs.hoangDao && (
-            <span
-              className={`inline-flex rounded-full px-3 py-1 text-sm font-medium ${
-                info.aus.good
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-              }`}
-            >
-              {info.aus.good ? t`Ngày tốt (Hoàng đạo)` : t`Ngày xấu (Hắc đạo)`}
-            </span>
-          )}
-          {prefs.kieng &&
-            info.warnings.map((w) => (
-              <span
-                key={w.key}
-                title={w.note}
-                className="inline-flex rounded-full bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-600 dark:text-rose-400"
-              >
-                ⚠ {w.label}
-              </span>
-            ))}
-        </div>
-      )}
-
-      {/* Can chi + trực/sao/tiết/ngũ hành: các THẺ NHỎ tự xuống dòng thay vì một đoạn văn dài bị bẻ nhiều dòng. */}
-      <div className="flex flex-wrap gap-1.5">
-        {[
-          t`Ngày ${info.canChi.day}`,
-          t`Tháng ${info.canChi.month}`,
-          t`Năm ${info.canChi.year}`,
-        ].map((x) => (
-          <span
-            key={x}
-            className="rounded-sm border border-primary/25 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
-          >
-            {x}
-          </span>
-        ))}
-        {meta.map((x) => (
-          <span
-            key={x}
-            className="rounded-sm bg-muted px-2 py-0.5 text-xs text-foreground/80"
-          >
-            {x}
-          </span>
-        ))}
-      </div>
-
-      {/* Lễ tết của ngày này. Đặt TRƯỚC sự kiện dòng họ vì nó là thứ
-          người ta mở lịch ra để tìm — rằm tháng Bảy mà không thấy chữ
-          "Vu Lan" thì cuốn lịch coi như thiếu. */}
-      {dayFestivals.length > 0 && (
-        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
-            {t`Lễ, tết ngày này`}
-          </p>
-          <ul className="space-y-1.5">
-            {dayFestivals.map((f) => (
-              <li key={f.key}>
-                <p className="text-sm font-medium">
-                  {f.name}
-                  {f.publicHoliday && (
-                    <span className="ml-2 rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">
-                      {t`Nghỉ lễ`}
-                    </span>
-                  )}
-                </p>
-                <p className="text-xs text-muted-foreground">{f.note}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Sự kiện dòng họ hôm đó (giỗ / sinh nhật / sự kiện) */}
-      {dayEvents.length > 0 && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
-            {t`Sự kiện dòng họ ngày này`}
-          </p>
-          <ul className="space-y-1">
-            {dayEvents.map((e) => {
-              const row = (
-                <span className={embedded ? "flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm" : "flex items-center gap-2 text-sm"}>
-                  <span className="inline-flex shrink-0 items-center gap-1.5">
-                    <KindIcon kind={e.kind} />
-                    {EVENT_KIND_LABEL[e.kind]}:
-                  </span>
-                  <span className={embedded ? "min-w-0 break-words font-medium" : "truncate font-medium"}>{e.title}</span>
-                  {e.subtitle ? (
-                    <span className={embedded ? "min-w-0 break-words text-xs text-muted-foreground" : "shrink-0 text-xs text-muted-foreground"}>
-                      · {e.subtitle}
-                    </span>
-                  ) : null}
-                </span>
-              );
-              return (
-                <li key={e.key}>
-                  {e.personId ? (
-                    <Link
-                      to={`/clans/${clanId}/people/${e.personId}`}
-                      className="hover:text-primary"
-                    >
-                      {row}
-                    </Link>
-                  ) : e.restingPlaceId ? (
-                    <Link
-                      to={`/clans/${clanId}/graves/${e.restingPlaceId}`}
-                      className="hover:text-primary"
-                    >
-                      {row}
-                    </Link>
-                  ) : (
-                    row
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {/* Vì sao tốt/xấu */}
-      <div
-        className={`rounded-lg border-l-4 p-3 text-sm leading-relaxed ${
-          info.aus.good
-            ? "border-emerald-500 bg-emerald-500/5"
-            : "border-amber-500 bg-amber-500/5"
-        }`}
-      >
-        <span className={embedded ? "mb-1 block text-xs font-semibold uppercase tracking-wide" : "font-semibold"}>Vì sao? </span>
-        {info.reason}
-      </div>
-
-      {/* Giờ hoàng đạo / hắc đạo: mỗi giờ một thẻ nhỏ. */}
-      {prefs.hoangDao && (
-        <div className="space-y-2">
-          <div>
-            <p className={`mb-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ${embedded ? "uppercase tracking-wide" : ""}`}>
-              {t`Giờ hoàng đạo (tốt)`}
-            </p>
-            <div className="flex flex-wrap gap-1">
-              {goodChi.map((h) => (
-                <span
-                  key={h}
-                  className="rounded-sm bg-emerald-500/10 px-2 py-0.5 text-sm text-emerald-700 dark:text-emerald-300"
-                >
-                  {h}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className={`mb-1 text-xs font-semibold text-rose-600 dark:text-rose-400 ${embedded ? "uppercase tracking-wide" : ""}`}>
-              {t`Giờ hắc đạo (tránh)`}
-            </p>
-            <div className="flex flex-wrap gap-1">
-              {badChi.map((h) => (
-                <span
-                  key={h}
-                  className="rounded-sm bg-rose-500/10 px-2 py-0.5 text-sm text-rose-700 dark:text-rose-300"
-                >
-                  {h}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Việc nên / kiêng theo trực */}
-      {prefs.truc && (info.nen.length > 0 || info.kieng.length > 0) && (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {info.nen.length > 0 && (
-            <div>
-              <p className={`mb-0.5 text-emerald-600 dark:text-emerald-400 ${embedded ? "text-xs font-semibold uppercase tracking-wide" : "text-sm font-bold"}`}>
-                {t`✓ Nên làm`}
-              </p>
-              <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
-                {info.nen.join(" · ")}
-              </p>
-            </div>
-          )}
-          {info.kieng.length > 0 && (
-            <div>
-              <p className={`mb-0.5 text-rose-600 dark:text-rose-400 ${embedded ? "text-xs font-semibold uppercase tracking-wide" : "text-sm font-bold"}`}>
-                {t`✕ Nên tránh`}
-              </p>
-              <p className="text-sm font-medium text-rose-700 dark:text-rose-300">
-                {info.kieng.join(" · ")}
-              </p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Nhị thập bát tú: ghi chú dài nên gập — chạm tên sao để xem. */}
-      {prefs.tu && (
-        <details
-          className="group rounded-lg border bg-muted/20 px-3 py-2 text-sm"
-          onToggle={(event) => setStarOpen(event.currentTarget.open)}
-        >
-          <summary
-            aria-labelledby={starTitleId}
-            aria-describedby={!starOpen ? starDescriptionId : undefined}
-            className="cursor-pointer"
-          >
-            <span id={starTitleId}>
-              <span className="font-medium text-foreground/80">
-                Sao {info.tu.name}
-              </span>{" "}
-              <span className="text-muted-foreground">
-                ({info.tu.good ? t`cát tinh` : t`hung tinh`})
-              </span>
-            </span>
-            <span id={starDescriptionId} className="mt-0.5 line-clamp-2 text-muted-foreground group-open:hidden">
-              {t`Xem sao này hợp với việc gì và nên tránh việc gì.`}
-            </span>
-          </summary>
-          <p className="mt-1.5 leading-relaxed text-muted-foreground">
-            {info.tu.note}
-          </p>
-        </details>
-      )}
-    </section>
-  );
-}
-
-
 
 function KindIcon({ kind }: { kind: UpcomingEvent["kind"] }) {
   const Icon = EVENT_KIND_ICON[kind];

@@ -300,7 +300,7 @@ const originalGuides = {
       tasks: ({ canEdit, isMember }) => [
         task(
           t`Tìm sự kiện và đổi cách xem`,
-          t`Xem khung “Giỗ sắp tới” ở đầu mục để biết ngày giỗ trong 30 ngày tới. Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp bên dưới khung.`,
+          t`Muốn tìm theo tên người hay tên sự kiện, gõ vào ô có kính lúp ở đầu mục.`,
           t`Bấm nút hình các thanh trượt ở mép phải ô tìm.`,
           {
             instruction: t`Chọn một mục trong “Cách xem”.`,
@@ -319,7 +319,7 @@ const originalGuides = {
         canEdit &&
           task(
             t`Thêm sự kiện của dòng họ`,
-            t`Bấm nút dấu cộng “Thêm sự kiện” ở góc dưới bên phải khung “Giỗ sắp tới”. Khung viết sự kiện sẽ mở ra.`,
+            t`Bấm nút nổi “Thêm sự kiện” ở góc dưới bên phải màn hình. Khung viết sự kiện sẽ mở ra.`,
             t`Điền tên, chọn loại sự kiện và chọn “Dương lịch” hoặc “Âm lịch” trước khi nhập ngày.`,
             t`Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm.`,
             t`Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách.`,
@@ -336,27 +336,36 @@ const originalGuides = {
       video: "web-push",
       videoWhen: ({ isMember }) => isMember,
     },
-    "am-duong": {
-      summary: () => t`Xem lịch âm và dương, đổi ngày giữa hai lịch hoặc tìm ngày đẹp cho một việc.`,
+    "tien-ich": {
+      summary: () => t`Tìm ngày đẹp cho việc lớn và đổi ngày âm dương.`,
       tasks: () => [
         task(
-          t`Xem theo ngày hoặc theo tháng`,
-          t`Bấm nút hình các thanh trượt ở mép phải ô tìm để mở “Tuỳ chọn hiển thị”. Ở “Chế độ xem”, chọn “Lịch ngày” hoặc “Lịch tháng”, rồi đóng khung.`,
-          t`Trong “Lịch ngày”, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau. Các thông tin của ngày sẽ đổi theo.`,
-          t`Trong “Lịch tháng”, bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng.`,
-          t`Bấm vào ô ngày cần xem rồi đọc chi tiết bên dưới.`,
-        ),
-        task(
-          t`Đổi ngày âm và ngày dương`,
-          t`Mở lại khung bằng nút hình các thanh trượt ở mép phải ô tìm.`,
-          t`Chọn “Đổi ngày” trong “Chế độ xem”, rồi đóng khung.`,
-          t`Ở khung trên “Dương lịch → Âm lịch”, chọn ngày dương để xem ngày âm ngay bên dưới. Ở khung dưới “Âm lịch → Dương lịch”, chọn ngày, tháng và điền năm âm. Nếu là tháng nhuận, đánh dấu “Tháng nhuận”. Ngày dương hiện bên dưới khi ngày đã nhập hợp lệ.`,
-          t`Bấm nút hình lịch “Xem ngày này trên lịch” dưới kết quả để mở tờ lịch của ngày vừa đổi.`,
-        ),
-        task(
           t`Tìm ngày đẹp cho một việc`,
-          t`Khi đang xem “Lịch ngày” hoặc “Lịch tháng”, cuộn xuống “Tìm ngày đẹp cho việc lớn”.`,
-          t`Bấm vào việc cần xem rồi chọn khoảng thời gian bên dưới. Danh sách ngày phù hợp sẽ hiện ở cuối khung.`,
+          t`Ở khung “Tìm ngày đẹp cho việc lớn”, chọn việc bạn định làm rồi bấm “Tiếp: Thời gian”.`,
+          t`Chọn khoảng thời gian rồi bấm “Xem kết quả”.`,
+        ),
+        task(
+          t`Xem tờ lịch của một ngày`,
+          t`Ở tờ lịch, bấm mũi tên bên trái hoặc bên phải số ngày lớn để sang ngày trước hoặc ngày sau.`,
+        ),
+        task(
+          t`Đổi ngày âm dương`,
+          t`Ở khung “Đổi ngày âm dương”, chọn “Dương → Âm” hoặc “Âm → Dương” rồi nhập ngày.`,
+          t`Bấm “Xem ngày này trên lịch” để mở ngày đó ở tab Lịch.`,
+        ),
+      ],
+    },
+    "am-duong": {
+      summary: () => t`Xem lịch âm dương, sự kiện của từng ngày và ngày giỗ sắp tới.`,
+      tasks: () => [
+        task(
+          t`Xem sự kiện của một ngày`,
+          t`Bấm mũi tên ở hai đầu hàng chọn tháng và năm để đổi tháng.`,
+          t`Bấm vào ô ngày cần xem. Sự kiện của ngày đó hiện ở khung bên cạnh lịch, hoặc bên dưới lịch trên điện thoại.`,
+        ),
+        task(
+          t`Nhận nhắc sự kiện`,
+          t`Ở khung “Theo dõi sự kiện”, chọn dịp muốn được nhắc rồi bấm “Bật theo dõi”.`,
         ),
       ],
       videoWhen: () => false,

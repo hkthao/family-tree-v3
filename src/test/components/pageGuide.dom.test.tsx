@@ -179,13 +179,12 @@ it("chỉ hiện thao tác Lịch theo quyền và hướng dẫn đủ cách xe
 
   rerender(guide({ ...props, options: { isMember: true, canEdit: true } }));
   expect(dialog.getByText("“Thêm sự kiện”").closest("li")).toHaveTextContent(
-    "ở góc dưới bên phải khung “Giỗ sắp tới”",
+    "Bấm nút nổi “Thêm sự kiện” ở góc dưới bên phải màn hình",
   );
 
   fireEvent.click(dialog.getByRole("button", { name: "Lịch âm dương" }));
-  expect(dialog.getByText(/mũi tên bên trái hoặc bên phải số ngày lớn/)).toBeInTheDocument();
   expect(dialog.getByText(/hai đầu hàng chọn tháng và năm/)).toBeInTheDocument();
-  expect(dialog.getByText(/Xem ngày này trên lịch/)).toBeInTheDocument();
+  expect(dialog.getByText(/Bấm vào ô ngày cần xem/)).toBeInTheDocument();
   expect(dialog.queryByRole("button", { name: /Xem video hướng dẫn/ })).toBeNull();
 });
 

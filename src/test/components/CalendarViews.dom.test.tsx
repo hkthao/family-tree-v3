@@ -67,6 +67,7 @@ describe("Đổi ngày", () => {
     const { container } = render(
       <ConvertDay todayIso="2026-12-13" onOpen={() => {}} />,
     );
+    fireEvent.click(screen.getByLabelText("Âm → Dương"));
     fireEvent.change(screen.getByLabelText("Năm âm lịch"), {
       target: { value: "2027" },
     });
@@ -74,7 +75,6 @@ describe("Đổi ngày", () => {
     // Tháng nhuận không có ở 2027.
     fireEvent.click(screen.getByLabelText("Tháng nhuận"));
     expect(container.textContent).toContain("không có thật");
-    expect(screen.getByLabelText("Năm âm lịch").closest(".col-span-2")).not.toBeNull();
   });
 });
 
@@ -93,7 +93,7 @@ describe("Lịch tháng hợp nhất", () => {
     );
     const day = screen.getByRole("button", { name: /25\/12\/2026/ });
     expect(day.getAttribute("aria-pressed")).toBe("true");
-    expect(day.className).toContain("min-h-[68px]");
+    expect(day.className).toContain("min-h-[72px]");
     expect(day.textContent).toMatch(/25/);
     expect(day.textContent).toMatch(/Quý Dậu/);
     fireEvent.click(day);

@@ -29,11 +29,12 @@ export function UpcomingEventList({
   return (
     <ul
       className={
-        view === "grid" ? "grid grid-cols-2 lg:grid-cols-3 gap-2" : eventPageStyle ? "overflow-hidden rounded-2xl border bg-card shadow-sm divide-y" : "space-y-2"
+        view === "grid" ? "grid grid-cols-2 lg:grid-cols-3 gap-2" : eventPageStyle ? "overflow-hidden rounded-2xl border bg-card shadow-sm" : ""
       }
     >
       {events.map((e) => (
-        <li key={e.key}>
+        // Đường kẻ kiểu Apple: bắt đầu từ cột chữ, bỏ qua ô ngày.
+        <li key={e.key} className={view === "grid" ? undefined : `relative [&+li]:before:absolute [&+li]:before:right-0 [&+li]:before:top-0 [&+li]:before:border-t ${eventPageStyle ? "[&+li]:before:left-[70px]" : "[&+li]:before:left-[72px]"}`}>
           <UpcomingEventRow
             event={e}
             clanId={clanId}

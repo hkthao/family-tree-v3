@@ -3,7 +3,7 @@
 .field-group { overflow: hidden; border-radius: 14px; background: hsl(var(--card)); }
 
 /* Hàng không phải .field-row trực tiếp (ô chọn bọc thêm một lớp) cũng có đường kẻ; câu ghi chú thì không. */
-.field-group > * + *:not(.field-row-note):not(.check-row) {
+.field-group > * + *:not(.field-row-note):not(.check-row):not(.choice-row) {
   border-top: .5px solid transparent;
   border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
@@ -244,8 +244,8 @@
 .field-row-control:has(> select) { position: relative; }
 .field-row-control > select { padding-right: 22px; height: 28px; outline: 0; }
 .field-row-control > select:focus-visible { outline: none; box-shadow: none; }
-/* Danh sách xổ xuống không bị mép thẻ cắt. */
-.field-group:has([role="listbox"]) { overflow: visible; }
+/* Danh sách xổ xuống, lịch chọn ngày không bị mép thẻ cắt. */
+.field-group:has([role="listbox"], [role="dialog"]) { overflow: visible; }
 /* Đang mở danh sách thì thẻ không cắt nữa: hàng đầu / cuối tự bo theo thẻ để nền tô không lòi góc vuông. */
 .field-group { --group-radius: 14px; }
 .field-group--app { --group-radius: 16px; }

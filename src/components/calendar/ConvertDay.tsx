@@ -1,11 +1,16 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMemo, useState } from "react";
+
+import { FoldCard } from "@/components/FoldCard";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { TextField } from "@/components/form/TextField";
+import { RichSelect } from "@/components/ui/rich-select";
 
 import { IconCalendar, IconMoon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { describeDay } from "@/lib/almanac";
 import { chiOfCanChi, lunarToSolarChecked } from "@/lib/calendarView";
 import { weekdayName } from "@/lib/formatDate";
@@ -78,6 +83,7 @@ export function ConvertDay({
   todayIso: string;
   onOpen: (iso: string) => void;
 }) {
+  const [direction, setDirection] = useState<"solar" | "lunar">("solar");
   const [solar, setSolar] = useState(todayIso);
   const ty = Number(todayIso.slice(0, 4));
   const [ld, setLd] = useState(1);
@@ -97,68 +103,67 @@ export function ConvertDay({
   );
 
   return (
-    <div className="space-y-4">
-      <section className="space-y-3 rounded-md border bg-card p-3 sm:p-4">
-        <h2 className="text-base font-semibold">{t`Dương lịch → Âm lịch`}</h2>
-        <DatePicker value={solar} onChange={setSolar} />
-        {solar && <Result iso={solar} onOpen={onOpen} />}
-      </section>
-
-      <section className="space-y-3 rounded-md border bg-card p-3 sm:p-4">
-        <h2 className="text-base font-semibold">{t`Âm lịch → Dương lịch`}</h2>
-        <div className="grid grid-cols-2 gap-2">
-          <Select
-            aria-label={t`Ngày âm`}
-            icon={<IconMoon />}
-            value={ld}
-            onChange={(e) => setLd(Number(e.target.value))}
-          >
-            {Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
-              <option key={d} value={d}>
-                {t`Ngày ${d}`}
-              </option>
-            ))}
-          </Select>
-          <Select
-            aria-label={t`Tháng âm`}
-            icon={<IconCalendar />}
-            value={lm}
-            onChange={(e) => setLm(Number(e.target.value))}
-          >
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-              <option key={m} value={m}>
-                {t`Tháng ${m}`}
-              </option>
-            ))}
-          </Select>
-          <div className="col-span-2">
-            <Input
-              aria-label={t`Năm âm lịch`}
+    <FoldCard title={t`Đổi ngày âm dương`} bodyClassName="space-y-3 px-4 py-3">
+      <SegmentedRadio
+        name="convert-direction"
+        label={t`Chiều đổi ngày`}
+        value={direction}
+        onChange={setDirection}
+        options={[["solar", t`Dương → Âm`], ["lunar", t`Âm → Dương`]]}
+      />
+      {direction === "solar" ? (
+        <>
+          <FormSection className="[&_.field-group]:border">
+            <FieldRow id="convert-solar" label={t`Ngày dương`} icon={<IconCalendar />}>
+              <DatePicker id="convert-solar" value={solar} onChange={setSolar} />
+            </FieldRow>
+          </FormSection>
+          {solar && <Result iso={solar} onOpen={onOpen} />}
+        </>
+      ) : (
+        <>
+          <FormSection className="[&_.field-group]:border">
+            <RichSelect
+              variant="row"
+              id="convert-day"
+              icon={<IconMoon />}
+              label={t`Ngày âm`}
+              ariaLabel={t`Ngày âm`}
+              value={String(ld)}
+              onChange={(v) => setLd(Number(v))}
+              options={Array.from({ length: 30 }, (_, i) => ({ value: String(i + 1), label: t`Ngày ${i + 1}` }))}
+              searchable
+            />
+            <RichSelect
+              variant="row"
+              id="convert-month"
               icon={<IconCalendar />}
+              label={t`Tháng âm`}
+              ariaLabel={t`Tháng âm`}
+              value={String(lm)}
+              onChange={(v) => setLm(Number(v))}
+              options={Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: t`Tháng ${i + 1}` }))}
+              searchable
+            />
+            <TextField
+              id="convert-year"
+              icon={<IconCalendar />}
+              label={t`Năm âm lịch`}
               inputMode="numeric"
               value={ly}
-              onChange={(e) =>
-                setLy(e.target.value.replace(/\D/g, "").slice(0, 4))
-              }
+              onChange={(e) => setLy(e.target.value.replace(/\D/g, "").slice(0, 4))}
             />
-          </div>
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <CheckControl
-            type="checkbox"
-            checked={leap}
-            onChange={(e) => setLeap(e.target.checked)}
-          />
-          {t`Tháng nhuận`}
-        </label>
-        {lunarSolar ? (
-          <Result iso={lunarSolar} onOpen={onOpen} />
-        ) : (
-          <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-400">
-            {t`Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100).`}
-          </p>
-        )}
-      </section>
-    </div>
+            <CheckRow label={t`Tháng nhuận`} checked={leap} onChange={(e) => setLeap(e.target.checked)} />
+          </FormSection>
+          {lunarSolar ? (
+            <Result iso={lunarSolar} onOpen={onOpen} />
+          ) : (
+            <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-400">
+              {t`Ngày âm lịch này không có thật (tháng thiếu chỉ có 29 ngày, hoặc năm đó không có tháng nhuận này, hoặc năm ngoài khoảng 1900–2100).`}
+            </p>
+          )}
+        </>
+      )}
+    </FoldCard>
   );
 }

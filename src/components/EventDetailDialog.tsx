@@ -1,13 +1,16 @@
+import { useMutation } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+import { useConfirm } from "@/components/ConfirmDialog";
+import { useToast } from "@/components/Toast";
 import { FilterDrawer } from "@/components/FilterDrawer";
-import { IconCalendar, IconChevronRight, IconMapPin, IconSparkles, IconUser } from "@/components/icons";
+import { IconCalendar, IconChevronRight, IconMapPin, IconSparkles, IconTrash, IconUser } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useOpenKhoeDesigner } from "@/lib/cards/khoeSeed";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { eventWhenText } from "@/lib/eventWhen";
-import type { EventRow } from "@/lib/queries/events";
+import { deleteEvent, type EventRow } from "@/lib/queries/events";
 
 import { msg, t } from "@lingui/core/macro";
 
@@ -18,13 +21,26 @@ const EVENT_TYPE_LABEL: Record<string, string> = lazyMessages({
   tomb_visit: msg`Tảo mộ / Chạp họ`,
 }) as Record<string, string>;
 
-export function EventDetailDialog({ open, onClose, event, clanId }: {
+export function EventDetailDialog({ open, onClose, event, clanId, onDeleted }: {
   open: boolean;
   onClose: () => void;
   event: EventRow | null;
   clanId: string;
+  /** Có thì hiện nút xoá (người được sửa dòng họ); gọi sau khi xoá xong. */
+  onDeleted?: () => void;
 }) {
   const openDesigner = useOpenKhoeDesigner();
+  const confirm = useConfirm();
+  const toast = useToast();
+  const remove = useMutation({
+    mutationFn: (target: EventRow) => deleteEvent(target.id),
+    onSuccess: (_d, target) => {
+      onClose();
+      onDeleted?.();
+      toast.success(t`Đã xoá sự kiện "${target.title}"`);
+    },
+    onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
+  });
   if (!event) return null;
   const cardDate = eventWhenText(event, { lunarLabel: t`Âm lịch`, withYearly: false });
   return (
@@ -34,14 +50,33 @@ export function EventDetailDialog({ open, onClose, event, clanId }: {
       title={t`Chi tiết sự kiện`}
       presentation="dialog"
       footer={
-        <Button className="w-full whitespace-nowrap" onClick={() => openDesigner(clanId, {
-          initialTitle: event.title,
-          initialExcerpt: event.notes ?? "",
-          dateText: cardDate,
-          defaultGenre: "event",
-        })}>
-          <IconSparkles className="size-4" />{t`Tạo thiệp chia sẻ`}
-        </Button>
+        <div className="flex w-full gap-2">
+          {onDeleted && (
+            <Button
+              variant="destructive-outline"
+              className="whitespace-nowrap"
+              disabled={remove.isPending}
+              onClick={async () => {
+                const ok = await confirm({
+                  title: t`Bạn có chắc muốn xoá sự kiện "${event.title}"?`,
+                  confirmLabel: t`Xoá`,
+                  destructive: true,
+                });
+                if (ok) remove.mutate(event);
+              }}
+            >
+              <IconTrash className="size-4" />{t`Xoá`}
+            </Button>
+          )}
+          <Button className="flex-1 whitespace-nowrap" onClick={() => openDesigner(clanId, {
+            initialTitle: event.title,
+            initialExcerpt: event.notes ?? "",
+            dateText: cardDate,
+            defaultGenre: "event",
+          })}>
+            <IconSparkles className="size-4" />{t`Tạo thiệp chia sẻ`}
+          </Button>
+        </div>
       }
     >
       <div className="space-y-4">

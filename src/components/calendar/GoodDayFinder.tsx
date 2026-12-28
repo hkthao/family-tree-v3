@@ -6,9 +6,15 @@ import { msg, t } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { weekdayName } from "@/lib/formatDate";
 import { ConvertDay } from "@/components/calendar/ConvertDay";
+import { DaySheet } from "@/components/calendar/DaySheet";
+import { CardStepper, type CardStep } from "@/components/cards/CardSteps";
+import { FoldCard } from "@/components/FoldCard";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { FieldRow } from "@/components/form/FieldRow";
+import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { type AlmanacPrefs, useAlmanacPrefs } from "@/components/AlmanacDisplayToggles";
-import { IconBuildings, IconCalendar, IconChevronDown, IconFlame, IconGrave, IconHelp, IconHome, IconMapPin, IconScroll, IconUsers, IconWallet } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconBuildings, IconCalendar, IconFlame, IconGrave, IconHelp, IconHome, IconMapPin, IconScroll, IconUsers, IconWallet } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ACTIVITIES, type ActivityKey, type DayInfo, findGoodDays } from "@/lib/almanac";
 
@@ -60,6 +66,8 @@ export function GoodDayFinder({ clanId }: { clanId: string }) {
   const [customFrom, setCustomFrom] = useState(today);
   const [customTo, setCustomTo] = useState(addDays(today, 60));
   const { prefs } = useAlmanacPrefs();
+  const [step, setStep] = useState<CardStep>(1);
+  const [sheetIso, setSheetIso] = useState(today);
   const { startIso, endIso } = useMemo(() => {
     if (range === "custom") {
       return { startIso: customFrom, endIso: customTo };
@@ -76,161 +84,125 @@ export function GoodDayFinder({ clanId }: { clanId: string }) {
       : ACTIVITIES.find((a) => a.key === activity)?.label.toLowerCase();
 
   return (
-    <div className="space-y-4">
-      {/* ─── Công cụ tìm ngày đẹp cho một việc: gom trong MỘT thẻ (chọn việc → khoảng thời gian → kết quả). */}
-      <details className="group space-y-5 rounded-md border bg-card p-4 shadow-sm sm:p-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-          <h2 className="clan-name text-xl font-semibold">{t`Tìm ngày đẹp cho việc lớn`}</h2>
-          <IconChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
-        </summary>
-        <div>
-          <p className="text-sm text-muted-foreground">
-            {t`Chọn việc và khoảng thời gian, hệ thống liệt kê sẵn những ngày đẹp.`}
-          </p>
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 min-[1100px]:grid-cols-2">
+      <FoldCard title={t`Tìm ngày đẹp cho việc lớn`} bodyClassName="space-y-3 py-3">
+        <div className="px-4">
+          <CardStepper step={step} onStep={setStep} labels={[t`Chọn việc`, t`Thời gian`, t`Kết quả`]} />
         </div>
 
-        {/* BƯỚC 1 — Chọn việc. Nút to, có emoji, dễ bấm. */}
-        <section className="space-y-2">
-          <p className="text-sm font-semibold text-muted-foreground">
-            {t`1. Bạn muốn xem ngày cho việc gì?`}
-          </p>
-          <div className="grid grid-cols-1 gap-0">
-            <ActivityButton
-              active={activity === "all"}
-              onClick={() => setActivity("all")}
-              Icon={ACTIVITY_ICON.all}
-              label={t`Tất cả ngày tốt`}
+        {step === 1 && (
+          <QuestionList
+            question={t`Bạn muốn xem ngày cho việc gì?`}
+            name="good-day-activity"
+            value={activity}
+            onChange={setActivity}
+            options={[{ key: "all" as const, label: t`Tất cả ngày tốt` }, ...ACTIVITIES].map((item) => ({ ...item, icon: ACTIVITY_ICON[item.key] }))}
+          />
+        )}
+
+        {step === 2 && (
+          <>
+            <QuestionList
+              question={t`Trong khoảng thời gian nào?`}
+              name="good-day-range"
+              value={range}
+              onChange={setRange}
+              options={RANGE_OPTIONS.map((r) => ({ ...r, icon: IconCalendar }))}
             />
-            {ACTIVITIES.map((a) => (
-              <ActivityButton
-                key={a.key}
-                active={activity === a.key}
-                onClick={() => setActivity(a.key)}
-                Icon={ACTIVITY_ICON[a.key]}
-                label={a.label}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* BƯỚC 2 — Chọn khoảng thời gian. */}
-        <section className="space-y-2">
-          <p className="text-sm font-semibold text-muted-foreground">
-            {t`2. Trong khoảng thời gian nào?`}
-          </p>
-          <div className="grid grid-cols-4 gap-2">
-            {RANGE_OPTIONS.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                onClick={() => setRange(r.key)}
-                aria-pressed={range === r.key}
-                className={`min-h-11 min-w-0 whitespace-nowrap rounded-lg border px-0.5 text-sm font-medium transition-colors sm:px-2 ${
-                  range === r.key
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "bg-card hover:bg-soft"
-                }`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-
-          {range === "custom" && (
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:flex">
-              <span className="shrink-0 text-muted-foreground">{t`Từ`}</span>
-              <div className="min-w-0 flex-1">
-                <DatePicker
-                  value={customFrom}
-                  max={customTo}
-                  onChange={setCustomFrom}
-                />
+            {range === "custom" && (
+              <div className="field-group border-y !rounded-none">
+                <FieldRow id="good-day-from" label={t`Từ`} icon={<IconCalendar />}>
+                  <DatePicker id="good-day-from" value={customFrom} max={customTo} onChange={setCustomFrom} />
+                </FieldRow>
+                <FieldRow id="good-day-to" label={t`Đến`} icon={<IconCalendar />}>
+                  <DatePicker id="good-day-to" value={customTo} min={customFrom} onChange={setCustomTo} />
+                </FieldRow>
               </div>
-              <span className="shrink-0 text-muted-foreground">{t`đến`}</span>
-              <div className="min-w-0 flex-1">
-                <DatePicker
-                  value={customTo}
-                  min={customFrom}
-                  onChange={setCustomTo}
-                />
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* KẾT QUẢ */}
-        <section className="space-y-3">
-          <p className="text-base">
-            {results.length > 0 ? (
-              <>
-                Có <strong className="text-primary">{results.length}</strong>{" "}
-                ngày đẹp cho <strong>{activityLabel}</strong>.
-              </>
-            ) : (
-              <>{t`Không tìm thấy ngày đẹp phù hợp trong khoảng này.`}</>
             )}
-          </p>
+          </>
+        )}
 
-          {results.length === 0 ? (
-            <Alert>
-              <AlertDescription>
-                <Trans>
+        {step === 3 && (
+          <div className="space-y-3 px-4">
+            <p className="text-base">
+              {results.length > 0 ? (
+                <>
+                  Có <strong className="text-primary">{results.length}</strong> ngày đẹp cho <strong>{activityLabel}</strong>.
+                </>
+              ) : (
+                <>{t`Không tìm thấy ngày đẹp phù hợp trong khoảng này.`}</>
+              )}
+            </p>
+            {results.length === 0 ? (
+              <Alert>
+                <AlertDescription>
                   <Trans>
-                    <Trans>
-                      Thử mở rộng khoảng thời gian hoặc chọn việc khác. Những
-                      ngày còn lại là ngày bình thường hoặc nên tránh cho việc
-                      này.
-                    </Trans>
+                    Thử mở rộng khoảng thời gian hoặc chọn việc khác. Những ngày còn lại là ngày bình thường hoặc nên tránh cho việc này.
                   </Trans>
-                </Trans>
-              </AlertDescription>
-            </Alert>
-          ) : (
-            <ul className="space-y-2.5">
-              {results.map((d) => (
-                <GoodDayRow key={d.iso} day={d} prefs={prefs} />
-              ))}
-            </ul>
-          )}
-        </section>
-      </details>
+                </AlertDescription>
+              </Alert>
+            ) : (
+              <ul className="space-y-2.5">
+                {results.map((d) => (
+                  <GoodDayRow key={d.iso} day={d} prefs={prefs} />
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
-      <section className="space-y-3">
-        <h2 className="font-serif text-xl font-bold">{t`Đổi ngày âm dương`}</h2>
+        <div className={`flex items-center justify-between gap-2 px-4 ${step === 3 ? "border-t pt-3" : ""}`}>
+          {step > 1 ? (
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => setStep((step - 1) as CardStep)}>
+              <IconArrowLeft className="mr-1.5 h-4 w-4" />
+              {t`Quay lại`}
+            </Button>
+          ) : (
+            <span />
+          )}
+          {step < 3 && (
+            <Button type="button" className="min-h-11" onClick={() => setStep((step + 1) as CardStep)}>
+              {step === 1 ? t`Tiếp: Thời gian` : t`Xem kết quả`}
+              <IconArrowRight className="ml-1.5 h-4 w-4" />
+            </Button>
+          )}
+        </div>
+      </FoldCard>
+
+      <div className="min-w-0 space-y-3">
         <ConvertDay todayIso={today} onOpen={(iso) => navigate(`/clans/${clanId}/events?muc=am-duong&date=${iso}`)} />
-      </section>
+        <DaySheet iso={sheetIso} todayIso={today} onChange={setSheetIso} />
+      </div>
     </div>
   );
 }
 
-// ─── Nút chọn việc ────────────────────────────────────────────────
-
-function ActivityButton({
-  active,
-  onClick,
-  Icon,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  Icon: ComponentType<{ className?: string }>;
-  label: string;
+/** Một câu hỏi và danh sách chọn một; bước 1 và bước 2 dùng chung để hai bước giống hệt nhau. */
+function QuestionList<T extends string>({ question, name, value, onChange, options }: {
+  question: string;
+  name: string;
+  value: T;
+  onChange: (value: T) => void;
+  options: { key: T; label: string; icon: ComponentType<{ className?: string }> }[];
 }) {
+  const id = `${name}-question`;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`flex min-h-12 w-full items-center gap-3 border-x-0 border-t-0 px-1.5 py-2 text-left text-sm font-medium transition-colors last:border-b-0 ${
-        active
-          ? "border-primary/30 bg-primary/10 text-primary"
-          : "bg-card hover:bg-soft"
-      }`}
-    >
-      <Icon className="h-5 w-5 shrink-0" />
-      <span className="min-w-0 flex-1 border-l border-border/70 pl-3 leading-tight">{label}</span>
-      {active && <span aria-hidden="true" className="px-2 text-primary">✓</span>}
-    </button>
+    <div role="radiogroup" aria-labelledby={id}>
+      <p id={id} className="px-4 pb-2 font-semibold">{question}</p>
+      {/* Danh sách nằm thẳng trong thẻ, không thêm khung thứ hai. */}
+      <div className="field-group !rounded-none border-y">
+        {options.map(({ key, label, icon: Icon }) => (
+          <ChoiceRow
+            key={key}
+            type="radio"
+            name={name}
+            checked={value === key}
+            onChange={() => onChange(key)}
+            label={<span className="flex items-center gap-3"><Icon className="size-5 shrink-0 text-muted-foreground" />{label}</span>}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 

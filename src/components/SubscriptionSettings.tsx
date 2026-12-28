@@ -324,7 +324,8 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
     <Button
       type="button"
       variant={isHome ? "link" : "default"}
-      className={isHome ? `${CARD_TEXT_ACTION} -mr-2 font-normal` : undefined}
+      size={isHome ? undefined : "sm"}
+      className={isHome ? `${CARD_TEXT_ACTION} -mr-2 font-normal` : "min-h-11 whitespace-nowrap"}
       disabled={!hasValid || saveM.isPending || toggleM.isPending}
       onClick={() => saveM.mutate()}
     >
@@ -376,8 +377,9 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
 
   return (
     <>
-      {fields}
-      <CardFooter className="justify-end">{saveAction}</CardFooter>
+      {/* Lề trái phải 16px như mọi thẻ ở tab Lịch, để nút ở chân thẳng cột. */}
+      <div className="[&>*]:!px-4">{fields}</div>
+      <CardFooter className="justify-end border-t !px-4 !py-3">{saveAction}</CardFooter>
       <BranchSubsSection clanId={clanId} />
     </>
   );

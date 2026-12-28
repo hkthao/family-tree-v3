@@ -42,6 +42,7 @@ const Audit = lazy(() => import("@/pages/clan/Audit"));
 const TAB_PAGES: Record<string, ComponentType> = {
   "lich:su-kien": lazy(() => import("@/pages/clan/Events")),
   "lich:am-duong": lazy(() => import("@/pages/clan/GoodDays")),
+  "lich:tien-ich": lazy(() => import("@/pages/clan/CalendarTools")),
   "thiep:danh-sach": lazy(() => import("@/pages/clan/TetCardList")),
   "dong-gop:cau-chuyen": lazy(() => import("@/pages/clan/Memories")),
   "dong-gop:de-xuat": lazy(() => import("@/pages/clan/Contributions")),

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { IconSparkles } from "@/components/icons";
+import { IconChevronRight, IconSparkles } from "@/components/icons";
 import { formatCanChiShort, getCanChiForSolarDate } from "@/lib/lunarDate";
 import type { UpcomingEvent } from "@/lib/upcomingEvents";
 
@@ -210,71 +210,24 @@ export function UpcomingEventRow({
     );
   }
 
-  // Phần bấm được (ngày + tiêu đề) — nằm trái trong thẻ.
-  const clickable = wrap(
+  // ── Dòng kiểu danh sách Apple: cả dòng bấm được, không khung riêng; đường kẻ do danh sách vẽ. ──
+  const pressable = !readOnly && !!((event.eventId && onOpenEvent) || event.restingPlaceId || event.personId);
+  return wrap(
     <>
-      <div
-        className={`flex-shrink-0 text-center rounded-md ${
-          emphasised ? "w-16 py-1 bg-primary/10" : "w-14"
-        }`}
-      >
-        <div className="text-xs text-muted-foreground">Th {month}</div>
-        <div
-          className={`font-semibold leading-none ${
-            emphasised ? "text-3xl text-primary mt-0.5" : "text-2xl"
-          }`}
-        >
-          {day}
-        </div>
-      </div>
-      <div className="min-w-0">
-        <p
-          className={`font-semibold line-clamp-2 ${emphasised ? "text-lg" : "text-base"}`}
-        >
-          {event.title}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          {kindLabel(event.kind)}
-          {event.subtitle ? ` • ${event.subtitle}` : ""}
-        </p>
-        {canChi && (
-          <p className="text-xs text-muted-foreground/80 truncate">
-            {formatCanChiShort(canChi)}
-          </p>
-        )}
-      </div>
+      <span className="w-11 shrink-0 text-center">
+        <span className={`block font-semibold leading-none tabular-nums ${emphasised ? "text-3xl text-primary" : "text-2xl"}`}>{day}</span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">Th {month}</span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="line-clamp-2 block text-[17px] font-medium leading-snug">{event.title}</span>
+        <span className="block truncate text-sm text-muted-foreground">
+          {[event.subtitle || kindLabel(event.kind), canChi && formatCanChiShort(canChi)].filter(Boolean).join(" · ")}
+        </span>
+      </span>
+      {!emphasised && <span className={`shrink-0 whitespace-nowrap text-sm ${countdownClass(event.daysUntil)}`}>{countdown}</span>}
+      {(pressable || onOpenDetail) && <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />}
     </>,
-    "flex items-center gap-3 sm:gap-4 min-w-0 flex-1 text-left",
-  );
-
-  // Cụm phải trong thẻ: "Còn N ngày" + nút Thiệp.
-  return (
-    <div
-      className={`flex items-center justify-between gap-3 p-3 sm:p-4 rounded-md border bg-card hover:border-primary transition-colors ${
-        emphasised ? "border-primary/40 shadow-sm bg-primary/5" : ""
-      }`}
-    >
-      {clickable}
-      <div className="flex flex-col items-end gap-1.5 shrink-0">
-        {!emphasised && (
-          <span
-            className={`text-sm whitespace-nowrap ${countdownClass(event.daysUntil)}`}
-          >
-            {countdown}
-          </span>
-        )}
-        {renderThiep()}
-        {!readOnly && (
-          <Link
-            to={`/clans/${clanId}/xem-ngay?date=${event.date}`}
-            className="text-xs text-primary hover:underline whitespace-nowrap"
-            title={t`Xem ngày tốt/xấu, giờ hoàng đạo của ngày này`}
-          >
-            {t`Xem ngày →`}
-          </Link>
-        )}
-      </div>
-    </div>
+    `flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left ${pressable || onOpenDetail ? "hover:bg-soft" : ""}`,
   );
 }
 
