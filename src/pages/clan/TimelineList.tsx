@@ -10,15 +10,7 @@ import { DividedList } from "@/components/DividedList";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { FilterableSelect } from "@/components/FilterableSelect";
-import {
-  IconCalendar,
-  IconChevronRight,
-  IconEye,
-  IconList,
-  IconTrash,
-  IconTree,
-  IconUser,
-} from "@/components/icons";
+import { IconCalendar, IconChevronRight, IconEye, IconList, IconTrash, IconTree, IconUser, IconCheck, IconX } from "@/components/icons";
 import { Skeleton } from "@/components/LoadingState";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -406,6 +398,7 @@ export default function TimelineList() {
               variant="outline"
               onClick={() => setCreating(false)}
             >
+              <IconX />
               {t`Huỷ`}
             </Button>
             <Button
@@ -418,6 +411,7 @@ export default function TimelineList() {
                 setPick("");
               }}
             >
+              <IconCheck />
               {t`Tạo và mở poster`}
             </Button>
           </FormActions>

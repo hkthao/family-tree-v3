@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -7,8 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { getOrCreateGeneralInviteUrl } from "@/components/community/inviteLink";
 import { IconSparkles, IconArrowLeft } from "@/components/icons";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { parseKhoeSeed } from "@/lib/cards/khoeSeed";
@@ -66,18 +66,18 @@ export default function KhoeCardPage() {
 
   // Một trình thiết kế duy nhất: loại thiệp (khoe / mời góp) chọn bằng ô ở đầu bước 1, không còn hai tab.
   const typeSlot = isMember ? (
-    <div className="min-w-0 space-y-1.5">
-      <Label htmlFor="card-type">{t`Bạn muốn làm gì?`}</Label>
-      <Select
+    <FormSection>
+      <SelectRow
         id="card-type"
+        label={t`Bạn muốn làm gì?`}
         icon={<IconSparkles />}
         value={mode}
         onChange={(e) => setMode(e.target.value as Mode)}
       >
         <option value="share">{t`Thiệp giới thiệu gia phả`}</option>
         <option value="invite">{t`Mời người thân góp thông tin`}</option>
-      </Select>
-    </div>
+      </SelectRow>
+    </FormSection>
   ) : null;
 
   return (

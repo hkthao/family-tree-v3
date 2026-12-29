@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { IconCheck, IconX } from "@/components/icons";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
@@ -220,7 +221,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
         onClose={close}
         presentation="drawer"
         guard
-        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}>{t`Huỷ`}</Button><Button type="submit" form="resting-place-form" disabled={formState.saving || !formState.valid}>{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}><IconX />{t`Huỷ`}</Button><Button type="submit" form="resting-place-form" disabled={formState.saving || !formState.valid}><IconCheck />{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         <Suspense fallback={<Loading />}>
           <RestingPlaceForm
@@ -245,7 +246,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
         onClose={close}
         presentation="drawer"
         guard
-        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}>{t`Huỷ`}</Button><Button type="submit" form="heritage-form" disabled={formState.saving || !formState.valid}>{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}><IconX />{t`Huỷ`}</Button><Button type="submit" form="heritage-form" disabled={formState.saving || !formState.valid}><IconCheck />{formState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         <Suspense fallback={<Loading />}>
           <HeritageForm
