@@ -322,7 +322,7 @@ const originalGuides = {
             t`Bấm nút nổi “Thêm sự kiện” ở góc dưới bên phải màn hình. Khung viết sự kiện sẽ mở ra.`,
             t`Điền tên, chọn loại sự kiện và chọn “Dương lịch” hoặc “Âm lịch” trước khi nhập ngày.`,
             t`Đánh dấu “Lặp lại hằng năm” nếu sự kiện diễn ra mỗi năm.`,
-            t`Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách.`,
+            t`Nếu mở nhầm, bấm “Huỷ” ở cuối khung để về danh sách.`,
             t`Kiểm tra lại ngày rồi bấm “Thêm” ở cuối khung. Sự kiện được ghi ngay khi thêm thành công.`,
           ),
         isMember &&

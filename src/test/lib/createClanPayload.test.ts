@@ -57,7 +57,7 @@ describe("form tạo dòng họ gửi đủ thông tin", () => {
     });
   });
 
-  it("giá trị mặc định: Thủy tổ Đời 1, riêng tư", async () => {
+  it("giá trị mặc định: Thuỷ tổ Đời 1, riêng tư", async () => {
     const { client, calls } = fakeClient();
     await createClan(clanFormToColumns({ ...DEFAULT_CLAN_FORM, name: "A" }), "u1", client);
     expect(calls[0].payload).toMatchObject({ generation_offset: 0, visibility: "private" });

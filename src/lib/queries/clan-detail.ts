@@ -33,8 +33,8 @@ export interface ClanDetail {
   /** Nền trong chủ đề: null = không hình, "none", id hình tải lên hoặc "builtin:<id>". */
   theme_background: string | null;
   /**
-   * Offset hiển thị "Đời N" — 0 (mặc định) = Thủy tổ là Đời 1;
-   * 1 = Thủy tổ là Đời 0. DB vẫn lưu generation thực (1-based).
+   * Offset hiển thị "Đời N" — 0 (mặc định) = Thuỷ tổ là Đời 1;
+   * 1 = Thuỷ tổ là Đời 0. DB vẫn lưu generation thực (1-based).
    */
   generation_offset: number;
   /** Người xem công khai (đăng nhập, không phải thành viên) được xem phần nào.

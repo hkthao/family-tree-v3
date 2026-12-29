@@ -137,28 +137,28 @@ describe("Form tạo dòng họ", () => {
     return name;
   }
 
-  it("hỏi trước khi Hủy dữ liệu đã nhập trong ngăn kéo", async () => {
+  it("hỏi trước khi Huỷ dữ liệu đã nhập trong ngăn kéo", async () => {
     const name = await openAndFill();
     const summary = name.closest("details")?.querySelector("summary");
     expect(summary).toBeTruthy();
     summary?.focus();
     expect(fireEvent.keyDown(summary!, { key: "Tab" })).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Hủy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
     expect(await screen.findByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Tiếp tục nhập" })));
     expect(name).toHaveValue("Họ Nguyễn");
-    fireEvent.click(screen.getByRole("button", { name: "Hủy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
     fireEvent.click(await screen.findByRole("button", { name: "Bỏ thay đổi" }));
     await waitFor(() => expect(location()).toHaveTextContent(/^\/clans$/));
     expect(createClan).not.toHaveBeenCalled();
   });
 
-  it("khóa Hủy và Escape khi đang tạo, tránh chuyển trang sau khi đã rời form", async () => {
+  it("khóa Huỷ và Escape khi đang tạo, tránh chuyển trang sau khi đã rời form", async () => {
     let finish!: (clan: Awaited<ReturnType<typeof createClan>>) => void;
     vi.mocked(createClan).mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
     await openAndFill();
     fireEvent.click(screen.getByTestId("clan-submit-button"));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Hủy" })).toBeDisabled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Huỷ" })).toBeDisabled());
     fireEvent.keyDown(window, { key: "Escape" });
     expect(location()).toHaveTextContent("panel=clan-new");
 

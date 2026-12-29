@@ -2211,8 +2211,8 @@ msgid "Bấm “Đóng góp về một người” có hình dấu cộng để 
 msgstr ""
 
 #: src/lib/pageGuide/general.ts
-msgid "Bấm “Hủy” để trở về phần xem góp ý."
-msgstr ""
+msgid "Bấm “Huỷ” để trở về phần xem góp ý."
+msgstr "Tap “Cancel” to go back to viewing the feedback."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm “Khoe điểm” để chia sẻ ảnh kết quả, hoặc bấm “Rủ người nhà” để gửi lời mời chơi."
@@ -2227,8 +2227,8 @@ msgid "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch 
 msgstr ""
 
 #: src/lib/pageGuide/platform.ts
-msgid "Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
-msgstr ""
+msgid "Bấm “Lưu” để áp dụng. Nếu bấm “Huỷ” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
+msgstr "Tap “Save” to apply. If you tap “Cancel” or the X, choose “Keep editing” when asked to keep your changes."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm “Nhập GEDCOM” rồi chọn tệp trên máy."
@@ -14033,8 +14033,10 @@ msgstr "Horizontal"
 msgid "Hưởng thọ"
 msgstr "Lifespan"
 
+#: src/components/ApiTokenPanels.tsx
 #: src/components/AvatarCropDialog.tsx
 #: src/components/BoardPostForm.tsx
+#: src/components/BranchesSection.tsx
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/components/community/ContributeLinkPanel.tsx
 #: src/components/community/FaceTagger.tsx
@@ -14048,13 +14050,28 @@ msgstr "Lifespan"
 #: src/components/panel/PanelHost.tsx
 #: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
+#: src/components/QuickAddSheet.tsx
+#: src/components/QuickAddSheet.tsx
+#: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
+#: src/components/ui/view-edit-actions.tsx
+#: src/features/community-tree/AccountPanel.tsx
+#: src/features/community-tree/AddPersonPanel.tsx
+#: src/features/community-tree/ClaimPanels.tsx
+#: src/features/community-tree/EditPersonPanel.tsx
+#: src/features/community-tree/LinkPanel.tsx
+#: src/features/community-tree/MergePanel.tsx
+#: src/features/community-tree/ReportPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/AdminDrawerActions.tsx
 #: src/pages/admin/PodcastPage.tsx
+#: src/pages/clan/AddChild.tsx
+#: src/pages/clan/AddParent.tsx
+#: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
+#: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
@@ -14064,6 +14081,7 @@ msgstr "Lifespan"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
+#: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -14071,29 +14089,8 @@ msgstr "Lifespan"
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
 #: src/pages/MyFeedback.tsx
-msgid "Huỷ"
-msgstr "Cancel"
-
-#: src/components/ApiTokenPanels.tsx
-#: src/components/BranchesSection.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/timeline/TimelineMilestoneForm.tsx
-#: src/components/ui/view-edit-actions.tsx
-#: src/features/community-tree/AccountPanel.tsx
-#: src/features/community-tree/AddPersonPanel.tsx
-#: src/features/community-tree/ClaimPanels.tsx
-#: src/features/community-tree/EditPersonPanel.tsx
-#: src/features/community-tree/LinkPanel.tsx
-#: src/features/community-tree/MergePanel.tsx
-#: src/features/community-tree/ReportPanel.tsx
-#: src/pages/clan/AddChild.tsx
-#: src/pages/clan/AddParent.tsx
-#: src/pages/clan/AddSpouse.tsx
-#: src/pages/clan/EditPerson.tsx
-#: src/pages/clan/NewPerson.tsx
 #: src/pages/NewClan.tsx
-msgid "Hủy"
+msgid "Huỷ"
 msgstr "Cancel"
 
 #: src/pages/clan/Inlaws.tsx
@@ -17201,11 +17198,11 @@ msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật đ
 msgstr "By default living people show only name and generation. Turn on to let share-link viewers also see birth dates and photos (photos still follow “Hide real photos” below). People under 16 or with no birth year never show photos or birth dates. Turn on only if the whole family has agreed."
 
 #: src/components/ClanFormFields.tsx
-msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
+msgid "Mặc định Thuỷ tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
 msgstr "By default the founding ancestor is Generation 1, with descendants in Generations 2, 3, 4… Turn on if your clan counts the founding ancestor as Generation 0. This only changes the display, not the underlying data."
 
 #: src/components/ClanFormFields.tsx
-msgid "Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị."
+msgid "Mặc định Thuỷ tổ là Đời 1. Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị."
 msgstr "By default, the founding ancestor is Generation 1. Enable this if your clan counts the founding ancestor as Generation 0. This only changes how generations are displayed."
 
 #: src/pages/clan/Quiz.tsx
@@ -18700,8 +18697,8 @@ msgid "Nếu mở khung thêm nhầm, bấm dấu X ở góc trên bên phải."
 msgstr ""
 
 #: src/lib/pageGuide.ts
-msgid "Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách."
-msgstr ""
+msgid "Nếu mở nhầm, bấm “Huỷ” ở cuối khung để về danh sách."
+msgstr "If you opened it by mistake, tap “Cancel” at the bottom to return to the list."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Nếu mở nhầm, bấm dấu X ở góc trên bên phải khung."
@@ -24455,7 +24452,7 @@ msgstr ""
 
 #: src/components/ClanFormFields.tsx
 #: src/components/ClanFormFields.tsx
-msgid "Thủy tổ là Đời 0"
+msgid "Thuỷ tổ là Đời 0"
 msgstr "Founding ancestor is Generation 0"
 
 #: src/components/BookTextsSection.tsx

@@ -1227,7 +1227,7 @@ export default function Tree() {
 
             // Generation badge — small pill in the top-right corner.
             // DB lưu generation thực (1-based); trừ clan.generation_offset
-            // khi render để tôn trọng cài đặt "Thủy tổ là Đời 0".
+            // khi render để tôn trọng cài đặt "Thuỷ tổ là Đời 0".
             const hasRoleChips = drawPersonRole(
               this,
               fields["role"],

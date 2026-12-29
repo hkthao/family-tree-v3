@@ -35,7 +35,7 @@ const FEMALE_NAMES = new Set([
   "hương", "huyền", "hường", "kiều", "kim", "lan", "lệ", "liễu",
   "linh", "loan", "ly", "mai", "my", "mỹ", "nga", "ngân", "nguyệt",
   "nhi", "nhung", "oanh", "phượng", "quyên", "quỳnh", "sương",
-  "thảo", "thoa", "thu", "thủy", "thúy", "tiên", "trâm", "trang",
+  "thảo", "thoa", "thu", "thuỷ", "thúy", "tiên", "trâm", "trang",
   "trinh", "tuyết", "uyên", "vân", "vy", "xuân", "yến",
 ]);
 

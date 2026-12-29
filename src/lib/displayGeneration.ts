@@ -1,8 +1,8 @@
 /**
  * Hiển thị "Đời N" trừ đi offset của clan.
  *
- * DB lưu generation thực (1-based, Thủy tổ = 1, con = 2, cháu = 3…).
- * Một số clan muốn "Thủy tổ là Đời 0" — họ bật generation_offset = 1
+ * DB lưu generation thực (1-based, Thuỷ tổ = 1, con = 2, cháu = 3…).
+ * Một số clan muốn "Thuỷ tổ là Đời 0" — họ bật generation_offset = 1
  * và mọi chỗ render trên UI sẽ trừ 1 trước khi in.
  *
  * Sort + filter ở DB vẫn dùng generation thực — offset chỉ là format

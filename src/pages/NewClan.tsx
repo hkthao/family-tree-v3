@@ -167,7 +167,7 @@ export function NewClanForm({ onDone, onCancel, submitting }: NewClanFormProps) 
       <FormActions className="new-clan-actions">
         <Button size="sm" type="button" variant="outline" onClick={() => void cancel()} disabled={mutation.isPending}>
           <IconX className="h-4 w-4 mr-1.5" />
-          {t`Hủy`}
+          {t`Huỷ`}
         </Button>
         <Button
           size="sm"

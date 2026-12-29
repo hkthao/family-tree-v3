@@ -249,7 +249,7 @@ export function computeUpcomingAnniversaries({
   today: Date;
   daysAhead: number;
   anniversaries: PersonAnniversary[];
-  /** Offset hiển thị đời (0 mặc định; 1 = Thủy tổ là Đời 0). */
+  /** Offset hiển thị đời (0 mặc định; 1 = Thuỷ tổ là Đời 0). */
   generationOffset?: number;
 }): UpcomingEvent[] {
   const out: UpcomingEvent[] = [];

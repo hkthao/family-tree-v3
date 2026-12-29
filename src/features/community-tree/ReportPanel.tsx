@@ -110,7 +110,7 @@ export function ReportPanel({
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            <Trans>Hủy</Trans>
+            <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy}>
             <IconAlertTriangle className="mr-1.5 h-4 w-4" />

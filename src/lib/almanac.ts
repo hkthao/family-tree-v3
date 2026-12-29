@@ -354,13 +354,13 @@ function isoFromUtc(t: number): string {
 // Mỗi cặp can-chi liên tiếp chung 1 nạp âm. Kiểm chứng: Đinh Hợi = Ốc Thượng Thổ.
 const NAP_AM = [
   "Hải Trung Kim", "Lư Trung Hỏa", "Đại Lâm Mộc", "Lộ Bàng Thổ",
-  "Kiếm Phong Kim", "Sơn Đầu Hỏa", "Giản Hạ Thủy", "Thành Đầu Thổ",
-  "Bạch Lạp Kim", "Dương Liễu Mộc", "Tuyền Trung Thủy", "Ốc Thượng Thổ",
-  "Tích Lịch Hỏa", "Tùng Bách Mộc", "Trường Lưu Thủy", "Sa Trung Kim",
+  "Kiếm Phong Kim", "Sơn Đầu Hỏa", "Giản Hạ Thuỷ", "Thành Đầu Thổ",
+  "Bạch Lạp Kim", "Dương Liễu Mộc", "Tuyền Trung Thuỷ", "Ốc Thượng Thổ",
+  "Tích Lịch Hỏa", "Tùng Bách Mộc", "Trường Lưu Thuỷ", "Sa Trung Kim",
   "Sơn Hạ Hỏa", "Bình Địa Mộc", "Bích Thượng Thổ", "Kim Bạch Kim",
-  "Phú Đăng Hỏa", "Thiên Hà Thủy", "Đại Trạch Thổ", "Thoa Xuyến Kim",
-  "Tang Đố Mộc", "Đại Khê Thủy", "Sa Trung Thổ", "Thiên Thượng Hỏa",
-  "Thạch Lựu Mộc", "Đại Hải Thủy",
+  "Phú Đăng Hỏa", "Thiên Hà Thuỷ", "Đại Trạch Thổ", "Thoa Xuyến Kim",
+  "Tang Đố Mộc", "Đại Khê Thuỷ", "Sa Trung Thổ", "Thiên Thượng Hỏa",
+  "Thạch Lựu Mộc", "Đại Hải Thuỷ",
 ];
 
 /** Chỉ số can-chi trong vòng 60 (0 = Giáp Tý). -1 nếu không parse được. */
@@ -409,28 +409,28 @@ const NHI_THAP_BAT_TU: TuInfo[] = [
   { short: "Phòng", name: "Phòng Nhật Thố", good: true, note: "Tốt mọi việc: cưới xin, xây cất, khai trương, an táng." },
   { short: "Tâm", name: "Tâm Nguyệt Hồ", good: false, note: "Kỵ mọi việc, nhất là cưới hỏi, tang lễ, kiện tụng." },
   { short: "Vĩ", name: "Vĩ Hỏa Hổ", good: true, note: "Tốt cưới gả, xuất hành, kinh doanh, xây dựng." },
-  { short: "Cơ", name: "Cơ Thủy Báo", good: true, note: "Tốt khai trương, cầu tài, xây cất." },
+  { short: "Cơ", name: "Cơ Thuỷ Báo", good: true, note: "Tốt khai trương, cầu tài, xây cất." },
   { short: "Đẩu", name: "Đẩu Mộc Giải", good: true, note: "Tốt mọi việc: cưới hỏi, xây dựng, khai trương." },
   { short: "Ngưu", name: "Ngưu Kim Ngưu", good: false, note: "Kỵ cưới gả, làm việc lớn; dễ hao tài." },
   { short: "Nữ", name: "Nữ Thổ Bức", good: false, note: "Kỵ cưới hỏi, sinh nở; dễ bị lừa gạt." },
   { short: "Hư", name: "Hư Nhật Thử", good: false, note: "Kỵ cưới hỏi, làm việc lớn." },
   { short: "Nguy", name: "Nguy Nguyệt Yến", good: false, note: "Kỵ mọi việc; dễ hao tài, thua lỗ." },
   { short: "Thất", name: "Thất Hỏa Trư", good: true, note: "Tốt xây dựng, cưới hỏi, khai trương, cầu công danh." },
-  { short: "Bích", name: "Bích Thủy Du", good: true, note: "Tốt mai táng, cưới hỏi, kinh doanh, xây cất." },
+  { short: "Bích", name: "Bích Thuỷ Du", good: true, note: "Tốt mai táng, cưới hỏi, kinh doanh, xây cất." },
   { short: "Khuê", name: "Khuê Mộc Lang", good: false, note: "Nửa tốt nửa xấu: tốt xuất hành, nhập học; kỵ xây dựng." },
   { short: "Lâu", name: "Lâu Kim Cẩu", good: true, note: "Tốt cưới hỏi, xây dựng, khai trương, thăng chức." },
   { short: "Vị", name: "Vị Thổ Trĩ", good: true, note: "Tốt xây dựng, cưới hỏi, an táng, khai trương." },
   { short: "Mão", name: "Mão Nhật Kê", good: false, note: "Kỵ xây dựng, an táng; bất lợi công danh." },
   { short: "Tất", name: "Tất Nguyệt Ô", good: true, note: "Tốt xây dựng, cưới hỏi, sinh nở, khai trương." },
-  { short: "Chủy", name: "Chủy Hỏa Hầu", good: false, note: "Kỵ mọi việc; dễ kiện tụng." },
-  { short: "Sâm", name: "Sâm Thủy Viên", good: true, note: "Tốt kinh doanh, cưới hỏi, xây dựng, cầu tài." },
+  { short: "Chuỷ", name: "Chuỷ Hỏa Hầu", good: false, note: "Kỵ mọi việc; dễ kiện tụng." },
+  { short: "Sâm", name: "Sâm Thuỷ Viên", good: true, note: "Tốt kinh doanh, cưới hỏi, xây dựng, cầu tài." },
   { short: "Tỉnh", name: "Tỉnh Mộc Hãn", good: true, note: "Tốt xây dựng, thi cử, khai trương. Kỵ an táng." },
   { short: "Quỷ", name: "Quỷ Kim Dương", good: false, note: "Kỵ xây dựng, cưới gả; riêng mai táng lại tốt." },
   { short: "Liễu", name: "Liễu Thổ Chương", good: false, note: "Kỵ khởi công, an táng, cưới hỏi; dễ hao tài." },
   { short: "Tinh", name: "Tinh Nhật Mã", good: false, note: "Kỵ cưới hỏi; riêng xây dựng thì được." },
   { short: "Trương", name: "Trương Nguyệt Lộc", good: true, note: "Tốt cưới hỏi, an táng, khai trương, cầu tài." },
   { short: "Dực", name: "Dực Hỏa Xà", good: false, note: "Kỵ dựng nhà, chôn cất, cưới gả." },
-  { short: "Chẩn", name: "Chẩn Thủy Dẫn", good: true, note: "Tốt khai trương, cưới hỏi, xây dựng, thăng chức." },
+  { short: "Chẩn", name: "Chẩn Thuỷ Dẫn", good: true, note: "Tốt khai trương, cưới hỏi, xây dựng, thăng chức." },
 ];
 
 /** Julian Day Number của một ngày dương lịch (Gregorian). */
@@ -472,7 +472,7 @@ const TIET_KHI = [
   "Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng",
   "Hạ chí", "Tiểu thử", "Đại thử", "Lập thu", "Xử thử", "Bạch lộ",
   "Thu phân", "Hàn lộ", "Sương giáng", "Lập đông", "Tiểu tuyết", "Đại tuyết",
-  "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thủy", "Kinh trập",
+  "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thuỷ", "Kinh trập",
 ];
 
 /**

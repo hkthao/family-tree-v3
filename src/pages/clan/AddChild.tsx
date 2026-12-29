@@ -266,7 +266,7 @@ export function AddChildForm({
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="h-4 w-4 mr-1.5" />
-          {t`Hủy`}
+          {t`Huỷ`}
         </Button>
         <Button
           type="submit"

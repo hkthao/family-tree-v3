@@ -394,7 +394,7 @@ function QuickNameField({
 }
 
 /**
- * Hàng nút cuối của ba form thêm nhanh, theo thứ tự Hủy → Lưu & thêm → Lưu. Cả hai nút lưu đều là nút gửi form
+ * Hàng nút cuối của ba form thêm nhanh, theo thứ tự Huỷ → Lưu & thêm → Lưu. Cả hai nút lưu đều là nút gửi form
  * (để ngăn kéo đang đóng chặn được); nút gửi đứng trước là nút phím Enter chọn: "Lưu & thêm người nữa".
  */
 function QuickAddActions({
@@ -408,9 +408,9 @@ function QuickAddActions({
     <PanelActionBar>
       <Button type="button" variant="outline" onClick={onCancel}>
         <IconX className="mr-1.5 h-4 w-4" />
-        {t`Hủy`}
+        {t`Huỷ`}
       </Button>
-      {/* Điện thoại: chiếm riêng dòng trên; máy tính: đứng giữa Hủy và Lưu. */}
+      {/* Điện thoại: chiếm riêng dòng trên; máy tính: đứng giữa Huỷ và Lưu. */}
       <Button
         type="submit"
         variant="outline"
@@ -974,7 +974,7 @@ function QuickAddParent({
       <PanelActionBar>
         <Button type="button" variant="outline" onClick={onDone}>
           <IconX className="h-4 w-4 mr-1.5" />
-          {t`Hủy`}
+          {t`Huỷ`}
         </Button>
         <Button type="submit" disabled={mutation.isPending || !name.trim()}>
           <IconCheck className="h-4 w-4 mr-1.5" />

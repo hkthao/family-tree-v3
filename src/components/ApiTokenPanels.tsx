@@ -326,7 +326,7 @@ export function ApiTokenCreatePanel({
           </div>
           <FormActions>
             <Button type="button" variant="outline" onClick={close}>
-              {t`Hủy`}
+              {t`Huỷ`}
             </Button>
             <Button
               type="submit"

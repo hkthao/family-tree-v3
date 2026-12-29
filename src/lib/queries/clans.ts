@@ -17,7 +17,7 @@ export interface ClanSummary {
   max_users: number;
   owner_id: string | null;
   person_count: number;
-  /** Offset hiển thị đời (0 mặc định; 1 = Thủy tổ là Đời 0). */
+  /** Offset hiển thị đời (0 mặc định; 1 = Thuỷ tổ là Đời 0). */
   generation_offset: number;
   /** ISO timestamp — ngày tạo dòng họ. */
   created_at: string;
@@ -311,7 +311,7 @@ export interface CreateClanInput {
   description?: string;
   visibility?: "private" | "public";
   avatar_frame?: string | null;
-  /** 1 = Thủy tổ là Đời 0. */
+  /** 1 = Thuỷ tổ là Đời 0. */
   generation_offset?: number;
   hide_photos_in_share?: boolean;
   display_death_details?: boolean;

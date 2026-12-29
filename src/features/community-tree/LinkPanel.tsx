@@ -164,7 +164,7 @@ export function LinkPanel({
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            <Trans>Hủy</Trans>
+            <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy || !picked}>
             <IconTree className="mr-1.5 h-4 w-4" />

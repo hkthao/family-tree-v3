@@ -123,7 +123,7 @@ export function EditPersonPanel({
           </Callout>
           <FormActions>
             <Button type="button" variant="outline" onClick={onClose}>
-              <Trans>Hủy</Trans>
+              <Trans>Huỷ</Trans>
             </Button>
             <Button
               type="submit"

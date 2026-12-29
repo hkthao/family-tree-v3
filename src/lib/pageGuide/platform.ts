@@ -259,7 +259,7 @@ export const platformGuides = {
             t`Chọn khổ ảnh trong ô “Khổ ảnh”. Bấm hoặc chạm vào hình lần lượt từ bậc trên cùng xuống dưới. Chấm đỏ đánh dấu chỗ người sẽ đứng.`,
             t`Bấm dấu cộng trên hình để nhìn gần hơn. Dùng chuột hoặc ngón tay kéo chấm đỏ để sửa vị trí. Dùng “Cỡ người” để chỉnh chiều cao.`,
             t`Dùng “Sao chép toạ độ” để chép từ hai chấm trở lên. Chọn đúng khổ trước khi dùng “Dán toạ độ”.`,
-            t`Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa.`,
+            t`Bấm “Lưu” để áp dụng. Nếu bấm “Huỷ” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa.`,
           ),
           task(
             t`Ẩn hoặc xoá hình nền`,

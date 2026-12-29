@@ -147,7 +147,7 @@ describe("FormActions trong ngăn kéo", () => {
         <SidePanel open title="Form" onClose={() => {}}>
           <form>
             <FormActions>
-              <button type="button">Hủy</button>
+              <button type="button">Huỷ</button>
               <button type="submit">Lưu</button>
             </FormActions>
           </form>

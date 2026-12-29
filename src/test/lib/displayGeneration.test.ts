@@ -11,13 +11,13 @@ describe("displayGeneration helpers", () => {
     expect(displayGenLabel(null, 1)).toBe("");
   });
 
-  it("offset = 0 keeps DB generation as-is (Thủy tổ là Đời 1, default)", () => {
+  it("offset = 0 keeps DB generation as-is (Thuỷ tổ là Đời 1, default)", () => {
     expect(displayGen(1, 0)).toBe(1);
     expect(displayGen(5, 0)).toBe(5);
     expect(displayGenLabel(3, 0)).toBe("Đời 3");
   });
 
-  it("offset = 1 shifts so Thủy tổ là Đời 0", () => {
+  it("offset = 1 shifts so Thuỷ tổ là Đời 0", () => {
     expect(displayGen(1, 1)).toBe(0);
     expect(displayGen(2, 1)).toBe(1);
     expect(displayGen(5, 1)).toBe(4);

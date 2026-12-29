@@ -78,7 +78,7 @@ export default function JoinClan() {
           <>
             <h1 className="font-serif text-2xl font-bold">{t`Không kiểm tra được link mời`}</h1>
             <p role="alert" className="text-muted-foreground">{friendlyError(peekQ.error)}</p>
-            <Button className="h-12 w-full" disabled={peekQ.isFetching} onClick={() => void peekQ.refetch()}>
+            <Button className="w-full" disabled={peekQ.isFetching} onClick={() => void peekQ.refetch()}>
               {t`Thử lại`}
             </Button>
           </>
@@ -93,7 +93,7 @@ export default function JoinClan() {
                 họ gửi lại link mới.
               </Trans>
             </p>
-            <Button asChild variant="outline" className="h-12 w-full">
+            <Button asChild variant="outline" className="w-full">
               <Link to="/">
                 <IconHome className="h-4 w-4 mr-1.5" />
                 {t`Về trang chủ`}
@@ -122,7 +122,7 @@ export default function JoinClan() {
 
             {user ? (
               <Button
-                className="h-12 w-full"
+                className="w-full"
                 disabled={joinM.isPending}
                 onClick={() => {
                   setErr(null);
@@ -137,13 +137,13 @@ export default function JoinClan() {
                 <p className="text-muted-foreground">
                   {t`Đăng nhập hoặc tạo tài khoản để tham gia.`}
                 </p>
-                <Button asChild className="h-12 w-full">
+                <Button asChild className="w-full">
                   <Link to={`/signup?next=${encodeURIComponent(next)}`}>
                     <IconUserPlus className="h-4 w-4 mr-1.5" />
                     {t`Tạo tài khoản`}
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="h-12 w-full">
+                <Button asChild variant="outline" className="w-full">
                   <Link to={`/login?next=${encodeURIComponent(next)}`}>
                     <IconLogIn className="h-4 w-4 mr-1.5" />
                     {t`Tôi đã có tài khoản`}

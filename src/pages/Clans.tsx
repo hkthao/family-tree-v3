@@ -172,7 +172,7 @@ export default function Clans() {
 
   useLayoutEffect(() => {
     if (panelOpen || search === debounced) return;
-    // Hủy lịch ghi khi vị trí đổi để callback luôn dùng URL mới nhất.
+    // Huỷ lịch ghi khi vị trí đổi để callback luôn dùng URL mới nhất.
     const timer = window.setTimeout(() => patch({ q: search || null, page: null }), 300);
     return () => window.clearTimeout(timer);
   }, [search, debounced, patch, locationKey, panelOpen]);

@@ -6,8 +6,8 @@ import { t } from "@lingui/core/macro";
 /**
  * Thanh nút dính đáy của ngăn kéo xem / sửa. Thứ tự phá huỷ → phụ → chính:
  *  - xem (`readOnly`): chỉ `[ Sửa ]`, và chỉ khi có quyền;
- *  - sửa: `[ Xoá ] [ Hủy ] [ Lưu ]` (Xoá chỉ khi có `onDelete`);
- *  - tạo mới: `[ Hủy ] [ Thêm ]`.
+ *  - sửa: `[ Xoá ] [ Huỷ ] [ Lưu ]` (Xoá chỉ khi có `onDelete`);
+ *  - tạo mới: `[ Huỷ ] [ Thêm ]`.
  */
 export function ViewEditActions({
   readOnly,
@@ -19,7 +19,7 @@ export function ViewEditActions({
   saving,
   canSave = true,
   saveLabel = t`Lưu`,
-  cancelLabel = t`Hủy`,
+  cancelLabel = t`Huỷ`,
   extra,
   className,
 }: {

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
 
-const LONG = "Theo gia phả Hoa Sơn Lý thị và tư liệu Hàn Quốc, sau biến cố chuyển triều, Lý Long Tường cùng gia quyến sang Cao Ly, trở thành thủy tổ dòng họ Lý Hoa Sơn.";
+const LONG = "Theo gia phả Hoa Sơn Lý thị và tư liệu Hàn Quốc, sau biến cố chuyển triều, Lý Long Tường cùng gia quyến sang Cao Ly, trở thành thuỷ tổ dòng họ Lý Hoa Sơn.";
 const item = (key: string, body: string) => ({
   c: { key, bucket: "clan", year: 1226, era: null, title: "Theo gia phả", body, iconKey: "scroll", context: null, imageUrl: null },
 });
@@ -29,7 +29,7 @@ describe("poster dòng thời gian: chữ cắt 4 dòng + Xem thêm", () => {
       expect(more.hasAttribute("data-poster-ui")).toBe(true);
       fireEvent.click(more);
       const dlg = screen.getByRole("dialog", { name: "Theo gia phả" });
-      expect(dlg).toHaveTextContent("trở thành thủy tổ dòng họ Lý Hoa Sơn.");
+      expect(dlg).toHaveTextContent("trở thành thuỷ tổ dòng họ Lý Hoa Sơn.");
       fireEvent.keyDown(window, { key: "Escape" });
       expect(screen.queryByRole("dialog")).toBeNull();
     } finally {

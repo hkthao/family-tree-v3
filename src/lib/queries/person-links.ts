@@ -377,7 +377,7 @@ export interface LinkPeek {
   masked: boolean;
   clan_id: string;
   clan_name: string;
-  /** Offset hiển thị đời của peer clan (0 = mặc định, 1 = Thủy tổ là Đời 0). */
+  /** Offset hiển thị đời của peer clan (0 = mặc định, 1 = Thuỷ tổ là Đời 0). */
   generation_offset: number;
   person_id: string;
   full_name?: string;

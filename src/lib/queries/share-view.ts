@@ -248,8 +248,8 @@ export interface ShareViewPayload {
   /** 'tree_view' (default) or 'single_person'. Drives client rendering. */
   scope: string;
   /**
-   * Per-clan display offset cho "Đời N". 0 (mặc định) = Thủy tổ là Đời 1;
-   * 1 = Thủy tổ là Đời 0. FE trừ offset khi render.
+   * Per-clan display offset cho "Đời N". 0 (mặc định) = Thuỷ tổ là Đời 1;
+   * 1 = Thuỷ tổ là Đời 0. FE trừ offset khi render.
    */
   generation_offset: number;
   /** Dòng họ cho link chia sẻ xem thêm thông tin người còn sống (ngày sinh). */

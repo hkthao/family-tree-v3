@@ -200,8 +200,8 @@ const PUBLIC_OPTIONS = lazyMessages([
 const DISPLAY_OPTIONS = lazyMessages([
   {
     key: "root_is_gen_zero" as const,
-    label: msg`Thủy tổ là Đời 0`,
-    desc: msg`Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc.`,
+    label: msg`Thuỷ tổ là Đời 0`,
+    desc: msg`Mặc định Thuỷ tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc.`,
   },
   {
     key: "display_death_details" as const,
@@ -227,8 +227,8 @@ const DISPLAY_OPTIONS = lazyMessages([
 
 const GROUPED_DISPLAY_COPY = lazyMessages({
   root_is_gen_zero: {
-    label: msg`Thủy tổ là Đời 0`,
-    desc: msg`Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị.`,
+    label: msg`Thuỷ tổ là Đời 0`,
+    desc: msg`Mặc định Thuỷ tổ là Đời 1. Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị.`,
   },
   display_death_details: {
     label: msg`Hiện ngày giỗ và tuổi thọ`,

@@ -229,7 +229,7 @@ export const generalGuides = {
               instruction: t`Trong khung sửa, chọn việc bạn muốn làm.`,
               choices: [
                 t`Viết lại phần cần sửa. Kiểm tra nội dung rồi bấm “Lưu”.`,
-                t`Bấm “Hủy” để trở về phần xem góp ý.`,
+                t`Bấm “Huỷ” để trở về phần xem góp ý.`,
                 t`Chỉ khi chắc chắn muốn bỏ hẳn, bấm “Xoá” rồi xác nhận “Xoá”. Góp ý đã xoá không lấy lại được trên trang này.`,
               ],
             },

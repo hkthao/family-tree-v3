@@ -37,7 +37,7 @@ const COL = {
     "id vợ", "id vo", "id chồng", "id chong",
     "vợ/chồng", "vo/chong", "spouse id", "id spouse", "spouse",
   ],
-  isRoot: ["thuỷ tổ", "thuy to", "thủy tổ", "is root", "root", "thuy to?", "thuỷ tổ?"],
+  isRoot: ["thuỷ tổ", "thuy to", "thuỷ tổ", "is root", "root", "thuy to?", "thuỷ tổ?"],
   branch: ["chi", "chi họ", "branch", "nhánh", "nhanh"],
   notes: ["ghi chú", "ghi chu", "notes", "tiểu sử", "bio", "note", "remark", "ghi chu", "comment"],
 } as const;

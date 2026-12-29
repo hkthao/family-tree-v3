@@ -54,7 +54,7 @@ export interface BuildIcsOptions {
   appBaseUrl: string;
   persons: IcsPerson[];
   customEvents?: IcsCustomEvent[];
-  /** Offset hiển thị đời của clan (0 mặc định; 1 = Thủy tổ là Đời 0). */
+  /** Offset hiển thị đời của clan (0 mặc định; 1 = Thuỷ tổ là Đời 0). */
   generationOffset?: number;
   /** How many years of lunar→solar mappings to bake in. Default 10. */
   yearsAhead?: number;

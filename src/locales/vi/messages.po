@@ -2211,8 +2211,8 @@ msgid "Bấm “Đóng góp về một người” có hình dấu cộng để 
 msgstr "Bấm “Đóng góp về một người” có hình dấu cộng để mở khung viết thông tin và gửi ảnh hoặc ghi âm."
 
 #: src/lib/pageGuide/general.ts
-msgid "Bấm “Hủy” để trở về phần xem góp ý."
-msgstr "Bấm “Hủy” để trở về phần xem góp ý."
+msgid "Bấm “Huỷ” để trở về phần xem góp ý."
+msgstr "Bấm “Huỷ” để trở về phần xem góp ý."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm “Khoe điểm” để chia sẻ ảnh kết quả, hoặc bấm “Rủ người nhà” để gửi lời mời chơi."
@@ -2227,8 +2227,8 @@ msgid "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch 
 msgstr "Bấm “Lưu” có dấu kiểm ở cuối khung để ghi giao dịch vào quỹ. Trang không có nút hoàn tác ngay sau khi lưu."
 
 #: src/lib/pageGuide/platform.ts
-msgid "Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
-msgstr "Bấm “Lưu” để áp dụng. Nếu bấm “Hủy” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
+msgid "Bấm “Lưu” để áp dụng. Nếu bấm “Huỷ” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
+msgstr "Bấm “Lưu” để áp dụng. Nếu bấm “Huỷ” hoặc dấu X, chọn “Tiếp tục nhập” khi được hỏi để giữ phần đang sửa."
 
 #: src/lib/pageGuide.ts
 msgid "Bấm “Nhập GEDCOM” rồi chọn tệp trên máy."
@@ -14033,8 +14033,10 @@ msgstr "Hướng ngang"
 msgid "Hưởng thọ"
 msgstr "Hưởng thọ"
 
+#: src/components/ApiTokenPanels.tsx
 #: src/components/AvatarCropDialog.tsx
 #: src/components/BoardPostForm.tsx
+#: src/components/BranchesSection.tsx
 #: src/components/community/ApplyMemoryPanel.tsx
 #: src/components/community/ContributeLinkPanel.tsx
 #: src/components/community/FaceTagger.tsx
@@ -14048,13 +14050,28 @@ msgstr "Hưởng thọ"
 #: src/components/panel/PanelHost.tsx
 #: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
+#: src/components/QuickAddSheet.tsx
+#: src/components/QuickAddSheet.tsx
+#: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
+#: src/components/ui/view-edit-actions.tsx
+#: src/features/community-tree/AccountPanel.tsx
+#: src/features/community-tree/AddPersonPanel.tsx
+#: src/features/community-tree/ClaimPanels.tsx
+#: src/features/community-tree/EditPersonPanel.tsx
+#: src/features/community-tree/LinkPanel.tsx
+#: src/features/community-tree/MergePanel.tsx
+#: src/features/community-tree/ReportPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/AdminDrawerActions.tsx
 #: src/pages/admin/PodcastPage.tsx
+#: src/pages/clan/AddChild.tsx
+#: src/pages/clan/AddParent.tsx
+#: src/pages/clan/AddSpouse.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
+#: src/pages/clan/EditPerson.tsx
 #: src/pages/clan/Events.tsx
 #: src/pages/clan/HeritageForm.tsx
 #: src/pages/clan/HonorBook.tsx
@@ -14064,6 +14081,7 @@ msgstr "Hưởng thọ"
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/MosaicDetail.tsx
 #: src/pages/clan/Mosaics.tsx
+#: src/pages/clan/NewPerson.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
@@ -14071,30 +14089,9 @@ msgstr "Hưởng thọ"
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
 #: src/pages/MyFeedback.tsx
+#: src/pages/NewClan.tsx
 msgid "Huỷ"
 msgstr "Huỷ"
-
-#: src/components/ApiTokenPanels.tsx
-#: src/components/BranchesSection.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/QuickAddSheet.tsx
-#: src/components/timeline/TimelineMilestoneForm.tsx
-#: src/components/ui/view-edit-actions.tsx
-#: src/features/community-tree/AccountPanel.tsx
-#: src/features/community-tree/AddPersonPanel.tsx
-#: src/features/community-tree/ClaimPanels.tsx
-#: src/features/community-tree/EditPersonPanel.tsx
-#: src/features/community-tree/LinkPanel.tsx
-#: src/features/community-tree/MergePanel.tsx
-#: src/features/community-tree/ReportPanel.tsx
-#: src/pages/clan/AddChild.tsx
-#: src/pages/clan/AddParent.tsx
-#: src/pages/clan/AddSpouse.tsx
-#: src/pages/clan/EditPerson.tsx
-#: src/pages/clan/NewPerson.tsx
-#: src/pages/NewClan.tsx
-msgid "Hủy"
-msgstr "Hủy"
 
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
@@ -17201,12 +17198,12 @@ msgid "Mặc định người còn sống chỉ hiện tên và đời. Bật đ
 msgstr "Mặc định người còn sống chỉ hiện tên và đời. Bật để người xem qua link chia sẻ thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
 
 #: src/components/ClanFormFields.tsx
-msgid "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
-msgstr "Mặc định Thủy tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
+msgid "Mặc định Thuỷ tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
+msgstr "Mặc định Thuỷ tổ là Đời 1, con cháu là Đời 2, 3, 4… Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị, không động vào dữ liệu gốc."
 
 #: src/components/ClanFormFields.tsx
-msgid "Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị."
-msgstr "Mặc định Thủy tổ là Đời 1. Bật nếu dòng họ quen tính Thủy tổ là Đời 0. Chỉ đổi cách hiển thị."
+msgid "Mặc định Thuỷ tổ là Đời 1. Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị."
+msgstr "Mặc định Thuỷ tổ là Đời 1. Bật nếu dòng họ quen tính Thuỷ tổ là Đời 0. Chỉ đổi cách hiển thị."
 
 #: src/pages/clan/Quiz.tsx
 msgid "Mảng bị mờ là chưa đủ dữ liệu."
@@ -18700,8 +18697,8 @@ msgid "Nếu mở khung thêm nhầm, bấm dấu X ở góc trên bên phải."
 msgstr "Nếu mở khung thêm nhầm, bấm dấu X ở góc trên bên phải."
 
 #: src/lib/pageGuide.ts
-msgid "Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách."
-msgstr "Nếu mở nhầm, bấm “Hủy” ở cuối khung để về danh sách."
+msgid "Nếu mở nhầm, bấm “Huỷ” ở cuối khung để về danh sách."
+msgstr "Nếu mở nhầm, bấm “Huỷ” ở cuối khung để về danh sách."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Nếu mở nhầm, bấm dấu X ở góc trên bên phải khung."
@@ -24455,8 +24452,8 @@ msgstr "Thuỷ tổ của dòng họ là ai?"
 
 #: src/components/ClanFormFields.tsx
 #: src/components/ClanFormFields.tsx
-msgid "Thủy tổ là Đời 0"
-msgstr "Thủy tổ là Đời 0"
+msgid "Thuỷ tổ là Đời 0"
+msgstr "Thuỷ tổ là Đời 0"
 
 #: src/components/BookTextsSection.tsx
 msgid "Thuỷ tổ và tổ quán; các chi, các đời; truyền thống lao động, văn hoá, học tập, yêu nước; đặc điểm và phương hướng của dòng họ…"

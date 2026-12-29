@@ -68,7 +68,7 @@
   color: hsl(var(--muted-foreground));
 }
 @media (min-width: 1024px) {
-  .select-popup-filter { height: 38px; padding: 0 10px; border-radius: 10px; }
+  .select-popup-filter { height: var(--control-h); padding: 0 10px; border-radius: 10px; }
 }
 .select-popup-filter svg { flex: none; }
 .select-popup-filter input {

@@ -20,7 +20,7 @@ import type { PersonFormValues } from "./types";
 /**
  * Ngăn kéo "Thêm người". `anchor` là người đang chọn trên cây (null = bắt đầu một nhánh mới dưới "Các nhánh chưa nối").
  * Chỉ nhận người đã mất ở bản đầu; mọi kiểm tra thật nằm ở server (community_add_person). Thanh nút dính đáy:
- * [ Hủy ] [ Thêm ] (docs/design-language.md › Thanh nút dính đáy).
+ * [ Huỷ ] [ Thêm ] (docs/design-language.md › Thanh nút dính đáy).
  */
 export function AddPersonPanel({
   open,
@@ -105,7 +105,7 @@ export function AddPersonPanel({
         </Callout>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
-            <Trans>Hủy</Trans>
+            <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy || !values.name.trim()}>
             <IconPlus className="mr-1.5 h-4 w-4" />

@@ -730,7 +730,7 @@ function Inner({
           </Button>
         )}
         <Button type="button" variant="outline" onClick={embedded.onCancel}>
-          <IconX className="mr-1.5 h-4 w-4" /> {t`Hủy`}
+          <IconX className="mr-1.5 h-4 w-4" /> {t`Huỷ`}
         </Button>
         <Button type="submit" disabled={save.isPending}>
           <IconCheck className="mr-1.5 h-4 w-4" />
