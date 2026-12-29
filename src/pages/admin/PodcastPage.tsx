@@ -393,8 +393,8 @@ function EpisodeForm({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
-        <div className="grid grid-cols-2 gap-3">
-          <div className="min-w-0">
+        <>
+          <>
             <TextField
               id="ep-date"
               label={t`Ngày đăng`}
@@ -402,8 +402,8 @@ function EpisodeForm({
               value={formatDateOnly(episode.published_at) ?? ""}
               readOnly
             />
-          </div>
-          <div className="min-w-0">
+          </>
+          <>
             <TextField
               id="ep-dur"
               label={t`Thời lượng`}
@@ -411,8 +411,8 @@ function EpisodeForm({
               value={formatDuration(episode.duration_seconds) ?? ""}
               readOnly
             />
-          </div>
-        </div>
+          </>
+        </>
         <CheckRow checked={visible} onChange={(e) => setVisible(e.target.checked)} label={t`Hiện trên trang Podcast`} note={t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} />
         </FormSection>
       </ReadOnlyFieldset>

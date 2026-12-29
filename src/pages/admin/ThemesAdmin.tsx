@@ -562,7 +562,7 @@ function ThemeEditor({
 
           <FormSection title={t`Lịch hiển thị`} footer={t`Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để "Tự động" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ.`}>
             {schedule.length === 0 && (
-              <p className="text-sm text-muted-foreground">
+              <p className="px-4 py-3 text-[15px] text-muted-foreground">
                 {t`Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định.`}
               </p>
             )}

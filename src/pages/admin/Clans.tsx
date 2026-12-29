@@ -13,7 +13,6 @@ import {
   IconBuildings,
   IconGlobe,
   IconLock,
-  IconScroll,
   IconSearch,
   IconTag,
   IconUser,
@@ -285,7 +284,7 @@ function ClanForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <FormSection>
+        <FormSection footer={<>{clan.person_count} người hiện có.</>}>
           <TextField id="c-name" label={t`Tên dòng họ`} icon={<IconBuildings />} value={clan.name} readOnly />
           <Link to={`/clans/${clan.id}`} className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline">
             {t`Mở dòng họ →`}
@@ -328,10 +327,6 @@ function ClanForm({
               value={maxUsers}
               onChange={(e) => setMaxUsers(e.target.value)}
             />
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <IconScroll className="h-3.5 w-3.5 shrink-0" />
-          {clan.person_count} người hiện có.
-        </p>
         </FormSection>
       </ReadOnlyFieldset>
 

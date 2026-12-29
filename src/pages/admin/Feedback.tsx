@@ -364,20 +364,20 @@ function FeedbackForm({
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection footer={readOnly && !row.admin_note ? t`Chưa có ghi chú nội bộ.` : undefined}>
         <FieldRow id="fb-msg" label={t`Nội dung`} icon={<IconMail />}><Textarea id="fb-msg" value={row.message} readOnly /></FieldRow>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="min-w-0 space-y-1.5">
+        <>
+          <>
             <TextField id="fb-cat" label={t`Phân loại`} icon={<IconTag />} value={FEEDBACK_CATEGORY_LABEL[row.category]} readOnly />
-          </div>
-          <div className="min-w-0 space-y-1.5">
+          </>
+          <>
             <TextField id="fb-time" label={t`Thời gian`} icon={<IconCalendar />} value={formatTime(row.created_at)} readOnly />
-          </div>
-        </div>
+          </>
+        </>
         {row.contact && (
-          <div className="space-y-1.5">
+          <>
             <TextField id="fb-contact" label={t`Liên lạc`} icon={<IconMail />} value={row.contact} readOnly />
-          </div>
+          </>
         )}
-        <div className="space-y-1.5">
+        <>
           <TextField
             id="fb-sender"
             label={t`Người gửi`}
@@ -393,33 +393,33 @@ function FeedbackForm({
           {sender?.email && (
             <Link
               to={`/admin/nguoi-dung?q=${encodeURIComponent(sender.email)}`}
-              className="inline-block text-sm text-primary hover:underline"
+              className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline"
             >
               {t`Quản lý người dùng này ↗`}
             </Link>
           )}
-        </div>
+        </>
         {row.clan_id && (
-          <div className="space-y-1.5">
+          <>
             <TextField id="fb-clan" label={t`Dòng họ`} value={row.clan_id} readOnly className="font-mono" />
-            <Link to={`/clans/${row.clan_id}`} className="inline-block text-sm text-primary hover:underline">
+            <Link to={`/clans/${row.clan_id}`} className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline">
               {t`Mở dòng họ ↗`}
             </Link>
-          </div>
+          </>
         )}
         {(row.page_path || row.app_version) && (
-          <div className="grid grid-cols-1 gap-3">
+          <>
             {row.page_path && (
-              <div className="space-y-1.5">
+              <>
                 <TextField id="fb-page" label="Trang" value={row.page_path} readOnly className="font-mono" />
-              </div>
+              </>
             )}
             {row.app_version && (
-              <div className="space-y-1.5">
+              <>
                 <TextField id="fb-ver" label={t`Phiên bản`} value={row.app_version} readOnly className="font-mono" />
-              </div>
+              </>
             )}
-          </div>
+          </>
         )}
         {row.user_agent && <TextField id="fb-agent" label="UA" value={row.user_agent} readOnly className="font-mono" />}
         <FieldRow id="fb-status" label={t`Trạng thái`} icon={<IconCheck />}>
