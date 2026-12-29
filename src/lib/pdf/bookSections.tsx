@@ -116,10 +116,10 @@ function makeStyles() {
       paddingVertical: 7,
       paddingHorizontal: 8,
       marginBottom: 6,
-      backgroundColor: "#FCF8EC",
+      backgroundColor: "#FFFDFA",
       borderWidth: 0.5,
       borderColor: COLORS.divider,
-      borderRadius: 5,
+      borderRadius: 8,
     },
     entryNo: {
       width: 20,
@@ -141,7 +141,7 @@ function makeStyles() {
     spouseLine: {
       marginTop: 4,
       flexDirection: "row",
-      backgroundColor: "#F4ECD6",
+      backgroundColor: "#F1E6E1",
       borderRadius: 4,
       paddingVertical: 3,
       paddingHorizontal: 6,
@@ -159,10 +159,8 @@ function makeStyles() {
       marginTop: 5,
       paddingVertical: 4,
       paddingHorizontal: 7,
-      backgroundColor: "#F1EAD9",
+      backgroundColor: "transparent",
       borderRadius: 4,
-      borderLeftWidth: 2,
-      borderLeftColor: COLORS.accent,
     },
     // Lề trái 37 = lề thẻ (8) + số thứ tự (20) + khoảng cách (9).
     longBio: {
@@ -172,10 +170,8 @@ function makeStyles() {
       paddingTop: 6,
       paddingBottom: 1,
       paddingHorizontal: 7,
-      backgroundColor: "#F1EAD9",
+      backgroundColor: "transparent",
       borderRadius: 4,
-      borderLeftWidth: 2,
-      borderLeftColor: COLORS.accent,
     },
     longBioPara: { fontSize: 10, lineHeight: 1.45, color: COLORS.muted, marginBottom: 5, textAlign: "justify" },
     boxName: { fontSize: 11.5, fontWeight: 700, color: COLORS.ink },
@@ -606,20 +602,27 @@ export function ClanIntroPage({
   texts: ClanBookTexts;
 }) {
   const s = S();
+  const rows = INTRO_ROWS.filter((r) => !!texts[r.key]?.trim());
   return (
     <Page size="A4" style={BOOK_PAGE()}>
       <VineBorder />
       <PageNumber />
-      {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
-      <View style={{ alignSelf: "flex-start" }}>
+      <View style={{ alignSelf: "center" }}>
         <SectionTitle id="sec-intro" style={[s.h1, serifStyle()]}>Giới thiệu dòng họ</SectionTitle>
         <View style={s.underline} />
       </View>
-      <Text style={s.intro}>{clanName}</Text>
-      <DataTable
-        cols={[{ label: "Mục", width: 160 }, { label: "Nội dung" }]}
-        rows={INTRO_ROWS.filter((r) => !!texts[r.key]?.trim()).map((r) => [r.label, texts[r.key]!.trim()])}
-      />
+      <View style={{ alignItems: "center", marginTop: 24 }}>
+        <Text style={[serifStyle(), { fontSize: 30, lineHeight: 1.3, fontWeight: 600, color: COLORS.primary, textAlign: "center" }]}>{clanName}</Text>
+        <Ornament />
+      </View>
+      <View style={{ alignItems: "center", gap: 18, marginTop: 24 }}>
+        {rows.map((r) => (
+          <View key={r.key} style={{ alignItems: "center", maxWidth: "100%" }} wrap={false}>
+            <Text style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: 1.2, color: COLORS.accent, textAlign: "center", marginBottom: 3 }}>{r.label.toLocaleUpperCase("vi")}</Text>
+            <Text style={{ fontSize: 13, lineHeight: 1.4, color: COLORS.ink, textAlign: "center" }}>{texts[r.key]!.trim()}</Text>
+          </View>
+        ))}
+      </View>
     </Page>
   );
 }
@@ -1264,6 +1267,11 @@ export function NotesPages({ count = 3 }: { count?: number }) {
             )}
             <View style={s.underline} />
           </View>
+          {page === 0 ? (
+            <Text style={{ fontSize: 11, color: COLORS.muted, marginBottom: 4 }}>
+              Dành để gia đình ghi tay người mới, ngày giỗ, đính chính.
+            </Text>
+          ) : null}
           {Array.from({ length: 22 }, (_, i) => (
             <View key={i} style={{ height: 27, borderBottomWidth: 0.5, borderBottomColor: COLORS.muted }} />
           ))}

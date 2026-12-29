@@ -13,7 +13,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 
-import { createContext, useContext } from "react";
+import { Fragment, createContext, useContext } from "react";
 
 import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
 import { VN_MAP_PROVINCES, VN_MAP_VIEWBOX } from "@/lib/vnMapPaths";
@@ -49,7 +49,7 @@ import {
   NotesPages,
 } from "./bookSections";
 import { cleanBookStrings, joinPlaces, splitLineage } from "./bookData";
-import { PageNumber, SectionTitle } from "./bookPages";
+import { PageNumber, SectionTitle, pageRegistry } from "./bookPages";
 import { renderFolderTreePages } from "./FolderTreePdf";
 import { pdfAssets } from "./pdfAssets";
 import { buildFolderPdfRows, type FolderPdfPerson } from "./folderTreeRows";
@@ -181,20 +181,23 @@ export const styles = StyleSheet.create({
   cardLast: { marginRight: 0 },
   // Thẻ Mộ phần / Di sản — như card người nhưng chữ canh trái + ảnh chữ nhật.
   mediaCard: {
-    width: 152,
-    marginRight: 6,
-    padding: 8,
+    // Bề ngang cố định 1/3 hàng: hàng thiếu thẻ không được kéo giãn thẻ còn lại.
+    width: "31.8%",
+    marginRight: "2.3%",
+    padding: 0,
     borderWidth: 0.5,
     borderColor: "#D6D0C5",
     borderRadius: 14,
     backgroundColor: "#FFFDFA",
+    overflow: "hidden",
   },
-  mediaImg: { width: "100%", height: 82, borderRadius: 3, marginBottom: 5, objectFit: "cover" },
-  mediaCategory: { position: "absolute", left: 4, bottom: 9, backgroundColor: COLORS.primary, color: "#FFFFFF", fontSize: 10, paddingHorizontal: 5, paddingVertical: 2, borderRadius: 2 },
-  mediaTitle: { fontSize: 10, fontWeight: 700, color: COLORS.primary, marginBottom: 1 },
-  mediaMeta: { fontSize: 10, color: COLORS.muted, marginBottom: 3, textAlign: "justify" },
-  mediaSummary: { fontSize: 10, fontWeight: 600, marginBottom: 2, textAlign: "justify" },
-  mediaText: { fontSize: 10, marginBottom: 2, textAlign: "justify" },
+  mediaImg: { width: "100%", height: 94, objectFit: "cover" },
+  mediaCategory: { position: "absolute", left: 6, top: 6, backgroundColor: "#FFFDFA", color: COLORS.primary, fontSize: 8.5, fontWeight: 600, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8 },
+  mediaContent: { flex: 1, paddingHorizontal: 8, paddingTop: 5, paddingBottom: 6, overflow: "hidden" },
+  mediaTitle: { fontSize: 10, fontWeight: 600, color: COLORS.primary, marginBottom: 1, maxLines: 1, textOverflow: "ellipsis" },
+  mediaMeta: { fontSize: 9, color: COLORS.muted, marginBottom: 2, maxLines: 1, textOverflow: "ellipsis" },
+  mediaSummary: { fontSize: 9, fontWeight: 600, marginBottom: 1, maxLines: 2, textOverflow: "ellipsis" },
+  mediaText: { fontSize: 9, marginBottom: 1, maxLines: 2, textOverflow: "ellipsis" },
   mediaSubhead: {
     fontSize: 12,
     fontWeight: 700,
@@ -230,13 +233,8 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: 700,
     color: COLORS.primary,
-    backgroundColor: "#F1E7D4",
-    borderLeftWidth: 3,
-    borderLeftColor: COLORS.accent,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    marginTop: 16,
-    marginBottom: 8,
+    marginTop: 10,
+    marginBottom: 4,
   },
   // Bảng vàng công đức — dạng hàng (tên trái, số tiền/ngày phải).
   honorRow: {
@@ -244,8 +242,15 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "flex-start",
     paddingVertical: 3.5,
-    borderBottomWidth: 0.5,
-    borderBottomColor: COLORS.divider,
+  },
+  honorGroup: {
+    borderWidth: 0.5,
+    borderColor: "#D6D0C5",
+    borderRadius: 10,
+    backgroundColor: "#FFFDFA",
+    paddingHorizontal: 10,
+    paddingBottom: 5,
+    marginBottom: 5,
   },
   honorLeft: { flex: 1, paddingRight: 10 },
   honorName: { fontSize: 10.5, fontWeight: 700, color: COLORS.ink },
@@ -955,8 +960,8 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
     body: "",
     who: h.people_names.length > 0 ? clip(`Liên quan: ${h.people_names.join(", ")}`, 46) : "",
   });
-  const restingCardH = 202;
-  const heritageCardH = 202;
+  const restingCardH = 208;
+  const heritageCardH = 208;
 
   // Mục lục liệt kê ĐÚNG những trang sẽ có trong sổ, theo thứ tự trang, với
   // tiêu đề y như tiêu đề trang. Điều kiện ở đây phải khớp điều kiện dựng
@@ -1158,6 +1163,8 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
           showLivingFullDob: clan.display_living_full_dob,
           showDeathDetails: clan.display_death_details,
           photoByPersonId,
+          pageNumbers: tocPages,
+          genealogyIncluded: showGenealogy,
         })}
 
       {/* ─── Cây thư mục (khổ giấy tự tính theo cây) ─────────── */}
@@ -1268,10 +1275,11 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
             const items = data.honor.filter((h) => h.category === cat);
             if (items.length === 0) return null;
             return (
-              <View key={cat}>
+              <Fragment key={cat}>
                 <Text style={[styles.honorSubhead, serifStyle()]}>
                   {(honorLabels ?? HONOR_LABELS_VI)[cat]}
                 </Text>
+                <View style={styles.honorGroup}>
                 {items.map((h) => (
                   <View key={h.id} style={styles.honorRow} wrap={false}>
                     <View style={styles.honorLeft}>
@@ -1294,7 +1302,8 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                     </View>
                   </View>
                 ))}
-              </View>
+                </View>
+              </Fragment>
             );
           })}
         </Page>
@@ -1326,14 +1335,16 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                     ]}
                   >
                     {cover ? (
-                      <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /></View>
+                      <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>Mộ phần</Text></View>
                     ) : (
-                      <View style={{ position: "relative" }}><CoverPlaceholder kind="grave" /></View>
+                      <View style={{ position: "relative" }}><CoverPlaceholder kind="grave" /><Text style={styles.mediaCategory}>Mộ phần</Text></View>
                     )}
-                    <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
-                    <Text style={styles.mediaMeta}>{t.meta}</Text>
-                    {t.loc ? <Text style={styles.mediaText}>{t.loc}</Text> : null}
-                    {t.who ? <Text style={styles.mediaMeta}>{t.who}</Text> : null}
+                    <View style={styles.mediaContent}>
+                      <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
+                      <Text style={styles.mediaMeta}>{t.meta}</Text>
+                      {t.loc ? <Text style={styles.mediaText}>{t.loc}</Text> : null}
+                      {t.who ? <Text style={styles.mediaMeta}>{t.who}</Text> : null}
+                    </View>
                   </View>
                 );
               })}
@@ -1381,11 +1392,13 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                           ) : (
                             <View style={{ position: "relative" }}><CoverPlaceholder kind="heritage" /><Text style={styles.mediaCategory}>{category}</Text></View>
                           )}
-                          <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
-                          {t.meta ? <Text style={styles.mediaMeta}>{t.meta}</Text> : null}
-                          {t.summary ? <Text style={styles.mediaSummary}>{t.summary}</Text> : null}
-                          {t.body ? <Text style={styles.mediaText}>{t.body}</Text> : null}
-                          {t.who ? <Text style={styles.mediaMeta}>{t.who}</Text> : null}
+                          <View style={styles.mediaContent}>
+                            <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
+                            {t.meta ? <Text style={styles.mediaMeta}>{t.meta}</Text> : null}
+                            {t.summary ? <Text style={styles.mediaSummary}>{t.summary}</Text> : null}
+                            {t.body ? <Text style={styles.mediaText}>{t.body}</Text> : null}
+                            {t.who ? <Text style={styles.mediaMeta}>{t.who}</Text> : null}
+                          </View>
                         </View>
                       );
                     })}
@@ -1426,7 +1439,7 @@ function CoverPlaceholder({ kind }: { kind: "grave" | "heritage" }) {
     <View
       style={{
         width: "100%",
-        height: 82,
+        height: 94,
         borderRadius: 3,
         marginBottom: 5,
         backgroundColor: "#EFE4CB",
@@ -1434,7 +1447,7 @@ function CoverPlaceholder({ kind }: { kind: "grave" | "heritage" }) {
         justifyContent: "center",
       }}
     >
-      <Svg width={44} height={44} viewBox="0 0 44 44">
+      <Svg width={56} height={56} viewBox="0 0 44 44">
         {kind === "grave" ? (
           <G fill="none" stroke={stroke} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
             {/* bia */}
@@ -1647,6 +1660,8 @@ export function renderTreePages({
   showLivingFullDob = false,
   showDeathDetails = false,
   photoByPersonId,
+  pageNumbers,
+  genealogyIncluded = true,
 }: {
   roots: PersonDetail[];
   childrenByParent: Map<string, string[]>;
@@ -1661,6 +1676,8 @@ export function renderTreePages({
   showDeathDetails?: boolean;
   /** personId → ảnh (data URI) để vẽ avatar trên ô; thiếu thì dùng ảnh mặc định theo giới tính. */
   photoByPersonId?: Map<string, string>;
+  pageNumbers?: Record<string, number>;
+  genealogyIncluded?: boolean;
 }): React.ReactNode {
   // Tách trang cho vừa A4 thì dễ in, nhưng muốn nhìn toàn cảnh dòng họ
   // phải ghép nhiều trang trong đầu. Kiểu một trang đổi lại: khổ giấy
@@ -1677,6 +1694,7 @@ export function renderTreePages({
         showLivingFullDob={showLivingFullDob}
         showDeathDetails={showDeathDetails}
         photoByPersonId={photoByPersonId}
+        genealogyIncluded={genealogyIncluded}
       />
     );
   }
@@ -1713,6 +1731,8 @@ export function renderTreePages({
     mf: Set<string> | undefined,
     title: string,
     subtitle?: string,
+    pageId?: string,
+    branchSummaries?: Map<string, { count: number; page: number | undefined }>,
   ) =>
     pages.push({
       gen: rootsArg[0]?.generation ?? 0,
@@ -1730,6 +1750,9 @@ export function renderTreePages({
           showLivingFullDob={showLivingFullDob}
           showDeathDetails={showDeathDetails}
           photoByPersonId={photoByPersonId}
+          pageId={pageId}
+          branchSummaries={branchSummaries}
+          genealogyIncluded={genealogyIncluded}
         />
       ),
     });
@@ -1792,6 +1815,7 @@ export function renderTreePages({
     title: string,
     subtitle: string | undefined,
     keyPrefix: string,
+    registrationId?: string,
   ) {
     const crowded = rootsArg.some((r) =>
       [...descIn(r.id, mf)].some((id) => kidsIn(id, mf).length > TREE_SIBLINGS_PER_PAGE),
@@ -1799,7 +1823,7 @@ export function renderTreePages({
     const deep = subtreeDepth(rootsArg, mf) > MAX_GEN_PER_PAGE;
     const wide = countLeaves(rootsArg, childrenByParent, personById, mf) > budget;
     if (!deep && !wide && !crowded) {
-      mkPage(keyPrefix, rootsArg, mf, title, subtitle);
+      mkPage(keyPrefix, rootsArg, mf, title, subtitle, registrationId);
       return;
     }
 
@@ -1815,6 +1839,7 @@ export function renderTreePages({
         set,
         title,
         subtitle ? `${subtitle} · đời sau ở trang kế` : "Đời sau tiếp ở trang kế",
+        registrationId,
       );
       frontier.forEach((f, i) =>
         emitTree(
@@ -1846,6 +1871,11 @@ export function renderTreePages({
         new Set<string>([...sheetRoots.map((r) => r.id), ...inChunk]),
         i === 0 ? title : `${title} (tiếp ${i + 1})`,
         subtitle ?? "Tổng quan các nhánh",
+        i === 0 ? registrationId : undefined,
+        new Map(chunk.filter((c) => kidsIn(c.id, mf).length > 0).map((c) => [c.id, {
+          count: descendantsOf(c.id).size,
+          page: pageNumbers?.[`tree-branch-${c.id}`],
+        }])),
       );
     }
     kids
@@ -1857,6 +1887,7 @@ export function renderTreePages({
           `Phả hệ từ ${c.full_name} — ${genOf(c)}`,
           undefined,
           `${keyPrefix}c${i}`,
+          `tree-branch-${c.id}`,
         ),
       );
   }
@@ -1886,6 +1917,9 @@ function TreeDiagramPage({
   showDeathDetails = false,
   fitPage = false,
   photoByPersonId,
+  pageId,
+  branchSummaries,
+  genealogyIncluded = true,
 }: {
   /** Khổ giấy tự tính theo sơ đồ (không co sơ đồ cho vừa A4). */
   fitPage?: boolean;
@@ -1899,6 +1933,9 @@ function TreeDiagramPage({
   showLivingFullDob?: boolean;
   showDeathDetails?: boolean;
   photoByPersonId?: Map<string, string>;
+  pageId?: string;
+  branchSummaries?: Map<string, { count: number; page: number | undefined }>;
+  genealogyIncluded?: boolean;
 }): React.ReactNode {
   const PAGE_W_LS = 842;
   const PAGE_H_LS = 595;
@@ -2023,7 +2060,8 @@ function TreeDiagramPage({
   const CARD_H = Math.round(
     PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B +
       // Dòng "+N vợ/chồng" ở đáy ô, khi có người hơn hai vợ/chồng.
-      (rendered.some((p) => otherSpouses(p.id).length > 2) ? 7 : 0),
+      (rendered.some((p) => otherSpouses(p.id).length > 2) ? 7 : 0) +
+      (branchSummaries?.size ? 12 : 0),
   );
   const MARRIAGE_GAP = 6;
   const SIBLING_GAP = 12;
@@ -2049,7 +2087,7 @@ function TreeDiagramPage({
     const spouses = spousesToShow(person.id);
     const groupCount = 1 + spouses.length;
     const groupWidth = groupCount * CARD_W + (groupCount - 1) * MARRIAGE_GAP;
-    const kids = kidsOf(person.id);
+    const kids = branchSummaries?.has(person.id) ? [] : kidsOf(person.id);
     const startIdx = cards.length;
     const childCards: Card[] = [];
     let groupLeft: number;
@@ -2202,7 +2240,7 @@ function TreeDiagramPage({
         (PDF_MAX_SIDE - SIDE_PAD * 2) / contentW,
         (PDF_MAX_SIDE - TOP_PAD - BOTTOM_PAD - HEADER_H) / contentH,
       )
-    : Math.min(SVG_W / contentW, SVG_H / contentH);
+    : Math.min(1.8, SVG_W / contentW, SVG_H / contentH);
   const drawW = Math.max(1, Math.round(contentW * fit));
   const drawH = Math.max(1, Math.round(contentH * fit));
   const pageW = fitPage ? Math.max(PAGE_W_LS, drawW + SIDE_PAD * 2) : PAGE_W_LS;
@@ -2232,11 +2270,15 @@ function TreeDiagramPage({
       <VineBorder width={pageW} height={pageH} />
 <PageNumber pageHeight={fitPage ? pageH : 595} />
       <H1Rule id="sec-tree" serif={false}>{title}</H1Rule>
+      {pageId && <Text style={{ position: "absolute", width: 1, height: 1, fontSize: 1 }} render={({ pageNumber }) => {
+        if (pageNumber && (pageRegistry[pageId] === undefined || pageNumber < pageRegistry[pageId])) pageRegistry[pageId] = pageNumber;
+        return " ";
+      }} />}
       <Text style={styles.intro}>
         {subtitle ??
           "Mỗi ô là một thành viên; ô nhạt viền đứt là dâu/rể kết hôn vào họ. Tên đọc từ trên xuống. Thuỷ tổ ở đầu, các đời xuôi xuống dưới."}
       </Text>
-      <View style={{ alignItems: "center" }}>
+      <View style={{ alignItems: "center", justifyContent: "center", height: SVG_H }}>
       {/* react-pdf không có <Image> trong <Svg>: avatar vẽ bằng <Image> đặt chồng đúng toạ độ ô (nhân hệ số co `fit`). */}
       <View style={{ width: drawW, height: drawH, position: "relative" }}>
       <Svg
@@ -2395,11 +2437,31 @@ function TreeDiagramPage({
               {!isSpouse && otherSpouses(p.id).length > 2 ? (
                 <Text
                   x={c.cx}
-                  y={c.y + CARD_H - 2}
+                  y={c.y + CARD_H - (branchSummaries?.get(p.id) ? 13 : 2)}
                   style={{ fontFamily: pdfSerifFamily(), fontSize: 5.5, fill: COLORS.primary, textAnchor: "middle" }}
                 >
-                  +{otherSpouses(p.id).length - 2} vợ/chồng
+                  {genealogyIncluded
+                    ? `+${otherSpouses(p.id).length - 2}, xem Phả hệ`
+                    : `+${otherSpouses(p.id).length - 2} vợ/chồng`}
                 </Text>
+              ) : null}
+              {!isSpouse && branchSummaries?.get(p.id) ? (
+                <>
+                  <Text
+                    x={c.cx}
+                    y={c.y + CARD_H - 7}
+                    style={{ fontFamily: pdfSerifFamily(), fontSize: 4.8, fill: COLORS.primary, textAnchor: "middle" }}
+                  >
+                    {`${branchSummaries.get(p.id)!.count} người`}
+                  </Text>
+                  <Text
+                    x={c.cx}
+                    y={c.y + CARD_H - 1.5}
+                    style={{ fontFamily: pdfSerifFamily(), fontSize: 4.8, fill: COLORS.primary, textAnchor: "middle" }}
+                  >
+                    {`xem trang ${branchSummaries.get(p.id)!.page ?? "…"}`}
+                  </Text>
+                </>
               ) : null}
             </G>
           );
@@ -2713,7 +2775,7 @@ export function ClanStatsPage({
   );
 }
 
-const MAP_W = 270;
+const MAP_W = 320;
 const MAP_H = (MAP_W * 642.8) / 600;
 
 export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
@@ -2721,6 +2783,7 @@ export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const top = Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
+    .filter(([, n]) => n > 0)
     .slice(0, 10)
     .map(([code, n]) => ({ code, n, name: VN_MAP_PROVINCES.find((p) => p.code === code)?.name ?? code }));
   const topMax = top[0]?.n ?? 1;
@@ -2732,7 +2795,7 @@ export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
       <Text style={[styles.intro, { marginTop: 12 }]}>
         Nơi ở hiện tại của con cháu theo tỉnh/thành; màu càng đậm càng nhiều người. Chỉ tính những người đã nhập “Nơi ở hiện tại” trong nước.
       </Text>
-      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 18 }}>
+      <View style={{ alignItems: "center" }}>
         <Svg viewBox={VN_MAP_VIEWBOX} style={{ width: MAP_W, height: MAP_H }}>
           {VN_MAP_PROVINCES.map((p) => {
             const n = counts[p.code] ?? 0;
@@ -2750,15 +2813,17 @@ export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
             );
           })}
         </Svg>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 10, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>{`Tỉnh/thành nhiều con cháu nhất (${total} người có nơi ở)`}</Text>
+      </View>
+      <View style={{ borderWidth: 0.5, borderColor: "#D6D0C5", borderRadius: 10, backgroundColor: "#FFFDFA", paddingHorizontal: 14, paddingVertical: 10, marginTop: 8 }} wrap={false}>
+        <Text style={{ fontSize: 11, fontWeight: 700, color: COLORS.ink, marginBottom: 8 }}>{`Tỉnh/thành nhiều con cháu nhất (${total} người có nơi ở)`}</Text>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 8 }}>
           {top.map((t, i) => (
-            <View key={t.code} style={{ marginBottom: 7 }} wrap={false}>
+            <View key={t.code} style={{ width: "48%" }} wrap={false}>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                <Text style={{ fontSize: 9.5, color: COLORS.ink }}>{`${i + 1}. ${t.name}`}</Text>
-                <Text style={{ fontSize: 9.5, fontWeight: 700, color: COLORS.primary }}>{`${t.n} người`}</Text>
+                <Text style={{ fontSize: 9.5, color: COLORS.ink, flex: 1 }}>{`${i + 1}. ${t.name}`}</Text>
+                <Text style={{ fontSize: 9.5, fontWeight: 700, color: COLORS.primary, marginLeft: 4 }}>{`${t.n} người`}</Text>
               </View>
-              <View style={{ height: 5, borderRadius: 2.5, backgroundColor: "#EFE6D3", marginTop: 2 }}>
+              <View style={{ height: 5, borderRadius: 2.5, backgroundColor: "#F1E6E1", marginTop: 2 }}>
                 <View style={{ width: `${(t.n / topMax) * 100}%`, height: 5, borderRadius: 2.5, backgroundColor: COLORS.accent }} />
               </View>
             </View>

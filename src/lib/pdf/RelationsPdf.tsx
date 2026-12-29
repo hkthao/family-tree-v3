@@ -14,6 +14,7 @@ import {
   FanChartSvg,
   fanLayout,
   fanPageSide,
+  fanNumberedPeople,
   type FanPdfFamily,
   type FanPdfPerson,
 } from "@/lib/pdf/FanChartPdf";
@@ -266,6 +267,10 @@ function RelationsFanPage({
   const pageW = custom ? chart + PAD * 2 : 595;
   const pageH = custom ? chart + HEAD + PAD * 2 : 842;
   const total = slots.filter((x) => x.personId).length;
+  const numbered = direction === "descendants"
+    ? fanNumberedPeople(slots, fan.persons, drawGens, chart)
+    : [];
+  const numberById = new Map(numbered.map((p, i) => [p.id, i + 1]));
   const guideLines =
     direction === "ancestors"
       ? [
@@ -279,6 +284,7 @@ function RelationsFanPage({
           "Chỉ có con cháu ruột của người gốc, kể cả con của con gái; vợ/chồng của họ không có trong hình. Chữ ở ô hẹp xoay dọc theo vòng.",
         ];
   return (
+    <>
     <Page size={custom ? [pageW, pageH] : "A4"} style={bookStyles.page}>
       <VineBorder width={pageW} height={pageH} />
       <PageNumber pageHeight={pageH} />
@@ -304,8 +310,15 @@ function RelationsFanPage({
           slots={slots}
           gens={drawGens}
           size={chart}
+          direction={direction}
+          numberById={numberById}
         />
       </View>
+      {numbered.length > 0 && (
+        <Text style={{ fontSize: 8.5, color: COLORS.muted, marginTop: 6 }}>
+          Ô có số: xem bảng tên ở trang tiếp theo.
+        </Text>
+      )}
       <View
         wrap={false}
         style={{
@@ -337,6 +350,32 @@ function RelationsFanPage({
         ))}
       </View>
     </Page>
+    {numbered.length > 0 && Array.from({ length: Math.ceil(numbered.length / 90) }, (_, pageIndex) => {
+      const items = numbered.slice(pageIndex * 90, (pageIndex + 1) * 90);
+      return (
+        <Page key={`fan-names-${pageIndex}`} size="A4" style={bookStyles.page}>
+          <VineBorder /><PageNumber pageHeight={842} />
+          <View style={{ alignSelf: "flex-start" }}>
+            <SectionTitle id={`rel-quat-con-ten-${pageIndex}`} style={[s.h1, { fontWeight: 600 }]}>Tên theo số</SectionTitle>
+            <View style={s.underline} />
+          </View>
+          <Text style={s.intro}>Biểu đồ quạt con cháu · Trang {pageIndex + 1}</Text>
+          <View style={{ marginTop: 14, flexDirection: "row", flexWrap: "wrap" }}>
+            {[0, 1, 2].map((col) => (
+              <View key={col} style={{ width: "33.33%", paddingRight: 8 }}>
+                {items.slice(col * 30, (col + 1) * 30).map((item, i) => (
+                  <View key={item.id} style={{ flexDirection: "row", marginBottom: 4 }}>
+                    <Text style={{ width: 30, fontSize: 9, fontWeight: 600, color: "#792A2A" }}>{pageIndex * 90 + col * 30 + i + 1}.</Text>
+                    <Text style={{ flex: 1, fontSize: 9, color: COLORS.ink, maxLines: 1, textOverflow: "ellipsis" }}>{item.name}</Text>
+                  </View>
+                ))}
+              </View>
+            ))}
+          </View>
+        </Page>
+      );
+    })}
+    </>
   );
 }
 

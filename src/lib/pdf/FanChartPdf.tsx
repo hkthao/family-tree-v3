@@ -42,10 +42,8 @@ export interface FanPdfFamily {
 
 const INK = "#1F1A17";
 const PRIMARY = "#7A2230";
-const MALE = "#EFE0B8";
-const FEMALE = "#EFCDBE";
-const OTHER = "#EDE5D3";
-const GOLD = "#B8862A";
+const FATHER = "#FFFDFA";
+const MOTHER = "#F1E6E1";
 
 /** Độ rộng ký tự theo em (ước lượng cho chữ không chân/serif thường gặp). */
 export function glyphWidth(ch: string): number {
@@ -184,17 +182,48 @@ export function fanPageSide(
   return Math.min(maxSide, Math.max(a4Side, Math.ceil(want)));
 }
 
+/** Number descendant cells whose full name cannot fit at a readable size. */
+export function fanNumberedPeople(
+  slots: FanSlot[],
+  persons: FanPdfPerson[],
+  gens: number,
+  size: number,
+): { id: string; name: string }[] {
+  const byId = new Map(persons.map((p) => [p.id, p]));
+  const geo = fanGeometry(gens);
+  const scale = size / ((geo.radius + 6) * 2);
+  const FS = 11;
+  const minRadialArc = Math.min(FS * 1.1, (6 / scale) * 1.15);
+  return slots
+    .filter((s) => s.gen > 0 && s.personId)
+    .sort((a, b) => a.gen - b.gen || a.a0 - b.a0)
+    .flatMap((s) => {
+      const p = byId.get(s.personId!);
+      if (!p) return [];
+      const arcLen = ((s.a1 - s.a0) * Math.PI * (geo.inner(s.gen) + geo.outer(s.gen)) / 2) / 180;
+      const ringLen = geo.outer(s.gen) - geo.inner(s.gen);
+      const tangentFits = arcLen >= ringLen * 1.6 && textWidthEm(p.full_name) * FS <= arcLen - 12;
+      const radialFits = arcLen >= Math.max(minRadialArc, 8 * 1.15) && ringLen >= textWidthEm(p.full_name) * 8 + 6;
+      // Ô mỏng quá thì số cũng không đọc được: để trống, không đưa vào bảng tên.
+      return tangentFits || radialFits || arcLen * scale < 7 ? [] : [{ id: p.id, name: p.full_name }];
+    });
+}
+
 export function FanChartSvg({
   persons,
   slots: slotsIn,
   gens,
   size,
+  direction,
+  numberById,
 }: {
   persons: FanPdfPerson[];
   slots: FanSlot[];
   gens: number;
   /** Cạnh hình vuông trên trang (pt). */
   size: number;
+  direction: FanDirection;
+  numberById?: ReadonlyMap<string, number>;
 }) {
   const byId = new Map(persons.map((p) => [p.id, p]));
   const slots = slotsIn;
@@ -231,11 +260,11 @@ export function FanChartSvg({
         const isRoot = s.gen === 0;
         const fill = isRoot
           ? PRIMARY
-          : p.gender === "F"
-            ? FEMALE
-            : p.gender === "M"
-              ? MALE
-              : OTHER;
+          : direction === "ancestors"
+            ? s.side === 1 ? MOTHER : FATHER
+            : (slots.filter((x) => x.gen === s.gen && x.personId).findIndex((x) => x.personId === s.personId) % 2
+                ? MOTHER
+                : FATHER);
         const ink = isRoot ? "#FBF7F0" : INK;
         const span = s.a1 - s.a0;
         const mid = (s.a0 + s.a1) / 2;
@@ -243,13 +272,14 @@ export function FanChartSvg({
         const arcLen = (span * Math.PI * rm) / 180;
         const ringLen = r1 - r0;
         const yr = lifeYears(p);
-        const kind = isRoot
+        const baseKind = isRoot
           ? "center"
           : arcLen >= ringLen * 1.6
             ? "tangent"
             : arcLen >= minRadialArc
               ? "radial"
               : "none";
+        const kind = baseKind === "none" && numberById?.has(p.id) ? "radial" : baseKind;
         const radialFs = Math.min(FS, arcLen / 1.15);
         const flipped = mid > 90 && mid < 270;
         const two =
@@ -269,13 +299,14 @@ export function FanChartSvg({
             <Path
               d={arcPath(r0, r1, s.a0, s.a1)}
               fill={fill}
-              stroke={GOLD}
-              strokeWidth={0.7}
+              stroke={PRIMARY}
+              // Ô rất hẹp mà viền dày thì cả vòng thành một mảng đỏ.
+              strokeWidth={arcLen < 12 ? 0.2 : 0.7}
             />
             {kind === "tangent" && (
               <>
                 <CurvedLine
-                  text={fitNameEm(p.full_name, (arcLen - 12) / FS)}
+                  text={numberById?.has(p.id) ? String(numberById.get(p.id)) : fitNameEm(p.full_name, (arcLen - 12) / FS)}
                   r={base(nameRc, FS)}
                   mid={mid}
                   fs={FS}
@@ -306,7 +337,7 @@ export function FanChartSvg({
                     textAnchor: "middle",
                   }}
                 >
-                  {fitNameEm(p.full_name, (ringLen - 6) / radialFs)}
+                  {numberById?.has(p.id) ? numberById.get(p.id) : fitNameEm(p.full_name, (ringLen - 6) / radialFs)}
                 </Text>
                 {two && (
                   <Text

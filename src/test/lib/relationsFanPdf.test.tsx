@@ -184,7 +184,8 @@ describe("trang Biểu đồ quạt trong PDF Tra cứu quan hệ", () => {
         .toString("latin1")
         .matchAll(/\/MediaBox \[\s*0 0 ([\d.]+) ([\d.]+)\s*\]/g),
     ];
-    const media = sizes[sizes.length - 1]; // trang cuối là trang quạt
+    // Sau trang quạt còn các trang tra số → tên, nên lấy trang rộng nhất.
+    const media = [...sizes].sort((a, b) => Number(b[1]) - Number(a[1]))[0];
     expect(media).not.toBeNull();
     expect(Number(media![1])).toBeGreaterThan(842); // hơn khổ A4
     expect(Number(media![1])).toBeLessThanOrEqual(14400);
