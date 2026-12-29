@@ -240,6 +240,7 @@ export default function HeritageForm({
         <PageHeader
           icon={<IconScroll className="h-7 w-7" />}
           title={isEdit ? t`Sửa mục di sản` : t`Thêm mục di sản`}
+          description={t`Lưu lại từ đường, tục lệ, giai thoại, tư liệu của dòng họ.`}
         />
       )}
 

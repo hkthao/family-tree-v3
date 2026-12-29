@@ -28,6 +28,7 @@ export default function BoardPostNew() {
       <PageHeader
         icon={<IconPlus className="h-7 w-7" />}
         title={t`Đăng bài mới`}
+        description={t`Viết tin cho cả họ cùng đọc.`}
       />
 
       <BoardPostForm

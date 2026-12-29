@@ -340,7 +340,7 @@ export default function CommunityTreePage() {
     <PageHeader
       icon={VIEW_ICON[view]}
       title={view === "cay" ? t`Đại gia phả` : VIEW_LABEL[view]}
-      description={view === "cay" ? undefined : VIEW_DESC[view]}
+      description={view === "cay" ? t`Cây gia phả chung của các dòng họ.` : VIEW_DESC[view]}
       helpLink={
         <PageGuide
           page="community"

@@ -1,4 +1,5 @@
 import { ActionRow } from "@/components/form/ActionRow";
+import { useHubEmbedded } from "@/components/hubEmbed";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
@@ -88,6 +89,7 @@ export default function Events() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
+  const embedded = useHubEmbedded();
   const [detailEventId, setDetailEventId] = useState<string | null>(null);
   const openKhoeDesigner = useOpenKhoeDesigner();
   const qc = useQueryClient();
@@ -203,10 +205,11 @@ export default function Events() {
           { label: t`Sự kiện` },
         ]}
       />
-      <PageHeader
+      {!embedded && <PageHeader
         icon={<IconCalendar className="h-7 w-7" />}
         title={t`Sự kiện`}
-      />
+        description={t`Ngày giỗ, sinh nhật và việc chung của dòng họ.`}
+      />}
 
       {/* Tìm kiếm + icon Tuỳ chọn trong ô (ngăn kéo bên phải), cùng kiểu mọi màn danh sách. */}
       <CollapsibleFilters

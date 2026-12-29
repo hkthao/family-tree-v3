@@ -71,6 +71,7 @@ export default function BoardPostEdit() {
       <PageHeader
         icon={<IconPencil className="h-7 w-7" />}
         title={t`Sửa bài`}
+        description={t`Chỉnh lại nội dung bài đã đăng.`}
       />
 
       <BoardPostForm

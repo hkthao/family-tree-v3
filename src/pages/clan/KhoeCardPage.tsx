@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { PageHeader } from "@/components/PageHeader";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { useMemo, useState } from "react";
@@ -8,7 +9,7 @@ import { InviteCardEditor } from "@/components/community/InviteCardDialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { getOrCreateGeneralInviteUrl } from "@/components/community/inviteLink";
-import { IconSparkles, IconArrowLeft } from "@/components/icons";
+import { IconUsers, IconSparkles, IconArrowLeft } from "@/components/icons";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { parseKhoeSeed } from "@/lib/cards/khoeSeed";
@@ -93,11 +94,17 @@ export default function KhoeCardPage() {
         />
       )}
       {mode === "invite" && isMember && (
-        <div className="mb-3 flex items-center gap-3">
-          <Button asChild variant="ghost" size="icon-sm" aria-label={t`Quay lại danh sách`}>
-            <Link to={`/clans/${clan.id}/thiep`}><IconArrowLeft className="h-5 w-5" /></Link>
-          </Button>
-          <h1 className="text-2xl font-bold">{t`Mời người thân góp thông tin`}</h1>
+        <div className="mb-3">
+          <PageHeader
+            icon={<IconUsers />}
+            title={t`Mời người thân góp thông tin`}
+            description={t`Gửi link để người thân bổ sung thông tin còn thiếu.`}
+            actions={
+              <Button asChild variant="ghost" size="icon-sm" aria-label={t`Quay lại danh sách`}>
+                <Link to={`/clans/${clan.id}/thiep`}><IconArrowLeft className="h-5 w-5" /></Link>
+              </Button>
+            }
+          />
         </div>
       )}
       {mode === "invite" &&

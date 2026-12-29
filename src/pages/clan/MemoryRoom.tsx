@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageHeader } from "@/components/PageHeader";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -161,10 +162,11 @@ export default function MemoryRoom() {
           { label: room?.name ?? "…" },
         ]}
       />
-      <header className="px-1">
-        <h1 className="break-words text-2xl font-bold leading-tight">{room?.name ?? t`Phòng ký ức`}</h1>
-        <p className="text-sm text-muted-foreground">{t`Kéo để nhìn quanh, chạm khung để xem ảnh, chạm đúp sàn để đi.`}</p>
-      </header>
+      <PageHeader
+        icon={<IconCube />}
+        title={room?.name ?? t`Phòng ký ức`}
+        description={t`Kéo để nhìn quanh, chạm khung để xem ảnh, chạm đúp sàn để đi.`}
+      />
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải ảnh…`}</p>}
 

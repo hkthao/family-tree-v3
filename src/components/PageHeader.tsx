@@ -26,7 +26,8 @@ export function PageHeader({
 }: {
   icon: ReactNode;
   title: string;
-  description?: ReactNode;
+  /** Bắt buộc: mọi trang đều có một câu mô tả ngắn để tiêu đề giống nhau. */
+  description: ReactNode;
   actions?: ReactNode;
   /** Liên kết nối ngay sau câu mô tả, thay link video mặc định (vd mở hướng dẫn trang). */
   helpLink?: ReactNode;
@@ -72,21 +73,14 @@ export function PageHeader({
         <h1 className="clan-name text-lg sm:text-xl font-semibold leading-tight">
           {title}
         </h1>
-        {helpLink ? (
-          // <div> vì helpLink có thể dựng cả cột hướng dẫn, không đặt được trong <p>.
-          <div className="text-sm text-muted-foreground leading-snug">
-            {description} {helpLink}
-          </div>
-        ) : (
-          <>
-            {description && (
-              <p className="text-sm text-muted-foreground leading-snug">
-                {description}
-              </p>
-            )}
-            <PageHelpVideo size="text" />
-          </>
+        {/* Mọi trang cùng một bố cục: tiêu đề, mô tả, rồi link hướng dẫn ở dòng riêng. */}
+        {description && (
+          <p className="text-sm text-muted-foreground leading-snug">
+            {description}
+          </p>
         )}
+        {/* <div> vì helpLink có thể dựng cả cột hướng dẫn, không đặt được trong <p>. */}
+        {helpLink ? <div>{helpLink}</div> : <PageHelpVideo size="text" />}
       </div>
     </header>
   );

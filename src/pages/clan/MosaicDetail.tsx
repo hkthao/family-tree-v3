@@ -1,4 +1,5 @@
 import { FormActions } from "@/components/ui/form-actions";
+import { PageHeader } from "@/components/PageHeader";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { TextField } from "@/components/form/TextField";
@@ -201,14 +202,17 @@ export default function MosaicDetail() {
           { label: mosaic.title },
         ]}
       />
-      <header className="px-1">
-        <h1 className="text-2xl font-bold leading-tight break-words">{mosaic.title}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t`${tiles.length}/${mosaic.slots} mảnh · mỗi người góp tối đa ${mosaic.max_per_member}` +
-            (mosaic.status === "closed" ? t` · đã đóng` : "")}
-        </p>
-        {mosaic.description && <p className="mt-1 text-sm">{mosaic.description}</p>}
-      </header>
+      <PageHeader
+        icon={<IconPuzzle />}
+        title={mosaic.title}
+        description={
+          <>
+            {t`${tiles.length}/${mosaic.slots} mảnh · mỗi người góp tối đa ${mosaic.max_per_member}` +
+              (mosaic.status === "closed" ? t` · đã đóng` : "")}
+            {mosaic.description && <span className="block text-foreground">{mosaic.description}</span>}
+          </>
+        }
+      />
 
       {/* Một hàng gọn: Sắp xếp + icon Tuỳ chọn. Kiểu hiển thị và Sửa / Hoàn tất / Xoá nằm trong ngăn kéo Tuỳ chọn. */}
       <div className="grid grid-flow-col auto-cols-fr gap-2">

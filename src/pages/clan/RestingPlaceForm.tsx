@@ -256,6 +256,7 @@ export default function RestingPlaceForm({
         <PageHeader
           icon={<IconGrave className="h-7 w-7" />}
           title={isEdit ? t`Sửa nơi an nghỉ` : t`Thêm nơi an nghỉ`}
+          description={t`Ghi lại nơi an nghỉ để con cháu tìm về.`}
         />
       )}
 

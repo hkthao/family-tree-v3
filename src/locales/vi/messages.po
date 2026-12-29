@@ -4520,6 +4520,10 @@ msgstr "Cập nhật gần đây"
 msgid "Cập nhật hồ sơ"
 msgstr "Cập nhật hồ sơ"
 
+#: src/pages/clan/EditPerson.tsx
+msgid "Cập nhật hồ sơ của người này."
+msgstr "Cập nhật hồ sơ của người này."
+
 #. placeholder {0}: formatTime(lastSyncedAt)
 #. placeholder {0}: new Date(data.generated_at).toLocaleString("vi-VN")
 #: src/components/RefreshButton.tsx
@@ -4692,6 +4696,10 @@ msgstr "Cây gia phả {0}"
 #: src/components/PublicSharingCard.tsx
 msgid "Cây gia phả & Danh bạ"
 msgstr "Cây gia phả & Danh bạ"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Cây gia phả chung của các dòng họ."
+msgstr "Cây gia phả chung của các dòng họ."
 
 #: src/components/ClanSwitcher.tsx
 #: src/lib/globalSearchStatic.ts
@@ -5426,6 +5434,10 @@ msgstr "Chỉnh ảnh"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chỉnh hiện vật 3D"
 msgstr "Chỉnh hiện vật 3D"
+
+#: src/pages/clan/BoardPostEdit.tsx
+msgid "Chỉnh lại nội dung bài đã đăng."
+msgstr "Chỉnh lại nội dung bài đã đăng."
 
 #: src/lib/navModel.tsx
 msgid "Chính sách & điều khoản"
@@ -11913,6 +11925,10 @@ msgstr "Ghi khoản thu hoặc chi"
 msgid "Ghi lại"
 msgstr "Ghi lại"
 
+#: src/pages/clan/RestingPlaceForm.tsx
+msgid "Ghi lại nơi an nghỉ để con cháu tìm về."
+msgstr "Ghi lại nơi an nghỉ để con cháu tìm về."
+
 #: src/lib/pageGuide.ts
 msgid "Ghi năm sinh ước chừng"
 msgstr "Ghi năm sinh ước chừng"
@@ -13016,6 +13032,10 @@ msgstr "Gửi liên kết đặt lại"
 #: src/pages/Login.tsx
 msgid "Gửi liên kết qua email"
 msgstr "Gửi liên kết qua email"
+
+#: src/pages/clan/KhoeCardPage.tsx
+msgid "Gửi link để người thân bổ sung thông tin còn thiếu."
+msgstr "Gửi link để người thân bổ sung thông tin còn thiếu."
 
 #: src/components/community/QuestionPanel.tsx
 #: src/pages/clan/Memories.tsx
@@ -17000,6 +17020,10 @@ msgstr "Lưu đoạn này"
 msgid "Lưu hình cây"
 msgstr "Lưu hình cây"
 
+#: src/pages/clan/HeritageForm.tsx
+msgid "Lưu lại từ đường, tục lệ, giai thoại, tư liệu của dòng họ."
+msgstr "Lưu lại từ đường, tục lệ, giai thoại, tư liệu của dòng họ."
+
 #: src/components/HistoricalKindCard.tsx
 msgid "Lưu loại dòng họ"
 msgstr "Lưu loại dòng họ"
@@ -18985,6 +19009,10 @@ msgstr "Ngày giỗ và các dịp chung của dòng họ, tính theo âm lịch
 #: src/components/CalendarFeedPanel.tsx
 msgid "Ngày giỗ, sinh nhật và sự kiện của dòng họ vào Google / Apple Calendar"
 msgstr "Ngày giỗ, sinh nhật và sự kiện của dòng họ vào Google / Apple Calendar"
+
+#: src/pages/clan/Events.tsx
+msgid "Ngày giỗ, sinh nhật và việc chung của dòng họ."
+msgstr "Ngày giỗ, sinh nhật và việc chung của dòng họ."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Ngày kết thúc"
@@ -25421,6 +25449,10 @@ msgstr "Tin nhắn soạn sẵn (sửa thoải mái)"
 msgid "Tin từ hệ thống và dòng họ; tính năng mới."
 msgstr "Tin từ hệ thống và dòng họ; tính năng mới."
 
+#: src/pages/clan/Board.tsx
+msgid "Tin tức và thông báo của dòng họ."
+msgstr "Tin tức và thông báo của dòng họ."
+
 #: src/lib/navModel.tsx
 msgid "Tin tức, tin vui, thông báo chung của họ."
 msgstr "Tin tức, tin vui, thông báo chung của họ."
@@ -27548,6 +27580,10 @@ msgstr "Viết tắt tên (ví dụ: Huỳnh V. H.)"
 #: src/pages/admin/ThongBaoPage.tsx
 msgid "Viết thông báo hiện cho toàn bộ người dùng."
 msgstr "Viết thông báo hiện cho toàn bộ người dùng."
+
+#: src/pages/clan/BoardPostNew.tsx
+msgid "Viết tin cho cả họ cùng đọc."
+msgstr "Viết tin cho cả họ cùng đọc."
 
 #: src/components/BoardPostForm.tsx
 msgid "Viết tin cho cả họ đọc… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, ![ảnh](https://…))"

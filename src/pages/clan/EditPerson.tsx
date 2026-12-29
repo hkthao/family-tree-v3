@@ -429,6 +429,7 @@ export default function EditPerson() {
       <PageHeader
         icon={<IconPencil className="h-7 w-7" />}
         title={t`Sửa thông tin`}
+        description={t`Cập nhật hồ sơ của người này.`}
       />
 
       <EditPersonForm

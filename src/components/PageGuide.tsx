@@ -104,9 +104,9 @@ export function PageGuide({
               { omitPageContext: true },
             );
           }}
-          className={row ? `print-hide ${row.className}` : "print-hide -my-2 inline py-2 text-base font-medium text-primary hover:underline"}
+          className={row ? `print-hide ${row.className}` : "print-hide inline-flex items-center gap-1.5 text-sm text-primary hover:underline"}
         >
-          {row ? row.content : t`Xem hướng dẫn`}
+          {row ? row.content : <><IconHelp className="h-4 w-4" aria-hidden="true" />{t`Xem hướng dẫn`}</>}
         </button>
       )}
       {column && (

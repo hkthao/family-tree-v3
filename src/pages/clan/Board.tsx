@@ -125,6 +125,7 @@ export default function Board() {
         helpLink={<PageGuide page="board" options={{ isMember: isMember && !!user, canModerate: admin && !!pendingQ.data?.length }} />}
         icon={<IconScroll className="h-7 w-7" />}
         title={t`Bảng tin`}
+        description={t`Tin tức và thông báo của dòng họ.`}
         actionsBelow
         actions={
           <>

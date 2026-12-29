@@ -4520,6 +4520,10 @@ msgstr "Recently updated"
 msgid "Cập nhật hồ sơ"
 msgstr "Update profile"
 
+#: src/pages/clan/EditPerson.tsx
+msgid "Cập nhật hồ sơ của người này."
+msgstr "Update this person's profile."
+
 #. placeholder {0}: formatTime(lastSyncedAt)
 #. placeholder {0}: new Date(data.generated_at).toLocaleString("vi-VN")
 #: src/components/RefreshButton.tsx
@@ -4692,6 +4696,10 @@ msgstr "{0} family tree"
 #: src/components/PublicSharingCard.tsx
 msgid "Cây gia phả & Danh bạ"
 msgstr "Family tree & People"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Cây gia phả chung của các dòng họ."
+msgstr "The shared family tree of all clans."
 
 #: src/components/ClanSwitcher.tsx
 #: src/lib/globalSearchStatic.ts
@@ -5426,6 +5434,10 @@ msgstr "Adjust photo"
 #: src/components/gallery/GalleryScene.tsx
 msgid "Chỉnh hiện vật 3D"
 msgstr "Adjust the 3D object"
+
+#: src/pages/clan/BoardPostEdit.tsx
+msgid "Chỉnh lại nội dung bài đã đăng."
+msgstr "Edit a post you published."
 
 #: src/lib/navModel.tsx
 msgid "Chính sách & điều khoản"
@@ -11913,6 +11925,10 @@ msgstr ""
 msgid "Ghi lại"
 msgstr "Record"
 
+#: src/pages/clan/RestingPlaceForm.tsx
+msgid "Ghi lại nơi an nghỉ để con cháu tìm về."
+msgstr "Record the resting place so descendants can find it."
+
 #: src/lib/pageGuide.ts
 msgid "Ghi năm sinh ước chừng"
 msgstr ""
@@ -13016,6 +13032,10 @@ msgstr "Send reset link"
 #: src/pages/Login.tsx
 msgid "Gửi liên kết qua email"
 msgstr "Email me a link"
+
+#: src/pages/clan/KhoeCardPage.tsx
+msgid "Gửi link để người thân bổ sung thông tin còn thiếu."
+msgstr "Send a link so relatives can fill in missing details."
 
 #: src/components/community/QuestionPanel.tsx
 #: src/pages/clan/Memories.tsx
@@ -17000,6 +17020,10 @@ msgstr "Save this clip"
 msgid "Lưu hình cây"
 msgstr ""
 
+#: src/pages/clan/HeritageForm.tsx
+msgid "Lưu lại từ đường, tục lệ, giai thoại, tư liệu của dòng họ."
+msgstr "Keep the clan's ancestral hall, customs, stories and records."
+
 #: src/components/HistoricalKindCard.tsx
 msgid "Lưu loại dòng họ"
 msgstr "Save clan type"
@@ -18985,6 +19009,10 @@ msgstr "Memorial days and shared occasions of the clan, by the lunar calendar."
 #: src/components/CalendarFeedPanel.tsx
 msgid "Ngày giỗ, sinh nhật và sự kiện của dòng họ vào Google / Apple Calendar"
 msgstr "Your clan's death anniversaries, birthdays and events in Google / Apple Calendar"
+
+#: src/pages/clan/Events.tsx
+msgid "Ngày giỗ, sinh nhật và việc chung của dòng họ."
+msgstr "Death anniversaries, birthdays and clan events."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Ngày kết thúc"
@@ -25421,6 +25449,10 @@ msgstr "Ready-made message (edit freely)"
 msgid "Tin từ hệ thống và dòng họ; tính năng mới."
 msgstr "News from the system and your clan; new features."
 
+#: src/pages/clan/Board.tsx
+msgid "Tin tức và thông báo của dòng họ."
+msgstr "Clan news and announcements."
+
 #: src/lib/navModel.tsx
 msgid "Tin tức, tin vui, thông báo chung của họ."
 msgstr "News, good news and announcements for the clan."
@@ -27548,6 +27580,10 @@ msgstr "Abbreviate names (e.g. Huỳnh V. H.)"
 #: src/pages/admin/ThongBaoPage.tsx
 msgid "Viết thông báo hiện cho toàn bộ người dùng."
 msgstr "Write an announcement shown to all users."
+
+#: src/pages/clan/BoardPostNew.tsx
+msgid "Viết tin cho cả họ cùng đọc."
+msgstr "Write news for the whole clan to read."
 
 #: src/components/BoardPostForm.tsx
 msgid "Viết tin cho cả họ đọc… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, ![ảnh](https://…))"
