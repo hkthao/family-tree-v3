@@ -124,6 +124,7 @@ export function ClanBasicFields({
             <textarea
               id={`${idPrefix}-description`}
               data-testid="clan-description-input"
+              className="block w-full resize-none border-0 bg-transparent p-0 text-base outline-none placeholder:text-muted-foreground"
               maxLength={500}
               rows={3}
               disabled={disabled}

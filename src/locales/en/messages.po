@@ -4831,6 +4831,8 @@ msgstr "Tap to move / zoom the tree"
 #: src/pages/Account.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/QrExport.tsx
+#: src/pages/clan/QrExport.tsx
 msgid "Chạm để nhập"
 msgstr "Tap to type"
 
@@ -24886,7 +24888,6 @@ msgstr "Search dates, events, festivals"
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/PersonSelect.tsx
-#: src/pages/clan/Branches.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/QrExport.tsx
 msgid "Tìm người"
@@ -26455,6 +26456,7 @@ msgstr "Earlier"
 msgid "Trước khi tiếp tục"
 msgstr ""
 
+#: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Trưởng chi (tuỳ chọn)"
 msgstr "Branch head (optional)"

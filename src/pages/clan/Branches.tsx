@@ -23,10 +23,12 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Textarea } from "@/components/ui/textarea";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { RichSelect } from "@/components/ui/rich-select";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -375,12 +377,10 @@ function BranchForm({
       className="space-y-3"
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="branch-name" required>
-            {t`Tên chi`}
-          </Label>
-          <Input
+        <FormSection>
+          <TextField
             id="branch-name"
+            label={t`Tên chi`}
             icon={<IconTree />}
             required
             maxLength={200}
@@ -388,38 +388,36 @@ function BranchForm({
             onChange={(e) => setName(e.target.value)}
             placeholder={t`Vd: Chi Giáp, Chi trưởng`}
           />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="branch-head">{t`Trưởng chi (tuỳ chọn)`}</Label>
-          <FilterableSelect
+          <RichSelect
+            variant="row"
+            searchable
             id="branch-head"
             icon={<IconUser />}
+            label={t`Trưởng chi (tuỳ chọn)`}
+            ariaLabel={t`Trưởng chi (tuỳ chọn)`}
             value={head}
             onChange={setHead}
             options={personOptions}
-            emptyLabel={t`Chưa chọn`}
-            filterLabel={t`Tìm người`}
+            placeholder={t`Chưa chọn`}
           />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="branch-house">{t`Nhà thờ chi (tuỳ chọn)`}</Label>
-          <Input
+          <TextField
             id="branch-house"
+            label={t`Nhà thờ chi (tuỳ chọn)`}
             icon={<IconBuildings />}
             maxLength={300}
             value={house}
             onChange={(e) => setHouse(e.target.value)}
             placeholder={t`Tên và địa chỉ nhà thờ của chi`}
           />
-        </div>
-        <Textarea
-          id="branch-notes"
-          label={t`Ghi chú (tuỳ chọn)`}
-          icon={<IconScroll />}
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder={t`Nguồn gốc, đời tách chi…`}
-        />
+          <FieldRow id="branch-notes" label={t`Ghi chú (tuỳ chọn)`} icon={<IconScroll />}>
+            <Textarea
+              id="branch-notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder={t`Nguồn gốc, đời tách chi…`}
+            />
+          </FieldRow>
+        </FormSection>
       </ReadOnlyFieldset>
       <ViewEditActions
         readOnly={readOnly}

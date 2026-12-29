@@ -1,17 +1,18 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { IconCheck, IconMail } from "@/components/icons";
+import { IconCheck, IconMail, IconScroll } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitFeedback, type FeedbackCategory } from "@/lib/queries/feedback";
 
@@ -175,39 +176,31 @@ export default function Contact() {
             </Alert>
           )}
 
-          <div className="contact-message-field space-y-2">
-            <Label htmlFor="contact-message" required>
-              {t`Bạn muốn nói gì?`}
-            </Label>
-            <Textarea
-              id="contact-message"
-              required
-              maxLength={5000 - DATA_PREFIX.length}
-              rows={6}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t`Mô tả càng cụ thể càng tốt — bạn đang làm gì, app trả lời thế nào, mong app nên xử thế nào…`}
-              className="resize-y"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="contact-handle" required={isData}>
-              {isData ? t`Cách liên lạc lại` : t`Cách liên lạc lại (tuỳ chọn)`}
-            </Label>
-            <Input
+          <FormSection>
+            <FieldRow id="contact-message" label={t`Bạn muốn nói gì?`} icon={<IconScroll />}>
+              <Textarea
+                id="contact-message"
+                required
+                maxLength={5000 - DATA_PREFIX.length}
+                rows={6}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={t`Mô tả càng cụ thể càng tốt — bạn đang làm gì, app trả lời thế nào, mong app nên xử thế nào…`}
+                className="resize-y"
+              />
+            </FieldRow>
+            <TextField
               id="contact-handle"
+              label={isData ? t`Cách liên lạc lại` : t`Cách liên lạc lại (tuỳ chọn)`}
               required={isData}
               icon={<IconMail />}
               maxLength={200}
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder={category === "data" ? t`Email / số điện thoại / Zalo` : t`Email / số điện thoại / Zalo — để trống cũng được`}
+              note={t`Chỉ ban quản trị xem; không hiện cho người khác.`}
             />
-            <p className="text-xs text-muted-foreground">
-              {t`Chỉ ban quản trị xem; không hiện cho người khác.`}
-            </p>
-          </div>
+          </FormSection>
 
           <CaptchaNotice />
           <FormActions>

@@ -127,6 +127,7 @@ export default function BookInfo() {
           onChange={setValues}
           disabled={!admin}
           idPrefix="edit"
+          grouped
           desc={
             admin
               ? t`Tên và mô tả dòng họ.`
@@ -138,6 +139,7 @@ export default function BookInfo() {
           onChange={setMeta}
           clanName={clan.name}
           idPrefix="edit"
+          grouped
           defaultOpen
           footer={saveButton}
         />

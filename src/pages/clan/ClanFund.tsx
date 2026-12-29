@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { ActionRow } from "@/components/form/ActionRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -208,18 +209,14 @@ export default function ClanFund() {
           />
         
           </FilterGroup>
-        {/* Xuất PDF: thao tác phụ, nằm trong ngăn kéo cho đầu trang gọn. */}
-        <div className="border-t pt-4">
-          <Button
-            variant="outline"
-            className="w-full justify-start"
+        <FilterGroup>
+          <ActionRow
+            icon={<IconDownload />}
+            label={exporting ? t`Đang xuất…` : t`Xuất PDF sổ quỹ`}
             onClick={onExportPdf}
             disabled={exporting || txs.length === 0}
-          >
-            <IconDownload className="mr-1.5 h-4 w-4" />
-            {exporting ? t`Đang xuất…` : t`Xuất PDF sổ quỹ`}
-          </Button>
-        </div>
+          />
+        </FilterGroup>
         </CollapsibleFilters>
 
       {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Ghi giao dịch`} />}

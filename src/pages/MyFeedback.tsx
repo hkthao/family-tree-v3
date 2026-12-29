@@ -1,4 +1,8 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -25,8 +29,6 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -426,10 +428,10 @@ function FeedbackForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-category">{t`Loại phản hồi`}</Label>
-          <Select
+        <FormSection>
+          <SelectRow
             id="fb-category"
+            label={t`Loại phản hồi`}
             icon={<IconTag />}
             value={category}
             onChange={(e) => setCategory(e.target.value as FeedbackCategory)}
@@ -439,33 +441,29 @@ function FeedbackForm({
                 {CATEGORY_LABEL[c]}
               </option>
             ))}
-          </Select>
-        </div>
-        <Textarea
-          id="fb-message"
-          label={t`Nội dung`}
-          icon={<IconScroll />}
-          required
-          maxLength={5000}
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder={t`Vd: Khi bấm 'Lưu' thì hiện trang trắng, hoặc app thiếu chỗ ghi 'tên thường gọi'…`}
-        />
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-contact">{t`Cách liên lạc lại (tuỳ chọn)`}</Label>
-          <Input
+          </SelectRow>
+          <FieldRow id="fb-message" label={t`Nội dung`} icon={<IconScroll />}>
+            <Textarea
+              id="fb-message"
+              required
+              maxLength={5000}
+              rows={4}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder={t`Vd: Khi bấm 'Lưu' thì hiện trang trắng, hoặc app thiếu chỗ ghi 'tên thường gọi'…`}
+            />
+          </FieldRow>
+          <TextField
             id="fb-contact"
+            label={t`Cách liên lạc lại (tuỳ chọn)`}
             icon={<IconMail />}
             maxLength={200}
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             placeholder={t`Email / số điện thoại / Zalo — để trống cũng được`}
+            note={t`Chỉ quản trị xem được; không hiện cho người khác trong họ.`}
           />
-          <p className="text-xs text-muted-foreground">
-            {t`Chỉ quản trị xem được; không hiện cho người khác trong họ.`}
-          </p>
-        </div>
+        </FormSection>
       </ReadOnlyFieldset>
 
       {row && st && (

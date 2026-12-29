@@ -16,6 +16,7 @@ import {
   IconShield,
   IconTrash,
   IconUser,
+  IconX,
 } from "@/components/icons";
 import { ClanPicker, type ClanOption } from "@/components/ClanPicker";
 import { SidePanel } from "@/components/SidePanel";
@@ -23,9 +24,12 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { currentIntlTag } from "@/lib/i18n";
 import {
   createApiToken,
@@ -268,30 +272,26 @@ export function ApiTokenCreatePanel({
           }}
         >
           {!fixedClanId && scope !== "admin" && (
-            <div className="space-y-2">
-              <Label htmlFor="api-token-clan" required>
-                {t`Dòng họ`}
-              </Label>
-              <ClanPicker id="api-token-clan" value={clan} onChange={setClan} />
-            </div>
+            <FormSection>
+              <FieldRow id="api-token-clan" label={t`Dòng họ`} icon={<IconBuildings />}>
+                <ClanPicker id="api-token-clan" value={clan} onChange={setClan} />
+              </FieldRow>
+            </FormSection>
           )}
-          <div className="space-y-2">
-            <Label htmlFor="api-token-name" required>
-              {t`Tên token`}
-            </Label>
-            <Input
+          <FormSection>
+            <TextField
               id="api-token-name"
+              label={t`Tên token`}
               icon={<IconKey />}
+              required
               value={name}
               maxLength={80}
               placeholder={t`Ví dụ: Claude trên laptop`}
               onChange={(e) => setName(e.target.value)}
             />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="api-token-scope">{t`Quyền`}</Label>
-            <Select
+            <SelectRow
               id="api-token-scope"
+              label={t`Quyền`}
               icon={<IconShield />}
               value={scope}
               onChange={(e) => setScope(e.target.value as ApiTokenScope)}
@@ -306,13 +306,13 @@ export function ApiTokenCreatePanel({
                   {scopeMeta(s).label}
                 </option>
               ))}
-            </Select>
-            <Callout icon={<sc.icon className="h-4 w-4" />}>{sc.hint}</Callout>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="api-token-days">{t`Hạn dùng`}</Label>
-            <Select
+            </SelectRow>
+          </FormSection>
+          <Callout icon={<sc.icon className="h-4 w-4" />}>{sc.hint}</Callout>
+          <FormSection>
+            <SelectRow
               id="api-token-days"
+              label={t`Hạn dùng`}
               icon={<IconClock />}
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
@@ -322,10 +322,11 @@ export function ApiTokenCreatePanel({
                   {d === 365 ? t`1 năm` : t`${d} ngày`}
                 </option>
               ))}
-            </Select>
-          </div>
+            </SelectRow>
+          </FormSection>
           <FormActions>
             <Button type="button" variant="outline" onClick={close}>
+              <IconX />
               {t`Huỷ`}
             </Button>
             <Button

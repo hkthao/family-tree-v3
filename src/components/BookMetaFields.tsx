@@ -12,8 +12,6 @@ import {
   IconUser,
   IconUsers,
 } from "@/components/icons";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import type { ClanBookTexts } from "@/lib/queries/clan-book";
 
 const FIELDS: {
@@ -133,15 +131,13 @@ export function BookMetaFields({
     );
   }
   return (
-    <div className="space-y-6">
+    <FormSection>
       {FIELDS.map((f) => (
-        <div key={f.key} className="space-y-1.5">
-          <Label htmlFor={`${idPrefix}-${f.key}`}>{f.label}</Label>
-          {f.hint ? (
-            <p className="text-xs text-muted-foreground">{f.hint}</p>
-          ) : null}
-          <Input
+          <TextField
+            key={f.key}
             id={`${idPrefix}-${f.key}`}
+            label={f.label}
+            note={f.hint}
             icon={FIELD_ICON[f.key]}
             maxLength={f.max}
             disabled={disabled}
@@ -149,8 +145,7 @@ export function BookMetaFields({
             value={value[f.key] ?? ""}
             onChange={(e) => onChange({ ...value, [f.key]: e.target.value })}
           />
-        </div>
       ))}
-    </div>
+    </FormSection>
   );
 }

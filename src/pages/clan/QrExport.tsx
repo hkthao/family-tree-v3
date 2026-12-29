@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
 import { DividedList } from "@/components/DividedList";
 import { CheckControl } from "@/components/ui/check-control";
@@ -19,7 +20,6 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import {
   LIST_PAGE_SIZE_OPTIONS,
@@ -197,28 +197,30 @@ export default function QrExport() {
             filterLabel={t`Lọc theo chi`}
             className="h-11 text-base"
           />
-          <div className="grid grid-cols-2 gap-2">
-            <Input
-              type="number"
-              inputMode="numeric"
-              icon={<IconLayers />}
-              min={1}
-              value={genMin}
-              onChange={(e) => setGenMin(e.target.value)}
-              placeholder={t`Đời từ`}
-              aria-label={t`Đời từ`}
-            />
-            <Input
-              type="number"
-              inputMode="numeric"
-              icon={<IconLayers />}
-              min={1}
-              value={genMax}
-              onChange={(e) => setGenMax(e.target.value)}
-              placeholder={t`Đời đến`}
-              aria-label={t`Đời đến`}
-            />
-          </div>
+          <TextField
+            id="qr-gen-min"
+            label={t`Đời từ`}
+            type="number"
+            inputMode="numeric"
+            icon={<IconLayers />}
+            min={1}
+            value={genMin}
+            placeholder={t`Chạm để nhập`}
+            onChange={(e) => setGenMin(e.target.value)}
+            aria-label={t`Đời từ`}
+          />
+          <TextField
+            id="qr-gen-max"
+            label={t`Đời đến`}
+            type="number"
+            inputMode="numeric"
+            icon={<IconLayers />}
+            min={1}
+            value={genMax}
+            placeholder={t`Chạm để nhập`}
+            onChange={(e) => setGenMax(e.target.value)}
+            aria-label={t`Đời đến`}
+          />
           <CheckRow
               label={t`Chỉ người đã mất`}
               checked={deceasedOnly}

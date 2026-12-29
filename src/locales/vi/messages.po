@@ -4831,6 +4831,8 @@ msgstr "Chạm để di chuyển / phóng to cây"
 #: src/pages/Account.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
+#: src/pages/clan/QrExport.tsx
+#: src/pages/clan/QrExport.tsx
 msgid "Chạm để nhập"
 msgstr "Chạm để nhập"
 
@@ -24886,7 +24888,6 @@ msgstr "Tìm ngày, sự kiện, lễ tết"
 #: src/components/community/QuestionPanel.tsx
 #: src/components/community/QuestionPanel.tsx
 #: src/components/PersonSelect.tsx
-#: src/pages/clan/Branches.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/QrExport.tsx
 msgid "Tìm người"
@@ -26455,6 +26456,7 @@ msgstr "Trước đó"
 msgid "Trước khi tiếp tục"
 msgstr "Trước khi tiếp tục"
 
+#: src/pages/clan/Branches.tsx
 #: src/pages/clan/Branches.tsx
 msgid "Trưởng chi (tuỳ chọn)"
 msgstr "Trưởng chi (tuỳ chọn)"

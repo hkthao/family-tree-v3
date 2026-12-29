@@ -194,8 +194,8 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
             )}
         </div>
         <span className="min-w-0 flex-1">
-          <span className="block line-clamp-2 font-medium leading-snug group-hover:text-primary">{entry.title}</span>
-          <span className="mt-0.5 block line-clamp-1 text-sm text-muted-foreground">{entry.short_description || CUSTOM_CATEGORY_LABEL[entry.category]}</span>
+          <span className="line-clamp-2 font-medium leading-snug group-hover:text-primary">{entry.title}</span>
+          <span className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{entry.short_description || CUSTOM_CATEGORY_LABEL[entry.category]}</span>
           <span className="mt-0.5 block truncate text-xs text-muted-foreground">
             <span className="font-medium text-primary/80">{CUSTOM_CATEGORY_LABEL[entry.category]}</span>
             {entry.regions.length > 0 ? ` · ${entry.regions.join(", ")}` : ""}

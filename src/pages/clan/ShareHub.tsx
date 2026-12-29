@@ -260,13 +260,13 @@ export default function ShareHub({
             ))}
           </div>
         )}
-        <div className={cn("flex items-center gap-2", !embedded && "pb-1.5")}>
+        <div className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-2", !embedded && "pb-1.5")}>
           {embedded && !presetKind && (
             <Select
               aria-label={t`Loại liên kết`}
               value={kind}
               onChange={(e) => setKind(e.target.value as HubKind | "all")}
-              className="w-auto min-w-36"
+              className="w-32 min-w-0 shrink-0 sm:w-auto sm:min-w-36"
             >
               {(["all", ...HUB_KINDS] as const).map((k) => (
                 <option key={k} value={k}>
@@ -275,19 +275,22 @@ export default function ShareHub({
               ))}
             </Select>
           )}
-          <Input
-            icon={<IconSearch />}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t`Tìm theo tên…`}
-            aria-label={t`Tìm theo tên`}
-            className="w-48"
-          />
+          {/* Điện thoại: ô tìm một hàng riêng, hai ô chọn chia đôi hàng dưới. */}
+          <div className="order-first basis-full sm:order-none sm:basis-48">
+            <Input
+              icon={<IconSearch />}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t`Tìm theo tên…`}
+              aria-label={t`Tìm theo tên`}
+              className="w-full"
+            />
+          </div>
           <Select
             aria-label={t`Trạng thái`}
             value={status}
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="w-auto min-w-36"
+            className="w-auto min-w-0 max-w-full flex-1 sm:flex-none sm:min-w-44"
           >
             <option value="active">{t`Đang hoạt động`}</option>
             <option value="ended">{t`Hết hạn / thu hồi`}</option>
