@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
@@ -24,6 +23,9 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { FoldCard } from "@/components/FoldCard";
 import { SidePanel } from "@/components/SidePanel";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -123,7 +125,7 @@ export default function Account() {
           </div>
         </FoldCard>
 
-        <FoldCard title={t`Thông báo`} bodyClassName="account-fold-body p-3 space-y-3">
+        <FoldCard title={t`Thông báo`} bodyClassName="account-fold-body p-2">
           <WeeklyDigestCard
             userId={userId}
             enabled={profile?.notify_weekly_digest ?? true}
@@ -141,30 +143,22 @@ export default function Account() {
           />
         </FoldCard>
 
-        <FoldCard title={t`Dòng họ đang theo dõi`} bodyClassName="account-fold-body p-3">
+        <FoldCard title={t`Dòng họ đang theo dõi`} bodyClassName="account-fold-body p-2">
           <FollowedClansCard userId={userId} />
         </FoldCard>
 
-        <FoldCard title={t`Tuỳ chọn`} bodyClassName="account-fold-body p-3 space-y-3">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t`Ngôn ngữ`}</CardTitle>
-              <CardDescription>
-                {t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}
-              </CardDescription>
-            </CardHeader>
-            <CardContent><LanguageSelect /></CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>{t`Giao diện`}</CardTitle>
-              <CardDescription>{t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ThemeToggle />
-              <div className="mt-5 border-t pt-5"><SeasonToggle /></div>
-            </CardContent>
-          </Card>
+        <FoldCard title={t`Tuỳ chọn`} bodyClassName="account-fold-body p-2">
+          <div className="account-option-list">
+            <FormSection title={t`Ngôn ngữ`} footer={t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}>
+              <div className="account-option-control"><LanguageSelect /></div>
+            </FormSection>
+            <FormSection title={t`Giao diện`} footer={t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}>
+              <div className="account-option-control account-option-theme">
+                <ThemeToggle />
+                <div><SeasonToggle /></div>
+              </div>
+            </FormSection>
+          </div>
         </FoldCard>
 
         <FoldCard title={t`Đăng nhập trên điện thoại`} bodyClassName="account-fold-body p-2">
@@ -227,21 +221,8 @@ function FollowedClansCard({ userId }: { userId: string }) {
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Dòng họ đang theo dõi`}</CardTitle>
-        <CardDescription>
-          <Trans>
-            <Trans>
-              <Trans>
-                Bạn nhận email/thông báo nhắc sinh nhật, ngày giỗ và sự kiện của
-                các dòng họ dưới đây. Huỷ theo dõi để ngừng nhận.
-              </Trans>
-            </Trans>
-          </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="account-follow-list">
+      <div className="account-follow-content">
         {isLoading ? (
           <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
         ) : !clans || clans.length === 0 ? (
@@ -288,8 +269,8 @@ function FollowedClansCard({ userId }: { userId: string }) {
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -503,46 +484,20 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
   });
 
   return (
-    <Card id="mat-khau" className="scroll-mt-20">
-      <CardHeader>
-        <CardTitle>{t`Mật khẩu`}</CardTitle>
-        <CardDescription>{t`Ít nhất 8 ký tự.`}</CardDescription>
-      </CardHeader>
+    <div id="mat-khau" className="account-drawer-form scroll-mt-20">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (canSubmit) m.mutate();
         }}
       >
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="pw">{t`Mật khẩu mới`}</Label>
-            <Input
-              icon={<IconLock />}
-              id="pw"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="new-password"
-            />
-            {tooShort && (
-              <p className="text-sm text-destructive">{t`Tối thiểu 8 ký tự.`}</p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="pw2">{t`Xác nhận mật khẩu mới`}</Label>
-            <Input
-              icon={<IconLock />}
-              id="pw2"
-              type="password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              autoComplete="new-password"
-            />
-            {mismatch && (
-              <p className="text-sm text-destructive">{t`Không khớp.`}</p>
-            )}
-          </div>
+        <div className="account-drawer-fields">
+          <FormSection>
+            <TextField label={t`Mật khẩu mới`} id="pw" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+            <TextField label={t`Nhập lại mật khẩu mới`} id="pw2" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+          </FormSection>
+          {tooShort && <p className="account-field-error">{t`Tối thiểu 8 ký tự.`}</p>}
+          {mismatch && <p className="account-field-error">{t`Không khớp.`}</p>}
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -553,9 +508,9 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
               <AlertDescription>{t`Đã đổi mật khẩu.`}</AlertDescription>
             </Alert>
           )}
-        </CardContent>
-        <CardFooter className="justify-end border-t pt-4">
-          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
+        </div>
+        <div className="account-drawer-actions">
+          <Button type="button" variant="outline" onClick={onCancel}><IconX className="h-4 w-4 mr-1.5" />{t`Huỷ`}</Button>
           <Button
             type="submit"
             variant="outline"
@@ -571,9 +526,9 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
               </>
             )}
           </Button>
-        </CardFooter>
+        </div>
       </form>
-    </Card>
+    </div>
   );
 }
 
@@ -797,35 +752,15 @@ function PushNotifyCard({
   } else {
     const isOn = enabled && push.state === "subscribed";
     body = (
-      <div className="space-y-3">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <CheckControl
-            type="checkbox"
-            checked={isOn}
-            onChange={(e) => {
-              if (e.target.checked) {
-                setShowPrePrompt(true);
-              } else {
-                void handleDisable();
-              }
-            }}
-            disabled={updatePref.isPending}
-            className="mt-0.5"
-          />
-          <div>
-            <p className="font-medium">
-              {isOn ? t`Đang bật trên thiết bị này` : t`Tắt`}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {isOn
-                ? t`Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại.`
-                : t`Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt.`}
-            </p>
-          </div>
-        </label>
-
-        {isOn && <TestPushButton />}
-
+      <div className="account-push-row-wrap">
+        <CheckRow
+          label={t`Nhắc trên điện thoại`}
+          note={t`Báo cả khi app đang đóng`}
+          checked={isOn}
+          onChange={(e) => e.target.checked ? setShowPrePrompt(true) : void handleDisable()}
+          disabled={updatePref.isPending}
+        />
+        {isOn && <div className="account-push-test"><TestPushButton /></div>}
         <p className="text-xs text-muted-foreground">
           {t`Cần trợ giúp? Xem`}{" "}
           <Link
@@ -842,29 +777,14 @@ function PushNotifyCard({
 
   return (
     <>
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Thông báo đẩy (Web Push)`}</CardTitle>
-        <CardDescription>
-          <Trans>
-            <Trans>
-              <Trans>
-                Lớp nhắc bổ sung — chạy ngay cả khi app đóng. Cần trình duyệt +
-                (trên iOS) đã cài app vào màn hình chính.
-              </Trans>
-            </Trans>
-          </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="account-notification-item">
         {push.error && (
-          <Alert variant="destructive" className="mb-3">
+          <Alert variant="destructive" className="account-notification-error">
             <AlertDescription>{push.error}</AlertDescription>
           </Alert>
         )}
         {body}
-      </CardContent>
-    </Card>
+    </div>
     <SidePanel className="account-side-panel" open={showPrePrompt && !enabled} title={t`Bật nhắc trên điện thoại`} subtitle={t`Thông báo giỗ và sinh nhật`} onClose={() => setShowPrePrompt(false)} size="sm" layout="compact">
       <div className="account-push-prompt">
         <p>{t`Đến ngày giỗ, sinh nhật, điện thoại sẽ tự báo cho bạn. Hãy bấm Cho phép khi máy hỏi.`}</p>
@@ -938,42 +858,7 @@ function WeeklyDigestCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Bản tin tuần`}</CardTitle>
-        <CardDescription>
-          <Trans>
-            <Trans>
-              <Trans>
-                Mỗi tuần một email (và thông báo đẩy) gộp: sự kiện 7 ngày tới,
-                người mới thêm vào cây, và thông báo mới của dòng họ bạn.
-              </Trans>
-            </Trans>
-          </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <label className="flex items-start gap-3 cursor-pointer">
-          <CheckControl
-            type="checkbox"
-            checked={enabled}
-            onChange={(e) => m.mutate(e.target.checked)}
-            disabled={m.isPending}
-            className="mt-0.5"
-          />
-          <div>
-            <p className="font-medium">
-              {enabled ? t`Đang bật — nhận bản tin mỗi tuần` : t`Tắt`}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {t`Chỉ gửi khi tuần đó có nội dung. Bỏ tích để dừng.`}
-            </p>
-          </div>
-        </label>
-      </CardContent>
-    </Card>
-  );
+  return <div className="account-notification-item"><CheckRow label={t`Bản tin tuần`} note={t`Gửi khi tuần đó có nội dung`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }
 
 // ─── Mùng 1 / Rằm reminder toggle ─────────────────────────────────
@@ -999,42 +884,5 @@ function MonthlyLunarCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Nhắc mùng 1 / rằm âm lịch`}</CardTitle>
-        <CardDescription>
-          <Trans>
-            <Trans>
-              <Trans>
-                Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp
-                dụng cho tài khoản này, không phụ thuộc dòng họ nào.
-              </Trans>
-            </Trans>
-          </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <label className="flex items-start gap-3 cursor-pointer">
-          <CheckControl
-            type="checkbox"
-            checked={enabled}
-            onChange={(e) => m.mutate(e.target.checked)}
-            disabled={m.isPending}
-            className="mt-0.5"
-          />
-          <div>
-            <p className="font-medium">
-              {enabled ? t`Đang bật — nhận email mùng 1 và rằm` : t`Tắt`}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-                Email gửi vào sáng sớm (cron chạy 1 lần/ngày). Bỏ tích để dừng.
-              </Trans>
-            </p>
-          </div>
-        </label>
-      </CardContent>
-    </Card>
-  );
+  return <div className="account-notification-item"><CheckRow label={t`Nhắc mùng 1 và rằm`} note={t`Email nhắc thắp hương`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }
