@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { InSidePanelContext } from "@/components/panel/context";
 import { SHEET_FOOTER_CLASS, SheetHeader } from "@/components/ui/sheet-parts";
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
@@ -181,9 +182,16 @@ export function FilterDrawer({
       >
         <SheetHeader titleId={titleId} title={heading} subtitle={subtitle} onClose={() => void requestClose()} />
         <ActionArea>
-          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", noFooter ? "mb-3.5" : "pb-3")}>
+          <InSidePanelContext.Provider value>
+          <div data-filter-body className={cn(
+            "flex min-h-0 flex-auto flex-col space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 [&>form]:flex [&>form]:flex-[1_0_auto] [&>form]:flex-col",
+            noFooter ? "mb-3.5" : "pb-3",
+            // Form có hàng nút: hàng nút là chân ngăn, dính sát đáy.
+            "[&:has(.panel-action-bar)]:mb-0 [&:has(.panel-action-bar)]:pb-0",
+          )}>
             {children}
           </div>
+          </InSidePanelContext.Provider>
           {noFooter ? null : footer ? (
             <footer className={SHEET_FOOTER_CLASS}>
               {typeof footer === "function" ? footer(() => void requestClose()) : footer}
