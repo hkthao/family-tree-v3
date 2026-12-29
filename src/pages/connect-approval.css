@@ -1,0 +1,15 @@
+.connect-app-actions {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, 448px);
+  margin-inline: auto;
+  padding: .65rem .75rem calc(.65rem + env(safe-area-inset-bottom));
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / .96);
+  backdrop-filter: blur(12px);
+}
+.connect-app-actions > button { min-width: 0; min-height: 44px; flex: 1; white-space: nowrap; }
+.connect-app [role="checkbox"], .connect-app [role="radio"] { min-height: 52px; }

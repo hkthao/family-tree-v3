@@ -1,5 +1,5 @@
 import { HelpIndexControls, HelpNoResults } from "@/components/HelpIndexControls";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   NavLink,
@@ -138,6 +138,19 @@ function DocArticleContent({
   article: DocArticle;
   standalone?: boolean;
 }) {
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [headings, setHeadings] = useState<{ id: string; title: string; level: number }[]>([]);
+  useEffect(() => {
+    const root = bodyRef.current;
+    if (!root) return;
+    const found = Array.from(root.querySelectorAll("h2, h3")).map((heading, index) => {
+      const title = heading.textContent?.trim() ?? "";
+      const id = `doc-part-${article.slug}-${index + 1}`;
+      heading.id = id;
+      return { id, title, level: heading.tagName === "H3" ? 3 : 2 };
+    }).filter((heading) => heading.title);
+    setHeadings(found);
+  }, [article]);
   return (
     <Article>
       <ArticleHeader
@@ -146,7 +159,15 @@ function DocArticleContent({
         deck={standalone ? article.summary : undefined}
         helpLink={standalone ? <PageGuide page="tro-giup-bai-viet" /> : undefined}
       />
-      <div className="mt-5 text-[17px] leading-8 lg:text-lg">
+      {headings.length > 0 && (
+        <details className="doc-article-toc mt-4 rounded-xl border bg-card px-4">
+          <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{t`Trong bài này`}</summary>
+          <ol className="space-y-1 pb-3">
+            {headings.map((heading, index) => <li key={heading.id} className={heading.level === 3 ? "pl-4" : ""}><a className="flex min-h-11 items-center gap-2 text-sm text-primary hover:underline" href={`#${heading.id}`}><span className="font-semibold">{index + 1}.</span>{heading.title}</a></li>)}
+          </ol>
+        </details>
+      )}
+      <div ref={bodyRef} className="mt-5 text-[17px] leading-8 lg:text-lg">
         <article.Body />
       </div>
     </Article>

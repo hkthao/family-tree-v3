@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { scopeMeta } from "@/components/apiTokenMeta";
-import { ClanPicker, type ClanOption } from "@/components/ClanPicker";
+import type { ClanOption } from "@/components/ClanPicker";
+import { AppLogo } from "@/components/AppLogo";
 import { IconCheck, IconShield, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { mcpUrl, type ApiTokenScope } from "@/lib/queries/api-tokens";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
+import "./connect-approval.css";
 
 const CLAN_SCOPES: ApiTokenScope[] = ["read", "propose", "write"];
 
@@ -152,8 +154,6 @@ export default function ConnectAiAuthorize() {
   useEffect(() => {
     if (clans.length === 1) setPicked(clans);
   }, [clans]);
-  const left = clans.filter((c) => !picked.some((p) => p.id === c.id));
-
   async function allow() {
     setBusy(true);
     setErr(null);
@@ -190,8 +190,11 @@ export default function ConnectAiAuthorize() {
   const redirectHost = hostOf(params.redirect_uri);
   const knownHost = isKnownAiHost(redirectHost);
   return (
-    <div className="min-h-dvh bg-background grid place-items-center px-3 py-5 sm:px-4 sm:py-10">
-      <div className="w-full max-w-md space-y-5 rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+    <div className="connect-app min-h-dvh bg-background px-3 pb-24 sm:px-4">
+      <header className="mx-auto flex h-16 max-w-md items-center gap-2 border-b text-primary">
+        <AppLogo size={30} className="rounded" /><span className="clan-name font-semibold">Dòng Họ Việt</span>
+      </header>
+      <main className="mx-auto mt-3 w-full max-w-md space-y-5 rounded-xl border bg-card p-4 shadow-sm sm:mt-6 sm:p-6">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
           <IconShield className="h-7 w-7" />
         </span>
@@ -233,42 +236,25 @@ export default function ConnectAiAuthorize() {
             !sysAdminQ.isLoading &&
             clans.length === 0 &&
             !sysAdmin ? (
-              <Alert variant="destructive">
-                <AlertDescription>{t`Chỉ quản trị dòng họ mới kết nối được AI. Tài khoản này chưa quản trị dòng họ nào.`}</AlertDescription>
-              </Alert>
+              <>
+                <Alert variant="destructive">
+                  <AlertDescription>{t`Chỉ quản trị dòng họ mới kết nối được AI. Tài khoản này chưa quản trị dòng họ nào.`}</AlertDescription>
+                </Alert>
+                <div className="connect-app-actions flex gap-2">
+                  <Button type="button" variant="outline" className="flex-1" onClick={deny}><IconX className="mr-1.5 h-4 w-4" />{t`Từ chối`}</Button>
+                </div>
+              </>
             ) : (
               <>
                 {!isAdminScope && (
                   <div className="space-y-2">
                     <Label htmlFor="oauth-clan">{t`Dòng họ cho phép AI làm việc`}</Label>
-                    {picked.length > 0 && (
-                      <ul className="flex flex-wrap gap-1.5">
-                        {picked.map((c) => (
-                          <li key={c.id}>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setPicked(picked.filter((p) => p.id !== c.id))
-                              }
-                              aria-label={t`Bỏ ${c.name}`}
-                              className="inline-flex max-w-full items-center gap-1.5 rounded-full border bg-primary/5 px-2.5 py-1 text-sm hover:bg-primary/10"
-                            >
-                              <span className="truncate">{c.name}</span>
-                              <IconX className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {left.length > 0 && (
-                      <ClanPicker
-                        id="oauth-clan"
-                        value={null}
-                        onChange={(c) => setPicked([...picked, c])}
-                        onlyIds={left.map((c) => c.id)}
-                      />
-                    )}
-                    {left.length > 1 && (
+                    <div className="overflow-hidden rounded-xl border bg-background">
+                      {clans.map((c) => (
+                        <ChoiceRow key={c.id} type="checkbox" name="oauth-clans" checked={picked.some((p) => p.id === c.id)} onChange={() => setPicked(picked.some((p) => p.id === c.id) ? picked.filter((p) => p.id !== c.id) : [...picked, c])} label={<span className="block truncate">{c.name}</span>} note={t`${c.person_count ?? 0} người`} />
+                      ))}
+                    </div>
+                    {clans.length > 1 && (
                       <Button
                         type="button"
                         variant="ghost"
@@ -315,7 +301,7 @@ export default function ConnectAiAuthorize() {
                   </Alert>
                 )}
 
-                <div className="flex gap-2">
+                <div className="connect-app-actions flex gap-2">
                   <Button
                     type="button"
                     variant="outline"
@@ -340,7 +326,8 @@ export default function ConnectAiAuthorize() {
             )}
           </div>
         )}
-      </div>
+      </main>
+      <a href="/chinh-sach-rieng-tu" target="_blank" rel="noreferrer" className="mx-auto mt-3 block max-w-md text-center text-sm text-muted-foreground underline underline-offset-2">{t`Chính sách riêng tư`}</a>
     </div>
   );
 }

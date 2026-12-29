@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { PageGuide } from "@/components/PageGuide";
 import { legalGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
-import { IconLock } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { LegalContents, legalSectionId } from "@/components/LegalContents";
+import "@/components/legal-contents.css";
 
 /**
  * Chính sách riêng tư.
@@ -18,6 +17,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  */
 
 const UPDATED = "16/12/2026";
+const SECTIONS = ["Ai xử lý dữ liệu của bạn", "Gia phả là của dòng họ bạn", "Chúng tôi thu thập gì, để làm gì", "Căn cứ xử lý dữ liệu", "Loại dữ liệu", "Thông tin về người khác trong gia phả", "Đại gia phả (cây gia phả chung của người Việt)", "Trẻ em và người cần giám hộ", "Dữ liệu đi ra ngoài chỗ này", "Lưu trữ và bảo mật", "Chuyển dữ liệu ra ngoài Việt Nam", "Giữ trong bao lâu", "Cookie và bộ nhớ trình duyệt", "Chống thư rác (reCAPTCHA)", "Chống tài khoản giả (Cloudflare Turnstile)", "Email", "Quyền của bạn", "Khi chính sách này đổi"];
 
 export default function PrivacyPolicy() {
   usePageTitle("Chính sách riêng tư");
@@ -27,18 +27,17 @@ export default function PrivacyPolicy() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-3xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
-        <PageHeader
-          icon={<IconLock className="h-7 w-7" />}
-          title="Chính sách & điều khoản"
-          description="Dữ liệu của bạn được dùng ra sao và quy định khi dùng Dòng Họ Việt."
-          helpLink={<PageGuide page="chinh-sach-dieu-khoan" tab="privacy" tabs={tabs} />}
-        />
+      <main className={`app-frame container max-w-6xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
         <RouteTabs
           ariaLabel="Chính sách và điều khoản"
           tabs={tabs}
         >
-          <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Nói rõ chúng tôi giữ gì, gửi đi đâu, và giữ trong bao lâu.`}</p>
+          <LegalContents sections={SECTIONS}>
+          <header className="mb-5 border-b pb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{`Cập nhật ${UPDATED}`}</p>
+            <h1 className="clan-name mt-2 text-3xl font-semibold leading-tight">Chính sách riêng tư</h1>
+            <p className="mt-2 text-lg text-muted-foreground">Chúng tôi giữ gì, gửi đi đâu, và giữ trong bao lâu.</p>
+          </header>
 
         <Section title="Ai xử lý dữ liệu của bạn">
           <p>
@@ -368,6 +367,7 @@ export default function PrivacyPolicy() {
             tiếp, chứ không sửa lặng lẽ rồi đổi ngày cập nhật.
           </p>
         </Section>
+</LegalContents>
 </RouteTabs>
       </main>
     </div>
@@ -376,9 +376,9 @@ export default function PrivacyPolicy() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2 rounded-xl border bg-card shadow-sm p-4">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-muted-foreground [&_b]:text-foreground">
+    <section id={legalSectionId(title)} data-legal-section className="space-y-2">
+      <h2 className="font-semibold">{title}</h2>
+      <div className="space-y-3 text-base leading-relaxed text-muted-foreground [&_b]:text-foreground">
         {children}
       </div>
     </section>

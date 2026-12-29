@@ -1,4 +1,5 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { AppLogo } from "@/components/AppLogo";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -12,6 +13,7 @@ import { calendarApiUrl, createCalendarAppToken } from "@/lib/queries/calendar-a
 import { listMyClans } from "@/lib/queries/clans";
 
 import { t } from "@lingui/core/macro";
+import "./connect-approval.css";
 
 /** `/ket-noi-lich` — màn "Cho phép" khi app Lịch Họ Việt xin xem lịch một dòng họ. */
 export default function ConnectCalendarApp() {
@@ -62,8 +64,11 @@ export default function ConnectCalendarApp() {
   }
 
   return (
-    <div className="min-h-dvh bg-background flex items-center justify-center px-3 py-5 sm:px-4 sm:py-10">
-      <main className="w-full min-w-0 max-w-md space-y-5 rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+    <div className="connect-app min-h-dvh bg-background px-3 pb-24 sm:px-4">
+      <header className="mx-auto flex h-16 max-w-md items-center gap-2 border-b text-primary">
+        <AppLogo size={30} className="rounded" /><span className="clan-name font-semibold">Dòng Họ Việt</span>
+      </header>
+      <main className="mx-auto mt-3 w-full min-w-0 max-w-md space-y-5 rounded-xl border bg-card p-4 shadow-sm sm:mt-6 sm:p-6">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
           <IconCalendar className="h-7 w-7" />
         </span>
@@ -119,7 +124,7 @@ export default function ConnectCalendarApp() {
               </Alert>
             )}
 
-            <div className="flex gap-2">
+            <div className="connect-app-actions flex gap-2">
               <Button
                 type="button"
                 variant="outline"
@@ -145,6 +150,7 @@ export default function ConnectCalendarApp() {
           </div>
         )}
       </main>
+      <a href="/chinh-sach-rieng-tu" target="_blank" rel="noreferrer" className="mx-auto mt-3 block max-w-md text-center text-sm text-muted-foreground underline underline-offset-2">{t`Chính sách riêng tư`}</a>
     </div>
   );
 }

@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { PageGuide } from "@/components/PageGuide";
 import { legalGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
-import { IconLock } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { LegalContents, legalSectionId } from "@/components/LegalContents";
+import "@/components/legal-contents.css";
 
 /**
  * Điều khoản sử dụng.
@@ -19,6 +18,7 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  */
 
 const UPDATED = "16/12/2026";
+const SECTIONS = ["Dịch vụ", "Tài khoản", "Dữ liệu gia phả và quyền trong dòng họ", "Nội dung bạn đăng", "Đại gia phả (cây gia phả chung)", "Những điều không được làm", "Xử lý vi phạm và chấm dứt", "Trách nhiệm", "Quyền sở hữu trí tuệ", "Luật áp dụng", "Liên hệ và thay đổi"];
 
 export default function TermsOfUse() {
   usePageTitle("Điều khoản sử dụng");
@@ -28,18 +28,17 @@ export default function TermsOfUse() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-3xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
-        <PageHeader
-          icon={<IconLock className="h-7 w-7" />}
-          title="Chính sách & điều khoản"
-          description="Dữ liệu của bạn được dùng ra sao và quy định khi dùng Dòng Họ Việt."
-          helpLink={<PageGuide page="chinh-sach-dieu-khoan" tab="terms" tabs={tabs} />}
-        />
+      <main className={`app-frame container max-w-6xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
         <RouteTabs
           ariaLabel="Chính sách và điều khoản"
           tabs={tabs}
         >
-          <p className="text-sm text-muted-foreground">{`Cập nhật ${UPDATED}. Áp dụng cho Dòng Họ Việt.`}</p>
+          <LegalContents sections={SECTIONS}>
+          <header className="mb-5 border-b pb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{`Cập nhật ${UPDATED}`}</p>
+            <h1 className="clan-name mt-2 text-3xl font-semibold leading-tight">Điều khoản sử dụng</h1>
+            <p className="mt-2 text-lg text-muted-foreground">Áp dụng cho Dòng Họ Việt.</p>
+          </header>
 
         <Section title="Dịch vụ">
           <p>
@@ -203,6 +202,7 @@ export default function TermsOfUse() {
             ý của bạn ở lần đăng nhập kế tiếp.
           </p>
         </Section>
+</LegalContents>
 </RouteTabs>
       </main>
     </div>
@@ -211,9 +211,9 @@ export default function TermsOfUse() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2 rounded-xl border bg-card shadow-sm p-4">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-muted-foreground [&_b]:text-foreground">
+    <section id={legalSectionId(title)} data-legal-section className="space-y-2">
+      <h2 className="font-semibold">{title}</h2>
+      <div className="space-y-3 text-base leading-relaxed text-muted-foreground [&_b]:text-foreground">
         {children}
       </div>
     </section>

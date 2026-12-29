@@ -4,8 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 
 import { AppHeader } from "@/components/AppHeader";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
-import { VideoModal } from "@/components/HelpVideoButton";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { Pagination } from "@/components/Pagination";
+import { lockBodyScroll } from "@/lib/scrollLock";
+import { IconX } from "@/components/icons";
 import { unaccent } from "@/lib/unaccent";
 import {
   formatDuration,
@@ -97,8 +99,31 @@ export default function Videos() {
       </main>
 
       {playing && (
-        <VideoModal tutorial={playing} onClose={() => setPlaying(null)} />
+        <TutorialModal tutorial={playing} onClose={() => setPlaying(null)} />
       )}
+    </div>
+  );
+}
+
+function TutorialModal({ tutorial, onClose }: { tutorial: VideoTutorial; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    const release = lockBodyScroll();
+    return () => { window.removeEventListener("keydown", onKey); release(); };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={tutorial.title} onClick={onClose}>
+      <section className="w-full max-w-md space-y-2 rounded-t-2xl bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-4" onClick={(event) => event.stopPropagation()}>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="min-w-0 truncate font-serif text-lg font-semibold">{tutorial.title}</h2>
+          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-soft"><IconX className="h-5 w-5" /></button>
+        </div>
+        <VideoPlayer tutorial={tutorial} autoPlay className="min-h-40 max-h-[min(45dvh,420px)]" />
+        <p className="text-sm leading-relaxed text-muted-foreground">{tutorial.description}</p>
+        <button type="button" onClick={onClose} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border font-semibold"><IconX className="h-4 w-4" />{t`Đóng`}</button>
+      </section>
     </div>
   );
 }

@@ -9,18 +9,14 @@ import { CustomsShell } from "@/components/CustomsShell";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBook,
-  IconCalendar,
   IconHelp,
   IconMapPin,
   IconSearch,
   IconTag,
 } from "@/components/icons";
-import { PageGuide } from "@/components/PageGuide";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SearchInput } from "@/components/SearchInput";
-import { Select } from "@/components/ui/select";
 import { useUrlState } from "@/hooks/useUrlState";
 import {
   CUSTOM_CATEGORY_LABEL,
@@ -79,12 +75,6 @@ export default function Customs() {
 
   return (
     <CustomsShell pageGuide>
-      <PageHeader
-        icon={<IconBook className="h-7 w-7" />}
-        title={t`Sổ tay Văn hoá`}
-        description={t`Tra cứu phong tục, nghi lễ, tín ngưỡng các vùng miền Việt Nam.`}
-        helpLink={<PageGuide page="so-tay" />}
-      />
       {/* Chủ đề + vùng nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm). */}
       <div className="space-y-2">
         <CollapsibleFilters
@@ -118,20 +108,16 @@ export default function Customs() {
               filterLabel={t`Lọc theo chủ đề`}
               className="h-11 text-base"
             />
-            <Select
+            <FilterableSelect
               value={region}
-              onChange={(e) => setRegion(e.target.value)}
+              onChange={setRegion}
               aria-label={t`Lọc theo vùng`}
               icon={<IconMapPin />}
-              className="w-full"
-            >
-              <option value="">{t`Mọi vùng`}</option>
-              {CUSTOM_REGIONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </Select>
+              options={CUSTOM_REGIONS.map((r) => ({ value: r, label: r }))}
+              emptyLabel={t`Mọi vùng`}
+              filterLabel={t`Lọc theo vùng`}
+              className="h-11 text-base"
+            />
           
         
           </FilterGroup>
@@ -157,7 +143,7 @@ export default function Customs() {
       )}
 
       {all.length > 0 && (
-        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <ul className="overflow-hidden rounded-xl border bg-card shadow-sm">
           {paged.map((e) => (
             <CustomCard key={e.id} entry={e} />
           ))}
@@ -191,11 +177,9 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
         to={`/so-tay/${entry.id}`}
         panel="custom-view"
         panelParams={{ pid: entry.id }}
-        className="group flex h-full min-w-0 flex-col rounded-xl border bg-card p-4 transition-all hover:border-primary hover:shadow-md"
+        className="group flex min-h-[88px] min-w-0 items-center gap-3 border-b px-3 py-3 transition-colors hover:bg-soft sm:px-4"
       >
-        <div className="flex min-w-0 gap-3.5">
-          {/* Ảnh bìa / placeholder — bo góc, có viền mảnh. Hiện ở mọi cỡ màn hình để thẻ giống nhau trên điện thoại và máy tính. */}
-          <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted/60 ring-1 ring-border">
+        <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-primary/10 text-primary">
             {entry.cover_image_url ? (
               <img
                 src={entry.cover_image_url}
@@ -206,64 +190,21 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <IconBook className="h-6 w-6 text-muted-foreground/70" />
+              <IconBook className="h-5 w-5" />
             )}
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
-              <h2 className="clan-name min-w-0 line-clamp-2 font-semibold leading-snug group-hover:text-primary">
-                {entry.title}
-              </h2>
-            </div>
-            <p className="mt-1 truncate text-xs text-muted-foreground">
-              <span className="font-medium text-primary/80">
-                {CUSTOM_CATEGORY_LABEL[entry.category]}
-              </span>
-              {entry.regions.length > 0 ? ` · ${entry.regions.join(", ")}` : ""}
-            </p>
-          </div>
         </div>
-
-        {entry.short_description && (
-          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {entry.short_description}
-          </p>
-        )}
-
-        {/* Chân card: độ tin cậy · mức bắt buộc · ngày tạo */}
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2.5 text-xs text-muted-foreground">
-          {entry.reliability != null && (
-            <span
-              className="inline-flex items-center gap-1"
-              title={t`Độ tin cậy`}
-            >
-              <span className="text-accent" aria-hidden>
-                {"★".repeat(entry.reliability)}
-              </span>
-              <span>{entry.reliability}/5</span>
-            </span>
-          )}
-          {entry.mandatory_level && (
-            <span
-              className={`rounded-full px-2 py-0.5 ${
-                entry.mandatory_level === "bat_buoc"
-                  ? "bg-primary/10 text-primary"
-                  : "bg-muted"
-              }`}
-            >
-              {CUSTOM_MANDATORY_LABEL[entry.mandatory_level]}
-            </span>
-          )}
-          <span
-            className="ml-auto shrink-0 whitespace-nowrap pt-[2px]"
-            title={t`Cập nhật`}
-          >
-            {/* Không dùng flex: icon cỡ theo chữ (em) và canh theo đường chữ, nên luôn khớp với số ngày. */}
-            <IconCalendar className="mr-1 inline-block h-[1em] w-[1em] align-[-0.125em]" />
-            {created}
+        <span className="min-w-0 flex-1">
+          <span className="block line-clamp-2 font-medium leading-snug group-hover:text-primary">{entry.title}</span>
+          <span className="mt-0.5 block line-clamp-1 text-sm text-muted-foreground">{entry.short_description || CUSTOM_CATEGORY_LABEL[entry.category]}</span>
+          <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+            <span className="font-medium text-primary/80">{CUSTOM_CATEGORY_LABEL[entry.category]}</span>
+            {entry.regions.length > 0 ? ` · ${entry.regions.join(", ")}` : ""}
+            {entry.reliability != null ? ` · ${"★".repeat(entry.reliability)}` : ""}
+            {entry.mandatory_level ? ` · ${CUSTOM_MANDATORY_LABEL[entry.mandatory_level]}` : ""}
+            {created ? ` · ${created}` : ""}
           </span>
-        </div>
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-xl text-muted-foreground">›</span>
       </PanelLink>
     </li>
   );

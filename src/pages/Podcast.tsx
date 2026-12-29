@@ -1,15 +1,12 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { PodcastThumb } from "@/components/PodcastThumb";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { IconList, IconMicrophone, IconPlay } from "@/components/icons";
+import { IconList, IconMicrophone } from "@/components/icons";
 import { LoadingState } from "@/components/LoadingState";
-import { PageGuide } from "@/components/PageGuide";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { PlatformShell } from "@/components/PlatformShell";
 import { PodcastViewer } from "@/components/PodcastViewer";
@@ -75,13 +72,6 @@ export default function Podcast() {
 
   return (
     <PlatformShell homeTo="/podcast" pageGuide>
-      <PageHeader
-        icon={<IconMicrophone className="h-7 w-7" />}
-        title="Podcast"
-        description={t`Những câu chuyện ngắn để nghe lúc rảnh — mỗi tập một câu hỏi đáng nghĩ.`}
-        helpLink={<PageGuide page="podcast" />}
-      />
-
       {/* Ô tìm + icon Tuỳ chọn (thứ tự) — kiểu chung các màn danh sách. */}
       <CollapsibleFilters
         activeCount={oldestFirst ? 1 : 0}
@@ -129,7 +119,7 @@ export default function Podcast() {
 
       {total > 0 && (
         <>
-          <ul className="space-y-3">
+          <ul className="overflow-hidden rounded-xl border bg-card shadow-sm">
             {(data?.rows ?? []).map((ep, i) => (
               <EpisodeCard
                 key={ep.id}
@@ -159,6 +149,7 @@ export default function Podcast() {
       {openIndex !== null && data?.rows[openIndex] && (
         <PodcastViewer
           episode={data.rows[openIndex]}
+          pageMode
           onClose={() => setOpenIndex(null)}
           onPrev={openIndex > 0 ? () => setOpenIndex(openIndex - 1) : undefined}
           onNext={
@@ -183,57 +174,28 @@ function EpisodeCard({
   const date = formatDateOnly(episode.published_at);
 
   return (
-    <li className="overflow-hidden rounded-xl border bg-card">
+    <li className="overflow-hidden border-b last:border-b-0">
       <button
         type="button"
         onClick={onOpen}
-        className="group flex w-full items-center gap-3 p-3 text-left hover:bg-soft"
+        className="group flex min-h-[68px] w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-soft sm:px-4"
       >
-        <span className="relative shrink-0">
-          <PodcastThumb
-            src={episode.thumbnail_url}
-            // Ảnh bìa reel là ảnh dọc — khung vuông cắt mất đầu và chân.
-            className="h-24 w-[54px] rounded-lg object-cover"
-            fallback={
-              <span className="flex h-24 w-[54px] items-center justify-center rounded-lg bg-muted">
-                <IconMicrophone className="h-6 w-6 text-muted-foreground" />
-              </span>
-            }
-          />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white transition-transform group-hover:scale-110">
-              <IconPlay className="h-5 w-5" />
-            </span>
-          </span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          <IconMicrophone className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
           {/* KHÔNG kèm `block`: nó đè lên `display:-webkit-box` mà
               line-clamp cần, và thế là cắt dòng không ăn — tiêu đề dài
               vẫn tràn ra bốn năm dòng. */}
-          <span className="line-clamp-3 break-words font-medium leading-snug">
+          <span className="line-clamp-2 break-words font-medium leading-snug">
             {episode.title}
           </span>
           <span className="mt-1 block text-xs text-muted-foreground">
             {[date, duration].filter(Boolean).join(" · ")}
           </span>
         </span>
+        <span aria-hidden="true" className="shrink-0 text-xl text-muted-foreground">›</span>
       </button>
-
-      {episode.description && (
-        // Padding nằm ở KHUNG NGOÀI, không nằm trên thẻ bị cắt dòng:
-        // `overflow:hidden` cắt ở mép padding chứ không phải mép chữ, nên
-        // để padding trên chính thẻ đó thì dòng thứ ba ló nửa người vào
-        // khoảng đệm — trông như cắt hụt.
-        <div className="border-t px-3 py-2">
-          <p className="line-clamp-2 text-sm text-muted-foreground sm:line-clamp-3">
-            {episode.description
-              .split("\n")
-              .map((line) => line.trim())
-              .filter(Boolean)
-              .join(" ")}
-          </p>
-        </div>
-      )}
     </li>
   );
 }

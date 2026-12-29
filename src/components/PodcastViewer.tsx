@@ -37,11 +37,14 @@ export function PodcastViewer({
   onClose,
   onPrev,
   onNext,
+  pageMode = false,
 }: {
   episode: PodcastEpisode;
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
+  /** Compact viewer used only on the platform Podcast page. */
+  pageMode?: boolean;
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -64,7 +67,7 @@ export function PodcastViewer({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-sm"
+      className={`fixed inset-x-0 top-0 z-50 flex flex-col bg-black/95 backdrop-blur-sm ${pageMode ? "bottom-[76px] lg:bottom-0" : "bottom-0"}`}
       role="dialog"
       aria-modal="true"
       aria-label={episode.title}
@@ -72,17 +75,18 @@ export function PodcastViewer({
       {/* Thanh trên: chỉ tên kênh + nút đóng, đúng lối trình xem video —
           mọi thứ khác nhường chỗ cho nội dung. */}
       <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-white">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-            <IconMicrophone className="h-4 w-4" />
+        {pageMode ? (
+          <button type="button" onClick={onClose} aria-label={t`Quay lại`} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20"><IconArrowLeft className="h-5 w-5" /></button>
+        ) : (
+          <span className="flex items-center gap-2 text-sm font-medium">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10"><IconMicrophone className="h-4 w-4" /></span>Podcast
           </span>
-          Podcast
-        </span>
+        )}
         <button
           type="button"
           onClick={onClose}
           aria-label={t`Đóng`}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+          className={`h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white ${pageMode ? "hidden lg:inline-flex" : "inline-flex"}`}
         >
           <IconX className="h-5 w-5" />
         </button>
@@ -123,7 +127,7 @@ export function PodcastViewer({
             </p>
           </div>
 
-          {episode.description && (
+          {!pageMode && episode.description && (
             // Không kéo giãn cho đầy cột: mô tả ngắn mà nút bị ghim tận
             // đáy thì giữa cột là một mảng trống to tướng. Chỉ cuộn khi
             // mô tả dài hơn chỗ có.
