@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 
 import { IconCheck, IconGlobe } from "@/components/icons";
-import { Select } from "@/components/ui/select";
+import { SelectRow } from "@/components/form/SelectRow";
 import { LOCALES, currentLocale, isLocale } from "@/lib/i18n";
 import { useChangeLocale } from "@/lib/i18n/useLocale";
 
@@ -11,8 +11,9 @@ import { useChangeLocale } from "@/lib/i18n/useLocale";
 export function LanguageSelect() {
   const change = useChangeLocale();
   return (
-    <Select
-      aria-label={t`Ngôn ngữ giao diện`}
+    <SelectRow
+      id="account-locale"
+      label={t`Ngôn ngữ giao diện`}
       icon={<IconGlobe />}
       value={currentLocale()}
       onChange={(e) => isLocale(e.target.value) && void change(e.target.value)}
@@ -22,7 +23,7 @@ export function LanguageSelect() {
           {l.label}
         </option>
       ))}
-    </Select>
+    </SelectRow>
   );
 }
 

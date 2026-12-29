@@ -149,15 +149,14 @@ export default function Account() {
 
         <FoldCard title={t`Tuỳ chọn`} bodyClassName="account-fold-body p-2">
           <div className="account-option-list">
-            <FormSection title={t`Ngôn ngữ`} footer={t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}>
-              <div className="account-option-control"><LanguageSelect /></div>
+            <FormSection footer={t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}>
+              <LanguageSelect />
             </FormSection>
-            <FormSection title={t`Giao diện`} footer={t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}>
-              <div className="account-option-control account-option-theme">
-                <ThemeToggle />
-                <div><SeasonToggle /></div>
-              </div>
-            </FormSection>
+            <div>
+              <ThemeToggle />
+              <p className="field-section-caption px-4 pt-1.5 text-[15px] text-muted-foreground">{t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}</p>
+            </div>
+            <SeasonToggle />
           </div>
         </FoldCard>
 

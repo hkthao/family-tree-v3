@@ -136,18 +136,8 @@
 [data-account-page] .account-follow-content li button { min-height: 44px; white-space: nowrap; }
 
 [data-account-page] .account-option-list { display: grid; gap: .75rem; }
-[data-account-page] .account-option-control {
-  padding: .5rem .75rem;
-  border-radius: 1rem;
-  background: hsl(var(--card));
-}
-[data-account-page] .account-option-control > select { min-height: 44px; }
-[data-account-page] .account-option-theme { display: grid; gap: .75rem; }
-[data-account-page] .account-option-theme > div { border-top: 1px solid hsl(var(--border)); padding-top: .75rem; }
-[data-account-page] .account-option-theme fieldset { gap: .5rem; }
-[data-account-page] .account-option-theme fieldset > legend { font-size: 15px; }
-[data-account-page] .account-option-theme fieldset > p { margin-bottom: .5rem; font-size: 13px; }
-[data-account-page] .account-option-theme fieldset label { min-height: 44px; }
+/* Thẻ Tuỳ chọn: nhóm hàng cùng màu thẻ nên viền để tách nhóm. */
+[data-account-page] .account-option-list .field-group { border: 1px solid hsl(var(--border)); }
 
 
 .dark [data-account-page] .account-menu-icon {

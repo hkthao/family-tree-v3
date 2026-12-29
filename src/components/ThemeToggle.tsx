@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useEffect, useState } from "react";
 
 import { getTheme, setTheme, subscribeTheme, type Theme } from "@/lib/theme";
@@ -35,26 +35,19 @@ export function ThemeToggle() {
   useEffect(() => subscribeTheme(setLocalTheme), []);
 
   return (
-    <fieldset className="space-y-3">
-      <legend className="sr-only">{t`Giao diện`}</legend>
-      <div className="space-y-2">
+    <fieldset>
+      <legend className="field-section-caption px-4 pb-1.5 text-sm font-semibold text-muted-foreground">{t`Giao diện`}</legend>
+      <div className="field-group field-group--app">
         {OPTIONS.map((opt) => (
-          <label
+          <ChoiceRow
             key={opt.value}
-            className="flex items-start gap-3 cursor-pointer"
-          >
-            <CheckControl
-              type="radio"
-              name="theme"
-              checked={theme === opt.value}
-              onChange={() => setTheme(opt.value)}
-              className="mt-0.5"
-            />
-            <div>
-              <p className="font-medium">{opt.label}</p>
-              <p className="text-sm text-muted-foreground">{opt.description}</p>
-            </div>
-          </label>
+            type="radio"
+            name="theme"
+            checked={theme === opt.value}
+            onChange={() => setTheme(opt.value)}
+            label={opt.label}
+            note={opt.description}
+          />
         ))}
       </div>
     </fieldset>
