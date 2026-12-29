@@ -7,8 +7,8 @@ import "./field.css";
 const MarkdownEditor = lazy(() => import("./MarkdownEditor"));
 
 /**
- * Ô soạn Markdown kiểu Apple, dùng cho MỌI form (bản vẽ OSoanThao): tiêu đề nằm ngoài thẻ; trong thẻ là hàng công cụ,
- * rồi biểu tượng cạnh ô gõ; không có khung viền lồng nhau. Trình soạn nạp lười ngay tại đây.
+ * Ô soạn Markdown dùng cho MỌI form, kiểu danh sách nhóm của Apple: một hàng trong nhóm form (icon, nhãn, thanh công cụ
+ * phẳng, ô gõ thẳng cột chữ), không khung viền riêng. Đứng riêng ngoài nhóm thì tự có nền thẻ. Trình soạn nạp lười ngay tại đây.
  */
 export function MarkdownField({ label, hint, note, count, max, textareaId, describedBy, ...editor }: {
   /** Có thì hiện tiêu đề trên thẻ và gắn làm tên của ô gõ. */
@@ -28,13 +28,13 @@ export function MarkdownField({ label, hint, note, count, max, textareaId, descr
   const narrow = typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches;
   return (
     <div className="md-field">
-      {label && <label htmlFor={id} className="md-field-label">{label}</label>}
-      {hint && <div id={hintId} className="md-field-note">{hint}</div>}
       <div className="md-field-card">
-        <Suspense fallback={<p className="px-3.5 py-3 text-muted-foreground">…</p>}>
+        <span aria-hidden="true" className="md-field-icon"><IconScroll /></span>
+        {label && <label htmlFor={id} className="md-field-label">{label}</label>}
+        {hint && <div id={hintId} className="md-field-hint">{hint}</div>}
+        <Suspense fallback={<p className="md-field-hint">…</p>}>
           <MarkdownEditor {...editor} preview={narrow ? "edit" : editor.preview} textareaId={id} describedBy={describedBy ?? hintId} />
         </Suspense>
-        <span aria-hidden="true" className="md-field-icon"><IconScroll /></span>
       </div>
       {max !== undefined && count !== undefined && <p className="md-field-count">{count}/{max}</p>}
       {note && <div className="md-field-note">{note}</div>}

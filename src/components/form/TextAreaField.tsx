@@ -1,37 +1,16 @@
-import type { ReactNode } from "react";
-
-import { IconAlertTriangle, IconScroll } from "@/components/icons";
+import { FieldRow } from "@/components/form/FieldRow";
+import { IconScroll } from "@/components/icons";
 
 import "@/components/markdown/field.css";
 
 /**
- * Ô nhiều dòng của form (cùng kiểu với ô Markdown, bản vẽ OSoanThao): tiêu đề nằm ngoài, một thẻ liền, biểu tượng cạnh
- * ô gõ. Nhận đúng thuộc tính như FieldRow; con là `<textarea>` / `<Textarea>`. Đặt được trong FormSection: nhóm tự tách thẻ.
+ * Ô nhiều dòng của form: MỘT HÀNG trong nhóm form như mọi ô khác (icon, nhãn trên giá trị, đường kẻ từ cột chữ) — kiểu
+ * danh sách nhóm của Apple. Con là `<textarea>` / `<Textarea>`. Đứng riêng ngoài nhóm thì tự có nền thẻ.
  */
-export function TextAreaField({ id, label, icon, note, error, disabled, children }: {
-  /** Id của ô gõ; ghi chú và lỗi lấy id `<id>-note`, `<id>-error`. */
-  id: string;
-  label: ReactNode;
-  icon?: ReactNode;
-  note?: ReactNode;
-  error?: ReactNode;
-  disabled?: boolean;
-  children: ReactNode;
-}) {
+export function TextAreaField({ icon, ...props }: Parameters<typeof FieldRow>[0]) {
   return (
-    <div className="md-field text-area-field" data-invalid={error ? "" : undefined} data-disabled={disabled ? "" : undefined}>
-      <label className="md-field-label" htmlFor={id}>{label}</label>
-      <div className="md-field-card">
-        <span aria-hidden="true" className="text-area-icon">{icon ?? <IconScroll />}</span>
-        {children}
-      </div>
-      {error && (
-        <span id={`${id}-error`} role="alert" className="field-row-error">
-          <IconAlertTriangle />
-          {error}
-        </span>
-      )}
-      {note && <div id={`${id}-note`} className="md-field-note">{note}</div>}
+    <div className="text-area-field">
+      <FieldRow {...props} icon={icon ?? <IconScroll />} />
     </div>
   );
 }

@@ -642,8 +642,6 @@ function EditMosaicForm({
     >
       <FormSection>
         <TextField id="edit-title" label={t`Tên bức ảnh`} icon={<IconPuzzle />} placeholder={t`VD: Đại gia đình Tết 2027`} value={title} onChange={(e) => setTitle(e.target.value)} />
-      </FormSection>
-      <FormSection>
         <TextAreaField id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="edit-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>

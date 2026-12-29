@@ -1,41 +1,30 @@
-/* Ô soạn Markdown trong form: một thẻ liền như các nhóm form (bản vẽ OSoanThao). */
+/* Ô soạn Markdown và ô nhiều dòng: một HÀNG trong nhóm form, như mọi ô khác. */
 .md-field { min-width: 0; }
-.md-field-label { display: block; padding: 0 16px 6px; font-size: 17px; font-weight: 700; color: hsl(var(--foreground)); }
-.md-field-note { padding: 0 16px 8px; font-size: 15px; color: hsl(var(--muted-foreground)); }
-.md-field-card + .md-field-note, .md-field-count + .md-field-note { padding: 6px 16px 0; }
-.md-field-count { padding: 4px 16px 0; text-align: right; font-size: 13px; color: hsl(var(--muted-foreground)); }
+.md-field-card { position: relative; overflow: hidden; border-radius: 16px; background: hsl(var(--card)); padding-top: 8px; }
+.field-group .md-field-card, .merged-card .md-field-card { border-radius: 0; background: transparent; }
+.md-field-icon { position: absolute; left: 16px; top: 18px; display: flex; pointer-events: none; color: var(--primary-text, hsl(var(--primary))); }
+.md-field-icon > svg { width: 20px; height: 20px; }
+.md-field-label { display: block; padding: 0 16px 0 46px; font-size: 14px; color: hsl(var(--muted-foreground)); }
+.md-field-card:focus-within .md-field-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }
+.md-field-hint { padding: 2px 16px 4px 46px; font-size: 14px; font-style: italic; color: hsl(var(--muted-foreground)); }
+.md-field-note { padding: 6px 16px 0; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.md-field-count { padding: 0 16px 6px; text-align: right; font-size: 13px; color: hsl(var(--muted-foreground)); }
 
-/* Hàng công cụ cao 45px (44px + đường kẻ); biểu tượng đứng ở dòng đầu của phần gõ. */
-.md-field-card { position: relative; overflow: hidden; border-radius: 14px; background: hsl(var(--card)); border: 1px solid var(--ke); }
+/* Trình soạn không viền, không nền; thanh công cụ phẳng, đường kẻ và chữ bắt đầu từ cột chữ. */
 .md-field-card .big-md { border: 0; border-radius: 0; }
-.md-field-card .big-md .w-md-editor { border-radius: 0; background: transparent; }
-.md-field-card .big-md .w-md-editor-toolbar { border-radius: 0; border-bottom: .5px solid var(--ke); }
-.md-field-card .big-md .w-md-editor-toolbar li > button { min-width: 44px; border-radius: 0; }
-.md-field-card .big-md .w-md-editor-text { padding: 12px 14px 12px 46px; }
-.md-field-card .big-md .w-md-editor-preview { padding: 12px 14px; }
+.md-field-card .big-md .w-md-editor { border-radius: 0; background: transparent; box-shadow: none; }
+.md-field-card .big-md .w-md-editor-toolbar { border: 0; border-radius: 0; background: transparent; padding: 0 4px 0 33px; }
+.md-field-card .big-md .w-md-editor-toolbar::after { content: ""; position: absolute; left: 46px; right: 14px; bottom: 0; height: .5px; background: var(--ke); }
+.md-field-card .big-md .w-md-editor-toolbar { position: relative; }
+.md-field-card .big-md .w-md-editor-toolbar li > button { min-width: 44px; background: transparent; }
+.md-field-card .big-md .w-md-editor-text { padding: 8px 16px 10px 46px; }
+.md-field-card .big-md .w-md-editor-preview { padding: 8px 16px 10px 46px; box-shadow: none; }
 .md-field-card .big-md .w-md-editor-text-pre > code,
 .md-field-card .big-md .w-md-editor-text-input,
 .md-field-card .big-md .w-md-editor-text-pre { font-size: 17px !important; line-height: 1.5 !important; }
-.md-field-icon { position: absolute; left: 16px; top: 59px; display: flex; pointer-events: none; color: var(--primary-text, hsl(var(--primary))); }
-.md-field-icon > svg { width: 20px; height: 20px; }
-/* Đang xem trước thì không còn ô gõ: ẩn biểu tượng. */
-.md-field-card:has(.w-md-editor-show-preview) .md-field-icon { display: none; }
 
-/* Ô nhiều dòng (TextAreaField): ô gõ nằm thẳng trên thẻ, không khung, không nền riêng. */
-.text-area-field .md-field-card textarea { display: block; width: 100%; min-width: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: 0; padding: 12px 14px 12px 46px; color: hsl(var(--foreground)); font: inherit; font-size: 17px; line-height: 1.5; }
-.text-area-field .md-field-card textarea::placeholder { color: hsl(var(--muted-foreground)); opacity: .7; }
-.text-area-field .md-field-card .clan-field-note { padding: 0 14px 10px; }
-.text-area-icon { position: absolute; left: 16px; top: 15px; display: flex; pointer-events: none; color: var(--primary-text, hsl(var(--primary))); }
-.text-area-icon > svg { width: 20px; height: 20px; }
-.md-field-card:focus-within { box-shadow: inset 0 0 0 1.5px hsl(var(--primary) / .7); }
-.text-area-field[data-invalid] :is(.md-field-label, .text-area-icon) { color: hsl(var(--destructive)); }
-.text-area-field[data-disabled] .md-field-card { opacity: .5; }
-
-/* Đặt trong một nhóm form: nhóm tách thành thẻ phía trên, ô nhiều dòng, thẻ phía dưới.
-   `.md-slot` là khung bọc ngoài một ô nhiều dòng (vd. kèm số chữ). */
-.field-group:has(> .md-field), .field-group:has(> .md-slot) { overflow: visible; border-radius: 0; background: transparent; }
-.field-group:is(:has(> .md-field), :has(> .md-slot)) > :not(.md-field, .md-slot) { background: hsl(var(--card)); }
-.field-group:is(:has(> .md-field), :has(> .md-slot)) > :not(.md-field, .md-slot):is(:first-child, .md-field + *, .md-slot + *) { border-top-left-radius: 14px; border-top-right-radius: 14px; }
-.field-group:is(:has(> .md-field), :has(> .md-slot)) > :not(.md-field, .md-slot):is(:last-child, :has(+ .md-field), :has(+ .md-slot)) { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
-.field-group > :is(.md-field, .md-slot), .field-group > :is(.md-field, .md-slot) + * { border-top: 0 !important; border-image: none !important; }
-.field-group > * + :is(.md-field, .md-slot), .field-group > :is(.md-field, .md-slot) + * { margin-top: 14px !important; }
+/* Ô nhiều dòng đứng riêng ngoài nhóm form: tự có nền thẻ. */
+:not(.field-group) > .text-area-field { overflow: hidden; border-radius: 16px; background: hsl(var(--card)); }
+.text-area-field .field-row-control textarea { width: 100%; resize: none; field-sizing: content; }
+.text-area-field .clan-field-note { padding-bottom: 6px; }
+.md-field-hint > div { font-style: normal; margin-block: 4px; }

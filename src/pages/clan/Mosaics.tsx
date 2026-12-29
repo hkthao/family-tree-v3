@@ -368,8 +368,6 @@ function NewMosaicForm({
     >
       <FormSection>
         <TextField id="mosaic-title" label={t`Tên bức ảnh`} icon={<IconPuzzle />} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t`VD: Đại gia đình Tết 2027`} />
-      </FormSection>
-      <FormSection>
         <TextAreaField id="mosaic-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="mosaic-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>

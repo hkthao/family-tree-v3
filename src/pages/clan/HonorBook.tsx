@@ -422,8 +422,6 @@ function HonorForm({
           </SelectRow>
           {category === "donation_money" && <TextField id="honor-amount" label={t`Số tiền (đ)`} icon={<IconWallet />} type="number" inputMode="numeric" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Vd: 2000000" />}
           <FieldRow id="honor-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="honor-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
-        </FormSection>
-        <FormSection>
           <TextAreaField id="honor-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
             <textarea id="honor-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Vd: Ủng hộ xây từ đường / Đỗ Đại học Bách Khoa`} />
           </TextAreaField>

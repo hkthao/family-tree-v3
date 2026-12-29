@@ -397,8 +397,6 @@ function RoomForm({
       {!readOnly && <div className="min-w-0 space-y-3">
         <FormSection>
           <TextField id="room-name" label={t`Tên phòng`} icon={<IconCube />} value={name} onChange={(e) => setName(e.target.value)} placeholder={t`Chạm để nhập`} />
-        </FormSection>
-        <FormSection>
           <TextAreaField id="room-desc" label={t`Mô tả`} icon={<IconList />}>
             <textarea id="room-desc" rows={2} placeholder={t`Mô tả (tuỳ chọn)`} value={description} onChange={(e) => setDescription(e.target.value)} />
           </TextAreaField>

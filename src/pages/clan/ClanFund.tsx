@@ -509,8 +509,6 @@ function FundForm({
           <datalist id="fund-list">{knownFunds.map((f) => <option key={f} value={f} />)}</datalist>
           <TextField id="fund-cat" label={t`Mục đích (tuỳ chọn)`} icon={<IconTag />} value={category} onChange={(e) => setCategory(e.target.value)} placeholder={t`Vd: Đóng góp giỗ Tổ`} />
           <FieldRow id="fund-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="fund-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
-        </FormSection>
-        <FormSection>
           <TextAreaField id="fund-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
             <textarea id="fund-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Người đóng góp / chi tiết khoản chi…`} />
           </TextAreaField>
