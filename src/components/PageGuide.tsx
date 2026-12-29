@@ -3,16 +3,17 @@ import { GuideLink } from "@/components/GuideLink";
 import { GuideText } from "@/components/GuideText";
 import { PageGuideColumn } from "@/components/PageGuideColumn";
 import { t } from "@lingui/core/macro";
-import { useContext, useId, useRef, useState } from "react";
+import { useContext, useId, useRef, useState, useSyncExternalStore } from "react";
 import { ClanSideContext } from "@/components/clanSideContext";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 
 import { VideoModal } from "@/components/HelpVideoButton";
 import { IconChevronDown, IconHelp } from "@/components/icons";
-import { SideColumn } from "@/components/SideColumn";
+import { SIDE_COLUMN_CARD, SIDE_COLUMN_LINK, SideColumn, SideColumnRowContent } from "@/components/SideColumn";
+import { sideGuideSlot } from "@/lib/sideTabsSlot";
 import { SidePanel } from "@/components/SidePanel";
-import { HOME_SIDE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { track } from "@/lib/analytics";
 import { videoIdForRoute } from "@/lib/helpVideoMap";
 import {
@@ -34,11 +35,12 @@ const SINGLE_SECTION = [{ id: "main", label: "" }];
 const CLOSED_KEY = "family-tree:page-guide-side-closed";
 
 /** Màn rộng: cột hướng dẫn mở sẵn, trừ khi người dùng đã thu gọn. */
-function readClosed() {
+function readClosed(): boolean | null {
   try {
-    return localStorage.getItem(CLOSED_KEY) === "1";
+    const saved = localStorage.getItem(CLOSED_KEY);
+    return saved === null ? null : saved === "1";
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -68,11 +70,23 @@ export function PageGuide({
   const [open, setOpen] = useState(false);
   const [video, setVideo] = useState<VideoTutorial | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const wide = useMediaQuery(HOME_SIDE_QUERY);
-  const [closed, setClosed] = useState(readClosed);
+  const wide = useMediaQuery(DESKTOP_QUERY);
+  // Cùng cách của cột "Dành cho bạn": từ 1200px mở sẵn, hẹp hơn thì thu gọn thành thanh dọc.
+  const roomy = useMediaQuery("(min-width: 1200px)");
+  const [choice, setClosed] = useState(readClosed);
+  const closed = choice ?? !roomy;
   // Cột giữ nguyên khi mở ngăn kéo: ngăn kéo phủ lên trên, nội dung trang không bị giật qua lại.
   const inClan = useContext(ClanSideContext);
   const column = wide && !dialogOnly && !inClan;
+  // Trang của dòng họ: cột phải là "Dành cho bạn", nút hướng dẫn nằm trong cột đó. Cột thu gọn / màn hẹp thì nút ở lại trang.
+  const sideSlot = useSyncExternalStore(sideGuideSlot.subscribe, sideGuideSlot.get, () => null);
+  const inSide = inClan && !dialogOnly ? sideSlot : null;
+
+  function openGuide() {
+    trigger.current?.focus();
+    setOpen(true);
+    track("page_guide_opened", { page, tab }, { omitPageContext: true });
+  }
 
   function toggleColumn(next: boolean) {
     setClosed(next);
@@ -88,22 +102,22 @@ export function PageGuide({
   return (
     <>
       {/* Màn rộng đã có cột (mở, hoặc thanh dọc khi thu gọn) nên không cần nút. */}
-      {!column && (
+      {inSide && createPortal(
+        <div className={SIDE_COLUMN_CARD}>
+          <button ref={trigger} type="button" aria-label={row?.label} aria-haspopup="dialog" aria-expanded={open} onClick={openGuide} className={`${SIDE_COLUMN_LINK} w-full text-left font-semibold`}>
+            <SideColumnRowContent icon={<IconHelp />}>{t`Xem hướng dẫn`}</SideColumnRowContent>
+          </button>
+        </div>,
+        inSide,
+      )}
+      {!column && !inSide && (
         <button
           ref={trigger}
           type="button"
           aria-label={row?.label}
           aria-haspopup="dialog"
           aria-expanded={open}
-          onClick={() => {
-            trigger.current?.focus();
-            setOpen(true);
-            track(
-              "page_guide_opened",
-              { page, tab },
-              { omitPageContext: true },
-            );
-          }}
+          onClick={openGuide}
           className={row ? `print-hide ${row.className}` : "print-hide inline-flex items-center gap-1.5 text-sm text-primary hover:underline"}
         >
           {row ? row.content : <><IconHelp className="h-4 w-4" aria-hidden="true" />{t`Xem hướng dẫn`}</>}

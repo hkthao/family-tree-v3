@@ -271,11 +271,11 @@ export function AppDrawer({ open, onClose }: Props) {
         {/* Chân menu: ai đang đăng nhập + nút ⋮ cho các việc của tài khoản. */}
         <footer className="space-y-2 px-3 pb-2 pt-2.5">
           {profile ? (
-            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1">
+            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[a:hover]:bg-soft">
               <Link
                 to="/account"
                 onClick={onClose}
-                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[12px] hover:bg-soft"
+                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[12px]"
                 title={t`Xem tài khoản`}
               >
                 <div
@@ -290,7 +290,7 @@ export function AppDrawer({ open, onClose }: Props) {
                     {profile.is_platform_admin && (
                       <span
                         className="ml-1.5 text-accent text-xs uppercase tracking-wide font-semibold"
-                        title="Platform admin"
+                        aria-label="Platform admin"
                       >
                         ★
                       </span>

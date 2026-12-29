@@ -1,3 +1,4 @@
+import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -53,13 +54,11 @@ export function RowMenu({ label = t`Thao tác`, actions }: { label?: string; act
     <>
       <button ref={button} type="button" onClick={toggle} aria-label={label} title={label} aria-haspopup="menu" aria-expanded={!!pos}
         // Vùng bấm 44px, vòng tô khi rê chuột chỉ 32px cho gọn.
-        className="group grid size-11 shrink-0 place-items-center text-muted-foreground hover:text-foreground focus-visible:outline-none">
-        <span className="grid size-8 place-items-center rounded-full group-hover:bg-soft group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-ring group-aria-expanded:bg-soft">
-          <IconMore className="size-[18px]" />
-        </span>
+        className={MORE_BUTTON}>
+        <IconMore className="size-[18px]" />
       </button>
       {pos && createPortal(
-        <div ref={menu} role="menu" aria-label={label} style={pos} className="fixed z-50 min-w-52 rounded-xl border bg-card p-1 shadow-lg">
+        <div ref={menu} role="menu" aria-label={label} style={pos} className="fixed z-[300] min-w-52 rounded-xl border bg-card p-1 shadow-lg">
           {actions.map((a) => a.href ? (
             <a key={a.label} role="menuitem" className={ITEM} href={a.href} target="_blank" rel="noopener noreferrer" onClick={() => setPos(null)}>{a.icon}{a.label}</a>
           ) : (

@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
@@ -290,24 +291,19 @@ function FeedbackRowItem({
     : t`Khách (chưa đăng nhập)`;
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 whitespace-pre-line font-medium">{row.message}</p>
-          <p className="mt-0.5 truncate text-sm text-muted-foreground">{who}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground/80 tabular-nums">{formatTime(row.created_at)}</p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-            <Chip tone={cat.tone} icon={<CatIcon />}>
-              {FEEDBACK_CATEGORY_LABEL[row.category]}
-            </Chip>
-            <Chip tone={st.tone} icon={<StatusIcon />}>
-              {FEEDBACK_STATUS_LABEL[row.status]}
-            </Chip>
-          </div>
-        </div>
+      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+        <AdminRowContent
+          icon={<CatIcon />}
+          aside={
+            <>
+              <Chip tone={cat.tone} icon={<CatIcon />}>{FEEDBACK_CATEGORY_LABEL[row.category]}</Chip>
+              <Chip tone={st.tone} icon={<StatusIcon />}>{FEEDBACK_STATUS_LABEL[row.status]}</Chip>
+            </>
+          }
+        >
+          <span className="line-clamp-2 whitespace-pre-line font-medium">{row.message}</span>
+          <span className="block truncate text-sm text-muted-foreground tabular-nums">{who} · {formatTime(row.created_at)}</span>
+        </AdminRowContent>
       </button>
     </li>
   );

@@ -135,7 +135,7 @@ it("giữ người được chọn từ Danh bạ khi quay lại tab Quan hệ",
     "aria-selected",
     "true",
   );
-  expect(screen.queryByRole("heading", { name: "Danh bạ" })).not.toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Danh bạ" })).toBeInTheDocument();
   expect(document.querySelector("output")).toHaveTextContent(
     "/clans/c1/people?view=relations&p=person-1",
   );
@@ -150,11 +150,11 @@ it("giữ người được chọn từ Danh bạ khi quay lại tab Quan hệ",
   );
 });
 
-it("đặt hàng tab ngay dưới thanh trên ở cả bốn tab Danh bạ", () => {
+it("có tiêu đề trang và hàng tab ở cả bốn tab Danh bạ", () => {
   for (const path of ["people", "people?view=relations", "people?view=ladder", "people?view=kinship"]) {
     const { unmount } = renderAt(path);
     expect(screen.getAllByRole("tab")).toHaveLength(4);
-    expect(screen.queryByRole("heading", { name: "Danh bạ" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Danh bạ" })).toBeInTheDocument();
     unmount();
   }
 });

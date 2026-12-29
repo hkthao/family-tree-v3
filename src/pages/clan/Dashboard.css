@@ -335,9 +335,6 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
   }
   & .side-panel-body label { font-weight: 400; }
 }
-@media (min-width: 640px) {
-  .overview-link-panel[role="dialog"] { width: 388px; }
-}
 
 .overview-reminder p {
   color: hsl(var(--muted-foreground));

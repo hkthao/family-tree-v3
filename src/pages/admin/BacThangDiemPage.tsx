@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -210,49 +211,28 @@ function BackgroundList() {
                   to={`?${href}`}
                   panel="ladder-bg-view"
                   panelParams={{ pid: row.id }}
-                  className="block min-w-0 p-3 hover:bg-soft"
+                  className={ADMIN_ROW_CLASS}
                 >
-                  <div className="flex items-center gap-3">
-                    {row.image_doc ? (
-                      <img
-                        src={ladderImageUrl(row.image_doc)}
-                        alt=""
-                        loading="lazy"
-                        className="h-16 w-12 shrink-0 rounded-md object-cover"
-                      />
-                    ) : (
-                      <IconTile icon={IconCamera} tone="neutral" />
-                    )}
-                    <div className="min-w-0">
-                      <p className="break-words text-base font-semibold">
-                        {row.name_vi}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatDate(row.updated_at)}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2 flex gap-2 overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden">
-                    <span className="ml-auto">
-                      <Chip
-                        tone="info"
-                        icon={<IconMaximize />}
-                      >{t`Dọc ${doc}/${MAX_LADDER_POINTS}`}</Chip>
-                    </span>
-                    <Chip
-                      tone="teal"
-                      icon={<IconMaximize />}
-                    >{t`Ngang ${ngang}/${MAX_LADDER_POINTS}`}</Chip>
-                    {!row.visible && (
-                      <Chip
-                        tone="warning"
-                        icon={<IconLock />}
-                      >{t`Đang ẩn`}</Chip>
-                    )}
-                    {row.builtin && (
-                      <Chip icon={<IconLayers />}>{t`Có sẵn`}</Chip>
-                    )}
-                  </div>
+                  <AdminRowContent
+                    media={
+                      row.image_doc ? (
+                        <img src={ladderImageUrl(row.image_doc)} alt="" loading="lazy" className="h-16 w-12 shrink-0 rounded-md object-cover" />
+                      ) : (
+                        <IconTile icon={IconCamera} tone="neutral" />
+                      )
+                    }
+                    aside={
+                      <>
+                        <Chip tone="info" icon={<IconMaximize />}>{t`Dọc ${doc}/${MAX_LADDER_POINTS}`}</Chip>
+                        <Chip tone="teal" icon={<IconMaximize />}>{t`Ngang ${ngang}/${MAX_LADDER_POINTS}`}</Chip>
+                        {!row.visible && <Chip tone="warning" icon={<IconLock />}>{t`Đang ẩn`}</Chip>}
+                        {row.builtin && <Chip icon={<IconLayers />}>{t`Có sẵn`}</Chip>}
+                      </>
+                    }
+                  >
+                    <span className="block break-words text-base font-semibold">{row.name_vi}</span>
+                    <span className="block text-sm text-muted-foreground">{formatDate(row.updated_at)}</span>
+                  </AdminRowContent>
                 </PanelLink>
               </li>
             );

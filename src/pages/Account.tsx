@@ -1,10 +1,10 @@
+import { phoneLogin } from "@/lib/phoneLogin";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useNavigate, useLocation } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { QrSignInButton } from "@/components/QrSignInButton";
 import { LanguageSelect } from "@/components/LanguageSwitcher";
 import { SeasonToggle } from "@/components/SeasonToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -19,6 +19,7 @@ import {
   IconTrash,
   IconUser,
   IconX,
+  IconMoon,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { FoldCard } from "@/components/FoldCard";
@@ -66,27 +67,30 @@ export default function Account() {
   const userId = user?.id ?? "";
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  // Menu tài khoản ở menu trái mở thẳng một mục (vd. #mat-khau): router không tự cuộn tới.
-  const { hash, key: visit } = useLocation();
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
-  }, [hash, visit]); // chọn lại đúng mục đó cũng cuộn về
+  // Link cũ trỏ vào một mục của trang này: mật khẩu nay là trang riêng, đăng nhập điện thoại là ngăn kéo.
+  const { hash } = useLocation();
 
   const { data: profile } = useQuery({
     queryKey: queryKeys.myProfile(userId),
     queryFn: () => getMyProfile(userId),
     enabled: !!userId,
   });
-  const [panel, setPanel] = useState<"name" | "email" | "password" | "delete" | null>(null);
+  const [panel, setPanel] = useState<"name" | "email" | "delete" | null>(null);
+
+  useEffect(() => {
+    if (hash === "#dang-nhap-dien-thoai") phoneLogin.set(true);
+  }, [hash]);
+
+  if (hash === "#mat-khau") return <Navigate to="/account/mat-khau" replace />;
 
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader />
-      <main data-account-page className="app-frame container max-w-4xl px-4 py-4 pb-28 space-y-4 lg:py-6">
+      <main data-account-page className="app-frame container max-w-4xl px-4 py-4 pb-28 space-y-3 lg:py-6">
         <PageHeader
           icon={<IconUser className="h-7 w-7" />}
           title={t`Tài khoản`}
-          description={t`Email, mật khẩu, theme, QR đăng nhập sang máy khác.`}
+          description={t`Hồ sơ, thông báo, ngôn ngữ và giao diện.`}
         />
 
         {profile?.is_platform_admin && (
@@ -119,7 +123,6 @@ export default function Account() {
           <div className="account-menu-list">
             <AccountMenuRow icon={<IconUser />} title={t`Tên hiển thị`} detail={profile?.display_name || t`Chưa đặt tên`} onClick={() => setPanel("name")} />
             <AccountMenuRow icon={<IconMail />} title={t`Email`} detail={user?.email ?? "—"} onClick={() => setPanel("email")} />
-            <AccountMenuRow icon={<IconLock />} title={t`Mật khẩu`} detail={t`Ít nhất 8 ký tự`} onClick={() => setPanel("password")} />
           </div>
         </FoldCard>
 
@@ -159,12 +162,6 @@ export default function Account() {
           </div>
         </FoldCard>
 
-        <FoldCard title={t`Đăng nhập trên điện thoại`} bodyClassName="account-fold-body p-2">
-          <div className="account-menu-list">
-            <AccountMenuRow icon={<IconShield />} title={t`Mã QR đăng nhập`} detail={t`Đăng nhập sang máy khác`} action={<QrSignInButton />} />
-          </div>
-        </FoldCard>
-
         <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-2">
         <div className="account-menu-list">
           <AccountMenuRow icon={<IconLogOut />} title={t`Đăng xuất`} detail={t`Xoá cache cục bộ trên máy này`} onClick={signOutAndClearCache} testId="account-logout-button" />
@@ -172,10 +169,9 @@ export default function Account() {
         </div>
         </FoldCard>
       </main>
-      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : panel === "password" ? t`Đổi mật khẩu` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "password" ? t`Ít nhất 8 ký tự` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm">
+      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm">
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
-        {panel === "password" && <PasswordCard onCancel={() => setPanel(null)} />}
         {panel === "delete" && <DeleteAccountCard onCancel={() => setPanel(null)} userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
       </SidePanel>
     </div>
@@ -409,67 +405,6 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
 
 // ---------------------------------------------------------------------------
 
-function PasswordCard({ onCancel }: { onCancel: () => void }) {
-  const toast = useToast();
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-
-  const tooShort = password.length > 0 && password.length < 8;
-  const mismatch = confirm.length > 0 && password !== confirm;
-  const canSubmit = password.length >= 8 && password === confirm;
-
-  const m = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw new Error(error.message);
-    },
-    onSuccess: () => {
-      setPassword("");
-      setConfirm("");
-      toast.success(t`Đã đổi mật khẩu`);
-    },
-    onError: (e) =>
-      toast.error(t`Không đổi được`, { description: (e as Error).message }),
-  });
-
-  return (
-    <div id="mat-khau" className="scroll-mt-20">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (canSubmit) m.mutate();
-        }}
-      >
-        <div className="space-y-3 pb-3">
-          <FormSection>
-            <TextField label={t`Mật khẩu mới`} id="pw" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
-            <TextField label={t`Nhập lại mật khẩu mới`} id="pw2" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
-          </FormSection>
-          {tooShort && <p className="px-4 text-sm text-destructive">{t`Tối thiểu 8 ký tự.`}</p>}
-          {mismatch && <p className="px-4 text-sm text-destructive">{t`Không khớp.`}</p>}
-          {m.error && (
-            <Alert variant="destructive">
-              <AlertDescription>{(m.error as Error).message}</AlertDescription>
-            </Alert>
-          )}
-          {m.isSuccess && (
-            <Alert variant="success">
-              <AlertDescription>{t`Đã đổi mật khẩu.`}</AlertDescription>
-            </Alert>
-          )}
-        </div>
-        <DrawerActions onCancel={onCancel}>
-          <Button type="submit" disabled={!canSubmit || m.isPending}>
-            {m.isPending ? t`Đang đổi…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Đổi mật khẩu`}</>}
-          </Button>
-        </DrawerActions>
-      </form>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-
 interface DeleteProps {
   userId: string;
   onDeleted: () => Promise<void> | void;
@@ -652,7 +587,7 @@ function PushNotifyCard({
     const isOn = enabled && push.state === "subscribed";
     body = (
       <div className="account-push-row-wrap">
-        <CheckRow
+        <CheckRow icon={<IconBell />}
           label={t`Nhắc trên điện thoại`}
           note={t`Báo cả khi app đang đóng`}
           checked={isOn}
@@ -757,7 +692,7 @@ function WeeklyDigestCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return <div className="account-notification-item"><CheckRow label={t`Bản tin tuần`} note={t`Gửi khi tuần đó có nội dung`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
+  return <div className="account-notification-item"><CheckRow icon={<IconMail />} label={t`Bản tin tuần`} note={t`Gửi khi tuần đó có nội dung`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }
 
 // ─── Mùng 1 / Rằm reminder toggle ─────────────────────────────────
@@ -783,5 +718,5 @@ function MonthlyLunarCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return <div className="account-notification-item"><CheckRow label={t`Nhắc mùng 1 và rằm`} note={t`Email nhắc thắp hương`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
+  return <div className="account-notification-item"><CheckRow icon={<IconMoon />} label={t`Nhắc mùng 1 và rằm`} note={t`Email nhắc thắp hương`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }

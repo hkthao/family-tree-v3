@@ -1,3 +1,5 @@
+import { PageGuide } from "@/components/PageGuide";
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -75,6 +77,7 @@ export default function Customs() {
 
   return (
     <CustomsShell pageGuide>
+      <PageHeader icon={<IconBook className="h-7 w-7" />} title={t`Sổ tay Văn hoá`} description={t`Phong tục, nghi lễ và ngày lễ của người Việt.`} helpLink={<PageGuide page="so-tay" />} />
       {/* Chủ đề + vùng nằm trong ngăn kéo bên phải (phễu trong ô tìm kiếm). */}
       <div className="space-y-2">
         <CollapsibleFilters

@@ -6,7 +6,12 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 
-import { IconBook, IconClock, IconSearch } from "@/components/icons";
+import {
+  IconBook,
+  IconClock,
+  IconSearch,
+  IconTree,
+} from "@/components/icons";
 import { Textarea } from "@/components/ui/textarea";
 
 import { communityErrorText, searchDescentAncestors } from "./api";
@@ -83,7 +88,7 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
         </TextAreaField>
       </div>
       <div>
-        <TextField id={id + "-gap"} label={t`Số đời thất truyền (nếu biết)`} icon={<IconClock className="h-4 w-4" />}
+        <TextField placeholder={t`Vd: 2`} id={id + "-gap"} label={t`Số đời thất truyền (nếu biết)`} icon={<IconClock className="h-4 w-4" />}
           type="number" min={1} max={999} step={1} value={draft.gap}
           onChange={(event) => onChange({ ...draft, gap: event.target.value })} />
       </div>
@@ -92,13 +97,14 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
   );
 }
 
-export function DescentClaimToggle({ checked, onChange, disabled }: {
+export function DescentClaimToggle({ checked, onChange, disabled, noIcon }: {
+  noIcon?: boolean;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
   return (
-    <CheckRow checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)}
+    <CheckRow icon={noIcon ? undefined : <IconTree />} checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)}
       label={t`Khai hậu duệ của một vị tổ (không bắt buộc)`} />
   );
 }

@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -72,6 +73,7 @@ export default function Podcast() {
 
   return (
     <PlatformShell homeTo="/podcast" pageGuide>
+      <PageHeader icon={<IconMicrophone className="h-7 w-7" />} title={t`Podcast`} description={t`Chuyện dòng họ và phong tục để nghe.`} />
       {/* Ô tìm + icon Tuỳ chọn (thứ tự) — kiểu chung các màn danh sách. */}
       <CollapsibleFilters
         activeCount={oldestFirst ? 1 : 0}

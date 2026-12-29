@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormSection } from "@/components/form/FormSection";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
@@ -219,20 +220,13 @@ export function ThemesAdminTab() {
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {!statusFilter && !search.trim() && paging.page === 1 && (
             <li>
-              <button
-                type="button"
-                onClick={() => setPanel({ mode: "default" })}
-                className="block w-full p-3 text-left transition-colors hover:bg-soft"
-              >
-                <p className="truncate font-medium">{t`Mặc định`}</p>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định".`}
-                </p>
-                <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-                  <Chip tone="neutral" icon={<IconTag />}>
-                    {t`Hệ thống`}
-                  </Chip>
-                </div>
+              <button type="button" onClick={() => setPanel({ mode: "default" })} className={ADMIN_ROW_CLASS}>
+                <AdminRowContent icon={<IconSparkles />} aside={<Chip tone="neutral" icon={<IconTag />}>{t`Hệ thống`}</Chip>}>
+                  <span className="block truncate font-medium">{t`Mặc định`}</span>
+                  <span className="block text-sm text-muted-foreground">
+                    {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định".`}
+                  </span>
+                </AdminRowContent>
               </button>
             </li>
           )}
@@ -241,28 +235,22 @@ export function ThemesAdminTab() {
             const sched = themeFromRow(r).schedule;
             return (
               <li key={r.id}>
-                <button
-                  type="button"
-                  onClick={() => setPanel({ mode: "view", id: r.id })}
-                  className="block w-full p-3 text-left transition-colors hover:bg-soft"
-                >
-                  <p className="truncate font-medium">{r.name}</p>
-                  <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-                    {sched.length
-                      ? sched.map(rangeText).join("; ")
-                      : t`Không có lịch (chỉ chọn cố định)`}
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted-foreground/80">
-                    {r.slug} · v{r.version}
-                  </p>
-                  <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-                    <Chip tone="info" icon={<IconClock />}>
-                      {t`Ưu tiên`} {r.priority}
-                    </Chip>
-                    <Chip tone={STATUS_TONE[r.status]} icon={<IconTag />}>
-                      {STATUS_LABEL[r.status]}
-                    </Chip>
-                  </div>
+                <button type="button" onClick={() => setPanel({ mode: "view", id: r.id })} className={ADMIN_ROW_CLASS}>
+                  <AdminRowContent
+                    icon={<IconSparkles />}
+                    aside={
+                      <>
+                        <Chip tone="info" icon={<IconClock />}>{t`Ưu tiên`} {r.priority}</Chip>
+                        <Chip tone={STATUS_TONE[r.status]} icon={<IconTag />}>{STATUS_LABEL[r.status]}</Chip>
+                      </>
+                    }
+                  >
+                    <span className="block truncate font-medium">{r.name}</span>
+                    <span className="line-clamp-2 text-sm text-muted-foreground">
+                      {sched.length ? sched.map(rangeText).join("; ") : t`Không có lịch (chỉ chọn cố định)`}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">{r.slug} · v{r.version}</span>
+                  </AdminRowContent>
                 </button>
               </li>
             );
@@ -367,8 +355,8 @@ function NewThemeForm({
         if (ok) m.mutate();
       }}
     >
-      <FormSection footer={t`Mã chỉ dùng chữ thường, số và gạch ngang.`}>
-        <TextField
+      <FormSection>
+        <TextField placeholder={t`Vd: Tết Đinh Mùi`}
           id="theme-name"
           label={t`Tên`}
           icon={<IconSparkles />}
@@ -376,9 +364,10 @@ function NewThemeForm({
           maxLength={80}
           onChange={(e) => setName(e.target.value)}
         />
-        <TextField
+        <TextField placeholder={t`Vd: tet-2027`}
           id="theme-slug"
-          label={t`Mã (a-z, 0-9, gạch ngang)`}
+          label={t`Mã`}
+          note={t`Chỉ dùng chữ thường, số và gạch ngang.`}
           icon={<IconTag />}
           value={slug}
           maxLength={41}
@@ -519,7 +508,7 @@ function ThemeEditor({
       <ReadOnlyFieldset readOnly={readOnly}>
         <div className="space-y-4">
           <FormSection title={t`Thông tin chung`} footer={`${row.slug} · v${row.version}`}>
-              <TextField
+              <TextField placeholder={t`Vd: Tết Đinh Mùi`}
                 id="th-name"
                 label={t`Tên`}
                 icon={<IconSparkles />}
@@ -527,7 +516,7 @@ function ThemeEditor({
                 maxLength={80}
                 onChange={(e) => setName(e.target.value)}
               />
-              <TextField
+              <TextField placeholder={t`Vd: Lunar New Year`}
                 id="th-name-en"
                 label={t`Tên (tiếng Anh)`}
                 icon={<IconSparkles />}
@@ -542,7 +531,7 @@ function ThemeEditor({
                   </option>
                 ))}
             </SelectRow>
-              <TextField
+              <TextField placeholder={t`Vd: 50`}
                 id="th-prio"
                 label={t`Ưu tiên (0–100, cao thắng khi lịch chồng nhau)`}
                 icon={<IconClock />}
@@ -828,14 +817,13 @@ function DefaultPanel({
   });
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">
-        {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định". Không sửa được.`}
-      </p>
-      <p className="text-sm">
-        {names.length
-          ? t`Hôm nay đang chạy: ${names.join(", ")}.`
-          : t`Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định.`}
-      </p>
+      <FormSection footer={t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định". Không sửa được.`}>
+        <p className="px-4 py-3">
+          {names.length
+            ? t`Hôm nay đang chạy: ${names.join(", ")}.`
+            : t`Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định.`}
+        </p>
+      </FormSection>
       <PanelActionBar>
         <Button
           type="button"

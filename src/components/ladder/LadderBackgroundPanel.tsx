@@ -1,4 +1,4 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
 import { t } from "@lingui/core/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -16,6 +16,7 @@ import {
   IconLock,
   IconMaximize,
   IconTag,
+  IconUsers,
 } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
@@ -315,21 +316,16 @@ export function LadderBackgroundPanel({
                       onChange={(e) => setSort(e.target.value)}
                       placeholder={t`Số nhỏ đứng trước`}
                     />
-                  </FormSection>
-                  {readOnly ? (
-                    <p>{visible ? t`Đang hiện` : t`Đang ẩn`}</p>
-                  ) : (
-                    <label className="flex min-h-11 items-center gap-3 font-medium">
-                      <CheckControl
-                        type="checkbox"
-                        role="switch"
+                    {!readOnly && (
+                      <CheckRow icon={<IconUsers />}
+                        label={t`Hiện cho mọi người`}
                         checked={visible}
                         disabled={saving}
                         onChange={(e) => setVisible(e.target.checked)}
                       />
-                      {t`Hiện cho mọi người`}
-                    </label>
-                  )}
+                    )}
+                  </FormSection>
+                  {readOnly && <p>{visible ? t`Đang hiện` : t`Đang ẩn`}</p>}
                   {original?.builtin && (
                     <p>{t`Hình có sẵn. Bạn có thể ẩn hình này.`}</p>
                   )}

@@ -206,6 +206,7 @@ export const ROUTE_META: RouteMeta[] = lazyMessages([
   { pattern: "/announcements/:id", title: msg`Thông báo` },
   { pattern: "/announcements", title: msg`Thông báo` },
   { pattern: "/account", title: msg`Tài khoản` },
+  { pattern: "/account/mat-khau", title: msg`Đổi mật khẩu` },
   { pattern: "/admin/cai-dat", title: msg`Cài đặt nền tảng` },
   { pattern: "/admin", title: msg`Báo cáo nền tảng` },
 ]) as RouteMeta[];

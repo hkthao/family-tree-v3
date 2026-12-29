@@ -371,8 +371,8 @@ function NewMosaicForm({
         <TextAreaField id="mosaic-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="mosaic-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>
-        <TextField id="mosaic-slots" label={t`Số mảnh`} icon={<IconGrid />} type="number" inputMode="numeric" min={4} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Math.min(MAX_SLOTS, Math.max(4, Number(e.target.value) || 4)))} />
-        <TextField id="mosaic-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} />
+        <TextField placeholder={t`Vd: 100`} id="mosaic-slots" label={t`Số mảnh`} icon={<IconGrid />} type="number" inputMode="numeric" min={4} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Math.min(MAX_SLOTS, Math.max(4, Number(e.target.value) || 4)))} />
+        <TextField placeholder={t`Vd: 1`} id="mosaic-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} />
         <CheckRow icon={<IconGrid />} label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
         <CheckRow icon={<IconUsers />} label={t`Nạp sẵn avatar thành viên`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />
       </FormSection>

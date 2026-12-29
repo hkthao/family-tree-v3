@@ -221,7 +221,7 @@ export function TreeOptionsPanel({
       {treeView && (mode === "2d" || paternalOption) && (
         <CollapsibleSection title={t`Tuỳ chọn hiển thị`}>
           {mode === "2d" && (
-            <CheckRow
+            <CheckRow icon={<IconLink />}
               label={t`Hiện nhánh chưa nối`}
               note={t`Gom những người chưa nối tới Thuỷ tổ vào thẻ "Chưa rõ", bấm +N để mở.`}
               checked={prefs.showUnlinked}
@@ -229,7 +229,7 @@ export function TreeOptionsPanel({
             />
           )}
           {paternalOption && (
-            <CheckRow
+            <CheckRow icon={<IconTree />}
               label={t`Phả đồ nội tộc`}
               note={t`Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các con gái. Vợ, chồng vẫn hiện. Cần đặt một người làm Thuỷ tổ.`}
               checked={prefs.paternalOnly}

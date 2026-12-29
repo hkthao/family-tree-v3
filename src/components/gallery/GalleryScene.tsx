@@ -1044,7 +1044,7 @@ function EditItemPanel({
       {/* Hoặc chọn ảnh thành viên khác — dropdown NỔI (absolute) để không đẩy panel */}
       <div className="relative">
         <FormSection>
-          <TextField id="item-member" label={t`Tìm thành viên (có ảnh) để thay`} icon={<IconSearch />} value={q} onChange={(e) => setQ(e.target.value)} />
+          <TextField placeholder={t`Gõ tên thành viên`} id="item-member" label={t`Tìm thành viên (có ảnh) để thay`} icon={<IconSearch />} value={q} onChange={(e) => setQ(e.target.value)} />
         </FormSection>
         {matches.length > 0 && (
           <ul className="absolute bottom-full left-0 right-0 z-10 mb-1 max-h-52 divide-y overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-lg">

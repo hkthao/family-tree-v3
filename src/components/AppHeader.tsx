@@ -15,10 +15,13 @@ import { t } from "@lingui/core/macro";
 export function AppHeader({
   pageGuide = false,
   title,
+  backTo,
 }: {
   pageGuide?: boolean;
   /** Tiêu đề trang nằm ngay trên thanh (trang không vẽ tiêu đề riêng). */
   title?: string;
+  /** Trang cha: nút Back về đây khi phiên chưa có trang nào để lùi (mở thẳng bằng link). */
+  backTo?: string;
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
@@ -66,11 +69,11 @@ export function AppHeader({
             </button>
             <button
               type="button"
-              onClick={() => navigate(-1)}
-              disabled={!canGoBack}
+              onClick={() => (canGoBack || !backTo ? navigate(-1) : navigate(backTo, { replace: true }))}
+              disabled={!canGoBack && !backTo}
               aria-label={t`Quay lại`}
               title={t`Quay lại`}
-              className={`${HDR_BTN} hidden disabled:opacity-40 lg:inline-flex`}
+              className={`${HDR_BTN} disabled:opacity-40 ${backTo ? "inline-flex" : "hidden lg:inline-flex"}`}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

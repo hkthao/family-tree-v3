@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
@@ -199,42 +200,40 @@ function ClanRow({
   const isPublic = clan.visibility === "public";
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{clan.name}</p>
-          {clan.description && (
-            <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{clan.description}</p>
-          )}
-          {managers && (
-            <p className="mt-0.5 flex items-start gap-1.5 text-sm">
-              <IconUser className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 break-words">
-                {managers.length === 0
-                  ? t`Chưa có người quản trị`
-                  : managers.length === 1
-                    ? managerLabel(managers[0])
-                    : t`${managerLabel(managers[0])} và ${managers.length - 1} người nữa`}
-              </span>
-            </p>
-          )}
-          <RecordDates
-            createdAt={clan.created_at}
-            updatedAt={clan.updated_at}
-            className="mt-0.5 truncate text-xs text-muted-foreground/80"
-          />
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-            <Chip tone={isPublic ? "info" : "neutral"} icon={isPublic ? <IconGlobe /> : <IconLock />}>
-              {isPublic ? t`Công khai` : t`Riêng tư`}
-            </Chip>
-            <Chip tone="success" icon={<IconUsers />}>
-              {t`${clan.person_count} người`}
-            </Chip>
+      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+        <AdminRowContent
+          icon={<IconBuildings />}
+          aside={
+            <>
+              <Chip tone={isPublic ? "info" : "neutral"} icon={isPublic ? <IconGlobe /> : <IconLock />}>
+                {isPublic ? t`Công khai` : t`Riêng tư`}
+              </Chip>
+              <Chip tone="success" icon={<IconUsers />}>{t`${clan.person_count} người`}</Chip>
+            </>
+          }
+        >
+          <div className="grid min-w-0 grid-cols-1 gap-x-4 2xl:grid-cols-2 2xl:items-center">
+            <div className="min-w-0">
+              <p className="truncate font-medium">{clan.name}</p>
+              {clan.description && <p className="truncate text-sm text-muted-foreground">{clan.description}</p>}
+            </div>
+          <div className="min-w-0">
+            {managers && (
+              <p className="flex items-center gap-1.5 text-sm">
+                <IconUser className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                <span className="truncate">
+                  {managers.length === 0
+                    ? t`Chưa có người quản trị`
+                    : managers.length === 1
+                      ? managerLabel(managers[0])
+                      : t`${managerLabel(managers[0])} và ${managers.length - 1} người nữa`}
+                </span>
+              </p>
+            )}
+            <RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="truncate text-xs text-muted-foreground/80" />
           </div>
-        </div>
+          </div>
+        </AdminRowContent>
       </button>
     </li>
   );
@@ -285,13 +284,13 @@ function ClanForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection footer={<>{clan.person_count} người hiện có.</>}>
-          <TextField id="c-name" label={t`Tên dòng họ`} icon={<IconBuildings />} value={clan.name} readOnly />
+          <TextField placeholder={t`Vd: Họ Nguyễn làng Đông`} id="c-name" label={t`Tên dòng họ`} icon={<IconBuildings />} value={clan.name} readOnly />
           <Link to={`/clans/${clan.id}`} className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline">
             {t`Mở dòng họ →`}
           </Link>
           
         {clan.description && (
-          <TextField id="c-desc" label={t`Mô tả`} value={clan.description} readOnly />
+          <TextField placeholder={t`Quê gốc, từ đường…`} id="c-desc" label={t`Mô tả`} value={clan.description} readOnly />
         )}
 
         {managers && (
@@ -309,7 +308,7 @@ function ClanForm({
           </div>
         )}
 
-          <TextField
+          <TextField placeholder={t`Vd: 500`}
               id="mp"
               label={t`Giới hạn người`}
               icon={<IconUsers />}
@@ -318,7 +317,7 @@ function ClanForm({
               value={maxPersons}
               onChange={(e) => setMaxPersons(e.target.value)}
             />
-          <TextField
+          <TextField placeholder={t`Vd: 50`}
               id="mu"
               label={t`Giới hạn tài khoản`}
               icon={<IconUser />}

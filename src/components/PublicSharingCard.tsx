@@ -6,7 +6,13 @@ import { useEffect, useState } from "react";
 
 import { friendlyError } from "@/components/ErrorState";
 import { FoldCard } from "@/components/FoldCard";
-import { IconCheck } from "@/components/icons";
+import {
+  IconCheck,
+  IconEye,
+  IconImage,
+  IconShield,
+  IconTree,
+} from "@/components/icons";
 import {
   SHARE_SECTIONS,
   sectionLabel,
@@ -125,7 +131,7 @@ export function PublicSharingCard({
         </FormSection>
 
         <FormSection title={t`Người ngoài họ được xem`}>
-            <CheckRow
+            <CheckRow icon={<IconTree />}
               checked={showTree}
               disabled={isPrivate}
               onChange={(e) => setShowTree(e.target.checked)}
@@ -139,7 +145,7 @@ export function PublicSharingCard({
             {SHARE_SECTIONS.map((k) => {
               const l = sectionLabel(k);
               return (
-                <CheckRow
+                <CheckRow icon={<IconEye />}
                   key={k}
                   checked={picked.has(k)}
                   onChange={(e) => {
@@ -156,13 +162,13 @@ export function PublicSharingCard({
         </FormSection>
 
         <FormSection title={t`Người còn sống & ảnh`}>
-            <CheckRow
+            <CheckRow icon={<IconEye />}
               checked={showLiving}
               onChange={(e) => setShowLiving(e.target.checked)}
               label={t`Cho người ngoài xem thêm thông tin người còn sống`}
               note={t`Mặc định người còn sống chỉ hiện tên và đời; ảnh ghép, ảnh trong bài viết và ký ức, vinh danh người còn sống đều ẩn. Bật để hiện các phần đó và ngày sinh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Ảnh và ngày sinh của người dưới 16 tuổi hoặc chưa ghi năm sinh trong gia phả không bao giờ hiện trên cây. Chỉ bật khi cả họ đã đồng ý.`}
             />
-            <CheckRow
+            <CheckRow icon={<IconImage />}
               checked={hidePhotos}
               onChange={(e) => setHidePhotos(e.target.checked)}
               label={t`Ẩn ảnh thật khi xem qua link công khai`}
@@ -171,7 +177,7 @@ export function PublicSharingCard({
         </FormSection>
         {widens && (
           <FormSection>
-            <CheckRow checked={consent} onChange={(e) => setConsent(e.target.checked)}
+            <CheckRow icon={<IconShield />} checked={consent} onChange={(e) => setConsent(e.target.checked)}
               label={t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`} />
           </FormSection>
         )}

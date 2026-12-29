@@ -32,7 +32,13 @@ import {
   libraryPhotoUrl,
   photosForEra,
 } from "@/lib/timeline/photoLibrary";
-import { IconCheck, IconSparkles, IconTrash, IconX } from "@/components/icons";
+import {
+  IconCheck,
+  IconSparkles,
+  IconTrash,
+  IconX,
+  IconClock,
+} from "@/components/icons";
 import type { EmbeddedForm } from "@/components/panel/embedded";
 import {
   TIMELINE_ICON_KEYS,
@@ -493,7 +499,7 @@ function Inner({
                 {attachedPerson?.full_name ?? "…"}
               </span>
             </p>
-            <CheckRow
+            <CheckRow icon={<IconClock />}
                 checked={onClan}
                 label={t`Hiện trên dòng thời gian dòng họ`}
                 note={t`Dòng họ chỉ cần tổng quan nên mốc chi tiết của một người mặc định chỉ hiện ở trang người đó.`}

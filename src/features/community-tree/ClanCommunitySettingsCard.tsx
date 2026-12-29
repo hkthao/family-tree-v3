@@ -5,7 +5,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { IconCheck, IconRefresh, IconTrash } from "@/components/icons";
+import {
+  IconCheck,
+  IconRefresh,
+  IconTrash,
+} from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
@@ -203,7 +207,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
             )}
             {canClaim && claimExists.isSuccess && (
               <FormSection>
-                <DescentClaimToggle checked={!!descent} disabled={busy}
+                <DescentClaimToggle noIcon checked={!!descent} disabled={busy}
                   onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
               </FormSection>
             )}

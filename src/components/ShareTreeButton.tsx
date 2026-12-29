@@ -1,8 +1,7 @@
 import { ActionRows } from "@/components/ActionRows";
-import { DividedList } from "@/components/DividedList";
 import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
-import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { RowMenu } from "@/components/ui/row-menu";
 import { ShareTargets } from "@/components/share/ShareTargets";
 import { currentIntlTag } from "@/lib/i18n";
 import { shareLinkUrl } from "@/lib/shareUrls";
@@ -14,6 +13,7 @@ import { useToast } from "@/components/Toast";
 import {
   IconCheck,
   IconCopy,
+  IconExternalLink,
   IconLink,
   IconQrCode,
 } from "@/components/icons";
@@ -136,14 +136,14 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
         guard={false}
         className={overview ? "overview-link-panel" : undefined}
       >
-        <div className="space-y-2">
+        <div className="space-y-4">
           {linkM.isPending && !linkM.data && (
             <p className="text-muted-foreground">{t`Đang tạo link…`}</p>
           )}
 
           {shareUrl && (
             <>
-              <FormSection>
+              <FormSection title={t`Gửi link xem cây`}>
                 <FieldRow id="share-tree-url" label={t`Link chia sẻ`} icon={<IconLink />}
                   note={expiresAt && (
                     <Trans>
@@ -163,33 +163,27 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                     onFocus={(event) => event.currentTarget.select()}
                     className="truncate"
                   />
-                  <div className="-my-2 -mr-3 flex shrink-0">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="size-11 rounded-full text-primary"
-                      aria-label={copied ? t`Đã chép` : t`Chép`}
-                      title={copied ? t`Đã chép` : t`Chép`}
-                      onClick={copyLink}
-                    >
-                      {copied ? <IconCheck className="size-5" /> : <IconCopy className="size-5" />}
-                    </Button>
-                    <OpenLinkButton url={shareUrl} variant="ghost" className="size-11 rounded-full text-primary" />
+                  <div className="-my-2 -mr-2 shrink-0">
+                    <RowMenu
+                      label={t`Thao tác với link`}
+                      actions={[
+                        { label: copied ? t`Đã chép` : t`Chép link`, icon: copied ? <IconCheck /> : <IconCopy />, onSelect: copyLink },
+                        { label: t`Mở link trong tab mới`, icon: <IconExternalLink />, href: shareUrl },
+                      ]}
+                    />
                   </div>
                 </FieldRow>
+                <div role="group" aria-label={t`Gửi tới`}>
+                  <ShareTargets url={shareUrl} title={shareTitle} text={shareText} onNative={hasNativeShare ? nativeShare : undefined} />
+                </div>
               </FormSection>
 
-              <ShareHeading>{t`Gửi tới`}</ShareHeading>
-              <ShareTargets url={shareUrl} title={shareTitle} text={shareText} onNative={hasNativeShare ? nativeShare : undefined} />
-
               {/* Ảnh mời góp (QR) để đăng nhóm gia đình — link mời góp riêng, người nhận gửi được câu chuyện / ảnh. */}
-              <ShareHeading>{t`Nhờ cả nhà góp chuyện, ảnh cũ`}</ShareHeading>
               <InviteImageButton
                 clanId={clanId}
                 clanName={clanName}
                 trigger={(open, busy) => (
-                  <DividedList>
+                  <FormSection title={t`Nhờ cả nhà góp chuyện, ảnh cũ`}>
                     <ActionRows
                       rows={[{
                         key: "invite",
@@ -204,18 +198,20 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                         onSelect: () => { if (!busy) open(); },
                       }]}
                     />
-                  </DividedList>
+                  </FormSection>
                 )}
               />
 
               {/* Chọn phần nào hiện ở tab Tổng quan của link (cài đặt cả họ, chỉ admin đổi được). */}
               {isClanAdmin(clan) && (
                 <>
-                  <ShareHeading>{t`Người nhận xem được thêm`}</ShareHeading>
-                  <ShareSectionsPicker clanId={clanId} autoSave compact />
-                  <p className="text-sm text-muted-foreground">
-                    {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
-                  </p>
+                  <section>
+                    <h2 className="field-section-caption px-4 pb-1.5 font-sans text-sm font-semibold text-muted-foreground">{t`Người nhận xem được thêm`}</h2>
+                    <ShareSectionsPicker clanId={clanId} autoSave compact />
+                    <p className="field-section-caption px-4 pt-1.5 text-[15px] text-muted-foreground">
+                      {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
+                    </p>
+                  </section>
                 </>
               )}
             </>
@@ -230,8 +226,4 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
       </SidePanel>
     );
   }
-}
-
-function ShareHeading({ children }: { children: ReactNode }) {
-  return <p className="pt-2 text-sm font-semibold text-muted-foreground">{children}</p>;
 }

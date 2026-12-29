@@ -386,7 +386,7 @@ function EpisodeForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection>
-          <TextField
+          <TextField placeholder={t`Vd: Chuyện ngày giỗ tổ`}
             id="ep-title"
             label={t`Tiêu đề tập`}
             icon={<IconMicrophone />}
@@ -413,7 +413,7 @@ function EpisodeForm({
             />
           </>
         </>
-        <CheckRow checked={visible} onChange={(e) => setVisible(e.target.checked)} label={t`Hiện trên trang Podcast`} note={t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} />
+        <CheckRow icon={<IconMicrophone />} checked={visible} onChange={(e) => setVisible(e.target.checked)} label={t`Hiện trên trang Podcast`} note={t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} />
         </FormSection>
       </ReadOnlyFieldset>
       <a

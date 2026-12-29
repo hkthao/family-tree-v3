@@ -14,7 +14,8 @@ import { DividedList } from "@/components/DividedList";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
-import { IconBuildings, IconCompass, IconGrave, IconMapPin, IconPencil, IconSearch, IconTrash, IconX } from "@/components/icons";
+import { IconBuildings,
+  IconCheck, IconCompass, IconGrave, IconMapPin, IconPencil, IconSearch, IconTrash, IconX } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -225,7 +226,7 @@ export default function Cemeteries() {
         onClose={closePanel}
         presentation="drawer"
         guard
-        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button><Button type="submit" form="cemetery-form" disabled={activeFormState.saving || !activeFormState.valid}>{activeFormState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
+        footer={(requestClose) => <><Button type="button" variant="outline" onClick={requestClose}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button><Button type="submit" form="cemetery-form" disabled={activeFormState.saving || !activeFormState.valid}><IconCheck className="mr-1.5 h-4 w-4" />{activeFormState.saving ? t`Đang lưu…` : t`Lưu`}</Button></>}
       >
         {panel && (
           <CemeteryForm

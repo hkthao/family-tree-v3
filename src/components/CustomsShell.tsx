@@ -8,12 +8,14 @@ import { PlatformShell } from "@/components/PlatformShell";
 export function CustomsShell({
   children,
   pageGuide = false,
+  backTo,
 }: {
   children: React.ReactNode;
   pageGuide?: boolean;
+  backTo?: string;
 }) {
   return (
-    <PlatformShell homeTo="/so-tay" pageGuide={pageGuide}>
+    <PlatformShell homeTo="/so-tay" pageGuide={pageGuide} backTo={backTo}>
       {children}
       <CustomsPanelHost />
     </PlatformShell>

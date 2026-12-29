@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -78,7 +79,14 @@ export function PersonFormFields({
   statusChoices = [],
   livingLocked = false,
   canSetRole = false,
+  title,
+  footer,
+  children,
 }: {
+  /** Tiêu đề, ghi chú chân và các hàng thêm của NHÓM form này — đừng bọc thêm FormSection bên ngoài (lồng hai thẻ). */
+  title?: string;
+  footer?: ReactNode;
+  children?: ReactNode;
   values: PersonFormValues;
   onChange: (patch: Partial<PersonFormValues>) => void;
   /** Tên người đang chọn trên cây; null = đang bắt đầu một nhánh mới (không có ô "quan hệ"). */
@@ -99,9 +107,11 @@ export function PersonFormFields({
   // "Chưa rõ": chưa biết gì về người này → lưu thành người "Chưa rõ", mọi thông tin khác để trống.
   const unknown = !readOnly && values.name === UNKNOWN_NAME;
 
+  const sourceHint = unknown || readOnly ? null : t`Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”.`;
+
   return (
     <ReadOnlyFieldset readOnly={readOnly}>
-      <FormSection footer={unknown ? undefined : t`Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”.`}>
+      <FormSection title={title} footer={sourceHint || footer ? <>{footer}{footer && sourceHint ? " " : null}{sourceHint}</> : undefined}>
           {anchorName && (
             <SelectRow
               id="ct-rel"
@@ -245,6 +255,7 @@ export function PersonFormFields({
               onChange={(e) => onChange({ source: e.target.value })}
             />
           )}
+        {children}
       </FormSection>
     </ReadOnlyFieldset>
   );

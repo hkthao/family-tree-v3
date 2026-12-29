@@ -96,7 +96,7 @@ export function GioHoiSuggestion({
         disabled={hasHoi || !rootDay || create.isPending}
         onClick={() => rootDay && create.mutate({ title: HOI_TITLE, type: "memorial", month: rootDay.month, day: rootDay.day })}
       />
-      <TextField
+      <TextField placeholder={t`Vd: 10/11`}
         id="gio-hoi-chap-day"
         label={t`Ngày âm lịch của lễ Chạp`}
         icon={<IconCalendar />}

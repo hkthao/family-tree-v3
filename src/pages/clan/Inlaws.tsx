@@ -171,14 +171,11 @@ export default function Inlaws() {
         icon={<IconLink className="h-7 w-7" />}
         title={t`Liên kết dòng họ`}
         description={t`Nối dòng họ này với dòng họ khác qua một thành viên: thông gia, tổ tiên – hậu duệ, họ hàng. Quyền sở hữu mỗi bên không đổi — link chỉ là chú thích, có thể thu hồi.`}
-        actionsBelow
-        actions={
-          <Fab
-            to={`/clans/${clan.id}/inlaws/new`}
-            panel={{ id: "inlaw-new" }}
-            label={t`Đề nghị mới`}
-          />
-        }
+      />
+      <Fab
+        to={`/clans/${clan.id}/inlaws/new`}
+        panel={{ id: "inlaw-new" }}
+        label={t`Đề nghị mới`}
       />
 
       <TabFrame

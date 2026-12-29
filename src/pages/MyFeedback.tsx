@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
@@ -159,9 +160,9 @@ export default function MyFeedback() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide title={t`Góp ý của tôi`} />
+      <AppHeader pageGuide />
       <main className={`account-feedback app-frame container max-w-none space-y-3 px-4 pb-24 pt-2 ${PAGE_GUIDE_FRAME}`}>
-        <div className="sr-only"><PageGuide page="gop-y" /></div>
+        <PageHeader icon={<IconMail className="h-7 w-7" />} title={t`Góp ý của tôi`} description={t`Góp ý, báo lỗi bạn đã gửi và phản hồi.`} helpLink={<PageGuide page="gop-y" />} />
         <Fab onClick={() => setPanel({ mode: "new" })} label={t`Gửi góp ý`} />
 
         <SidePanel

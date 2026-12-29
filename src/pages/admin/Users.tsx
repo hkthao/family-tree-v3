@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -9,6 +10,7 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBuildings,
+  IconChevronRight,
   IconCalendar,
   IconLock,
   IconMail,
@@ -225,47 +227,27 @@ function UserRow({
   onOpen: () => void;
 }) {
   const registered = formatDate(profile.created_at);
+  const name = profile.display_name ?? profile.email ?? profile.id;
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">
-            {profile.display_name ?? profile.email ?? profile.id}
-          </p>
-          <p className="truncate text-sm text-muted-foreground">{profile.email ?? "—"}</p>
-          {registered && (
-            <p
-              className="mt-0.5 text-xs text-muted-foreground/80"
-              title={formatDateTime(profile.created_at) ?? undefined}
-            >
-              {t`Đăng ký ${registered}`}
-            </p>
-          )}
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-            {profile.is_platform_admin && (
-              <Chip tone="primary" icon={<IconShield />}>
-                Platform admin
-              </Chip>
-            )}
-            {profile.is_suspended && (
-              <Chip tone="danger" icon={<IconLock />}>
-                {t`Đã khoá`}
-              </Chip>
-            )}
-            {isSelf && (
-              <Chip tone="neutral" icon={<IconUser />}>
-                {t`Bạn`}
-              </Chip>
-            )}
-            <Chip tone="teal" icon={<IconBuildings />}>
-              {t`Tối đa ${profile.max_clans} dòng họ`}
-            </Chip>
-          </div>
-        </div>
+      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+        <AdminRowContent
+          icon={<IconUser />}
+          aside={
+            <span className="block truncate text-xs text-muted-foreground" title={formatDateTime(profile.created_at) ?? undefined}>
+              {[registered, t`tối đa ${profile.max_clans} họ`].filter(Boolean).join(" · ")}
+            </span>
+          }
+        >
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate font-medium">{name}</span>
+            {profile.is_platform_admin && <span role="img" aria-label="Platform admin" title="Platform admin" className="shrink-0 text-primary"><IconShield className="size-4" /></span>}
+            {profile.is_suspended && <Chip tone="danger" icon={<IconLock />}>{t`Đã khoá`}</Chip>}
+            {isSelf && <Chip tone="neutral">{t`Bạn`}</Chip>}
+          </span>
+          {/* Tên đã là email thì không lặp lại. */}
+          {profile.email && profile.email !== name && <span className="block truncate text-sm text-muted-foreground">{profile.email}</span>}
+        </AdminRowContent>
       </button>
     </li>
   );
@@ -340,7 +322,7 @@ function UserForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection title={t`Thông tin tài khoản`} footer={t`Platform admin và khoá tài khoản không thể tự thay đổi trên tài khoản đang đăng nhập.`}>
-          <TextField id="u-name" label={t`Tên hiển thị`} icon={<IconUser />} value={profile.display_name ?? ""} readOnly />
+          <TextField placeholder={t`Vd: Nguyễn Văn A`} id="u-name" label={t`Tên hiển thị`} icon={<IconUser />} value={profile.display_name ?? ""} readOnly />
           <TextField id="u-email" label="Email" icon={<IconMail />} value={profile.email ?? ""} readOnly />
           <TextField
             id="u-created"
@@ -349,7 +331,7 @@ function UserForm({
             value={formatDateTime(profile.created_at) ?? ""}
             readOnly
           />
-          <TextField
+          <TextField placeholder={t`Vd: 3`}
             id="u-max"
             label={t`Giới hạn số dòng họ`}
             icon={<IconBuildings />}
@@ -359,27 +341,27 @@ function UserForm({
             value={maxClans}
             onChange={(e) => setMaxClans(e.target.value)}
           />
-          <CheckRow checked={isAdmin} disabled={isSelf} onChange={(e) => setIsAdmin(e.target.checked)} label="Platform admin" note={<Trans>Toàn quyền quản trị nền tảng.{isSelf && " Không tự đổi quyền của chính mình."}</Trans>} />
-          <CheckRow checked={suspended} disabled={isSelf} onChange={(e) => setSuspended(e.target.checked)} label={t`Khoá tài khoản`} note={<Trans>Tài khoản bị khoá không đăng nhập được.{isSelf && " Không tự khoá chính mình."}</Trans>} />
+          <CheckRow icon={<IconShield />} checked={isAdmin} disabled={isSelf} onChange={(e) => setIsAdmin(e.target.checked)} label="Platform admin" note={<Trans>Toàn quyền quản trị nền tảng.{isSelf && " Không tự đổi quyền của chính mình."}</Trans>} />
+          <CheckRow icon={<IconLock />} checked={suspended} disabled={isSelf} onChange={(e) => setSuspended(e.target.checked)} label={t`Khoá tài khoản`} note={<Trans>Tài khoản bị khoá không đăng nhập được.{isSelf && " Không tự khoá chính mình."}</Trans>} />
         </FormSection>
       </ReadOnlyFieldset>
 
       <FormSection title={t`Thuộc dòng họ`}>
         {clans === undefined ? (
-          <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
+          <p className="px-4 py-3 text-muted-foreground">{t`Đang tải…`}</p>
         ) : clans.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t`Không thuộc dòng họ nào.`}</p>
+          <p className="px-4 py-3 text-muted-foreground">{t`Không thuộc dòng họ nào.`}</p>
         ) : (
-          <ul className="space-y-0.5 text-sm">
-            {clans.map((c) => (
-              <li key={c.clan_id}>
-                <Link to={`/clans/${c.clan_id}`} className="hover:underline">
-                  {c.clan_name}
-                </Link>{" "}
-                <span className="text-xs text-muted-foreground">({c.role})</span>
-              </li>
-            ))}
-          </ul>
+          clans.map((c) => (
+            <Link key={c.clan_id} to={`/clans/${c.clan_id}`} className="flex min-h-[52px] items-center gap-2.5 px-4 py-2 hover:bg-soft">
+              <IconBuildings className="size-5 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-base">{c.clan_name}</span>
+                <span className="block text-[13px] text-muted-foreground">{c.role}</span>
+              </span>
+              <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
+            </Link>
+          ))
         )}
       </FormSection>
 

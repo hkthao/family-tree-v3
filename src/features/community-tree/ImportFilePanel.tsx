@@ -1,3 +1,4 @@
+import { ActionRow } from "@/components/form/ActionRow";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
@@ -9,7 +10,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
 import { FileDropzone } from "@/components/FileDropzone";
-import { IconBuildings, IconCheck, IconDownload } from "@/components/icons";
+import {
+  IconBuildings,
+  IconCheck,
+  IconDownload,
+  IconX,
+  IconGrave,
+} from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -152,6 +159,10 @@ export function ImportFilePanel({
           disabled={busy}
         />
 
+        <FormSection footer={t`Chưa có file? Tải mẫu, điền rồi chọn lại ở trên.`}>
+          <ActionRow icon={<IconDownload />} label={t`Tải file Excel mẫu`} onClick={() => void import("@/lib/excel").then((m) => m.downloadTemplate())} />
+        </FormSection>
+
         {errors.length > 0 && (
           <Callout tone="warning">
             <ul className="list-disc space-y-1 pl-4">
@@ -202,7 +213,7 @@ export function ImportFilePanel({
               )}
             </div>
             <FormSection>
-            <CheckRow
+            <CheckRow icon={<IconGrave />}
                 label={t`Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)`}
                 checked={allDeceased}
                 onChange={(e) => setAllDeceased(e.target.checked)}
@@ -246,16 +257,9 @@ export function ImportFilePanel({
           </>
         )}
         <FormActions>
-          <Button
-            type="button"
-            size="sm"
-            variant={view ? "outline" : "default"}
-            onClick={() =>
-              void import("@/lib/excel").then((m) => m.downloadTemplate())
-            }
-          >
-            <IconDownload className="mr-1.5 h-4 w-4" />
-            <Trans>Tải file Excel mẫu</Trans>
+          <Button type="button" variant="outline" onClick={() => { reset(); onClose(); }}>
+            <IconX />
+            <Trans>Huỷ</Trans>
           </Button>
           {view && (
             <Button

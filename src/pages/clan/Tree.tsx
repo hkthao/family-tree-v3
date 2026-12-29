@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { isPersonRole } from "@/lib/personRoles";
@@ -20,7 +21,6 @@ import { avatarFrameSvg, PersonAvatar } from "@/components/PersonAvatar";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
-  IconBook,
   IconDownload,
   IconHelp,
   IconShare2,
@@ -1805,10 +1805,10 @@ export default function Tree() {
           ? `absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft sm:hidden`
           : placement === "legend"
             ? "pointer-events-auto rounded px-1 py-1 text-primary hover:bg-soft sm:hidden"
-            : `hidden h-11 shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium hover:bg-soft sm:inline-flex`,
+            : "hidden items-center gap-1 text-sm text-primary hover:underline sm:inline-flex",
         content: placement === "corner"
           ? <IconHelp aria-hidden="true" className="size-4" />
-          : placement === "legend" ? t`Xem hướng dẫn` : <><IconBook aria-hidden="true" className="size-[18px]" />{t`Hướng dẫn`}</>,
+          : placement === "legend" ? t`Xem hướng dẫn` : <><IconHelp aria-hidden="true" className="size-4" />{t`Xem hướng dẫn`}</>,
       }}
     />
   );
@@ -1877,13 +1877,22 @@ export default function Tree() {
         </FilterDrawer>
       </div>
 
+      <div className="print-hide mb-2">
+        <PageHeader
+          icon={<IconTree className="h-7 w-7" />}
+          title={tab === "lineage" ? t`Trực hệ` : t`Cây gia phả`}
+          description={tab === "lineage" ? t`Đường từ bạn lên tới thuỷ tổ.` : t`Sơ đồ các đời trong dòng họ.`}
+          helpLink={guide("toolbar")}
+        />
+      </div>
+
       <TabFrame
+        fullWidth
         contentClassName="space-y-2 pt-2"
         bar={
-          <div className="print-hide flex items-center gap-2.5">
             <UnderlineTabs
               ariaLabel={t`Kiểu hiển thị cây`}
-              className={TAB_BAR_IN_FRAME}
+              className={`print-hide ${TAB_BAR_IN_FRAME}`}
               treeStyle
               tabs={tabs.map((item) => ({
                 ...item,
@@ -1896,8 +1905,6 @@ export default function Tree() {
               value={tab}
               onChange={setTab}
             />
-            {guide("toolbar")}
-          </div>
         }
       >
         {(tab === "2d" || tab === "3d" || tab === "fan") &&

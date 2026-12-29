@@ -178,20 +178,11 @@ export default function CustomsDetail({
     .join("  ·  ");
 
   return (
-    <Shell {...(!embedded ? { pageGuide: true } : {})}>
-      {/* Thanh trên: chỉ còn liên kết quay lại — nút thao tác ở thanh dính đáy (ArticleActionBar). */}
-      {!embedded && (
-        <div className="flex items-center gap-3">
-          {user ? (
-            <Link to="/so-tay" className="text-sm text-primary hover:underline">
-              {t`← Sổ tay Văn hoá`}
-            </Link>
-          ) : (
-            <Link to="/login" className="text-sm text-primary hover:underline">
-              {t`Đăng nhập để xem thêm →`}
-            </Link>
-          )}
-        </div>
+    <Shell {...(!embedded ? { pageGuide: true, backTo: "/so-tay" } : {})}>
+      {!embedded && !user && (
+        <Link to="/login" className="text-sm text-primary hover:underline">
+          {t`Đăng nhập để xem thêm →`}
+        </Link>
       )}
 
       {/* Dạng bài báo (khuôn chung components/Article): không bọc thẻ, chuyên mục → tít → sapo → dòng thông tin →

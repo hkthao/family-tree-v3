@@ -1,5 +1,4 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { PageGuide } from "@/components/PageGuide";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -176,10 +175,7 @@ export default function Members() {
 
   return (
     <div className="space-y-3">
-      <div className="flex min-h-11 items-center justify-between gap-3">
-        <PageGuide page="members" />
-        <Fab onClick={() => setInvite("1")} label={t`Mời thành viên`} />
-      </div>
+      <Fab onClick={() => setInvite("1")} label={t`Mời thành viên`} />
 
       {/* Mời người: nút "+" nổi mở ngăn kéo có hai tab (link / email) thay cho hai thẻ dài trên trang. */}
       <SidePanel
@@ -599,7 +595,7 @@ function MemberForm({
                 </Link>
               )}
             {selfId && (
-              <CheckRow
+              <CheckRow icon={<IconUser />}
                 checked={verified}
                 onChange={(e) => setVerified(e.target.checked)}
                 label={t`Xác nhận đúng người`}

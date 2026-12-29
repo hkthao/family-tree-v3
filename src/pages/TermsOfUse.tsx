@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { IconShield } from "@/components/icons";
 import { Link } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
@@ -18,7 +20,6 @@ import "@/components/legal-contents.css";
  */
 
 const UPDATED = "16/12/2026";
-const SECTIONS = ["Dịch vụ", "Tài khoản", "Dữ liệu gia phả và quyền trong dòng họ", "Nội dung bạn đăng", "Đại gia phả (cây gia phả chung)", "Những điều không được làm", "Xử lý vi phạm và chấm dứt", "Trách nhiệm", "Quyền sở hữu trí tuệ", "Luật áp dụng", "Liên hệ và thay đổi"];
 
 export default function TermsOfUse() {
   usePageTitle("Điều khoản sử dụng");
@@ -28,12 +29,13 @@ export default function TermsOfUse() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-6xl space-y-6 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-6xl space-y-3 px-4 pb-6 pt-2.5 ${PAGE_GUIDE_FRAME}`}>
+        <PageHeader icon={<IconShield className="h-7 w-7" />} title="Chính sách & điều khoản" description="Cách app giữ dữ liệu và quy định khi dùng." />
         <RouteTabs
           ariaLabel="Chính sách và điều khoản"
           tabs={tabs}
         >
-          <LegalContents sections={SECTIONS}>
+          <LegalContents>
           <header className="mb-5 border-b pb-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{`Cập nhật ${UPDATED}`}</p>
             <h1 className="clan-name mt-2 text-3xl font-semibold leading-tight">Điều khoản sử dụng</h1>

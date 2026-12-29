@@ -49,7 +49,7 @@ export function ViewEditActions({
   }
   return (
     <FormActions className={className}>
-      {extra && <div className="mr-auto flex flex-wrap gap-2">{extra}</div>}
+      {extra && <div className="mr-auto flex gap-2 lg:!ml-0">{extra}</div>}
       {onDelete && (
         <Button
           type="button"

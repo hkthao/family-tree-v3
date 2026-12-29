@@ -17,6 +17,7 @@ import {
   IconDownload,
   IconTree,
   IconLayers,
+  IconGrave,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -221,7 +222,7 @@ export default function QrExport() {
             onChange={(e) => setGenMax(e.target.value)}
             aria-label={t`Đời đến`}
           />
-          <CheckRow
+          <CheckRow icon={<IconGrave />}
               label={t`Chỉ người đã mất`}
               checked={deceasedOnly}
               onChange={(e) => setDeceasedOnly(e.target.checked)}

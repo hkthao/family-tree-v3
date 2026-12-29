@@ -1059,6 +1059,11 @@ div[data-color-mode] .w-md-editor {
   .container.app-frame { max-width: none; padding-inline: 14px; }
 }
 
+/* Khoảng trên của MỌI trang như nhau, nội dung bắt đầu ngay dưới thanh trên. Đừng đặt pt-/py- riêng ở từng trang.
+   Trang Cây có khung riêng nên không theo. */
+html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
+/* Hàng chỉ chứa nút hướng dẫn: trên máy tính rỗng (hướng dẫn nằm ở cột bên) thì không chiếm chỗ. */
+
 /* Ngăn kéo không có thanh nút dính đáy: chừa mép dưới, nội dung cuộn không chạm cạnh bo của ngăn.
    Đặt bằng margin nên lúc đang cuộn giữa chừng vẫn hở. */
 .side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: var(--sheet-x); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
@@ -1127,3 +1132,6 @@ html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
   [data-filter-presentation="anchored"] footer.sheet-footer,
   [data-filter-presentation="dialog"] footer.sheet-footer { border-bottom-left-radius: 19px; border-bottom-right-radius: 19px; }
 }
+
+/* Cột "Dành cho bạn" của trang chung đã chừa chỗ ở ngoài: trang bên trong không chừa thêm lần nữa. */
+[data-platform-side] .page-guide-space { padding-right: 0 !important; }

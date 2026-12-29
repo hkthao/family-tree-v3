@@ -112,11 +112,6 @@ main:has(.account-changelog) {
 }
 
 @media (min-width: 1024px) {
-  .account-feed,
-  .account-feedback {
-    padding-top: 24px;
-  }
-
   .account-feedback-list,
   .account-feed-list {
     border-radius: 18px;

@@ -22,6 +22,7 @@ export function PlatformShell({
   homeTo = "/",
   pageGuide = false,
   title,
+  backTo,
 }: {
   children: React.ReactNode;
   /** Logo ở header của khách bấm về đâu. */
@@ -29,13 +30,15 @@ export function PlatformShell({
   pageGuide?: boolean;
   /** Optional compact page name in the shared app bar. */
   title?: string;
+  /** Trang cha, cho nút Back trên thanh đầu trang (hiện cả trên điện thoại). */
+  backTo?: string;
 }) {
   const { user } = useAuth();
 
   if (user) {
     return (
       <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
-        <AppHeader pageGuide={pageGuide} title={title} />
+        <AppHeader pageGuide={pageGuide} title={title} backTo={backTo} />
         <main className={`app-frame container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           {children}
         </main>

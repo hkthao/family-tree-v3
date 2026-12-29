@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { IconPhoneDownload } from "@/components/icons";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
+import { phoneLogin } from "@/lib/phoneLogin";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
 /**
- * "Đăng nhập trên điện thoại" affordance: calls the auth-qr
+ * Ngăn kéo "Đăng nhập trên điện thoại" (mở bằng `phoneLogin.set(true)`): calls the auth-qr
  * edge function (which mints a magic-link URL for the current
  * session's user without sending email), then displays the URL
  * as a QR that the user's phone camera can scan.
@@ -17,8 +16,8 @@ import { t } from "@lingui/core/macro";
  * left on screen can't be photographed and used hours later.
  * Closing the modal cancels rotation.
  */
-export function QrSignInButton() {
-  const [open, setOpen] = useState(false);
+export function PhoneLoginHost() {
+  const open = useSyncExternalStore(phoneLogin.subscribe, phoneLogin.get, () => false);
   const [url, setUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const toast = useToast();
@@ -42,20 +41,20 @@ export function QrSignInButton() {
       toast.error(t`Không tạo được mã QR`, {
         description: (e as Error).message,
       });
-      setOpen(false);
+      phoneLogin.set(false);
     } finally {
       setLoading(false);
     }
   }
 
-  function openModal() {
-    setOpen(true);
-    setUrl(null);
-    void fetchLink();
-  }
+  useEffect(() => {
+    if (open) void fetchLink();
+    // Chỉ xin mã mới mỗi lần ngăn kéo mở.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   function closeModal() {
-    setOpen(false);
+    phoneLogin.set(false);
     setUrl(null);
     if (rotateRef.current) {
       clearTimeout(rotateRef.current);
@@ -71,25 +70,13 @@ export function QrSignInButton() {
   );
 
   return (
-    <>
-      <Button
-        variant="outline"
-        onClick={openModal}
-        disabled={loading}
-        title={t`Hiện mã QR — quét bằng điện thoại để đăng nhập cùng tài khoản này`}
-        className="w-full sm:w-auto"
-      >
-        <IconPhoneDownload className="h-4 w-4 mr-1.5 shrink-0" />
-        {t`Đăng nhập trên điện thoại`}
-      </Button>
-      <QrCodeModal
-        open={open}
-        loading={loading}
-        onClose={closeModal}
-        url={url ?? ""}
-        title={t`Quét để đăng nhập trên điện thoại`}
-        description={t`Mở camera điện thoại, quét mã QR. Mã hiệu lực ~5 phút và chỉ dùng được một lần. KHÔNG chia sẻ ảnh chụp màn hình.`}
-      />
-    </>
+    <QrCodeModal
+      open={open}
+      loading={loading}
+      onClose={closeModal}
+      url={url ?? ""}
+      title={t`Quét để đăng nhập trên điện thoại`}
+      description={t`Mở camera điện thoại, quét mã QR. Mã hiệu lực ~5 phút và chỉ dùng được một lần. KHÔNG chia sẻ ảnh chụp màn hình.`}
+    />
   );
 }

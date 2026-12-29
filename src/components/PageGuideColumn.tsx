@@ -142,7 +142,7 @@ export function PageGuideColumn({
                     }}
                     className={ROW}
                   >
-                    <span className="grid min-w-0 flex-1">
+                    <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] whitespace-normal">
                       <span className={`font-semibold ${open ? "text-primary" : ""}`}>{entry.label}</span>
                       <span id={`${id}-${entry.id}-summary`} className="text-[13px] text-muted-foreground">
                         <GuideText text={item.summary} plain />

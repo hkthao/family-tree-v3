@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -105,14 +106,14 @@ export default function Announcements() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide title={t`Thông báo`} />
+      <AppHeader pageGuide />
       <main className={`account-feed app-frame container max-w-none px-4 pb-24 pt-2 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+        <PageHeader icon={<IconBell className="h-7 w-7" />} title={t`Thông báo`} description={t`Tin từ ban quản trị gửi tới mọi người.`} helpLink={<PageGuide page="thong-bao-cap-nhat" tab="announcements" tabs={tabs} options={{ isMember: !!user }} />} />
 
         <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
           tabs={tabs}
         >
-        <div className="flex justify-end"><PageGuide page="thong-bao-cap-nhat" tab="announcements" tabs={tabs} options={{ isMember: !!user }} /></div>
 
         {/* Mức độ, "chỉ chưa đọc" và Đánh dấu tất cả nằm trong ngăn kéo Tuỳ chọn — đầu trang chỉ còn tiêu đề (hết rớt dòng). */}
         <CollapsibleFilters
@@ -156,7 +157,7 @@ export default function Announcements() {
               ))}
             </Select>
             {user && (
-              <CheckRow
+              <CheckRow icon={<IconBell />}
                   label={t`Chỉ chưa đọc`}
                   note={t`Ẩn các thông báo bạn đã đọc.`}
                   checked={unreadOnly}

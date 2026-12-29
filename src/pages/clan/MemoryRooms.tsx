@@ -426,7 +426,7 @@ function RoomForm({
           {coverUrl.trim() && (
             <img src={coverUrl.trim()} alt="" className="mx-4 mb-3 h-24 w-32 rounded-xl border object-cover" />
           )}
-          {!room && <CheckRow label={t`Nạp sẵn ảnh thành viên`} note={t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />}
+          {!room && <CheckRow icon={<IconImage />} label={t`Nạp sẵn ảnh thành viên`} note={t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />}
         </FormSection>
       </div>}
 

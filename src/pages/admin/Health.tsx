@@ -171,7 +171,7 @@ export function HealthTab() {
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t`Số dòng + dung lượng`}</h2>
-        <div className="rounded-md border bg-background overflow-hidden">
+        <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
           <table className="w-full text-sm">
             <thead className="bg-muted/40 text-xs text-muted-foreground">
               <tr>
@@ -204,7 +204,7 @@ export function HealthTab() {
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t`Lịch chạy nền (cron)`}</h2>
         {data.cron.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="rounded-xl border bg-card p-3 text-sm text-muted-foreground shadow-sm">
             {t`pg_cron chưa cài hoặc chưa có job nào — local dev là bình thường.`}
           </p>
         ) : (
@@ -250,7 +250,7 @@ function FailedNotificationsSection({
     return (
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t`Email/SMS thất bại`}</h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="rounded-xl border bg-card p-3 text-sm text-muted-foreground shadow-sm">
           {t`Không có lượt gửi nào thất bại. 👌`}
         </p>
       </section>
@@ -273,7 +273,7 @@ function FailedNotificationsSection({
           </Trans>
         </p>
       ) : (
-        <ul className="rounded-md border bg-background divide-y">
+        <ul className="divide-y rounded-xl border bg-card shadow-sm">
           {rows.map((n) => (
             <li key={n.id} className="p-3 space-y-1">
               <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -329,10 +329,7 @@ function StateTile({
 }) {
   return (
     <div
-      className={
-        "rounded-md border p-3 " +
-        (highlight ? "border-primary bg-primary/5" : "bg-card")
-      }
+      className="rounded-xl border bg-card p-3 shadow-sm"
     >
       <p
         className={

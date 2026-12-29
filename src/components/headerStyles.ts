@@ -18,7 +18,7 @@ export const MENU_ITEM =
   "flex min-h-[48px] w-full items-center gap-3 rounded-[11px] px-2.5 text-left text-base hover:bg-soft [&>svg]:size-5 [&>svg]:shrink-0";
 
 export const MORE_MENU_PANEL =
-  "absolute right-[11px] top-full z-40 mt-2.5 flex max-h-[calc(100dvh-4rem)] max-w-[calc(100vw-2rem)] flex-col gap-2 overflow-y-auto [scrollbar-width:none] sm:right-0 rounded-[16px] bg-border shadow-[0_14px_40px_rgba(33,22,19,.3)]";
+  "absolute right-[11px] top-full z-40 mt-2.5 flex max-h-[calc(100dvh-4rem)] max-w-[calc(100vw-2rem)] flex-col gap-px overflow-y-auto [scrollbar-width:none] sm:right-0 rounded-[16px] bg-border shadow-[0_14px_40px_rgba(33,22,19,.3)]";
 
 export const MORE_MENU_SECTION = "shrink-0 bg-card";
 

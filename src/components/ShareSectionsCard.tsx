@@ -1,9 +1,21 @@
 import { DividedList } from "@/components/DividedList";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { useToast } from "@/components/Toast";
-import { IconCheck } from "@/components/icons";
+import {
+  IconCheck,
+  IconInfo,
+  IconScroll,
+  IconCalendar,
+  IconMap,
+  IconBook,
+  IconGrave,
+  IconAward,
+  IconGrid,
+  IconUser,
+  IconClock,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,7 +25,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { CheckControl, CheckRow } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
 import { supabase } from "@/lib/supabase";
 
 import { t } from "@lingui/core/macro";
@@ -31,6 +43,19 @@ export const SHARE_SECTIONS = [
   "timeline",
 ] as const;
 export type ShareSection = (typeof SHARE_SECTIONS)[number];
+
+const SECTION_ICONS: Record<ShareSection, ReactNode> = {
+  info: <IconInfo />,
+  board: <IconScroll />,
+  events: <IconCalendar />,
+  map: <IconMap />,
+  heritage: <IconBook />,
+  graves: <IconGrave />,
+  honor: <IconAward />,
+  mosaic: <IconGrid />,
+  profiles: <IconUser />,
+  timeline: <IconClock />,
+};
 
 export function sectionLabel(k: ShareSection): { title: string; hint: string } {
   switch (k) {
@@ -174,23 +199,14 @@ function ShareSectionsList({
         return (
           <CheckRow
             key={k}
+            icon={SECTION_ICONS[k]}
             title={l.hint}
-          >
-            <CheckControl
-              type="checkbox"
-              checked={picked.has(k)}
-              disabled={!data || save.isPending}
-              onChange={() => toggle(k)}
-            />
-            <span className="min-w-0">
-              <span className="block">{l.title}</span>
-              {!compact && (
-                <span className="block text-sm text-muted-foreground">
-                  {l.hint}
-                </span>
-              )}
-            </span>
-          </CheckRow>
+            checked={picked.has(k)}
+            disabled={!data || save.isPending}
+            onChange={() => toggle(k)}
+            label={l.title}
+            note={compact ? undefined : l.hint}
+          />
         );
       })}
     </DividedList>

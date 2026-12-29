@@ -1,8 +1,10 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
 
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { FilterFormContext } from "@/components/form/FilterFormContext";
 import { IconSliders } from "@/components/icons";
+import { InSidePanelContext } from "@/components/panel/context";
+import { TabSlotContext } from "@/components/ui/tabSlotContext";
 
 import { t } from "@lingui/core/macro";
 /**
@@ -37,6 +39,9 @@ export function CollapsibleFilters({
 }) {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLButtonElement>(null);
+  const tabSlot = useContext(TabSlotContext);
+  const inPanel = useContext(InSidePanelContext);
+  const claimTabs = inPanel ? null : tabSlot;
   const toggle = (
     <button
       ref={anchorRef}
@@ -69,7 +74,14 @@ export function CollapsibleFilters({
   return (
     <>
       {search ? (
-        search(toggle)
+        claimTabs ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <div ref={claimTabs} className="w-max max-w-full shrink-0 empty:hidden" />
+            <div className="min-w-[13rem] flex-1">{search(toggle)}</div>
+          </div>
+        ) : (
+          search(toggle)
+        )
       ) : (
         <div className="flex items-center gap-2">{toggle}</div>
       )}

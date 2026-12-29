@@ -1,3 +1,5 @@
+import { IconHelp } from "@/components/icons";
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormSection } from "@/components/form/FormSection";
 import { RichSelect } from "@/components/ui/rich-select";
@@ -122,6 +124,12 @@ export default function People() {
 
   return (
     <div ref={stageRootRef} className="space-y-3">
+      <PageHeader
+        icon={<IconUsers className="h-7 w-7" />}
+        title={t`Danh bạ`}
+        description={t`Mọi người trong dòng họ: tìm, lọc, thêm mới.`}
+        helpLink={<PageGuide page="people" tab={view} tabs={tabs} options={{ canEdit: canEditClan(clan), hasSelection }} row={{ className: "inline-flex items-center gap-1 text-sm text-primary hover:underline", content: <><IconHelp aria-hidden="true" className="size-4" />{t`Xem hướng dẫn`}</>, label: t`Mở hướng dẫn` }} />}
+      />
       <TabFrame
         bar={
           isMember && (
@@ -141,10 +149,6 @@ export default function People() {
           )
         }
       >
-        {/* Màn rộng: cột hướng dẫn phải có sẵn cả ở tab Danh sách (bản trong ngăn Tuỳ chọn chỉ hiện khi mở ngăn). */}
-        {view !== "people" && <div className="flex justify-end -mb-2">
-          <PageGuide page="people" tab={view} tabs={tabs} options={{ canEdit: canEditClan(clan), hasSelection }} row={{ className: "text-xs text-muted-foreground hover:text-primary", content: t`Hướng dẫn`, label: t`Mở hướng dẫn` }} />
-        </div>}
         {view === "relations" && <RelationsContent />}
         {view === "ladder" && <BacThangContent />}
         {view === "kinship" && (
@@ -577,7 +581,7 @@ function PeopleList({
             </Select>
             </FilterGroup>
             {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
-            <PageGuide page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />
+            <PageGuide dialogOnly page="people" tab="people" tabs={[{ id: "people", label: t`Danh sách` }]} options={{ canEdit, hasSelection }} />
           </>
         )}
         </CollapsibleFilters>

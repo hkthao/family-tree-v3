@@ -1,3 +1,5 @@
+import { IconBuildings } from "@/components/icons";
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -41,7 +43,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
 import { RichSelect } from "@/components/ui/rich-select";
 
 import "./ClansFilters.css";
@@ -131,6 +133,7 @@ export default function Clans() {
 
   // The text box keeps its own live value (seeded from the URL); only
   // the debounced value is pushed to the URL + used for the query.
+  const desktop = useMediaQuery(DESKTOP_QUERY);
   const [search, setSearch] = useState(debounced);
   const [histSort, setHistSort] = useState<HistoricalSort>(readHistoricalSort);
   const changeHistSort = (v: HistoricalSort) => {
@@ -292,13 +295,7 @@ export default function Clans() {
   const showMedals =
     tab === "community" && (sort === "quality" || sort === "members") && !active.isPlaceholderData;
   const rankBase = ((data?.page ?? 1) - 1) * PAGE_SIZE;
-
-  return (
-    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} />
-      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain`}>
-
-        {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
+  const tabBar = (
         <UnderlineTabs<Tab>
           value={tab}
           onChange={setTab}
@@ -311,6 +308,17 @@ export default function Clans() {
             ...(showHistorical ? [{ id: "historical" as const, label: t`Lịch sử`, icon: <IconClock />, count: historicalQ.data?.length || undefined }] : []),
           ]}
         />
+  );
+
+  return (
+    <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
+      <AppHeader pageGuide />
+      <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain`}>
+        <PageHeader icon={<IconBuildings className="h-7 w-7" />} title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} description={t`Dòng họ của bạn, dòng họ công khai và đã xem.`} />
+
+        {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
+        {/* Máy tính: tab nằm cùng hàng với ô tìm (bên dưới); điện thoại: tab một hàng riêng. */}
+        {!desktop && <TabFrame bar={tabBar}>{null}</TabFrame>}
 
         <div
           role="tabpanel"
@@ -325,7 +333,9 @@ export default function Clans() {
                 changeHistSort("era_asc");
               }}
               search={(toggle) => (
-                <div>
+                <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-2">
+                  {desktop && <div className="w-max max-w-full shrink-0">{tabBar}</div>}
+                  <div className="min-w-0 flex-1">
                   <SearchInput
                     label={t`Tìm dòng họ`}
                     value={search}
@@ -349,6 +359,7 @@ export default function Clans() {
                       </>
                     }
                   />
+                  </div>
                 </div>
               )}
               activeCount={

@@ -1,3 +1,5 @@
+import { ActionRow } from "@/components/form/ActionRow";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { ClanOgPanel } from "@/components/ClanOgPanel";
 import { t } from "@lingui/core/macro";
@@ -579,71 +581,36 @@ function Detail({
         </div>
       </div>
 
-      <div className="space-y-1">
-        <div className="text-sm font-semibold">{t`Đường dẫn`}</div>
-        <div className="flex items-center gap-2 rounded-md border bg-card px-3 py-2">
+      <FormSection title={t`Đường dẫn`} footer={scopeNote(item.kind)}>
+        <div className="flex min-h-[52px] items-center gap-2 px-4 py-2">
           <code className="min-w-0 flex-1 truncate text-sm" title={url}>
             {url}
           </code>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label={t`Sao chép liên kết`}
-            onClick={onCopy}
-          >
+          <Button size="icon-sm" variant="ghost" aria-label={t`Sao chép liên kết`} onClick={onCopy}>
             <IconCopy className="h-4 w-4" />
           </Button>
           <OpenLinkButton url={url} />
         </div>
-      </div>
+      </FormSection>
 
       {canExtend && (
-        <div className="space-y-1.5">
-          <div className="text-sm font-semibold">{t`Gia hạn`}</div>
-          <div className="flex flex-wrap gap-2">
-            {EXTEND.map((e) => (
-              <Button
-                key={e.d}
-                size="sm"
-                variant="outline"
-                className="px-3 text-sm"
-                disabled={extend.isPending}
-                onClick={() => extend.mutate(e.d)}
-              >
-                <IconPlus className="mr-1.5 h-4 w-4" />
-                {e.label()}
-              </Button>
-            ))}
-          </div>
-          {item.source === "card" && (
-            <p className="text-xs text-muted-foreground">{t`Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia hạn.`}</p>
-          )}
-        </div>
+        <FormSection title={t`Gia hạn`} footer={item.source === "card" ? t`Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia hạn.` : undefined}>
+          {EXTEND.map((e) => (
+            <ActionRow key={e.d} icon={<IconPlus />} label={e.label()} disabled={extend.isPending} onClick={() => extend.mutate(e.d)} />
+          ))}
+        </FormSection>
       )}
 
-      <p className="rounded-lg border border-dashed px-3 py-2.5 text-sm text-muted-foreground">
-        {scopeNote(item.kind)}
-      </p>
-
-      <div className="flex flex-wrap justify-between gap-2 border-t pt-3">
-        {item.source === "link" ? (
-          <Button
-            size="sm"
-            variant="outline"
-            className="px-3 text-sm text-destructive"
-            onClick={onRemove}
-          >
+      <PanelActionBar>
+        {item.source === "link" && (
+          <Button variant="destructive-outline" onClick={onRemove}>
             <IconTrash className="mr-1.5 h-4 w-4" />
             {t`Xoá hẳn`}
           </Button>
-        ) : (
-          <span />
         )}
         {!item.revoked && st !== "expired" && (
           <Button
-            size="sm"
             variant="outline"
-            className="px-3 text-sm"
             disabled={end.isPending}
             onClick={async () => {
               const ok = await confirm({
@@ -662,7 +629,7 @@ function Detail({
             {item.source === "card" ? t`Gỡ thiệp` : t`Thu hồi`}
           </Button>
         )}
-      </div>
+      </PanelActionBar>
     </div>
   );
 }

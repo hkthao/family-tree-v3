@@ -1,3 +1,5 @@
+import { PlatformSide } from "@/components/PlatformSide";
+import { PhoneLoginHost } from "@/components/QrSignInButton";
 import { ErrorPage } from "@/components/ErrorPage";
 import { lazy, Suspense, useEffect } from "react";
 import {
@@ -35,6 +37,7 @@ import { t } from "@lingui/core/macro";
 // trang đang vào, không gánh code của cả 65 trang. Giảm mạnh thời gian tải lần
 // đầu, nhất là trên mobile (~67% người dùng) & trình duyệt trong Facebook.
 const Account = lazy(() => import("@/pages/Account"));
+const AccountPassword = lazy(() => import("@/pages/AccountPassword"));
 // Đại gia phả (cây gia phả chung của người Việt): tách riêng khỏi chức năng dòng họ, nạp lười.
 const CommunityTree = lazy(
   () => import("@/features/community-tree/CommunityTreePage"),
@@ -162,8 +165,10 @@ export default function App() {
       <DocumentTitle />
       <AnalyticsTracker />
       <ToastProvider>
+        <PhoneLoginHost />
         <ConfirmDialogProvider>
           <CriticalBanner />
+          <PlatformSide>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/login" element={<Login />} />
@@ -554,6 +559,7 @@ export default function App() {
                   </RequireAuth>
                 }
               />
+              <Route path="/account/mat-khau" element={<RequireAuth><AccountPassword /></RequireAuth>} />
               {/* Khu quản trị: MỖI MÀN MỘT TRANG (xem lib/adminScreens.tsx).
             /admin là lưới chọn màn, kiểu màn hình chính điện thoại. */}
               <Route
@@ -691,6 +697,7 @@ export default function App() {
               <Route path="*" element={<ErrorPage variant="notFound" />} />
             </Routes>
           </Suspense>
+          </PlatformSide>
           <OfflineIndicator />
           <MascotTip />
           <UpdateBanner />

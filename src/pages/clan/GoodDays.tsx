@@ -1,3 +1,5 @@
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
+import { TabSlot } from "@/components/ui/TabSlot";
 import { weekdayName } from "@/lib/formatDate";
 import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
@@ -151,6 +153,7 @@ export default function GoodDays() {
     return map;
   }, [tree, events, anniversaries, cursor.y, clan.generation_offset]);
 
+  const desktop = useMediaQuery(DESKTOP_QUERY);
   const [q, setQ] = useState("");
 
   // Lịch tháng + ngày đang xem chi tiết. Nhận ?date=YYYY-MM-DD (từ trang Sự
@@ -214,9 +217,24 @@ export default function GoodDays() {
   }, [q, eventsByDay, today]);
 
   const dayEvents = calendarEventsByDay.get(selectedIso) ?? [];
+  const searchBox = (
+      <SearchInput
+        label={t`Tìm ngày, sự kiện, lễ tết`}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder={t`Tìm sự kiện, lễ tết, hoặc gõ ngày 20/11…`}
+      />
+  );
 
   return (
     <div className="space-y-3">
+      {/* Máy tính: ô tìm kiếm lên đầu trang, cùng dòng với hàng tab; điện thoại giữ dưới lịch. */}
+      {desktop && (
+        <div className="flex flex-wrap items-center gap-2">
+          <TabSlot />
+          <div className="min-w-[13rem] flex-1">{searchBox}</div>
+        </div>
+      )}
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
         <MonthCalendar
           cursor={cursor}
@@ -227,12 +245,7 @@ export default function GoodDays() {
           eventsByDay={calendarEventsByDay}
         />
         <div className="flex min-w-0 flex-col gap-3 lg:self-stretch">
-          <SearchInput
-            label={t`Tìm ngày, sự kiện, lễ tết`}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t`Tìm sự kiện, lễ tết, hoặc gõ ngày 20/11…`}
-          />
+          {!desktop && searchBox}
 
       {q.trim() && (
         <ul className="divide-y overflow-hidden rounded-md border bg-card shadow-sm">

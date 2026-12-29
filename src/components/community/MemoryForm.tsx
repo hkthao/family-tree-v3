@@ -14,6 +14,8 @@ import {
   IconUsers,
   IconX,
   IconCheck,
+  IconGlobe,
+  IconGrave,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -405,7 +407,7 @@ export function MemoryForm(props: Props) {
               onChange={(e) => setFName(e.target.value)}
             />
           </div>
-          <CheckRow
+          <CheckRow icon={<IconGrave />}
               label={t`Đã mất`}
               checked={fDeceased}
               onChange={(e) => setFDeceased(e.target.checked)}
@@ -554,7 +556,7 @@ export function MemoryForm(props: Props) {
             )}
             {/* Ảnh tập thể chưa rõ ai: nhờ cả nhà khoanh mặt, ghi tên (P2). Chỉ thành viên, chỉ ảnh tải lên. */}
             {PHOTO_IDENTIFY_ENABLED && mediaSource === "file" && photo && !isGuest && (
-              <CheckRow
+              <CheckRow icon={<IconUsers />}
                 label={t`Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)`}
                 checked={identify}
                 onChange={(e) => setIdentify(e.target.checked)}
@@ -620,13 +622,13 @@ export function MemoryForm(props: Props) {
         {!isInfo && !answerMode && (
           <>
             {!isGuest && (
-              <CheckRow
+              <CheckRow icon={<IconGlobe />}
                 label={t`Cho hiện ở trang chia sẻ (người ngoài có link cũng đọc được — chỉ áp dụng với người đã mất)`}
                 checked={showOnShare}
                 onChange={(e) => setShowOnShare(e.target.checked)}
               />
             )}
-            <CheckRow
+            <CheckRow icon={<IconBook />}
               label={t`Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ`}
               checked={allowAi}
               onChange={(e) => setAllowAi(e.target.checked)}
@@ -654,13 +656,13 @@ export function MemoryForm(props: Props) {
       {!isInfo && !answerMode && (
         <div className="space-y-2 text-sm">
           {!isGuest && (
-            <CheckRow
+            <CheckRow icon={<IconGlobe />}
                 label={t`Cho hiện ở trang chia sẻ (người ngoài có link cũng đọc được — chỉ áp dụng với người đã mất)`}
                 checked={showOnShare}
                 onChange={(e) => setShowOnShare(e.target.checked)}
               />
           )}
-          <CheckRow
+          <CheckRow icon={<IconBook />}
               label={t`Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ`}
               checked={allowAi}
               onChange={(e) => setAllowAi(e.target.checked)}

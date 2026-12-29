@@ -72,7 +72,7 @@ describe("Thanh trên và lỗi trong trang", () => {
     const menu = screen.getByRole("menu", { name: "Tuỳ chọn" });
     const [preferences, utilities] = within(menu).getAllByRole("group");
 
-    expect(menu).toHaveClass("gap-2");
+    expect(menu).toHaveClass("gap-px");
     expect(within(preferences).getByRole("menuitem", { name: "Giao diện tối" })).toBeVisible();
     expect(within(utilities).getByRole("menuitem", { name: "Mã QR mở app" })).toBeVisible();
     fireEvent.keyDown(menu, { key: "Escape" });

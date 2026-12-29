@@ -1,3 +1,4 @@
+import { TabSlot } from "@/components/ui/TabSlot";
 import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -205,8 +206,9 @@ export function RelationsContent({
       {idx && focal && (
         <>
           {/* Chọn người + xuất PDF cùng một hàng. */}
-          <div className="relative z-20 flex items-center gap-2">
-            <div className="min-w-0 flex-1">
+          <div className="relative z-20 flex items-center gap-2 lg:flex-wrap">
+            <TabSlot />
+            <div className="min-w-0 flex-1 lg:min-w-[15rem]">
               <PersonSelect
                 id="relations-person"
                 value={focal.id}

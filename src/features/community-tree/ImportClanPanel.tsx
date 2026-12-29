@@ -78,8 +78,8 @@ export function ImportClanPanel({
   return (
     <SidePanel open={open} onClose={() => { setDescent(undefined); onClose(); }} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
       <div className="flex flex-1 flex-col space-y-4">
-        <FormSection footer={<Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>}>
         <ClanShareHelp addLabel={t`Thêm vào`} />
+        <FormSection footer={<Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>}>
         {clans.isLoading && <p className="text-muted-foreground"><Trans>Đang tải…</Trans></p>}
         {clans.isError && (
           <Callout tone="warning">

@@ -360,7 +360,7 @@ export default function TreeCanvases() {
       >
         <div className="flex flex-1 flex-col space-y-3">
           <FormSection>
-            <TextField
+            <TextField placeholder={t`Vd: Cây chi trưởng`}
               id="tree-canvas-edit-name"
               label={t`Tên cây`}
               icon={<IconTree />}

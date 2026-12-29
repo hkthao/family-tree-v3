@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
 
 import { SIDE_COLUMN_CARD, SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_ROW } from "@/components/sideColumnStyles";
-import { sideTabsSlot } from "@/lib/sideTabsSlot";
+import { sideGuideSlot } from "@/lib/sideTabsSlot";
 
 const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)] z-[31] flex w-[var(--home-side-w)] before:!hidden";
 
@@ -114,7 +114,7 @@ export function SideColumn({
         </header>
         <div className="mx-3 mb-3 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* Tab của trang nằm ở đây khi cột đang mở; thu gọn cột thì trang hiện lại hàng tab ngang. */}
-          <div ref={sideTabsSlot.set} data-side-tabs className="mb-4 empty:hidden" />
+          <div ref={sideGuideSlot.set} data-side-guide className="mb-4 empty:hidden" />
           {children}
         </div>
       </div>

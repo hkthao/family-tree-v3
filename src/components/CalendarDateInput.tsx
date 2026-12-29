@@ -183,7 +183,7 @@ export function CalendarDateInput({
             />
             {/* Tháng nhuận chỉ có ở lịch âm, nên đứng sau phần chọn lịch. */}
             {isLunar && (
-              <CheckRow
+              <CheckRow icon={<IconCalendar />}
                 label={t`Tháng nhuận`}
                 checked={value.isLeap}
                 onChange={(e) => onChange({ ...value, isLeap: e.target.checked })}

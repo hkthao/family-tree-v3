@@ -1,4 +1,6 @@
-import { CheckControl, CheckRow } from "@/components/ui/check-control";
+import type { ReactNode } from "react";
+import { IconSun, IconCompass, IconStar, IconMoon, IconAlertTriangle } from "@/components/icons";
+import { CheckRow } from "@/components/form/CheckRow";
 import { useState } from "react";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -23,6 +25,14 @@ export const ALMANAC_PREF_ITEMS: { key: AlmanacPrefKey; label: string }[] =
     { key: "tietKhi", label: msg`Tiết khí` },
     { key: "kieng", label: msg`Cảnh báo ngày kiêng` },
   ]) as unknown as { key: AlmanacPrefKey; label: string }[];
+
+const ITEM_ICONS: Record<AlmanacPrefKey, ReactNode> = {
+  hoangDao: <IconSun />,
+  truc: <IconCompass />,
+  tu: <IconStar />,
+  tietKhi: <IconMoon />,
+  kieng: <IconAlertTriangle />,
+};
 
 const STORAGE_KEY = "almanac-display-prefs";
 
@@ -68,14 +78,7 @@ export function AlmanacDisplayToggles({
     return (
       <div className="grid min-w-0 rounded-[14px] bg-card">
         {ALMANAC_PREF_ITEMS.map((it) => (
-          <CheckRow key={it.key}>
-            <CheckControl
-              type="checkbox"
-              checked={prefs[it.key]}
-              onChange={() => toggle(it.key)}
-            />
-            <span className="min-w-0">{it.label}</span>
-          </CheckRow>
+          <CheckRow key={it.key} icon={ITEM_ICONS[it.key]} label={it.label} checked={prefs[it.key]} onChange={() => toggle(it.key)} />
         ))}
       </div>
     );

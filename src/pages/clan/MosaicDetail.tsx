@@ -651,9 +651,9 @@ function EditMosaicForm({
         <TextAreaField id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="edit-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>
-        <TextField id="edit-slots" label={t`Số mảnh`} icon={<IconGrid />} note={t`Tối thiểu ${minSlots} (đang có mảnh ở ô xa nhất).`} type="number" inputMode="numeric" min={minSlots} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Number(e.target.value) || minSlots)} />
-        <TextField id="edit-cols" label={t`Số cột`} icon={<IconGrid />} type="number" inputMode="numeric" min={3} max={12} value={cols} onChange={(e) => setCols(Number(e.target.value) || 3)} />
-        <TextField id="edit-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Number(e.target.value) || 1)} />
+        <TextField placeholder={t`Vd: 100`} id="edit-slots" label={t`Số mảnh`} icon={<IconGrid />} note={t`Tối thiểu ${minSlots} (đang có mảnh ở ô xa nhất).`} type="number" inputMode="numeric" min={minSlots} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Number(e.target.value) || minSlots)} />
+        <TextField placeholder={t`Vd: 10`} id="edit-cols" label={t`Số cột`} icon={<IconGrid />} type="number" inputMode="numeric" min={3} max={12} value={cols} onChange={(e) => setCols(Number(e.target.value) || 3)} />
+        <TextField placeholder={t`Vd: 1`} id="edit-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Number(e.target.value) || 1)} />
         <CheckRow icon={<IconGrid />} label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
       </FormSection>
       <FormActions>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import { IconBell, IconScroll, IconShield, IconSparkles } from "@/components/icons";
 import {
   TabFrame,
   UnderlineTabs,
@@ -15,6 +16,14 @@ export interface RouteTab {
   to: string;
   label: string;
 }
+
+/** Icon của từng tab theo địa chỉ (danh sách tab nằm ở file .ts dùng chung với hướng dẫn trang). */
+const TAB_ICONS: Record<string, ReactNode> = {
+  "/announcements": <IconBell />,
+  "/changelog": <IconSparkles />,
+  "/chinh-sach-rieng-tu": <IconShield />,
+  "/dieu-khoan-su-dung": <IconScroll />,
+};
 
 export function RouteTabs({
   tabs,
@@ -39,7 +48,7 @@ export function RouteTabs({
       bar={
         <UnderlineTabs
           ariaLabel={ariaLabel}
-          tabs={tabs.map(({ to, label }) => ({ id: to, label }))}
+          tabs={tabs.map(({ to, label }) => ({ id: to, label, icon: TAB_ICONS[to] }))}
           value={active.to}
           onChange={(to) => navigate(to)}
         />

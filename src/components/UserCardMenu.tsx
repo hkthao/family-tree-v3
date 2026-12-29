@@ -1,3 +1,4 @@
+import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -5,6 +6,7 @@ import { Link } from "react-router-dom";
 import { MENU_ITEM, MENU_PANEL } from "@/components/headerStyles";
 import { IconKey, IconLogOut, IconMore, IconQrCode, IconUser } from "@/components/icons";
 import { signOutAndClearCache } from "@/lib/auth-actions";
+import { phoneLogin } from "@/lib/phoneLogin";
 
 /** Nút ⋮ cạnh tên người dùng ở chân menu trái: các việc của tài khoản. */
 export function UserCardMenu({ onPick }: { onPick: () => void }) {
@@ -53,7 +55,7 @@ export function UserCardMenu({ onPick }: { onPick: () => void }) {
         aria-label={t`Tuỳ chọn tài khoản`}
         title={t`Tuỳ chọn tài khoản`}
         data-testid="drawer-user-menu"
-        className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground"
+        className={MORE_BUTTON}
       >
         <IconMore className="size-5" />
       </button>
@@ -63,14 +65,14 @@ export function UserCardMenu({ onPick }: { onPick: () => void }) {
             <IconUser />
             {t`Tài khoản của tôi`}
           </Link>
-          <Link to="/account#mat-khau" onClick={pick} className={MENU_ITEM}>
+          <Link to="/account/mat-khau" onClick={pick} className={MENU_ITEM}>
             <IconKey />
             {t`Đổi mật khẩu`}
           </Link>
-          <Link to="/account#dang-nhap-dien-thoai" onClick={pick} className={MENU_ITEM}>
+          <button type="button" onClick={() => { pick(); phoneLogin.set(true); }} className={MENU_ITEM}>
             <IconQrCode />
             {t`Đăng nhập trên điện thoại`}
-          </Link>
+          </button>
           <button
             type="button"
             data-testid="drawer-logout-button"

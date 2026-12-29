@@ -12,7 +12,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
-import { HOME_SIDE_QUERY } from "@/hooks/useMediaQuery";
+import { DESKTOP_QUERY } from "@/hooks/useMediaQuery";
 import { track } from "@/lib/analytics";
 import { clanHubs } from "@/lib/clanHubs";
 import { getPageGuide, pageGuideIntro, type GuideOptions, type GuidePage } from "@/lib/pageGuide";
@@ -274,7 +274,7 @@ it("mở hướng dẫn đố vui với thứ tự và nhãn của các bước 
 
 it("hiện hướng dẫn đố vui ở cột rộng và báo điều kiện chơi cho khách", () => {
   vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query === HOME_SIDE_QUERY,
+    matches: query === DESKTOP_QUERY || query === "(min-width: 1200px)",
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));
@@ -288,7 +288,7 @@ it("hiện hướng dẫn đố vui ở cột rộng và báo điều kiện ch�
 
 it("nhớ cột đã thu gọn và giữ cột khi URL mở bảng sửa", async () => {
   vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query === HOME_SIDE_QUERY,
+    matches: query === DESKTOP_QUERY || query === "(min-width: 1200px)",
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));

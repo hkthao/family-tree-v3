@@ -357,7 +357,7 @@ export function ContributeDialog({
               <div className="mt-4 space-y-3">
                 {mode === "edit_person" && <FormSection>
                   <TextField id="contribute-edit-name" label={t`Họ và tên`} icon={<IconUser />} value={editName} placeholder={t`Chạm để nhập`} onChange={(e) => setEditName(e.target.value)} />
-                  <CheckRow label={t`Đã mất`} checked={!editIsLiving} onChange={(e) => setEditIsLiving(!e.target.checked)} />
+                  <CheckRow icon={<IconGrave />} label={t`Đã mất`} checked={!editIsLiving} onChange={(e) => setEditIsLiving(!e.target.checked)} />
                   <TextField id="contribute-edit-birth-year" label={t`Năm sinh`} icon={<IconCalendar />} type="number" inputMode="numeric" value={editBirthYear} onChange={(e) => setEditBirthYear(e.target.value)} placeholder="1920" />
                   {!editIsLiving && <TextField id="contribute-edit-death-year" label={t`Năm mất`} icon={<IconCalendar />} type="number" inputMode="numeric" value={editDeathYear} onChange={(e) => setEditDeathYear(e.target.value)} placeholder="1990" />}
                   <TextField id="contribute-edit-birth-place" label={t`Nơi sinh`} icon={<IconMapPin />} value={editBirthPlace} placeholder={t`Chạm để nhập`} onChange={(e) => setEditBirthPlace(e.target.value)} />
@@ -376,7 +376,7 @@ export function ContributeDialog({
                   <TextField id="contribute-add-name" label={t`Họ và tên`} icon={<IconUser />} value={addName} placeholder={t`Chạm để nhập`} onChange={(e) => setAddName(e.target.value)} />
                   <ChoiceRow type="radio" label={t`Nam`} name="add_gender" checked={addGender === "M"} onChange={() => setAddGender("M")} />
                   <ChoiceRow type="radio" label={t`Nữ`} name="add_gender" checked={addGender === "F"} onChange={() => setAddGender("F")} />
-                  <CheckRow label={t`Đã mất`} checked={!addIsLiving} onChange={(e) => setAddIsLiving(!e.target.checked)} />
+                  <CheckRow icon={<IconGrave />} label={t`Đã mất`} checked={!addIsLiving} onChange={(e) => setAddIsLiving(!e.target.checked)} />
                   <TextField id="contribute-add-birth-year" label={t`Năm sinh`} icon={<IconCalendar />} type="number" value={addBirthYear} onChange={(e) => setAddBirthYear(e.target.value)} placeholder="1950" />
                   {!addIsLiving && <TextField id="contribute-add-death-year" label={t`Năm mất`} icon={<IconCalendar />} type="number" value={addDeathYear} placeholder={t`Chạm để nhập`} onChange={(e) => setAddDeathYear(e.target.value)} />}
                   <TextAreaField id="contribute-add-bio" label={t`Ghi chú`}><Textarea id="contribute-add-bio" value={addBio} onChange={(e) => setAddBio(e.target.value)} rows={3} placeholder={t`Chạm để nhập`} /></TextAreaField>

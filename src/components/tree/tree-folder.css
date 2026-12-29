@@ -287,8 +287,11 @@
   outline-offset: -2px;
   box-shadow: none;
 }
-.folder-view :is(.folder-icon-button, a.folder-person-content, .folder-menu button, .folder-focus-link, .folder-unlinked-toggle):hover,
-.folder-person-menu > button[aria-expanded="true"] { background-color: var(--folder-hover); }
+.folder-view :is(.folder-icon-button, a.folder-person-content, .folder-menu button, .folder-focus-link, .folder-unlinked-toggle):hover { background-color: var(--folder-hover); }
+/* Nút ba chấm của một người: vòng tô 32px, không tô hết nút. */
+.folder-view .folder-person-menu > button { position: relative; isolation: isolate; background-color: transparent; }
+.folder-person-menu > button::before { content: ""; position: absolute; inset: 0; z-index: -1; width: 32px; height: 32px; margin: auto; border-radius: 50%; }
+.folder-person-menu > button:hover::before, .folder-person-menu > button[aria-expanded="true"]::before { background-color: var(--folder-hover); }
 
 
 @media (min-width: 1024px) {

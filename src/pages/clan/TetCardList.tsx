@@ -1,3 +1,4 @@
+import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -364,7 +365,7 @@ export default function TetCardList() {
                 )}
                 <div className="relative flex shrink-0 items-center px-2">
                   <details className="group relative" data-row-menu>
-                    <summary role="button" className="grid size-11 cursor-pointer list-none place-items-center rounded-full text-foreground hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" aria-label={t`Thao tác với ${menuName}`} title={t`Thao tác`}>
+                    <summary role="button" className={`${MORE_BUTTON} cursor-pointer list-none`} aria-label={t`Thao tác với ${menuName}`} title={t`Thao tác`}>
                       <IconMoreHorizontal className="size-5" />
                     </summary>
                     <div className="absolute right-0 top-full z-30 mt-1 min-w-48 overflow-hidden rounded-xl border bg-card p-1 shadow-xl">

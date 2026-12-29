@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { IconCalendar } from "@/components/icons";
 import { Input } from "@/components/ui/input";
@@ -47,6 +47,8 @@ export function DatePicker({
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState(isoToVi(value));
+  const popRef = useRef<HTMLDivElement>(null);
+  const [above, setAbove] = useState(false);
   const sel = parseIso(value);
   const today = parseIso(todayIso())!;
   const [view, setView] = useState({
@@ -74,6 +76,24 @@ export function DatePicker({
       document.removeEventListener("touchstart", onDown);
     };
   }, [open]);
+
+  // Phía dưới hết chỗ (đáy màn hình / chân ngăn kéo) mà phía trên rộng hơn thì mở lịch lên trên.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const pop = popRef.current;
+    if (!open || !root || !pop) return;
+    let top = 0;
+    let bottom = window.innerHeight;
+    for (let el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (!/auto|scroll|hidden/.test(getComputedStyle(el).overflowY)) continue;
+      const box = el.getBoundingClientRect();
+      top = Math.max(top, box.top);
+      bottom = Math.min(bottom, box.bottom);
+    }
+    const field = root.getBoundingClientRect();
+    const below = bottom - field.bottom;
+    setAbove(below < pop.offsetHeight + 8 && field.top - top > below);
+  }, [open, view]);
 
   function type(raw: string) {
     const masked = maskViDate(raw);
@@ -156,9 +176,11 @@ export function DatePicker({
       )}
       {open && (
         <div
+          ref={popRef}
           role="dialog"
           aria-label={t`Chọn ngày`}
-          className="absolute left-0 z-30 mt-1 w-80 max-w-full rounded-[16px] border bg-card p-[8px] pt-[14px] text-popover-foreground shadow-lg"
+          data-above={above || undefined}
+          className={cn("absolute left-0 z-30 w-80 max-w-[calc(100vw-3.5rem)] rounded-[16px] border bg-card p-[8px] pt-[14px] text-popover-foreground shadow-lg", above ? "bottom-full mb-1" : "mt-1")}
         >
           <div className="mb-1 grid grid-cols-[32px_minmax(0,1.3fr)_minmax(0,1fr)_32px] items-center gap-1">
             <button

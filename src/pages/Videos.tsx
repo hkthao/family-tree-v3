@@ -1,3 +1,6 @@
+import { IconBook } from "@/components/icons";
+import { PageGuide } from "@/components/PageGuide";
+import { PageHeader } from "@/components/PageHeader";
 import { HelpIndexControls, HelpNoResults } from "@/components/HelpIndexControls";
 import { RichSelect } from "@/components/ui/rich-select";
 import { useEffect, useMemo, useState } from "react";
@@ -55,7 +58,8 @@ export default function Videos() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-4 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+        <PageHeader icon={<IconBook className="h-7 w-7" />} title={t`Trợ giúp`} description={t`Bài viết và video hướng dẫn dùng app.`} helpLink={<PageGuide page="tro-giup" />} />
         <HelpIndexControls mode="videos" query={query} onQueryChange={setQuery}>
           <RichSelect
             variant="row"

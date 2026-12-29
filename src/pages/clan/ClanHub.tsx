@@ -1,3 +1,4 @@
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { lazy, Suspense, useState, type ComponentType } from "react";
 import {
   Navigate,
@@ -11,7 +12,6 @@ import { HubEmbedContext } from "@/components/hubEmbed";
 import { LoadingState } from "@/components/LoadingState";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
-import { SideTabList, useSideTabsSlot } from "@/components/sideTabs";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -73,8 +73,9 @@ function HubSegmentTabs({ tabs, activeId, onSelect, variant }: {
   variant: "heritage" | "fund";
 }) {
   const heritage = variant === "heritage";
-  const sideSlot = useSideTabsSlot();
-  if (sideSlot) return <SideTabList slot={sideSlot} tabs={tabs} value={activeId} onChange={onSelect} ariaLabel={t`Chọn mục`} />;
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  // Máy tính: cùng một kiểu hàng tab thấp như mọi trang, để nằm vừa cạnh ô tìm kiếm.
+  if (desktop) return <UnderlineTabs ariaLabel={t`Chọn mục`} tabs={tabs} value={activeId} onChange={onSelect} />;
   return (
     <div role="tablist" aria-label={t`Chọn mục`} className={heritage
       ? "grid grid-cols-3 gap-1 rounded-[22px] border bg-card p-1 shadow-sm"
@@ -152,12 +153,12 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   if (def.bare) {
     return (
       <div className="space-y-3">
-        {key !== "thiep" && <PageHeader
+        <PageHeader
           icon={hubIcon(key, "h-7 w-7")}
           title={def.label}
           description={def.hint}
           helpLink={helpLink}
-        />}
+        />
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>
             <Page key={active.id} />
@@ -187,14 +188,12 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   return (
     <div className="space-y-3">
-      {key !== "lich" && key !== "di-san" && key !== "quy" && key !== "ky-uc" && key !== "dong-gop" && key !== "ban-do" && key !== "du-lieu" && key !== "chia-se" && key !== "cai-dat" && (
-        <PageHeader
-          icon={hubIcon(key, "h-7 w-7")}
-          title={def.label}
-          description={def.hint}
-          helpLink={helpLink}
-        />
-      )}
+      <PageHeader
+        icon={hubIcon(key, "h-7 w-7")}
+        title={def.label}
+        description={def.hint}
+        helpLink={helpLink}
+      />
       <TabFrame bar={tabBar}>
         <HubEmbedContext.Provider value>
           <Suspense fallback={<LoadingState />}>

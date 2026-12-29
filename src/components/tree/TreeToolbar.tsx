@@ -1,3 +1,4 @@
+import { TabSlot } from "@/components/ui/TabSlot";
 import type { ReactNode } from "react";
 
 /**
@@ -17,8 +18,9 @@ export function TreeActions({ children, className = "flex" }: { children: ReactN
 /** Hàng đầu của mọi kiểu cây: ô chọn người + nhóm nút. */
 export function TreeToolbar({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="print-hide flex items-center gap-2">
-      <div className="min-w-0 flex-1">{children}</div>
+    <div className="print-hide flex items-center gap-2 lg:flex-wrap">
+      <TabSlot />
+      <div className="min-w-0 flex-1 lg:min-w-[15rem]">{children}</div>
       {actions}
     </div>
   );

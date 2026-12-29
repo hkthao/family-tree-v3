@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -71,13 +72,13 @@ export default function Changelog() {
   const tabs = announcementGuideTabs();
 
   return (
-    <PlatformShell pageGuide title={t`Có gì mới`}>
+    <PlatformShell pageGuide>
+      <PageHeader icon={<IconSparkles className="h-7 w-7" />} title={t`Có gì mới`} description={t`Những thay đổi mới nhất của app.`} helpLink={<PageGuide page="thong-bao-cap-nhat" tab="changelog" tabs={user ? tabs : tabs.slice(1)} />} />
       <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
           tabs={tabs}
          hidden={!user}>
-        <div className="account-feed account-changelog">
-      <div className="flex justify-end"><PageGuide page="thong-bao-cap-nhat" tab="changelog" tabs={user ? tabs : tabs.slice(1)} /></div>
+        <div className="account-feed account-changelog space-y-3">
 
       <CollapsibleFilters
         activeCount={level ? 1 : 0}

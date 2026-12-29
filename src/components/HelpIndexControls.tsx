@@ -5,10 +5,10 @@ import { t } from "@lingui/core/macro";
 
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
-import { IconBook, IconList, IconSearch } from "@/components/icons";
+import { IconBook, IconList, IconPlay, IconSearch } from "@/components/icons";
 import { SearchInput } from "@/components/SearchInput";
 import { RichSelect } from "@/components/ui/rich-select";
-import "./help-index.css";
+import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
 
 export function HelpIndexControls({ mode, query, onQueryChange, children }: {
   mode: "docs" | "videos";
@@ -18,15 +18,19 @@ export function HelpIndexControls({ mode, query, onQueryChange, children }: {
 }) {
   const navigate = useNavigate();
   return (
-    <>
-      <div className="help-index-tabs" role="tablist" aria-label={t`Loại hướng dẫn`}>
-        <button type="button" role="tab" aria-selected={mode === "docs"} onClick={() => navigate("/docs")}>
-          <IconBook className="h-4 w-4" /> {t`Bài viết`}
-        </button>
-        <button type="button" role="tab" aria-selected={mode === "videos"} onClick={() => navigate("/huong-dan-video")}>
-          <span aria-hidden="true">▷</span> {t`Video`}
-        </button>
-      </div>
+    <TabFrame
+      bar={
+        <UnderlineTabs
+          ariaLabel={t`Loại hướng dẫn`}
+          value={mode}
+          onChange={(next) => navigate(next === "videos" ? "/huong-dan-video" : "/docs")}
+          tabs={[
+            { id: "docs", label: t`Bài viết`, icon: <IconBook /> },
+            { id: "videos", label: t`Video`, icon: <IconPlay /> },
+          ]}
+        />
+      }
+    >
       <CollapsibleFilters
         title={t`Tuỳ chọn trợ giúp`}
         search={(toggle) => (
@@ -58,7 +62,7 @@ export function HelpIndexControls({ mode, query, onQueryChange, children }: {
           </FilterGroup>
         )}
       </CollapsibleFilters>
-    </>
+    </TabFrame>
   );
 }
 

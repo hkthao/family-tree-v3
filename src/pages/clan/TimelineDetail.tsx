@@ -1,5 +1,6 @@
+import { RichSelect } from "@/components/ui/rich-select";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useParams } from "react-router-dom";
 
 import { Select } from "@/components/ui/select";
@@ -19,8 +20,14 @@ import { bioTimelineRows, yearOf } from "@/lib/personTimeline";
 import { createMilestones } from "@/lib/queries/timeline";
 import { splitTitleBody, suggestIcon } from "@/lib/timeline/titleBody";
 import { queryKeys } from "@/lib/queries/keys";
-import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconList, IconCalendar, IconDownload, IconSliders, IconSparkles } from "@/components/icons";
+import {
+  IconList,
+  IconCalendar,
+  IconDownload,
+  IconSliders,
+  IconSparkles,
+  IconQrCode,
+} from "@/components/icons";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
@@ -38,8 +45,14 @@ import { t } from "@lingui/core/macro";
  * (`/timeline/p/:personId`). Cùng một trang, cùng poster; chỉ khác dữ liệu (mốc `on_clan` hay mốc `person_id`).
  * Người sửa được: bấm vào mốc để sửa, nút nổi để thêm mốc (ngăn kéo bên phải như các màn khác).
  */
-export default function TimelineDetail() {
-  const { personId } = useParams<{ personId?: string }>();
+export default function TimelineDetail({ forPerson, leading }: {
+  /** Hàng đầu trang do trang danh sách dựng; nhận nút Tuỳ chọn để đặt vào trong ô chọn người. */
+  leading?: (options: ReactNode) => ReactNode;
+  /** Trang "Dòng thời gian" nhúng poster này và tự chọn người (không qua đường dẫn). */
+  forPerson?: string;
+} = {}) {
+  const params = useParams<{ personId?: string }>();
+  const personId = forPerson ?? params.personId;
   const { clan, userId, persons, milestones, suggestions, isLoading, canEdit } = useClanTimeline({ personId });
   const { open: openPanel } = usePanel();
   const { addHighlights } = useTimelineActions(clan.id, userId, suggestions);
@@ -98,11 +111,11 @@ export default function TimelineDetail() {
         value: x.id,
         label: x.label,
         description: x.hint,
-        leading: () => (
+        leading: (size: number) => (
           <span
             aria-hidden="true"
-            className="inline-block size-9 shrink-0 rounded-[10px] border border-[color:var(--line,hsl(var(--border)))]"
-            style={{ background: x.bg }}
+            className="inline-block shrink-0 rounded-[8px] border border-[color:var(--line,hsl(var(--border)))]"
+            style={{ width: size, height: size, background: x.bg }}
           />
         ),
       })),
@@ -169,37 +182,24 @@ export default function TimelineDetail() {
   });
 
 
+  const optionsButton = (
+    <button
+      type="button"
+      className={`inline-flex h-8 w-11 shrink-0 items-center justify-center rounded-full hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
+      onClick={() => setShowOpts((v) => !v)}
+      aria-haspopup="dialog"
+      aria-expanded={showOpts}
+      aria-label={t`Tuỳ chọn`}
+      title={t`Tuỳ chọn`}
+    >
+      <IconSliders aria-hidden="true" className="size-4" />
+    </button>
+  );
+
   return (
     <div className="space-y-3">
-      {/* Mẫu nền + nút Tuỳ chọn (bản vẽ PsDongHo / PsDongHoMay). */}
-      <div className="print-hide flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <FilterableSelect
-            id="timeline-theme"
-            icon={<IconSparkles />}
-            value={nen}
-            onChange={(v) => v && setNen(v)}
-            options={themeOptions}
-            emptyLabel={t`Chọn mẫu nền`}
-            filterPlaceholder={t`Gõ tên mẫu để tìm`}
-            filterLabel={t`Tìm mẫu nền poster`}
-            displayDescription={false}
-            required
-            className="h-12 rounded-full text-base"
-          />
-        </div>
-        <button
-          type="button"
-          className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full border bg-card transition-colors hover:bg-soft ${showOpts ? "border-primary text-primary" : "text-foreground"}`}
-          onClick={() => setShowOpts((v) => !v)}
-          aria-haspopup="dialog"
-          aria-expanded={showOpts}
-          aria-label={t`Tuỳ chọn`}
-          title={t`Tuỳ chọn`}
-        >
-          <IconSliders className="h-5 w-5" />
-        </button>
-      </div>
+      {/* Trang danh sách đặt nút Tuỳ chọn vào trong ô chọn người; đứng riêng thì nút nằm bên phải. */}
+      {leading ? leading(optionsButton) : <div className="print-hide flex justify-end">{optionsButton}</div>}
 
       <FilterDrawer
         open={showOpts}
@@ -225,34 +225,36 @@ export default function TimelineDetail() {
         </>}
       >
         <FilterFormContext.Provider value>
-          <div className="space-y-4">
-            <FormSection>
-              <Select
-                aria-label={t`Kiểu xem`}
-                rowLabel={t`Kiểu xem`}
-                icon={<IconList />}
-                value={layout === "vertical" ? "doc" : "ngang"}
-                onChange={(e) => setHuong(e.target.value as "ngang" | "doc")}
-                className="w-full"
-              >
-                <option value="ngang">{t`Cuộn ngang`}</option>
-                <option value="doc">{t`Cuộn dọc`}</option>
-              </Select>
-            </FormSection>
-
-            <FormSection>
-              <CheckRow
-                label={t`In mã QR xem dòng thời gian ở chân poster`}
-                note={t`Quét mã để mở dòng thời gian của dòng họ trên điện thoại. Mã cũng có trong file PDF / ảnh xuất ra.`}
-                checked={showQr}
-                onChange={(e) => setQr(e.target.checked ? "1" : "0")}
-              />
-            </FormSection>
-
-            <p className="px-3 text-[14px] text-muted-foreground">
-              {t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}
-            </p>
-          </div>
+          <FormSection footer={t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}>
+            <RichSelect
+              variant="row"
+              id="timeline-theme"
+              label={t`Mẫu nền`}
+              ariaLabel={t`Mẫu nền`}
+              icon={<IconSparkles />}
+              value={nen}
+              onChange={(v) => setNen(v)}
+              options={themeOptions}
+              searchPlaceholder={t`Gõ tên mẫu để tìm`}
+            />
+            <Select
+              aria-label={t`Kiểu xem`}
+              rowLabel={t`Kiểu xem`}
+              icon={<IconList />}
+              value={layout === "vertical" ? "doc" : "ngang"}
+              onChange={(e) => setHuong(e.target.value as "ngang" | "doc")}
+              className="w-full"
+            >
+              <option value="ngang">{t`Cuộn ngang`}</option>
+              <option value="doc">{t`Cuộn dọc`}</option>
+            </Select>
+            <CheckRow icon={<IconQrCode />}
+              label={t`In mã QR xem dòng thời gian ở chân poster`}
+              note={t`Quét mã để mở dòng thời gian của dòng họ trên điện thoại. Mã cũng có trong file PDF / ảnh xuất ra.`}
+              checked={showQr}
+              onChange={(e) => setQr(e.target.checked ? "1" : "0")}
+            />
+          </FormSection>
         </FilterFormContext.Provider>
       </FilterDrawer>
 

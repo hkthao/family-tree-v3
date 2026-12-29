@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
@@ -114,8 +115,9 @@ export default function Contact() {
 
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader title={t`Liên hệ`} />
+      <AppHeader />
       <main className="account-contact app-frame container max-w-none space-y-4 px-4 pb-24 pt-3">
+        <PageHeader icon={<IconMail className="h-7 w-7" />} title={t`Liên hệ`} description={t`Gửi góp ý, báo lỗi hoặc yêu cầu sửa thông tin.`} />
 
         {sent && (
           <Alert>

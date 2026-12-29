@@ -8,7 +8,11 @@ import {
 } from "@/components/cards/CardDesignerShell";
 import { type CardStep } from "@/components/cards/CardSteps";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
-import { IconSend, IconSheet } from "@/components/icons";
+import {
+  IconSend,
+  IconSheet,
+  IconHelp,
+} from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { RichSelect } from "@/components/ui/rich-select";
@@ -503,7 +507,7 @@ export function InviteCardBody({
                 ]}
               />
             </div>
-            <CheckRow
+            <CheckRow icon={<IconHelp />}
                 label={t`Hiện hướng dẫn 3 bước`}
                 checked={showGuide}
                 onChange={(e) => setShowGuide(e.target.checked)}
@@ -541,7 +545,7 @@ export function InviteCardBody({
               ))}
               {showGuide &&
                 autoCopy.steps.map((auto, i) => (
-                  <TextField
+                  <TextField placeholder={t`Nội dung bước này`}
                       key={i}
                       id={`inv-s-${i}`}
                       label={t`Bước ${i + 1}`}

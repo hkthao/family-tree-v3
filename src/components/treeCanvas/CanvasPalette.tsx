@@ -280,6 +280,7 @@ export function NodeInspector({
           {kind === "text" ? t`Nội dung` : t`Tên hiển thị`}
         </span>
         <Input
+          placeholder={t`Để trống nếu không hiện chữ`}
           value={style.name ?? defaults.name}
           onChange={(e) => onChange({ name: e.target.value })}
         />
@@ -288,6 +289,7 @@ export function NodeInspector({
         <label className="block space-y-1">
           <span className="text-xs text-muted-foreground">{t`Dòng phụ (năm sinh–mất…)`}</span>
           <Input
+            placeholder={t`Vd: 1950–2020`}
             value={style.sub ?? defaults.sub}
             onChange={(e) => onChange({ sub: e.target.value })}
           />

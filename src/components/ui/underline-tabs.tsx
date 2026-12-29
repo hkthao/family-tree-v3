@@ -1,7 +1,9 @@
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { isValidElement, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
-import { PageBarContext, SideTabList, useSideTabsSlot } from "@/components/sideTabs";
 import { SlidingSelection } from "@/components/ui/sliding-selection";
+import { TabSlotContext } from "@/components/ui/tabSlotContext";
+import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn, formatBadge } from "@/lib/utils";
 
 export interface UnderlineTab<T extends string = string> {
@@ -40,8 +42,6 @@ export function UnderlineTabs<T extends string>({
 
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const sideSlot = useSideTabsSlot();
-
   function onKeyDown(e: KeyboardEvent, index: number) {
     let next = index;
     if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
@@ -53,15 +53,6 @@ export function UnderlineTabs<T extends string>({
     e.preventDefault();
     onChange(tabs[next].id);
     refs.current[next]?.focus();
-  }
-
-  if (sideSlot) {
-    return (
-      <>
-        <SideTabList slot={sideSlot} tabs={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} idPrefix={idPrefix} panelId={panelId} />
-        {rightSlot && <div className="flex items-center justify-end gap-2">{rightSlot}</div>}
-      </>
-    );
   }
 
   return (
@@ -142,20 +133,31 @@ export function TabFrame({
   bar,
   children,
   contentClassName,
+  fullWidth = false,
 }: {
+  /** Ép hàng tab trải hết bề ngang; hàng từ 4 mục thì tự vậy. */
+  fullWidth?: boolean;
   bar?: ReactNode;
   children: ReactNode;
   contentClassName?: string;
 }) {
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  // Máy tính: tab rộng vừa chữ; có ô tìm kiếm bên dưới thì tab nhảy vào cùng hàng với ô đó.
+  // Từ 4 mục trở lên thì trải hết bề ngang, đứng riêng một dòng.
+  const wide = fullWidth || (isValidElement<{ tabs?: readonly unknown[] }>(bar) && (bar.props.tabs?.length ?? 0) > 3);
+  const fitted = bar ? <div className={wide ? undefined : "lg:w-max lg:max-w-full"}>{bar}</div> : null;
   return (
     <div>
-      <PageBarContext.Provider value>{bar}</PageBarContext.Provider>
+      <div className="peer empty:hidden">{slot ? createPortal(fitted, slot) : fitted}</div>
+      <TabSlotContext.Provider value={desktop && bar && !wide ? setSlot : null}>
       <div
         role={bar ? "tabpanel" : undefined}
-        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName)}
+        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName, "peer-empty:!pt-0")}
       >
         {children}
       </div>
+      </TabSlotContext.Provider>
     </div>
   );
 }

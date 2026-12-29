@@ -168,6 +168,7 @@ function BranchItem({
         <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
           <Input
             icon={<IconTree />}
+            placeholder={t`Tên chi / nhánh`}
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={100}

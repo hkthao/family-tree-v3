@@ -1,3 +1,4 @@
+import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { FormSection } from "@/components/form/FormSection";
@@ -24,6 +25,7 @@ import {
   IconScroll,
   IconSearch,
   IconTag,
+  IconSend,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -284,24 +286,11 @@ function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => voi
   const level = ANNOUNCEMENT_LEVELS.find((l) => l.value === row.level)?.label ?? row.level;
   return (
     <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
-      >
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{row.title}</p>
-          <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-            {postExcerpt(row.body, 200)}
-          </p>
-          {(row.published_at || row.expires_at) && (
-            <p className="mt-0.5 text-xs text-muted-foreground/80">
-              {row.published_at && t`Đăng ${fmt(row.published_at)}`}
-              {row.published_at && row.expires_at && " · "}
-              {row.expires_at && t`Hết hạn ${fmt(row.expires_at)}`}
-            </p>
-          )}
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+        <AdminRowContent
+          icon={<IconBell />}
+          aside={
+            <>
             <Chip tone={LEVEL_TONE[row.level]} icon={<IconBell />}>
               {level}
             </Chip>
@@ -326,8 +315,19 @@ function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => voi
                 Public
               </Chip>
             )}
-          </div>
-        </div>
+            </>
+          }
+        >
+          <span className="block truncate font-medium">{row.title}</span>
+          <span className="line-clamp-2 text-sm text-muted-foreground">{postExcerpt(row.body, 200)}</span>
+          {(row.published_at || row.expires_at) && (
+            <span className="block text-xs text-muted-foreground">
+              {row.published_at && t`Đăng ${fmt(row.published_at)}`}
+              {row.published_at && row.expires_at && " · "}
+              {row.expires_at && t`Hết hạn ${fmt(row.expires_at)}`}
+            </span>
+          )}
+        </AdminRowContent>
       </button>
     </li>
   );
@@ -398,7 +398,7 @@ function AnnouncementForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection>
-          <TextField
+          <TextField placeholder={t`Vd: Đã có lịch giỗ trên điện thoại`}
             id="ann-title"
             label={t`Tiêu đề`}
             icon={<IconScroll />}
@@ -407,17 +407,13 @@ function AnnouncementForm({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
-        </FormSection>
-        <div className="min-w-0 space-y-1.5">
           <MarkdownField label={t`Nội dung`} value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
-        </div>
-        <FormSection footer={t`Bản tin có thể đăng ngay hoặc lưu nháp bằng cách để trống lịch đăng.`}>
           <SelectRow id="ann-level" label={t`Mức độ`} icon={<IconBell />} value={level} onChange={(e) => setLevel(e.target.value as AnnouncementLevel)}>
             {ANNOUNCEMENT_LEVELS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
           </SelectRow>
-          <CheckRow checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} label={t`Public — hiện ở /changelog`} note={t`Anon đọc được. Bật khi đây là cập nhật muốn quảng bá ra ngoài.`} />
+          <CheckRow icon={<IconGlobe />} checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} label={t`Public — hiện ở /changelog`} note={t`Anon đọc được. Bật khi đây là cập nhật muốn quảng bá ra ngoài.`} />
           <FieldRow id="ann-published" label={t`Lịch đăng`} icon={<IconCalendar />}><DateTimePicker id="ann-published" value={publishedAt} onChange={(v) => { setPublishedAt(v); setPublishNow(false); }} disabled={publishNow} /></FieldRow>
-          <CheckRow checked={publishNow} onChange={(e) => setPublishNow(e.target.checked)} label={t`Đăng ngay`} note={t`Đăng khi bấm Lưu. Để trống lịch đăng và bỏ chọn = lưu nháp.`} />
+          <CheckRow icon={<IconSend />} checked={publishNow} onChange={(e) => setPublishNow(e.target.checked)} label={t`Đăng ngay`} note={t`Đăng khi bấm Lưu. Để trống lịch đăng và bỏ chọn = lưu nháp.`} />
           <FieldRow id="ann-expires" label={t`Hết hạn (tuỳ chọn)`} icon={<IconClock />}><DateTimePicker id="ann-expires" value={expiresAt} onChange={setExpiresAt} /></FieldRow>
         </FormSection>
       </ReadOnlyFieldset>

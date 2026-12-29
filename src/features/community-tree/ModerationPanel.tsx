@@ -4,7 +4,6 @@ import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
-import { FormSection } from "@/components/form/FormSection";
 import { Chip } from "@/components/Chip";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { IconAlertTriangle, IconCheck, IconLock } from "@/components/icons";
@@ -100,7 +99,7 @@ export function ModerationPanel({
           </Callout>
 
           <section className="space-y-2">
-            <h3 className="text-base font-medium"><Trans>Các báo cáo</Trans></h3>
+            <h2 className="field-section-caption px-4 font-sans text-sm font-semibold text-muted-foreground"><Trans>Các báo cáo</Trans></h2>
             {reports.isLoading && (
               <p className="text-sm text-muted-foreground"><Trans>Đang tải…</Trans></p>
             )}
@@ -124,25 +123,24 @@ export function ModerationPanel({
             </ul>
           </section>
 
-          <FormSection title={t`Thông tin người`}>
-            <PersonFormFields
+          <PersonFormFields
+              title={t`Thông tin người`}
               values={valuesOfPerson(item)}
               onChange={() => {}}
               anchorName={null}
               readOnly
             />
-          </FormSection>
 
           <PanelActionBar>
-            <Button variant="destructive-outline" onClick={restrict}>
-              <IconLock className="mr-1.5 h-4 w-4" />
-              <Trans>Giới hạn</Trans>
-            </Button>
             <Button
               variant="outline"
               onClick={() => resolve("dismiss", t`Đã bỏ qua các báo cáo.`)}
             >
               <Trans>Bỏ qua</Trans>
+            </Button>
+            <Button variant="outline" onClick={restrict}>
+              <IconLock className="mr-1.5 h-4 w-4" />
+              <Trans>Giới hạn</Trans>
             </Button>
             {item.hidden ? (
               <Button
@@ -153,7 +151,6 @@ export function ModerationPanel({
               </Button>
             ) : (
               <Button
-                variant="destructive-outline"
                 onClick={() => resolve("hide", t`Đã ẩn nội dung.`)}
               >
                 <Trans>Ẩn</Trans>

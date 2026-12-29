@@ -495,6 +495,7 @@
 .settings-cards .field-group { margin-inline: -16px; border-radius: 0; background: transparent; }
 .settings-cards .field-group > :is(.field-row, .check-row, .choice-row, .field-row-hint),
 .settings-cards .field-group > div > .choice-row { padding-inline: 16px; }
+.settings-cards .field-group > .check-row--icon { padding-left: 46px; }
 .settings-cards .field-section-caption { padding-inline: 0; }
 
 /* Ô gõ tên để xác nhận xoá nằm trên thẻ đỏ: có viền và giữ nền sáng khi rê chuột/đang gõ để luôn thấy chỗ nhập. */
@@ -504,3 +505,6 @@
 
 /* Tiêu đề nhóm ở đầu thân ngăn kéo: chừa mép trên, kẻo góc bo của thân cắt mất chữ. */
 :is(.side-panel-body, [data-filter-body]) h2.field-section-caption { margin-top: 10px; }
+
+/* Trong hàng form đã có icon ở cột trái: ô chọn dòng họ không vẽ thêm icon của nó (đè lên chữ). */
+.field-row-control .clan-picker-icon { display: none; }

@@ -145,7 +145,7 @@ export function ConvertDay({
               options={Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: t`Tháng ${i + 1}` }))}
               searchable
             />
-            <TextField
+            <TextField placeholder={t`Vd: 1985`}
               id="convert-year"
               icon={<IconCalendar />}
               label={t`Năm âm lịch`}
@@ -153,7 +153,7 @@ export function ConvertDay({
               value={ly}
               onChange={(e) => setLy(e.target.value.replace(/\D/g, "").slice(0, 4))}
             />
-            <CheckRow label={t`Tháng nhuận`} checked={leap} onChange={(e) => setLeap(e.target.checked)} />
+            <CheckRow icon={<IconCalendar />} label={t`Tháng nhuận`} checked={leap} onChange={(e) => setLeap(e.target.checked)} />
           </FormSection>
           {lunarSolar ? (
             <Result iso={lunarSolar} onOpen={onOpen} />

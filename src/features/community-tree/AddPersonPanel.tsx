@@ -3,7 +3,6 @@ import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconPlus, IconX } from "@/components/icons";
-import { FormSection } from "@/components/form/FormSection";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -90,10 +89,11 @@ export function AddPersonPanel({
       subtitle={anchor ? `Quanh: ${anchor.name}` : t`Nhánh mới, chưa nối với ai`}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
-        <FormSection title={t`Thông tin người`} footer={canAddLiving
-          ? t`Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em.`
-          : t`Người còn sống cần bậc Thành viên (đủ số đóng góp không bị ẩn và đủ ngày tham gia). Bạn vẫn thêm người đã mất được ngay.`}>
         <PersonFormFields
+          title={t`Thông tin người`}
+          footer={canAddLiving
+          ? t`Người còn sống chỉ bạn và người điều hành thấy đầy đủ; họ có thể nhận hồ sơ của mình bằng mã bạn gửi. Không đăng thông tin hay ảnh của trẻ em.`
+          : t`Người còn sống cần bậc Thành viên (đủ số đóng góp không bị ẩn và đủ ngày tham gia). Bạn vẫn thêm người đã mất được ngay.`}
           values={{ ...values, relation }}
           onChange={patch}
           anchorName={anchor?.name ?? null}
@@ -101,7 +101,6 @@ export function AddPersonPanel({
           canSetRole={canSetRole}
           livingLocked={!canAddLiving}
         />
-        </FormSection>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
             <IconX />

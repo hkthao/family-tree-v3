@@ -1,3 +1,5 @@
+import { IconBook } from "@/components/icons";
+import { PageHeader } from "@/components/PageHeader";
 import { HelpIndexControls, HelpNoResults } from "@/components/HelpIndexControls";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -46,6 +48,7 @@ export default function Docs() {
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
       <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+        <PageHeader icon={<IconBook className="h-7 w-7" />} title={t`Trợ giúp`} description={t`Bài viết và video hướng dẫn dùng app.`} helpLink={<PageGuide page="tro-giup" />} />
         {article ? <ArticleView article={article} /> : <Index />}
       </main>
     </div>
@@ -90,7 +93,7 @@ function Index() {
     : DOCS_SECTIONS;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <HelpIndexControls mode="docs" query={query} onQueryChange={setQuery} />
       {filtered.length === 0 && <HelpNoResults query={query} />}
 

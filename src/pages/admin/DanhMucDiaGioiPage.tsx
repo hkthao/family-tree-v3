@@ -204,7 +204,7 @@ function CombinedCatalog() {
     <Fab onClick={() => { setNewType(category === "wards" ? "ward" : "province"); setEditing("new"); }} label={t`Thêm địa danh`} />
     {selected.size > 0 && <SharedSelectionBar count={selected.size} total={total} onSelectAll={() => void selectAll()} onClear={() => setSelected(new Set())} onDelete={() => void doDelete()} deleting={bulkDelete.isPending} />}
     <SidePanel open={!!editing} title={editing === "new" ? t`Thêm địa danh` : editRow?.kind === "province" ? t`Sửa tỉnh/thành` : t`Sửa xã/phường`} subtitle={editRow ? editRow.row.name : undefined} onClose={() => { setEditing(null); }}>
-      {editing === "new" ? <><div className="mb-3"><FormSection><SelectRow id="new-catalog-type" label={t`Danh mục`} icon={<IconList />} value={newType} onChange={(e) => setNewType(e.target.value as "province" | "ward")}><option value="province">{t`Tỉnh/Thành`}</option><option value="ward">{t`Xã/Phường`}</option></SelectRow></FormSection></div>{newType === "province" ? <ProvinceForm row={null} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} /> : <WardForm row={null} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} />}</> : editRow?.kind === "province" ? <ProvinceForm row={editRow.row as VnProvince} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : editRow?.kind === "ward" ? <WardForm row={editRow.row as VnWard} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : null}
+      {editing === "new" ? <div><div className="mb-3"><FormSection><SelectRow id="new-catalog-type" label={t`Danh mục`} icon={<IconList />} value={newType} onChange={(e) => setNewType(e.target.value as "province" | "ward")}><option value="province">{t`Tỉnh/Thành`}</option><option value="ward">{t`Xã/Phường`}</option></SelectRow></FormSection></div>{newType === "province" ? <ProvinceForm row={null} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} /> : <WardForm row={null} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} />}</div> : editRow?.kind === "province" ? <ProvinceForm row={editRow.row as VnProvince} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : editRow?.kind === "ward" ? <WardForm row={editRow.row as VnWard} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : null}
     </SidePanel>
   </section>;
 }
@@ -232,7 +232,7 @@ function DivisionRow({
   onClick: () => void;
 }) {
   return (
-    <li className="relative flex items-start gap-2 after:absolute after:bottom-0 after:left-14 after:right-0 after:h-px after:bg-border last:after:hidden">
+    <li className="relative flex items-start gap-2 transition-colors hover:bg-soft after:absolute after:bottom-0 after:left-14 after:right-0 after:h-px after:bg-border last:after:hidden">
       <label className="cursor-pointer pl-3 pt-4">
         <CheckControl
           type="checkbox"
@@ -244,7 +244,7 @@ function DivisionRow({
       <button
         type="button"
         onClick={onClick}
-        className="flex min-w-0 flex-1 items-start p-3 text-left transition-colors hover:bg-soft"
+        className="flex min-w-0 flex-1 items-start p-3 text-left"
       >
         <span className="min-w-0 flex-1">
           <span className="block font-medium">{title}</span>
@@ -309,7 +309,7 @@ function ProvinceForm({
       }}
     >
       <FormSection footer={row ? t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.` : undefined}>
-        <TextField
+        <TextField placeholder={t`Vd: 01`}
           id="prov-code"
           label={t`Mã`}
           icon={<IconTag />}
@@ -319,7 +319,7 @@ function ProvinceForm({
           onChange={(e) => setCode(e.target.value)}
           disabled={!!row}
         />
-        <TextField
+        <TextField placeholder={t`Vd: Hà Nội`}
           id="prov-name"
           label={t`Tên`}
           icon={<IconMapPin />}
@@ -393,7 +393,7 @@ function WardForm({
       }}
     >
       <FormSection footer={row ? t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.` : undefined}>
-        <TextField
+        <TextField placeholder={t`Vd: 00004`}
           id="ward-code"
           label={t`Mã`}
           icon={<IconTag />}
@@ -427,7 +427,7 @@ function WardForm({
           ))}
         </Select>
         </FieldRow>
-        <TextField
+        <TextField placeholder={t`Vd: Ba Đình`}
           id="ward-name"
           label={t`Tên (không kèm "Xã/Phường")`}
           icon={<IconMapPin />}

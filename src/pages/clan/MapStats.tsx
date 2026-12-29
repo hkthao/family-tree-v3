@@ -17,12 +17,14 @@ import { Skeleton } from "@/components/LoadingState";
 import { usePanel } from "@/components/panel/usePanel";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SidePanel } from "@/components/SidePanel";
+import { AddPersonToProvince } from "@/components/map/AddPersonToProvince";
 import { Button } from "@/components/ui/button";
 import { ProvinceMap, type MapMarker } from "@/components/ProvinceMap";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select } from "@/components/ui/select";
-import { useClanContext } from "@/hooks/useClanContext";
+import { useAuth } from "@/hooks/useAuth";
+import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { isFeatureEnabled } from "@/lib/clanFeatures";
 import { unaccent } from "@/lib/unaccent";
 import { lonLatToXY } from "@/lib/vnMapProject";
@@ -67,7 +69,7 @@ const LAYER_ICON: Record<
 };
 const MISSING_HINT: Record<MapLayer, string> = lazyAs<Record<MapLayer, string>>(
   {
-    people: msg`Mở Danh bạ → chọn người → "Sửa" và nhập thẻ "Nơi ở hiện tại".`,
+    people: msg`Bấm một tỉnh để thêm người, hoặc mở Danh bạ → chọn người → "Sửa" và nhập thẻ "Nơi ở hiện tại".`,
     graves: msg`Mở Mộ phần & tro cốt → sửa từng nơi và chọn Tỉnh / Xã ở mục Khu vực.`,
     heritage: msg`Mở Di sản dòng họ → sửa mục kiểu nơi chốn và chọn Tỉnh / Xã ở mục Khu vực.`,
   },
@@ -79,6 +81,7 @@ const MISSING_HINT: Record<MapLayer, string> = lazyAs<Record<MapLayer, string>>(
  */
 export default function MapStats() {
   const { clan } = useClanContext();
+  const userId = useAuth().user?.id ?? "";
   const [layer, setLayer] = useState<MapLayer>("people");
   const [includeDeceased, setIncludeDeceased] = useState(true);
   const [selected, setSelected] = useState<string | null>(null);
@@ -334,7 +337,7 @@ export default function MapStats() {
           </FilterGroup>
           {layer === "people" && (
             <FilterGroup>
-              <CheckRow
+              <CheckRow icon={<IconGrave />}
                 label={t`Loại trừ người đã mất`}
                 checked={!includeDeceased}
                 onChange={(e) => setIncludeDeceased(!e.target.checked)}
@@ -536,6 +539,18 @@ export default function MapStats() {
         onClose={() => setSelected(null)}
         guard={false}
       >
+        {layer === "people" && selected && !listLoading && canEditClan(clan) && (
+          <div className="mb-3">
+            <AddPersonToProvince
+              clanId={clan.id}
+              userId={userId}
+              provinceCode={selected}
+              provinceName={nameOf(selected)}
+              present={(peopleInQ.data ?? []).map((p) => p.person_id)}
+              nameOfProvince={nameOf}
+            />
+          </div>
+        )}
         {listLoading ? (
           <div className="space-y-2 py-2" role="status" aria-label={t`Đang tải…`}>
             <Skeleton className="h-14 w-full rounded-xl" />

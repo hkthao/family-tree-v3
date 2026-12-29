@@ -2257,7 +2257,7 @@ export default function TreeCanvas() {
         <div className="flex flex-1 flex-col space-y-4">
           <FormSection>
           {canEdit && currentId && (
-              <TextField
+              <TextField placeholder={t`Vd: Cây chi trưởng`}
                 id="canvas-name"
                 label={t`Tên cây`}
                 icon={<IconLayers />}
@@ -2383,7 +2383,7 @@ export default function TreeCanvas() {
             />
           {preset === "custom" ? (
                 <>
-                <TextField
+                <TextField placeholder={t`Vd: 120`}
                   id="canvas-paper-width"
                   label={t`Rộng (cm)`}
                   icon={<IconLayoutHorizontal />}
@@ -2391,7 +2391,7 @@ export default function TreeCanvas() {
                   value={customW}
                   onChange={(e) => setCustomW(e.target.value)}
                 />
-                <TextField
+                <TextField placeholder={t`Vd: 80`}
                   id="canvas-paper-height"
                   label={t`Cao (cm)`}
                   icon={<IconLayoutHorizontal />}
@@ -2413,7 +2413,7 @@ export default function TreeCanvas() {
                 <option value="portrait">{t`Dọc`}</option>
               </SelectRow>
           )}
-            <TextField
+            <TextField placeholder={t`Vd: 2`}
               id="canvas-paper-margin"
               label={t`Lề (cm)`}
               icon={<IconLayers />}

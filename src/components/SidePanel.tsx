@@ -314,7 +314,7 @@ export function SidePanel({
             // Cột flex cao tối thiểu bằng thân panel: gốc của form + <form> giãn hết
             // chiều cao để thanh nút (mt-auto) luôn nằm sát đáy ngăn kéo.
             <InSidePanelContext.Provider value>
-              <div className="flex min-h-full flex-col [&>*]:flex [&>*]:flex-1 [&>*]:flex-col [&_form]:flex [&_form]:flex-1 [&_form]:flex-col">
+              <div className="flex min-h-full flex-col [&>*]:flex [&>*]:flex-col [&>*:last-child]:flex-1 [&_form]:flex [&_form]:flex-1 [&_form]:flex-col">
                 {content}
               </div>
             </InSidePanelContext.Provider>

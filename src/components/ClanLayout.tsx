@@ -1,3 +1,4 @@
+import { ClanPageTitle } from "@/components/ClanPageTitle";
 import { HDR_BTN, HDR_FRAME, HDR_GROUP } from "@/components/headerStyles";
 import { PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { ClanSideContext } from "@/components/clanSideContext";
@@ -190,9 +191,10 @@ export function ClanLayout() {
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "pb-6 pt-2"} overflow-x-clip`}>
+      <main data-tree-page={isTreePage || undefined} className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "pb-6 pt-2"} overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
+        <ClanPageTitle clanId={clan.id} />
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>
           <ClanAvatarFrameProvider value={clan.avatar_frame}>
             <ClanSideContext.Provider value>

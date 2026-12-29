@@ -1,7 +1,18 @@
+import type { ReactNode } from "react";
 import { OverviewDisclosure } from "@/components/home/OverviewRow";
 import { FormActions } from "@/components/ui/form-actions";
-import { IconSliders } from "@/components/icons";
-import { CheckControl } from "@/components/ui/check-control";
+import {
+  IconSliders,
+  IconCake,
+  IconLantern,
+  IconGrave,
+  IconCalendar,
+  IconClock,
+  IconMail,
+  IconPhone,
+} from "@/components/icons";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -44,6 +55,13 @@ const LEAD_OPTIONS = lazyMessages([
   { value: 1, label: msg`1 ngày trước` },
   { value: 0, label: msg`Đúng ngày` },
 ]);
+
+const TYPE_ICONS = {
+  birthday: <IconCake />,
+  death_anniversary: <IconLantern />,
+  tomb_visit: <IconGrave />,
+  custom: <IconCalendar />,
+} as Record<SubEventType, ReactNode>;
 
 const TYPE_OPTIONS: { value: SubEventType; label: string }[] = lazyMessages([
   { value: "birthday", label: msg`Sinh nhật` },
@@ -229,86 +247,47 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         </div>
       )}
 
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{t`Loại sự kiện`}</legend>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          {TYPE_OPTIONS.map((opt) => (
-            <label
-              key={opt.value}
-              className="flex items-center gap-2 cursor-pointer text-sm"
-            >
-              <CheckControl
-                type="checkbox"
-                checked={types.includes(opt.value)}
-                onChange={(e) =>
-                  setTypes((prev) =>
-                    e.target.checked
-                      ? [...prev, opt.value]
-                      : prev.filter((t) => t !== opt.value),
-                  )
-                }
-              />
-              {opt.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <FormSection title={t`Loại sự kiện`}>
+        {TYPE_OPTIONS.map((opt) => (
+          <CheckRow
+            key={opt.value}
+            icon={TYPE_ICONS[opt.value]}
+            label={opt.label}
+            checked={types.includes(opt.value)}
+            onChange={(e) =>
+              setTypes((prev) => (e.target.checked ? [...prev, opt.value] : prev.filter((v) => v !== opt.value)))
+            }
+          />
+        ))}
+      </FormSection>
 
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{t`Báo trước`}</legend>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          {LEAD_OPTIONS.map((opt) => (
-            <label
-              key={opt.value}
-              className="flex items-center gap-2 cursor-pointer text-sm"
-            >
-              <CheckControl
-                type="checkbox"
-                checked={leadDays.includes(opt.value)}
-                onChange={(e) =>
-                  setLeadDays((prev) =>
-                    e.target.checked
-                      ? [...prev, opt.value]
-                      : prev.filter((d) => d !== opt.value),
-                  )
-                }
-              />
-              {opt.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <FormSection title={t`Báo trước`}>
+        {LEAD_OPTIONS.map((opt) => (
+          <CheckRow
+            key={opt.value}
+            icon={<IconClock />}
+            label={opt.label}
+            checked={leadDays.includes(opt.value)}
+            onChange={(e) =>
+              setLeadDays((prev) => (e.target.checked ? [...prev, opt.value] : prev.filter((d) => d !== opt.value)))
+            }
+          />
+        ))}
+      </FormSection>
 
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{t`Kênh nhận`}</legend>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <CheckControl
-              type="checkbox"
-              checked={channels.includes("email")}
-              onChange={(e) =>
-                setChannels((prev) =>
-                  e.target.checked
-                    ? Array.from(new Set([...prev, "email" as SubChannel]))
-                    : prev.filter((c) => c !== "email"),
-                )
-              }
-            />
-            Email
-          </label>
-          <label
-            className="flex items-center gap-2 cursor-not-allowed text-sm text-muted-foreground"
-            title={t`SMS sẽ thêm sau`}
-          >
-            <CheckControl
-              type="checkbox"
-              disabled
-              checked={false}
-            />
-            {t`SMS (sắp có)`}
-          </label>
-        </div>
-      </fieldset>
+      <FormSection title={t`Kênh nhận`}>
+        <CheckRow
+          icon={<IconMail />}
+          label="Email"
+          checked={channels.includes("email")}
+          onChange={(e) =>
+            setChannels((prev) =>
+              e.target.checked ? Array.from(new Set([...prev, "email" as SubChannel])) : prev.filter((c) => c !== "email"),
+            )
+          }
+        />
+        <CheckRow icon={<IconPhone />} label={t`SMS (sắp có)`} title={t`SMS sẽ thêm sau`} disabled checked={false} />
+      </FormSection>
 
       {saveM.error && (
         <Alert variant="destructive">

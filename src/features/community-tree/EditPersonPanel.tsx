@@ -4,7 +4,6 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 
 import { IconCheck, IconFile, IconX } from "@/components/icons";
-import { FormSection } from "@/components/form/FormSection";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -96,14 +95,15 @@ export function EditPersonPanel({
     >
       {person && values && (
         <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
-          <FormSection title={t`Thông tin người`} footer={<Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>}>
           <PersonFormFields
+            title={t`Thông tin người`}
+            footer={<Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>}
             values={values}
             onChange={(p) => setValues((v) => (v ? { ...v, ...p } : v))}
             anchorName={null}
             canSetRole={canSetRole}
             statusChoices={person.is_living ? ["dead", "living"] : []}
-          />
+          >
           <TextAreaField id="ct-edit-reason" label={t`Lý do sửa`} icon={<IconFile />} note={needReason ? t`Bắt buộc khi sửa thông tin do người khác thêm.` : t`Giúp người khác hiểu vì sao bạn sửa.`}>
             <Textarea
               id="ct-edit-reason"
@@ -113,7 +113,7 @@ export function EditPersonPanel({
               onChange={(e) => setReason(e.target.value)}
             />
           </TextAreaField>
-          </FormSection>
+          </PersonFormFields>
           <FormActions>
             <Button type="button" variant="outline" onClick={onClose}>
               <IconX />
