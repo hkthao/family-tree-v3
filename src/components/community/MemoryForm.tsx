@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -21,7 +22,6 @@ import { FormActions } from "@/components/ui/form-actions";
 import { Textarea } from "@/components/ui/textarea";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { FieldRow } from "@/components/form/FieldRow";
 import { CheckRow } from "@/components/form/CheckRow";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { track } from "@/lib/analytics";
@@ -578,7 +578,7 @@ export function MemoryForm(props: Props) {
 
       {!isInfo && (
         <div className="space-y-1.5">
-          <FieldRow id="memory-body" label={answerMode
+          <TextAreaField id="memory-body" label={answerMode
               ? t`Câu trả lời`
               : kind === "story"
                 ? t`Bạn nhớ gì về ${who}?`
@@ -601,7 +601,7 @@ export function MemoryForm(props: Props) {
                     : t`Ai nói, nói về chuyện gì…`
             }
           />
-          </FieldRow>
+          </TextAreaField>
           {kind === "story" && !answerMode && (
             <p className="text-xs text-muted-foreground">
               {t`Trên điện thoại: bấm 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ.`}

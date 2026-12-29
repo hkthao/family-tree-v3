@@ -1,11 +1,10 @@
 import { CheckRow } from "@/components/form/CheckRow";
-import { FieldRow } from "@/components/form/FieldRow";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import { isPersonRole, type PersonRole } from "@/lib/personRoles";
-import { lazy, Suspense } from "react";
 import { BirthOrderPicker } from "@/components/BirthOrderPicker";
 import { CalendarDateInput } from "@/components/CalendarDateInput";
 import { GenderRadioGroup } from "@/components/GenderRadioGroup";
@@ -45,9 +44,6 @@ import { Trans } from "@lingui/react/macro";
  * Trang chủ form chỉ lo nạp dữ liệu, nút Lưu và những gì riêng của nó (ảnh, dòng thời gian…).
  */
 // Trình soạn Markdown nặng → chỉ nạp khi mở form.
-const MarkdownEditor = lazy(
-  () => import("@/components/markdown/MarkdownEditor"),
-);
 
 export interface PersonFormValues {
   fullName: string;
@@ -484,26 +480,17 @@ export function PersonFormFields({
           </>
         )}
 
-        {/* Một thẻ: nhãn có icon nằm trong thẻ, thanh công cụ, ô soạn, rồi số chữ. */}
-        <FormSection>
-          <FieldRow id="bio" label={t`Tiểu sử`} icon={<IconBook />}>
-            <div className="bio-card">
-              <Suspense
-                fallback={<p className="px-3.5 pb-2 text-sm text-muted-foreground">…</p>}
-              >
-                <MarkdownEditor
-                  textareaId="bio"
-                  value={v.bio}
-                  onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
-                  height={300}
-                  preview="edit"
-                  placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
-                />
-              </Suspense>
-              <p className="px-3.5 py-2 text-right text-[13px] text-muted-foreground">{v.bio.length}/5000</p>
-            </div>
-          </FieldRow>
-        </FormSection>
+        <MarkdownField
+          textareaId="bio"
+          label={t`Tiểu sử`}
+          value={v.bio}
+          onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
+          height={300}
+          preview="edit"
+          count={v.bio.length}
+          max={5000}
+          placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
+        />
 
         {timelineSlot}
       </FormGroup>

@@ -1,4 +1,5 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -9,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { FieldRow } from "@/components/form/FieldRow";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import {
@@ -142,9 +142,9 @@ export function ApplyMemoryPanel({
 
         {(target === "bio" || target === "manual") && <FormSection>
         {target === "bio" && (
-            <FieldRow id="apply-bio" label={t`Đoạn sẽ thêm vào tiểu sử`} icon={<IconBook />}>
+            <TextAreaField id="apply-bio" label={t`Đoạn sẽ thêm vào tiểu sử`} icon={<IconBook />}>
               <Textarea id="apply-bio" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder={t`Chạm để nhập`} />
-            </FieldRow>
+            </TextAreaField>
         )}
         {target === "manual" && (
             <TextField

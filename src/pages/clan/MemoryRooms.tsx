@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,7 +11,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { FieldRow } from "@/components/form/FieldRow";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
@@ -399,9 +399,9 @@ function RoomForm({
           <TextField id="room-name" label={t`Tên phòng`} icon={<IconCube />} value={name} onChange={(e) => setName(e.target.value)} placeholder={t`Chạm để nhập`} />
         </FormSection>
         <FormSection>
-          <FieldRow id="room-desc" label={t`Mô tả`} icon={<IconList />}>
+          <TextAreaField id="room-desc" label={t`Mô tả`} icon={<IconList />}>
             <textarea id="room-desc" rows={2} placeholder={t`Mô tả (tuỳ chọn)`} value={description} onChange={(e) => setDescription(e.target.value)} />
-          </FieldRow>
+          </TextAreaField>
         </FormSection>
         <FormSection>
           <div className="flex items-center gap-3 px-4 pt-3 pb-1"><IconSparkles className="size-5 text-primary" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{t`Tông phòng`} <span className="text-muted-foreground">· {themeName(theme)}</span></span></div>

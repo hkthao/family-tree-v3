@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useState } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
-import { FieldRow } from "@/components/form/FieldRow";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
@@ -544,7 +544,7 @@ function FactForm({
             <p className="text-sm text-destructive">{t`Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng.`}</p>
           )}
         </fieldset>
-        <FieldRow id="pf-note" label={t`Ghi chú`} icon={<IconPencil />}>
+        <TextAreaField id="pf-note" label={t`Ghi chú`} icon={<IconPencil />}>
           <Textarea
             id="pf-note"
             placeholder={t`Vd: Dạy lớp ba suốt ba mươi năm`}
@@ -553,7 +553,7 @@ function FactForm({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-        </FieldRow>
+        </TextAreaField>
       </FormSection>
 
       {/* Luôn thấy lý do nút Lưu bị khoá, kể cả khi thẻ 2 đang thu gọn. */}

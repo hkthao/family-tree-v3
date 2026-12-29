@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
@@ -6,7 +7,7 @@ import { CheckRow } from "@/components/form/CheckRow";
 import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DateTimePicker } from "@/components/ui/date-picker";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -96,7 +97,6 @@ type PanelState =
 const fmt = (iso: string) => new Date(iso).toLocaleString("vi-VN");
 
 // Trình soạn / xem Markdown nặng → chỉ nạp khi cần.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export function AnnouncementsAdminTab() {
   const qc = useQueryClient();
@@ -409,12 +409,7 @@ function AnnouncementForm({
           />
         </FormSection>
         <div className="min-w-0 space-y-1.5">
-          <p className="px-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t`Nội dung`}</p>
-          <div className="min-w-0 overflow-hidden rounded-2xl">
-            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-              <MarkdownEditor value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} preview="edit" placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
-            </Suspense>
-          </div>
+          <MarkdownField label={t`Nội dung`} value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} preview="edit" placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
         </div>
         <FormSection footer={t`Bản tin có thể đăng ngay hoặc lưu nháp bằng cách để trống lịch đăng.`}>
           <SelectRow id="ann-level" label={t`Mức độ`} icon={<IconBell />} value={level} onChange={(e) => setLevel(e.target.value as AnnouncementLevel)}>

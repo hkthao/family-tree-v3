@@ -1,4 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -153,7 +154,7 @@ export function QuestionPanel({
           {!existing && (
             <>
               <FormSection>
-                <FieldRow id="q-text" label={t`Câu hỏi`} icon={<IconHelp />}>
+                <TextAreaField id="q-text" label={t`Câu hỏi`} icon={<IconHelp />}>
                   <Textarea
                   id="q-text"
                   rows={3}
@@ -162,7 +163,7 @@ export function QuestionPanel({
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder={t`Chạm để nhập`}
                   />
-                </FieldRow>
+                </TextAreaField>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {[weekly, ...SUGGESTED_QUESTIONS.filter((s) => s !== weekly)].slice(0, 6).map((s, i) => (
                     <button
@@ -220,7 +221,7 @@ export function QuestionPanel({
             <FieldRow id="q-url" label={t`Link trả lời`} icon={<IconLink />}>
               <Input id="q-url" readOnly value={result.url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={result.url} variant="ghost" />} />
             </FieldRow>
-            <FieldRow id="q-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`}>
+            <TextAreaField id="q-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`}>
               <Textarea
               id="q-msg"
               rows={6}
@@ -228,7 +229,7 @@ export function QuestionPanel({
               onChange={(e) => setResult({ ...result, message: e.target.value })}
                 placeholder={t`Chạm để nhập`}
               />
-            </FieldRow>
+            </TextAreaField>
           </FormSection>
           <Button type="button" variant="outline" className="w-full" onClick={() => setCardOpen(true)}>
             <IconCamera className="mr-1.5 h-4 w-4" />

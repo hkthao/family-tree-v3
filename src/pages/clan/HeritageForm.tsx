@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { TextAreaField } from "@/components/form/TextAreaField";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import type { EmbeddedForm } from "@/components/panel/embedded";
 import { PanelLink } from "@/components/panel/PanelLink";
 import {
-  IconBook,
   IconCalendar,
   IconCheck,
   IconCompass,
@@ -63,7 +64,6 @@ interface StagedPerson {
 }
 
 // Trình soạn Markdown nặng → chỉ nạp khi mở form.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export default function HeritageForm({
   embedded,
@@ -360,46 +360,41 @@ export default function HeritageForm({
 
           {/* Mô tả ngắn — textarea để dòng dài đọc/sửa dễ hơn (input 1 dòng
             bị tràn ngang, khó đọc). */}
-          <div className="space-y-1">
-            <Textarea
-              id="summary"
-              label={t`Mô tả ngắn (tuỳ chọn)`}
-              icon={<IconScroll />}
-              value={summary}
-              onChange={(e) => setSummary(e.target.value)}
-              rows={2}
-              maxLength={300}
-              placeholder={t`Một câu tóm tắt, hiện ở danh sách`}
-              className="min-h-0 leading-relaxed resize-y"
-            />
-            <p className="text-right text-xs text-muted-foreground">
-              {summary.length}/300
-            </p>
+          <div className="md-slot">
+            <TextAreaField id="summary" label={t`Mô tả ngắn (tuỳ chọn)`}>
+              <Textarea
+                id="summary"
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                rows={2}
+                maxLength={300}
+                placeholder={t`Một câu tóm tắt, hiện ở danh sách`}
+              />
+            </TextAreaField>
+            <p className="md-field-count">{summary.length}/300</p>
           </div>
 
           {/* Nội dung + câu hỏi gợi ý (dành cho người lớn tuổi) */}
-          <div className="space-y-2">
-            <Label htmlFor="body" className="flex items-center gap-1.5">
-              <IconBook className="h-4 w-4 text-muted-foreground" />
-              {t`Nội dung`}
-            </Label>
-            <div className="rounded-md border border-divider bg-muted/40 p-3">
-              <p className="text-sm font-medium mb-1">{t`Gợi ý — bạn chỉ cần lần lượt trả lời:`}</p>
-              <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-0.5">
-                {prompts.map((q) => (
-                  <li key={q}>{q}</li>
-                ))}
-              </ul>
-            </div>
-            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-              <MarkdownEditor
-                value={body}
-                onChange={setBody}
-                height={440}
-                preview="edit"
-                placeholder={t`Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)`}
-              />
-            </Suspense>
+          <div className="md-slot space-y-2">
+            <MarkdownField
+              textareaId="body"
+              label={t`Nội dung`}
+              hint={
+                <div className="rounded-md border border-divider bg-muted/40 p-3">
+                  <p className="text-sm font-medium mb-1">{t`Gợi ý — bạn chỉ cần lần lượt trả lời:`}</p>
+                  <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-0.5">
+                    {prompts.map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ul>
+                </div>
+              }
+              value={body}
+              onChange={setBody}
+              height={440}
+              preview="edit"
+              placeholder={t`Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)`}
+            />
             <p className="text-sm text-muted-foreground">
               <Trans>
               Sau khi lưu, bạn có thể <strong>thêm ảnh</strong> và{" "}
@@ -490,8 +485,7 @@ export default function HeritageForm({
                     <IconX className="h-4 w-4" />
                   </button>
                 </div>
-                <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-                  <MarkdownEditor
+                <MarkdownField
                     value={sec.body}
                     onChange={(v) =>
                       setSections((prev) =>
@@ -502,7 +496,6 @@ export default function HeritageForm({
                     preview="edit"
                     placeholder={t`Nội dung đoạn này…`}
                   />
-                </Suspense>
               </div>
             ))}
             <Button

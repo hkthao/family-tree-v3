@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
@@ -8,7 +9,6 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
-import { FieldRow } from "@/components/form/FieldRow";
 import { Label } from "@/components/ui/label";
 import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -91,7 +91,7 @@ export function ReportPanel({
           <p className="text-xs text-muted-foreground">
             <Trans>Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.</Trans>
           </p>
-          <FieldRow id="ct-report-note" label={t`Ghi chú`}>
+          <TextAreaField id="ct-report-note" label={t`Ghi chú`}>
           <Textarea
             id="ct-report-note"
             maxLength={500}
@@ -99,7 +99,7 @@ export function ReportPanel({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-          </FieldRow>
+          </TextAreaField>
         </div>
         {reason === "living" && (
           <Callout tone="warning">

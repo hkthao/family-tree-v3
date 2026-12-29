@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
@@ -363,7 +364,7 @@ function FeedbackForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <FormSection footer={readOnly && !row.admin_note ? t`Chưa có ghi chú nội bộ.` : undefined}>
-        <FieldRow id="fb-msg" label={t`Nội dung`} icon={<IconMail />}><Textarea id="fb-msg" value={row.message} readOnly /></FieldRow>
+        <TextAreaField id="fb-msg" label={t`Nội dung`} icon={<IconMail />}><Textarea id="fb-msg" value={row.message} readOnly /></TextAreaField>
         <>
           <>
             <TextField id="fb-cat" label={t`Phân loại`} icon={<IconTag />} value={FEEDBACK_CATEGORY_LABEL[row.category]} readOnly />
@@ -436,7 +437,7 @@ function FeedbackForm({
             ))}
           </Select>
         </FieldRow>
-        <FieldRow id="fb-reply" label={t`Phản hồi cho người gửi (người gửi sẽ thấy)`} icon={<IconMail />}>
+        <TextAreaField id="fb-reply" label={t`Phản hồi cho người gửi (người gửi sẽ thấy)`} icon={<IconMail />}>
           <Textarea
             id="fb-reply"
             value={reply}
@@ -444,8 +445,8 @@ function FeedbackForm({
             placeholder={t`Vd: Cảm ơn bạn, lỗi này đã được sửa ở bản mới nhất.`}
             maxLength={2000}
           />
-        </FieldRow>
-        <FieldRow id="fb-note" label={t`Ghi chú nội bộ (chỉ admin xem)`} icon={<IconScroll />} note={!row.user_id ? t`Góp ý này gửi khi chưa đăng nhập nên người gửi không xem lại được phản hồi.` : undefined}>
+        </TextAreaField>
+        <TextAreaField id="fb-note" label={t`Ghi chú nội bộ (chỉ admin xem)`} icon={<IconScroll />} note={!row.user_id ? t`Góp ý này gửi khi chưa đăng nhập nên người gửi không xem lại được phản hồi.` : undefined}>
           <Textarea
             id="fb-note"
             value={note}
@@ -453,7 +454,7 @@ function FeedbackForm({
             placeholder={t`Ghi chú nội bộ…`}
             maxLength={4000}
           />
-        </FieldRow>
+        </TextAreaField>
         </FormSection>
       </ReadOnlyFieldset>
 

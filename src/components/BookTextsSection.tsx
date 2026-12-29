@@ -1,4 +1,5 @@
 import { lazyAs } from "@/lib/i18n/lazy";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { FormSection } from "@/components/form/FormSection";
 import { RichSelect } from "@/components/ui/rich-select";
 import {
@@ -14,7 +15,6 @@ import { lazy, Suspense, useEffect, useId, useState, type Dispatch, type SetStat
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { BOOK_TEMPLATES, fillTemplate } from "@/lib/bookTemplates";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -29,7 +29,6 @@ import {
 import { t, msg } from "@lingui/core/macro";
 const EMPTY = EMPTY_BOOK_TEXTS;
 // Trình soạn / xem Markdown nặng → chỉ nạp khi mở form.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 type TextKey = "preface" | "phaky" | "ngoai_pha" | "phu_khao";
@@ -206,29 +205,25 @@ export function BookTextsSection({
     >
       {FIELDS.map((f) => (
         <div key={f.key} className="space-y-1.5">
-          <Label htmlFor={canEdit ? `${id}-${f.key}` : undefined} className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
-            {FIELD_ICON[f.key]}
-            {f.label}
-          </Label>
-          <p id={`${id}-${f.key}-hint`} className={grouped ? "clan-field-note" : "text-xs text-muted-foreground"}>
-            {grouped ? GROUPED_TEXT[f.key].hint : f.hint}
-          </p>
-          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-            {canEdit ? (
-              <MarkdownEditor
-                value={form[f.key] ?? ""}
-                onChange={(v) => setForm((current) => ({ ...current, [f.key]: v }))}
-                height={grouped ? 180 : Math.max(380, f.rows * 36)}
-                preview="edit"
-                placeholder={grouped ? GROUPED_TEXT[f.key].placeholder : f.placeholder}
-                textareaId={`${id}-${f.key}`}
-                describedBy={`${id}-${f.key}-hint`}
-                compactToolbar={grouped}
-              />
-            ) : (
-              <MarkdownView source={normalizePostMarkdown(form[f.key] ?? "")} />
-            )}
-          </Suspense>
+          {canEdit ? (
+            <MarkdownField
+              label={f.label}
+              hint={grouped ? GROUPED_TEXT[f.key].hint : f.hint}
+              value={form[f.key] ?? ""}
+              onChange={(v) => setForm((current) => ({ ...current, [f.key]: v }))}
+              height={grouped ? 220 : Math.max(380, f.rows * 36)}
+              preview="edit"
+              placeholder={grouped ? GROUPED_TEXT[f.key].placeholder : f.placeholder}
+              textareaId={`${id}-${f.key}`}
+            />
+          ) : (
+            <>
+              <p className="flex items-center gap-1.5 px-4 font-bold [&>svg]:h-4 [&>svg]:w-4">{FIELD_ICON[f.key]}{f.label}</p>
+              <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+                <MarkdownView source={normalizePostMarkdown(form[f.key] ?? "")} />
+              </Suspense>
+            </>
+          )}
           {canEdit && (
             <FormSection>
               <RichSelect

@@ -1,8 +1,8 @@
 import { useId } from "react";
 
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { RichSelect } from "@/components/ui/rich-select";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
-import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -111,7 +111,7 @@ export function ClanBasicFields({
           onChange={(e) => set({ name: e.target.value })}
           placeholder={t`Vd: Họ Nguyễn Hữu`}
         />
-        <FieldRow
+        <TextAreaField
           id={`${idPrefix}-description`}
           label={t`Mô tả (tuỳ chọn)`}
           icon={<IconScroll />}
@@ -134,7 +134,7 @@ export function ClanBasicFields({
               {value.description.length}/500
             </p>
           </div>
-        </FieldRow>
+        </TextAreaField>
       </FormSection>
     );
   }
@@ -153,7 +153,7 @@ export function ClanBasicFields({
           onChange={(e) => set({ name: e.target.value })}
           placeholder={t`Vd: Họ Nguyễn Hữu`}
         />
-        <FieldRow id={`${idPrefix}-description`} label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />} disabled={disabled}>
+        <TextAreaField id={`${idPrefix}-description`} label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />} disabled={disabled}>
           <textarea
           id={`${idPrefix}-description`}
           data-testid="clan-description-input"
@@ -165,7 +165,7 @@ export function ClanBasicFields({
           className="w-full min-h-24 resize-y border-0 bg-transparent p-0 text-base leading-relaxed outline-none placeholder:text-muted-foreground"
           placeholder={t`Vài dòng giới thiệu về dòng họ`}
           />
-        </FieldRow>
+        </TextAreaField>
         <p className="text-right text-xs text-muted-foreground">
           {value.description.length}/500
         </p>

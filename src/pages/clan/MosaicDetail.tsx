@@ -1,6 +1,6 @@
 import { FormActions } from "@/components/ui/form-actions";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { FormSection } from "@/components/form/FormSection";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -644,9 +644,9 @@ function EditMosaicForm({
         <TextField id="edit-title" label={t`Tên bức ảnh`} icon={<IconPuzzle />} placeholder={t`VD: Đại gia đình Tết 2027`} value={title} onChange={(e) => setTitle(e.target.value)} />
       </FormSection>
       <FormSection>
-        <FieldRow id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
+        <TextAreaField id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="edit-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
-        </FieldRow>
+        </TextAreaField>
       </FormSection>
       <FormSection>
         <TextField id="edit-slots" label={t`Số mảnh`} icon={<IconGrid />} note={t`Tối thiểu ${minSlots} (đang có mảnh ở ô xa nhất).`} type="number" inputMode="numeric" min={minSlots} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Number(e.target.value) || minSlots)} />

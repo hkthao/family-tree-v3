@@ -1,4 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -159,9 +160,9 @@ export function ContributeLinkPanel({
             <FieldRow id="contrib-url" label={t`Link mời góp`} icon={<IconLink />}>
               <Input id="contrib-url" readOnly value={url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={url} variant="ghost" />} />
             </FieldRow>
-            <FieldRow id="contrib-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`} icon={overview ? <IconSend /> : undefined}>
+            <TextAreaField id="contrib-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`} icon={overview ? <IconSend /> : undefined}>
               <Textarea id="contrib-msg" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t`Chạm để nhập`} />
-            </FieldRow>
+            </TextAreaField>
           </FormSection>
           <Button type="button" variant="outline" className="w-full" onClick={() => setCardOpen(true)}>
             <IconCamera className="mr-1.5 h-4 w-4" />

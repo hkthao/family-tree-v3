@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -6,7 +7,6 @@ import { createPortal } from "react-dom";
 import { useToast } from "@/components/Toast";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { FieldRow } from "@/components/form/FieldRow";
 import { CheckRow } from "@/components/form/CheckRow";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { SelectRow } from "@/components/form/SelectRow";
@@ -366,7 +366,7 @@ export function ContributeDialog({
                 </FormSection>}
 
                 {mode === "add_note" && <FormSection>
-                  <FieldRow id="contribute-note" label={t`Nội dung bổ sung tiểu sử`}><Textarea id="contribute-note" value={noteAddition} onChange={(e) => setNoteAddition(e.target.value)} rows={5} placeholder={t`Cụ từng làm hương trưởng làng X từ 1932 đến 1945…`} /></FieldRow>
+                  <TextAreaField id="contribute-note" label={t`Nội dung bổ sung tiểu sử`}><Textarea id="contribute-note" value={noteAddition} onChange={(e) => setNoteAddition(e.target.value)} rows={5} placeholder={t`Cụ từng làm hương trưởng làng X từ 1932 đến 1945…`} /></TextAreaField>
                 </FormSection>}
 
                 {mode === "add_person" && <FormSection>
@@ -379,7 +379,7 @@ export function ContributeDialog({
                   <CheckRow label={t`Đã mất`} checked={!addIsLiving} onChange={(e) => setAddIsLiving(!e.target.checked)} />
                   <TextField id="contribute-add-birth-year" label={t`Năm sinh`} icon={<IconCalendar />} type="number" value={addBirthYear} onChange={(e) => setAddBirthYear(e.target.value)} placeholder="1950" />
                   {!addIsLiving && <TextField id="contribute-add-death-year" label={t`Năm mất`} icon={<IconCalendar />} type="number" value={addDeathYear} placeholder={t`Chạm để nhập`} onChange={(e) => setAddDeathYear(e.target.value)} />}
-                  <FieldRow id="contribute-add-bio" label={t`Ghi chú`}><Textarea id="contribute-add-bio" value={addBio} onChange={(e) => setAddBio(e.target.value)} rows={3} placeholder={t`Chạm để nhập`} /></FieldRow>
+                  <TextAreaField id="contribute-add-bio" label={t`Ghi chú`}><Textarea id="contribute-add-bio" value={addBio} onChange={(e) => setAddBio(e.target.value)} rows={3} placeholder={t`Chạm để nhập`} /></TextAreaField>
                 </FormSection>}
               </div>
 
@@ -389,7 +389,7 @@ export function ContributeDialog({
                   <TextField id="contribute-submitter-contact" label={t`Email hoặc số điện thoại`} icon={<IconMail />} value={submitterContact} onChange={(e) => setSubmitterContact(e.target.value)} placeholder="email@example.com" />
                 </>}
                 <TextField id="contribute-submitter-relation" label={t`Quan hệ của bạn với ${focalPerson.full_name}`} icon={<IconUsers />} value={submitterRelation} onChange={(e) => setSubmitterRelation(e.target.value)} placeholder={t`cháu nội, em họ, khách…`} />
-                <FieldRow id="contribute-submitter-note" label={t`Ghi chú / nguồn (tuỳ chọn)`}><Textarea id="contribute-submitter-note" value={submitterNote} onChange={(e) => setSubmitterNote(e.target.value)} rows={2} placeholder={t`Tôi có giấy chứng tử, hoặc bố tôi kể lại…`} /></FieldRow>
+                <TextAreaField id="contribute-submitter-note" label={t`Ghi chú / nguồn (tuỳ chọn)`}><Textarea id="contribute-submitter-note" value={submitterNote} onChange={(e) => setSubmitterNote(e.target.value)} rows={2} placeholder={t`Tôi có giấy chứng tử, hoặc bố tôi kể lại…`} /></TextAreaField>
               </FormSection>
 
               {m.error && (

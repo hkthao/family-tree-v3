@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -405,14 +406,14 @@ function CemeteryForm({
             </Button>
           </div>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="cem-notes">{t`Ghi chú`}</Label>
+        <TextAreaField id="cem-notes" label={t`Ghi chú`}>
           <Textarea
             id="cem-notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
+            placeholder={t`Chạm để nhập`}
           />
-        </div>
+        </TextAreaField>
         </FormSection>
         </div>
       </ReadOnlyFieldset>

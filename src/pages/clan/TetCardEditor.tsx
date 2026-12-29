@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -11,7 +12,6 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
-import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { RichSelect, type RichSelectOption } from "@/components/ui/rich-select";
@@ -471,7 +471,7 @@ export default function TetCardEditor({
                 options={options.map((o, i) => ({ value: String(i), label: `${i + 1}. ${o}` }))}
               />
             )}
-            <FieldRow id="tet-wish" label={t`Lời chúc (sửa được)`}>
+            <TextAreaField id="tet-wish" label={t`Lời chúc (sửa được)`}>
               <Textarea
                 id="tet-wish"
                 rows={4}
@@ -486,7 +486,7 @@ export default function TetCardEditor({
                   setEdits((m) => ({ ...m, [base]: e.target.value }))
                 }
               />
-            </FieldRow>
+            </TextAreaField>
             <TextField
               id="tet-sign"
               label={t`Ký tên`}

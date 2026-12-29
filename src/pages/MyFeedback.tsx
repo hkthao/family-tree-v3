@@ -1,6 +1,6 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -442,7 +442,7 @@ function FeedbackForm({
               </option>
             ))}
           </SelectRow>
-          <FieldRow id="fb-message" label={t`Nội dung`} icon={<IconScroll />}>
+          <TextAreaField id="fb-message" label={t`Nội dung`} icon={<IconScroll />}>
             <Textarea
               id="fb-message"
               required
@@ -452,7 +452,7 @@ function FeedbackForm({
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t`Vd: Khi bấm 'Lưu' thì hiện trang trắng, hoặc app thiếu chỗ ghi 'tên thường gọi'…`}
             />
-          </FieldRow>
+          </TextAreaField>
           <TextField
             id="fb-contact"
             label={t`Cách liên lạc lại (tuỳ chọn)`}

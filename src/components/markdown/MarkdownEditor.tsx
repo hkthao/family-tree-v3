@@ -20,9 +20,9 @@ const H2_ICON = <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1 }}>H
 const GROUPED_H2 = hinted(commands.title2, "Tiêu đề mục (##)", H2_ICON);
 
 const TOOLBAR: ICommand[] = [
-  GROUPED_H2,
   hinted(commands.bold, "Chữ đậm"),
   hinted(commands.italic, "Chữ nghiêng"),
+  GROUPED_H2,
   hinted(commands.unorderedListCommand, "Danh sách gạch đầu dòng"),
   hinted(commands.orderedListCommand, "Danh sách đánh số 1, 2, 3"),
   hinted(commands.quote, "Đoạn trích dẫn"),
@@ -30,8 +30,6 @@ const TOOLBAR: ICommand[] = [
   hinted(commands.image, "Chèn ảnh bằng địa chỉ"),
   hinted(commands.table, "Chèn bảng"),
 ];
-
-const COMPACT_TOOLBAR = [...TOOLBAR.slice(1, 3), GROUPED_H2, ...TOOLBAR.slice(3)];
 
 /**
  * Trình soạn Markdown có thanh công cụ và xem trước trực tiếp (@uiw/react-md-editor). Xem trước cho phép HTML an toàn
@@ -65,7 +63,7 @@ export default function MarkdownEditor({
         onChange={(v) => onChange(v ?? "")}
         height={height}
         preview={preview}
-        commands={compactToolbar ? COMPACT_TOOLBAR : TOOLBAR}
+        commands={TOOLBAR}
         visibleDragbar={false}
         defaultTabEnable={compactToolbar}
         textareaProps={{ id: textareaId, placeholder, "aria-describedby": describedBy }}

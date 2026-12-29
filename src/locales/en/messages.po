@@ -4402,7 +4402,6 @@ msgid "Cần chú ý"
 msgstr "Needs attention"
 
 #: src/features/community-tree/DescentClaimFields.tsx
-#: src/features/community-tree/DescentClaimFields.tsx
 msgid "Căn cứ lời khai"
 msgstr "Evidence for the claim"
 
@@ -4853,6 +4852,7 @@ msgstr "Tap to move / zoom the tree"
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
@@ -9563,7 +9563,6 @@ msgstr "loading…"
 #: src/App.tsx
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/auth/AuthEntering.tsx
-#: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/calendar/UpcomingMemorialsCard.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -21562,7 +21561,6 @@ msgstr "Default number of generations shown on the family tree"
 msgid "Số đời hiển thị quanh người làm tâm"
 msgstr "Generations shown around the center person"
 
-#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Số đời thất truyền (nếu biết)"
 msgstr "Missing generations (if known)"

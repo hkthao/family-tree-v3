@@ -1,6 +1,6 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
@@ -177,7 +177,7 @@ export default function Contact() {
           )}
 
           <FormSection>
-            <FieldRow id="contact-message" label={t`Bạn muốn nói gì?`} icon={<IconScroll />}>
+            <TextAreaField id="contact-message" label={t`Bạn muốn nói gì?`} icon={<IconScroll />}>
               <Textarea
                 id="contact-message"
                 required
@@ -188,7 +188,7 @@ export default function Contact() {
                 placeholder={t`Mô tả càng cụ thể càng tốt — bạn đang làm gì, app trả lời thế nào, mong app nên xử thế nào…`}
                 className="resize-y"
               />
-            </FieldRow>
+            </TextAreaField>
             <TextField
               id="contact-handle"
               label={isData ? t`Cách liên lạc lại` : t`Cách liên lạc lại (tuỳ chọn)`}

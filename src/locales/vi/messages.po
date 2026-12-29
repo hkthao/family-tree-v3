@@ -4402,7 +4402,6 @@ msgid "Cần chú ý"
 msgstr "Cần chú ý"
 
 #: src/features/community-tree/DescentClaimFields.tsx
-#: src/features/community-tree/DescentClaimFields.tsx
 msgid "Căn cứ lời khai"
 msgstr "Căn cứ lời khai"
 
@@ -4853,6 +4852,7 @@ msgstr "Chạm để di chuyển / phóng to cây"
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
+#: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
@@ -9563,7 +9563,6 @@ msgstr "đang tải…"
 #: src/App.tsx
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/auth/AuthEntering.tsx
-#: src/components/BoardPostForm.tsx
 #: src/components/BranchesSection.tsx
 #: src/components/calendar/UpcomingMemorialsCard.tsx
 #: src/components/CalendarFeedPanel.tsx
@@ -21562,7 +21561,6 @@ msgstr "Số đời hiển thị mặc định trên Cây gia phả"
 msgid "Số đời hiển thị quanh người làm tâm"
 msgstr "Số đời hiển thị quanh người làm tâm"
 
-#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Số đời thất truyền (nếu biết)"
 msgstr "Số đời thất truyền (nếu biết)"

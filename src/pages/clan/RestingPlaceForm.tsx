@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -14,7 +15,6 @@ import {
   IconLayers,
   IconMapPin,
   IconPencil,
-  IconScroll,
   IconSearch,
   IconUserPlus,
   IconX,
@@ -67,7 +67,6 @@ interface StagedOccupant {
 }
 
 // Trình soạn / xem Markdown nặng → chỉ nạp khi cần.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 
 export default function RestingPlaceForm({
   embedded,
@@ -463,19 +462,14 @@ export default function RestingPlaceForm({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="notes" className="flex items-center gap-1.5 [&>svg]:h-4 [&>svg]:w-4">
-              <IconScroll />
-              {t`Ghi chú`}
-            </Label>
-            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-              <MarkdownEditor
+            <MarkdownField
+              label={t`Ghi chú`}
                 value={notes}
                 onChange={(v) => setNotes(v.slice(0, 5000))}
                 height={340}
                 preview="edit"
                 placeholder={t`vd: năm cải táng, người trông coi, lối vào, ghi chú dòng tộc… (hỗ trợ Markdown)`}
               />
-            </Suspense>
           </div>
 
           {/* Người an nghỉ */}

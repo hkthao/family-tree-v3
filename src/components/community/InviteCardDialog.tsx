@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import {
@@ -14,7 +15,6 @@ import { RichSelect } from "@/components/ui/rich-select";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
-import { FieldRow } from "@/components/form/FieldRow";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { useToast } from "@/components/Toast";
@@ -581,7 +581,7 @@ export function InviteCardBody({
             </SelectRow>
           </div>
           <div className="space-y-1.5">
-            <FieldRow id="inv-msg" label={t`Tin nhắn đăng kèm (sửa thoải mái)`}>
+            <TextAreaField id="inv-msg" label={t`Tin nhắn đăng kèm (sửa thoải mái)`}>
               <Textarea
               id="inv-msg"
               rows={4}
@@ -592,7 +592,7 @@ export function InviteCardBody({
               }}
                 placeholder={t`Chạm để nhập`}
               />
-            </FieldRow>
+            </TextAreaField>
             <p className="text-xs text-muted-foreground">
               {t`Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên.`}
             </p>

@@ -1,4 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -20,7 +21,6 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { Textarea } from "@/components/ui/textarea";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
 import { RichSelect } from "@/components/ui/rich-select";
@@ -549,7 +549,7 @@ export default function KhoeCardEditor({
             />
           </div>
           <div>
-            <FieldRow id="khoe-excerpt" label={t`Lời trích / mô tả`}>
+            <TextAreaField id="khoe-excerpt" label={t`Lời trích / mô tả`}>
               <Textarea
                 id="khoe-excerpt"
                 value={excerpt}
@@ -558,7 +558,7 @@ export default function KhoeCardEditor({
                 maxLength={400}
                 placeholder={t`Chạm để nhập`}
               />
-            </FieldRow>
+            </TextAreaField>
           </div>
           {photoUrls.length > 0 && (
             <div className="space-y-2">

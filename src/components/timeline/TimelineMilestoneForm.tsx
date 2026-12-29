@@ -1,10 +1,10 @@
 import { CheckRow } from "@/components/form/CheckRow";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { FormGroup } from "@/components/FormGroup";
-import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
@@ -396,12 +396,12 @@ function Inner({
           <TextField id="tl-ctx-title" label={t`Tiêu đề bối cảnh`} aria-required value={ctxTitle}
             onChange={(e) => setCtx({ title: e.target.value, text: ctxText })}
             placeholder={t`vd: Đất nước chia hai miền`} maxLength={MAX_CONTEXT_TITLE} />
-          <FieldRow id="tl-ctx-body" label={t`Các ý của bối cảnh`}>
+          <TextAreaField id="tl-ctx-body" label={t`Các ý của bối cảnh`}>
             <textarea id="tl-ctx-body" value={ctxText}
               onChange={(e) => setCtx({ title: ctxTitle, text: e.target.value })}
               rows={4} maxLength={MAX_CONTEXT_BODY}
               placeholder={t`Mỗi dòng một ý, tối đa ${MAX_BULLETS} ý (cần ít nhất 1). vd: Chia cắt ở vĩ tuyến 17`} />
-          </FieldRow>
+          </TextAreaField>
         </FormSection>
       </FormGroup>
 
@@ -543,7 +543,7 @@ function Inner({
             maxLength={200}
           />
 
-        <FieldRow id="tl-body" label={t`Mô tả ngắn`}>
+        <TextAreaField id="tl-body" label={t`Mô tả ngắn`}>
           <textarea id="tl-body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
@@ -551,7 +551,7 @@ function Inner({
             maxLength={2000}
             placeholder={t`vd: Năm ấy cả nhà góp công góp của dựng lại từ đường, con cháu khắp nơi về dự lễ.`}
           />
-        </FieldRow>
+        </TextAreaField>
 
         </FormSection>
       </FormGroup>

@@ -1,4 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -25,7 +26,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Textarea } from "@/components/ui/textarea";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
@@ -445,7 +445,7 @@ function TokenBody(props: ModeStepProps) {
         </p>
       </div>
 
-      <FieldRow id="note" label={t`Ghi chú`}>
+      <TextAreaField id="note" label={t`Ghi chú`}>
         <Textarea
           id="note"
           rows={3}
@@ -454,7 +454,7 @@ function TokenBody(props: ModeStepProps) {
           onChange={(e) => props.setNote(e.target.value)}
           placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`}
         />
-      </FieldRow>
+      </TextAreaField>
 
       {props.tokenError && (
         <Alert variant="destructive">
@@ -745,7 +745,7 @@ function PeerConfirmStep({
         </div>
       </div>
 
-      <FieldRow id="note" label={t`Ghi chú (tuỳ chọn)`}>
+      <TextAreaField id="note" label={t`Ghi chú (tuỳ chọn)`}>
         <Textarea
           id="note"
           rows={3}
@@ -754,7 +754,7 @@ function PeerConfirmStep({
           onChange={(e) => setNote(e.target.value)}
           placeholder={t`Vd: Cưới năm 2010, có 2 con.`}
         />
-      </FieldRow>
+      </TextAreaField>
 
       <Alert>
         <AlertDescription>

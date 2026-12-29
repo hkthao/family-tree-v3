@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
@@ -26,7 +27,6 @@ import { useToast } from "@/components/Toast";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Textarea } from "@/components/ui/textarea";
 import { FormSection } from "@/components/form/FormSection";
-import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { RichSelect } from "@/components/ui/rich-select";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
@@ -409,14 +409,14 @@ function BranchForm({
             onChange={(e) => setHouse(e.target.value)}
             placeholder={t`Tên và địa chỉ nhà thờ của chi`}
           />
-          <FieldRow id="branch-notes" label={t`Ghi chú (tuỳ chọn)`} icon={<IconScroll />}>
+          <TextAreaField id="branch-notes" label={t`Ghi chú (tuỳ chọn)`} icon={<IconScroll />}>
             <Textarea
               id="branch-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={t`Nguồn gốc, đời tách chi…`}
             />
-          </FieldRow>
+          </TextAreaField>
         </FormSection>
       </ReadOnlyFieldset>
       <ViewEditActions

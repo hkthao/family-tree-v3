@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { ActionRow } from "@/components/form/ActionRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
@@ -510,9 +511,9 @@ function FundForm({
           <FieldRow id="fund-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="fund-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
         </FormSection>
         <FormSection>
-          <FieldRow id="fund-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
+          <TextAreaField id="fund-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
             <textarea id="fund-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Người đóng góp / chi tiết khoản chi…`} />
-          </FieldRow>
+          </TextAreaField>
         </FormSection>
         </>}
       </ReadOnlyFieldset>

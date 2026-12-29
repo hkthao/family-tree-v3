@@ -19,15 +19,6 @@
 .big-md .w-md-editor-toolbar li.active > button { background: hsl(var(--primary) / 0.15); }
 .big-md .w-md-editor-toolbar-divider { display: none; }
 
-/* Trình soạn đặt trong thẻ form: thẻ lo nền và góc bo, trình soạn không viền riêng. */
-.bio-card { overflow: hidden; border-radius: 16px; background: hsl(var(--card)); }
-.bio-card-label { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px 16px; font-size: 14px; font-weight: 400; color: hsl(var(--muted-foreground)); }
-.bio-card-label > svg { width: 20px; height: 20px; color: var(--primary-text, hsl(var(--primary))); }
-.bio-card:focus-within .bio-card-label { color: var(--primary-text, hsl(var(--primary))); font-weight: 700; }
-.bio-card .big-md { border: 0; border-radius: 0; }
-.bio-card .big-md .w-md-editor { border-radius: 0; }
-.bio-card .big-md .w-md-editor-toolbar { border-top: .5px solid var(--ke); }
-
 /* Ô gõ và lớp tô màu phía sau phải cùng cỡ chữ, nếu lệch thì con trỏ trôi khỏi chữ. */
 .big-md .w-md-editor-text-pre > code,
 .big-md .w-md-editor-text-input,

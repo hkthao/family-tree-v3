@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormActions } from "@/components/ui/form-actions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -423,9 +424,9 @@ function HonorForm({
           <FieldRow id="honor-date" label={t`Ngày (tuỳ chọn)`} icon={<IconCalendar />}><DatePicker id="honor-date" value={occurredOn} onChange={setOccurredOn} /></FieldRow>
         </FormSection>
         <FormSection>
-          <FieldRow id="honor-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
+          <TextAreaField id="honor-note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconFile />}>
             <textarea id="honor-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Vd: Ủng hộ xây từ đường / Đỗ Đại học Bách Khoa`} />
-          </FieldRow>
+          </TextAreaField>
         </FormSection>
         </>}
       </ReadOnlyFieldset>

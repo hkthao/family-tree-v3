@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { DatePicker } from "@/components/ui/date-picker";
-import { lazy, Suspense, useContext, useState } from "react";
+import { lazy, useContext, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { InSidePanelContext } from "@/components/panel/context";
 import { useToast } from "@/components/Toast";
 import {
-  IconBook,
   IconCheck,
   IconPencil,
   IconScroll,
@@ -38,7 +38,6 @@ import { t, msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import "./BoardPostForm.css";
 // Trình soạn / hiển thị Markdown kéo theo thư viện lớn → chỉ nạp khi mở form hoặc đọc bài.
-const MarkdownEditor = lazy(() => import("@/components/markdown/MarkdownEditor"));
 const MarkdownView = lazy(() => import("@/components/markdown/MarkdownView"));
 
 const TYPE_OPTIONS: Array<{ value: ClanPostType; label: string }> =
@@ -187,24 +186,19 @@ export function BoardPostForm({
             placeholder={t`Vd: Họp họ rằm tháng Bảy`}
           />
 
-          <FieldRow id="post-body" label={t`Nội dung`} icon={<IconBook />}>
-          <Suspense fallback={<p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>}>
-            {readOnly ? (
-              <MarkdownView source={normalizePostMarkdown(body)} />
-            ) : (
-              <MarkdownEditor
-                value={body}
-                onChange={setBody}
-                height={inPanel ? 440 : 480}
-                preview={inPanel ? "edit" : "live"}
-                placeholder={t`Viết tin cho cả họ đọc… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, ![ảnh](https://…))`}
-              />
-            )}
-          </Suspense>
-          </FieldRow>
-          <p className="px-4 text-xs text-muted-foreground">
-            {t`Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ.`}
-          </p>
+          {readOnly ? (
+            <MarkdownView source={normalizePostMarkdown(body)} />
+          ) : (
+            <MarkdownField
+              label={t`Nội dung`}
+              value={body}
+              onChange={setBody}
+              height={inPanel ? 440 : 480}
+              preview={inPanel ? "edit" : "live"}
+              placeholder={t`Viết tin cho cả họ đọc… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, ![ảnh](https://…))`}
+              note={t`Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ.`}
+            />
+          )}
 
         {(type === "event" || type === "notice") && (
           <FieldRow id="post-event-date" label={t`Ngày diễn ra (tuỳ chọn)`}>
