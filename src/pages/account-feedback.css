@@ -121,25 +121,6 @@ main:has(.account-changelog) {
   font-weight: 700;
 }
 
-.contact-category-options {
-  overflow: hidden;
-  border: 1px solid hsl(var(--border));
-  border-radius: 18px;
-  background: hsl(var(--card));
-  padding: 4px 14px 4px 50px;
-}
-
-.contact-category-options .choice-row {
-  min-height: 54px;
-  padding: 8px 0;
-  border-bottom: 1px solid hsl(var(--border));
-}
-
-.contact-category-options .choice-row:last-child { border-bottom: 0; }
-.contact-category-options .choice-row-mark { left: -36px; }
-.contact-category-options .choice-row-copy { gap: 2px; }
-.contact-category-options .choice-row-copy > span:first-child { font-size: 16px; }
-
 .contact-message-field textarea {
   min-height: 148px;
   border-radius: 16px;

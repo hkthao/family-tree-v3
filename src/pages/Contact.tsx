@@ -151,7 +151,7 @@ export default function Contact() {
           </div>
           <fieldset className="contact-category space-y-2">
             <legend className="text-base font-medium">{t`Loại phản hồi`}</legend>
-            <div className="contact-category-options">
+            <div className="field-group border">
               {CATEGORIES.map((opt) => (
                 <ChoiceRow
                   key={opt.value}

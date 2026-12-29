@@ -169,7 +169,7 @@ export default function Account() {
 
         <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-2">
         <div className="account-menu-list">
-          <AccountMenuRow icon={<IconLogOut />} title={t`Đăng xuất`} detail={t`Xoá cache cục bộ trên máy này`} onClick={signOutAndClearCache} />
+          <AccountMenuRow icon={<IconLogOut />} title={t`Đăng xuất`} detail={t`Xoá cache cục bộ trên máy này`} onClick={signOutAndClearCache} testId="account-logout-button" />
           <AccountMenuRow icon={<IconTrash />} title={t`Xoá tài khoản`} detail={t`Không thể hoàn tác`} destructive onClick={() => setPanel("delete")} />
         </div>
         </FoldCard>
@@ -184,9 +184,9 @@ export default function Account() {
   );
 }
 
-function AccountMenuRow({ icon, title, detail, onClick, action, destructive = false }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; action?: ReactNode; destructive?: boolean }) {
+function AccountMenuRow({ icon, title, detail, onClick, action, destructive = false, testId }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; action?: ReactNode; destructive?: boolean; testId?: string }) {
   const contents = <><span className="account-menu-icon" aria-hidden="true">{icon}</span><span className="account-menu-copy"><span className={destructive ? "text-destructive" : ""}>{title}</span><small>{detail}</small></span>{action ?? <span className="account-menu-chevron" aria-hidden="true">›</span>}</>;
-  return onClick ? <button type="button" className="account-menu-row" onClick={onClick}>{contents}</button> : <div className="account-menu-row account-menu-action">{contents}</div>;
+  return onClick ? <button type="button" className="account-menu-row" data-testid={testId} onClick={onClick}>{contents}</button> : <div className="account-menu-row account-menu-action">{contents}</div>;
 }
 
 // ---------------------------------------------------------------------------

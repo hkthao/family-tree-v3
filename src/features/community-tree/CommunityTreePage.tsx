@@ -100,6 +100,7 @@ import {
   type ListSort,
   type ModQueueItem,
 } from "./types";
+import "./community-tree-design.css";
 
 const VIEW_LABEL: Record<ViewMode, string> = lazyMessages({
   cay: msg`Cây`,
