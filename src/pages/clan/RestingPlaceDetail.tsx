@@ -35,7 +35,6 @@ import { QrCodeModal } from "@/components/QrCodeModal";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -63,6 +62,8 @@ import {
 
 import { Trans } from "@lingui/react/macro";
 import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormActions } from "@/components/ui/form-actions";
 import { t } from "@lingui/core/macro";
 // Giới hạn ảnh / nơi an nghỉ — chặn phình dung lượng storage Supabase.
 const MAX_GRAVE_PHOTOS = 12;
@@ -278,12 +279,10 @@ export default function RestingPlaceDetail({
                       placeholder={t`vd: Nghĩa trang X, lô 3`}
                     />
                   </div>
-                  <div className="space-y-2 max-w-[200px]">
-                    <Label htmlFor="rel-date">{t`Ngày cải táng (tuỳ chọn)`}</Label>
+                  <FieldRow id="rel-date" label={t`Ngày cải táng (tuỳ chọn)`} icon={<IconCalendar />}>
                     <DatePicker id="rel-date" value={relDate} onChange={setRelDate} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="rel-note">{t`Ghi chú`}</Label>
+                  </FieldRow>
+                  <div>
                     <TextField
                       id="rel-note"
                       label={t`Ghi chú`}
@@ -293,10 +292,9 @@ export default function RestingPlaceDetail({
                       placeholder={t`vd: bốc mộ sang cát, người chủ trì…`}
                     />
                   </div>
-                  <div className="flex justify-end gap-2">
+                  <FormActions>
                     <Button
                       type="button"
-                      size="sm"
                       variant="ghost"
                       onClick={() => setRelOpen(false)}
                     >
@@ -315,7 +313,7 @@ export default function RestingPlaceDetail({
                       <IconCheck className="h-4 w-4 mr-1.5" />
                       {addRelM.isPending ? t`Đang lưu…` : t`Lưu`}
                     </Button>
-                  </div>
+                  </FormActions>
                 </div>
               )}
               {canEdit && !relOpen && (
@@ -345,12 +343,12 @@ export default function RestingPlaceDetail({
                 </p>
               ) : (
                 <div className="space-y-3 rounded-lg border p-3">
-                  <div className="space-y-2">
-                    <Label htmlFor="r-title">{t`Tên dịp`}</Label>
+                  <div>
                     <TextField
                       id="r-title"
                       label={t`Tên dịp`}
                       icon={<IconBell />}
+                      placeholder={t`Chạm để nhập`}
                       value={rTitle}
                       onChange={(e) => setRTitle(e.target.value)}
                       maxLength={150}
@@ -382,7 +380,7 @@ export default function RestingPlaceDetail({
                   </div>
                 </div>
               )}
-              <div className="flex justify-end gap-2">
+              <FormActions>
                 {!reminderOpen ? (
                   <Button
                     type="button"
@@ -417,7 +415,7 @@ export default function RestingPlaceDetail({
                     </Button>
                   </>
                 )}
-              </div>
+              </FormActions>
             </div>
           </ArticleSection>
         

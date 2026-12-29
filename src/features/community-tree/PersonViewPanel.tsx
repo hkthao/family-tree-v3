@@ -20,7 +20,8 @@ import {
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { PanelActionBar } from "@/components/ui/form-actions";
+import { FormActions } from "@/components/ui/form-actions";
+import { RichSelect } from "@/components/ui/rich-select";
 
 import { PersonFormFields, valuesOfPerson } from "./PersonFormFields";
 import { ShareLinkButton } from "./ShareLinkButton";
@@ -199,33 +200,29 @@ export function PersonViewPanel({
                   </Button>
                 )}
                 {trustedUp && !person.hidden && (
-                  <label className="flex flex-col gap-1 text-sm font-medium">
-                    <Trans>Vai trò</Trans>
-                    <select
-                      className="h-11 rounded-md border bg-background px-3"
-                      value={person.role ?? ""}
-                      disabled={savingRole}
-                      onChange={async (event) => {
-                        const value = event.currentTarget.value;
+                  <RichSelect<PersonRole | "none">
+                    variant="row"
+                    id="ct-view-role"
+                    label={t`Vai trò`}
+                    ariaLabel={t`Vai trò`}
+                    value={person.role ?? "none"}
+                    disabled={savingRole}
+                    onChange={async (value) => {
                         setSavingRole(true);
                         try {
                           await onSetRole(
                             person.id,
-                            isPersonRole(value) ? value : null,
+                            value !== "none" && isPersonRole(value) ? value : null,
                           );
                         } finally {
                           setSavingRole(false);
                         }
-                      }}
-                    >
-                      <option value=""><Trans>Không có vai trò</Trans></option>
-                      {PERSON_ROLE_CODES.map((code) => (
-                        <option key={code} value={code}>
-                          {roleText(code)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    }}
+                    options={[
+                      { value: "none", label: t`Không có vai trò` },
+                      ...PERSON_ROLE_CODES.map((code) => ({ value: code, label: roleText(code) ?? code })),
+                    ]}
+                  />
                 )}
                 {trustedUp && (
                   <Button
@@ -264,7 +261,7 @@ export function PersonViewPanel({
             </section>
           )}
 
-          <PanelActionBar>
+          <FormActions>
             <Button variant="outline" onClick={() => onFocus(person.id)}>
               <IconTree className="mr-1.5 h-4 w-4" />
               <Trans>Xem cây</Trans>
@@ -281,7 +278,7 @@ export function PersonViewPanel({
                 <Trans>Sửa</Trans>
               </Button>
             )}
-          </PanelActionBar>
+          </FormActions>
         </div>
       )}
     </SidePanel>

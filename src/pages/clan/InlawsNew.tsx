@@ -1,6 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { OptionSelect } from "@/components/ui/select";
 import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 
@@ -15,7 +14,6 @@ import {
   IconLink,
   IconPlus,
   IconRefresh,
-  IconScroll,
   IconSearch,
   IconUser,
   IconX,
@@ -26,11 +24,11 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { listCommunityClans, type ClanSummary } from "@/lib/queries/clans";
@@ -235,26 +233,19 @@ function LinkTypeStep({
       <div
         role="radiogroup"
         aria-label={t`Loại liên kết`}
-        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+        className="grid grid-cols-1 gap-2"
       >
         {types.map((t) => (
-          <button
+          <ChoiceRow
             key={t}
-            type="button"
-            role="radio"
-            aria-checked={value === t}
-            onClick={() => onChange(t)}
-            className={`rounded-lg border p-3 text-left transition-colors ${
-              value === t
-                ? "border-primary bg-primary/5"
-                : "bg-card hover:border-primary/60"
-            }`}
-          >
-            <span className="block font-medium">{LINK_TYPE_LABEL[t]}</span>
-            <span className="mt-0.5 block text-sm text-muted-foreground">
-              {LINK_TYPE_HELP[t]}
-            </span>
-          </button>
+            type="radio"
+            name="inlaw-link-type"
+            value={t}
+            checked={value === t}
+            onChange={() => onChange(t)}
+            label={LINK_TYPE_LABEL[t]}
+            note={LINK_TYPE_HELP[t]}
+          />
         ))}
       </div>
     </div>
@@ -415,14 +406,12 @@ function ModeStep(props: ModeStepProps) {
           label (previous issue). */}
       <div className="space-y-3">
         <StepHeader number={3} title={t`Cách đề nghị`} />
-        <OptionSelect
-          ariaLabel={t`Cách đề nghị`}
+        <SegmentedRadio
+          name="inlaw-mode"
+          label={t`Cách đề nghị`}
           value={mode}
           onChange={setMode}
-          options={[
-            { value: "token", label: t`Gửi mã mời` },
-            { value: "direct", label: t`Tìm dòng họ công khai` },
-          ]}
+          options={[["token", t`Gửi mã mời`], ["direct", t`Tìm dòng họ công khai`]]}
         />
         <p className="text-xs text-muted-foreground">
           {mode === "token"
@@ -457,15 +446,14 @@ function TokenBody(props: ModeStepProps) {
       </div>
 
       <FieldRow id="note" label={t`Ghi chú`}>
-      <Textarea
-        id="note"
-        icon={<IconScroll />}
-        rows={3}
-        maxLength={500}
-        value={props.note}
-        onChange={(e) => props.setNote(e.target.value)}
-        placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`}
-      />
+        <Textarea
+          id="note"
+          rows={3}
+          maxLength={500}
+          value={props.note}
+          onChange={(e) => props.setNote(e.target.value)}
+          placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`}
+        />
       </FieldRow>
 
       {props.tokenError && (
@@ -558,7 +546,7 @@ function PickPeerClanStep({
 
   return (
     <div className="space-y-3">
-      <Label>{t`Tìm dòng họ công khai`}</Label>
+      <p className="text-sm font-medium">{t`Tìm dòng họ công khai`}</p>
       <SearchInput
         label={t`Tìm theo tên dòng họ`}
         value={q}
@@ -639,7 +627,7 @@ function PickPeerPersonStep({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <Label>Chọn người trong {peerClan.name}</Label>
+        <p className="text-sm font-medium">Chọn người trong {peerClan.name}</p>
         <Button variant="outline" size="sm" onClick={onBack}>
           <IconRefresh className="h-4 w-4 mr-1.5" />
           {t`Đổi dòng họ`}
@@ -758,15 +746,14 @@ function PeerConfirmStep({
       </div>
 
       <FieldRow id="note" label={t`Ghi chú (tuỳ chọn)`}>
-      <Textarea
-        id="note"
-        icon={<IconScroll />}
-        rows={3}
-        maxLength={500}
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        placeholder={t`Vd: Cưới năm 2010, có 2 con.`}
-      />
+        <Textarea
+          id="note"
+          rows={3}
+          maxLength={500}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder={t`Vd: Cưới năm 2010, có 2 con.`}
+        />
       </FieldRow>
 
       <Alert>
@@ -839,15 +826,16 @@ function CreatedTokenView({
       </Alert>
 
       <div className="space-y-2">
-        <Label>{t`Link mời`}</Label>
-        <Input
+        <TextField
+          id="invite-link"
+          label={t`Link mời`}
           readOnly
           icon={<IconLink />}
           value={confirmUrl}
           className="font-mono"
           onFocus={(e) => e.currentTarget.select()}
-          action={
-            <span className="flex items-center">
+        />
+        <div className="flex flex-wrap items-center gap-2">
             <Button size="icon-sm"
               type="button"
               variant="ghost"
@@ -862,9 +850,7 @@ function CreatedTokenView({
               )}
             </Button>
             <OpenLinkButton url={confirmUrl} variant="ghost" />
-            </span>
-          }
-        />
+        </div>
         <p className="text-xs text-muted-foreground">
           <Trans>
             Link chỉ dùng được một lần — sau khi bên kia xác nhận, mã tự huỷ.

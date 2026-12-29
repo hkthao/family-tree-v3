@@ -1,19 +1,20 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { TextField } from "@/components/form/TextField";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { RichSelect } from "@/components/ui/rich-select";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { FileDropzone } from "@/components/FileDropzone";
-import { IconBuildings, IconDownload, IconUpload } from "@/components/icons";
+import { IconBuildings, IconCheck, IconDownload } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { PanelActionBar } from "@/components/ui/form-actions";
+import { FormActions } from "@/components/ui/form-actions";
 import { Callout } from "@/components/ui/callout";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 
 import { DescentClaimFields, DescentClaimToggle } from "./DescentClaimFields";
@@ -200,23 +201,13 @@ export function ImportFilePanel({
                 </p>
               )}
             </div>
-            <label className="flex cursor-pointer items-start gap-2 text-sm">
-              <CheckControl
-                type="checkbox"
-                className="mt-0.5"
+            <FormSection>
+            <CheckRow
+                label={t`Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)`}
                 checked={allDeceased}
                 onChange={(e) => setAllDeceased(e.target.checked)}
               />
-              <span>
-                <Trans>
-                  Mọi người trong file đều đã mất (kể cả người chưa ghi năm mất)
-                </Trans>
-              </span>
-            </label>
-            <div className="space-y-1.5">
-              <Label htmlFor="ct-import-source">
-                <Trans>Nguồn của dữ liệu</Trans>
-              </Label>
+              
               <TextField
                 id="ct-import-source"
                 label={t`Nguồn của dữ liệu`}
@@ -225,16 +216,21 @@ export function ImportFilePanel({
                 onChange={(e) => setSource(e.target.value)}
                 placeholder={t`Gia phả họ Nguyễn chi 2, bản chép tay năm 1998…`}
               />
-            </div>
+            </FormSection>
             <DescentClaimToggle checked={!!descent} disabled={busy}
               onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
             {descent && (
               <div className="space-y-3">
-                <Label htmlFor="ct-file-clan">{t`Dòng họ công khai nhận lời khai`}</Label>
-                <FilterableSelect id="ct-file-clan" icon={<IconBuildings className="h-4 w-4" />}
-                  value={clanId} onChange={(id) => { setClanId(id); setDescent(EMPTY_DESCENT_DRAFT); }} disabled={busy || !clans.data?.length}
-                  options={(clans.data ?? []).map((clan) => ({ value: clan.id, label: clan.name }))}
-                  emptyLabel={t`Chọn dòng họ…`} filterLabel={t`Tìm dòng họ`} />
+                {(clans.data?.length ?? 0) < 5 ? (
+                  <SelectRow id="ct-file-clan" label={t`Dòng họ công khai nhận lời khai`} icon={<IconBuildings className="h-4 w-4" />}
+                    value={clanId} onChange={(e) => { setClanId(e.target.value); setDescent(EMPTY_DESCENT_DRAFT); }} disabled={busy || !clans.data?.length}>
+                    <option value="">{t`Chọn dòng họ…`}</option>
+                    {(clans.data ?? []).map((clan) => <option key={clan.id} value={clan.id}>{clan.name}</option>)}
+                  </SelectRow>
+                ) : <RichSelect<string> variant="row" searchable id="ct-file-clan" label={t`Dòng họ công khai nhận lời khai`}
+                  ariaLabel={t`Dòng họ công khai nhận lời khai`} icon={<IconBuildings className="h-4 w-4" />}
+                  value={clanId} onChange={(id) => { setClanId(id); setDescent(EMPTY_DESCENT_DRAFT); }} disabled={busy}
+                  placeholder={t`Chọn dòng họ…`} options={(clans.data ?? []).map((clan) => ({ value: clan.id, label: clan.name }))} />}
                 {clans.isError && <Callout tone="warning">{communityErrorText(clans.error.message)}</Callout>}
                 {clans.isSuccess && clans.data.length === 0 && (
                   <p className="text-sm text-muted-foreground">{t`Bạn chưa có dòng họ công khai đang hiện cây.`}</p>
@@ -249,7 +245,7 @@ export function ImportFilePanel({
             )}
           </>
         )}
-        <PanelActionBar>
+        <FormActions>
           <Button
             type="button"
             size="sm"
@@ -271,11 +267,11 @@ export function ImportFilePanel({
               }
               onClick={() => void submit()}
             >
-              <IconUpload className="mr-1.5 h-4 w-4" />
+              <IconCheck className="mr-1.5 h-4 w-4" />
               {busy ? t`Đang thêm vào…` : t`Thêm ${count} người`}
             </Button>
           )}
-        </PanelActionBar>
+        </FormActions>
       </div>
     </SidePanel>
   );

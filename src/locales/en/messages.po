@@ -441,6 +441,7 @@ msgid "(chưa đặt tên)"
 msgstr "(name not set)"
 
 #: src/pages/clan/Members.tsx
+#: src/pages/clan/Members.tsx
 msgid "(Chưa gắn với người nào)"
 msgstr "(Not linked to anyone)"
 
@@ -564,6 +565,7 @@ msgstr "{0} · tutorial videos"
 
 #. placeholder {0}: clan.name
 #. placeholder {1}: clan.person_count ?? 0
+#: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
 msgid "{0} ({1} người)"
@@ -1376,8 +1378,8 @@ msgstr "<0><1/> Red pin: GPS location</0><2><3/> Grey pin: province only</2>"
 msgid "<0><1/>Ngày tốt (hoàng đạo)</0><2><3/>Ngày xấu (hắc đạo)</2><4><5>•</5> Ngày kiêng</4><6><7/> Lễ, tết</6><8><9/>Có sự kiện dòng họ</8>"
 msgstr "<0><1/>Good day (Hoàng đạo)</0><2><3/>Bad day (Hắc đạo)</2><4><5>•</5> Taboo day</4><6><7/> Festivals</6><8><9/>Clan event</8>"
 
-#. placeholder {0}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </div> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
-#. placeholder {1}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Label } from "@/components/ui/label"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <div className="space-y-1.5"> <Label htmlFor="wipe-confirm"> <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> </Label> <Input id="wipe-confirm" icon={<IconFlame />} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </div> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
+#. placeholder {0}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { FormSection } from "@/components/form/FormSection"; import { FieldRow } from "@/components/form/FieldRow"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <FormSection> <FieldRow id="wipe-confirm" label={ <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> } icon={<IconFlame />}> <input id="wipe-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </FieldRow> </FormSection> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
+#. placeholder {1}: import { useMutation, useQueryClient } from "@tanstack/react-query"; import { useState } from "react"; import { useToast } from "@/components/Toast"; import { FormSection } from "@/components/form/FormSection"; import { FieldRow } from "@/components/form/FieldRow"; import { IconFlame, IconTrash } from "@/components/icons"; import { Alert, AlertDescription } from "@/components/ui/alert"; import { Button } from "@/components/ui/button"; import { wipeClanDirectory } from "@/lib/queries/admin"; import { Trans } from "@lingui/react/macro"; import { t } from "@lingui/core/macro"; /** Xoá vĩnh viễn mọi người và gia đình của MỘT dòng họ. Chỉ quản trị hệ thống (RPC kiểm lại ở DB). */ export function WipeDirectoryCard({ clan, }: { clan: { id: string; name: string; person_count: number }; }) { const qc = useQueryClient(); const toast = useToast(); const [confirmText, setConfirmText] = useState(""); const canWipe = confirmText.trim() === clan.name; const wipeM = useMutation({ mutationFn: () => wipeClanDirectory(clan.id), onSuccess: (r) => { void qc.invalidateQueries(); toast.success(t`Đã xoá toàn bộ danh bạ`, { description: t`${r.deleted_persons} người · ${r.deleted_families} gia đình`, }); setConfirmText(""); }, onError: (e) => toast.error(t`Xoá thất bại`, { description: (e as Error).message }), }); return ( <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4"> <h2 className="text-lg font-semibold text-destructive"> {t`Xoá toàn bộ danh bạ (nguy hiểm)`} </h2> <Alert variant="destructive"> <Trans> <AlertDescription> <strong>{t`Hành động không thể hoàn tác.`}</strong> Xoá vĩnh viễn{" "} <strong>{t`tất cả người và quan hệ gia đình`}</strong> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu. </AlertDescription> </Trans> </Alert> <FormSection> <FieldRow id="wipe-confirm" label={ <Trans> Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "} {clan.person_count} người: </Trans> } icon={<IconFlame />}> <input id="wipe-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" /> </FieldRow> </FormSection> <Button size="sm" variant="destructive" disabled={!canWipe || wipeM.isPending} onClick={() => wipeM.mutate()} > <IconTrash className="h-4 w-4 mr-1.5" /> {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`} </Button> </div> ); } 
 #: src/components/WipeDirectoryCard.tsx
 msgid "<0><1>{0}</1> Xoá vĩnh viễn <2>{1}</2> trong dòng họ này — KHÔNG khôi phục được từ nhật ký. Dòng họ, thành viên và cài đặt vẫn giữ nguyên. Chỉ dùng khi muốn nhập lại từ đầu.</0>"
 msgstr "<0><1>{0}</1> Permanently delete <2>{1}</2> in this clan — this CANNOT be restored from the activity log. The clan, its members and settings are kept. Use only when you want to re-import from scratch.</0>"
@@ -3766,6 +3768,7 @@ msgstr "Icon"
 
 #: src/components/PodcastViewer.tsx
 #: src/features/community-tree/PersonComments.tsx
+#: src/features/community-tree/PersonComments.tsx
 #: src/pages/clan/BoardPostDetail.tsx
 msgid "Bình luận"
 msgstr "Comments"
@@ -4253,6 +4256,7 @@ msgid "Cách liên lạc lại (tuỳ chọn)"
 msgstr "How to reach you (optional)"
 
 #: src/pages/clan/Members.tsx
+#: src/pages/clan/Members.tsx
 msgid "Cách mời"
 msgstr "Invite method"
 
@@ -4397,6 +4401,7 @@ msgstr "Align: snap cards to the same row and to the grid"
 msgid "Cần chú ý"
 msgstr "Needs attention"
 
+#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Căn cứ lời khai"
 msgstr "Evidence for the claim"
@@ -4824,15 +4829,39 @@ msgstr "parents"
 msgid "Chạm để di chuyển / phóng to cây"
 msgstr "Tap to move / zoom the tree"
 
+#: src/components/community/ApplyMemoryPanel.tsx
+#: src/components/community/ContributeLinkPanel.tsx
+#: src/components/community/InviteCardDialog.tsx
+#: src/components/community/QuestionPanel.tsx
+#: src/components/community/QuestionPanel.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/ContributeDialog.tsx
+#: src/components/McpGuidePanel.tsx
+#: src/components/mosaic/IconTextarea.tsx
+#: src/components/timeline/TimelineMilestoneForm.tsx
+#: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/PersonFormFields.tsx
+#: src/features/community-tree/PersonFormFields.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
+#: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/KhoeCardEditor.tsx
+#: src/pages/clan/Members.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/QrExport.tsx
 #: src/pages/clan/QrExport.tsx
+#: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Chạm để nhập"
 msgstr "Tap to type"
 
@@ -5698,10 +5727,14 @@ msgid "Chọn dòng họ của bạn"
 msgstr "Select your clan"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
 msgid "Chọn dòng họ muốn thêm vào"
 msgstr "Select the clan to add"
 
 #: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportClanPanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Chọn dòng họ…"
 msgstr "Select a clan…"
@@ -5791,10 +5824,6 @@ msgstr ""
 #: src/pages/clan/ShareHub.tsx
 msgid "Chọn loại, đích và thời hạn"
 msgstr "Choose the type, target and expiry"
-
-#: src/pages/clan/TetCardEditor.tsx
-msgid "Chọn lời chúc"
-msgstr "Choose a greeting"
 
 #: src/features/community-tree/api.ts
 msgid "Chọn lý do báo cáo."
@@ -6057,10 +6086,6 @@ msgstr ""
 msgid "Chọn thành viên"
 msgstr "Choose a member"
 
-#: src/pages/clan/KhoeCardEditor.tsx
-msgid "Chọn thể loại"
-msgstr "Choose a type"
-
 #: src/pages/clan/Dashboard.tsx
 msgid "Chọn thẻ và thao tác muốn hiện"
 msgstr "Choose which cards and actions to show"
@@ -6073,6 +6098,7 @@ msgstr "Choose which cards and actions to show."
 msgid "Chọn thời gian"
 msgstr ""
 
+#: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Chọn thời kỳ"
 msgstr "Choose a period"
@@ -6246,7 +6272,6 @@ msgstr "Not run yet"
 msgid "Chưa chạy đồng bộ lần nào. Kiểm tra FB_PAGE_ID / FB_PAGE_TOKEN và lịch cron."
 msgstr "The sync has never run. Check FB_PAGE_ID / FB_PAGE_TOKEN and the cron schedule."
 
-#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/pages/clan/Branches.tsx
@@ -7316,10 +7341,6 @@ msgstr "Living (Member tier required)"
 #: src/pages/clan/DataCheck.tsx
 msgid "Còn sống / đã mất"
 msgstr ""
-
-#: src/features/community-tree/PersonFormFields.tsx
-msgid "Còn sống hay đã mất"
-msgstr "Living or deceased"
 
 #: src/pages/clan/DataCheck.tsx
 msgid "Còn sống nhưng quá cao tuổi"
@@ -11193,10 +11214,11 @@ msgid "Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người c
 msgstr "Public clans you haven't joined — you can view the tree only, with living people hidden."
 
 #: src/features/community-tree/ImportFilePanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
+#: src/features/community-tree/ImportFilePanel.tsx
 msgid "Dòng họ công khai nhận lời khai"
 msgstr "Public clan making the claim"
 
-#: src/features/community-tree/ImportClanPanel.tsx
 #: src/features/community-tree/onboarding.ts
 #: src/pages/InlawsConfirm.tsx
 msgid "Dòng họ của bạn"
@@ -11701,6 +11723,7 @@ msgstr "Baby"
 
 #: src/components/auth/AuthControls.tsx
 #: src/pages/Account.tsx
+#: src/pages/clan/Members.tsx
 msgid "Email"
 msgstr "Email"
 
@@ -11824,6 +11847,8 @@ msgstr "Enter the evidence (up to 500 characters) and, if known, the number of m
 #: src/components/ContributionDiffView.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/features/community-tree/LinkPanel.tsx
+#: src/features/community-tree/LinkPanel.tsx
+#: src/features/community-tree/ReportPanel.tsx
 #: src/features/community-tree/ReportPanel.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -12304,7 +12329,6 @@ msgstr "gender"
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/PersonFormFields.tsx
-#: src/features/community-tree/PersonFormFields.tsx
 #: src/pages/clan/Merge.tsx
 #: src/pages/clan/PersonDetail.tsx
 #: src/pages/site/SitePerson.tsx
@@ -12316,7 +12340,6 @@ msgstr "Gender"
 msgid "Giống {0}%"
 msgstr "{0}% match"
 
-#: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Giọng văn"
 msgstr "Tone"
@@ -12388,11 +12411,9 @@ msgid "Gõ để lọc (không cần dấu)"
 msgstr "Type to filter (accents optional)"
 
 #: src/components/AddressPicker.tsx
-#: src/components/AddressPicker.tsx
 msgid "Gõ để lọc tỉnh / thành (không cần dấu)"
 msgstr "Type to filter provinces / cities (no accents needed)"
 
-#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 msgid "Gõ để lọc xã / phường (không cần dấu)"
 msgstr "Type to filter wards / communes (no accents needed)"
@@ -14459,7 +14480,6 @@ msgstr "Paper size: {0} × {1} cm (at most 500 cm per side)."
 
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
-#: src/pages/clan/TetCardEditor.tsx
 msgid "Khổ thiệp"
 msgstr "Card size"
 
@@ -15939,6 +15959,8 @@ msgid "Ký ức gia đình"
 msgstr "Family memories"
 
 #: src/pages/clan/Members.tsx
+#: src/pages/clan/Members.tsx
+#: src/pages/clan/Members.tsx
 msgid "Là ai"
 msgstr "Who is this"
 
@@ -16316,6 +16338,7 @@ msgstr "This link is invalid or has expired."
 
 #: src/components/HeritagePhotosSection.tsx
 #: src/pages/clan/HeritageDetail.tsx
+#: src/pages/clan/HeritageDetail.tsx
 msgid "Liên kết ngoài"
 msgstr "External link"
 
@@ -16351,6 +16374,7 @@ msgid "Linh vật, dòng họ demo."
 msgstr "Mascot, demo clan."
 
 #: src/components/community/MemoryForm.tsx
+#: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Link ảnh"
 msgstr "Photo link"
@@ -16546,6 +16570,7 @@ msgstr "Link type"
 msgid "Loại mục, nội dung chính và nơi diễn ra."
 msgstr "Type of entry, main content and where it took place."
 
+#: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Loại nội dung"
 msgstr "Content type"
@@ -16772,18 +16797,10 @@ msgstr "Filter notifications"
 msgid "Lọc thu / chi"
 msgstr "Filter income / expenses"
 
-#: src/components/AddressPicker.tsx
-msgid "Lọc tỉnh / thành phố"
-msgstr "Filter provinces / cities"
-
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 msgid "Lọc token"
 msgstr "Filter tokens"
-
-#: src/components/AddressPicker.tsx
-msgid "Lọc xã / phường"
-msgstr "Filter wards / communes"
 
 #: src/lib/pageGuide/platform.ts
 msgid "Lọc, sắp xếp hoặc đổi cách xem"
@@ -16808,6 +16825,7 @@ msgstr ""
 msgid "Lời chúc (sửa được)"
 msgstr "Wish (editable)"
 
+#: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Lời chúc gợi ý"
@@ -17064,6 +17082,7 @@ msgid "Lý do báo cáo"
 msgstr "Reason for reporting"
 
 #: src/features/community-tree/MergePanel.tsx
+#: src/features/community-tree/MergePanel.tsx
 msgid "Lý do gộp"
 msgstr "Reason for merging"
 
@@ -17127,6 +17146,7 @@ msgstr "The invite code is invalid or already used. Ask the sender again."
 msgid "Mã mời sẽ không dùng được nữa. Có thể tạo mã mới."
 msgstr "The invite code will no longer work. You can create a new one."
 
+#: src/features/community-tree/ClaimPanels.tsx
 #: src/features/community-tree/ClaimPanels.tsx
 #: src/features/community-tree/ClaimPanels.tsx
 msgid "Mã nhận hồ sơ"
@@ -17307,6 +17327,10 @@ msgstr "Color"
 msgid "Mẫu"
 msgstr ""
 
+#: src/components/timeline/TimelineMilestoneForm.tsx
+msgid "Mẫu bối cảnh thời đại"
+msgstr "Era context templates"
+
 #: src/components/gallery/GalleryScene.tsx
 msgid "Màu bục"
 msgstr "Pedestal color"
@@ -17315,6 +17339,7 @@ msgstr "Pedestal color"
 msgid "Màu chữ"
 msgstr "Text color"
 
+#: src/components/community/InviteCardDialog.tsx
 #: src/components/community/InviteCardDialog.tsx
 msgid "Mẫu chữ trên ảnh"
 msgstr "Text style on the image"
@@ -19419,6 +19444,7 @@ msgstr "Contributor"
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
+#: src/pages/clan/TetCardEditor.tsx
 msgid "Người gửi"
 msgstr "Sender"
 
@@ -19552,6 +19578,7 @@ msgstr "What outsiders can see"
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
+#: src/pages/clan/TetCardEditor.tsx
 msgid "Người nhận"
 msgstr "Recipient"
 
@@ -19677,6 +19704,7 @@ msgstr "Origin, generation the branch split off…"
 msgid "Nguồn gốc: {0}"
 msgstr "Origin: {0}"
 
+#: src/components/timeline/TimelineMilestoneForm.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
 msgid "Nguồn hình"
 msgstr "Image source"
@@ -20869,10 +20897,6 @@ msgstr "Relationships and lineage"
 msgid "Quan hệ và trường còn trống của người giữ lại sẽ lấy từ người gộp vào. Người gộp vào sẽ bị xoá mềm — có thể khôi phục từ nhật ký."
 msgstr "Relationships and empty fields of the person kept are taken from the person merged in. The merged person is soft-deleted — can be restored from the log."
 
-#: src/features/community-tree/PersonFormFields.tsx
-msgid "Quan hệ với người đang chọn"
-msgstr "Relationship to the selected person"
-
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Quan hệ với người được chọn"
 msgstr "Relationship to the selected person"
@@ -21540,6 +21564,7 @@ msgstr "Default number of generations shown on the family tree"
 msgid "Số đời hiển thị quanh người làm tâm"
 msgstr "Generations shown around the center person"
 
+#: src/features/community-tree/DescentClaimFields.tsx
 #: src/features/community-tree/DescentClaimFields.tsx
 msgid "Số đời thất truyền (nếu biết)"
 msgstr "Missing generations (if known)"
@@ -22749,6 +22774,7 @@ msgstr "Other names, birthplace, biography."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/features/community-tree/AccountPanel.tsx
+#: src/features/community-tree/AccountPanel.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
@@ -23434,6 +23460,7 @@ msgstr "Add a reburial"
 msgid "Thêm liên kết ngoài"
 msgstr "Add an external link"
 
+#: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Thêm link"
@@ -24598,6 +24625,10 @@ msgstr "Title"
 msgid "Tiêu đề (tuỳ chọn)"
 msgstr "Title (optional)"
 
+#: src/components/timeline/TimelineMilestoneForm.tsx
+msgid "Tiêu đề bối cảnh"
+msgstr "Context title"
+
 #: src/pages/admin/PodcastPage.tsx
 msgid "Tiêu đề đã sửa tay"
 msgstr "Title edited by hand"
@@ -24725,8 +24756,6 @@ msgstr "Search contributions…"
 
 #: src/components/ClanPicker.tsx
 #: src/components/ClanSwitcher.tsx
-#: src/features/community-tree/ImportClanPanel.tsx
-#: src/features/community-tree/ImportFilePanel.tsx
 #: src/lib/pageGuide/platform.ts
 #: src/pages/Clans.tsx
 #: src/pages/InlawsConfirm.tsx
@@ -24819,18 +24848,6 @@ msgstr "Find a color style…"
 msgid "Tìm lại toàn cảnh"
 msgstr ""
 
-#: src/pages/clan/TetCardEditor.tsx
-msgid "Tìm lời chúc gợi ý"
-msgstr "Search suggested greetings"
-
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Tìm mẫu bối cảnh thời đại"
-msgstr "Find an era template"
-
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Tìm mẫu mốc"
-msgstr "Find a milestone template"
-
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Tìm mẫu nền poster"
 msgstr "Find a poster background"
@@ -24910,10 +24927,6 @@ msgstr "Find an existing person in the clan"
 msgid "Tìm người đầu nhánh"
 msgstr ""
 
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Tìm người để gắn mốc"
-msgstr "Find a person to link"
-
 #: src/features/community-tree/LinkPanel.tsx
 msgid "Tìm người để nối"
 msgstr "Find a person to link"
@@ -24953,7 +24966,6 @@ msgid "Tìm người theo tên hoặc xem các hồ sơ theo chi và đời."
 msgstr ""
 
 #: src/features/community-tree/LinkPanel.tsx
-#: src/pages/clan/Members.tsx
 msgid "Tìm người trong cây"
 msgstr "Find a person in the tree"
 
@@ -25056,10 +25068,6 @@ msgstr "Find a member (with photo) to use"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Tìm thấy {0} Trang — chọn một Trang"
 msgstr "Found {0} Pages — choose one"
-
-#: src/pages/clan/KhoeCardEditor.tsx
-msgid "Tìm thể loại thiệp"
-msgstr "Search card types"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Tìm theo họ và quê gốc"
@@ -25216,10 +25224,6 @@ msgstr ""
 msgid "Tìm thiệp đã tạo và lấy đường dẫn"
 msgstr ""
 
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Tìm thời kỳ của ảnh"
-msgstr "Find the photo's period"
-
 #: src/pages/admin/Announcements.tsx
 #: src/pages/Announcements.tsx
 msgid "Tìm thông báo"
@@ -25264,10 +25268,6 @@ msgstr "Search help"
 #: src/components/TreeFolderView.tsx
 msgid "Tìm trong danh sách này…"
 msgstr "Search this list…"
-
-#: src/components/timeline/TimelineMilestoneForm.tsx
-msgid "Tìm trong dữ liệu dòng họ"
-msgstr "Search the clan's data"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 msgid "Tìm trong hàng chờ"
@@ -25442,7 +25442,6 @@ msgstr "Good news"
 msgid "Tỉnh / Thành"
 msgstr "Province / City"
 
-#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 msgid "Tỉnh / Thành phố"
@@ -26868,6 +26867,7 @@ msgstr "role"
 #: src/components/PersonRoleSelect.tsx
 #: src/components/QuickAddSheet.tsx
 #: src/features/community-tree/PersonViewPanel.tsx
+#: src/features/community-tree/PersonViewPanel.tsx
 #: src/pages/clan/AddParent.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/clan/Members.tsx
@@ -27770,7 +27770,6 @@ msgstr "Swipe with 1 finger to rotate"
 msgid "Xã"
 msgstr "Commune"
 
-#: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx

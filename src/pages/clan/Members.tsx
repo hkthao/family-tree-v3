@@ -1,5 +1,4 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { CheckControl } from "@/components/ui/check-control";
 import { PageGuide } from "@/components/PageGuide";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,7 +9,6 @@ import { Chip, type ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
@@ -33,8 +31,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Select } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { useAuth } from "@/hooks/useAuth";
@@ -61,6 +57,10 @@ import {
 } from "@/lib/queries/members";
 
 import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { CheckRow } from "@/components/form/CheckRow";
+import { RichSelect } from "@/components/ui/rich-select";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -177,16 +177,17 @@ export default function Members() {
         size="lg"
       >
         <div className="flex flex-1 flex-col space-y-4">
-          <Select
+          <SelectRow
+            id="invite-method"
+            label={t`Cách mời`}
             aria-label={t`Cách mời`}
             icon={<IconLink />}
             value={inviteTab}
             onChange={(e) => setInviteTab(e.target.value as "link" | "email")}
-            className="w-full"
           >
             <option value="link">{t`Bằng link`}</option>
             <option value="email">{t`Bằng email`}</option>
-          </Select>
+          </SelectRow>
           {inviteTab === "link" ? (
             <InviteLinkCard clanId={clanId} clanName={clan.name} bare />
           ) : (
@@ -204,8 +205,7 @@ export default function Members() {
                 <p className="text-sm text-muted-foreground">
                   {t`Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động.`}
                 </p>
-                <div className="space-y-2">
-                  <Label htmlFor="invite_email">Email</Label>
+                <div>
                   <TextField
                     id="invite_email"
                     label={t`Email`}
@@ -218,24 +218,14 @@ export default function Members() {
                   />
                 </div>
 
-                <fieldset>
-                  <legend className="text-base font-medium mb-2">{t`Vai trò`}</legend>
-                  <div className="flex flex-wrap gap-3">
-                    {(["viewer", "editor", "admin"] as ClanRole[]).map((r) => (
-                      <label
-                        key={r}
-                        className="flex items-center gap-3 cursor-pointer"
-                      >
-                        <CheckControl
-                          type="radio"
-                          checked={inviteRole === r}
-                          onChange={() => setInviteRole(r)}
-                        />
-                        <span>{ROLE_LABEL[r]}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
+                <SegmentedRadio
+                  name="invite-role"
+                  label={t`Vai trò`}
+                  value={inviteRole}
+                  onChange={setInviteRole}
+                  options={(["viewer", "editor", "admin"] as ClanRole[]).map((r) => [r, ROLE_LABEL[r]] as const)}
+                  showLabel
+                />
 
                 {inviteMessage && (
                   <Alert
@@ -550,11 +540,11 @@ function MemberForm({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <div className="space-y-1.5">
-          <Label htmlFor="mem-name">{t`Tên hiển thị`}</Label>
           <TextField
             id="mem-name"
             label={t`Tên hiển thị`}
             icon={<IconUser />}
+            placeholder={t`Chạm để nhập`}
             value={name}
             maxLength={100}
             onChange={(e) => setName(e.target.value)}
@@ -566,7 +556,6 @@ function MemberForm({
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="mem-joined">{t`Ngày tham gia`}</Label>
           <TextField
             id="mem-joined"
             label={t`Ngày tham gia`}
@@ -576,9 +565,9 @@ function MemberForm({
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="mem-role">{t`Vai trò`}</Label>
-          <Select
+          <SelectRow
             id="mem-role"
+            label={t`Vai trò`}
             icon={<IconShield />}
             value={role}
             disabled={isSelf}
@@ -587,7 +576,7 @@ function MemberForm({
             <option value="viewer">{t`Xem`}</option>
             <option value="editor">{t`Biên tập`}</option>
             <option value="admin">{t`Quản trị`}</option>
-          </Select>
+          </SelectRow>
           {isSelf && (
             <p className="text-xs text-muted-foreground">{t`Không tự đổi vai trò của chính mình.`}</p>
           )}
@@ -597,23 +586,26 @@ function MemberForm({
         {(m.self_person_id || !readOnly) && (
           <>
             <div className="space-y-1.5">
-              <Label htmlFor="mem-self">{t`Là ai`}</Label>
               {readOnly ? (
-                <Input
+                <TextField
                   id="mem-self"
+                  label={t`Là ai`}
                   icon={<IconUser />}
                   value={m.self_person_full_name ?? t`(người đã xoá)`}
                   readOnly
                 />
               ) : (
-                <FilterableSelect
+                <RichSelect
                   id="mem-self"
+                  variant="row"
+                  label={t`Là ai`}
+                  ariaLabel={t`Là ai`}
                   icon={<IconUser />}
                   value={selfId}
                   onChange={setSelfId}
-                  options={personOptions}
-                  emptyLabel={t`(Chưa gắn với người nào)`}
-                  filterLabel={t`Tìm người trong cây`}
+                  options={[{ value: "", label: t`(Chưa gắn với người nào)` }, ...personOptions]}
+                  searchable="always"
+                  placeholder={t`(Chưa gắn với người nào)`}
                 />
               )}
               {selfId && (
@@ -626,20 +618,12 @@ function MemberForm({
               )}
             </div>
             {selfId && (
-              <label className="flex items-start gap-3">
-                <CheckControl
-                  type="checkbox"
-                  checked={verified}
-                  onChange={(e) => setVerified(e.target.checked)}
-                  className="mt-0.5"
-                />
-                <span>
-                  <span className="font-medium">{t`Xác nhận đúng người`}</span>
-                  <span className="block text-sm text-muted-foreground">
-                    {t`Bật khi bạn chắc người này đúng là người trong cây.`}
-                  </span>
-                </span>
-              </label>
+              <CheckRow
+                checked={verified}
+                onChange={(e) => setVerified(e.target.checked)}
+                label={t`Xác nhận đúng người`}
+                note={t`Bật khi bạn chắc người này đúng là người trong cây.`}
+              />
             )}
           </>
         )}

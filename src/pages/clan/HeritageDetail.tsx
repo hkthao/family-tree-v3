@@ -32,8 +32,8 @@ import type { CardGenre } from "@/lib/cards/types";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -570,25 +570,26 @@ export default function HeritageDetail({
                 đầy, hoặc muốn nhúng video YouTube.
               </Trans>
             </p>
-            <div className="flex flex-wrap gap-2">
-              <Select
+            <div className="grid grid-cols-1 gap-3">
+              <SelectRow
+                id="heritage-ext-kind"
+                aria-label={t`Loại nội dung`}
+                label={t`Loại nội dung`}
                 value={extKind}
                 onChange={(e) => {
                   setExtKind(e.target.value as HeritageMediaKind);
                   setExtErr(null);
                 }}
                 icon={<IconPlay />}
-                className="w-auto"
-                aria-label={t`Loại nội dung`}
               >
                 <option value="video">Video</option>
                 <option value="photo">{t`Ảnh`}</option>
                 <option value="audio">{t`Âm thanh`}</option>
-              </Select>
-              {/* Một hành động duy nhất → nằm TRONG ô, xem
-                  docs/design-language.md §Đặt hành động ở đâu. */}
-              <div className="min-w-[220px] flex-1">
-                <Input
+              </SelectRow>
+              <div className="min-w-0 flex-1">
+                <TextField
+                  id="heritage-ext-url"
+                  label={t`Liên kết ngoài`}
                   value={extUrl}
                   onChange={(e) => {
                     setExtUrl(e.target.value);
@@ -607,19 +608,17 @@ export default function HeritageDetail({
                   placeholder={t`Dán link https://… vào đây`}
                   inputMode="url"
                   icon={<IconLink />}
-                  action={
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      onClick={() => addExternalM.mutate()}
-                      disabled={addExternalM.isPending || !extUrl.trim()}
-                      aria-label={t`Thêm link`}
-                      title={t`Thêm link`}
-                    >
-                      <IconPlus className="h-4 w-4" />
-                    </Button>
-                  }
                 />
+                <div className="mt-2 flex justify-end">
+                  <Button
+                    onClick={() => addExternalM.mutate()}
+                    disabled={addExternalM.isPending || !extUrl.trim()}
+                    aria-label={t`Thêm link`}
+                    title={t`Thêm link`}
+                  >
+                    <IconPlus className="h-4 w-4 mr-1.5" /> {t`Thêm link`}
+                  </Button>
+                </div>
               </div>
             </div>
             {extErr && <p className="text-sm text-red-600">{extErr}</p>}

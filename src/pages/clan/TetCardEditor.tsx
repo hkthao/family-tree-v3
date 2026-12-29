@@ -7,13 +7,14 @@ import {
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
 import { IconCopy, IconDownload, IconShare2 } from "@/components/icons";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { RichSelect, type RichSelectOption } from "@/components/ui/rich-select";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { templatesByGenre } from "@/lib/cards/registry";
@@ -110,7 +111,7 @@ export default function TetCardEditor({
   const autoAudience = kin ? audienceFromTerm(kin.aCallsB) : null;
   const audience = manualAudience || autoAudience;
 
-  const personOptions = useMemo(
+  const personOptions = useMemo<RichSelectOption<string>[]>(
     () => [
       { value: "", label: t`Chọn người…` },
       ...(data?.ordered ?? []).map((p) => ({
@@ -381,29 +382,30 @@ export default function TetCardEditor({
           )}
 
           {data && (
-            <div className="grid grid-cols-1 gap-3">
-              <div className="space-y-1.5"><Label htmlFor="tet-from">{t`Người gửi`}</Label><FilterableSelect
-                id="tet-from"
-                value={fromId}
-                onChange={setFromId}
-                options={personOptions}
-                emptyLabel={t`Chọn người…`}
-                filterLabel={t`Tìm người gửi`}
-                filterPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
-                aria-label={t`Người gửi`}
-              />
-              </div><div className="space-y-1.5"><Label htmlFor="tet-to">{t`Người nhận`}</Label><FilterableSelect
-                id="tet-to"
-                value={toId}
-                onChange={setToId}
-                options={personOptions}
-                emptyLabel={t`Chọn người…`}
-                filterLabel={t`Tìm người nhận`}
-                filterPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
-                aria-label={t`Người nhận`}
-              />
-              </div>
-            </div>
+            <FormSection>
+              {personOptions.length < 5 ? (
+                <SelectRow id="tet-from" label={t`Người gửi`} aria-label={t`Người gửi`} value={fromId} onChange={(e) => setFromId(e.target.value)}>
+                  {personOptions.map((p) => <option key={p.value} value={p.value}>{p.description ? `${p.label} · ${p.description}` : p.label}</option>)}
+                </SelectRow>
+              ) : (
+                <RichSelect
+                  variant="row" searchable="always" id="tet-from" label={t`Người gửi`} ariaLabel={t`Tìm người gửi`}
+                  value={fromId} onChange={setFromId} options={personOptions} placeholder={t`Chọn người…`}
+                  searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                />
+              )}
+              {personOptions.length < 5 ? (
+                <SelectRow id="tet-to" label={t`Người nhận`} aria-label={t`Người nhận`} value={toId} onChange={(e) => setToId(e.target.value)}>
+                  {personOptions.map((p) => <option key={p.value} value={p.value}>{p.description ? `${p.label} · ${p.description}` : p.label}</option>)}
+                </SelectRow>
+              ) : (
+                <RichSelect
+                  variant="row" searchable="always" id="tet-to" label={t`Người nhận`} ariaLabel={t`Tìm người nhận`}
+                  value={toId} onChange={setToId} options={personOptions} placeholder={t`Chọn người…`}
+                  searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
+                />
+              )}
+            </FormSection>
           )}
 
           {kin && kin.kind !== "same" && (
@@ -415,122 +417,104 @@ export default function TetCardEditor({
           )}
 
           {(toId || fromId) && (
-            <div className="space-y-2">
-              <Label>{t`Nhóm người nhận`}</Label>
-              <div className="flex flex-wrap gap-2">
-                {audiences.map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    aria-pressed={audience === a.id}
-                    onClick={() =>
-                      setManualAudience(
-                        a.id === autoAudience && !manualAudience ? "" : a.id,
-                      )
-                    }
-                    className={cn(
-                      "min-h-10 rounded-full border px-3 text-sm",
-                      audience === a.id
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "bg-card hover:border-primary",
-                    )}
-                  >
-                    {a.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <FormSection title={t`Nhóm người nhận`}>
+              {audiences.map((a) => (
+                <ChoiceRow
+                  key={a.id}
+                  checked={audience === a.id}
+                  onChange={() =>
+                    setManualAudience(
+                      a.id === autoAudience && !manualAudience ? "" : a.id,
+                    )
+                  }
+                  label={a.label}
+                />
+              ))}
+            </FormSection>
           )}
         </div>
       )}
 
       {step === 1 && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3">
-            <div className="space-y-1.5">
-              <Label>{t`Giọng văn`}</Label>
-              <Select
-                value={tone}
-                onChange={(e) => setTone(e.target.value as GreetingTone)}
-                aria-label={t`Giọng văn`}
+          <FormSection>
+            <SelectRow
+              id="tet-tone"
+              label={t`Giọng văn`}
+              value={tone}
+              onChange={(e) => setTone(e.target.value as GreetingTone)}
+            >
+              {tones.map((x) => (
+                <option key={x.id} value={x.id}>{x.label}</option>
+              ))}
+            </SelectRow>
+            {options.length > 1 && options.length < 5 && (
+              <SelectRow
+                id="tet-greeting-pick"
+                label={t`Lời chúc gợi ý`}
+                required
+                value={String(Math.min(pick, options.length - 1))}
+                onChange={(e) => setPick(Number(e.target.value))}
               >
-                {tones.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            {options.length > 1 && (
-              <div className="space-y-1.5">
-                <Label>{t`Lời chúc gợi ý`}</Label>
-                <FilterableSelect
-                  value={String(Math.min(pick, options.length - 1))}
-                  onChange={(value) => setPick(Number(value))}
-                  options={options.map((o, i) => ({ value: String(i), label: `${i + 1}. ${o}` }))}
-                  emptyLabel={t`Chọn lời chúc`}
-                  filterLabel={t`Tìm lời chúc gợi ý`}
-                  required
-                  aria-label={t`Lời chúc gợi ý`}
-                />
-              </div>
+                {options.map((o, i) => <option key={i} value={String(i)}>{`${i + 1}. ${o}`}</option>)}
+              </SelectRow>
             )}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="tet-wish">{t`Lời chúc (sửa được)`}</Label>
-            <FieldRow id="tet-wish" label={t`Lời chúc (sửa được)`}>
-            <Textarea
-              id="tet-wish"
-              rows={4}
-              value={draft}
-              disabled={options.length === 0}
-              placeholder={
-                audience
-                  ? t`Chưa có lời chúc cho giọng này, thử giọng khác.`
-                  : t`Chọn người nhận hoặc nhóm người nhận để có gợi ý lời chúc.`
-              }
-              onChange={(e) =>
-                setEdits((m) => ({ ...m, [base]: e.target.value }))
-              }
-            />
-            </FieldRow>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="tet-sign">{t`Ký tên`}</Label>
-              <TextField
-                id="tet-sign"
-                label={t`Ký tên`}
-                value={sig}
-                maxLength={40}
-                onChange={(e) => setSignature(e.target.value)}
-                placeholder={t`Ví dụ: Cháu Minh`}
+            {options.length >= 5 && (
+              <RichSelect
+                variant="row"
+                searchable
+                id="tet-greeting-pick"
+                label={t`Lời chúc gợi ý`}
+                ariaLabel={t`Lời chúc gợi ý`}
+                value={String(Math.min(pick, options.length - 1))}
+                onChange={(value) => setPick(Number(value))}
+                options={options.map((o, i) => ({ value: String(i), label: `${i + 1}. ${o}` }))}
               />
-            </div>
-          </div>
+            )}
+            <FieldRow id="tet-wish" label={t`Lời chúc (sửa được)`}>
+              <Textarea
+                id="tet-wish"
+                rows={4}
+                value={draft}
+                disabled={options.length === 0}
+                placeholder={
+                  audience
+                    ? t`Chưa có lời chúc cho giọng này, thử giọng khác.`
+                    : t`Chọn người nhận hoặc nhóm người nhận để có gợi ý lời chúc.`
+                }
+                onChange={(e) =>
+                  setEdits((m) => ({ ...m, [base]: e.target.value }))
+                }
+              />
+            </FieldRow>
+            <TextField
+              id="tet-sign"
+              label={t`Ký tên`}
+              value={sig}
+              maxLength={40}
+              onChange={(e) => setSignature(e.target.value)}
+              placeholder={t`Ví dụ: Cháu Minh`}
+            />
+          </FormSection>
         </div>
       )}
 
       {step === 2 && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3">
-            <div className="space-y-1.5">
-              <Label>{t`Khổ thiệp`}</Label>
-              <Select
-                value={format}
-                onChange={(e) => setFormat(e.target.value as CardFormat)}
-                aria-label={t`Khổ thiệp`}
-              >
+          <FormSection>
+            <SelectRow
+              id="tet-format"
+              label={t`Khổ thiệp`}
+              value={format}
+              onChange={(e) => setFormat(e.target.value as CardFormat)}
+            >
                 <option value="vertical">{t`Dọc (đăng story)`}</option>
                 <option value="square">{t`Vuông (đăng tường)`}</option>
-              </Select>
-            </div>
-          </div>
+            </SelectRow>
+          </FormSection>
 
           <div className="space-y-1.5">
-            <Label>{t`Mẫu thiệp`}</Label>
+            <label className="block px-4 text-[15px] text-muted-foreground">{t`Mẫu thiệp`}</label>
             <div
               role="listbox"
               aria-label={t`Chọn mẫu`}

@@ -4,13 +4,14 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconBuildings, IconRefresh, IconTree } from "@/components/icons";
+import { SelectRow } from "@/components/form/SelectRow";
+import { RichSelect } from "@/components/ui/rich-select";
+import { IconBuildings, IconCheck, IconRefresh } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { PANEL_ACTIONS_CLASS } from "@/components/ui/form-actions";
+import { FormActions } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 
 import { ClanShareHelp } from "./ClanShareHelp";
@@ -94,22 +95,26 @@ export function ImportClanPanel({
         )}
         {list.length > 0 && (
           <div className="space-y-2">
-                        <FilterableSelect
+            {list.length < 5 ? <SelectRow
               id="ct-import-clan"
+              label={t`Chọn dòng họ muốn thêm vào`}
               icon={<IconBuildings className="h-4 w-4" />}
               value={current?.id ?? ""}
-              onChange={(value) => { setPicked(value); setDescent(undefined); }}
+              onChange={(e) => { setPicked(e.target.value); setDescent(undefined); }}
               disabled={action.isPending}
-              options={list.map((clan) => ({
-                value: clan.id,
-                label: t`${clan.name} (${clan.person_count ?? 0} người)`,
-              }))}
-              emptyLabel={t`Chọn dòng họ…`}
-              filterPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
-              filterLabel={t`Tìm dòng họ`}
-              aria-label={t`Chọn dòng họ muốn thêm vào`}
               required
-            />
+            >
+              <option value="">{t`Chọn dòng họ…`}</option>
+              {list.map((clan) => <option key={clan.id} value={clan.id}>{t`${clan.name} (${clan.person_count ?? 0} người)`}</option>)}
+            </SelectRow> : <RichSelect<string>
+              variant="row" searchable id="ct-import-clan"
+              label={t`Chọn dòng họ muốn thêm vào`} ariaLabel={t`Chọn dòng họ muốn thêm vào`}
+              icon={<IconBuildings className="h-4 w-4" />} value={current?.id ?? ""}
+              onChange={(value) => { setPicked(value); setDescent(undefined); }}
+              disabled={action.isPending} searchPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
+              placeholder={t`Chọn dòng họ…`}
+              options={list.map((clan) => ({ value: clan.id, label: t`${clan.name} (${clan.person_count ?? 0} người)` }))}
+            />}
           </div>
         )}
         {current && (
@@ -134,7 +139,7 @@ export function ImportClanPanel({
                 <DescentClaimFields draft={descent} onChange={setDescent} disabled={action.isPending} />
               </>
             )}
-            <div className={PANEL_ACTIONS_CLASS}>
+            <FormActions>
               <Button
                 size="sm"
                 variant="outline"
@@ -149,10 +154,10 @@ export function ImportClanPanel({
                 disabled={action.isPending || preferences.isFetching || !preferences.isSuccess || (!!descent && !claimInput)}
                 onClick={() => action.mutate({ id: current.id, kind: "import", claim: claimInput })}
               >
-                <IconTree className="mr-1.5 h-4 w-4" />
+                <IconCheck className="mr-1.5 h-4 w-4" />
                 {action.isPending && action.variables.kind === "import" ? t`Đang thêm vào…` : t`Thêm vào`}
               </Button>
-            </div>
+            </FormActions>
           </>
         )}
       </div>

@@ -6,7 +6,6 @@ import {
   CardDesignerShell,
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { KhoeOgImage } from "@/components/cards/KhoeOgImage";
 import {
   IconCamera,
@@ -19,11 +18,11 @@ import {
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   downloadBlob,
   imageUrlToDataUrl,
@@ -389,16 +388,15 @@ export default function KhoeCardEditor({
           {typeSlot}
           <div className="grid grid-cols-1 gap-3">
             <div className="min-w-0 space-y-1.5">
-              <Label htmlFor="card-genre">{t`Bạn muốn khoe điều gì?`}</Label>
-              <FilterableSelect
+              <RichSelect
+                variant="row"
+                searchable
                 id="card-genre"
+                label={t`Bạn muốn khoe điều gì?`}
                 value={genre}
                 onChange={(value) => setGenre(value as CardGenre)}
                 options={GENRES.map((g) => ({ value: g, label: CARD_GENRE_LABEL[g] }))}
-                emptyLabel={t`Chọn thể loại`}
-                filterLabel={t`Tìm thể loại thiệp`}
-                required
-                aria-label={t`Bạn muốn khoe điều gì?`}
+                ariaLabel={t`Bạn muốn khoe điều gì?`}
               />
             </div>
             <div className="min-w-0 space-y-1.5">
@@ -415,7 +413,7 @@ export default function KhoeCardEditor({
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label>{t`Mẫu thiệp`}</Label>
+            <p className="text-sm font-medium">{t`Mẫu thiệp`}</p>
             <div
               role="listbox"
               aria-label={t`Chọn mẫu`}
@@ -527,8 +525,7 @@ export default function KhoeCardEditor({
               )}
             </div>
           )}
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t`Dòng nhãn (vd "Tin vui dòng họ")`}</label>
+          <div>
             <TextField
               id="khoe-kicker"
               label={t`Dòng nhãn (vd "Tin vui dòng họ")`}
@@ -536,10 +533,10 @@ export default function KhoeCardEditor({
               value={kicker}
               onChange={(e) => setKicker(e.target.value)}
               maxLength={60}
+              placeholder={t`Chạm để nhập`}
             />
           </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium">{t`Tiêu đề`}</label>
+          <div>
             <TextField
               id="khoe-title"
               label={t`Tiêu đề`}
@@ -547,17 +544,19 @@ export default function KhoeCardEditor({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               maxLength={120}
+              placeholder={t`Chạm để nhập`}
             />
           </div>
-          <div className="space-y-2">
+          <div>
             <FieldRow id="khoe-excerpt" label={t`Lời trích / mô tả`}>
-            <Textarea
-              id="khoe-excerpt"
-              value={excerpt}
-              onChange={(e) => setExcerpt(e.target.value)}
-              rows={3}
-              maxLength={400}
-            />
+              <Textarea
+                id="khoe-excerpt"
+                value={excerpt}
+                onChange={(e) => setExcerpt(e.target.value)}
+                rows={3}
+                maxLength={400}
+                placeholder={t`Chạm để nhập`}
+              />
             </FieldRow>
           </div>
           {photoUrls.length > 0 && (

@@ -1,6 +1,7 @@
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { SelectRow } from "@/components/form/SelectRow";
 import { i18n } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
 import { msg, t } from "@lingui/core/macro";
@@ -8,7 +9,6 @@ import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import type { PersonRole } from "@/lib/personRoles";
 import { IconCalendar, IconMapPin, IconUser } from "@/components/icons";
 import { FormGroup } from "@/components/FormGroup";
-import { OptionSelect } from "@/components/ui/select";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 
 import type { CommunityRelation, PersonFormValues } from "./types";
@@ -110,52 +110,47 @@ export function PersonFormFields({
       >
         <div className="space-y-4">
           {anchorName && (
-            <OptionSelect<CommunityRelation>
+            <SelectRow
               id="ct-rel"
               label={t`Người mới là`}
-              ariaLabel={t`Quan hệ với người đang chọn`}
               icon={<IconUser className="h-4 w-4" />}
               value={values.relation}
-              onChange={(relation) => onChange({ relation })}
-              options={(["child", "father", "mother", "spouse"] as const).map(
-                (r) => {
-                  const { id, message } = RELATION_LABEL[r];
-                  return { value: r, label: i18n._(id, { name: anchorName }, { message }) };
-                },
-              )}
-            />
+              onChange={(e) => onChange({ relation: e.target.value as CommunityRelation })}
+            >
+              {(["child", "father", "mother", "spouse"] as const).map((r) => {
+                const { id, message } = RELATION_LABEL[r];
+                return <option key={r} value={r}>{i18n._(id, { name: anchorName! }, { message })}</option>;
+              })}
+            </SelectRow>
           )}
 
           {!readOnly && (
-            <label className="flex cursor-pointer items-start gap-3">
-              <CheckControl
-                type="checkbox"
-                checked={unknown}
-                onChange={(e) =>
-                  onChange(
-                    e.target.checked
-                      ? {
-                          name: UNKNOWN_NAME,
-                          birth: "",
-                          death: "",
-                          place: "",
-                          source: "",
-                          living: false,
-                          role: null,
-                        }
-                      : { name: "" },
-                  )
-                }
-                className="mt-0.5"
-              />
-              <span>
-                <span className="font-medium"><Trans>Chưa rõ</Trans></span>
-                <span className="block text-sm text-muted-foreground">
-                  <Trans>Chưa biết gì về người này: lưu thành người “Chưa rõ”, các
-                  thông tin khác để trống. Có thể bổ sung sau.</Trans>
-                </span>
-              </span>
-            </label>
+            <CheckRow
+              label={
+                <>
+                  <span className="font-medium"><Trans>Chưa rõ</Trans></span>
+                  <span className="block text-sm text-muted-foreground">
+                    <Trans>Chưa biết gì về người này: lưu thành người “Chưa rõ”, các thông tin khác để trống. Có thể bổ sung sau.</Trans>
+                  </span>
+                </>
+              }
+              checked={unknown}
+              onChange={(e) =>
+                onChange(
+                  e.target.checked
+                    ? {
+                        name: UNKNOWN_NAME,
+                        birth: "",
+                        death: "",
+                        place: "",
+                        source: "",
+                        living: false,
+                        role: null,
+                      }
+                    : { name: "" },
+                )
+              }
+            />
           )}
 
           {!unknown && (
@@ -166,7 +161,7 @@ export function PersonFormFields({
                 icon={<IconUser className="h-4 w-4" />}
                 required
                 maxLength={120}
-                placeholder={readOnly ? undefined : t`Vd: Nguyễn Văn An`}
+                placeholder={readOnly ? t`Chạm để nhập` : t`Vd: Nguyễn Văn An`}
                 value={values.name}
                 onChange={(e) => onChange({ name: e.target.value })}
                 autoFocus={!readOnly}
@@ -174,44 +169,34 @@ export function PersonFormFields({
             </div>
           )}
 
-          <OptionSelect<"M" | "F">
+          <SelectRow
             id="ct-gender"
             label={t`Giới tính`}
-            ariaLabel={t`Giới tính`}
             icon={<IconUser className="h-4 w-4" />}
             value={genderFixed ?? values.gender}
-            onChange={(gender) => onChange({ gender })}
-            options={[
-              { value: "M", label: t`Nam`, disabled: genderFixed === "F" },
-              { value: "F", label: t`Nữ`, disabled: genderFixed === "M" },
-            ]}
-          />
+            onChange={(e) => onChange({ gender: e.target.value as "M" | "F" })}
+          >
+            <option value="M" disabled={genderFixed === "F"}>{t`Nam`}</option>
+            <option value="F" disabled={genderFixed === "M"}>{t`Nữ`}</option>
+          </SelectRow>
 
           {!unknown &&
             (statusChoices.length > 1 || (readOnly && values.living)) && (
-              <OptionSelect<"dead" | "living">
+              <SelectRow
                 id="ct-status"
                 label={t`Tình trạng`}
-                ariaLabel={t`Còn sống hay đã mất`}
                 icon={<IconUser className="h-4 w-4" />}
                 value={values.living ? "living" : "dead"}
-                onChange={(v) =>
+                onChange={(e) =>
                   onChange({
-                    living: v === "living",
-                    death: v === "living" ? "" : values.death,
+                    living: e.target.value === "living",
+                    death: e.target.value === "living" ? "" : values.death,
                   })
                 }
-                options={[
-                  { value: "dead", label: t`Đã mất` },
-                  {
-                    value: "living",
-                    label: livingLocked
-                      ? t`Còn sống (cần bậc Thành viên)`
-                      : t`Còn sống`,
-                    disabled: livingLocked,
-                  },
-                ]}
-              />
+              >
+                <option value="dead">{t`Đã mất`}</option>
+                <option value="living" disabled={livingLocked}>{livingLocked ? t`Còn sống (cần bậc Thành viên)` : t`Còn sống`}</option>
+              </SelectRow>
             )}
 
           {canSetRole && !readOnly && !unknown && (
@@ -232,7 +217,7 @@ export function PersonFormFields({
                   label={t`Năm sinh`}
                   icon={<IconCalendar className="h-4 w-4" />}
                   inputMode="numeric"
-                  placeholder={readOnly ? undefined : t`Vd: 1930`}
+                  placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 1930`}
                   value={values.birth}
                   onChange={(e) => onChange({ birth: e.target.value })}
                 />
@@ -244,7 +229,7 @@ export function PersonFormFields({
                     label={t`Năm mất`}
                     icon={<IconCalendar className="h-4 w-4" />}
                     inputMode="numeric"
-                    placeholder={readOnly ? undefined : t`Vd: 2001`}
+                    placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 2001`}
                     value={values.death}
                     onChange={(e) => onChange({ death: e.target.value })}
                   />
@@ -271,7 +256,7 @@ export function PersonFormFields({
                 icon={<IconMapPin className="h-4 w-4" />}
                 maxLength={160}
                 placeholder={
-                  readOnly ? undefined : t`Vd: Làng Đông Ngạc, Hà Nội`
+                  readOnly ? t`Chạm để nhập` : t`Vd: Làng Đông Ngạc, Hà Nội`
                 }
                 value={values.place}
                 onChange={(e) => onChange({ place: e.target.value })}
@@ -286,7 +271,7 @@ export function PersonFormFields({
                 label={t`Nguồn thông tin`}
                 maxLength={500}
                 placeholder={
-                  readOnly ? undefined : t`Vd: Gia phả họ Nguyễn bản 1962`
+                  readOnly ? t`Chạm để nhập` : t`Vd: Gia phả họ Nguyễn bản 1962`
                 }
                 value={values.source}
                 onChange={(e) => onChange({ source: e.target.value })}
