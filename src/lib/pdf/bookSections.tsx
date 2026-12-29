@@ -828,6 +828,7 @@ function personFacts(
       year: p.birth_lunar_year ?? undefined,
       month: p.birth_lunar_month ?? undefined,
       day: p.birth_lunar_day ?? undefined,
+      isLeap: !!(p as { birth_lunar_is_leap?: boolean | null }).birth_lunar_is_leap,
     });
     if (lunar && p.birth_lunar_month) out.push({ label: "Sinh ÂL", value: lunar });
   }
