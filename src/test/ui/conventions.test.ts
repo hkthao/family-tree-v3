@@ -64,7 +64,7 @@ describe("ngày hiện cho NGƯỜI đọc", () => {
       )) {
         // Cho phép khi đã đi qua hàm định dạng, và khi chỉ lấy NĂM —
         // "cụ Tường (1920–1998)" là cách viết đúng, không phải ngày thô.
-        if (/format|Text\(/.test(m[0])) continue;
+        if (/format|Text\(|yearOf\(/.test(m[0])) continue;
         if (/slice\(\s*0\s*,\s*4\s*\)/.test(m[0])) continue;
         bad.push(`${file}: ${m[0]}`);
       }

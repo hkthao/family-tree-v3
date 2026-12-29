@@ -20,7 +20,7 @@ import type { ChipTone } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
-import { IconAward, IconCheck, IconPencil, IconSearch, IconTag, IconTrash, IconUser, IconUsers, IconWallet, IconCalendar, IconFile, IconX } from "@/components/icons";
+import { IconAward, IconCheck, IconPencil, IconSearch, IconTag, IconTrash, IconUser, IconUsers, IconWallet, IconCalendar, IconFile, IconX, IconChevronDown } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -193,7 +193,7 @@ export default function HonorBook() {
       {totalMoney > 0 && (
         <div className="overflow-hidden rounded-2xl border bg-card">
           <button type="button" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between border-b px-4 py-2.5 text-left text-sm font-semibold">
-            {t`Tổng công đức bằng tiền`}<span aria-hidden="true" className="text-muted-foreground">{summaryOpen ? "⌃" : "⌄"}</span>
+            {t`Tổng công đức bằng tiền`}<IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
           </button>
           {summaryOpen && <p className="px-4 py-2.5 text-center text-3xl font-bold tabular-nums">
             {formatVnd(totalMoney)}

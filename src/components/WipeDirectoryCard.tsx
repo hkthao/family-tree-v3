@@ -51,7 +51,7 @@ export function WipeDirectoryCard({
         </Trans>
       </Alert>
 
-      <FormSection>
+      <FormSection className="wipe-confirm">
         <FieldRow id="wipe-confirm" label={
           <Trans>
             Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "}
@@ -62,15 +62,17 @@ export function WipeDirectoryCard({
         </FieldRow>
       </FormSection>
 
-      <Button
-        size="sm"
-        variant="destructive"
-        disabled={!canWipe || wipeM.isPending}
-        onClick={() => wipeM.mutate()}
-      >
-        <IconTrash className="h-4 w-4 mr-1.5" />
-        {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`}
-      </Button>
+      <div className="flex justify-end">
+        <Button
+          size="sm"
+          variant="destructive"
+          disabled={!canWipe || wipeM.isPending}
+          onClick={() => wipeM.mutate()}
+        >
+          <IconTrash className="h-4 w-4 mr-1.5" />
+          {wipeM.isPending ? t`Đang xoá…` : t`Xoá toàn bộ danh bạ`}
+        </Button>
+      </div>
     </div>
   );
 }

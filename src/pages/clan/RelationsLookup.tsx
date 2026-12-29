@@ -61,7 +61,7 @@ export function RelationsLookup({ clanId, focal, report, onSelect, off }: {
         </div>
       </section>
 
-      <div className="grid gap-2.5 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:items-start">
         <RelationGroup title={t`Tổ tiên (dòng cha)`} count={ancestors.length} empty={t`Chưa ghi nhận cha mẹ.`} icon={<IconTree className="size-4 text-primary" />}>
           {ancestors.map(({ person, label }) => <RelationRow key={person.id} badge={label} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
         </RelationGroup>

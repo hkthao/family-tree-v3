@@ -1,0 +1,33 @@
+/* Lùi khỏi mép: góc bo của thân ngăn kéo không được đè lên vòng số. */
+.stepper { padding: 16px 6px 0; }
+.step { position: relative; }
+.step-dot { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 999px; border: 2px solid hsl(var(--border)); font-size: 14px; font-weight: 600; color: hsl(var(--muted-foreground)); transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+.step-dot > svg { width: 16px; height: 16px; }
+.step:not([data-state="todo"]) .step-dot { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.step-title { font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.step[data-state="todo"] .step-title { font-weight: 500; color: hsl(var(--muted-foreground)); }
+.step-summary { font-size: 14px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+
+.step-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .28s ease, opacity .2s ease; }
+.step-collapse[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.step-clip { min-height: 0; overflow: hidden; }
+.step-body { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Dọc */
+.stepper--vertical .step { padding: 0 0 18px 40px; }
+.stepper--vertical .step:last-child { padding-bottom: 0; }
+.stepper--vertical .step > .step-dot { position: absolute; left: 0; top: 0; }
+.stepper--vertical .step-head { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+.stepper--vertical .step-head--back { width: 100%; min-height: 44px; margin: -8px 0; text-align: left; }
+.stepper--vertical .step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; border-radius: 2px; background: hsl(var(--border)); transition: background-color .25s ease; }
+.stepper--vertical .step[data-state="done"]::before { background: hsl(var(--primary)); }
+
+/* Ngang */
+.stepper--horizontal .stepper-list { display: flex; }
+.stepper--horizontal .step { flex: 1; min-width: 0; }
+.stepper--horizontal .step-jump { display: flex; width: 100%; min-height: 44px; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.stepper--horizontal .step-title { font-size: 14px; overflow-wrap: anywhere; padding: 0 4px; }
+.stepper--horizontal .step:not(:last-child)::before { content: ""; position: absolute; top: 13px; left: calc(50% + 18px); width: calc(100% - 36px); height: 2px; border-radius: 2px; background: hsl(var(--border)); }
+.stepper--horizontal .step[data-state="done"]::before { background: hsl(var(--primary)); }
+
+@media (prefers-reduced-motion: reduce) { .step-collapse, .step-dot, .step::before { transition: none !important; } }

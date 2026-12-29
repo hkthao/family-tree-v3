@@ -111,7 +111,8 @@ describe("Trung tâm chia sẻ", () => {
     renderPage();
     await screen.findByText("Trần Quốc Tuấn");
     const row = screen.getByText("Trần Quốc Tuấn").closest("li")!;
-    fireEvent.click(within(row).getByRole("button", { name: "Sao chép liên kết" }));
+    fireEvent.click(within(row).getByRole("button", { name: /Thao tác với/ }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Sao chép liên kết" }));
     await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith(`${window.location.origin}/share/tokPerson/nguoi/p1`));
   });
 
@@ -146,7 +147,7 @@ describe("Trung tâm chia sẻ", () => {
     await screen.findByText("Trần Quốc Tuấn");
     fireEvent.click(screen.getByRole("button", { name: "Tạo liên kết mới" }));
     const panel = await screen.findByRole("complementary", { name: "panel:Tạo liên kết mới" });
-    fireEvent.click(within(panel).getByRole("button", { name: "1 năm" }));
+    fireEvent.change(within(panel).getByRole("combobox", { name: /Thời hạn/ }), { target: { value: "365" } });
     fireEvent.click(within(panel).getByRole("button", { name: "Tạo liên kết" }));
     await waitFor(() => expect(createShareLink).toHaveBeenCalledWith({ clan_id: "c1", ttlDays: 365, scope: "tree_view" }));
   });
@@ -156,7 +157,8 @@ describe("Trung tâm chia sẻ", () => {
     await screen.findByText("Trần Quốc Tuấn");
     fireEvent.click(screen.getByRole("button", { name: "Tạo liên kết mới" }));
     const panel = await screen.findByRole("complementary", { name: "panel:Tạo liên kết mới" });
-    fireEvent.click(within(panel).getByRole("button", { name: "QR người" }));
+    fireEvent.click(within(panel).getByRole("combobox", { name: /Loại liên kết/ }));
+    fireEvent.click(screen.getByRole("option", { name: /QR người/ }));
     expect(within(panel).getByRole("button", { name: "Tạo liên kết" })).toBeDisabled();
   });
 });

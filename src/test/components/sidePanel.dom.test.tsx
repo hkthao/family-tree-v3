@@ -81,14 +81,14 @@ it("Back hệ thống trên điện thoại đi qua luồng xác nhận của ng
   fireEvent.input(screen.getByLabelText("Họ tên"), { target: { value: "Trần" } });
 
   const back = new Event("cancel", { cancelable: true });
-  fireEvent(watcher, back);
+  fireEvent(watcher as unknown as Element, back);
   expect(back.defaultPrevented).toBe(true);
   expect(await screen.findByText("Bạn có chắc muốn bỏ thay đổi chưa lưu?")).toBeInTheDocument();
   fireEvent.click(screen.getByText("Tiếp tục nhập"));
   await waitFor(() => expect(screen.queryByTestId("confirm-dialog-confirm")).toBeNull());
   expect(onClose).not.toHaveBeenCalled();
 
-  fireEvent(watcher, new Event("cancel", { cancelable: true }));
+  fireEvent(watcher as unknown as Element, new Event("cancel", { cancelable: true }));
   fireEvent.click(await screen.findByTestId("confirm-dialog-confirm"));
   await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
 });

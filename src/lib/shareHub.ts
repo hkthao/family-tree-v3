@@ -33,6 +33,7 @@ export interface HubLinkRow {
   expires_at: string;
   is_revoked: boolean;
   created_at: string;
+  contrib_paused_at?: string | null;
 }
 export interface HubCardRow {
   id: string;
@@ -58,6 +59,8 @@ export interface HubItem {
   createdAt: string;
   expiresAt: string;
   revoked: boolean;
+  /** Link mời góp đang tự tạm dừng (nhận quá nhiều). */
+  paused?: boolean;
   /** null = loại này không đếm lượt xem. */
   views: number | null;
 }
@@ -151,6 +154,7 @@ export function buildHubItems(
       createdAt: l.created_at,
       expiresAt: l.expires_at,
       revoked: l.is_revoked,
+      paused: kind === "contribute" && !!l.contrib_paused_at,
       views: null,
     });
   }

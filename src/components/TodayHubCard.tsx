@@ -503,7 +503,7 @@ export function TodayHubCard({
               onClick={() => setShowOpts((v) => !v)}
               className="w-full px-4 py-2 text-left text-xs text-muted-foreground hover:text-foreground"
             >
-              ⚙ {t`Tuỳ chọn hiển thị`} {showOpts ? "▲" : "▼"}
+              ⚙ {t`Tuỳ chọn hiển thị`} <IconChevronDown aria-hidden="true" className={`inline size-4 align-[-3px] transition-transform ${showOpts ? "rotate-180" : ""}`} />
             </button>
             {showOpts && (
               <div className="px-4 pb-3">

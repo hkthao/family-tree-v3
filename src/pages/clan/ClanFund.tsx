@@ -20,7 +20,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
-import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, IconUpload, IconWallet, IconCalendar, IconFile, IconX } from "@/components/icons";
+import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, IconUpload, IconWallet, IconCalendar, IconFile, IconX, IconChevronDown } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -225,7 +225,7 @@ export default function ClanFund() {
       {/* Số dư + tổng thu/chi */}
       <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
         <button type="button" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between border-b px-4 py-2.5 text-left">
-        <span className="text-sm font-semibold">{t`Số dư hiện tại`}</span><span aria-hidden="true" className="text-muted-foreground">{summaryOpen ? "⌃" : "⌄"}</span>
+        <span className="text-sm font-semibold">{t`Số dư hiện tại`}</span><IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
         </button>
         {summaryOpen && <>
         <div className="border-b px-4 py-2.5 text-center">
@@ -377,10 +377,12 @@ export default function ClanFund() {
       <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
         <button
           type="button"
+          aria-expanded={showAudit}
           onClick={() => setShowAudit((v) => !v)}
           className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold"
         >
           {showAudit ? t`Ẩn nhật ký thay đổi` : t`Xem nhật ký thay đổi`}
+          <IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${showAudit ? "rotate-180" : ""}`} />
         </button>
         {showAudit && (
           <ul className="divide-y border-t px-4 text-sm text-muted-foreground">

@@ -6,7 +6,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -16,7 +16,6 @@ import { useToast } from "@/components/Toast";
 import {
   IconArrowRight,
   IconChevronUp,
-  IconMore,
   IconPencil,
   IconRefresh,
   IconUndo,
@@ -24,8 +23,8 @@ import {
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { useUrlPatch } from "@/hooks/useUrlState";
@@ -221,6 +220,7 @@ function AuditItem({
   canRestore: boolean;
   onRestored: () => Promise<void> | void;
 }) {
+  const navigate = useNavigate();
   const confirm = useConfirm();
   const toast = useToast();
   const [expanded, setExpanded] = useState(false);
@@ -281,70 +281,37 @@ function AuditItem({
         </time>
 
         {/* Gộp các thao tác vào menu để hàng nhật ký dễ đọc trên điện thoại. */}
-        <details className="group relative shrink-0">
-          <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground [&::-webkit-details-marker]:hidden" aria-label={t`Thao tác nhật ký`}>
-            <IconMore className="h-5 w-5" />
-          </summary>
-          <div className="absolute right-0 top-full z-20 mt-1 min-w-48 rounded-xl border bg-card p-1 shadow-lg">
-          {canViewDetail && (
-            <Button size="sm"
-              asChild
-              variant="ghost"
-              className="min-h-11 w-full justify-start whitespace-nowrap text-muted-foreground hover:text-foreground"
-            >
-              <Link
-                to={`/clans/${row.clan_id}/people/${row.entity_id}`}
-                aria-label={t`Xem trang chi tiết`}
-                title={t`Xem trang chi tiết`}
-              >
-                <IconArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          )}
-          {canRestoreEntry && (
-            <Button size="sm"
-              variant="ghost"
-              data-testid="audit-restore-button"
-              disabled={restoreM.isPending}
-              onClick={async () => {
-                const ok = await confirm({
-                  title:
-                    row.action === "delete"
-                      ? t`Khôi phục về trạng thái trước khi xoá?`
-                      : t`Khôi phục về trạng thái trước khi sửa?`,
-                  confirmLabel: t`Khôi phục`,
-                });
-                if (ok) restoreM.mutate();
-              }}
-              aria-label={t`Khôi phục`}
-              title={
-                restoreM.isPending
-                  ? t`Đang khôi phục…`
-                  : t`Khôi phục về trạng thái trước`
-              }
-              className="min-h-11 w-full justify-start whitespace-nowrap text-primary disabled:opacity-50"
-            >
-              <IconUndo className="h-4 w-4" />
-              {t`Khôi phục`}
-            </Button>
-          )}
-          <Button size="sm"
-            variant="ghost"
-            onClick={() => setExpanded((x) => !x)}
-            aria-label={expanded ? t`Thu gọn` : "Xem JSON diff"}
-            title={expanded ? t`Thu gọn` : t`Xem JSON diff trước/sau`}
-            aria-expanded={expanded}
-            className="min-h-11 w-full justify-start whitespace-nowrap text-muted-foreground hover:text-foreground"
-          >
-            <IconChevronUp
-              className={`h-4 w-4 transition-transform ${
-                expanded ? "" : "rotate-180"
-              }`}
-            />
-            {expanded ? t`Thu gọn` : t`Xem chi tiết`}
-          </Button>
-          </div>
-        </details>
+        <RowMenu
+          label={t`Thao tác nhật ký`}
+          actions={[
+            ...(canViewDetail
+              ? [{ label: t`Mở trang người này`, icon: <IconArrowRight />, onSelect: () => navigate(`/clans/${row.clan_id}/people/${row.entity_id}`) }]
+              : []),
+            ...(canRestoreEntry
+              ? [{
+                  label: t`Khôi phục`,
+                  icon: <IconUndo />,
+                  testId: "audit-restore-button",
+                  disabled: restoreM.isPending,
+                  onSelect: async () => {
+                    const ok = await confirm({
+                      title:
+                        row.action === "delete"
+                          ? t`Khôi phục về trạng thái trước khi xoá?`
+                          : t`Khôi phục về trạng thái trước khi sửa?`,
+                      confirmLabel: t`Khôi phục`,
+                    });
+                    if (ok) restoreM.mutate();
+                  },
+                }]
+              : []),
+            {
+              label: expanded ? t`Ẩn nội dung đã đổi` : t`Xem nội dung đã đổi`,
+              icon: <IconChevronUp className={expanded ? "" : "rotate-180"} />,
+              onSelect: () => setExpanded((x) => !x),
+            },
+          ]}
+        />
       </div>
 
       {restoreM.isSuccess && (

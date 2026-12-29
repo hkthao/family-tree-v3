@@ -35,7 +35,7 @@ describe("xoá người hàng loạt (preview + theo lô)", () => {
     const progress: number[] = [];
     const r = await deletePersonsBulk(clanId, [kid.id, kid.id, other.id], { onProgress: (d) => progress.push(d) }, owner.client);
     expect(r.deleted).toBe(2); // trùng id chỉ tính một lần; đếm đúng (bản cũ luôn báo 0)
-    expect(progress.at(-1)).toBe(2);
+    expect(progress[progress.length - 1]).toBe(2);
 
     const left = await owner.client.from("persons").select("id").eq("clan_id", clanId).is("deleted_at", null);
     expect(left.data?.map((x) => x.id)).toEqual([root.id]);

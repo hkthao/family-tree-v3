@@ -4,6 +4,7 @@ import {
   PersonAvatar,
   type AvatarFrame,
 } from "@/components/PersonAvatar";
+import { IconUser } from "@/components/icons";
 import { RichSelect } from "@/components/ui/rich-select";
 
 import { t } from "@lingui/core/macro";
@@ -22,7 +23,10 @@ export function AvatarFramePicker({
   photoUrl,
   label = t`Viền avatar`,
   hint,
+  variant,
 }: {
+  /** "row": một hàng trong nhóm form. */
+  variant?: "row";
   value: string | null;
   onChange: (frame: AvatarFrame | null) => void;
   gender: "M" | "F";
@@ -31,11 +35,12 @@ export function AvatarFramePicker({
   hint?: string;
 }) {
   const frames: (AvatarFrame | null)[] = [null, ...AVATAR_FRAMES];
-  return (
-    <div className="pt-2">
+  const select = (
       <RichSelect
+        variant={variant}
+        icon={variant === "row" ? <IconUser /> : undefined}
         label={label}
-        hint={hint}
+        hint={variant === "row" ? undefined : hint}
         ariaLabel={t`Viền avatar`}
         value={value ?? NONE}
         onChange={(v) => onChange(v === NONE ? null : (v as AvatarFrame))}
@@ -52,6 +57,12 @@ export function AvatarFramePicker({
           ),
         }))}
       />
-    </div>
+  );
+  if (variant !== "row") return <div className="pt-2">{select}</div>;
+  return (
+    <>
+      {select}
+      {hint && <p className="field-row-hint">{hint}</p>}
+    </>
   );
 }

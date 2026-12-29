@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Callout } from "@/components/ui/callout";
 import { useState } from "react";
 
 import { Chip } from "@/components/Chip";
@@ -240,14 +239,12 @@ export function ApiTokenCreatePanel({
             if ((clanId || scope === "admin") && name.trim()) create.mutate();
           }}
         >
-          {!fixedClanId && scope !== "admin" && (
-            <FormSection>
+          <FormSection>
+            {!fixedClanId && scope !== "admin" && (
               <FieldRow id="api-token-clan" label={t`Dòng họ`} icon={<IconBuildings />}>
                 <ClanPicker id="api-token-clan" value={clan} onChange={setClan} />
               </FieldRow>
-            </FormSection>
-          )}
-          <FormSection>
+            )}
             <TextField
               id="api-token-name"
               label={t`Tên token`}
@@ -276,9 +273,7 @@ export function ApiTokenCreatePanel({
                 </option>
               ))}
             </SelectRow>
-          </FormSection>
-          <Callout icon={<sc.icon className="h-4 w-4" />}>{sc.hint}</Callout>
-          <FormSection>
+            <p className="field-row-hint">{sc.hint}</p>
             <SelectRow
               id="api-token-days"
               label={t`Hạn dùng`}
@@ -385,10 +380,11 @@ export function ApiTokenViewPanel({
               {st.label}
             </Chip>
           </div>
-          {rows.map(([label, value, icon]) => (
-            <TextField key={label} id={`api-token-view-${label}`} label={label} readOnly icon={icon} value={value} />
-          ))}
-          <Callout icon={<sc.icon className="h-4 w-4" />}>{sc.hint}</Callout>
+          <FormSection footer={sc.hint}>
+            {rows.map(([label, value, icon]) => (
+              <TextField key={label} id={`api-token-view-${label}`} label={label} readOnly icon={icon} value={value} />
+            ))}
+          </FormSection>
           {tokenStatus(tk) === "active" && (
             <FormActions>
               <Button

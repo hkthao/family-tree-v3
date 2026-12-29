@@ -181,7 +181,7 @@ export function QuizGame({
             <h2 ref={questionHeading} tabIndex={-1} key={q.id} className="qz-card">{q.prompt}</h2>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2" key={`o-${q.id}`}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" key={`o-${q.id}`}>
             {q.options.map((o, i) => (
               <button
                 key={o}

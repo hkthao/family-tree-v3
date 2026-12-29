@@ -1,4 +1,5 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -117,7 +118,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
 
   return (
     <Card id="dai-gia-pha" tabIndex={-1} className="scroll-mt-20">
-      <CardHeader>
+      <CardHeader className="sm:px-4">
         <CardTitle>{t`Đại gia phả`}</CardTitle>
         <CardDescription>
           {saved.data && (saved.data.has_imported_people
@@ -125,7 +126,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
             : t`Dòng họ chưa có hồ sơ trên Đại gia phả.`)}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 sm:px-4">
         <ClanShareHelp addLabel={t`Lưu và đưa lên`} />
         {!sourceReady && (
           <Callout tone="info">
@@ -156,40 +157,38 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
           <p role="status" className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
         )}
         {preferences && (
-          <fieldset disabled={busy || !sourceReady || !mayWrite || status.isError || saved.isError} className="space-y-3">
-            <legend className="mb-2 font-medium">{t`Người còn sống`}</legend>
-            <p className="text-sm text-muted-foreground">
-              {t`Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người.`}
-            </p>
-            <SettingCheckbox
-              checked={consent}
-              onChange={(checked) => {
-                setConsent(checked);
-                if (!checked) update("include_living", false);
-              }}
-              label={t`Tôi đã được người thân đồng ý công khai thông tin trên Đại gia phả.`}
-            />
-            <SettingCheckbox
-              checked={preferences.include_living}
-              disabled={!consent && !preferences.include_living}
-              onChange={(checked) => update("include_living", checked)}
-              label={t`Đưa cả người còn sống vào Đại gia phả`}
-            />
-            {preferences.include_living && (
-              <div className="space-y-2 pl-8">
-                <SettingCheckbox checked={preferences.abbreviate_name} onChange={(checked) => update("abbreviate_name", checked)}
-                  label={t`Viết tắt tên (ví dụ: Huỳnh V. H.)`} />
-                <SettingCheckbox checked={preferences.hide_birth_year} onChange={(checked) => update("hide_birth_year", checked)}
-                  label={t`Ẩn năm sinh`} />
-                <SettingCheckbox checked={preferences.hide_birth_place} onChange={(checked) => update("hide_birth_place", checked)}
-                  label={t`Ẩn nơi sinh`} />
-              </div>
-            )}
+          <fieldset disabled={busy || !sourceReady || !mayWrite || status.isError || saved.isError}>
+            <FormSection title={t`Người còn sống`} footer={t`Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người.`}>
+              <CheckRow
+                checked={consent}
+                onChange={(event) => {
+                  setConsent(event.target.checked);
+                  if (!event.target.checked) update("include_living", false);
+                }}
+                label={t`Tôi đã được người thân đồng ý công khai thông tin trên Đại gia phả.`}
+              />
+              <CheckRow
+                checked={preferences.include_living}
+                disabled={!consent && !preferences.include_living}
+                onChange={(event) => update("include_living", event.target.checked)}
+                label={t`Đưa cả người còn sống vào Đại gia phả`}
+              />
+              {preferences.include_living && (
+                <>
+                  <CheckRow checked={preferences.abbreviate_name} onChange={(event) => update("abbreviate_name", event.target.checked)}
+                    label={t`Viết tắt tên (ví dụ: Huỳnh V. H.)`} />
+                  <CheckRow checked={preferences.hide_birth_year} onChange={(event) => update("hide_birth_year", event.target.checked)}
+                    label={t`Ẩn năm sinh`} />
+                  <CheckRow checked={preferences.hide_birth_place} onChange={(event) => update("hide_birth_place", event.target.checked)}
+                    label={t`Ẩn nơi sinh`} />
+                </>
+              )}
+            </FormSection>
           </fieldset>
         )}
         {(clan.kind !== "historical" || claimExists.data) && (
-          <div className="space-y-3 border-t pt-4">
-            <h3 className="font-medium">{t`Lời khai hậu duệ`}</h3>
+          <div className="space-y-3">
+            <h3 className="field-section-caption px-4 font-sans text-sm font-semibold text-muted-foreground">{t`Lời khai hậu duệ`}</h3>
             {currentClaim && (
               <div className="space-y-1 text-sm">
                 <p>{descentAncestorLabel(currentClaim.ancestor_name)} · {descentLabel(currentClaim.gap)}</p>
@@ -203,8 +202,10 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
               <Callout tone="warning">{t`Không tải được lời khai hậu duệ.`}</Callout>
             )}
             {canClaim && claimExists.isSuccess && (
-              <DescentClaimToggle checked={!!descent} disabled={busy}
-                onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
+              <FormSection>
+                <DescentClaimToggle checked={!!descent} disabled={busy}
+                  onChange={(checked) => setDescent(checked ? EMPTY_DESCENT_DRAFT : undefined)} />
+              </FormSection>
             )}
             {canClaim && descent && (
               <>
@@ -215,7 +216,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
           </div>
         )}
       </CardContent>
-      <CardFooter className="flex-wrap justify-end gap-2">
+      <CardFooter className="flex-wrap justify-end gap-2 sm:px-4">
         {claimExists.data && (
           <Button variant="outline" disabled={busy} onClick={() => claimAction.mutate("remove")}>
             <IconTrash className="mr-1.5 h-4 w-4" />{t`Gỡ lời khai`}
@@ -240,25 +241,5 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
         </Button>
       </CardFooter>
     </Card>
-  );
-}
-
-function SettingCheckbox({ label, checked, disabled, onChange }: {
-  label: string;
-  checked: boolean;
-  disabled?: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <label className="flex cursor-pointer items-start gap-3 text-sm">
-      <CheckControl
-        type="checkbox"
-        className="mt-0.5"
-        checked={checked}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      {label}
-    </label>
   );
 }

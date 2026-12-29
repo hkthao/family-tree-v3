@@ -1,4 +1,5 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { DRAWER_WIDTH, useExitAnimation } from "@/lib/drawerExit";
 import { SheetHeader } from "@/components/ui/sheet-parts";
 import {
   useCallback,
@@ -29,7 +30,7 @@ export interface SidePanelProps {
   desktopCloseOnly?: boolean;
   onClose: () => void;
   canClose?: () => boolean;
-  /** Mobile full-width · desktop (lg+): 45% màn hình, tối thiểu 32rem cho "md" và 40rem cho "lg" · "xl": 70% trên desktop · "sm": giữ 32rem, cho màn chỉ xem ít nội dung. */
+  /** Điện thoại: hết bề ngang · máy tính: 45% màn hình, tối thiểu 32rem. Chỉ "xl" rộng 70%; các giá trị còn lại cùng một cỡ. */
   size?: "sm" | "narrow" | "md" | "lg" | "xl";
   /** Thân không padding / không tự cuộn — nội dung (vd. chat) tự quản bố cục. */
   bare?: boolean;
@@ -73,6 +74,8 @@ export function SidePanel({
   const dirty = useRef(false);
   const confirmingClose = useRef(false);
   const panelRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useExitAnimation(open, rootRef);
   // Đang chạy hiệu ứng đóng (trượt ra phải + mờ nền) trước khi gỡ khỏi trang.
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -262,11 +265,8 @@ export function SidePanel({
           closing
             ? "animate-out max-lg:slide-out-to-bottom lg:slide-out-to-right fill-mode-forwards"
             : "animate-in max-lg:slide-in-from-bottom lg:slide-in-from-right",
-          size === "xl"
-            ? "lg:w-[70vw]"
-            : size === "lg"
-              ? "lg:w-[max(40rem,45vw)]"
-              : size === "md" ? "lg:w-[max(32rem,45vw)]" : size === "narrow" ? "lg:w-[430px]" : undefined,
+          // Một cỡ cho mọi ngăn kéo; chỉ "xl" (khung thao tác rộng) và lời nhắc "compact" khác.
+          size === "xl" ? "lg:w-[70vw]" : DRAWER_WIDTH,
           compact && "lg:w-[420px] dark:border dark:border-[#60534D]",
           className,
         )}
@@ -288,7 +288,7 @@ export function SidePanel({
             bare
               ? "flex min-h-0 flex-auto flex-col"
               : cn(
-                  "side-panel-body mt-1 min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
+                  "side-panel-body min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
                   compact && "mt-0 pt-1",
                 )
           }
@@ -325,6 +325,8 @@ export function SidePanel({
 
   return createPortal(
     <div
+      ref={rootRef}
+      data-closing={closing || undefined}
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
       // công cụ đã thu) nên khi thanh công cụ dưới đang hiện nó che mất đáy ngăn kéo (thanh nút, nội dung cuối).
       className={cn(

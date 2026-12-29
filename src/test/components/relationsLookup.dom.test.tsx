@@ -16,7 +16,7 @@ const report = {
 describe("RelationsLookup", () => {
   it("shows the person card and empty relationship groups, and lets a row change focus", () => {
     const onSelect = vi.fn();
-    render(<MemoryRouter><RelationsLookup clanId="c1" focal={focal} report={report} Person={() => null} onSelect={onSelect} off={0} /></MemoryRouter>);
+    render(<MemoryRouter><RelationsLookup clanId="c1" focal={focal} report={report} onSelect={onSelect} off={0} /></MemoryRouter>);
 
     expect(screen.getByTestId("relation-person-card")).toHaveTextContent("Nguyễn Văn Mẫu");
     expect(screen.getByText("Tổ tiên (dòng cha) (1 người)")).toBeInTheDocument();
@@ -27,7 +27,7 @@ describe("RelationsLookup", () => {
   });
 
   it("collapses and reopens a relationship group", () => {
-    render(<MemoryRouter><RelationsLookup clanId="c1" focal={focal} report={report} Person={() => null} onSelect={vi.fn()} off={0} /></MemoryRouter>);
+    render(<MemoryRouter><RelationsLookup clanId="c1" focal={focal} report={report} onSelect={vi.fn()} off={0} /></MemoryRouter>);
     const group = screen.getByRole("button", { name: /Vợ \/ chồng/ });
     fireEvent.click(group);
     expect(group).toHaveAttribute("aria-expanded", "false");

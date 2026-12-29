@@ -1,4 +1,5 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
@@ -36,8 +37,9 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
   const waiting = query !== trimmed || lookup.isFetching;
 
   return (
-    <fieldset disabled={disabled} className="space-y-3">
-      <div className="space-y-1.5">
+    <fieldset disabled={disabled}>
+      <FormSection>
+      <div>
         <TextField
           id={id + "-ancestor"}
           label={t`Vị tổ trong dòng họ lịch sử`}
@@ -72,7 +74,7 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
           </div>
         )}
       </div>
-      <div className="space-y-1.5">
+      <div>
         <TextAreaField id={id + "-evidence"} label={t`Căn cứ lời khai`} icon={<IconBook className="h-4 w-4" />}>
         <Textarea id={id + "-evidence"}
           rows={2} maxLength={500} value={draft.evidence}
@@ -80,11 +82,12 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
           onChange={(event) => onChange({ ...draft, evidence: event.target.value })} />
         </TextAreaField>
       </div>
-      <div className="space-y-1.5">
+      <div>
         <TextField id={id + "-gap"} label={t`Số đời thất truyền (nếu biết)`} icon={<IconClock className="h-4 w-4" />}
           type="number" min={1} max={999} step={1} value={draft.gap}
           onChange={(event) => onChange({ ...draft, gap: event.target.value })} />
       </div>
+      </FormSection>
     </fieldset>
   );
 }
@@ -95,10 +98,7 @@ export function DescentClaimToggle({ checked, onChange, disabled }: {
   disabled?: boolean;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-2 text-sm">
-      <CheckControl type="checkbox" className="mt-0.5"
-        checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
-      {t`Khai hậu duệ của một vị tổ (không bắt buộc)`}
-    </label>
+    <CheckRow checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)}
+      label={t`Khai hậu duệ của một vị tổ (không bắt buộc)`} />
   );
 }

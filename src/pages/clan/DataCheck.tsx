@@ -155,7 +155,7 @@ export default function DataCheck() {
         <p className="mb-3 text-sm text-muted-foreground">
           {t`Các chỉ số theo giáo trình gia phả học, tính từ dữ liệu đang có trong cây. Càng điền đủ năm sinh, năm mất, học vị, nghề nghiệp thì số liệu càng đúng.`}
         </p>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {cards.map((c) => (
             <div key={c.label} className="min-w-0 rounded-xl border bg-background px-3 py-3">
               <dt className="text-xs leading-snug text-muted-foreground">{c.label}</dt>

@@ -1,7 +1,9 @@
 import { useId } from "react";
 
 import { ChoiceRow } from "@/components/form/ChoiceRow";
-import { IconCheck } from "@/components/icons";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
+import { IconImage } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { hslToHex } from "@/lib/themes/color";
 import { themeBackgrounds, usePublishedThemes } from "@/lib/themes/runtime";
@@ -40,44 +42,34 @@ export function ClanThemeFields({
   const modeId = useId();
   // Hai cách: Tự động theo lịch, hoặc chọn MỘT chủ đề cố định trong thư viện — trong đó có "Mặc định" (giao diện gốc của app).
   const picking = value.mode !== "auto";
-  const options: ["auto" | "pick", string, string][] = [
-    [
-      "auto",
-      t`Tự động theo dịp`,
-      t`Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định.`,
-    ],
-    [
-      "pick",
-      t`Chọn một chủ đề`,
-      t`Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn "Mặc định" để luôn dùng giao diện gốc, kể cả trong dịp lễ.`,
-    ],
-  ];
   const chosen = themes.find((th) => th.id === value.themeId) ?? null;
   const bgs =
     chosen && value.mode === "fixed" ? themeBackgrounds(chosen, assets) : [];
   const defaultOn = value.mode === "off";
 
+  const dots = (colors: string[]) => () => (
+    <span aria-hidden="true" className="flex shrink-0 pl-1.5">
+      {colors.map((c, i) => <span key={i} className="-ml-1.5 size-[18px] rounded-full border-2 border-card" style={{ background: c }} />)}
+    </span>
+  );
+  const NONE = "default";
+
   return (
-    <fieldset className="space-y-3">
-      <legend className="sr-only">{t`Chủ đề của dòng họ`}</legend>
-      <p className="text-sm text-muted-foreground">
-        {t`Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn.`}
-      </p>
+    <FormSection footer={t`Áp dụng cho cả app của họ và trang chia sẻ: mọi người trong họ và khách xem đều thấy cùng một chủ đề. Chế độ sáng/tối vẫn do từng người chọn.`}>
       <div role="radiogroup" aria-label={t`Cách áp dụng chủ đề`}>
-        {options.map(([v, title, desc]) => (
+        {(
+          [
+            ["auto", t`Tự động theo dịp`, t`Mỗi chủ đề tự bật trong khoảng ngày quản trị hệ thống đặt; hết dịp tự về giao diện Mặc định.`],
+            ["pick", t`Chọn một chủ đề`, t`Cả họ và khách xem trang chia sẻ thấy chủ đề đã chọn ngay, không đợi tới dịp. Chọn "Mặc định" để luôn dùng giao diện gốc, kể cả trong dịp lễ.`],
+          ] as const
+        ).map(([v, title, desc]) => (
           <ChoiceRow
             key={v}
             type="radio"
             name={modeId}
             value={v}
             checked={(v === "pick") === picking}
-            onChange={() =>
-              onChange(
-                v === "auto"
-                  ? { mode: "auto", themeId: null, background: null }
-                  : { mode: "off", themeId: null, background: null },
-              )
-            }
+            onChange={() => onChange({ mode: v === "auto" ? "auto" : "off", themeId: null, background: null })}
             label={title}
             note={desc}
           />
@@ -85,82 +77,22 @@ export function ClanThemeFields({
       </div>
 
       {picking && (
-        <div
-          className="grid grid-cols-1 gap-2 sm:grid-cols-2"
-          role="radiogroup"
-          aria-label={t`Chủ đề`}
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={defaultOn}
-            onClick={() =>
-              onChange({ mode: "off", themeId: null, background: null })
-            }
-            className={cn(
-              "flex items-center gap-3 rounded-lg border-2 p-3 text-left",
-              defaultOn
-                ? "border-primary"
-                : "border-border hover:border-primary/50",
-            )}
-          >
-            <span className="flex shrink-0 pl-1.5" aria-hidden="true">
-              {["#F5F1E8", "#8B1E1E", "#B58A2A"].map((c) => (
-                <span
-                  key={c}
-                  className="-ml-1.5 h-[22px] w-[22px] rounded-full border-2 border-card"
-                  style={{ background: c }}
-                />
-              ))}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">{t`Mặc định`}</span>
-              <span className="block truncate text-xs text-muted-foreground">
-                {t`Giao diện gốc của app`}
-              </span>
-            </span>
-            {defaultOn && <IconCheck className="h-4 w-4 text-primary" />}
-          </button>
-          {themes.map((th) => {
-            const on = th.id === value.themeId;
-            return (
-              <button
-                key={th.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() =>
-                  onChange({ mode: "fixed", themeId: th.id, background: null })
-                }
-                className={cn(
-                  "flex items-center gap-3 rounded-lg border-2 p-3 text-left",
-                  on
-                    ? "border-primary"
-                    : "border-border hover:border-primary/50",
-                )}
-              >
-                <span className="flex shrink-0 pl-1.5" aria-hidden="true">
-                  {swatches(th).map((c, i) => (
-                    <span
-                      key={i}
-                      className="-ml-1.5 h-[22px] w-[22px] rounded-full border-2 border-card"
-                      style={{ background: c }}
-                    />
-                  ))}
-                </span>
-                <span className="min-w-0 flex-1 truncate font-medium">
-                  {th.name}
-                </span>
-                {on && <IconCheck className="h-4 w-4 text-primary" />}
-              </button>
-            );
-          })}
-        </div>
+        <FilterableSelect
+          id={`${modeId}-theme`} variant="row" required icon={<IconImage />}
+          label={t`Chủ đề`} filterLabel={t`Chủ đề`} emptyLabel={t`Chọn chủ đề`}
+          value={defaultOn ? NONE : value.themeId ?? ""}
+          onChange={(v) => { if (v) onChange(v === NONE ? { mode: "off", themeId: null, background: null } : { mode: "fixed", themeId: v, background: null }); }}
+          options={[
+            { value: NONE, label: t`Mặc định`, description: t`Giao diện gốc của app`, leading: dots(["#F5F1E8", "#8B1E1E", "#B58A2A"]) },
+            ...themes.map((th) => ({ value: th.id, label: th.name, leading: dots(swatches(th)) })),
+          ]}
+        />
       )}
 
       {bgs.length > 0 && (
-        <div className="space-y-2">
-          <p className="font-medium">{t`Hình nền`}</p>
+        <div className="segment-row">
+          <span aria-hidden="true" className="segment-row-icon"><IconImage /></span>
+          <p className="segment-row-label">{t`Hình nền`}</p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             <button
               type="button"
@@ -207,6 +139,6 @@ export function ClanThemeFields({
           </div>
         </div>
       )}
-    </fieldset>
+    </FormSection>
   );
 }

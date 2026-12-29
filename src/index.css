@@ -1093,3 +1093,37 @@ html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
 
 /* Cột phụ đã có tab của trang thì không lặp lại danh sách mục trong phần hướng dẫn. */
 [data-side-card]:has([data-side-tabs]:not(:empty)) [data-guide-sections] { display: none; }
+
+/* Thân ngăn kéo cuộn: hai mép cắt bo tròn theo khung, không cắt vuông. Vẽ bốn góc bằng màu nền của ngăn. */
+.sheet-header, .sheet-footer:not(.panel-action-bar) { position: relative; }
+.sheet-header::after,
+.sheet-footer:not(:has(> :nth-child(3)))::before {
+  content: "";
+  position: absolute;
+  left: var(--sheet-x);
+  right: var(--sheet-x);
+  height: 16px;
+  z-index: 10;
+  pointer-events: none;
+}
+.sheet-header::after {
+  top: 100%;
+  background:
+    radial-gradient(circle at 100% 100%, transparent 15.5px, hsl(var(--background)) 16px) left / 16px 16px no-repeat,
+    radial-gradient(circle at 0 100%, transparent 15.5px, hsl(var(--background)) 16px) right / 16px 16px no-repeat;
+}
+/* Hàng 3 nút trở lên còn cuộn ngang được (overflow) nên không vẽ góc ở chân. */
+.sheet-footer:not(:has(> :nth-child(3))) { overflow: visible; }
+.sheet-footer:not(:has(> :nth-child(3)))::before {
+  /* Nằm TRÊN đường kẻ của hàng nút, không thì đường kẻ bị che mất hai đầu. */
+  bottom: calc(100% + 1px);
+  background:
+    radial-gradient(circle at 100% 0, transparent 15.5px, hsl(var(--background)) 16px) left / 16px 16px no-repeat,
+    radial-gradient(circle at 0 0, transparent 15.5px, hsl(var(--background)) 16px) right / 16px 16px no-repeat;
+}
+/* Hàng nút của FilterDrawer nằm sát đáy ngăn: tự bo theo góc ngăn, không thì nền của nó che mất góc tròn. */
+[data-filter-presentation] footer.sheet-footer { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+@media (min-width: 1024px) {
+  [data-filter-presentation="anchored"] footer.sheet-footer,
+  [data-filter-presentation="dialog"] footer.sheet-footer { border-bottom-left-radius: 19px; border-bottom-right-radius: 19px; }
+}

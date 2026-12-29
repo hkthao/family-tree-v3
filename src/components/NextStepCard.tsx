@@ -1,10 +1,10 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useMemo, useState } from "react";
+import { CloseButton } from "@/components/ui/sheet-parts";
 import { Link } from "react-router-dom";
 
 import { SIDE_COLUMN_LINK } from "@/components/SideColumn";
-import { Button } from "@/components/ui/button";
-import { IconSparkles, IconX } from "@/components/icons";
+import { IconSparkles } from "@/components/icons";
 import { track } from "@/lib/analytics";
 import {
   computeNextSteps,
@@ -55,7 +55,7 @@ export function NextStepCard({
 
   return (
     <div
-      className={sideColumn ? "flex items-center" : "relative flex overflow-hidden rounded-[18px] bg-card"}
+      className={sideColumn ? "flex items-center hover:bg-soft" : "relative flex overflow-hidden rounded-[18px] bg-card hover:bg-soft"}
       data-testid="next-step-card"
     >
       <Link
@@ -65,7 +65,7 @@ export function NextStepCard({
           track("next_step_click", { id: step.id, kind: step.kind });
           if (step.kind === "discover") snooze(clanId, step.id, 365);
         }}
-        className={sideColumn ? `${SIDE_COLUMN_LINK} min-w-0 flex-1 !pr-0` : "flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"}
+        className={sideColumn ? `${SIDE_COLUMN_LINK} min-w-0 flex-1 !pr-0 hover:!bg-transparent` : "flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"}
       >
         <span className={sideColumn ? "mt-0.5 shrink-0 text-primary [&>svg]:size-5" : "overview-row-icon"} aria-hidden="true"><IconSparkles /></span>
         <span className="min-w-0 flex-1">
@@ -77,21 +77,18 @@ export function NextStepCard({
           </span>
         </span>
       </Link>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        type="button"
-        aria-label={t`Để sau`}
+      <CloseButton
+        small
+        label={t`Để sau`}
         title={t`Để sau`}
         onClick={() => {
           track("next_step_snooze", { id: step.id, kind: step.kind });
           snooze(clanId, step.id);
           setTick((n) => n + 1);
         }}
-        className={sideColumn ? "size-[46px] shrink-0 rounded-none text-muted-foreground hover:bg-soft focus-visible:-outline-offset-2" : "absolute right-0 top-0 size-11 rounded-none rounded-bl-[14px] text-muted-foreground hover:bg-soft hover:text-foreground focus-visible:-outline-offset-2"}
-      >
-        <IconX className="h-4 w-4" />
-      </Button>
+        // Thẻ cùng màu với nút nên đổi nền tròn sang màu nền trang cho thấy được.
+        className={sideColumn ? "mr-2 self-center bg-background" : "absolute right-1.5 top-1.5 bg-background"}
+      />
     </div>
   );
 }

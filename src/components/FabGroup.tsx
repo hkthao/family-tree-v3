@@ -74,7 +74,7 @@ export function FabGroup({
           tabIndex={-1}
           aria-label={t`Đóng`}
           onClick={() => setOpen(false)}
-          className="print-hide fixed inset-0 z-30 cursor-default bg-black/30 animate-in fade-in"
+          className="print-hide fixed inset-0 z-30 !m-0 cursor-default bg-black/30 animate-in fade-in"
         />
       )}
       <div

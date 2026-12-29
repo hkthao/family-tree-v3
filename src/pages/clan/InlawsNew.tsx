@@ -14,20 +14,17 @@ import {
   IconCopy,
   IconLink,
   IconPlus,
-  IconRefresh,
-  IconSearch,
   IconUser,
-  IconX,
-} from "@/components/icons";
+  IconX, IconList, IconArrowRight } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
-import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Textarea } from "@/components/ui/textarea";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { Stepper } from "@/components/ui/stepper";
+import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
@@ -79,6 +76,7 @@ export default function InlawsNew({
 
   const [linkType, setLinkType] = useState<PersonLinkType>("same_person");
   const [picked, setPicked] = useState<PersonRow | null>(null);
+  const [typeDone, setTypeDone] = useState(false);
   const [mode, setMode] = useState<Mode>("token");
   // Token-mode inputs
   const [hint, setHint] = useState("");
@@ -134,6 +132,9 @@ export default function InlawsNew({
       toast.error(t`Không gửi được`, { description: (e as Error).message }),
   });
 
+  // "Huỷ" luôn là đóng ngăn (hoặc về danh sách); quay lại bước trước đã có nút "Đổi".
+  const cancel = () => (embedded ? embedded.onCancel() : navigate(`/clans/${clan.id}/inlaws`));
+
   return (
     <div className="space-y-3">
       {!embedded && (
@@ -154,10 +155,6 @@ export default function InlawsNew({
         </>
       )}
 
-      {!createdLink && !picked && (
-        <LinkTypeStep value={linkType} onChange={setLinkType} />
-      )}
-
       {createdLink ? (
         <CreatedTokenView
           link={createdLink}
@@ -167,6 +164,7 @@ export default function InlawsNew({
           onAnother={() => {
             // Tạo thêm: về bước đầu với biểu mẫu trống.
             setCreatedLink(null);
+            setTypeDone(false);
             setPicked(null);
             setHint("");
             setNote("");
@@ -174,38 +172,63 @@ export default function InlawsNew({
             setPeerPerson(null);
           }}
         />
-      ) : !picked ? (
-        <PickLocalPersonStep
-          clanId={clan.id}
-          genOffset={clan.generation_offset}
-          linkType={linkType}
-          onPick={setPicked}
-        />
       ) : (
-        <ModeStep
-          mode={mode}
-          setMode={setMode}
-          local={picked}
-          localGenOffset={clan.generation_offset}
-          onBackToPick={() => setPicked(null)}
-          // token mode
-          hint={hint}
-          setHint={setHint}
-          note={note}
-          setNote={setNote}
-          submitToken={() => tokenM.mutate()}
-          submittingToken={tokenM.isPending}
-          tokenError={tokenM.error as Error | null}
-          // direct mode
-          ownClanId={clan.id}
-          peerClan={peerClan}
-          setPeerClan={setPeerClan}
-          peerPerson={peerPerson}
-          setPeerPerson={setPeerPerson}
-          submitDirect={() => directM.mutate()}
-          submittingDirect={directM.isPending}
-          directError={directM.error as Error | null}
+        <Stepper
+          current={!typeDone ? 1 : !picked ? 2 : 3}
+          steps={[
+            { title: t`Loại liên kết`, summary: LINK_TYPE_LABEL[linkType], onSelect: () => { setPicked(null); setTypeDone(false); },
+              content: <LinkTypeStep value={linkType} onChange={setLinkType} /> },
+            { title: t`Chọn người trong dòng họ này`, summary: picked?.full_name, onSelect: () => setPicked(null),
+              content: <PickLocalPersonStep clanId={clan.id} genOffset={clan.generation_offset} linkType={linkType} onPick={setPicked} /> },
+            { title: t`Cách đề nghị`, content: (
+              <ModeStep
+                mode={mode}
+                setMode={setMode}
+                // token mode
+                hint={hint}
+                setHint={setHint}
+                note={note}
+                setNote={setNote}
+                tokenError={tokenM.error as Error | null}
+                // direct mode
+                ownClanId={clan.id}
+                peerClan={peerClan}
+                setPeerClan={setPeerClan}
+                peerPerson={peerPerson}
+                setPeerPerson={setPeerPerson}
+                directError={directM.error as Error | null}
+              />
+            ) },
+          ]}
         />
+      )}
+      {!createdLink && (
+        <FormActions>
+          <Button type="button" variant="outline" onClick={cancel} disabled={tokenM.isPending || directM.isPending}><IconX />{t`Huỷ`}</Button>
+          {typeDone && (
+            <Button type="button" variant="outline" disabled={tokenM.isPending || directM.isPending}
+              onClick={() => {
+                // Lùi đúng một nấc: người bên kia → dòng họ bên kia → người trong họ → loại liên kết.
+                if (picked && mode === "direct" && peerPerson) setPeerPerson(null);
+                else if (picked && mode === "direct" && peerClan) setPeerClan(null);
+                else if (picked) setPicked(null);
+                else setTypeDone(false);
+              }}>
+              <IconArrowLeft />{t`Quay lại`}
+            </Button>
+          )}
+          {!typeDone ? (
+            <Button type="button" onClick={() => setTypeDone(true)}><IconArrowRight />{t`Tiếp tục`}</Button>
+          ) : picked && mode === "token" ? (
+            <Button type="button" onClick={() => tokenM.mutate()} disabled={tokenM.isPending}>
+              <IconCheck />{tokenM.isPending ? t`Đang tạo…` : t`Tạo mã mời`}
+            </Button>
+          ) : picked && peerClan && peerPerson ? (
+            <Button type="button" onClick={() => directM.mutate()} disabled={directM.isPending}>
+              <IconCheck />{directM.isPending ? t`Đang gửi…` : t`Gửi đề nghị`}
+            </Button>
+          ) : null}
+        </FormActions>
       )}
     </div>
   );
@@ -228,27 +251,14 @@ function LinkTypeStep({
     "related",
   ];
   return (
-    <div className="space-y-3">
-      <StepHeader number={1} title={t`Loại liên kết`} />
-      <div
-        role="radiogroup"
-        aria-label={t`Loại liên kết`}
-        className="grid grid-cols-1 gap-2"
-      >
+    <FormSection>
+      <div role="radiogroup" aria-label={t`Loại liên kết`}>
         {types.map((t) => (
-          <ChoiceRow
-            key={t}
-            type="radio"
-            name="inlaw-link-type"
-            value={t}
-            checked={value === t}
-            onChange={() => onChange(t)}
-            label={LINK_TYPE_LABEL[t]}
-            note={LINK_TYPE_HELP[t]}
-          />
+          <ChoiceRow key={t} type="radio" name="inlaw-link-type" value={t} checked={value === t}
+            onChange={() => onChange(t)} label={LINK_TYPE_LABEL[t]} note={LINK_TYPE_HELP[t]} />
         ))}
       </div>
-    </div>
+    </FormSection>
   );
 }
 
@@ -276,7 +286,7 @@ function PickLocalPersonStep({
 }) {
   const [search, setSearch] = useState("");
 
-  const { data, isFetching } = useQuery({
+  const { data } = useQuery({
     queryKey: ["inlaws-people-search", clanId, search],
     queryFn: () =>
       listPersons(clanId, {
@@ -288,83 +298,44 @@ function PickLocalPersonStep({
         sort: "name",
         source: "persons",
       }),
-    enabled: search.trim().length > 0,
     staleTime: 30_000,
   });
 
   const rows = data?.rows ?? [];
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-3">
-        <StepHeader
-          number={2}
-          title={t`Chọn người trong dòng họ này`}
-          description={PICK_DESCRIPTION[linkType]}
+    <div className="space-y-3">
+      <FormSection footer={PICK_DESCRIPTION[linkType]}>
+        <FilterableSelect
+          id="inlaw-local-person" variant="row" withinDialog required value=""
+          icon={<IconUser />} label={t`Người trong họ`} filterLabel={t`Người trong họ`}
+          emptyLabel={t`Chọn người`} filterPlaceholder={t`Gõ tên để tìm`}
+          options={rows.map((p) => ({ value: p.id, label: p.full_name, description: personMeta(p, genOffset) }))}
+          onQueryChange={setSearch}
+          onChange={(id) => { const p = rows.find((r) => r.id === id); if (p) onPick(p); }}
         />
-        <SearchInput
-          label={t`Tìm theo tên`}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t`Gõ tên đầy đủ hoặc một phần…`}
-        />
-      </div>
-
-      {isFetching && (
-        <p className="text-sm text-muted-foreground">{t`Đang tìm…`}</p>
-      )}
-
-      {search.trim() && !isFetching && rows.length === 0 && (
-        <div className="rounded-md border bg-card px-4 py-3 text-sm text-muted-foreground inline-flex items-start gap-2">
-          <IconSearch className="h-4 w-4 mt-0.5 shrink-0" />
-          <p>{t`Không tìm thấy ai khớp tên. Thử từ khoá ngắn hơn.`}</p>
-        </div>
-      )}
-
-      {rows.length > 0 && (
-        <ul className="divide-y rounded-md border bg-background">
-          {rows.map((p) => (
-            <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => onPick(p)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
-              >
-                <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium truncate">{p.full_name}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {p.gender === "M" ? t`Nam` : t`Nữ`}
-                    {p.generation !== null
-                      ? t` · Đời ${p.generation - genOffset}`
-                      : ""}
-                    {p.birth_date ? t` · sinh ${p.birth_date.slice(0, 4)}` : ""}
-                  </p>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      </FormSection>
     </div>
   );
 }
+
+const personMeta = (p: PersonRow, genOffset: number) =>
+  [
+    p.gender === "M" ? t`Nam` : t`Nữ`,
+    p.generation !== null ? t`Đời ${p.generation - genOffset}` : "",
+    p.birth_date ? t`sinh ${p.birth_date.slice(0, 4)}` : "",
+  ].filter(Boolean).join(" · ");
 
 // ─── Step 2: mode + per-mode body ────────────────────────────────────
 
 interface ModeStepProps {
   mode: Mode;
   setMode: (m: Mode) => void;
-  local: PersonRow;
-  localGenOffset: number;
-  onBackToPick: () => void;
   // token mode
   hint: string;
   setHint: (s: string) => void;
   note: string;
   setNote: (s: string) => void;
-  submitToken: () => void;
-  submittingToken: boolean;
   tokenError: Error | null;
   // direct mode
   ownClanId: string;
@@ -372,56 +343,26 @@ interface ModeStepProps {
   setPeerClan: (c: ClanSummary | null) => void;
   peerPerson: PersonRow | null;
   setPeerPerson: (p: PersonRow | null) => void;
-  submitDirect: () => void;
-  submittingDirect: boolean;
   directError: Error | null;
 }
 
 function ModeStep(props: ModeStepProps) {
-  const { mode, setMode, local, localGenOffset, onBackToPick } = props;
+  const { mode, setMode } = props;
 
   return (
-    <div className="space-y-5">
-      {/* Local-person summary card */}
-      <div className="rounded-xl border bg-card shadow-sm p-3 flex items-center gap-3">
-        <PersonAvatar gender={local.gender} photoUrl={null} size={48} />
-        <div className="min-w-0 flex-1">
-          <p className="font-medium">{local.full_name}</p>
-          <p className="text-xs text-muted-foreground">
-            {local.gender === "M" ? t`Nam` : t`Nữ`}
-            {local.generation !== null
-              ? t` · Đời ${local.generation - localGenOffset}`
-              : ""}
-            {local.birth_date ? t` · sinh ${local.birth_date.slice(0, 4)}` : ""}
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={onBackToPick}>
-          <IconRefresh className="h-4 w-4 mr-1.5" />
-          {t`Đổi`}
-        </Button>
+    <FormSection>
+      <div role="radiogroup" aria-label={t`Cách đề nghị`}>
+        {(
+          [
+            ["token", t`Gửi mã mời`, t`Sinh link mời, bạn gửi cho quản trị bên kia qua Zalo hoặc email. Dùng được cả khi dòng họ bên kia đặt riêng tư.`],
+            ["direct", t`Tìm dòng họ công khai`, t`Chỉ dùng cho dòng họ đặt công khai. App tự gửi email cho quản trị bên đó.`],
+          ] as const
+        ).map(([v, label, note]) => (
+          <ChoiceRow key={v} type="radio" name="inlaw-mode" value={v} checked={mode === v} onChange={() => setMode(v)} label={label} note={note} />
+        ))}
       </div>
-
-      {/* Step 2 header — rendered as a block heading so the inline-flex
-          SegmentedControl below doesn't sit on the same row as the
-          label (previous issue). */}
-      <div className="space-y-3">
-        <StepHeader number={3} title={t`Cách đề nghị`} />
-        <SegmentedRadio
-          name="inlaw-mode"
-          label={t`Cách đề nghị`}
-          value={mode}
-          onChange={setMode}
-          options={[["token", t`Gửi mã mời`], ["direct", t`Tìm dòng họ công khai`]]}
-        />
-        <p className="text-xs text-muted-foreground">
-          {mode === "token"
-            ? t`Sinh link mời, bạn gửi cho admin bên kia qua Zalo/email. Hoạt động kể cả khi clan bên kia đặt riêng tư.`
-            : t`Chỉ áp dụng cho clan bên kia đặt công khai. App tự email admin bên đó.`}
-        </p>
-      </div>
-
       {mode === "token" ? <TokenBody {...props} /> : <DirectBody {...props} />}
-    </div>
+    </FormSection>
   );
 }
 
@@ -429,60 +370,16 @@ function ModeStep(props: ModeStepProps) {
 
 function TokenBody(props: ModeStepProps) {
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <TextField
-          id="hint"
-          label={t`Người bên kia là ai (gợi ý)`}
-          icon={<IconUser />}
-          maxLength={200}
-          value={props.hint}
-          onChange={(e) => props.setHint(e.target.value)}
-          placeholder={t`Vd: Đỗ Thị B, sinh 1975, quê Hà Nội`}
-        />
-        <p className="text-xs text-muted-foreground">
-          {t`Tuỳ chọn. Admin bên kia thấy khi nhập mã mời.`}
-        </p>
-      </div>
-
-      <TextAreaField id="note" label={t`Ghi chú`}>
-        <Textarea
-          id="note"
-          rows={3}
-          maxLength={500}
-          value={props.note}
-          onChange={(e) => props.setNote(e.target.value)}
-          placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`}
-        />
-      </TextAreaField>
-
-      {props.tokenError && (
-        <Alert variant="destructive">
-          <AlertDescription>{props.tokenError.message}</AlertDescription>
-        </Alert>
-      )}
-
-      <FormActions>
-        <Button
-          variant="outline"
-          onClick={props.onBackToPick}
-          disabled={props.submittingToken}
-        >
-          <IconX className="h-4 w-4 mr-1.5" />
-          {t`Huỷ`}
-        </Button>
-        <Button onClick={props.submitToken} disabled={props.submittingToken}>
-          {props.submittingToken ? (
-            t`Đang tạo…`
-          ) : (
-            <>
-              <IconCheck className="h-4 w-4 mr-1.5" />
-              {t`Tạo mã mời`}
-            </>
-          )}
-        </Button>
-      </FormActions>
-    </div>
+    <>
+        <TextField id="hint" label={t`Người bên kia là ai (gợi ý)`} icon={<IconUser />} maxLength={200} value={props.hint}
+          onChange={(e) => props.setHint(e.target.value)} placeholder={t`Vd: Đỗ Thị B, sinh 1975, quê Hà Nội`}
+          note={t`Tuỳ chọn. Quản trị bên kia thấy khi nhập mã mời.`} />
+        <TextAreaField id="note" label={t`Ghi chú`} icon={<IconList />}>
+          <textarea id="note" rows={3} maxLength={500} value={props.note} onChange={(e) => props.setNote(e.target.value)}
+            placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`} />
+        </TextAreaField>
+      {props.tokenError && <p role="alert" className="field-row-hint !text-destructive">{props.tokenError.message}</p>}
+    </>
   );
 }
 
@@ -491,14 +388,13 @@ function TokenBody(props: ModeStepProps) {
 function DirectBody(props: ModeStepProps) {
   const { ownClanId, peerClan, setPeerClan, peerPerson, setPeerPerson } = props;
   return (
-    <div className="space-y-5">
+    <>
       {!peerClan ? (
         <PickPeerClanStep ownClanId={ownClanId} onPick={setPeerClan} />
       ) : !peerPerson ? (
         <PickPeerPersonStep
           peerClan={peerClan}
           onPick={setPeerPerson}
-          onBack={() => setPeerClan(null)}
         />
       ) : (
         <PeerConfirmStep
@@ -506,17 +402,10 @@ function DirectBody(props: ModeStepProps) {
           peerPerson={peerPerson}
           note={props.note}
           setNote={props.setNote}
-          onChangePerson={() => setPeerPerson(null)}
-          onChangeClan={() => {
-            setPeerPerson(null);
-            setPeerClan(null);
-          }}
-          onSubmit={props.submitDirect}
-          submitting={props.submittingDirect}
           error={props.directError}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -545,66 +434,29 @@ function PickPeerClanStep({
   const rows = (data?.rows ?? []).filter((c) => c.id !== ownClanId);
 
   return (
-    <div className="space-y-3">
-      <p className="text-sm font-medium">{t`Tìm dòng họ công khai`}</p>
-      <SearchInput
-        label={t`Tìm theo tên dòng họ`}
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={t`Tên dòng họ bên kia…`}
+    <>
+      <FilterableSelect
+        id="inlaw-peer-clan" variant="row" withinDialog required value=""
+        icon={<IconBuildings />} label={t`Dòng họ bên kia`} filterLabel={t`Dòng họ bên kia`}
+        emptyLabel={t`Chọn dòng họ công khai`} filterPlaceholder={t`Gõ tên dòng họ để tìm`}
+        options={rows.map((c) => ({ value: c.id, label: c.name, description: [t`${c.person_count} người`, c.description].filter(Boolean).join(" · ") }))}
+        onQueryChange={setQ}
+        onChange={(id) => { const c = rows.find((r) => r.id === id); if (c) onPick(c); }}
       />
-      {isFetching && (
-        <p className="text-sm text-muted-foreground">{t`Đang tìm…`}</p>
-      )}
-      {rows.length > 0 && (
-        <ul className="divide-y rounded-md border bg-background">
-          {rows.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => onPick(c)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
-              >
-                <IconBuildings className="h-5 w-5 text-primary shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium truncate">{c.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {c.person_count} người
-                    {c.description ? ` · ${c.description}` : ""}
-                  </p>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {!isFetching && rows.length === 0 && (
-        <p className="text-sm text-muted-foreground">
-          <Trans>
-            <Trans>
-              <Trans>
-                Không có dòng họ công khai nào khớp. Nếu dòng họ bên kia đang
-                đặt riêng tư, dùng tab "Gửi mã mời".
-              </Trans>
-            </Trans>
-          </Trans>
-        </p>
-      )}
-    </div>
+      {!isFetching && rows.length === 0 && <p className="field-row-hint">{t`Không có dòng họ công khai nào khớp. Nếu dòng họ bên kia đang đặt riêng tư, chọn "Gửi mã mời".`}</p>}
+    </>
   );
 }
 
 function PickPeerPersonStep({
   peerClan,
   onPick,
-  onBack,
 }: {
   peerClan: ClanSummary;
   onPick: (p: PersonRow) => void;
-  onBack: () => void;
 }) {
   const [q, setQ] = useState("");
-  const { data, isFetching } = useQuery({
+  const { data } = useQuery({
     queryKey: ["inlaws-peer-persons", peerClan.id, q],
     queryFn: () =>
       // Non-members read through the masked view; the persons table
@@ -619,68 +471,26 @@ function PickPeerPersonStep({
         sort: "name",
         source: "persons_public_safe",
       }),
-    enabled: q.trim().length > 0,
     staleTime: 30_000,
   });
   const rows = data?.rows ?? [];
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium">Chọn người trong {peerClan.name}</p>
-        <Button variant="outline" size="sm" onClick={onBack}>
-          <IconRefresh className="h-4 w-4 mr-1.5" />
-          {t`Đổi dòng họ`}
-        </Button>
+    <>
+      <div className="flex items-center gap-3 px-3.5 py-2.5">
+        <IconBuildings className="size-5 shrink-0 text-primary" />
+        <span className="min-w-0 flex-1 break-words font-medium">{peerClan.name}</span>
       </div>
-      <SearchInput
-        label={t`Tìm theo tên`}
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={t`Gõ tên đầy đủ hoặc một phần…`}
+      <FilterableSelect
+        id="inlaw-peer-person" variant="row" withinDialog required value=""
+        icon={<IconUser />} label={t`Người bên kia`} filterLabel={t`Người bên kia`}
+        emptyLabel={t`Chọn người`} filterPlaceholder={t`Gõ tên để tìm`}
+        options={rows.map((p) => ({ value: p.id, label: p.full_name, description: personMeta(p, peerClan.generation_offset) }))}
+        onQueryChange={setQ}
+        onChange={(id) => { const p = rows.find((r) => r.id === id); if (p) onPick(p); }}
       />
-      {isFetching && (
-        <p className="text-sm text-muted-foreground">{t`Đang tìm…`}</p>
-      )}
-      {rows.length > 0 && (
-        <ul className="divide-y rounded-md border bg-background">
-          {rows.map((p) => (
-            <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => onPick(p)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 hover:bg-soft"
-              >
-                <PersonAvatar gender={p.gender} photoUrl={null} size={40} />
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium truncate">{p.full_name}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {p.gender === "M" ? t`Nam` : t`Nữ`}
-                    {p.generation !== null
-                      ? t` · Đời ${p.generation - peerClan.generation_offset}`
-                      : ""}
-                    {p.birth_date ? t` · sinh ${p.birth_date.slice(0, 4)}` : ""}
-                  </p>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {q.trim() && !isFetching && rows.length === 0 && (
-        <p className="text-sm text-muted-foreground">
-          <Trans>
-            <Trans>
-              <Trans>
-                Không tìm thấy ai khớp tên (lưu ý: clan công khai có thể ẩn
-                người còn sống — chỉ liệt kê người đã mất nếu bạn không phải
-                thành viên).
-              </Trans>
-            </Trans>
-          </Trans>
-        </p>
-      )}
-    </div>
+      <p className="field-row-hint">{t`Dòng họ công khai có thể ẩn người còn sống: nếu không phải thành viên, bạn chỉ thấy người đã mất.`}</p>
+    </>
   );
 }
 
@@ -689,100 +499,35 @@ function PeerConfirmStep({
   peerPerson,
   note,
   setNote,
-  onChangePerson,
-  onChangeClan,
-  onSubmit,
-  submitting,
   error,
 }: {
   peerClan: ClanSummary;
   peerPerson: PersonRow;
   note: string;
   setNote: (s: string) => void;
-  onChangePerson: () => void;
-  onChangeClan: () => void;
-  onSubmit: () => void;
-  submitting: boolean;
   error: Error | null;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl border bg-card shadow-sm p-3 space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 text-sm">
-            <IconBuildings className="h-4 w-4 text-primary" />
-            <span className="font-medium">{peerClan.name}</span>
-          </div>
-          <Button variant="outline" size="sm" onClick={onChangeClan}>
-            <IconRefresh className="h-4 w-4 mr-1.5" />
-            {t`Đổi`}
-          </Button>
+    <>
+        <div className="flex items-center gap-3 px-3.5 py-2.5">
+          <IconBuildings className="size-5 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1 break-words font-medium">{peerClan.name}</span>
         </div>
-        <div className="flex items-center justify-between gap-3 pt-2 border-t">
-          <div className="flex items-center gap-3 min-w-0">
-            <PersonAvatar
-              gender={peerPerson.gender}
-              photoUrl={null}
-              size={40}
-            />
-            <div className="min-w-0">
-              <p className="font-medium">{peerPerson.full_name}</p>
-              <p className="text-xs text-muted-foreground">
-                {peerPerson.gender === "M" ? t`Nam` : t`Nữ`}
-                {peerPerson.generation !== null
-                  ? t` · Đời ${peerPerson.generation - peerClan.generation_offset}`
-                  : ""}
-                {peerPerson.birth_date
-                  ? t` · sinh ${peerPerson.birth_date.slice(0, 4)}`
-                  : ""}
-              </p>
-            </div>
+        <div className="flex items-center gap-3 px-3.5 py-2.5">
+          <PersonAvatar gender={peerPerson.gender} photoUrl={null} size={40} />
+          <div className="min-w-0 flex-1">
+            <p className="break-words font-medium">{peerPerson.full_name}</p>
+            <p className="text-xs text-muted-foreground">{personMeta(peerPerson, peerClan.generation_offset)}</p>
           </div>
-          <Button variant="outline" size="sm" onClick={onChangePerson}>
-            <IconRefresh className="h-4 w-4 mr-1.5" />
-            {t`Đổi`}
-          </Button>
         </div>
-      </div>
-
-      <TextAreaField id="note" label={t`Ghi chú (tuỳ chọn)`}>
-        <Textarea
-          id="note"
-          rows={3}
-          maxLength={500}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder={t`Vd: Cưới năm 2010, có 2 con.`}
-        />
-      </TextAreaField>
-
-      <Alert>
-        <AlertDescription>
-          Đề nghị sẽ ở trạng thái <strong>{t`Đang chờ`}</strong> cho tới khi
-          admin bên kia mở <code>/clans/&lt;id&gt;/inlaws</code> → tab "Đang
-          chờ" → Xác nhận hoặc Từ chối.
-        </AlertDescription>
-      </Alert>
-
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error.message}</AlertDescription>
-        </Alert>
-      )}
-
-      <FormActions>
-        <Button onClick={onSubmit} disabled={submitting}>
-          {submitting ? (
-            t`Đang gửi…`
-          ) : (
-            <>
-              <IconCheck className="h-4 w-4 mr-1.5" />
-              {t`Gửi đề nghị`}
-            </>
-          )}
-        </Button>
-      </FormActions>
-    </div>
+        <TextAreaField id="note" label={t`Ghi chú (tuỳ chọn)`} icon={<IconList />}>
+          <textarea id="note" rows={3} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t`Vd: Cưới năm 2010, có 2 con.`} />
+        </TextAreaField>
+      <p className="field-row-hint">
+        <Trans>Đề nghị sẽ ở trạng thái <strong>Đang chờ</strong> cho tới khi quản trị bên kia xác nhận hoặc từ chối.</Trans>
+      </p>
+      {error && <p role="alert" className="field-row-hint !text-destructive">{error.message}</p>}
+    </>
   );
 }
 
@@ -868,41 +613,6 @@ function CreatedTokenView({
           {t`Về danh sách liên kết`}
         </Button>
       </FormActions>
-    </div>
-  );
-}
-
-// ─── StepHeader ─────────────────────────────────────────────────────
-// Block-level step heading used by Bước 1 + Bước 2. A small numeric
-// pill on the left + bold title; optional one-line description below.
-// Replaces the previous bare `<Label>Bước N: …</Label>` which rendered
-// inline (since radix Label is a `<label>` element) and collided with
-// any sibling inline-flex control on the same row.
-function StepHeader({
-  number,
-  title,
-  description,
-}: {
-  number: number;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div>
-      <div className="flex items-baseline gap-2.5">
-        <span
-          aria-hidden="true"
-          className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-semibold shrink-0"
-        >
-          {number}
-        </span>
-        <h3 className="text-base font-semibold">{title}</h3>
-      </div>
-      {description && (
-        <p className="text-sm text-muted-foreground mt-1.5 ml-8">
-          {description}
-        </p>
-      )}
     </div>
   );
 }

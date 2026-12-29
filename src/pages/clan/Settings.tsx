@@ -1,4 +1,5 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { FormSection } from "@/components/form/FormSection";
+import { CheckRow } from "@/components/form/CheckRow";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
@@ -95,7 +96,7 @@ export default function Settings() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="settings-cards space-y-3">
       <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
 
       <PublicSharingCard clan={clan} userId={userId} />
@@ -222,27 +223,18 @@ function FeaturesCard({
             </Trans>
           </Trans>
         } bodyClassName="space-y-3 px-4 py-3">
-        {CLAN_FEATURES.map((f) => {
-          const on = isFeatureEnabled(disabled, f.key);
-          return (
-            <label
+        <FormSection>
+          {CLAN_FEATURES.map((f) => (
+            <CheckRow
               key={f.key}
-              className="flex items-start gap-3 cursor-pointer"
-            >
-              <CheckControl
-                type="checkbox"
-                checked={on}
-                onChange={(e) => toggle(f.key, e.target.checked)}
-                disabled={m.isPending}
-                className="mt-0.5"
-              />
-              <div>
-                <p className="font-medium">{f.label}</p>
-                <p className="text-sm text-muted-foreground">{f.description}</p>
-              </div>
-            </label>
-          );
-        })}
+              checked={isFeatureEnabled(disabled, f.key)}
+              onChange={(e) => toggle(f.key, e.target.checked)}
+              disabled={m.isPending}
+              label={f.label}
+              note={f.description}
+            />
+          ))}
+        </FormSection>
       <div className="flex justify-end gap-2 border-t pt-3">
         {dirty && (
           <Button

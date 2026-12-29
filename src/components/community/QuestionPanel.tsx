@@ -7,7 +7,7 @@ import { RichSelect } from "@/components/ui/rich-select";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { InviteCardDialog } from "@/components/community/InviteCardDialog";
-import { IconCamera, IconCheck, IconCopy, IconHelp, IconLink, IconShare2, IconX } from "@/components/icons";
+import { IconCamera, IconCheck, IconCopy, IconHelp, IconLink, IconShare2, IconSparkles, IconUser, IconUsers, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { FormSection } from "@/components/form/FormSection";
@@ -63,6 +63,7 @@ export function QuestionPanel({
   const [aboutId, setAboutId] = useState(defaultAboutId ?? "");
   const [result, setResult] = useState<{ url: string; message: string; question: string; askName: string | null } | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
+  const suggestions = [weekly, ...SUGGESTED_QUESTIONS.filter((q) => q !== weekly)];
 
   const { data: tree } = useQuery({
     queryKey: queryKeys.treeData(clanId, userId, "persons"),
@@ -151,59 +152,60 @@ export function QuestionPanel({
             make.mutate();
           }}
         >
-          {!existing && (
-            <>
-              <FormSection>
-                <TextAreaField id="q-text" label={t`Câu hỏi`} icon={<IconHelp />}>
-                  <Textarea
+          {!existing ? (
+            <FormSection footer={t`Tạo link riêng gửi qua Zalo / Facebook. Người nhận mở link là thấy câu hỏi và viết câu trả lời (bấm 🎤 trên bàn phím để nói) — không cần tài khoản.`}>
+              <RichSelect
+                variant="row"
+                id="q-suggest"
+                label={t`Câu gợi ý`}
+                ariaLabel={t`Câu gợi ý`}
+                icon={<IconSparkles />}
+                searchable="always"
+                value={suggestions.includes(question) ? question : ""}
+                onChange={(v) => v && setQuestion(v)}
+                options={[
+                  { value: "", label: t`Tự viết câu hỏi` },
+                  ...suggestions.map((q) => ({ value: q, label: q === weekly ? t`Câu của tuần: ${q}` : q })),
+                ]}
+              />
+              <TextAreaField id="q-text" label={t`Câu hỏi`} icon={<IconHelp />}>
+                <Textarea
                   id="q-text"
                   rows={3}
                   value={question}
                   maxLength={500}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder={t`Chạm để nhập`}
-                  />
-                </TextAreaField>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {[weekly, ...SUGGESTED_QUESTIONS.filter((s) => s !== weekly)].slice(0, 6).map((s, i) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setQuestion(s)}
-                      className={`min-h-11 rounded-full border px-2.5 py-1 text-left text-xs hover:border-primary ${question === s ? "border-primary bg-primary/10 text-primary" : ""}`}
-                    >
-                      {i === 0 ? t`Câu của tuần: ${s}` : s}
-                    </button>
-                  ))}
-                </div>
-                <RichSelect
-                  variant="row"
-                  id="q-ask"
-                  label={t`Hỏi ai? (không bắt buộc)`}
-                  ariaLabel={t`Tìm người`}
-                  searchable="always"
-                  searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-                  value={askId}
-                  onChange={setAskId}
-                  options={[{ value: "", label: t`Ai biết thì trả lời` }, ...living]}
                 />
-                <RichSelect
-                  variant="row"
-                  id="q-about"
-                  label={t`Hỏi về ai? (không bắt buộc)`}
-                  ariaLabel={t`Tìm người`}
-                  searchable="always"
-                  searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-                  value={aboutId}
-                  onChange={setAboutId}
-                  options={[{ value: "", label: t`Không gắn người cụ thể` }, ...everyone]}
-                />
-              </FormSection>
-            </>
+              </TextAreaField>
+              <RichSelect
+                variant="row"
+                id="q-ask"
+                label={t`Hỏi ai? (không bắt buộc)`}
+                ariaLabel={t`Tìm người`}
+                icon={<IconUser />}
+                searchable="always"
+                searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+                value={askId}
+                onChange={setAskId}
+                options={[{ value: "", label: t`Ai biết thì trả lời` }, ...living]}
+              />
+              <RichSelect
+                variant="row"
+                id="q-about"
+                label={t`Hỏi về ai? (không bắt buộc)`}
+                ariaLabel={t`Tìm người`}
+                icon={<IconUsers />}
+                searchable="always"
+                searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+                value={aboutId}
+                onChange={setAboutId}
+                options={[{ value: "", label: t`Không gắn người cụ thể` }, ...everyone]}
+              />
+            </FormSection>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t`Tạo link riêng gửi qua Zalo / Facebook. Người nhận mở link là thấy câu hỏi và viết câu trả lời (bấm 🎤 trên bàn phím để nói) — không cần tài khoản.`}</p>
           )}
-          <p className="text-sm text-muted-foreground">
-            {t`Tạo link riêng gửi qua Zalo / Facebook. Người nhận mở link là thấy câu hỏi và viết câu trả lời (bấm 🎤 trên bàn phím để nói) — không cần tài khoản.`}
-          </p>
           <FormActions>
             <Button type="button" variant="outline" onClick={close}>
               <IconX className="mr-1.5 h-4 w-4" />

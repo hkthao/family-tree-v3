@@ -51,7 +51,7 @@ describe("chỉ số gia phả học của trang chia sẻ (bản sao trong edge
         occupation: p.occupation,
         has_anniversary: p.death_anniv_lunar_month != null,
       })),
-      families,
+      families as unknown as Parameters<typeof computeStats>[1],
     );
     expect(server).toEqual({
       lifespan_known: web.lifespanKnown,

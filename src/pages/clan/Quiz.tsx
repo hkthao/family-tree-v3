@@ -142,7 +142,7 @@ export default function Quiz() {
 
               <fieldset className="min-w-0">
                 <legend className="qz-step"><span aria-hidden="true">3</span>{t`Cách chơi`}</legend>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <Choice name="quiz-mode" checked={!practice} disabled={!canPlayWeekly} onSelect={() => setMode("weekly")}>
                     <IconClock />{t`Chơi tính điểm`}
                   </Choice>

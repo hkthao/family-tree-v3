@@ -34,6 +34,7 @@ import {
   IconUserPlus,
   IconUsers,
   IconX,
+  IconChevronDown
 } from "@/components/icons";
 import { TreeOptionsPanel } from "@/components/tree/TreeOptionsPanel";
 import { Callout } from "@/components/ui/callout";
@@ -589,7 +590,7 @@ export default function CommunityTreePage() {
                 <summary>
                   <span aria-hidden="true" className="dgp-rule-number">{index + 1}</span>
                   <span className="min-w-0 flex-1">{i18n._(RULE_TITLES[index])}</span>
-                  <span aria-hidden="true" className="dgp-rule-chevron">⌄</span>
+                  <IconChevronDown aria-hidden="true" className="dgp-rule-chevron size-4" />
                 </summary>
                 <p className="pb-3 pl-10 pr-2 text-sm leading-relaxed text-muted-foreground">
                   {i18n._(r)}

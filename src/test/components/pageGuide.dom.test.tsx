@@ -52,6 +52,7 @@ function guide({
         <PageHeader
           icon={null}
           title="Tiêu đề trang"
+          description=""
           helpLink={<PageGuide page={page} tab={tab} tabs={tabs} options={options} />}
         />
       </ConfirmDialogProvider>

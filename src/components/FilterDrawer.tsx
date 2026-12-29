@@ -8,6 +8,7 @@ import { IconCheck, IconUndo } from "@/components/icons";
 import { ActionArea, Button } from "@/components/ui/button";
 import { DESKTOP_QUERY } from "@/hooks/useMediaQuery";
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { DRAWER_WIDTH, useExitAnimation } from "@/lib/drawerExit";
 import { useOptionalConfirm } from "@/components/ConfirmDialog";
 
 import { t } from "@lingui/core/macro";
@@ -48,6 +49,8 @@ export function FilterDrawer({
   const heading = title ?? t`Bộ lọc & tuỳ chọn`;
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useExitAnimation(open, rootRef);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const guardRef = useRef(guard);
@@ -130,8 +133,8 @@ export function FilterDrawer({
 
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div data-filter-presentation={presentation} className={cn("print-hide fixed inset-x-0 top-0 z-50 h-[100dvh]", className)}>
-      <div aria-hidden="true" onClick={() => void requestClose()} className={cn("absolute inset-0 bg-black/40", presentation !== "dialog" && "lg:bg-transparent")} />
+    <div ref={rootRef} data-filter-presentation={presentation} className={cn("print-hide fixed inset-x-0 top-0 z-50 h-[100dvh] animate-in fade-in", presentation === "popover" && "lg:animate-none", className)}>
+      <div aria-hidden="true" onClick={() => void requestClose()} className={cn("absolute inset-0 bg-black/40", presentation !== "dialog" && presentation !== "drawer" && "lg:bg-transparent")} />
       <aside
         ref={panelRef}
         role="dialog"
@@ -171,7 +174,11 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[400px] lg:rounded-2xl", presentation === "dialog" &&
+        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[400px] lg:rounded-2xl",
+          "duration-200 max-lg:animate-in max-lg:slide-in-from-bottom",
+          // Ngăn kéo nhập liệu / xem chi tiết: cùng chỗ đứng, cỡ và hiệu ứng với SidePanel.
+          presentation === "drawer" && cn("lg:bottom-2 lg:right-[14px] lg:top-2 lg:max-h-none lg:rounded-[28px] lg:border-0 lg:slide-in-from-right", DRAWER_WIDTH, "lg:animate-in"),
+          presentation === "dialog" &&
           "lg:left-1/2 lg:right-auto lg:top-1/2 lg:bottom-auto lg:max-h-[calc(100%-48px)] lg:w-[420px] lg:-translate-x-1/2 lg:-translate-y-1/2")}
         style={{
           "--filter-top": "72px",

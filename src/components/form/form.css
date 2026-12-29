@@ -3,7 +3,7 @@
 .field-group { overflow: hidden; border-radius: 14px; background: hsl(var(--card)); }
 
 /* Hàng không phải .field-row trực tiếp (ô chọn bọc thêm một lớp) cũng có đường kẻ; câu ghi chú thì không. */
-.field-group > * + *:not(.field-row-note):not(.check-row):not(.choice-row) {
+.field-group > * + *:not(.field-row-note):not(.check-row):not(.choice-row):not(.field-row-hint) {
   border-top: .5px solid transparent;
   border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
@@ -428,3 +428,74 @@
 /* Nhóm lồng trong nhóm (ô "Cách xem" tự mang nhóm riêng) không vẽ thêm khung. */
 .field-group .field-group { background: transparent; border-radius: 0; }
 
+
+/* Hàng đầu và hàng cuối của thẻ cách mép thẻ rộng hơn khoảng giữa các hàng, chữ không dính sát góc bo. */
+.field-group--app > .field-row:first-child,
+.field-group--app > :first-child > .field-row:first-child { padding-top: 12px; }
+.field-group--app > .field-row:first-child > .field-row-icon,
+.field-group--app > :first-child > .field-row:first-child > .field-row-icon { top: 12px; }
+.field-group--app > .field-row:last-child,
+.field-group--app > :last-child > .field-row:last-child { padding-bottom: 12px; }
+.merged-card .field-group > .space-y-2:not(:has(.field-row), .md-slot):last-child { padding-bottom: 14px; }
+
+/* Lời gợi ý trong nhóm form: một hàng chỉ đọc, cùng cột icon và đường kẻ như các ô nhập. */
+.form-tip {
+  position: relative;
+  padding: 8px 16px 12px 46px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+  border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
+}
+.form-tip-icon { position: absolute; left: 16px; top: 10px; display: flex; color: var(--primary-text, hsl(var(--primary))); }
+.form-tip-icon > svg { width: 20px; height: 20px; }
+.form-tip-label { font-size: 14px; color: hsl(var(--foreground)); }
+.form-tip > * + * { margin-top: 4px; }
+
+/* Chọn tông phòng: một hàng trong nhóm form, mỗi tông là một ô xem trước có tên. */
+.room-tone { position: relative; padding: 10px 14px 12px 46px; border-top: .5px solid transparent;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1; }
+.room-tone-icon { position: absolute; left: 16px; top: 11px; display: flex; color: hsl(var(--primary)); }
+.room-tone-icon > svg { width: 20px; height: 20px; }
+.room-tone-tile { position: relative; display: block; overflow: hidden; border-radius: 14px; border: 2px solid hsl(var(--border)); background: hsl(var(--background)); text-align: center; }
+.room-tone-tile[aria-pressed="true"] { border-color: hsl(var(--primary)); }
+.room-tone-tile:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.room-tone-scene { position: relative; display: block; height: 62px; }
+.room-tone-floor { position: absolute; inset: auto 0 0; height: 16px; }
+.room-tone-frame { position: absolute; left: 50%; top: 9px; width: 34px; height: 27px; transform: translateX(-50%); border: 3px solid; box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.room-tone-name { display: block; padding: 6px 4px; font-size: 12.5px; line-height: 1.25; }
+.room-tone-check { position: absolute; right: 5px; top: 5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.room-tone-check > svg { width: 13px; height: 13px; }
+
+/* Liên kết phụ nằm trong nhóm form, thẳng cột chữ. */
+.field-group .field-row-link { display: block; padding: 8px 16px 12px 46px; font-size: 15px; color: hsl(var(--primary)); }
+.field-group .field-row-link:hover { text-decoration: underline; }
+
+/* Lời chú đứng riêng trong nhóm form: thẳng cột chữ của các hàng. */
+.field-group .field-row-hint { padding: 8px 16px 10px 46px; font-size: 13px; font-style: italic; color: hsl(var(--muted-foreground)); }
+/* Chú thích đứng sau một ô là của ô đó: dính liền, không kẻ ngang (đường kẻ chỉ ngăn giữa các ô). */
+.field-group > * + .field-row-hint { padding-top: 0; }
+
+/* Thanh chọn đoạn đứng như một hàng của nhóm form: icon cột trái, nhãn, thanh chọn, ghi chú. */
+.segment-row { position: relative; padding: 10px 14px 10px 46px; }
+.segment-row-icon { position: absolute; left: 16px; top: 11px; display: flex; color: hsl(var(--primary)); }
+.segment-row-icon > svg { width: 20px; height: 20px; }
+.segment-row-label { margin-bottom: 6px; font-size: 14px; }
+.segment-row-note { margin-top: 6px; font-size: 13px; font-style: italic; color: hsl(var(--muted-foreground)); }
+
+/* Các ô tích một dòng đứng liền nhau thì không kẻ giữa, đỡ rối. */
+.field-group > .check-row:not(:has(.check-row-note)) + .check-row:not(:has(.check-row-note)) { border-image: none !important; border-top-color: transparent !important; }
+/* Trong nhóm form hàng đã có viền trên, bỏ đường vẽ thêm của index.css để không thành hai đường chồng nhau. */
+.field-group > .check-row + .check-row::before { display: none; }
+
+/* Trang Cài đặt: mỗi thẻ đã là một khung, nhóm form nằm trong thẻ không thụt thêm lớp nữa — chữ thẳng mép với tiêu đề thẻ. */
+.settings-cards .field-group { margin-inline: -16px; border-radius: 0; background: transparent; }
+.settings-cards .field-group > :is(.field-row, .check-row, .choice-row, .field-row-hint),
+.settings-cards .field-group > div > .choice-row { padding-inline: 16px; }
+.settings-cards .field-section-caption { padding-inline: 0; }
+
+/* Ô gõ tên để xác nhận xoá nằm trên thẻ đỏ: có viền và giữ nền sáng khi rê chuột/đang gõ để luôn thấy chỗ nhập. */
+.wipe-confirm .field-group { border: 1.5px solid hsl(var(--border)); background: hsl(var(--background)); }
+.wipe-confirm .field-group:focus-within { border-color: hsl(var(--destructive)); }
+.wipe-confirm .field-group > .field-row:is(:hover, :focus-within) { background: hsl(var(--background)); }

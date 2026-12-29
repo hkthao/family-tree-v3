@@ -36,7 +36,8 @@ describe("HistoricalKindCard (quản trị hệ thống)", () => {
     expect(save).toBeDisabled();
     expect(screen.queryByLabelText("Phân loại lịch sử")).toBeNull();
     fireEvent.change(screen.getByLabelText("Loại"), { target: { value: "historical" } });
-    fireEvent.change(await screen.findByLabelText("Phân loại lịch sử"), { target: { value: "royal" } });
+    fireEvent.click(await screen.findByRole("combobox", { name: /Phân loại lịch sử/ }));
+    fireEvent.click(screen.getByRole("option", { name: /Hoàng tộc|Vua|Hoàng/ }));
     expect(save).not.toBeDisabled();
     fireEvent.click(save);
     await waitFor(() => expect(updateClan).toHaveBeenCalledWith("c1", { kind: "historical", historical_category: "royal" }));

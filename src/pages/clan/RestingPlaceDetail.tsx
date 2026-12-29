@@ -568,7 +568,7 @@ export default function RestingPlaceDetail({
       />
       {canEdit &&
         (embedded ? (
-          <PanelActionBar className="!flex-nowrap [&>*]:min-w-0 [&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
+          <PanelActionBar className="!flex-nowrap [&>*]:min-w-0 max-lg:[&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
             {actionButtons}
           </PanelActionBar>
         ) : (

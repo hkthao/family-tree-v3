@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
-import { IconSwap, IconUser, IconUsers, IconX } from "@/components/icons";
+import { IconSwap, IconUser, IconUsers, IconX, IconChevronDown } from "@/components/icons";
 import { KinshipPathCard } from "@/components/KinshipPathCard";
 import { LoadingState } from "@/components/LoadingState";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -84,7 +84,7 @@ export function KinshipTab({
         <EmptyState title={t`Không tìm thấy quan hệ`} description={answer.reason || t`Hai người chưa được nối trong gia phả.`} />
       ) : answer && personA && personB ? (
         <>
-          <div role="region" aria-label={t`Kết quả`} className="grid gap-2.5 lg:grid-cols-2">
+          <div role="region" aria-label={t`Kết quả`} className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
             <CallCard from={personName(personA)} to={personName(personB)} term={answer.aCallsB} kind={answer.kind} />
             <CallCard from={personName(personB)} to={personName(personA)} term={answer.bCallsA} kind={answer.kind} />
           </div>
@@ -145,7 +145,7 @@ function CallCard({ from, to, term, kind }: { from: string; to: string; term: st
         <dl className="grid grid-cols-3 gap-1.5 text-center">{words.map(([label, word]) => <div key={label} className="rounded-xl bg-soft px-1 py-1.5"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="font-semibold">{word}</dd></div>)}</dl>}
     </div>
     {rows.length > 0 && <details open className="border-t">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-3.5 font-medium [&::-webkit-details-marker]:hidden">{t`Cách gọi khác`}<span aria-hidden="true">⌄</span></summary>
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-3.5 font-medium [&::-webkit-details-marker]:hidden">{t`Cách gọi khác`}<IconChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-transform [details[open]_&]:rotate-180" /></summary>
       <dl className="space-y-1 px-3.5 pb-2 text-sm">{rows.map(([key, label]) => <div key={key} className="flex justify-between gap-3"><dt className="text-muted-foreground">{label}</dt><dd className="text-right font-semibold">{other[key]}</dd></div>)}</dl>
       {rows.some(([key]) => key === "tieu" || key === "khmer") && <p className="border-t px-3.5 py-2 text-xs text-muted-foreground">{t`Tiếng Tiều và Khmer là phiên âm tham khảo, mỗi nhà có thể gọi khác.`}</p>}
     </details>}

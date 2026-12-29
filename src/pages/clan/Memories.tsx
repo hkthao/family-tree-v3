@@ -1,3 +1,4 @@
+import { ActionRow } from "@/components/form/ActionRow";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -34,7 +35,6 @@ import {
   IconCamera,
   IconCheck,
   IconClock,
-  IconCopy,
   IconHelp,
   IconLink,
   IconMicrophone,
@@ -65,16 +65,11 @@ import {
 } from "@/hooks/useClientPaging";
 import { supabase } from "@/lib/supabase";
 import {
-  contributeLinkUrl,
   deleteMemory,
   listClanMemories,
-  listContributeLinks,
-  revokeContributeLink,
-  resumeContributeLink,
   listQuestions,
   PHOTO_IDENTIFY_ENABLED,
   setQuestionStatus,
-  type ContributeLink,
   type FamilyQuestion,
   setMemoryModeration,
   setMemoryStatus,
@@ -118,7 +113,6 @@ type PanelState =
   | { mode: "view"; id: string }
   | { mode: "new" }
   | { mode: "invite" }
-  | { mode: "links" }
   | { mode: "settings" }
   | { mode: "question"; existing: FamilyQuestion | null }
   | { mode: "apply"; id: string };
@@ -126,7 +120,7 @@ type PanelState =
 /**
  * /clans/:id/dong-gop — "Đóng góp nội dung" (docs/plan-dong-gop-cong-dong.md): danh sách theo chuẩn
  * Danh bạ (tìm + phễu, danh sách chia vạch, phân trang, Fab). Bấm dòng mở ngăn kéo xem; editor+
- * duyệt / ẩn / xoá ở thanh nút đáy ngăn kéo. Link mời góp và cách duyệt cũng mở ngăn kéo.
+ * duyệt / ẩn / xoá ở thanh nút đáy ngăn kéo. Cách duyệt mở từ bộ lọc; link mời góp quản lý ở Trung tâm chia sẻ.
  */
 export default function Memories() {
   const embedded = useHubEmbedded();
@@ -245,42 +239,8 @@ export default function Memories() {
             ? t`Câu chuyện, ảnh cũ, ghi âm về người thân — ${pendingCount} mục đang chờ duyệt.`
             : t`Câu chuyện, ảnh cũ, ghi âm về người thân do người trong họ và khách qua link góp.`
         }
-        actionsBelow="mobile"
-        // Cùng cỡ sm. Điện thoại: một hàng chia đều, BỎ icon cho gọn (3 nút có icon tràn chữ ở ~350px);
-        // từ sm: có icon như quy ước nút.
-        actions={
-          <div
-            className={`grid w-full gap-2 sm:flex sm:w-auto sm:items-center ${admin ? "grid-cols-2" : "grid-cols-1"}`}
-          >
-            <Button
-              variant="outline"
-              size="sm"
-              className="px-1 text-sm sm:px-3 sm:text-base"
-              onClick={() => setPanel({ mode: "links" })}
-            >
-              <IconLink className="mr-1.5 hidden h-4 w-4 shrink-0 sm:inline-block" />
-              {t`Link đã gửi`}
-            </Button>
-            {admin && (
-              <Button
-                variant="outline"
-                size="sm"
-                className="px-1 text-sm sm:px-3 sm:text-base"
-                title={t`Cách duyệt đóng góp`}
-                onClick={() => setPanel({ mode: "settings" })}
-              >
-                <IconSettings className="mr-1.5 hidden h-4 w-4 shrink-0 sm:inline-block" />
-                {t`Cách duyệt`}
-              </Button>
-            )}
-          </div>
-        }
       />}
 
-      {embedded && <div className="flex gap-2">
-        <Button variant="outline" className="flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "links" })}><IconLink className="mr-2 size-4" />{t`Link đã gửi`}</Button>
-        {admin && <Button variant="outline" className="flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "settings" })}><IconSettings className="mr-2 size-4" />{t`Cách duyệt`}</Button>}
-      </div>}
       <CollapsibleFilters
         activeCount={activeFilters}
         title={t`Lọc đóng góp`}
@@ -300,6 +260,11 @@ export default function Memories() {
           <RichSelect variant="row" label={t`Người góp`} ariaLabel={t`Lọc theo người đóng góp`} icon={<IconUser />} value={source} onChange={(v) => setSource(v as SourceFilter)} options={[{value:"all",label:t`Mọi người`},{value:"member",label:t`Thành viên`},{value:"guest",label:t`Khách qua link`}]}/>
           <RichSelect variant="row" label={t`Vào gia phả`} ariaLabel={t`Lọc theo đã đưa vào gia phả`} icon={<IconBook />} value={applied} onChange={(v) => setApplied(v as "all"|"yes"|"no")} options={[{value:"all",label:t`Đã và chưa`},{value:"no",label:t`Chưa`},{value:"yes",label:t`Đã`}]} />
         </FilterGroup>
+        {admin && (
+          <FilterGroup>
+            <ActionRow icon={<IconSettings />} label={t`Cách duyệt đóng góp`} onClick={() => setPanel({ mode: "settings" })} />
+          </FilterGroup>
+        )}
       </CollapsibleFilters>
 
       {error && (
@@ -480,12 +445,6 @@ export default function Memories() {
         clanName={clan.name}
       />
 
-      <LinksPanel
-        open={panel.mode === "links"}
-        onClose={close}
-        onCreate={() => setPanel({ mode: "invite" })}
-      />
-
       {admin && (
         <ModerationPanel open={panel.mode === "settings"} onClose={close} />
       )}
@@ -610,180 +569,6 @@ function NewMemoryPanel({
             finish();
           }}
         />
-      </div>
-    </SidePanel>
-  );
-}
-
-function LinksPanel({
-  open,
-  onClose,
-  onCreate,
-}: {
-  open: boolean;
-  onClose: () => void;
-  onCreate: () => void;
-}) {
-  const { clan } = useClanContext();
-  const qc = useQueryClient();
-  const toast = useToast();
-  const confirm = useConfirm();
-  const [showOld, setShowOld] = useState(false);
-  const { data: links = [], isLoading } = useQuery({
-    queryKey: ["contribute-links", clan.id],
-    queryFn: () => listContributeLinks(clan.id),
-    enabled: open,
-  });
-  const revoke = useMutation({
-    mutationFn: (id: string) => revokeContributeLink(id),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["contribute-links", clan.id] });
-      void qc.invalidateQueries({ queryKey: ["clan-memories", clan.id] });
-      toast.success(t`Đã thu hồi link — đóng góp chưa duyệt gửi qua link này đã được ẩn`);
-    },
-    onError: (e) => toast.error(t`Không thu hồi được`, { description: (e as Error).message }),
-  });
-  const resume = useMutation({
-    mutationFn: (id: string) => resumeContributeLink(id),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["contribute-links", clan.id] });
-      toast.success(t`Đã mở lại link`);
-    },
-    onError: (e) => toast.error(t`Không mở lại được`, { description: (e as Error).message }),
-  });
-
-  const now = new Date();
-  const isOff = (l: ContributeLink) => l.is_revoked || new Date(l.expires_at) < now;
-  const active = links.filter((l) => !isOff(l));
-  const old = links.filter(isOff);
-  const day = (iso: string) => new Date(iso).toLocaleDateString("vi-VN");
-
-  const row = (l: ContributeLink) => {
-    const off = isOff(l);
-    return (
-      <li key={l.id} className="flex items-start gap-2 p-3">
-        <div className="min-w-0 flex-1">
-          <p className={`line-clamp-2 break-words font-medium ${off ? "text-muted-foreground" : ""}`}>
-            {l.recipient_label || t`Link chung`}
-          </p>
-          <p className="truncate text-xs text-muted-foreground">
-            {[
-              l.person_name ? t`Về ${l.person_name}` : null,
-              t`tạo ${day(l.created_at)}`,
-              l.is_revoked ? null : t`hết hạn ${day(l.expires_at)}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <Chip
-              tone={l.is_revoked ? "danger" : off ? "neutral" : l.contrib_paused_at ? "warning" : "success"}
-              icon={l.is_revoked ? <IconX /> : off ? <IconClock /> : l.contrib_paused_at ? <IconClock /> : <IconCheck />}
-            >
-              {l.is_revoked ? t`Đã thu hồi` : off ? t`Hết hạn` : l.contrib_paused_at ? t`Tạm dừng — nhận quá nhiều` : t`Đang mở`}
-            </Chip>
-            <Chip tone="info" icon={<IconBook />}>
-              {t`${l.use_count} lượt góp`}
-            </Chip>
-          </div>
-        </div>
-        {!off && (
-          <div className="flex shrink-0 gap-1">
-            {l.contrib_paused_at && (
-              <Button size="icon-sm"
-                variant="ghost"
-                className="text-emerald-600"
-                aria-label={t`Mở lại nhận đóng góp`}
-                title={t`Mở lại nhận đóng góp (link tự tạm dừng vì nhận quá nhiều trong 24 giờ — xem đóng góp chờ duyệt trước)`}
-                disabled={resume.isPending}
-                onClick={() => resume.mutate(l.id)}
-              >
-                <IconCheck className="h-5 w-5" />
-              </Button>
-            )}
-            <Button size="icon-sm"
-              variant="ghost"
-              aria-label={t`Sao chép link`}
-              title={t`Sao chép link`}
-              onClick={() => {
-                void navigator.clipboard
-                  .writeText(contributeLinkUrl(l.token, l.root_person_id))
-                  .then(() => toast.success(t`Đã sao chép link`));
-              }}
-            >
-              <IconCopy className="h-5 w-5" />
-            </Button>
-            <Button size="icon-sm"
-              variant="ghost"
-              className="text-destructive hover:text-destructive"
-              aria-label={t`Thu hồi link`}
-              title={t`Thu hồi link`}
-              disabled={revoke.isPending}
-              onClick={async () => {
-                if (
-                  await confirm({
-                    title: t`Bạn có chắc muốn thu hồi link này?`,
-                    description: t`Người nhận không mở được nữa; đóng góp chưa duyệt gửi qua link sẽ bị ẩn.`,
-                    confirmLabel: t`Thu hồi`,
-                    destructive: true,
-                  })
-                ) {
-                  revoke.mutate(l.id);
-                }
-              }}
-            >
-              <IconX className="h-5 w-5" />
-            </Button>
-          </div>
-        )}
-      </li>
-    );
-  };
-
-  return (
-    <SidePanel open={open} onClose={onClose} size="lg" title={t`Link mời góp`} subtitle={clan.name} guard={false}>
-      {/* MỘT phần tử gốc (thân SidePanel giãn mọi con trực tiếp) — danh sách không bị kéo cao. */}
-      <div>
-        <div className="space-y-3">
-          {isLoading ? (
-            <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
-          ) : links.length === 0 ? (
-            <EmptyState
-              icon={<IconLink className="h-10 w-10" />}
-              title={t`Chưa có link mời góp`}
-              description={t`Tạo link gửi qua Zalo / Facebook — người nhận đóng góp được ngay, không cần tài khoản.`}
-            />
-          ) : (
-            <>
-              {active.length > 0 ? (
-                <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">{active.map(row)}</ul>
-              ) : (
-                <p className="text-sm text-muted-foreground">{t`Không còn link nào đang mở.`}</p>
-              )}
-              {old.length > 0 && (
-                <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowOld((v) => !v)}
-                    aria-expanded={showOld}
-                    className="text-sm font-medium text-primary hover:underline"
-                  >
-                    {showOld ? t`Ẩn link đã hết hạn / thu hồi` : t`Xem ${old.length} link đã hết hạn / thu hồi`}
-                  </button>
-                  {showOld && (
-                    <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">{old.map(row)}</ul>
-                  )}
-                </div>
-              )}
-            </>
-          )}
-        </div>
-        <PanelActionBar>
-          <Button onClick={onCreate}>
-            <IconPlus className="mr-1.5 h-4 w-4" />
-            {t`Tạo link mời`}
-          </Button>
-        </PanelActionBar>
       </div>
     </SidePanel>
   );

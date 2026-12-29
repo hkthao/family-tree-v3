@@ -13,10 +13,10 @@ import {
   IconCheck,
   IconMapPin,
   IconPencil,
-  IconPlus,
   IconScroll,
   IconSearch,
   IconTag,
+  IconHelp,
   IconUserPlus,
   IconX,
 } from "@/components/icons";
@@ -42,7 +42,6 @@ import {
   addHeritagePerson,
   createHeritageItem,
   getHeritageItem,
-  type HeritageSection,
   HERITAGE_CATEGORY_LABEL,
   HERITAGE_CATEGORY_HINT,
   HERITAGE_CATEGORY_PROMPTS,
@@ -84,7 +83,6 @@ export default function HeritageForm({
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [body, setBody] = useState("");
-  const [sections, setSections] = useState<HeritageSection[]>([]);
   const [locationName, setLocationName] = useState("");
   const [address, setAddress] = useState("");
   // Tỉnh + xã/phường chọn từ danh mục — để hiện trên Bản đồ dòng họ (chỉ mục kiểu nơi chốn).
@@ -111,8 +109,12 @@ export default function HeritageForm({
     setCategory(existing.category);
     setTitle(existing.title);
     setSummary(existing.summary ?? "");
-    setBody(existing.body ?? "");
-    setSections(existing.sections ?? []);
+    // Bài cũ chia đoạn: gộp vào một ô Markdown, mỗi đoạn thành một tiêu đề ##. Chỉ đổi dữ liệu khi bấm Lưu.
+    setBody(
+      [existing.body, ...(existing.sections ?? []).map((s) => [s.heading && `## ${s.heading}`, s.body].filter(Boolean).join("\n\n"))]
+        .filter(Boolean)
+        .join("\n\n"),
+    );
     setLocationName(existing.location_name ?? "");
     setAddress(existing.address ?? "");
     setArea({
@@ -157,9 +159,7 @@ export default function HeritageForm({
         title: title.trim(),
         summary: summary.trim() || null,
         body: body.trim() || null,
-        sections: sections
-          .map((s) => ({ heading: s.heading.trim(), body: s.body.trim() }))
-          .filter((s) => s.heading || s.body),
+        sections: [],
         location_name: isPlace ? locationName.trim() || null : null,
         address: isPlace ? address.trim() || null : null,
         province_code: isPlace ? area.province_code : null,
@@ -277,7 +277,7 @@ export default function HeritageForm({
                 </option>
               ))}
             </SelectRow>
-            <p className="px-3 py-2 text-sm text-muted-foreground">{HERITAGE_CATEGORY_HINT[category]}</p>
+            <p className="field-row-hint">{HERITAGE_CATEGORY_HINT[category]}</p>
 
           {/* Tiêu đề */}
           <TextField
@@ -308,7 +308,7 @@ export default function HeritageForm({
                   placeholder={t`vd: thôn …, xã …`}
                 />
               <div className="space-y-2">
-                <Label className="block px-3 pt-2">{t`Khu vực (hiện trên Bản đồ)`}</Label>
+                <Label className="block pb-0 pl-[46px] pt-2">{t`Khu vực (hiện trên Bản đồ)`}</Label>
                 <AddressPicker
                   rows
                   idPrefix="heritage-area"
@@ -361,134 +361,21 @@ export default function HeritageForm({
             <MarkdownField
               textareaId="body"
               label={t`Nội dung`}
-              hint={
-                <div className="rounded-md border border-divider bg-muted/40 p-3">
-                  <p className="text-sm font-medium mb-1">{t`Gợi ý — bạn chỉ cần lần lượt trả lời:`}</p>
-                  <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-0.5">
-                    {prompts.map((q) => (
-                      <li key={q}>{q}</li>
-                    ))}
-                  </ul>
-                </div>
-              }
               value={body}
               onChange={setBody}
               height={440}
               placeholder={t`Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)`}
             />
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-              Sau khi lưu, bạn có thể <strong>thêm ảnh</strong> và{" "}
-              <strong>ghi âm kể chuyện</strong> ở trang chi tiết.
-              </Trans>
-            </p>
-          </div>
-
-          {/* Nội dung nhiều ĐOẠN — cho tài liệu dài (Chúc thư, gia phả…) */}
-          <div className="space-y-2">
-            <Label className="block">{t`Các đoạn nội dung (tuỳ chọn)`}</Label>
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-                <Trans>
-                  <Trans>
-                    Tài liệu dài nên chia thành từng đoạn có tiêu đề (vd "Lời
-                    nói đầu", "Chúc thư", "Phụ lục"…) — người đọc sẽ thấy mục
-                    lục và gập/mở từng đoạn, đỡ ngợp. Để trống nếu chỉ dùng ô
-                    Nội dung ở trên.
-                  </Trans>
-                </Trans>
-              </Trans>
-            </p>
-            {sections.map((sec, i) => (
-              <div
-                key={i}
-                className="rounded-xl border bg-card shadow-sm p-3 space-y-2"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground w-6 shrink-0">
-                    {i + 1}.
-                  </span>
-                  <Input
-                    icon={<IconTag />}
-                    value={sec.heading}
-                    onChange={(e) =>
-                      setSections((prev) =>
-                        prev.map((s, j) =>
-                          j === i ? { ...s, heading: e.target.value } : s,
-                        ),
-                      )
-                    }
-                    placeholder={t`Tiêu đề đoạn (vd Lời nói đầu)`}
-                    maxLength={200}
-                    className="flex-1"
-                  />
-                  <button
-                    type="button"
-                    data-edit-only
-                    aria-label={t`Lên`}
-                    disabled={i === 0}
-                    onClick={() =>
-                      setSections((prev) => {
-                        const a = [...prev];
-                        [a[i - 1], a[i]] = [a[i], a[i - 1]];
-                        return a;
-                      })
-                    }
-                    className="px-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
-                  >
-                    ▲
-                  </button>
-                  <button
-                    type="button"
-                    data-edit-only
-                    aria-label={t`Xuống`}
-                    disabled={i === sections.length - 1}
-                    onClick={() =>
-                      setSections((prev) => {
-                        const a = [...prev];
-                        [a[i + 1], a[i]] = [a[i], a[i + 1]];
-                        return a;
-                      })
-                    }
-                    className="px-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
-                  >
-                    ▼
-                  </button>
-                  <button
-                    type="button"
-                    data-edit-only
-                    aria-label={t`Xoá đoạn`}
-                    onClick={() =>
-                      setSections((prev) => prev.filter((_, j) => j !== i))
-                    }
-                    className="px-1.5 text-muted-foreground hover:text-destructive"
-                  >
-                    <IconX className="h-4 w-4" />
-                  </button>
-                </div>
-                <MarkdownField
-                    value={sec.body}
-                    onChange={(v) =>
-                      setSections((prev) =>
-                        prev.map((s, j) => (j === i ? { ...s, body: v } : s)),
-                      )
-                    }
-                    height={320}
-                    placeholder={t`Nội dung đoạn này…`}
-                  />
-              </div>
-            ))}
-            <Button
-              type="button"
-              data-edit-only
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                setSections((prev) => [...prev, { heading: "", body: "" }])
-              }
-            >
-              <IconPlus className="h-4 w-4 mr-1" /> {t`Thêm đoạn`}
-            </Button>
+            <div className="form-tip">
+              <span aria-hidden="true" className="form-tip-icon"><IconHelp /></span>
+              <p className="form-tip-label">{t`Gợi ý — bạn chỉ cần lần lượt trả lời:`}</p>
+              <ul className="list-disc pl-5">
+                {prompts.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+              <p><Trans>Sau khi lưu, bạn có thể <strong>thêm ảnh</strong> và <strong>ghi âm kể chuyện</strong> ở trang chi tiết.</Trans></p>
+            </div>
           </div>
 
           {/* Người liên quan */}
@@ -618,7 +505,7 @@ export default function HeritageForm({
             </FormActions>
           )
         ) : embedded ? null : (
-          <FormActions className="!flex-nowrap [&>*]:flex-1">
+          <FormActions className="!flex-nowrap max-lg:[&>*]:flex-1">
             <Button
               type="button"
               variant="outline"

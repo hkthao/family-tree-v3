@@ -1,5 +1,6 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -16,44 +17,8 @@ import { Button } from "@/components/ui/button";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import { updateClan } from "@/lib/queries/clan-update";
 import { queryKeys } from "@/lib/queries/keys";
-import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
-
-function Check({
-  checked,
-  disabled,
-  onChange,
-  title,
-  hint,
-}: {
-  checked: boolean;
-  disabled?: boolean;
-  onChange: (v: boolean) => void;
-  title: string;
-  hint: string;
-}) {
-  return (
-    <label
-      className={cn(
-        "flex items-start gap-3 py-2.5",
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-      )}
-    >
-      <CheckControl
-        type="checkbox"
-        checked={checked}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5"
-      />
-      <span className="min-w-0">
-        <span className="block font-medium">{title}</span>
-        <span className="block text-sm text-muted-foreground">{hint}</span>
-      </span>
-    </label>
-  );
-}
 
 /**
  * MỘT thẻ cho mọi thứ về "người ngoài họ xem được gì" (trước đây rải ở 3 chỗ: Riêng tư / Công khai, "Người xem công khai được xem",
@@ -130,9 +95,8 @@ export function PublicSharingCard({
   return (
     <div id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
       <FoldCard title={t`Trang chia sẻ & người xem công khai`} subtitle={t`Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả.`} bodyClassName="space-y-5 px-4 py-3">
-        <fieldset className="space-y-3">
-          <legend className="mb-2 text-base font-medium">{t`Chế độ hiển thị`}</legend>
-          <div>
+        <FormSection title={t`Chế độ hiển thị`}>
+          <div role="radiogroup" aria-label={t`Chế độ hiển thị`}>
             {(
               [
                 {
@@ -158,19 +122,15 @@ export function PublicSharingCard({
               />
             ))}
           </div>
-        </fieldset>
+        </FormSection>
 
-        <fieldset>
-          <legend className="mb-1 text-base font-medium">
-            {t`Người ngoài họ được xem`}
-          </legend>
-          <div className="divide-y">
-            <Check
+        <FormSection title={t`Người ngoài họ được xem`}>
+            <CheckRow
               checked={showTree}
               disabled={isPrivate}
-              onChange={setShowTree}
-              title={t`Cây gia phả & Danh bạ`}
-              hint={
+              onChange={(e) => setShowTree(e.target.checked)}
+              label={t`Cây gia phả & Danh bạ`}
+              note={
                 isPrivate
                   ? t`Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn). Cần chọn chế độ Công khai ở trên.`
                   : t`Xem cây gia phả và danh sách thành viên (thông tin nhạy cảm của người sống vẫn được ẩn).`
@@ -179,52 +139,41 @@ export function PublicSharingCard({
             {SHARE_SECTIONS.map((k) => {
               const l = sectionLabel(k);
               return (
-                <Check
+                <CheckRow
                   key={k}
                   checked={picked.has(k)}
-                  onChange={(on) => {
+                  onChange={(e) => {
                     const n = new Set(picked);
-                    if (on) n.add(k);
+                    if (e.target.checked) n.add(k);
                     else n.delete(k);
                     setPicked(n);
                   }}
-                  title={l.title}
-                  hint={l.hint}
+                  label={l.title}
+                  note={l.hint}
                 />
               );
             })}
-          </div>
-        </fieldset>
+        </FormSection>
 
-        <fieldset>
-          <legend className="mb-1 text-base font-medium">
-            {t`Người còn sống & ảnh`}
-          </legend>
-          <div className="divide-y">
-            <Check
+        <FormSection title={t`Người còn sống & ảnh`}>
+            <CheckRow
               checked={showLiving}
-              onChange={setShowLiving}
-              title={t`Cho người ngoài xem thêm thông tin người còn sống`}
-              hint={t`Mặc định người còn sống chỉ hiện tên và đời; ảnh ghép, ảnh trong bài viết và ký ức, vinh danh người còn sống đều ẩn. Bật để hiện các phần đó và ngày sinh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Ảnh và ngày sinh của người dưới 16 tuổi hoặc chưa ghi năm sinh trong gia phả không bao giờ hiện trên cây. Chỉ bật khi cả họ đã đồng ý.`}
+              onChange={(e) => setShowLiving(e.target.checked)}
+              label={t`Cho người ngoài xem thêm thông tin người còn sống`}
+              note={t`Mặc định người còn sống chỉ hiện tên và đời; ảnh ghép, ảnh trong bài viết và ký ức, vinh danh người còn sống đều ẩn. Bật để hiện các phần đó và ngày sinh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Ảnh và ngày sinh của người dưới 16 tuổi hoặc chưa ghi năm sinh trong gia phả không bao giờ hiện trên cây. Chỉ bật khi cả họ đã đồng ý.`}
             />
-            <Check
+            <CheckRow
               checked={hidePhotos}
-              onChange={setHidePhotos}
-              title={t`Ẩn ảnh thật khi xem qua link công khai`}
-              hint={t`Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật.`}
+              onChange={(e) => setHidePhotos(e.target.checked)}
+              label={t`Ẩn ảnh thật khi xem qua link công khai`}
+              note={t`Người vào bằng link chỉ thấy ảnh đại diện mặc định (nam/nữ). Thành viên đăng nhập vẫn thấy ảnh thật.`}
             />
-          </div>
-        </fieldset>
+        </FormSection>
         {widens && (
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border p-3">
-            <CheckControl
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>{t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`}</span>
-          </label>
+          <FormSection>
+            <CheckRow checked={consent} onChange={(e) => setConsent(e.target.checked)}
+              label={t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`} />
+          </FormSection>
         )}
       <div className="flex justify-end border-t pt-3">
         <Button disabled={m.isPending || needsConsent} onClick={() => m.mutate()}>

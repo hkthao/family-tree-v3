@@ -259,6 +259,26 @@ export function ClanDisplayFields({
   const id = useId();
   const depthId = `${id}-tree-default-depth`;
   const isPrivate = value.visibility === "private";
+  // Trang Cài đặt: chỉ trả các hàng, nhóm form do nơi gọi dựng (chung một nhóm với "Viền avatar").
+  if (part === "internal" && !grouped)
+    return (
+      <>
+        {DISPLAY_OPTIONS.filter((o) => o.key !== "share_show_living" && o.key !== "hide_photos_in_share").map((o) => (
+          <ChoiceRow key={o.key} disabled={disabled} checked={value[o.key]} onChange={(e) => set({ [o.key]: e.target.checked })} label={o.label} note={o.desc} />
+        ))}
+        <RichSelect
+          variant="row"
+          id={depthId}
+          label={t`Số đời hiển thị mặc định trên Cây gia phả`}
+          ariaLabel={t`Số đời hiển thị mặc định trên Cây gia phả`}
+          icon={<IconTree />}
+          value={String(value.tree_default_depth)}
+          onChange={(next) => set({ tree_default_depth: Number(next) })}
+          options={[3, 4, 5, 8, 0].map((d) => ({ value: String(d), label: d === 0 ? t`Tất cả các đời` : t`${d} đời quanh người làm tâm` }))}
+        />
+        <p id={`${depthId}-note`} className="field-row-hint">{t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô "Số đời" trên cây.`}</p>
+      </>
+    );
   return (
     <div className={grouped ? "clan-display-fields" : "space-y-5"}>
       {part !== "rest" && part !== "internal" && (

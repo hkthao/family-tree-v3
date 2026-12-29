@@ -1,7 +1,8 @@
+/// <reference types="@testing-library/jest-dom" />
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { it } from "vitest";
+import { expect, it } from "vitest";
 
 import { SideDayCard } from "@/components/calendar/DayCard";
 

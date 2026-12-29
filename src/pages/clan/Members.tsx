@@ -25,8 +25,7 @@ import {
   IconShield,
   IconTag,
   IconUser,
-  IconUserPlus,
-} from "@/components/icons";
+  IconUserPlus, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
@@ -56,9 +55,9 @@ import {
   type ClanRole,
 } from "@/lib/queries/members";
 
+import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
-import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { CheckRow } from "@/components/form/CheckRow";
 import { RichSelect } from "@/components/ui/rich-select";
 import { t } from "@lingui/core/macro";
@@ -161,6 +160,20 @@ export default function Members() {
     return <Navigate to={`/clans/${clanId}/people`} replace />;
   }
 
+  const inviteMethodRow = (
+    <SelectRow
+      id="invite-method"
+      label={t`Cách mời`}
+      aria-label={t`Cách mời`}
+      icon={<IconLink />}
+      value={inviteTab}
+      onChange={(e) => setInviteTab(e.target.value as "link" | "email")}
+    >
+      <option value="link">{t`Bằng link`}</option>
+      <option value="email">{t`Bằng email`}</option>
+    </SelectRow>
+  );
+
   return (
     <div className="space-y-3">
       <div className="flex min-h-11 items-center justify-between gap-3">
@@ -177,22 +190,11 @@ export default function Members() {
         size="lg"
       >
         <div className="flex flex-1 flex-col space-y-4">
-          <SelectRow
-            id="invite-method"
-            label={t`Cách mời`}
-            aria-label={t`Cách mời`}
-            icon={<IconLink />}
-            value={inviteTab}
-            onChange={(e) => setInviteTab(e.target.value as "link" | "email")}
-          >
-            <option value="link">{t`Bằng link`}</option>
-            <option value="email">{t`Bằng email`}</option>
-          </SelectRow>
           {inviteTab === "link" ? (
-            <InviteLinkCard clanId={clanId} clanName={clan.name} bare />
+            <InviteLinkCard clanId={clanId} clanName={clan.name} lead={inviteMethodRow} onCancel={() => setInvite("")} />
           ) : (
             <form
-              className="space-y-4"
+              className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (inviteEmail.trim()) {
@@ -201,43 +203,30 @@ export default function Members() {
                 }
               }}
             >
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  {t`Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động.`}
-                </p>
-                <div>
-                  <TextField
-                    id="invite_email"
-                    label={t`Email`}
-                    icon={<IconMail />}
-                    type="email"
-                    required
-                    value={inviteEmail}
-                    onChange={(e) => setInviteEmail(e.target.value)}
-                    placeholder="vd: anh@example.com"
-                  />
-                </div>
-
-                <SegmentedRadio
-                  name="invite-role"
-                  label={t`Vai trò`}
-                  value={inviteRole}
-                  onChange={setInviteRole}
-                  options={(["viewer", "editor", "admin"] as ClanRole[]).map((r) => [r, ROLE_LABEL[r]] as const)}
-                  showLabel
+              <FormSection>
+                {inviteMethodRow}
+                <p className="field-row-hint">{t`Người được mời cần có sẵn tài khoản (đã đăng ký bằng email tương ứng). Chưa có cơ chế gửi mail mời tự động.`}</p>
+                <TextField
+                  id="invite_email"
+                  label={t`Email`}
+                  icon={<IconMail />}
+                  type="email"
+                  required
+                  value={inviteEmail}
+                  onChange={(e) => setInviteEmail(e.target.value)}
+                  placeholder="vd: anh@example.com"
                 />
-
-                {inviteMessage && (
-                  <Alert
-                    variant={
-                      inviteMessage.kind === "error" ? "destructive" : "default"
-                    }
-                  >
-                    <AlertDescription>{inviteMessage.text}</AlertDescription>
-                  </Alert>
-                )}
-              </div>
+                <SelectRow id="invite-role" label={t`Vai trò`} icon={<IconShield />} value={inviteRole} onChange={(e) => setInviteRole(e.target.value as ClanRole)}>
+                  {(["viewer", "editor", "admin"] as ClanRole[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                </SelectRow>
+              </FormSection>
+              {inviteMessage && (
+                <Alert variant={inviteMessage.kind === "error" ? "destructive" : "default"}>
+                  <AlertDescription>{inviteMessage.text}</AlertDescription>
+                </Alert>
+              )}
               <FormActions>
+                <Button type="button" variant="outline" onClick={() => setInvite("")}><IconX />{t`Huỷ`}</Button>
                 <Button
                   type="submit"
                   disabled={inviteMutation.isPending || !inviteEmail.trim()}
@@ -328,6 +317,7 @@ export default function Members() {
               key={m.user_id}
               member={m}
               isSelf={m.user_id === userId}
+              inviterName={members?.find((x) => x.user_id === m.invited_by && x.user_id !== m.user_id)?.display_name ?? undefined}
               onOpen={() => setPanel({ mode: "view", member: m })}
             />
           ))}
@@ -407,10 +397,12 @@ const ROLE_STYLE: Record<
 function MemberRow({
   member: m,
   isSelf,
+  inviterName,
   onOpen,
 }: {
   member: ClanMember;
   isSelf: boolean;
+  inviterName?: string;
   onOpen: () => void;
 }) {
   const role = ROLE_STYLE[m.role];
@@ -420,21 +412,24 @@ function MemberRow({
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
+        className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-soft"
       >
+        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><IconUser className="size-[22px]" /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">
             {m.display_name ?? t`(chưa đặt tên)`}
           </p>
           <p className="text-xs text-muted-foreground/80">
-            Tham gia {new Date(m.created_at).toLocaleDateString("vi-VN")}
+            {t`Tham gia`} {new Date(m.created_at).toLocaleDateString("vi-VN")}
+            {inviterName && <> · {t`Mời bởi ${inviterName}`}</>}
           </p>
           {m.self_person_id && (
             <p className="mt-0.5 truncate text-sm text-muted-foreground">
               {t`Gia phả:`} {m.self_person_full_name ?? t`(người đã xoá)`}
             </p>
           )}
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
+          </div>
+        <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-1.5">
             {isSelf && (
               <Chip tone="neutral" icon={<IconUser />}>
                 {t`Bạn`}
@@ -451,7 +446,6 @@ function MemberRow({
             <Chip tone={role.tone} icon={<RoleIcon />}>
               {ROLE_LABEL[m.role]}
             </Chip>
-          </div>
         </div>
       </button>
     </li>
@@ -539,7 +533,7 @@ function MemberForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
+        <FormSection>
           <TextField
             id="mem-name"
             label={t`Tên hiển thị`}
@@ -548,14 +542,8 @@ function MemberForm({
             value={name}
             maxLength={100}
             onChange={(e) => setName(e.target.value)}
+            note={readOnly ? undefined : t`Đổi tên ở đây sẽ đổi luôn tên tài khoản, áp dụng cho mọi dòng họ mà người này tham gia.`}
           />
-          {!readOnly && (
-            <p className="text-xs text-muted-foreground">
-              {t`Tên này là tên tài khoản của người ấy, hiện ở mọi dòng họ họ tham gia.`}
-            </p>
-          )}
-        </div>
-        <div className="space-y-1.5">
           <TextField
             id="mem-joined"
             label={t`Ngày tham gia`}
@@ -563,29 +551,23 @@ function MemberForm({
             value={new Date(m.created_at).toLocaleDateString("vi-VN")}
             readOnly
           />
-        </div>
-        <div className="space-y-1.5">
           <SelectRow
             id="mem-role"
             label={t`Vai trò`}
             icon={<IconShield />}
             value={role}
             disabled={isSelf}
+            note={isSelf ? t`Không tự đổi vai trò của chính mình.` : undefined}
             onChange={(e) => setRole(e.target.value as ClanRole)}
           >
             <option value="viewer">{t`Xem`}</option>
             <option value="editor">{t`Biên tập`}</option>
             <option value="admin">{t`Quản trị`}</option>
           </SelectRow>
-          {isSelf && (
-            <p className="text-xs text-muted-foreground">{t`Không tự đổi vai trò của chính mình.`}</p>
-          )}
-        </div>
         {/* Tự xưng: hiện khi thành viên đã chọn mình trong cây. Admin xác nhận để huy hiệu
             "admin đã xác nhận" ở trang phả hệ có ý nghĩa. */}
         {(m.self_person_id || !readOnly) && (
           <>
-            <div className="space-y-1.5">
               {readOnly ? (
                 <TextField
                   id="mem-self"
@@ -611,12 +593,11 @@ function MemberForm({
               {selfId && (
                 <Link
                   to={`/clans/${clanId}/people/${selfId}`}
-                  className="inline-block text-sm text-primary hover:underline"
+                  className="field-row-link"
                 >
                   {t`Mở trang người này →`}
                 </Link>
               )}
-            </div>
             {selfId && (
               <CheckRow
                 checked={verified}
@@ -627,6 +608,7 @@ function MemberForm({
             )}
           </>
         )}
+        </FormSection>
       </ReadOnlyFieldset>
 
       <ViewEditActions

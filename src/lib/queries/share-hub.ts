@@ -9,7 +9,7 @@ import {
 /** Tải dữ liệu Trung tâm chia sẻ (chỉ admin gọi được phần share_links — RLS `share_links_admin_all`). */
 
 const LINK_COLS =
-  "id, token, scope, root_person_id, root_resting_place_id, root_heritage_item_id, recipient_label, expires_at, is_revoked, created_at";
+  "id, token, scope, root_person_id, root_resting_place_id, root_heritage_item_id, recipient_label, expires_at, is_revoked, created_at, contrib_paused_at";
 const CARD_COLS =
   "id, token, title, subtitle, expires_at, created_at, view_count";
 const LIMIT = 500;

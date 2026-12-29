@@ -548,7 +548,7 @@ export default function RestingPlaceForm({
             </FormActions>
           )
         ) : embedded ? null : (
-          <FormActions className="!flex-nowrap [&>*]:flex-1">
+          <FormActions className="!flex-nowrap max-lg:[&>*]:flex-1">
             <Button
               type="button"
               variant="outline"

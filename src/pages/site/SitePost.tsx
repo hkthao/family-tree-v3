@@ -127,7 +127,7 @@ export default function SitePost() {
 
         {headings.length > 1 && <nav aria-label={t`Mục lục bài viết`} className="my-6 rounded-2xl border bg-card p-4 sm:p-5">
           <h2 className="mb-2 font-semibold">{t`Mục lục`}</h2>
-          <ol className="grid gap-1.5 text-sm sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
             {headings.map((h, i) => <li key={`${h.id}-${i}`} className={cn("min-w-0", h.depth === 3 && "pl-4")}><a href={`#${h.id}`} className="block min-h-9 break-words py-1 text-primary hover:underline">{h.label}</a></li>)}
           </ol>
         </nav>}

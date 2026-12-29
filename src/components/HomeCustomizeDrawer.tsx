@@ -95,6 +95,7 @@ export function HomeCustomizeDrawer({
       title={t`Tuỳ chỉnh trang chủ`}
       onReset={reset}
       presentation="drawer"
+      className="overview-drawer"
     >
       <CollapsibleCard
         title={t`Hiển thị trên trang chủ`}

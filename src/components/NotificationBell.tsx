@@ -282,7 +282,6 @@ export function NotificationBell() {
         bare
         guard={false}
         desktopCloseOnly
-        className="lg:w-[576px]"
         headerAction={
           <Button
             type="button"

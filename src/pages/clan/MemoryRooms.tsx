@@ -400,42 +400,34 @@ function RoomForm({
           <TextAreaField id="room-desc" label={t`Mô tả`} icon={<IconList />}>
             <textarea id="room-desc" rows={2} placeholder={t`Mô tả (tuỳ chọn)`} value={description} onChange={(e) => setDescription(e.target.value)} />
           </TextAreaField>
-        </FormSection>
-        <FormSection>
-          <div className="flex items-center gap-3 px-4 pt-3 pb-1"><IconSparkles className="size-5 text-primary" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{t`Tông phòng`} <span className="text-muted-foreground">· {themeName(theme)}</span></span></div>
-          <div role="group" aria-label={t`Tông phòng`} className="flex justify-around px-3 pb-3">
-            {GALLERY_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={theme === p.id}
-                onClick={() => setTheme(p.id)}
-                aria-label={p.name}
-                className={`size-11 shrink-0 rounded-full border-2 transition ${
-                  theme === p.id
-                    ? "border-primary ring-2 ring-primary/20"
-                    : "border-background shadow-sm hover:border-primary/60"
-                }`}
-                title={p.name}
-              >
-                <span className="sr-only">{p.name}</span><span className="mx-auto block size-8 rounded-full" style={{ background: p.pal.wall }} />
-              </button>
-            ))}
-          </div>
+          <div className="room-tone">
+            <span aria-hidden="true" className="room-tone-icon"><IconSparkles /></span>
+            <p className="text-sm">{t`Tông phòng`}</p>
+            <div role="group" aria-label={t`Tông phòng`} className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {GALLERY_PRESETS.map((p) => (
+                <button key={p.id} type="button" aria-pressed={theme === p.id} onClick={() => setTheme(p.id)} className="room-tone-tile">
+                  {/* Căn phòng thu nhỏ: tường, sàn và một khung ảnh đúng màu của tông đó. */}
+                  <span aria-hidden="true" className="room-tone-scene" style={{ background: p.pal.wall }}>
+                    <span className="room-tone-floor" style={{ background: p.pal.floor }} />
+                    <span className="room-tone-frame" style={{ background: p.pal.placeholder, borderColor: p.pal.frame }} />
+                  </span>
+                  <span className="room-tone-name">{p.name}</span>
+                  {theme === p.id && <span aria-hidden="true" className="room-tone-check"><IconCheck /></span>}
+                </button>
+              ))}
+            </div>
           {theme.trim().startsWith("{") && (
-            <p className="text-xs text-muted-foreground">
+            <p className="mt-2 text-xs text-muted-foreground">
               {t`Phòng đang dùng bảng màu tuỳ chỉnh (đổi ngay trong phòng). Chọn một tông ở đây sẽ thay thế.`}
             </p>
           )}
+          </div>
           <TextField id="room-cover" label={t`Dán URL ảnh đại diện`} icon={<IconLink />} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder={t`Chạm để nhập`} />
           {coverUrl.trim() && (
             <img src={coverUrl.trim()} alt="" className="mx-4 mb-3 h-24 w-32 rounded-xl border object-cover" />
           )}
+          {!room && <CheckRow label={t`Nạp sẵn ảnh thành viên`} note={t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />}
         </FormSection>
-
-        {!room && (
-          <FormSection><CheckRow label={t`Nạp sẵn ảnh thành viên`} note={t`Lấy ảnh từ danh sách thành viên (chỉ người có ảnh).`} checked={seed} onChange={(e) => setSeed(e.target.checked)} /></FormSection>
-        )}
       </div>}
 
       {err && <p className="text-sm text-destructive">{err}</p>}

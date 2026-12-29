@@ -75,7 +75,7 @@ it("menu Đại gia phả hiển thị link Xem lại hướng dẫn", () => {
   vi.mocked(useNavSections).mockReturnValue({
     profile: admin,
     sections,
-    drawerSections: toDrawerSections(sections),
+    drawerSections: toDrawerSections(sections, undefined),
     clanId: undefined,
     clan: undefined,
   });

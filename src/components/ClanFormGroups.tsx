@@ -1,3 +1,4 @@
+import { FormSection } from "@/components/form/FormSection";
 import type { Dispatch, SetStateAction } from "react";
 
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
@@ -152,6 +153,20 @@ export function ClanDisplayGroup({
       allowOverflow
       footer={footer}
     >
+      {internalOnly && !grouped ? (
+        <FormSection>
+          <AvatarFramePicker
+            variant="row"
+            value={value.avatar_frame}
+            onChange={(f) => onChange({ ...value, avatar_frame: f })}
+            gender="M"
+            label={t`Viền avatar cả dòng họ`}
+            hint={t`Áp cho avatar của mọi thành viên trong họ.`}
+          />
+          <ClanDisplayFields value={value} onChange={onChange} part="internal" />
+        </FormSection>
+      ) : (
+        <>
       <div className={grouped ? "clan-avatar-field" : undefined}>
         <AvatarFramePicker
           value={value.avatar_frame}
@@ -167,6 +182,8 @@ export function ClanDisplayGroup({
         grouped={grouped}
         part={internalOnly ? "internal" : withVisibility ? "all" : "rest"}
       />
+        </>
+      )}
       {children}
     </FormGroup>
   );

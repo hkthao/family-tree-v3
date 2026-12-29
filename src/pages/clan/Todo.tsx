@@ -10,7 +10,8 @@ import { EmptyState } from "@/components/EmptyState";
 import { DividedList } from "@/components/DividedList";
 import { QuickAddSheet } from "@/components/QuickAddSheet";
 import { QuickDateFixSheet } from "@/components/QuickDateFixSheet";
-import { IconCheck, IconMore, IconX } from "@/components/icons";
+import { IconArrowRight, IconCheck, IconX } from "@/components/icons";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Pagination } from "@/components/Pagination";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { useToast } from "@/components/Toast";
@@ -388,7 +389,7 @@ export default function Todo() {
       )}
 
       {rows && rows.length > 0 && (
-        <DividedList as="ul" inset={canEdit ? "icon" : "text"} className={canEdit ? "border [&>*+*]:before:left-[88px]" : "border"}>
+        <DividedList as="ul" className={canEdit ? "border [&>*+*]:before:left-[104px]" : "border [&>*+*]:before:left-[60px]"}>
           {rows.map((row) => (
             <li
               key={row.person_id}
@@ -446,35 +447,18 @@ export default function Todo() {
                     ))}
                   </div>
                 </div>
-                <span aria-hidden="true" className="hidden text-muted-foreground text-sm shrink-0 sm:inline">
-                  →
-                </span>
               </button>
-              {canEdit && (
-                <details className="group relative mr-1 shrink-0">
-                  <summary
-                    className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md text-muted-foreground hover:bg-background hover:text-foreground [&::-webkit-details-marker]:hidden"
-                    aria-label={t`Thao tác với ${row.full_name}`}
-                    title={t`Thao tác`}
-                  >
-                    <IconMore className="h-5 w-5" />
-                  </summary>
-                  <div className="absolute right-0 top-full z-20 mt-1 min-w-44 rounded-xl border bg-card p-1 shadow-lg">
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.currentTarget.closest("details")?.removeAttribute("open");
-                        excludeMutation.mutate(row.person_id);
-                      }}
-                      disabled={excludeMutation.isPending}
-                      className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm hover:bg-soft disabled:opacity-50"
-                    >
-                      <IconX className="h-4 w-4" />
-                      {t`Bỏ qua`}
-                    </button>
-                  </div>
-                </details>
-              )}
+              <span className="mr-1">
+                <RowMenu
+                  label={t`Thao tác với ${row.full_name}`}
+                  actions={[
+                    { label: t`Mở để bổ sung`, icon: <IconArrowRight />, onSelect: () => openItem(row) },
+                    ...(canEdit
+                      ? [{ label: t`Bỏ qua`, icon: <IconX />, disabled: excludeMutation.isPending, onSelect: () => excludeMutation.mutate(row.person_id) }]
+                      : []),
+                  ]}
+                />
+              </span>
             </li>
           ))}
         </DividedList>

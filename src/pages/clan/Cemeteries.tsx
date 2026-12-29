@@ -255,7 +255,10 @@ export default function Cemeteries() {
               closePanel();
               invalidate();
             }}
-            onFormStateChange={(state) => setFormState({ key: formKey, ...state })}
+            onFormStateChange={(state) =>
+              // Không đổi thì giữ nguyên, nếu không sẽ lặp vô hạn (form báo lại sau mỗi lần vẽ).
+              setFormState((prev) => (prev.key === formKey && prev.saving === state.saving && prev.valid === state.valid ? prev : { key: formKey, ...state }))
+            }
             onDelete={
               panel.mode === "edit"
                 ? async () => {
@@ -400,7 +403,7 @@ function CemeteryForm({
       )}
 
       {readOnly && <ViewEditActions
-        className="!flex-nowrap [&>*]:flex-1"
+        className="!flex-nowrap max-lg:[&>*]:flex-1"
         readOnly={readOnly}
         canEdit={canEdit}
         onEdit={onEdit}

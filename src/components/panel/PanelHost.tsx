@@ -84,8 +84,12 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
   const formState = savedFormState.key === formKey
     ? savedFormState
     : { key: formKey, saving: false, valid: false };
+  // Form nhúng báo lại sau mỗi lần vẽ: không đổi thì giữ nguyên state, nếu không sẽ lặp vô hạn và điều hướng
+  // (Huỷ, đóng ngăn) đổi được URL nhưng không bao giờ được vẽ ra.
   const updateFormState = (state: { saving: boolean; valid: boolean }) =>
-    setSavedFormState({ key: formKey, ...state });
+    setSavedFormState((prev) =>
+      prev.key === formKey && prev.saving === state.saving && prev.valid === state.valid ? prev : { key: formKey, ...state },
+    );
   const directHeritageId = /\/heritage\/[^/]+$/.test(location.pathname) ? routeParams.itemId : undefined;
   const directGraveId = /\/graves\/[^/]+$/.test(location.pathname) ? routeParams.graveId : undefined;
   const closeDirectDetail = () => navigate(

@@ -291,12 +291,11 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
   transform: rotate(90deg);
 }
 
-[data-filter-presentation="drawer"] {
+.overview-drawer {
   & > [aria-hidden] { background: rgb(0 0 0 / .4); }
   & > [role="dialog"] {
     top: max(8px, env(safe-area-inset-top));
     bottom: max(8px, env(safe-area-inset-bottom));
-    inset-inline: 16px;
     max-height: none;
     border: 0;
     border-radius: 28px;
@@ -316,18 +315,12 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
   }
   & footer > .ui-button { min-height: 44px; white-space: nowrap; }
 }
-@media (min-width: 1024px) {
-  [data-filter-presentation="drawer"] > [role="dialog"] {
-    inset-inline: auto 10px;
-    width: 388px;
-  }
-}
 @media (hover: hover) {
-  [data-filter-presentation="drawer"] .overview-choice:has(input:enabled):hover {
+  .overview-drawer .overview-choice:has(input:enabled):hover {
     background: var(--soft);
   }
 }
-[data-filter-presentation="drawer"] .overview-choice:has(input:focus-visible) {
+.overview-drawer .overview-choice:has(input:focus-visible) {
   background: var(--soft);
 }
 

@@ -2,10 +2,16 @@ import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { ClanOgPanel } from "@/components/ClanOgPanel";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router-dom";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
+import { RowMenu } from "@/components/ui/row-menu";
+import { FormActions } from "@/components/ui/form-actions";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconCheck,
@@ -22,6 +28,10 @@ import {
   IconTree,
   IconUndo,
   IconUser,
+  IconX,
+  IconLink,
+  IconCalendar,
+  IconExternalLink,
 } from "@/components/icons";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { SidePanel } from "@/components/SidePanel";
@@ -33,7 +43,7 @@ import { Input } from "@/components/ui/input";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { makeQrDataUrl } from "@/lib/cards/exportCard";
 import { listHeritageItems } from "@/lib/queries/heritage";
-import { createContributeLink } from "@/lib/queries/community";
+import { createContributeLink, resumeContributeLink } from "@/lib/queries/community";
 import { listRestingPlaces } from "@/lib/queries/restingPlaces";
 import {
   endCardNow,
@@ -357,6 +367,7 @@ export default function ShareHub({
                       {i.title}
                     </span>
                     <span className="block truncate text-sm text-muted-foreground">
+                      {i.paused && !i.revoked ? <span className="text-amber-700 dark:text-amber-400">{t`Tạm dừng — nhận quá nhiều`} · </span> : null}
                       {i.subtitle}
                     </span>
                   </span>
@@ -373,26 +384,15 @@ export default function ShareHub({
                 >
                   {i.views ?? "—"}
                 </span>
-                <span className="ml-auto flex gap-1.5">
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    aria-label={t`Sao chép liên kết`}
-                    title={t`Sao chép liên kết`}
-                    onClick={() => void copy(i)}
-                  >
-                    <IconCopy className="h-4 w-4" />
-                  </Button>
-                  <OpenLinkButton url={hubItemUrl(origin, i)} />
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    aria-label={t`Mở chi tiết và mã QR`}
-                    title={t`Mã QR`}
-                    onClick={() => setOpenKey(i.key)}
-                  >
-                    <IconQrCode className="h-4 w-4" />
-                  </Button>
+                <span className="ml-auto">
+                  <RowMenu
+                    label={t`Thao tác với ${i.title}`}
+                    actions={[
+                      { label: t`Sao chép liên kết`, icon: <IconCopy />, onSelect: () => void copy(i) },
+                      { label: t`Mở trong tab mới`, icon: <IconExternalLink />, href: hubItemUrl(origin, i) },
+                      { label: t`Chi tiết và mã QR`, icon: <IconQrCode />, onSelect: () => setOpenKey(i.key) },
+                    ]}
+                  />
                 </span>
               </li>
             );
@@ -432,6 +432,7 @@ export default function ShareHub({
         {creating && (
           <CreateForm
             clanId={clan.id}
+            onCancel={() => setCreating(false)}
             onDone={(key) => {
               setCreating(false);
               void refresh().then(() => key && setOpenKey(key));
@@ -522,8 +523,27 @@ function Detail({
       }),
   });
 
+  const resume = useMutation({
+    mutationFn: () => resumeContributeLink(item.id),
+    onSuccess: () => {
+      onChanged();
+      toast.success(t`Đã mở lại link`);
+    },
+    onError: (e) =>
+      toast.error(t`Không mở lại được`, { description: (e as Error).message }),
+  });
+
   return (
     <div className="space-y-4">
+      {item.paused && !item.revoked && st !== "expired" && (
+        <div className="space-y-2 rounded-lg border border-amber-600 px-3 py-2.5 text-sm">
+          <p>{t`Link tự tạm dừng vì nhận quá nhiều trong 24 giờ. Xem đóng góp chờ duyệt trước khi mở lại.`}</p>
+          <Button size="sm" variant="outline" className="px-3 text-sm" disabled={resume.isPending} onClick={() => resume.mutate()}>
+            <IconCheck className="mr-1.5 h-4 w-4" />
+            {t`Mở lại nhận đóng góp`}
+          </Button>
+        </div>
+      )}
       <div className="flex items-center gap-4">
         <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-xl bg-white p-2">
           {qr ? (
@@ -680,9 +700,11 @@ const CREATE_KINDS: Exclude<HubKind, "card">[] = [
 function CreateForm({
   clanId,
   onDone,
+  onCancel,
 }: {
   clanId: string;
   onDone: (key: string | null) => void;
+  onCancel: () => void;
 }) {
   const toast = useToast();
   const [kind, setKind] = useState<Exclude<HubKind, "card">>("tree");
@@ -758,128 +780,43 @@ function CreateForm({
 
   const ttlOptions =
     kind === "contribute" ? TTLS.filter((x) => x.d <= 90) : TTLS;
+  const targetLabel = kind === "person" ? t`Người` : kind === "grave" ? t`Mộ phần` : t`Di sản`;
   return (
-    <div className="space-y-4">
-      <Field label={t`Loại liên kết`}>
-        <div className="flex flex-wrap gap-2">
-          {CREATE_KINDS.map((k) => (
-            <Button
-              key={k}
-              size="sm"
-              variant={kind === k ? "default" : "outline"}
-              className="px-3 text-sm"
-              aria-pressed={kind === k}
-              onClick={() => pick(k)}
-            >
-              <KindIcon kind={k} className="mr-1.5 h-4 w-4" />
-              {KIND_LABEL(k)}
-            </Button>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground">{scopeNote(kind)}</p>
-      </Field>
+    <div className="space-y-3">
+      <FormSection>
+        <FilterableSelect id="share-kind" variant="row" withinDialog required icon={<IconLink />}
+          label={t`Loại liên kết`} filterLabel={t`Loại liên kết`} emptyLabel={t`Chọn loại`}
+          value={kind} onChange={(v) => { if (v) pick(v as typeof kind); }}
+          options={CREATE_KINDS.map((k) => ({ value: k, label: KIND_LABEL(k) }))} />
+        <p className="field-row-hint">{scopeNote(kind)}</p>
+        {needTarget && (
+          <FilterableSelect id="share-target" variant="row" withinDialog required icon={<IconSearch />}
+            label={targetLabel} filterLabel={targetLabel} emptyLabel={t`Chọn`} filterPlaceholder={t`Gõ để tìm…`}
+            value={target?.id ?? ""} onQueryChange={setSearch}
+            // Giữ mục đã chọn trong danh sách, không thì ô hiện trống khi từ khoá đổi.
+            options={[...(target && !options.data?.some((o) => o.id === target.id) ? [target] : []), ...(options.data ?? [])].map((o) => ({ value: o.id, label: o.label }))}
+            onChange={(id) => setTarget(options.data?.find((o) => o.id === id) ?? null)} />
+        )}
+        {kind === "contribute" && (
+          <TextField id="share-recipient" label={t`Gửi cho ai (ghi chú riêng của bạn)`} icon={<IconUser />}
+            value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t`Ví dụ: Cô Ba`} maxLength={60} />
+        )}
+        <SelectRow id="share-ttl" label={t`Thời hạn`} icon={<IconCalendar />} value={String(ttl)} onChange={(e) => setTtl(Number(e.target.value))}>
+          {ttlOptions.map((x) => <option key={x.d} value={x.d}>{x.label()}</option>)}
+        </SelectRow>
+        <p className="field-row-hint">{t`QR in ra nên để dài; link gửi tạm thì chọn ngắn.`}</p>
+      </FormSection>
 
-      {needTarget && (
-        <Field
-          label={
-            kind === "person"
-              ? t`Người`
-              : kind === "grave"
-                ? t`Mộ phần`
-                : t`Di sản`
-          }
-        >
-          {target ? (
-            <div className="flex items-center justify-between gap-2 rounded-md border bg-card px-3 py-2">
-              <span className="min-w-0 truncate font-medium">
-                {target.label}
-              </span>
-              <Button
-                size="sm"
-                variant="outline"
-                className="px-3 text-sm"
-                onClick={() => setTarget(null)}
-              >{t`Đổi`}</Button>
-            </div>
-          ) : (
-            <>
-              <Input
-                icon={<IconSearch />}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={t`Gõ để tìm…`}
-                aria-label={t`Tìm đích`}
-              />
-              <ul className="max-h-48 divide-y overflow-y-auto rounded-md border">
-                {(options.data ?? []).map((o) => (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      className="min-h-11 w-full px-3 text-left text-sm hover:bg-soft"
-                      onClick={() => setTarget(o)}
-                    >
-                      {o.label}
-                    </button>
-                  </li>
-                ))}
-                {options.data?.length === 0 && (
-                  <li className="px-3 py-3 text-sm text-muted-foreground">{t`Không tìm thấy.`}</li>
-                )}
-              </ul>
-            </>
-          )}
-        </Field>
-      )}
-
-      {kind === "contribute" && (
-        <Field label={t`Gửi cho ai (ghi chú riêng của bạn)`}>
-          <Input
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            placeholder={t`Ví dụ: Cô Ba`}
-            maxLength={60}
-          />
-        </Field>
-      )}
-
-      <Field label={t`Thời hạn`}>
-        <div className="flex flex-wrap gap-2">
-          {ttlOptions.map((x) => (
-            <Button
-              key={x.d}
-              size="sm"
-              variant={ttl === x.d ? "default" : "outline"}
-              className="px-3 text-sm"
-              aria-pressed={ttl === x.d}
-              onClick={() => setTtl(x.d)}
-            >
-              {x.label()}
-            </Button>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground">{t`QR in ra nên để dài; link gửi tạm thì chọn ngắn.`}</p>
-      </Field>
-
-      <div className="flex justify-end gap-2 border-t pt-3">
+      <FormActions>
+        <Button type="button" variant="outline" onClick={onCancel}><IconX />{t`Huỷ`}</Button>
         <Button
-          size="sm"
-          className="px-3 text-sm"
           disabled={create.isPending || (needTarget && !target)}
           onClick={() => create.mutate()}
         >
           <IconCheck className="mr-1.5 h-4 w-4" />
           {create.isPending ? t`Đang tạo…` : t`Tạo liên kết`}
         </Button>
-      </div>
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="space-y-1.5">
-      <div className="text-sm font-semibold">{label}</div>
-      {children}
+      </FormActions>
     </div>
   );
 }

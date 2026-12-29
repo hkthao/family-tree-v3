@@ -28,3 +28,9 @@
 .text-area-field .field-row-control textarea { width: 100%; resize: none; field-sizing: content; }
 .text-area-field .clan-field-note { padding-bottom: 6px; }
 .md-field-hint > div { font-style: normal; margin-block: 4px; }
+
+/* Trong nhóm form: ghi chú thẳng cột chữ và chừa đáy, không dính mép thẻ. */
+.field-group .md-field-note, .merged-card .md-field-note { padding: 6px 16px 14px 46px; font-size: 13px; font-style: italic; }
+.field-group .md-field-count, .merged-card .md-field-count { padding-bottom: 12px; }
+.field-group--app > .md-field:first-child .md-field-card { padding-top: 12px; }
+.field-group--app > .md-field:first-child .md-field-icon { top: 12px; }
