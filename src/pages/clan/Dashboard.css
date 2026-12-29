@@ -303,7 +303,6 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
     overflow: hidden;
   }
   & [data-filter-body] {
-    padding-inline: 12px;
     scrollbar-width: none;
   }
   & [data-filter-body]::-webkit-scrollbar { display: none; }
@@ -313,7 +312,6 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
   & .overview-choice .choice-row { background: transparent; }
   & .choice-row-copy { font-weight: 400; overflow-wrap: anywhere; }
   & footer {
-    padding: 10px 16px 15px;
     background: hsl(var(--background));
   }
   & footer > .ui-button { min-height: 44px; white-space: nowrap; }
