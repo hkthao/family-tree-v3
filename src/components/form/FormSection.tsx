@@ -13,7 +13,7 @@ export function FormSection({ title, footer, className, variant = "app", childre
 }) {
   return (
     <section className={className}>
-      {title && <h2 className="field-section-caption px-4 pb-1.5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>}
+      {title && <h2 className="field-section-caption px-4 pb-1.5 font-sans text-sm font-semibold text-muted-foreground">{title}</h2>}
       <div className={variant === "app" ? "field-group field-group--app" : "field-group"}>{children}</div>
       {footer && <p className="field-section-caption px-4 pt-1.5 text-[15px] text-muted-foreground">{footer}</p>}
     </section>

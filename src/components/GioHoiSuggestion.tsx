@@ -2,8 +2,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ActionRow } from "@/components/form/ActionRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { IconCalendar, IconCheck, IconPlus } from "@/components/icons";
 import { hoiAncestors } from "@/lib/genealogy/analysis";
 import { createEvent, type EventRow } from "@/lib/queries/events";
 import type { PersonForTree } from "@/lib/queries/tree";
@@ -79,66 +81,38 @@ export function GioHoiSuggestion({
   const dayOk = Number.isInteger(day) && day >= 1 && day <= 30;
 
   return (
-    <div className="space-y-2 rounded-2xl bg-card p-3">
-      <p className="text-sm font-medium">{t`Giỗ hội và tảo mộ tháng Chạp`}</p>
-      <p className="text-xs text-muted-foreground">
-        {ancestors.length > 0
-          ? t`${ancestors.length} người đã mất từ đời ${ancestors[ancestors.length - 1].generation} trở lên đã quá 4 đời so với thế hệ trẻ nhất còn sống (đời ${maxLivingGeneration}). Theo tập quán nhiều nơi, các cụ này không cúng riêng từng nhà mà cúng chung một ngày ở từ đường (giỗ hội).`
-          : t`Chưa có tổ tiên nào quá 4 đời so với thế hệ trẻ nhất còn sống. Khi có, đây là các cụ thường được cúng chung một ngày ở từ đường (giỗ hội).`}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          className="text-left"
-          type="button"
-          size="sm"
-          variant="outline"
-          disabled={hasHoi || !rootDay || create.isPending}
-          title={rootDay ? undefined : t`Cần nhập ngày giỗ của Thuỷ tổ`}
-          onClick={() =>
-            rootDay &&
-            create.mutate({
-              title: HOI_TITLE,
-              type: "memorial",
-              month: rootDay.month,
-              day: rootDay.day,
-            })
-          }
-        >
-          {hasHoi ? "✓ " : "+ "}
-          {rootDay
-            ? t`Giỗ hội theo ngày giỗ Thuỷ tổ (${rootDay.day}/${rootDay.month} âm lịch)`
-            : t`Giỗ hội (cần ngày giỗ Thuỷ tổ)`}
-        </Button>
-        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5">
-          <Input
-            aria-label={t`Ngày âm lịch của lễ Chạp`}
-            type="number"
-            min={1}
-            max={30}
-            inputMode="numeric"
-            className="w-20"
-            value={chapDay}
-            onChange={(e) => setChapDay(e.target.value)}
-          />
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={hasChap || !dayOk || create.isPending}
-            onClick={() =>
-              create.mutate({
-                title: CHAP_TITLE,
-                type: "tomb_visit",
-                month: 12,
-                day,
-              })
-            }
-          >
-            {hasChap ? "✓ " : "+ "}
-            {t`Tảo mộ tháng Chạp`}
-          </Button>
-        </span>
-      </div>
-    </div>
+    <FormSection
+      title={t`Giỗ hội và tảo mộ tháng Chạp`}
+      footer={ancestors.length > 0
+        ? t`${ancestors.length} người đã mất từ đời ${ancestors[ancestors.length - 1].generation} trở lên đã quá 4 đời so với thế hệ trẻ nhất còn sống (đời ${maxLivingGeneration}). Theo tập quán nhiều nơi, các cụ này không cúng riêng từng nhà mà cúng chung một ngày ở từ đường (giỗ hội).`
+        : t`Chưa có tổ tiên nào quá 4 đời so với thế hệ trẻ nhất còn sống. Khi có, đây là các cụ thường được cúng chung một ngày ở từ đường (giỗ hội).`}
+    >
+      <ActionRow
+        icon={hasHoi ? <IconCheck /> : <IconPlus />}
+        label={rootDay
+          ? t`Giỗ hội theo ngày giỗ Thuỷ tổ (${rootDay.day}/${rootDay.month} âm lịch)`
+          : t`Giỗ hội (cần ngày giỗ Thuỷ tổ)`}
+        note={rootDay ? undefined : t`Cần nhập ngày giỗ của Thuỷ tổ`}
+        disabled={hasHoi || !rootDay || create.isPending}
+        onClick={() => rootDay && create.mutate({ title: HOI_TITLE, type: "memorial", month: rootDay.month, day: rootDay.day })}
+      />
+      <TextField
+        id="gio-hoi-chap-day"
+        label={t`Ngày âm lịch của lễ Chạp`}
+        icon={<IconCalendar />}
+        type="number"
+        min={1}
+        max={30}
+        inputMode="numeric"
+        value={chapDay}
+        onChange={(e) => setChapDay(e.target.value)}
+      />
+      <ActionRow
+        icon={hasChap ? <IconCheck /> : <IconPlus />}
+        label={t`Tảo mộ tháng Chạp`}
+        disabled={hasChap || !dayOk || create.isPending}
+        onClick={() => create.mutate({ title: CHAP_TITLE, type: "tomb_visit", month: 12, day })}
+      />
+    </FormSection>
   );
 }

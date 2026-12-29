@@ -13,6 +13,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import {
+  IconCheck,
   IconCalendar,
   IconGrave,
   IconMoon,
@@ -472,28 +473,19 @@ function LunarFestivalsQuickAdd({
         </Trans>
       }
     >
-      <div className="flex flex-wrap gap-2 p-3">
-        {LUNAR_FESTIVALS.map((f) => {
-          const added = has(f);
-          return (
-            <button
-              key={f.title}
-              type="button"
-              disabled={added || add.isPending}
-              onClick={() => add.mutate(f)}
-              className={`min-h-11 rounded-full border px-3 text-[15px] ${
-                added
-                  ? "opacity-50 cursor-default"
-                  : "bg-card hover:border-primary"
-              }`}
-              title={t`${f.lunar_day}/${f.lunar_month} âm lịch`}
-            >
-              {added ? "✓ " : "+ "}
-              {f.title}
-            </button>
-          );
-        })}
-      </div>
+      {LUNAR_FESTIVALS.map((f) => {
+        const added = has(f);
+        return (
+          <ActionRow
+            key={f.title}
+            icon={added ? <IconCheck /> : <IconPlus />}
+            label={f.title}
+            note={t`${f.lunar_day}/${f.lunar_month} âm lịch`}
+            disabled={added || add.isPending}
+            onClick={() => add.mutate(f)}
+          />
+        );
+      })}
     </FormSection>
   );
 }
