@@ -18,6 +18,7 @@ import {
   IconTree,
 } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
+import { FormSection } from "@/components/form/FormSection";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
@@ -119,12 +120,14 @@ export function PersonViewPanel({
             )}
           </div>
 
-          <PersonFormFields
-            values={valuesOfPerson(person)}
-            onChange={() => {}}
-            anchorName={null}
-            readOnly
-          />
+          <FormSection title={t`Thông tin người`}>
+            <PersonFormFields
+              values={valuesOfPerson(person)}
+              onChange={() => {}}
+              anchorName={null}
+              readOnly
+            />
+          </FormSection>
 
           {person.is_living && (
             <Callout tone="info">

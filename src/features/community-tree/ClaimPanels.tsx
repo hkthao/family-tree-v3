@@ -1,15 +1,16 @@
+import { Callout } from "@/components/ui/callout";
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
 import { IconCheck, IconLock } from "@/components/icons";
+import { IconX } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
 import { TextField } from "@/components/form/TextField";
-import { Label } from "@/components/ui/label";
 
 import { communityErrorText, redeemClaimCode } from "./api";
 
@@ -47,16 +48,12 @@ export function RedeemClaimPanel({
   return (
     <SidePanel open={open} onClose={onClose} title={t`Nhận hồ sơ của bạn`}>
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
-        <Callout tone="info">
-          <Trans>Nếu người thân đã thêm bạn vào cây, họ sẽ gửi cho bạn một mã. Nhập mã
-          để xác nhận đó là bạn: bạn sẽ tự sửa, ẩn hoặc hiện hồ sơ của mình.</Trans>
-        </Callout>
-        <div className="space-y-1.5">
-          <Label htmlFor="ct-claim-code"><Trans>Mã nhận hồ sơ</Trans></Label>
+        <FormSection>
           <TextField
             id="ct-claim-code"
             label={t`Mã nhận hồ sơ`}
             icon={<IconLock className="h-4 w-4" />}
+            note={<Trans>Nếu người thân đã thêm bạn vào cây, họ sẽ gửi mã này để xác nhận đó là bạn. Sau khi nhận hồ sơ, bạn tự sửa, ẩn hoặc hiện được.</Trans>}
             autoFocus
             autoCapitalize="characters"
             maxLength={12}
@@ -64,9 +61,10 @@ export function RedeemClaimPanel({
             value={code}
             onChange={(e) => setCode(e.target.value)}
           />
-        </div>
+        </FormSection>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
+            <IconX />
             <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy || code.trim().length < 6}>

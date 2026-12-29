@@ -8,7 +8,6 @@ import { msg, t } from "@lingui/core/macro";
 import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import type { PersonRole } from "@/lib/personRoles";
 import { IconCalendar, IconMapPin, IconUser } from "@/components/icons";
-import { FormGroup } from "@/components/FormGroup";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 
 import type { CommunityRelation, PersonFormValues } from "./types";
@@ -97,18 +96,12 @@ export function PersonFormFields({
       : values.relation === "mother"
         ? "F"
         : null;
-  const hasExtra = !!(values.place || values.source);
   // "Chưa rõ": chưa biết gì về người này → lưu thành người "Chưa rõ", mọi thông tin khác để trống.
   const unknown = !readOnly && values.name === UNKNOWN_NAME;
 
   return (
-    <ReadOnlyFieldset readOnly={readOnly} className="space-y-4">
-      <FormGroup
-        step={1}
-        title={t`Thông tin chính`}
-        desc={t`Họ tên, quan hệ và năm sinh – mất.`}
-      >
-        <div className="space-y-4">
+    <ReadOnlyFieldset readOnly={readOnly}>
+      <FormSection footer={unknown ? undefined : t`Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”.`}>
           {anchorName && (
             <SelectRow
               id="ct-rel"
@@ -126,6 +119,7 @@ export function PersonFormFields({
 
           {!readOnly && (
             <CheckRow
+              icon={<IconUser className="h-4 w-4" />}
               label={
                 <>
                   <span className="font-medium"><Trans>Chưa rõ</Trans></span>
@@ -154,8 +148,8 @@ export function PersonFormFields({
           )}
 
           {!unknown && (
-            <div className="space-y-1.5">
-                            <TextField
+            <div>
+              <TextField
                 id="ct-name"
                 label={t`Họ và tên`}
                 icon={<IconUser className="h-4 w-4" />}
@@ -200,86 +194,58 @@ export function PersonFormFields({
             )}
 
           {canSetRole && !readOnly && !unknown && (
-            <FormSection>
-              <PersonRoleSelect
-                id="ct-role"
-                role={values.role}
-                onChange={(role) => onChange({ role })}
-              />
-            </FormSection>
+            <PersonRoleSelect
+              id="ct-role"
+              role={values.role}
+              onChange={(role) => onChange({ role })}
+            />
           )}
 
           {!unknown && (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                                <TextField
-                  id="ct-birth"
-                  label={t`Năm sinh`}
-                  icon={<IconCalendar className="h-4 w-4" />}
-                  inputMode="numeric"
-                  placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 1930`}
-                  value={values.birth}
-                  onChange={(e) => onChange({ birth: e.target.value })}
-                />
-              </div>
-              {!values.living && (
-                <div className="space-y-1.5">
-                  <TextField
-                    id="ct-death"
-                    label={t`Năm mất`}
-                    icon={<IconCalendar className="h-4 w-4" />}
-                    inputMode="numeric"
-                    placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 2001`}
-                    value={values.death}
-                    onChange={(e) => onChange({ death: e.target.value })}
-                  />
-                </div>
-              )}
-            </div>
+            <TextField
+              id="ct-birth"
+              label={t`Năm sinh`}
+              icon={<IconCalendar className="h-4 w-4" />}
+              inputMode="numeric"
+              placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 1930`}
+              value={values.birth}
+              onChange={(e) => onChange({ birth: e.target.value })}
+            />
           )}
-        </div>
-      </FormGroup>
-
-      {!unknown && (
-        <FormGroup
-          step={2}
-          title={t`Nơi sinh và nguồn`}
-          desc={t`Có nguồn thì thông tin đáng tin hơn; không có sẽ hiện “chưa kiểm chứng”.`}
-          collapsible
-          defaultOpen={hasExtra}
-        >
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-                            <TextField
-                id="ct-place"
-                label={t`Quê quán / nơi sinh`}
-                icon={<IconMapPin className="h-4 w-4" />}
-                maxLength={160}
-                placeholder={
-                  readOnly ? t`Chạm để nhập` : t`Vd: Làng Đông Ngạc, Hà Nội`
-                }
-                value={values.place}
-                onChange={(e) => onChange({ place: e.target.value })}
-              />
-            </div>
-            <div className="space-y-1.5">
-                            <p className="text-xs text-muted-foreground">
-                <Trans>Gia phả giấy, bia mộ, lời kể của ai…</Trans>
-              </p>
-              <TextField
-                id="ct-source"
-                label={t`Nguồn thông tin`}
-                maxLength={500}
-                placeholder={
-                  readOnly ? t`Chạm để nhập` : t`Vd: Gia phả họ Nguyễn bản 1962`
-                }
-                value={values.source}
-                onChange={(e) => onChange({ source: e.target.value })}
-              />
-            </div>
-          </div>
-        </FormGroup>
-      )}
+          {!unknown && !values.living && (
+            <TextField
+              id="ct-death"
+              label={t`Năm mất`}
+              icon={<IconCalendar className="h-4 w-4" />}
+              inputMode="numeric"
+              placeholder={readOnly ? t`Chạm để nhập` : t`Vd: 2001`}
+              value={values.death}
+              onChange={(e) => onChange({ death: e.target.value })}
+            />
+          )}
+          {!unknown && (
+            <TextField
+              id="ct-place"
+              label={t`Quê quán / nơi sinh`}
+              icon={<IconMapPin className="h-4 w-4" />}
+              maxLength={160}
+              placeholder={readOnly ? t`Chạm để nhập` : t`Vd: Làng Đông Ngạc, Hà Nội`}
+              value={values.place}
+              onChange={(e) => onChange({ place: e.target.value })}
+            />
+          )}
+          {!unknown && (
+            <TextField
+              id="ct-source"
+              label={t`Nguồn thông tin`}
+              icon={<IconMapPin className="h-4 w-4" />}
+              maxLength={500}
+              placeholder={readOnly ? t`Chạm để nhập` : t`Vd: Gia phả giấy, bia mộ, lời kể của ai…`}
+              value={values.source}
+              onChange={(e) => onChange({ source: e.target.value })}
+            />
+          )}
+      </FormSection>
     </ReadOnlyFieldset>
   );
 }

@@ -617,10 +617,8 @@ function AddEventForm({
               ]}
             />
           )}
-        </FormSection>
-
-        <FormSection>
-          <div className="p-3">
+          <div className="segment-row">
+            <span aria-hidden="true" className="segment-row-icon"><IconCalendar /></span>
             <SegmentedRadio
               name="evt-calendar"
               label={t`Loại lịch`}
@@ -657,7 +655,7 @@ function AddEventForm({
               />
             </>
           )}
-          <CheckRow label={t`Lặp lại hằng năm`} checked={isYearly} onChange={(e) => setIsYearly(e.target.checked)} />
+          <CheckRow icon={<IconCalendar />} label={t`Lặp lại hằng năm`} checked={isYearly} onChange={(e) => setIsYearly(e.target.checked)} />
         </FormSection>
 
         {m.error && (

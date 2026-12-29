@@ -23,7 +23,7 @@ export function FilterDrawer({
   footer,
   noFooter,
   anchorRef,
-  presentation = "anchored",
+  presentation = "drawer",
   guard = false,
   children,
 }: {

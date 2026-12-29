@@ -112,16 +112,9 @@ export default function Cemeteries() {
         icon={<IconMapPin className="h-7 w-7" />}
         title={t`Cơ sở / nghĩa trang`}
         description={t`Nghĩa trang, chùa, hoa viên, tháp lưu tro… để gom các mộ phần theo cơ sở.`}
-        actionsBelow
-        actions={
-          canEdit ? (
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Thêm cơ sở`}
-            />
-          ) : undefined
-        }
       />}
+      {/* Ngoài tiêu đề trang: khi nằm trong tab (tiêu đề ẩn) vẫn có nút thêm. */}
+      {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Thêm cơ sở`} />}
 
       <SearchInput
         label={t`Tìm cơ sở`}

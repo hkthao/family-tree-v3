@@ -3,11 +3,11 @@ import { TextAreaField } from "@/components/form/TextAreaField";
 import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 
-import { IconCheck } from "@/components/icons";
+import { IconCheck, IconFile, IconX } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -96,6 +96,7 @@ export function EditPersonPanel({
     >
       {person && values && (
         <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
+          <FormSection title={t`Thông tin người`} footer={<Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>}>
           <PersonFormFields
             values={values}
             onChange={(p) => setValues((v) => (v ? { ...v, ...p } : v))}
@@ -103,13 +104,7 @@ export function EditPersonPanel({
             canSetRole={canSetRole}
             statusChoices={person.is_living ? ["dead", "living"] : []}
           />
-          <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground">
-              {needReason
-                ? t`Bắt buộc khi sửa thông tin do người khác thêm.`
-                : t`Giúp người khác hiểu vì sao bạn sửa.`}
-            </p>
-            <TextAreaField id="ct-edit-reason" label={t`Lý do sửa`}>
+          <TextAreaField id="ct-edit-reason" label={t`Lý do sửa`} icon={<IconFile />} note={needReason ? t`Bắt buộc khi sửa thông tin do người khác thêm.` : t`Giúp người khác hiểu vì sao bạn sửa.`}>
             <Textarea
               id="ct-edit-reason"
               maxLength={300}
@@ -117,13 +112,11 @@ export function EditPersonPanel({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             />
-            </TextAreaField>
-          </div>
-          <Callout tone="note">
-            <Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>
-          </Callout>
+          </TextAreaField>
+          </FormSection>
           <FormActions>
             <Button type="button" variant="outline" onClick={onClose}>
+              <IconX />
               <Trans>Huỷ</Trans>
             </Button>
             <Button

@@ -13,7 +13,10 @@ import {
   IconPencil,
   IconTrash,
   IconTree,
+  IconX,
 } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { Pagination } from "@/components/Pagination";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { SearchInput } from "@/components/SearchInput";
@@ -25,7 +28,6 @@ import {
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { formatRelative } from "@/lib/formatDate";
@@ -357,21 +359,25 @@ export default function TreeCanvases() {
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-3">
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Tên cây`}</span>
-            <Input
+          <FormSection>
+            <TextField
+              id="tree-canvas-edit-name"
+              label={t`Tên cây`}
+              icon={<IconTree />}
               value={editName}
               maxLength={80}
               autoFocus
               onChange={(e) => setEditName(e.target.value)}
             />
-          </label>
+          </FormSection>
           <FormActions>
             <Button
+              type="button"
               variant="outline"
               onClick={() => setEditing(null)}
-            >{t`Huỷ`}</Button>
+            ><IconX />{t`Huỷ`}</Button>
             <Button
+              type="button"
               onClick={rename}
               disabled={busyId === editing?.id}
             >{t`Lưu`}</Button>

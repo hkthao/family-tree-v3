@@ -1,18 +1,17 @@
 import { Trans } from "@lingui/react/macro";
+import { FormSection } from "@/components/form/FormSection";
 import { TextAreaField } from "@/components/form/TextAreaField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { IconTree } from "@/components/icons";
-import { SearchInput } from "@/components/SearchInput";
+import { IconTree, IconUsers, IconX } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
-import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
 import { communityErrorText, linkPropose, searchPeople } from "./api";
@@ -88,70 +87,43 @@ export function LinkPanel({
       subtitle={person.full_name}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
-        <OptionSelect<LinkMode>
+        <FormSection footer={<Trans>Hệ thống không tự nối khi bạn gửi đề xuất. Nối sai có thể báo cáo và hoàn tác. Cha mẹ phải sinh trước con và không tạo vòng.</Trans>}>
+        <SelectRow
           id="ct-link-mode"
           label={t`Quan hệ`}
-          ariaLabel={t`Quan hệ với người được chọn`}
           icon={<IconTree className="h-4 w-4" />}
           value={mode}
-          onChange={setMode}
-          options={[
-            { value: "child_of", label: t`${person.full_name} là con của…` },
-            {
-              value: "parent_of",
-              label: t`${person.full_name} là cha / mẹ của…`,
-            },
-            {
-              value: "spouse_of",
-              label: t`${person.full_name} là vợ / chồng của…`,
-            },
-          ]}
-        />
-        <div className="space-y-1.5">
-          <Label htmlFor="ct-link-q"><Trans>Tìm người trong cây</Trans></Label>
-          <SearchInput
+          onChange={(e) => setMode(e.target.value as LinkMode)}
+        >
+          <option value="child_of">{t`${person.full_name} là con của…`}</option>
+          <option value="parent_of">{t`${person.full_name} là cha / mẹ của…`}</option>
+          <option value="spouse_of">{t`${person.full_name} là vợ / chồng của…`}</option>
+        </SelectRow>
+        <FilterableSelect
             id="ct-link-q"
-            label={t`Tìm người để nối`}
-            placeholder={t`Gõ ít nhất 2 chữ đầu của tên…`}
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
+            label={t`Tìm người trong cây`}
+            aria-label={t`Tìm người trong cây`}
+            icon={<IconUsers />}
+            variant="row"
+            withinDialog
+            value={picked?.id ?? ""}
+            onChange={(id) => {
+              setPicked(items.find((i) => i.id === id) ?? null);
+            }}
+            onQueryChange={(query) => {
+              setQ(query);
               setPicked(null);
             }}
+            options={[...items, ...(picked && !items.some((i) => i.id === picked.id) ? [picked] : [])].map((i) => ({
+              value: i.id,
+              label: i.full_name,
+              description: `${i.birth_year ?? "?"} – ${i.death_year ?? "?"}${i.birth_place ? ` · ${i.birth_place}` : ""}`,
+            }))}
+            emptyLabel={t`Gõ ít nhất 2 chữ đầu của tên…`}
+            filterLabel={t`Tìm người trong cây`}
+            filterPlaceholder={t`Gõ ít nhất 2 chữ đầu của tên…`}
           />
-          {!picked && items.length > 0 && (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-              {items.map((i) => (
-                <li key={i.id}>
-                  <button
-                    type="button"
-                    className="w-full p-3 text-left text-sm hover:bg-soft"
-                    onClick={() => setPicked(i)}
-                  >
-                    <span className="block font-medium">{i.full_name}</span>
-                    <span className="block text-xs text-muted-foreground">
-                      {i.birth_year ?? "?"} – {i.death_year ?? "?"}
-                      {i.birth_place ? ` · ${i.birth_place}` : ""}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {picked && (
-            <Callout tone="success" title={t`Đã chọn`}>
-              {picked.full_name} · {picked.birth_year ?? "?"} –{" "}
-              {picked.death_year ?? "?"}
-            </Callout>
-          )}
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="ct-link-note"><Trans>Ghi chú</Trans></Label>
-          <p className="text-xs text-muted-foreground">
-            <Trans>Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt
-            nhanh.</Trans>
-          </p>
-          <TextAreaField id="ct-link-note" label={t`Ghi chú`}>
+        <TextAreaField id="ct-link-note" label={t`Ghi chú`} icon={<IconTree />} note={t`Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt nhanh.`}>
           <Textarea
             id="ct-link-note"
             maxLength={300}
@@ -159,14 +131,11 @@ export function LinkPanel({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-          </TextAreaField>
-        </div>
-        <Callout tone="note">
-          <Trans>Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha
-          mẹ phải sinh trước con và không tạo vòng.</Trans>
-        </Callout>
+        </TextAreaField>
+        </FormSection>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
+            <IconX />
             <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy || !picked}>

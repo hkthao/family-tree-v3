@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { useToast } from "@/components/Toast";
 import {
@@ -10,7 +10,6 @@ import {
   IconCamera,
   IconMapPin,
   IconLink,
-  IconPencil,
   IconUser,
   IconUsers,
   IconX,
@@ -23,7 +22,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
-import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { ActionRow } from "@/components/form/ActionRow";
 import { track } from "@/lib/analytics";
 import { compressMemoryPhoto, uploadMemoryMedia } from "@/lib/photoUpload";
 import {
@@ -42,7 +42,8 @@ import {
 
 import { t } from "@lingui/core/macro";
 
-type Kind = "story" | "photo" | "info";
+/** "memory" = câu chuyện và ảnh (chung một form); "info" = đề xuất sửa thông tin. */
+type Mode = "memory" | "info";
 
 /** Thông tin hiện có của người được nhắc — điền sẵn cho loại "Sửa thông tin" (chỉ gửi ô bị sửa). */
 export interface PersonFacts {
@@ -68,6 +69,10 @@ interface BaseProps {
   questionText?: string | null;
   onDone: (status: MemoryStatus) => void;
   onCancel?: () => void;
+  /** Cố định loại đóng góp; bỏ trống thì người dùng tự chọn (khi người được nhắc có dữ kiện để sửa). */
+  only?: Mode;
+  /** Hàng đặt đầu nhóm form, vd. ô "Về ai?". */
+  leading?: ReactNode;
 }
 
 type Props =
@@ -93,7 +98,7 @@ export function MemoryForm(props: Props) {
   const toast = useToast();
   const isGuest = props.mode === "guest";
   const openedAt = useRef(performance.now());
-  const [kind, setKind] = useState<Kind>("story");
+  const [chosen, setChosen] = useState<Mode>(props.only ?? "memory");
   // Ảnh nhờ cả nhà nhận diện người trong ảnh (P2) — chỉ thành viên đặt.
   const [identify, setIdentify] = useState(false);
   const [body, setBody] = useState("");
@@ -110,6 +115,9 @@ export function MemoryForm(props: Props) {
   const [name, setName] = useState(guestDefaults.name);
   const [relation, setRelation] = useState(guestDefaults.relation);
   const [showOnShare, setShowOnShare] = useState(isGuest);
+  const answering = !!props.questionId;
+  const hasPhoto = !answering && (mediaSource === "link" ? !!linkUrl.trim() : !!photo);
+  const kind: "story" | "photo" | "info" = chosen === "info" ? "info" : hasPhoto ? "photo" : "story";
   const [allowAi, setAllowAi] = useState(true);
   const [website, setWebsite] = useState("");
   // "Sửa thông tin": điền sẵn giá trị hiện có, chỉ ô bị sửa mới thành đề xuất.
@@ -340,33 +348,20 @@ export function MemoryForm(props: Props) {
       toast.error(t`Chưa gửi được`, { description: (e as Error).message }),
   });
 
-  const kinds: { key: Kind; label: string; icon: React.ReactNode }[] = [
-    {
-      key: "story",
-      label: t`Câu chuyện`,
-      icon: <IconPencil className="h-4 w-4" />,
-    },
-    {
-      key: "photo",
-      label: t`Ảnh cũ`,
-      icon: <IconCamera className="h-4 w-4" />,
-    },
-    // Không có "Ghi âm" trong app: người dùng bấm micro trên bàn phím điện thoại để nói thành chữ
-    // (gọn hơn, không tốn ổ cứng server). Ghi âm cũ vẫn phát được trong thẻ đóng góp.
-    ...(props.personId && f && !props.questionId
-      ? [
-          {
-            key: "info" as const,
-            label: t`Sửa thông tin`,
-            icon: <IconUser className="h-4 w-4" />,
-          },
-        ]
-      : []),
-  ];
-  const isInfo = kind === "info";
+  const isInfo = chosen === "info";
   // Trả lời câu hỏi: form tối giản — chỉ một ô chữ. Người lớn tuổi bấm micro trên bàn phím điện thoại
   // để nói, máy tự chuyển thành chữ (không cần ghi âm trong app, không tốn ổ cứng server).
-  const answerMode = !!props.questionId;
+  const answerMode = answering;
+  const canChoose = !props.only && !answerMode && !!props.personId && !!f;
+  const footer = isInfo
+    ? f
+      ? t`Sửa ô cần sửa — người quản lý dòng họ sẽ đối chiếu rồi mới cập nhật.`
+      : t`Chọn người cần sửa thông tin.`
+    : answerMode
+      ? undefined
+      : isGuest
+        ? t`Trên điện thoại: bấm 🎤 trên bàn phím để nói thành chữ. Thấy thông tin trong gia phả chưa đúng hoặc còn thiếu thì cứ viết vào đây.`
+        : t`Trên điện thoại: bấm 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ. Ảnh dán link vẫn nằm ở Google Photos / Drive, nhớ để "ai có link đều xem được".`;
 
   return (
     <form
@@ -387,91 +382,19 @@ export function MemoryForm(props: Props) {
           </p>
         </div>
       )}
-      {/* Chọn loại: một thanh phân đoạn gọn (không phải 3 ô to). */}
-      {!answerMode && (
-        <FormSection>
-          <SegmentedRadio
-            name="memory-kind"
-            label={t`Cách góp`}
-            value={kind}
-            onChange={setKind}
-            options={kinds.map((k) => [k.key, k.label] as const)}
-          />
-        </FormSection>
-      )}
-
-      {kind === "photo" && mediaSource === "link" && (
-        <FormSection className="space-y-1.5">
-          <TextField
-            id="memory-link"
-            label={t`Link ảnh`}
-            type="url"
-            inputMode="url"
-            icon={<IconLink />}
-            value={linkUrl}
-            maxLength={1000}
-            onChange={(e) => setLinkUrl(e.target.value)}
-            placeholder={t`https://photos.google.com/… hoặc link Google Drive`}
-          />
-          <p className="text-xs text-muted-foreground">
-            {t`Ảnh vẫn nằm ở Google Photos / Drive — nhớ để chế độ "ai có link đều xem được".`}{" "}
-            <button
-              type="button"
-              onClick={() => setMediaSource("file")}
-              className="font-medium text-primary hover:underline"
-            >
-              {t`Tải ảnh lên thay vì dán link`}
-            </button>
-          </p>
-        </FormSection>
-      )}
-
-      {kind === "photo" && mediaSource === "file" && (
-        <div className="space-y-2">
-          <TextField
-            id="memory-photo"
-            label={t`Chọn ảnh`}
-            type="file"
-            accept="image/*"
-            icon={<IconCamera />}
-            onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
-          />
-          <button
-            type="button"
-            onClick={() => setMediaSource("link")}
-            className="text-xs font-medium text-primary hover:underline"
-          >
-            {t`hoặc dán link ảnh (Google Photos, Drive) — không tốn dung lượng`}
-          </button>
-          {photoPreview && (
-            <img
-              src={photoPreview}
-              alt={t`Ảnh đã chọn`}
-              className="max-h-56 rounded-lg border object-contain"
-            />
-          )}
-        </div>
-      )}
-
-      {/* Ảnh tập thể chưa rõ ai: nhờ cả nhà khoanh mặt, ghi tên (P2). Chỉ thành viên, chỉ ảnh tải lên
-          (link Google Photos / Drive không vẽ khung lên được). */}
-      {PHOTO_IDENTIFY_ENABLED &&
-        kind === "photo" &&
-        mediaSource === "file" &&
-        !isGuest && (
-          <CheckRow
-              label={t`Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)`}
-              checked={identify}
-              onChange={(e) => setIdentify(e.target.checked)}
-            />
+      <FormSection footer={footer}>
+        {props.leading}
+        {canChoose && (
+          <div role="radiogroup" aria-label={t`Cách góp`}>
+            {([["memory", t`Câu chuyện và ảnh`], ["info", t`Đề xuất sửa`]] as const).map(([v, label]) => (
+              <ChoiceRow key={v} type="radio" name="memory-mode" value={v} checked={chosen === v} onChange={() => setChosen(v)} label={label} />
+            ))}
+          </div>
         )}
 
-      {isInfo && (
-        <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">
-            {t`Thấy thông tin trong gia phả bị sai hoặc thiếu? Sửa ô cần sửa — người quản lý dòng họ sẽ đối chiếu rồi mới cập nhật.`}
-          </p>
-          <div className="space-y-1.5">
+        {isInfo && f && (
+          <>
+          <div>
             <TextField
               id="fact-name"
               label={t`Họ và tên`}
@@ -487,8 +410,8 @@ export function MemoryForm(props: Props) {
               checked={fDeceased}
               onChange={(e) => setFDeceased(e.target.checked)}
             />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
+          <>
+            <div>
               <TextField
                 id="fact-birth"
                 label={t`Năm sinh`}
@@ -502,7 +425,7 @@ export function MemoryForm(props: Props) {
               />
             </div>
             {fDeceased && (
-              <div className="space-y-1.5">
+              <div>
                 <TextField
                   id="fact-death"
                   label={t`Năm mất`}
@@ -516,10 +439,10 @@ export function MemoryForm(props: Props) {
                 />
               </div>
             )}
-          </div>
+          </>
           {fDeceased && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
+            <>
+              <div>
                 <TextField
                   id="fact-anniv-day"
                   label={t`Ngày giỗ (âm lịch)`}
@@ -532,7 +455,7 @@ export function MemoryForm(props: Props) {
                   }
                 />
               </div>
-              <div className="space-y-1.5">
+              <div>
                 <TextField
                   id="fact-anniv-month"
                   label={t`Tháng (âm lịch)`}
@@ -547,9 +470,9 @@ export function MemoryForm(props: Props) {
                   }
                 />
               </div>
-            </div>
+            </>
           )}
-          <div className="space-y-1.5">
+          <div>
             <TextField
               id="fact-birthplace"
               label={t`Quê quán / nơi sinh`}
@@ -561,7 +484,7 @@ export function MemoryForm(props: Props) {
             />
           </div>
           {fDeceased && (
-            <div className="space-y-1.5">
+            <div>
               <TextField
                 id="fact-burial"
                 label={t`Nơi an táng`}
@@ -573,65 +496,79 @@ export function MemoryForm(props: Props) {
               />
             </div>
           )}
-        </div>
-      )}
+          </>
+        )}
 
-      {!isInfo && (
-        <div className="space-y-1.5">
-          <TextAreaField id="memory-body" label={answerMode
-              ? t`Câu trả lời`
-              : kind === "story"
-                ? t`Bạn nhớ gì về ${who}?`
-                : kind === "photo"
-                  ? t`Vài lời về tấm ảnh (không bắt buộc)`
-                  : t`Vài lời về đoạn ghi âm (không bắt buộc)`} icon={<IconBook />}>
-          <Textarea
-            id="memory-body"
-            rows={answerMode ? 8 : kind === "story" ? 6 : 3}
-            value={body}
-            maxLength={isGuest ? 5000 : 20000}
-            onChange={(e) => setBody(e.target.value)}
-            placeholder={
-              answerMode
+        {!isInfo && (
+          <TextAreaField id="memory-body" label={answerMode ? t`Câu trả lời` : t`Bạn nhớ gì về ${who}?`} icon={<IconBook />}>
+            <Textarea
+              id="memory-body"
+              rows={answerMode ? 8 : 5}
+              value={body}
+              maxLength={isGuest ? 5000 : 20000}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder={answerMode
                 ? t`Bấm 🎤 trên bàn phím điện thoại để nói, hoặc gõ câu trả lời…`
-                : kind === "story"
-                  ? t`Một kỷ niệm, món ăn hay nấu, câu hay dặn, công việc ngày trước…`
-                  : kind === "photo"
-                    ? t`Ảnh chụp ở đâu, có những ai…`
-                    : t`Ai nói, nói về chuyện gì…`
-            }
-          />
+                : t`Một kỷ niệm, món ăn hay nấu, câu hay dặn… hoặc vài lời về tấm ảnh`}
+            />
           </TextAreaField>
-          {kind === "story" && !answerMode && (
-            <p className="text-xs text-muted-foreground">
-              {t`Trên điện thoại: bấm 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ.`}
-            </p>
-          )}
-          {/* Khách không có form "Sửa thông tin" riêng: góp ý sửa / bổ sung thông tin cũng viết ngay trong câu chuyện. */}
-          {kind === "story" && !answerMode && isGuest && (
-            <p className="text-xs text-muted-foreground">
-              {t`Thấy thông tin trong gia phả chưa đúng hoặc còn thiếu (ngày sinh, nơi ở, tên…)? Cứ viết vào đây, người quản lý họ sẽ xem và cập nhật.`}
-            </p>
-          )}
-        </div>
-      )}
+        )}
 
-      {!isInfo && !answerMode && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5">
+        {!isInfo && !answerMode && (
+          <>
+            {mediaSource === "link" ? (
+              <TextField
+                id="memory-link"
+                label={t`Link ảnh (không bắt buộc)`}
+                type="url"
+                inputMode="url"
+                icon={<IconLink />}
+                value={linkUrl}
+                maxLength={1000}
+                onChange={(e) => setLinkUrl(e.target.value)}
+                placeholder={t`https://photos.google.com/… hoặc link Google Drive`}
+              />
+            ) : (
+              <TextField
+                id="memory-photo"
+                label={t`Ảnh (không bắt buộc)`}
+                type="file"
+                accept="image/*"
+                icon={<IconCamera />}
+                onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+              />
+            )}
+            <ActionRow
+              icon={mediaSource === "link" ? <IconCamera /> : <IconLink />}
+              label={mediaSource === "link" ? t`Tải ảnh lên thay vì dán link` : t`Dán link ảnh, không tốn dung lượng`}
+              onClick={() => {
+                setPhoto(null);
+                setLinkUrl("");
+                setMediaSource(mediaSource === "link" ? "file" : "link");
+              }}
+            />
+            {mediaSource === "file" && photoPreview && (
+              <div className="px-4 py-2">
+                <img src={photoPreview} alt={t`Ảnh đã chọn`} className="max-h-56 rounded-lg border object-contain" />
+              </div>
+            )}
+            {/* Ảnh tập thể chưa rõ ai: nhờ cả nhà khoanh mặt, ghi tên (P2). Chỉ thành viên, chỉ ảnh tải lên. */}
+            {PHOTO_IDENTIFY_ENABLED && mediaSource === "file" && photo && !isGuest && (
+              <CheckRow
+                label={t`Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)`}
+                checked={identify}
+                onChange={(e) => setIdentify(e.target.checked)}
+              />
+            )}
             <TextField
               id="memory-year"
               label={t`Khoảng năm (nếu nhớ)`}
               icon={<IconCalendar />}
               inputMode="numeric"
               value={year}
-              onChange={(e) =>
-                setYear(e.target.value.replace(/\D/g, "").slice(0, 4))
-              }
+              onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder="1975"
             />
-          </div>
-          <div className="space-y-1.5">
             <TextField
               id="memory-place"
               label={t`Ở đâu (nếu nhớ)`}
@@ -641,35 +578,23 @@ export function MemoryForm(props: Props) {
               onChange={(e) => setPlace(e.target.value)}
               placeholder={t`Làng, xã, thành phố…`}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
 
-      {!answerMode && (
-        <div className="space-y-1.5">
+        {!answerMode && (!isInfo || f) && (
           <TextField
             id="memory-source"
-            label={
-              isInfo
-              ? t`Bạn biết thông tin này từ đâu? (bắt buộc)`
-              : t`Bạn biết chuyện này từ đâu?`
-            }
+            label={isInfo ? t`Bạn biết thông tin này từ đâu? (bắt buộc)` : t`Bạn biết chuyện này từ đâu?`}
             icon={<IconUsers />}
             value={source}
             maxLength={200}
             onChange={(e) => setSource(e.target.value)}
-            placeholder={
-              isInfo
-                ? t`Giấy khai sinh · bia mộ · gia phả cũ · nghe bố mẹ kể…`
-                : t`Chính tôi nhớ · nghe bố mẹ kể · giấy tờ…`
-            }
+            placeholder={isInfo ? t`Giấy khai sinh · bia mộ · gia phả cũ · nghe bố mẹ kể…` : t`Chính tôi nhớ · nghe bố mẹ kể · giấy tờ…`}
           />
-        </div>
-      )}
+        )}
 
-      {isGuest && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5">
+        {isGuest && (
+          <>
             <TextField
               id="memory-name"
               label={t`Tên của bạn`}
@@ -680,8 +605,6 @@ export function MemoryForm(props: Props) {
               onChange={(e) => setName(e.target.value)}
               placeholder={t`Ví dụ: Nguyễn Minh`}
             />
-          </div>
-          <div className="space-y-1.5">
             <TextField
               id="memory-relation"
               label={t`Bạn là gì của ${who}?`}
@@ -691,9 +614,26 @@ export function MemoryForm(props: Props) {
               onChange={(e) => setRelation(e.target.value)}
               placeholder={t`Cháu nội, con dâu, hàng xóm…`}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+
+        {!isInfo && !answerMode && (
+          <>
+            {!isGuest && (
+              <CheckRow
+                label={t`Cho hiện ở trang chia sẻ (người ngoài có link cũng đọc được — chỉ áp dụng với người đã mất)`}
+                checked={showOnShare}
+                onChange={(e) => setShowOnShare(e.target.checked)}
+              />
+            )}
+            <CheckRow
+              label={t`Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ`}
+              checked={allowAi}
+              onChange={(e) => setAllowAi(e.target.checked)}
+            />
+          </>
+        )}
+      </FormSection>
 
       {/* Bẫy bot: người thật không thấy, không điền. */}
       <div
@@ -744,7 +684,7 @@ export function MemoryForm(props: Props) {
             {t`Huỷ`}
           </Button>
         )}
-        <Button type="submit" disabled={mutation.isPending}>
+        <Button type="submit" disabled={mutation.isPending || (isInfo && !f)}>
           <IconCheck className="mr-1.5 h-4 w-4" />
           {mutation.isPending
             ? t`Đang gửi…`

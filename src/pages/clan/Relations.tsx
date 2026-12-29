@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -7,6 +6,9 @@ import { PersonSelect } from "@/components/PersonSelect";
 import { Navigate, useSearchParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { FormSection } from "@/components/form/FormSection";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconDownload,
@@ -27,7 +29,6 @@ import { BacThangContent } from "@/pages/clan/BacThang";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
-import { Select } from "@/components/ui/select";
 import { useToast } from "@/components/Toast";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { clampFanGens, fanGenChoices, readFanPrefs } from "@/lib/tree/fanModel";
@@ -237,8 +238,8 @@ export function RelationsContent({
             guard={false}
           >
             <div className="flex flex-1 flex-col space-y-3">
-              <p className="text-sm font-medium">{t`Biểu đồ quạt`}</p>
-              <p className="text-xs leading-relaxed text-muted-foreground">
+              <FormSection title={t`Biểu đồ quạt`}>
+              <p className="field-row-hint">
                 <Trans>
                   Hình quạt quanh {focal.full_name}, mỗi vòng là một đời. Chọn
                   tổ tiên, con cháu hoặc cả hai — mỗi loại một trang riêng ở
@@ -246,75 +247,64 @@ export function RelationsContent({
                   đọc được tên.
                 </Trans>
               </p>
-              <label className="flex items-start gap-2 text-sm">
-                <CheckControl
-                  type="checkbox"
-                  className="mt-0.5"
-                  checked={ancOn}
-                  onChange={(e) => setAncOn(e.target.checked)}
-                />
-                <span>
-                  {t`Kèm trang “Biểu đồ quạt tổ tiên”`}
-                  <span className="block text-xs leading-relaxed text-muted-foreground">
-                    <Trans>
-                      Các đời tổ tiên của {focal.full_name}: cha ở nửa bên phải,
-                      mẹ ở nửa bên trái, mỗi vòng chia đôi tiếp (ông bà, cụ…). Ô
-                      nét đứt là chưa có người trong gia phả.
-                    </Trans>
-                  </span>
-                </span>
-              </label>
+              <CheckRow
+                icon={<IconTree />}
+                label={t`Kèm trang “Biểu đồ quạt tổ tiên”`}
+                note={
+                  <Trans>
+                        Các đời tổ tiên của {focal.full_name}: cha ở nửa bên phải,
+                        mẹ ở nửa bên trái, mỗi vòng chia đôi tiếp (ông bà, cụ…). Ô
+                        nét đứt là chưa có người trong gia phả.
+                  </Trans>
+                }
+                checked={ancOn}
+                onChange={(e) => setAncOn(e.target.checked)}
+              />
               {ancOn && (
-                <div className="pl-6">
-                  <Select
+                <FilterableSelect
+                    id="relations-ancestors-generations"
+                    label={t`Số đời tổ tiên trong biểu đồ quạt`}
                     aria-label={t`Số đời tổ tiên trong biểu đồ quạt`}
-                    value={ancGens}
-                    onChange={(e) => setAncGens(Number(e.target.value))}
+                    variant="row"
+                    withinDialog
                     icon={<IconLayers />}
-                  >
-                    {fanGenChoices("ancestors").map((g) => (
-                      <option key={g} value={g}>
-                        {t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời tổ tiên)`}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              )}
-              <label className="flex items-start gap-2 text-sm">
-                <CheckControl
-                  type="checkbox"
-                  className="mt-0.5"
-                  checked={descOn}
-                  onChange={(e) => setDescOn(e.target.checked)}
+                    value={String(ancGens)}
+                    onChange={(v) => setAncGens(Number(v))}
+                    options={fanGenChoices("ancestors").map((g) => ({ value: String(g), label: t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời tổ tiên)` }))}
+                    emptyLabel={t`Chọn số đời`}
+                    filterLabel={t`Tìm số đời`}
                 />
-                <span>
-                  {t`Kèm trang “Biểu đồ quạt con cháu”`}
-                  <span className="block text-xs leading-relaxed text-muted-foreground">
-                    <Trans>
-                      Con cháu của {focal.full_name}: con xếp theo từng bà vợ
-                      rồi theo thứ tự con, nhánh đông con cháu chiếm góc rộng
-                      hơn. Chỉ có con cháu ruột, kể cả con của con gái; vợ/chồng
-                      không có trong hình.
-                    </Trans>
-                  </span>
-                </span>
-              </label>
-              {descOn && (
-                <div className="pl-6">
-                  <Select
-                    aria-label={t`Số đời con cháu trong biểu đồ quạt`}
-                    value={descGens}
-                    onChange={(e) => setDescGens(Number(e.target.value))}
-                    icon={<IconLayers />}
-                  >
-                    {fanGenChoices("descendants").map((g) => (
-                      <option key={g} value={g}>
-                        {t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời con cháu)`}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
               )}
+              <CheckRow
+                icon={<IconUsers />}
+                label={t`Kèm trang “Biểu đồ quạt con cháu”`}
+                note={
+                  <Trans>
+                        Con cháu của {focal.full_name}: con xếp theo từng bà vợ
+                        rồi theo thứ tự con, nhánh đông con cháu chiếm góc rộng
+                        hơn. Chỉ có con cháu ruột, kể cả con của con gái; vợ/chồng
+                        không có trong hình.
+                  </Trans>
+                }
+                checked={descOn}
+                onChange={(e) => setDescOn(e.target.checked)}
+              />
+              {descOn && (
+                <FilterableSelect
+                    id="relations-descendants-generations"
+                    label={t`Số đời con cháu trong biểu đồ quạt`}
+                    aria-label={t`Số đời con cháu trong biểu đồ quạt`}
+                    variant="row"
+                    withinDialog
+                    icon={<IconLayers />}
+                    value={String(descGens)}
+                    onChange={(v) => setDescGens(Number(v))}
+                    options={fanGenChoices("descendants").map((g) => ({ value: String(g), label: t`${g} đời (gồm ${focal.full_name} và ${g - 1} đời con cháu)` }))}
+                    emptyLabel={t`Chọn số đời`}
+                    filterLabel={t`Tìm số đời`}
+                />
+              )}
+              </FormSection>
               <PanelActionBar>
                 <Button
                   type="button"

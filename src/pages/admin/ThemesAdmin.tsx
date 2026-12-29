@@ -1,5 +1,7 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormSection } from "@/components/form/FormSection";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { SelectRow } from "@/components/form/SelectRow";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
@@ -39,7 +41,6 @@ import {
 } from "@/hooks/useClientPaging";
 import { isoToVi, parseIso, todayIso, toIso } from "@/lib/isoDate";
 import { NumericInput } from "@/components/ui/numeric-input";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { planApplyDefault, planApplyNow } from "@/lib/themes/applyNow";
 import { refreshThemes } from "@/lib/themes/runtime";
 import { ThemeImages } from "@/pages/admin/ThemeImages";
@@ -534,20 +535,13 @@ function ThemeEditor({
                 maxLength={80}
                 onChange={(e) => setNameEn(e.target.value)}
               />
-            <FieldRow id="th-status" label={t`Trạng thái`} icon={<IconTag />}>
-              <Select
-                id="th-status"
-                icon={<IconTag />}
-                value={status}
-                onChange={(e) => setStatus(e.target.value as ThemeStatus)}
-              >
+            <SelectRow id="th-status" label={t`Trạng thái`} icon={<IconTag />} value={status} onChange={(e) => setStatus(e.target.value as ThemeStatus)}>
                 {(Object.keys(STATUS_LABEL) as ThemeStatus[]).map((k) => (
                   <option key={k} value={k}>
                     {STATUS_LABEL[k]}
                   </option>
                 ))}
-              </Select>
-            </FieldRow>
+            </SelectRow>
               <TextField
                 id="th-prio"
                 label={t`Ưu tiên (0–100, cao thắng khi lịch chồng nhau)`}
@@ -558,11 +552,9 @@ function ThemeEditor({
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
               />
-          </FormSection>
-
-          <FormSection title={t`Lịch hiển thị`} footer={t`Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để "Tự động" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ.`}>
+            <p className="field-row-hint">{t`Lịch hiển thị · Chủ đề tự bật theo ngày bắt đầu và kết thúc; khi hết khoảng, dòng họ để Tự động về giao diện mặc định.`}</p>
             {schedule.length === 0 && (
-              <p className="px-4 py-3 text-[15px] text-muted-foreground">
+              <p className="field-row-hint">
                 {t`Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định.`}
               </p>
             )}
@@ -589,30 +581,33 @@ function ThemeEditor({
                 {t`Thêm khoảng ngày`}
               </Button>
             )}
-          </FormSection>
-
-          <FormSection title={t`Bảng màu`} footer={t`Chỉ đặt token muốn thay; bỏ trống = giữ màu mặc định.`}>
-            <UnderlineTabs
-              ariaLabel={t`Chế độ màu`}
+            <p className="field-row-hint">{t`Bảng màu · Chỉ đặt token muốn thay; bỏ trống để giữ màu mặc định.`}</p>
+            <div className="segment-row">
+              <span aria-hidden="true" className="segment-row-icon"><IconSparkles /></span>
+              <p className="segment-row-label">{t`Chế độ màu`}</p>
+              <SegmentedRadio
+              label={t`Chế độ màu`}
               value={scheme}
               onChange={setScheme}
-              tabs={[
-                { id: "light", label: t`Chế độ sáng` },
-                { id: "dark", label: t`Chế độ tối` },
-              ]}
-            />
+              name="theme-color-scheme"
+              options={[["light", t`Chế độ sáng`], ["dark", t`Chế độ tối`]] as const}
+              />
+            </div>
             {([scheme] as const).map((s) => (
               <div key={s}>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {THEME_TOKEN_NAMES.map((k) => {
                     const v = tokens[s][k];
                     return (
-                      <label
+                      <FieldRow
                         key={k}
-                        className="flex items-center gap-2 text-sm"
+                        id={`th-color-${k}`}
+                        label={k}
+                        icon={<IconTag />}
                       >
                         <input
                           type="color"
+                          id={`th-color-${k}-input`}
                           aria-label={k}
                           value={(v && hslToHex(v)) || "#888888"}
                           onChange={(e) => {
@@ -625,7 +620,6 @@ function ThemeEditor({
                           }}
                           className={`h-8 w-10 rounded border ${v ? "" : "opacity-30"}`}
                         />
-                        <span className="flex-1">{k}</span>
                         {v && (
                           <button
                             type="button"
@@ -644,7 +638,7 @@ function ThemeEditor({
                             <IconX className="h-4 w-4" />
                           </button>
                         )}
-                      </label>
+                      </FieldRow>
                     );
                   })}
                 </div>

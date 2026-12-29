@@ -382,7 +382,9 @@
 .merged-card :is(.field-group, .date-card) { border-radius: 0; background: transparent; }
 .merged-card .field-group:not(:has([role="listbox"])) { overflow: visible; }
 .merged-card .date-row.field-row:first-child { border-radius: 0; }
-.merged-card > :first-child .field-row:first-child { border-radius: 16px 16px 0 0; }
+/* Chỉ đúng hàng đầu của thẻ: hàng nằm trong lớp bọc (ô ghi chú) cũng là "con đầu" nhưng không được bo góc trên. */
+.merged-card > .field-row:first-child,
+.merged-card > :first-child .field-group > .field-row:first-child { border-radius: 16px 16px 0 0; }
 .merged-card > :last-child > .check-row:last-child { border-radius: 0 0 16px 16px; }
 .merged-card [role="group"] > .date-card ~ div { margin: 0 14px 10px 46px; }
 .read-view .merged-card .segmented-radio { padding: 0; }
@@ -499,3 +501,6 @@
 .wipe-confirm .field-group { border: 1.5px solid hsl(var(--border)); background: hsl(var(--background)); }
 .wipe-confirm .field-group:focus-within { border-color: hsl(var(--destructive)); }
 .wipe-confirm .field-group > .field-row:is(:hover, :focus-within) { background: hsl(var(--background)); }
+
+/* Tiêu đề nhóm ở đầu thân ngăn kéo: chừa mép trên, kẻo góc bo của thân cắt mất chữ. */
+:is(.side-panel-body, [data-filter-body]) h2.field-section-caption { margin-top: 10px; }

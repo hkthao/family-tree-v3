@@ -1,8 +1,9 @@
+import { PersonLinkRows } from "@/components/PersonLinkRows";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { GeoFields } from "@/components/form/GeoFields";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { MarkdownField } from "@/components/markdown/MarkdownField";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -14,16 +15,13 @@ import {
   IconMapPin,
   IconPencil,
   IconScroll,
-  IconSearch,
   IconTag,
   IconHelp,
-  IconUserPlus,
   IconX,
 } from "@/components/icons";
 import { AddressPicker, type AddressValue } from "@/components/AddressPicker";
 import { HeritagePhotosSection } from "@/components/HeritagePhotosSection";
 import { PageHeader } from "@/components/PageHeader";
-import { PersonAvatar } from "@/components/PersonAvatar";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -31,13 +29,9 @@ import { FormActions } from "@/components/ui/form-actions";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
-import { queryKeys } from "@/lib/queries/keys";
-import { getKinshipIndex } from "@/lib/queries/kinship";
 import {
   addHeritagePerson,
   createHeritageItem,
@@ -49,7 +43,6 @@ import {
   updateHeritageItem,
   type HeritageCategory,
 } from "@/lib/queries/heritage";
-import { matchesName } from "@/lib/unaccent";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
@@ -96,8 +89,6 @@ export default function HeritageForm({
   const [people, setPeople] = useState<StagedPerson[]>([]);
   const [origPeople, setOrigPeople] = useState<StagedPerson[]>([]);
   const [formError, setFormError] = useState<string | null>(null);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerFilter, setPickerFilter] = useState("");
 
   const { data: existing } = useQuery({
     queryKey: ["heritage-item", itemId, userId],
@@ -136,19 +127,6 @@ export default function HeritageForm({
     setOrigPeople(ppl);
   }, [existing]);
 
-  const { data: clanIndex } = useQuery({
-    queryKey: queryKeys.kinshipIndex(clan.id, userId),
-    queryFn: () => getKinshipIndex(clan.id),
-    enabled: !!userId && pickerOpen,
-    staleTime: 5 * 60_000,
-  });
-  const candidates = useMemo(() => {
-    if (!clanIndex) return [];
-    const taken = new Set(people.map((p) => p.personId));
-    return clanIndex.ordered
-      .filter((p) => !taken.has(p.id) && matchesName(p.full_name, pickerFilter))
-      .slice(0, 50);
-  }, [clanIndex, people, pickerFilter]);
 
   const isPlace = category === "place";
 
@@ -307,15 +285,13 @@ export default function HeritageForm({
                   onChange={(e) => setLocationName(e.target.value)}
                   placeholder={t`vd: thôn …, xã …`}
                 />
-              <div className="space-y-2">
-                <Label className="block pb-0 pl-[46px] pt-2">{t`Khu vực (hiện trên Bản đồ)`}</Label>
                 <AddressPicker
                   rows
                   idPrefix="heritage-area"
                   value={area}
                   onChange={setArea}
                 />
-              </div>
+              <p className="field-row-hint">{t`Tỉnh và xã dùng để hiện trên Bản đồ.`}</p>
               <TextField
                   id="address"
                   label={t`Địa chỉ chi tiết (tuỳ chọn)`}
@@ -324,7 +300,6 @@ export default function HeritageForm({
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={t`vd: xã …, huyện …, tỉnh …`}
                 />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <TextField
                     id="year"
                     label={t`Lập / xây năm (tuỳ chọn)`}
@@ -334,7 +309,6 @@ export default function HeritageForm({
                     onChange={(e) => setBuiltYear(e.target.value)}
                     placeholder="vd: 1920"
                   />
-              </div>
               <GeoFields idPrefix="heritage" lat={lat} lng={lng} onLat={setLat} onLng={setLng} onLocate={useCurrentLocation}
                 note={t`Đứng tại từ đường rồi bấm để lưu toạ độ chỉ đường.`} />
             </>
@@ -378,100 +352,15 @@ export default function HeritageForm({
             </div>
           </div>
 
-          {/* Người liên quan */}
-          <div className="space-y-2">
-            <Label className="block">{t`Người liên quan trong họ (tuỳ chọn)`}</Label>
-            {people.length > 0 && (
-              <ul className="space-y-1.5">
-                {people.map((p) => (
-                  <li
-                    key={p.personId}
-                    className="flex items-center gap-2 rounded-md border bg-card px-3 py-2"
-                  >
-                    <PersonAvatar gender={p.gender} size={28} />
-                    <span className="flex-1 truncate text-base">{p.name}</span>
-                    <button
-                      type="button"
-                      data-edit-only
-                      aria-label={t`Bỏ`}
-                      onClick={() =>
-                        setPeople((prev) =>
-                          prev.filter((x) => x.personId !== p.personId),
-                        )
-                      }
-                    >
-                      <IconX className="h-4 w-4 text-muted-foreground hover:text-foreground" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {!pickerOpen ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                data-edit-only
-                onClick={() => setPickerOpen(true)}
-              >
-                <IconUserPlus className="h-4 w-4 mr-1.5" />
-                {t`Gắn người`}
-              </Button>
-            ) : (
-              <div className="space-y-2 rounded-md border p-2">
-                <Input
-                  icon={<IconSearch />}
-                  value={pickerFilter}
-                  onChange={(e) => setPickerFilter(e.target.value)}
-                  placeholder={t`Gõ tên để tìm (không cần dấu)`}
-                  autoFocus
-                />
-                <ul className="max-h-60 overflow-y-auto divide-y text-sm">
-                  {candidates.length === 0 && (
-                    <li className="px-2 py-2 text-muted-foreground italic">
-                      {clanIndex ? t`Không có người khớp.` : t`Đang tải…`}
-                    </li>
-                  )}
-                  {candidates.map((p) => (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        className="w-full text-left px-2 py-2 flex items-center gap-2 hover:bg-soft"
-                        onClick={() => {
-                          setPeople((prev) => [
-                            ...prev,
-                            {
-                              personId: p.id,
-                              name: p.full_name,
-                              gender: p.gender,
-                              linkId: null,
-                            },
-                          ]);
-                          setPickerFilter("");
-                        }}
-                      >
-                        <PersonAvatar gender={p.gender} size={28} />
-                        <span className="truncate">{p.full_name}</span>
-                        {p.birth_year && (
-                          <span className="text-xs text-muted-foreground ml-auto">
-                            {p.birth_year}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setPickerOpen(false)}
-                >
-                  Xong
-                </Button>
-              </div>
-            )}
-          </div>
+          <PersonLinkRows
+            id="linked-person"
+            label={t`Người liên quan trong họ (tuỳ chọn)`}
+            clanId={clan.id}
+            userId={userId}
+            people={people}
+            onAdd={(person) => setPeople((prev) => [...prev, { ...person, linkId: null }])}
+            onRemove={(personId) => setPeople((prev) => prev.filter((x) => x.personId !== personId))}
+          />
 
           {formError && (
             <Alert variant="destructive">

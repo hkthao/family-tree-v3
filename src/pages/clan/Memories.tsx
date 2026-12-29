@@ -12,7 +12,6 @@ import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FabGroup } from "@/components/FabGroup";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { RichSelect } from "@/components/ui/rich-select";
-import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { Chip, type ChipTone } from "@/components/Chip";
@@ -112,6 +111,7 @@ type PanelState =
   | { mode: "closed" }
   | { mode: "view"; id: string }
   | { mode: "new" }
+  | { mode: "fix" }
   | { mode: "invite" }
   | { mode: "settings" }
   | { mode: "question"; existing: FamilyQuestion | null }
@@ -329,7 +329,8 @@ export default function Memories() {
       )}
 
       <FabGroup label={t`Thêm`} actions={[
-        { label: t`Đóng góp về một người`, icon: <IconPlus />, onClick: () => setPanel({ mode: "new" }) },
+        { label: t`Câu chuyện và ảnh`, icon: <IconPlus />, onClick: () => setPanel({ mode: "new" }) },
+        { label: t`Đề xuất sửa`, icon: <IconPencil />, onClick: () => setPanel({ mode: "fix" }) },
         { label: t`Hỏi ông bà`, icon: <IconHelp />, onClick: () => setPanel({ mode: "question", existing: null }) },
         { label: t`Mời người thân góp`, icon: <IconSend />, onClick: () => setPanel({ mode: "invite" }) },
       ]} />
@@ -433,7 +434,9 @@ export default function Memories() {
       </SidePanel>
 
       <NewMemoryPanel
-        open={panel.mode === "new"}
+        key={panel.mode === "fix" ? "fix" : "new"}
+        only={panel.mode === "fix" ? "info" : "memory"}
+        open={panel.mode === "new" || panel.mode === "fix"}
         onClose={close}
         onDone={refresh}
       />
@@ -492,12 +495,14 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
   );
 }
 
-/** Fab "+": chọn người (ưu tiên người đã mất) rồi kể. */
+/** Fab "+": chọn người (ưu tiên người đã mất) rồi kể, hoặc đề xuất sửa thông tin. */
 function NewMemoryPanel({
+  only,
   open,
   onClose,
   onDone,
 }: {
+  only: "memory" | "info";
   open: boolean;
   onClose: () => void;
   onDone: () => void;
@@ -526,27 +531,25 @@ function NewMemoryPanel({
     onClose();
   };
   return (
-    <SidePanel open={open} onClose={finish} size="lg" title={t`Đóng góp về một người`}>
-      <div className="space-y-4">
-        <FormSection>
-          <FieldRow id="memory-person" label={t`Về ai?`} icon={<IconUser />}>
-          <FilterableSelect
-            id="memory-person"
-            value={personId}
-            onChange={setPersonId}
-            options={persons.map((p) => ({
-              value: p.id,
-              label: `${p.full_name}${p.is_living ? "" : " †"}`,
-            }))}
-            emptyLabel={t`Chuyện chung của họ`}
-            filterLabel={t`Tìm người`}
-            filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-          />
-          </FieldRow>
-        </FormSection>
+    <SidePanel open={open} onClose={finish} size="lg" title={only === "info" ? t`Đề xuất sửa` : t`Câu chuyện và ảnh`}>
+      <div>
         <MemoryForm
           key={personId || "clan"}
           mode="member"
+          only={only}
+          leading={
+            <FieldRow id="memory-person" label={t`Về ai?`} icon={<IconUser />}>
+              <FilterableSelect
+                id="memory-person"
+                value={personId}
+                onChange={setPersonId}
+                options={persons.map((p) => ({ value: p.id, label: `${p.full_name}${p.is_living ? "" : " †"}` }))}
+                emptyLabel={only === "info" ? t`Chọn người` : t`Chuyện chung của họ`}
+                filterLabel={t`Tìm người`}
+                filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+              />
+            </FieldRow>
+          }
           clanId={clan.id}
           userId={userId}
           personId={personId || null}

@@ -503,9 +503,11 @@ function FundForm({
             </section>
           )}
         </> : <>
-        <SegmentedRadio name="fund-direction" label={t`Loại giao dịch`} value={direction} options={[["in", t`Thu (đóng góp)`], ["out", t`Chi`]] as const} onChange={setDirection} />
-
         <FormSection>
+          <div className="segment-row">
+            <span aria-hidden="true" className="segment-row-icon"><IconWallet /></span>
+            <SegmentedRadio name="fund-direction" label={t`Loại giao dịch`} value={direction} options={[["in", t`Thu (đóng góp)`], ["out", t`Chi`]] as const} onChange={setDirection} />
+          </div>
           <TextField id="fund-amount" label={t`Số tiền (đ)`} required markRequiredWithStar icon={<IconWallet />} type="number" inputMode="numeric" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Vd: 500000" />
           <TextField id="fund-name" label={t`Quỹ`} icon={<IconWallet />} value={fund} onChange={(e) => setFund(e.target.value)} list="fund-list" placeholder={t`Quỹ chung`} />
           <datalist id="fund-list">{knownFunds.map((f) => <option key={f} value={f} />)}</datalist>
@@ -528,8 +530,8 @@ function FundForm({
         )
       ) : (
         <FormActions>
-          {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
           <Button type="button" variant="outline" onClick={onCancel}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button>
+          {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}

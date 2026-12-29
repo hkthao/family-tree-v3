@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { COMMUNITY_QUERY } from "./queryOptions";
+import { FormSection } from "@/components/form/FormSection";
 import { Chip } from "@/components/Chip";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { IconAlertTriangle, IconCheck, IconLock } from "@/components/icons";
@@ -123,12 +124,14 @@ export function ModerationPanel({
             </ul>
           </section>
 
-          <PersonFormFields
-            values={valuesOfPerson(item)}
-            onChange={() => {}}
-            anchorName={null}
-            readOnly
-          />
+          <FormSection title={t`Thông tin người`}>
+            <PersonFormFields
+              values={valuesOfPerson(item)}
+              onChange={() => {}}
+              anchorName={null}
+              readOnly
+            />
+          </FormSection>
 
           <PanelActionBar>
             <Button variant="destructive-outline" onClick={restrict}>

@@ -1,10 +1,12 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { useEffect, useState } from "react";
 
 import { SidePanel } from "@/components/SidePanel";
+import { IconFile, IconTree, IconUsers, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
 
 import { t } from "@lingui/core/macro";
 export type NewCanvasKind = "members" | "blank";
@@ -41,19 +43,17 @@ export function NewCanvasPanel({
       guard={false}
     >
       <div className="flex flex-1 flex-col space-y-3">
-        <label className="block space-y-1 text-sm">
-          <span className="font-medium">{t`Tên cây`}</span>
-          <Input
+        <FormSection title={t`Bắt đầu với`} footer={warnUnsaved ? t`Thay đổi chưa lưu ở cây hiện tại sẽ không được giữ.` : undefined}>
+          <TextField
+            id="new-canvas-name"
+            label={t`Tên cây`}
+            icon={<IconTree />}
             value={name}
             maxLength={80}
             autoFocus
             onChange={(e) => setName(e.target.value)}
             placeholder={t`VD: Phả đồ chi trưởng`}
           />
-        </label>
-        <fieldset className="space-y-2 text-sm">
-          <legend className="font-medium">{t`Bắt đầu với`}</legend>
-          <div>
             {(
               [
                 [
@@ -70,21 +70,18 @@ export function NewCanvasPanel({
             ).map(([v, label, desc]) => (
               <ChoiceRow
                 key={v}
+                className="choice-row--icon"
                 type="radio"
                 name="new-kind"
                 checked={kind === v}
                 onChange={() => setKind(v)}
-                label={label}
+                label={<span className="flex items-center gap-2">{v === "members" ? <IconUsers aria-hidden="true" /> : <IconFile aria-hidden="true" />}{label}</span>}
                 note={desc}
               />
             ))}
-          </div>
-        </fieldset>
-        {warnUnsaved && (
-          <p className="text-xs text-amber-600">{t`Thay đổi chưa lưu ở cây hiện tại sẽ không được giữ.`}</p>
-        )}
+        </FormSection>
         <FormActions>
-          <Button variant="outline" onClick={onClose}>{t`Huỷ`}</Button>
+          <Button type="button" variant="outline" onClick={onClose}><IconX />{t`Huỷ`}</Button>
           <Button onClick={() => onCreate(name, kind)} disabled={busy}>
             {busy ? t`Đang tạo…` : t`Tạo`}
           </Button>

@@ -401,8 +401,8 @@ function FactForm({
         });
       }}
     >
-      <FormSection title={t`Nội dung`} footer={t`Loại mục, nội dung chính và nơi diễn ra.`}>
-          <RichSelect variant="row" id="pf-tag" label={t`Loại`} ariaLabel={t`Loại`} value={tag} onChange={(v) => setTag(v as FactTag)} searchable options={FACT_TAGS.map((x) => ({ value: x, label: factLabel(x) }))} />
+      <FormSection title={t`Nội dung & thời gian`} footer={t`Loại mục, nội dung chính, nơi diễn ra, năm và ngày âm lịch — nhớ gì điền nấy.`}>
+          <RichSelect variant="row" id="pf-tag" label={t`Loại`} ariaLabel={t`Loại`} icon={<IconList />} value={tag} onChange={(v) => setTag(v as FactTag)} searchable options={FACT_TAGS.map((x) => ({ value: x, label: factLabel(x) }))} />
         {tag === "EVEN" && (
             <TextField
               id="pf-type"
@@ -433,9 +433,6 @@ function FactForm({
             maxLength={300}
             onChange={(e) => setPlace(e.target.value)}
           />
-      </FormSection>
-
-      <FormSection title={t`Thời gian & ghi chú`} footer={t`Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy.`}>
           <TextField
               id="pf-from"
               label={t`Từ năm`}
@@ -526,6 +523,7 @@ function FactForm({
               />
           </div>
           <CheckRow
+              icon={<IconMoon />}
               label={t`Tháng nhuận`}
               checked={lLeap}
               onChange={(e) => setLLeap(e.target.checked)}
@@ -534,6 +532,7 @@ function FactForm({
             variant="row"
             label={t`Năm âm lịch (Can Chi)`}
             ariaLabel={t`Năm âm lịch`}
+            icon={<IconMoon />}
             value={lYear}
             onChange={setLYear}
             searchable
@@ -554,14 +553,12 @@ function FactForm({
             onChange={(e) => setNote(e.target.value)}
           />
         </TextAreaField>
+        {(!yearsOk || !lunarOk) && (
+          <p className="field-row-hint text-destructive">
+            {t`Có ô chưa hợp lệ trong phần thời gian — hãy kiểm tra lại năm và ngày âm lịch.`}
+          </p>
+        )}
       </FormSection>
-
-      {/* Luôn thấy lý do nút Lưu bị khoá, kể cả khi thẻ 2 đang thu gọn. */}
-      {(!yearsOk || !lunarOk) && (
-        <p className="text-sm text-destructive">
-          {t`Có ô chưa hợp lệ ở phần "Thời gian & ghi chú" — hãy mở rộng thẻ đó để sửa.`}
-        </p>
-      )}
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="h-4 w-4" />

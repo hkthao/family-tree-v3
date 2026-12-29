@@ -5,8 +5,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { SelectRow } from "@/components/form/SelectRow";
-import { RichSelect } from "@/components/ui/rich-select";
-import { IconBuildings, IconCheck, IconRefresh } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { IconBuildings, IconCheck, IconRefresh, IconX } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -77,9 +78,7 @@ export function ImportClanPanel({
   return (
     <SidePanel open={open} onClose={() => { setDescent(undefined); onClose(); }} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
       <div className="flex flex-1 flex-col space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>
-        </p>
+        <FormSection footer={<Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>}>
         <ClanShareHelp addLabel={t`Thêm vào`} />
         {clans.isLoading && <p className="text-muted-foreground"><Trans>Đang tải…</Trans></p>}
         {clans.isError && (
@@ -89,7 +88,7 @@ export function ImportClanPanel({
           </Callout>
         )}
         {clans.isSuccess && list.length === 0 && (
-          <p className="text-sm text-muted-foreground">
+          <p className="field-row-hint">
             <Trans>Bạn chưa có dòng họ công khai đang hiện cây. Hãy bật cả hai trong Cài đặt dòng họ › Trang chia sẻ & người xem công khai.</Trans>
           </p>
         )}
@@ -106,20 +105,22 @@ export function ImportClanPanel({
             >
               <option value="">{t`Chọn dòng họ…`}</option>
               {list.map((clan) => <option key={clan.id} value={clan.id}>{t`${clan.name} (${clan.person_count ?? 0} người)`}</option>)}
-            </SelectRow> : <RichSelect<string>
-              variant="row" searchable id="ct-import-clan"
-              label={t`Chọn dòng họ muốn thêm vào`} ariaLabel={t`Chọn dòng họ muốn thêm vào`}
+            </SelectRow> : <FilterableSelect
+              variant="row" withinDialog id="ct-import-clan"
+              label={t`Chọn dòng họ muốn thêm vào`} aria-label={t`Chọn dòng họ muốn thêm vào`}
               icon={<IconBuildings className="h-4 w-4" />} value={current?.id ?? ""}
               onChange={(value) => { setPicked(value); setDescent(undefined); }}
-              disabled={action.isPending} searchPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
+              disabled={action.isPending} filterPlaceholder={t`Gõ tên dòng họ để tìm (không cần dấu)`}
               placeholder={t`Chọn dòng họ…`}
+              emptyLabel={t`Chọn dòng họ…`}
+              filterLabel={t`Tìm dòng họ`}
               options={list.map((clan) => ({ value: clan.id, label: t`${clan.name} (${clan.person_count ?? 0} người)` }))}
             />}
           </div>
         )}
         {current && (
           <>
-            <p className="text-sm text-muted-foreground">
+            <p className="field-row-hint">
               {preferences.isError ? t`Không tải được lựa chọn công khai.` :
                 preferences.data ? savedSummary(preferences.data) : t`Đang tải lựa chọn công khai…`}{" "}
               <Link to={clanCommunitySettingsPath(current.id)} onClick={() => { setDescent(undefined); onClose(); }} className="font-medium text-primary underline">
@@ -135,31 +136,35 @@ export function ImportClanPanel({
             )}
             {descent && (
               <>
-                <p className="text-sm text-muted-foreground">{t`Lưu vị tổ sẽ thay thế lời khai hiện tại.`}</p>
+                <p className="field-row-hint">{t`Lưu vị tổ sẽ thay thế lời khai hiện tại.`}</p>
                 <DescentClaimFields draft={descent} onChange={setDescent} disabled={action.isPending} />
               </>
             )}
-            <FormActions>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={action.isPending}
-                onClick={() => action.mutate({ id: current.id, kind: "sync" })}
-              >
-                <IconRefresh className="mr-1.5 h-4 w-4" />
-                {action.isPending && action.variables.kind === "sync" ? t`Đang đồng bộ…` : t`Đồng bộ thông tin`}
-              </Button>
-              <Button
-                size="sm"
-                disabled={action.isPending || preferences.isFetching || !preferences.isSuccess || (!!descent && !claimInput)}
-                onClick={() => action.mutate({ id: current.id, kind: "import", claim: claimInput })}
-              >
-                <IconCheck className="mr-1.5 h-4 w-4" />
-                {action.isPending && action.variables.kind === "import" ? t`Đang thêm vào…` : t`Thêm vào`}
-              </Button>
-            </FormActions>
           </>
         )}
+        </FormSection>
+        <FormActions>
+          <Button type="button" variant="outline" onClick={() => { setDescent(undefined); onClose(); }}><IconX />{t`Huỷ`}</Button>
+          {current && <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={action.isPending}
+            onClick={() => action.mutate({ id: current.id, kind: "sync" })}
+          >
+            <IconRefresh className="mr-1.5 h-4 w-4" />
+            {action.isPending && action.variables.kind === "sync" ? t`Đang đồng bộ…` : t`Đồng bộ thông tin`}
+          </Button>}
+          {current && <Button
+            type="button"
+            size="sm"
+            disabled={action.isPending || preferences.isFetching || !preferences.isSuccess || (!!descent && !claimInput)}
+            onClick={() => action.mutate({ id: current.id, kind: "import", claim: claimInput })}
+          >
+            <IconCheck className="mr-1.5 h-4 w-4" />
+            {action.isPending && action.variables.kind === "import" ? t`Đang thêm vào…` : t`Thêm vào`}
+          </Button>}
+        </FormActions>
       </div>
     </SidePanel>
   );

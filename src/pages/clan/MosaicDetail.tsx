@@ -517,32 +517,35 @@ function AddTileForm({
         saveM.mutate();
       }}
     >
-      {/* Nguồn ảnh: một nhóm chia đều một hàng (ba nút rời rớt dòng trên điện thoại). */}
-      <SegmentedRadio
-        name="tile-source"
-        label={t`Nguồn ảnh`}
-        value={mode}
-        onChange={setMode}
-        options={[
-          ...(avatar ? [["avatar", t`Avatar`] as const] : []),
-          ["file", t`Tải ảnh lên`] as const,
-          ["url", t`Dán link`] as const,
-        ]}
-      />
+      <FormSection>
+        <div className="segment-row">
+          <span aria-hidden="true" className="segment-row-icon"><IconImage /></span>
+          <SegmentedRadio
+            name="tile-source"
+            label={t`Nguồn ảnh`}
+            value={mode}
+            onChange={setMode}
+            options={[
+              ...(avatar ? [["avatar", t`Avatar`] as const] : []),
+              ["file", t`Tải ảnh lên`] as const,
+              ["url", t`Dán link`] as const,
+            ]}
+          />
+        </div>
 
       {preview && (
         <img src={preview} alt="" className="mx-auto aspect-square w-40 rounded-2xl border object-cover" />
       )}
 
       {mode === "avatar" && (
-        <p className="px-1 text-sm text-muted-foreground">
+        <p className="field-row-hint">
           <Trans>Dùng ảnh đại diện của <strong>{avatar?.name}</strong> trên cây. Khi bạn đổi avatar, mảnh này tự đổi theo.</Trans>
         </p>
       )}
       {mode === "file" && (
         <>
           {!avatar && (
-            <p className="px-1 text-sm text-muted-foreground">
+            <p className="field-row-hint">
               <Trans>Chọn vị trí của bạn trên cây và có ảnh avatar để dùng nó làm mảnh mặc định.</Trans>
             </p>
           )}
@@ -554,7 +557,6 @@ function AddTileForm({
         </>
       )}
 
-      <FormSection>
         {mode === "url" && (
           <TextField
             id="tile-url"
@@ -574,12 +576,12 @@ function AddTileForm({
           maxLength={200}
           onChange={(e) => setCaption(e.target.value)}
         />
-      </FormSection>
       {mode === "url" && (
-        <p className="px-1 text-sm text-muted-foreground">{t`Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống.`}</p>
+        <p className="field-row-hint">{t`Ảnh giữ ở nơi khác; nếu chủ link xoá ảnh thì mảnh sẽ trống.`}</p>
       )}
 
-      {err && <p className="text-sm text-destructive">{err}</p>}
+      {err && <p className="field-row-hint text-destructive">{err}</p>}
+      </FormSection>
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="size-[18px]" />{t`Huỷ`}
@@ -649,14 +651,10 @@ function EditMosaicForm({
         <TextAreaField id="edit-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="edit-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>
-      </FormSection>
-      <FormSection>
         <TextField id="edit-slots" label={t`Số mảnh`} icon={<IconGrid />} note={t`Tối thiểu ${minSlots} (đang có mảnh ở ô xa nhất).`} type="number" inputMode="numeric" min={minSlots} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Number(e.target.value) || minSlots)} />
         <TextField id="edit-cols" label={t`Số cột`} icon={<IconGrid />} type="number" inputMode="numeric" min={3} max={12} value={cols} onChange={(e) => setCols(Number(e.target.value) || 3)} />
         <TextField id="edit-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Number(e.target.value) || 1)} />
-      </FormSection>
-      <FormSection>
-        <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
+        <CheckRow icon={<IconGrid />} label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
       </FormSection>
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>

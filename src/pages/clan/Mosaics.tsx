@@ -371,14 +371,10 @@ function NewMosaicForm({
         <TextAreaField id="mosaic-desc" label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />}>
           <textarea id="mosaic-desc" rows={2} placeholder={t`Vài dòng giới thiệu bức ảnh…`} value={description} onChange={(e) => setDescription(e.target.value)} />
         </TextAreaField>
-      </FormSection>
-      <FormSection>
         <TextField id="mosaic-slots" label={t`Số mảnh`} icon={<IconGrid />} type="number" inputMode="numeric" min={4} max={MAX_SLOTS} value={slots} onChange={(e) => setSlots(Math.min(MAX_SLOTS, Math.max(4, Number(e.target.value) || 4)))} />
         <TextField id="mosaic-per" label={t`Mỗi người góp`} icon={<IconUsers />} type="number" inputMode="numeric" min={1} max={50} value={perMember} onChange={(e) => setPerMember(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} />
-      </FormSection>
-      <FormSection>
-        <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
-        <CheckRow label={t`Nạp sẵn avatar thành viên`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />
+        <CheckRow icon={<IconGrid />} label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
+        <CheckRow icon={<IconUsers />} label={t`Nạp sẵn avatar thành viên`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />
       </FormSection>
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>

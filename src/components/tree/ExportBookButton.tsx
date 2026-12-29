@@ -1,9 +1,10 @@
 import { useState } from "react";
 
-import { CollapsibleSection } from "@/components/form/CollapsibleSection";
 import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { IconDownload, IconFile, IconFrame, IconImage, IconList, IconPencil, IconScroll, IconUsers, IconX } from "@/components/icons";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { IconCalendar, IconDownload, IconFile, IconFrame, IconImage, IconList, IconPencil, IconScroll, IconUsers, IconX } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -169,19 +170,23 @@ export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-3">
-          <CollapsibleSection title={t`Bìa và trang trí`} description={t`Hoành phi, khung viền và hình nền của sổ.`}>
-            <RichSelect<BookBannerId | "">
+          <FormSection>
+            <p className="field-row-hint">{t`Bìa và trang trí · Hoành phi, khung viền và hình nền của sổ.`}</p>
+            <FilterableSelect
+              id="book-banner"
               variant="row"
               label={t`Hoành phi`}
-              ariaLabel={t`Hoành phi trang bìa`}
+              aria-label={t`Hoành phi trang bìa`}
               icon={<IconScroll />}
-              searchable
               value={banner}
-              onChange={setBanner}
+              onChange={(value) => setBanner(value as BookBannerId | "")}
               options={[
                 { value: "", label: t`Không có` },
                 ...Object.entries(BOOK_BANNERS).map(([id, b]) => ({ value: id as BookBannerId, label: b.label })),
               ]}
+              emptyLabel={t`Không có`}
+              filterLabel={t`Tìm hoành phi`}
+              withinDialog
             />
             {banner && (
               <img
@@ -211,18 +216,20 @@ export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail
               onChange={setBorder}
               options={[{ value: "vine", label: t`Hoa dây (mặc định)` }, { value: "fret", label: t`Hồi văn` }]}
             />
-            <RichSelect
+            <FilterableSelect
               id="book-watermark"
               label={t`Hình nền`}
-              ariaLabel={t`Hình nền mờ của sổ`}
+              aria-label={t`Hình nền mờ của sổ`}
               icon={<IconImage />}
               value={watermark}
               variant="row"
-              onChange={setWatermark}
+              withinDialog
+              onChange={(value) => setWatermark(value as BookWatermarkId | "")}
               options={[{ value: "", label: t`Không có` }, ...Object.entries(BOOK_WATERMARKS).map(([value, item]) => ({ value: value as BookWatermarkId, label: item.label }))]}
+              emptyLabel={t`Không có`}
+              filterLabel={t`Tìm hình nền`}
             />
-          </CollapsibleSection>
-          <CollapsibleSection title={t`Sơ đồ cây`}>
+            <p className="field-row-hint">{t`Sơ đồ cây`}</p>
             <RichSelect
               id="book-tree-page"
               label={t`Trang sơ đồ cây`}
@@ -245,10 +252,9 @@ export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail
                 options={EXPORT_DENSITY.map((item) => ({ value: String(item.v), label: item.label }))}
               />
             )}
-            <CheckRow label={t`Kèm sơ đồ cây gia phả`} note={t`Dạng thư mục.`} checked={folderTree} onChange={(e) => setFolderTree(e.target.checked)} />
-            <CheckRow label={t`Kèm người chưa gắn vào cây`} checked={treeUnlinked} onChange={(e) => setTreeUnlinked(e.target.checked)} />
-          </CollapsibleSection>
-          <CollapsibleSection title={t`Nội dung trong sổ`}>
+            <CheckRow icon={<IconFile />} label={t`Kèm sơ đồ cây gia phả`} note={t`Dạng thư mục.`} checked={folderTree} onChange={(e) => setFolderTree(e.target.checked)} />
+            <CheckRow icon={<IconUsers />} label={t`Kèm người chưa gắn vào cây`} checked={treeUnlinked} onChange={(e) => setTreeUnlinked(e.target.checked)} />
+            <p className="field-row-hint">{t`Nội dung trong sổ`}</p>
             <RichSelect
               id="book-order"
               label={t`Thứ tự trong danh bạ`}
@@ -259,11 +265,11 @@ export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail
               onChange={setDirectoryOrder}
               options={[{ value: "generation", label: t`Theo đời (hợp dựng)` }, { value: "branch", label: t`Theo chi (đơn dựng)` }, { value: "combined", label: t`Theo chi, trong chi theo đời` }]}
             />
-            <CheckRow label={t`Kèm mục “Dâu / rể kết hôn vào họ”`} checked={inLaws} onChange={(e) => setInLaws(e.target.checked)} />
-            <CheckRow label={t`Kèm trang “Dòng thời gian”`} checked={timeline} onChange={(e) => setTimeline(e.target.checked)} />
-            <CheckRow label={t`Kèm trang “Số liệu dòng họ”`} checked={stats} onChange={(e) => setStats(e.target.checked)} />
-            <CheckRow label={t`Kèm trang “Bản đồ dòng họ”`} checked={mapPage} onChange={(e) => setMapPage(e.target.checked)} />
-          </CollapsibleSection>
+            <CheckRow icon={<IconUsers />} label={t`Kèm mục “Dâu / rể kết hôn vào họ”`} checked={inLaws} onChange={(e) => setInLaws(e.target.checked)} />
+            <CheckRow icon={<IconCalendar />} label={t`Kèm trang “Dòng thời gian”`} checked={timeline} onChange={(e) => setTimeline(e.target.checked)} />
+            <CheckRow icon={<IconList />} label={t`Kèm trang “Số liệu dòng họ”`} checked={stats} onChange={(e) => setStats(e.target.checked)} />
+            <CheckRow icon={<IconImage />} label={t`Kèm trang “Bản đồ dòng họ”`} checked={mapPage} onChange={(e) => setMapPage(e.target.checked)} />
+          </FormSection>
           <PanelActionBar>
             <Button
               type="button"

@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type Konva from "konva";
@@ -25,6 +24,10 @@ import {
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { CheckRow } from "@/components/form/CheckRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import {
   IconCheck,
@@ -36,6 +39,7 @@ import {
   IconSettings,
   IconUndo,
   IconUpload,
+  IconX,
 } from "@/components/icons";
 import { TreeControls } from "@/components/tree/TreeControls";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -50,8 +54,6 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -2253,10 +2255,12 @@ export default function TreeCanvas() {
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-4">
+          <FormSection>
           {canEdit && currentId && (
-            <label className="block space-y-1 text-sm">
-              <span className="font-medium">{t`Tên cây`}</span>
-              <Input
+              <TextField
+                id="canvas-name"
+                label={t`Tên cây`}
+                icon={<IconLayers />}
                 value={canvasName}
                 maxLength={80}
                 onChange={(e) => {
@@ -2264,11 +2268,11 @@ export default function TreeCanvas() {
                   setDirty(true);
                 }}
               />
-            </label>
           )}
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Nền`}</span>
-            <Select
+            <SelectRow
+              id="canvas-background"
+              label={t`Nền`}
+              icon={<IconLayers />}
               value={layout.background}
               onChange={(e) =>
                 setOpt("background", e.target.value as CanvasBackground)
@@ -2278,11 +2282,11 @@ export default function TreeCanvas() {
               <option value="lattice">{t`Hoa văn trám`}</option>
               <option value="plain">{t`Trắng`}</option>
               <option value="dark">{t`Tối`}</option>
-            </Select>
-          </label>
-          <div className="space-y-1 text-sm">
-            <span className="font-medium">{t`Ảnh nền`}</span>
-            <div className="flex items-center gap-2">
+            </SelectRow>
+            <div className="segment-row">
+              <span aria-hidden="true" className="segment-row-icon"><IconUpload /></span>
+              <p className="segment-row-label">{t`Ảnh nền`}</p>
+              <div className="flex items-center gap-2">
               <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm hover:bg-secondary">
                 <IconUpload className="h-4 w-4" /> {t`Chọn ảnh`}
                 <input
@@ -2302,12 +2306,13 @@ export default function TreeCanvas() {
                   onClick={() => update((l) => ({ ...l, bgImage: null }))}
                 >{t`Bỏ ảnh nền`}</Button>
               )}
+              </div>
+              <p className="field-row-hint">{t`Ảnh phủ kín vùng cây (và cả trang khi xuất PDF), được thu nhỏ để lưu cùng bố cục.`}</p>
             </div>
-            <p className="text-xs text-muted-foreground">{t`Ảnh phủ kín vùng cây (và cả trang khi xuất PDF), được thu nhỏ để lưu cùng bố cục.`}</p>
-          </div>
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Khung thẻ mặc định`}</span>
-            <Select
+            <SelectRow
+              id="canvas-frame"
+              label={t`Khung thẻ mặc định`}
+              icon={<IconLayers />}
               value={layout.frame}
               onChange={(e) => setOpt("frame", e.target.value as NodeFrame)}
             >
@@ -2315,28 +2320,27 @@ export default function TreeCanvas() {
               <option value="wine">{t`Đỏ rượu`}</option>
               <option value="jade">{t`Ngọc`}</option>
               <option value="none">{t`Không khung`}</option>
-            </Select>
-          </label>
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Kiểu đường nối tự động`}</span>
-            <Select
+            </SelectRow>
+            <SelectRow
+              id="canvas-edge-style"
+              label={t`Kiểu đường nối tự động`}
+              icon={<IconLayoutHorizontal />}
               value={layout.edgeStyle}
               onChange={(e) => setOpt("edgeStyle", e.target.value as EdgeStyle)}
             >
               <option value="step">{t`Vuông góc`}</option>
               <option value="bezier">{t`Đường cong`}</option>
               <option value="straight">{t`Thẳng`}</option>
-            </Select>
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <CheckControl
-              type="checkbox"
+            </SelectRow>
+            <CheckRow
+              icon={<IconLayoutHorizontal />}
+              label={t`Hiện đường nối cha–con, vợ–chồng tự động`}
               checked={layout.autoEdges}
               onChange={(e) => setOpt("autoEdges", e.target.checked)}
             />
-            {t`Hiện đường nối cha–con, vợ–chồng tự động`}
-          </label>
+          </FormSection>
           <FormActions>
+            <Button variant="outline" onClick={() => setTab("idle")}><IconX />{t`Huỷ`}</Button>
             <Button onClick={() => setTab("idle")}>{t`Xong`}</Button>
           </FormActions>
         </div>
@@ -2350,9 +2354,19 @@ export default function TreeCanvas() {
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-3">
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Khổ giấy`}</span>
+          <FormSection footer={
+            <Trans>
+              Khổ giấy: {(pageMm.w / 10).toFixed(1)} ×{" "}
+              {(pageMm.h / 10).toFixed(1)} cm (tối đa 500 cm mỗi cạnh).
+            </Trans>
+          }>
             <FilterableSelect
+              id="canvas-paper-preset"
+              label={t`Khổ giấy`}
+              aria-label={t`Khổ giấy`}
+              variant="row"
+              withinDialog
+              icon={<IconDownload />}
               value={preset}
               onChange={(v) => setPreset(v as PaperPreset | "custom")}
               options={[
@@ -2367,58 +2381,53 @@ export default function TreeCanvas() {
               filterLabel={t`Khổ giấy`}
               required
             />
-          </label>
           {preset === "custom" ? (
-            <div className="grid grid-cols-2 gap-3">
-              <label className="block space-y-1 text-sm">
-                <span className="font-medium">{t`Rộng (cm)`}</span>
-                <Input
+                <>
+                <TextField
+                  id="canvas-paper-width"
+                  label={t`Rộng (cm)`}
+                  icon={<IconLayoutHorizontal />}
                   inputMode="decimal"
                   value={customW}
                   onChange={(e) => setCustomW(e.target.value)}
                 />
-              </label>
-              <label className="block space-y-1 text-sm">
-                <span className="font-medium">Cao (cm)</span>
-                <Input
+                <TextField
+                  id="canvas-paper-height"
+                  label={t`Cao (cm)`}
+                  icon={<IconLayoutHorizontal />}
                   inputMode="decimal"
                   value={customH}
                   onChange={(e) => setCustomH(e.target.value)}
                 />
-              </label>
-            </div>
+                </>
           ) : (
-            <label className="block space-y-1 text-sm">
-              <span className="font-medium">{t`Hướng giấy`}</span>
-              <Select
+              <SelectRow
+                id="canvas-paper-orientation"
+                label={t`Hướng giấy`}
+                icon={<IconLayoutHorizontal />}
                 value={orient}
                 onChange={(e) => setOrient(e.target.value as typeof orient)}
               >
                 <option value="auto">{t`Tự chọn theo hình dạng cây`}</option>
                 <option value="landscape">{t`Ngang`}</option>
                 <option value="portrait">{t`Dọc`}</option>
-              </Select>
-            </label>
+              </SelectRow>
           )}
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Lề (cm)`}</span>
-            <Input
+            <TextField
+              id="canvas-paper-margin"
+              label={t`Lề (cm)`}
+              icon={<IconLayers />}
               inputMode="decimal"
               value={marginCm}
               onChange={(e) => setMarginCm(e.target.value)}
             />
-          </label>
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-              Khổ giấy: {(pageMm.w / 10).toFixed(1)} ×{" "}
-              {(pageMm.h / 10).toFixed(1)} cm (tối đa 500 cm mỗi cạnh).
-            </Trans>
-          </p>
+          </FormSection>
           <FormActions>
             <Button
+              type="button"
               variant="outline"
               onClick={() => setTab("idle")}
-            >{t`Huỷ`}</Button>
+            ><IconX />{t`Huỷ`}</Button>
             <Button onClick={doExport} disabled={busy || persons.length === 0}>
               {busy ? t`Đang xuất…` : t`Xuất PDF`}
             </Button>
@@ -2434,16 +2443,19 @@ export default function TreeCanvas() {
         guard={false}
       >
         <div className="flex flex-1 flex-col space-y-3">
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium">{t`Tên bố cục`}</span>
-            <Input
+          <FormSection>
+            <TextField
+              id="canvas-save-name"
+              label={t`Tên bố cục`}
+              icon={<IconLayers />}
               value={saveName}
               maxLength={80}
               onChange={(e) => setSaveName(e.target.value)}
               placeholder={t`VD: Phả đồ chi trưởng`}
             />
-          </label>
+          </FormSection>
           <FormActions>
+            <Button type="button" variant="outline" onClick={() => setTab("idle")}><IconX />{t`Huỷ`}</Button>
             {currentId && (
               <Button
                 variant="destructive-outline"

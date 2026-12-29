@@ -1,16 +1,16 @@
 import { Trans } from "@lingui/react/macro";
+import { FormSection } from "@/components/form/FormSection";
 import { TextAreaField } from "@/components/form/TextAreaField";
+import { SelectRow } from "@/components/form/SelectRow";
+import { FilterableSelect } from "@/components/FilterableSelect";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
 
-import { IconAlertTriangle } from "@/components/icons";
+import { IconAlertTriangle, IconFile, IconX } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
-import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
 import { communityErrorText, reportComment, reportPerson } from "./api";
@@ -74,24 +74,35 @@ export function ReportPanel({
       subtitle={target?.name}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
-        <OptionSelect<ReportReason>
-          id="ct-report-reason"
-          label={t`Lý do`}
-          ariaLabel={t`Lý do báo cáo`}
-          icon={<IconAlertTriangle className="h-4 w-4" />}
-          value={reason}
-          onChange={setReason}
-          options={(target?.kind === "comment"
+        <FormSection footer={
+          <>
+            {reason === "living" && <span>{t`Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá nhân, trong lúc chờ người điều hành xem.`} </span>}
+            <Trans>Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú.</Trans>
+          </>
+        }>
+        {(target?.kind === "comment"
             ? COMMENT_REASONS
             : (Object.keys(REPORT_REASON_LABEL) as ReportReason[])
-          ).map((r) => ({ value: r, label: REPORT_REASON_LABEL[r] }))}
-        />
-        <div className="space-y-1.5">
-          <Label htmlFor="ct-report-note"><Trans>Ghi chú</Trans></Label>
-          <p className="text-xs text-muted-foreground">
-            <Trans>Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.</Trans>
-          </p>
-          <TextAreaField id="ct-report-note" label={t`Ghi chú`}>
+          ).length < 5 ? (
+            <SelectRow id="ct-report-reason" label={t`Lý do`} icon={<IconAlertTriangle />} value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
+              {(target?.kind === "comment" ? COMMENT_REASONS : (Object.keys(REPORT_REASON_LABEL) as ReportReason[])).map((r) => <option key={r} value={r}>{REPORT_REASON_LABEL[r]}</option>)}
+            </SelectRow>
+          ) : (
+            <FilterableSelect
+              id="ct-report-reason"
+              label={t`Lý do`}
+              aria-label={t`Lý do báo cáo`}
+              icon={<IconAlertTriangle />}
+              variant="row"
+              withinDialog
+              value={reason}
+              onChange={(value) => setReason(value as ReportReason)}
+              options={(Object.keys(REPORT_REASON_LABEL) as ReportReason[]).map((r) => ({ value: r, label: REPORT_REASON_LABEL[r] }))}
+              emptyLabel={t`Chọn lý do`}
+              filterLabel={t`Tìm lý do`}
+            />
+          )}
+          <TextAreaField id="ct-report-note" label={t`Ghi chú`} icon={<IconFile />} note={t`Cho người điều hành biết điều gì sai, và nếu có thể, nguồn đúng.`}>
           <Textarea
             id="ct-report-note"
             maxLength={500}
@@ -100,19 +111,10 @@ export function ReportPanel({
             onChange={(e) => setNote(e.target.value)}
           />
           </TextAreaField>
-        </div>
-        {reason === "living" && (
-          <Callout tone="warning">
-            <Trans>Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá
-            nhân, trong lúc chờ người điều hành xem.</Trans>
-          </Callout>
-        )}
-        <Callout tone="note">
-          <Trans>Mỗi người chỉ báo cáo một lần cho mỗi nội dung. Đừng báo cáo chỉ vì
-          bạn không đồng ý; hãy ghi nguồn đúng trong ghi chú.</Trans>
-        </Callout>
+        </FormSection>
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
+            <IconX />
             <Trans>Huỷ</Trans>
           </Button>
           <Button type="submit" disabled={busy}>
