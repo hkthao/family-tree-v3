@@ -1605,6 +1605,8 @@ function nameSyllables(name: string): string[] {
 /** Số lá tối đa mỗi trang phả đồ. Ô dọc hẹp + viewBox tự co nên chứa
  *  được nhiều hơn kiểu ô ngang cũ. */
 const TREE_LEAF_BUDGET = 24;
+/** Anh chị em vẽ tối đa trên một tờ sơ đồ; đông hơn thì sang tờ kế. */
+const TREE_SIBLINGS_PER_PAGE = 16;
 
 function countLeaves(
   roots: PersonDetail[],
@@ -1790,9 +1792,12 @@ export function renderTreePages({
     subtitle: string | undefined,
     keyPrefix: string,
   ) {
+    const crowded = rootsArg.some((r) =>
+      [...descIn(r.id, mf)].some((id) => kidsIn(id, mf).length > TREE_SIBLINGS_PER_PAGE),
+    );
     const deep = subtreeDepth(rootsArg, mf) > MAX_GEN_PER_PAGE;
     const wide = countLeaves(rootsArg, childrenByParent, personById, mf) > budget;
-    if (!deep && !wide) {
+    if (!deep && !wide && !crowded) {
       mkPage(keyPrefix, rootsArg, mf, title, subtitle);
       return;
     }
@@ -1801,7 +1806,7 @@ export function renderTreePages({
     const sliceWide =
       countLeaves(rootsArg, childrenByParent, personById, set) > budget;
 
-    if (!sliceWide) {
+    if (!sliceWide && !crowded) {
       // Chỉ sâu → cắt theo chiều sâu; đời sau nối tiếp ở trang "(tiếp)".
       mkPage(
         keyPrefix,
@@ -1826,17 +1831,22 @@ export function renderTreePages({
     // người con CÓ HẬU DUỆ vẽ trọn một mục riêng (đệ quy, vẫn ưu tiên sâu).
     // Con là "lá" đã nằm trên trang tổng quan nên không tách trang riêng.
     const kids = rootsArg.flatMap((r) => kidsIn(r.id, mf));
-    const ovSet = new Set<string>([
-      ...rootsArg.map((r) => r.id),
-      ...kids.map((k) => k.id),
-    ]);
-    mkPage(
-      `${keyPrefix}-ov`,
-      rootsArg,
-      ovSet,
-      title,
-      subtitle ?? "Tổng quan các nhánh",
-    );
+    // Con đông thì tổng quan chia nhiều tờ theo đúng thứ tự anh chị em; cha/mẹ lặp lại làm mốc.
+    const sheets = Math.max(1, Math.ceil(kids.length / TREE_SIBLINGS_PER_PAGE));
+    for (let i = 0; i < sheets; i++) {
+      const chunk = kids.slice(i * TREE_SIBLINGS_PER_PAGE, (i + 1) * TREE_SIBLINGS_PER_PAGE);
+      const inChunk = new Set(chunk.map((k) => k.id));
+      // Gốc không có con vẫn phải hiện ở tờ đầu.
+      const sheetRoots =
+        i === 0 ? rootsArg : rootsArg.filter((r) => kidsIn(r.id, mf).some((k) => inChunk.has(k.id)));
+      mkPage(
+        `${keyPrefix}-ov${i}`,
+        sheetRoots,
+        new Set<string>([...sheetRoots.map((r) => r.id), ...inChunk]),
+        i === 0 ? title : `${title} (tiếp ${i + 1})`,
+        subtitle ?? "Tổng quan các nhánh",
+      );
+    }
     kids
       .filter((c) => kidsIn(c.id, mf).length > 0)
       .forEach((c, i) =>
@@ -1920,11 +1930,11 @@ function TreeDiagramPage({
   // trang này: dâu/rể cưới vào, HOẶC người trong họ nhưng nhánh cha mẹ ở
   // trang khác (vd lấy người cùng họ — bà A là vợ ông B
   // nhưng có cha mẹ ở nhánh khác). Tối đa 2 ô.
-  const spousesToShow = (id: string): PersonDetail[] =>
+  const otherSpouses = (id: string): PersonDetail[] =>
     (spousesByPerson.get(id) ?? [])
       .map((sid) => personById.get(sid))
-      .filter((s): s is PersonDetail => !!s && !lineagePrimaries.has(s.id))
-      .slice(0, 2);
+      .filter((s): s is PersonDetail => !!s && !lineagePrimaries.has(s.id));
+  const spousesToShow = (id: string): PersonDetail[] => otherSpouses(id).slice(0, 2);
   // Ai đã được vẽ như ô vợ/chồng → không cho rơi vào lưới "người rời rạc".
   const shownAsSpouse = new Set<string>();
 
@@ -1952,8 +1962,8 @@ function TreeDiagramPage({
   }
   maxSyl = Math.min(maxSyl, 6); // tên quá dài: cắt bớt (… ) ở dòng cuối
 
-  const NAME_FS = 7;
-  const YEAR_FS = 5;
+  const NAME_FS = 8;
+  const YEAR_FS = 6.4;
   // Giãn dòng giữa các âm tiết cho dễ đọc (thẻ cao thêm chút).
   const LINE_H = NAME_FS + 3.4;
   const PAD_T = 5;
@@ -2010,7 +2020,9 @@ function TreeDiagramPage({
   const EXTRA_BLOCK =
     Math.max(0, ...rendered.map((p) => extraLinesOf(p).length)) * EXTRA_H;
   const CARD_H = Math.round(
-    PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B,
+    PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B +
+      // Dòng "+N vợ/chồng" ở đáy ô, khi có người hơn hai vợ/chồng.
+      (rendered.some((p) => otherSpouses(p.id).length > 2) ? 7 : 0),
   );
   const MARRIAGE_GAP = 6;
   const SIBLING_GAP = 12;
@@ -2379,6 +2391,15 @@ function TreeDiagramPage({
                   {line}
                 </Text>
               ))}
+              {!isSpouse && otherSpouses(p.id).length > 2 ? (
+                <Text
+                  x={c.cx}
+                  y={c.y + CARD_H - 2}
+                  style={{ fontFamily: pdfSerifFamily(), fontSize: 5.5, fill: COLORS.primary, textAnchor: "middle" }}
+                >
+                  +{otherSpouses(p.id).length - 2} vợ/chồng
+                </Text>
+              ) : null}
             </G>
           );
         })}
