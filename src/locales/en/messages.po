@@ -4818,6 +4818,9 @@ msgstr "Tap to move / zoom the tree"
 
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Chạm để nhập"
@@ -12356,10 +12359,6 @@ msgstr "Remove"
 msgid "Gõ \"@\" rồi chọn plugin; nên nói rõ tên plugin trong câu hỏi. Với thao tác ghi, kiểm tra nội dung trước khi xác nhận."
 msgstr "Type \"@\" and pick the plugin; name it in your question. For write actions, review the content before confirming."
 
-#: src/pages/Account.tsx
-msgid "Gõ <0>XOA</0> để xác nhận"
-msgstr "Type <0>XOA</0> to confirm"
-
 #: src/components/CalendarDateInput.tsx
 msgid "Gõ Can Chi hoặc năm"
 msgstr "Type a Can Chi name or year"
@@ -12713,6 +12712,10 @@ msgstr ""
 #: src/lib/pageGuide/general.ts
 msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung."
 msgstr ""
+
+#: src/pages/Account.tsx
+msgid "Gõ XOA để xác nhận"
+msgstr "Type XOA to confirm"
 
 #: src/features/community-tree/CommunityChart.tsx
 msgid "Góc chéo màu trên thẻ = thời đại của người đó"
@@ -14039,9 +14042,6 @@ msgstr "Lifespan"
 #: src/components/panel/PanelHost.tsx
 #: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
-#: src/pages/Account.tsx
-#: src/pages/Account.tsx
-#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -22721,7 +22721,6 @@ msgstr "Other names, birthplace, biography."
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
-#: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
 #: src/pages/clan/Members.tsx
 #: src/pages/Signup.tsx
@@ -25644,10 +25643,6 @@ msgstr "Who am I in the tree?"
 #: src/features/community-tree/onboarding.ts
 msgid "Tôi muốn góp thông tin"
 msgstr "I want to contribute information"
-
-#: src/pages/Account.tsx
-msgid "Tôi muốn xoá tài khoản"
-msgstr "I want to delete my account"
 
 #: src/pages/clan/MosaicDetail.tsx
 msgid "Tối thiểu {minSlots} (đang có mảnh ở ô xa nhất)."
@@ -28756,14 +28751,9 @@ msgstr "Clear search"
 
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
-#: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
 msgid "Xoá tài khoản"
 msgstr "Delete account"
-
-#: src/pages/Account.tsx
-msgid "Xoá tài khoản vĩnh viễn"
-msgstr "Permanently delete account"
 
 #: src/components/WipeDirectoryCard.tsx
 msgid "Xoá thất bại"
@@ -28793,6 +28783,10 @@ msgstr "Delete the whole People list (dangerous)"
 #: src/pages/clan/HeritageDetail.tsx
 msgid "Xoá video"
 msgstr "Delete video"
+
+#: src/pages/Account.tsx
+msgid "Xoá vĩnh viễn"
+msgstr "Delete permanently"
 
 #: src/lib/pageGuide.ts
 msgid "Xoay cây và nhìn gần hơn"

@@ -199,3 +199,10 @@
     padding-bottom: 2rem;
   }
 }
+
+/* Ghi chú dưới ô nhập trong ngăn kéo. */
+.account-side-panel .account-field-note { padding: 0 .25rem; font-size: 14px; line-height: 1.45; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+
+/* Hàng có nút riêng (Mã QR): nút xuống dòng dưới, chữ không bị ép. */
+[data-account-page] .account-menu-action { flex-wrap: wrap; }
+[data-account-page] .account-menu-action > :not(.account-menu-icon):not(.account-menu-copy) { width: 100%; }

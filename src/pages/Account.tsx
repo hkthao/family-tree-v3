@@ -30,14 +30,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { clearAllCache } from "@/lib/queryClient";
@@ -178,7 +175,7 @@ export default function Account() {
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
         {panel === "password" && <PasswordCard onCancel={() => setPanel(null)} />}
-        {panel === "delete" && <DeleteAccountCard userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
+        {panel === "delete" && <DeleteAccountCard onCancel={() => setPanel(null)} userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
       </SidePanel>
     </div>
   );
@@ -304,30 +301,18 @@ function DisplayNameCard({ userId, current, queryClient, onCancel }: DisplayName
   const changed = name.trim() !== (current ?? "").trim();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t`Tên hiển thị`}</CardTitle>
-        <CardDescription>
-          {t`Tên hiển thị trong dòng họ và các sự kiện. Không phải email.`}
-        </CardDescription>
-      </CardHeader>
+    <div className="account-drawer-form">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (changed && name.trim()) m.mutate();
         }}
       >
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="display-name">{t`Tên hiển thị`}</Label>
-            <Input
-              icon={<IconUser />}
-              id="display-name"
-              value={name}
-              maxLength={100}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
+        <div className="account-drawer-fields">
+          <FormSection>
+            <TextField label={t`Tên hiển thị`} id="display-name" icon={<IconUser />} placeholder={t`Chạm để nhập`} value={name} maxLength={100} onChange={(e) => setName(e.target.value)} />
+          </FormSection>
+          <p className="account-field-note">{t`Tên hiển thị trong dòng họ và các sự kiện. Không phải email.`}</p>
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -338,27 +323,14 @@ function DisplayNameCard({ userId, current, queryClient, onCancel }: DisplayName
               <AlertDescription>{t`Đã lưu.`}</AlertDescription>
             </Alert>
           )}
-        </CardContent>
-        <CardFooter className="justify-end border-t pt-4">
-          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
-          <Button
-            type="submit"
-            variant="outline"
-            disabled={!changed || !name.trim() || m.isPending}
-            className="w-full sm:w-auto"
-          >
-            {m.isPending ? (
-              t`Đang lưu…`
-            ) : (
-              <>
-                <IconCheck className="h-4 w-4 mr-1.5" />
-                {t`Lưu`}
-              </>
-            )}
+        </div>
+        <DrawerActions onCancel={onCancel}>
+          <Button type="submit" variant="outline" disabled={!changed || !name.trim() || m.isPending}>
+            {m.isPending ? t`Đang lưu…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Lưu`}</>}
           </Button>
-        </CardFooter>
+        </DrawerActions>
       </form>
-    </Card>
+    </div>
   );
 }
 
@@ -388,33 +360,22 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Email</CardTitle>
-        <CardDescription>
-          {t`Email hiện tại:`}{" "}
-          <span className="font-medium">{currentEmail ?? "—"}</span>. Đổi email
-          sẽ gửi liên kết xác nhận đến địa chỉ mới (kiểm tra Mailpit ở local).
-        </CardDescription>
-      </CardHeader>
+    <div className="account-drawer-form">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (newEmail.trim()) m.mutate();
         }}
       >
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="new-email">{t`Email mới`}</Label>
-            <Input
-              icon={<IconMail />}
-              id="new-email"
-              type="email"
-              value={newEmail}
-              onChange={(e) => setNewEmail(e.target.value)}
-              placeholder="ten@vidu.com"
-            />
-          </div>
+        <div className="account-drawer-fields">
+          <FormSection>
+            <TextField label={t`Email mới`} id="new-email" icon={<IconMail />} type="email" placeholder={t`Chạm để nhập`} value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
+          </FormSection>
+          <p className="account-field-note">
+          {t`Email hiện tại:`}{" "}
+          <span className="font-medium">{currentEmail ?? "—"}</span>. Đổi email
+          sẽ gửi liên kết xác nhận đến địa chỉ mới (kiểm tra Mailpit ở local).
+          </p>
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -434,27 +395,14 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
               </AlertDescription>
             </Alert>
           )}
-        </CardContent>
-        <CardFooter className="justify-end border-t pt-4">
-          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
-          <Button
-            type="submit"
-            variant="outline"
-            disabled={!newEmail.trim() || m.isPending}
-            className="w-full sm:w-auto"
-          >
-            {m.isPending ? (
-              t`Đang gửi…`
-            ) : (
-              <>
-                <IconCheck className="h-4 w-4 mr-1.5" />
-                {t`Đổi email`}
-              </>
-            )}
+        </div>
+        <DrawerActions onCancel={onCancel}>
+          <Button type="submit" variant="outline" disabled={!newEmail.trim() || m.isPending}>
+            {m.isPending ? t`Đang gửi…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Đổi email`}</>}
           </Button>
-        </CardFooter>
+        </DrawerActions>
       </form>
-    </Card>
+    </div>
   );
 }
 
@@ -509,24 +457,11 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
             </Alert>
           )}
         </div>
-        <div className="account-drawer-actions">
-          <Button type="button" variant="outline" onClick={onCancel}><IconX className="h-4 w-4 mr-1.5" />{t`Huỷ`}</Button>
-          <Button
-            type="submit"
-            variant="outline"
-            disabled={!canSubmit || m.isPending}
-            className="w-full sm:w-auto"
-          >
-            {m.isPending ? (
-              t`Đang đổi…`
-            ) : (
-              <>
-                <IconCheck className="h-4 w-4 mr-1.5" />
-                {t`Đổi mật khẩu`}
-              </>
-            )}
+        <DrawerActions onCancel={onCancel}>
+          <Button type="submit" variant="outline" disabled={!canSubmit || m.isPending}>
+            {m.isPending ? t`Đang đổi…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Đổi mật khẩu`}</>}
           </Button>
-        </div>
+        </DrawerActions>
       </form>
     </div>
   );
@@ -537,17 +472,17 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
 interface DeleteProps {
   userId: string;
   onDeleted: () => Promise<void> | void;
+  onCancel: () => void;
 }
 
-function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
+function DeleteAccountCard({ userId, onDeleted, onCancel }: DeleteProps) {
   const toast = useToast();
   const [confirmText, setConfirmText] = useState("");
-  const [expanded, setExpanded] = useState(true);
 
   const { data: blocking } = useQuery({
     queryKey: queryKeys.myBlockingClans(userId),
     queryFn: () => countMyBlockingClans(),
-    enabled: !!userId && expanded,
+    enabled: !!userId,
   });
 
   const m = useMutation({
@@ -565,10 +500,9 @@ function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
   const canSubmit = !blocked && confirmText === "XOA";
 
   return (
-    <Card className="border-destructive/40">
-      <CardHeader>
-        <CardTitle className="text-destructive">{t`Xoá tài khoản`}</CardTitle>
-        <CardDescription>
+    <div className="account-drawer-form">
+      <div className="account-drawer-fields">
+        <p className="account-field-note">
           <Trans>
             <Trans>
               <Trans>
@@ -577,11 +511,7 @@ function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
               </Trans>
             </Trans>
           </Trans>
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {expanded && (
-          <>
+        </p>
             {blocked && (
               <Alert variant="destructive">
                 <Trans>
@@ -592,70 +522,39 @@ function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
                 </Trans>
               </Alert>
             )}
-            <div className="space-y-2">
-              <Label htmlFor="confirm">
-                <Trans>
-                Gõ <code className="font-bold">XOA</code> để xác nhận
-                </Trans>
-              </Label>
-              <Input
-                icon={<IconLock />}
-                id="confirm"
-                value={confirmText}
-                onChange={(e) => setConfirmText(e.target.value)}
-                disabled={blocked}
-              />
-            </div>
-            {m.error && (
-              <Alert variant="destructive">
-                <AlertDescription>
-                  {(m.error as Error).message}
-                </AlertDescription>
-              </Alert>
-            )}
-          </>
+        <FormSection>
+          <TextField
+            label={t`Gõ XOA để xác nhận`}
+            id="confirm"
+            icon={<IconLock />}
+            placeholder={t`Chạm để nhập`}
+            value={confirmText}
+            onChange={(e) => setConfirmText(e.target.value)}
+            disabled={blocked}
+          />
+        </FormSection>
+        {m.error && (
+          <Alert variant="destructive">
+            <AlertDescription>{(m.error as Error).message}</AlertDescription>
+          </Alert>
         )}
-      </CardContent>
-      {!expanded ? (
-        <CardFooter>
-          <Button
-            variant="outline"
-            onClick={() => setExpanded(true)}
-            className="w-full sm:w-auto"
-          >
-            <IconTrash className="h-4 w-4 mr-1.5 text-destructive" />
-            {t`Tôi muốn xoá tài khoản`}
-          </Button>
-        </CardFooter>
-      ) : (
-        <CardFooter className="flex-wrap justify-end gap-3 border-t pt-4">
-          <Button
-            variant="destructive"
-            disabled={!canSubmit || m.isPending}
-            onClick={() => m.mutate()}
-          >
-            {m.isPending ? (
-              t`Đang xoá…`
-            ) : (
-              <>
-                <IconTrash className="h-4 w-4 mr-1.5" />
-                {t`Xoá tài khoản vĩnh viễn`}
-              </>
-            )}
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setExpanded(false);
-              setConfirmText("");
-            }}
-          >
-            <IconX className="h-4 w-4 mr-1.5" />
-            {t`Huỷ`}
-          </Button>
-        </CardFooter>
-      )}
-    </Card>
+      </div>
+      <DrawerActions onCancel={onCancel}>
+        <Button variant="destructive" disabled={!canSubmit || m.isPending} onClick={() => m.mutate()}>
+          {m.isPending ? t`Đang xoá…` : <><IconTrash className="h-4 w-4 mr-1.5" />{t`Xoá vĩnh viễn`}</>}
+        </Button>
+      </DrawerActions>
+    </div>
+  );
+}
+
+/** Chân ngăn kéo Tài khoản: Huỷ và nút chính chia đều một hàng. */
+function DrawerActions({ onCancel, children }: { onCancel: () => void; children: ReactNode }) {
+  return (
+    <div className="account-drawer-actions">
+      <Button type="button" variant="outline" onClick={onCancel}><IconX className="h-4 w-4 mr-1.5" />{t`Huỷ`}</Button>
+      {children}
+    </div>
   );
 }
 
