@@ -619,7 +619,6 @@ export default function Clans() {
         />
         <Fab
           to="/clans/new"
-          iconOnly
           panel={createPanel}
           label={t`Tạo dòng họ`}
           testId="create-clan-link"

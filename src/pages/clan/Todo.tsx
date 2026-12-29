@@ -418,12 +418,12 @@ export default function Todo() {
               >
                 <PersonAvatar gender={row.gender} size={36} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-medium truncate">
+                  <div className="break-words">
+                    <span className="mr-2 font-medium">
                       {row.full_name}
                     </span>
                     {row.generation !== null && (
-                      <span className="text-xs text-muted-foreground shrink-0">
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
                         <Trans>
                           Đời {row.generation - clan.generation_offset}
                         </Trans>
@@ -446,7 +446,7 @@ export default function Todo() {
                     ))}
                   </div>
                 </div>
-                <span className="text-muted-foreground text-sm shrink-0">
+                <span aria-hidden="true" className="hidden text-muted-foreground text-sm shrink-0 sm:inline">
                   →
                 </span>
               </button>

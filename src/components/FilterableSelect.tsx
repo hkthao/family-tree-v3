@@ -87,7 +87,7 @@ export function FilterableSelect({
 }) {
   const inFilterForm = useContext(FilterFormContext);
   variant = variant ?? (inFilterForm ? "row" : undefined);
-  label = label ?? (variant === "row" ? shortFilterLabel(ariaLabel) : undefined);
+  label = label ?? (variant === "row" ? shortFilterLabel(ariaLabel ?? filterLabel) : undefined);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);

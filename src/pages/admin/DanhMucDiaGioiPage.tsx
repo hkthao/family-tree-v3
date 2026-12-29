@@ -18,14 +18,7 @@ import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useToast } from "@/components/Toast";
-import {
-  IconMapPin,
-  IconSearch,
-  IconChevronRight,
-  IconTag,
-  IconMoreHorizontal,
-  IconCheck,
-} from "@/components/icons";
+import { IconMapPin, IconSearch, IconChevronRight, IconTag, IconMoreHorizontal, IconCheck, IconList } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { queryKeys } from "@/lib/queries/keys";
@@ -201,7 +194,7 @@ function CombinedCatalog() {
   return <section className="space-y-3">
     <CollapsibleFilters activeCount={filterCount} onReset={reset} title={t`Bộ lọc danh mục`} search={(toggle) => <SearchInput label={t`Tìm địa giới`} value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder={t`Tên hoặc mã`} rightSlot={toggle} />}>
       <FilterGroup><FormSection>
-        <SelectRow id="catalog-type" label={t`Danh mục`} value={category} onChange={(e) => setCategory(e.target.value as CatalogType)}><option value="all">{t`Tất cả`}</option><option value="provinces">{t`Tỉnh/Thành`}</option><option value="wards">{t`Xã/Phường`}</option></SelectRow>
+        <SelectRow id="catalog-type" label={t`Danh mục`} icon={<IconList />} value={category} onChange={(e) => setCategory(e.target.value as CatalogType)}><option value="all">{t`Tất cả`}</option><option value="provinces">{t`Tỉnh/Thành`}</option><option value="wards">{t`Xã/Phường`}</option></SelectRow>
         {category !== "wards" && <SelectRow id="catalog-region" label={t`Vùng miền`} icon={<IconMapPin />} value={region} onChange={(e) => setRegion(e.target.value as VnRegion | "")}><option value="">{t`Mọi vùng`}</option>{(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => <option key={r} value={r}>{VN_REGION_LABEL[r]}</option>)}</SelectRow>}
         {category === "wards" && <><RichSelect variant="row" searchable id="ward-prov" label={t`Tỉnh/thành`} ariaLabel={t`Tỉnh/thành`} icon={<IconMapPin />} value={provinceCode} onChange={setProvinceCode} options={[{ value: "", label: t`Tất cả tỉnh/thành` }, ...provinces.map((p) => ({ value: p.code, label: p.name }))]} searchPlaceholder={t`Tìm tỉnh/thành`} /><SelectRow id="ward-kind-filter" label={t`Loại đơn vị`} icon={<IconTag />} value={kind} onChange={(e) => setKind(e.target.value as VnWardKind | "")}><option value="">{t`Xã, phường, đặc khu`}</option>{(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => <option key={k} value={k}>{VN_WARD_KIND_LABEL[k]}</option>)}</SelectRow></>}
       </FormSection></FilterGroup>
@@ -211,7 +204,7 @@ function CombinedCatalog() {
     <Fab onClick={() => { setNewType(category === "wards" ? "ward" : "province"); setEditing("new"); }} label={t`Thêm địa danh`} />
     {selected.size > 0 && <SharedSelectionBar count={selected.size} total={total} onSelectAll={() => void selectAll()} onClear={() => setSelected(new Set())} onDelete={() => void doDelete()} deleting={bulkDelete.isPending} />}
     <SidePanel open={!!editing} title={editing === "new" ? t`Thêm địa danh` : editRow?.kind === "province" ? t`Sửa tỉnh/thành` : t`Sửa xã/phường`} subtitle={editRow ? editRow.row.name : undefined} onClose={() => { setEditing(null); }}>
-      {editing === "new" ? <><SelectRow id="new-catalog-type" label={t`Danh mục`} value={newType} onChange={(e) => setNewType(e.target.value as "province" | "ward")}><option value="province">{t`Tỉnh/Thành`}</option><option value="ward">{t`Xã/Phường`}</option></SelectRow>{newType === "province" ? <ProvinceForm row={null} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} /> : <WardForm row={null} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} />}</> : editRow?.kind === "province" ? <ProvinceForm row={editRow.row as VnProvince} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : editRow?.kind === "ward" ? <WardForm row={editRow.row as VnWard} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : null}
+      {editing === "new" ? <><div className="mb-3"><FormSection><SelectRow id="new-catalog-type" label={t`Danh mục`} icon={<IconList />} value={newType} onChange={(e) => setNewType(e.target.value as "province" | "ward")}><option value="province">{t`Tỉnh/Thành`}</option><option value="ward">{t`Xã/Phường`}</option></SelectRow></FormSection></div>{newType === "province" ? <ProvinceForm row={null} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} /> : <WardForm row={null} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} />}</> : editRow?.kind === "province" ? <ProvinceForm row={editRow.row as VnProvince} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : editRow?.kind === "ward" ? <WardForm row={editRow.row as VnWard} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : null}
     </SidePanel>
   </section>;
 }
