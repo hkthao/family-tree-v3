@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { IconCalendar, IconCheck } from "@/components/icons";
+import { IconCalendar, IconCheck, IconX } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { RelationSheet } from "@/components/RelationSheet";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormActions } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import { invalidateClanData } from "@/lib/cache";
 import { queryKeys } from "@/lib/queries/keys";
@@ -131,13 +132,12 @@ export function QuickDateFixSheet({
       onClose={onClose}
     >
       <form onSubmit={onSubmit} className="space-y-5 pb-6">
+        <FormSection>
         {fixBirth && (
           <div className="space-y-2">
-            <Label htmlFor="quick_birth_year" required={!fixDeath}>
-              {t`Năm sinh`}
-            </Label>
-            <Input
+            <TextField
               id="quick_birth_year"
+              label={t`Năm sinh`}
               icon={<IconCalendar />}
               type="number"
               inputMode="numeric"
@@ -148,6 +148,7 @@ export function QuickDateFixSheet({
               onChange={(e) => setBirthYear(e.target.value)}
               placeholder="vd 1942"
               autoFocus
+              required={!fixDeath}
             />
             <p className="text-xs text-muted-foreground">
               Không nhớ chính xác cũng được — gõ năm gần đúng. Để trống nếu hoàn
@@ -159,11 +160,9 @@ export function QuickDateFixSheet({
 
         {fixDeath && (
           <div className="space-y-2">
-            <Label htmlFor="quick_death_year" required={!fixBirth}>
-              {t`Năm mất`}
-            </Label>
-            <Input
+            <TextField
               id="quick_death_year"
+              label={t`Năm mất`}
               icon={<IconCalendar />}
               type="number"
               inputMode="numeric"
@@ -174,9 +173,11 @@ export function QuickDateFixSheet({
               onChange={(e) => setDeathYear(e.target.value)}
               placeholder="vd 2018"
               autoFocus={!fixBirth}
+              required={!fixBirth}
             />
           </div>
         )}
+        </FormSection>
 
         {touched &&
           ((fixBirth && fixDeath && !birthYear.trim() && !deathYear.trim()) ||
@@ -187,7 +188,7 @@ export function QuickDateFixSheet({
             </p>
           )}
 
-        <div className="sticky bottom-0 -mx-5 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-card border-t flex gap-2 z-10">
+        <FormActions className="sticky bottom-0 -mx-5 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-card border-t z-10">
           <Button
             type="submit"
             className="flex-1"
@@ -202,9 +203,9 @@ export function QuickDateFixSheet({
             onClick={onClose}
             className="shrink-0"
           >
-            {t`Đóng`}
+            <><IconX className="mr-1.5 h-4 w-4" />{t`Đóng`}</>
           </Button>
-        </div>
+        </FormActions>
 
         <p className="text-xs text-muted-foreground">
           {t`Cần sửa thêm (ngày, tháng, âm lịch)?`}{" "}

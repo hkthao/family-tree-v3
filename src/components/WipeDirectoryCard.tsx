@@ -2,11 +2,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { useToast } from "@/components/Toast";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { Input } from "@/components/ui/input";
 import { IconFlame, IconTrash } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { wipeClanDirectory } from "@/lib/queries/admin";
 
 import { Trans } from "@lingui/react/macro";
@@ -51,22 +52,18 @@ export function WipeDirectoryCard({
         </Trans>
       </Alert>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="wipe-confirm">
+      <FormSection>
+        <FieldRow id="wipe-confirm" label={
           <Trans>
             Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "}
             {clan.person_count} người:
           </Trans>
-        </Label>
-        <Input
-          id="wipe-confirm"
+        }
           icon={<IconFlame />}
-          value={confirmText}
-          onChange={(e) => setConfirmText(e.target.value)}
-          placeholder={clan.name}
-          autoComplete="off"
-        />
-      </div>
+        >
+          <Input id="wipe-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" />
+        </FieldRow>
+      </FormSection>
 
       <Button
         size="sm"

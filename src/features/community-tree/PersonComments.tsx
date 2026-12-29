@@ -11,6 +11,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldRow } from "@/components/form/FieldRow";
 
 import {
   addComment,
@@ -166,6 +167,7 @@ export function PersonComments({
               ? t`Trả lời ${replyTo.mine ? t`bạn` : contributorDisplayName(replyTo.label)}`
               : t`Thêm bình luận`}
           </Label>
+          <FieldRow id="ct-comment" label={t`Bình luận`}>
           <Textarea
             id="ct-comment"
             maxLength={1000}
@@ -173,6 +175,7 @@ export function PersonComments({
             value={body}
             onChange={(e) => setBody(e.target.value)}
           />
+          </FieldRow>
           <div className="flex justify-end gap-2">
             {replyTo && (
               <Button

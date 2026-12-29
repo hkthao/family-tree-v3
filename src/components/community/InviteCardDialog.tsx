@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -12,6 +11,12 @@ import { IconSend, IconSheet } from "@/components/icons";
 import { SidePanel } from "@/components/SidePanel";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { RichSelect } from "@/components/ui/rich-select";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormActions } from "@/components/ui/form-actions";
 import { useToast } from "@/components/Toast";
 import {
   DEFAULT_THEME,
@@ -39,9 +44,7 @@ import {
   IconUsers,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import {
@@ -316,12 +319,11 @@ export function InviteCardBody({
   const gridCls =
     layout === "page"
       ? "grid grid-cols-1 gap-3"
-      : "grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-3";
+      : "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-3";
   const actionsRow = (
-    <div className={layout === "page" ? "grid grid-cols-1 gap-2 sm:grid-cols-3" : "grid grid-cols-2 gap-2"}>
+    <FormActions>
       <Button
         type="button"
-        size="sm"
         variant="outline"
         className="w-full px-3 text-sm"
         onClick={() => {
@@ -336,7 +338,6 @@ export function InviteCardBody({
       </Button>
       <Button
         type="button"
-        size="sm"
         variant="outline"
         className="w-full px-3 text-sm"
         disabled={busy}
@@ -347,15 +348,14 @@ export function InviteCardBody({
       </Button>
       <Button
         type="button"
-        size="sm"
-        className={layout === "page" ? "w-full px-3 text-sm" : "col-span-2 w-full px-3 text-sm"}
+        className="w-full px-3 text-sm"
         disabled={busy}
         onClick={() => void onShare()}
       >
         <IconShare2 className="mr-1.5 h-4 w-4" />
         {busy ? t`Đang tạo…` : t`Chia sẻ`}
       </Button>
-    </div>
+    </FormActions>
   );
   // Trang riêng: các mẫu xếp thành lưới ngay trong bước 1 (ngăn kéo thì ở cột bên cạnh ảnh).
   const templateGrid = (
@@ -419,9 +419,11 @@ export function InviteCardBody({
         <div className="space-y-4">
           {layout === "page" && typeSlot}
           {layout !== "page" && (
-            <div className="min-w-0 space-y-1.5">
-              <Label>{t`Mẫu thiệp`}</Label>
+            <FormSection>
               <RichSelect
+              variant="row"
+              id="inv-template"
+              label={t`Mẫu thiệp`}
               searchable
               ariaLabel={t`Mẫu thiệp`}
               icon={<IconSheet />}
@@ -435,34 +437,32 @@ export function InviteCardBody({
                 value: `${tp.variant}|${tp.theme}`,
                 label: `${VARIANT_LABEL[tp.variant]} · ${THEME_LABEL[tp.theme]}`,
               }))}
-            />
-            </div>
+              />
+            </FormSection>
           )}
           <div className="grid grid-cols-1 gap-3">
-            <div className="min-w-0 space-y-1.5">
-              <Label htmlFor="inv-format">{t`Khổ ảnh`}</Label>
-              <Select
+            <FormSection>
+              <SelectRow
                 id="inv-format"
+                label={t`Khổ ảnh`}
                 icon={<IconCamera />}
                 value={format}
                 onChange={(e) => setFormat(e.target.value as CardFormat)}
               >
                 <option value="square">{t`Vuông (FB, Zalo)`}</option>
                 <option value="vertical">{t`Dọc (Story)`}</option>
-              </Select>
-            </div>
-            <div className="min-w-0 space-y-1.5">
-              <Label htmlFor="inv-aud">{t`Người đọc`}</Label>
-              <Select
+              </SelectRow>
+              <SelectRow
                 id="inv-aud"
+                label={t`Người đọc`}
                 icon={<IconUsers />}
                 value={audience}
                 onChange={(e) => setAudience(e.target.value as InviteAudience)}
               >
                 <option value="young">{t`Người trẻ`}</option>
                 <option value="old">{t`Người lớn tuổi`}</option>
-              </Select>
-            </div>
+              </SelectRow>
+            </FormSection>
           </div>
           {layout === "page" && templateGrid}
         </div>
@@ -472,9 +472,9 @@ export function InviteCardBody({
         <div className="space-y-4">
           <div className={gridCls}>
             <div className="min-w-0 space-y-1.5">
-              <Label htmlFor="inv-xh">{t`Xưng hô`}</Label>
-              <Select
+              <SelectRow
                 id="inv-xh"
+                label={t`Xưng hô`}
                 icon={<IconUser />}
                 value={xungHo}
                 onChange={(e) => setXungHo(e.target.value)}
@@ -484,35 +484,30 @@ export function InviteCardBody({
                     {x}
                   </option>
                 ))}
-              </Select>
+              </SelectRow>
             </div>
             <div className="col-span-2 min-w-0 space-y-1.5">
-              <Label htmlFor="inv-preset">{t`Mẫu chữ trên ảnh`}</Label>
-              <Select
+              <RichSelect
+                variant="row"
+                searchable
                 id="inv-preset"
+                label={t`Mẫu chữ trên ảnh`}
+                ariaLabel={t`Mẫu chữ trên ảnh`}
                 icon={<IconPencil />}
                 value={presetId}
-                onChange={(e) => applyPreset(e.target.value)}
-              >
-                <option value="auto">{t`Mặc định (theo lựa chọn ở trên)`}</option>
-                {INVITE_TEXT_PRESETS[variant].map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {PRESET_LABEL[p.id] ?? p.label}
-                  </option>
-                ))}
-                {presetId === "custom" && (
-                  <option value="custom">{t`Đã sửa tay`}</option>
-                )}
-              </Select>
+                onChange={applyPreset}
+                options={[
+                  { value: "auto", label: t`Mặc định (theo lựa chọn ở trên)` },
+                  ...INVITE_TEXT_PRESETS[variant].map((p) => ({ value: p.id, label: PRESET_LABEL[p.id] ?? p.label })),
+                  ...(presetId === "custom" ? [{ value: "custom", label: t`Đã sửa tay` }] : []),
+                ]}
+              />
             </div>
-            <label className="col-span-2 flex cursor-pointer items-center gap-2 text-sm">
-              <CheckControl
-                type="checkbox"
+            <CheckRow
+                label={t`Hiện hướng dẫn 3 bước`}
                 checked={showGuide}
                 onChange={(e) => setShowGuide(e.target.checked)}
               />
-              {t`Hiện hướng dẫn 3 bước`}
-            </label>
           </div>
           <details className="rounded-lg border bg-muted/30 px-3 py-2">
             <summary className="cursor-pointer text-sm font-medium">{t`Sửa chữ trên ảnh`}</summary>
@@ -536,31 +531,28 @@ export function InviteCardBody({
                   string,
                 ][]
               ).map(([key, label]) => (
-                <div key={key} className="space-y-1.5">
-                  <Label htmlFor={`inv-t-${key}`}>{label}</Label>
-                  <Input
+                <TextField
+                    key={key}
                     id={`inv-t-${key}`}
+                    label={label}
                     value={custom?.[key] ?? autoCopy[key]}
                     onChange={(e) => editCustom({ [key]: e.target.value })}
                   />
-                </div>
               ))}
               {showGuide &&
                 autoCopy.steps.map((auto, i) => (
-                  <div key={i} className="space-y-1.5">
-                    <Label htmlFor={`inv-s-${i}`}>{t`Bước ${i + 1}`}</Label>
-                    <Input
+                  <TextField
+                      key={i}
                       id={`inv-s-${i}`}
+                      label={t`Bước ${i + 1}`}
                       value={custom?.steps?.[i] ?? auto}
                       onChange={(e) => editStep(i, e.target.value)}
                     />
-                  </div>
                 ))}
               {custom && (
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
                   onClick={() => applyPreset("auto")}
                 >
                   {t`Khôi phục chữ gốc`}
@@ -574,9 +566,9 @@ export function InviteCardBody({
       {step === 3 && (
         <div className="space-y-4">
           <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="inv-link">{t`Link nằm ở đâu`}</Label>
-            <Select
+            <SelectRow
               id="inv-link"
+              label={t`Link nằm ở đâu`}
               icon={<IconLink />}
               value={linkPlace}
               onChange={(e) => setLinkPlace(e.target.value as InviteLinkPlace)}
@@ -586,11 +578,11 @@ export function InviteCardBody({
               {format === "vertical" && (
                 <option value="sticker">{t`Nhãn dán link (Story)`}</option>
               )}
-            </Select>
+            </SelectRow>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="inv-msg">{t`Tin nhắn đăng kèm (sửa thoải mái)`}</Label>
-            <Textarea
+            <FieldRow id="inv-msg" label={t`Tin nhắn đăng kèm (sửa thoải mái)`}>
+              <Textarea
               id="inv-msg"
               rows={4}
               value={message}
@@ -598,7 +590,9 @@ export function InviteCardBody({
                 setEdited(true);
                 setMessage(e.target.value);
               }}
-            />
+                placeholder={t`Chạm để nhập`}
+              />
+            </FieldRow>
             <p className="text-xs text-muted-foreground">
               {t`Ảnh trên mạng xã hội không bấm được — nhớ dán link ở chỗ đã chọn. Mẹo: để link ở bình luận đầu tiên.`}
             </p>
@@ -674,7 +668,7 @@ export function InviteCardBody({
             </div>
           </CollapsibleCard>
         </div>
-        <div className="shrink-0 border-t bg-background px-4 py-3">{actionsRow}</div>
+        {actionsRow}
       </div>
 
       {exportNode}

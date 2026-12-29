@@ -4,6 +4,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Chip } from "@/components/Chip";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { FileDropzone } from "@/components/FileDropzone";
 import {
@@ -17,10 +20,7 @@ import {
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Callout } from "@/components/ui/callout";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
-import { Select } from "@/components/ui/select";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import {
   LADDER_BACKGROUND_SIZE,
@@ -281,39 +281,31 @@ export function LadderBackgroundPanel({
             side={
               <>
                 <ReadOnlyFieldset readOnly={readOnly}>
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="ladder-name-vi"
-                      required
-                    >{t`Tên hình tiếng Việt`}</Label>
-                    <Input
+                  <FormSection>
+                    <TextField
                       id="ladder-name-vi"
+                      label={t`Tên hình tiếng Việt`}
                       icon={<IconTag />}
-                      placeholder={t`Ví dụ: Đồng quê mùa gặt`}
                       value={name}
                       required
                       disabled={saving}
                       onChange={(e) => setName(e.target.value)}
+                      placeholder={t`Ví dụ: Đồng quê mùa gặt`}
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="ladder-name-en">{t`Tên hình tiếng Anh (tuỳ chọn)`}</Label>
-                    <Input
+                    <TextField
                       id="ladder-name-en"
-                      placeholder={t`Ví dụ: Harvest season`}
+                      label={t`Tên hình tiếng Anh (tuỳ chọn)`}
                       icon={<IconTag />}
                       value={english}
                       disabled={saving}
                       onChange={(e) => setEnglish(e.target.value)}
+                      placeholder={t`Ví dụ: Harvest season`}
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="ladder-sort">{t`Thứ tự`}</Label>
-                    <Input
+                    <TextField
                       id="ladder-sort"
+                      label={t`Thứ tự`}
                       icon={<IconList />}
                       type="number"
-                      placeholder={t`Số nhỏ đứng trước`}
                       value={sort}
                       required
                       min={-2147483648}
@@ -321,8 +313,9 @@ export function LadderBackgroundPanel({
                       step={1}
                       disabled={saving}
                       onChange={(e) => setSort(e.target.value)}
+                      placeholder={t`Số nhỏ đứng trước`}
                     />
-                  </div>
+                  </FormSection>
                   {readOnly ? (
                     <p>{visible ? t`Đang hiện` : t`Đang ẩn`}</p>
                   ) : (
@@ -344,9 +337,10 @@ export function LadderBackgroundPanel({
                 {visible && !bothImages && (
                   <Callout tone="danger">{t`Cần cả ảnh dọc và ảnh ngang để hiện cho mọi người.`}</Callout>
                 )}
-                <label className="block space-y-2 font-medium">
-                  <span>{t`Khổ ảnh`}</span>
-                  <Select
+                <FormSection>
+                  <SelectRow
+                    id="ladder-kind"
+                    label={t`Khổ ảnh`}
                     icon={<IconMaximize />}
                     value={kind}
                     disabled={saving}
@@ -354,8 +348,8 @@ export function LadderBackgroundPanel({
                   >
                     <option value="doc">{t`Bản dọc`}</option>
                     <option value="ngang">{t`Bản ngang`}</option>
-                  </Select>
-                </label>
+                  </SelectRow>
+                </FormSection>
               </>
             }
             below={

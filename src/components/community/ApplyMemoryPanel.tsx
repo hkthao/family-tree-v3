@@ -4,11 +4,12 @@ import { useState } from "react";
 
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
-import { IconBook, IconCamera, IconCheck } from "@/components/icons";
+import { IconBook, IconCamera, IconCheck, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import {
@@ -139,27 +140,27 @@ export function ApplyMemoryPanel({
             ))}
         </div>
 
+        {(target === "bio" || target === "manual") && <FormSection>
         {target === "bio" && (
-          <div className="space-y-1.5">
-            <Label htmlFor="apply-bio">{t`Đoạn sẽ thêm vào tiểu sử`}</Label>
-            <Textarea id="apply-bio" icon={<IconBook />} rows={7} value={text} onChange={(e) => setText(e.target.value)} />
-          </div>
+            <FieldRow id="apply-bio" label={t`Đoạn sẽ thêm vào tiểu sử`} icon={<IconBook />}>
+              <Textarea id="apply-bio" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder={t`Chạm để nhập`} />
+            </FieldRow>
         )}
         {target === "manual" && (
-          <div className="space-y-1.5">
-            <Label htmlFor="apply-note">{t`Ghi chú (không bắt buộc)`}</Label>
-            <Input
+            <TextField
               id="apply-note"
+              label={t`Ghi chú (không bắt buộc)`}
               value={note}
               maxLength={200}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t`vd: đã cập nhật ngày giỗ, đã thêm vào mộ phần`}
             />
-          </div>
         )}
+        </FormSection>}
 
         <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
+            <IconX className="mr-1.5 h-4 w-4" />
             {t`Huỷ`}
           </Button>
           <Button type="submit" disabled={apply.isPending}>

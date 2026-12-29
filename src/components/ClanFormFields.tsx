@@ -8,9 +8,7 @@ import { Select } from "@/components/ui/select";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
 import { IconBuildings, IconScroll, IconTree } from "@/components/icons";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { CreateClanInput } from "@/lib/queries/clans";
 import type { UpdateClanInput } from "@/lib/queries/clan-update";
@@ -143,12 +141,10 @@ export function ClanBasicFields({
   }
   return (
     <div className="space-y-5">
-      <div className="space-y-2">
-        <Label htmlFor={`${idPrefix}-name`} required>
-          {t`Tên dòng họ`}
-        </Label>
-        <Input
+      <FormSection>
+        <TextField
           id={`${idPrefix}-name`}
+          label={t`Tên dòng họ`}
           icon={<IconBuildings />}
           data-testid="clan-name-input"
           required
@@ -158,25 +154,23 @@ export function ClanBasicFields({
           onChange={(e) => set({ name: e.target.value })}
           placeholder={t`Vd: Họ Nguyễn Hữu`}
         />
-      </div>
-      <div className="space-y-1">
-        <Textarea
+        <FieldRow id={`${idPrefix}-description`} label={t`Mô tả (tuỳ chọn)`} icon={<IconScroll />} disabled={disabled}>
+          <textarea
           id={`${idPrefix}-description`}
-          label={t`Mô tả (tuỳ chọn)`}
-          icon={<IconScroll />}
           data-testid="clan-description-input"
           maxLength={500}
           rows={3}
           disabled={disabled}
           value={value.description}
           onChange={(e) => set({ description: e.target.value })}
+          className="w-full min-h-24 resize-y border-0 bg-transparent p-0 text-base leading-relaxed outline-none placeholder:text-muted-foreground"
           placeholder={t`Vài dòng giới thiệu về dòng họ`}
-          className="leading-relaxed"
-        />
+          />
+        </FieldRow>
         <p className="text-right text-xs text-muted-foreground">
           {value.description.length}/500
         </p>
-      </div>
+      </FormSection>
       {disabled || !showFrame ? null : (
         <AvatarFramePicker
           value={value.avatar_frame}

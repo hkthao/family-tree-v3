@@ -8,6 +8,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Label } from "@/components/ui/label";
 import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -121,6 +122,7 @@ export function MergePanel({
           <p className="text-xs text-muted-foreground">
             <Trans>Vd: cùng cha mẹ, cùng bia mộ, cùng ngày mất.</Trans>
           </p>
+          <FieldRow id="ct-merge-reason" label={t`Lý do gộp`}>
           <Textarea
             id="ct-merge-reason"
             maxLength={300}
@@ -128,6 +130,7 @@ export function MergePanel({
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           />
+          </FieldRow>
         </div>
         <Callout tone="warning">
           <Trans>Gộp chuyển quan hệ và bình luận của bản bị gộp sang bản giữ. Bản bị

@@ -29,6 +29,7 @@ import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldRow } from "@/components/form/FieldRow";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { listCommunityClans, type ClanSummary } from "@/lib/queries/clans";
@@ -454,9 +455,9 @@ function TokenBody(props: ModeStepProps) {
         </p>
       </div>
 
+      <FieldRow id="note" label={t`Ghi chú`}>
       <Textarea
         id="note"
-        label={t`Ghi chú`}
         icon={<IconScroll />}
         rows={3}
         maxLength={500}
@@ -464,6 +465,7 @@ function TokenBody(props: ModeStepProps) {
         onChange={(e) => props.setNote(e.target.value)}
         placeholder={t`Tuỳ chọn. Ghi chú thêm về quan hệ.`}
       />
+      </FieldRow>
 
       {props.tokenError && (
         <Alert variant="destructive">
@@ -754,9 +756,9 @@ function PeerConfirmStep({
         </div>
       </div>
 
+      <FieldRow id="note" label={t`Ghi chú (tuỳ chọn)`}>
       <Textarea
         id="note"
-        label={t`Ghi chú (tuỳ chọn)`}
         icon={<IconScroll />}
         rows={3}
         maxLength={500}
@@ -764,6 +766,7 @@ function PeerConfirmStep({
         onChange={(e) => setNote(e.target.value)}
         placeholder={t`Vd: Cưới năm 2010, có 2 con.`}
       />
+      </FieldRow>
 
       <Alert>
         <AlertDescription>

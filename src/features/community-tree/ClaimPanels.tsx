@@ -8,7 +8,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
+import { TextField } from "@/components/form/TextField";
 import { Label } from "@/components/ui/label";
 
 import { communityErrorText, redeemClaimCode } from "./api";
@@ -53,8 +53,9 @@ export function RedeemClaimPanel({
         </Callout>
         <div className="space-y-1.5">
           <Label htmlFor="ct-claim-code"><Trans>Mã nhận hồ sơ</Trans></Label>
-          <Input
+          <TextField
             id="ct-claim-code"
+            label={t`Mã nhận hồ sơ`}
             icon={<IconLock className="h-4 w-4" />}
             autoFocus
             autoCapitalize="characters"

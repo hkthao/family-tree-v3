@@ -6,8 +6,6 @@ import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { IconMapPin, IconTag } from "@/components/icons";
 import { InSidePanelContext } from "@/components/panel/context";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Chip } from "@/components/Chip";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
 
@@ -91,10 +89,10 @@ export function PersonAddressCard({
         }}
         onChange={(a) => onChange({ ...value, ...a })}
       />
-      <div className="space-y-1.5">
-        <Label htmlFor="person-addr-street">{t`Số nhà, thôn / xóm (tuỳ chọn)`}</Label>
-        <Input
+      <FormSection>
+        <TextField
           id="person-addr-street"
+          label={t`Số nhà, thôn / xóm (tuỳ chọn)`}
           icon={<IconMapPin />}
           maxLength={300}
           value={value.street_detail ?? ""}
@@ -102,9 +100,9 @@ export function PersonAddressCard({
             setStreet(e.target.value)
           }
           placeholder={t`vd: số 12, ngõ 5, thôn Đông`}
+          note={t`Chỉ hiện ở hồ sơ người này, không vẽ lên bản đồ.`}
         />
-        <p className="text-xs text-muted-foreground">{t`Chỉ hiện ở hồ sơ người này, không vẽ lên bản đồ.`}</p>
-      </div>
+      </FormSection>
     </section>
   );
 }

@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 import { IconSparkles, IconCheck, IconCopy } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
 import { SidePanel } from "@/components/SidePanel";
-import { Select } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { mcpUrl } from "@/lib/queries/api-tokens";
 
 import { t } from "@lingui/core/macro";
@@ -97,9 +97,10 @@ export function McpGuidePanel({
       size="lg"
     >
       <div className="space-y-5">
-        <Select
-          aria-label={t`Ứng dụng AI`}
-          icon={<IconSparkles />}
+        <FormSection>
+        <SelectRow
+          id="mcp-client"
+          label={t`Ứng dụng AI`}
           value={client}
           onChange={(e) => setClient(e.target.value as typeof client)}
           className="w-full"
@@ -108,12 +109,12 @@ export function McpGuidePanel({
           <option value="chatgpt">ChatGPT</option>
           <option value="claude-code">Claude Code</option>
           <option value="other">{t`Khác`}</option>
-        </Select>
+        </SelectRow>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="mcp-url">{t`Địa chỉ kết nối`}</Label>
-          <Input
+          <TextField
             id="mcp-url"
+            label={t`Địa chỉ kết nối`}
+            icon={<IconSparkles />}
             className="font-mono"
             value={custom || url}
             onChange={(e) => setCustom(e.target.value)}
@@ -121,13 +122,14 @@ export function McpGuidePanel({
             inputMode="url"
             autoCapitalize="off"
             spellCheck={false}
+            placeholder={t`Chạm để nhập`}
           />
           <P>
             {local
               ? t`Đây là địa chỉ máy bạn (localhost), ứng dụng AI trên mạng không truy cập được. Hãy sửa thành địa chỉ công khai của hệ thống.`
               : t`Địa chỉ này dùng cho các bước bên dưới. Thường bạn không cần sửa.`}
           </P>
-        </div>
+        </FormSection>
 
         {client === "claude" && (
           <ol className="space-y-4">

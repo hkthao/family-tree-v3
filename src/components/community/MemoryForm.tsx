@@ -1,4 +1,3 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -19,9 +18,12 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { track } from "@/lib/analytics";
 import { compressMemoryPhoto, uploadMemoryMedia } from "@/lib/photoUpload";
 import {
@@ -387,36 +389,22 @@ export function MemoryForm(props: Props) {
       )}
       {/* Chọn loại: một thanh phân đoạn gọn (không phải 3 ô to). */}
       {!answerMode && (
-        <div
-          role="radiogroup"
-          aria-label={t`Cách góp`}
-          className="flex rounded-lg border bg-muted/40 p-1"
-        >
-          {kinds.map((k) => (
-            <button
-              key={k.key}
-              type="button"
-              role="radio"
-              aria-checked={kind === k.key}
-              onClick={() => setKind(k.key)}
-              className={`flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-sm transition-colors [&>svg]:shrink-0 ${
-                kind === k.key
-                  ? "bg-background font-medium text-primary shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {k.icon}
-              <span className="truncate">{k.label}</span>
-            </button>
-          ))}
-        </div>
+        <FormSection>
+          <SegmentedRadio
+            name="memory-kind"
+            label={t`Cách góp`}
+            value={kind}
+            onChange={setKind}
+            options={kinds.map((k) => [k.key, k.label] as const)}
+          />
+        </FormSection>
       )}
 
       {kind === "photo" && mediaSource === "link" && (
-        <div className="space-y-1.5">
-          <Label htmlFor="memory-link">{t`Link ảnh`}</Label>
-          <Input
+        <FormSection className="space-y-1.5">
+          <TextField
             id="memory-link"
+            label={t`Link ảnh`}
             type="url"
             inputMode="url"
             icon={<IconLink />}
@@ -435,14 +423,14 @@ export function MemoryForm(props: Props) {
               {t`Tải ảnh lên thay vì dán link`}
             </button>
           </p>
-        </div>
+        </FormSection>
       )}
 
       {kind === "photo" && mediaSource === "file" && (
         <div className="space-y-2">
-          <Label htmlFor="memory-photo">{t`Chọn ảnh`}</Label>
-          <Input
+          <TextField
             id="memory-photo"
+            label={t`Chọn ảnh`}
             type="file"
             accept="image/*"
             icon={<IconCamera />}
@@ -471,15 +459,11 @@ export function MemoryForm(props: Props) {
         kind === "photo" &&
         mediaSource === "file" &&
         !isGuest && (
-          <label className="flex cursor-pointer items-start gap-2 text-sm">
-            <CheckControl
-              type="checkbox"
-              className="mt-0.5"
+          <CheckRow
+              label={t`Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)`}
               checked={identify}
               onChange={(e) => setIdentify(e.target.checked)}
             />
-            <span>{t`Nhờ cả nhà nhận diện người trong ảnh (ai cũng khoanh mặt, ghi tên được; người quản lý xác nhận)`}</span>
-          </label>
         )}
 
       {isInfo && (
@@ -488,9 +472,9 @@ export function MemoryForm(props: Props) {
             {t`Thấy thông tin trong gia phả bị sai hoặc thiếu? Sửa ô cần sửa — người quản lý dòng họ sẽ đối chiếu rồi mới cập nhật.`}
           </p>
           <div className="space-y-1.5">
-            <Label htmlFor="fact-name">{t`Họ và tên`}</Label>
-            <Input
+            <TextField
               id="fact-name"
+              label={t`Họ và tên`}
               placeholder={t`Họ tên đầy đủ, có dấu — vd: Nguyễn Văn Tư`}
               icon={<IconUser />}
               value={fName}
@@ -498,19 +482,16 @@ export function MemoryForm(props: Props) {
               onChange={(e) => setFName(e.target.value)}
             />
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-            <CheckControl
-              type="checkbox"
+          <CheckRow
+              label={t`Đã mất`}
               checked={fDeceased}
               onChange={(e) => setFDeceased(e.target.checked)}
             />
-            {t`Đã mất`}
-          </label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="fact-birth">{t`Năm sinh`}</Label>
-              <Input
+              <TextField
                 id="fact-birth"
+                label={t`Năm sinh`}
                 icon={<IconCalendar />}
                 inputMode="numeric"
                 value={fBirthYear}
@@ -522,9 +503,9 @@ export function MemoryForm(props: Props) {
             </div>
             {fDeceased && (
               <div className="space-y-1.5">
-                <Label htmlFor="fact-death">{t`Năm mất`}</Label>
-                <Input
+                <TextField
                   id="fact-death"
+                  label={t`Năm mất`}
                   icon={<IconCalendar />}
                   inputMode="numeric"
                   value={fDeathYear}
@@ -537,11 +518,11 @@ export function MemoryForm(props: Props) {
             )}
           </div>
           {fDeceased && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="fact-anniv-day">{t`Ngày giỗ (âm lịch)`}</Label>
-                <Input
+                <TextField
                   id="fact-anniv-day"
+                  label={t`Ngày giỗ (âm lịch)`}
                   icon={<IconCalendar />}
                   inputMode="numeric"
                   value={fAnnivDay}
@@ -552,9 +533,9 @@ export function MemoryForm(props: Props) {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="fact-anniv-month">{t`Tháng (âm lịch)`}</Label>
-                <Input
+                <TextField
                   id="fact-anniv-month"
+                  label={t`Tháng (âm lịch)`}
                   icon={<IconCalendar />}
                   inputMode="numeric"
                   value={fAnnivMonth}
@@ -569,9 +550,9 @@ export function MemoryForm(props: Props) {
             </div>
           )}
           <div className="space-y-1.5">
-            <Label htmlFor="fact-birthplace">{t`Quê quán / nơi sinh`}</Label>
-            <Input
+            <TextField
               id="fact-birthplace"
+              label={t`Quê quán / nơi sinh`}
               placeholder={t`Làng / xã, huyện, tỉnh — vd: Hoằng Hoá, Thanh Hoá`}
               icon={<IconMapPin />}
               value={fBirthPlace}
@@ -581,9 +562,9 @@ export function MemoryForm(props: Props) {
           </div>
           {fDeceased && (
             <div className="space-y-1.5">
-              <Label htmlFor="fact-burial">{t`Nơi an táng`}</Label>
-              <Input
+              <TextField
                 id="fact-burial"
+                label={t`Nơi an táng`}
                 placeholder={t`Nghĩa trang, xã, tỉnh — vd: nghĩa trang làng Đông Sơn`}
                 icon={<IconMapPin />}
                 value={fBurialPlace}
@@ -597,18 +578,15 @@ export function MemoryForm(props: Props) {
 
       {!isInfo && (
         <div className="space-y-1.5">
-          <Label htmlFor="memory-body">
-            {answerMode
+          <FieldRow id="memory-body" label={answerMode
               ? t`Câu trả lời`
               : kind === "story"
                 ? t`Bạn nhớ gì về ${who}?`
                 : kind === "photo"
                   ? t`Vài lời về tấm ảnh (không bắt buộc)`
-                  : t`Vài lời về đoạn ghi âm (không bắt buộc)`}
-          </Label>
+                  : t`Vài lời về đoạn ghi âm (không bắt buộc)`} icon={<IconBook />}>
           <Textarea
             id="memory-body"
-            icon={<IconBook />}
             rows={answerMode ? 8 : kind === "story" ? 6 : 3}
             value={body}
             maxLength={isGuest ? 5000 : 20000}
@@ -623,6 +601,7 @@ export function MemoryForm(props: Props) {
                     : t`Ai nói, nói về chuyện gì…`
             }
           />
+          </FieldRow>
           {kind === "story" && !answerMode && (
             <p className="text-xs text-muted-foreground">
               {t`Trên điện thoại: bấm 🎤 trên bàn phím rồi nói, máy tự chuyển thành chữ.`}
@@ -640,9 +619,9 @@ export function MemoryForm(props: Props) {
       {!isInfo && !answerMode && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="memory-year">{t`Khoảng năm (nếu nhớ)`}</Label>
-            <Input
+            <TextField
               id="memory-year"
+              label={t`Khoảng năm (nếu nhớ)`}
               icon={<IconCalendar />}
               inputMode="numeric"
               value={year}
@@ -653,9 +632,9 @@ export function MemoryForm(props: Props) {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="memory-place">{t`Ở đâu (nếu nhớ)`}</Label>
-            <Input
+            <TextField
               id="memory-place"
+              label={t`Ở đâu (nếu nhớ)`}
               icon={<IconMapPin />}
               value={place}
               maxLength={200}
@@ -668,13 +647,13 @@ export function MemoryForm(props: Props) {
 
       {!answerMode && (
         <div className="space-y-1.5">
-          <Label htmlFor="memory-source">
-            {isInfo
-              ? t`Bạn biết thông tin này từ đâu? (bắt buộc)`
-              : t`Bạn biết chuyện này từ đâu?`}
-          </Label>
-          <Input
+          <TextField
             id="memory-source"
+            label={
+              isInfo
+              ? t`Bạn biết thông tin này từ đâu? (bắt buộc)`
+              : t`Bạn biết chuyện này từ đâu?`
+            }
             icon={<IconUsers />}
             value={source}
             maxLength={200}
@@ -691,9 +670,9 @@ export function MemoryForm(props: Props) {
       {isGuest && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="memory-name">{t`Tên của bạn`}</Label>
-            <Input
+            <TextField
               id="memory-name"
+              label={t`Tên của bạn`}
               icon={<IconUser />}
               value={name}
               maxLength={80}
@@ -703,9 +682,9 @@ export function MemoryForm(props: Props) {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="memory-relation">{t`Bạn là gì của ${who}?`}</Label>
-            <Input
+            <TextField
               id="memory-relation"
+              label={t`Bạn là gì của ${who}?`}
               icon={<IconUsers />}
               value={relation}
               maxLength={120}
@@ -735,25 +714,17 @@ export function MemoryForm(props: Props) {
       {!isInfo && !answerMode && (
         <div className="space-y-2 text-sm">
           {!isGuest && (
-            <label className="flex cursor-pointer items-start gap-2">
-              <CheckControl
-                type="checkbox"
-                className="mt-0.5"
+            <CheckRow
+                label={t`Cho hiện ở trang chia sẻ (người ngoài có link cũng đọc được — chỉ áp dụng với người đã mất)`}
                 checked={showOnShare}
                 onChange={(e) => setShowOnShare(e.target.checked)}
               />
-              <span>{t`Cho hiện ở trang chia sẻ (người ngoài có link cũng đọc được — chỉ áp dụng với người đã mất)`}</span>
-            </label>
           )}
-          <label className="flex cursor-pointer items-start gap-2">
-            <CheckControl
-              type="checkbox"
-              className="mt-0.5"
+          <CheckRow
+              label={t`Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ`}
               checked={allowAi}
               onChange={(e) => setAllowAi(e.target.checked)}
             />
-            <span>{t`Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ`}</span>
-          </label>
         </div>
       )}
 

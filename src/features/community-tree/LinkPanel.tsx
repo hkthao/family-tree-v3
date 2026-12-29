@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Label } from "@/components/ui/label";
 import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -150,6 +151,7 @@ export function LinkPanel({
             <Trans>Vì sao bạn nghĩ hai người này có quan hệ? Giúp chủ bên kia duyệt
             nhanh.</Trans>
           </p>
+          <FieldRow id="ct-link-note" label={t`Ghi chú`}>
           <Textarea
             id="ct-link-note"
             maxLength={300}
@@ -157,6 +159,7 @@ export function LinkPanel({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
+          </FieldRow>
         </div>
         <Callout tone="note">
           <Trans>Hệ thống không bao giờ tự nối. Nối sai có thể báo cáo và hoàn tác. Cha

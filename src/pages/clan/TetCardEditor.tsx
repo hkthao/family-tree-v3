@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldRow } from "@/components/form/FieldRow";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { templatesByGenre } from "@/lib/cards/registry";
@@ -478,6 +479,7 @@ export default function TetCardEditor({
 
           <div className="space-y-1.5">
             <Label htmlFor="tet-wish">{t`Lời chúc (sửa được)`}</Label>
+            <FieldRow id="tet-wish" label={t`Lời chúc (sửa được)`}>
             <Textarea
               id="tet-wish"
               rows={4}
@@ -492,6 +494,7 @@ export default function TetCardEditor({
                 setEdits((m) => ({ ...m, [base]: e.target.value }))
               }
             />
+            </FieldRow>
           </div>
 
           <div className="grid grid-cols-1 gap-3">

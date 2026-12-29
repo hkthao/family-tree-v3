@@ -2,11 +2,10 @@ import { useMemo, useRef, useState } from "react";
 
 import { MemoryCard } from "@/components/community/MemoryCard";
 import { MemoryForm } from "@/components/community/MemoryForm";
-import { FilterableSelect } from "@/components/FilterableSelect";
+import { RichSelect } from "@/components/ui/rich-select";
 import { FaceTagger } from "@/components/community/FaceTagger";
 import { useToast } from "@/components/Toast";
 import { IconBook, IconUser } from "@/components/icons";
-import { Input } from "@/components/ui/input";
 import {
   PHOTO_IDENTIFY_ENABLED,
   readGuestProfile,
@@ -14,7 +13,8 @@ import {
   submitGuestFace,
 } from "@/lib/queries/community";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import type { ShareViewCommunity, ShareViewFace, ShareViewPerson } from "@/lib/queries/share-view";
 
 import { t } from "@lingui/core/macro";
@@ -176,7 +176,7 @@ export function CommunitySharePanel({
                   <Button
                     size="sm"
                     variant={q.id === questionId ? "default" : "outline"}
-                    className="shrink-0"
+                    className="min-h-11 shrink-0"
                     onClick={() => {
                       setQuestionId(q.id === questionId ? "" : q.id);
                       setPersonId(q.about_person_id ?? q.ask_person_id ?? "");
@@ -192,22 +192,22 @@ export function CommunitySharePanel({
       )}
 
       {!fixedPersonId && !isHoi && (
-        <div className="space-y-1.5">
-          <Label htmlFor="community-person">{t`Bạn muốn đóng góp về ai?`}</Label>
-          <FilterableSelect
+        <FormSection>
+          <RichSelect
+            variant="row"
             id="community-person"
-            icon={<IconUser />}
+            label={t`Bạn muốn đóng góp về ai?`}
+            ariaLabel={t`Tìm người`}
+            searchable="always"
+            searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
             value={personId}
             onChange={(v) => {
               setPersonId(v);
               setSent(null);
             }}
-            options={options}
-            emptyLabel={clanName ? t`Chuyện chung của ${clanName}` : t`Chuyện chung của dòng họ`}
-            filterLabel={t`Tìm người`}
-            filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+            options={[{ value: "", label: clanName ? t`Chuyện chung của ${clanName}` : t`Chuyện chung của dòng họ` }, ...options]}
           />
-        </div>
+        </FormSection>
       )}
 
       {isHoi && !questionId && !sent ? (
@@ -335,19 +335,17 @@ function GuestFaces({
   const all = [...faces, ...mine];
   return (
     <div className="space-y-3 rounded-xl border bg-card p-3">
-      <div className="space-y-1.5">
-        <label htmlFor={`face-guest-${memoryId}`} className="text-sm font-medium">
-          {t`Tên của bạn (để ghi người nhận diện)`}
-        </label>
-        <Input
+      <FormSection>
+        <TextField
           id={`face-guest-${memoryId}`}
+          label={t`Tên của bạn (để ghi người nhận diện)`}
           icon={<IconUser />}
           value={name}
           maxLength={80}
           onChange={(e) => setName(e.target.value)}
           placeholder={t`Ví dụ: Nguyễn Minh`}
         />
-      </div>
+      </FormSection>
       <FaceTagger
         src={src}
         alt={t`Ảnh nhờ nhận diện`}

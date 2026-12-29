@@ -11,6 +11,7 @@ import { IconCheck, IconHelp, IconScroll, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldRow } from "@/components/form/FieldRow";
 import {
   Card,
   CardContent,
@@ -261,14 +262,16 @@ export default function ContributionDetail() {
                 <CardTitle>{t`Xử lý`}</CardTitle>
               </CardHeader>
               <CardContent>
+                <FieldRow id="contribution-reject-note" label={t`Lý do (nếu từ chối hoặc cần thêm thông tin)`}>
                 <Textarea
-                  label={t`Lý do (nếu từ chối hoặc cần thêm thông tin)`}
+                  id="contribution-reject-note"
                   icon={<IconScroll />}
                   value={rejectNote}
                   onChange={(e) => setRejectNote(e.target.value)}
                   placeholder={t`VD: Cần ảnh giấy chứng tử để xác nhận ngày mất`}
                   rows={2}
                 />
+                </FieldRow>
               </CardContent>
             </Card>
           )}

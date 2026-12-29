@@ -1,10 +1,12 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
-import { FilterableSelect, type FilterableOption } from "@/components/FilterableSelect";
+import { type FilterableOption } from "@/components/FilterableSelect";
+import { RichSelect } from "@/components/ui/rich-select";
 import { IconCheck, IconPlus, IconTrash, IconUser, IconX } from "@/components/icons";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FormActions } from "@/components/ui/form-actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 import { t } from "@lingui/core/macro";
 
@@ -138,7 +140,7 @@ export function FaceTagger({
       </div>
 
       {canAdd && !drawing && (
-        <Button type="button" variant="outline" size="sm" onClick={() => setDrawing(true)}>
+      <Button type="button" variant="outline" onClick={() => setDrawing(true)}>
           <IconPlus className="mr-1.5 h-4 w-4" />
           {t`Khoanh một người`}
         </Button>
@@ -146,56 +148,51 @@ export function FaceTagger({
       {drawing && !ready && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t`Kéo trên ảnh để khoanh khuôn mặt người bạn nhận ra.`}</span>
-          <Button type="button" variant="outline" size="sm" onClick={reset}>
+          <Button type="button" variant="outline" onClick={reset}>
+            <IconX className="mr-1.5 h-4 w-4" />
             {t`Huỷ`}
           </Button>
         </div>
       )}
       {drawing && ready && (
-        <div className="space-y-3 rounded-lg border p-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="face-person">{t`Người này là ai trong gia phả?`}</Label>
-            <FilterableSelect
+        <FormSection className="rounded-lg border">
+          <RichSelect
+              variant="row"
               id="face-person"
-              icon={<IconUser />}
+              label={t`Người này là ai trong gia phả?`}
+              ariaLabel={t`Tìm người`}
+              searchable="always"
+              searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
               value={personId}
               onChange={setPersonId}
-              options={personOptions}
-              emptyLabel={t`Không có trong gia phả / không chắc`}
-              filterLabel={t`Tìm người`}
-              filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+              options={[{ value: "", label: t`Không có trong gia phả / không chắc` }, ...personOptions]}
             />
-          </div>
           {!personId && (
-            <div className="space-y-1.5">
-              <Label htmlFor="face-name">{t`Hoặc ghi tên người đó`}</Label>
-              <Input
+              <TextField
                 id="face-name"
+                label={t`Hoặc ghi tên người đó`}
                 icon={<IconUser />}
                 value={name}
                 maxLength={120}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t`vd: ông Tư, bác Hai Lành`}
               />
-            </div>
           )}
-          <div className="space-y-1.5">
-            <Label htmlFor="face-note">{t`Làm nghề gì / ghi chú (nếu biết)`}</Label>
-            <Input
+            <TextField
               id="face-note"
+              label={t`Làm nghề gì / ghi chú (nếu biết)`}
               value={note}
               maxLength={200}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t`vd: thợ mộc, giáo viên làng`}
             />
-          </div>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={reset}>
+          <FormActions>
+            <Button type="button" variant="outline" onClick={reset}>
+              <IconX className="mr-1.5 h-4 w-4" />
               {t`Huỷ`}
             </Button>
             <Button
               type="button"
-              size="sm"
               disabled={submitting || (!personId && !name.trim())}
               onClick={async () => {
                 await onSubmit({
@@ -210,8 +207,8 @@ export function FaceTagger({
               <IconCheck className="mr-1.5 h-4 w-4" />
               {t`Gửi`}
             </Button>
-          </div>
-        </div>
+          </FormActions>
+        </FormSection>
       )}
 
       {faces.length > 0 && (

@@ -2,15 +2,16 @@ import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
+import { RichSelect } from "@/components/ui/rich-select";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { InviteCardDialog } from "@/components/community/InviteCardDialog";
-import { IconCamera, IconCopy, IconHelp, IconLink, IconShare2, IconUser, IconUsers } from "@/components/icons";
+import { IconCamera, IconCheck, IconCopy, IconHelp, IconLink, IconShare2, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import { useAuth } from "@/hooks/useAuth";
@@ -151,55 +152,52 @@ export function QuestionPanel({
         >
           {!existing && (
             <>
-              <div className="space-y-1.5">
-                <Label htmlFor="q-text">{t`Câu hỏi`}</Label>
-                <Textarea
+              <FormSection>
+                <FieldRow id="q-text" label={t`Câu hỏi`} icon={<IconHelp />}>
+                  <Textarea
                   id="q-text"
-                  icon={<IconHelp />}
                   rows={3}
                   value={question}
                   maxLength={500}
                   onChange={(e) => setQuestion(e.target.value)}
-                />
+                  placeholder={t`Chạm để nhập`}
+                  />
+                </FieldRow>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {[weekly, ...SUGGESTED_QUESTIONS.filter((s) => s !== weekly)].slice(0, 6).map((s, i) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => setQuestion(s)}
-                      className={`rounded-full border px-2.5 py-1 text-left text-xs hover:border-primary ${question === s ? "border-primary bg-primary/10 text-primary" : ""}`}
+                      className={`min-h-11 rounded-full border px-2.5 py-1 text-left text-xs hover:border-primary ${question === s ? "border-primary bg-primary/10 text-primary" : ""}`}
                     >
                       {i === 0 ? t`Câu của tuần: ${s}` : s}
                     </button>
                   ))}
                 </div>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="q-ask">{t`Hỏi ai? (không bắt buộc)`}</Label>
-                <FilterableSelect
+                <RichSelect
+                  variant="row"
                   id="q-ask"
-                  icon={<IconUser />}
+                  label={t`Hỏi ai? (không bắt buộc)`}
+                  ariaLabel={t`Tìm người`}
+                  searchable="always"
+                  searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
                   value={askId}
                   onChange={setAskId}
-                  options={living}
-                  emptyLabel={t`Ai biết thì trả lời`}
-                  filterLabel={t`Tìm người`}
-                  filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+                  options={[{ value: "", label: t`Ai biết thì trả lời` }, ...living]}
                 />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="q-about">{t`Hỏi về ai? (không bắt buộc)`}</Label>
-                <FilterableSelect
+                <RichSelect
+                  variant="row"
                   id="q-about"
-                  icon={<IconUsers />}
+                  label={t`Hỏi về ai? (không bắt buộc)`}
+                  ariaLabel={t`Tìm người`}
+                  searchable="always"
+                  searchPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
                   value={aboutId}
                   onChange={setAboutId}
-                  options={everyone}
-                  emptyLabel={t`Không gắn người cụ thể`}
-                  filterLabel={t`Tìm người`}
-                  filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
+                  options={[{ value: "", label: t`Không gắn người cụ thể` }, ...everyone]}
                 />
-              </div>
+              </FormSection>
             </>
           )}
           <p className="text-sm text-muted-foreground">
@@ -207,29 +205,31 @@ export function QuestionPanel({
           </p>
           <FormActions>
             <Button type="button" variant="outline" onClick={close}>
+              <IconX className="mr-1.5 h-4 w-4" />
               {t`Huỷ`}
             </Button>
             <Button type="submit" disabled={make.isPending}>
-              <IconLink className="mr-1.5 h-4 w-4" />
+              <IconCheck className="mr-1.5 h-4 w-4" />
               {make.isPending ? t`Đang tạo…` : t`Tạo link hỏi`}
             </Button>
           </FormActions>
         </form>
       ) : (
         <div className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="q-url">{t`Link trả lời`}</Label>
-            <Input id="q-url" icon={<IconLink />} readOnly value={result.url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={result.url} variant="ghost" />} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="q-msg">{t`Tin nhắn soạn sẵn (sửa thoải mái)`}</Label>
-            <Textarea
+          <FormSection>
+            <FieldRow id="q-url" label={t`Link trả lời`} icon={<IconLink />}>
+              <Input id="q-url" readOnly value={result.url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={result.url} variant="ghost" />} />
+            </FieldRow>
+            <FieldRow id="q-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`}>
+              <Textarea
               id="q-msg"
               rows={6}
               value={result.message}
               onChange={(e) => setResult({ ...result, message: e.target.value })}
-            />
-          </div>
+                placeholder={t`Chạm để nhập`}
+              />
+            </FieldRow>
+          </FormSection>
           <Button type="button" variant="outline" className="w-full" onClick={() => setCardOpen(true)}>
             <IconCamera className="mr-1.5 h-4 w-4" />
             {t`Tạo ảnh để đăng Facebook / Zalo`}

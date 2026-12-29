@@ -1,10 +1,11 @@
 import { CheckControl } from "@/components/ui/check-control";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 
 import { IconBook, IconClock, IconSearch } from "@/components/icons";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -38,9 +39,9 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
   return (
     <fieldset disabled={disabled} className="space-y-3">
       <div className="space-y-1.5">
-        <Label htmlFor={id + "-ancestor"}>{t`Vị tổ trong dòng họ lịch sử`}</Label>
-        <Input
+        <TextField
           id={id + "-ancestor"}
+          label={t`Vị tổ trong dòng họ lịch sử`}
           icon={<IconSearch className="h-4 w-4" />}
           placeholder={t`Gõ ít nhất 2 ký tự để tìm vị tổ`}
           value={name}
@@ -74,14 +75,16 @@ export function DescentClaimFields({ draft, onChange, disabled }: {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor={id + "-evidence"}>{t`Căn cứ lời khai`}</Label>
-        <Textarea id={id + "-evidence"} icon={<IconBook className="h-4 w-4" />}
+        <FieldRow id={id + "-evidence"} label={t`Căn cứ lời khai`} icon={<IconBook className="h-4 w-4" />}>
+        <Textarea id={id + "-evidence"}
           rows={2} maxLength={500} value={draft.evidence}
           placeholder={t`Gia phả giấy, bia, sắc phong hoặc truyền khẩu…`}
           onChange={(event) => onChange({ ...draft, evidence: event.target.value })} />
+        </FieldRow>
       </div>
       <div className="space-y-1.5">
         <Label htmlFor={id + "-gap"}>{t`Số đời thất truyền (nếu biết)`}</Label>
-        <Input id={id + "-gap"} icon={<IconClock className="h-4 w-4" />}
+        <TextField id={id + "-gap"} label={t`Số đời thất truyền (nếu biết)`} icon={<IconClock className="h-4 w-4" />}
           type="number" min={1} max={999} step={1} value={draft.gap}
           onChange={(event) => onChange({ ...draft, gap: event.target.value })} />
       </div>

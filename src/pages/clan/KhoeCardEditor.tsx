@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { FieldRow } from "@/components/form/FieldRow";
 import {
   downloadBlob,
   imageUrlToDataUrl,
@@ -545,13 +546,15 @@ export default function KhoeCardEditor({
             />
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium">{t`Lời trích / mô tả`}</label>
+            <FieldRow id="khoe-excerpt" label={t`Lời trích / mô tả`}>
             <Textarea
+              id="khoe-excerpt"
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={3}
               maxLength={400}
             />
+            </FieldRow>
           </div>
           {photoUrls.length > 0 && (
             <div className="space-y-2">

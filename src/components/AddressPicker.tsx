@@ -1,8 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { RichSelect } from "@/components/ui/rich-select";
 import { IconHome, IconMapPin } from "@/components/icons";
-import { Label } from "@/components/ui/label";
 import { queryKeys } from "@/lib/queries/keys";
 import {
   listProvinces,
@@ -25,7 +23,6 @@ export function AddressPicker({
   value,
   onChange,
   idPrefix = "addr",
-  rows,
 }: {
   /** Hai hàng để đặt trong một `FormSection` (form người); mặc định là hai ô có nhãn ngoài. */
   rows?: boolean;
@@ -51,8 +48,7 @@ export function AddressPicker({
   const provinceOptions = provinces.map((p) => ({ value: p.code, label: p.name }));
   const wardOptions = wards.map((w) => ({ value: w.code, label: `${VN_WARD_KIND_LABEL[w.kind]} ${w.name}` }));
 
-  if (rows) {
-    return (
+  return (
       <>
         <RichSelect
           variant="row"
@@ -81,38 +77,4 @@ export function AddressPicker({
         />
       </>
     );
-  }
-
-  return (
-    <div className="space-y-3">
-      <div className="space-y-1.5">
-        <Label htmlFor={`${idPrefix}-province`}>{t`Tỉnh / Thành phố`}</Label>
-        <FilterableSelect
-          id={`${idPrefix}-province`}
-          icon={<IconMapPin />}
-          value={value.province_code ?? ""}
-          onChange={setProvince}
-          options={provinceOptions}
-          emptyLabel={t`Chưa chọn`}
-          filterLabel={t`Lọc tỉnh / thành phố`}
-          filterPlaceholder={t`Gõ để lọc tỉnh / thành (không cần dấu)`}
-        />
-      </div>
-
-      <div className="space-y-1.5">
-        <Label htmlFor={`${idPrefix}-ward`}>{t`Xã / Phường`}</Label>
-        <FilterableSelect
-          id={`${idPrefix}-ward`}
-          icon={<IconHome />}
-          value={value.ward_code ?? ""}
-          disabled={!value.province_code}
-          onChange={setWard}
-          options={wardOptions}
-          emptyLabel={wardEmpty}
-          filterLabel={t`Lọc xã / phường`}
-          filterPlaceholder={t`Gõ để lọc xã / phường (không cần dấu)`}
-        />
-      </div>
-    </div>
-  );
 }

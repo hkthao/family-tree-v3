@@ -9,7 +9,7 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
+import { TextField } from "@/components/form/TextField";
 import { Label } from "@/components/ui/label";
 
 import { communityErrorText, setDisplayName } from "./api";
@@ -78,8 +78,9 @@ export function AccountPanel({
           <p className="text-xs text-muted-foreground">
             {t`Người khác thấy tên này thay cho tên thật. Để trống thì hiện “${displayName}”.`}
           </p>
-          <Input
+          <TextField
             id="ct-display-name"
+            label={t`Tên hiển thị`}
             icon={<IconUser className="h-4 w-4" />}
             maxLength={40}
             placeholder={t`Vd: Bác Hai`}

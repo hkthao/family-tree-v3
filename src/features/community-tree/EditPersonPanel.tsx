@@ -8,7 +8,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { FormActions } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Textarea } from "@/components/ui/textarea";
 
 import { communityErrorText, editPerson, setRole } from "./api";
@@ -104,12 +104,12 @@ export function EditPersonPanel({
             statusChoices={person.is_living ? ["dead", "living"] : []}
           />
           <div className="space-y-1.5">
-            <Label htmlFor="ct-edit-reason"><Trans>Lý do sửa</Trans></Label>
             <p className="text-xs text-muted-foreground">
               {needReason
                 ? t`Bắt buộc khi sửa thông tin do người khác thêm.`
                 : t`Giúp người khác hiểu vì sao bạn sửa.`}
             </p>
+            <FieldRow id="ct-edit-reason" label={t`Lý do sửa`}>
             <Textarea
               id="ct-edit-reason"
               maxLength={300}
@@ -117,6 +117,7 @@ export function EditPersonPanel({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             />
+            </FieldRow>
           </div>
           <Callout tone="note">
             <Trans>Mọi lần sửa đều được ghi lại và có thể hoàn tác.</Trans>

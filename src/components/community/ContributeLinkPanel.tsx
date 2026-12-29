@@ -6,11 +6,13 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { InviteCardDialog, type InviteContext } from "@/components/community/InviteCardDialog";
 import type { InviteVariant } from "@/components/community/InviteCard";
-import { IconCamera, IconCopy, IconLink, IconSend, IconShare2, IconUser, IconX, IconPlus } from "@/components/icons";
+import { IconCamera, IconCheck, IconCopy, IconLink, IconSend, IconShare2, IconUser, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import {
@@ -129,38 +131,38 @@ export function ContributeLinkPanel({
           <p className="text-sm text-muted-foreground">
             {t`Tạo một link riêng gửi qua Zalo / Facebook. Người nhận bấm vào là đóng góp được ngay, không cần tài khoản. Link dùng được ${CONTRIBUTE_LINK_TTL_DAYS} ngày, bạn thu hồi được bất cứ lúc nào.`}
           </p>
-          <div className="space-y-1.5">
-            <Label htmlFor="contrib-recipient">{t`Gửi cho ai? (không bắt buộc)`}</Label>
-            <Input
+          <FormSection>
+            <TextField
               id="contrib-recipient"
+              label={t`Gửi cho ai? (không bắt buộc)`}
               icon={<IconUser />}
               value={recipient}
               maxLength={80}
               onChange={(e) => setRecipient(e.target.value)}
               placeholder={t`Bác Ba, cô Hoa, nhóm Zalo họ…`}
             />
-          </div>
+          </FormSection>
           <FormActions>
             <Button type="button" variant="outline" onClick={close}>
               <IconX className="mr-1.5 h-4 w-4" />
               {t`Huỷ`}
             </Button>
             <Button type="submit" disabled={create.isPending}>
-              <IconPlus className="mr-1.5 h-4 w-4" />
+              <IconCheck className="mr-1.5 h-4 w-4" />
               {create.isPending ? t`Đang tạo…` : t`Tạo link mời`}
             </Button>
           </FormActions>
         </form>
       ) : (
         <div className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="contrib-url">{t`Link mời góp`}</Label>
-            <Input id="contrib-url" icon={<IconLink />} readOnly value={url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={url} variant="ghost" />} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="contrib-msg">{t`Tin nhắn soạn sẵn (sửa thoải mái)`}</Label>
-            <Textarea icon={overview ? <IconSend /> : undefined} id="contrib-msg" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
-          </div>
+          <FormSection>
+            <FieldRow id="contrib-url" label={t`Link mời góp`} icon={<IconLink />}>
+              <Input id="contrib-url" readOnly value={url} onFocus={(e) => e.target.select()} action={<OpenLinkButton url={url} variant="ghost" />} />
+            </FieldRow>
+            <FieldRow id="contrib-msg" label={t`Tin nhắn soạn sẵn (sửa thoải mái)`} icon={overview ? <IconSend /> : undefined}>
+              <Textarea id="contrib-msg" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t`Chạm để nhập`} />
+            </FieldRow>
+          </FormSection>
           <Button type="button" variant="outline" className="w-full" onClick={() => setCardOpen(true)}>
             <IconCamera className="mr-1.5 h-4 w-4" />
             {t`Tạo ảnh để đăng Facebook / Zalo`}

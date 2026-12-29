@@ -17,8 +17,9 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin } from "@/hooks/useClanContext";
@@ -158,11 +159,10 @@ export function BoardPostForm({
       )}
 
       <ReadOnlyFieldset readOnly={readOnly} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="post-type">{t`Loại bài`}</Label>
+        <FormSection>
+          <FieldRow id="post-type" label={t`Loại bài`} icon={<IconTag />}>
           <FilterableSelect
             id="post-type"
-            icon={<IconTag />}
             value={type}
             onChange={(v) => setType(v as typeof type)}
             options={TYPE_OPTIONS.map((o) => ({
@@ -173,12 +173,11 @@ export function BoardPostForm({
             filterLabel={t`Loại bài`}
             required
           />
-        </div>
+          </FieldRow>
 
-        <div className="space-y-2">
-          <Label htmlFor="post-title">{isEdit && !post?.title ? t`Tiêu đề (tuỳ chọn)` : t`Tiêu đề`}</Label>
-          <Input
+          <TextField
             id="post-title"
+            label={isEdit && !post?.title ? t`Tiêu đề (tuỳ chọn)` : t`Tiêu đề`}
             icon={<IconScroll />}
             // Bài mới phải có tiêu đề (trang dòng họ hiển thị theo tiêu đề); bài cũ chưa có thì không ép.
             required={!isEdit || !!post?.title}
@@ -187,13 +186,8 @@ export function BoardPostForm({
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t`Vd: Họp họ rằm tháng Bảy`}
           />
-        </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="post-body" className="inline-flex items-center gap-1.5">
-            <IconBook className="h-4 w-4" />
-            {t`Nội dung`}
-          </Label>
+          <FieldRow id="post-body" label={t`Nội dung`} icon={<IconBook />}>
           <Suspense fallback={<p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>}>
             {readOnly ? (
               <MarkdownView source={normalizePostMarkdown(body)} />
@@ -207,17 +201,17 @@ export function BoardPostForm({
               />
             )}
           </Suspense>
-          <p className="text-xs text-muted-foreground">
+          </FieldRow>
+          <p className="px-4 text-xs text-muted-foreground">
             {t`Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ.`}
           </p>
-        </div>
 
         {(type === "event" || type === "notice") && (
-          <div className="space-y-2">
-            <Label htmlFor="post-event-date">{t`Ngày diễn ra (tuỳ chọn)`}</Label>
+          <FieldRow id="post-event-date" label={t`Ngày diễn ra (tuỳ chọn)`}>
             <DatePicker id="post-event-date" value={eventDate} onChange={setEventDate} />
-          </div>
+          </FieldRow>
         )}
+        </FormSection>
       </ReadOnlyFieldset>
 
       {readOnly ? (
