@@ -1,4 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ActionRow } from "@/components/form/ActionRow";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -14,7 +17,6 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { invalidateClanData } from "@/lib/cache";
 import {
@@ -64,80 +66,55 @@ export function BranchesSection({ clanId, canEdit }: Props) {
   });
 
   return (
-    <div className="space-y-4">
-      {isLoading && (
-        <p className="text-muted-foreground text-sm">{t`Đang tải…`}</p>
-      )}
-
-      {branches && branches.length === 0 && (
-        <p className="text-muted-foreground text-sm">
-          {t`Chưa có chi nào.`}{" "}
-          {canEdit
-            ? t`Thêm chi đầu tiên ở form bên dưới — chi giúp lọc danh bạ và đăng ký thông báo riêng.`
-            : t`Quản trị sẽ thêm sau.`}
-        </p>
-      )}
-
-      {branches && branches.length > 0 && (
-        <ul className="divide-y border rounded-md">
-          {branches.map((b) => (
-            <BranchItem
-              key={b.id}
-              branch={b}
-              clanId={clanId}
-              canEdit={canEdit}
-            />
-          ))}
-        </ul>
-      )}
-
-      {canEdit && (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (newName.trim()) addM.mutate();
-          }}
-          className="space-y-3"
-        >
-          <div className="space-y-2">
-            <Label htmlFor="new-branch">{t`Tên chi mới`}</Label>
-            <Input
-              id="new-branch"
-              icon={<IconTree />}
-              value={newName}
-              maxLength={100}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder={t`Vd: Chi cả`}
-            />
-          </div>
-          {/* Hành động xuống hàng riêng, căn phải — xem
-              docs/design-language.md §Đặt hành động ở đâu. Đứng cạnh ô
-              nhập thì trên màn hẹp nó bóp ô còn vài ký tự. */}
-          <div className="flex justify-end border-t pt-3">
-            <Button
-              size="sm"
-              type="submit"
-              disabled={!newName.trim() || addM.isPending}
-            >
-              {addM.isPending ? (
-                t`Đang thêm…`
-              ) : (
-                <>
-                  <IconPlus className="h-4 w-4 mr-1.5" />
-                  {t`Thêm chi`}
-                </>
-              )}
-            </Button>
-          </div>
-        </form>
-      )}
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (newName.trim()) addM.mutate();
+      }}
+      className="space-y-3"
+    >
+      <FormSection
+        title={t`Quản lý chi`}
+        footer={
+          isLoading
+            ? t`Đang tải…`
+            : branches && branches.length === 0
+              ? canEdit
+                ? t`Chưa có chi nào. Thêm chi để lọc danh bạ và đăng ký thông báo riêng.`
+                : t`Chưa có chi nào. Quản trị sẽ thêm sau.`
+              : undefined
+        }
+      >
+        {(branches ?? []).map((b) => (
+          <BranchItem key={b.id} branch={b} clanId={clanId} canEdit={canEdit} />
+        ))}
+        {canEdit && (
+          <TextField
+            id="new-branch"
+            label={t`Tên chi mới`}
+            icon={<IconTree />}
+            value={newName}
+            maxLength={100}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder={t`Vd: Chi cả`}
+          />
+        )}
+        {canEdit && (
+          <ActionRow
+            type="submit"
+            icon={<IconPlus />}
+            label={addM.isPending ? t`Đang thêm…` : t`Thêm chi`}
+            disabled={!newName.trim() || addM.isPending}
+          />
+        )}
+      </FormSection>
 
       {addM.error && (
         <Alert variant="destructive">
           <AlertDescription>{(addM.error as Error).message}</AlertDescription>
         </Alert>
       )}
-    </div>
+    </form>
   );
 }
 
@@ -179,14 +156,14 @@ function BranchItem({
 
   if (!canEdit) {
     return (
-      <li className="px-3 py-2.5">
+      <div className="px-4 py-2.5">
         <span>{branch.name}</span>
-      </li>
+      </div>
     );
   }
 
   return (
-    <li className="px-3 py-2.5">
+    <div className="px-4 py-2.5">
       {editing ? (
         <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
           <Input
@@ -225,16 +202,18 @@ function BranchItem({
           <span className="flex-1 min-w-0 truncate">{branch.name}</span>
           <div className="flex gap-2 shrink-0">
             <Button
-              size="sm"
-              variant="outline"
+              size="icon-sm"
+              variant="ghost"
+              aria-label={t`Sửa`}
               onClick={() => setEditing(true)}
             >
-              <IconPencil className="h-4 w-4 mr-1" />
-              {t`Sửa`}
+              <IconPencil className="h-4 w-4" />
             </Button>
             <Button
-              size="sm"
-              variant="destructive-outline"
+              size="icon-sm"
+              variant="ghost"
+              className="text-destructive"
+              aria-label={t`Xoá`}
               disabled={delM.isPending}
               onClick={async () => {
                 const ok = await confirm({
@@ -246,18 +225,11 @@ function BranchItem({
                 if (ok) delM.mutate();
               }}
             >
-              {delM.isPending ? (
-                t`Đang xoá…`
-              ) : (
-                <>
-                  <IconTrash className="h-4 w-4 mr-1" />
-                  {t`Xoá`}
-                </>
-              )}
+              <IconTrash className="h-4 w-4" />
             </Button>
           </div>
         </div>
       )}
-    </li>
+    </div>
   );
 }

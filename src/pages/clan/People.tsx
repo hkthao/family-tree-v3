@@ -1,4 +1,6 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   TAB_BAR_IN_FRAME,
   TabFrame,
@@ -603,28 +605,20 @@ function PeopleList({
           </Button>
         }
       >
-        <section className="space-y-2">
-          <h3 className="text-sm font-semibold">
-            <Trans>Đặt chi cho {selected.size} người đã chọn</Trans>
-          </h3>
-          <FilterableSelect
+        <FormSection title={t`Đặt chi cho ${selected.size} người đã chọn`}>
+          <RichSelect
+            variant="row"
+            searchable
             icon={<IconGrid />}
-            withinDialog
+            id="bulk-branch"
+            label={t`Chi áp cho lựa chọn`}
+            ariaLabel={t`Chi áp cho lựa chọn`}
             value={bulkBranch}
             onChange={setBulkBranch}
-            aria-label={t`Chi áp cho lựa chọn`}
-            options={(branches ?? []).map((b) => ({
-              value: b.id,
-              label: b.name,
-            }))}
-            emptyLabel={t`(không có chi)`}
-            filterLabel={t`Chi áp cho lựa chọn`}
+            options={[{ value: "", label: t`(không có chi)` }, ...(branches ?? []).map((b) => ({ value: b.id, label: b.name }))]}
           />
-        </section>
-        <section className="space-y-2 border-t pt-4">
-          <h3 className="text-sm font-semibold">{t`Quản lý chi`}</h3>
-          <BranchesSection clanId={clan.id} canEdit={canEdit} />
-        </section>
+        </FormSection>
+        <BranchesSection clanId={clan.id} canEdit={canEdit} />
       </FilterDrawer>
       {(bulkChangeBranchM.error || bulkDeleteM.error) && (
         <Alert variant="destructive">

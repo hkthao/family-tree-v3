@@ -1,4 +1,11 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ActionRow } from "@/components/form/ActionRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
 import { type ReactNode, useMemo, useState } from "react";
@@ -31,9 +38,7 @@ import { useToast } from "@/components/Toast";
 import { RefreshButton } from "@/components/RefreshButton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -264,34 +269,27 @@ export default function Events() {
             </FilterGroup>
 
             {effectiveRole(clan) !== null && (
-              <section className="flex flex-col gap-2">
-                <p className="text-base font-medium">{t`Đăng ký và tải lịch`}</p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="min-h-11 w-full justify-start whitespace-nowrap text-left"
+              <FilterGroup title={t`Đăng ký và tải lịch`}>
+                <ActionRow
+                  icon={<IconCalendar />}
+                  label={t`Đăng ký lịch Google / Apple`}
+                  note={t`Tự cập nhật`}
                   onClick={() => {
                     close();
                     setFeedOpen(true);
                   }}
-                >
-                  <IconCalendar className="mr-2 h-4 w-4 shrink-0" />
-                  {t`Đăng ký lịch Google / Apple (tự cập nhật)`}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="min-h-11 w-full justify-start whitespace-nowrap text-left"
+                />
+                <ActionRow
+                  icon={<IconDownload />}
+                  label={t`Tải file .ics`}
+                  note={t`Để nhập vào lịch`}
+                  disabled={!tree || !events || !anniversaries}
                   onClick={() => {
                     close();
                     handleExportIcs();
                   }}
-                  disabled={!tree || !events || !anniversaries}
-                >
-                  <IconDownload className="mr-2 h-4 w-4 shrink-0" />
-                  {t`Tải file .ics để nhập vào lịch`}
-                </Button>
-              </section>
+                />
+              </FilterGroup>
             )}
           </>
         )}
@@ -458,9 +456,9 @@ function LunarFestivalsQuickAdd({
     );
 
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium">{t`Thêm nhanh lễ tiết truyền thống`}</p>
-      <p className="text-xs text-muted-foreground">
+    <FormSection
+      title={t`Thêm nhanh lễ tiết truyền thống`}
+      footer={
         <Trans>
           <Trans>
             <Trans>
@@ -469,8 +467,9 @@ function LunarFestivalsQuickAdd({
             </Trans>
           </Trans>
         </Trans>
-      </p>
-      <div className="flex flex-wrap gap-2">
+      }
+    >
+      <div className="flex flex-wrap gap-2 p-3">
         {LUNAR_FESTIVALS.map((f) => {
           const added = has(f);
           return (
@@ -479,7 +478,7 @@ function LunarFestivalsQuickAdd({
               type="button"
               disabled={added || add.isPending}
               onClick={() => add.mutate(f)}
-              className={`rounded-full border px-3 py-1.5 text-sm ${
+              className={`min-h-11 rounded-full border px-3 text-[15px] ${
                 added
                   ? "opacity-50 cursor-default"
                   : "bg-card hover:border-primary"
@@ -492,7 +491,7 @@ function LunarFestivalsQuickAdd({
           );
         })}
       </div>
-    </div>
+    </FormSection>
   );
 }
 
@@ -577,7 +576,7 @@ function AddEventForm({
       subtitle={t`Sinh nhật, giỗ, lễ tết hoặc sự kiện riêng của dòng họ.`}
       onClose={onClose}
     >
-      {children && <div className="mb-4 space-y-4 border-b pb-4">{children}</div>}
+      {children && <div className="mb-3 space-y-3">{children}</div>}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -585,22 +584,19 @@ function AddEventForm({
         }}
         className="space-y-3"
       >
-        <div className="space-y-2">
-          <Label htmlFor="evt-title">{t`Tên sự kiện`}</Label>
-          <Input
+        <FormSection>
+          <TextField
             id="evt-title"
+            label={t`Tên sự kiện`}
             icon={<IconCalendar />}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t`Họp họ, tảo mộ, chạp họ, kỷ niệm…`}
             maxLength={150}
           />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="evt-type">{t`Loại`}</Label>
-          <Select
+          <SelectRow
             id="evt-type"
+            label={t`Loại`}
             icon={<IconTag />}
             value={eventType}
             onChange={(e) => setEventType(e.target.value as EventType)}
@@ -609,64 +605,44 @@ function AddEventForm({
             <option value="reunion">{t`Họp họ`}</option>
             <option value="memorial">{t`Giỗ chung`}</option>
             <option value="tomb_visit">{t`Tảo mộ / Chạp họ`}</option>
-          </Select>
-        </div>
-
-        {eventType === "tomb_visit" && (
-          <div className="space-y-2">
-            <Label htmlFor="evt-grave">{t`Gắn nơi an nghỉ (tuỳ chọn)`}</Label>
-            <Select
-              id="evt-grave"
+          </SelectRow>
+          {eventType === "tomb_visit" && (
+            <RichSelect
+              variant="row"
+              searchable
               icon={<IconGrave />}
+              id="evt-grave"
+              label={t`Gắn nơi an nghỉ (tuỳ chọn)`}
+              ariaLabel={t`Gắn nơi an nghỉ (tuỳ chọn)`}
               value={restingPlaceId}
-              onChange={(e) => setRestingPlaceId(e.target.value)}
-            >
-              <option value="">{t`— Không gắn —`}</option>
-              {(places ?? []).map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name ||
-                    p.location_name ||
-                    RESTING_PLACE_KIND_LABEL[p.kind]}
-                </option>
-              ))}
-            </Select>
-          </div>
-        )}
-
-        <fieldset className="flex gap-4">
-          <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <CheckControl
-              type="radio"
-              checked={calendar === "solar"}
-              onChange={() => setCalendar("solar")}
+              onChange={setRestingPlaceId}
+              options={[
+                { value: "", label: t`— Không gắn —` },
+                ...(places ?? []).map((p) => ({ value: p.id, label: p.name || p.location_name || RESTING_PLACE_KIND_LABEL[p.kind] })),
+              ]}
             />
-            {t`Dương lịch`}
-          </label>
-          <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <CheckControl
-              type="radio"
-              checked={calendar === "lunar"}
-              onChange={() => setCalendar("lunar")}
-            />
-            {t`Âm lịch`}
-          </label>
-        </fieldset>
+          )}
+        </FormSection>
 
-        {calendar === "solar" ? (
-          <div className="space-y-2">
-            <Label htmlFor="evt-solar">{t`Ngày dương lịch`}</Label>
-            <DatePicker
-              id="evt-solar"
-              value={dateSolar}
-              onChange={setDateSolar}
+        <FormSection>
+          <div className="p-3">
+            <SegmentedRadio
+              name="evt-calendar"
+              label={t`Loại lịch`}
+              value={calendar}
+              onChange={setCalendar}
+              options={[["solar", t`Dương lịch`], ["lunar", t`Âm lịch`]]}
             />
           </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 max-w-xs">
-            <div className="space-y-2">
-              <Label htmlFor="evt-lunar-day">{t`Ngày âm`}</Label>
-              <Input
+          {calendar === "solar" ? (
+            <FieldRow id="evt-solar" label={t`Ngày dương lịch`} icon={<IconCalendar />}>
+              <DatePicker id="evt-solar" value={dateSolar} onChange={setDateSolar} />
+            </FieldRow>
+          ) : (
+            <>
+              <TextField
                 id="evt-lunar-day"
+                label={t`Ngày âm`}
                 icon={<IconMoon />}
                 inputMode="numeric"
                 value={lunarDay}
@@ -674,11 +650,9 @@ function AddEventForm({
                 onChange={(e) => setLunarDay(e.target.value)}
                 placeholder="1–30"
               />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="evt-lunar-month">{t`Tháng âm`}</Label>
-              <Input
+              <TextField
                 id="evt-lunar-month"
+                label={t`Tháng âm`}
                 icon={<IconMoon />}
                 inputMode="numeric"
                 value={lunarMonth}
@@ -686,18 +660,10 @@ function AddEventForm({
                 onChange={(e) => setLunarMonth(e.target.value)}
                 placeholder="1–12"
               />
-            </div>
-          </div>
-        )}
-
-        <label className="flex items-center gap-3 cursor-pointer">
-          <CheckControl
-            type="checkbox"
-            checked={isYearly}
-            onChange={(e) => setIsYearly(e.target.checked)}
-          />
-          <span>{t`Lặp lại hằng năm`}</span>
-        </label>
+            </>
+          )}
+          <CheckRow label={t`Lặp lại hằng năm`} checked={isYearly} onChange={(e) => setIsYearly(e.target.checked)} />
+        </FormSection>
 
         {m.error && (
           <Alert variant="destructive">

@@ -6347,8 +6347,12 @@ msgid "Chưa có chi nào"
 msgstr "Chưa có chi nào"
 
 #: src/components/BranchesSection.tsx
-msgid "Chưa có chi nào."
-msgstr "Chưa có chi nào."
+msgid "Chưa có chi nào. Quản trị sẽ thêm sau."
+msgstr "Chưa có chi nào. Quản trị sẽ thêm sau."
+
+#: src/components/BranchesSection.tsx
+msgid "Chưa có chi nào. Thêm chi để lọc danh bạ và đăng ký thông báo riêng."
+msgstr "Chưa có chi nào. Thêm chi để lọc danh bạ và đăng ký thông báo riêng."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chưa có chủ đề nào"
@@ -9239,8 +9243,8 @@ msgid "Đăng ký {registered}"
 msgstr "Đăng ký {registered}"
 
 #: src/pages/clan/Events.tsx
-msgid "Đăng ký lịch Google / Apple (tự cập nhật)"
-msgstr "Đăng ký lịch Google / Apple (tự cập nhật)"
+msgid "Đăng ký lịch Google / Apple"
+msgstr "Đăng ký lịch Google / Apple"
 
 #: src/components/CalendarFeedPanel.tsx
 msgid "Đăng ký lịch tự cập nhật"
@@ -9781,7 +9785,6 @@ msgstr "Đang xoá {0} / {1}"
 
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
-#: src/components/BranchesSection.tsx
 #: src/components/WipeDirectoryCard.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
@@ -10090,6 +10093,10 @@ msgstr "Đề nghị mới"
 #: src/pages/clan/Inlaws.tsx
 msgid "Đề nghị tôi đã gửi ({0})"
 msgstr "Đề nghị tôi đã gửi ({0})"
+
+#: src/pages/clan/Events.tsx
+msgid "Để nhập vào lịch"
+msgstr "Để nhập vào lịch"
 
 #: src/components/NextStepCard.tsx
 #: src/components/NextStepCard.tsx
@@ -11776,6 +11783,7 @@ msgstr "Gần gũi"
 msgid "Gắn người"
 msgstr "Gắn người"
 
+#: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 msgid "Gắn nơi an nghỉ (tuỳ chọn)"
 msgstr "Gắn nơi an nghỉ (tuỳ chọn)"
@@ -16520,6 +16528,10 @@ msgstr "Loại hướng dẫn"
 msgid "Loại khỏi \"Việc cần làm\""
 msgstr "Loại khỏi \"Việc cần làm\""
 
+#: src/pages/clan/Events.tsx
+msgid "Loại lịch"
+msgstr "Loại lịch"
+
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -20875,7 +20887,7 @@ msgstr "Quan lại – khoa bảng"
 msgid "Quản lý"
 msgstr "Quản lý"
 
-#: src/pages/clan/People.tsx
+#: src/components/BranchesSection.tsx
 msgid "Quản lý chi"
 msgstr "Quản lý chi"
 
@@ -20929,10 +20941,6 @@ msgstr "Quản trị nền tảng"
 #: src/pages/MyFeedback.tsx
 msgid "Quản trị sẽ không còn thấy nó."
 msgstr "Quản trị sẽ không còn thấy nó."
-
-#: src/components/BranchesSection.tsx
-msgid "Quản trị sẽ thêm sau."
-msgstr "Quản trị sẽ thêm sau."
 
 #: src/pages/clan/Mosaics.tsx
 msgid "Quản trị/biên tập viên sẽ tạo bức ảnh ghép để cả nhà góp ảnh."
@@ -22007,8 +22015,8 @@ msgid "Tải dữ liệu gia phả về máy để lưu hoặc chuyển sang nơ
 msgstr "Tải dữ liệu gia phả về máy để lưu hoặc chuyển sang nơi khác."
 
 #: src/pages/clan/Events.tsx
-msgid "Tải file .ics để nhập vào lịch"
-msgstr "Tải file .ics để nhập vào lịch"
+msgid "Tải file .ics"
+msgstr "Tải file .ics"
 
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Tải file Excel mẫu"
@@ -23317,10 +23325,6 @@ msgstr "Thêm cha/mẹ"
 #: src/pages/clan/Branches.tsx
 msgid "Thêm chi"
 msgstr "Thêm chi"
-
-#: src/components/BranchesSection.tsx
-msgid "Thêm chi đầu tiên ở form bên dưới — chi giúp lọc danh bạ và đăng ký thông báo riêng."
-msgstr "Thêm chi đầu tiên ở form bên dưới — chi giúp lọc danh bạ và đăng ký thông báo riêng."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Thêm chủ đề"
@@ -26498,6 +26502,10 @@ msgstr "từ {from}"
 #: src/lib/nextSteps.ts
 msgid "Từ bạn ngược lên các đời"
 msgstr "Từ bạn ngược lên các đời"
+
+#: src/pages/clan/Events.tsx
+msgid "Tự cập nhật"
+msgstr "Tự cập nhật"
 
 #: src/features/community-tree/LinkProposalsList.tsx
 #: src/pages/clan/BoardPostDetail.tsx

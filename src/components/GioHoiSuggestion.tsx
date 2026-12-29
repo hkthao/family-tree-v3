@@ -79,7 +79,7 @@ export function GioHoiSuggestion({
   const dayOk = Number.isInteger(day) && day >= 1 && day <= 30;
 
   return (
-    <div className="space-y-2 rounded-lg border bg-muted/30 p-3">
+    <div className="space-y-2 rounded-2xl bg-card p-3">
       <p className="text-sm font-medium">{t`Giỗ hội và tảo mộ tháng Chạp`}</p>
       <p className="text-xs text-muted-foreground">
         {ancestors.length > 0

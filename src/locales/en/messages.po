@@ -6347,8 +6347,12 @@ msgid "Chưa có chi nào"
 msgstr "No branches yet"
 
 #: src/components/BranchesSection.tsx
-msgid "Chưa có chi nào."
-msgstr "No branches yet."
+msgid "Chưa có chi nào. Quản trị sẽ thêm sau."
+msgstr "No branches yet. An admin will add them later."
+
+#: src/components/BranchesSection.tsx
+msgid "Chưa có chi nào. Thêm chi để lọc danh bạ và đăng ký thông báo riêng."
+msgstr "No branches yet. Add one to filter the directory and subscribe to its notifications."
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Chưa có chủ đề nào"
@@ -9239,8 +9243,8 @@ msgid "Đăng ký {registered}"
 msgstr "Registered {registered}"
 
 #: src/pages/clan/Events.tsx
-msgid "Đăng ký lịch Google / Apple (tự cập nhật)"
-msgstr "Subscribe in Google / Apple Calendar (auto-updates)"
+msgid "Đăng ký lịch Google / Apple"
+msgstr "Subscribe in Google / Apple Calendar"
 
 #: src/components/CalendarFeedPanel.tsx
 msgid "Đăng ký lịch tự cập nhật"
@@ -9781,7 +9785,6 @@ msgstr "Deleting {0} of {1}"
 
 #: src/components/AvatarControl.tsx
 #: src/components/AvatarControl.tsx
-#: src/components/BranchesSection.tsx
 #: src/components/WipeDirectoryCard.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
@@ -10090,6 +10093,10 @@ msgstr "New request"
 #: src/pages/clan/Inlaws.tsx
 msgid "Đề nghị tôi đã gửi ({0})"
 msgstr "Requests I sent ({0})"
+
+#: src/pages/clan/Events.tsx
+msgid "Để nhập vào lịch"
+msgstr "To import into your calendar"
 
 #: src/components/NextStepCard.tsx
 #: src/components/NextStepCard.tsx
@@ -11776,6 +11783,7 @@ msgstr "Friendly"
 msgid "Gắn người"
 msgstr "Link people"
 
+#: src/pages/clan/Events.tsx
 #: src/pages/clan/Events.tsx
 msgid "Gắn nơi an nghỉ (tuỳ chọn)"
 msgstr "Link a resting place (optional)"
@@ -16520,6 +16528,10 @@ msgstr "Guide type"
 msgid "Loại khỏi \"Việc cần làm\""
 msgstr "Remove from \"To-do\""
 
+#: src/pages/clan/Events.tsx
+msgid "Loại lịch"
+msgstr "Calendar type"
+
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/InlawsNew.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -20875,7 +20887,7 @@ msgstr "Mandarins – examination graduates"
 msgid "Quản lý"
 msgstr "Manage"
 
-#: src/pages/clan/People.tsx
+#: src/components/BranchesSection.tsx
 msgid "Quản lý chi"
 msgstr "Manage branches"
 
@@ -20929,10 +20941,6 @@ msgstr "Platform administration"
 #: src/pages/MyFeedback.tsx
 msgid "Quản trị sẽ không còn thấy nó."
 msgstr "The admins will no longer see it."
-
-#: src/components/BranchesSection.tsx
-msgid "Quản trị sẽ thêm sau."
-msgstr "An admin will add it later."
 
 #: src/pages/clan/Mosaics.tsx
 msgid "Quản trị/biên tập viên sẽ tạo bức ảnh ghép để cả nhà góp ảnh."
@@ -22007,8 +22015,8 @@ msgid "Tải dữ liệu gia phả về máy để lưu hoặc chuyển sang nơ
 msgstr ""
 
 #: src/pages/clan/Events.tsx
-msgid "Tải file .ics để nhập vào lịch"
-msgstr "Download .ics file to import"
+msgid "Tải file .ics"
+msgstr "Download .ics file"
 
 #: src/features/community-tree/ImportFilePanel.tsx
 msgid "Tải file Excel mẫu"
@@ -23317,10 +23325,6 @@ msgstr "Add a parent"
 #: src/pages/clan/Branches.tsx
 msgid "Thêm chi"
 msgstr "Add branch"
-
-#: src/components/BranchesSection.tsx
-msgid "Thêm chi đầu tiên ở form bên dưới — chi giúp lọc danh bạ và đăng ký thông báo riêng."
-msgstr "Add the first branch in the form below — branches help filter the People list and set up separate notifications."
 
 #: src/lib/pageGuide/platform.ts
 msgid "Thêm chủ đề"
@@ -26498,6 +26502,10 @@ msgstr "from {from}"
 #: src/lib/nextSteps.ts
 msgid "Từ bạn ngược lên các đời"
 msgstr "From you up through the generations"
+
+#: src/pages/clan/Events.tsx
+msgid "Tự cập nhật"
+msgstr "Updates automatically"
 
 #: src/features/community-tree/LinkProposalsList.tsx
 #: src/pages/clan/BoardPostDetail.tsx

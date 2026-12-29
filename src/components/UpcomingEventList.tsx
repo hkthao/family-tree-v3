@@ -34,7 +34,7 @@ export function UpcomingEventList({
     >
       {events.map((e) => (
         // Đường kẻ kiểu Apple: bắt đầu từ cột chữ, bỏ qua ô ngày.
-        <li key={e.key} className={view === "grid" ? undefined : `relative [&+li]:before:absolute [&+li]:before:right-0 [&+li]:before:top-0 [&+li]:before:border-t ${eventPageStyle ? "[&+li]:before:left-[70px]" : "[&+li]:before:left-[72px]"}`}>
+        <li key={e.key} className={view === "grid" ? undefined : `relative [&+li]:before:absolute [&+li]:before:right-0 [&+li]:before:top-0 [&+li]:before:border-t [&+li]:before:border-[color:var(--ke)] ${eventPageStyle ? "[&+li]:before:left-[70px]" : "[&+li]:before:left-[72px]"}`}>
           <UpcomingEventRow
             event={e}
             clanId={clanId}
