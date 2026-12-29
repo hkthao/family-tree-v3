@@ -50,7 +50,7 @@
 [data-account-page] .account-menu-action > :last-child:not(.account-menu-copy) { flex: none; }
 
 [data-account-page] .account-menu-list + .account-menu-list { margin-top: .5rem; }
-.account-push-prompt { display: grid; gap: 1rem; padding: 1rem; font-size: 15px; line-height: 1.5; }
+.account-push-prompt { display: grid; gap: 1rem; padding-block: .5rem 1rem; font-size: 15px; line-height: 1.5; }
 .account-push-prompt > div { display: flex; gap: .5rem; }
 .account-push-prompt button { flex: 1; min-height: 44px; white-space: nowrap; }
 

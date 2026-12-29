@@ -149,7 +149,7 @@
 .field-group--app .field-row-control { min-height: 28px; }
 .field-group--app .field-row-control > input {
   height: 28px;
-  font-size: 17px;
+  font-size: var(--control-font);
   color: hsl(var(--foreground));
 }
 .field-group--app .field-row-clear { margin-block: -8px; }

@@ -40,7 +40,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           fieldSurface,
           fieldInteraction,
           fieldPlaceholder,
-          "h-[48px] w-full min-w-0 px-[14px] text-[18px] font-normal lg:h-[44px] lg:text-base file:border-0 file:bg-transparent file:text-sm file:font-medium",
+          "h-[var(--control-h)] w-full min-w-0 px-[14px] text-[length:var(--control-font)] font-normal file:border-0 file:bg-transparent file:text-sm file:font-medium",
           icon && "pl-[44px]",
           action && "pr-[48px]",
           fieldCls,

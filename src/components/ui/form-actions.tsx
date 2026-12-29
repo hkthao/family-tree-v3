@@ -42,7 +42,7 @@ export function FormActions({
 /** Chân ngăn kéo dính đáy, với đệm ngang khớp lề nội dung. */
 export const PANEL_ACTIONS_CLASS = cn(
   ACTIONS_CLASS,
-  "panel-action-bar sticky bottom-0 z-10 !mt-auto -mx-4 bg-background px-4 pb-4 pt-2.5 sm:-mx-5 sm:px-5",
+  "panel-action-bar sticky bottom-0 z-10 !mt-auto bg-background py-[var(--sheet-y)]",
   "sm:[&>.ui-button-text]:min-w-[min(120px,100%)] sm:[&>.ui-button-text]:flex-none sm:[&>.ui-button-text]:px-4",
 );
 

@@ -1043,6 +1043,11 @@ div[data-color-mode] .w-md-editor {
 .read-view .date-parts,
 .read-view .date-card { background: transparent; }
 
+/* MỘT bộ thông số cho mọi ngăn kéo và ô điều khiển, điện thoại lẫn máy tính — muốn đổi thì sửa ở đây.
+   --control-h: cao của nút, ô nhập, ô chọn · --control-font: cỡ chữ trong đó (dưới 16px thì Safari tự phóng to)
+   --sheet-x: lề ngang của ngăn kéo (tiêu đề, nội dung, chân) · --sheet-y: đệm dọc của chân ngăn kéo. */
+:root { --control-h: 44px; --control-font: 16px; --sheet-x: 16px; --sheet-y: 12px; }
+
 /* Điện thoại: thanh tab nổi và nút nổi nằm đè lên trang. */
 @media (max-width: 1023px) {
   /* Chừa thêm chỗ cuộn để phân trang / dòng cuối không kẹt dưới nút nổi. */
@@ -1054,11 +1059,9 @@ div[data-color-mode] .w-md-editor {
   .container.app-frame { max-width: none; padding-inline: 14px; }
 }
 
-/* Thân ngăn kéo lùi vào bằng margin (để bo góc khi cuộn), nên thanh nút không tràn ra hai bên nữa. */
-.side-panel-body .panel-action-bar { margin-inline: 0; padding-inline: 0; }
 /* Ngăn kéo không có thanh nút dính đáy: chừa mép dưới, nội dung cuộn không chạm cạnh bo của ngăn.
    Đặt bằng margin nên lúc đang cuộn giữa chừng vẫn hở. */
-.side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: 14px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+.side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: var(--sheet-x); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 
 /* Danh sách kiểu Apple: dòng đang được tô nền (rê chuột, mục đang mở) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín
    hai mép mà đường kẻ thụt vào trông như bị lệch. Chỉ tính dòng thật sự đổi nền. Form: xem components/form/form.css. */

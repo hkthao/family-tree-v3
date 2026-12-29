@@ -82,11 +82,6 @@
 .dark .feedback-icon-idea { background: hsl(42 38% 26%); color: hsl(42 70% 86%); }
 .dark .feedback-icon-other { background: hsl(220 15% 28%); color: hsl(220 20% 85%); }
 
-.account-feedback-panel .side-panel-body {
-  margin-inline: 8px;
-  padding-inline: 8px;
-}
-
 .account-feedback-panel form {
   gap: 12px;
 }
@@ -95,16 +90,6 @@
 .account-feedback-panel form > div.space-y-1\.5,
 .account-feedback-panel form > label {
   border-radius: 16px;
-}
-
-.account-feedback-panel .panel-action-bar {
-  flex-wrap: nowrap;
-  gap: 8px;
-}
-
-.account-feedback-panel .panel-action-bar > * {
-  min-width: max-content;
-  white-space: nowrap;
 }
 
 .account-contact {

@@ -273,8 +273,8 @@ export function SidePanel({
       >
         {!compact && !desktopCloseOnly && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
         <header className={cn(
-          "flex shrink-0 items-center gap-1.5 px-[12px] pb-2 pt-3.5 lg:px-[14px]",
-          compact && "items-start gap-2 px-4 pt-4 lg:px-4",
+          "flex shrink-0 items-center gap-1.5 px-[var(--sheet-x)] pb-2 pt-3.5",
+          compact && "items-start gap-2 pt-4",
         )}>
           <div className="min-w-0 flex-1">
             <h2
@@ -316,8 +316,8 @@ export function SidePanel({
             bare
               ? "flex min-h-0 flex-auto flex-col"
               : cn(
-                  "side-panel-body mx-[8px] mt-1 min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[4px] [scrollbar-width:none] lg:mx-[10px] lg:flex-1",
-                  compact && "mx-0 mt-0 px-4 pt-1 lg:mx-0",
+                  "side-panel-body mt-1 min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
+                  compact && "mt-0 pt-1",
                 )
           }
           onInput={() => {

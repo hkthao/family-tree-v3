@@ -178,9 +178,9 @@ export function FilterDrawer({
           "--filter-height": "calc(100% - 80px)",
         } as CSSProperties}
       >
-        <header className="flex shrink-0 items-center justify-between gap-2 px-4 pb-3 pt-3.5 lg:pb-4">
+        <header className="flex shrink-0 items-center justify-between gap-2 px-[var(--sheet-x)] pb-3 pt-3.5">
           <div className="min-w-0">
-            <h2 id={titleId} className="break-words font-serif text-[24px] font-bold leading-tight">{heading}</h2>
+            <h2 id={titleId} className="break-words font-serif text-[22px] font-bold leading-[1.3]">{heading}</h2>
             {subtitle && <p className="mt-0.5 text-[15px] text-muted-foreground">{subtitle}</p>}
           </div>
           <button
@@ -188,21 +188,21 @@ export function FilterDrawer({
             onClick={() => void requestClose()}
             aria-label={t`Đóng`}
             // hình tròn 30px cho gọn, vùng bấm vẫn 44px
-            className="relative grid size-[30px] shrink-0 place-items-center rounded-full bg-card text-muted-foreground before:absolute before:-inset-[7px] before:content-[''] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            className="relative grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-[''] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <IconX className="size-4" />
+            <IconX className="size-[22px] lg:size-4" />
           </button>
         </header>
         <ActionArea>
-          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", noFooter ? "mb-3.5" : "pb-3")}>
+          <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", noFooter ? "mb-3.5" : "pb-3")}>
             {children}
           </div>
           {noFooter ? null : footer ? (
-            <footer className="flex shrink-0 gap-2 overflow-x-auto border-t px-4 pb-4 pt-3 [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:min-h-11 [&>*]:whitespace-nowrap [&>*]:gap-1.5 [&>*]:px-2.5">
+            <footer className="flex shrink-0 gap-2 overflow-x-auto border-t px-[var(--sheet-x)] py-[var(--sheet-y)] [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:min-h-11 [&>*]:whitespace-nowrap [&>*]:gap-1.5 [&>*]:px-2.5">
               {typeof footer === "function" ? footer(() => void requestClose()) : footer}
             </footer>
           ) : (
-            <footer className={cn("flex shrink-0 gap-2 px-4 pb-4 pt-[26px] lg:pt-3", presentation === "popover" && "lg:hidden")}>
+            <footer className={cn("flex shrink-0 gap-2 px-[var(--sheet-x)] py-[var(--sheet-y)]", presentation === "popover" && "lg:hidden")}>
             {onReset && (
                 <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
                   <IconUndo className="size-[18px]" />

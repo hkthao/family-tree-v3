@@ -137,7 +137,7 @@ export function DatePicker({
         maxLength={10}
         disabled={disabled}
         aria-invalid={invalid || undefined}
-        className={cn("h-[48px] rounded-[16px] text-[16px] lg:h-[48px]", invalid && "border-destructive", className)}
+        className={cn("h-[var(--control-h)] rounded-[16px] text-[length:var(--control-font)]", invalid && "border-destructive", className)}
         placeholder={placeholder}
         value={text}
         onChange={(e) => type(e.target.value)}

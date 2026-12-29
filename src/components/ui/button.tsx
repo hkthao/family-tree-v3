@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const buttonVariants = cva(
   [
     "ui-button inline-flex max-w-full cursor-pointer items-center justify-center gap-[6px] rounded-full border border-transparent",
-    "whitespace-normal [overflow-wrap:anywhere] text-center text-[16px] font-semibold leading-[1.3] lg:text-[15px]",
+    "whitespace-normal [overflow-wrap:anywhere] text-center text-[length:var(--control-font)] font-semibold leading-[1.3]",
     "[&>svg]:m-0 [&>svg]:shrink-0",
     "motion-safe:transition-[filter,transform,opacity] [@media(hover:hover)]:[&:not(:disabled)]:hover:brightness-[1.06]",
     "[&:not(:disabled)]:active:scale-[.98] [&:not(:disabled)]:active:opacity-[.85]",
@@ -29,11 +29,11 @@ const buttonVariants = cva(
       },
       size: {
         // Một cỡ duy nhất trên mọi màn, điện thoại lẫn máy tính (44px); tên cỡ chỉ còn để phân biệt nút chữ / nút icon.
-        default: "ui-button-text min-h-[44px] px-[16px] py-[6px]",
-        sm: "ui-button-text ui-button-sm min-h-[44px] px-[16px] py-[6px]",
-        lg: "ui-button-text min-h-[44px] px-[20px] py-[6px]",
-        icon: "ui-button-icon size-[44px] shrink-0",
-        "icon-sm": "ui-button-icon size-[44px] shrink-0",
+        default: "ui-button-text min-h-[var(--control-h)] px-[16px] py-[6px]",
+        sm: "ui-button-text ui-button-sm min-h-[var(--control-h)] px-[16px] py-[6px]",
+        lg: "ui-button-text min-h-[var(--control-h)] px-[20px] py-[6px]",
+        icon: "ui-button-icon size-[var(--control-h)] shrink-0",
+        "icon-sm": "ui-button-icon size-[var(--control-h)] shrink-0",
       },
     },
     compoundVariants: [

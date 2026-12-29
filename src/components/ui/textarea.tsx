@@ -99,7 +99,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           fieldSurface,
           fieldInteraction,
           fieldPlaceholder,
-          "block w-full min-w-0 px-[14px] py-[12px] text-[18px] font-normal leading-[1.45] lg:text-base",
+          "block w-full min-w-0 px-[14px] py-[12px] text-[length:var(--control-font)] font-normal leading-[1.45]",
           autoResize && "resize-none overflow-hidden",
           icon && "pl-[44px]",
           className,

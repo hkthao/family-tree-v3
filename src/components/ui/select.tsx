@@ -72,10 +72,10 @@ const SelectField = React.forwardRef<HTMLSelectElement, SelectProps & { rowLabel
       <select
         id={props.id ?? (rowLabel ? selectId : undefined)}
         className={cn(
-          "w-full min-w-0 appearance-none text-base font-normal text-muted-foreground",
+          "w-full min-w-0 appearance-none text-[length:var(--control-font)] font-normal text-muted-foreground",
           rowLabel
-            ? "h-[46px] lg:h-[42px] bg-transparent pr-[20px] text-right focus:outline-none disabled:opacity-50"
-            : cn(fieldSurface, fieldInteraction, "h-[48px] lg:h-[44px] pl-[14px]", emptyOption ? "pr-[66px]" : "pr-[34px]", icon && "pl-[44px]"),
+            ? "h-[var(--control-h)] bg-transparent pr-[20px] text-right focus:outline-none disabled:opacity-50"
+            : cn(fieldSurface, fieldInteraction, "h-[var(--control-h)] pl-[14px]", emptyOption ? "pr-[66px]" : "pr-[34px]", icon && "pl-[44px]"),
           split.field,
         )}
         ref={(node) => {
