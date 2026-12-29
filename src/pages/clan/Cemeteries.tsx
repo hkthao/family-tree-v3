@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { GeoFields } from "@/components/form/GeoFields";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -20,8 +21,6 @@ import { SearchInput } from "@/components/SearchInput";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Textarea } from "@/components/ui/textarea";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
@@ -377,35 +376,7 @@ function CemeteryForm({
             onChange={(e) => setAddress(e.target.value)}
             placeholder={t`vd: xã …, huyện …, tỉnh …`}
           />
-        <div className="space-y-2">
-          <Label>{t`Toạ độ GPS (tuỳ chọn)`}</Label>
-          <div className="flex flex-wrap items-center gap-2">
-            <Input
-              className="w-32"
-              icon={<IconCompass />}
-              inputMode="decimal"
-              value={lat}
-              onChange={(e) => setLat(e.target.value)}
-              placeholder={t`vĩ độ`}
-            />
-            <Input
-              className="w-32"
-              icon={<IconCompass />}
-              inputMode="decimal"
-              value={lng}
-              onChange={(e) => setLng(e.target.value)}
-              placeholder={t`kinh độ`}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              data-edit-only
-              onClick={useCurrentLocation}
-            >
-              <IconMapPin className="mr-1 h-4 w-4" /> {t`Lấy vị trí hiện tại`}
-            </Button>
-          </div>
-        </div>
+        <GeoFields idPrefix="cem" lat={lat} lng={lng} onLat={setLat} onLng={setLng} onLocate={useCurrentLocation} />
         <TextAreaField id="cem-notes" label={t`Ghi chú`}>
           <Textarea
             id="cem-notes"

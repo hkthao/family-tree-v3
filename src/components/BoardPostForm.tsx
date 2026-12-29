@@ -194,7 +194,6 @@ export function BoardPostForm({
               value={body}
               onChange={setBody}
               height={inPanel ? 440 : 480}
-              preview={inPanel ? "edit" : "live"}
               placeholder={t`Viết tin cho cả họ đọc… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, ![ảnh](https://…))`}
               note={t`Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ.`}
             />

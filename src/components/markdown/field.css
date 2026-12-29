@@ -2,7 +2,7 @@
 .md-field { min-width: 0; }
 .md-field-card { position: relative; overflow: hidden; border-radius: 16px; background: hsl(var(--card)); padding-top: 8px; }
 .field-group .md-field-card, .merged-card .md-field-card { border-radius: 0; background: transparent; }
-.md-field-icon { position: absolute; left: 16px; top: 18px; display: flex; pointer-events: none; color: var(--primary-text, hsl(var(--primary))); }
+.md-field-icon { position: absolute; left: 16px; top: 8px; display: flex; pointer-events: none; color: var(--primary-text, hsl(var(--primary))); }
 .md-field-icon > svg { width: 20px; height: 20px; }
 .md-field-label { display: block; padding: 0 16px 0 46px; font-size: 14px; color: hsl(var(--muted-foreground)); }
 .md-field-card:focus-within .md-field-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }

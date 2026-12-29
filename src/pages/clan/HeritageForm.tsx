@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { GeoFields } from "@/components/form/GeoFields";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { useEffect, useMemo, useState } from "react";
@@ -10,7 +11,6 @@ import { PanelLink } from "@/components/panel/PanelLink";
 import {
   IconCalendar,
   IconCheck,
-  IconCompass,
   IconMapPin,
   IconPencil,
   IconPlus,
@@ -334,27 +334,8 @@ export default function HeritageForm({
                     placeholder="vd: 1920"
                   />
               </div>
-              <div className="space-y-2">
-                <Label className="block px-3 pt-2">{t`Vị trí trên bản đồ (tuỳ chọn)`}</Label>
-                <div className="grid grid-cols-2 gap-2 [&>button]:col-span-2">
-                  <TextField id="heritage-lat" label={t`Vĩ độ`} icon={<IconCompass />} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
-                  <TextField id="heritage-lng" label={t`Kinh độ`} icon={<IconCompass />} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="mx-3 whitespace-nowrap"
-                    onClick={useCurrentLocation}
-                    data-edit-only
-                  >
-                    <IconMapPin className="h-4 w-4 mr-1" />{" "}
-                    {t`Lấy vị trí hiện tại`}
-                  </Button>
-                </div>
-                <p
-                  data-edit-only
-                  className="text-sm text-muted-foreground"
-                >{t`Đứng tại từ đường rồi bấm "Lấy vị trí hiện tại" để lưu toạ độ chỉ đường.`}</p>
-              </div>
+              <GeoFields idPrefix="heritage" lat={lat} lng={lng} onLat={setLat} onLng={setLng} onLocate={useCurrentLocation}
+                note={t`Đứng tại từ đường rồi bấm để lưu toạ độ chỉ đường.`} />
             </>
           )}
 
@@ -392,7 +373,6 @@ export default function HeritageForm({
               value={body}
               onChange={setBody}
               height={440}
-              preview="edit"
               placeholder={t`Kể lại bằng lời của bạn… (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn)`}
             />
             <p className="text-sm text-muted-foreground">
@@ -493,7 +473,6 @@ export default function HeritageForm({
                       )
                     }
                     height={320}
-                    preview="edit"
                     placeholder={t`Nội dung đoạn này…`}
                   />
               </div>

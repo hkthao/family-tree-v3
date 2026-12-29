@@ -1,4 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ActionRow } from "@/components/form/ActionRow";
+import { FieldRow } from "@/components/form/FieldRow";
+import { GeoFields } from "@/components/form/GeoFields";
 import { MarkdownField } from "@/components/markdown/MarkdownField";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -33,7 +36,6 @@ import { SelectRow } from "@/components/form/SelectRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { queryKeys } from "@/lib/queries/keys";
@@ -365,22 +367,33 @@ export default function RestingPlaceForm({
               placeholder={t`vd: xã …, huyện …, tỉnh …`}
             />
 
-          <div className="space-y-2">
-            <Label htmlFor="cemetery">{t`Cơ sở / nghĩa trang (tuỳ chọn)`}</Label>
-            {(cemeteries?.length ?? 0) >= 4 ? (
-              <FilterableSelect
-                id="cemetery"
-                icon={<IconBuildings />}
-                value={cemeteryId}
-                onChange={setCemeteryId}
-                options={(cemeteries ?? []).map((c) => ({ value: c.id, label: c.name }))}
-                emptyLabel={t`— Không gắn —`}
-                filterLabel={t`Lọc cơ sở`}
-              />
+          {(() => {
+            const note = (
+              <>
+                {t`Quản lý danh sách cơ sở ở`}{" "}
+                <Link to={`/clans/${clan.id}/graves/cemeteries`} className="text-primary hover:underline">
+                  {t`Cơ sở / nghĩa trang`}
+                </Link>
+                .
+              </>
+            );
+            return (cemeteries?.length ?? 0) >= 4 ? (
+              <FieldRow id="cemetery" label={t`Cơ sở / nghĩa trang (tuỳ chọn)`} icon={<IconBuildings />} note={note}>
+                <FilterableSelect
+                  id="cemetery"
+                  value={cemeteryId}
+                  onChange={setCemeteryId}
+                  options={(cemeteries ?? []).map((c) => ({ value: c.id, label: c.name }))}
+                  emptyLabel={t`— Không gắn —`}
+                  filterLabel={t`Lọc cơ sở`}
+                />
+              </FieldRow>
             ) : (
-              <Select
+              <SelectRow
                 id="cemetery"
+                label={t`Cơ sở / nghĩa trang (tuỳ chọn)`}
                 icon={<IconBuildings />}
+                note={note}
                 value={cemeteryId}
                 onChange={(e) => setCemeteryId(e.target.value)}
               >
@@ -390,76 +403,21 @@ export default function RestingPlaceForm({
                     {c.name}
                   </option>
                 ))}
-              </Select>
-            )}
-            <p className="text-xs text-muted-foreground">
-              {t`Quản lý danh sách cơ sở ở`}{" "}
-              <Link
-                to={`/clans/${clan.id}/graves/cemeteries`}
-                className="text-primary hover:underline"
-              >
-                {t`Cơ sở / nghĩa trang`}
-              </Link>
-              .
-            </p>
-          </div>
+              </SelectRow>
+            );
+          })()}
 
-          <div className="space-y-2">
-            <Label>{t`Toạ độ GPS (tuỳ chọn)`}</Label>
-            <div className="flex flex-wrap items-center gap-2">
-              <TextField id="grave-lat" label={t`Vĩ độ`} icon={<IconCompass />} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
-              <TextField id="grave-lng" label={t`Kinh độ`} icon={<IconCompass />} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={useCurrentLocation}
-                data-edit-only
-              >
-                <IconMapPin className="h-4 w-4 mr-1" /> {t`Lấy vị trí hiện tại`}
-              </Button>
-            </div>
-            <p
-              data-edit-only
-              className="text-xs text-muted-foreground"
-            >{t`Đứng tại nơi an nghỉ rồi bấm "Lấy vị trí hiện tại" để lưu toạ độ chỉ đường.`}</p>
-          </div>
+          <GeoFields idPrefix="grave" lat={lat} lng={lng} onLat={setLat} onLng={setLng} onLocate={useCurrentLocation}
+            note={t`Đứng tại nơi an nghỉ rồi bấm để lưu toạ độ chỉ đường.`} />
 
-          {/* Các trường ngắn còn lại — ghép lưới 2 cột */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {kind === "grave" && (
-              <div className="space-y-2">
-                <Label htmlFor="orientation">{t`Hướng mộ (tuỳ chọn)`}</Label>
-                <Input
-                  id="orientation"
-                  icon={<IconCompass />}
-                  value={orientation}
-                  onChange={(e) => setOrientation(e.target.value)}
-                  placeholder={t`vd: hướng Đông Nam`}
-                />
-              </div>
-            )}
-            <div className="space-y-2">
-              <Label htmlFor="year">{t`Năm xây (tuỳ chọn)`}</Label>
-              <Input
-                id="year"
-                icon={<IconCalendar />}
-                inputMode="numeric"
-                value={builtYear}
-                onChange={(e) => setBuiltYear(e.target.value)}
-                placeholder="vd: 1990"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="material">{t`Vật liệu (tuỳ chọn)`}</Label>
-              <Input
-                id="material"
-                icon={<IconLayers />}
-                value={material}
-                onChange={(e) => setMaterial(e.target.value)}
-                placeholder={t`vd: đá granit, xi măng`}
-              />
-            </div>
-          </div>
+          {kind === "grave" && (
+            <TextField id="orientation" label={t`Hướng mộ (tuỳ chọn)`} icon={<IconCompass />} value={orientation}
+              onChange={(e) => setOrientation(e.target.value)} placeholder={t`vd: hướng Đông Nam`} />
+          )}
+          <TextField id="year" label={t`Năm xây (tuỳ chọn)`} icon={<IconCalendar />} inputMode="numeric" value={builtYear}
+            onChange={(e) => setBuiltYear(e.target.value)} placeholder="vd: 1990" />
+          <TextField id="material" label={t`Vật liệu (tuỳ chọn)`} icon={<IconLayers />} value={material}
+            onChange={(e) => setMaterial(e.target.value)} placeholder={t`vd: đá granit, xi măng`} />
 
           <div className="space-y-1.5">
             <MarkdownField
@@ -467,7 +425,6 @@ export default function RestingPlaceForm({
                 value={notes}
                 onChange={(v) => setNotes(v.slice(0, 5000))}
                 height={340}
-                preview="edit"
                 placeholder={t`vd: năm cải táng, người trông coi, lối vào, ghi chú dòng tộc… (hỗ trợ Markdown)`}
               />
           </div>
@@ -501,16 +458,7 @@ export default function RestingPlaceForm({
               </ul>
             )}
             {!pickerOpen ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                data-edit-only
-                onClick={() => setPickerOpen(true)}
-              >
-                <IconUserPlus className="h-4 w-4 mr-1.5" />
-                {t`Gắn người`}
-              </Button>
+              <ActionRow icon={<IconUserPlus />} label={t`Gắn người`} data-edit-only onClick={() => setPickerOpen(true)} />
             ) : (
               <div className="space-y-2 rounded-md border p-2">
                 <Input

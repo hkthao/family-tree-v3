@@ -486,7 +486,6 @@ export function PersonFormFields({
           value={v.bio}
           onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
           height={300}
-          preview="edit"
           count={v.bio.length}
           max={5000}
           placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}

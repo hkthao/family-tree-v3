@@ -21,7 +21,7 @@
   padding-inline: var(--clan-text-inset) 12px;
 }
 .new-clan-form .field-row-label { font-size: var(--clan-control-size); font-weight: 400; }
-.new-clan-form .field-row-icon { left: 14px; top: 18px; }
+.new-clan-form .field-row-icon { left: 14px; }
 .new-clan-form .field-row-icon svg { width: 18px; height: 18px; }
 .new-clan-form .field-row-control { min-height: 0; }
 .new-clan-form .field-row-control > input { height: 28px; font-size: var(--clan-control-size); }

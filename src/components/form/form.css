@@ -27,7 +27,8 @@
 .field-row-icon {
   position: absolute;
   left: 16px;
-  top: 30px;
+  /* Biểu tượng mọi hàng nằm trên cùng, ngang dòng nhãn. */
+  top: 8px;
   display: flex;
 }
 
@@ -144,7 +145,6 @@
 .field-group--app { border-radius: 16px; }
 .field-group--app .field-row-label { font-size: 15px; font-weight: 400; }
 .field-group--app .field-row-icon {
-  top: 18px;
   color: var(--primary-text, hsl(var(--primary)));
 }
 .field-group--app .field-row { padding-block: 8px; }
@@ -208,7 +208,7 @@
 /* Thanh hai lựa chọn (Nam | Nữ, Âm | Dương): cùng một bề rộng ở mọi chỗ. */
 .segmented-radio--pair { flex: none; width: 114px; }
 @media (min-width: 640px) { .segmented-radio--pair { width: 240px; } }
-.gender-row.field-row .field-row-icon { top: 20px; color: var(--primary-text, hsl(var(--primary))); }
+.gender-row.field-row .field-row-icon { color: var(--primary-text, hsl(var(--primary))); }
 .gender-row.field-row { padding-block: 8px; }
 .gender-row .field-row-control { margin-top: 4px; }
 .read-view .gender-row .segmented-radio { width: auto; padding: 0; }
@@ -330,7 +330,7 @@
 .date-row.field-row { padding-block: 8px; }
 .date-row.field-row:first-child { border-radius: 16px 16px 0 0; }
 .date-row.field-row:not(:first-child) { border-top: .5px solid transparent; border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1; }
-.date-row.field-row .field-row-icon { top: 18px; color: var(--primary-text, hsl(var(--primary))); }
+.date-row.field-row .field-row-icon { color: var(--primary-text, hsl(var(--primary))); }
 .date-row .field-row-control { min-height: 28px; gap: 0; }
 .date-part { display: flex; flex: none; align-items: center; min-width: 0; }
 .date-part.flex-1 { flex: 1; }

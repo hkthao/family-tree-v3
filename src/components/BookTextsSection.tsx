@@ -212,7 +212,6 @@ export function BookTextsSection({
               value={form[f.key] ?? ""}
               onChange={(v) => setForm((current) => ({ ...current, [f.key]: v }))}
               height={grouped ? 220 : Math.max(380, f.rows * 36)}
-              preview="edit"
               placeholder={grouped ? GROUPED_TEXT[f.key].placeholder : f.placeholder}
               textareaId={`${id}-${f.key}`}
             />

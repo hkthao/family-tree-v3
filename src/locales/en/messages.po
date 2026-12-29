@@ -4839,6 +4839,8 @@ msgstr "Tap to move / zoom the tree"
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
+#: src/components/form/GeoFields.tsx
+#: src/components/form/GeoFields.tsx
 #: src/components/McpGuidePanel.tsx
 #: src/components/mosaic/IconTextarea.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -7127,6 +7129,7 @@ msgstr "Site"
 msgid "Cơ sở / nghĩa trang"
 msgstr "Site / cemetery"
 
+#: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cơ sở / nghĩa trang (tuỳ chọn)"
 msgstr "Site / cemetery (optional)"
@@ -11590,12 +11593,12 @@ msgid "Dùng ô email phía trên để mời thành viên — họ cần đăng
 msgstr "Use the email box above to invite members — they need to register an account first."
 
 #: src/pages/clan/RestingPlaceForm.tsx
-msgid "Đứng tại nơi an nghỉ rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
-msgstr "Stand at the resting place and tap \"Use my current location\" to save coordinates for directions."
+msgid "Đứng tại nơi an nghỉ rồi bấm để lưu toạ độ chỉ đường."
+msgstr "Stand at the resting place and tap to save the coordinates for directions."
 
 #: src/pages/clan/HeritageForm.tsx
-msgid "Đứng tại từ đường rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
-msgstr "Stand at the ancestral hall (từ đường) and tap \"Use my current location\" to save coordinates for directions."
+msgid "Đứng tại từ đường rồi bấm để lưu toạ độ chỉ đường."
+msgstr "Stand at the ancestral hall and tap to save the coordinates for directions."
 
 #: src/components/McpGuidePanel.tsx
 #: src/components/McpGuidePanel.tsx
@@ -15922,14 +15925,12 @@ msgid "Kính chúc con cháu một năm mới an khang, thịnh vượng, sum h�
 msgstr "Wishing all descendants a peaceful, prosperous New Year and a full, happy reunion."
 
 #: src/pages/clan/Cemeteries.tsx
-msgid "kinh độ"
-msgstr "longitude"
-
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "Kinh độ"
 msgstr "Longitude"
+
+#: src/components/form/GeoFields.tsx
+msgid "Kinh độ (tuỳ chọn)"
+msgstr "Longitude (optional)"
 
 #: src/lib/relations.ts
 msgid "Kỵ"
@@ -16117,9 +16118,7 @@ msgstr ""
 msgid "Lấy từ gia phả, sự kiện, mộ phần, di sản của dòng họ. Chọn xong thì sao chép vào đây — sau đó bạn sửa tự do, dữ liệu gốc đổi cũng không ảnh hưởng."
 msgstr "Taken from the clan's family tree, events, graves and heritage. Once chosen it is copied here — you can then edit it freely, and changes to the original won't affect it."
 
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
+#: src/components/form/GeoFields.tsx
 msgid "Lấy vị trí hiện tại"
 msgstr "Use my current location"
 
@@ -25538,11 +25537,6 @@ msgstr "Coordinates"
 msgid "Toạ độ GPS"
 msgstr "GPS coordinates"
 
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
-msgid "Toạ độ GPS (tuỳ chọn)"
-msgstr "GPS coordinates (optional)"
-
 #. placeholder {0}: i.count
 #: src/pages/clan/TimelineList.tsx
 msgid "Toàn bộ {0} mốc của người này sẽ bị xoá."
@@ -27369,14 +27363,12 @@ msgid "Về trang chủ"
 msgstr "Back to the home page"
 
 #: src/pages/clan/Cemeteries.tsx
-msgid "vĩ độ"
-msgstr "latitude"
-
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "Vĩ độ"
 msgstr "Latitude"
+
+#: src/components/form/GeoFields.tsx
+msgid "Vĩ độ (tuỳ chọn)"
+msgstr "Latitude (optional)"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Ví dụ họ Huỳnh, quê Quảng Nam."
@@ -27473,10 +27465,6 @@ msgstr "Detailed position"
 #: src/lib/queries/restingPlaces.ts
 msgid "Vị trí hũ (ngăn/tầng/số)"
 msgstr "Urn position (compartment / tier / number)"
-
-#: src/pages/clan/HeritageForm.tsx
-msgid "Vị trí trên bản đồ (tuỳ chọn)"
-msgstr "Position on the map (optional)"
 
 #: src/components/HelpIndexControls.tsx
 #: src/components/HelpIndexControls.tsx

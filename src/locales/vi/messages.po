@@ -4839,6 +4839,8 @@ msgstr "Chạm để di chuyển / phóng to cây"
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
 #: src/components/ContributeDialog.tsx
+#: src/components/form/GeoFields.tsx
+#: src/components/form/GeoFields.tsx
 #: src/components/McpGuidePanel.tsx
 #: src/components/mosaic/IconTextarea.tsx
 #: src/components/timeline/TimelineMilestoneForm.tsx
@@ -7127,6 +7129,7 @@ msgstr "Cơ sở"
 msgid "Cơ sở / nghĩa trang"
 msgstr "Cơ sở / nghĩa trang"
 
+#: src/pages/clan/RestingPlaceForm.tsx
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Cơ sở / nghĩa trang (tuỳ chọn)"
 msgstr "Cơ sở / nghĩa trang (tuỳ chọn)"
@@ -11590,12 +11593,12 @@ msgid "Dùng ô email phía trên để mời thành viên — họ cần đăng
 msgstr "Dùng ô email phía trên để mời thành viên — họ cần đăng ký tài khoản trước."
 
 #: src/pages/clan/RestingPlaceForm.tsx
-msgid "Đứng tại nơi an nghỉ rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
-msgstr "Đứng tại nơi an nghỉ rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
+msgid "Đứng tại nơi an nghỉ rồi bấm để lưu toạ độ chỉ đường."
+msgstr "Đứng tại nơi an nghỉ rồi bấm để lưu toạ độ chỉ đường."
 
 #: src/pages/clan/HeritageForm.tsx
-msgid "Đứng tại từ đường rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
-msgstr "Đứng tại từ đường rồi bấm \"Lấy vị trí hiện tại\" để lưu toạ độ chỉ đường."
+msgid "Đứng tại từ đường rồi bấm để lưu toạ độ chỉ đường."
+msgstr "Đứng tại từ đường rồi bấm để lưu toạ độ chỉ đường."
 
 #: src/components/McpGuidePanel.tsx
 #: src/components/McpGuidePanel.tsx
@@ -15922,14 +15925,12 @@ msgid "Kính chúc con cháu một năm mới an khang, thịnh vượng, sum h�
 msgstr "Kính chúc con cháu một năm mới an khang, thịnh vượng, sum họp đủ đầy."
 
 #: src/pages/clan/Cemeteries.tsx
-msgid "kinh độ"
-msgstr "kinh độ"
-
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "Kinh độ"
 msgstr "Kinh độ"
+
+#: src/components/form/GeoFields.tsx
+msgid "Kinh độ (tuỳ chọn)"
+msgstr "Kinh độ (tuỳ chọn)"
 
 #: src/lib/relations.ts
 msgid "Kỵ"
@@ -16117,9 +16118,7 @@ msgstr "Lấy tập mới"
 msgid "Lấy từ gia phả, sự kiện, mộ phần, di sản của dòng họ. Chọn xong thì sao chép vào đây — sau đó bạn sửa tự do, dữ liệu gốc đổi cũng không ảnh hưởng."
 msgstr "Lấy từ gia phả, sự kiện, mộ phần, di sản của dòng họ. Chọn xong thì sao chép vào đây — sau đó bạn sửa tự do, dữ liệu gốc đổi cũng không ảnh hưởng."
 
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
+#: src/components/form/GeoFields.tsx
 msgid "Lấy vị trí hiện tại"
 msgstr "Lấy vị trí hiện tại"
 
@@ -25538,11 +25537,6 @@ msgstr "Toạ độ"
 msgid "Toạ độ GPS"
 msgstr "Toạ độ GPS"
 
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
-msgid "Toạ độ GPS (tuỳ chọn)"
-msgstr "Toạ độ GPS (tuỳ chọn)"
-
 #. placeholder {0}: i.count
 #: src/pages/clan/TimelineList.tsx
 msgid "Toàn bộ {0} mốc của người này sẽ bị xoá."
@@ -27369,14 +27363,12 @@ msgid "Về trang chủ"
 msgstr "Về trang chủ"
 
 #: src/pages/clan/Cemeteries.tsx
-msgid "vĩ độ"
-msgstr "vĩ độ"
-
-#: src/pages/clan/Cemeteries.tsx
-#: src/pages/clan/HeritageForm.tsx
-#: src/pages/clan/RestingPlaceForm.tsx
 msgid "Vĩ độ"
 msgstr "Vĩ độ"
+
+#: src/components/form/GeoFields.tsx
+msgid "Vĩ độ (tuỳ chọn)"
+msgstr "Vĩ độ (tuỳ chọn)"
 
 #: src/features/community-tree/onboarding.ts
 msgid "Ví dụ họ Huỳnh, quê Quảng Nam."
@@ -27473,10 +27465,6 @@ msgstr "Vị trí chi tiết"
 #: src/lib/queries/restingPlaces.ts
 msgid "Vị trí hũ (ngăn/tầng/số)"
 msgstr "Vị trí hũ (ngăn/tầng/số)"
-
-#: src/pages/clan/HeritageForm.tsx
-msgid "Vị trí trên bản đồ (tuỳ chọn)"
-msgstr "Vị trí trên bản đồ (tuỳ chọn)"
 
 #: src/components/HelpIndexControls.tsx
 #: src/components/HelpIndexControls.tsx

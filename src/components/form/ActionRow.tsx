@@ -12,7 +12,7 @@ export function ActionRow({ icon, label, note, className, ...props }: ButtonHTML
     <button
       type="button"
       className={cn(
-        "flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left text-base text-primary hover:bg-soft disabled:opacity-50 [&>svg]:size-[18px] [&>svg]:shrink-0",
+        "flex min-h-[52px] w-full items-start gap-2.5 px-4 py-2 text-left text-base text-primary hover:bg-soft disabled:opacity-50 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:mt-0.5",
         className,
       )}
       {...props}

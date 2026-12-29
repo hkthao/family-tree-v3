@@ -20,12 +20,10 @@ export function MarkdownField({ label, hint, note, count, max, textareaId, descr
   /** Có cả `count` và `max` thì hiện số chữ dưới thẻ. */
   count?: number;
   max?: number;
-} & ComponentProps<typeof MarkdownEditor>) {
+} & Omit<ComponentProps<typeof MarkdownEditor>, "preview">) {
   const autoId = useId();
   const id = textareaId ?? autoId;
   const hintId = hint ? `${id}-hint` : undefined;
-  // Điện thoại không đủ chỗ cho hai cột soạn + xem trước: chỉ mở ô soạn (vẫn có nút xem trước).
-  const narrow = typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches;
   return (
     <div className="md-field">
       <div className="md-field-card">
@@ -33,7 +31,7 @@ export function MarkdownField({ label, hint, note, count, max, textareaId, descr
         {label && <label htmlFor={id} className="md-field-label">{label}</label>}
         {hint && <div id={hintId} className="md-field-hint">{hint}</div>}
         <Suspense fallback={<p className="md-field-hint">…</p>}>
-          <MarkdownEditor {...editor} preview={narrow ? "edit" : editor.preview} textareaId={id} describedBy={describedBy ?? hintId} />
+          <MarkdownEditor {...editor} preview="edit" textareaId={id} describedBy={describedBy ?? hintId} />
         </Suspense>
       </div>
       {max !== undefined && count !== undefined && <p className="md-field-count">{count}/{max}</p>}

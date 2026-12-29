@@ -409,7 +409,7 @@ function AnnouncementForm({
           />
         </FormSection>
         <div className="min-w-0 space-y-1.5">
-          <MarkdownField label={t`Nội dung`} value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} preview="edit" placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
+          <MarkdownField label={t`Nội dung`} value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
         </div>
         <FormSection footer={t`Bản tin có thể đăng ngay hoặc lưu nháp bằng cách để trống lịch đăng.`}>
           <SelectRow id="ann-level" label={t`Mức độ`} icon={<IconBell />} value={level} onChange={(e) => setLevel(e.target.value as AnnouncementLevel)}>
