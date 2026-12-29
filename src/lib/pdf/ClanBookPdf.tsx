@@ -15,7 +15,6 @@ import {
 
 import { createContext, useContext } from "react";
 
-import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import { compareChildren, familyRankMap } from "@/lib/pdf/childOrder";
 import { VN_MAP_PROVINCES, VN_MAP_VIEWBOX } from "@/lib/vnMapPaths";
 import { stripMarkdown } from "@/lib/postMarkdown";
@@ -25,13 +24,10 @@ import type { HonorCategory } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
 import { displayGenLabel } from "@/lib/displayGeneration";
 import { formatPartialDate } from "@/lib/partialDate";
-import { computeLifespanYears, lifespanLabel, lifespanPhrase } from "@/lib/lifespan";
+import { lifespanPhrase } from "@/lib/lifespan";
 import { roleLabel } from "@/lib/personRoles";
 import { wrapTallExtra } from "@/lib/tree/tallCard";
-import {
-  formatLunarAnniversary,
-  formatLunarDate,
-} from "@/lib/lunarDate";
+import { formatLunarAnniversary } from "@/lib/lunarDate";
 
 import { BOOK_WATERMARKS, type BookWatermarkId } from "./bookWatermarks";
 import { BOOK_BANNERS, bannerSrc, layoutTitle, type BookBannerId } from "./bookBanners";
@@ -159,8 +155,7 @@ export const styles = StyleSheet.create({
   treeLine: { fontSize: 10.5 },
   treeSpouse: { fontSize: 9.5, color: COLORS.muted },
 
-  // Detail entries — 3-card grid (each row = one Page-flow View with
-  // flexDirection: row, three fixed-width cards inside).
+  // Detail entries — 3 × 3 card grid per A4 page.
   cardRow: {
     flexDirection: "row",
     marginBottom: 6,
@@ -168,31 +163,38 @@ export const styles = StyleSheet.create({
   // Khung gỗ sẫm giống thẻ trên cây gia phả: viền gỗ dày + đường chỉ vàng
   // bên trong + bốn góc vàng (xem CardFrame).
   card: {
-    width: 152, // (content_width 483 - 2*6gap) / 3 ≈ 157, leave breathing room
-    marginRight: 6,
-    padding: 8,
-    borderWidth: 3.5,
-    borderColor: "#3A2A22",
-    borderRadius: 4,
-    backgroundColor: "#FFFBF0",
+    width: 154,
+    marginRight: 10,
+    backgroundColor: "#FFFDFA",
+    borderWidth: 0.5,
+    borderColor: "#D6D0C5",
+    borderRadius: 14,
+    overflow: "hidden",
+    paddingTop: 8,
     alignItems: "center",
   },
+  cardYears: { flexDirection: "row", alignItems: "center", marginTop: 2 },
+  cardGen: { fontSize: 9.5, fontWeight: 700, color: "#FFFFFF", backgroundColor: COLORS.primary, borderRadius: 3, paddingHorizontal: 3.5, marginRight: 4 },
+  cardChip: { fontSize: 9.5, fontWeight: 600, color: COLORS.primary, backgroundColor: "#F1E6E1", borderRadius: 7, paddingHorizontal: 8, paddingVertical: 1, marginTop: 3, marginBottom: 4 },
+  cardRowLine: { flexDirection: "row", justifyContent: "space-between", borderTopWidth: 0.5, borderTopColor: "#E4DFD6", marginLeft: 10, paddingRight: 10, paddingVertical: 2 },
+  cardRowValue: { flex: 1, fontSize: 10, fontWeight: 600, textAlign: "right", marginLeft: 6, maxLines: 1, textOverflow: "ellipsis" },
   cardLast: { marginRight: 0 },
   // Thẻ Mộ phần / Di sản — như card người nhưng chữ canh trái + ảnh chữ nhật.
   mediaCard: {
     width: 152,
     marginRight: 6,
     padding: 8,
-    borderWidth: 0.9,
-    borderColor: COLORS.accent,
-    borderRadius: 3,
-    backgroundColor: "#FFFBF0",
+    borderWidth: 0.5,
+    borderColor: "#D6D0C5",
+    borderRadius: 14,
+    backgroundColor: "#FFFDFA",
   },
   mediaImg: { width: "100%", height: 82, borderRadius: 3, marginBottom: 5, objectFit: "cover" },
+  mediaCategory: { position: "absolute", left: 4, bottom: 9, backgroundColor: COLORS.primary, color: "#FFFFFF", fontSize: 10, paddingHorizontal: 5, paddingVertical: 2, borderRadius: 2 },
   mediaTitle: { fontSize: 10, fontWeight: 700, color: COLORS.primary, marginBottom: 1 },
-  mediaMeta: { fontSize: 8, color: COLORS.muted, marginBottom: 3, textAlign: "justify" },
-  mediaSummary: { fontSize: 8.5, fontWeight: 700, marginBottom: 2, textAlign: "justify" },
-  mediaText: { fontSize: 8.5, marginBottom: 2, textAlign: "justify" },
+  mediaMeta: { fontSize: 10, color: COLORS.muted, marginBottom: 3, textAlign: "justify" },
+  mediaSummary: { fontSize: 10, fontWeight: 600, marginBottom: 2, textAlign: "justify" },
+  mediaText: { fontSize: 10, marginBottom: 2, textAlign: "justify" },
   mediaSubhead: {
     fontSize: 12,
     fontWeight: 700,
@@ -205,31 +207,16 @@ export const styles = StyleSheet.create({
   // the given name, gendered by background colour.
   // Round avatar image (the actual male.png / female.png illustration
   // from /public/avatars). Sits at the top of each card.
-  avatarImg: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    marginBottom: 6,
-    // Ảnh đứng / ngang (vd tượng thờ 3:4 từ link ngoài) cắt vừa khung tròn,
-    // lấy phần trên (khuôn mặt) thay vì bị kéo méo.
-    objectFit: "cover",
-    objectPositionY: "0%",
-  },
-  personName: {
-    fontSize: 10.5,
-    fontWeight: 600,
-    color: COLORS.primary,
-    marginBottom: 1,
-    textAlign: "center",
-  },
+  avatarImg: { width: 34, height: 34, borderRadius: 17, objectFit: "cover", marginBottom: 3 },
+  personName: { fontSize: 11, fontWeight: 600, textAlign: "center", paddingHorizontal: 8, lineHeight: 1.3 },
   personMeta: {
-    fontSize: 8.5,
+    fontSize: 10,
     color: COLORS.muted,
     marginBottom: 5,
     textAlign: "center",
   },
   cardBody: { alignSelf: "stretch" },
-  field: { fontSize: 8.5, marginBottom: 1, textAlign: "justify" },
+  field: { fontSize: 10, marginBottom: 1, textAlign: "justify" },
   // Solo entry (in-laws + fallback) keeps the simple full-width row.
   personEntry: {
     marginTop: 12,
@@ -627,7 +614,7 @@ interface Props {
   photoByPersonId?: Map<string, string>;
   /** id mục Mộ phần / Di sản → ảnh bìa data URI (cho thẻ). */
   coverByItemId?: Map<string, string>;
-  /** QR (data URI) trỏ tới trang gia phả công khai — in ở trang bìa. */
+  /** Mã QR tới các trang chia sẻ đã có link công khai trong ứng dụng. */
   coverQrDataUri?: string;
   /** id mục → số trang, in vào mục lục (xem bookPages). */
   tocPages?: Record<string, number>;
@@ -915,27 +902,10 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
     for (const p of bloodlineSorted) {
       detailModels.set(
         p.id,
-        fitCardModel(personCardModel(
-          p,
-          orderInSiblings,
-          childrenByParent,
-          spousesByPerson,
-          fatherOf,
-          motherOf,
-          personById,
-          branchById,
-          clan.generation_offset,
-          photoByPersonId,
-          clan.display_death_details,
-          clan.display_living_full_dob,
-        )),
+        personCardModel(p, orderInSiblings, spousesByPerson, fatherOf, motherOf, personById, genOffset, photoByPersonId),
       );
     }
   }
-  const detailCardH = Math.max(
-    0,
-    ...[...detailModels.values()].map(estimateCardHeight),
-  );
   // Dâu/rể xếp theo ĐỜI của vợ/chồng trong họ (đời 1, 2, 3…), cùng đời thì theo số thứ tự của vợ/chồng (đúng thứ tự anh chị em);
   // người không nối được tới ai trong họ xếp cuối, theo bảng chữ cái.
   const inLawSpouseKey = (p: PersonDetail) => {
@@ -953,16 +923,8 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
     return ka.gen - kb.gen || compareStt(ka.stt, kb.stt) || a.full_name.localeCompare(b.full_name, "vi");
   });
   const inLawModels = new Map(
-    inLawsSorted.map((p) => [p.id, fitCardModel(inLawCardModel(
-      p,
-      spousesByPerson,
-      personById,
-      photoByPersonId,
-      [fatherOf.get(p.id), motherOf.get(p.id)].flatMap((id) => (id ? (personById.get(id)?.full_name ?? []) : [])),
-      showGenealogy && inLawSpouseKey(p).gen !== Number.MAX_SAFE_INTEGER,
-    ))] as const),
+    inLawsSorted.map((p) => [p.id, inLawCardModel(p, spousesByPerson, fatherOf, motherOf, personById, genOffset, photoByPersonId)] as const),
   );
-  const inLawCardH = Math.max(0, ...[...inLawModels.values()].map(estimateCardHeight));
 
   const nameOf = (id: string | undefined) => (id ? (personById.get(id)?.full_name ?? "") : "");
   const kinRows = [...kin]
@@ -979,9 +941,8 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
   const restingText = (rp: RP) => ({
     title: clip(rp.name || rp.location_name || RP_KIND_LABEL[rp.kind], 44),
     meta: `${RP_KIND_LABEL[rp.kind]}${rp.status !== "existing" ? ` · ${RP_STATUS_LABEL[rp.status]}` : ""}`,
-    loc: clip(joinPlaces([rp.location_name, rp.location_detail]), 120),
-    address: rp.address ? clip(rp.address, 120) : "",
-    who: rp.occupant_names.length > 0 ? clip(`An nghỉ: ${rp.occupant_names.join(", ")}`, 80) : "",
+    loc: clip(joinPlaces([rp.location_name, rp.location_detail, rp.address]), 46),
+    who: rp.occupant_names.length > 0 ? clip(`An nghỉ: ${rp.occupant_names.join(", ")}`, 46) : "",
   });
   const heritageText = (h: HR) => ({
     title: clip(h.title, 44),
@@ -990,40 +951,12 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
       50,
     ),
     // Mô tả / nội dung di sản là Markdown: gỡ ký hiệu (##, **, danh sách…) rồi mới cắt gọn, kẻo thẻ in ra "## Bối cảnh lịch sử".
-    summary: h.summary ? clip(stripMarkdown(h.summary), 90) : "",
-    body: h.body ? clip(stripMarkdown(h.body), 110) : "",
-    who: h.people_names.length > 0 ? clip(`Liên quan: ${h.people_names.join(", ")}`, 80) : "",
+    summary: clip([h.summary, h.body].filter((value): value is string => !!value).map(stripMarkdown).join(" "), 60),
+    body: "",
+    who: h.people_names.length > 0 ? clip(`Liên quan: ${h.people_names.join(", ")}`, 46) : "",
   });
-  // Dòng cao = cỡ chữ × 1,45 (lineHeight của trang); số ký tự mỗi dòng tính dư để không bao giờ thiếu chỗ.
-  const T = { perLine: 17, lineH: 14.6 }; // tiêu đề 10pt đậm
-  const M = { perLine: 26, lineH: 11.8 }; // 8pt
-  const B = { perLine: 23, lineH: 12.4 }; // 8,5pt
-  const restingCardH = Math.max(
-    0,
-    ...data.restingPlaces.map((rp) => {
-      const t = restingText(rp);
-      return estimateMediaHeight([
-        { text: t.title, ...T, gap: 1 },
-        { text: t.meta, ...M, gap: 3 },
-        ...(t.loc ? [{ text: t.loc, ...B, gap: 2 }] : []),
-        ...(t.address ? [{ text: t.address, ...B, gap: 2 }] : []),
-        ...(t.who ? [{ text: t.who, ...M, gap: 3 }] : []),
-      ]);
-    }),
-  );
-  const heritageCardH = Math.max(
-    0,
-    ...data.heritage.map((h) => {
-      const t = heritageText(h);
-      return estimateMediaHeight([
-        { text: t.title, ...T, gap: 1 },
-        ...(t.meta ? [{ text: t.meta, ...M, gap: 3 }] : []),
-        ...(t.summary ? [{ text: t.summary, ...B, gap: 2 }] : []),
-        ...(t.body ? [{ text: t.body, ...B, gap: 2 }] : []),
-        ...(t.who ? [{ text: t.who, ...M, gap: 3 }] : []),
-      ]);
-    }),
-  );
+  const restingCardH = 202;
+  const heritageCardH = 202;
 
   // Mục lục liệt kê ĐÚNG những trang sẽ có trong sổ, theo thứ tự trang, với
   // tiêu đề y như tiêu đề trang. Điều kiện ở đây phải khớp điều kiện dựng
@@ -1036,7 +969,7 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
     ...(showStats && persons.length > 0 ? [{ title: "Số liệu dòng họ", id: "sec-solieu" }] : []),
     ...(showMap ? [{ title: "Bản đồ dòng họ", id: "sec-bando" }] : []),
     ...((showTree && bloodline.length > 0) || folderRows.length > 0
-      ? [{ title: "Sơ đồ cây gia phả", id: showTree && bloodline.length > 0 ? "sec-tree" : "sec-tree-folder" }]
+      ? [{ title: showTree && bloodline.length > 0 ? "Sơ đồ cây gia phả" : "Cây thư mục", id: showTree && bloodline.length > 0 ? "sec-tree" : "sec-tree-folder" }]
       : []),
     ...(bloodline.length > 0 ? [{ title: "Phả hệ", id: "sec-phahe" }] : []),
     ...(showDetail && bloodlineSorted.length > 0
@@ -1257,19 +1190,15 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
             theo đời, trong đời theo thứ tự anh - chị - em.
           </Text>
 
-          {chunk(bloodlineSorted, 3).map((row, i) => (
-            <View key={i} style={styles.cardRow} wrap={false}>
-              {row.map((p, ci) => (
-                <View
-                  key={p.id}
-                  style={[
-                    styles.card,
-                    ci === row.length - 1 ? styles.cardLast : {},
-                    { height: detailCardH },
-                  ]}
-                >
-                  <CardFrameDeco />
-                  {renderCardModel(detailModels.get(p.id)!)}
+          {chunk(bloodlineSorted, 9).map((page, pi) => (
+            <View key={pi} wrap={false} break={pi > 0}>
+              {chunk(page, 3).map((row, ri) => (
+                <View key={ri} style={styles.cardRow} wrap={false}>
+                  {row.map((p, ci) => (
+                    <View key={p.id} style={[styles.card, ci === row.length - 1 ? styles.cardLast : {}, { height: PERSON_CARD_H }]}>
+                      {renderCardModel(detailModels.get(p.id)!)}
+                    </View>
+                  ))}
                 </View>
               ))}
             </View>
@@ -1288,19 +1217,15 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
             (đời 1 trước), cùng đời thì theo thứ tự anh - chị - em. Ghi
             kèm vợ/chồng trong họ để tra ngược.
           </Text>
-          {chunk(inLawsSorted, 3).map((row, i) => (
-            <View key={i} style={styles.cardRow} wrap={false}>
-              {row.map((p, ci) => (
-                <View
-                  key={p.id}
-                  style={[
-                    styles.card,
-                    ci === row.length - 1 ? styles.cardLast : {},
-                    { height: inLawCardH },
-                  ]}
-                >
-                  <CardFrameDeco />
-                  {renderCardModel(inLawModels.get(p.id)!)}
+          {chunk(inLawsSorted, 9).map((page, pi) => (
+            <View key={pi} wrap={false} break={pi > 0}>
+              {chunk(page, 3).map((row, ri) => (
+                <View key={ri} style={styles.cardRow} wrap={false}>
+                  {row.map((p, ci) => (
+                    <View key={p.id} style={[styles.card, ci === row.length - 1 ? styles.cardLast : {}, { height: PERSON_CARD_H }]}>
+                      {renderCardModel(inLawModels.get(p.id)!)}
+                    </View>
+                  ))}
                 </View>
               ))}
             </View>
@@ -1383,7 +1308,9 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
           <Text style={styles.intro}>
             Nơi an nghỉ của các cụ: mộ phần, tro cốt gửi chùa / tháp họ.
           </Text>
-          {chunk(data.restingPlaces, 3).map((row, i) => (
+          {chunk(data.restingPlaces, 9).map((page, pi) => (
+            <View key={pi} wrap={false} break={pi > 0}>
+            {chunk(page, 3).map((row, i) => (
             <View key={i} style={styles.cardRow} wrap={false}>
               {row.map((rp, ci) => {
                 const cover = coverByItemId?.get(rp.id);
@@ -1398,18 +1325,19 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                     ]}
                   >
                     {cover ? (
-                      <Image src={cover} style={styles.mediaImg} />
+                      <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /></View>
                     ) : (
-                      <CoverPlaceholder kind="grave" />
+                      <View style={{ position: "relative" }}><CoverPlaceholder kind="grave" /></View>
                     )}
                     <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
                     <Text style={styles.mediaMeta}>{t.meta}</Text>
                     {t.loc ? <Text style={styles.mediaText}>{t.loc}</Text> : null}
-                    {t.address ? <Text style={styles.mediaText}>{t.address}</Text> : null}
                     {t.who ? <Text style={styles.mediaMeta}>{t.who}</Text> : null}
                   </View>
                 );
               })}
+            </View>
+            ))}
             </View>
           ))}
         </Page>
@@ -1425,17 +1353,19 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
             Từ đường, tục lệ, giai thoại, tư liệu — những giá trị tinh thần
             của dòng họ.
           </Text>
-          {(["place", "custom", "story", "artifact"] as const).map((cat) => {
-            const items = data.heritage.filter((h) => h.category === cat);
-            if (items.length === 0) return null;
-            return (
-              <View key={cat}>
-                <Text style={[styles.mediaSubhead, serifStyle()]}>{HERITAGE_CAT_LABEL[cat]}</Text>
-                {chunk(items, 3).map((row, i) => (
+          {chunk(
+            (["place", "custom", "story", "artifact"] as const).flatMap((cat) =>
+              data.heritage.filter((h) => h.category === cat),
+            ),
+            9,
+          ).map((page, pi) => (
+                  <View key={pi} wrap={false} break={pi > 0}>
+                  {chunk(page, 3).map((row, i) => (
                   <View key={i} style={styles.cardRow} wrap={false}>
                     {row.map((h, ci) => {
                       const cover = coverByItemId?.get(h.id);
                       const t = heritageText(h);
+                      const category = HERITAGE_CAT_LABEL[h.category];
                       return (
                         <View
                           key={h.id}
@@ -1446,9 +1376,9 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                           ]}
                         >
                           {cover ? (
-                            <Image src={cover} style={styles.mediaImg} />
+                            <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>{category}</Text></View>
                           ) : (
-                            <CoverPlaceholder kind="heritage" />
+                            <View style={{ position: "relative" }}><CoverPlaceholder kind="heritage" /><Text style={styles.mediaCategory}>{category}</Text></View>
                           )}
                           <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
                           {t.meta ? <Text style={styles.mediaMeta}>{t.meta}</Text> : null}
@@ -1459,10 +1389,9 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                       );
                     })}
                   </View>
+                  ))}
+                  </View>
                 ))}
-              </View>
-            );
-          })}
         </Page>
       )}
 
@@ -1532,167 +1461,107 @@ function CoverPlaceholder({ kind }: { kind: "grave" | "heritage" }) {
 
 // ─── Person card (3-up grid version) ──────────────────────────────
 
-/** Đường chỉ vàng + bốn góc vàng nằm trong viền gỗ của thẻ. Đặt làm con đầu của thẻ. */
-function CardFrameDeco() {
-  const gold = COLORS.accent;
-  const corner = (pos: object, borders: object) => (
-    <View
-      style={{ position: "absolute", width: 9, height: 9, borderColor: gold, ...pos, ...borders }}
-    />
-  );
-  return (
-    <>
-      <View
-        style={{
-          position: "absolute",
-          top: 1.5,
-          left: 1.5,
-          right: 1.5,
-          bottom: 1.5,
-          borderWidth: 0.7,
-          borderColor: gold,
-          borderRadius: 2,
-        }}
-      />
-      {corner({ top: 4, left: 4 }, { borderTopWidth: 1.4, borderLeftWidth: 1.4 })}
-      {corner({ top: 4, right: 4 }, { borderTopWidth: 1.4, borderRightWidth: 1.4 })}
-      {corner({ bottom: 4, left: 4 }, { borderBottomWidth: 1.4, borderLeftWidth: 1.4 })}
-      {corner({ bottom: 4, right: 4 }, { borderBottomWidth: 1.4, borderRightWidth: 1.4 })}
-    </>
-  );
-}
-
 interface CardModel {
   name: string;
-  isRoot: boolean;
-  role?: string;
-  meta: string;
-  photoUri?: string;
   gender: "M" | "F";
-  fields: CardField[];
+  photoUri?: string;
+  /** Số đời hiện trong ô vuông trước năm sinh – mất. */
+  generation: number | null;
+  years: string;
+  chip: string;
+  rows: [string, string][];
 }
 
-/** `items` có thì giá trị là danh sách tên (Vợ, Con…) — có thể rút gọn "… và N người khác". */
-interface CardField {
-  label: string;
-  value: string;
-  items?: string[];
+/** Chiều cao thẻ danh bạ cố định để đủ lưới 3 × 3 trên một trang A4 (bản vẽ OTheDanhBa). */
+const PERSON_CARD_H = 202;
+
+/** Một hôn phối in tên; nhiều hơn thì "tên đầu +N" (đủ tên ở bảng Quan hệ cưới gả). */
+function firstPlus(names: string[]): string {
+  return names.length > 1 ? `${names[0]} +${names.length - 1}` : (names[0] ?? "");
 }
 
-const DEATH_CIRCUMSTANCE_TEXT: Record<string, string> = {
-  hy_sinh: "Hy sinh trong chiến đấu",
-  chet_tran: "Chết trận",
-  mat_tich: "Mất tích",
-};
+/** Năm sinh – mất. Thẻ chỉ in năm nên người còn sống không lộ ngày sinh đầy đủ. */
+function cardYears(p: PersonDetail): string {
+  const year = (date: string | null | undefined, lunar: number | null | undefined) =>
+    date?.slice(0, 4) || (lunar ? String(lunar) : "");
+  const born = year(p.birth_date, p.birth_lunar_year);
+  const died = p.is_living ? "" : year(p.death_date, p.death_lunar_year);
+  if (p.is_living) return born ? `sinh ${born}` : "";
+  if (born || died) return `${born || "?"} – ${died || "?"}`;
+  return "đã mất";
+}
+
+function cardGio(p: PersonDetail): string {
+  if (p.is_living) return "";
+  return (
+    formatLunarAnniversary({
+      month: p.death_anniv_lunar_month ?? undefined,
+      day: p.death_anniv_lunar_day ?? undefined,
+    }) ?? ""
+  );
+}
 
 function personCardModel(
   p: PersonDetail,
   orderInSiblings: Map<string, number>,
-  childrenByParent: Map<string, string[]>,
   spousesByPerson: Map<string, string[]>,
   fatherOf: Map<string, string>,
   motherOf: Map<string, string>,
   personById: Map<string, PersonDetail>,
-  branchById: Map<string, string>,
   genOffset: number,
   photoByPersonId?: Map<string, string>,
-  showDeathDetails = false,
-  showLivingFullDob = false,
 ): CardModel {
-  const yearOnly = p.is_living && !showLivingFullDob;
-  const birthSolar = yearOnly
-    ? (p.birth_date?.slice(0, 4) ?? (p.birth_lunar_year ? String(p.birth_lunar_year) : ""))
-    : formatPartialDate({ date: p.birth_date, precision: p.birth_date_precision ?? null });
-  const deathSolar = formatPartialDate({
-    date: p.death_date,
-    precision: p.death_date_precision ?? null,
-  });
-  const birthLunar = formatLunarDate({
-    year: p.birth_lunar_year ?? undefined,
-    month: p.birth_lunar_month ?? undefined,
-    day: p.birth_lunar_day ?? undefined,
-  });
-  const gioRow = formatLunarAnniversary({
-    month: p.death_anniv_lunar_month ?? undefined,
-    day: p.death_anniv_lunar_day ?? undefined,
-  });
-  const thoYears = computeLifespanYears(p.lifespan_years, p.birth_date, p.death_date);
-
   const spouses = (spousesByPerson.get(p.id) ?? [])
-    .map((id) => personById.get(id))
-    .filter((s): s is PersonDetail => !!s);
-  const children = (childrenByParent.get(p.id) ?? [])
-    .map((id) => personById.get(id))
-    .filter((c): c is PersonDetail => !!c && c.generation !== null);
-  const father = fatherOf.has(p.id) ? (personById.get(fatherOf.get(p.id)!) ?? null) : null;
-  const mother = motherOf.has(p.id) ? (personById.get(motherOf.get(p.id)!) ?? null) : null;
-
-  const branchName = p.branch_id ? branchById.get(p.branch_id) : null;
+    .map((id) => personById.get(id)?.full_name)
+    .filter((n): n is string => !!n);
+  const father = fatherOf.has(p.id) ? personById.get(fatherOf.get(p.id)!) : undefined;
+  const mother = motherOf.has(p.id) ? personById.get(motherOf.get(p.id)!) : undefined;
   const order = orderInSiblings.get(p.id) ?? 0;
-  const vaiVe = order === 0 ? "trưởng" : "thứ";
-
-  const metaParts: string[] = [];
-  if (p.generation !== null) metaParts.push(`Đời ${p.generation - genOffset}`);
-  metaParts.push(`${p.gender === "M" ? "Nam" : "Nữ"} (${vaiVe})`);
-  if (!p.is_living) metaParts.push("đã mất");
-  if (branchName) metaParts.push(`chi ${branchName}`);
-
-  const fields: CardField[] = [];
-  const add = (label: string, value: string | null | undefined, items?: string[]) => {
-    if (value) fields.push({ label, value, items });
-  };
-  add("Sinh", birthSolar || null);
-  add("Sinh ÂL", yearOnly ? null : birthLunar || null);
-  if (!p.is_living) {
-    add("Mất", deathSolar || null);
-    add("Giỗ", gioRow || null);
-    if (showDeathDetails && thoYears != null) add(lifespanLabel(thoYears), `${thoYears} tuổi`);
-  }
-  add("Học vị", p.education?.trim());
-  add("Nghề nghiệp", p.occupation?.trim());
-  if (!p.is_living) add("Hoàn cảnh mất", DEATH_CIRCUMSTANCE_TEXT[p.death_circumstance ?? ""]);
-  add("Cha", father?.full_name);
-  add("Mẹ", mother?.full_name);
-  add(
-    p.gender === "M" ? "Vợ" : "Chồng",
-    spouses.length > 0 ? spouses.map((x) => x.full_name).join(", ") : null,
-    spouses.map((x) => x.full_name),
-  );
-  add(
-    "Con",
-    children.length > 0 ? children.map((c) => c.full_name).join(", ") : null,
-    children.map((c) => c.full_name),
-  );
-
   return {
     name: p.full_name,
-    isRoot: p.is_root,
-    role: roleLabel(p.role),
-    meta: metaParts.join(" · "),
-    photoUri: photoByPersonId?.get(p.id),
     gender: p.gender,
-    fields,
+    photoUri: photoByPersonId?.get(p.id),
+    generation: p.generation !== null ? p.generation - genOffset : null,
+    years: cardYears(p),
+    chip: p.is_root ? "Thuỷ tổ" : roleLabel(p.role) || (order === 0 ? "Con trưởng" : "Con thứ"),
+    rows: [
+      ["Cha", father?.full_name ?? ""],
+      ["Mẹ", mother?.full_name ?? ""],
+      [p.gender === "M" ? "Vợ" : "Chồng", firstPlus(spouses)],
+      ["Giỗ", cardGio(p)],
+      ["Mộ", p.burial_place ?? ""],
+    ],
   };
 }
 
-function renderCardModel(m: CardModel): React.ReactNode {
-  return (
-    <>
-      <Image src={m.photoUri ?? avatarSrc(m.gender)} style={styles.avatarImg} />
-      <Text style={[styles.personName, serifStyle()]}>{m.name}</Text>
-      {(m.isRoot || m.role) && (
-        <Text style={{ fontSize: 8, color: COLORS.accent, marginBottom: 2, textAlign: "center" }}>
-          {[m.isRoot ? "Thuỷ tổ" : null, m.role].filter(Boolean).join(" · ")}
-        </Text>
-      )}
-      <Text style={styles.personMeta}>{m.meta}</Text>
-      <View style={styles.cardBody}>
-        {m.fields.map((f) => (
-          <FieldLine key={f.label} label={f.label} value={f.value} />
-        ))}
-      </View>
-    </>
-  );
+function inLawCardModel(
+  p: PersonDetail,
+  spousesByPerson: Map<string, string[]>,
+  fatherOf: Map<string, string>,
+  motherOf: Map<string, string>,
+  personById: Map<string, PersonDetail>,
+  genOffset: number,
+  photoByPersonId?: Map<string, string>,
+): CardModel {
+  const spouseList = (spousesByPerson.get(p.id) ?? [])
+    .map((id) => personById.get(id))
+    .filter((x): x is PersonDetail => !!x);
+  const partner = spouseList.find((x) => x.generation !== null);
+  return {
+    name: p.full_name,
+    gender: p.gender,
+    photoUri: photoByPersonId?.get(p.id),
+    generation: partner?.generation != null ? partner.generation - genOffset : null,
+    years: cardYears(p),
+    chip: !partner ? "Dâu / rể" : p.gender === "M" ? "Con rể" : "Con dâu",
+    rows: [
+      [p.gender === "M" ? "Vợ" : "Chồng", firstPlus(spouseList.map((x) => x.full_name))],
+      ["Cha", personById.get(fatherOf.get(p.id) ?? "")?.full_name ?? ""],
+      ["Mẹ", personById.get(motherOf.get(p.id) ?? "")?.full_name ?? ""],
+      ["Giỗ", cardGio(p)],
+      ["Mộ", p.burial_place ?? ""],
+    ],
+  };
 }
 
 /** Cắt chữ dài thành `max` ký tự có dấu …, cắt ở khoảng trắng cho khỏi đứt giữa từ. */
@@ -1703,155 +1572,26 @@ function clip(text: string, max: number): string {
   return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).trimEnd()}…`;
 }
 
-/** Thẻ danh bạ cao tối đa bấy nhiêu pt để một trang luôn xếp được 2 hàng × 3 thẻ = 6 thẻ. */
-const MAX_CARD_H = 288;
-
-/**
- * Rút gọn nội dung thẻ cho vừa MAX_CARD_H: danh sách dài (vợ, con…) cắt bớt
- * thành "A, B, C và N người khác", rồi nếu vẫn dài thì cắt tiểu sử.
- * Người nhiều vợ/con (vd vua) không còn làm cả trang thẻ cao theo.
- */
-function fitCardModel(m: CardModel): CardModel {
-  const keep = new Map<string, number>();
-  for (const f of m.fields) if (f.items) keep.set(f.label, f.items.length);
-  const build = (bioCut: number): CardModel => ({
-    ...m,
-    fields: m.fields.map((f) => {
-      if (f.items) {
-        const k = keep.get(f.label) ?? f.items.length;
-        const hidden = f.items.length - k;
-        return {
-          ...f,
-          value:
-            f.items.slice(0, k).join(", ") + (hidden > 0 ? ` và ${hidden} người khác` : ""),
-        };
-      }
-      if (f.label === "Tiểu sử" && f.value.length > bioCut) {
-        return { ...f, value: `${f.value.slice(0, bioCut).trimEnd()}…` };
-      }
-      return f;
-    }),
-  });
-  let bioCut = 10_000;
-  let out = build(bioCut);
-  for (let guard = 0; guard < 400 && estimateCardHeight(out) > MAX_CARD_H; guard++) {
-    // Cắt bớt từ danh sách còn nhiều tên nhất.
-    let target: string | null = null;
-    let most = 1;
-    for (const f of m.fields) {
-      const k = keep.get(f.label);
-      if (f.items && k !== undefined && k > most) {
-        most = k;
-        target = f.label;
-      }
-    }
-    if (target) {
-      keep.set(target, Math.max(1, (keep.get(target) ?? 1) - Math.max(1, Math.floor(most * 0.15))));
-    } else if (bioCut > 60) {
-      bioCut = Math.max(60, Math.min(bioCut, 400) - 40);
-    } else {
-      break;
-    }
-    out = build(bioCut);
-  }
-  return out;
-}
-
-/**
- * Ước lượng chiều cao thẻ (pt) từ nội dung, để MỌI thẻ trong một trang cao
- * bằng nhau (lấy thẻ cao nhất). Chữ 8,5pt trong thẻ rộng ~136pt ≈ 29 ký tự
- * mỗi dòng; dư vài pt cho an toàn để không bao giờ tràn khung.
- */
-function estimateCardHeight(m: CardModel): number {
-  const lines = (text: string, perLine: number) =>
-    Math.max(1, Math.ceil(text.length / perLine));
-  const nameLines = lines(m.name, 21);
-  const rootLine = m.isRoot || m.role ? 11 : 0;
-  const metaLines = lines(m.meta, 33);
-  // Giá trị có xuống dòng (vd tiểu sử có dòng "Theo: …") tính từng dòng một.
-  const fieldLines = m.fields.reduce(
-    (n, f) =>
-      n +
-      `${f.label}: ${f.value}`
-        .split("\n")
-        .reduce((k, seg) => k + lines(seg, 27), 0),
-    0,
+function renderCardModel(m: CardModel): React.ReactNode {
+  return (
+    <>
+      <Image src={m.photoUri ?? avatarSrc(m.gender)} style={styles.avatarImg} />
+      <Text style={[styles.personName, serifStyle(), { maxLines: 2, textOverflow: "ellipsis" }]}>{m.name}</Text>
+      <View style={styles.cardYears}>
+        {m.generation !== null ? <Text style={styles.cardGen}>{m.generation}</Text> : null}
+        <Text style={{ fontSize: 10 }}>{m.years || "—"}</Text>
+      </View>
+      <Text style={styles.cardChip}>{m.chip}</Text>
+      <View style={styles.cardBody}>
+        {m.rows.map(([label, value]) => (
+          <View key={label} style={styles.cardRowLine}>
+            <Text style={{ fontSize: 10, color: COLORS.muted }}>{label}</Text>
+            <Text style={styles.cardRowValue}>{value || "—"}</Text>
+          </View>
+        ))}
+      </View>
+    </>
   );
-  const wrapSlack = m.fields.length * 1.2;
-  return Math.ceil(
-    2 * 8 /* padding */ + 2 * 3.5 /* khung gỗ */ + 44 + 6 /* ảnh */ +
-      nameLines * 13 + 1 + rootLine + metaLines * 10.5 + 5 +
-      fieldLines * 12.5 + wrapSlack + 4,
-  );
-}
-
-/**
- * Chiều cao thẻ Mộ phần / Di sản ước lượng từ nội dung (ảnh 82 + các dòng chữ),
- * để mọi thẻ trong sổ cao bằng thẻ cao nhất. Mỗi phần tử: chữ, số ký tự mỗi
- * dòng, cao mỗi dòng, khoảng cách dưới.
- */
-function estimateMediaHeight(
-  parts: { text: string; perLine: number; lineH: number; gap: number }[],
-): number {
-  const body = parts.reduce(
-    (n, p) =>
-      n +
-      p.text
-        .split("\n")
-        .reduce((k, seg) => k + Math.max(1, Math.ceil(seg.length / p.perLine)), 0) *
-        p.lineH +
-      p.gap,
-    0,
-  );
-  return Math.ceil(16 /* padding */ + 2 /* viền */ + 82 + 5 /* ảnh */ + body + 4);
-}
-
-// ─── In-law card (matches bloodline card layout) ──────────────────
-
-function inLawCardModel(
-  p: PersonDetail,
-  spousesByPerson: Map<string, string[]>,
-  personById: Map<string, PersonDetail>,
-  photoByPersonId?: Map<string, string>,
-  parents: string[] = [],
-  bioElsewhere = false,
-): CardModel {
-  const ls = lifespanText(p);
-  const spouseList = (spousesByPerson.get(p.id) ?? [])
-    .map((id) => personById.get(id))
-    .filter((x): x is PersonDetail => !!x);
-
-  const metaParts: string[] = [p.gender === "M" ? "Nam" : "Nữ"];
-  if (ls) metaParts.push(ls);
-  if (!p.is_living) metaParts.push("đã mất");
-
-  const fields: CardField[] = [];
-  const add = (label: string, value: string | null | undefined, items?: string[]) => {
-    if (value) fields.push({ label, value, items });
-  };
-  add(
-    "Vợ/chồng của",
-    spouseList.length > 0 ? spouseList.map((x) => x.full_name).join(", ") : null,
-    spouseList.map((x) => x.full_name),
-  );
-  add("Cha mẹ", parents.length > 0 ? parents.join(", ") : null, parents);
-  add("Học vị", p.education?.trim());
-  add("Nghề nghiệp", p.occupation?.trim());
-  add("Nơi sinh", p.birth_place);
-  add("Nơi an táng", p.burial_place);
-  // Tiểu sử dài làm cả trang thẻ cao theo (mọi thẻ cùng chiều cao), nên cắt gọn.
-  const bio = softWrapLongTokens(bioToPlainText(p.bio));
-  if (bioElsewhere && bio) add("Tiểu sử", "xem mục Phả hệ");
-  else add("Tiểu sử", bio.length > 200 ? `${bio.slice(0, 200).trimEnd()}…` : bio);
-
-  return {
-    name: p.full_name,
-    isRoot: false,
-    meta: metaParts.join(" · "),
-    photoUri: photoByPersonId?.get(p.id),
-    gender: p.gender,
-    fields,
-  };
 }
 
 // ─── Tree diagram (A4 landscape SVG) ───────────────────────────────
@@ -2665,16 +2405,6 @@ function TreeDiagramPage({
 }
 
 // ─── Shared sub-components & helpers ───────────────────────────────
-
-function FieldLine({ label, value }: { label: string; value: string | null }) {
-  if (!value) return null;
-  return (
-    <Text style={styles.field}>
-      {label}: {value}
-    </Text>
-  );
-}
-
 
 function lifespanText(p: PersonDetail): string {
   const b = p.birth_date?.slice(0, 4);

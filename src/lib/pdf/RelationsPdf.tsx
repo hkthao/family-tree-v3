@@ -2,7 +2,7 @@ import { Document, Image, Page, Text, View } from "@react-pdf/renderer";
 
 import { PageNumber, SectionTitle } from "@/lib/pdf/bookPages";
 import { BOOK_WATERMARKS } from "@/lib/pdf/bookWatermarks";
-import { DataTable, sectionStyles, type Col } from "@/lib/pdf/bookSections";
+import { DataTable, sectionStyles } from "@/lib/pdf/bookSections";
 import {
   COLORS,
   VineBorder,
@@ -27,6 +27,173 @@ import {
   type RelPerson,
   type RelationsReport,
 } from "@/lib/relations";
+
+const CARD_HEIGHT = 202;
+const CARD_GAP = 8;
+
+type RelationCard = {
+  id: string;
+  name: string;
+  gender: "M" | "F";
+  years: string;
+  relation: string;
+  rows: [string, string][];
+};
+
+function relationYears(person: RelPerson): string {
+  const born = yearOf(person.birth_date);
+  const died = person.is_living ? "" : yearOf(person.death_date);
+  if (person.is_living) return born ? `sinh ${born}` : "";
+  return born || died ? `${born || "?"} – ${died || "?"}` : "đã mất";
+}
+
+function basicPersonRows(person: RelPerson): [string, string][] {
+  return [
+    ["Sinh", dash(yearOf(person.birth_date))],
+    ["Mất", deathLabel(person)],
+    ["Quê quán", dash(person.birth_place)],
+  ];
+}
+
+function relationCard(card: RelationCard) {
+  const initials = card.name
+    .trim()
+    .split(/\s+/)
+    .slice(-2)
+    .map((part) => part[0] ?? "")
+    .join("")
+    .toLocaleUpperCase("vi");
+  return (
+    <View
+      key={card.id}
+      wrap={false}
+      style={{
+        width: 154,
+        height: CARD_HEIGHT,
+        marginRight: CARD_GAP,
+        borderWidth: 0.5,
+        borderColor: "#D6D0C5",
+        borderRadius: 14,
+        backgroundColor: "#FFFDFA",
+        overflow: "hidden",
+        paddingTop: 8,
+      }}
+    >
+      <View style={{ alignItems: "center", paddingHorizontal: 8 }}>
+        <View
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: 17,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: card.gender === "M" ? "#DDE6EB" : "#ECDDE3",
+            marginBottom: 3,
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              color: card.gender === "M" ? "#315465" : "#79445A",
+            }}
+          >
+            {initials}
+          </Text>
+        </View>
+        <Text
+          style={[
+            serifStyle(),
+            { fontSize: 11, fontWeight: 600, textAlign: "center", lineHeight: 1.3, maxLines: 2, textOverflow: "ellipsis" },
+          ]}
+        >
+          {card.name}
+        </Text>
+        <Text style={{ fontSize: 10, marginTop: 2 }}>
+          {card.years || "—"}
+        </Text>
+        <Text
+          style={{
+            fontSize: 10,
+            fontWeight: 600,
+            color: COLORS.primary,
+            backgroundColor: "#F1E6E1",
+            borderRadius: 7,
+            paddingHorizontal: 8,
+            paddingVertical: 1,
+            marginTop: 3,
+            marginBottom: 4,
+            maxLines: 1,
+            textOverflow: "ellipsis",
+          }}
+        >
+          {card.relation}
+        </Text>
+      </View>
+      <View style={{ alignSelf: "stretch" }}>
+        {card.rows.map(([label, value]) => (
+          <View
+            key={label}
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              borderTopWidth: 0.5,
+              borderTopColor: "#E4DFD6",
+              marginLeft: 10,
+              paddingRight: 10,
+              paddingVertical: 2,
+              gap: 5,
+            }}
+          >
+            <Text style={{ fontSize: 9.5, color: COLORS.muted }}>{label}</Text>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 10,
+                fontWeight: 600,
+                textAlign: "right",
+                maxLines: 3,
+                textOverflow: "ellipsis",
+              }}
+            >
+              {value || "—"}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function relationCardPages(title: string, intro: string, cards: RelationCard[]) {
+  const s = sectionStyles();
+  const pages: RelationCard[][] = [];
+  for (let i = 0; i < cards.length; i += 9) pages.push(cards.slice(i, i + 9));
+  return pages.map((pageCards, pageIndex) => (
+    <Page key={`${title}-${pageIndex}`} size="A4" style={bookStyles.page}>
+      <VineBorder />
+      <PageNumber />
+      <View style={{ alignSelf: "flex-start" }}>
+        <SectionTitle id={`rel-${title}-${pageIndex}`} style={[s.h1, { fontWeight: 600 }]}>
+          {title}
+        </SectionTitle>
+        <View style={s.underline} />
+      </View>
+      <Text style={[s.intro, { marginBottom: 10 }]}>
+        {pageIndex === 0 ? intro : `${title} · tiếp (${pageIndex + 1})`}
+      </Text>
+      {Array.from({ length: Math.ceil(pageCards.length / 3) }, (_, rowIndex) => (
+        <View
+          key={rowIndex}
+          wrap={false}
+          style={{ flexDirection: "row", marginBottom: 8 }}
+        >
+          {pageCards.slice(rowIndex * 3, rowIndex * 3 + 3).map(relationCard)}
+        </View>
+      ))}
+    </Page>
+  ));
+}
 
 const stripParen = (name: string): string =>
   name.replace(/\s*\(.*?\)\s*$/, "").trim() || name;
@@ -119,7 +286,7 @@ function RelationsFanPage({
       <View style={{ alignSelf: "flex-start" }}>
         <SectionTitle
           id={direction === "ancestors" ? "rel-quat-to" : "rel-quat-con"}
-          style={[s.h1]}
+          style={[s.h1, { fontWeight: 600 }]}
         >
           {direction === "ancestors"
             ? "Biểu đồ quạt tổ tiên"
@@ -153,7 +320,7 @@ function RelationsFanPage({
         <Text
           style={{
             fontSize: 9,
-            fontWeight: 700,
+            fontWeight: 600,
             color: COLORS.ink,
             marginBottom: 3,
           }}
@@ -202,19 +369,10 @@ export function RelationsPdf({
   const clanLabel = /^họ\s/i.test(clanName) ? clanName : `Họ ${clanName}`;
   const { focal } = report;
   const heading = (text: string) => (
-    <Text style={[s.sub, serifStyle()]} minPresenceAhead={70}>
+    <Text style={[s.sub, serifStyle(), { fontWeight: 600 }]} minPresenceAhead={70}>
       {text}
     </Text>
   );
-  const empty = (text: string) => (
-    <Text style={[s.intro, { marginBottom: 8 }]}>{text}</Text>
-  );
-
-  const genderCol: Col = { label: "Giới tính", width: 64, align: "center" };
-  const yearCol: Col = { label: "Sinh", width: 44, align: "center" };
-  const deathCol: Col = { label: "Mất", width: 48, align: "center" };
-  const placeCol: Col = { label: "Quê quán" };
-
   const infoRows: [string, string][] = [
     ["Họ và tên", focal.full_name],
     ["Đời", report.generation !== null ? String(report.generation) : "—"],
@@ -250,36 +408,88 @@ export function RelationsPdf({
       ...personCols(u),
     ]),
   ];
-  const descendantCols: Col[] = [
-    { label: "Đời", width: 30, align: "center" },
-    { label: "Họ tên", width: 112, bold: true },
-    { label: "Sinh", width: 40, align: "center" },
-    { label: "Vợ / chồng", width: 110 },
-    { label: "Quê quán", width: 76 },
-    { label: "Bố / Mẹ" },
+  const relativeCards: RelationCard[] = [
+    ...report.line.map((person, index) => ({
+      id: `ancestor-${person.id}`,
+      name: person.full_name,
+      gender: person.gender,
+      years: relationYears(person),
+      relation: ancestorLabel(index + 1),
+      rows: basicPersonRows(person),
+    })),
+    ...(report.mother
+      ? [{
+          id: `mother-${report.mother.id}`,
+          name: report.mother.full_name,
+          gender: report.mother.gender,
+          years: relationYears(report.mother),
+          relation: "Mẹ",
+          rows: basicPersonRows(report.mother),
+        }]
+      : []),
+    ...report.spouses.map((person) => ({
+      id: `spouse-${person.id}`,
+      name: person.full_name,
+      gender: person.gender,
+      years: relationYears(person),
+      relation: person.gender === "F" ? "Vợ" : "Chồng",
+      rows: basicPersonRows(person),
+    })),
+    ...report.siblings.map((person) => ({
+      id: `sibling-${person.id}`,
+      name: person.full_name,
+      gender: person.gender,
+      years: relationYears(person),
+      relation: "Anh chị em",
+      rows: basicPersonRows(person),
+    })),
+    ...[...report.fatherSiblings, ...report.motherSiblings].map((person) => ({
+      id: `uncle-${person.id}`,
+      name: person.full_name,
+      gender: person.gender,
+      years: relationYears(person),
+      relation: report.fatherSiblings.some((x) => x.id === person.id)
+        ? "Bên cha"
+        : "Bên mẹ",
+      rows: basicPersonRows(person),
+    })),
   ];
-  const descendantRows = report.rows.map((r) => [
-    r.person.generation !== null
-      ? String(r.person.generation - genOffset)
-      : "—",
-    r.person.full_name,
-    dash(yearOf(r.person.birth_date)),
-    r.spouses.length
-      ? r.spouses
-          .map((sp) => {
-            const y = yearOf(sp.birth_date);
-            return y ? `${sp.full_name} (${y})` : sp.full_name;
-          })
-          .join("; ")
-      : "—",
-    dash(
-      r.person.birth_place ??
-        r.spouses.map((sp) => sp.birth_place).find(Boolean),
-    ),
-    dash(
-      [r.father?.full_name, r.mother?.full_name].filter(Boolean).join(" · "),
-    ),
-  ]);
+  const descendantCards: RelationCard[] = report.rows.map((r) => ({
+    id: `descendant-${r.person.id}`,
+    name: r.person.full_name,
+    gender: r.person.gender,
+    years: yearOf(r.person.birth_date) ? `sinh ${yearOf(r.person.birth_date)}` : "",
+    relation: r.person.generation !== null
+      ? `Đời ${r.person.generation - genOffset}`
+      : `${r.level} đời`,
+    rows: [
+      [
+        r.person.gender === "M" ? "Vợ / chồng" : "Chồng / vợ",
+        r.spouses.length
+          ? r.spouses.map((sp) => {
+              const year = yearOf(sp.birth_date);
+              return year ? `${sp.full_name} (${year})` : sp.full_name;
+            }).join("; ")
+          : "—",
+      ],
+      ["Quê quán", dash(r.person.birth_place ?? r.spouses.map((sp) => sp.birth_place).find(Boolean))],
+      ["Bố / Mẹ", dash([r.father?.full_name, r.mother?.full_name].filter(Boolean).join(" · "))],
+    ],
+  }));
+  const emptyRelativeGroups = [
+    ancestorRows.length === 0 ? "tổ tiên và cha mẹ" : "",
+    report.spouses.length === 0 ? "vợ / chồng" : "",
+    report.siblings.length === 0 ? "anh chị em" : "",
+    uncleRows.length === 0 ? "bác, chú, cô, cậu, dì" : "",
+  ].filter(Boolean);
+  const relativeIntro = [
+    `Tổ tiên và cha mẹ: ${ancestorRows.length}`,
+    `Vợ / chồng: ${report.spouses.length}`,
+    `Anh chị em: ${report.siblings.length}`,
+    `Bác, chú, cô, cậu, dì: ${uncleRows.length}`,
+  ].join(" · ") + (emptyRelativeGroups.length
+    ? `\nChưa ghi nhận: ${emptyRelativeGroups.join("; ")}.`
+    : "");
 
   return (
     <Document
@@ -313,24 +523,53 @@ export function RelationsPdf({
               {[
                 report.generation !== null ? `Đời ${report.generation}` : null,
                 lifeLine(focal),
+                report.summary ? `Có ${report.summary}` : null,
               ]
                 .filter(Boolean)
                 .join(" · ")}
             </Text>
-            {report.summary ? (
-              <Text style={bookStyles.coverStat}>Có {report.summary}</Text>
-            ) : null}
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 28,
+                marginBottom: 12,
+              }}
+            >
+              {[
+                [String(ancestorRows.length), "tổ tiên"],
+                [String(report.siblings.length), "anh chị em"],
+                [String(report.rows.length), "con cháu"],
+              ].map(([value, label], index) => (
+                <View
+                  key={label}
+                  style={{
+                    width: 112,
+                    height: 60,
+                    marginRight: index === 2 ? 0 : 10,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: "#FFFDFA",
+                    borderWidth: 0.6,
+                    borderColor: COLORS.divider,
+                    borderRadius: 9,
+                  }}
+                >
+                  <Text style={{ fontSize: 16, fontWeight: 600, color: COLORS.primary }}>
+                    {value}
+                  </Text>
+                  <Text style={{ fontSize: 10, color: COLORS.muted }}>
+                    {label}
+                  </Text>
+                </View>
+              ))}
+            </View>
             <Text style={bookStyles.coverDateline}>
               Biên soạn ngày {dmy(generatedAt)}
             </Text>
             {coverQrDataUri ? (
               <View style={{ alignItems: "center", marginTop: 18 }}>
                 <Image src={coverQrDataUri} style={{ width: 94, height: 94 }} />
-                <Text
-                  style={{ fontSize: 9, color: COLORS.muted, marginTop: 4 }}
-                >
-                  Quét để xem gia phả online
-                </Text>
+                <Text style={{ fontSize: 9, color: COLORS.muted, marginTop: 4 }}>Quét để xem gia phả online</Text>
               </View>
             ) : null}
           </View>
@@ -341,7 +580,7 @@ export function RelationsPdf({
           <PageNumber />
           {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
           <View style={{ alignSelf: "flex-start" }}>
-            <SectionTitle id="rel-title" style={[s.h1]}>
+            <SectionTitle id="rel-title" style={[s.h1, { fontWeight: 600 }]}>
               Tra cứu quan hệ
             </SectionTitle>
             <View style={s.underline} />
@@ -356,100 +595,32 @@ export function RelationsPdf({
             rows={infoRows}
           />
 
-          {heading(`Tổ tiên (dòng cha) và mẹ (${ancestorRows.length})`)}
-          {ancestorRows.length === 0 ? (
-            empty("Chưa ghi nhận cha mẹ.")
-          ) : (
-            <DataTable
-              cols={[
-                { label: "Quan hệ", width: 80 },
-                { label: "Họ tên", bold: true },
-                yearCol,
-                deathCol,
-                placeCol,
-              ]}
-              rows={ancestorRows}
-            />
-          )}
-
-          {heading(`Vợ / chồng (${report.spouses.length})`)}
-          {report.spouses.length === 0 ? (
-            empty("Chưa ghi nhận vợ/chồng.")
-          ) : (
-            <DataTable
-              cols={[
-                { label: "Họ tên", bold: true },
-                yearCol,
-                deathCol,
-                placeCol,
-              ]}
-              rows={report.spouses.map((sp) => [
-                sp.full_name,
-                ...personCols(sp),
-              ])}
-            />
-          )}
-
-          {heading(`Anh chị em (${report.siblings.length})`)}
-          {report.siblings.length === 0 ? (
-            empty("Không có anh chị em được ghi nhận.")
-          ) : (
-            <DataTable
-              cols={[
-                { label: "Họ tên", bold: true },
-                genderCol,
-                yearCol,
-                deathCol,
-                placeCol,
-              ]}
-              rows={report.siblings.map((sb) => [
-                sb.full_name,
-                sb.gender === "M" ? "Nam" : "Nữ",
-                ...personCols(sb),
-              ])}
-            />
-          )}
-
-          {heading(`Bác, chú, cô, cậu, dì (${uncleRows.length})`)}
-          {uncleRows.length === 0 ? (
-            empty("Chưa ghi nhận anh chị em của cha mẹ.")
-          ) : (
-            <DataTable
-              cols={[
-                { label: "Bên", width: 56 },
-                { label: "Họ tên", bold: true },
-                genderCol,
-                yearCol,
-                deathCol,
-                placeCol,
-              ]}
-              rows={uncleRows}
-            />
-          )}
-
-          {descendantRows.length === 0 ? (
-            <>
-              {heading("Con cháu (0)")}
-              {empty("Chưa ghi nhận con cháu.")}
-            </>
-          ) : (
-            <>
-              {/* minPresenceAhead: tiêu đề + tóm tắt không mồ côi cuối trang — phải còn chỗ cho vài hàng đầu của bảng. */}
-              <View minPresenceAhead={90}>
-                {heading(`Con cháu (${descendantRows.length})`)}
-                <Text style={[s.intro, { marginBottom: 6 }]}>
-                  Có {report.summary}.
-                </Text>
-              </View>
-              {/* Một bảng chảy qua các trang (ngắt giữa các hàng, tiêu đề lặp đầu trang) — không chia khối theo chiều cao
-                  ước tính: khối ước sai thì kết thúc giữa trang rồi lặp tiêu đề ngay bên dưới. */}
-              <DataTable cols={descendantCols} rows={descendantRows} flow />
-            </>
-          )}
-          <Text style={{ fontSize: 9, color: COLORS.muted, marginTop: 6 }}>
+          <Text style={{ fontSize: 10, color: COLORS.muted, marginTop: "auto", textAlign: "center" }}>
             Tài liệu lập từ gia phả {clanLabel} trên Dòng Họ Việt.
           </Text>
         </Page>
+        {relativeCards.length === 0
+          ? <Page size="A4" style={bookStyles.page}>
+              <VineBorder /><PageNumber />
+              <View style={{ alignSelf: "flex-start" }}><SectionTitle id="rel-nguoi-than" style={[s.h1, { fontWeight: 600 }]}>Người thân</SectionTitle><View style={s.underline} /></View>
+              <Text style={s.intro}>Chưa ghi nhận người thân.</Text>
+            </Page>
+          : relationCardPages(
+              "Người thân",
+              relativeIntro,
+              relativeCards,
+            )}
+        {descendantCards.length === 0
+          ? <Page size="A4" style={bookStyles.page}>
+              <VineBorder /><PageNumber />
+              <View style={{ alignSelf: "flex-start" }}><SectionTitle id="rel-con-chau" style={[s.h1, { fontWeight: 600 }]}>Con cháu (0)</SectionTitle><View style={s.underline} /></View>
+              <Text style={s.intro}>Chưa ghi nhận con cháu.</Text>
+            </Page>
+          : relationCardPages(
+              `Con cháu (${descendantCards.length})`,
+              `Có ${report.summary}. Mỗi trang tối đa 9 người.`,
+              descendantCards,
+            )}
         {fan?.pages.map((pg) => (
           <RelationsFanPage
             key={pg.direction}

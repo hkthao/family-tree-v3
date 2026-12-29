@@ -318,7 +318,7 @@ export function renderFolderTreePages(rows: FolderPdfRow[], a4 = false) {
             id="sec-tree-folder"
             style={[{ fontSize: 22, fontWeight: 600, color: COLORS.primary }]}
           >
-            {`Sơ đồ cây gia phả${pages.length > 1 ? ` (${i + 1}/${pages.length})` : ""}`}
+            {`Cây thư mục${pages.length > 1 ? ` (${i + 1}/${pages.length})` : ""}`}
           </SectionTitle>
           <View
             style={{

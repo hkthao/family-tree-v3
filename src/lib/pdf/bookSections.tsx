@@ -794,10 +794,17 @@ function yearOf(p: PersonDetail, kind: "birth" | "death"): string | null {
   return solar?.slice(0, 4) ?? (lunar ? String(lunar) : null);
 }
 
-/** Các dữ kiện của một người: sinh–mất, giỗ âm lịch, mộ. */
+const DEATH_CIRCUMSTANCE_TEXT: Record<string, string> = {
+  hy_sinh: "Hy sinh trong chiến đấu",
+  chet_tran: "Chết trận",
+  mat_tich: "Mất tích",
+};
+
+/** Các dữ kiện của một người: sinh–mất, giỗ âm lịch, mộ, chi, học vị, nghề nghiệp (thẻ danh bạ không in các mục sau). */
 function personFacts(
   p: PersonDetail,
   burial: (p: PersonDetail) => string | null,
+  branch: string | undefined,
 ): { label: string; value: string }[] {
   const b = yearOf(p, "birth");
   const d = yearOf(p, "death");
@@ -816,7 +823,12 @@ function personFacts(
     if (gio) out.push({ label: "Giỗ", value: gio });
     const mo = burial(p);
     if (mo) out.push({ label: "Mộ", value: mo });
+    const how = DEATH_CIRCUMSTANCE_TEXT[p.death_circumstance ?? ""];
+    if (how) out.push({ label: "Hoàn cảnh mất", value: how });
   }
+  if (branch) out.push({ label: "Chi", value: branch });
+  if (p.education?.trim()) out.push({ label: "Học vị", value: p.education.trim() });
+  if (p.occupation?.trim()) out.push({ label: "Nghề nghiệp", value: p.occupation.trim() });
   return out;
 }
 
@@ -944,8 +956,11 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                     const longBio = kySu.length + spouseBios.reduce((n, x) => n + x.text.length, 0) > 700;
                     // Người quá nhiều vợ/con (cả khối cao hơn một trang) thì không được cấm
                     // ngắt trang — khối không vừa trang sẽ bị vẽ chồng lên nhau.
-                    const kidsChars = kids.reduce((n, c) => n + c.full_name.length + 12, 0);
-                    const estHeight = 70 + Math.ceil(kidsChars / 80) * 13 + spouses.length * 30;
+                    // Con xếp ba cột hẹp: tên dài chiếm hai, ba dòng.
+                    const perCol = Math.ceil(kids.length / 3);
+                    const tallestCol = Math.max(0, ...[0, 1, 2].map((col) =>
+                      kids.slice(col * perCol, (col + 1) * perCol).reduce((n, c) => n + Math.ceil(c.full_name.length / 22), 0)));
+                    const estHeight = 70 + tallestCol * 16 + spouses.length * 30;
                     const bigCard = estHeight > 440;
                     const splittable = bigCard || longBio;
                     const alias = [
@@ -988,21 +1003,39 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                             {alias.length > 0 ? (
                               <Text style={s.fact}>{alias.join(" · ")}</Text>
                             ) : null}
-                            <Facts items={personFacts(k, burial)} />
+                            <Facts items={personFacts(k, burial, input.data.branches.find((b) => b.id === k.branch_id)?.name)} />
                             {kids.length > 0 ? (
-                              <Text style={[s.fact, { marginTop: 3 }]}>
-                                <Text style={s.factLabel}>Con: </Text>
-                                {kids
-                                  .map((c, ci) => `${ci === 0 ? "trưởng" : `thứ ${ci + 1}`} ${c.full_name}`)
-                                  .join("; ")}
-                              </Text>
+                              kids.length <= 4 ? (
+                                <Text style={[s.fact, { marginTop: 3 }]}>
+                                  <Text style={s.factLabel}>Con: </Text>
+                                  {kids.map((c, ci) => `${ci === 0 ? "trưởng" : `thứ ${ci + 1}`} ${c.full_name}`).join("; ")}
+                                </Text>
+                              ) : (
+                                <View style={{ marginTop: 3 }}>
+                                  <Text style={s.fact}><Text style={s.factLabel}>Con ({kids.length}):</Text></Text>
+                                  <View style={{ flexDirection: "row", gap: 6, marginTop: 2 }}>
+                                    {Array.from({ length: 3 }, (_, col) => {
+                                      const perCol = Math.ceil(kids.length / 3);
+                                      return (
+                                        <View key={col} style={{ flex: 1 }}>
+                                          {kids.slice(col * perCol, (col + 1) * perCol).map((child, ci) => (
+                                            <Text key={child.id} style={[s.fact, { lineHeight: 1.35 }]}>
+                                              {col * perCol + ci + 1}. {child.full_name}
+                                            </Text>
+                                          ))}
+                                        </View>
+                                      );
+                                    })}
+                                  </View>
+                                </View>
+                              )
                             ) : null}
                             {spouses.map((sp) => (
                               <View key={sp.id} style={s.spouseLine} wrap={false}>
                                 <Text style={s.spouseTag}>{k.gender === "M" ? "Vợ" : "Chồng"}</Text>
                                 <View style={s.spouseBody}>
                                   <Text style={s.spouseName}>{sp.full_name}</Text>
-                                  <Facts items={personFacts(sp, burial)} />
+                                  <Facts items={personFacts(sp, burial, undefined)} />
                                 </View>
                               </View>
                             ))}
