@@ -61,7 +61,7 @@ export function PageNumber({ pageHeight = 842 }: { pageHeight?: number }) {
       style={{ position: "absolute", top: pageHeight - 46, left: 0, right: 0, alignItems: "center" }}
     >
       <Text
-        style={{ fontSize: 10, color: "#6F665F" }}
+        style={{ fontSize: 10, color: "#564C45" }}
         render={({ pageNumber }) => `${pageNumber}`}
       />
     </View>

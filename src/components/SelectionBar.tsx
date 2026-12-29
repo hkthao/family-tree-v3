@@ -5,7 +5,7 @@ import { t } from "@lingui/core/macro";
 
 export function SelectionBar({ count, total, onSelectAll, onClear, onBranch, onDelete, deleting, progress }: {
   count: number; total: number; onSelectAll: () => void; onClear: () => void;
-  onBranch: () => void; onDelete: () => void; deleting?: boolean; progress?: string;
+  onBranch?: () => void; onDelete: () => void; deleting?: boolean; progress?: string;
 }) {
   useEffect(() => {
     document.documentElement.classList.add("selection-bar-active");
@@ -17,8 +17,8 @@ export function SelectionBar({ count, total, onSelectAll, onClear, onBranch, onD
       <Button type="button" variant="ghost" className="min-h-11 whitespace-nowrap rounded-full px-2 text-primary lg:order-2 lg:h-11 lg:min-h-11 lg:w-32 lg:justify-center" onClick={onSelectAll} disabled={deleting}>{t`Tất cả ${total}`}</Button>
       <Button type="button" variant="ghost" className="absolute right-0 size-11 shrink-0 rounded-full p-0 lg:static lg:order-4" aria-label={t`Bỏ chọn`} title={t`Bỏ chọn`} onClick={onClear} disabled={deleting}><IconX className="size-5" /></Button>
     </div>
-    <div className="mt-2 grid grid-cols-2 gap-2 lg:order-3 lg:mt-0 lg:flex">
-      <Button type="button" variant="outline" className="h-11 whitespace-nowrap rounded-full lg:w-32 lg:justify-center" onClick={onBranch} disabled={deleting}><IconTree className="size-4" />{t`Đổi chi`}</Button>
+    <div className={`mt-2 grid ${onBranch ? "grid-cols-2" : "grid-cols-1"} gap-2 lg:order-3 lg:mt-0 lg:flex`}>
+      {onBranch && <Button type="button" variant="outline" className="h-11 whitespace-nowrap rounded-full lg:w-32 lg:justify-center" onClick={onBranch} disabled={deleting}><IconTree className="size-4" />{t`Đổi chi`}</Button>}
       <Button type="button" variant="destructive-ghost" className="h-11 whitespace-nowrap rounded-full border border-destructive/30 lg:w-32 lg:justify-center" disabled={deleting} onClick={onDelete}><IconTrash className="size-4" />{t`Xoá`}</Button>
     </div>
   </div>;

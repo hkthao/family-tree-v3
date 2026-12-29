@@ -23,7 +23,7 @@ export default function SiteHeritage() {
     <div className="container max-w-6xl py-8 md:py-10">
       <SiteCrumbs items={[{ label: t`Di sản dòng họ` }]} />
       <SitePageHead title={t`Di sản dòng họ`} intro={t`Từ đường, tục lệ, giai thoại và kỷ vật được lưu giữ qua các đời.`} />
-      <SiteSearchInput value={list.search} onSearch={list.setSearch} label={t`Tìm di sản`} placeholder={t`Tìm theo tên, tóm tắt hoặc nơi chốn…`} />
+      <SiteSearchInput value={list.search} onSearch={list.setSearch} label={t`Tìm di sản`} placeholder={t`Tìm tên, nơi chốn`} />
       <FilterChips
         label={t`Lọc di sản`}
         value={list.filter}

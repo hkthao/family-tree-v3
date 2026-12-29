@@ -373,7 +373,7 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
           <FormSection footer={<>
           {t`Email hiện tại:`}{" "}
           <span className="font-medium">{currentEmail ?? "—"}</span>. Đổi email
-          sẽ gửi liên kết xác nhận đến địa chỉ mới (kiểm tra Mailpit ở local).
+          sẽ gửi liên kết xác nhận đến địa chỉ mới.
           </>}>
             <TextField label={t`Email mới`} id="new-email" icon={<IconMail />} type="email" placeholder={t`Chạm để nhập`} value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
           </FormSection>

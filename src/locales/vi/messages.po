@@ -1040,6 +1040,10 @@ msgstr "{count, plural, other {# bước}}"
 msgid "{count, plural, other {# con}}"
 msgstr "{count, plural, other {# con}}"
 
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "{count} mục sẽ bị xoá."
+msgstr "{count} mục sẽ bị xoá."
+
 #: src/components/GenealogyStatsTiles.tsx
 msgid "{count} người"
 msgstr "{count} người"
@@ -2628,10 +2632,6 @@ msgstr "Bấm nút 'Góp ý' ở góc dưới phải — chúng tôi đọc hế
 msgid "Bấm nút \"+\" → Add custom MCP server"
 msgstr "Bấm nút \"+\" → Add custom MCP server"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Bấm nút \"+\" để thêm tỉnh/thành."
-msgstr "Bấm nút \"+\" để thêm tỉnh/thành."
-
 #: src/lib/pageGuide/general.ts
 msgid "Bấm nút “Chia sẻ” có hình chia sẻ ở thanh dưới màn hình."
 msgstr "Bấm nút “Chia sẻ” có hình chia sẻ ở thanh dưới màn hình."
@@ -3169,11 +3169,8 @@ msgid "Bạn có chắc muốn xác nhận liên kết này?"
 msgstr "Bạn có chắc muốn xác nhận liên kết này?"
 
 #. placeholder {0}: c.name
-#. placeholder {0}: editing.name
 #. placeholder {0}: panel.row.title
 #: src/pages/admin/Announcements.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/TreeCanvases.tsx
 msgid "Bạn có chắc muốn xoá \"{0}\"?"
 msgstr "Bạn có chắc muốn xoá \"{0}\"?"
@@ -3182,16 +3179,6 @@ msgstr "Bạn có chắc muốn xoá \"{0}\"?"
 #: src/pages/clan/Members.tsx
 msgid "Bạn có chắc muốn xoá {0} khỏi clan?"
 msgstr "Bạn có chắc muốn xoá {0} khỏi clan?"
-
-#. placeholder {0}: selected.size
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Bạn có chắc muốn xoá {0} tỉnh/thành đã chọn?"
-msgstr "Bạn có chắc muốn xoá {0} tỉnh/thành đã chọn?"
-
-#. placeholder {0}: selected.size
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Bạn có chắc muốn xoá {0} xã/phường đã chọn?"
-msgstr "Bạn có chắc muốn xoá {0} xã/phường đã chọn?"
 
 #: src/components/PhotoUploadField.tsx
 msgid "Bạn có chắc muốn xoá ảnh của người này?"
@@ -3208,6 +3195,10 @@ msgstr "Bạn có chắc muốn xoá bức \"{0}\"?"
 #: src/pages/clan/Branches.tsx
 msgid "Bạn có chắc muốn xoá chi \"{0}\"?"
 msgstr "Bạn có chắc muốn xoá chi \"{0}\"?"
+
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Bạn có chắc muốn xoá đã chọn?"
+msgstr "Bạn có chắc muốn xoá đã chọn?"
 
 #: src/pages/clan/Memories.tsx
 msgid "Bạn có chắc muốn xoá đóng góp này?"
@@ -3276,6 +3267,10 @@ msgstr "Bạn có chắc muốn xoá sự kiện \"{0}\"?"
 #: src/pages/admin/Users.tsx
 msgid "Bạn có chắc muốn xoá vĩnh viễn {0}?"
 msgstr "Bạn có chắc muốn xoá vĩnh viễn {0}?"
+
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Bạn có chắc muốn xoá?"
+msgstr "Bạn có chắc muốn xoá?"
 
 #: src/pages/Account.tsx
 msgid "Bạn có quyền platform admin: chỉnh giới hạn user/clan, khoá tài khoản, gán quyền."
@@ -3829,7 +3824,6 @@ msgstr "Bỏ bản nháp"
 #: src/components/SelectionBar.tsx
 #: src/components/SelectionBar.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/QrExport.tsx
 #: src/pages/clan/Todo.tsx
@@ -4483,6 +4477,8 @@ msgstr "cập nhật"
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/PersonListRow.tsx
 msgid "Cập nhật"
@@ -4653,9 +4649,9 @@ msgstr "Câu trả lời cho câu hỏi này"
 msgid "cây"
 msgstr "cây"
 
-#: src/components/ClanLayout.tsx
 #: src/components/timeline/TimelineIcon.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/clanTabs.tsx
 #: src/lib/navModel.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 msgid "Cây"
@@ -5336,12 +5332,9 @@ msgid "Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các 
 msgstr "Chỉ vẽ thuỷ tổ và con cháu theo dòng cha; ẩn con của các con gái. Vợ, chồng vẫn hiện. Cần đặt một người làm Thuỷ tổ."
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Chỉ xoá được khi tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ."
-msgstr "Chỉ xoá được khi tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ."
-
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ. Tỉnh bị chặn sẽ được giữ lại."
-msgstr "Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ. Tỉnh bị chặn sẽ được giữ lại."
+msgid "Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ."
+msgstr "Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ."
 
 #: src/components/quiz/domainLabel.ts
 msgid "Chi, phái"
@@ -5682,10 +5675,6 @@ msgstr "Chọn cả cha và mẹ thì người này thuộc đúng gia đình c�
 #: src/pages/clan/QrExport.tsx
 msgid "Chọn cả trang ({0})"
 msgstr "Chọn cả trang ({0})"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Chọn cả trang này ({count})"
-msgstr "Chọn cả trang này ({count})"
 
 #: src/lib/pageGuide/platform.ts
 msgid "Chọn các dòng họ mẫu"
@@ -6637,10 +6626,6 @@ msgstr "Chưa có thông tin tổ tiên trong gia phả."
 #: src/pages/clan/PersonDetail.tsx
 msgid "Chưa có tin hay ký ức nào về người này."
 msgstr "Chưa có tin hay ký ức nào về người này."
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Chưa có tỉnh/thành nào"
-msgstr "Chưa có tỉnh/thành nào"
 
 #: src/components/GioHoiSuggestion.tsx
 msgid "Chưa có tổ tiên nào quá 4 đời so với thế hệ trẻ nhất còn sống. Khi có, đây là các cụ thường được cúng chung một ngày ở từ đường (giỗ hội)."
@@ -7831,10 +7816,6 @@ msgstr "Đã chọn {0} người khớp bộ lọc"
 msgid "Đã chọn {0}/{1}"
 msgstr "Đã chọn {0}/{1}"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đã chọn {count} {unit}"
-msgstr "Đã chọn {count} {unit}"
-
 #: src/components/SelectionBar.tsx
 msgid "Đã chọn {count} / {total}"
 msgstr "Đã chọn {count} / {total}"
@@ -8778,6 +8759,7 @@ msgid "Đã xem"
 msgstr "Đã xem"
 
 #: src/components/PersonFactsCard.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/HeritageDetail.tsx
 #: src/pages/clan/Memories.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -8800,12 +8782,8 @@ msgid "Đã xoá {0} người"
 msgstr "Đã xoá {0} người"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đã xoá {deleted} tỉnh/thành"
-msgstr "Đã xoá {deleted} tỉnh/thành"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đã xoá {deleted} xã/phường"
-msgstr "Đã xoá {deleted} xã/phường"
+msgid "Đã xoá {deleted} mục"
+msgstr "Đã xoá {deleted} mục"
 
 #: src/components/PhotoUploadField.tsx
 msgid "Đã xoá ảnh"
@@ -8878,17 +8856,9 @@ msgstr "Đã xoá thiệp."
 msgid "Đã xoá tin"
 msgstr "Đã xoá tin"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đã xoá tỉnh/thành"
-msgstr "Đã xoá tỉnh/thành"
-
 #: src/components/WipeDirectoryCard.tsx
 msgid "Đã xoá toàn bộ danh bạ"
 msgstr "Đã xoá toàn bộ danh bạ"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đã xoá xã/phường"
-msgstr "Đã xoá xã/phường"
 
 #: src/pages/admin/Feedback.tsx
 msgid "Đã xử lý"
@@ -9330,6 +9300,8 @@ msgstr "Đang loại…"
 #: src/pages/Account.tsx
 #: src/pages/admin/AdminDrawerActions.tsx
 #: src/pages/admin/Config.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/Announcements.tsx
 #: src/pages/clan/AddChild.tsx
 #: src/pages/clan/AddParent.tsx
@@ -9828,7 +9800,6 @@ msgstr "Đang xoá {0} / {1}"
 #: src/components/AvatarControl.tsx
 #: src/components/WipeDirectoryCard.tsx
 #: src/pages/Account.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Đang xoá…"
 msgstr "Đang xoá…"
@@ -9865,8 +9836,8 @@ msgstr "Đăng xuất"
 msgid "Đang xuất…"
 msgstr "Đang xuất…"
 
-#: src/components/ClanLayout.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/lib/clanTabs.tsx
 #: src/lib/navModel.tsx
 #: src/lib/navModel.tsx
 #: src/pages/clan/AddChild.tsx
@@ -9924,6 +9895,7 @@ msgstr "Đánh dấu tất cả đã đọc"
 msgid "Đánh dấu tất cả đã đọc ({unreadCount})"
 msgstr "Đánh dấu tất cả đã đọc ({unreadCount})"
 
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Danh mục"
 msgstr "Danh mục"
@@ -11017,12 +10989,8 @@ msgid "Đơn thân"
 msgstr "Đơn thân"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đơn vị đang được dùng trong địa chỉ thành viên."
-msgstr "Đơn vị đang được dùng trong địa chỉ thành viên."
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Đơn vị này đang được dùng trong địa chỉ thành viên."
-msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
+msgid "Đơn vị đang được dùng trong địa chỉ thành viên sẽ không xoá được."
+msgstr "Đơn vị đang được dùng trong địa chỉ thành viên sẽ không xoá được."
 
 #: src/components/AvatarPresetDrawer.tsx
 #: src/components/ContributeDialog.tsx
@@ -12428,10 +12396,6 @@ msgstr "Gõ Can Chi hoặc năm"
 msgid "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
 msgstr "Gõ Can Chi hoặc năm để lọc, ví dụ: canh than"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Gõ có dấu hoặc không dấu"
-msgstr "Gõ có dấu hoặc không dấu"
-
 #: src/components/ui/rich-select.tsx
 msgid "Gõ để lọc (không cần dấu)"
 msgstr "Gõ để lọc (không cần dấu)"
@@ -13167,13 +13131,8 @@ msgid "Hành động không thể hoàn tác."
 msgstr "Hành động không thể hoàn tác."
 
 #: src/pages/admin/Announcements.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Hành động này không thể hoàn tác."
 msgstr "Hành động này không thể hoàn tác."
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Hành động này không thể hoàn tác. Đơn vị đang được dùng làm địa chỉ sẽ được giữ lại."
-msgstr "Hành động này không thể hoàn tác. Đơn vị đang được dùng làm địa chỉ sẽ được giữ lại."
 
 #: src/pages/Account.tsx
 msgid "Hành động này không thể hoàn tác. Nếu bạn đang sở hữu dòng họ có thành viên, hãy chuyển quyền hoặc xoá dòng họ trước."
@@ -14389,6 +14348,8 @@ msgstr "Kết quả từng câu"
 #: src/components/share/ShareTargets.tsx
 #: src/lib/queries/honor.ts
 #: src/lib/queries/restingPlaces.ts
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
@@ -14760,6 +14721,10 @@ msgstr "Không có đề nghị nào đang chờ"
 msgid "Không có đề xuất nối nào đang chờ"
 msgstr "Không có đề xuất nối nào đang chờ"
 
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Không có địa giới nào khớp"
+msgstr "Không có địa giới nào khớp"
+
 #: src/pages/clan/Contributions.tsx
 #: src/pages/clan/Memories.tsx
 msgid "Không có đóng góp nào khớp"
@@ -14956,10 +14921,6 @@ msgstr "Không có thiệp nào khớp"
 msgid "Không có thông báo nào khớp"
 msgstr "Không có thông báo nào khớp"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Không có tỉnh/thành nào khớp"
-msgstr "Không có tỉnh/thành nào khớp"
-
 #: src/components/admin/ApiTokensAdminTab.tsx
 #: src/components/ClanApiTokensTab.tsx
 msgid "Không có token nào khớp"
@@ -14972,10 +14933,6 @@ msgstr "Không có trong gia phả / không chắc"
 #: src/features/community-tree/PersonViewPanel.tsx
 msgid "Không có vai trò"
 msgstr "Không có vai trò"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Không có xã/phường nào khớp"
-msgstr "Không có xã/phường nào khớp"
 
 #: src/pages/clan/Tree.tsx
 msgid "Không còn liên kết nào."
@@ -15366,6 +15323,10 @@ msgstr "Không tải được cài đặt Đại gia phả."
 msgid "Không tải được danh bạ."
 msgstr "Không tải được danh bạ."
 
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Không tải được danh sách"
+msgstr "Không tải được danh sách"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Không tải được danh sách chia sẻ."
 msgstr "Không tải được danh sách chia sẻ."
@@ -15719,8 +15680,6 @@ msgstr "Không xem trước được ảnh này nên chưa căn được, đã d
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Health.tsx
 #: src/pages/admin/ThemeImages.tsx
 #: src/pages/admin/Users.tsx
@@ -15747,12 +15706,8 @@ msgid "Không xoá được"
 msgstr "Không xoá được"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Không xoá được {failed} tỉnh/thành"
-msgstr "Không xoá được {failed} tỉnh/thành"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Không xoá được {failed} xã/phường"
-msgstr "Không xoá được {failed} xã/phường"
+msgid "Không xoá được {failed} mục"
+msgstr "Không xoá được {failed} mục"
 
 #: src/components/RestingPlacePhotosSection.tsx
 #: src/pages/clan/RestingPlaceDetail.tsx
@@ -16210,9 +16165,9 @@ msgstr "Lên đầu trang"
 msgid "Lên lịch"
 msgstr "Lên lịch"
 
-#: src/components/ClanLayout.tsx
 #: src/lib/clanHubs.ts
 #: src/lib/clanHubs.ts
+#: src/lib/clanTabs.tsx
 #: src/lib/pageTitle.ts
 #: src/lib/quickCatalog.tsx
 #: src/pages/site/SiteEvents.tsx
@@ -17137,18 +17092,10 @@ msgstr "Mã"
 msgid "Mã (a-z, 0-9, gạch ngang)"
 msgstr "Mã (a-z, 0-9, gạch ngang)"
 
-#. placeholder {0}: w.code
-#. placeholder {1}: provinceName(w.province_code)
+#. placeholder {0}: provinceByCode((row as VnWard).province_code)
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Mã {0} · {1}"
-msgstr "Mã {0} · {1}"
-
-#. placeholder {0}: p.code
-#. placeholder {1}: VN_REGION_LABEL[p.region]
-#. placeholder {2}: countsQ.data?.[p.code] ?? 0
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Mã {0} · {1} · {2} xã/phường"
-msgstr "Mã {0} · {1} · {2} xã/phường"
+msgid "Mã {code} · {0}"
+msgstr "Mã {code} · {0}"
 
 #: src/pages/admin/ThemesAdmin.tsx
 msgid "Mã chỉ dùng chữ thường, số và gạch ngang."
@@ -18325,6 +18272,7 @@ msgid "Một trang lớn chứa cả cây"
 msgstr "Một trang lớn chứa cả cây"
 
 #: src/components/HistoricalClansSection.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/RestingPlaces.tsx
 #: src/pages/clan/Todo.tsx
@@ -22518,6 +22466,7 @@ msgstr "Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này.
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/Feedback.tsx
 #: src/pages/clan/ShareHub.tsx
 #: src/pages/clan/ShareHub.tsx
@@ -22812,6 +22761,10 @@ msgstr "Tên hình tiếng Anh (tuỳ chọn)"
 #: src/components/ladder/LadderBackgroundPanel.tsx
 msgid "Tên hình tiếng Việt"
 msgstr "Tên hình tiếng Việt"
+
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Tên hoặc mã"
+msgstr "Tên hoặc mã"
 
 #: src/components/ContributionDiffView.tsx
 #: src/pages/clan/Merge.tsx
@@ -23295,6 +23248,8 @@ msgstr "Thẻ trống"
 #: src/features/community-tree/PersonViewPanel.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/Branches.tsx
 #: src/pages/clan/ClanFund.tsx
@@ -23408,6 +23363,11 @@ msgstr "Thêm di sản"
 #: src/components/ClanQualityTip.tsx
 msgid "Thêm di sản, mộ phần và sự kiện (giỗ, họp họ)."
 msgstr "Thêm di sản, mộ phần và sự kiện (giỗ, họp họ)."
+
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Thêm địa danh"
+msgstr "Thêm địa danh"
 
 #: src/pages/clan/HeritageForm.tsx
 msgid "Thêm đoạn"
@@ -23627,11 +23587,6 @@ msgstr "Thêm thao tác"
 msgid "Thêm Thuỷ tổ"
 msgstr "Thêm Thuỷ tổ"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Thêm tỉnh/thành"
-msgstr "Thêm tỉnh/thành"
-
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/ImportFilePanel.tsx
@@ -23683,11 +23638,6 @@ msgstr "Thêm vợ/chồng"
 #: src/components/ContributeDialog.tsx
 msgid "Thêm vợ/chồng/con"
 msgstr "Thêm vợ/chồng/con"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Thêm xã/phường"
-msgstr "Thêm xã/phường"
 
 #: src/lib/pageGuide.ts
 msgid "Thêm, sửa, xoá người"
@@ -24195,7 +24145,6 @@ msgstr "Thử bỏ bộ lọc hoặc dùng từ khoá khác."
 #: src/components/ClanApiTokensTab.tsx
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/Clans.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/admin/ThemesAdmin.tsx
@@ -24758,6 +24707,10 @@ msgstr "Tìm đề xuất cần xem"
 msgid "Tìm di sản"
 msgstr "Tìm di sản"
 
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Tìm địa giới"
+msgstr "Tìm địa giới"
+
 #: src/pages/clan/ShareHub.tsx
 msgid "Tìm đích"
 msgstr "Tìm đích"
@@ -24956,6 +24909,10 @@ msgstr "Tìm người để xem cây"
 msgid "Tìm người dùng theo tên hoặc email"
 msgstr "Tìm người dùng theo tên hoặc email"
 
+#: src/pages/site/SiteEvents.tsx
+msgid "Tìm người được giỗ, sự kiện"
+msgstr "Tìm người được giỗ, sự kiện"
+
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Tìm người gửi"
 msgstr "Tìm người gửi"
@@ -24995,8 +24952,8 @@ msgid "Tìm người trong họ…"
 msgstr "Tìm người trong họ…"
 
 #: src/pages/site/SiteSearch.tsx
-msgid "Tìm người, bài viết, di sản, mộ phần…"
-msgstr "Tìm người, bài viết, di sản, mộ phần…"
+msgid "Tìm người, bài viết…"
+msgstr "Tìm người, bài viết…"
 
 #: src/components/GlobalSearch.tsx
 msgid "Tìm người, dòng họ…"
@@ -25063,6 +25020,14 @@ msgstr "Tìm tên bằng ô có hình kính lúp ở đầu trang."
 #: src/lib/pageGuide.ts
 msgid "Tìm tên hoặc xem riêng một nhánh"
 msgstr "Tìm tên hoặc xem riêng một nhánh"
+
+#: src/pages/site/SiteGraves.tsx
+msgid "Tìm tên người, tên mộ, nơi"
+msgstr "Tìm tên người, tên mộ, nơi"
+
+#: src/pages/site/SiteHeritage.tsx
+msgid "Tìm tên, nơi chốn"
+msgstr "Tìm tên, nơi chốn"
 
 #: src/pages/clan/People.tsx
 msgid "Tìm tên, nơi sinh…"
@@ -25158,10 +25123,6 @@ msgstr "Tìm theo tên hình nền"
 msgid "Tìm theo tên hoặc email"
 msgstr "Tìm theo tên hoặc email"
 
-#: src/pages/site/SiteEvents.tsx
-msgid "Tìm theo tên người được giỗ hoặc tên sự kiện…"
-msgstr "Tìm theo tên người được giỗ hoặc tên sự kiện…"
-
 #: src/pages/clan/Contributions.tsx
 msgid "Tìm theo tên người gửi…"
 msgstr "Tìm theo tên người gửi…"
@@ -25177,10 +25138,6 @@ msgstr "Tìm theo tên người, gia đình, chi…"
 #: src/pages/clan/Events.tsx
 msgid "Tìm theo tên người, ngày giỗ, sự kiện…"
 msgstr "Tìm theo tên người, ngày giỗ, sự kiện…"
-
-#: src/pages/site/SiteGraves.tsx
-msgid "Tìm theo tên người, tên mộ hoặc nơi an nghỉ…"
-msgstr "Tìm theo tên người, tên mộ hoặc nơi an nghỉ…"
 
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Tìm theo tên phòng…"
@@ -25205,10 +25162,6 @@ msgstr "Tìm theo tên token, người tạo…"
 #: src/pages/clan/Mosaics.tsx
 msgid "Tìm theo tên, mô tả…"
 msgstr "Tìm theo tên, mô tả…"
-
-#: src/pages/site/SiteHeritage.tsx
-msgid "Tìm theo tên, tóm tắt hoặc nơi chốn…"
-msgstr "Tìm theo tên, tóm tắt hoặc nơi chốn…"
 
 #: src/features/community-tree/CommunityTreePage.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
@@ -25262,7 +25215,6 @@ msgstr "Tìm tính năng"
 msgid "Tìm tính năng…"
 msgstr "Tìm tính năng…"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/clan/MapStats.tsx
@@ -25383,10 +25335,6 @@ msgstr "Tìm và mở video"
 msgid "Tìm xã hoặc phường"
 msgstr "Tìm xã hoặc phường"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Tìm xã/phường"
-msgstr "Tìm xã/phường"
-
 #: src/lib/pageGuide.ts
 msgid "Tìm, gửi lại hoặc tạo thiệp của dòng họ."
 msgstr "Tìm, gửi lại hoặc tạo thiệp của dòng họ."
@@ -25459,10 +25407,6 @@ msgstr "Tin và đóng góp"
 msgid "Tin vui"
 msgstr "Tin vui"
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Tỉnh / Thành"
-msgstr "Tỉnh / Thành"
-
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
 msgid "Tỉnh / Thành phố"
@@ -25476,8 +25420,8 @@ msgstr "Tỉnh có nhiều nhất"
 msgid "Tỉnh còn xã/phường hoặc đang được dùng trong địa chỉ thành viên."
 msgstr "Tỉnh còn xã/phường hoặc đang được dùng trong địa chỉ thành viên."
 
-#: src/components/ClanLayout.tsx
 #: src/components/FeaturesButton.tsx
+#: src/lib/clanTabs.tsx
 msgid "Tính năng"
 msgstr "Tính năng"
 
@@ -25493,10 +25437,6 @@ msgstr "Tính năng muốn có, chỗ chưa tiện…"
 msgid "Tính năng, trang chia sẻ, giao diện; thông tin và sổ gia phả; các chi (nhánh)."
 msgstr "Tính năng, trang chia sẻ, giao diện; thông tin và sổ gia phả; các chi (nhánh)."
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Tỉnh này còn xã/phường hoặc đang được dùng trong địa chỉ thành viên."
-msgstr "Tỉnh này còn xã/phường hoặc đang được dùng trong địa chỉ thành viên."
-
 #: src/features/community-tree/ActivityFeed.tsx
 #: src/features/community-tree/PersonHistory.tsx
 msgid "tình trạng"
@@ -25510,14 +25450,19 @@ msgstr "Tình trạng"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "tỉnh/thành"
-msgstr "tỉnh/thành"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tỉnh/thành"
 msgstr "Tỉnh/thành"
+
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Tỉnh/Thành"
+msgstr "Tỉnh/Thành"
+
+#. placeholder {0}: countsQ.data?.[code] ?? 0
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
+msgid "Tỉnh/Thành · Mã {code} · {0} xã/phường"
+msgstr "Tỉnh/Thành · Mã {code} · {0} xã/phường"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ của thành viên."
@@ -25778,7 +25723,7 @@ msgstr "Tông phòng"
 msgid "Tông phòng: {0}"
 msgstr "Tông phòng: {0}"
 
-#: src/components/ClanLayout.tsx
+#: src/lib/clanTabs.tsx
 #: src/lib/navModel.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Tổng quan"
@@ -27786,7 +27731,6 @@ msgstr "Xã"
 
 #: src/components/AddressPicker.tsx
 #: src/components/AddressPicker.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Xã / Phường"
 msgstr "Xã / Phường"
 
@@ -27796,8 +27740,8 @@ msgstr "Xã, phường, đặc khu"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "xã/phường"
-msgstr "xã/phường"
+msgid "Xã/Phường"
+msgstr "Xã/Phường"
 
 #: src/components/community/FaceTagger.tsx
 #: src/components/community/FaceTagger.tsx
@@ -28714,10 +28658,6 @@ msgstr "Xoá cache cục bộ trên máy này"
 #: src/pages/clan/Cemeteries.tsx
 msgid "Xoá cơ sở \"{0}\"?"
 msgstr "Xoá cơ sở \"{0}\"?"
-
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
-msgid "Xoá đã chọn"
-msgstr "Xoá đã chọn"
 
 #: src/pages/admin/Health.tsx
 #: src/pages/admin/Health.tsx

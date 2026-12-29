@@ -78,13 +78,13 @@ export const COLORS = {
   divider: "#D8CFC2",
   primary: "#7A2230",
   accent: "#B8862A", // vàng kim
-  paper: "#F8F1E1", // trắng ngà
+  paper: "#F8F5F1",
 };
 
 export const styles = StyleSheet.create({
   page: {
     fontFamily: PDF_FONT_FAMILY,
-    fontSize: 10.5,
+    fontSize: 11,
     lineHeight: 1.45,
     color: COLORS.ink,
     paddingTop: TOP_PAD,
@@ -137,16 +137,16 @@ export const styles = StyleSheet.create({
   // ("ạ", "ậ") stay inside the Text box; the underline sits just
   // below the box with minimal extra gap.
   h1: {
-    fontSize: 22,
-    fontWeight: 600,
+    fontSize: 24,
+    fontWeight: 700,
     lineHeight: 1.2,
     color: COLORS.primary,
     marginBottom: 2,
   },
   h1Underline: {
     // Không đặt width: nằm trong khối co theo chữ tiêu đề (H1Rule) nên tự giãn đúng bằng chiều rộng chữ.
-    height: 1.5,
-    backgroundColor: COLORS.accent,
+    height: 1,
+    backgroundColor: COLORS.primary,
     marginBottom: 14,
   },
   intro: { color: COLORS.muted, marginBottom: 14, fontSize: 11 },
@@ -511,13 +511,15 @@ export function VineBorder({
       ) : (
       <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         {/* Outer red rectangle */}
-        <Rect
+      <Rect
           x={FRAME_OUT_M}
           y={FRAME_OUT_M}
           width={width - FRAME_OUT_M * 2}
           height={height - FRAME_OUT_M * 2}
           stroke={COLORS.primary}
-          strokeWidth={1.2}
+          strokeWidth={0.9}
+          rx={6}
+          opacity={0.65}
           fill="none"
         />
         {/* Inner amber rectangle */}
@@ -528,6 +530,8 @@ export function VineBorder({
           height={height - FRAME_IN_M * 2}
           stroke={COLORS.accent}
           strokeWidth={0.5}
+          rx={3}
+          opacity={0.6}
           fill="none"
         />
         {/* Four corner vines (sign-based reflection: each curls inward) */}
@@ -1136,7 +1140,7 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
 
       {showGenealogy && <TocPage items={tocItems} pages={tocPages} />}
 
-      {showGenealogy && texts?.preface && <PrefacePage text={texts.preface} />}
+      {showGenealogy && texts?.preface && <PrefacePage text={texts.preface} compilers={texts.compilers} place={texts.place_line} />}
 
       {/* ─── Phàm lệ ─────────────────────────────────────────── */}
       <Page size="A4" style={styles.page}>
@@ -1146,39 +1150,39 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
         <Text style={styles.intro}>
           Một vài quy ước sử dụng trong cuốn gia phả này.
         </Text>
-        <Text style={styles.prefaceItem}>
-          - Cuốn sách đi từ tổng quan (phả ký, số liệu) tới sơ đồ cây, phả hệ,
+        <PhamLeItem>
+          Cuốn sách đi từ tổng quan (phả ký, số liệu) tới sơ đồ cây, phả hệ,
           {" "}danh bạ, dâu/rể và cưới gả, rồi mộ phần, di sản, dòng thời gian và
           {" "}ngày giỗ. Cuối sách có trang trống để gia đình ghi thêm.
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Mỗi người trong huyết thống ghi kèm "Đời N" — số đời tính từ
+        </PhamLeItem>
+        <PhamLeItem>
+          Mỗi người trong huyết thống ghi kèm "Đời N" — số đời tính từ
           {" "}Thuỷ tổ. (Tuỳ cấu hình dòng họ, Thuỷ tổ được tính là Đời 1
           {" "}hoặc Đời 0; các đời sau cộng dần.)
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Danh bạ bắt đầu từ Thuỷ tổ, lần lượt theo từng đời; trong mỗi
+        </PhamLeItem>
+        <PhamLeItem>
+          Danh bạ bắt đầu từ Thuỷ tổ, lần lượt theo từng đời; trong mỗi
           {" "}đời xếp theo thứ tự anh - chị - em (con trưởng trước). Người
           {" "}ngoài huyết thống (dâu/rể và thân quyến của họ) liệt kê ở mục riêng sau danh bạ.
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Năm sinh - năm mất ghi theo dương lịch. Khi có thông tin
+        </PhamLeItem>
+        <PhamLeItem>
+          Năm sinh - năm mất ghi theo dương lịch. Khi có thông tin
           {" "}đầy đủ, mỗi người còn có ngày sinh / mất / giỗ theo âm
           {" "}lịch (Hồ Ngọc Đức), kèm Can Chi.
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Vai vế "Trưởng" dành cho con cả trong nhóm anh chị em;
+        </PhamLeItem>
+        <PhamLeItem>
+          Vai vế "Trưởng" dành cho con cả trong nhóm anh chị em;
           {" "}"Thứ" dành cho các con sau.
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Phần Mộ phần &amp; Di sản trình bày dạng thẻ (mỗi mục một thẻ,
+        </PhamLeItem>
+        <PhamLeItem>
+          Phần Mộ phần &amp; Di sản trình bày dạng thẻ (mỗi mục một thẻ,
           {" "}có ảnh kèm theo nếu có); Di sản được gom theo nhóm: từ đường,
           {" "}tục lệ, giai thoại, tư liệu.
-        </Text>
-        <Text style={styles.prefaceItem}>
-          - Trường để trống nghĩa là chưa có thông tin - chứ không
+        </PhamLeItem>
+        <PhamLeItem>
+          Trường để trống nghĩa là chưa có thông tin - chứ không
           {" "}phải là không tồn tại.
-        </Text>
+        </PhamLeItem>
       </Page>
 
       {showGenealogy && texts && hasClanIntro(texts) && (
@@ -3014,6 +3018,16 @@ export function ClanMapPage({ counts }: { counts: Record<string, number> }) {
 }
 
 /** Tiêu đề trang + gạch chân vàng DÀI BẰNG CHỮ tiêu đề (khối co theo chữ, gạch phủ 100% khối đó). */
+/** Một điều trong Phàm lệ: chấm tròn treo, chữ canh đều. */
+function PhamLeItem({ children }: { children: React.ReactNode }) {
+  return (
+    <View style={{ flexDirection: "row", marginBottom: 10 }} wrap={false}>
+      <Text style={{ width: 14, fontSize: 12, fontWeight: 700, color: COLORS.primary }}>•</Text>
+      <Text style={{ flex: 1, fontSize: 12, lineHeight: 1.65, textAlign: "justify" }}>{children}</Text>
+    </View>
+  );
+}
+
 function H1Rule({ id, serif = true, children }: { id: string; serif?: boolean; children: string }) {
   return (
     <View style={{ alignSelf: "flex-start" }}>

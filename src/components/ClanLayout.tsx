@@ -21,11 +21,6 @@ import { BottomTabBar } from "@/components/BottomTabBar";
 import { PanelHost } from "@/components/panel/PanelHost";
 import {
   IconArrowLeft, IconMenu,
-  IconCalendar,
-  IconHome,
-  IconGrid,
-  IconTree,
-  IconUsers,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { ErrorPage } from "@/components/ErrorPage";
@@ -41,6 +36,8 @@ import { getClanDetail, type ClanDetail } from "@/lib/queries/clan-detail";
 import { HISTORICAL_CATEGORY_LABEL } from "@/lib/queries/historical";
 import { queryKeys } from "@/lib/queries/keys";
 import { clanAccess } from "@/lib/clanHubs";
+import { clanTabs } from "@/lib/clanTabs";
+import { rememberClan } from "@/lib/lastClan";
 import { countClanTodo } from "@/lib/queries/todo";
 
 import { t } from "@lingui/core/macro";
@@ -106,6 +103,11 @@ export function ClanLayout() {
     return () => setClanThemeChoice(null);
   }, [themeMode, themeId, themeBg]);
 
+  const openedClanId = clan?.id;
+  useEffect(() => {
+    if (openedClanId && userId) rememberClan(userId, openedClanId);
+  }, [openedClanId, userId]);
+
   if (!clanId) return <Navigate to="/clans" replace />;
 
   if (isLoading || (isFetching && !clan)) {
@@ -140,49 +142,8 @@ export function ClanLayout() {
   // Hai thanh điều hướng xếp khác nhau thì người dùng phải học hai lần,
   // và trên máy tính họ nhớ vị trí này rồi chuyển sang điện thoại lại
   // phải dò lại từ đầu.
-  const { canTree, canEvents, isMember } = clanAccess(clan);
-  const tabs = [
-    {
-      to: `/clans/${clanId}`,
-      label: t`Tổng quan`,
-      icon: <IconHome className="h-5 w-5" />,
-      end: true,
-    },
-    ...(canTree ? [
-      {
-        to: `/clans/${clanId}/tree`,
-        label: t`Cây`,
-        icon: <IconTree className="h-5 w-5" />,
-      },
-      {
-        to: `/clans/${clanId}/people`,
-        label: t`Danh bạ`,
-        icon: <IconUsers className="h-5 w-5" />,
-      },
-    ] : []),
-    ...(canEvents ? [{
-      to: `/clans/${clanId}/events`,
-      label: t`Lịch`,
-      icon: <IconCalendar className="h-5 w-5" />,
-    }] : []),
-    {
-      // Lối vào trang "Tất cả tính năng" (mọi mục ngoài các tab này) — trên điện thoại trước đây chỉ vào được qua ☰.
-      to: `/clans/${clanId}/menu`,
-      label: t`Tính năng`,
-      icon: <IconGrid className="h-5 w-5" />,
-      activePaths: [
-        `/clans/${clanId}/thiep`,
-        `/clans/${clanId}/heritage`,
-        `/clans/${clanId}/graves`,
-        `/clans/${clanId}/fund`,
-        `/clans/${clanId}/honor`,
-        `/clans/${clanId}/memory-room`,
-        `/clans/${clanId}/mosaics`,
-        `/clans/${clanId}/dong-gop`,
-        `/clans/${clanId}/contributions`,
-      ],
-    },
-  ];
+  const { isMember } = clanAccess(clan);
+  const tabs = clanTabs(clan);
 
   return (
     <div className={`min-h-dvh bg-background pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>

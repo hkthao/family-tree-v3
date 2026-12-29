@@ -15,6 +15,7 @@ export function AdminDrawerActions({
   canSave = true,
   saveLabel = t`Lưu`,
   deleteDisabled = false,
+  hideCancel = false,
   children,
 }: {
   readOnly?: boolean;
@@ -25,12 +26,13 @@ export function AdminDrawerActions({
   canSave?: boolean;
   saveLabel?: string;
   deleteDisabled?: boolean;
+  hideCancel?: boolean;
   children?: ReactNode;
 }) {
   if (readOnly) return onEdit ? <FormActions><Button type="button" onClick={onEdit}><IconPencil />{t`Sửa`}</Button></FormActions> : null;
   return <FormActions>
     {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete} disabled={deleteDisabled}><IconTrash />{t`Xoá`}</Button>}
-    <Button type="button" variant="outline" onClick={onCancel}><IconX />{t`Huỷ`}</Button>
+    {!hideCancel && <Button type="button" variant="outline" onClick={onCancel}><IconX />{t`Huỷ`}</Button>}
     {children ?? <Button type="submit" disabled={saving || !canSave}><IconCheck />{saving ? t`Đang lưu…` : saveLabel}</Button>}
   </FormActions>;
 }

@@ -2,12 +2,13 @@ import { FilterGroup } from "@/components/form/FilterGroup";
 import { RichSelect } from "@/components/ui/rich-select";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { Fab } from "@/components/Fab";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -20,11 +21,11 @@ import { useToast } from "@/components/Toast";
 import {
   IconMapPin,
   IconSearch,
-  IconX,
+  IconChevronRight,
   IconTag,
-  IconTrash,
+  IconMoreHorizontal,
+  IconCheck,
 } from "@/components/icons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { queryKeys } from "@/lib/queries/keys";
@@ -50,11 +51,8 @@ import { AdminShell } from "@/pages/admin/AdminShell";
 
 import { t } from "@lingui/core/macro";
 import { SelectRow } from "@/components/form/SelectRow";
-type Tab = "provinces" | "wards";
-
+import { SelectionBar as SharedSelectionBar } from "@/components/SelectionBar";
 const PAGE_SIZE_OPTIONS = [20, 50, 100] as const;
-const WARD_PAGE_SIZE_DEFAULT = 50;
-const PROVINCE_PAGE_SIZE_DEFAULT = 20;
 
 /**
  * Danh mục địa giới (tỉnh/thành → xã/phường, hệ 2 cấp từ 01/07/2025).
@@ -62,136 +60,160 @@ const PROVINCE_PAGE_SIZE_DEFAULT = 20;
  * Sửa/thêm mở trong ngăn kéo phải (xem docs/plan-side-panel-ux.md).
  */
 export default function DanhMucDiaGioiPage() {
-  const [tab, setTab] = useState<Tab>("provinces");
-  const [search, setSearch] = useState("");
-  const [region, setRegion] = useState<VnRegion | "">("");
-  const [provinceCode, setProvinceCode] = useState("");
-  const [kind, setKind] = useState<VnWardKind | "">("");
-  const provinces = useProvinces().data ?? [];
-  const guideTabs = [
-    { id: "provinces", label: t`Tỉnh / Thành` },
-    { id: "wards", label: t`Xã / Phường` },
-  ] as const;
-  const isProvinces = tab === "provinces";
-
   return (
     <AdminShell
       guide="admin-danh-muc-dia-gioi"
-      guideTab={tab}
-      guideTabs={guideTabs}
       icon={<IconMapPin className="h-7 w-7" />}
       title={t`Danh mục địa giới`}
       description={t`Tỉnh/thành và xã/phường dùng cho ô chọn địa chỉ của thành viên.`}
     >
-      {/* Chọn danh mục (Tỉnh/Thành hay Xã/Phường) và các bộ lọc nằm trong ngăn kéo
-          bên phải (phễu trong ô tìm kiếm); trang chỉ còn một danh sách. */}
-      <CollapsibleFilters
-        activeCount={
-          isProvinces
-            ? region
-              ? 1
-              : 0
-            : (provinceCode ? 1 : 0) + (kind ? 1 : 0)
-        }
-        onReset={() => {
-          setRegion("");
-          setProvinceCode("");
-          setKind("");
-        }}
-        title={t`Bộ lọc danh mục`}
-        search={(toggle) => (
-          <SearchInput
-            label={isProvinces ? t`Tìm tỉnh/thành` : t`Tìm xã/phường`}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t`Gõ có dấu hoặc không dấu`}
-            rightSlot={toggle}
-          />
-        )}
-      >
-          <FilterGroup>
-        
-          <fieldset className="space-y-2">
-            <legend className="text-base font-medium">{t`Danh mục`}</legend>
-            <div role="tablist" className="flex gap-2">
-              {guideTabs.map(({ id: value, label }) => (
-                <button
-                  key={value}
-                  role="tab"
-                  type="button"
-                  aria-selected={tab === value}
-                  onClick={() => setTab(value)}
-                  className={`min-h-[44px] flex-1 rounded-md border px-3 text-sm ${
-                    tab === value
-                      ? "border-primary bg-primary/5 font-medium"
-                      : "hover:bg-soft"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <FormSection>
-            {isProvinces ? (
-              <SelectRow
-                id="prov-filter-region"
-                label={t`Vùng miền`}
-                icon={<IconMapPin />}
-                value={region}
-                onChange={(e) => setRegion(e.target.value as VnRegion | "")}
-              >
-                <option value="">{t`Mọi vùng`}</option>
-                {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
-                  <option key={r} value={r}>
-                    {VN_REGION_LABEL[r]}
-                  </option>
-                ))}
-              </SelectRow>
-            ) : (
-              <>
-                <RichSelect
-                  variant="row"
-                  searchable
-                  id="ward-prov"
-                  label={t`Tỉnh/thành`}
-                  ariaLabel={t`Tỉnh/thành`}
-                  icon={<IconMapPin />}
-                  value={provinceCode}
-                  onChange={setProvinceCode}
-                  options={[{ value: "", label: t`Tất cả tỉnh/thành` }, ...provinces.map((p) => ({ value: p.code, label: p.name }))]}
-                  searchPlaceholder={t`Tìm tỉnh/thành`}
-                />
-                <SelectRow
-                  id="ward-kind-filter"
-                  label={t`Loại đơn vị`}
-                  icon={<IconTag />}
-                  value={kind}
-                  onChange={(e) => setKind(e.target.value as VnWardKind | "")}
-                >
-                  <option value="">{t`Xã, phường, đặc khu`}</option>
-                  {(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => (
-                    <option key={k} value={k}>
-                      {VN_WARD_KIND_LABEL[k]}
-                    </option>
-                  ))}
-                </SelectRow>
-              </>
-            )}
-          </FormSection>
-        
-      
-          </FilterGroup>
-        </CollapsibleFilters>
-
-      {isProvinces ? (
-        <ProvincesTab search={search} region={region} />
-      ) : (
-        <WardsTab search={search} provinceCode={provinceCode} kind={kind} />
-      )}
+      <CombinedCatalog />
     </AdminShell>
   );
+}
+
+type CatalogType = "all" | "provinces" | "wards";
+type CatalogSelection = { kind: "province" | "ward"; row: VnProvince | VnWard };
+
+function CombinedCatalog() {
+  const qc = useQueryClient();
+  const confirm = useConfirm();
+  const toast = useToast();
+  const provincesQ = useProvinces();
+  const provinces = provincesQ.data ?? [];
+  const [category, setCategory] = useState<CatalogType>("all");
+  const [region, setRegion] = useState<VnRegion | "">("");
+  const [provinceCode, setProvinceCode] = useState("");
+  const [kind, setKind] = useState<VnWardKind | "">("");
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [editing, setEditing] = useState<CatalogSelection | "new" | null>(null);
+  const [newType, setNewType] = useState<"province" | "ward">("province");
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearch(searchInput.trim()), 250);
+    return () => window.clearTimeout(timer);
+  }, [searchInput]);
+  const filterKey = [category, region, provinceCode, kind, search].join("|");
+  const filterRef = useRef(filterKey);
+  filterRef.current = filterKey;
+  const normalizedSearch = unaccent(search).toLowerCase();
+  const matchedProvinces = provinces.filter((p) =>
+    (category !== "wards") && (!region || p.region === region) &&
+    (!normalizedSearch || unaccent(`${p.name} ${p.code}`).toLowerCase().includes(normalizedSearch))
+  );
+  const wardProvinceCodes = category === "wards" && provinceCode ? [provinceCode]
+    : region && category !== "wards" ? provinces.filter((p) => p.region === region).map((p) => p.code)
+    : undefined;
+  const pageStart = (page - 1) * pageSize;
+  const provinceRowsOnPage = Math.max(0, Math.min(pageSize, matchedProvinces.length - pageStart));
+  const wardsParams = { page: 0, limit: pageSize - provinceRowsOnPage, offset: Math.max(0, pageStart - matchedProvinces.length), provinceCode: category === "wards" && provinceCode ? provinceCode : null, provinceCodes: wardProvinceCodes, kind: category === "provinces" ? null : kind || null, search };
+  const wardsQ = useQuery({
+    queryKey: queryKeys.vnWards({ ...wardsParams, page, category, region }),
+    queryFn: async () => {
+      if (category === "provinces" || wardsParams.limit <= 0 || (wardProvinceCodes && !wardProvinceCodes.length)) return { rows: [] as VnWard[], total: 0 };
+      return listWards(wardsParams);
+    },
+    placeholderData: (prev) => prev,
+    enabled: provincesQ.isSuccess,
+  });
+  const countsQ = useQuery({ queryKey: queryKeys.vnWardCounts(), queryFn: () => countWardsByProvince(), staleTime: 60_000 });
+  const totalQ = useQuery({
+    queryKey: ["vn-catalog-total", category, region, provinceCode, kind, search, provinces.length],
+    enabled: provincesQ.isSuccess,
+    queryFn: async () => {
+      const provinceTotal = matchedProvinces.length;
+      if (category === "provinces" || (wardProvinceCodes && !wardProvinceCodes.length)) return provinceTotal;
+      const result = await listWards({ ...wardsParams, offset: 0, limit: 1 });
+      return provinceTotal + result.total;
+    },
+  });
+  const total = totalQ.data ?? 0;
+  const loadError = provincesQ.error ?? wardsQ.error ?? totalQ.error ?? countsQ.error;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(page, totalPages);
+  useEffect(() => { setPage(1); setSelected(new Set()); }, [category, region, provinceCode, kind, search, pageSize]);
+  useEffect(() => { if (page !== safePage) setPage(safePage); }, [page, safePage]);
+  useEffect(() => setSelected(new Set()), [safePage]);
+  const pageProvinces = matchedProvinces.slice(pageStart, pageStart + pageSize);
+  const pageWards = wardsQ.data?.rows ?? [];
+  const rows: CatalogSelection[] = [
+    ...pageProvinces.map((row) => ({ kind: "province" as const, row })),
+    ...pageWards.map((row) => ({ kind: "ward" as const, row })),
+  ];
+  const keyOf = (item: CatalogSelection) => `${item.kind === "province" ? "p" : "w"}:${item.row.code}`;
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["vn-wards"] }); qc.invalidateQueries({ queryKey: queryKeys.vnProvinces() }); qc.invalidateQueries({ queryKey: queryKeys.vnWardCounts() }); qc.invalidateQueries({ queryKey: ["vn-catalog-total"] }); };
+  const bulkDelete = useMutation({
+    mutationFn: async (keys: string[]) => {
+      const wards = keys.filter((k) => k.startsWith("w:")).map((k) => k.slice(2));
+      const provincesToDelete = keys.filter((k) => k.startsWith("p:")).map((k) => k.slice(2));
+      const wardResult = wards.length ? await deleteWards(wards) : { deleted: 0, failed: 0 };
+      const provinceResult = provincesToDelete.length ? await deleteProvinces(provincesToDelete) : { deleted: 0, failed: 0 };
+      return { deleted: wardResult.deleted + provinceResult.deleted, failed: wardResult.failed + provinceResult.failed };
+    },
+    onSuccess: ({ deleted, failed }) => { refresh(); setSelected(new Set()); if (deleted) toast.success(t`Đã xoá ${deleted} mục`); if (failed) toast.error(t`Không xoá được ${failed} mục`, { description: t`Tỉnh còn xã/phường hoặc đang được dùng trong địa chỉ thành viên.` }); },
+    onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
+  });
+  const selectAll = async () => {
+    const startedWith = filterKey;
+    const ids: string[] = matchedProvinces.map((p) => `p:${p.code}`);
+    try {
+    if (category !== "provinces" && !(wardProvinceCodes && !wardProvinceCodes.length)) {
+      const first = await listWards({ ...wardsParams, offset: 0, limit: 1 });
+      for (let offset = 0; offset < first.total; offset += 1000) {
+        const batch = await listWards({ ...wardsParams, offset, limit: 1000 });
+        ids.push(...batch.rows.map((w) => `w:${w.code}`));
+      }
+    }
+    } catch (error) {
+      toast.error(t`Không tải được danh sách`, { description: (error as Error).message });
+      return;
+    }
+    // Đổi bộ lọc trong lúc đang tải thì bỏ kết quả cũ.
+    if (filterRef.current === startedWith) setSelected(new Set(ids));
+  };
+  const doDelete = async () => {
+    const count = selected.size;
+    const ok = await confirm({ title: t`Bạn có chắc muốn xoá đã chọn?`, description: `${t`${count} mục sẽ bị xoá.`}\n\n${t`Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ.`}`, confirmLabel: t`Xoá`, destructive: true });
+    if (ok) bulkDelete.mutate([...selected]);
+  };
+  const deleteEditing = async () => {
+    if (!editRow) return;
+    const description = editRow.kind === "province" ? t`Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ.` : t`Đơn vị đang được dùng trong địa chỉ thành viên sẽ không xoá được.`;
+    const ok = await confirm({ title: t`Bạn có chắc muốn xoá?`, description, confirmLabel: t`Xoá`, destructive: true });
+    if (!ok) return;
+    try {
+      if (editRow.kind === "ward") await deleteWard(editRow.row.code);
+      else await deleteProvince(editRow.row.code);
+      refresh();
+      setEditing(null);
+      toast.success(t`Đã xoá`);
+    } catch (error) {
+      toast.error(t`Không xoá được`, { description: (error as Error).message });
+    }
+  };
+  const filterCount = (category !== "all" ? 1 : 0) + (category !== "wards" && region ? 1 : 0) + (category === "wards" ? (provinceCode ? 1 : 0) + (kind ? 1 : 0) : 0);
+  const reset = () => { setCategory("all"); setRegion(""); setProvinceCode(""); setKind(""); };
+  const provinceByCode = (code: string) => provinces.find((p) => p.code === code)?.name ?? code;
+  const editRow = editing && editing !== "new" ? editing : null;
+  return <section className="space-y-3">
+    <CollapsibleFilters activeCount={filterCount} onReset={reset} title={t`Bộ lọc danh mục`} search={(toggle) => <SearchInput label={t`Tìm địa giới`} value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder={t`Tên hoặc mã`} rightSlot={toggle} />}>
+      <FilterGroup><FormSection>
+        <SelectRow id="catalog-type" label={t`Danh mục`} value={category} onChange={(e) => setCategory(e.target.value as CatalogType)}><option value="all">{t`Tất cả`}</option><option value="provinces">{t`Tỉnh/Thành`}</option><option value="wards">{t`Xã/Phường`}</option></SelectRow>
+        {category !== "wards" && <SelectRow id="catalog-region" label={t`Vùng miền`} icon={<IconMapPin />} value={region} onChange={(e) => setRegion(e.target.value as VnRegion | "")}><option value="">{t`Mọi vùng`}</option>{(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => <option key={r} value={r}>{VN_REGION_LABEL[r]}</option>)}</SelectRow>}
+        {category === "wards" && <><RichSelect variant="row" searchable id="ward-prov" label={t`Tỉnh/thành`} ariaLabel={t`Tỉnh/thành`} icon={<IconMapPin />} value={provinceCode} onChange={setProvinceCode} options={[{ value: "", label: t`Tất cả tỉnh/thành` }, ...provinces.map((p) => ({ value: p.code, label: p.name }))]} searchPlaceholder={t`Tìm tỉnh/thành`} /><SelectRow id="ward-kind-filter" label={t`Loại đơn vị`} icon={<IconTag />} value={kind} onChange={(e) => setKind(e.target.value as VnWardKind | "")}><option value="">{t`Xã, phường, đặc khu`}</option>{(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => <option key={k} value={k}>{VN_WARD_KIND_LABEL[k]}</option>)}</SelectRow></>}
+      </FormSection></FilterGroup>
+    </CollapsibleFilters>
+    {loadError ? <ErrorState error={loadError} onRetry={() => { void provincesQ.refetch(); void wardsQ.refetch(); void totalQ.refetch(); void countsQ.refetch(); }} /> : (provincesQ.isLoading || wardsQ.isLoading) && !wardsQ.data ? <LoadingBox /> : rows.length === 0 ? <EmptyState icon={<IconSearch className="h-10 w-10" />} title={t`Không có địa giới nào khớp`} description={t`Thử bỏ bớt bộ lọc hoặc từ khoá.`} /> : <ul className="overflow-hidden rounded-xl border bg-card shadow-sm">{rows.map((item) => { const p = item.kind === "province"; const row = item.row; const code = row.code; const title = p ? (row as VnProvince).name : `${VN_WARD_KIND_LABEL[(row as VnWard).kind]} ${(row as VnWard).name}`; const meta = p ? t`Tỉnh/Thành · Mã ${code} · ${countsQ.data?.[code] ?? 0} xã/phường` : t`Mã ${code} · ${provinceByCode((row as VnWard).province_code)}`; const key = keyOf(item); return <DivisionRow key={key} title={title} meta={meta} selected={selected.has(key)} onToggleSelect={() => setSelected((prev) => toggleInSet(prev, key))} onClick={() => setEditing(item)} />; })}</ul>}
+    <Pagination page={safePage} totalPages={totalPages} total={total} pageSize={pageSize} unit={t`mục`} isFetching={wardsQ.isFetching || totalQ.isFetching} onPageChange={setPage} pageSizeOptions={PAGE_SIZE_OPTIONS} onPageSizeChange={setPageSize} />
+    <Fab onClick={() => { setNewType(category === "wards" ? "ward" : "province"); setEditing("new"); }} label={t`Thêm địa danh`} />
+    {selected.size > 0 && <SharedSelectionBar count={selected.size} total={total} onSelectAll={() => void selectAll()} onClear={() => setSelected(new Set())} onDelete={() => void doDelete()} deleting={bulkDelete.isPending} />}
+    <SidePanel open={!!editing} title={editing === "new" ? t`Thêm địa danh` : editRow?.kind === "province" ? t`Sửa tỉnh/thành` : t`Sửa xã/phường`} subtitle={editRow ? editRow.row.name : undefined} onClose={() => { setEditing(null); }}>
+      {editing === "new" ? <><SelectRow id="new-catalog-type" label={t`Danh mục`} value={newType} onChange={(e) => setNewType(e.target.value as "province" | "ward")}><option value="province">{t`Tỉnh/Thành`}</option><option value="ward">{t`Xã/Phường`}</option></SelectRow>{newType === "province" ? <ProvinceForm row={null} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} /> : <WardForm row={null} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onSaved={() => { refresh(); setEditing(null); }} />}</> : editRow?.kind === "province" ? <ProvinceForm row={editRow.row as VnProvince} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : editRow?.kind === "ward" ? <WardForm row={editRow.row as VnWard} provinces={provinces} defaultProvince={provinceCode} onCancel={() => setEditing(null)} onDelete={deleteEditing} onSaved={() => { refresh(); setEditing(null); }} /> : null}
+    </SidePanel>
+  </section>;
 }
 
 function useProvinces() {
@@ -217,7 +239,7 @@ function DivisionRow({
   onClick: () => void;
 }) {
   return (
-    <li className="relative flex items-start gap-2">
+    <li className="relative flex items-start gap-2 after:absolute after:bottom-0 after:left-14 after:right-0 after:h-px after:bg-border last:after:hidden">
       <label className="cursor-pointer pl-3 pt-4">
         <CheckControl
           type="checkbox"
@@ -232,78 +254,14 @@ function DivisionRow({
         className="flex min-w-0 flex-1 items-start p-3 text-left transition-colors hover:bg-soft"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">{title}</span>
-          <span className="block truncate text-sm text-muted-foreground">
+          <span className="block font-medium">{title}</span>
+          <span className="block whitespace-normal text-sm text-muted-foreground">
             {meta}
           </span>
         </span>
+        <IconChevronRight className="mt-1 size-5 shrink-0 text-muted-foreground" />
       </button>
     </li>
-  );
-}
-
-/** Hàng đầu danh sách: tick chọn cả trang. */
-function SelectPageRow({
-  count,
-  allSelected,
-  onToggle,
-}: {
-  count: number;
-  allSelected: boolean;
-  onToggle: (checked: boolean) => void;
-}) {
-  return (
-    <li className="flex items-center gap-x-3 bg-muted/30 px-3 py-2">
-      <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-        <CheckControl
-          type="checkbox"
-          checked={allSelected}
-          onChange={(e) => onToggle(e.target.checked)}
-        />
-        {t`Chọn cả trang này (${count})`}
-      </label>
-    </li>
-  );
-}
-
-/** Thanh hành động khi đã chọn ≥ 1 dòng. */
-function SelectionBar({
-  count,
-  unit,
-  busy,
-  onDelete,
-  onClear,
-}: {
-  count: number;
-  unit: string;
-  busy: boolean;
-  onDelete: () => void;
-  onClear: () => void;
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2 rounded-md border bg-primary/5 px-3 py-2 text-sm">
-      <span className="mr-1 font-medium">{t`Đã chọn ${count} ${unit}`}</span>
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        disabled={busy}
-        onClick={onDelete}
-      >
-        <IconTrash className="mr-1.5 h-4 w-4" />
-        {busy ? t`Đang xoá…` : t`Xoá đã chọn`}
-      </Button>
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        disabled={busy}
-        onClick={onClear}
-      >
-        <IconX className="mr-1.5 h-4 w-4" />
-        {t`Bỏ chọn`}
-      </Button>
-    </div>
   );
 }
 
@@ -322,200 +280,6 @@ function LoadingBox() {
   );
 }
 
-// ───────────── Tỉnh / Thành ─────────────────────────────────────────
-
-function ProvincesTab({
-  search,
-  region,
-}: {
-  search: string;
-  region: VnRegion | "";
-}) {
-  const qc = useQueryClient();
-  const confirm = useConfirm();
-  const toast = useToast();
-  const provincesQ = useProvinces();
-  const countsQ = useQuery({
-    queryKey: queryKeys.vnWardCounts(),
-    queryFn: () => countWardsByProvince(),
-    staleTime: 60_000,
-  });
-  const [editing, setEditing] = useState<VnProvince | "new" | null>(null);
-
-  const refresh = () => {
-    qc.invalidateQueries({ queryKey: queryKeys.vnProvinces() });
-    qc.invalidateQueries({ queryKey: queryKeys.vnWardCounts() });
-  };
-
-  const deleteM = useMutation({
-    mutationFn: (code: string) => deleteProvince(code),
-    onSuccess: () => {
-      refresh();
-      setEditing(null);
-      toast.success(t`Đã xoá tỉnh/thành`);
-    },
-    onError: (e) =>
-      toast.error(t`Không xoá được`, {
-        description: /foreign key|violates/i.test((e as Error).message)
-          ? t`Tỉnh này còn xã/phường hoặc đang được dùng trong địa chỉ thành viên.`
-          : (e as Error).message,
-      }),
-  });
-
-  const bulkDeleteM = useMutation({
-    mutationFn: (codes: string[]) => deleteProvinces(codes),
-    onSuccess: ({ deleted, failed }) => {
-      refresh();
-      setSelected(new Set());
-      if (deleted) toast.success(t`Đã xoá ${deleted} tỉnh/thành`);
-      if (failed)
-        toast.error(t`Không xoá được ${failed} tỉnh/thành`, {
-          description: t`Tỉnh còn xã/phường hoặc đang được dùng trong địa chỉ thành viên.`,
-        });
-    },
-    onError: (e) =>
-      toast.error(t`Không xoá được`, { description: (e as Error).message }),
-  });
-
-  const all = provincesQ.data ?? [];
-  const term = unaccent(search.trim()).toLowerCase();
-  const filtered = all.filter(
-    (p) =>
-      (!region || p.region === region) &&
-      (!term || unaccent(p.name).toLowerCase().includes(term)),
-  );
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(PROVINCE_PAGE_SIZE_DEFAULT);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  // Đổi tìm kiếm/bộ lọc/số dòng làm tổng giảm → kẹp lại cho khỏi đứng ở trang không còn.
-  const safePage = Math.min(page, totalPages);
-  const rows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
-  useEffect(() => setPage(1), [search, region, pageSize]);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  useEffect(() => setSelected(new Set()), [safePage, search, region, pageSize]);
-  return (
-    <section className="space-y-3">
-      <Fab onClick={() => setEditing("new")} label={t`Thêm tỉnh/thành`} />
-
-      {provincesQ.error && (
-        <Alert variant="destructive">
-          <AlertDescription>
-            {(provincesQ.error as Error).message}
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {selected.size > 0 && (
-        <SelectionBar
-          count={selected.size}
-          unit={t`tỉnh/thành`}
-          busy={bulkDeleteM.isPending}
-          onClear={() => setSelected(new Set())}
-          onDelete={async () => {
-            const ok = await confirm({
-              title: t`Bạn có chắc muốn xoá ${selected.size} tỉnh/thành đã chọn?`,
-              description: t`Chỉ xoá được tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ. Tỉnh bị chặn sẽ được giữ lại.`,
-              confirmLabel: t`Xoá`,
-              destructive: true,
-            });
-            if (ok) bulkDeleteM.mutate([...selected]);
-          }}
-        />
-      )}
-
-      {provincesQ.isLoading ? (
-        <LoadingBox />
-      ) : filtered.length === 0 ? (
-        all.length > 0 ? (
-          <EmptyState
-            icon={<IconSearch className="h-10 w-10" />}
-            title={t`Không có tỉnh/thành nào khớp`}
-            description={t`Thử bỏ bớt bộ lọc hoặc từ khoá.`}
-          />
-        ) : (
-          <EmptyState
-            icon={<IconMapPin className="h-10 w-10" />}
-            title={t`Chưa có tỉnh/thành nào`}
-            description={t`Bấm nút "+" để thêm tỉnh/thành.`}
-          />
-        )
-      ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-          <SelectPageRow
-            count={rows.length}
-            allSelected={
-              rows.length > 0 && rows.every((r) => selected.has(r.code))
-            }
-            onToggle={(checked) =>
-              setSelected((prev) => {
-                const next = new Set(prev);
-                for (const r of rows) {
-                  if (checked) next.add(r.code);
-                  else next.delete(r.code);
-                }
-                return next;
-              })
-            }
-          />
-          {rows.map((p) => (
-            <DivisionRow
-              key={p.code}
-              title={p.name}
-              meta={t`Mã ${p.code} · ${VN_REGION_LABEL[p.region]} · ${countsQ.data?.[p.code] ?? 0} xã/phường`}
-              selected={selected.has(p.code)}
-              onToggleSelect={() =>
-                setSelected((prev) => toggleInSet(prev, p.code))
-              }
-              onClick={() => setEditing(p)}
-            />
-          ))}
-        </ul>
-      )}
-
-      <Pagination
-        page={safePage}
-        totalPages={totalPages}
-        total={filtered.length}
-        pageSize={pageSize}
-        unit={t`tỉnh/thành`}
-        onPageChange={setPage}
-        pageSizeOptions={PAGE_SIZE_OPTIONS}
-        onPageSizeChange={setPageSize}
-      />
-
-      <SidePanel
-        open={editing !== null}
-        title={editing === "new" ? t`Thêm tỉnh/thành` : t`Sửa tỉnh/thành`}
-        onClose={() => setEditing(null)}
-      >
-        {editing && (
-          <ProvinceForm
-            row={editing === "new" ? null : editing}
-            onCancel={() => setEditing(null)}
-            onDelete={
-              editing === "new"
-                ? undefined
-                : async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá "${editing.name}"?`,
-                      description: t`Chỉ xoá được khi tỉnh không còn xã/phường và chưa ai dùng làm địa chỉ.`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) deleteM.mutate(editing.code);
-                  }
-            }
-            onSaved={() => {
-              refresh();
-              setEditing(null);
-            }}
-          />
-        )}
-      </SidePanel>
-    </section>
-  );
-}
-
 function ProvinceForm({
   row,
   onSaved,
@@ -531,6 +295,7 @@ function ProvinceForm({
   const [code, setCode] = useState(row?.code ?? "");
   const [name, setName] = useState(row?.name ?? "");
   const [region, setRegion] = useState<VnRegion>(row?.region ?? "bac");
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const saveM = useMutation({
     mutationFn: () => saveProvince({ code, name, region }, !row),
@@ -584,219 +349,10 @@ function ProvinceForm({
           ))}
         </SelectRow>
       </FormSection>
-      <AdminDrawerActions onCancel={onCancel} onDelete={onDelete} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim()} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
+      <AdminDrawerActions onCancel={onCancel} hideCancel={!!row} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim()} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
+        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-soft" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim()}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
       </AdminDrawerActions>
     </form>
-  );
-}
-
-// ───────────── Xã / Phường ──────────────────────────────────────────
-
-function WardsTab({
-  search: searchInput,
-  provinceCode,
-  kind,
-}: {
-  search: string;
-  provinceCode: string;
-  kind: VnWardKind | "";
-}) {
-  const qc = useQueryClient();
-  const confirm = useConfirm();
-  const toast = useToast();
-  const provincesQ = useProvinces();
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(WARD_PAGE_SIZE_DEFAULT);
-  const [editing, setEditing] = useState<VnWard | "new" | null>(null);
-
-  // Gõ xong mới truy vấn — danh mục có ~3.300 dòng.
-  useEffect(() => {
-    const t = window.setTimeout(() => {
-      setSearch(searchInput);
-      setPage(0);
-    }, 300);
-    return () => window.clearTimeout(t);
-  }, [searchInput]);
-
-  // Đổi bộ lọc thì về trang đầu.
-  useEffect(() => setPage(0), [provinceCode, kind, pageSize]);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  useEffect(
-    () => setSelected(new Set()),
-    [page, search, provinceCode, kind, pageSize],
-  );
-
-  const params = {
-    provinceCode: provinceCode || null,
-    kind: kind || null,
-    search,
-    page,
-    pageSize,
-  };
-  const wardsQ = useQuery({
-    queryKey: queryKeys.vnWards(params),
-    queryFn: () => listWards(params),
-    placeholderData: (prev) => prev,
-  });
-
-  const refresh = () => {
-    qc.invalidateQueries({ queryKey: ["vn-wards"] });
-    qc.invalidateQueries({ queryKey: queryKeys.vnWardCounts() });
-  };
-
-  const deleteM = useMutation({
-    mutationFn: (code: string) => deleteWard(code),
-    onSuccess: () => {
-      refresh();
-      setEditing(null);
-      toast.success(t`Đã xoá xã/phường`);
-    },
-    onError: (e) =>
-      toast.error(t`Không xoá được`, {
-        description: /foreign key|violates/i.test((e as Error).message)
-          ? t`Đơn vị này đang được dùng trong địa chỉ thành viên.`
-          : (e as Error).message,
-      }),
-  });
-
-  const bulkDeleteM = useMutation({
-    mutationFn: (codes: string[]) => deleteWards(codes),
-    onSuccess: ({ deleted, failed }) => {
-      refresh();
-      setSelected(new Set());
-      if (deleted) toast.success(t`Đã xoá ${deleted} xã/phường`);
-      if (failed)
-        toast.error(t`Không xoá được ${failed} xã/phường`, {
-          description: t`Đơn vị đang được dùng trong địa chỉ thành viên.`,
-        });
-    },
-    onError: (e) =>
-      toast.error(t`Không xoá được`, { description: (e as Error).message }),
-  });
-
-  const provinces = provincesQ.data ?? [];
-  const provinceName = (code: string) =>
-    provinces.find((p) => p.code === code)?.name ?? code;
-  const rows = wardsQ.data?.rows ?? [];
-  const total = wardsQ.data?.total ?? 0;
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
-
-  return (
-    <section className="space-y-3">
-      {provinces.length > 0 && (
-        <Fab onClick={() => setEditing("new")} label={t`Thêm xã/phường`} />
-      )}
-
-      {wardsQ.error && (
-        <Alert variant="destructive">
-          <AlertDescription>{(wardsQ.error as Error).message}</AlertDescription>
-        </Alert>
-      )}
-
-      {selected.size > 0 && (
-        <SelectionBar
-          count={selected.size}
-          unit={t`xã/phường`}
-          busy={bulkDeleteM.isPending}
-          onClear={() => setSelected(new Set())}
-          onDelete={async () => {
-            const ok = await confirm({
-              title: t`Bạn có chắc muốn xoá ${selected.size} xã/phường đã chọn?`,
-              description: t`Hành động này không thể hoàn tác. Đơn vị đang được dùng làm địa chỉ sẽ được giữ lại.`,
-              confirmLabel: t`Xoá`,
-              destructive: true,
-            });
-            if (ok) bulkDeleteM.mutate([...selected]);
-          }}
-        />
-      )}
-
-      {!wardsQ.data ? (
-        <LoadingBox />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          icon={<IconSearch className="h-10 w-10" />}
-          title={t`Không có xã/phường nào khớp`}
-          description={t`Thử bỏ bớt bộ lọc hoặc từ khoá.`}
-        />
-      ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-          <SelectPageRow
-            count={rows.length}
-            allSelected={
-              rows.length > 0 && rows.every((r) => selected.has(r.code))
-            }
-            onToggle={(checked) =>
-              setSelected((prev) => {
-                const next = new Set(prev);
-                for (const r of rows) {
-                  if (checked) next.add(r.code);
-                  else next.delete(r.code);
-                }
-                return next;
-              })
-            }
-          />
-          {rows.map((w) => (
-            <DivisionRow
-              key={w.code}
-              title={`${VN_WARD_KIND_LABEL[w.kind]} ${w.name}`}
-              meta={t`Mã ${w.code} · ${provinceName(w.province_code)}`}
-              selected={selected.has(w.code)}
-              onToggleSelect={() =>
-                setSelected((prev) => toggleInSet(prev, w.code))
-              }
-              onClick={() => setEditing(w)}
-            />
-          ))}
-        </ul>
-      )}
-
-      <Pagination
-        page={page + 1}
-        totalPages={pageCount}
-        total={total}
-        pageSize={pageSize}
-        unit={t`xã/phường`}
-        isFetching={wardsQ.isFetching}
-        onPageChange={(p) => setPage(p - 1)}
-        pageSizeOptions={PAGE_SIZE_OPTIONS}
-        onPageSizeChange={setPageSize}
-      />
-
-      <SidePanel
-        open={editing !== null}
-        title={editing === "new" ? t`Thêm xã/phường` : t`Sửa xã/phường`}
-        onClose={() => setEditing(null)}
-      >
-        {editing && (
-          <WardForm
-            row={editing === "new" ? null : editing}
-            onCancel={() => setEditing(null)}
-            onDelete={
-              editing === "new"
-                ? undefined
-                : async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá "${editing.name}"?`,
-                      description: t`Hành động này không thể hoàn tác.`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) deleteM.mutate(editing.code);
-                  }
-            }
-            provinces={provinces}
-            defaultProvince={provinceCode}
-            onSaved={() => {
-              refresh();
-              setEditing(null);
-            }}
-          />
-        )}
-      </SidePanel>
-    </section>
   );
 }
 
@@ -822,6 +378,7 @@ function WardForm({
     row?.province_code ?? (defaultProvince || provinces[0]?.code || ""),
   );
   const [kind, setKind] = useState<VnWardKind>(row?.kind ?? "xa");
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const saveM = useMutation({
     mutationFn: () =>
@@ -887,7 +444,9 @@ function WardForm({
           onChange={(e) => setName(e.target.value)}
         />
       </FormSection>
-      <AdminDrawerActions onCancel={onCancel} onDelete={onDelete} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim() && !!provinceCode} saveLabel={row ? t`Cập nhật` : t`Thêm`} />
+      <AdminDrawerActions onCancel={onCancel} hideCancel={!!row} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim() && !!provinceCode} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
+        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-soft" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim() || !provinceCode}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
+      </AdminDrawerActions>
     </form>
   );
 }

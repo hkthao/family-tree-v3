@@ -60,24 +60,30 @@ export interface ListWardsParams {
   /** Trang tính từ 0. */
   page: number;
   pageSize?: number;
+  /** Offset and limit override page pagination for combined lists. */
+  offset?: number;
+  limit?: number;
+  provinceCodes?: string[];
 }
 
 export async function listWards(
   params: ListWardsParams,
   client: Client = defaultClient,
 ): Promise<{ rows: VnWard[]; total: number }> {
-  const size = params.pageSize ?? WARD_PAGE_SIZE;
+  const size = params.limit ?? params.pageSize ?? WARD_PAGE_SIZE;
+  const offset = params.offset ?? params.page * size;
   let q = client
     .from("vn_wards")
     .select("code, province_code, name, kind", { count: "exact" })
     .order("name_unaccent")
-    .range(params.page * size, (params.page + 1) * size - 1);
+    .range(offset, offset + size - 1);
   if (params.provinceCode) q = q.eq("province_code", params.provinceCode);
+  if (params.provinceCodes) q = q.in("province_code", params.provinceCodes);
   if (params.kind) q = q.eq("kind", params.kind);
   const term = unaccent((params.search ?? "").trim()).toLowerCase();
   // Bỏ ký tự có nghĩa trong cú pháp `ilike` / `or` của PostgREST.
   const safe = term.replace(/[%_,()\\]/g, " ").trim();
-  if (safe) q = q.ilike("name_unaccent", `%${safe}%`);
+  if (safe) q = q.or(`name_unaccent.ilike.%${safe}%,code.ilike.%${safe}%`);
   const { data, error, count } = await q;
   if (error) throw new Error(error.message);
   return { rows: (data ?? []) as VnWard[], total: count ?? 0 };

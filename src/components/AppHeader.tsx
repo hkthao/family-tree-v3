@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { HeaderActions } from "@/components/HeaderActions";
 import { IconMenu } from "@/components/icons";
 import { AppDrawer } from "@/components/AppDrawer";
+import { GlobalTabBar } from "@/components/GlobalTabBar";
 import { PAGE_GUIDE_FRAME } from "@/components/pageGuideLayout";
 import { AppLogo } from "@/components/AppLogo";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
@@ -107,6 +108,7 @@ export function AppHeader({
         </div>
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <GlobalTabBar />
     </>
   );
 }

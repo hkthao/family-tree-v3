@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Link, Page, StyleSheet, Text, View, Svg, Line, Circle, Path } from "@react-pdf/renderer";
 
 import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import type { ClanBookData, ClanBookTexts } from "@/lib/queries/clan-book";
@@ -26,19 +26,19 @@ function S() {
 function makeStyles() {
   return StyleSheet.create({
     h1: {
-      fontSize: 22,
-      fontWeight: 600,
+      fontSize: 24,
+      fontWeight: 700,
       lineHeight: 1.2,
       color: COLORS.primary,
       marginBottom: 2,
     },
     underline: {
-      height: 1.5,
-      backgroundColor: COLORS.accent,
-      marginBottom: 14,
+      height: 1,
+      backgroundColor: COLORS.primary,
+      marginBottom: 12,
     },
     intro: { color: COLORS.muted, marginBottom: 12, fontSize: 11 },
-    para: { fontSize: 12, lineHeight: 1.55, marginBottom: 7, textAlign: "justify" },
+    para: { fontSize: 12, lineHeight: 1.55, marginBottom: 7, textAlign: "justify", textIndent: 18 },
     sub: {
       fontSize: 14,
       fontWeight: 600,
@@ -188,17 +188,12 @@ function makeStyles() {
     },
     th: { fontSize: 10.5, fontWeight: 700, color: COLORS.primary },
     td: { fontSize: 11, color: COLORS.ink },
-    tocRow: { flexDirection: "row", alignItems: "flex-end", marginBottom: 9, fontSize: 14 },
-    tocLeader: {
-      flex: 1,
-      marginHorizontal: 6,
-      marginBottom: 3,
-      borderBottomWidth: 1,
-      borderBottomStyle: "dotted",
-      borderBottomColor: COLORS.muted,
-    },
-    tocPage: { width: 28, textAlign: "right", fontWeight: 700 },
-    tocNum: { width: 40, fontWeight: 700, color: COLORS.primary },
+    tocGroup: { fontSize: 10.5, fontWeight: 600, color: COLORS.accent, marginTop: 6, marginBottom: 4, marginLeft: 10, letterSpacing: 0.8 },
+    tocCard: { backgroundColor: "#FFFDFA", borderWidth: 0.5, borderColor: "#D6D0C5", borderRadius: 10 },
+    tocRowLine: { borderTopWidth: 0.5, borderTopColor: "#E4DFD6" },
+    tocRow: { flexDirection: "row", alignItems: "center", marginLeft: 54, paddingVertical: 3.5, paddingRight: 12, fontSize: 12.5 },
+    tocPage: { fontSize: 12, fontWeight: 700 },
+    tocNum: { position: "absolute", left: -44, width: 40, fontSize: 12, fontWeight: 700, color: COLORS.primary },
   });
 }
 
@@ -288,6 +283,7 @@ function TextPage({
   intro,
   text,
   children,
+  ornament,
 }: {
   title: string;
   /** Mốc để mục lục bấm nhảy tới. */
@@ -295,6 +291,8 @@ function TextPage({
   intro?: string;
   text?: string | null;
   children?: React.ReactNode;
+  /** Hoa văn ngăn dưới tiêu đề (Lời nói đầu). */
+  ornament?: boolean;
 }) {
   const s = S();
   return (
@@ -303,10 +301,11 @@ function TextPage({
       <PageNumber />
       {/* Khối co theo chữ để gạch dưới dài đúng bằng tiêu đề. */}
       <View style={{ alignSelf: "flex-start" }}>
-        {id ? <SectionTitle id={id} style={[s.h1]}>{title}</SectionTitle> : <Text style={[s.h1, serifStyle()]}>{title}</Text>}
+        {id ? <SectionTitle id={id} style={[s.h1, serifStyle()]}>{title}</SectionTitle> : <Text style={[s.h1, serifStyle()]}>{title}</Text>}
         <View style={s.underline} />
       </View>
       {intro ? <Text style={s.intro}>{intro}</Text> : null}
+      {ornament ? <View style={{ alignItems: "center", marginBottom: 14 }}><Ornament /></View> : null}
       {text
         ? parseBookBlocks(text).map((b, i) => {
             if (b.kind === "h") {
@@ -318,7 +317,7 @@ function TextPage({
             }
             if (b.kind === "li") {
               return (
-                <Text key={i} style={[s.para, { paddingLeft: 14 }]}>
+                <Text key={i} style={[s.para, { paddingLeft: 14, textIndent: 0 }]}>
                   <Text style={{ color: COLORS.primary }}>{"•  "}</Text>
                   <InlineRuns text={b.text} />
                 </Text>
@@ -328,7 +327,7 @@ function TextPage({
               return (
                 <Text
                   key={i}
-                  style={[s.para, { paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: COLORS.accent, color: COLORS.muted }]}
+                  style={[s.para, { paddingLeft: 10, textIndent: 0, borderLeftWidth: 2, borderLeftColor: COLORS.accent, color: COLORS.muted }]}
                 >
                   <InlineRuns text={b.text} />
                 </Text>
@@ -394,26 +393,47 @@ export function TocPage({
         <Text style={[s.h1, serifStyle()]}>Mục lục</Text>
         <View style={s.underline} />
       </View>
-      {items.map((it, i) => {
-        const n = it.id ? pages?.[it.id] : undefined;
-        const row = (
-          <View style={s.tocRow}>
-            <Text style={s.tocNum}>{toRoman(i + 1)}.</Text>
-            <Text style={serifStyle()}>{it.title}</Text>
-            <View style={s.tocLeader} />
-            <Text style={[s.tocPage, serifStyle()]}>{n ?? ""}</Text>
+      {tocGroups(items).map((g) => (
+        <View key={g.label} wrap={false}>
+          <Text style={s.tocGroup}>{g.label}</Text>
+          <View style={s.tocCard}>
+            {g.items.map(({ it, no }, i) => {
+              const row = (
+                <View style={[s.tocRow, i > 0 ? s.tocRowLine : {}]}>
+                  <Text style={s.tocNum}>{toRoman(no)}</Text>
+                  <Text style={{ flex: 1 }}>{it.title}</Text>
+                  <Text style={s.tocPage}>{(it.id ? pages?.[it.id] : undefined) ?? ""}</Text>
+                </View>
+              );
+              return it.id ? (
+                <Link key={it.title} src={`#${it.id}`} style={{ textDecoration: "none", color: COLORS.ink }}>{row}</Link>
+              ) : (
+                <View key={it.title}>{row}</View>
+              );
+            })}
           </View>
-        );
-        return it.id ? (
-          <Link key={i} src={`#${it.id}`} style={{ textDecoration: "none", color: COLORS.ink }}>
-            {row}
-          </Link>
-        ) : (
-          <View key={i}>{row}</View>
-        );
-      })}
+        </View>
+      ))}
     </Page>
   );
+}
+
+const TOC_GROUPS: { label: string; titles: string[] }[] = [
+  { label: "MỞ ĐẦU", titles: ["Lời nói đầu", "Phàm lệ", "Giới thiệu dòng họ", "Phả ký"] },
+  { label: "TỔNG QUAN", titles: ["Số liệu dòng họ", "Bản đồ dòng họ", "Sơ đồ cây gia phả"] },
+  { label: "CON NGƯỜI VÀ QUAN HỆ", titles: ["Phả hệ", "Danh bạ chi tiết", "Dâu / rể kết hôn vào họ", "Quan hệ cưới gả", "Thân quyến bên dâu / rể", "Ngoại phả"] },
+];
+const TOC_LAST_GROUP = "TƯỞNG NIỆM VÀ PHỤ LỤC";
+
+/** Chia mục lục thành các thẻ theo khối, giữ nguyên thứ tự và số La Mã của từng mục. */
+function tocGroups(items: TocEntry[]) {
+  const out: { label: string; items: { it: TocEntry; no: number }[] }[] = [];
+  items.forEach((it, i) => {
+    const label = TOC_GROUPS.find((g) => g.titles.includes(it.title))?.label ?? TOC_LAST_GROUP;
+    if (out[out.length - 1]?.label !== label) out.push({ label, items: [] });
+    out[out.length - 1].items.push({ it, no: i + 1 });
+  });
+  return out;
 }
 
 function toRoman(n: number): string {
@@ -433,7 +453,7 @@ const INTRO_ROWS: { key: keyof ClanBookTexts; label: string }[] = [
 ];
 
 export function hasClanIntro(t: ClanBookTexts | null | undefined): boolean {
-  return !!t && INTRO_ROWS.some((r) => !!t[r.key]);
+    return !!t && INTRO_ROWS.some((r) => !!t[r.key]?.trim());
 }
 
 // ─── Bảng dùng chung ───────────────────────────────────────────────
@@ -464,13 +484,13 @@ export function DataTable({
   flow?: boolean;
 }) {
   const s = S();
-  const edge = COLORS.primary;
+  const edge = "#D6D0C5";
   const cellStyle = (c: Col, ci: number) =>
     [
       c.width ? { width: c.width } : { flex: 1 },
       {
-        paddingVertical: 4,
-        paddingHorizontal: 6,
+        paddingVertical: 5,
+        paddingHorizontal: 10,
         textAlign: c.align ?? "left",
       },
       ci > 0 ? { borderLeftWidth: 0.6, borderLeftColor: edge } : {},
@@ -485,11 +505,11 @@ export function DataTable({
           fixed
           style={[
             { flexDirection: "row", borderWidth: 0.6, borderColor: edge, borderTopLeftRadius: 5, borderTopRightRadius: 5 },
-            { backgroundColor: COLORS.divider },
+          { backgroundColor: "#F1E6E1" },
           ]}
         >
           {cols.map((c, ci) => (
-            <Text key={ci} style={[s.th, ...cellStyle(c, ci)]}>
+            <Text key={ci} style={[s.th, { fontSize: 10, color: COLORS.primary }, ...cellStyle(c, ci)]}>
               {c.label}
             </Text>
           ))}
@@ -517,11 +537,11 @@ export function DataTable({
   return (
     <View
       wrap={false}
-      style={{ borderWidth: 0.6, borderColor: edge, borderRadius: 5, overflow: "hidden", marginBottom: 8 }}
+      style={{ borderWidth: 0.5, borderColor: edge, borderRadius: 8, overflow: "hidden", marginBottom: 8, backgroundColor: "#FFFDFA" }}
     >
       <View style={{ flexDirection: "row", borderBottomWidth: 0.6, borderBottomColor: edge }}>
         {cols.map((c, ci) => (
-          <Text key={ci} style={[s.th, ...cellStyle(c, ci), { backgroundColor: COLORS.divider }]}>
+          <Text key={ci} style={[s.th, { fontSize: 10, color: COLORS.primary }, ...cellStyle(c, ci), { backgroundColor: "#F1E6E1" }]}>
             {c.label}
           </Text>
         ))}
@@ -596,7 +616,7 @@ export function ClanIntroPage({
       <Text style={s.intro}>{clanName}</Text>
       <DataTable
         cols={[{ label: "Mục", width: 160 }, { label: "Nội dung" }]}
-        rows={INTRO_ROWS.filter((r) => texts[r.key]).map((r) => [r.label, texts[r.key] as string])}
+        rows={INTRO_ROWS.filter((r) => !!texts[r.key]?.trim()).map((r) => [r.label, texts[r.key]!.trim()])}
       />
     </Page>
   );
@@ -604,8 +624,40 @@ export function ClanIntroPage({
 
 // ─── Lời nói đầu ───────────────────────────────────────────────────
 
-export function PrefacePage({ text }: { text: string }) {
-  return <TextPage title="Lời nói đầu" id="sec-preface" text={text} />;
+export function PrefacePage({ text, compilers, place }: { text: string; compilers?: string | null; place?: string | null }) {
+  const now = new Date();
+  const date = `ngày ${now.getDate()} tháng ${now.getMonth() + 1} năm ${now.getFullYear()}`;
+  return (
+    <TextPage title="Lời nói đầu" id="sec-preface" text={text} ornament>
+      <View style={{ alignItems: "center", marginTop: 14 }} wrap={false}>
+        <Ornament />
+        <Text style={{ fontSize: 13, lineHeight: 1.9, fontWeight: 600, color: COLORS.primary, textAlign: "center", marginVertical: 8 }}>
+          {"Uống nước nhớ nguồn\nĂn quả nhớ kẻ trồng cây"}
+        </Text>
+        <Ornament />
+      </View>
+      {compilers?.trim() ? (
+        <View style={{ marginTop: 14, alignSelf: "flex-end", alignItems: "center", minWidth: 200 }} wrap={false}>
+          <Text style={{ fontSize: 11.5, color: COLORS.muted }}>{place?.trim() ? `${place.trim()}, ${date}` : date.replace("ngày", "Ngày")}</Text>
+          <Text style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1.4, marginTop: 4 }}>BAN BIÊN SOẠN</Text>
+          <Text style={{ fontSize: 12, fontWeight: 700, marginTop: 46 }}>{compilers.trim()}</Text>
+        </View>
+      ) : null}
+    </TextPage>
+  );
+}
+
+/** Hoa văn ngăn: hai gạch mảnh hai bên một hình thoi. */
+function Ornament() {
+  return (
+    <Svg width={130} height={8} viewBox="0 0 130 8">
+      <Line x1={0} y1={4} x2={50} y2={4} stroke={COLORS.accent} strokeWidth={0.7} />
+      <Circle cx={55} cy={4} r={1.3} fill={COLORS.primary} />
+      <Path d="M 65 0 L 69 4 L 65 8 L 61 4 Z" fill={COLORS.accent} />
+      <Circle cx={75} cy={4} r={1.3} fill={COLORS.primary} />
+      <Line x1={80} y1={4} x2={130} y2={4} stroke={COLORS.accent} strokeWidth={0.7} />
+    </Svg>
+  );
 }
 
 // ─── Phả ký (văn bản + số liệu tự tính) ────────────────────────────

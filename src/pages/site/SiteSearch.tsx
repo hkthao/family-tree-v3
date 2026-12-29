@@ -143,7 +143,7 @@ export function SiteSearch({ pageLabel }: { pageLabel: (p: SitePageKey) => strin
                 aria-expanded={searching && rows.length > 0}
                 aria-controls="site-search-list"
                 aria-label={t`Từ khoá tìm kiếm`}
-                placeholder={t`Tìm người, bài viết, di sản, mộ phần…`}
+                placeholder={t`Tìm người, bài viết…`}
                 autoComplete="off"
                 value={q}
                 onChange={(e) => {

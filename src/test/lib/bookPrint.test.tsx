@@ -106,7 +106,7 @@ describe("cả cuốn sổ", () => {
       restingPlaces: [
         { id: "r", name: "Mộ cụ Phúc", location_name: "Gò Vàng", location_detail: "Gò Vàng", address: "Định Công", kind: "grave", status: "existing", occupant_names: ["Nguyễn Văn Phúc"] },
       ],
-      texts: { preface: "Lời mở đầu.", phu_khao: "Ghi chú địa danh.", place_line: "Làng Đông" },
+      texts: { preface: "Cây có gốc mới nở cành xanh ngọn, nước có nguồn mới bể rộng sông sâu. Con người ta sinh ra ai cũng có tổ có tông.\n\nCuốn gia phả này ghi lại tên tuổi, quan hệ và công đức của các đời.", compilers: "Nguyễn Văn Hai", phu_khao: "Ghi chú địa danh.", place_line: "Làng Đông" },
     };
     const clan = { id: "c", name: process.env.BOOK_NAME || "Họ Nguyễn", description: "Mô tả dòng họ. ".repeat(80), generation_offset: 0, display_living_full_dob: false, display_death_details: true };
     const buf = await renderToBuffer(

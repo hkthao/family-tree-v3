@@ -54,7 +54,7 @@ export default function SiteGraves() {
     <div className="container max-w-6xl py-8 md:py-10">
       <SiteCrumbs items={[{ label: t`Mộ phần & tro cốt` }]} />
       <SitePageHead title={t`Mộ phần & tro cốt`} intro={t`Nơi an nghỉ của các bậc tiền nhân trong dòng họ, để con cháu biết đường về thăm viếng.`} />
-      <SiteSearchInput value={list.search} onSearch={list.setSearch} label={t`Tìm nơi an nghỉ`} placeholder={t`Tìm theo tên người, tên mộ hoặc nơi an nghỉ…`} />
+      <SiteSearchInput value={list.search} onSearch={list.setSearch} label={t`Tìm nơi an nghỉ`} placeholder={t`Tìm tên người, tên mộ, nơi`} />
       <FilterChips
         label={t`Lọc theo loại`}
         value={list.filter}

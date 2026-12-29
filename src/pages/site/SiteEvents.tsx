@@ -69,7 +69,7 @@ export default function SiteEvents() {
         title={t`Sự kiện & giỗ`}
         intro={t`Ngày giỗ và các dịp chung của dòng họ, tính theo âm lịch.`}
       />
-      <SiteSearchInput value={search} onSearch={setSearch} label={t`Tìm sự kiện và ngày giỗ`} placeholder={t`Tìm theo tên người được giỗ hoặc tên sự kiện…`} />
+      <SiteSearchInput value={search} onSearch={setSearch} label={t`Tìm sự kiện và ngày giỗ`} placeholder={t`Tìm người được giỗ, sự kiện`} />
       <div className="mb-5 flex gap-2">
         <Button
           size="sm"
