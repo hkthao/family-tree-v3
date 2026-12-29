@@ -22,7 +22,7 @@ export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
   );
 }
 
-export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start text-[15px] leading-[1.4] hover:bg-soft`;
+export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start !py-[15px] text-[15px] leading-[1.4] hover:bg-soft`;
 
 export function SideColumnRowContent({ icon, children, subtitle, subtitleId, expanded }: {
   icon: ReactNode;
@@ -34,12 +34,12 @@ export function SideColumnRowContent({ icon, children, subtitle, subtitleId, exp
   const Chevron = expanded ? IconChevronDown : IconChevronRight;
   return (
     <>
-      <span aria-hidden="true" className="mt-0.5 shrink-0 text-primary [&>svg]:size-5">{icon}</span>
+      <span aria-hidden="true" className="mt-px shrink-0 text-primary [&>svg]:block [&>svg]:size-5">{icon}</span>
       <span className="grid min-w-0 flex-1">
         {children}
         {subtitle && <span id={subtitleId} data-section-subtitle className="text-[13px] text-muted-foreground">{subtitle}</span>}
       </span>
-      <Chevron aria-hidden="true" className="size-[18px] shrink-0 self-center text-muted-foreground" />
+      <Chevron aria-hidden="true" className="mt-px size-[18px] shrink-0 text-muted-foreground" />
     </>
   );
 }
