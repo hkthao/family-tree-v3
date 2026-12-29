@@ -272,9 +272,9 @@ export default function TetCardList() {
             aria-label={t`Sắp xếp`}
             className="w-full"
           >
-            <option value="new">{t`Sắp: Mới nhất`}</option>
-            <option value="old">{t`Sắp: Cũ nhất`}</option>
-            <option value="views">{t`Sắp: Nhiều lượt mở`}</option>
+            <option value="new">{t`Mới nhất`}</option>
+            <option value="old">{t`Cũ nhất`}</option>
+            <option value="views">{t`Nhiều lượt mở`}</option>
           </Select>
         
       

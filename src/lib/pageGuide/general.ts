@@ -182,7 +182,7 @@ export const generalGuides = {
         tasks: () => [
           task(
             t`Tìm và mở một tập`,
-            t`Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung.`,
+            t`Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Cũ nhất” rồi đóng khung.`,
             t`Bấm vào hình hoặc tên tập trong danh sách để mở khung phát. Nếu không phát được, bấm “Video không phát được? Xem trên Facebook” bên dưới khung.`,
           ),
           task(

@@ -7453,6 +7453,11 @@ msgstr "Cụ"
 msgid "Cụ ngoại"
 msgstr "Cụ ngoại"
 
+#: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
+msgid "Cũ nhất"
+msgstr "Cũ nhất"
+
 #: src/lib/ladder/ladder.ts
 msgid "Cụ nội"
 msgstr "Cụ nội"
@@ -10811,6 +10816,10 @@ msgstr "Đổi"
 msgid "đời"
 msgstr "đời"
 
+#: src/pages/clan/People.tsx
+msgid "Đời"
+msgstr "Đời"
+
 #. placeholder {0}: g - clan.generation_offset
 #. placeholder {0}: g.gen
 #. placeholder {0}: gen - (data?.generation_offset ?? 0)
@@ -12760,8 +12769,8 @@ msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Kết
 msgstr "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Kết quả sẽ đổi theo tiêu đề và nội dung khớp với chữ bạn gõ."
 
 #: src/lib/pageGuide/general.ts
-msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung."
-msgstr "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung."
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Cũ nhất” rồi đóng khung."
+msgstr "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Cũ nhất” rồi đóng khung."
 
 #: src/pages/Account.tsx
 msgid "Gõ XOA để xác nhận"
@@ -18143,6 +18152,11 @@ msgstr "Mỗi nhánh bắt đầu từ một người chưa rõ cha mẹ. Tìm t
 msgid "Mọi nhánh trong cây đều bắt đầu từ đây"
 msgstr "Mọi nhánh trong cây đều bắt đầu từ đây"
 
+#: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
+msgid "Mới nhất"
+msgstr "Mới nhất"
+
 #: src/pages/MyFeedback.tsx
 msgid "Mọi phản hồi đều giúp app tốt hơn. Viết ngắn cũng được."
 msgstr "Mọi phản hồi đều giúp app tốt hơn. Viết ngắn cũng được."
@@ -18592,6 +18606,7 @@ msgstr "năm sinh"
 #: src/components/QuickDateFixSheet.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/PersonFormFields.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RelationsLookup.tsx
 msgid "Năm sinh"
@@ -20030,6 +20045,10 @@ msgstr "Nhĩ tôn"
 msgid "Nhiếp chính"
 msgstr "Nhiếp chính"
 
+#: src/pages/clan/TetCardList.tsx
+msgid "Nhiều lượt mở"
+msgstr "Nhiều lượt mở"
+
 #: src/pages/clan/TimelineList.tsx
 msgid "Nhiều mốc nhất"
 msgstr "Nhiều mốc nhất"
@@ -21384,32 +21403,6 @@ msgstr "Sắp xếp danh sách"
 msgid "Sắp xếp dòng thời gian"
 msgstr "Sắp xếp dòng thời gian"
 
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/Podcast.tsx
-msgid "Sắp: Cũ nhất"
-msgstr "Sắp: Cũ nhất"
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Đời"
-msgstr "Sắp: Đời"
-
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/Podcast.tsx
-msgid "Sắp: Mới nhất"
-msgstr "Sắp: Mới nhất"
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Năm sinh"
-msgstr "Sắp: Năm sinh"
-
-#: src/pages/clan/TetCardList.tsx
-msgid "Sắp: Nhiều lượt mở"
-msgstr "Sắp: Nhiều lượt mở"
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Tên"
-msgstr "Sắp: Tên"
-
 #: src/components/mosaic/MosaicBoard.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Sau"
@@ -22674,6 +22667,7 @@ msgstr "Tem phiếu, sổ gạo"
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/ContributionDetail.tsx
+#: src/pages/clan/People.tsx
 msgid "Tên"
 msgstr "Tên"
 

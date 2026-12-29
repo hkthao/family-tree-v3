@@ -95,8 +95,8 @@ export default function Podcast() {
           onChange={(e) => patch({ sx: e.target.value || null, trang: null })}
           className="w-full"
         >
-          <option value="">{t`Sắp: Mới nhất`}</option>
-          <option value="cu">{t`Sắp: Cũ nhất`}</option>
+          <option value="">{t`Mới nhất`}</option>
+          <option value="cu">{t`Cũ nhất`}</option>
         </Select>
       
           </FilterGroup>

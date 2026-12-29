@@ -1,11 +1,12 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MutableRefObject } from "react";
+import { PageHeader } from "@/components/PageHeader";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { AppHeader } from "@/components/AppHeader";
 import { useToast } from "@/components/Toast";
-import { IconCheck, IconX } from "@/components/icons";
+import { IconPlus, IconCheck, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
@@ -194,9 +195,14 @@ export default function NewClan() {
   const navigate = useNavigate();
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader title={t`Tạo dòng họ`} />
-      <main className="new-clan-page app-frame container max-w-4xl px-4 pb-4 pt-2" aria-label={t`Tạo dòng họ mới`}>
-        <p className="sr-only">{t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}</p>
+      <AppHeader />
+      <main className="new-clan-page app-frame container max-w-4xl space-y-3 px-4 pb-4 pt-2" aria-label={t`Tạo dòng họ mới`}>
+        {/* Cùng tiêu đề như mọi trang khác (tên, mô tả, hướng dẫn). */}
+        <PageHeader
+          icon={<IconPlus />}
+          title={t`Tạo dòng họ`}
+          description={t`Đặt tên và vài thông tin cơ bản — tạo xong là dòng họ rỗng, sẵn sàng thêm Thuỷ tổ.`}
+        />
         <NewClanForm
           onDone={(id) => navigate(`/clans/${id}`)}
           onCancel={() => navigate("/clans")}

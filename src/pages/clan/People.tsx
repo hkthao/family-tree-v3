@@ -571,9 +571,9 @@ function PeopleList({
               aria-label={t`Sắp xếp`}
               className="w-full"
             >
-              <option value="generation">{t`Sắp: Đời`}</option>
-              <option value="name">{t`Sắp: Tên`}</option>
-              <option value="birth">{t`Sắp: Năm sinh`}</option>
+              <option value="generation">{t`Đời`}</option>
+              <option value="name">{t`Tên`}</option>
+              <option value="birth">{t`Năm sinh`}</option>
             </Select>
             </FilterGroup>
             {isMember && <MemoryRoomCtaButton clanId={clan.id} />}

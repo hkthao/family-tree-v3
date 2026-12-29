@@ -7453,6 +7453,11 @@ msgstr "Great-grandfather (Cụ)"
 msgid "Cụ ngoại"
 msgstr "Maternal great-grandfather"
 
+#: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
+msgid "Cũ nhất"
+msgstr "Oldest"
+
 #: src/lib/ladder/ladder.ts
 msgid "Cụ nội"
 msgstr "Paternal great-grandfather"
@@ -10811,6 +10816,10 @@ msgstr "Change"
 msgid "đời"
 msgstr "generations"
 
+#: src/pages/clan/People.tsx
+msgid "Đời"
+msgstr "Generation"
+
 #. placeholder {0}: g - clan.generation_offset
 #. placeholder {0}: g.gen
 #. placeholder {0}: gen - (data?.generation_offset ?? 0)
@@ -12760,8 +12769,8 @@ msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Kết
 msgstr ""
 
 #: src/lib/pageGuide/general.ts
-msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Sắp: Cũ nhất” rồi đóng khung."
-msgstr ""
+msgid "Gõ vài chữ vào ô có hình kính lúp phía trên danh sách. Muốn xem tập cũ trước, bấm nút hình các thanh trượt ở mép phải ô tìm, chọn “Cũ nhất” rồi đóng khung."
+msgstr "Type a few words in the search box above the list. To see older episodes first, tap the sliders button at the right of the search box, choose “Oldest” and close the panel."
 
 #: src/pages/Account.tsx
 msgid "Gõ XOA để xác nhận"
@@ -18143,6 +18152,11 @@ msgstr "Each branch starts with someone whose parents are unknown. Search by nam
 msgid "Mọi nhánh trong cây đều bắt đầu từ đây"
 msgstr "Every branch in the tree starts here"
 
+#: src/pages/clan/TetCardList.tsx
+#: src/pages/Podcast.tsx
+msgid "Mới nhất"
+msgstr "Newest"
+
 #: src/pages/MyFeedback.tsx
 msgid "Mọi phản hồi đều giúp app tốt hơn. Viết ngắn cũng được."
 msgstr "Every piece of feedback helps make the app better. A short note is fine."
@@ -18592,6 +18606,7 @@ msgstr "year of birth"
 #: src/components/QuickDateFixSheet.tsx
 #: src/features/community-tree/CommunityShareRoot.tsx
 #: src/features/community-tree/PersonFormFields.tsx
+#: src/pages/clan/People.tsx
 #: src/pages/clan/People.tsx
 #: src/pages/clan/RelationsLookup.tsx
 msgid "Năm sinh"
@@ -20030,6 +20045,10 @@ msgstr "Descendant, 8 generations down"
 msgid "Nhiếp chính"
 msgstr "Regent"
 
+#: src/pages/clan/TetCardList.tsx
+msgid "Nhiều lượt mở"
+msgstr "Most opened"
+
 #: src/pages/clan/TimelineList.tsx
 msgid "Nhiều mốc nhất"
 msgstr "Most milestones"
@@ -21384,32 +21403,6 @@ msgstr "Sort the list"
 msgid "Sắp xếp dòng thời gian"
 msgstr "Sort timelines"
 
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/Podcast.tsx
-msgid "Sắp: Cũ nhất"
-msgstr ""
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Đời"
-msgstr "Sort: Generation"
-
-#: src/pages/clan/TetCardList.tsx
-#: src/pages/Podcast.tsx
-msgid "Sắp: Mới nhất"
-msgstr ""
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Năm sinh"
-msgstr "Sort: Birth year"
-
-#: src/pages/clan/TetCardList.tsx
-msgid "Sắp: Nhiều lượt mở"
-msgstr ""
-
-#: src/pages/clan/People.tsx
-msgid "Sắp: Tên"
-msgstr "Sort: Name"
-
 #: src/components/mosaic/MosaicBoard.tsx
 #: src/pages/clan/Audit.tsx
 msgid "Sau"
@@ -22674,6 +22667,7 @@ msgstr "Ration coupons and rice books"
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/admin/ThemesAdmin.tsx
 #: src/pages/clan/ContributionDetail.tsx
+#: src/pages/clan/People.tsx
 msgid "Tên"
 msgstr "Name"
 
