@@ -23,6 +23,7 @@ import {
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { FoldCard } from "@/components/FoldCard";
+import { SidePanel } from "@/components/SidePanel";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -76,6 +77,7 @@ export default function Account() {
     queryFn: () => getMyProfile(userId),
     enabled: !!userId,
   });
+  const [panel, setPanel] = useState<"name" | "email" | "password" | "delete" | null>(null);
 
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
@@ -113,14 +115,12 @@ export default function Account() {
           </Card>
         )}
 
-        <FoldCard title={t`Hồ sơ`} bodyClassName="account-fold-body p-3 space-y-3">
-          <DisplayNameCard
-            userId={userId}
-            current={profile?.display_name ?? null}
-            queryClient={queryClient}
-          />
-          <EmailCard currentEmail={user?.email ?? null} />
-          <PasswordCard />
+        <FoldCard title={t`Hồ sơ`} bodyClassName="account-fold-body p-2">
+          <div className="account-menu-list">
+            <AccountMenuRow icon={<IconUser />} title={t`Tên hiển thị`} detail={profile?.display_name || t`Chưa đặt tên`} onClick={() => setPanel("name")} />
+            <AccountMenuRow icon={<IconMail />} title={t`Email`} detail={user?.email ?? "—"} onClick={() => setPanel("email")} />
+            <AccountMenuRow icon={<IconLock />} title={t`Mật khẩu`} detail={t`Ít nhất 8 ký tự`} onClick={() => setPanel("password")} />
+          </div>
         </FoldCard>
 
         <FoldCard title={t`Thông báo`} bodyClassName="account-fold-body p-3 space-y-3">
@@ -167,60 +167,32 @@ export default function Account() {
           </Card>
         </FoldCard>
 
-        <FoldCard title={t`Đăng nhập trên điện thoại`} bodyClassName="p-3" >
-        <Card id="dang-nhap-dien-thoai" className="scroll-mt-20">
-          <CardHeader>
-            <CardTitle>{t`Đăng nhập trên điện thoại`}</CardTitle>
-            <CardDescription>
-              <Trans>
-                <Trans>
-                  <Trans>
-                    Hiện mã QR — mở camera điện thoại, quét để đăng nhập cùng
-                    tài khoản, không phải gõ mật khẩu. Mã hiệu lực ~5 phút và
-                    chỉ dùng được một lần.
-                  </Trans>
-                </Trans>
-              </Trans>
-            </CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <QrSignInButton />
-          </CardFooter>
-        </Card>
+        <FoldCard title={t`Đăng nhập trên điện thoại`} bodyClassName="account-fold-body p-2">
+          <div className="account-menu-list">
+            <AccountMenuRow icon={<IconShield />} title={t`Mã QR đăng nhập`} detail={t`Đăng nhập sang máy khác`} action={<QrSignInButton />} />
+          </div>
         </FoldCard>
 
-        <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-3 space-y-3">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t`Đăng xuất`}</CardTitle>
-            <CardDescription>
-              {t`Sẽ xoá cache cục bộ trên máy này (an toàn khi dùng chung máy).`}
-            </CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button
-              variant="outline"
-              onClick={signOutAndClearCache}
-              data-testid="account-logout-button"
-              className="w-full sm:w-auto"
-            >
-              <IconLogOut className="h-4 w-4 mr-1.5" />
-              {t`Đăng xuất`}
-            </Button>
-          </CardFooter>
-        </Card>
-
-        <DeleteAccountCard
-          userId={userId}
-          onDeleted={async () => {
-            await clearAllCache();
-            navigate("/login", { replace: true });
-          }}
-        />
+        <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-2">
+        <div className="account-menu-list">
+          <AccountMenuRow icon={<IconLogOut />} title={t`Đăng xuất`} detail={t`Xoá cache cục bộ trên máy này`} onClick={signOutAndClearCache} />
+          <AccountMenuRow icon={<IconTrash />} title={t`Xoá tài khoản`} detail={t`Không thể hoàn tác`} destructive onClick={() => setPanel("delete")} />
+        </div>
         </FoldCard>
       </main>
+      <SidePanel className="account-side-panel" open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : panel === "password" ? t`Đổi mật khẩu` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "password" ? t`Ít nhất 8 ký tự` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm" layout="compact">
+        {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
+        {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
+        {panel === "password" && <PasswordCard onCancel={() => setPanel(null)} />}
+        {panel === "delete" && <DeleteAccountCard userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
+      </SidePanel>
     </div>
   );
+}
+
+function AccountMenuRow({ icon, title, detail, onClick, action, destructive = false }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; action?: ReactNode; destructive?: boolean }) {
+  const contents = <><span className="account-menu-icon" aria-hidden="true">{icon}</span><span className="account-menu-copy"><span className={destructive ? "text-destructive" : ""}>{title}</span><small>{detail}</small></span>{action ?? <span className="account-menu-chevron" aria-hidden="true">›</span>}</>;
+  return onClick ? <button type="button" className="account-menu-row" onClick={onClick}>{contents}</button> : <div className="account-menu-row account-menu-action">{contents}</div>;
 }
 
 // ---------------------------------------------------------------------------
@@ -325,9 +297,10 @@ interface DisplayNameProps {
   userId: string;
   current: string | null;
   queryClient: ReturnType<typeof useQueryClient>;
+  onCancel: () => void;
 }
 
-function DisplayNameCard({ userId, current, queryClient }: DisplayNameProps) {
+function DisplayNameCard({ userId, current, queryClient, onCancel }: DisplayNameProps) {
   const [name, setName] = useState(current ?? "");
 
   useEffect(() => {
@@ -386,6 +359,7 @@ function DisplayNameCard({ userId, current, queryClient }: DisplayNameProps) {
           )}
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
+          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
           <Button
             type="submit"
             variant="outline"
@@ -409,7 +383,7 @@ function DisplayNameCard({ userId, current, queryClient }: DisplayNameProps) {
 
 // ---------------------------------------------------------------------------
 
-function EmailCard({ currentEmail }: { currentEmail: string | null }) {
+function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; onCancel: () => void }) {
   const toast = useToast();
   const [newEmail, setNewEmail] = useState("");
 
@@ -481,6 +455,7 @@ function EmailCard({ currentEmail }: { currentEmail: string | null }) {
           )}
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
+          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
           <Button
             type="submit"
             variant="outline"
@@ -504,7 +479,7 @@ function EmailCard({ currentEmail }: { currentEmail: string | null }) {
 
 // ---------------------------------------------------------------------------
 
-function PasswordCard() {
+function PasswordCard({ onCancel }: { onCancel: () => void }) {
   const toast = useToast();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -580,6 +555,7 @@ function PasswordCard() {
           )}
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
+          <Button type="button" variant="outline" onClick={onCancel}>{t`Huỷ`}</Button>
           <Button
             type="submit"
             variant="outline"
@@ -611,7 +587,7 @@ interface DeleteProps {
 function DeleteAccountCard({ userId, onDeleted }: DeleteProps) {
   const toast = useToast();
   const [confirmText, setConfirmText] = useState("");
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
 
   const { data: blocking } = useQuery({
     queryKey: queryKeys.myBlockingClans(userId),
@@ -817,30 +793,7 @@ function PushNotifyCard({
       </Alert>
     );
   } else if (showPrePrompt && !enabled) {
-    body = (
-      <div className="space-y-3">
-        <p className="text-sm">
-          <Trans>
-            <Trans>
-              <Trans>
-                Khi bật, app sẽ hỏi quyền hiện thông báo. Mỗi sáng đúng ngày giỗ
-                / sinh nhật sẽ có nhắc xuất hiện trên điện thoại — kể cả khi app
-                đang đóng. Bạn có thể tắt bất cứ lúc nào.
-              </Trans>
-            </Trans>
-          </Trans>
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          <Button onClick={handleEnable}>
-            <IconBell className="h-4 w-4 mr-1.5" />
-            {t`Cho phép thông báo`}
-          </Button>
-          <Button variant="outline" onClick={() => setShowPrePrompt(false)}>
-            {t`Không bây giờ`}
-          </Button>
-        </div>
-      </div>
-    );
+    body = <p className="text-sm text-muted-foreground">{t`Xác nhận để bật nhắc trên điện thoại.`}</p>;
   } else {
     const isOn = enabled && push.state === "subscribed";
     body = (
@@ -888,6 +841,7 @@ function PushNotifyCard({
   }
 
   return (
+    <>
     <Card>
       <CardHeader>
         <CardTitle>{t`Thông báo đẩy (Web Push)`}</CardTitle>
@@ -911,6 +865,16 @@ function PushNotifyCard({
         {body}
       </CardContent>
     </Card>
+    <SidePanel className="account-side-panel" open={showPrePrompt && !enabled} title={t`Bật nhắc trên điện thoại`} subtitle={t`Thông báo giỗ và sinh nhật`} onClose={() => setShowPrePrompt(false)} size="sm" layout="compact">
+      <div className="account-push-prompt">
+        <p>{t`Đến ngày giỗ, sinh nhật, điện thoại sẽ tự báo cho bạn. Hãy bấm Cho phép khi máy hỏi.`}</p>
+        <div>
+          <Button variant="outline" onClick={() => setShowPrePrompt(false)}>{t`Để sau`}</Button>
+          <Button onClick={handleEnable}><IconCheck className="h-4 w-4 mr-1.5" />{t`Bật nhắc`}</Button>
+        </div>
+      </div>
+    </SidePanel>
+    </>
   );
 }
 
