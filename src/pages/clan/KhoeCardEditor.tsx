@@ -19,11 +19,11 @@ import {
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { SelectRow } from "@/components/form/SelectRow";
 import {
   downloadBlob,
   imageUrlToDataUrl,
@@ -402,16 +402,16 @@ export default function KhoeCardEditor({
               />
             </div>
             <div className="min-w-0 space-y-1.5">
-              <Label htmlFor="card-format">{t`Khổ thiệp`}</Label>
-              <Select
+              <SelectRow
                 id="card-format"
+                label={t`Khổ thiệp`}
                 icon={<IconCamera />}
                 value={format}
                 onChange={(e) => setFormat(e.target.value as CardFormat)}
               >
                 <option value="square">{t`Vuông (đăng tường)`}</option>
                 <option value="vertical">{t`Dọc (story)`}</option>
-              </Select>
+              </SelectRow>
             </div>
           </div>
           <div className="space-y-1.5">
@@ -529,7 +529,9 @@ export default function KhoeCardEditor({
           )}
           <div className="space-y-2">
             <label className="text-sm font-medium">{t`Dòng nhãn (vd "Tin vui dòng họ")`}</label>
-            <Input
+            <TextField
+              id="khoe-kicker"
+              label={t`Dòng nhãn (vd "Tin vui dòng họ")`}
               icon={<IconTag />}
               value={kicker}
               onChange={(e) => setKicker(e.target.value)}
@@ -538,7 +540,9 @@ export default function KhoeCardEditor({
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">{t`Tiêu đề`}</label>
-            <Input
+            <TextField
+              id="khoe-title"
+              label={t`Tiêu đề`}
               icon={<IconScroll />}
               value={title}
               onChange={(e) => setTitle(e.target.value)}

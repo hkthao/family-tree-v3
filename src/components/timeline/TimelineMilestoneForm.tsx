@@ -1,15 +1,18 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { CheckRow } from "@/components/form/CheckRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import { useConfirm } from "@/components/ConfirmDialog";
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { FormGroup } from "@/components/FormGroup";
+import { FieldRow } from "@/components/form/FieldRow";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
+import { TextField } from "@/components/form/TextField";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   PhotoContent,
 } from "@/components/timeline/TimelinePoster";
 import { SCENES, TimelineScene } from "@/components/timeline/TimelineScene";
-import { Select } from "@/components/ui/select";
 import {
   bulletsToText,
   contextToColumns,
@@ -40,9 +43,6 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 import { yearToCanChi } from "@/lib/canChi";
 import { getPerson } from "@/lib/queries/persons";
@@ -64,6 +64,32 @@ import {
 } from "@/lib/timeline/mergeTimeline";
 
 import { t } from "@lingui/core/macro";
+
+function TimelineFormSelect({ id, label, value, options, emptyLabel, onChange, icon, filterPlaceholder, required }: {
+  id: string;
+  label: string;
+  value: string;
+  options: Array<{ value: string; label: string }>;
+  emptyLabel: string;
+  onChange: (value: string) => void;
+  icon?: React.ReactNode;
+  filterPlaceholder?: string;
+  required?: boolean;
+}) {
+  if (options.length >= 5) {
+    return <RichSelect
+      variant="row" searchable id={id} label={label} ariaLabel={label}
+      value={value} options={options} placeholder={emptyLabel} icon={icon}
+      searchPlaceholder={filterPlaceholder}
+      onChange={onChange} {...(!required ? { onClear: () => onChange("") } : {})}
+    />;
+  }
+  return <SelectRow id={id} label={label} icon={icon} value={value}
+    required={required} onChange={(e) => onChange(e.target.value)}>
+    {!required && <option value="">{emptyLabel}</option>}
+    {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+  </SelectRow>;
+}
 
 /**
  * Thêm / sửa / xoá MỘT mốc của dòng thời gian, trong ngăn kéo. `embedded.id` = id hàng; trống = thêm mới.
@@ -358,39 +384,25 @@ function Inner({
         defaultOpen={onClan}
         badge={onClan ? "required" : "optional"}
       >
-        <div className="space-y-2">
-        <div className="space-y-2">
-          <FilterableSelect
-            id="tl-ctx-template"
-            icon={<IconSparkles />}
+        <FormSection>
+          <TimelineFormSelect
+            id="tl-ctx-template" label={t`Mẫu bối cảnh thời đại`} icon={<IconSparkles />}
             value={eraOptions.find((o) => o.title === ctxTitle)?.value ?? ""}
             onChange={applyEra}
             options={eraOptions.map(({ value, label }) => ({ value, label }))}
             emptyLabel={t`Chọn từ mẫu thời đại để điền sẵn`}
             filterPlaceholder={t`Gõ để tìm thời đại`}
-            filterLabel={t`Tìm mẫu bối cảnh thời đại`}
-            className="h-12 text-base"
           />
-          <Input
-            id="tl-ctx-title"
-            aria-required
-            value={ctxTitle}
+          <TextField id="tl-ctx-title" label={t`Tiêu đề bối cảnh`} aria-required value={ctxTitle}
             onChange={(e) => setCtx({ title: e.target.value, text: ctxText })}
-            placeholder={t`vd: Đất nước chia hai miền`}
-            maxLength={MAX_CONTEXT_TITLE}
-          />
-          <Textarea
-            id="tl-ctx-body"
-            aria-label={t`Các ý của bối cảnh`}
-            value={ctxText}
-            onChange={(e) => setCtx({ title: ctxTitle, text: e.target.value })}
-            rows={4}
-            maxLength={MAX_CONTEXT_BODY}
-            placeholder={t`Mỗi dòng một ý, tối đa ${MAX_BULLETS} ý (cần ít nhất 1). vd: Chia cắt ở vĩ tuyến 17`}
-          />
-        </div>
-
-        </div>
+            placeholder={t`vd: Đất nước chia hai miền`} maxLength={MAX_CONTEXT_TITLE} />
+          <FieldRow id="tl-ctx-body" label={t`Các ý của bối cảnh`}>
+            <textarea id="tl-ctx-body" value={ctxText}
+              onChange={(e) => setCtx({ title: ctxTitle, text: e.target.value })}
+              rows={4} maxLength={MAX_CONTEXT_BODY}
+              placeholder={t`Mỗi dòng một ý, tối đa ${MAX_BULLETS} ý (cần ít nhất 1). vd: Chia cắt ở vĩ tuyến 17`} />
+          </FieldRow>
+        </FormSection>
       </FormGroup>
 
       {/* 2. Mốc là gì và xảy ra năm nào */}
@@ -402,12 +414,12 @@ function Inner({
         defaultOpen
         badge="required"
       >
-        <div className="space-y-5">
+        <FormSection>
         {!m && sortedSuggestions.length > 0 && (
           <div className="space-y-2">
-            <Label htmlFor="tl-from-tree">{t`Chọn từ dữ liệu dòng họ`}</Label>
-            <FilterableSelect
+          <TimelineFormSelect
               id="tl-from-tree"
+              label={t`Chọn từ dữ liệu dòng họ`}
               icon={<IconSparkles />}
               value={fromTree?.key ?? ""}
               onChange={applySuggestion}
@@ -417,8 +429,6 @@ function Inner({
               }))}
               emptyLabel={t`Chọn gia phả, sự kiện, mộ phần hoặc di sản (không bắt buộc)`}
               filterPlaceholder={t`Gõ năm, tên hoặc nguồn (sự kiện, mộ, di sản…) để tìm`}
-              filterLabel={t`Tìm trong dữ liệu dòng họ`}
-              className="h-12 text-base"
             />
             <p className="text-sm text-muted-foreground">
               {t`Lấy từ gia phả, sự kiện, mộ phần, di sản của dòng họ. Chọn xong thì sao chép vào đây — sau đó bạn sửa tự do, dữ liệu gốc đổi cũng không ảnh hưởng.`}
@@ -428,17 +438,15 @@ function Inner({
 
         {!m && (
           <div className="space-y-2">
-            <Label htmlFor="tl-template">{t`Chọn từ mẫu có sẵn`}</Label>
-            <FilterableSelect
+          <TimelineFormSelect
               id="tl-template"
+              label={t`Chọn từ mẫu có sẵn`}
               icon={<IconSparkles />}
               value={tpl}
               onChange={applyTemplate}
               options={templates.map((x) => ({ value: x.id, label: x.title }))}
               emptyLabel={t`Chọn một mẫu để điền sẵn (không bắt buộc)`}
               filterPlaceholder={t`Gõ để tìm mẫu`}
-              filterLabel={t`Tìm mẫu mốc`}
-              className="h-12 text-base"
             />
             <p className="text-sm text-muted-foreground">
               {t`Chọn mẫu rồi chỉ cần nhập năm. Bạn vẫn sửa được chữ và hình bên dưới.`}
@@ -447,27 +455,23 @@ function Inner({
         )}
 
         <div className="flex flex-wrap items-start gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="tl-year" required>{t`Năm`}</Label>
-            <Input
+          <TextField
               id="tl-year"
+              label={t`Năm`}
+              required
               inputMode="numeric"
               value={year}
               onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder={t`vd: 1975`}
-              className="w-40"
             />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="tl-order">{t`Thứ tự trong năm`}</Label>
-            <Input
+          <TextField
               id="tl-order"
+              label={t`Thứ tự trong năm`}
               inputMode="numeric"
               value={orderValue}
               onChange={(e) => setOrderInput(e.target.value.replace(/\D/g, "").slice(0, 3))}
-              className="w-32"
+              placeholder={t`Chạm để nhập`}
             />
-          </div>
           {/^\d{3,4}$/.test(year) && (
             <p className="basis-full text-sm font-medium text-muted-foreground">
               {t`Năm`} {yearToCanChi(Number(year))}
@@ -489,33 +493,23 @@ function Inner({
                 {attachedPerson?.full_name ?? "…"}
               </span>
             </p>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3">
-              <CheckControl
-                type="checkbox"
-                className="mt-0.5"
+            <CheckRow
                 checked={onClan}
+                label={t`Hiện trên dòng thời gian dòng họ`}
+                note={t`Dòng họ chỉ cần tổng quan nên mốc chi tiết của một người mặc định chỉ hiện ở trang người đó.`}
                 onChange={(e) => {
                   setOnClan(e.target.checked);
                   // Bật lên poster dòng họ: trả bối cảnh về mặc định theo năm nếu đang để trống.
                   if (e.target.checked && ctx && !ctx.title.trim() && !ctx.text.trim()) setCtx(null);
                 }}
               />
-              <span>
-                <span className="block text-base font-medium">
-                  {t`Hiện trên dòng thời gian dòng họ`}
-                </span>
-                <span className="block text-sm text-muted-foreground">
-                  {t`Dòng họ chỉ cần tổng quan nên mốc chi tiết của một người mặc định chỉ hiện ở trang người đó.`}
-                </span>
-              </span>
-            </label>
           </div>
         ) : (
           persons.length > 0 && (
             <div className="space-y-2">
-              <Label htmlFor="tl-person">{t`Gắn với người`}</Label>
-              <FilterableSelect
+              <TimelineFormSelect
                 id="tl-person"
+                label={t`Gắn với người`}
                 icon={<IconSparkles />}
                 value={attachId}
                 onChange={setAttachId}
@@ -531,8 +525,6 @@ function Inner({
                 }))}
                 emptyLabel={t`Không gắn với ai (mốc chung của dòng họ)`}
                 filterPlaceholder={t`Gõ tên để tìm (không cần dấu)`}
-                filterLabel={t`Tìm người để gắn mốc`}
-                className="h-12 text-base"
               />
               <p className="text-sm text-muted-foreground">
                 {t`Mốc gắn với người sẽ hiện thêm ở trang của người đó trong Danh bạ.`}
@@ -541,30 +533,27 @@ function Inner({
           )
         )}
 
-        <div className="space-y-2">
-          <Label htmlFor="tl-title" required>{t`Tiêu đề`}</Label>
-          <Input
+        <TextField
             id="tl-title"
+            label={t`Tiêu đề`}
+            required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t`vd: Cả nhà về quê dựng từ đường`}
             maxLength={200}
           />
-        </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="tl-body">{t`Mô tả ngắn`}</Label>
-          <Textarea
-            id="tl-body"
+        <FieldRow id="tl-body" label={t`Mô tả ngắn`}>
+          <textarea id="tl-body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={4}
             maxLength={2000}
             placeholder={t`vd: Năm ấy cả nhà góp công góp của dựng lại từ đường, con cháu khắp nơi về dự lễ.`}
           />
-        </div>
+        </FieldRow>
 
-        </div>
+        </FormSection>
       </FormGroup>
 
       {/* 3. Hình minh hoạ hiện trên poster */}
@@ -577,8 +566,9 @@ function Inner({
       >
         <div className="space-y-3">
         <div className="space-y-3">
-          <Select
+          <SelectRow
             id="tl-img-mode"
+            label={t`Nguồn hình`}
             icon={<IconSparkles />}
             value={imgMode}
             onChange={(e) => setImgMode(e.target.value as "lib" | "photo" | "link" | "icon")}
@@ -588,7 +578,7 @@ function Inner({
           <option value="photo">{t`Ảnh tư liệu theo thời kỳ`}</option>
             <option value="link">{t`Link ảnh`}</option>
             <option value="icon">{t`Biểu tượng`}</option>
-          </Select>
+          </SelectRow>
 
           {imgMode === "lib" && (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -617,17 +607,16 @@ function Inner({
 
           {imgMode === "photo" && (
           <div className="space-y-3">
-            <FilterableSelect
+            <TimelineFormSelect
               id="tl-photo-era"
+              label={t`Chọn thời kỳ`}
               icon={<IconSparkles />}
               value={activeEra}
               onChange={(v) => setPhotoEra(v || null)}
               options={eraOptions.map(({ value, label }) => ({ value, label }))}
               emptyLabel={t`Chọn thời kỳ`}
               filterPlaceholder={t`Gõ để tìm thời kỳ`}
-              filterLabel={t`Tìm thời kỳ của ảnh`}
               required
-              className="h-12 text-base"
             />
             {eraPhotos.length === 0 ? (
               <p className="rounded-lg border bg-muted/30 p-3 text-sm text-muted-foreground">
@@ -677,8 +666,9 @@ function Inner({
 
         {imgMode === "link" && (
             <div className="space-y-2">
-              <Input
+              <TextField
                 id="tl-link"
+                label={t`Link ảnh`}
                 inputMode="url"
                 value={link}
                 onChange={(e) => setLink(e.target.value)}

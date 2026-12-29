@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useToast } from "@/components/Toast";
 import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
-import { Input } from "@/components/ui/input";
 import { IconFlame, IconTrash } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -58,10 +57,8 @@ export function WipeDirectoryCard({
             Gõ đúng tên dòng họ <strong>“{clan.name}”</strong> để xác nhận xoá{" "}
             {clan.person_count} người:
           </Trans>
-        }
-          icon={<IconFlame />}
-        >
-          <Input id="wipe-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" />
+        } icon={<IconFlame />}>
+          <input id="wipe-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder={clan.name} autoComplete="off" />
         </FieldRow>
       </FormSection>
 

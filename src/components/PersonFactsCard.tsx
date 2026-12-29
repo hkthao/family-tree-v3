@@ -1,9 +1,11 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { FormGroup } from "@/components/FormGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FieldRow } from "@/components/form/FieldRow";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
@@ -18,14 +20,11 @@ import {
   IconPlus,
   IconScroll,
   IconTrash,
+  IconX,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { NumericInput } from "@/components/ui/numeric-input";
-import { Label } from "@/components/ui/label";
 import { RichSelect } from "@/components/ui/rich-select";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { yearToCanChi } from "@/lib/canChi";
 import {
@@ -402,45 +401,22 @@ function FactForm({
         });
       }}
     >
-      <FormGroup
-        step={1}
-        collapsible
-        defaultOpen
-        badge="required"
-        title={t`Nội dung`}
-        desc={t`Loại mục, nội dung chính và nơi diễn ra.`}
-      >
-        <div className="space-y-1.5">
-          <Label>{t`Loại`}</Label>
-          <Select
-            value={tag}
-            aria-label={t`Loại`}
-            onChange={(e) => setTag(e.target.value as FactTag)}
-          >
-            {FACT_TAGS.map((x) => (
-              <option key={x} value={x}>
-                {factLabel(x)}
-              </option>
-            ))}
-          </Select>
-        </div>
+      <FormSection title={t`Nội dung`} footer={t`Loại mục, nội dung chính và nơi diễn ra.`}>
+          <RichSelect variant="row" id="pf-tag" label={t`Loại`} ariaLabel={t`Loại`} value={tag} onChange={(v) => setTag(v as FactTag)} searchable options={FACT_TAGS.map((x) => ({ value: x, label: factLabel(x) }))} />
         {tag === "EVEN" && (
-          <div className="space-y-1.5">
-            <Label htmlFor="pf-type">{t`Tên sự kiện`}</Label>
-            <Input
+            <TextField
               id="pf-type"
+              label={t`Tên sự kiện`}
               placeholder={t`Vd: Lập chi, Chia nhà thờ`}
               icon={<IconScroll />}
               value={type}
               maxLength={100}
               onChange={(e) => setType(e.target.value)}
             />
-          </div>
         )}
-        <div className="space-y-1.5">
-          <Label htmlFor="pf-value">{t`Nội dung`}</Label>
-          <Input
+          <TextField
             id="pf-value"
+            label={t`Nội dung`}
             placeholder={valuePlaceholder(tag)}
             icon={<IconList />}
             value={value}
@@ -448,53 +424,58 @@ function FactForm({
             autoFocus
             onChange={(e) => setValue(e.target.value)}
           />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="pf-place">{t`Nơi`}</Label>
-          <Input
+          <TextField
             id="pf-place"
+            label={t`Nơi`}
             placeholder={t`Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam`}
             icon={<IconMapPin />}
             value={place}
             maxLength={300}
             onChange={(e) => setPlace(e.target.value)}
           />
-        </div>
-      </FormGroup>
+      </FormSection>
 
-      <FormGroup
-        step={2}
-        collapsible
-        defaultOpen
-        title={t`Thời gian & ghi chú`}
-        desc={t`Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy.`}
-      >
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="pf-from">{t`Từ năm`}</Label>
-            <NumericInput
+      <FormSection title={t`Thời gian & ghi chú`} footer={t`Năm, ngày âm lịch và ghi chú — nhớ gì điền nấy.`}>
+          <TextField
               id="pf-from"
+              label={t`Từ năm`}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              maxLength={4}
               placeholder={t`vd 1972`}
               icon={<IconCalendar />}
               value={from}
-              min={minYear}
-              max={YEAR_MAX}
-              onChange={setFrom}
+              data-min={minYear}
+              data-max={YEAR_MAX}
+              title={`${minYear}–${YEAR_MAX}`}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                if (digits === "" || Number(digits) <= YEAR_MAX) setFrom(digits);
+              }}
+              onBlur={() => { if (from !== "" && Number(from) < minYear) setFrom(""); }}
             />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="pf-to">{t`Đến năm`}</Label>
-            <NumericInput
+          <TextField
               id="pf-to"
+              label={t`Đến năm`}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              maxLength={4}
               placeholder={t`vd 2010`}
               icon={<IconCalendar />}
               value={to}
-              min={minYear}
-              max={YEAR_MAX}
-              onChange={setTo}
+              data-min={minYear}
+              data-max={YEAR_MAX}
+              title={`${minYear}–${YEAR_MAX}`}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                if (digits === "" || Number(digits) <= YEAR_MAX) setTo(digits);
+              }}
+              onBlur={() => { if (to !== "" && Number(to) < minYear) setTo(""); }}
             />
-          </div>
-        </div>
         {!yearsOk && (
           <p className="text-sm text-destructive">{t`Năm từ 1900 đến 9999, và "từ năm" không lớn hơn "đến năm".`}</p>
         )}
@@ -502,41 +483,55 @@ function FactForm({
           <legend className="mb-1 text-base font-medium">{t`Ngày âm lịch (tuỳ chọn)`}</legend>
           <p className="text-sm text-muted-foreground">{t`Chỉ nhớ năm hoặc ngày âm cũng được, không cần đủ cả ngày tháng năm.`}</p>
           {/* Thứ tự nói tự nhiên: Ngày, Tháng (+ nhuận), rồi Năm Can Chi. */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="pf-ld">{t`Ngày`}</Label>
-              <NumericInput
+          <div>
+              <TextField
                 id="pf-ld"
+                label={t`Ngày`}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="off"
+                maxLength={2}
                 placeholder={t`vd 15`}
                 icon={<IconMoon />}
                 value={lDay}
-                min={1}
-                max={30}
-                onChange={setLDay}
+                data-min={1}
+                data-max={30}
+                title="1–30"
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+                  if (digits === "" || Number(digits) <= 30) setLDay(digits);
+                }}
+                onBlur={() => { if (lDay !== "" && Number(lDay) < 1) setLDay(""); }}
               />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="pf-lm">{t`Tháng`}</Label>
-              <NumericInput
+              <TextField
                 id="pf-lm"
+                label={t`Tháng`}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="off"
+                maxLength={2}
                 placeholder={t`vd 4`}
                 icon={<IconMoon />}
                 value={lMonth}
-                min={1}
-                max={12}
-                onChange={setLMonth}
+                data-min={1}
+                data-max={12}
+                title="1–12"
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+                  if (digits === "" || Number(digits) <= 12) setLMonth(digits);
+                }}
+                onBlur={() => { if (lMonth !== "" && Number(lMonth) < 1) setLMonth(""); }}
               />
-            </div>
           </div>
-          <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
-            <CheckControl
-              type="checkbox"
+          <CheckRow
+              label={t`Tháng nhuận`}
               checked={lLeap}
               onChange={(e) => setLLeap(e.target.checked)}
             />
-            {t`Tháng nhuận`}
-          </label>
           <RichSelect
+            variant="row"
             label={t`Năm âm lịch (Can Chi)`}
             ariaLabel={t`Năm âm lịch`}
             value={lYear}
@@ -549,19 +544,17 @@ function FactForm({
             <p className="text-sm text-destructive">{t`Ngày âm không hợp lệ: tháng 1–12, ngày 1–30, và ngày hoặc tháng nhuận cần có tháng.`}</p>
           )}
         </fieldset>
-        <div className="space-y-1.5">
-          <Label htmlFor="pf-note">{t`Ghi chú`}</Label>
+        <FieldRow id="pf-note" label={t`Ghi chú`} icon={<IconPencil />}>
           <Textarea
             id="pf-note"
             placeholder={t`Vd: Dạy lớp ba suốt ba mươi năm`}
-            icon={<IconPencil />}
             rows={3}
             maxLength={2000}
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-        </div>
-      </FormGroup>
+        </FieldRow>
+      </FormSection>
 
       {/* Luôn thấy lý do nút Lưu bị khoá, kể cả khi thẻ 2 đang thu gọn. */}
       {(!yearsOk || !lunarOk) && (
@@ -571,6 +564,7 @@ function FactForm({
       )}
       <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
+          <IconX className="h-4 w-4" />
           {t`Huỷ`}
         </Button>
         <Button type="submit" disabled={!valid || saving}>

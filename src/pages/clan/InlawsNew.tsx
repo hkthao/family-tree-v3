@@ -30,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { listCommunityClans, type ClanSummary } from "@/lib/queries/clans";
@@ -441,9 +442,9 @@ function TokenBody(props: ModeStepProps) {
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="hint">{t`Người bên kia là ai (gợi ý)`}</Label>
-        <Input
+        <TextField
           id="hint"
+          label={t`Người bên kia là ai (gợi ý)`}
           icon={<IconUser />}
           maxLength={200}
           value={props.hint}

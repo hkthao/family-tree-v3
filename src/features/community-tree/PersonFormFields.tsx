@@ -1,4 +1,5 @@
 import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { CheckControl } from "@/components/ui/check-control";
 import { i18n } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
@@ -7,8 +8,6 @@ import { PersonRoleSelect } from "@/components/PersonRoleSelect";
 import type { PersonRole } from "@/lib/personRoles";
 import { IconCalendar, IconMapPin, IconUser } from "@/components/icons";
 import { FormGroup } from "@/components/FormGroup";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { OptionSelect } from "@/components/ui/select";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 
@@ -161,9 +160,9 @@ export function PersonFormFields({
 
           {!unknown && (
             <div className="space-y-1.5">
-              <Label htmlFor="ct-name"><Trans>Họ và tên</Trans></Label>
-              <Input
+                            <TextField
                 id="ct-name"
+                label={t`Họ và tên`}
                 icon={<IconUser className="h-4 w-4" />}
                 required
                 maxLength={120}
@@ -228,9 +227,9 @@ export function PersonFormFields({
           {!unknown && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="ct-birth"><Trans>Năm sinh</Trans></Label>
-                <Input
+                                <TextField
                   id="ct-birth"
+                  label={t`Năm sinh`}
                   icon={<IconCalendar className="h-4 w-4" />}
                   inputMode="numeric"
                   placeholder={readOnly ? undefined : t`Vd: 1930`}
@@ -240,9 +239,9 @@ export function PersonFormFields({
               </div>
               {!values.living && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="ct-death"><Trans>Năm mất</Trans></Label>
-                  <Input
+                  <TextField
                     id="ct-death"
+                    label={t`Năm mất`}
                     icon={<IconCalendar className="h-4 w-4" />}
                     inputMode="numeric"
                     placeholder={readOnly ? undefined : t`Vd: 2001`}
@@ -266,9 +265,9 @@ export function PersonFormFields({
         >
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="ct-place"><Trans>Quê quán / nơi sinh</Trans></Label>
-              <Input
+                            <TextField
                 id="ct-place"
+                label={t`Quê quán / nơi sinh`}
                 icon={<IconMapPin className="h-4 w-4" />}
                 maxLength={160}
                 placeholder={
@@ -279,12 +278,12 @@ export function PersonFormFields({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ct-source"><Trans>Nguồn thông tin</Trans></Label>
-              <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                 <Trans>Gia phả giấy, bia mộ, lời kể của ai…</Trans>
               </p>
-              <Input
+              <TextField
                 id="ct-source"
+                label={t`Nguồn thông tin`}
                 maxLength={500}
                 placeholder={
                   readOnly ? undefined : t`Vd: Gia phả họ Nguyễn bản 1962`

@@ -1,4 +1,5 @@
 import { CheckControl } from "@/components/ui/check-control";
+import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,7 +13,6 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { Callout } from "@/components/ui/callout";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -217,8 +217,9 @@ export function ImportFilePanel({
               <Label htmlFor="ct-import-source">
                 <Trans>Nguồn của dữ liệu</Trans>
               </Label>
-              <Input
+              <TextField
                 id="ct-import-source"
+                label={t`Nguồn của dữ liệu`}
                 value={source}
                 maxLength={500}
                 onChange={(e) => setSource(e.target.value)}

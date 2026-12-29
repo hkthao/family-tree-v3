@@ -28,8 +28,7 @@ import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { SelectRow } from "@/components/form/SelectRow";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ActionRow } from "@/components/form/ActionRow";
 import { currentIntlTag } from "@/lib/i18n";
 import {
   createApiToken,
@@ -201,58 +200,28 @@ export function ApiTokenCreatePanel({
               {t`Chép token ngay — sẽ không hiện lại lần nữa. Mất thì tạo token mới.`}
             </AlertDescription>
           </Alert>
-          <div className="space-y-2">
-            <Label htmlFor="api-token-fresh">{t`Token`}</Label>
-            <Input
+          <FormSection>
+            <TextField
               id="api-token-fresh"
+              label={t`Token`}
               readOnly
               icon={<IconKey />}
               value={fresh}
               className="font-mono"
               onFocus={(e) => e.currentTarget.select()}
-              action={
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => copy("tok", fresh)}
-                  aria-label={t`Chép token`}
-                >
-                  {copied === "tok" ? (
-                    <IconCheck className="h-4 w-4" />
-                  ) : (
-                    <IconCopy className="h-4 w-4" />
-                  )}
-                </Button>
-              }
             />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="api-token-cmd">{t`Claude Code — chạy một lần trong terminal`}</Label>
-            <Input
+            <ActionRow icon={copied === "tok" ? <IconCheck /> : <IconCopy />} label={t`Chép token`} onClick={() => copy("tok", fresh)} />
+            <TextField
               id="api-token-cmd"
+              label={t`Claude Code — chạy một lần trong terminal`}
               readOnly
               icon={<IconSend />}
               value={cmd}
               className="font-mono"
               onFocus={(e) => e.currentTarget.select()}
-              action={
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => copy("cmd", cmd)}
-                  aria-label={t`Chép lệnh`}
-                >
-                  {copied === "cmd" ? (
-                    <IconCheck className="h-4 w-4" />
-                  ) : (
-                    <IconCopy className="h-4 w-4" />
-                  )}
-                </Button>
-              }
             />
-          </div>
+            <ActionRow icon={copied === "cmd" ? <IconCheck /> : <IconCopy />} label={t`Chép lệnh`} onClick={() => copy("cmd", cmd)} />
+          </FormSection>
           <p className="text-sm text-muted-foreground">
             {t`Client MCP khác (Claude Desktop, ChatGPT…): địa chỉ ${url}, header Authorization: Bearer <token>.`}
           </p>
@@ -337,7 +306,7 @@ export function ApiTokenCreatePanel({
                 !name.trim()
               }
             >
-              <IconKey className="mr-1.5 h-4 w-4" />
+              <IconCheck className="mr-1.5 h-4 w-4" />
               {create.isPending ? t`Đang tạo…` : t`Tạo token`}
             </Button>
           </FormActions>
@@ -417,10 +386,7 @@ export function ApiTokenViewPanel({
             </Chip>
           </div>
           {rows.map(([label, value, icon]) => (
-            <div key={label} className="space-y-2">
-              <Label>{label}</Label>
-              <Input readOnly icon={icon} value={value} />
-            </div>
+            <TextField key={label} id={`api-token-view-${label}`} label={label} readOnly icon={icon} value={value} />
           ))}
           <Callout icon={<sc.icon className="h-4 w-4" />}>{sc.hint}</Callout>
           {tokenStatus(tk) === "active" && (

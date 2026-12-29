@@ -11,7 +11,6 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { PANEL_ACTIONS_CLASS } from "@/components/ui/form-actions";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 
 import { ClanShareHelp } from "./ClanShareHelp";
@@ -95,8 +94,7 @@ export function ImportClanPanel({
         )}
         {list.length > 0 && (
           <div className="space-y-2">
-            <Label htmlFor="ct-import-clan"><Trans>Dòng họ của bạn</Trans></Label>
-            <FilterableSelect
+                        <FilterableSelect
               id="ct-import-clan"
               icon={<IconBuildings className="h-4 w-4" />}
               value={current?.id ?? ""}

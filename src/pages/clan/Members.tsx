@@ -60,6 +60,7 @@ import {
   type ClanRole,
 } from "@/lib/queries/members";
 
+import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
@@ -205,8 +206,9 @@ export default function Members() {
                 </p>
                 <div className="space-y-2">
                   <Label htmlFor="invite_email">Email</Label>
-                  <Input
+                  <TextField
                     id="invite_email"
+                    label={t`Email`}
                     icon={<IconMail />}
                     type="email"
                     required
@@ -549,8 +551,9 @@ function MemberForm({
       <ReadOnlyFieldset readOnly={readOnly}>
         <div className="space-y-1.5">
           <Label htmlFor="mem-name">{t`Tên hiển thị`}</Label>
-          <Input
+          <TextField
             id="mem-name"
+            label={t`Tên hiển thị`}
             icon={<IconUser />}
             value={name}
             maxLength={100}
@@ -564,8 +567,9 @@ function MemberForm({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="mem-joined">{t`Ngày tham gia`}</Label>
-          <Input
+          <TextField
             id="mem-joined"
+            label={t`Ngày tham gia`}
             icon={<IconCalendar />}
             value={new Date(m.created_at).toLocaleDateString("vi-VN")}
             readOnly

@@ -10,7 +10,6 @@ import { IconCopy, IconDownload, IconShare2 } from "@/components/icons";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +43,7 @@ import { queryKeys } from "@/lib/queries/keys";
 import { getKinshipIndex } from "@/lib/queries/kinship";
 import { cn } from "@/lib/utils";
 
+import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
 
 const THUMB_W = 64;
@@ -500,8 +500,9 @@ export default function TetCardEditor({
           <div className="grid grid-cols-1 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="tet-sign">{t`Ký tên`}</Label>
-              <Input
+              <TextField
                 id="tet-sign"
+                label={t`Ký tên`}
                 value={sig}
                 maxLength={40}
                 onChange={(e) => setSignature(e.target.value)}

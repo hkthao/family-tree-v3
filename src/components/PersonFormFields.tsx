@@ -1,4 +1,5 @@
 import { CheckRow } from "@/components/form/CheckRow";
+import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
 import { TextField } from "@/components/form/TextField";
@@ -25,7 +26,6 @@ import {
 } from "@/components/icons";
 import { PersonAddressCard } from "@/components/PersonAddressCard";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
-import { Label } from "@/components/ui/label";
 import {
   buildDeathAnniversary,
   buildPersonDateColumns,
@@ -359,12 +359,7 @@ export function PersonFormFields({
                 label={t`Hoàn cảnh mất`}
                 icon={<IconFlame />}
                 value={v.deathCircumstance}
-                onChange={(e) =>
-                  onChange({
-                    deathCircumstance: e.target
-                      .value as PersonFormValues["deathCircumstance"],
-                  })
-                }
+                onChange={(e) => onChange({ deathCircumstance: e.target.value as PersonFormValues["deathCircumstance"] })}
               >
                 <option value="">{t`Bình thường`}</option>
                 <option value="hy_sinh">{t`Hy sinh trong chiến đấu`}</option>
@@ -490,25 +485,25 @@ export function PersonFormFields({
         )}
 
         {/* Một thẻ: nhãn có icon nằm trong thẻ, thanh công cụ, ô soạn, rồi số chữ. */}
-        <div className="bio-card">
-          <Label htmlFor="bio" className="bio-card-label">
-            <IconBook />
-            {t`Tiểu sử`}
-          </Label>
-          <Suspense
-            fallback={<p className="px-3.5 pb-2 text-sm text-muted-foreground">…</p>}
-          >
-            <MarkdownEditor
-              textareaId="bio"
-              value={v.bio}
-              onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
-              height={300}
-              preview="edit"
-              placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
-            />
-          </Suspense>
-          <p className="px-3.5 py-2 text-right text-[13px] text-muted-foreground">{v.bio.length}/5000</p>
-        </div>
+        <FormSection>
+          <FieldRow id="bio" label={t`Tiểu sử`} icon={<IconBook />}>
+            <div className="bio-card">
+              <Suspense
+                fallback={<p className="px-3.5 pb-2 text-sm text-muted-foreground">…</p>}
+              >
+                <MarkdownEditor
+                  textareaId="bio"
+                  value={v.bio}
+                  onChange={(val) => onChange({ bio: val.slice(0, 5000) })}
+                  height={300}
+                  preview="edit"
+                  placeholder={t`Vài dòng về cuộc đời, công trạng, nghề nghiệp… (hỗ trợ Markdown: ## mục, - danh sách, > trích dẫn, **đậm**)`}
+                />
+              </Suspense>
+              <p className="px-3.5 py-2 text-right text-[13px] text-muted-foreground">{v.bio.length}/5000</p>
+            </div>
+          </FieldRow>
+        </FormSection>
 
         {timelineSlot}
       </FormGroup>

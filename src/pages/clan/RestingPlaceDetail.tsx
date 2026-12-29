@@ -35,7 +35,6 @@ import { QrCodeModal } from "@/components/QrCodeModal";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -63,6 +62,7 @@ import {
 } from "@/lib/queries/restingPlaces";
 
 import { Trans } from "@lingui/react/macro";
+import { TextField } from "@/components/form/TextField";
 import { t } from "@lingui/core/macro";
 // Giới hạn ảnh / nơi an nghỉ — chặn phình dung lượng storage Supabase.
 const MAX_GRAVE_PHOTOS = 12;
@@ -269,11 +269,9 @@ export default function RestingPlaceDetail({
               {relOpen && (
                 <div className="space-y-3 rounded-lg border p-3">
                   <div className="space-y-2">
-                    <Label htmlFor="rel-from">
-                      {t`Nơi cũ (trước khi dời về đây)`}
-                    </Label>
-                    <Input
+                    <TextField
                       id="rel-from"
+                      label={t`Nơi cũ (trước khi dời về đây)`}
                       icon={<IconMapPin />}
                       value={relFrom}
                       onChange={(e) => setRelFrom(e.target.value)}
@@ -286,8 +284,9 @@ export default function RestingPlaceDetail({
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="rel-note">{t`Ghi chú`}</Label>
-                    <Input
+                    <TextField
                       id="rel-note"
+                      label={t`Ghi chú`}
                       icon={<IconScroll />}
                       value={relNote}
                       onChange={(e) => setRelNote(e.target.value)}
@@ -348,8 +347,9 @@ export default function RestingPlaceDetail({
                 <div className="space-y-3 rounded-lg border p-3">
                   <div className="space-y-2">
                     <Label htmlFor="r-title">{t`Tên dịp`}</Label>
-                    <Input
+                    <TextField
                       id="r-title"
+                      label={t`Tên dịp`}
                       icon={<IconBell />}
                       value={rTitle}
                       onChange={(e) => setRTitle(e.target.value)}
@@ -358,9 +358,9 @@ export default function RestingPlaceDetail({
                   </div>
                   <div className="grid max-w-xs grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label htmlFor="r-day">{t`Ngày âm`}</Label>
-                      <Input
+                      <TextField
                         id="r-day"
+                        label={t`Ngày âm`}
                         icon={<IconCalendar />}
                         inputMode="numeric"
                         value={rDay}
@@ -369,9 +369,9 @@ export default function RestingPlaceDetail({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="r-month">{t`Tháng âm`}</Label>
-                      <Input
+                      <TextField
                         id="r-month"
+                        label={t`Tháng âm`}
                         icon={<IconCalendar />}
                         inputMode="numeric"
                         value={rMonth}

@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
+import { SelectRow } from "@/components/form/SelectRow";
 import { AppHeader } from "@/components/AppHeader";
 import {
   IconBuildings,
@@ -18,7 +19,8 @@ import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { FormActions } from "@/components/ui/form-actions";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useAuth } from "@/hooks/useAuth";
 import { listCommunityClans, listMyClans } from "@/lib/queries/clans";
 import { queryKeys } from "@/lib/queries/keys";
@@ -36,6 +38,25 @@ import { listPersons, type PersonRow } from "@/lib/queries/persons";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
+
+function InlawClanSelect({ value, options, onChange }: {
+  value: string;
+  options: Array<{ value: string; label: string }>;
+  onChange: (value: string) => void;
+}) {
+  const label = t`Dòng họ của bạn`;
+  const emptyLabel = t`— Chọn —`;
+  if (options.length >= 5) {
+    return <RichSelect variant="row" searchable id="clan-b" label={label} ariaLabel={label}
+      icon={<IconBuildings />} value={value} options={options} placeholder={emptyLabel}
+      searchPlaceholder={t`Tìm dòng họ`} onChange={onChange} onClear={() => onChange("")} />;
+  }
+  return <SelectRow id="clan-b" label={label} icon={<IconBuildings />} value={value}
+    onChange={(e) => onChange(e.target.value)}>
+    <option value="">{emptyLabel}</option>
+    {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+  </SelectRow>;
+}
 /**
  * /inlaws/confirm/:token — landing page for admin B after admin A
  * sent them an invite link.
@@ -278,21 +299,16 @@ function ConfirmForm({ token, userId }: { token: string; userId: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="space-y-2">
-        <Label htmlFor="clan-b">{t`Dòng họ của bạn`}</Label>
-        <FilterableSelect
-          id="clan-b"
-          icon={<IconBuildings />}
+      <FormSection>
+        <InlawClanSelect
           value={clanBId}
           onChange={(v) => {
             setClanBId(v);
             setPicked(null);
           }}
           options={adminClans.map((c) => ({ value: c.id, label: c.name }))}
-          emptyLabel={t`— Chọn —`}
-          filterLabel={t`Tìm dòng họ`}
         />
-      </div>
+      </FormSection>
 
       {clanBId && (
         <PickPerson
@@ -313,7 +329,7 @@ function ConfirmForm({ token, userId }: { token: string; userId: string }) {
         </Alert>
       )}
 
-      <div className="flex gap-3">
+      <FormActions>
         <Button
           onClick={() => confirmM.mutate()}
           disabled={!clanBId || !picked || confirmM.isPending}
@@ -333,7 +349,7 @@ function ConfirmForm({ token, userId }: { token: string; userId: string }) {
             {t`Để sau`}
           </Link>
         </Button>
-      </div>
+      </FormActions>
     </div>
   );
 }
@@ -393,7 +409,7 @@ function PickPerson({
 
   return (
     <div className="space-y-2">
-      <Label>{t`Chọn người trong dòng họ này`}</Label>
+      <p className="text-sm font-medium">{t`Chọn người trong dòng họ này`}</p>
       <SearchInput
         label={t`Tìm theo tên`}
         value={search}

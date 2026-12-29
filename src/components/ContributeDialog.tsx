@@ -1,17 +1,21 @@
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation } from "@tanstack/react-query";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useToast } from "@/components/Toast";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { SelectRow } from "@/components/form/SelectRow";
 import {
   IconCalendar,
   IconCheck,
   IconGrave,
   IconMail,
   IconMapPin,
-  IconSend,
   IconUser,
   IconUsers,
   IconX,
@@ -19,8 +23,6 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import {
@@ -344,251 +346,51 @@ export function ContributeDialog({
             </div>
           ) : (
             <>
-              {/* Mode tabs */}
-              <div
-                className="mt-4 inline-flex flex-wrap rounded-md border bg-background overflow-hidden text-sm"
-                role="group"
-                aria-label={t`Loại đề xuất`}
-              >
-                <ModeTab
-                  active={mode === "edit_person"}
-                  onClick={() => setMode("edit_person")}
-                  label={t`Sửa thông tin`}
-                />
-                <ModeTab
-                  active={mode === "add_note"}
-                  onClick={() => setMode("add_note")}
-                  label={t`Bổ sung tiểu sử`}
-                />
-                <ModeTab
-                  active={mode === "add_person"}
-                  onClick={() => setMode("add_person")}
-                  label={t`Thêm vợ/chồng/con`}
-                />
-              </div>
+              <FormSection className="mt-4">
+                <SelectRow id="contribution-mode" label={t`Loại đề xuất`} value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+                  <option value="edit_person">{t`Sửa thông tin`}</option>
+                  <option value="add_note">{t`Bổ sung tiểu sử`}</option>
+                  <option value="add_person">{t`Thêm vợ/chồng/con`}</option>
+                </SelectRow>
+              </FormSection>
 
-              {/* Mode body */}
               <div className="mt-4 space-y-3">
-                {mode === "edit_person" && (
-                  <>
-                    <Field label={t`Họ và tên`}>
-                      <Input
-                        icon={<IconUser />}
-                        value={editName}
-                        onChange={(e) => setEditName(e.target.value)}
-                      />
-                    </Field>
-                    <div className="flex items-center gap-3">
-                      <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
-                        <CheckControl
-                          type="checkbox"
-                          checked={!editIsLiving}
-                          onChange={(e) => setEditIsLiving(!e.target.checked)}
-                        />
-                        <span>{t`Đã mất`}</span>
-                      </label>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Field label={t`Năm sinh`}>
-                        <Input
-                          icon={<IconCalendar />}
-                          type="number"
-                          inputMode="numeric"
-                          value={editBirthYear}
-                          onChange={(e) => setEditBirthYear(e.target.value)}
-                          placeholder="1920"
-                        />
-                      </Field>
-                      {!editIsLiving && (
-                        <Field label={t`Năm mất`}>
-                          <Input
-                            icon={<IconCalendar />}
-                            type="number"
-                            inputMode="numeric"
-                            value={editDeathYear}
-                            onChange={(e) => setEditDeathYear(e.target.value)}
-                            placeholder="1990"
-                          />
-                        </Field>
-                      )}
-                    </div>
-                    <Field label={t`Nơi sinh`}>
-                      <Input
-                        icon={<IconMapPin />}
-                        value={editBirthPlace}
-                        onChange={(e) => setEditBirthPlace(e.target.value)}
-                      />
-                    </Field>
-                    {!editIsLiving && (
-                      <Field label={t`Nơi an táng`}>
-                        <Input
-                          icon={<IconGrave />}
-                          value={editBurialPlace}
-                          onChange={(e) => setEditBurialPlace(e.target.value)}
-                        />
-                      </Field>
-                    )}
-                    <p className="text-xs text-muted-foreground italic">
-                      <Trans>
-                        Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…),
-                        chuyển sang tab{" "}
-                      </Trans>
-                      <span className="font-medium">{t`Bổ sung tiểu sử`}</span>.
-                    </p>
-                  </>
-                )}
+                {mode === "edit_person" && <FormSection>
+                  <TextField id="contribute-edit-name" label={t`Họ và tên`} icon={<IconUser />} value={editName} placeholder={t`Chạm để nhập`} onChange={(e) => setEditName(e.target.value)} />
+                  <CheckRow label={t`Đã mất`} checked={!editIsLiving} onChange={(e) => setEditIsLiving(!e.target.checked)} />
+                  <TextField id="contribute-edit-birth-year" label={t`Năm sinh`} icon={<IconCalendar />} type="number" inputMode="numeric" value={editBirthYear} onChange={(e) => setEditBirthYear(e.target.value)} placeholder="1920" />
+                  {!editIsLiving && <TextField id="contribute-edit-death-year" label={t`Năm mất`} icon={<IconCalendar />} type="number" inputMode="numeric" value={editDeathYear} onChange={(e) => setEditDeathYear(e.target.value)} placeholder="1990" />}
+                  <TextField id="contribute-edit-birth-place" label={t`Nơi sinh`} icon={<IconMapPin />} value={editBirthPlace} placeholder={t`Chạm để nhập`} onChange={(e) => setEditBirthPlace(e.target.value)} />
+                  {!editIsLiving && <TextField id="contribute-edit-burial-place" label={t`Nơi an táng`} icon={<IconGrave />} value={editBurialPlace} placeholder={t`Chạm để nhập`} onChange={(e) => setEditBurialPlace(e.target.value)} />}
+                  <p className="px-4 text-xs text-muted-foreground italic"><Trans>Để thêm thông tin tiểu sử (cụ làm gì, sống ở đâu…), chuyển sang tab </Trans><span className="font-medium">{t`Bổ sung tiểu sử`}</span>.</p>
+                </FormSection>}
 
-                {mode === "add_note" && (
-                  <Field label={t`Nội dung bổ sung tiểu sử`}>
-                    <Textarea
-                      value={noteAddition}
-                      onChange={(e) => setNoteAddition(e.target.value)}
-                      rows={5}
-                      placeholder={t`Cụ từng làm hương trưởng làng X từ 1932 đến 1945…`}
-                    />
-                  </Field>
-                )}
+                {mode === "add_note" && <FormSection>
+                  <FieldRow id="contribute-note" label={t`Nội dung bổ sung tiểu sử`}><Textarea id="contribute-note" value={noteAddition} onChange={(e) => setNoteAddition(e.target.value)} rows={5} placeholder={t`Cụ từng làm hương trưởng làng X từ 1932 đến 1945…`} /></FieldRow>
+                </FormSection>}
 
-                {mode === "add_person" && (
-                  <>
-                    <div className="flex items-center gap-2 flex-wrap text-sm">
-                      <span className="text-muted-foreground">{t`Quan hệ:`}</span>
-                      <div className="inline-flex rounded-md border bg-background overflow-hidden">
-                        <button
-                          type="button"
-                          onClick={() => setAddAs("child")}
-                          aria-pressed={addAs === "child"}
-                          className={`px-3 h-9 ${
-                            addAs === "child"
-                              ? "bg-primary text-primary-foreground"
-                              : "hover:bg-soft"
-                          }`}
-                        >
-                          {t`Là con của ${focalPerson.full_name}`}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setAddAs("spouse")}
-                          aria-pressed={addAs === "spouse"}
-                          className={`px-3 h-9 border-l ${
-                            addAs === "spouse"
-                              ? "bg-primary text-primary-foreground"
-                              : "hover:bg-soft"
-                          }`}
-                        >
-                          {t`Là vợ / chồng`}
-                        </button>
-                      </div>
-                    </div>
-                    <Field label={t`Họ và tên`}>
-                      <Input
-                        icon={<IconUser />}
-                        value={addName}
-                        onChange={(e) => setAddName(e.target.value)}
-                      />
-                    </Field>
-                    <div className="flex items-center gap-4 text-sm">
-                      <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <CheckControl
-                          type="radio"
-                          name="add_gender"
-                          checked={addGender === "M"}
-                          onChange={() => setAddGender("M")}
-                        />
-                        <span>{t`Nam`}</span>
-                      </label>
-                      <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <CheckControl
-                          type="radio"
-                          name="add_gender"
-                          checked={addGender === "F"}
-                          onChange={() => setAddGender("F")}
-                        />
-                        <span>{t`Nữ`}</span>
-                      </label>
-                      <label className="inline-flex items-center gap-2 cursor-pointer ml-auto">
-                        <CheckControl
-                          type="checkbox"
-                          checked={!addIsLiving}
-                          onChange={(e) => setAddIsLiving(!e.target.checked)}
-                        />
-                        <span>{t`Đã mất`}</span>
-                      </label>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Field label={t`Năm sinh`}>
-                        <Input
-                          icon={<IconCalendar />}
-                          type="number"
-                          value={addBirthYear}
-                          onChange={(e) => setAddBirthYear(e.target.value)}
-                          placeholder="1950"
-                        />
-                      </Field>
-                      {!addIsLiving && (
-                        <Field label={t`Năm mất`}>
-                          <Input
-                            icon={<IconCalendar />}
-                            type="number"
-                            value={addDeathYear}
-                            onChange={(e) => setAddDeathYear(e.target.value)}
-                          />
-                        </Field>
-                      )}
-                    </div>
-                    <Field label={t`Ghi chú`}>
-                      <Textarea
-                        value={addBio}
-                        onChange={(e) => setAddBio(e.target.value)}
-                        rows={3}
-                      />
-                    </Field>
-                  </>
-                )}
+                {mode === "add_person" && <FormSection>
+                  <SelectRow id="contribute-relation" label={t`Quan hệ:`} value={addAs} onChange={(e) => setAddAs(e.target.value as AddPersonAs)}>
+                    <option value="child">{t`Là con của ${focalPerson.full_name}`}</option><option value="spouse">{t`Là vợ / chồng`}</option>
+                  </SelectRow>
+                  <TextField id="contribute-add-name" label={t`Họ và tên`} icon={<IconUser />} value={addName} placeholder={t`Chạm để nhập`} onChange={(e) => setAddName(e.target.value)} />
+                  <ChoiceRow type="radio" label={t`Nam`} name="add_gender" checked={addGender === "M"} onChange={() => setAddGender("M")} />
+                  <ChoiceRow type="radio" label={t`Nữ`} name="add_gender" checked={addGender === "F"} onChange={() => setAddGender("F")} />
+                  <CheckRow label={t`Đã mất`} checked={!addIsLiving} onChange={(e) => setAddIsLiving(!e.target.checked)} />
+                  <TextField id="contribute-add-birth-year" label={t`Năm sinh`} icon={<IconCalendar />} type="number" value={addBirthYear} onChange={(e) => setAddBirthYear(e.target.value)} placeholder="1950" />
+                  {!addIsLiving && <TextField id="contribute-add-death-year" label={t`Năm mất`} icon={<IconCalendar />} type="number" value={addDeathYear} placeholder={t`Chạm để nhập`} onChange={(e) => setAddDeathYear(e.target.value)} />}
+                  <FieldRow id="contribute-add-bio" label={t`Ghi chú`}><Textarea id="contribute-add-bio" value={addBio} onChange={(e) => setAddBio(e.target.value)} rows={3} placeholder={t`Chạm để nhập`} /></FieldRow>
+                </FormSection>}
               </div>
 
-              {/* Submitter identity */}
-              <div className="mt-5 pt-4 border-t space-y-3">
-                <p className="text-xs text-muted-foreground">
-                  {t`Thông tin liên hệ — admin có thể cần xác nhận với bạn.`}
-                </p>
-                {isGuest && (
-                  <>
-                    <Field label={t`Tên của bạn`}>
-                      <Input
-                        icon={<IconUser />}
-                        value={submitterName}
-                        onChange={(e) => setSubmitterName(e.target.value)}
-                        placeholder={t`Nguyễn Văn B`}
-                      />
-                    </Field>
-                    <Field label={t`Email hoặc số điện thoại`}>
-                      <Input
-                        icon={<IconMail />}
-                        value={submitterContact}
-                        onChange={(e) => setSubmitterContact(e.target.value)}
-                        placeholder="email@example.com"
-                      />
-                    </Field>
-                  </>
-                )}
-                <Field label={t`Quan hệ của bạn với ${focalPerson.full_name}`}>
-                  <Input
-                    icon={<IconUsers />}
-                    value={submitterRelation}
-                    onChange={(e) => setSubmitterRelation(e.target.value)}
-                    placeholder={t`cháu nội, em họ, khách…`}
-                  />
-                </Field>
-                <Field label={t`Ghi chú / nguồn (tuỳ chọn)`}>
-                  <Textarea
-                    value={submitterNote}
-                    onChange={(e) => setSubmitterNote(e.target.value)}
-                    rows={2}
-                    placeholder={t`Tôi có giấy chứng tử, hoặc bố tôi kể lại…`}
-                  />
-                </Field>
-              </div>
+              <FormSection className="mt-5 border-t pt-4" title={t`Thông tin liên hệ — admin có thể cần xác nhận với bạn.`}>
+                {isGuest && <>
+                  <TextField id="contribute-submitter-name" label={t`Tên của bạn`} icon={<IconUser />} value={submitterName} onChange={(e) => setSubmitterName(e.target.value)} placeholder={t`Nguyễn Văn B`} />
+                  <TextField id="contribute-submitter-contact" label={t`Email hoặc số điện thoại`} icon={<IconMail />} value={submitterContact} onChange={(e) => setSubmitterContact(e.target.value)} placeholder="email@example.com" />
+                </>}
+                <TextField id="contribute-submitter-relation" label={t`Quan hệ của bạn với ${focalPerson.full_name}`} icon={<IconUsers />} value={submitterRelation} onChange={(e) => setSubmitterRelation(e.target.value)} placeholder={t`cháu nội, em họ, khách…`} />
+                <FieldRow id="contribute-submitter-note" label={t`Ghi chú / nguồn (tuỳ chọn)`}><Textarea id="contribute-submitter-note" value={submitterNote} onChange={(e) => setSubmitterNote(e.target.value)} rows={2} placeholder={t`Tôi có giấy chứng tử, hoặc bố tôi kể lại…`} /></FieldRow>
+              </FormSection>
 
               {m.error && (
                 <Alert variant="destructive" className="mt-4">
@@ -601,6 +403,7 @@ export function ContributeDialog({
               {isGuest && <CaptchaNotice className="mt-3 text-xs text-muted-foreground" />}
               <FormActions className="mt-3">
                 <Button variant="outline" size="sm" onClick={onClose}>
+                  <IconX className="mr-1.5 h-4 w-4" />
                   {t`Huỷ`}
                 </Button>
                 <Button
@@ -608,7 +411,7 @@ export function ContributeDialog({
                   onClick={() => m.mutate()}
                   disabled={m.isPending}
                 >
-                  <IconSend className="h-4 w-4 mr-1.5" />
+                  <IconCheck className="h-4 w-4 mr-1.5" />
                   {m.isPending ? t`Đang gửi…` : t`Gửi đề xuất`}
                 </Button>
               </FormActions>
@@ -623,40 +426,3 @@ export function ContributeDialog({
 
 // ─── Local helpers ───────────────────────────────────────────────
 
-function ModeTab({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`px-3 h-9 border-l first:border-l-0 ${
-        active ? "bg-primary text-primary-foreground" : "hover:bg-soft"
-      }`}
-    >
-      {label}
-    </button>
-  );
-}
-
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="space-y-1">
-      <Label className="text-xs text-muted-foreground">{label}</Label>
-      {children}
-    </div>
-  );
-}

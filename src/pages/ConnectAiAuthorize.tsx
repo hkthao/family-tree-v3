@@ -1,4 +1,5 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
+import { FormSection } from "@/components/form/FormSection";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -9,7 +10,7 @@ import { AppLogo } from "@/components/AppLogo";
 import { IconCheck, IconShield, IconX } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { FormActions } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import { mcpUrl, type ApiTokenScope } from "@/lib/queries/api-tokens";
 import { supabase } from "@/lib/supabase";
@@ -240,20 +241,22 @@ export default function ConnectAiAuthorize() {
                 <Alert variant="destructive">
                   <AlertDescription>{t`Chỉ quản trị dòng họ mới kết nối được AI. Tài khoản này chưa quản trị dòng họ nào.`}</AlertDescription>
                 </Alert>
-                <div className="connect-app-actions flex gap-2">
+                <FormActions className="connect-app-actions">
                   <Button type="button" variant="outline" className="flex-1" onClick={deny}><IconX className="mr-1.5 h-4 w-4" />{t`Từ chối`}</Button>
-                </div>
+                </FormActions>
               </>
             ) : (
               <>
                 {!isAdminScope && (
-                  <div className="space-y-2">
-                    <Label htmlFor="oauth-clan">{t`Dòng họ cho phép AI làm việc`}</Label>
+                  <FormSection>
+                    <fieldset className="field-group field-group--app">
+                      <legend className="field-section-caption px-4 pb-1.5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t`Dòng họ cho phép AI làm việc`}</legend>
                     <div className="overflow-hidden rounded-xl border bg-background">
                       {clans.map((c) => (
                         <ChoiceRow key={c.id} type="checkbox" name="oauth-clans" checked={picked.some((p) => p.id === c.id)} onChange={() => setPicked(picked.some((p) => p.id === c.id) ? picked.filter((p) => p.id !== c.id) : [...picked, c])} label={<span className="block truncate">{c.name}</span>} note={t`${c.person_count ?? 0} người`} />
                       ))}
                     </div>
+                    </fieldset>
                     {clans.length > 1 && (
                       <Button
                         type="button"
@@ -264,7 +267,7 @@ export default function ConnectAiAuthorize() {
                         {t`Chọn tất cả ${clans.length} dòng họ`}
                       </Button>
                     )}
-                  </div>
+                  </FormSection>
                 )}
 
                 <fieldset className="space-y-2">
@@ -301,7 +304,7 @@ export default function ConnectAiAuthorize() {
                   </Alert>
                 )}
 
-                <div className="connect-app-actions flex gap-2">
+                <FormActions className="connect-app-actions">
                   <Button
                     type="button"
                     variant="outline"
@@ -321,7 +324,7 @@ export default function ConnectAiAuthorize() {
                     <IconCheck className="mr-1.5 h-4 w-4" />
                     {busy ? t`Đang cấp quyền…` : t`Cho phép`}
                   </Button>
-                </div>
+                </FormActions>
               </>
             )}
           </div>
