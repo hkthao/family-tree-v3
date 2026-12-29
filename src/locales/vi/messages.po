@@ -799,8 +799,8 @@ msgid "{0} ngày trước"
 msgstr "{0} ngày trước"
 
 #. placeholder {0}: c.person_count
+#. placeholder {0}: c.person_count ?? 0
 #. placeholder {0}: clan.person_count
-#. placeholder {0}: countByBranch.get(b.id) ?? 0
 #: src/components/ClanPicker.tsx
 #: src/components/ClanPicker.tsx
 #: src/components/ClanStatsPanel.tsx
@@ -810,6 +810,7 @@ msgstr "{0} ngày trước"
 #: src/pages/clan/DataCheck.tsx
 #: src/pages/clan/Heritage.tsx
 #: src/pages/clan/People.tsx
+#: src/pages/ConnectAiAuthorize.tsx
 msgid "{0} người"
 msgstr "{0} người"
 
@@ -2147,6 +2148,7 @@ msgid "Bài vị"
 msgstr "Bài vị"
 
 #: src/components/HelpIndexControls.tsx
+#: src/components/HelpIndexControls.tsx
 #: src/components/panel/PanelHost.tsx
 #: src/lib/pageGuide/general.ts
 #: src/lib/pageTitle.ts
@@ -3421,10 +3423,6 @@ msgstr "Bản ngang"
 msgid "Bạn nhận được một tấm thiệp chúc Tết"
 msgstr "Bạn nhận được một tấm thiệp chúc Tết"
 
-#: src/pages/Account.tsx
-msgid "Bạn nhận email/thông báo nhắc sinh nhật, ngày giỗ và sự kiện của các dòng họ dưới đây. Huỷ theo dõi để ngừng nhận."
-msgstr "Bạn nhận email/thông báo nhắc sinh nhật, ngày giỗ và sự kiện của các dòng họ dưới đây. Huỷ theo dõi để ngừng nhận."
-
 #: src/pages/site/SitePerson.tsx
 msgid "Bạn nhớ điều gì về người này? Góp một câu chuyện →"
 msgstr "Bạn nhớ điều gì về người này? Góp một câu chuyện →"
@@ -3539,6 +3537,10 @@ msgstr "Bánh trôi bánh chay, nhớ về tổ tiên."
 msgid "Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá nhân, trong lúc chờ người điều hành xem."
 msgstr "Báo “người còn sống” sẽ ẩn nội dung này ngay để bảo vệ thông tin cá nhân, trong lúc chờ người điều hành xem."
 
+#: src/pages/Account.tsx
+msgid "Báo cả khi app đang đóng"
+msgstr "Báo cả khi app đang đóng"
+
 #: src/features/community-tree/PersonComments.tsx
 msgid "Báo cáo"
 msgstr "Báo cáo"
@@ -3651,10 +3653,6 @@ msgstr "Bật để chỉ nhận thông báo sự kiện của một chi cụ th
 msgid "Bật để người xem qua link thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
 msgstr "Bật để người xem qua link thấy thêm ngày sinh và ảnh (ảnh vẫn theo ô “Ẩn ảnh thật” bên dưới). Người dưới 16 tuổi hoặc chưa rõ năm sinh không hiện ảnh và ngày sinh. Chỉ bật khi cả họ đã đồng ý."
 
-#: src/pages/Account.tsx
-msgid "Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt."
-msgstr "Bật để nhận thông báo đẩy. App vẫn nhắc qua email và trang Hôm nay nếu để tắt."
-
 #: src/pages/clan/Members.tsx
 msgid "Bật khi bạn chắc người này đúng là người trong cây."
 msgstr "Bật khi bạn chắc người này đúng là người trong cây."
@@ -3670,6 +3668,14 @@ msgstr "Bật lại"
 #: src/pages/admin/Config.tsx
 msgid "Bật linh vật"
 msgstr "Bật linh vật"
+
+#: src/pages/Account.tsx
+msgid "Bật nhắc"
+msgstr "Bật nhắc"
+
+#: src/pages/Account.tsx
+msgid "Bật nhắc trên điện thoại"
+msgstr "Bật nhắc trên điện thoại"
 
 #: src/components/ReminderCard.tsx
 msgid "Bật nhắc trên máy này"
@@ -3790,11 +3796,6 @@ msgstr "Bình thường hoá quan hệ với Mỹ (1995)"
 #: src/pages/clan/RestingPlaceForm.tsx
 msgid "Bỏ"
 msgstr "Bỏ"
-
-#. placeholder {0}: c.name
-#: src/pages/ConnectAiAuthorize.tsx
-msgid "Bỏ {0}"
-msgstr "Bỏ {0}"
 
 #. placeholder {0}: link.points?.length ?? 0
 #: src/components/treeCanvas/CanvasPalette.tsx
@@ -4137,10 +4138,6 @@ msgstr "Các dòng họ bạn tham gia."
 msgid "Các dòng họ công khai bạn có thể xem."
 msgstr "Các dòng họ công khai bạn có thể xem."
 
-#: src/pages/MyFeedback.tsx
-msgid "Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi của quản trị."
-msgstr "Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi của quản trị."
-
 #: src/components/BookTextsSection.tsx
 msgid "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
 msgstr "Các lễ cúng chính và văn khấn; nhà thờ họ, hội đồng gia tộc; ruộng hương hỏa, kỵ điền. Ngày giỗ, quan hệ cưới gả, mộ phần được sổ tự lập từ dữ liệu."
@@ -4476,7 +4473,6 @@ msgstr "cập nhật"
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/PersonListRow.tsx
-#: src/pages/Customs.tsx
 msgid "Cập nhật"
 msgstr "Cập nhật"
 
@@ -4820,6 +4816,8 @@ msgstr "cha/mẹ"
 msgid "Chạm để di chuyển / phóng to cây"
 msgstr "Chạm để di chuyển / phóng to cây"
 
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 msgid "Chạm để nhập"
@@ -5112,12 +5110,12 @@ msgid "Chỉ ghi {focalName} là cha/mẹ của con này."
 msgstr "Chỉ ghi {focalName} là cha/mẹ của con này."
 
 #: src/features/community-tree/CommunityTreePage.tsx
+msgid "Chỉ ghi điều có nguồn"
+msgstr "Chỉ ghi điều có nguồn"
+
+#: src/features/community-tree/CommunityTreePage.tsx
 msgid "Chỉ ghi điều mình biết hoặc có nguồn. Không bịa quan hệ, không tự nhận dòng dõi để nổi."
 msgstr "Chỉ ghi điều mình biết hoặc có nguồn. Không bịa quan hệ, không tự nhận dòng dõi để nổi."
-
-#: src/pages/Account.tsx
-msgid "Chỉ gửi khi tuần đó có nội dung. Bỏ tích để dừng."
-msgstr "Chỉ gửi khi tuần đó có nội dung. Bỏ tích để dừng."
 
 #: src/pages/clan/DataCheck.tsx
 msgid "Chỉ hiện 100 chỗ đầu. Sửa bớt rồi tải lại để xem tiếp."
@@ -5249,7 +5247,6 @@ msgstr "Chỉ thêm người có nguồn rõ ràng, ví dụ gia phả giấy, b
 msgid "Chỉ thêm người đã mất."
 msgstr "Chỉ thêm người đã mất."
 
-#: src/pages/AnnouncementDetail.tsx
 #: src/pages/clan/ContributionDetail.tsx
 msgid "Chi tiết"
 msgstr "Chi tiết"
@@ -5400,6 +5397,8 @@ msgid "Chính sách quyền riêng tư"
 msgstr "Chính sách quyền riêng tư"
 
 #: src/lib/navModel.tsx
+#: src/pages/ConnectAiAuthorize.tsx
+#: src/pages/ConnectCalendarApp.tsx
 msgid "Chính sách riêng tư"
 msgstr "Chính sách riêng tư"
 
@@ -5516,10 +5515,6 @@ msgstr "Cho phép"
 #: src/components/community/MemoryForm.tsx
 msgid "Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ"
 msgstr "Cho phép dùng đóng góp này khi soạn tiểu sử / video kỷ niệm của dòng họ"
-
-#: src/pages/Account.tsx
-msgid "Cho phép thông báo"
-msgstr "Cho phép thông báo"
 
 #: src/components/MyProfileCard.tsx
 msgid "Chờ quản trị xác nhận"
@@ -6622,10 +6617,14 @@ msgstr "chưa công khai"
 msgid "Chưa đánh dấu Thuỷ tổ"
 msgstr "Chưa đánh dấu Thuỷ tổ"
 
+#: src/pages/Account.tsx
+msgid "Chưa đặt tên"
+msgstr "Chưa đặt tên"
+
+#: src/components/AccountAnnouncementRow.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/NotificationBell.tsx
 #: src/features/community-tree/CommunityTreePage.tsx
-#: src/pages/Announcements.tsx
 msgid "Chưa đọc"
 msgstr "Chưa đọc"
 
@@ -6981,6 +6980,7 @@ msgstr "Có ghi nghề nghiệp, chức vụ"
 #: src/lib/navModel.tsx
 #: src/lib/pageGuide/general.ts
 #: src/lib/pageTitle.ts
+#: src/pages/Changelog.tsx
 #: src/pages/clan/Dashboard.tsx
 msgid "Có gì mới"
 msgstr "Có gì mới"
@@ -9012,18 +9012,6 @@ msgstr "Đăng bài mới"
 msgid "Đang bật"
 msgstr "Đang bật"
 
-#: src/pages/Account.tsx
-msgid "Đang bật — nhận bản tin mỗi tuần"
-msgstr "Đang bật — nhận bản tin mỗi tuần"
-
-#: src/pages/Account.tsx
-msgid "Đang bật — nhận email mùng 1 và rằm"
-msgstr "Đang bật — nhận email mùng 1 và rằm"
-
-#: src/pages/Account.tsx
-msgid "Đang bật trên thiết bị này"
-msgstr "Đang bật trên thiết bị này"
-
 #: src/components/SubscriptionSettings.tsx
 msgid "Đang bật…"
 msgstr "Đang bật…"
@@ -9427,9 +9415,12 @@ msgstr "Đăng nhập hoặc tạo tài khoản để tham gia."
 msgid "Đăng nhập nhanh (quét mã QR)"
 msgstr "Đăng nhập nhanh (quét mã QR)"
 
+#: src/pages/Account.tsx
+msgid "Đăng nhập sang máy khác"
+msgstr "Đăng nhập sang máy khác"
+
 #: src/components/QrSignInButton.tsx
 #: src/components/UserCardMenu.tsx
-#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 msgid "Đăng nhập trên điện thoại"
 msgstr "Đăng nhập trên điện thoại"
@@ -9807,7 +9798,6 @@ msgstr "Đang xử lý…"
 #: src/components/TermsConsentGate.tsx
 #: src/components/UserCardMenu.tsx
 #: src/pages/Account.tsx
-#: src/pages/Account.tsx
 msgid "Đăng xuất"
 msgstr "Đăng xuất"
 
@@ -10101,6 +10091,7 @@ msgstr "Đề nghị tôi đã gửi ({0})"
 #: src/components/ReminderCard.tsx
 #: src/components/UpdateBanner.tsx
 #: src/features/community-tree/CommunityOnboardingInvite.tsx
+#: src/pages/Account.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/InlawsConfirm.tsx
 msgid "Để sau"
@@ -10192,6 +10183,10 @@ msgstr "đến {to}"
 #: src/components/PersonFactsCard.tsx
 msgid "Đến năm"
 msgstr "Đến năm"
+
+#: src/pages/Account.tsx
+msgid "Đến ngày giỗ, sinh nhật, điện thoại sẽ tự báo cho bạn. Hãy bấm Cho phép khi máy hỏi."
+msgstr "Đến ngày giỗ, sinh nhật, điện thoại sẽ tự báo cho bạn. Hãy bấm Cho phép khi máy hỏi."
 
 #: src/components/gallery/GalleryScene.tsx
 msgid "Đến vị trí ngắm đẹp"
@@ -10504,7 +10499,6 @@ msgstr "Đỏ rượu vang"
 msgid "Đỏ son viền vàng"
 msgstr "Đỏ son viền vàng"
 
-#: src/pages/Customs.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Độ tin cậy"
 msgstr "Độ tin cậy"
@@ -10875,10 +10869,12 @@ msgid "Đời đông nhất"
 msgstr "Đời đông nhất"
 
 #: src/pages/Account.tsx
+#: src/pages/Account.tsx
 msgid "Đổi email"
 msgstr "Đổi email"
 
 #: src/components/UserCardMenu.tsx
+#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Đổi mật khẩu"
@@ -11000,6 +10996,8 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/pages/clan/Relations.tsx
 #: src/pages/site/SiteHonor.tsx
 #: src/pages/site/SiteNotices.tsx
+#: src/pages/Videos.tsx
+#: src/pages/Videos.tsx
 msgid "Đóng"
 msgstr "Đóng"
 
@@ -11142,12 +11140,9 @@ msgstr "dòng họ"
 #: src/pages/admin/Clans.tsx
 #: src/pages/admin/DongHoPage.tsx
 #: src/pages/admin/Feedback.tsx
-#: src/pages/Announcements.tsx
-#: src/pages/Changelog.tsx
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
 #: src/pages/Clans.tsx
-#: src/pages/Contact.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/SiteHome.tsx
 #: src/pages/site/SiteHome.tsx
@@ -11214,7 +11209,6 @@ msgstr "Dòng họ đã dùng hết {0} — hãy xoá bớt ảnh/ghi âm cũ tr
 msgid "Dòng họ đã dùng hết {0}. Hãy xoá bớt ảnh/ghi âm cũ."
 msgstr "Dòng họ đã dùng hết {0}. Hãy xoá bớt ảnh/ghi âm cũ."
 
-#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 msgid "Dòng họ đang theo dõi"
 msgstr "Dòng họ đang theo dõi"
@@ -11692,6 +11686,7 @@ msgid "Em bé"
 msgstr "Em bé"
 
 #: src/components/auth/AuthControls.tsx
+#: src/pages/Account.tsx
 msgid "Email"
 msgstr "Email"
 
@@ -11707,10 +11702,6 @@ msgstr "Email / số điện thoại / Zalo — để trống cũng được"
 #: src/lib/authError.ts
 msgid "Email chưa được xác nhận. Xem hộp thư rồi bấm vào liên kết."
 msgstr "Email chưa được xác nhận. Xem hộp thư rồi bấm vào liên kết."
-
-#: src/pages/Account.tsx
-msgid "Email gửi vào sáng sớm (cron chạy 1 lần/ngày). Bỏ tích để dừng."
-msgstr "Email gửi vào sáng sớm (cron chạy 1 lần/ngày). Bỏ tích để dừng."
 
 #: src/pages/Account.tsx
 msgid "Email hiện tại:"
@@ -11731,6 +11722,10 @@ msgstr "Email mới"
 #: src/lib/authError.ts
 msgid "Email này đã có tài khoản. Hãy đăng nhập."
 msgstr "Email này đã có tài khoản. Hãy đăng nhập."
+
+#: src/pages/Account.tsx
+msgid "Email nhắc thắp hương"
+msgstr "Email nhắc thắp hương"
 
 #: src/pages/Account.tsx
 msgid "Email, mật khẩu, theme, QR đăng nhập sang máy khác."
@@ -11896,6 +11891,10 @@ msgstr "Ghi nhận đóng góp công đức."
 #: src/lib/nextSteps.ts
 msgid "Ghi nơi an nghỉ của các cụ"
 msgstr "Ghi nơi an nghỉ của các cụ"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Ghi rõ nguồn"
+msgstr "Ghi rõ nguồn"
 
 #: src/pages/Contact.tsx
 msgid "Ghi rõ tên người, tên dòng họ hoặc link bạn thấy thông tin, và bạn muốn sửa, ẩn hay xoá. Để lại email hoặc số điện thoại để chúng tôi xác minh. Chúng tôi phản hồi trong 2 ngày làm việc; xem, sửa trong 10 ngày, hạn chế hoặc rút đồng ý trong 15 ngày, xoá trong 20 ngày."
@@ -12961,6 +12960,10 @@ msgstr "Gửi góp ý hoặc báo lỗi"
 msgid "Gửi góp ý mới hoặc xem tình trạng của những góp ý đã gửi."
 msgstr "Gửi góp ý mới hoặc xem tình trạng của những góp ý đã gửi."
 
+#: src/pages/Account.tsx
+msgid "Gửi khi tuần đó có nội dung"
+msgstr "Gửi khi tuần đó có nội dung"
+
 #: src/pages/ResetPassword.tsx
 msgid "Gửi lại liên kết đặt lại mật khẩu"
 msgstr "Gửi lại liên kết đặt lại mật khẩu"
@@ -13004,6 +13007,10 @@ msgstr "Gửi lúc"
 #: src/pages/clan/InlawsNew.tsx
 msgid "Gửi mã mời"
 msgstr "Gửi mã mời"
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Gửi mã riêng để người này xác nhận và tự quản lý hồ sơ của mình."
+msgstr "Gửi mã riêng để người này xác nhận và tự quản lý hồ sơ của mình."
 
 #. placeholder {0}: fmt(row.created_at)
 #: src/pages/MyFeedback.tsx
@@ -13299,10 +13306,6 @@ msgstr "Hiện lại"
 msgid "Hiện lại hồ sơ của tôi"
 msgstr "Hiện lại hồ sơ của tôi"
 
-#: src/pages/Account.tsx
-msgid "Hiện mã QR — mở camera điện thoại, quét để đăng nhập cùng tài khoản, không phải gõ mật khẩu. Mã hiệu lực ~5 phút và chỉ dùng được một lần."
-msgstr "Hiện mã QR — mở camera điện thoại, quét để đăng nhập cùng tài khoản, không phải gõ mật khẩu. Mã hiệu lực ~5 phút và chỉ dùng được một lần."
-
 #: src/components/QrSignInButton.tsx
 msgid "Hiện mã QR — quét bằng điện thoại để đăng nhập cùng tài khoản này"
 msgstr "Hiện mã QR — quét bằng điện thoại để đăng nhập cùng tài khoản này"
@@ -13381,6 +13384,10 @@ msgstr "Hiện trên dòng thời gian dòng họ"
 #: src/pages/admin/PodcastPage.tsx
 msgid "Hiện trên trang Podcast"
 msgstr "Hiện trên trang Podcast"
+
+#: src/pages/Account.tsx
+msgid "Hiện trong dòng họ và sự kiện"
+msgstr "Hiện trong dòng họ và sự kiện"
 
 #: src/pages/admin/BacThangDiemPage.tsx
 msgid "hình"
@@ -14033,6 +14040,9 @@ msgstr "Hưởng thọ"
 #: src/components/PersonFactsCard.tsx
 #: src/components/treeCanvas/NewCanvasPanel.tsx
 #: src/pages/Account.tsx
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/ClanFund.tsx
@@ -14051,6 +14061,7 @@ msgstr "Hưởng thọ"
 #: src/pages/clan/TimelineList.tsx
 #: src/pages/clan/TreeCanvas.tsx
 #: src/pages/clan/TreeCanvases.tsx
+#: src/pages/MyFeedback.tsx
 msgid "Huỷ"
 msgstr "Huỷ"
 
@@ -14148,14 +14159,12 @@ msgstr "iPhone: vào Cài đặt → Thông báo → Dòng Họ Việt, rồi b�
 msgid "Ít người nhất"
 msgstr "Ít người nhất"
 
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/Login.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Ít nhất 8 ký tự"
 msgstr "Ít nhất 8 ký tự"
-
-#: src/pages/Account.tsx
-msgid "Ít nhất 8 ký tự."
-msgstr "Ít nhất 8 ký tự."
 
 #: src/components/community/InviteCardDialog.tsx
 msgid "Kể chuyện"
@@ -14371,10 +14380,6 @@ msgstr "Khi ai đó đề xuất nối một người với người trong cây 
 msgid "Khi bấm “{addLabel}”"
 msgstr "Khi bấm “{addLabel}”"
 
-#: src/pages/Account.tsx
-msgid "Khi bật, app sẽ hỏi quyền hiện thông báo. Mỗi sáng đúng ngày giỗ / sinh nhật sẽ có nhắc xuất hiện trên điện thoại — kể cả khi app đang đóng. Bạn có thể tắt bất cứ lúc nào."
-msgstr "Khi bật, app sẽ hỏi quyền hiện thông báo. Mỗi sáng đúng ngày giỗ / sinh nhật sẽ có nhắc xuất hiện trên điện thoại — kể cả khi app đang đóng. Bạn có thể tắt bất cứ lúc nào."
-
 #: src/pages/Clans.tsx
 msgid "Khi có dòng họ chuyển sang chế độ công khai, họ sẽ xuất hiện ở đây."
 msgstr "Khi có dòng họ chuyển sang chế độ công khai, họ sẽ xuất hiện ở đây."
@@ -14567,10 +14572,6 @@ msgstr "Không bắt buộc. Nếu bạn nhập thông tin ở đây,<0>tỉnh/t
 #: src/components/ReminderCard.tsx
 msgid "Không bật được thông báo"
 msgstr "Không bật được thông báo"
-
-#: src/pages/Account.tsx
-msgid "Không bây giờ"
-msgstr "Không bây giờ"
 
 #: src/components/community/MemoryForm.tsx
 msgid "Không cần đăng ký. Người quản lý dòng họ sẽ xem trước khi đăng; tên bạn được ghi là người đóng góp."
@@ -15247,6 +15248,10 @@ msgid "Không nối được: sẽ tạo vòng (người này là tổ tiên ho�
 msgstr "Không nối được: sẽ tạo vòng (người này là tổ tiên hoặc hậu duệ của người kia)."
 
 #: src/features/community-tree/CommunityTreePage.tsx
+msgid "Không phá dữ liệu"
+msgstr "Không phá dữ liệu"
+
+#: src/features/community-tree/CommunityTreePage.tsx
 msgid "Không phá: không xoá hàng loạt, không sửa ngược đi sửa lại, không gộp bừa."
 msgstr "Không phá: không xoá hàng loạt, không sửa ngược đi sửa lại, không gộp bừa."
 
@@ -15432,6 +15437,11 @@ msgstr "Không thấy tên này. Bạn thử gõ một phần tên nhé."
 #: src/components/FileDropzone.tsx
 msgid "Không thể chọn “{filename}”. Hãy chọn file có đuôi {formats}."
 msgstr "Không thể chọn “{filename}”. Hãy chọn file có đuôi {formats}."
+
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
+msgid "Không thể hoàn tác"
+msgstr "Không thể hoàn tác"
 
 #: src/components/ladder/LadderBackgroundPanel.tsx
 msgid "Không thể lưu thay đổi."
@@ -16220,13 +16230,9 @@ msgstr "Lịch vạn niên"
 #: src/components/BookMetaFields.tsx
 #: src/lib/pageTitle.ts
 #: src/pages/clan/ContributionDetail.tsx
+#: src/pages/Contact.tsx
 msgid "Liên hệ"
 msgstr "Liên hệ"
-
-#: src/pages/Contact.tsx
-#: src/pages/Contact.tsx
-msgid "Liên hệ / phản hồi"
-msgstr "Liên hệ / phản hồi"
 
 #: src/components/ErrorPage.tsx
 msgid "Liên hệ hỗ trợ"
@@ -16500,6 +16506,7 @@ msgstr "Loại giao dịch"
 
 #: src/components/HelpIndexControls.tsx
 #: src/components/HelpIndexControls.tsx
+#: src/components/HelpIndexControls.tsx
 msgid "Loại hướng dẫn"
 msgstr "Loại hướng dẫn"
 
@@ -16730,6 +16737,7 @@ msgid "Lọc theo vai trò"
 msgstr "Lọc theo vai trò"
 
 #: src/pages/Customs.tsx
+#: src/pages/Customs.tsx
 msgid "Lọc theo vùng"
 msgstr "Lọc theo vùng"
 
@@ -16830,10 +16838,6 @@ msgstr "Lớn (≥50)"
 #: src/pages/clan/MapStats.tsx
 msgid "Lớp bản đồ"
 msgstr "Lớp bản đồ"
-
-#: src/pages/Account.tsx
-msgid "Lớp nhắc bổ sung — chạy ngay cả khi app đóng. Cần trình duyệt + (trên iOS) đã cài app vào màn hình chính."
-msgstr "Lớp nhắc bổ sung — chạy ngay cả khi app đóng. Cần trình duyệt + (trên iOS) đã cài app vào màn hình chính."
 
 #: src/components/timeline/TimelineIcon.tsx
 msgid "Lúa"
@@ -17116,6 +17120,10 @@ msgstr "Mã QR"
 #: src/lib/nextSteps.ts
 msgid "Mã QR cho từng người"
 msgstr "Mã QR cho từng người"
+
+#: src/pages/Account.tsx
+msgid "Mã QR đăng nhập"
+msgstr "Mã QR đăng nhập"
 
 #: src/pages/Login.tsx
 msgid "Mã QR không hợp lệ."
@@ -17975,10 +17983,6 @@ msgstr "Mọi loại"
 msgid "Mọi mức độ"
 msgstr "Mọi mức độ"
 
-#: src/pages/Account.tsx
-msgid "Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp dụng cho tài khoản này, không phụ thuộc dòng họ nào."
-msgstr "Mỗi ngày 1 và ngày 15 âm lịch, app gửi email nhắc thắp hương. Áp dụng cho tài khoản này, không phụ thuộc dòng họ nào."
-
 #: src/pages/clan/Memories.tsx
 msgid "Mọi người"
 msgstr "Mọi người"
@@ -18142,10 +18146,6 @@ msgstr "Mỗi trường còn trống bên trái sẽ được lấp từ bên ph
 msgid "Mọi tuần"
 msgstr "Mọi tuần"
 
-#: src/pages/Account.tsx
-msgid "Mỗi tuần một email (và thông báo đẩy) gộp: sự kiện 7 ngày tới, người mới thêm vào cây, và thông báo mới của dòng họ bạn."
-msgstr "Mỗi tuần một email (và thông báo đẩy) gộp: sự kiện 7 ngày tới, người mới thêm vào cây, và thông báo mới của dòng họ bạn."
-
 #: src/pages/clan/Members.tsx
 msgid "Mọi vai trò"
 msgstr "Mọi vai trò"
@@ -18163,10 +18163,6 @@ msgstr "Mỗi vòng"
 #: src/pages/Customs.tsx
 msgid "Mọi vùng"
 msgstr "Mọi vùng"
-
-#: src/pages/Contact.tsx
-msgid "Mọi ý kiến đều giúp app tốt hơn. Không cần ngại — viết ngắn cũng được. Có thể gửi không cần đăng nhập."
-msgstr "Mọi ý kiến đều giúp app tốt hơn. Không cần ngại — viết ngắn cũng được. Có thể gửi không cần đăng nhập."
 
 #: src/components/QuickActionsCard.tsx
 msgid "Mời, chia sẻ và quản lý họ"
@@ -19255,6 +19251,7 @@ msgstr "Người con của gia đình lên đường làm nghĩa vụ với đ�
 #: src/components/InlawFamilyCard.tsx
 #: src/components/InlawMiniTree.tsx
 #: src/features/community-tree/ClanCommunitySettingsCard.tsx
+#: src/features/community-tree/CommunityTreePage.tsx
 #: src/features/community-tree/displayText.ts
 #: src/features/community-tree/types.ts
 #: src/pages/clan/PersonDetail.tsx
@@ -19737,8 +19734,8 @@ msgid "Nhà Trần"
 msgstr "Nhà Trần"
 
 #: src/pages/Account.tsx
-msgid "Nhắc mùng 1 / rằm âm lịch"
-msgstr "Nhắc mùng 1 / rằm âm lịch"
+msgid "Nhắc mùng 1 và rằm"
+msgstr "Nhắc mùng 1 và rằm"
 
 #: src/components/ReminderCard.tsx
 msgid "Nhắc ngày giỗ"
@@ -19751,6 +19748,10 @@ msgstr "Nhắc ngày giỗ trên máy này"
 #: src/pages/clan/RestingPlaceDetail.tsx
 msgid "Nhắc tảo mộ / chạp họ"
 msgstr "Nhắc tảo mộ / chạp họ"
+
+#: src/pages/Account.tsx
+msgid "Nhắc trên điện thoại"
+msgstr "Nhắc trên điện thoại"
 
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Nhận"
@@ -19788,10 +19789,6 @@ msgstr "Nhận hồ sơ của bạn"
 #: src/lib/pageGuide.ts
 msgid "Nhận nhắc sự kiện"
 msgstr "Nhận nhắc sự kiện"
-
-#: src/pages/Account.tsx
-msgid "Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại."
-msgstr "Nhận thông báo giỗ/sinh nhật đẩy thẳng vào điện thoại."
 
 #: src/components/calendar/FollowEventsCard.tsx
 msgid "Nhận thông báo qua email khi có sinh nhật, ngày giỗ hoặc sự kiện sắp đến. Chỉ áp dụng cho riêng bạn."
@@ -19877,6 +19874,7 @@ msgstr "Nhập họ tên"
 msgid "Nhập lại mật khẩu"
 msgstr "Nhập lại mật khẩu"
 
+#: src/pages/Account.tsx
 #: src/pages/ResetPassword.tsx
 msgid "Nhập lại mật khẩu mới"
 msgstr "Nhập lại mật khẩu mới"
@@ -20016,10 +20014,6 @@ msgstr "Nhóm người nhận"
 msgid "Nhóm việc cần làm"
 msgstr "Nhóm việc cần làm"
 
-#: src/pages/Podcast.tsx
-msgid "Những câu chuyện ngắn để nghe lúc rảnh — mỗi tập một câu hỏi đáng nghĩ."
-msgstr "Những câu chuyện ngắn để nghe lúc rảnh — mỗi tập một câu hỏi đáng nghĩ."
-
 #: src/components/FilterDrawer.tsx
 #: src/components/ladder/LadderBackgroundPanel.tsx
 #: src/components/SidePanel.tsx
@@ -20157,6 +20151,10 @@ msgstr "Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành
 #: src/lib/navModel.tsx
 msgid "Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành."
 msgstr "Nội dung bị báo cáo hoặc tự ẩn, chờ người điều hành."
+
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Nội dung bị cấm"
+msgstr "Nội dung bị cấm"
 
 #: src/components/ContributeDialog.tsx
 msgid "Nội dung bổ sung tiểu sử"
@@ -20964,6 +20962,7 @@ msgstr "Quạt tổ tiên"
 #: src/components/ClanLayout.tsx
 #: src/components/ClanLayout.tsx
 #: src/components/onboarding/OnboardingCard.tsx
+#: src/components/PodcastViewer.tsx
 #: src/components/QrScannerModal.tsx
 #: src/pages/clan/Quiz.tsx
 #: src/pages/Contact.tsx
@@ -21369,10 +21368,6 @@ msgstr "Sẽ lấp"
 msgid "Sẽ thêm {count} người · {0} quan hệ cha mẹ · {1} cặp vợ chồng"
 msgstr "Sẽ thêm {count} người · {0} quan hệ cha mẹ · {1} cặp vợ chồng"
 
-#: src/pages/Account.tsx
-msgid "Sẽ xoá cache cục bộ trên máy này (an toàn khi dùng chung máy)."
-msgstr "Sẽ xoá cache cục bộ trên máy này (an toàn khi dùng chung máy)."
-
 #: src/components/PersonAvatar.tsx
 msgid "Sen hồng"
 msgstr "Sen hồng"
@@ -21621,7 +21616,6 @@ msgstr "Sổ tay văn hoá"
 #: src/lib/pageTitle.ts
 #: src/lib/pageTitle.ts
 #: src/pages/clan/Heritage.tsx
-#: src/pages/Customs.tsx
 #: src/pages/CustomsDetail.tsx
 msgid "Sổ tay Văn hoá"
 msgstr "Sổ tay Văn hoá"
@@ -22326,6 +22320,10 @@ msgstr "Tạo mã để người này nhận hồ sơ"
 msgid "Tạo mã mời"
 msgstr "Tạo mã mời"
 
+#: src/features/community-tree/CommunityTreePage.tsx
+msgid "Tạo mã nhận hồ sơ"
+msgstr "Tạo mã nhận hồ sơ"
+
 #: src/pages/Signup.tsx
 msgid "Tạo mật khẩu"
 msgstr "Tạo mật khẩu"
@@ -22435,12 +22433,6 @@ msgstr "Tập sau"
 #: src/components/PodcastViewer.tsx
 msgid "Tập trước"
 msgstr "Tập trước"
-
-#: src/pages/Account.tsx
-#: src/pages/Account.tsx
-#: src/pages/Account.tsx
-msgid "Tắt"
-msgstr "Tắt"
 
 #: src/components/quiz/QuizGame.tsx
 msgid "Tắt âm thanh"
@@ -22726,6 +22718,8 @@ msgstr "Tên gọi khác, nơi sinh, tiểu sử."
 
 #: src/components/treeCanvas/CanvasPalette.tsx
 #: src/features/community-tree/AccountPanel.tsx
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
@@ -23974,6 +23968,7 @@ msgstr "thông báo"
 #: src/pages/admin/Announcements.tsx
 #: src/pages/admin/ThongBaoPage.tsx
 #: src/pages/AnnouncementDetail.tsx
+#: src/pages/Announcements.tsx
 #: src/pages/clan/Board.tsx
 #: src/pages/clan/BoardPostDetail.tsx
 #: src/pages/site/postUi.tsx
@@ -23981,16 +23976,12 @@ msgid "Thông báo"
 msgstr "Thông báo"
 
 #: src/lib/navModel.tsx
-#: src/pages/Announcements.tsx
-#: src/pages/Announcements.tsx
-#: src/pages/Changelog.tsx
-#: src/pages/Changelog.tsx
 msgid "Thông báo & cập nhật"
 msgstr "Thông báo & cập nhật"
 
 #: src/pages/Account.tsx
-msgid "Thông báo đẩy (Web Push)"
-msgstr "Thông báo đẩy (Web Push)"
+msgid "Thông báo giỗ và sinh nhật"
+msgstr "Thông báo giỗ và sinh nhật"
 
 #: src/components/NotificationBell.tsx
 msgid "Thông báo hệ thống"
@@ -25406,11 +25397,6 @@ msgstr "Tin nhắn soạn sẵn (sửa thoải mái)"
 msgid "Tin từ hệ thống và dòng họ; tính năng mới."
 msgstr "Tin từ hệ thống và dòng họ; tính năng mới."
 
-#: src/pages/Announcements.tsx
-#: src/pages/Changelog.tsx
-msgid "Tin từ hệ thống, tính năng mới và sửa lỗi."
-msgstr "Tin từ hệ thống, tính năng mới và sửa lỗi."
-
 #: src/lib/navModel.tsx
 msgid "Tin tức, tin vui, thông báo chung của họ."
 msgstr "Tin tức, tin vui, thông báo chung của họ."
@@ -25449,10 +25435,6 @@ msgstr "Tính năng"
 #: src/pages/clan/Settings.tsx
 msgid "Tính năng hiển thị"
 msgstr "Tính năng hiển thị"
-
-#: src/pages/Announcements.tsx
-msgid "Tính năng mới, bảo trì, sửa lỗi quan trọng."
-msgstr "Tính năng mới, bảo trì, sửa lỗi quan trọng."
 
 #: src/pages/Contact.tsx
 msgid "Tính năng muốn có, chỗ chưa tiện…"
@@ -25744,10 +25726,6 @@ msgstr "Tổng chi"
 msgid "Tổng công đức bằng tiền"
 msgstr "Tổng công đức bằng tiền"
 
-#: src/pages/Changelog.tsx
-msgid "Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app."
-msgstr "Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app."
-
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
 #: src/pages/clan/MemoryRooms.tsx
@@ -25800,14 +25778,6 @@ msgstr "Tốt nghiệp"
 #: src/lib/pageGuide.ts
 msgid "Tra cách gọi nhau"
 msgstr "Tra cách gọi nhau"
-
-#: src/components/HelpIndexControls.tsx
-msgid "Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được)."
-msgstr "Tra cứu nhanh cách dùng app. Chọn chủ đề bên dưới, hoặc tìm theo từ khoá (gõ không dấu cũng được)."
-
-#: src/pages/Customs.tsx
-msgid "Tra cứu phong tục, nghi lễ, tín ngưỡng các vùng miền Việt Nam."
-msgstr "Tra cứu phong tục, nghi lễ, tín ngưỡng các vùng miền Việt Nam."
 
 #: src/pages/clan/PersonActionsMenu.tsx
 msgid "Tra cứu quan hệ"
@@ -26310,7 +26280,6 @@ msgstr "Trình duyệt này không gửi được lời nhắc. Bạn mở Lịc
 msgid "Trình duyệt này không hỗ trợ thông báo đẩy. Hãy dùng Xuất lịch (.ics) ở trang Sự kiện để nhận nhắc qua lịch điện thoại quen thuộc."
 msgstr "Trình duyệt này không hỗ trợ thông báo đẩy. Hãy dùng Xuất lịch (.ics) ở trang Sự kiện để nhận nhắc qua lịch điện thoại quen thuộc."
 
-#: src/components/HelpIndexControls.tsx
 #: src/lib/navModel.tsx
 msgid "Trợ giúp"
 msgstr "Trợ giúp"
@@ -26345,6 +26314,7 @@ msgid "Trong 7 ngày họ chỉ xem được cây, không thêm hay báo cáo đ
 msgstr "Trong 7 ngày họ chỉ xem được cây, không thêm hay báo cáo được. Bạn gỡ được bất cứ lúc nào."
 
 #: src/components/HeritageArticle.tsx
+#: src/pages/Docs.tsx
 msgid "Trong bài này"
 msgstr "Trong bài này"
 
@@ -26515,6 +26485,7 @@ msgstr "Từ bạn ngược lên các đời"
 #: src/pages/clan/ContributionDetail.tsx
 #: src/pages/clan/Inlaws.tsx
 #: src/pages/clan/Inlaws.tsx
+#: src/pages/ConnectAiAuthorize.tsx
 #: src/pages/ConnectAiAuthorize.tsx
 #: src/pages/ConnectCalendarApp.tsx
 msgid "Từ chối"
@@ -27481,6 +27452,7 @@ msgid "Vị trí trên bản đồ (tuỳ chọn)"
 msgstr "Vị trí trên bản đồ (tuỳ chọn)"
 
 #: src/components/HelpIndexControls.tsx
+#: src/components/HelpIndexControls.tsx
 #: src/pages/site/SiteHeritageView.tsx
 #: src/pages/site/SiteHeritageView.tsx
 msgid "Video"
@@ -27791,6 +27763,10 @@ msgstr "xã/phường"
 msgid "Xác nhận"
 msgstr "Xác nhận"
 
+#: src/pages/Account.tsx
+msgid "Xác nhận để bật nhắc trên điện thoại."
+msgstr "Xác nhận để bật nhắc trên điện thoại."
+
 #: src/pages/clan/Members.tsx
 msgid "Xác nhận đúng người"
 msgstr "Xác nhận đúng người"
@@ -27803,10 +27779,6 @@ msgstr "Xác nhận liên kết"
 #: src/pages/InlawsConfirm.tsx
 msgid "Xác nhận liên kết dòng họ"
 msgstr "Xác nhận liên kết dòng họ"
-
-#: src/pages/Account.tsx
-msgid "Xác nhận mật khẩu mới"
-msgstr "Xác nhận mật khẩu mới"
 
 #: src/lib/timeline/themes.ts
 msgid "Xanh đêm"
@@ -28691,6 +28663,10 @@ msgstr "Xoá bộ lọc"
 msgid "Xoá cả ảnh và ghi âm kèm theo."
 msgstr "Xoá cả ảnh và ghi âm kèm theo."
 
+#: src/pages/Account.tsx
+msgid "Xoá cache cục bộ trên máy này"
+msgstr "Xoá cache cục bộ trên máy này"
+
 #. placeholder {0}: panel.item.name
 #: src/pages/clan/Cemeteries.tsx
 #: src/pages/clan/Cemeteries.tsx
@@ -28778,6 +28754,8 @@ msgstr "Xoá nơi an nghỉ này?"
 msgid "Xoá nội dung tìm"
 msgstr "Xoá nội dung tìm"
 
+#: src/pages/Account.tsx
+#: src/pages/Account.tsx
 #: src/pages/Account.tsx
 #: src/pages/admin/Users.tsx
 msgid "Xoá tài khoản"
