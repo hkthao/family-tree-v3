@@ -49,15 +49,6 @@
 [data-account-page] .account-menu-action { cursor: default; }
 [data-account-page] .account-menu-action > :last-child:not(.account-menu-copy) { flex: none; }
 
-/* Forms are rendered inside SidePanel; remove the old nested-card frame. */
-.account-side-panel [data-slot="card"] { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.account-side-panel [data-slot="card-header"] { padding: .75rem 1rem .5rem; }
-.account-side-panel [data-slot="card-header"] [data-slot="card-title"] { display: none; }
-.account-side-panel [data-slot="card-content"] { padding: .5rem 1rem 1rem; }
-.account-side-panel [data-slot="card-footer"] { position: sticky; bottom: 0; gap: .5rem; padding: .625rem 1rem; border-top: 1px solid hsl(var(--border)); background: hsl(var(--card)); flex-wrap: nowrap; }
-.account-side-panel [data-slot="card-footer"] button { flex: 1 1 0; width: auto; min-width: 0; min-height: 44px; white-space: nowrap; }
-.account-side-panel input { min-height: 48px; }
-
 [data-account-page] .account-menu-list + .account-menu-list { margin-top: .5rem; }
 .account-push-prompt { display: grid; gap: 1rem; padding: 1rem; font-size: 15px; line-height: 1.5; }
 .account-push-prompt > div { display: flex; gap: .5rem; }
@@ -158,50 +149,17 @@
 [data-account-page] .account-option-theme fieldset > p { margin-bottom: .5rem; font-size: 13px; }
 [data-account-page] .account-option-theme fieldset label { min-height: 44px; }
 
-.account-drawer-form { min-width: 0; }
-.account-drawer-fields { padding: .5rem 1rem 1rem; }
-.account-drawer-fields .field-group { background: hsl(var(--card)); }
-.account-drawer-fields .field-row:focus-within { outline: 0; box-shadow: none; }
-.account-field-error { margin: .5rem 0 0 46px; color: hsl(var(--destructive)); font-size: 13px; }
-.account-drawer-actions {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  gap: .5rem;
-  padding: .625rem 1rem;
-  border-top: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
-}
-.account-drawer-actions button {
-  display: inline-flex;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-  width: 0;
-  min-width: 0;
-  min-height: 44px;
-  padding-inline: .5rem;
-  white-space: nowrap;
-}
-.account-drawer-actions button[type="submit"] { background: #8e2927; color: white; }
-.account-drawer-actions button[type="submit"]:disabled { opacity: .55; }
-.account-drawer-actions button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
-.account-drawer-fields input:focus-visible { outline: 0; box-shadow: none; }
 
 .dark [data-account-page] .account-menu-icon {
   background: color-mix(in srgb, #e47872 19%, hsl(var(--card)));
   color: #f0a09a;
 }
-.dark .account-drawer-actions button[type="submit"] { background: #a53d39; }
 
 @media (min-width: 1024px) {
   [data-account-page] {
     padding-bottom: 2rem;
   }
 }
-
-/* Ghi chú dưới ô nhập trong ngăn kéo. */
-.account-side-panel .account-field-note { padding: 0 .25rem; font-size: 14px; line-height: 1.45; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 
 /* Hàng có nút riêng (Mã QR): nút xuống dòng dưới, chữ không bị ép. */
 [data-account-page] .account-menu-action { flex-wrap: wrap; }

@@ -60,6 +60,7 @@ import "./account.css";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 export default function Account() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -171,7 +172,7 @@ export default function Account() {
         </div>
         </FoldCard>
       </main>
-      <SidePanel className="account-side-panel" open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : panel === "password" ? t`Đổi mật khẩu` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "password" ? t`Ít nhất 8 ký tự` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm" layout="compact">
+      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : panel === "password" ? t`Đổi mật khẩu` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "password" ? t`Ít nhất 8 ký tự` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm">
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
         {panel === "password" && <PasswordCard onCancel={() => setPanel(null)} />}
@@ -301,18 +302,19 @@ function DisplayNameCard({ userId, current, queryClient, onCancel }: DisplayName
   const changed = name.trim() !== (current ?? "").trim();
 
   return (
-    <div className="account-drawer-form">
+    <div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (changed && name.trim()) m.mutate();
         }}
       >
-        <div className="account-drawer-fields">
-          <FormSection>
+        <div className="space-y-3 pb-3">
+          <FormSection footer={<>
+{t`Tên hiển thị trong dòng họ và các sự kiện. Không phải email.`}
+          </>}>
             <TextField label={t`Tên hiển thị`} id="display-name" icon={<IconUser />} placeholder={t`Chạm để nhập`} value={name} maxLength={100} onChange={(e) => setName(e.target.value)} />
           </FormSection>
-          <p className="account-field-note">{t`Tên hiển thị trong dòng họ và các sự kiện. Không phải email.`}</p>
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -325,7 +327,7 @@ function DisplayNameCard({ userId, current, queryClient, onCancel }: DisplayName
           )}
         </div>
         <DrawerActions onCancel={onCancel}>
-          <Button type="submit" variant="outline" disabled={!changed || !name.trim() || m.isPending}>
+          <Button type="submit" disabled={!changed || !name.trim() || m.isPending}>
             {m.isPending ? t`Đang lưu…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Lưu`}</>}
           </Button>
         </DrawerActions>
@@ -360,22 +362,21 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
   });
 
   return (
-    <div className="account-drawer-form">
+    <div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (newEmail.trim()) m.mutate();
         }}
       >
-        <div className="account-drawer-fields">
-          <FormSection>
-            <TextField label={t`Email mới`} id="new-email" icon={<IconMail />} type="email" placeholder={t`Chạm để nhập`} value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
-          </FormSection>
-          <p className="account-field-note">
+        <div className="space-y-3 pb-3">
+          <FormSection footer={<>
           {t`Email hiện tại:`}{" "}
           <span className="font-medium">{currentEmail ?? "—"}</span>. Đổi email
           sẽ gửi liên kết xác nhận đến địa chỉ mới (kiểm tra Mailpit ở local).
-          </p>
+          </>}>
+            <TextField label={t`Email mới`} id="new-email" icon={<IconMail />} type="email" placeholder={t`Chạm để nhập`} value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
+          </FormSection>
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -397,7 +398,7 @@ function EmailCard({ currentEmail, onCancel }: { currentEmail: string | null; on
           )}
         </div>
         <DrawerActions onCancel={onCancel}>
-          <Button type="submit" variant="outline" disabled={!newEmail.trim() || m.isPending}>
+          <Button type="submit" disabled={!newEmail.trim() || m.isPending}>
             {m.isPending ? t`Đang gửi…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Đổi email`}</>}
           </Button>
         </DrawerActions>
@@ -432,20 +433,20 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
   });
 
   return (
-    <div id="mat-khau" className="account-drawer-form scroll-mt-20">
+    <div id="mat-khau" className="scroll-mt-20">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (canSubmit) m.mutate();
         }}
       >
-        <div className="account-drawer-fields">
+        <div className="space-y-3 pb-3">
           <FormSection>
             <TextField label={t`Mật khẩu mới`} id="pw" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
             <TextField label={t`Nhập lại mật khẩu mới`} id="pw2" icon={<IconLock />} type="password" placeholder={t`Chạm để nhập`} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
           </FormSection>
-          {tooShort && <p className="account-field-error">{t`Tối thiểu 8 ký tự.`}</p>}
-          {mismatch && <p className="account-field-error">{t`Không khớp.`}</p>}
+          {tooShort && <p className="px-4 text-sm text-destructive">{t`Tối thiểu 8 ký tự.`}</p>}
+          {mismatch && <p className="px-4 text-sm text-destructive">{t`Không khớp.`}</p>}
           {m.error && (
             <Alert variant="destructive">
               <AlertDescription>{(m.error as Error).message}</AlertDescription>
@@ -458,7 +459,7 @@ function PasswordCard({ onCancel }: { onCancel: () => void }) {
           )}
         </div>
         <DrawerActions onCancel={onCancel}>
-          <Button type="submit" variant="outline" disabled={!canSubmit || m.isPending}>
+          <Button type="submit" disabled={!canSubmit || m.isPending}>
             {m.isPending ? t`Đang đổi…` : <><IconCheck className="h-4 w-4 mr-1.5" />{t`Đổi mật khẩu`}</>}
           </Button>
         </DrawerActions>
@@ -500,18 +501,8 @@ function DeleteAccountCard({ userId, onDeleted, onCancel }: DeleteProps) {
   const canSubmit = !blocked && confirmText === "XOA";
 
   return (
-    <div className="account-drawer-form">
-      <div className="account-drawer-fields">
-        <p className="account-field-note">
-          <Trans>
-            <Trans>
-              <Trans>
-                Hành động này không thể hoàn tác. Nếu bạn đang sở hữu dòng họ có
-                thành viên, hãy chuyển quyền hoặc xoá dòng họ trước.
-              </Trans>
-            </Trans>
-          </Trans>
-        </p>
+    <div>
+      <div className="space-y-3 pb-3">
             {blocked && (
               <Alert variant="destructive">
                 <Trans>
@@ -522,7 +513,16 @@ function DeleteAccountCard({ userId, onDeleted, onCancel }: DeleteProps) {
                 </Trans>
               </Alert>
             )}
-        <FormSection>
+        <FormSection footer={<>
+          <Trans>
+            <Trans>
+              <Trans>
+                Hành động này không thể hoàn tác. Nếu bạn đang sở hữu dòng họ có
+                thành viên, hãy chuyển quyền hoặc xoá dòng họ trước.
+              </Trans>
+            </Trans>
+          </Trans>
+        </>}>
           <TextField
             label={t`Gõ XOA để xác nhận`}
             id="confirm"
@@ -551,10 +551,10 @@ function DeleteAccountCard({ userId, onDeleted, onCancel }: DeleteProps) {
 /** Chân ngăn kéo Tài khoản: Huỷ và nút chính chia đều một hàng. */
 function DrawerActions({ onCancel, children }: { onCancel: () => void; children: ReactNode }) {
   return (
-    <div className="account-drawer-actions">
+    <DrawerFormActions>
       <Button type="button" variant="outline" onClick={onCancel}><IconX className="h-4 w-4 mr-1.5" />{t`Huỷ`}</Button>
       {children}
-    </div>
+    </DrawerFormActions>
   );
 }
 
