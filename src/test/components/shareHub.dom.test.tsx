@@ -102,7 +102,8 @@ describe("Trung tâm chia sẻ", () => {
     fireEvent.click(screen.getByRole("tab", { name: "QR người" }));
     expect(screen.queryByText("Chào đón thành viên mới")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: "Tất cả" }));
-    fireEvent.change(screen.getByLabelText("Trạng thái"), { target: { value: "ended" } });
+    fireEvent.click(screen.getByRole("button", { name: "Bộ lọc & tuỳ chọn" }));
+    fireEvent.change(await screen.findByLabelText("Trạng thái"), { target: { value: "ended" } });
     expect(await screen.findByText("Đã thu hồi")).toBeInTheDocument();
     expect(screen.queryByText("Trần Quốc Tuấn")).toBeNull();
   });

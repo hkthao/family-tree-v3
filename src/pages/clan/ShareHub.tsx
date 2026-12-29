@@ -11,6 +11,8 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { FormSection } from "@/components/form/FormSection";
 import { SelectRow } from "@/components/form/SelectRow";
+import { CollapsibleFilters } from "@/components/CollapsibleFilters";
+import { SearchInput } from "@/components/SearchInput";
 import { TextField } from "@/components/form/TextField";
 import { RowMenu } from "@/components/ui/row-menu";
 import { FormActions } from "@/components/ui/form-actions";
@@ -40,8 +42,6 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Fab } from "@/components/Fab";
 import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { makeQrDataUrl } from "@/lib/cards/exportCard";
 import { listHeritageItems } from "@/lib/queries/heritage";
@@ -241,73 +241,62 @@ export default function ShareHub({
 
       <ClanOgPanel clan={clan} />
 
-      <div
-        className={cn(
-          "flex flex-wrap items-center justify-between gap-2",
-          !embedded && "border-b",
-        )}
-      >
-        {!embedded && !presetKind && (
-          <div
-            role="tablist"
-            aria-label={t`Loại liên kết`}
-            className="flex gap-4 overflow-x-auto"
-          >
-            {(["all", ...HUB_KINDS] as const).map((k) => (
-              <button
-                key={k}
-                role="tab"
-                type="button"
-                aria-selected={kind === k}
-                onClick={() => setKind(k)}
-                className={cn(
-                  "min-h-11 whitespace-nowrap border-b-2 px-1 text-sm",
-                  kind === k
-                    ? "border-primary font-semibold"
-                    : "border-transparent text-muted-foreground",
-                )}
-              >
-                {k === "all" ? t`Tất cả` : KIND_LABEL(k)}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-2", !embedded && "pb-1.5")}>
-          {embedded && !presetKind && (
-            <Select
+      <div className={cn(!embedded && "border-b pb-1.5")}>
+        <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+          {!embedded && !presetKind && (
+            <div
+              role="tablist"
               aria-label={t`Loại liên kết`}
-              value={kind}
-              onChange={(e) => setKind(e.target.value as HubKind | "all")}
-              className="w-32 min-w-0 shrink-0 sm:w-auto sm:min-w-36"
+              className="flex max-w-full shrink-0 gap-4 overflow-x-auto"
             >
               {(["all", ...HUB_KINDS] as const).map((k) => (
-                <option key={k} value={k}>
+                <button
+                  key={k}
+                  role="tab"
+                  type="button"
+                  aria-selected={kind === k}
+                  onClick={() => setKind(k)}
+                  className={cn(
+                    "min-h-11 whitespace-nowrap border-b-2 px-1 text-sm",
+                    kind === k
+                      ? "border-primary font-semibold"
+                      : "border-transparent text-muted-foreground",
+                  )}
+                >
                   {k === "all" ? t`Tất cả` : KIND_LABEL(k)}
-                </option>
+                </button>
               ))}
-            </Select>
+            </div>
           )}
-          {/* Điện thoại: ô tìm một hàng riêng, hai ô chọn chia đôi hàng dưới. */}
-          <div className="order-first basis-full sm:order-none sm:basis-48">
-            <Input
-              icon={<IconSearch />}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t`Tìm theo tên…`}
-              aria-label={t`Tìm theo tên`}
-              className="w-full"
-            />
+          <div className="min-w-[13rem] flex-1">
+            <CollapsibleFilters
+              title={t`Bộ lọc & tuỳ chọn`}
+              activeCount={(kind !== "all" ? 1 : 0) + (status !== "active" ? 1 : 0)}
+              search={(toggle) => (
+                <SearchInput
+                  label={t`Tìm theo tên`}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={t`Tìm theo tên…`}
+                  rightSlot={toggle}
+                />
+              )}
+            >
+              <FormSection>
+                {!presetKind && (
+                  <SelectRow id="share-hub-kind" label={t`Loại liên kết`} value={kind} onChange={(e) => setKind(e.target.value as HubKind | "all")}>
+                    <option value="all">{t`Tất cả`}</option>
+                    {HUB_KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL(k)}</option>)}
+                  </SelectRow>
+                )}
+                <SelectRow id="share-hub-status" label={t`Trạng thái`} value={status} onChange={(e) => setStatus(e.target.value as StatusFilter)}>
+                  <option value="active">{t`Đang hoạt động`}</option>
+                  <option value="ended">{t`Hết hạn / thu hồi`}</option>
+                  <option value="all">{t`Tất cả trạng thái`}</option>
+                </SelectRow>
+              </FormSection>
+            </CollapsibleFilters>
           </div>
-          <Select
-            aria-label={t`Trạng thái`}
-            value={status}
-            onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="w-auto min-w-0 max-w-full flex-1 sm:flex-none sm:min-w-44"
-          >
-            <option value="active">{t`Đang hoạt động`}</option>
-            <option value="ended">{t`Hết hạn / thu hồi`}</option>
-            <option value="all">{t`Tất cả trạng thái`}</option>
-          </Select>
         </div>
       </div>
 
@@ -351,42 +340,32 @@ export default function ShareHub({
                   openKey === i.key && "bg-muted/50",
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenKey(i.key)}
-                  className="flex min-w-0 flex-[1_1_16rem] items-center gap-3 text-left"
-                  aria-label={t`Mở chi tiết ${i.title}`}
-                >
-                  <KindIcon
-                    kind={i.kind}
-                    className="h-5 w-5 shrink-0 text-accent"
-                  />
-                  <span className="min-w-0">
-                    <span
-                      className="block truncate font-semibold"
-                      title={i.title}
-                    >
-                      {i.title}
+                <div className="flex min-w-0 flex-[1_1_16rem] items-start gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenKey(i.key)}
+                    className="flex min-h-11 min-w-0 flex-1 items-start gap-3 text-left"
+                    aria-label={t`Mở chi tiết ${i.title}`}
+                  >
+                    <KindIcon
+                      kind={i.kind}
+                      className="h-5 w-5 shrink-0 text-accent"
+                    />
+                    <span className="min-w-0">
+                      <span
+                        className="block truncate font-semibold"
+                        title={i.title}
+                      >
+                        {i.title}
+                      </span>
+                      {i.subtitle.trim() && !["–", "—", "-"].includes(i.subtitle.trim()) && (
+                        <span className="block truncate text-sm text-muted-foreground">
+                          {i.paused && !i.revoked ? <span className="text-amber-700 dark:text-amber-400">{t`Tạm dừng — nhận quá nhiều`} · </span> : null}
+                          {i.subtitle}
+                        </span>
+                      )}
                     </span>
-                    <span className="block truncate text-sm text-muted-foreground">
-                      {i.paused && !i.revoked ? <span className="text-amber-700 dark:text-amber-400">{t`Tạm dừng — nhận quá nhiều`} · </span> : null}
-                      {i.subtitle}
-                    </span>
-                  </span>
-                </button>
-                <span className="w-24 text-sm text-muted-foreground">
-                  {KIND_LABEL(i.kind)}
-                </span>
-                <span className="w-44">
-                  <StatusChip status={st} days={daysUntil(i.expiresAt)} />
-                </span>
-                <span
-                  className="w-16 text-sm text-muted-foreground"
-                  title={t`Lượt xem`}
-                >
-                  {i.views ?? "—"}
-                </span>
-                <span className="ml-auto">
+                  </button>
                   <RowMenu
                     label={t`Thao tác với ${i.title}`}
                     actions={[
@@ -395,7 +374,14 @@ export default function ShareHub({
                       { label: t`Chi tiết và mã QR`, icon: <IconQrCode />, onSelect: () => setOpenKey(i.key) },
                     ]}
                   />
+                </div>
+                <span className="w-24 text-sm text-muted-foreground">
+                  {KIND_LABEL(i.kind)}
                 </span>
+                <span className="w-44">
+                  <StatusChip status={st} days={daysUntil(i.expiresAt)} />
+                </span>
+                {i.views != null && <span className="w-16 text-sm text-muted-foreground" title={t`Lượt xem`}>{i.views}</span>}
               </li>
             );
           })}

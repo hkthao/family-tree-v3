@@ -1,11 +1,12 @@
-import { CheckControl } from "@/components/ui/check-control";
+import { ActionRow } from "@/components/form/ActionRow";
+import { CheckRow } from "@/components/form/CheckRow";
+import { FormSection } from "@/components/form/FormSection";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { useToast } from "@/components/Toast";
 import { IconDownload } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 
@@ -80,47 +81,16 @@ export function GedcomButtons({ clan }: Props) {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap justify-end gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => exportM.mutate()}
-          disabled={exportM.isPending}
-        >
-          <IconDownload className="h-4 w-4 mr-1.5" />
-          {exportM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM`}
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => exportVnM.mutate()}
-          disabled={exportVnM.isPending}
-        >
-          <IconDownload className="h-4 w-4 mr-1.5" />
-          {exportVnM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM-VN`}
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => exportGpvnM.mutate()}
-          disabled={exportGpvnM.isPending}
-          title={t`Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản`}
-        >
-          <IconDownload className="h-4 w-4 mr-1.5" />
-          {exportGpvnM.isPending ? t`Đang xuất…` : t`Xuất gói .gpvn`}
-        </Button>
-      </div>
-      <label className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
-        <CheckControl
-          type="checkbox"
+      <FormSection className="[&_.field-group]:border">
+        <ActionRow icon={<IconDownload />} label={exportM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM`} onClick={() => exportM.mutate()} disabled={exportM.isPending} />
+        <ActionRow icon={<IconDownload />} label={exportVnM.isPending ? t`Đang xuất…` : t`Xuất GEDCOM-VN`} onClick={() => exportVnM.mutate()} disabled={exportVnM.isPending} />
+        <ActionRow icon={<IconDownload />} label={exportGpvnM.isPending ? t`Đang xuất…` : t`Xuất gói .gpvn`} onClick={() => exportGpvnM.mutate()} disabled={exportGpvnM.isPending} title={t`Gói .gpvn gồm cây gia phả, mộ phần, sự kiện, di sản`} />
+        <CheckRow
           checked={hideLiving}
           onChange={(e) => setHideLiving(e.target.checked)}
+          label={<Trans>Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho người ngoài dòng họ)</Trans>}
         />
-        <Trans>
-          Ẩn người còn sống khi xuất GEDCOM-VN / .gpvn (nên bật khi gửi cho
-          người ngoài dòng họ)
-        </Trans>
-      </label>
+      </FormSection>
       {(exportM.error || exportVnM.error || exportGpvnM.error) && (
         <Alert variant="destructive">
           <AlertDescription>

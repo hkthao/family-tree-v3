@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
+import { FormActions } from "@/components/ui/form-actions";
 import { useToast } from "@/components/Toast";
 import {
   IconArrowRight,
   IconCheck,
   IconList,
   IconSearch,
-  IconX,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -21,7 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { usePanel } from "@/components/panel/usePanel";
 import { useAuth } from "@/hooks/useAuth";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { invalidateClanData } from "@/lib/cache";
@@ -45,6 +47,7 @@ export default function Merge() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const navigate = useNavigate();
+  const { close } = usePanel();
   const qc = useQueryClient();
   const confirm = useConfirm();
   const toast = useToast();
@@ -112,48 +115,46 @@ export default function Merge() {
         />
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t`Gộp hai người`}</CardTitle>
-          <CardDescription>
-            {t`Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký).`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-4">
-            <PersonPicker
-              slot="winner"
-              clanId={clan.id}
-              genOffset={clan.generation_offset}
-              title={t`Giữ lại`}
-              person={winner ?? null}
-              selectedId={winnerId}
-              onSelect={setWinnerId}
-              onClear={() => setWinnerId(null)}
-              excludeId={loserId}
-            />
-            <PersonPicker
-              slot="loser"
-              clanId={clan.id}
-              genOffset={clan.generation_offset}
-              title={t`Gộp vào`}
-              person={loser ?? null}
-              selectedId={loserId}
-              onSelect={setLoserId}
-              onClear={() => setLoserId(null)}
-              excludeId={winnerId}
-            />
-          </div>
+      <div className="space-y-4">
+        <p className="px-4 text-sm text-muted-foreground">
+          {t`Chọn người giữ lại và người gộp vào. Mọi quan hệ trỏ về người giữ lại; người còn lại xoá mềm (khôi phục từ nhật ký).`}
+        </p>
+        <FormSection footer={t`Gõ ít nhất 2 ký tự để tìm theo tên.`}>
+          <PersonPicker
+            slot="winner"
+            clanId={clan.id}
+            genOffset={clan.generation_offset}
+            title={t`Giữ lại`}
+            person={winner ?? null}
+            selectedId={winnerId}
+            onSelect={setWinnerId}
+            onClear={() => setWinnerId(null)}
+            excludeId={loserId}
+          />
+          <PersonPicker
+            slot="loser"
+            clanId={clan.id}
+            genOffset={clan.generation_offset}
+            title={t`Gộp vào`}
+            person={loser ?? null}
+            selectedId={loserId}
+            onSelect={setLoserId}
+            onClear={() => setLoserId(null)}
+            excludeId={winnerId}
+          />
+        </FormSection>
 
-          {winner && loser && <Comparison winner={winner} loser={loser} />}
+        {winner && loser && <Comparison winner={winner} loser={loser} />}
 
-          {m.error && (
-            <Alert variant="destructive">
-              <AlertDescription>{(m.error as Error).message}</AlertDescription>
-            </Alert>
-          )}
-        </CardContent>
-        <CardFooter className="justify-end gap-2 border-t pt-4">
+        {m.error && (
+          <Alert variant="destructive">
+            <AlertDescription>{(m.error as Error).message}</AlertDescription>
+          </Alert>
+        )}
+        <FormActions>
+          <Button variant="outline" onClick={close}>
+            {t`Huỷ`}
+          </Button>
           <Button
             disabled={!winnerId || !loserId || m.isPending}
             onClick={async () => {
@@ -168,8 +169,8 @@ export default function Merge() {
             <IconCheck className="h-4 w-4 mr-1.5" />
             {m.isPending ? t`Đang gộp…` : t`Gộp`}
           </Button>
-        </CardFooter>
-      </Card>
+        </FormActions>
+      </div>
     </div>
   );
 }
@@ -302,7 +303,6 @@ function PersonPicker({
 }) {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
-
   useEffect(() => {
     const h = setTimeout(() => setDebounced(query.trim()), 250);
     return () => clearTimeout(h);
@@ -321,83 +321,31 @@ function PersonPicker({
     staleTime: 30 * 1000,
   });
 
+  const rows = (data?.rows ?? []).filter((p) => p.id !== excludeId);
+  const options = person
+    ? [{ value: person.id, label: person.full_name }]
+    : rows.map((p) => ({
+        value: p.id,
+        label: p.full_name,
+        description: [p.gender === "M" ? t`Nam` : t`Nữ`, p.birth_date ? t`sinh ${p.birth_date.slice(0, 4)}` : "", p.generation !== null ? t`Đời ${p.generation - genOffset}` : "", !p.is_living ? t`đã mất` : ""].filter(Boolean).join(" · "),
+      }));
   return (
-    <div className="min-w-0 space-y-2">
-      <div>
-        <p className="font-medium">{title}</p>
-        <p className="text-sm text-muted-foreground">
-          {person
-            ? t`Bấm × để chọn lại.`
-            : t`Gõ ít nhất 2 ký tự để tìm theo tên.`}
-        </p>
-      </div>
-      {person ? (
-        <div className="flex items-start justify-between gap-3 rounded-xl border bg-card shadow-sm p-3">
-          <div className="min-w-0">
-            <p className="font-medium truncate">{person.full_name}</p>
-            <p className="text-xs text-muted-foreground">
-              {person.gender === "M" ? t`Nam` : t`Nữ`}
-              {person.birth_date
-                ? t` · sinh ${person.birth_date.slice(0, 4)}`
-                : ""}
-              {person.generation !== null
-                ? t` · Đời ${person.generation - genOffset}`
-                : ""}
-              {!person.is_living ? t` · đã mất` : ""}
-            </p>
-          </div>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={onClear}
-            aria-label={t`Chọn lại`}
-          >
-            <IconX className="h-4 w-4" />
-          </Button>
-        </div>
-      ) : (
-        <>
-          <Input
-            data-testid={`merge-picker-${slot}-input`}
-            icon={<IconSearch />}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t`Tên người…`}
-          />
-          {data && data.rows.length > 0 && (
-            <ul className="divide-y rounded-md border bg-card max-h-72 overflow-y-auto">
-              {data.rows
-                .filter((p) => p.id !== excludeId)
-                .map((p) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelect(p.id)}
-                      className="w-full text-left px-3 py-2 hover:bg-soft"
-                    >
-                      <p className="font-medium truncate">{p.full_name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {p.gender === "M" ? t`Nam` : t`Nữ`}
-                        {p.birth_date
-                          ? t` · sinh ${p.birth_date.slice(0, 4)}`
-                          : ""}
-                        {p.generation !== null
-                          ? t` · Đời ${p.generation - genOffset}`
-                          : ""}
-                        {!p.is_living ? t` · đã mất` : ""}
-                      </p>
-                    </button>
-                  </li>
-                ))}
-            </ul>
-          )}
-          {debounced.length >= 2 && data && data.rows.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              {t`Không tìm thấy ai khớp.`}
-            </p>
-          )}
-        </>
-      )}
+    <div className="min-w-0" data-testid={`merge-picker-${slot}-input`}>
+      <FilterableSelect
+        id={`merge-picker-${slot}`}
+        variant="row"
+        label={title}
+        aria-label={title}
+        icon={<IconSearch />}
+        value={selectedId ?? ""}
+        onChange={(id) => id ? onSelect(id) : onClear()}
+        options={options}
+        emptyLabel={t`Tên người…`}
+        filterLabel={title}
+        filterPlaceholder={t`Tên người…`}
+        onQueryChange={setQuery}
+      />
+      {!person && debounced.length >= 2 && data && rows.length === 0 && <p className="px-4 pt-1 text-sm text-muted-foreground">{t`Không tìm thấy ai khớp.`}</p>}
     </div>
   );
 }

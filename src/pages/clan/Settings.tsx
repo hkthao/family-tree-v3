@@ -16,10 +16,7 @@ import {
   isFeatureEnabled,
   type ClanFeatureKey,
 } from "@/lib/clanFeatures";
-import {
-  IconCheck,
-  IconShield,
-} from "@/components/icons";
+import { IconCheck } from "@/components/icons";
 import { FoldCard } from "@/components/FoldCard";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -228,7 +225,7 @@ function FeaturesCard({
         } bodyClassName="space-y-3 px-4 py-3">
         <FormSection>
           {CLAN_FEATURES.map((f) => (
-            <CheckRow icon={<IconShield />}
+            <CheckRow
               key={f.key}
               checked={isFeatureEnabled(disabled, f.key)}
               onChange={(e) => toggle(f.key, e.target.checked)}
