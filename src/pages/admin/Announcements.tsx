@@ -1,5 +1,9 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { CheckControl } from "@/components/ui/check-control";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { CheckRow } from "@/components/form/CheckRow";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DateTimePicker } from "@/components/ui/date-picker";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -25,12 +29,9 @@ import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
 import { postExcerpt } from "@/lib/postMarkdown";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging } from "@/hooks/useClientPaging";
 import {
   createAnnouncement,
@@ -44,9 +45,9 @@ import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
 
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import { SelectRow } from "@/components/form/SelectRow";
 const ANNOUNCEMENT_LEVELS: Array<{ value: AnnouncementLevel; label: string }> = lazyMessages([
   { value: "info", label: "Tin" },
   { value: "update", label: msg`Cập nhật` },
@@ -396,105 +397,36 @@ function AnnouncementForm({
       className="space-y-3"
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-2">
-          <Label htmlFor="ann-title" required>
-            {t`Tiêu đề`}
-          </Label>
-          <Input
+        <FormSection>
+          <TextField
             id="ann-title"
+            label={t`Tiêu đề`}
             icon={<IconScroll />}
             required
             maxLength={200}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
+        </FormSection>
+        <div className="min-w-0 space-y-1.5">
+          <p className="px-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t`Nội dung`}</p>
+          <div className="min-w-0 overflow-hidden rounded-2xl">
+            <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+              <MarkdownEditor value={body} onChange={(v) => setBody(v.slice(0, 20000))} height={250} preview="edit" placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`} />
+            </Suspense>
+          </div>
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="ann-body" required>
-            {t`Nội dung`}
-          </Label>
-          <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
-            <MarkdownEditor
-              value={body}
-              onChange={(v) => setBody(v.slice(0, 20000))}
-              height={420}
-              preview="edit"
-              placeholder={t`Nội dung thông báo (hỗ trợ Markdown: ## tiêu đề, - danh sách, > trích dẫn, **đậm**)`}
-            />
-          </Suspense>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="ann-level">{t`Mức độ`}</Label>
-          <Select
-            id="ann-level"
-            icon={<IconBell />}
-            value={level}
-            onChange={(e) => setLevel(e.target.value as AnnouncementLevel)}
-          >
-            {ANNOUNCEMENT_LEVELS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <label className="flex items-start gap-3">
-          <CheckControl
-            type="checkbox"
-            checked={isPublic}
-            onChange={(e) => setIsPublic(e.target.checked)}
-            className="mt-0.5"
-          />
-          <span>
-            <span className="font-medium">{t`Public — hiện ở /changelog`}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t`Anon đọc được. Bật khi đây là cập nhật muốn quảng bá ra ngoài.`}
-            </span>
-          </span>
-        </label>
-
-        <div className="space-y-2">
-          <Label htmlFor="ann-published">{t`Lịch đăng`}</Label>
-          <DateTimePicker
-            id="ann-published"
-            value={publishedAt}
-            onChange={(v) => {
-              setPublishedAt(v);
-              setPublishNow(false);
-            }}
-            disabled={publishNow}
-          />
-          <label className="flex items-start gap-3">
-            <CheckControl
-              type="checkbox"
-              checked={publishNow}
-              onChange={(e) => setPublishNow(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>
-              <span className="font-medium">{t`Đăng ngay`}</span>
-              <span className="block text-sm text-muted-foreground">
-                <Trans>
-                Đăng khi bấm Lưu. Để trống lịch đăng và bỏ chọn = lưu nháp.
-                </Trans>
-              </span>
-            </span>
-          </label>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ann-expires">{t`Hết hạn (tuỳ chọn)`}</Label>
-          <DateTimePicker
-            id="ann-expires"
-            value={expiresAt}
-            onChange={setExpiresAt}
-          />
-        </div>
+        <FormSection footer={t`Bản tin có thể đăng ngay hoặc lưu nháp bằng cách để trống lịch đăng.`}>
+          <SelectRow id="ann-level" label={t`Mức độ`} icon={<IconBell />} value={level} onChange={(e) => setLevel(e.target.value as AnnouncementLevel)}>
+            {ANNOUNCEMENT_LEVELS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+          </SelectRow>
+          <CheckRow checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} label={t`Public — hiện ở /changelog`} note={t`Anon đọc được. Bật khi đây là cập nhật muốn quảng bá ra ngoài.`} />
+          <FieldRow id="ann-published" label={t`Lịch đăng`} icon={<IconCalendar />}><DateTimePicker id="ann-published" value={publishedAt} onChange={(v) => { setPublishedAt(v); setPublishNow(false); }} disabled={publishNow} /></FieldRow>
+          <CheckRow checked={publishNow} onChange={(e) => setPublishNow(e.target.checked)} label={t`Đăng ngay`} note={t`Đăng khi bấm Lưu. Để trống lịch đăng và bỏ chọn = lưu nháp.`} />
+          <FieldRow id="ann-expires" label={t`Hết hạn (tuỳ chọn)`} icon={<IconClock />}><DateTimePicker id="ann-expires" value={expiresAt} onChange={setExpiresAt} /></FieldRow>
+        </FormSection>
       </ReadOnlyFieldset>
-
-      <ViewEditActions
+      <AdminDrawerActions
         readOnly={readOnly}
         onEdit={onEdit}
         onCancel={onCancel}

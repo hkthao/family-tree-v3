@@ -1,4 +1,8 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -9,7 +13,6 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { DrawerViewActions } from "@/components/ui/form-actions";
-import { FormGroup } from "@/components/FormGroup";
 import {
   IconCheck,
   IconClock,
@@ -27,9 +30,6 @@ import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import {
   LIST_PAGE_SIZE_OPTIONS,
@@ -366,32 +366,25 @@ function NewThemeForm({
         if (ok) m.mutate();
       }}
     >
-      <div className="space-y-2">
-        <Label htmlFor="theme-name" required>{t`Tên`}</Label>
-        <Input
+      <FormSection footer={t`Mã chỉ dùng chữ thường, số và gạch ngang.`}>
+        <TextField
           id="theme-name"
+          label={t`Tên`}
           icon={<IconSparkles />}
           value={name}
           maxLength={80}
           onChange={(e) => setName(e.target.value)}
         />
-      </div>
-      <div className="space-y-2">
-        <Label
-          htmlFor="theme-slug"
-          required
-        >{t`Mã (a-z, 0-9, gạch ngang)`}</Label>
-        <Input
+        <TextField
           id="theme-slug"
+          label={t`Mã (a-z, 0-9, gạch ngang)`}
           icon={<IconTag />}
           value={slug}
           maxLength={41}
           onChange={(e) => setSlug(e.target.value.toLowerCase())}
         />
-      </div>
-      <ViewEditActions
-        readOnly={false}
-        onEdit={() => {}}
+      </FormSection>
+      <AdminDrawerActions
         onCancel={onCancel}
         saving={m.isPending}
         canSave={ok}
@@ -524,36 +517,24 @@ function ThemeEditor({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <div className="space-y-4">
-          <FormGroup
-            collapsible
-            defaultOpen
-            step={1}
-            title={t`Thông tin chung`}
-            desc={`${row.slug} · v${row.version}`}
-            badge="none"
-          >
-            <div className="space-y-2">
-              <Label htmlFor="th-name" required>{t`Tên`}</Label>
-              <Input
+          <FormSection title={t`Thông tin chung`} footer={`${row.slug} · v${row.version}`}>
+              <TextField
                 id="th-name"
+                label={t`Tên`}
                 icon={<IconSparkles />}
                 value={name}
                 maxLength={80}
                 onChange={(e) => setName(e.target.value)}
               />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="th-name-en">{t`Tên (tiếng Anh)`}</Label>
-              <Input
+              <TextField
                 id="th-name-en"
+                label={t`Tên (tiếng Anh)`}
                 icon={<IconSparkles />}
                 value={nameEn}
                 maxLength={80}
                 onChange={(e) => setNameEn(e.target.value)}
               />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="th-status">{t`Trạng thái`}</Label>
+            <FieldRow id="th-status" label={t`Trạng thái`} icon={<IconTag />}>
               <Select
                 id="th-status"
                 icon={<IconTag />}
@@ -566,11 +547,10 @@ function ThemeEditor({
                   </option>
                 ))}
               </Select>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="th-prio">{t`Ưu tiên (0–100, cao thắng khi lịch chồng nhau)`}</Label>
-              <Input
+            </FieldRow>
+              <TextField
                 id="th-prio"
+                label={t`Ưu tiên (0–100, cao thắng khi lịch chồng nhau)`}
                 icon={<IconClock />}
                 type="number"
                 min={0}
@@ -578,18 +558,9 @@ function ThemeEditor({
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
               />
-            </div>
-          </FormGroup>
+          </FormSection>
 
-          <FormGroup
-            allowOverflow
-            collapsible
-            defaultOpen
-            step={2}
-            title={t`Lịch hiển thị`}
-            desc={t`Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để "Tự động" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ.`}
-            badge="optional"
-          >
+          <FormSection title={t`Lịch hiển thị`} footer={t`Chủ đề tự bật từ ngày bắt đầu đến ngày kết thúc (dương lịch), hết khoảng thì dòng họ để "Tự động" về giao diện mặc định. Năm sau tạo khoảng mới hoặc sửa lại khoảng cũ.`}>
             {schedule.length === 0 && (
               <p className="text-sm text-muted-foreground">
                 {t`Chưa có khoảng ngày: chủ đề chỉ dùng khi dòng họ chọn cố định.`}
@@ -618,16 +589,9 @@ function ThemeEditor({
                 {t`Thêm khoảng ngày`}
               </Button>
             )}
-          </FormGroup>
+          </FormSection>
 
-          <FormGroup
-            collapsible
-            defaultOpen
-            step={3}
-            title={t`Bảng màu`}
-            desc={t`Chỉ đặt token muốn thay; bỏ trống = giữ màu mặc định.`}
-            badge="optional"
-          >
+          <FormSection title={t`Bảng màu`} footer={t`Chỉ đặt token muốn thay; bỏ trống = giữ màu mặc định.`}>
             <UnderlineTabs
               ariaLabel={t`Chế độ màu`}
               value={scheme}
@@ -694,18 +658,12 @@ function ThemeEditor({
                 </AlertDescription>
               </Alert>
             )}
-          </FormGroup>
+          </FormSection>
 
-          <FormGroup
-            collapsible
-            defaultOpen
-            step={4}
-            title={t`Hình ảnh`}
-            desc={t`Dán liên kết hoặc tải ảnh có sẵn lên; ảnh được nén WebP dưới 500 KB. Hai ảnh chân trang nên là PNG/WebP nền trong suốt (chủ thể đã tách nền).`}
-            badge="optional"
-          >
+          <div className="space-y-2">
+            <h2 className="field-section-caption px-4 pb-1.5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t`Hình ảnh`}</h2>
             <ThemeImages themeId={row.id} readOnly={readOnly} />
-          </FormGroup>
+          </div>
         </div>
       </ReadOnlyFieldset>
       {readOnly ? (
@@ -725,13 +683,7 @@ function ThemeEditor({
           </Button>
         </DrawerViewActions>
       ) : (
-        <ViewEditActions
-          readOnly={false}
-          onEdit={onEdit}
-          onCancel={onCancel}
-          saving={save.isPending}
-          canSave={!!name.trim() && !publishBlocked}
-        />
+        <AdminDrawerActions onCancel={onCancel} saving={save.isPending} canSave={!!name.trim() && !publishBlocked} />
       )}
     </form>
   );
@@ -811,19 +763,15 @@ function ScheduleRow({
           {t`Xoá`}
         </Button>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="space-y-2">
-          <Label htmlFor={`sch-${index}-from`}>{t`Ngày bắt đầu`}</Label>
+      <div className="space-y-3">
+        <FieldRow id={`sch-${index}-from`} label={t`Ngày bắt đầu`}>
           <DatePicker
             id={`sch-${index}-from`}
             value={from}
             onChange={setStart}
           />
-        </div>
-        <div className="space-y-2">
-          <Label
-            htmlFor={`sch-${index}-days`}
-          >{t`Hiển thị trong (ngày)`}</Label>
+        </FieldRow>
+        <FieldRow id={`sch-${index}-days`} label={t`Hiển thị trong (ngày)`}>
           <NumericInput
             id={`sch-${index}-days`}
             value={String(days)}
@@ -831,16 +779,15 @@ function ScheduleRow({
             min={1}
             max={366}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor={`sch-${index}-to`}>{t`Ngày kết thúc`}</Label>
+        </FieldRow>
+        <FieldRow id={`sch-${index}-to`} label={t`Ngày kết thúc`}>
           <DatePicker
             id={`sch-${index}-to`}
             value={to}
             min={from}
             onChange={setEnd}
           />
-        </div>
+        </FieldRow>
       </div>
       <p className="text-sm text-muted-foreground">{rangeText(range)}</p>
     </div>

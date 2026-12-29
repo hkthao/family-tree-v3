@@ -28,11 +28,12 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "ui-button-text min-h-[44px] px-[16px] py-[6px] lg:min-h-[40px]",
-        sm: "ui-button-text ui-button-sm min-h-[44px] px-[16px] py-[6px] lg:min-h-[40px]",
-        lg: "ui-button-text min-h-[56px] px-[32px] py-[6px] lg:min-h-[48px]",
-        icon: "ui-button-icon size-[44px] shrink-0 lg:size-[40px]",
-        "icon-sm": "ui-button-icon size-[44px] shrink-0 lg:size-[40px]",
+        // Một cỡ duy nhất trên mọi màn, điện thoại lẫn máy tính (44px); tên cỡ chỉ còn để phân biệt nút chữ / nút icon.
+        default: "ui-button-text min-h-[44px] px-[16px] py-[6px]",
+        sm: "ui-button-text ui-button-sm min-h-[44px] px-[16px] py-[6px]",
+        lg: "ui-button-text min-h-[44px] px-[20px] py-[6px]",
+        icon: "ui-button-icon size-[44px] shrink-0",
+        "icon-sm": "ui-button-icon size-[44px] shrink-0",
       },
     },
     compoundVariants: [

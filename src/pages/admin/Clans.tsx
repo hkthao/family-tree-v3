@@ -1,4 +1,7 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -22,12 +25,8 @@ import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, useSearchBox } from "@/hooks/useClientPaging";
 import {
   listAllClans,
@@ -286,23 +285,19 @@ function ClanForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="c-name">{t`Tên dòng họ`}</Label>
-          <Input id="c-name" icon={<IconBuildings />} value={clan.name} readOnly />
-          <Link to={`/clans/${clan.id}`} className="inline-block text-sm text-primary hover:underline">
+        <FormSection>
+          <TextField id="c-name" label={t`Tên dòng họ`} icon={<IconBuildings />} value={clan.name} readOnly />
+          <Link to={`/clans/${clan.id}`} className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline">
             {t`Mở dòng họ →`}
           </Link>
-        </div>
+          
         {clan.description && (
-          <div className="space-y-1.5">
-            <Label htmlFor="c-desc">{t`Mô tả`}</Label>
-            <Textarea id="c-desc" value={clan.description} readOnly />
-          </div>
+          <TextField id="c-desc" label={t`Mô tả`} value={clan.description} readOnly />
         )}
 
         {managers && (
-          <div className="space-y-1.5">
-            <p className="text-sm font-medium">{t`Người quản trị`}</p>
+          <div className="space-y-1.5 px-4 py-2">
+            <p className="text-sm text-muted-foreground">{t`Người quản trị`}</p>
             {managers.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t`Chưa có người quản trị`}</p>
             ) : (
@@ -315,34 +310,29 @@ function ClanForm({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="mp">{t`Giới hạn người`}</Label>
-            <Input
+          <TextField
               id="mp"
+              label={t`Giới hạn người`}
               icon={<IconUsers />}
               type="number"
               min={1}
               value={maxPersons}
               onChange={(e) => setMaxPersons(e.target.value)}
             />
-          </div>
-          <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="mu">{t`Giới hạn tài khoản`}</Label>
-            <Input
+          <TextField
               id="mu"
+              label={t`Giới hạn tài khoản`}
               icon={<IconUser />}
               type="number"
               min={1}
               value={maxUsers}
               onChange={(e) => setMaxUsers(e.target.value)}
             />
-          </div>
-        </div>
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <IconScroll className="h-3.5 w-3.5 shrink-0" />
           {clan.person_count} người hiện có.
         </p>
+        </FormSection>
       </ReadOnlyFieldset>
 
       {m.error && (
@@ -351,7 +341,7 @@ function ClanForm({
         </Alert>
       )}
 
-      <ViewEditActions
+      <AdminDrawerActions
         readOnly={readOnly}
         onEdit={onEdit}
         onCancel={onCancel}

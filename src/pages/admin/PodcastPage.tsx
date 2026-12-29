@@ -1,5 +1,4 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { CheckControl } from "@/components/ui/check-control";
 import { PodcastThumb } from "@/components/PodcastThumb";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -18,18 +17,22 @@ import {
   IconRefresh,
   IconSearch,
   IconTag,
+  IconX,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { FieldRow } from "@/components/form/FieldRow";
+import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { CheckRow } from "@/components/form/CheckRow";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import {
   LIST_PAGE_SIZE_OPTIONS,
   useClientPaging,
@@ -382,51 +385,36 @@ function EpisodeForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="ep-title" required>
-            {t`Tiêu đề tập`}
-          </Label>
-          <Input
+        <FormSection>
+          <TextField
             id="ep-title"
+            label={t`Tiêu đề tập`}
             icon={<IconMicrophone />}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
-        </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="ep-date">{t`Ngày đăng`}</Label>
-            <Input
+          <div className="min-w-0">
+            <TextField
               id="ep-date"
+              label={t`Ngày đăng`}
               icon={<IconCalendar />}
               value={formatDateOnly(episode.published_at) ?? ""}
               readOnly
             />
           </div>
-          <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="ep-dur">{t`Thời lượng`}</Label>
-            <Input
+          <div className="min-w-0">
+            <TextField
               id="ep-dur"
+              label={t`Thời lượng`}
               icon={<IconClock />}
               value={formatDuration(episode.duration_seconds) ?? ""}
               readOnly
             />
           </div>
         </div>
-        <label className="flex items-start gap-3">
-          <CheckControl
-            type="checkbox"
-            checked={visible}
-            onChange={(e) => setVisible(e.target.checked)}
-            className="mt-0.5"
-          />
-          <span>
-            <span className="font-medium">{t`Hiện trên trang Podcast`}</span>
-            <span className="block text-sm text-muted-foreground">
-              {t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`}
-            </span>
-          </span>
-        </label>
+        <CheckRow checked={visible} onChange={(e) => setVisible(e.target.checked)} label={t`Hiện trên trang Podcast`} note={t`Bỏ chọn để ẩn tập không phù hợp (không xoá khỏi kho).`} />
+        </FormSection>
       </ReadOnlyFieldset>
       <a
         href={episode.permalink_url}
@@ -437,7 +425,7 @@ function EpisodeForm({
         {t`Mở trên Facebook →`}
       </a>
 
-      <ViewEditActions
+      <AdminDrawerActions
         readOnly={readOnly}
         onEdit={onEdit}
         onCancel={onCancel}
@@ -467,6 +455,7 @@ function FacebookConnection() {
   const [appSecret, setAppSecret] = useState("");
   const [userToken, setUserToken] = useState("");
   const [pages, setPages] = useState<{ id: string; name: string }[]>([]);
+  const [selectedPage, setSelectedPage] = useState("");
   const [open, setOpen] = useState(false);
 
   const statusQ = useQuery({
@@ -481,6 +470,7 @@ function FacebookConnection() {
     onSuccess: (r) => {
       if (r.needPage) {
         setPages(r.pages ?? []);
+        setSelectedPage(r.pages?.[0]?.id ?? "");
         toast.success(
           t`Tìm thấy ${r.pages?.length ?? 0} Trang — chọn một Trang`,
         );
@@ -491,6 +481,7 @@ function FacebookConnection() {
       setAppSecret("");
       setUserToken("");
       setPages([]);
+      setSelectedPage("");
       setOpen(false);
       qc.invalidateQueries({ queryKey: ["fb-credential-status"] });
     },
@@ -550,82 +541,15 @@ function FacebookConnection() {
         </Alert>
       )}
 
-      {open && (
-        <div className="space-y-3 border-t pt-3">
-          <p className="text-xs text-muted-foreground">
-            <Trans>
-              Lấy ở <span className="font-mono">developers.facebook.com</span>:
-              App ID và App Secret trong Cài đặt › Cơ bản; token người dùng sinh
-              {t`ở Graph API Explorer với quyền`}{" "}
-              <span className="font-mono">pages_show_list</span>,{" "}
-              <span className="font-mono">pages_read_engagement</span>,{" "}
-              <span className="font-mono">pages_read_user_content</span>. Token
-              ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn.
-            </Trans>
-          </p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <label className="block space-y-1">
-              <span className="text-sm font-medium">App ID</span>
-              <Input
-                value={appId}
-                onChange={(e) => setAppId(e.target.value)}
-                placeholder="1671135124582219"
-              />
-            </label>
-            <label className="block space-y-1">
-              <span className="text-sm font-medium">App Secret</span>
-              <Input
-                type="password"
-                value={appSecret}
-                onChange={(e) => setAppSecret(e.target.value)}
-                placeholder={t`không được lưu lại`}
-              />
-            </label>
-          </div>
-          <label className="block space-y-1">
-            <span className="text-sm font-medium">{t`Token người dùng`}</span>
-            <Input
-              type="password"
-              value={userToken}
-              onChange={(e) => setUserToken(e.target.value)}
-              placeholder="EAA…"
-            />
-          </label>
-
-          {pages.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium">{t`Chọn Trang để lấy podcast:`}</p>
-              <ul className="space-y-1">
-                {pages.map((pg) => (
-                  <li key={pg.id}>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="w-full justify-start"
-                      onClick={() => connectM.mutate(pg.id)}
-                      disabled={connectM.isPending}
-                    >
-                      {pg.name}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {pages.length === 0 && (
-            <Button
-              size="sm"
-              onClick={() => connectM.mutate(undefined)}
-              disabled={
-                connectM.isPending || !appId || !appSecret || !userToken
-              }
-            >
-              {connectM.isPending ? t`Đang nối…` : t`Đọc danh sách Trang`}
-            </Button>
-          )}
-        </div>
-      )}
+      <SidePanel open={open} title={t`Nối Trang Facebook`} onClose={() => { setOpen(false); setPages([]); }} guard>
+        <FormSection footer={<Trans>Lấy ở developers.facebook.com: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng cần quyền pages_show_list, pages_read_engagement, pages_read_user_content. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn.</Trans>}>
+          <TextField id="fb-app-id" label="App ID" value={appId} onChange={(e) => setAppId(e.target.value)} placeholder={t`Mã ứng dụng Facebook`} />
+          <TextField id="fb-app-secret" label={t`App Secret`} type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`Không được lưu lại`} />
+          <TextField id="fb-user-token" label={t`Token người dùng`} type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder={t`Lấy ở Graph API Explorer`} />
+          {pages.length > 0 && <FieldRow id="fb-pages" label={t`Chọn Trang để lấy podcast`}><div className="divide-y">{pages.map((pg) => <button key={pg.id} type="button" aria-pressed={selectedPage === pg.id} className="flex min-h-11 w-full items-center justify-between gap-2 text-left" onClick={() => setSelectedPage(pg.id)} disabled={connectM.isPending}><span>{pg.name}</span>{selectedPage === pg.id && <IconCheck />}</button>)}</div></FieldRow>}
+        </FormSection>
+        <DrawerFormActions><Button type="button" variant="outline" onClick={() => { setOpen(false); setPages([]); setSelectedPage(""); }}><IconX />{t`Huỷ`}</Button><Button type="button" onClick={() => connectM.mutate(pages.length ? selectedPage : undefined)} disabled={connectM.isPending || (pages.length ? !selectedPage : !appId || !appSecret || !userToken)}>{connectM.isPending ? t`Đang nối…` : <><IconCheck />{pages.length ? t`Nối Trang` : t`Đọc danh sách Trang`}</>}</Button></DrawerFormActions>
+      </SidePanel>
       <div className="flex flex-wrap justify-end gap-2 border-t pt-3">
         {active && (
           <Button

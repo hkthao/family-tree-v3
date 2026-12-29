@@ -11,9 +11,12 @@ import { Fab } from "@/components/Fab";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useToast } from "@/components/Toast";
 import {
-  IconCheck,
   IconMapPin,
   IconSearch,
   IconX,
@@ -22,9 +25,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FormActions } from "@/components/ui/form-actions";
 import { Select } from "@/components/ui/select";
 import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
@@ -48,6 +49,7 @@ import {
 import { AdminShell } from "@/pages/admin/AdminShell";
 
 import { t } from "@lingui/core/macro";
+import { SelectRow } from "@/components/form/SelectRow";
 type Tab = "provinces" | "wards";
 
 const PAGE_SIZE_OPTIONS = [20, 50, 100] as const;
@@ -554,12 +556,10 @@ function ProvinceForm({
         if (code.trim() && name.trim()) saveM.mutate();
       }}
     >
-      <div className="space-y-2">
-        <Label htmlFor="prov-code" required>
-          {t`Mã`}
-        </Label>
-        <Input
+      <FormSection footer={row ? t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.` : undefined}>
+        <TextField
           id="prov-code"
+          label={t`Mã`}
           icon={<IconTag />}
           required
           maxLength={10}
@@ -567,31 +567,19 @@ function ProvinceForm({
           onChange={(e) => setCode(e.target.value)}
           disabled={!!row}
         />
-        {row && (
-          <p className="text-xs text-muted-foreground">
-            {t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.`}
-          </p>
-        )}
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="prov-name" required>
-          {t`Tên`}
-        </Label>
-        <Input
+        <TextField
           id="prov-name"
+          label={t`Tên`}
           icon={<IconMapPin />}
           required
           maxLength={100}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="prov-region" required>
-          {t`Vùng miền`}
-        </Label>
-        <Select
+        <SelectRow
           id="prov-region"
+          label={t`Vùng miền`}
+          icon={<IconMapPin />}
           value={region}
           onChange={(e) => setRegion(e.target.value as VnRegion)}
         >
@@ -600,30 +588,10 @@ function ProvinceForm({
               {VN_REGION_LABEL[r]}
             </option>
           ))}
-        </Select>
-      </div>
-      <FormActions>
-        {onDelete && (
-          <Button
-            type="button"
-            variant="destructive-outline"
-            onClick={onDelete}
-          >
-            <IconTrash className="mr-1.5 h-4 w-4" />
-            {t`Xoá`}
-          </Button>
-        )}
-        <Button type="button" variant="outline" onClick={onCancel}>
-          {t`Hủy`}
-        </Button>
-        <Button
-          type="submit"
-          disabled={saveM.isPending || !code.trim() || !name.trim()}
-        >
-          <IconCheck className="mr-1.5 h-4 w-4" />
-          {saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}
-        </Button>
-      </FormActions>
+        </SelectRow>
+      </FormSection>
+      <AdminDrawerActions onCancel={onCancel} onDelete={onDelete} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim()} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
+      </AdminDrawerActions>
     </form>
   );
 }
@@ -880,12 +848,10 @@ function WardForm({
         if (code.trim() && name.trim() && provinceCode) saveM.mutate();
       }}
     >
-      <div className="space-y-2">
-        <Label htmlFor="ward-code" required>
-          {t`Mã`}
-        </Label>
-        <Input
+      <FormSection footer={row ? t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.` : undefined}>
+        <TextField
           id="ward-code"
+          label={t`Mã`}
           icon={<IconTag />}
           required
           maxLength={10}
@@ -893,16 +859,7 @@ function WardForm({
           onChange={(e) => setCode(e.target.value)}
           disabled={!!row}
         />
-        {row && (
-          <p className="text-xs text-muted-foreground">
-            {t`Mã không đổi được vì địa chỉ thành viên đang tham chiếu tới mã này.`}
-          </p>
-        )}
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="ward-form-prov" required>
-          {t`Tỉnh/thành`}
-        </Label>
+        <FieldRow id="ward-form-prov" label={t`Tỉnh/thành`}>
         <FilterableSelect
           id="ward-form-prov"
           value={provinceCode}
@@ -912,11 +869,8 @@ function WardForm({
           filterLabel={t`Tìm tỉnh/thành`}
           required
         />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="ward-kind" required>
-          {t`Loại`}
-        </Label>
+        </FieldRow>
+        <FieldRow id="ward-kind" label={t`Loại`}>
         <Select
           id="ward-kind"
           value={kind}
@@ -928,44 +882,18 @@ function WardForm({
             </option>
           ))}
         </Select>
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="ward-name" required>
-          {t`Tên (không kèm "Xã/Phường")`}
-        </Label>
-        <Input
+        </FieldRow>
+        <TextField
           id="ward-name"
+          label={t`Tên (không kèm "Xã/Phường")`}
           icon={<IconMapPin />}
           required
           maxLength={100}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-      </div>
-      <FormActions>
-        {onDelete && (
-          <Button
-            type="button"
-            variant="destructive-outline"
-            onClick={onDelete}
-          >
-            <IconTrash className="mr-1.5 h-4 w-4" />
-            {t`Xoá`}
-          </Button>
-        )}
-        <Button type="button" variant="outline" onClick={onCancel}>
-          {t`Hủy`}
-        </Button>
-        <Button
-          type="submit"
-          disabled={
-            saveM.isPending || !code.trim() || !name.trim() || !provinceCode
-          }
-        >
-          <IconCheck className="mr-1.5 h-4 w-4" />
-          {saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}
-        </Button>
-      </FormActions>
+      </FormSection>
+      <AdminDrawerActions onCancel={onCancel} onDelete={onDelete} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim() && !!provinceCode} saveLabel={row ? t`Cập nhật` : t`Thêm`} />
     </form>
   );
 }

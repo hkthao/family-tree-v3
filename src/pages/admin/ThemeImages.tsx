@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
 import { IconLink, IconTag, IconX } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { refreshThemes } from "@/lib/themes/runtime";
 import {
@@ -101,17 +102,18 @@ export function ThemeImages({
                 style={{ backgroundImage: `url(${themeAssetUrl(a.path)})` }}
               >
                 {!readOnly && (
-                  <button
+                  <Button
                     type="button"
+                    variant="destructive-outline"
                     data-edit-only
                     aria-label={t`Xoá hình`}
                     title={t`Xoá hình`}
                     disabled={del.isPending}
                     onClick={() => del.mutate(a)}
-                    className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-md bg-background/90 text-destructive hover:bg-destructive/10"
+                    className="absolute right-1 top-1"
                   >
-                    <IconX className="h-4 w-4" />
-                  </button>
+                    <IconX />
+                  </Button>
                 )}
               </div>
               <p className="text-xs font-medium">{kindLabel(a.kind)}</p>
@@ -125,10 +127,8 @@ export function ThemeImages({
         <p className="text-sm text-muted-foreground">{t`Chưa có hình nào.`}</p>
       )}
 
-      <div data-edit-only className="space-y-3">
-        <p className="font-medium">{t`Thêm hình`}</p>
-        <div className="space-y-2">
-          <Label htmlFor="ti-kind">{t`Dùng làm`}</Label>
+      <FormSection title={t`Thêm hình`} footer={t`Hình được nén WebP dưới 500 KB. Cần ghi nguồn và giấy phép nếu có.`}>
+        <FieldRow id="ti-kind" label={t`Dùng làm`}>
           <Select
             id="ti-kind"
             icon={<IconTag />}
@@ -141,11 +141,10 @@ export function ThemeImages({
               </option>
             ))}
           </Select>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ti-url">{t`Dán liên kết ảnh`}</Label>
-          <Input
+        </FieldRow>
+          <TextField
             id="ti-url"
+            label={t`Dán liên kết ảnh`}
             icon={<IconLink />}
             inputMode="url"
             placeholder="https://…"
@@ -153,9 +152,7 @@ export function ThemeImages({
             disabled={!!file}
             onChange={(e) => setUrl(e.target.value)}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ti-file">{t`Hoặc tải ảnh từ máy`}</Label>
+        <FieldRow id="ti-file" label={t`Hoặc tải ảnh từ máy`}>
           <input
             ref={fileRef}
             id="ti-file"
@@ -164,43 +161,37 @@ export function ThemeImages({
             className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-primary-foreground"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ti-credit">{t`Nguồn / tác giả (tuỳ chọn)`}</Label>
-          <Input
+        </FieldRow>
+          <TextField
             id="ti-credit"
+            label={t`Nguồn / tác giả (tuỳ chọn)`}
             maxLength={300}
             value={credit}
             onChange={(e) => setCredit(e.target.value)}
             placeholder={t`vd. Wikimedia Commons, ảnh gia đình, tên tác giả…`}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ti-license">{t`Giấy phép (tuỳ chọn)`}</Label>
-          <Input
+          <TextField
             id="ti-license"
+            label={t`Giấy phép (tuỳ chọn)`}
             maxLength={200}
             placeholder="CC0, CC BY 4.0, được phép…"
             value={license}
             onChange={(e) => setLicense(e.target.value)}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="ti-alt">{t`Mô tả ảnh (tuỳ chọn)`}</Label>
-          <Input
+          <TextField
             id="ti-alt"
+            label={t`Mô tả ảnh (tuỳ chọn)`}
             maxLength={200}
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
             placeholder={t`vd. Hoa đào nở trước sân nhà`}
           />
-        </div>
         <div className="flex justify-end">
-          <Button type="button" disabled={!canAdd} onClick={() => add.mutate()}>
+          <Button type="button" data-edit-only disabled={!canAdd} onClick={() => add.mutate()}>
             {add.isPending ? t`Đang tải lên…` : t`Thêm hình`}
           </Button>
         </div>
-      </div>
+      </FormSection>
     </div>
   );
 }

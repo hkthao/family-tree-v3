@@ -1,5 +1,4 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -17,18 +16,18 @@ import {
   IconShield,
   IconTag,
   IconUser,
-  IconUsers,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
+import { CheckRow } from "@/components/form/CheckRow";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, useSearchBox } from "@/hooks/useClientPaging";
 import { formatDate, formatDateTime } from "@/lib/formatDate";
 import {
@@ -340,28 +339,19 @@ function UserForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="u-name">{t`Tên hiển thị`}</Label>
-          <Input id="u-name" icon={<IconUser />} value={profile.display_name ?? ""} readOnly />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="u-email">Email</Label>
-          <Input id="u-email" icon={<IconMail />} value={profile.email ?? ""} readOnly />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="u-created">{t`Ngày đăng ký`}</Label>
-          <Input
+        <FormSection title={t`Thông tin tài khoản`} footer={t`Platform admin và khoá tài khoản không thể tự thay đổi trên tài khoản đang đăng nhập.`}>
+          <TextField id="u-name" label={t`Tên hiển thị`} icon={<IconUser />} value={profile.display_name ?? ""} readOnly />
+          <TextField id="u-email" label="Email" icon={<IconMail />} value={profile.email ?? ""} readOnly />
+          <TextField
             id="u-created"
+            label={t`Ngày đăng ký`}
             icon={<IconCalendar />}
             value={formatDateTime(profile.created_at) ?? ""}
             readOnly
           />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor="u-max">{t`Giới hạn số dòng họ`}</Label>
-          <Input
+          <TextField
             id="u-max"
+            label={t`Giới hạn số dòng họ`}
             icon={<IconBuildings />}
             type="number"
             min={0}
@@ -369,47 +359,12 @@ function UserForm({
             value={maxClans}
             onChange={(e) => setMaxClans(e.target.value)}
           />
-        </div>
-
-        <label className="flex items-start gap-3">
-          <CheckControl
-            type="checkbox"
-            checked={isAdmin}
-            disabled={isSelf}
-            onChange={(e) => setIsAdmin(e.target.checked)}
-            className="mt-0.5"
-          />
-          <span>
-            <span className="font-medium">Platform admin</span>
-            <span className="block text-sm text-muted-foreground">
-              <Trans>Toàn quyền quản trị nền tảng.
-              {isSelf && " Không tự đổi quyền của chính mình."}</Trans>
-            </span>
-          </span>
-        </label>
-        <label className="flex items-start gap-3">
-          <CheckControl
-            type="checkbox"
-            checked={suspended}
-            disabled={isSelf}
-            onChange={(e) => setSuspended(e.target.checked)}
-            className="mt-0.5"
-          />
-          <span>
-            <span className="font-medium">{t`Khoá tài khoản`}</span>
-            <span className="block text-sm text-muted-foreground">
-              <Trans>Tài khoản bị khoá không đăng nhập được.
-              {isSelf && " Không tự khoá chính mình."}</Trans>
-            </span>
-          </span>
-        </label>
+          <CheckRow checked={isAdmin} disabled={isSelf} onChange={(e) => setIsAdmin(e.target.checked)} label="Platform admin" note={<Trans>Toàn quyền quản trị nền tảng.{isSelf && " Không tự đổi quyền của chính mình."}</Trans>} />
+          <CheckRow checked={suspended} disabled={isSelf} onChange={(e) => setSuspended(e.target.checked)} label={t`Khoá tài khoản`} note={<Trans>Tài khoản bị khoá không đăng nhập được.{isSelf && " Không tự khoá chính mình."}</Trans>} />
+        </FormSection>
       </ReadOnlyFieldset>
 
-      <div className="space-y-1">
-        <p className="flex items-center gap-1.5 text-sm font-medium">
-          <IconUsers className="h-4 w-4 text-muted-foreground" />
-          {t`Thuộc dòng họ`}
-        </p>
+      <FormSection title={t`Thuộc dòng họ`}>
         {clans === undefined ? (
           <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
         ) : clans.length === 0 ? (
@@ -426,7 +381,7 @@ function UserForm({
             ))}
           </ul>
         )}
-      </div>
+      </FormSection>
 
       {saveM.error && (
         <Alert variant="destructive">
@@ -434,7 +389,7 @@ function UserForm({
         </Alert>
       )}
 
-      <ViewEditActions
+      <AdminDrawerActions
         readOnly={readOnly}
         onEdit={onEdit}
         onCancel={onCancel}

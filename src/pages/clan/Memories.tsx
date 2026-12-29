@@ -278,8 +278,8 @@ export default function Memories() {
       />}
 
       {embedded && <div className="flex gap-2">
-        <Button variant="outline" className="h-12 flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "links" })}><IconLink className="mr-2 size-4" />{t`Link đã gửi`}</Button>
-        {admin && <Button variant="outline" className="h-12 flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "settings" })}><IconSettings className="mr-2 size-4" />{t`Cách duyệt`}</Button>}
+        <Button variant="outline" className="flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "links" })}><IconLink className="mr-2 size-4" />{t`Link đã gửi`}</Button>
+        {admin && <Button variant="outline" className="flex-1 whitespace-nowrap" onClick={() => setPanel({ mode: "settings" })}><IconSettings className="mr-2 size-4" />{t`Cách duyệt`}</Button>}
       </div>}
       <CollapsibleFilters
         activeCount={activeFilters}

@@ -1,4 +1,8 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
+import { TextField } from "@/components/form/TextField";
+import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -25,12 +29,9 @@ import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { ViewEditActions } from "@/components/ui/view-edit-actions";
 import { LIST_PAGE_SIZE_OPTIONS, useClientPaging, useSearchBox } from "@/hooks/useClientPaging";
 import { useUrlState } from "@/hooks/useUrlState";
 import {
@@ -361,30 +362,25 @@ function FeedbackForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-msg">{t`Nội dung`}</Label>
-          <Textarea id="fb-msg" value={row.message} readOnly />
-        </div>
+        <FormSection footer={readOnly && !row.admin_note ? t`Chưa có ghi chú nội bộ.` : undefined}>
+        <FieldRow id="fb-msg" label={t`Nội dung`} icon={<IconMail />}><Textarea id="fb-msg" value={row.message} readOnly /></FieldRow>
         <div className="grid grid-cols-2 gap-3">
           <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="fb-cat">{t`Phân loại`}</Label>
-            <Input id="fb-cat" icon={<IconTag />} value={FEEDBACK_CATEGORY_LABEL[row.category]} readOnly />
+            <TextField id="fb-cat" label={t`Phân loại`} icon={<IconTag />} value={FEEDBACK_CATEGORY_LABEL[row.category]} readOnly />
           </div>
           <div className="min-w-0 space-y-1.5">
-            <Label htmlFor="fb-time">{t`Thời gian`}</Label>
-            <Input id="fb-time" icon={<IconCalendar />} value={formatTime(row.created_at)} readOnly />
+            <TextField id="fb-time" label={t`Thời gian`} icon={<IconCalendar />} value={formatTime(row.created_at)} readOnly />
           </div>
         </div>
         {row.contact && (
           <div className="space-y-1.5">
-            <Label htmlFor="fb-contact">{t`Liên lạc`}</Label>
-            <Input id="fb-contact" icon={<IconMail />} value={row.contact} readOnly />
+            <TextField id="fb-contact" label={t`Liên lạc`} icon={<IconMail />} value={row.contact} readOnly />
           </div>
         )}
         <div className="space-y-1.5">
-          <Label htmlFor="fb-sender">{t`Người gửi`}</Label>
-          <Input
+          <TextField
             id="fb-sender"
+            label={t`Người gửi`}
             icon={<IconUser />}
             value={
               row.user_id
@@ -405,8 +401,7 @@ function FeedbackForm({
         </div>
         {row.clan_id && (
           <div className="space-y-1.5">
-            <Label htmlFor="fb-clan">{t`Dòng họ`}</Label>
-            <Input id="fb-clan" value={row.clan_id} readOnly className="font-mono" />
+            <TextField id="fb-clan" label={t`Dòng họ`} value={row.clan_id} readOnly className="font-mono" />
             <Link to={`/clans/${row.clan_id}`} className="inline-block text-sm text-primary hover:underline">
               {t`Mở dòng họ ↗`}
             </Link>
@@ -416,22 +411,18 @@ function FeedbackForm({
           <div className="grid grid-cols-1 gap-3">
             {row.page_path && (
               <div className="space-y-1.5">
-                <Label htmlFor="fb-page">Trang</Label>
-                <Input id="fb-page" value={row.page_path} readOnly className="font-mono" />
+                <TextField id="fb-page" label="Trang" value={row.page_path} readOnly className="font-mono" />
               </div>
             )}
             {row.app_version && (
               <div className="space-y-1.5">
-                <Label htmlFor="fb-ver">{t`Phiên bản`}</Label>
-                <Input id="fb-ver" value={row.app_version} readOnly className="font-mono" />
+                <TextField id="fb-ver" label={t`Phiên bản`} value={row.app_version} readOnly className="font-mono" />
               </div>
             )}
           </div>
         )}
-        {row.user_agent && <p className="break-all text-xs text-muted-foreground/70">UA: {row.user_agent}</p>}
-
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-status">{t`Trạng thái`}</Label>
+        {row.user_agent && <TextField id="fb-agent" label="UA" value={row.user_agent} readOnly className="font-mono" />}
+        <FieldRow id="fb-status" label={t`Trạng thái`} icon={<IconCheck />}>
           <Select
             id="fb-status"
             icon={<IconCheck />}
@@ -444,9 +435,8 @@ function FeedbackForm({
               </option>
             ))}
           </Select>
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-reply">{t`Phản hồi cho người gửi (người gửi sẽ thấy)`}</Label>
+        </FieldRow>
+        <FieldRow id="fb-reply" label={t`Phản hồi cho người gửi (người gửi sẽ thấy)`} icon={<IconMail />}>
           <Textarea
             id="fb-reply"
             value={reply}
@@ -454,14 +444,8 @@ function FeedbackForm({
             placeholder={t`Vd: Cảm ơn bạn, lỗi này đã được sửa ở bản mới nhất.`}
             maxLength={2000}
           />
-          {!row.user_id && (
-            <p className="text-xs text-muted-foreground">
-              {t`Góp ý này gửi khi chưa đăng nhập nên người gửi không xem lại được phản hồi.`}
-            </p>
-          )}
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="fb-note">{t`Ghi chú nội bộ (chỉ admin xem)`}</Label>
+        </FieldRow>
+        <FieldRow id="fb-note" label={t`Ghi chú nội bộ (chỉ admin xem)`} icon={<IconScroll />} note={!row.user_id ? t`Góp ý này gửi khi chưa đăng nhập nên người gửi không xem lại được phản hồi.` : undefined}>
           <Textarea
             id="fb-note"
             value={note}
@@ -469,15 +453,11 @@ function FeedbackForm({
             placeholder={t`Ghi chú nội bộ…`}
             maxLength={4000}
           />
-        </div>
-        {readOnly && !row.admin_note && (
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <IconScroll className="h-3.5 w-3.5" /> {t`Chưa có ghi chú nội bộ.`}
-          </p>
-        )}
+        </FieldRow>
+        </FormSection>
       </ReadOnlyFieldset>
 
-      <ViewEditActions
+      <AdminDrawerActions
         readOnly={readOnly}
         onEdit={onEdit}
         onCancel={onCancel}
