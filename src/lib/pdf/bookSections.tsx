@@ -1,10 +1,12 @@
+import { computeLifespanYears, lifespanLabel } from "@/lib/lifespan";
+import { formatPartialDate } from "@/lib/partialDate";
 import { Fragment } from "react";
 import { Link, Page, StyleSheet, Text, View, Svg, Line, Circle, Path } from "@react-pdf/renderer";
 
 import { bioToPlainText, softWrapLongTokens } from "@/lib/bio";
 import type { ClanBookData, ClanBookTexts } from "@/lib/queries/clan-book";
 import type { PersonDetail } from "@/lib/queries/persons";
-import { formatLunarAnniversary } from "@/lib/lunarDate";
+import { formatLunarAnniversary, formatLunarDate } from "@/lib/lunarDate";
 
 import { COLORS, VineBorder, styles as bookStyles } from "./ClanBookPdf";
 import { PageNumber, SectionTitle } from "./bookPages";
@@ -786,6 +788,7 @@ export interface PhaHeInput {
   motherOf: Map<string, string>;
   sttById: Map<string, string>;
   genOffset: number;
+  show: { livingFullDob: boolean; deathDetails: boolean };
 }
 
 function yearOf(p: PersonDetail, kind: "birth" | "death"): string | null {
@@ -805,6 +808,7 @@ function personFacts(
   p: PersonDetail,
   burial: (p: PersonDetail) => string | null,
   branch: string | undefined,
+  show: { livingFullDob: boolean; deathDetails: boolean },
 ): { label: string; value: string }[] {
   const b = yearOf(p, "birth");
   const d = yearOf(p, "death");
@@ -815,7 +819,25 @@ function personFacts(
       value: `${b ?? "?"} – ${d ?? (p.is_living ? "nay" : "?")}`,
     });
   }
+  // Người còn sống chỉ in ngày sinh đầy đủ khi dòng họ cho phép.
+  if (!p.is_living || show.livingFullDob) {
+    if (p.birth_date && p.birth_date_precision !== "year") {
+      out.push({ label: "Ngày sinh", value: formatPartialDate({ date: p.birth_date, precision: p.birth_date_precision ?? null }) });
+    }
+    const lunar = formatLunarDate({
+      year: p.birth_lunar_year ?? undefined,
+      month: p.birth_lunar_month ?? undefined,
+      day: p.birth_lunar_day ?? undefined,
+    });
+    if (lunar && p.birth_lunar_month) out.push({ label: "Sinh ÂL", value: lunar });
+  }
+  if (p.birth_place?.trim()) out.push({ label: "Nơi sinh", value: p.birth_place.trim() });
   if (!p.is_living) {
+    if (p.death_date && p.death_date_precision !== "year") {
+      out.push({ label: "Ngày mất", value: formatPartialDate({ date: p.death_date, precision: p.death_date_precision ?? null }) });
+    }
+    const age = show.deathDetails ? computeLifespanYears(p.lifespan_years, p.birth_date, p.death_date) : null;
+    if (age != null) out.push({ label: lifespanLabel(age), value: `${age} tuổi` });
     const gio = formatLunarAnniversary({
       month: p.death_anniv_lunar_month ?? undefined,
       day: p.death_anniv_lunar_day ?? undefined,
@@ -1003,7 +1025,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                             {alias.length > 0 ? (
                               <Text style={s.fact}>{alias.join(" · ")}</Text>
                             ) : null}
-                            <Facts items={personFacts(k, burial, input.data.branches.find((b) => b.id === k.branch_id)?.name)} />
+                            <Facts items={personFacts(k, burial, input.data.branches.find((b) => b.id === k.branch_id)?.name, input.show)} />
                             {kids.length > 0 ? (
                               kids.length <= 4 ? (
                                 <Text style={[s.fact, { marginTop: 3 }]}>
@@ -1035,7 +1057,7 @@ export function PhaHePages({ input }: { input: PhaHeInput }) {
                                 <Text style={s.spouseTag}>{k.gender === "M" ? "Vợ" : "Chồng"}</Text>
                                 <View style={s.spouseBody}>
                                   <Text style={s.spouseName}>{sp.full_name}</Text>
-                                  <Facts items={personFacts(sp, burial, undefined)} />
+                                  <Facts items={personFacts(sp, burial, undefined, input.show)} />
                                 </View>
                               </View>
                             ))}

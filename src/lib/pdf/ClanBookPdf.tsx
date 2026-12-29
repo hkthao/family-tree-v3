@@ -1174,6 +1174,7 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
             motherOf,
             sttById,
             genOffset: clan.generation_offset ?? 0,
+            show: { livingFullDob: !!clan.display_living_full_dob, deathDetails: !!clan.display_death_details },
           }}
         />
       )}
