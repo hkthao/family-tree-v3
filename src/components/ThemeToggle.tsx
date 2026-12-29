@@ -36,7 +36,7 @@ export function ThemeToggle() {
 
   return (
     <fieldset className="space-y-3">
-      <legend className="text-base font-medium mb-2">{t`Giao diện`}</legend>
+      <legend className="sr-only">{t`Giao diện`}</legend>
       <div className="space-y-2">
         {OPTIONS.map((opt) => (
           <label

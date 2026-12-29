@@ -19,7 +19,6 @@ import {
   IconTrash,
   IconUser,
   IconX,
-  IconMoon,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { FoldCard } from "@/components/FoldCard";
@@ -587,7 +586,7 @@ function PushNotifyCard({
     const isOn = enabled && push.state === "subscribed";
     body = (
       <div className="account-push-row-wrap">
-        <CheckRow icon={<IconBell />}
+        <CheckRow
           label={t`Nhắc trên điện thoại`}
           note={t`Báo cả khi app đang đóng`}
           checked={isOn}
@@ -692,7 +691,7 @@ function WeeklyDigestCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return <div className="account-notification-item"><CheckRow icon={<IconMail />} label={t`Bản tin tuần`} note={t`Gửi khi tuần đó có nội dung`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
+  return <div className="account-notification-item"><CheckRow label={t`Bản tin tuần`} note={t`Gửi khi tuần đó có nội dung`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }
 
 // ─── Mùng 1 / Rằm reminder toggle ─────────────────────────────────
@@ -718,5 +717,5 @@ function MonthlyLunarCard({
       toast.error(t`Không lưu được`, { description: (e as Error).message }),
   });
 
-  return <div className="account-notification-item"><CheckRow icon={<IconMoon />} label={t`Nhắc mùng 1 và rằm`} note={t`Email nhắc thắp hương`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
+  return <div className="account-notification-item"><CheckRow label={t`Nhắc mùng 1 và rằm`} note={t`Email nhắc thắp hương`} checked={enabled} onChange={(e) => m.mutate(e.target.checked)} disabled={m.isPending} /></div>;
 }
