@@ -1,0 +1,13 @@
+.dgp-not-open {
+  display: grid;
+  min-height: min(62dvh, 560px);
+  place-items: center;
+}
+
+.dgp-not-open [data-testid="empty-state"] {
+  width: min(100%, 328px);
+  border-radius: 20px;
+  border-color: var(--dgp-line, hsl(var(--border)));
+  background: var(--dgp-paper, hsl(var(--card)));
+  padding: 22px 18px;
+}

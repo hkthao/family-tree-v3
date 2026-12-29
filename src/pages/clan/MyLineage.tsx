@@ -39,6 +39,7 @@ import "family-chart/styles/family-chart.css";
 
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
+import "./MyLineage.css";
 /**
  * Đường trực hệ — giờ là MỘT CHẾ ĐỘ của trang Cây gia phả (gộp 2 menu
  * thành 1). `LineageContent` là phần nội dung tái dùng, Tree.tsx nhúng
@@ -99,7 +100,7 @@ export function LineageContent({
   }
 
   return (
-    <div className="space-y-2.5">
+    <div className="lineage-screen space-y-2.5">
       {(!myMember?.self_person_id || !tree) && (
         <TreeToolbar actions={actions}>
           {!!tree?.persons.length && <SelfPersonField cachedVersion={clan.data_version} panel={panel} clanId={clanId} userId={userId} persons={tree.persons} value="" />}
@@ -608,7 +609,7 @@ function LineageView({
   );
 
   return (
-    <div className="space-y-2.5">
+    <div className="lineage-screen space-y-2.5">
       <TreeToolbar actions={!isPhone && shareActions}>
         <SelfPersonField
           cachedVersion={clan.data_version}

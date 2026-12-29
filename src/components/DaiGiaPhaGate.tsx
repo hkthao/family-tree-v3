@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
+import "./dai-gia-pha-gate.css";
 
 /**
  * Cổng của trang Đại gia phả: chưa mở cho mọi người thì chỉ admin hệ thống vào được; người khác thấy "sắp mở".
@@ -27,10 +28,12 @@ export function DaiGiaPhaGate({ children }: { children: React.ReactNode }) {
   }
   if (profile.data?.is_platform_admin) return <>{children}</>;
   return (
-    <EmptyState
-      icon={<IconTree className="h-9 w-9" />}
-      title={t`Đại gia phả sắp mở`}
-      description={t`Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ, đang được dựng phần cơ bản. Khi xong, ai cũng xem được và cùng thêm nhánh của mình.`}
-    />
+    <div className="dgp-not-open">
+      <EmptyState
+        icon={<IconTree className="h-9 w-9" />}
+        title={t`Đại gia phả sắp mở`}
+        description={t`Cây gia phả chung của người Việt, bắt đầu từ Lạc Long Quân – Âu Cơ, đang được dựng phần cơ bản. Khi xong, ai cũng xem được và cùng thêm nhánh của mình.`}
+      />
+    </div>
   );
 }

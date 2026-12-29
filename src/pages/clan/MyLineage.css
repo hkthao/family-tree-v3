@@ -1,0 +1,31 @@
+.lineage-screen .tree-stage-height {
+  min-height: min(62dvh, 560px);
+  height: min(62dvh, 560px);
+  max-height: 560px;
+  border-radius: 24px;
+}
+
+.lineage-screen .tree-stage-height.f3 {
+  height: min(68dvh, 560px);
+  min-height: 420px;
+  max-height: 560px;
+  border-color: var(--dgp-line, hsl(var(--border)));
+  border-radius: 22px;
+  background-color: var(--dgp-paper, hsl(var(--card)));
+}
+
+.lineage-screen [role="combobox"] {
+  min-height: 44px;
+}
+
+.lineage-screen .tree-status {
+  line-height: 1.45;
+}
+
+@media (max-width: 430px) {
+
+  .lineage-screen .tree-stage-height {
+    height: min(64dvh, 560px);
+    min-height: 380px;
+  }
+}

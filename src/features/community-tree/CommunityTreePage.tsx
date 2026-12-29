@@ -117,6 +117,13 @@ const RULES = [
   msg`Không nội dung xúc phạm, quảng cáo, liên kết rác, thông tin liên lạc cá nhân.`,
   msg`Không phá: không xoá hàng loạt, không sửa ngược đi sửa lại, không gộp bừa.`,
 ];
+const RULE_TITLES = [
+  msg`Chỉ ghi điều có nguồn`,
+  msg`Ghi rõ nguồn`,
+  msg`Người còn sống`,
+  msg`Nội dung bị cấm`,
+  msg`Không phá dữ liệu`,
+];
 
 const LOADING = (
   <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
@@ -167,6 +174,13 @@ export default function CommunityTreePage() {
     name: string;
   } | null>(null);
   const [modItem, setModItem] = useState<ModQueueItem | null>(null);
+
+  // The canvas uses a dedicated warm paper surface for Đại gia phả. SidePanel
+  // content is portaled to body, so scope its colors while this route is mounted.
+  useEffect(() => {
+    document.body.classList.add("dgp-design-active");
+    return () => document.body.classList.remove("dgp-design-active");
+  }, []);
 
   const status = useQuery(communityStatusQuery(user?.id));
   // XEM: ai cũng được (kể cả khách chưa đăng nhập). GHI (thêm / sửa / xoá / báo cáo / bình luận): cần tài khoản đã được
@@ -325,7 +339,7 @@ export default function CommunityTreePage() {
     <PageHeader
       icon={VIEW_ICON[view]}
       title={view === "cay" ? t`Đại gia phả` : VIEW_LABEL[view]}
-      description={VIEW_DESC[view]}
+      description={view === "cay" ? undefined : VIEW_DESC[view]}
       helpLink={
         <PageGuide
           page="community"
@@ -524,7 +538,7 @@ export default function CommunityTreePage() {
   );
 
   return (
-    <div className="space-y-3">
+    <div className="community-tree-page space-y-3">
       {header}
       <CommunityOnboardingInvite view={view} center={center} />
       {!signedIn && (
@@ -568,11 +582,20 @@ export default function CommunityTreePage() {
           <h2 className="text-base font-semibold">
             <Trans>Luật của Đại gia phả</Trans>
           </h2>
-          <ol className="list-decimal space-y-1.5 pl-5 text-sm">
-            {RULES.map((r) => (
-              <li key={r.id}>{i18n._(r)}</li>
+          <div className="dgp-rules rounded-2xl border bg-card px-3">
+            {RULES.map((r, index) => (
+              <details key={r.id}>
+                <summary>
+                  <span aria-hidden="true" className="dgp-rule-number">{index + 1}</span>
+                  <span className="min-w-0 flex-1">{i18n._(RULE_TITLES[index])}</span>
+                  <span aria-hidden="true" className="dgp-rule-chevron">⌄</span>
+                </summary>
+                <p className="pb-3 pl-10 pr-2 text-sm leading-relaxed text-muted-foreground">
+                  {i18n._(r)}
+                </p>
+              </details>
             ))}
-          </ol>
+          </div>
           <p className="text-xs text-muted-foreground">
             <Trans>
               Nội dung bạn thêm thuộc về cộng đồng. Nội dung vi phạm luật có thể
@@ -914,6 +937,28 @@ export default function CommunityTreePage() {
                         },
                       },
                     ]),
+                ...(!restricted && menuPerson.mine && menuPerson.is_living && !menuPerson.claimed
+                  ? [
+                      {
+                        key: "claim-code",
+                        icon: <IconUserPlus className="h-5 w-5" />,
+                        title: t`Tạo mã nhận hồ sơ`,
+                        desc: t`Gửi mã riêng để người này xác nhận và tự quản lý hồ sơ của mình.`,
+                        onSelect: () => {
+                          const person = menuPerson;
+                          setMenuId(null);
+                          void (async () => {
+                            try {
+                              const code = await createClaimCode(person.id);
+                              setClaimCode({ code, name: person.full_name });
+                            } catch (err) {
+                              toast.error(communityErrorText((err as Error).message));
+                            }
+                          })();
+                        },
+                      },
+                    ]
+                  : []),
               ]
             : []
         }

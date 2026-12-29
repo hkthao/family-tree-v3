@@ -1,0 +1,200 @@
+/* Đại gia phả canvas: keep these overrides on this route only. Shared panels
+   and form primitives retain their normal appearance everywhere else. */
+body.dgp-design-active {
+  --dgp-ink: #30251f;
+  --dgp-muted: #655a51;
+  --dgp-line: #d0c8bd;
+  --dgp-paper: #f1efe9;
+  --dgp-card: #e5e1d9;
+  --dgp-red: #812c2d;
+  color: var(--dgp-ink);
+}
+
+html.dark body.dgp-design-active {
+  --dgp-ink: #f1eae0;
+  --dgp-muted: #c0b5a9;
+  --dgp-line: #514841;
+  --dgp-paper: #211c1a;
+  --dgp-card: #2d2725;
+  --dgp-red: #b85c55;
+}
+
+.community-tree-page {
+  color: var(--dgp-ink, inherit);
+}
+
+/* Main tree surface: the canvas keeps the drawing dominant and controls at
+   the lower edge, with a soft old-paper frame behind the ancestry cards. */
+.community-tree-page .tree-stage-height {
+  min-height: min(68dvh, 560px);
+  height: min(68dvh, 560px);
+  max-height: 560px;
+}
+
+.community-tree-page .f3 {
+  height: min(68dvh, 560px);
+  min-height: 420px;
+  max-height: 560px;
+  border-color: var(--dgp-line, hsl(var(--border)));
+  border-radius: 22px;
+  background-color: var(--dgp-paper, hsl(var(--card)));
+}
+
+.community-tree-page .tree-frame {
+  border-color: var(--dgp-line, hsl(var(--border)));
+  border-radius: 24px;
+  background: var(--dgp-paper, hsl(var(--card)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%);
+}
+
+.community-tree-page .tree-frame > .f3,
+.community-tree-page .tree-frame .f3 {
+  background: transparent;
+}
+
+.community-tree-page header h1 {
+  color: var(--dgp-ink, inherit);
+}
+
+.community-tree-page [class*="rounded-xl"][class*="border"],
+.community-tree-page [class*="rounded-2xl"][class*="border"] {
+  border-color: var(--dgp-line, hsl(var(--border)));
+}
+
+.community-tree-page input[type="search"] {
+  min-width: 0;
+}
+
+.community-tree-page button,
+.community-tree-page a[role="menuitem"] {
+  white-space: nowrap;
+}
+
+.community-tree-page [role="menu"] button,
+.community-tree-page [role="menu"] a {
+  min-height: 48px;
+}
+
+.community-tree-page #dgp-write-notice {
+  border-radius: 20px;
+  border-color: var(--dgp-line, hsl(var(--border)));
+  background: var(--dgp-paper, hsl(var(--card)));
+  padding: 16px;
+}
+
+.community-tree-page .dgp-rules {
+  overflow: hidden;
+  border-color: var(--dgp-line, hsl(var(--border)));
+}
+
+.community-tree-page .dgp-rules details + details {
+  border-top: 1px solid var(--dgp-line, hsl(var(--border)));
+}
+
+.community-tree-page .dgp-rules summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--dgp-ink, inherit);
+  font-weight: 650;
+}
+
+.community-tree-page .dgp-rules summary::-webkit-details-marker {
+  display: none;
+}
+
+.community-tree-page .dgp-rule-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 999px;
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  font-size: 14px;
+}
+
+.community-tree-page .dgp-rule-chevron {
+  color: var(--dgp-muted, hsl(var(--muted-foreground)));
+  transition: transform 150ms ease;
+}
+
+.community-tree-page .dgp-rules details[open] .dgp-rule-chevron {
+  transform: rotate(180deg);
+}
+
+/* The portal belongs to a community panel only while this route is mounted.
+   Give the canvas its rounded bottom sheet and warm paper reading surface. */
+body.dgp-design-active [role="dialog"][aria-modal="true"] {
+  color: var(--dgp-ink);
+  background: var(--dgp-card);
+  border: 1px solid var(--dgp-line);
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] > header {
+  padding: 18px 16px 10px;
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] > header h2 {
+  color: var(--dgp-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] > header p {
+  color: var(--dgp-muted);
+  font-size: 16px;
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] .side-panel-body {
+  border-color: var(--dgp-line);
+  background: var(--dgp-card);
+  color: var(--dgp-ink);
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] section h3,
+body.dgp-design-active [role="dialog"][aria-modal="true"] label,
+body.dgp-design-active [role="dialog"][aria-modal="true"] legend {
+  color: var(--dgp-ink);
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] input,
+body.dgp-design-active [role="dialog"][aria-modal="true"] textarea,
+body.dgp-design-active [role="dialog"][aria-modal="true"] select {
+  border-color: var(--dgp-line);
+}
+
+body.dgp-design-active [role="dialog"][aria-modal="true"] button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (max-width: 430px) {
+  .community-tree-page {
+    min-width: 0;
+  }
+
+  .community-tree-page .tree-stage-height {
+    height: min(66dvh, 560px);
+    min-height: 390px;
+  }
+
+  .community-tree-page .f3 {
+    height: min(66dvh, 560px);
+    min-height: 390px;
+  }
+
+  .community-tree-page .tree-status,
+  .community-tree-page [role="status"] {
+    overflow-wrap: anywhere;
+  }
+
+  body.dgp-design-active [role="dialog"][aria-modal="true"] {
+    border-radius: 26px 26px 0 0;
+  }
+}
