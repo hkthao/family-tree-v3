@@ -15,7 +15,7 @@ import {
 } from "@/components/Article";
 import { PageGuide } from "@/components/PageGuide";
 import { CustomsShell } from "@/components/CustomsShell";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { PanelLink } from "@/components/panel/PanelLink";
 import {
   IconArrowLeft,
@@ -42,7 +42,7 @@ import {
 
 import { t } from "@lingui/core/macro";
 /** Hiện trong ngăn kéo XEM (bấm bài ở danh sách Sổ tay / Hôm nay): lấy id từ đây, bỏ khung trang và nút quay lại,
- *  thanh nút là DrawerViewActions. Route /so-tay/:id và /xem/so-tay/:id vẫn giữ cho link chia sẻ. */
+ *  thanh nút là PanelActionBar. Route /so-tay/:id và /xem/so-tay/:id vẫn giữ cho link chia sẻ. */
 export interface EmbeddedCustom {
   id: string;
   onClose: () => void;
@@ -317,7 +317,7 @@ export default function CustomsDetail({
 
       {/* Nút thao tác của bài: thanh dính đáy, phá huỷ → phụ → chính (Sửa ngoài cùng phải). */}
       {embedded ? (
-        <DrawerViewActions>{actionButtons}</DrawerViewActions>
+        <PanelActionBar>{actionButtons}</PanelActionBar>
       ) : (
         <ArticleActionBar safeArea>{actionButtons}</ArticleActionBar>
       )}

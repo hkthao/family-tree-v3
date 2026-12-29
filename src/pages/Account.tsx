@@ -60,7 +60,7 @@ import "./account.css";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 export default function Account() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -551,10 +551,10 @@ function DeleteAccountCard({ userId, onDeleted, onCancel }: DeleteProps) {
 /** Chân ngăn kéo Tài khoản: Huỷ và nút chính chia đều một hàng. */
 function DrawerActions({ onCancel, children }: { onCancel: () => void; children: ReactNode }) {
   return (
-    <DrawerFormActions>
+    <FormActions>
       <Button type="button" variant="outline" onClick={onCancel}><IconX className="h-4 w-4 mr-1.5" />{t`Huỷ`}</Button>
       {children}
-    </DrawerFormActions>
+    </FormActions>
   );
 }
 

@@ -18,7 +18,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -766,7 +766,7 @@ export function MemoryForm(props: Props) {
       )}
 
       {isGuest && <CaptchaNotice />}
-      <DrawerFormActions>
+      <FormActions>
         {props.onCancel && (
           <Button type="button" variant="outline" onClick={props.onCancel}>
             <IconX className="mr-1.5 h-4 w-4" />
@@ -781,7 +781,7 @@ export function MemoryForm(props: Props) {
               ? t`Gửi câu trả lời`
               : t`Gửi đóng góp`}
         </Button>
-      </DrawerFormActions>
+      </FormActions>
     </form>
   );
 }

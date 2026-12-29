@@ -25,7 +25,7 @@ import { SidePanel } from "@/components/SidePanel";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { FieldRow } from "@/components/form/FieldRow";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { CheckRow } from "@/components/form/CheckRow";
 import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useToast } from "@/components/Toast";
@@ -548,7 +548,7 @@ function FacebookConnection() {
           <TextField id="fb-user-token" label={t`Token người dùng`} type="password" value={userToken} onChange={(e) => setUserToken(e.target.value)} placeholder={t`Lấy ở Graph API Explorer`} />
           {pages.length > 0 && <FieldRow id="fb-pages" label={t`Chọn Trang để lấy podcast`}><div className="divide-y">{pages.map((pg) => <button key={pg.id} type="button" aria-pressed={selectedPage === pg.id} className="flex min-h-11 w-full items-center justify-between gap-2 text-left" onClick={() => setSelectedPage(pg.id)} disabled={connectM.isPending}><span>{pg.name}</span>{selectedPage === pg.id && <IconCheck />}</button>)}</div></FieldRow>}
         </FormSection>
-        <DrawerFormActions><Button type="button" variant="outline" onClick={() => { setOpen(false); setPages([]); setSelectedPage(""); }}><IconX />{t`Huỷ`}</Button><Button type="button" onClick={() => connectM.mutate(pages.length ? selectedPage : undefined)} disabled={connectM.isPending || (pages.length ? !selectedPage : !appId || !appSecret || !userToken)}>{connectM.isPending ? t`Đang nối…` : <><IconCheck />{pages.length ? t`Nối Trang` : t`Đọc danh sách Trang`}</>}</Button></DrawerFormActions>
+        <FormActions><Button type="button" variant="outline" onClick={() => { setOpen(false); setPages([]); setSelectedPage(""); }}><IconX />{t`Huỷ`}</Button><Button type="button" onClick={() => connectM.mutate(pages.length ? selectedPage : undefined)} disabled={connectM.isPending || (pages.length ? !selectedPage : !appId || !appSecret || !userToken)}>{connectM.isPending ? t`Đang nối…` : <><IconCheck />{pages.length ? t`Nối Trang` : t`Đọc danh sách Trang`}</>}</Button></FormActions>
       </SidePanel>
       <div className="flex flex-wrap justify-end gap-2 border-t pt-3">
         {active && (

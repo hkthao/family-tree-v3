@@ -410,11 +410,9 @@ function QuickAddActions({
         <IconX className="mr-1.5 h-4 w-4" />
         {t`Huỷ`}
       </Button>
-      {/* Điện thoại: chiếm riêng dòng trên; máy tính: đứng giữa Huỷ và Lưu. */}
       <Button
         type="submit"
         variant="outline"
-        className="max-sm:-order-1 max-sm:!basis-full"
         disabled={disabled}
       >
         <IconUserPlus className="mr-1.5 h-4 w-4" />

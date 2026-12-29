@@ -157,7 +157,7 @@ describe("FormActions trong ngăn kéo", () => {
     const bar = screen.getByText("Lưu").parentElement!;
     expect(bar.className).toContain("sticky");
     expect(bar.className).toContain("mt-auto");
-    expect(bar.className).toContain("justify-end");
+    expect(bar.className).toContain("flex-nowrap");
   });
 
   it("ngoài ngăn kéo vẫn là bố cục cũ (không sticky)", () => {

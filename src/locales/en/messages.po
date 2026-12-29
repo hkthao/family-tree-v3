@@ -10979,7 +10979,6 @@ msgstr "This unit is used in member addresses."
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
-#: src/components/FilterDrawer.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/HelpButton.tsx
@@ -10992,11 +10991,11 @@ msgstr "This unit is used in member addresses."
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/quiz/QuizGame.tsx
 #: src/components/SidePanel.tsx
-#: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/components/Toast.tsx
 #: src/components/tree/ExportBookButton.tsx
+#: src/components/ui/sheet-parts.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
@@ -28889,10 +28888,6 @@ msgstr "Export data"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang."
 msgstr "Exports exactly the poster you are viewing (same background and view style), including the horizontally scrolling part."
-
-#: src/pages/clan/TimelineDetail.tsx
-msgid "Xuất file"
-msgstr "Export file"
 
 #: src/components/GedcomButtons.tsx
 #: src/pages/clan/DataTransfer.tsx

@@ -1,4 +1,5 @@
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { SheetHeader } from "@/components/ui/sheet-parts";
 import {
   useCallback,
   useEffect,
@@ -12,7 +13,6 @@ import { createPortal } from "react-dom";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { PopupFrame } from "@/components/PopupFrame";
 import { cn } from "@/lib/utils";
-import { IconX } from "@/components/icons";
 import { InSidePanelContext } from "@/components/panel/context";
 
 import { t } from "@lingui/core/macro";
@@ -272,43 +272,15 @@ export function SidePanel({
         )}
       >
         {!compact && !desktopCloseOnly && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
-        <header className={cn(
-          "flex shrink-0 items-center gap-1.5 px-[var(--sheet-x)] pb-2 pt-3.5",
-          compact && "items-start gap-2 pt-4",
-        )}>
-          <div className="min-w-0 flex-1">
-            <h2
-              id={`${id}-title`}
-              className={cn("font-serif text-[22px] font-bold leading-[1.3]", compact && "text-[21px]")}
-            >
-              {title}
-            </h2>
-            {subtitle && (
-              <p
-                id={`${id}-subtitle`}
-                className={cn(
-                  "mt-[3px] text-[17px] leading-[1.4] text-muted-foreground lg:text-[15px]",
-                  compact && "mt-1 text-[15px] leading-[1.45]",
-                )}
-              >
-                {subtitle}
-              </p>
-            )}
-          </div>
-          {headerAction}
-          <button
-            type="button"
-            onClick={() => void requestClose()}
-            aria-label={t`Đóng`}
-            className={cn(
-              "grid size-11 shrink-0 place-items-center self-start rounded-full bg-card text-muted-foreground hover:bg-soft hover:text-foreground",
-              compact ? "hidden lg:grid" : "lg:relative lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-['']",
-              desktopCloseOnly && "hidden lg:grid",
-            )}
-          >
-            <IconX className={compact ? "size-5" : "size-[22px] lg:size-4"} />
-          </button>
-        </header>
+        <SheetHeader
+          titleId={`${id}-title`}
+          title={title}
+          subtitleId={`${id}-subtitle`}
+          subtitle={subtitle}
+          action={headerAction}
+          onClose={() => void requestClose()}
+          closeClassName={cn(compact && "hidden lg:grid", desktopCloseOnly && "hidden lg:grid")}
+        />
         {/* min-h-0 + flex-1: để thân cuộn được trong cột flex. Không padding đáy
             vì form có thanh hành động dính đáy tự mang padding. */}
         <div

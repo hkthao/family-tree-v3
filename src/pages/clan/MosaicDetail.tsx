@@ -1,4 +1,4 @@
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
@@ -342,7 +342,33 @@ export default function MosaicDetail() {
         subtitle={mosaic.title}
         onClose={() => setEditing(false)}
         guard
-        noFooter
+        noFooter={!selected || !(canMove(selected) || canEdit)}
+        footer={selected && <>
+              {canMove(selected) && (
+                <Button
+                  variant="destructive-outline"
+                 
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: t`Bạn có chắc muốn xoá mảnh này?`,
+                      description: t`Mảnh này sẽ bị gỡ khỏi bức ảnh.`,
+                      confirmLabel: t`Xoá`,
+                      destructive: true,
+                    });
+                    if (ok) deleteTileM.mutate(selected);
+                  }}
+                >
+                  <IconTrash className="mr-1.5 h-4 w-4" />
+                  {t`Xoá`}
+                </Button>
+              )}
+              {canEdit && (
+                <Button variant="outline" onClick={() => hideTileM.mutate(selected)}>
+                  <IconEye className="mr-1.5 h-4 w-4" />
+                  {selected.status === "hidden" ? t`Hiện mảnh` : t`Ẩn mảnh`}
+                </Button>
+              )}
+        </>}
       >
         {editing && (
           <EditMosaicForm
@@ -402,32 +428,6 @@ export default function MosaicDetail() {
                 {t`Mảnh này đang bị ẩn với người khác.`}
               </p>
             )}
-            <DrawerFormActions>
-              {canMove(selected) && (
-                <Button
-                  variant="destructive-outline"
-                 
-                  onClick={async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá mảnh này?`,
-                      description: t`Mảnh này sẽ bị gỡ khỏi bức ảnh.`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) deleteTileM.mutate(selected);
-                  }}
-                >
-                  <IconTrash className="mr-1.5 h-4 w-4" />
-                  {t`Xoá`}
-                </Button>
-              )}
-              {canEdit && (
-                <Button variant="outline" onClick={() => hideTileM.mutate(selected)}>
-                  <IconEye className="mr-1.5 h-4 w-4" />
-                  {selected.status === "hidden" ? t`Hiện mảnh` : t`Ẩn mảnh`}
-                </Button>
-              )}
-            </DrawerFormActions>
           </div>
         )}
       </FilterDrawer>
@@ -576,14 +576,14 @@ function AddTileForm({
       )}
 
       {err && <p className="text-sm text-destructive">{err}</p>}
-      <DrawerFormActions>
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={saveM.isPending}>
           <IconPlus className="size-[18px]" />{saveM.isPending ? t`Đang xử lý…` : t`Thêm`}
         </Button>
-      </DrawerFormActions>
+      </FormActions>
     </form>
   );
 }
@@ -656,14 +656,14 @@ function EditMosaicForm({
       <FormSection>
         <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
       </FormSection>
-      <DrawerFormActions>
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={saveM.isPending}>
           <IconCheck className="size-[18px]" />{saveM.isPending ? t`Đang lưu…` : t`Lưu`}
         </Button>
-      </DrawerFormActions>
+      </FormActions>
     </form>
   );
 }

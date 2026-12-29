@@ -53,7 +53,7 @@ import { useShareQr } from "@/hooks/useShareQr";
 import { getSignedPhotoUrl, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { invalidateClanData } from "@/lib/cache";
@@ -831,7 +831,7 @@ function ActionsRow({
   embedded: boolean;
   children: React.ReactNode;
 }) {
-  if (embedded) return <DrawerViewActions>{children}</DrawerViewActions>;
+  if (embedded) return <PanelActionBar>{children}</PanelActionBar>;
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
       {children}

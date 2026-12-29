@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
+import { SHEET_FOOTER_CLASS, SheetHeader } from "@/components/ui/sheet-parts";
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
-import { IconCheck, IconUndo, IconX } from "@/components/icons";
+import { IconCheck, IconUndo } from "@/components/icons";
 import { ActionArea, Button } from "@/components/ui/button";
 import { DESKTOP_QUERY } from "@/hooks/useMediaQuery";
 import { lockBodyScroll } from "@/lib/scrollLock";
@@ -178,38 +179,24 @@ export function FilterDrawer({
           "--filter-height": "calc(100% - 80px)",
         } as CSSProperties}
       >
-        <header className="flex shrink-0 items-center justify-between gap-2 px-[var(--sheet-x)] pb-3 pt-3.5">
-          <div className="min-w-0">
-            <h2 id={titleId} className="break-words font-serif text-[22px] font-bold leading-[1.3]">{heading}</h2>
-            {subtitle && <p className="mt-0.5 text-[15px] text-muted-foreground">{subtitle}</p>}
-          </div>
-          <button
-            type="button"
-            onClick={() => void requestClose()}
-            aria-label={t`Đóng`}
-            // hình tròn 30px cho gọn, vùng bấm vẫn 44px
-            className="relative grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-[''] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <IconX className="size-[22px] lg:size-4" />
-          </button>
-        </header>
+        <SheetHeader titleId={titleId} title={heading} subtitle={subtitle} onClose={() => void requestClose()} />
         <ActionArea>
           <div data-filter-body className={cn("min-h-0 space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", noFooter ? "mb-3.5" : "pb-3")}>
             {children}
           </div>
           {noFooter ? null : footer ? (
-            <footer className="flex shrink-0 gap-2 overflow-x-auto border-t px-[var(--sheet-x)] py-[var(--sheet-y)] [&>*>svg]:!mr-0 [&>*]:flex-[1_0_auto] [&>*]:min-h-11 [&>*]:whitespace-nowrap [&>*]:gap-1.5 [&>*]:px-2.5">
+            <footer className={SHEET_FOOTER_CLASS}>
               {typeof footer === "function" ? footer(() => void requestClose()) : footer}
             </footer>
           ) : (
-            <footer className={cn("flex shrink-0 gap-2 px-[var(--sheet-x)] py-[var(--sheet-y)]", presentation === "popover" && "lg:hidden")}>
+            <footer className={cn(SHEET_FOOTER_CLASS, presentation === "popover" && "lg:hidden")}>
             {onReset && (
-                <Button type="button" variant="outline" className="flex-1 lg:min-h-[44px] lg:border-border" onClick={onReset}>
+                <Button type="button" variant="outline" onClick={onReset}>
                   <IconUndo className="size-[18px]" />
                   {t`Đặt lại`}
                 </Button>
               )}
-              <Button type="button" className="flex-1 lg:min-h-[44px]" onClick={() => void requestClose()}>
+              <Button type="button" onClick={() => void requestClose()}>
                 <IconCheck className="size-[18px]" />
                 {t`Xong`}
               </Button>

@@ -9,7 +9,6 @@ import type { InviteVariant } from "@/components/community/InviteCard";
 import { IconCamera, IconCopy, IconLink, IconSend, IconShare2, IconUser, IconX, IconPlus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -141,7 +140,7 @@ export function ContributeLinkPanel({
               placeholder={t`Bác Ba, cô Hoa, nhóm Zalo họ…`}
             />
           </div>
-          <DrawerFormActions>
+          <FormActions>
             <Button type="button" variant="outline" onClick={close}>
               <IconX className="mr-1.5 h-4 w-4" />
               {t`Huỷ`}
@@ -150,7 +149,7 @@ export function ContributeLinkPanel({
               <IconPlus className="mr-1.5 h-4 w-4" />
               {create.isPending ? t`Đang tạo…` : t`Tạo link mời`}
             </Button>
-          </DrawerFormActions>
+          </FormActions>
         </form>
       ) : (
         <div className="space-y-4">

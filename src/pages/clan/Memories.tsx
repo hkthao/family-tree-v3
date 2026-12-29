@@ -13,7 +13,7 @@ import { useHubEmbedded } from "@/components/hubEmbed";
 import { RichSelect } from "@/components/ui/rich-select";
 import { FormSection } from "@/components/form/FormSection";
 import { FieldRow } from "@/components/form/FieldRow";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { Chip, type ChipTone } from "@/components/Chip";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -50,7 +50,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import {
   canEditClan,
@@ -415,7 +415,7 @@ export default function Memories() {
             {/* Thanh nút chuẩn của ngăn kéo XEM (dính đáy, thẳng lề như các ngăn kéo khác):
                 phá huỷ → phụ → chính. */}
             {(canModerate || viewing.author_user_id === userId) && (
-              <DrawerViewActions>
+              <PanelActionBar>
                 <Button
                   variant="destructive-outline"
                   disabled={removeM.isPending}
@@ -461,7 +461,7 @@ export default function Memories() {
                     {viewing.status === "pending" ? t`Duyệt` : t`Hiện lại`}
                   </Button>
                 )}
-              </DrawerViewActions>
+              </PanelActionBar>
             )}
           </div>
         )}
@@ -778,12 +778,12 @@ function LinksPanel({
             </>
           )}
         </div>
-        <DrawerViewActions>
+        <PanelActionBar>
           <Button onClick={onCreate}>
             <IconPlus className="mr-1.5 h-4 w-4" />
             {t`Tạo link mời`}
           </Button>
-        </DrawerViewActions>
+        </PanelActionBar>
       </div>
     </SidePanel>
   );
@@ -870,7 +870,7 @@ function ModerationPanel({
         <p className="text-sm text-muted-foreground">
           {t`Khách gửi qua link luôn chờ duyệt cho tới khi đã được duyệt 3 lần.`}
         </p>
-        <DrawerFormActions>
+        <FormActions>
           <Button type="button" variant="outline" onClick={onClose}>
             <IconX className="mr-1.5 h-4 w-4" />
             {t`Huỷ`}
@@ -879,7 +879,7 @@ function ModerationPanel({
             <IconCheck className="mr-1.5 h-4 w-4" />
             {t`Lưu`}
           </Button>
-        </DrawerFormActions>
+        </FormActions>
       </form>
     </SidePanel>
   );

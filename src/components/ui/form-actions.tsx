@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { SHEET_FOOTER_CLASS } from "@/components/ui/sheet-parts";
 import { InSidePanelContext } from "@/components/panel/context";
 import { ActionArea } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -39,22 +40,11 @@ export function FormActions({
   );
 }
 
-/** Chân ngăn kéo dính đáy, với đệm ngang khớp lề nội dung. */
+/** Chân ngăn kéo dính đáy; đường kẻ chạy hết bề ngang ngăn. */
 export const PANEL_ACTIONS_CLASS = cn(
-  ACTIONS_CLASS,
-  "panel-action-bar sticky bottom-0 z-10 !mt-auto bg-background py-[var(--sheet-y)]",
-  "sm:[&>.ui-button-text]:min-w-[min(120px,100%)] sm:[&>.ui-button-text]:flex-none sm:[&>.ui-button-text]:px-4",
+  SHEET_FOOTER_CLASS,
+  "panel-action-bar sticky bottom-0 z-10 !mt-auto -mx-[var(--sheet-x)]",
 );
-
-export function DrawerViewActions({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return <PanelActionBar className={className}>{children}</PanelActionBar>;
-}
 
 /**
  * Thanh nút dính đáy của ngăn kéo + một khoảng đệm 1rem phía trên để nội dung

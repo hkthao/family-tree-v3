@@ -24,7 +24,7 @@ import { IconList, IconCalendar, IconDownload, IconSliders, IconSparkles } from 
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
-import { ActionArea, Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
@@ -206,6 +206,23 @@ export default function TimelineDetail() {
         onClose={() => setShowOpts(false)}
         title={t`Tuỳ chọn dòng thời gian`}
         presentation="popover"
+        footer={<>
+                  <Button
+                    variant="outline"
+                    disabled={!!exporting || chosen.length === 0}
+                    onClick={() => doExport("png")}
+                  >
+                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
+                    {exporting === "png" ? t`Đang tạo ảnh…` : t`Tải ảnh PNG`}
+                  </Button>
+                  <Button
+                    disabled={!!exporting || chosen.length === 0}
+                    onClick={() => doExport("pdf")}
+                  >
+                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
+                    {exporting === "pdf" ? t`Đang tạo PDF…` : t`Tải file PDF`}
+                  </Button>
+        </>}
       >
         <FilterFormContext.Provider value>
           <div className="space-y-4">
@@ -232,35 +249,9 @@ export default function TimelineDetail() {
               />
             </FormSection>
 
-            <section className="space-y-2">
-              <h3 className="px-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                {t`Xuất file`}
-              </h3>
-              <ActionArea>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    className="min-h-12 w-full rounded-full whitespace-nowrap"
-                    disabled={!!exporting || chosen.length === 0}
-                    onClick={() => doExport("pdf")}
-                  >
-                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
-                    {exporting === "pdf" ? t`Đang tạo PDF…` : t`Tải file PDF`}
-                  </Button>
-                  <Button
-                    className="min-h-12 w-full rounded-full whitespace-nowrap"
-                    variant="outline"
-                    disabled={!!exporting || chosen.length === 0}
-                    onClick={() => doExport("png")}
-                  >
-                    <IconDownload className="mr-1.5 h-4 w-4 shrink-0" />
-                    {exporting === "png" ? t`Đang tạo ảnh…` : t`Tải ảnh PNG`}
-                  </Button>
-                </div>
-              </ActionArea>
-              <p className="px-3 text-[14px] text-muted-foreground">
-                {t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}
-              </p>
-            </section>
+            <p className="px-3 text-[14px] text-muted-foreground">
+              {t`Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang.`}
+            </p>
           </div>
         </FilterFormContext.Provider>
       </FilterDrawer>

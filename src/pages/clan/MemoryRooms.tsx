@@ -12,7 +12,7 @@ import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { FieldRow } from "@/components/form/FieldRow";
 import { CheckRow } from "@/components/form/CheckRow";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { DetailRows } from "@/components/DetailRows";
@@ -443,7 +443,7 @@ function RoomForm({
       {err && <p className="text-sm text-destructive">{err}</p>}
 
       {readOnly ? (
-        <DrawerFormActions>
+        <FormActions>
           {canEdit && (
             <Button type="button" variant="outline" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
@@ -457,13 +457,13 @@ function RoomForm({
               {t`Vào phòng`}
             </Link>
           </Button>
-        </DrawerFormActions>
+        </FormActions>
       ) : (
-        <DrawerFormActions>
+        <FormActions>
           {room && onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="size-[18px]" />{t`Xoá`}</Button>}
           <Button type="button" variant="outline" onClick={onCancel}><IconX className="size-[18px]" />{t`Huỷ`}</Button>
           <Button type="submit" disabled={saveM.isPending}><IconCheck className="size-[18px]" />{saveM.isPending ? t`Đang lưu…` : room ? t`Lưu` : t`Tạo phòng`}</Button>
-        </DrawerFormActions>
+        </FormActions>
       )}
     </form>
   );

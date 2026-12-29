@@ -12,7 +12,7 @@ import { Fab } from "@/components/Fab";
 import { DatePicker } from "@/components/ui/date-picker";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import {
   IconCheck,
   IconClock,
@@ -667,7 +667,7 @@ function ThemeEditor({
         </div>
       </ReadOnlyFieldset>
       {readOnly ? (
-        <DrawerViewActions>
+        <PanelActionBar>
           <Button
             type="button"
             variant="outline"
@@ -681,7 +681,7 @@ function ThemeEditor({
             <IconPencil className="mr-1.5 h-4 w-4" />
             {t`Sửa`}
           </Button>
-        </DrawerViewActions>
+        </PanelActionBar>
       ) : (
         <AdminDrawerActions onCancel={onCancel} saving={save.isPending} canSave={!!name.trim() && !publishBlocked} />
       )}
@@ -842,7 +842,7 @@ function DefaultPanel({
           ? t`Hôm nay đang chạy: ${names.join(", ")}.`
           : t`Hôm nay không chủ đề nào chạy — app đang dùng giao diện Mặc định.`}
       </p>
-      <DrawerViewActions>
+      <PanelActionBar>
         <Button
           type="button"
           disabled={!names.length || apply.isPending}
@@ -851,7 +851,7 @@ function DefaultPanel({
           <IconCheck className="mr-1.5 h-4 w-4" />
           {t`Áp dụng ngay`}
         </Button>
-      </DrawerViewActions>
+      </PanelActionBar>
     </div>
   );
 }

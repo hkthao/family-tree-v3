@@ -1,5 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -521,22 +521,22 @@ function FundForm({
       </ReadOnlyFieldset>
       {readOnly ? (
         canEdit && (
-          <DrawerFormActions>
+          <FormActions>
             <Button type="button" onClick={onEdit}>
               <IconPencil className="mr-1.5 h-4 w-4" />
               {t`Sửa`}
             </Button>
-          </DrawerFormActions>
+          </FormActions>
         )
       ) : (
-        <DrawerFormActions>
+        <FormActions>
           {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete}><IconTrash className="mr-1.5 h-4 w-4" />{t`Xoá`}</Button>}
           <Button type="button" variant="outline" onClick={onCancel}><IconX className="mr-1.5 h-4 w-4" />{t`Huỷ`}</Button>
           <Button type="submit" disabled={!canSubmit}>
             <IconCheck className="mr-1.5 h-4 w-4" />
             {createM.isPending ? t`Đang lưu…` : t`Lưu`}
           </Button>
-        </DrawerFormActions>
+        </FormActions>
       )}
     </form>
   );

@@ -11,7 +11,7 @@ import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 
 import {
   communityErrorText,
@@ -130,7 +130,7 @@ export function ModerationPanel({
             readOnly
           />
 
-          <DrawerViewActions>
+          <PanelActionBar>
             <Button variant="destructive-outline" onClick={restrict}>
               <IconLock className="mr-1.5 h-4 w-4" />
               <Trans>Giới hạn</Trans>
@@ -156,7 +156,7 @@ export function ModerationPanel({
                 <Trans>Ẩn</Trans>
               </Button>
             )}
-          </DrawerViewActions>
+          </PanelActionBar>
         </div>
       )}
     </SidePanel>

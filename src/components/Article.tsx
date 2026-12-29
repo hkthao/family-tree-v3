@@ -263,7 +263,7 @@ export function ArticleFooter({ children }: { children: ReactNode }) {
 }
 
 /**
- * Thanh nút thao tác của bài trên TRANG đầy đủ (không phải ngăn kéo — ngăn kéo dùng DrawerViewActions): dính đáy
+ * Thanh nút thao tác của bài trên TRANG đầy đủ (không phải ngăn kéo — ngăn kéo dùng PanelActionBar): dính đáy
  * màn hình, ngay trên thanh tab (`--tabbar-h`), các nút xuống hàng khi thiếu chỗ. Thứ tự: phá huỷ → phụ → chính (ngoài cùng
  * phải). `safeArea` cho trang không có thanh tab (Sổ tay) để chừa thanh home của iPhone.
  */

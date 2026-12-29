@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { IconCheck, IconPencil, IconTrash, IconX } from "@/components/icons";
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { Button } from "@/components/ui/button";
 import { t } from "@lingui/core/macro";
 
@@ -27,10 +27,10 @@ export function AdminDrawerActions({
   deleteDisabled?: boolean;
   children?: ReactNode;
 }) {
-  if (readOnly) return onEdit ? <DrawerFormActions><Button type="button" onClick={onEdit}><IconPencil />{t`Sửa`}</Button></DrawerFormActions> : null;
-  return <DrawerFormActions>
+  if (readOnly) return onEdit ? <FormActions><Button type="button" onClick={onEdit}><IconPencil />{t`Sửa`}</Button></FormActions> : null;
+  return <FormActions>
     {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete} disabled={deleteDisabled}><IconTrash />{t`Xoá`}</Button>}
     <Button type="button" variant="outline" onClick={onCancel}><IconX />{t`Huỷ`}</Button>
     {children ?? <Button type="submit" disabled={saving || !canSave}><IconCheck />{saving ? t`Đang lưu…` : saveLabel}</Button>}
-  </DrawerFormActions>;
+  </FormActions>;
 }

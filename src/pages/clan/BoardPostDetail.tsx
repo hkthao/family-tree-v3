@@ -13,7 +13,7 @@ import {
 import { usePanel } from "@/components/panel/usePanel";
 import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { Button } from "@/components/ui/button";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useToast } from "@/components/Toast";
 import {
@@ -54,7 +54,7 @@ const TYPE_LABEL: Record<ClanPostType, string> = lazyMessages({
  * Reader-style như AnnouncementDetail. Comments hiện trực tiếp dưới
  * bài. Admin/author có nút Sửa + Moderate actions.
  */
-/** Hiện trong ngăn kéo XEM (bấm bài ở Bảng tin): lấy id từ đây, bỏ breadcrumb, thanh nút là DrawerViewActions. */
+/** Hiện trong ngăn kéo XEM (bấm bài ở Bảng tin): lấy id từ đây, bỏ breadcrumb, thanh nút là PanelActionBar. */
 export interface EmbeddedBoardPost {
   id: string;
   onClose: () => void;
@@ -214,7 +214,7 @@ export default function BoardPostDetail({
 
 // ─── Post actions ─────────────────────────────────────────────────
 //
-// Thanh dính đáy (trang: ArticleActionBar; ngăn kéo: DrawerViewActions) thay menu ba chấm: phá huỷ (Từ chối / Ẩn) → phụ (Ghim, Duyệt, Hiện lại) → Sửa.
+// Thanh dính đáy (trang: ArticleActionBar; ngăn kéo: PanelActionBar) thay menu ba chấm: phá huỷ (Từ chối / Ẩn) → phụ (Ghim, Duyệt, Hiện lại) → Sửa.
 
 function PostActionBar({
   postId,
@@ -258,7 +258,7 @@ function PostActionBar({
   });
   const busy = moderateM.isPending;
   const ic = "mr-1.5 h-4 w-4 shrink-0";
-  const Bar = inDrawer ? DrawerViewActions : ArticleActionBar;
+  const Bar = inDrawer ? PanelActionBar : ArticleActionBar;
 
   return (
     <Bar>

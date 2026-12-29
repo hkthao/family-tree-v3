@@ -1,4 +1,4 @@
-import { DrawerFormActions } from "@/components/form/DrawerFormActions";
+import { FormActions } from "@/components/ui/form-actions";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { FormSection } from "@/components/form/FormSection";
@@ -382,14 +382,14 @@ function NewMosaicForm({
         <CheckRow label={t`Hiển thị ở Tổng quan`} checked={onDash} onChange={(e) => setOnDash(e.target.checked)} />
         <CheckRow label={t`Nạp sẵn avatar thành viên`} checked={seed} onChange={(e) => setSeed(e.target.checked)} />
       </FormSection>
-      <DrawerFormActions>
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel}>
           <IconX className="size-[18px]" />{t`Huỷ`}
         </Button>
         <Button type="submit" disabled={createM.isPending}>
           <IconCheck className="size-[18px]" />{createM.isPending ? t`Đang tạo…` : t`Tạo`}
         </Button>
-      </DrawerFormActions>
+      </FormActions>
     </form>
   );
 }

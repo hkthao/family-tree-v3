@@ -590,6 +590,18 @@ function PeopleList({
         open={branchOpen}
         onClose={() => setBranchOpen(false)}
         title={t`Chi họ`}
+        footer={
+          <Button
+            type="button"
+            onClick={() => bulkChangeBranchM.mutate()}
+            disabled={bulkChangeBranchM.isPending || selected.size === 0}
+          >
+            <IconTree className="h-4 w-4 mr-1.5" />
+            {bulkChangeBranchM.isPending
+              ? t`Đang đổi…`
+              : t`Đổi chi cho ${selected.size} người`}
+          </Button>
+        }
       >
         <section className="space-y-2">
           <h3 className="text-sm font-semibold">
@@ -608,17 +620,6 @@ function PeopleList({
             emptyLabel={t`(không có chi)`}
             filterLabel={t`Chi áp cho lựa chọn`}
           />
-          <Button
-            type="button"
-            className="w-full"
-            onClick={() => bulkChangeBranchM.mutate()}
-            disabled={bulkChangeBranchM.isPending || selected.size === 0}
-          >
-            <IconTree className="h-4 w-4 mr-1.5" />
-            {bulkChangeBranchM.isPending
-              ? t`Đang đổi…`
-              : t`Đổi chi cho ${selected.size} người`}
-          </Button>
         </section>
         <section className="space-y-2 border-t pt-4">
           <h3 className="text-sm font-semibold">{t`Quản lý chi`}</h3>

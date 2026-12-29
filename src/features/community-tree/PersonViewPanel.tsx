@@ -20,7 +20,7 @@ import {
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 
 import { PersonFormFields, valuesOfPerson } from "./PersonFormFields";
 import { ShareLinkButton } from "./ShareLinkButton";
@@ -264,7 +264,7 @@ export function PersonViewPanel({
             </section>
           )}
 
-          <DrawerViewActions>
+          <PanelActionBar>
             <Button variant="outline" onClick={() => onFocus(person.id)}>
               <IconTree className="mr-1.5 h-4 w-4" />
               <Trans>Xem cây</Trans>
@@ -281,7 +281,7 @@ export function PersonViewPanel({
                 <Trans>Sửa</Trans>
               </Button>
             )}
-          </DrawerViewActions>
+          </PanelActionBar>
         </div>
       )}
     </SidePanel>

@@ -1,4 +1,4 @@
-import { IconCheck, IconPencil, IconTrash } from "@/components/icons";
+import { IconCheck, IconPencil, IconTrash, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 
@@ -62,6 +62,7 @@ export function ViewEditActions({
         </Button>
       )}
       <Button type="button" variant="outline" onClick={onCancel}>
+        <IconX className="size-[20px]" />
         {cancelLabel}
       </Button>
       <Button type="submit" disabled={saving || !canSave}>

@@ -34,7 +34,7 @@ import {
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { DrawerViewActions } from "@/components/ui/form-actions";
+import { PanelActionBar } from "@/components/ui/form-actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
@@ -456,7 +456,7 @@ export default function RestingPlaceDetail({
           
   );
 
-  // Thanh dính đáy (Xoá → Sửa): ngăn kéo — DrawerViewActions; trang đầy đủ — ArticleActionBar.
+  // Thanh dính đáy (Xoá → Sửa): ngăn kéo — PanelActionBar; trang đầy đủ — ArticleActionBar.
   const actionButtons = (
     <>
       <Button size="sm" className="order-last" asChild>
@@ -570,9 +570,9 @@ export default function RestingPlaceDetail({
       />
       {canEdit &&
         (embedded ? (
-          <DrawerViewActions className="!flex-nowrap [&>*]:min-w-0 [&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
+          <PanelActionBar className="!flex-nowrap [&>*]:min-w-0 [&>*]:flex-1 [&>.ui-button]:justify-center [&>.ui-button]:px-1 [&>.ui-button]:text-sm">
             {actionButtons}
-          </DrawerViewActions>
+          </PanelActionBar>
         ) : (
           <ArticleActionBar>{actionButtons}</ArticleActionBar>
         ))}

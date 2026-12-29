@@ -10979,7 +10979,6 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
 #: src/components/FabGroup.tsx
-#: src/components/FilterDrawer.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/gallery/GalleryScene.tsx
 #: src/components/HelpButton.tsx
@@ -10992,11 +10991,11 @@ msgstr "Đơn vị này đang được dùng trong địa chỉ thành viên."
 #: src/components/QuickDateFixSheet.tsx
 #: src/components/quiz/QuizGame.tsx
 #: src/components/SidePanel.tsx
-#: src/components/SidePanel.tsx
 #: src/components/site/SiteDrawer.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/components/Toast.tsx
 #: src/components/tree/ExportBookButton.tsx
+#: src/components/ui/sheet-parts.tsx
 #: src/pages/admin/BacThangDiemPage.tsx
 #: src/pages/admin/PodcastPage.tsx
 #: src/pages/clan/Relations.tsx
@@ -28889,10 +28888,6 @@ msgstr "Xuất dữ liệu"
 #: src/pages/clan/TimelineDetail.tsx
 msgid "Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang."
 msgstr "Xuất đúng poster đang xem (cùng mẫu nền và kiểu xem), đủ cả phần cuộn ngang."
-
-#: src/pages/clan/TimelineDetail.tsx
-msgid "Xuất file"
-msgstr "Xuất file"
 
 #: src/components/GedcomButtons.tsx
 #: src/pages/clan/DataTransfer.tsx
