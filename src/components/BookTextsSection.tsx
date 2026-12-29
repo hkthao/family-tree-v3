@@ -1,4 +1,6 @@
 import { lazyAs } from "@/lib/i18n/lazy";
+import { FormSection } from "@/components/form/FormSection";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   IconBook,
   IconLayers,
@@ -9,11 +11,9 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useId, useState, type Dispatch, type SetStateAction } from "react";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { normalizePostMarkdown } from "@/lib/postMarkdown";
 import { BOOK_TEMPLATES, fillTemplate } from "@/lib/bookTemplates";
@@ -229,34 +229,21 @@ export function BookTextsSection({
               <MarkdownView source={normalizePostMarkdown(form[f.key] ?? "")} />
             )}
           </Suspense>
-          {canEdit && (grouped ? (
-            <Select
-              className="clan-surface-select h-[50px]"
-              icon={<IconLayers />}
-              aria-label={templatePickerLabel(f.label)}
-              value={matchingTemplate(f.key)?.id ?? ""}
-              onChange={(e) => void selectTemplate(f.key, e.target.value)}
-            >
-              <option value="">{t`Không dùng mẫu`}</option>
-              {BOOK_TEMPLATES.map((tpl) => (
-                <option key={tpl.id} value={tpl.id}>{t`Mẫu: ${tpl.name}`}</option>
-              ))}
-            </Select>
-          ) : (
-            <FilterableSelect
-              className="h-10"
-              icon={<IconLayers />}
-              aria-label={templatePickerLabel(f.label)}
-              value={matchingTemplate(f.key)?.id ?? ""}
-              onChange={(v) => void selectTemplate(f.key, v)}
-              options={BOOK_TEMPLATES.map((tpl) => ({
-                value: tpl.id,
-                label: t`Mẫu: ${tpl.name}`,
-              }))}
-              emptyLabel={t`Không dùng mẫu`}
-              filterLabel={t`Chọn mẫu`}
-            />
-          ))}
+          {canEdit && (
+            <FormSection>
+              <RichSelect
+                variant="row"
+                searchable
+                icon={<IconLayers />}
+                label={templatePickerLabel(f.label)}
+                ariaLabel={templatePickerLabel(f.label)}
+                placeholder={t`Không dùng mẫu`}
+                value={matchingTemplate(f.key)?.id ?? ""}
+                onChange={(value) => void selectTemplate(f.key, value)}
+                options={[{ value: "", label: t`Không dùng mẫu` }, ...BOOK_TEMPLATES.map((tpl) => ({ value: tpl.id, label: t`Mẫu: ${tpl.name}` }))]}
+              />
+            </FormSection>
+          )}
         </div>
       ))}
       {canEdit && !controlled ? (

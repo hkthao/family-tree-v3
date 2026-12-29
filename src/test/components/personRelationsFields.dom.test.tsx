@@ -48,8 +48,8 @@ const mount = (ui: React.ReactElement) =>
 // Mở nhóm thu gọn (details) trước khi thao tác.
 const open = () => fireEvent.click(screen.getByText("Quan hệ gia đình"));
 const choose = async (combo: string, filter: string, optionText: string) => {
-  fireEvent.click(await screen.findByRole("combobox", { name: combo }));
-  fireEvent.change(await screen.findByRole("textbox", { name: combo }), { target: { value: filter } });
+  fireEvent.click(await screen.findByRole("button", { name: combo }));
+  fireEvent.change(await screen.findByRole("combobox", { name: "Lọc danh sách" }), { target: { value: filter } });
   fireEvent.click(await screen.findByRole("option", { name: new RegExp(optionText) }));
 };
 
@@ -63,14 +63,14 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
     const seen: RelationDraft[] = [];
     mount(<Harness onValue={(d) => seen.push(d)} />);
     open();
-    fireEvent.click(await screen.findByRole("combobox", { name: "Cha" }));
-    const search = await screen.findByRole("textbox", { name: "Cha" });
+    fireEvent.click(await screen.findByRole("button", { name: "Cha" }));
+    const search = await screen.findByRole("combobox", { name: "Lọc danh sách" });
     fireEvent.change(search, { target: { value: "ba" } }); // "Lê Thị Bà" là nữ → không có trong danh sách Cha
     expect(screen.queryByRole("option", { name: /Lê Thị Bà/ })).toBeNull();
     fireEvent.change(search, { target: { value: "ong" } });
     fireEvent.click(await screen.findByRole("option", { name: /Trần Văn Ông/ }));
     expect(seen[seen.length - 1]?.fatherId).toBe("m1");
-    expect(screen.getByRole("combobox", { name: "Cha" })).toHaveTextContent("Trần Văn Ông");
+    expect(screen.getByRole("button", { name: "Cha" })).toHaveTextContent("Trần Văn Ông");
   });
 
   it("lọc theo giới tính: Cha chỉ nam, Mẹ chỉ nữ, Vợ (người nam) chỉ nữ, Chồng (người nữ) chỉ nam", async () => {
@@ -79,7 +79,7 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
       cleanup();
       mount(<Harness gender={gender} />);
       open();
-      fireEvent.click(await screen.findByRole("combobox", { name: combo }));
+      fireEvent.click(await screen.findByRole("button", { name: combo }));
       // Đợi chỉ mục dòng họ tải xong (ngoài dòng rỗng "Chọn …" phải có người).
       await waitFor(() => expect(screen.getAllByRole("option").length).toBeGreaterThan(1));
       return screen.getAllByRole("option").map((o) => o.textContent ?? "");
@@ -103,9 +103,9 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
     const seen: RelationDraft[] = [];
     mount(<Harness onValue={(d) => seen.push(d)} />);
     open();
-    expect(await screen.findByRole("combobox", { name: "Vợ" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("combobox", { name: "Con" }));
-    fireEvent.change(await screen.findByRole("textbox", { name: "Con" }), { target: { value: "con" } });
+    expect(await screen.findByRole("button", { name: "Vợ" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Con" }));
+    fireEvent.change(await screen.findByRole("combobox", { name: "Lọc danh sách" }), { target: { value: "con" } });
     expect(screen.queryByRole("option", { name: /Con Có Cha/ })).toBeNull();
     fireEvent.click(await screen.findByRole("option", { name: /Con Mồ Côi/ }));
     expect(seen[seen.length - 1]?.childIds).toEqual(["kidOrphan"]);
@@ -114,32 +114,32 @@ describe("PersonRelationsFields (ô chọn có lọc)", () => {
     cleanup();
     mount(<Harness gender="F" />);
     open();
-    expect(await screen.findByRole("combobox", { name: "Chồng" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Chồng" })).toBeInTheDocument();
   });
 
   it("form Sửa: NGƯỜI ĐÃ CÓ cha mẹ vẫn có ô Cha / Mẹ (để chọn lại), và cha mẹ hiện có vẫn nằm trong danh sách", async () => {
     currentParents = [{ id: "m1", full_name: "Trần Văn Ông", gender: "M" }];
     mount(<Harness personId="self" />);
     open();
-    fireEvent.click(await screen.findByRole("combobox", { name: "Cha" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Cha" }));
     expect(await screen.findByRole("option", { name: /Trần Văn Ông/ })).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Mẹ" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mẹ" })).toBeInTheDocument();
   });
 
   it("form Sửa: NGƯỜI ĐÃ CÓ cha mẹ vẫn có ô Cha / Mẹ (để chọn lại), và cha mẹ hiện có vẫn nằm trong danh sách", async () => {
     currentParents = [{ id: "m1", full_name: "Trần Văn Ông", gender: "M" }];
     mount(<Harness personId="self" />);
     open();
-    fireEvent.click(await screen.findByRole("combobox", { name: "Cha" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Cha" }));
     expect(await screen.findByRole("option", { name: /Trần Văn Ông/ })).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Mẹ" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mẹ" })).toBeInTheDocument();
   });
 
   it("form Sửa: hiện dòng 'Hiện có' và loại chính người đó + người đã là vợ/chồng khỏi gợi ý", async () => {
     mount(<Harness personId="self" />);
     open();
     expect(await screen.findByText(/Vợ\/chồng: Vợ Đã Có/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("combobox", { name: "Vợ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Vợ" }));
     const list = await screen.findByRole("listbox");
     expect(within(list).queryByText(/Vợ Đã Có/)).toBeNull();
     expect(within(list).queryByText(/Chính Người Này/)).toBeNull();

@@ -1,4 +1,5 @@
 import { OpenLinkButton } from "@/components/OpenLinkButton";
+import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -610,23 +611,14 @@ export default function KhoeCardEditor({
         <>
           {publish && (
             <div className="space-y-1.5">
-              <span className="text-sm font-medium">{t`Link khoe có hạn`}</span>
-              <div className="flex gap-2">
-                {[
-                  { d: 7, label: t`1 tuần` },
-                  { d: 30, label: t`1 tháng` },
-                  { d: 90, label: t`3 tháng` },
-                ].map((o) => (
-                  <button
-                    key={o.d}
-                    type="button"
-                    onClick={() => setTtlDays(o.d)}
-                    className={`flex-1 rounded-full border px-2 py-1.5 text-sm ${ttlDays === o.d ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}
-                  >
-                    {o.label}
-                  </button>
-                ))}
-              </div>
+              <SegmentedRadio
+                name="khoe-ttl-days"
+                label={t`Link khoe có hạn`}
+                value={String(ttlDays)}
+                onChange={(days) => setTtlDays(Number(days))}
+                options={[["7", t`1 tuần`], ["30", t`1 tháng`], ["90", t`3 tháng`]]}
+                showLabel
+              />
               <p className="text-xs text-muted-foreground">{t`Quét mã QR trên thiệp sẽ mở trang khoe này. Hết hạn link tự xoá.`}</p>
               <p className="text-xs text-muted-foreground">{t`Ảnh và tên trên thiệp sẽ công khai tới khi hết hạn; bạn có thể gỡ sớm.`}</p>
             </div>

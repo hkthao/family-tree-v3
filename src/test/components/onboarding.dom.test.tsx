@@ -271,9 +271,9 @@ it("lọc và chọn kết quả đầu bằng Enter", () => {
       onChange={change}
     />,
   );
-  const select = screen.getByRole("combobox", { name: "Dòng họ" });
+  const select = screen.getByRole("button", { name: "Dòng họ" });
   fireEvent.click(select);
-  const filter = screen.getByRole("textbox", { name: "Lọc danh sách" });
+  const filter = screen.getByRole("combobox", { name: "Lọc danh sách" });
   expect(filter).toHaveFocus();
   fireEvent.change(filter, { target: { value: "nguyen" } });
   fireEvent.keyDown(filter, { key: "Enter" });

@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { FormSection } from "@/components/form/FormSection";
+import { RichSelect } from "@/components/ui/rich-select";
 import { useMemo } from "react";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
 import { FormGroup } from "@/components/FormGroup";
 import { IconSearch, IconX } from "@/components/icons";
 import { PersonAvatar } from "@/components/PersonAvatar";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import type { KinshipPerson } from "@/lib/kinship";
 import type { RelationDraft } from "@/lib/personRelationsDraft";
@@ -29,7 +29,7 @@ const personOption = (p: KinshipPerson) => ({
 });
 
 /**
- * Chọn người ĐÃ CÓ trong dòng họ bằng FilterableSelect (ô chọn có ô tìm — cùng kiểu Tỉnh / Xã phường): danh sách vẽ qua portal nên không
+ * Chọn người ĐÃ CÓ trong dòng họ bằng hàng chọn có ô tìm (cùng kiểu Tỉnh / Xã phường): danh sách vẽ qua portal nên không
  * bị ngăn kéo hay khung nhóm che. Một người: ô hiện tên người đã chọn (chọn dòng rỗng để bỏ). Nhiều người: thẻ người đã chọn + ô "Thêm …"
  * (chọn xong ô trở về rỗng để thêm tiếp).
  */
@@ -62,7 +62,6 @@ function PersonPickField({
   const lower = label.toLowerCase();
   return (
     <div className="space-y-1.5">
-      <Label>{label}</Label>
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       {multiple && selected.length > 0 && (
         <ul className="flex flex-wrap gap-2">
@@ -86,19 +85,24 @@ function PersonPickField({
           })}
         </ul>
       )}
-      <FilterableSelect
-        icon={<IconSearch />}
-        aria-label={label}
-        filterLabel={label}
-        value={multiple ? "" : (selected[0] ?? "")}
-        onChange={(id) => {
-          if (multiple) {
-            if (id) onChange([...selected, id]);
-          } else onChange(id ? [id] : []);
-        }}
-        options={options}
-        emptyLabel={multiple ? t`Thêm ${lower}…` : t`Chọn ${lower}…`}
-      />
+      <FormSection>
+        <RichSelect
+          variant="row"
+          searchable="always"
+          label={label}
+          ariaLabel={label}
+          icon={<IconSearch />}
+          value={multiple ? "" : (selected[0] ?? "")}
+          onChange={(id) => {
+            if (multiple) {
+              if (id) onChange([...selected, id]);
+            } else onChange(id ? [id] : []);
+          }}
+          onClear={!multiple && selected[0] ? () => onChange([]) : undefined}
+          options={options}
+          placeholder={multiple ? t`Thêm ${lower}…` : t`Chọn ${lower}…`}
+        />
+      </FormSection>
     </div>
   );
 }

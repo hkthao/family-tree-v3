@@ -239,7 +239,7 @@ describe("Trang tạo thiệp khoe — 3 bước", () => {
     expect(
       screen.getByText(/sẽ công khai tới khi hết hạn/),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "1 tuần" }));
+    fireEvent.click(screen.getByRole("radio", { name: "1 tuần" }));
     fireEvent.click(screen.getByRole("button", { name: "Chia sẻ" }));
     await waitFor(() =>
       expect(publishKhoeCard).toHaveBeenCalledWith(

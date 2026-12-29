@@ -39,9 +39,10 @@ it("keeps radio groups and depth labels independent when forms coexist", () => {
   expect(secondTree).toBeDisabled();
 
   const [firstDepth, secondDepth] = screen.getAllByLabelText("Số đời hiển thị mặc định trên Cây gia phả");
-  fireEvent.change(firstDepth, { target: { value: "3" } });
-  expect(firstDepth).toHaveValue("3");
-  expect(secondDepth).toHaveValue("8");
+  fireEvent.click(firstDepth);
+  fireEvent.click(screen.getByRole("option", { name: "3 đời quanh người làm tâm" }));
+  expect(firstDepth).toHaveTextContent("3 đời quanh người làm tâm");
+  expect(secondDepth).toHaveTextContent("8 đời quanh người làm tâm");
 });
 
 it.each([true, false])("selects templates and protects edited text (grouped=%s)", async (grouped) => {
@@ -66,29 +67,25 @@ it.each([true, false])("selects templates and protects edited text (grouped=%s)"
 
   const preface = await screen.findByRole("textbox", { name: "Lời nói đầu" });
   expect(preface).toHaveAccessibleDescription(/Mục đích, lý do làm phả/);
-  const picker = screen.getByRole("combobox", { name: "Chọn mẫu cho Lời nói đầu" });
+  const picker = screen.getByRole("button", { name: "Chọn mẫu cho Lời nói đầu" });
   const noTemplate = "Không dùng mẫu";
   const [first, second] = BOOK_TEMPLATES;
 
   function choose(value: string, label: string) {
-    if (grouped) {
-      fireEvent.change(picker, { target: { value } });
-    } else {
-      fireEvent.click(picker);
-      fireEvent.click(screen.getByRole("option", { name: label }));
-    }
+    void value;
+    fireEvent.click(picker);
+    fireEvent.click(screen.getByRole("option", { name: label }));
   }
 
-  function expectSelection(value: string, label: string) {
-    if (grouped) expect(picker).toHaveValue(value);
-    else expect(picker).toHaveTextContent(label);
+  function expectSelection(_value: string, label: string) {
+    expect(picker).toHaveTextContent(label);
   }
 
   expectSelection("", noTemplate);
-  if (!grouped) fireEvent.click(picker);
-  const options = grouped ? within(picker) : within(screen.getByRole("listbox"));
+  fireEvent.click(picker);
+  const options = within(screen.getByRole("listbox"));
   expect(options.getAllByRole("option")[0]).toHaveTextContent(noTemplate);
-  if (!grouped) fireEvent.click(picker);
+  fireEvent.click(picker);
   expect(screen.queryByRole("button", { name: /^Dùng mẫu/ })).toBeNull();
 
   choose(first.id, `Mẫu: ${first.name}`);

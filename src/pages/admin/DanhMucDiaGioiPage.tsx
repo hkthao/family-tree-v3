@@ -1,4 +1,5 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { RichSelect } from "@/components/ui/rich-select";
 import { CheckControl } from "@/components/ui/check-control";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -25,7 +26,6 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
@@ -133,16 +133,14 @@ export default function DanhMucDiaGioiPage() {
             </div>
           </fieldset>
 
-          {isProvinces ? (
-            <>
-              <Label htmlFor="prov-filter-region">{t`Vùng miền`}</Label>
-              <Select
+          <FormSection>
+            {isProvinces ? (
+              <SelectRow
                 id="prov-filter-region"
-                aria-label={t`Vùng miền`}
+                label={t`Vùng miền`}
                 icon={<IconMapPin />}
                 value={region}
                 onChange={(e) => setRegion(e.target.value as VnRegion | "")}
-                className="w-full"
               >
                 <option value="">{t`Mọi vùng`}</option>
                 {(Object.keys(VN_REGION_LABEL) as VnRegion[]).map((r) => (
@@ -150,42 +148,38 @@ export default function DanhMucDiaGioiPage() {
                     {VN_REGION_LABEL[r]}
                   </option>
                 ))}
-              </Select>
-            </>
-          ) : (
-            <>
-              <Label htmlFor="ward-prov">{t`Tỉnh/thành`}</Label>
-              <FilterableSelect
-                id="ward-prov"
-                icon={<IconMapPin />}
-                value={provinceCode}
-                onChange={setProvinceCode}
-                options={provinces.map((p) => ({
-                  value: p.code,
-                  label: p.name,
-                }))}
-                emptyLabel={t`Tất cả tỉnh/thành`}
-                filterLabel={t`Tìm tỉnh/thành`}
-                className="h-11 text-base"
-              />
-              <Label htmlFor="ward-kind-filter">{t`Loại đơn vị`}</Label>
-              <Select
-                id="ward-kind-filter"
-                aria-label={t`Loại đơn vị`}
-                icon={<IconTag />}
-                value={kind}
-                onChange={(e) => setKind(e.target.value as VnWardKind | "")}
-                className="w-full"
-              >
-                <option value="">{t`Xã, phường, đặc khu`}</option>
-                {(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => (
-                  <option key={k} value={k}>
-                    {VN_WARD_KIND_LABEL[k]}
-                  </option>
-                ))}
-              </Select>
-            </>
-          )}
+              </SelectRow>
+            ) : (
+              <>
+                <RichSelect
+                  variant="row"
+                  searchable
+                  id="ward-prov"
+                  label={t`Tỉnh/thành`}
+                  ariaLabel={t`Tỉnh/thành`}
+                  icon={<IconMapPin />}
+                  value={provinceCode}
+                  onChange={setProvinceCode}
+                  options={[{ value: "", label: t`Tất cả tỉnh/thành` }, ...provinces.map((p) => ({ value: p.code, label: p.name }))]}
+                  searchPlaceholder={t`Tìm tỉnh/thành`}
+                />
+                <SelectRow
+                  id="ward-kind-filter"
+                  label={t`Loại đơn vị`}
+                  icon={<IconTag />}
+                  value={kind}
+                  onChange={(e) => setKind(e.target.value as VnWardKind | "")}
+                >
+                  <option value="">{t`Xã, phường, đặc khu`}</option>
+                  {(Object.keys(VN_WARD_KIND_LABEL) as VnWardKind[]).map((k) => (
+                    <option key={k} value={k}>
+                      {VN_WARD_KIND_LABEL[k]}
+                    </option>
+                  ))}
+                </SelectRow>
+              </>
+            )}
+          </FormSection>
         
       
           </FilterGroup>

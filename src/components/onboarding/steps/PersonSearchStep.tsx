@@ -1,10 +1,9 @@
-import { Trans } from "@lingui/react/macro";
 import { t, plural } from "@lingui/core/macro";
 import { useEffect, useId, useState } from "react";
 
 import { IconCheck, IconSearch, IconUser } from "@/components/icons";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormSection } from "@/components/form/FormSection";
+import { TextField } from "@/components/form/TextField";
 import { cn } from "@/lib/utils";
 
 export interface PersonSearchResult {
@@ -51,17 +50,19 @@ export function PersonSearchStep({
   const results = settled?.results ?? [];
   return (
     <div className="space-y-3">
-      <Label htmlFor={id}><Trans>Họ và tên</Trans></Label>
-      <Input
-        id={id}
-        icon={<IconSearch />}
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          onChange("");
-        }}
-        placeholder={t`Gõ tên người bạn muốn tìm`}
-      />
+      <FormSection>
+        <TextField
+          id={id}
+          label={t`Họ và tên`}
+          icon={<IconSearch />}
+          value={text}
+          onChange={(event) => {
+            setText(event.target.value);
+            onChange("");
+          }}
+          placeholder={t`Gõ tên người bạn muốn tìm`}
+        />
+      </FormSection>
       <p role="status" className="text-base text-muted-foreground">
         {query &&
           (!settled

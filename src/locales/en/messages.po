@@ -5829,7 +5829,6 @@ msgstr "Choose the type, target and expiry"
 msgid "Chọn lý do báo cáo."
 msgstr "Select a reason for reporting."
 
-#: src/components/BookTextsSection.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn mẫu"
@@ -16528,7 +16527,6 @@ msgid "Loại di sản"
 msgstr "Heritage type"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Loại đơn vị"
 msgstr "Unit type"
 
@@ -17399,7 +17397,6 @@ msgid "Màu trơn"
 msgstr "Solid color"
 
 #. placeholder {0}: tpl.name
-#: src/components/BookTextsSection.tsx
 #: src/components/BookTextsSection.tsx
 msgid "Mẫu: {0}"
 msgstr "Template: {0}"
@@ -21557,6 +21554,7 @@ msgid "Số đời con cháu trong biểu đồ quạt"
 msgstr ""
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormFields.tsx
 msgid "Số đời hiển thị mặc định trên Cây gia phả"
 msgstr "Default number of generations shown on the family tree"
 
@@ -25494,6 +25492,7 @@ msgstr "provinces / cities"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tỉnh/thành"
 msgstr "Province / city"
 
@@ -27728,7 +27727,6 @@ msgstr "Funny"
 msgid "Vui lòng thử lại."
 msgstr ""
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Vùng miền"

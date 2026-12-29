@@ -5829,7 +5829,6 @@ msgstr "Chọn loại, đích và thời hạn"
 msgid "Chọn lý do báo cáo."
 msgstr "Chọn lý do báo cáo."
 
-#: src/components/BookTextsSection.tsx
 #: src/pages/clan/KhoeCardEditor.tsx
 #: src/pages/clan/TetCardEditor.tsx
 msgid "Chọn mẫu"
@@ -16528,7 +16527,6 @@ msgid "Loại di sản"
 msgstr "Loại di sản"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Loại đơn vị"
 msgstr "Loại đơn vị"
 
@@ -17399,7 +17397,6 @@ msgid "Màu trơn"
 msgstr "Màu trơn"
 
 #. placeholder {0}: tpl.name
-#: src/components/BookTextsSection.tsx
 #: src/components/BookTextsSection.tsx
 msgid "Mẫu: {0}"
 msgstr "Mẫu: {0}"
@@ -21557,6 +21554,7 @@ msgid "Số đời con cháu trong biểu đồ quạt"
 msgstr "Số đời con cháu trong biểu đồ quạt"
 
 #: src/components/ClanFormFields.tsx
+#: src/components/ClanFormFields.tsx
 msgid "Số đời hiển thị mặc định trên Cây gia phả"
 msgstr "Số đời hiển thị mặc định trên Cây gia phả"
 
@@ -25494,6 +25492,7 @@ msgstr "tỉnh/thành"
 
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
+#: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Tỉnh/thành"
 msgstr "Tỉnh/thành"
 
@@ -27728,7 +27727,6 @@ msgstr "Vui"
 msgid "Vui lòng thử lại."
 msgstr "Vui lòng thử lại."
 
-#: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 #: src/pages/admin/DanhMucDiaGioiPage.tsx
 msgid "Vùng miền"

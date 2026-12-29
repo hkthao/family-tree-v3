@@ -1,14 +1,13 @@
 import { useId } from "react";
 
+import { RichSelect } from "@/components/ui/rich-select";
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { FieldRow } from "@/components/form/FieldRow";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
-import { Select } from "@/components/ui/select";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { AvatarFramePicker } from "@/components/AvatarFramePicker";
 import { IconBuildings, IconScroll, IconTree } from "@/components/icons";
-import { Label } from "@/components/ui/label";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
 import type { CreateClanInput } from "@/lib/queries/clans";
 import type { UpdateClanInput } from "@/lib/queries/clan-update";
@@ -259,7 +258,6 @@ export function ClanDisplayFields({
     onChange({ ...value, ...patch });
   const id = useId();
   const depthId = `${id}-tree-default-depth`;
-  const DepthSelect = grouped ? Select : "select";
   const isPrivate = value.visibility === "private";
   return (
     <div className={grouped ? "clan-display-fields" : "space-y-5"}>
@@ -342,23 +340,21 @@ export function ClanDisplayFields({
               ))}
             </div>
             <div className={grouped ? "clan-depth" : "space-y-1.5 pt-1"}>
-              <Label htmlFor={depthId} className="font-medium">
-                {t`Số đời hiển thị mặc định trên Cây gia phả`}
-              </Label>
-              <DepthSelect
-                id={depthId}
-                aria-describedby={`${depthId}-note`}
-                value={value.tree_default_depth}
-                onChange={(e) => set({ tree_default_depth: Number(e.target.value) })}
-                {...(grouped ? { icon: <IconTree /> } : {})}
-                className={grouped ? "clan-surface-select h-[50px]" : "h-10 w-full rounded-md border border-input bg-background px-3 text-sm"}
-              >
-                {[3, 4, 5, 8, 0].map((d) => (
-                  <option key={d} value={d}>
-                    {d === 0 ? t`Tất cả các đời` : t`${d} đời quanh người làm tâm`}
-                  </option>
-                ))}
-              </DepthSelect>
+              <FormSection>
+                <RichSelect
+                  variant="row"
+                  id={depthId}
+                  label={t`Số đời hiển thị mặc định trên Cây gia phả`}
+                  ariaLabel={t`Số đời hiển thị mặc định trên Cây gia phả`}
+                  icon={<IconTree />}
+                  value={String(value.tree_default_depth)}
+                  onChange={(next) => set({ tree_default_depth: Number(next) })}
+                  options={[3, 4, 5, 8, 0].map((d) => ({
+                    value: String(d),
+                    label: d === 0 ? t`Tất cả các đời` : t`${d} đời quanh người làm tâm`,
+                  }))}
+                />
+              </FormSection>
               <p id={`${depthId}-note`} className="text-sm text-muted-foreground">
                 {grouped ? t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm trên cây.` : t`Áp dụng khi mọi người mở trang Cây gia phả. Ai cũng có thể đổi tạm bằng ô "Số đời" trên cây.`}
               </p>

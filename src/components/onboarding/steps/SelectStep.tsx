@@ -1,11 +1,9 @@
 import { t } from "@lingui/core/macro";
-import { useId, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
-import {
-  FilterableSelect,
-  type FilterableOption,
-} from "@/components/FilterableSelect";
-import { Label } from "@/components/ui/label";
+import { type FilterableOption } from "@/components/FilterableSelect";
+import { RichSelect } from "@/components/ui/rich-select";
+import { FormSection } from "@/components/form/FormSection";
 
 export function SelectStep({
   label,
@@ -22,23 +20,21 @@ export function SelectStep({
   disabled?: boolean;
   icon?: ReactNode;
 }) {
-  const id = useId();
   return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
-      <FilterableSelect
-        id={id}
+    <FormSection>
+      <RichSelect
+        variant="row"
+        searchable
+        label={label}
+        ariaLabel={label}
         value={value ?? ""}
         options={options}
         onChange={onChange}
         disabled={disabled}
-        emptyLabel={t`Chọn một mục…`}
-        filterLabel={t`Lọc danh sách`}
-        aria-label={label}
+        placeholder={t`Chọn một mục…`}
+        searchPlaceholder={t`Lọc danh sách`}
         icon={icon}
-        withinDialog
-        required
       />
-    </div>
+    </FormSection>
   );
 }
