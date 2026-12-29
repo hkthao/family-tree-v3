@@ -12,6 +12,7 @@ import {
   IconFacebook,
   IconGlobe,
   IconLogOut,
+  IconUser,
 } from "@/components/icons";
 import {
   isItemActive,
@@ -303,6 +304,13 @@ export function AppDrawer({ open, onClose }: Props) {
               </Link>
               <UserCardMenu onPick={onClose} />
             </div>
+          ) : !user ? (
+            <Button asChild variant="outline" className="w-full">
+              <Link to="/login" onClick={onClose} data-testid="drawer-login-link">
+                <IconUser className="h-4 w-4 mr-1.5" />
+                {t`Đăng nhập`}
+              </Link>
+            </Button>
           ) : (
             <Button
               variant="outline"

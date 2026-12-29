@@ -199,7 +199,7 @@ export default function Contact() {
               maxLength={200}
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              placeholder={category === "data" ? t`Email / số điện thoại / Zalo` : t`Email / số điện thoại / Zalo — để trống cũng được`}
+              placeholder={t`Email / số điện thoại / Zalo`}
               note={t`Chỉ ban quản trị xem; không hiện cho người khác.`}
             />
           </FormSection>

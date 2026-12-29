@@ -461,7 +461,7 @@ function FeedbackForm({
             maxLength={200}
             value={contact}
             onChange={(e) => setContact(e.target.value)}
-            placeholder={t`Email / số điện thoại / Zalo — để trống cũng được`}
+            placeholder={t`Email / số điện thoại / Zalo`}
             note={t`Chỉ quản trị xem được; không hiện cho người khác trong họ.`}
           />
         </FormSection>
