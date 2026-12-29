@@ -4,25 +4,20 @@ import { useMemo, useState } from "react";
 
 import { AnnouncementPanel } from "@/components/AnnouncementPanel";
 import { AppHeader } from "@/components/AppHeader";
-import { PageGuide } from "@/components/PageGuide";
 import { announcementGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
-import { FeedRow, TONE_TEXT } from "@/components/FeedRow";
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { Chip, type ChipTone } from "@/components/Chip";
+import { AccountAnnouncementRow } from "@/components/AccountAnnouncementRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { CheckRow } from "@/components/form/CheckRow";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBell,
   IconCheck,
-  IconClock,
-  IconGlobe,
   IconSearch,
   IconTag,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
+import { PageGuide } from "@/components/PageGuide";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -37,22 +32,15 @@ import {
   announcementsMarkAllRead,
   listAnnouncements,
   listMyAnnouncementReads,
-  markAnnouncementRead,
   type Announcement,
   type AnnouncementLevel,
 } from "@/lib/queries/announcements";
-import { LEVEL_LABEL, formatRelative } from "@/lib/announcementFormat";
+import { LEVEL_LABEL } from "@/lib/announcementFormat";
 import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
 
 import { t } from "@lingui/core/macro";
-const LEVEL_TONE: Record<AnnouncementLevel, ChipTone> = {
-  info: "info",
-  update: "primary",
-  warning: "warning",
-  critical: "danger",
-};
-
+import "@/pages/account-feedback.css";
 const LEVELS = Object.keys(LEVEL_LABEL) as AnnouncementLevel[];
 
 /**
@@ -117,34 +105,14 @@ export default function Announcements() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
-        <Breadcrumb
-          items={[
-            { label: t`Dòng họ`, to: "/clans" },
-            { label: t`Thông báo & cập nhật` },
-          ]}
-        />
-
-        <PageHeader
-          icon={<IconBell className="h-7 w-7" />}
-          title={t`Thông báo & cập nhật`}
-          description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
-          helpLink={
-            <PageGuide
-              page="thong-bao-cap-nhat"
-              tab="announcements"
-              tabs={tabs}
-              options={{ isMember: !!user }}
-            />
-          }
-        />
+      <AppHeader pageGuide title={t`Thông báo`} />
+      <main className={`account-feed app-frame container max-w-none px-4 pb-24 pt-2 space-y-3 ${PAGE_GUIDE_FRAME}`}>
 
         <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
           tabs={tabs}
         >
-          <p className="text-sm text-muted-foreground">{t`Tính năng mới, bảo trì, sửa lỗi quan trọng.`}</p>
+        <div className="flex justify-end"><PageGuide page="thong-bao-cap-nhat" tab="announcements" tabs={tabs} options={{ isMember: !!user }} /></div>
 
         {/* Mức độ, "chỉ chưa đọc" và Đánh dấu tất cả nằm trong ngăn kéo Tuỳ chọn — đầu trang chỉ còn tiêu đề (hết rớt dòng). */}
         <CollapsibleFilters
@@ -250,12 +218,12 @@ export default function Announcements() {
         )}
 
         {filtered.length > 0 && (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <ul className="account-feed-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
             {paging.paged.map((row) => (
-              <AnnouncementRow
+              <AccountAnnouncementRow
                 key={row.id}
                 row={row}
-                isRead={reads.has(row.id)}
+                unread={!reads.has(row.id)}
                 onOpen={() => setViewing(row)}
               />
             ))}
@@ -282,60 +250,3 @@ export default function Announcements() {
   );
 }
 
-/** Bấm một dòng: đánh dấu đã đọc (nếu chưa) rồi mở ngăn kéo xem trọn tin (kiểu ngăn kéo Thông báo). */
-function AnnouncementRow({
-  row,
-  isRead,
-  onOpen,
-}: {
-  row: Announcement;
-  isRead: boolean;
-  onOpen: () => void;
-}) {
-  const qc = useQueryClient();
-  const markM = useMutation({
-    mutationFn: () => markAnnouncementRead(row.id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: queryKeys.announcementReads() });
-      qc.invalidateQueries({ queryKey: queryKeys.announcementsUnreadCount() });
-    },
-  });
-  const tone = LEVEL_TONE[row.level];
-  return (
-    <FeedRow
-      icon={IconBell}
-      iconClass={TONE_TEXT[tone]}
-      title={row.title}
-      body={row.body}
-      muted={isRead}
-      onClick={() => {
-        if (!isRead && !markM.isPending) markM.mutate();
-        onOpen();
-      }}
-      chips={
-        <>
-          {row.is_public && (
-            <Chip tone="primary" icon={<IconGlobe />}>
-              Public
-            </Chip>
-          )}
-          {!isRead && (
-            <Chip tone="warning" icon={<IconCheck />}>
-              {t`Chưa đọc`}
-            </Chip>
-          )}
-          <Chip tone={tone} icon={<IconBell />}>
-            {LEVEL_LABEL[row.level]}
-          </Chip>
-          {row.published_at && (
-            <Chip tone="neutral" icon={<IconClock />}>
-              <time dateTime={row.published_at}>
-                {formatRelative(row.published_at)}
-              </time>
-            </Chip>
-          )}
-        </>
-      }
-    />
-  );
-}

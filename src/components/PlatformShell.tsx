@@ -21,18 +21,21 @@ export function PlatformShell({
   children,
   homeTo = "/",
   pageGuide = false,
+  title,
 }: {
   children: React.ReactNode;
   /** Logo ở header của khách bấm về đâu. */
   homeTo?: string;
   pageGuide?: boolean;
+  /** Optional compact page name in the shared app bar. */
+  title?: string;
 }) {
   const { user } = useAuth();
 
   if (user) {
     return (
       <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${pageGuide ? PAGE_GUIDE_SPACE : ""}`}>
-        <AppHeader pageGuide={pageGuide} />
+        <AppHeader pageGuide={pageGuide} title={title} />
         <main className={`app-frame container max-w-4xl space-y-3 px-4 py-6 ${pageGuide ? PAGE_GUIDE_FRAME : ""}`}>
           {children}
         </main>

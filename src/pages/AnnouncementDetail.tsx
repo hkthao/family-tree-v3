@@ -11,7 +11,6 @@ import {
   ArticleHeader,
   ArticleProse,
 } from "@/components/Article";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -24,6 +23,7 @@ import { supabase } from "@/lib/supabase";
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import "@/pages/account-feedback.css";
 /**
  * `/announcements/:id` — trang chi tiết 1 thông báo. Tự đánh dấu
  * "đã đọc" khi mở. Không có gì ngoài tiêu đề + nội dung + meta —
@@ -84,14 +84,8 @@ export default function AnnouncementDetail() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl py-6 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
-        <Breadcrumb
-          items={[
-            { label: t`Thông báo`, to: "/announcements" },
-            { label: row?.title ?? t`Chi tiết` },
-          ]}
-        />
+      <AppHeader pageGuide title={t`Thông báo`} />
+      <main className={`account-announcement-detail app-frame container max-w-4xl py-3 px-4 space-y-3 ${PAGE_GUIDE_FRAME}`}>
 
         {listQ.isLoading && (
           <p className="text-muted-foreground">{t`Đang tải…`}</p>
@@ -113,7 +107,7 @@ export default function AnnouncementDetail() {
         )}
 
         {row && (
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             {/* Dạng bài báo — cùng khuôn với ngăn kéo xem thông báo (AnnouncementPanel, components/Article). */}
             <Article>
               <ArticleHeader

@@ -1,0 +1,158 @@
+.account-feed,
+.account-feedback,
+.account-contact {
+  width: 100%;
+  max-width: 1600px;
+}
+
+.account-feed-list,
+.account-feedback-list {
+  border-radius: 18px;
+  background: hsl(var(--card));
+  box-shadow: 0 1px 2px rgb(36 29 24 / 5%);
+}
+
+.account-feed-list > li + li,
+.account-feedback-list > li + li {
+  border-top: 1px solid hsl(var(--border));
+}
+
+.account-notice-row { min-height: 68px; }
+.account-notice-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 12px;
+}
+.account-notice-info { background: hsl(105 34% 87%); color: hsl(95 36% 23%); }
+.account-notice-update { background: hsl(8 44% 89%); color: hsl(0 55% 38%); }
+.account-notice-warning { background: hsl(42 82% 86%); color: hsl(28 42% 20%); }
+.account-notice-critical { background: hsl(8 44% 89%); color: hsl(0 55% 38%); }
+
+.account-feed-list > li > button {
+  min-height: 68px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.account-feed-list > li > button > svg:first-child {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 12px;
+  border-radius: 12px;
+  background: hsl(var(--primary) / 10%);
+}
+
+.account-feed-list > li > button > span > span:last-child {
+  margin-top: 2px;
+}
+
+.account-feedback-list > li + li {
+  margin-inline: 12px;
+}
+
+.account-feedback-row {
+  min-height: 64px;
+}
+
+.feedback-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.feedback-icon-idea { background: hsl(42 82% 86%); color: hsl(28 42% 20%); }
+.feedback-icon-bug { background: hsl(8 44% 89%); color: hsl(0 55% 38%); }
+.feedback-icon-question { background: hsl(105 34% 87%); color: hsl(95 36% 23%); }
+.feedback-icon-other { background: hsl(220 18% 89%); color: hsl(220 18% 34%); }
+
+.dark .account-notice-info,
+.dark .feedback-icon-question { background: hsl(105 25% 25%); color: hsl(105 35% 86%); }
+.dark .account-notice-update,
+.dark .account-notice-critical,
+.dark .feedback-icon-bug { background: hsl(0 34% 27%); color: hsl(8 65% 86%); }
+.dark .account-notice-warning,
+.dark .feedback-icon-idea { background: hsl(42 38% 26%); color: hsl(42 70% 86%); }
+.dark .feedback-icon-other { background: hsl(220 15% 28%); color: hsl(220 20% 85%); }
+
+.account-feedback-panel .side-panel-body {
+  margin-inline: 8px;
+  padding-inline: 8px;
+}
+
+.account-feedback-panel form {
+  gap: 12px;
+}
+
+.account-feedback-panel form > fieldset,
+.account-feedback-panel form > div.space-y-1\.5,
+.account-feedback-panel form > label {
+  border-radius: 16px;
+}
+
+.account-feedback-panel .panel-action-bar {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.account-feedback-panel .panel-action-bar > * {
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+.account-contact {
+  max-width: 980px;
+}
+
+main:has(.account-changelog) {
+  max-width: 1600px;
+}
+
+.contact-category > legend {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.contact-category-options {
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  background: hsl(var(--card));
+  padding: 4px 14px 4px 50px;
+}
+
+.contact-category-options .choice-row {
+  min-height: 54px;
+  padding: 8px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.contact-category-options .choice-row:last-child { border-bottom: 0; }
+.contact-category-options .choice-row-mark { left: -36px; }
+.contact-category-options .choice-row-copy { gap: 2px; }
+.contact-category-options .choice-row-copy > span:first-child { font-size: 16px; }
+
+.contact-message-field textarea {
+  min-height: 148px;
+  border-radius: 16px;
+}
+
+@media (min-width: 1024px) {
+  .account-feed,
+  .account-feedback {
+    padding-top: 24px;
+  }
+
+  .account-feedback-list,
+  .account-feed-list {
+    border-radius: 18px;
+  }
+}

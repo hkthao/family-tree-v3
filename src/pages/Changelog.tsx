@@ -2,26 +2,18 @@ import { FilterGroup } from "@/components/form/FilterGroup";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
-import {
-  ANNOUNCEMENT_TONE,
-  AnnouncementPanel,
-} from "@/components/AnnouncementPanel";
-import { Chip } from "@/components/Chip";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { AnnouncementPanel } from "@/components/AnnouncementPanel";
+import { AccountAnnouncementRow } from "@/components/AccountAnnouncementRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
-import { FeedRow, TONE_TEXT } from "@/components/FeedRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import {
-  IconClock,
   IconSearch,
-  IconBell,
   IconSparkles,
   IconTag,
 } from "@/components/icons";
 import { PageGuide } from "@/components/PageGuide";
 import { announcementGuideTabs } from "@/lib/pageGuide/general";
-import { PageHeader } from "@/components/PageHeader";
 import { RouteTabs } from "@/components/RouteTabs";
 import { PlatformShell } from "@/components/PlatformShell";
 import { useAuth } from "@/hooks/useAuth";
@@ -38,6 +30,7 @@ import { unaccent } from "@/lib/unaccent";
 import { markChangelogSeen } from "@/lib/whatsNew";
 
 import { t } from "@lingui/core/macro";
+import "@/pages/account-feedback.css";
 /**
  * `/changelog` — public, không cần đăng nhập. Đọc các tin
  * `is_public=true`. Plan §32.9 O4: đây là single source of truth cho
@@ -78,32 +71,13 @@ export default function Changelog() {
   const tabs = announcementGuideTabs();
 
   return (
-    <PlatformShell pageGuide>
-      {user && (
-        <Breadcrumb
-          items={[
-            { label: t`Dòng họ`, to: "/clans" },
-            { label: t`Thông báo & cập nhật` },
-          ]}
-        />
-      )}
-      <PageHeader
-        icon={<IconBell className="h-7 w-7" />}
-        title={t`Thông báo & cập nhật`}
-        description={t`Tin từ hệ thống, tính năng mới và sửa lỗi.`}
-        helpLink={
-          <PageGuide
-            page="thong-bao-cap-nhat"
-            tab="changelog"
-            tabs={user ? tabs : tabs.slice(1)}
-          />
-        }
-      />
+    <PlatformShell pageGuide title={t`Có gì mới`}>
       <RouteTabs
           ariaLabel={t`Thông báo và cập nhật`}
           tabs={tabs}
          hidden={!user}>
-        <p className="text-sm text-muted-foreground">{t`Tổng hợp tính năng, sửa lỗi, thông báo bảo trì của app.`}</p>
+        <div className="account-feed account-changelog">
+      <div className="flex justify-end"><PageGuide page="thong-bao-cap-nhat" tab="changelog" tabs={user ? tabs : tabs.slice(1)} /></div>
 
       <CollapsibleFilters
         activeCount={level ? 1 : 0}
@@ -160,36 +134,13 @@ export default function Changelog() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <ul className="account-feed-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {filtered.map((row) => (
-            <FeedRow
+            <AccountAnnouncementRow
               key={row.id}
-              icon={IconSparkles}
-              iconClass={TONE_TEXT[ANNOUNCEMENT_TONE[row.level]]}
-              title={row.title}
-              body={row.body}
-              onClick={() => setViewing(row)}
-              chips={
-                <>
-                  <Chip tone={ANNOUNCEMENT_TONE[row.level]}>
-                    {LEVEL_LABEL[row.level]}
-                  </Chip>
-                  {row.published_at && (
-                    <Chip tone="neutral" icon={<IconClock />}>
-                      <time dateTime={row.published_at}>
-                        {new Date(row.published_at).toLocaleDateString(
-                          "vi-VN",
-                          {
-                            day: "2-digit",
-                            month: "2-digit",
-                            year: "numeric",
-                          },
-                        )}
-                      </time>
-                    </Chip>
-                  )}
-                </>
-              }
+              row={row}
+              onOpen={() => setViewing(row)}
+              unread={false}
             />
           ))}
         </ul>
@@ -200,6 +151,7 @@ export default function Changelog() {
         onClose={() => setViewing(null)}
         heading={t`Cập nhật mới`}
       />
+        </div>
 </RouteTabs>
     </PlatformShell>
   );

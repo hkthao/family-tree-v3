@@ -5,9 +5,7 @@ import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { AppHeader } from "@/components/AppHeader";
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { IconCheck, IconHelp, IconMail } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
+import { IconCheck, IconMail } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -20,6 +18,7 @@ import { submitFeedback, type FeedbackCategory } from "@/lib/queries/feedback";
 import { Trans } from "@lingui/react/macro";
 import { msg, t } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
+import "@/pages/account-feedback.css";
 /**
  * /lien-he — trang liên hệ / gửi phản hồi đầy đủ.
  *
@@ -114,20 +113,8 @@ export default function Contact() {
 
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
-      <AppHeader />
-      <main className="app-frame container max-w-4xl py-6 px-4 space-y-3">
-        <Breadcrumb
-          items={[
-            { label: t`Dòng họ`, to: "/clans" },
-            { label: t`Liên hệ / phản hồi` },
-          ]}
-        />
-
-        <PageHeader
-          icon={<IconHelp className="h-7 w-7" />}
-          title={t`Liên hệ / phản hồi`}
-          description={t`Mọi ý kiến đều giúp app tốt hơn. Không cần ngại — viết ngắn cũng được. Có thể gửi không cần đăng nhập.`}
-        />
+      <AppHeader title={t`Liên hệ`} />
+      <main className="account-contact app-frame container max-w-none space-y-4 px-4 pb-24 pt-3">
 
         {sent && (
           <Alert>
@@ -144,7 +131,7 @@ export default function Contact() {
           </Alert>
         )}
 
-        <form onSubmit={onSubmit} className="space-y-5">
+        <form onSubmit={onSubmit} className="account-contact-form space-y-5">
           {/* Bẫy bot: ẩn khỏi người thật (và trình đọc màn hình); bot điền hết ô thì bị bỏ qua. */}
           <div
             aria-hidden="true"
@@ -162,9 +149,9 @@ export default function Contact() {
               />
             </label>
           </div>
-          <fieldset className="space-y-2">
+          <fieldset className="contact-category space-y-2">
             <legend className="text-base font-medium">{t`Loại phản hồi`}</legend>
-            <div>
+            <div className="contact-category-options">
               {CATEGORIES.map((opt) => (
                 <ChoiceRow
                   key={opt.value}
@@ -188,7 +175,7 @@ export default function Contact() {
             </Alert>
           )}
 
-          <div className="space-y-2">
+          <div className="contact-message-field space-y-2">
             <Label htmlFor="contact-message" required>
               {t`Bạn muốn nói gì?`}
             </Label>

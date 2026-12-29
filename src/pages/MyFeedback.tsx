@@ -21,7 +21,6 @@ import {
   IconSearch,
   IconTag,
 } from "@/components/icons";
-import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
@@ -52,6 +51,7 @@ import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { Trans } from "@lingui/react/macro";
+import "@/pages/account-feedback.css";
 const CATEGORY_LABEL: Record<FeedbackCategory, string> = lazyMessages({
   bug: msg`Lỗi / sự cố`,
   idea: msg`Đề xuất / ý kiến`,
@@ -157,21 +157,10 @@ export default function MyFeedback() {
 
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
-      <AppHeader pageGuide />
-      <main className={`app-frame container max-w-4xl space-y-4 px-4 py-6 ${PAGE_GUIDE_FRAME}`}>
-        <PageHeader
-          icon={<IconMail className="h-7 w-7" />}
-          title={t`Góp ý của tôi`}
-          description={t`Các góp ý bạn đã gửi, trạng thái xử lý và phản hồi của quản trị.`}
-          helpLink={<PageGuide page="gop-y" />}
-          actionsBelow
-          actions={
-            <Fab
-              onClick={() => setPanel({ mode: "new" })}
-              label={t`Gửi góp ý`}
-            />
-          }
-        />
+      <AppHeader pageGuide title={t`Góp ý của tôi`} />
+      <main className={`account-feedback app-frame container max-w-none space-y-3 px-4 pb-24 pt-2 ${PAGE_GUIDE_FRAME}`}>
+        <div className="sr-only"><PageGuide page="gop-y" /></div>
+        <Fab onClick={() => setPanel({ mode: "new" })} label={t`Gửi góp ý`} />
 
         <SidePanel
           open={panel !== null}
@@ -189,6 +178,8 @@ export default function MyFeedback() {
           }
           onClose={closePanel}
           guard={panel?.mode !== "view"}
+          size="narrow"
+          className="account-feedback-panel"
         >
           {panel && (
             <FeedbackForm
@@ -314,7 +305,7 @@ export default function MyFeedback() {
         )}
 
         {filtered.length > 0 && (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <ul className="account-feedback-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
             {paging.paged.map((r) => (
               <FeedbackRowItem
                 key={r.id}
@@ -348,39 +339,25 @@ function FeedbackRowItem({
   row: MyFeedbackRow;
   onOpen: () => void;
 }) {
-  const cat = CATEGORY_STYLE[row.category];
   const st = STATUS_VIEW[row.status];
+  const ItemIcon = CATEGORY_STYLE[row.category].icon;
   return (
     <li>
       <button
         type="button"
         onClick={onOpen}
-        className="block w-full p-3 text-left transition-colors hover:bg-soft"
+        className="account-feedback-row flex min-h-[64px] w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-soft"
       >
+        <span className={`feedback-icon feedback-icon-${row.category}`} aria-hidden="true"><ItemIcon className="size-5" /></span>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 whitespace-pre-wrap break-words font-semibold">
+          <p className="line-clamp-1 whitespace-pre-wrap break-words font-medium">
             {row.message}
           </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {fmt(row.created_at)}
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            {st.label} · {fmt(row.created_at)}{row.admin_reply ? ` · ${t`Có phản hồi`}` : ""}
           </p>
-          <div className="mt-2 flex flex-wrap justify-end gap-1.5">
-            <Chip tone={cat.tone} icon={<cat.icon />}>
-              {CATEGORY_LABEL[row.category]}
-            </Chip>
-            {row.admin_reply && (
-              <Chip tone="primary" icon={<IconMail />}>
-                {t`Có phản hồi`}
-              </Chip>
-            )}
-            <Chip
-              tone={st.tone}
-              icon={row.status === "new" ? <IconBell /> : <IconCheck />}
-            >
-              {st.label}
-            </Chip>
-          </div>
         </div>
+        <span className="pt-2 text-xl leading-none text-muted-foreground" aria-hidden="true">›</span>
       </button>
     </li>
   );
@@ -538,6 +515,7 @@ function FeedbackForm({
         canEdit={!row || isEditable(row)}
         onEdit={onEdit}
         onCancel={onCancel}
+        cancelLabel={t`Huỷ`}
         onDelete={onDelete}
         deleteDisabled={deleting}
         saving={save.isPending}
