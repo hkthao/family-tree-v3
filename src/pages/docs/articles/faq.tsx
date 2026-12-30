@@ -9,7 +9,7 @@ export function AuthAndSync() {
         chưa thấy).
       </Lead>
 
-      <H2>Không nhận được email magic link</H2>
+      <H2>Không nhận được email đăng nhập</H2>
       <Steps>
         <LI>
           Kiểm tra <Strong>Spam / Quảng cáo / Mạng xã hội</Strong>. Lần đầu
@@ -92,7 +92,7 @@ export function RecoverAndTransfer() {
         </LI>
       </Steps>
       <Callout kind="tip">
-        Khôi phục được mọi loại: người, gia đình (Family Unit), chi. Nhật ký
+        Khôi phục được mọi loại: người, gia đình, chi. Nhật ký
         lưu vô hạn — không bao giờ tự xoá.
       </Callout>
 

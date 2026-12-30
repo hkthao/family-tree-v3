@@ -240,27 +240,27 @@ export function Relationships() {
   return (
     <>
       <Lead>
-        Quan hệ vợ-chồng và con cái lưu qua khái niệm <Strong>Family Unit</Strong>{" "}
+        Quan hệ vợ-chồng và con cái lưu theo từng <Strong>gia đình</Strong>{" "}
         — 1 đơn vị hôn nhân gồm chồng + vợ + n con. Cách app nối hợp lý với
-        người Việt: 1 người có nhiều vợ/chồng → có nhiều Family Unit.
+        người Việt: 1 người có nhiều vợ/chồng → có nhiều gia đình.
       </Lead>
 
       <H2>Thêm vợ / chồng</H2>
       <P>
         Vào trang chi tiết người, mục <Strong>Quan hệ → Vợ / chồng</Strong>{" "}
         → bấm <Code>+ Thêm</Code>. Điền thông tin vợ/chồng, lưu. App tự tạo{" "}
-        Family Unit nối 2 người.
+        một gia đình nối 2 người.
       </P>
       <P>
         Người đã có 1 vợ rồi, lấy vợ kế: vẫn bấm <Code>+ Thêm</Code> lần nữa
-        — Family Unit thứ 2 được tạo. Con của vợ thứ 2 thêm vào Family Unit
-        đó, không lẫn với Family Unit đầu.
+        — gia đình thứ 2 được tạo. Con của vợ thứ 2 thêm vào gia đình
+        đó, không lẫn với gia đình đầu.
       </P>
 
       <H2>Thêm con</H2>
       <P>
         Cùng trang, mục <Strong>Quan hệ → Con cái</Strong> → <Code>+ Thêm</Code>.
-        Nếu người có nhiều vợ/chồng, app sẽ hỏi con thuộc Family Unit nào.
+        Nếu người có nhiều vợ/chồng, app sẽ hỏi con thuộc gia đình nào.
       </P>
       <Callout kind="tip" title="Mẹo điền nhanh">
         Khi nhập Thuỷ tổ và đời thứ 2-3, thuận hơn là vào trang chi tiết{" "}
@@ -270,8 +270,8 @@ export function Relationships() {
 
       <H2>Sửa quan hệ</H2>
       <P>
-        Hiện chỉ sửa qua: xoá mềm Family Unit cũ (nếu nhập sai) + tạo lại
-        Family Unit đúng. Khôi phục được từ Nhật ký. Tính năng "đổi cha" 1
+        Hiện chỉ sửa qua: xoá gia đình cũ (nếu nhập sai) rồi tạo lại
+        gia đình đúng. Khôi phục được từ Nhật ký. Tính năng "đổi cha" 1
         click chưa có — sẽ thêm sau.
       </P>
     </>

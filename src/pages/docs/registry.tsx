@@ -40,7 +40,7 @@ export const DOCS_SECTIONS: DocSection[] = [
       {
         slug: "dang-nhap",
         title: "Đăng nhập & đăng ký",
-        summary: "Magic link qua email + QR sang điện thoại.",
+        summary: "Đường dẫn đăng nhập gửi qua email, hoặc quét mã QR.",
         Body: Start.Login,
       },
       {
@@ -52,7 +52,7 @@ export const DOCS_SECTIONS: DocSection[] = [
       {
         slug: "vai-tro",
         title: "Vai trò trong dòng họ",
-        summary: "Admin / Editor / Viewer — ai làm được gì.",
+        summary: "Quản trị, Biên tập, Xem — ai làm được gì.",
         Body: Start.Roles,
       },
     ],
@@ -63,7 +63,7 @@ export const DOCS_SECTIONS: DocSection[] = [
       {
         slug: "them-sua-xoa",
         title: "Thêm, sửa, xoá người",
-        summary: "Form thêm người + khôi phục mềm từ Nhật ký.",
+        summary: "Xoá nhầm vẫn lấy lại được từ Nhật ký.",
         Body: Persons.Crud,
       },
       {
@@ -87,7 +87,7 @@ export const DOCS_SECTIONS: DocSection[] = [
       {
         slug: "quan-he",
         title: "Thêm vợ/chồng, thêm con",
-        summary: "Cách app nối quan hệ qua Family Unit.",
+        summary: "Cách app nối vợ chồng và con cái.",
         Body: Persons.Relationships,
       },
       {
@@ -131,12 +131,12 @@ export const DOCS_SECTIONS: DocSection[] = [
         slug: "dong-gop",
         title: "Đóng góp có duyệt",
         summary:
-          "Người trong họ đề xuất sửa, admin xem & quyết định. Email tự động.",
+          "Người trong họ đề xuất sửa, quản trị xem & quyết định. Email tự động.",
         Body: Community.Contributions,
       },
       {
         slug: "viec-can-lam",
-        title: "Việc cần làm (gap board)",
+        title: "Việc cần làm",
         summary:
           "App tự dò ai thiếu năm sinh, ai chưa có cha/mẹ, nhánh nghi sót — cả họ cùng bổ sung.",
         Body: Community.Todo,
@@ -145,12 +145,12 @@ export const DOCS_SECTIONS: DocSection[] = [
         slug: "lien-ket-thong-gia",
         title: "Liên kết thông gia giữa các dòng họ",
         summary:
-          "Nối dâu/rể với cùng người đó ở dòng họ bên kia. Cần admin 2 bên đồng ý.",
+          "Nối dâu/rể với cùng người đó ở dòng họ bên kia. Cần quản trị hai bên đồng ý.",
         Body: Community.Inlaws,
       },
       {
         slug: "web-push",
-        title: "Thông báo đẩy (Web Push)",
+        title: "Thông báo đẩy",
         summary:
           "Nhận nhắc giỗ/sinh nhật/đóng góp đẩy thẳng vào điện thoại — kể cả khi app đóng.",
         Body: Community.WebPush,

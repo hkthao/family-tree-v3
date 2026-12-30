@@ -62,8 +62,9 @@ export function FeedRow({
         </span>
         {body && (
           <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-            {previewLines(body, previewMax).map((line, i) => (
-              <span key={i} className="block truncate">
+            {previewLines(body, previewMax).map((line, i, lines) => (
+              // Chỉ có một ý thì cho xuống hai dòng, khỏi cắt giữa câu.
+              <span key={i} className={lines.length === 1 ? "line-clamp-2 break-words" : "block truncate"}>
                 {line}
               </span>
             ))}
