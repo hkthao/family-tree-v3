@@ -24,10 +24,13 @@ async function capture(root: HTMLElement): Promise<{ dataUrl: string; w: number;
   const scrollers = [...root.querySelectorAll<HTMLElement>(".overflow-x-auto")];
   const saved = scrollers.map((el) => el.style.overflow);
   const prevWidth = root.style.width;
+  // Bối cảnh đang gập (điện thoại) phải mở ra để file xuất đủ chữ.
+  const closed = [...root.querySelectorAll<HTMLDetailsElement>("details:not([open])")];
   try {
     const full = Math.max(root.offsetWidth, ...scrollers.map((el) => el.scrollWidth));
     root.style.width = `${full}px`;
     for (const el of scrollers) el.style.overflow = "visible";
+    for (const el of closed) el.open = true;
     const w = root.offsetWidth;
     const h = root.offsetHeight;
     const dataUrl = await toPng(root, {
@@ -42,6 +45,7 @@ async function capture(root: HTMLElement): Promise<{ dataUrl: string; w: number;
     return { dataUrl, w, h };
   } finally {
     root.style.width = prevWidth;
+    for (const el of closed) el.open = false;
     scrollers.forEach((el, i) => (el.style.overflow = saved[i]));
   }
 }

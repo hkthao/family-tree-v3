@@ -205,7 +205,7 @@ export default function TimelineDetail({ forPerson, leading }: {
           <PageHeader
             icon={<IconCalendar />}
             title={t`Dòng thời gian`}
-            description={personId ? subject : t`Câu chuyện dòng họ qua các thế hệ.`}
+            description=""
             actions={optionsButton}
           />
         </div>

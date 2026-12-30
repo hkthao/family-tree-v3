@@ -43,7 +43,8 @@ describe("TimelinePoster — dựng được ở mọi kiểu", () => {
     render(<TimelinePoster clanName="Họ Hồ" items={SAMPLE} layout={layout} />);
     // "Họ" đầu tên bị bỏ để không thành "Dòng họ Họ Hồ"
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Dòng họ Hồ");
-    for (const y of ["1945", "1975", "1990"]) expect(screen.getByText(y)).toBeInTheDocument();
+    // năm có ở hai nơi: con triện (máy tính) và dòng đầu mốc (điện thoại), CSS chỉ hiện một
+    for (const y of ["1945", "1975", "1990"]) expect(screen.getAllByText(y).length).toBeGreaterThan(0);
     expect(screen.getByText("Ất Dậu")).toBeInTheDocument(); // can chi trong con triện
     expect(screen.getByText("Thống nhất")).toBeInTheDocument();
     // bối cảnh mặc định theo năm: 1975 → thời kỳ "Đất nước chia hai miền"

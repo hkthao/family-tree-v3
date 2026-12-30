@@ -398,7 +398,7 @@ function ClampedBlock({
               setOpen(true);
             }
           }}
-          className="mt-0.5 inline-block cursor-pointer text-[11px] font-semibold underline underline-offset-2 opacity-80 hover:opacity-100"
+          className="mt-0.5 inline-block cursor-pointer text-[11px] font-semibold underline underline-offset-2 opacity-80 hover:opacity-100 max-sm:py-2 max-sm:text-[15px]"
         >
           {t`Xem thêm`}
         </span>
@@ -417,18 +417,38 @@ function Text({ c, align, tight }: { c: PosterEntry; align: Align; tight?: boole
   return (
     <div className={ALIGN_CLASS[align]}>
       <p
-        className={`${tight ? "" : "mt-3 "}break-words text-[0.875rem]/[1.25rem] font-semibold leading-snug`}
+        className={`${tight ? "" : "mt-3 "}break-words text-[0.875rem]/[1.25rem] font-semibold leading-snug max-sm:text-[18px]/[1.4]`}
         style={{ color: th.ink, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}
         title={c.title}
       >
         {c.title}
       </p>
       {c.body ? (
-        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-[0.75rem]/[1rem] leading-relaxed">
+        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-[0.75rem]/[1rem] leading-relaxed max-sm:text-[16px]/[1.55]">
           {c.body}
         </ClampedBlock>
       ) : null}
     </div>
+  );
+}
+
+/** Điện thoại: bối cảnh thu thành một dòng, bấm mới mở (xuất file thì mở sẵn, xem exportPoster). */
+function PhoneContext({ era }: { era: MilestoneContext }) {
+  const th = useTheme();
+  return (
+    <details className="order-2 mt-1 text-[15px] sm:hidden" style={{ color: th.text }}>
+      <summary className="flex min-h-11 cursor-pointer items-center gap-2">
+        <TimelineIcon name={era.iconKey} className="h-5 w-5 shrink-0" />
+        <span className="min-w-0 underline decoration-dotted underline-offset-4">
+          {!era.title || era.title === t`Bối cảnh` ? t`Bối cảnh` : t`Bối cảnh: ${era.title}`}
+        </span>
+      </summary>
+      <ul className="list-disc space-y-1 pl-5 text-[16px]/[1.55]">
+        {era.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -655,25 +675,37 @@ function Vertical({
         return (
           <li
             key={c.key}
-            className={`relative mb-8 flex flex-col pl-[5.75rem] last:mb-2 ${wide("sm:grid sm:grid-cols-[1fr_4.75rem_1fr] sm:pl-0")}`}
+            className={`relative mb-8 flex flex-col pl-[5.75rem] last:mb-2 max-sm:pl-7 ${wide("sm:grid sm:grid-cols-[1fr_4.75rem_1fr] sm:pl-0")}`}
           >
             {/* Đoạn trục (dày 4px) — vẽ trong từng mốc để luôn thẳng hàng với chấm. Mốc nào cũng có đoạn:
                 giữa các mốc nối liền nhau (kéo qua khoảng cách mb-8 + 1px chống hở), mốc cuối kéo hết hàng. */}
             <span
-              className={`absolute top-0 w-1 rounded-full left-[calc(2.375rem-2px)] ${wide("sm:left-[calc(50%-2px)]")}`}
+              className={`absolute top-0 w-1 rounded-full left-[calc(2.375rem-2px)] max-sm:left-[5px] ${wide("sm:left-[calc(50%-2px)]")}`}
               style={{
                 bottom: i < items.length - 1 ? "calc(-2rem - 1px)" : "0",
                 background: th.line,
               }}
             />
-            <span className={`absolute left-0 top-0 z-10 flex w-[4.75rem] justify-center ${wide("sm:left-[calc(50%-2.375rem)] sm:top-1/2 sm:-translate-y-1/2")}`}>
+            <span className={`absolute left-0 top-0 z-10 flex w-[4.75rem] justify-center max-sm:hidden ${wide("sm:left-[calc(50%-2.375rem)] sm:top-1/2 sm:-translate-y-1/2")}`}>
               <Seal year={c.year} era={c.era} tilt={i % 2 ? 1.5 : -1.5} />
             </span>
+
+            {/* Điện thoại: năm nằm ngang ngay trên mốc, chấm tròn trên trục thay cho con triện */}
+            <div className="relative mb-1 font-serif text-[18px]/[1.4] font-bold sm:hidden" style={{ color: th.seal }}>
+              <span
+                aria-hidden="true"
+                className="absolute -left-7 top-[5px] size-3.5 rounded-full border-[3px]"
+                style={{ borderColor: th.seal, background: th.solid }}
+              />
+              {c.era ? `${c.year} · ${c.era}` : String(c.year)}
+            </div>
+
+            {c.context && <PhoneContext era={c.context} />}
 
             {/* Thẻ bối cảnh thời đại: sát trục, căn giữa hàng (không có thì không vẽ) */}
             {c.context && (
               <div
-                className={`order-2 mt-3 ${wide(
+                className={`order-2 mt-3 max-sm:hidden ${wide(
                   `sm:mt-0 sm:flex sm:self-center ${
                     flip
                       ? "sm:order-3 sm:justify-start sm:pl-4"
@@ -695,13 +727,14 @@ function Vertical({
                 `sm:self-center ${flip ? "sm:order-1 sm:pr-4" : "sm:order-3 sm:pl-4"}`,
               )}`}
             >
-              <Clickable c={c} onSelect={onSelect} className="rounded-xl p-4">
+              <Clickable c={c} onSelect={onSelect} className="rounded-xl p-4 max-sm:border max-sm:border-black/10 max-sm:bg-white/35 max-sm:p-3">
                 {(iconFrames || c.imageUrl || photoUrl) && (
-                  <div className="max-w-sm">
+                  // Điện thoại chỉ hiện khung khi mốc có hình thật.
+                  <div className={`max-w-sm ${c.imageUrl || photoUrl ? "" : "max-sm:hidden"}`}>
                     <Photo c={c} photoUrl={photoUrl} tilt={i % 2 ? 1 : -1} />
                   </div>
                 )}
-                <div className="text-left">
+                <div className={`text-left ${c.imageUrl || photoUrl ? "" : "max-sm:[&_p:first-child]:mt-0"}`}>
                   <Text c={c} align="inherit" />
                 </div>
               </Clickable>
