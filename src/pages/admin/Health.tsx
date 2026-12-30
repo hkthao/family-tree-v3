@@ -1,9 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useConfirm } from "@/components/ConfirmDialog";
+import { SectionCard } from "@/components/SectionCard";
+import { ColumnChart, PieChart, StatCard } from "@/components/StatCharts";
 import { useToast } from "@/components/Toast";
 import {
+  IconBell,
+  IconBuildings,
+  IconLayers,
   IconRefresh,
+  IconUsers,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -18,11 +24,6 @@ import { queryKeys } from "@/lib/queries/keys";
 
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-/** Phần trăm làm tròn, "—" nếu chia cho 0. */
-function pctText(n: number, total: number): string {
-  return total > 0 ? `${Math.round((n / total) * 100)}%` : "—";
-}
-
 /**
  * Người dùng hoạt động: đánh giá tỉ lệ người dùng thật sự dùng app. "Hoạt động" = lần truy cập gần nhất (làm mới phiên khi mở app)
  * hoặc đăng nhập; "Đăng nhập" chỉ tính lần đăng nhập nên thấp hơn. Chỉ là số đếm, không hiện danh tính.
@@ -44,43 +45,68 @@ function UserActivitySection() {
     );
   }
   const d: UserActivityStats = data;
-  const share = (label: string, value: number, total: number): Bar => ({
-    label,
-    value,
-    max: total,
-    note: pctText(value, total),
-  });
   return (
     <>
-      <BarCard
+      <PieChart
+        id="user-level"
+        icon={<IconUsers />}
+        title={t`Người dùng theo mức hoạt động`}
+        hint={t`Tính trên ${formatNumber(d.users_total)} tài khoản, chưa tách tài khoản thử nghiệm.`}
+        data={[
+          { label: t`Hoạt động trong 30 ngày`, value: d.active_30d },
+          { label: t`Ngừng quá 30 ngày`, value: d.dormant_30d },
+          { label: t`Chưa từng đăng nhập`, value: d.never_signed_in },
+        ]}
+      />
+      <ColumnChart
+        id="active"
+        icon={<IconUsers />}
         title={t`Người dùng hoạt động`}
-        hint={t`Tỉ lệ tính trên ${formatNumber(d.users_total)} tài khoản. "Hoạt động" gồm cả người được giữ phiên đăng nhập (mở app là tính); "Đăng nhập" chỉ tính lần nhập mật khẩu hoặc đăng nhập lại nên thấp hơn. Chưa tách tài khoản thử nghiệm.`}
-        bars={[
-          share(t`Hoạt động 24 giờ`, d.active_24h, d.users_total),
-          share(t`Hoạt động 7 ngày`, d.active_7d, d.users_total),
-          share(t`Hoạt động 30 ngày`, d.active_30d, d.users_total),
-          share(t`Đăng nhập 7 ngày`, d.signed_in_7d, d.users_total),
-          share(t`Đăng nhập 30 ngày`, d.signed_in_30d, d.users_total),
-          share(t`Thành viên dòng họ hoạt động 30 ngày`, d.members_active_30d, d.members_total),
-          share(t`Ngừng quá 30 ngày`, d.dormant_30d, d.users_total),
-          share(t`Chưa từng đăng nhập`, d.never_signed_in, d.users_total),
-          share(t`Tài khoản mới 30 ngày quay lại`, d.new_30d_returned, d.new_30d),
+        hint={t`"Hoạt động" gồm cả người được giữ phiên đăng nhập (mở app là tính); "Đăng nhập" chỉ tính lần nhập mật khẩu hoặc đăng nhập lại nên thấp hơn.`}
+        data={[
+          { label: t`Hoạt động 24 giờ`, value: d.active_24h },
+          { label: t`Hoạt động 7 ngày`, value: d.active_7d },
+          { label: t`Hoạt động 30 ngày`, value: d.active_30d },
+          { label: t`Đăng nhập 7 ngày`, value: d.signed_in_7d },
+          { label: t`Đăng nhập 30 ngày`, value: d.signed_in_30d },
         ]}
       />
-      <BarCard
-        title={t`Lượt vào dòng họ (thành viên)`}
-        bars={[
-          { label: t`7 ngày`, value: d.member_visits_7d },
-          { label: t`30 ngày`, value: d.member_visits_30d },
+      <PieChart
+        id="members"
+        icon={<IconUsers />}
+        title={t`Thành viên dòng họ trong 30 ngày`}
+        data={[
+          { label: t`Có hoạt động`, value: d.members_active_30d },
+          { label: t`Không hoạt động`, value: Math.max(0, d.members_total - d.members_active_30d) },
         ]}
       />
-      <BarCard
-        title={t`Lượt xem trang chia sẻ`}
-        bars={[
-          { label: t`7 ngày`, value: d.share_visits_7d },
-          { label: t`30 ngày`, value: d.share_visits_30d },
+      <PieChart
+        id="new-returned"
+        icon={<IconUsers />}
+        title={t`Tài khoản mới trong 30 ngày`}
+        data={[
+          { label: t`Đã quay lại`, value: d.new_30d_returned },
+          { label: t`Chưa quay lại`, value: Math.max(0, d.new_30d - d.new_30d_returned) },
         ]}
       />
+        <ColumnChart
+          id="visits"
+          icon={<IconBuildings />}
+          title={t`Lượt vào dòng họ`}
+          data={[
+            { label: t`7 ngày`, value: d.member_visits_7d },
+            { label: t`30 ngày`, value: d.member_visits_30d },
+          ]}
+        />
+        <ColumnChart
+          id="share-views"
+          icon={<IconLayers />}
+          title={t`Lượt xem trang chia sẻ`}
+          data={[
+            { label: t`7 ngày`, value: d.share_visits_7d },
+            { label: t`30 ngày`, value: d.share_visits_30d },
+          ]}
+        />
     </>
   );
 }
@@ -127,67 +153,68 @@ export function HealthTab() {
         </Button>
       </div>
 
-      <BarCard
-        title={t`Cần chú ý`}
-        bars={[
-          { label: t`Đóng góp chờ duyệt`, value: data.states.contributions_pending, strong: true },
-          { label: t`Liên kết dòng họ chờ`, value: data.states.person_links_pending, strong: true },
+      {/* Mỗi dòng một loại việc khác nhau nên chỉ liệt kê số, không vẽ chung biểu đồ. */}
+      <AttentionList
+        items={[
+          { label: t`Đóng góp chờ duyệt`, value: data.states.contributions_pending, urgent: true },
+          { label: t`Liên kết dòng họ chờ`, value: data.states.person_links_pending, urgent: true },
+          { label: t`Thông báo gửi lỗi`, value: data.states.notifications_failed_total, urgent: true },
+          { label: t`Tài khoản bị khoá`, value: data.states.users_suspended, urgent: true },
           { label: t`Liên kết chia sẻ đang mở`, value: data.states.share_links_active },
-          { label: t`Thông báo gửi lỗi (tổng)`, value: data.states.notifications_failed_total, strong: true },
-          { label: t`Tài khoản bị khoá`, value: data.states.users_suspended, strong: true },
         ]}
       />
 
+      <div className="grid gap-3 lg:grid-cols-2">
       <UserActivitySection />
 
-      <BarCard
+      <ColumnChart
+        id="new-persons"
+        icon={<IconUsers />}
         title={t`Người mới thêm`}
-        bars={[
+        data={[
           { label: t`24 giờ`, value: data.rates.persons_24h ?? 0 },
           { label: t`7 ngày`, value: data.rates.persons_7d ?? 0 },
           { label: t`30 ngày`, value: data.rates.persons_30d ?? 0 },
         ]}
       />
-      <BarCard
-        title={t`Dòng họ mới`}
-        bars={[
-          { label: t`7 ngày`, value: data.rates.clans_7d ?? 0 },
-          { label: t`30 ngày`, value: data.rates.clans_30d ?? 0 },
-        ]}
-      />
-      <BarCard
-        title={t`Tài khoản mới`}
-        bars={[
-          { label: t`7 ngày`, value: data.rates.users_7d ?? 0 },
-          { label: t`30 ngày`, value: data.rates.users_30d ?? 0 },
-        ]}
-      />
+        <ColumnChart
+          id="new-clans"
+          icon={<IconBuildings />}
+          title={t`Dòng họ mới`}
+          data={[
+            { label: t`7 ngày`, value: data.rates.clans_7d ?? 0 },
+            { label: t`30 ngày`, value: data.rates.clans_30d ?? 0 },
+          ]}
+        />
+        <ColumnChart
+          id="new-users"
+          icon={<IconUsers />}
+          title={t`Tài khoản mới`}
+          data={[
+            { label: t`7 ngày`, value: data.rates.users_7d ?? 0 },
+            { label: t`30 ngày`, value: data.rates.users_30d ?? 0 },
+          ]}
+        />
 
-      <BarCard
-        title={t`Số dòng và dung lượng`}
-        bars={Object.entries(data.rows)
-          .sort(([, x], [, y]) => y - x)
-          .map(([table, count]) => ({
-            label: table,
-            value: count,
-            note: table === "auth_users" ? undefined : formatBytes(data.sizes_bytes[table] ?? 0),
-          }))}
-      />
+        <StorageSection rows={data.rows} sizes={data.sizes_bytes} />
+      </div>
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold">{t`Việc tự chạy định kỳ`}</h2>
+      <SectionCard
+        id="admin-stat-cron"
+        icon={<IconRefresh />}
+        title={t`Việc tự chạy định kỳ`}
+        description={t`${formatNumber(data.cron.length)} việc`}
+      >
         {data.cron.length === 0 ? (
-          <p className="rounded-xl border bg-card p-3 text-sm text-muted-foreground shadow-sm">
-            {t`Chưa có việc tự chạy nào.`}
-          </p>
+          <p className="text-sm text-muted-foreground">{t`Chưa có việc tự chạy nào.`}</p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="grid gap-2 lg:grid-cols-2">
             {data.cron.map((job) => (
               <CronRow key={job.jobname} job={job} />
             ))}
           </ul>
         )}
-      </section>
+      </SectionCard>
 
       <FailedNotificationsSection
         rows={data.recent_failed_notifications}
@@ -219,26 +246,17 @@ function FailedNotificationsSection({
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
-  if (total === 0) {
-    return (
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold">{t`Email/SMS thất bại`}</h2>
-        <p className="rounded-xl border bg-card p-3 text-sm text-muted-foreground shadow-sm">
-          {t`Không có lượt gửi nào thất bại. 👌`}
-        </p>
-      </section>
-    );
-  }
-
   return (
-    <section className="space-y-2">
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold">{t`Email/SMS thất bại`}</h2>
-        <p className="text-xs text-muted-foreground">
-          {t`10 lần gần nhất trong tổng ${formatNumber(total)} lượt`}
-        </p>
-      </div>
-      {rows.length === 0 ? (
+    <SectionCard
+      id="admin-stat-failed"
+      icon={<IconBell />}
+      title={t`Email/SMS thất bại`}
+      description={t`${formatNumber(total)} lượt`}
+    >
+      {total > 0 && <p className="mb-2 text-sm text-muted-foreground">{t`10 lần gần nhất trong tổng ${formatNumber(total)} lượt`}</p>}
+      {total === 0 ? (
+        <p className="text-sm text-muted-foreground">{t`Không có lượt gửi nào thất bại. 👌`}</p>
+      ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           <Trans>
           Đếm được {formatNumber(total)} lượt nhưng không còn chi tiết, có thể dữ liệu liên quan đã bị xoá.
@@ -286,52 +304,61 @@ function FailedNotificationsSection({
           ))}
         </ul>
       )}
-    </section>
+    </SectionCard>
   );
 }
 
-interface Bar {
-  label: string;
-  value: number;
-  /** Mốc 100% của thanh; bỏ trống = số lớn nhất trong cùng biểu đồ. */
-  max?: number;
-  /** Chữ phụ sau con số (tỉ lệ, dung lượng). */
-  note?: string;
-  /** Việc cần xử lý: số khác 0 thì tô đỏ chữ. */
-  strong?: boolean;
-}
-
-/** Biểu đồ thanh ngang một màu: mỗi dòng có tên, con số và thanh — đọc được mà không cần rê chuột. */
-function BarCard({ title, hint, bars }: { title: string; hint?: string; bars: Bar[] }) {
-  const top = Math.max(1, ...bars.map((b) => b.value));
+function AttentionList({ items }: { items: Array<{ label: string; value: number; urgent?: boolean }> }) {
   return (
-    <section className="space-y-2">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
-      <ul className="space-y-3 rounded-xl border bg-card p-3 shadow-sm">
-        {bars.map((b) => (
-          <li key={b.label}>
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 break-words text-[15px]">{b.label}</span>
-              <span className="shrink-0 whitespace-nowrap tabular-nums">
-                <span className={`text-[17px] font-semibold ${b.strong && b.value > 0 ? "text-primary" : ""}`}>
-                  {formatNumber(b.value)}
-                </span>
-                {b.note && <span className="ml-1.5 text-sm text-muted-foreground">{b.note}</span>}
-              </span>
-            </div>
-            <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-muted">
-              {b.value > 0 && (
-                <div
-                  className="h-full min-w-1 rounded-full bg-primary"
-                  style={{ width: `${Math.min(100, (b.value / Math.max(1, b.max ?? top)) * 100)}%` }}
-                />
-              )}
-            </div>
+    <SectionCard
+      id="admin-stat-attention"
+      icon={<IconBell />}
+      title={t`Cần chú ý`}
+      description={items.map((x) => `${x.label}: ${formatNumber(x.value)}`).join(" · ")}
+      bodyClassName="px-3.5 pb-1"
+    >
+      <ul className="grid gap-x-6 lg:grid-cols-2">
+        {items.map((x) => (
+          <li key={x.label} className="flex min-h-12 items-center justify-between gap-3 border-t">
+            <span className="min-w-0 break-words text-[15px]">{x.label}</span>
+            <span className={`text-[17px] font-semibold tabular-nums ${x.urgent && x.value > 0 ? "text-primary" : ""}`}>
+              {formatNumber(x.value)}
+            </span>
           </li>
         ))}
       </ul>
-    </section>
+    </SectionCard>
+  );
+}
+
+/** Dung lượng: biểu đồ tròn 4 bảng lớn nhất + phần còn lại; danh sách đủ mọi bảng nằm trong phần mở thêm. */
+function StorageSection({ rows, sizes }: { rows: Record<string, number>; sizes: Record<string, number> }) {
+  const tables = Object.keys(rows)
+    .map((name) => ({ name, count: rows[name], bytes: sizes[name] ?? 0 }))
+    .sort((a, b) => b.bytes - a.bytes);
+  const rest = tables.slice(4).reduce((sum, x) => sum + x.bytes, 0);
+  return (
+    <>
+      <PieChart
+        id="storage"
+        icon={<IconLayers />}
+        title={t`Dung lượng theo bảng`}
+        data={[
+          ...tables.slice(0, 4).map((x) => ({ label: x.name, value: x.bytes, text: formatBytes(x.bytes) })),
+          { label: t`Các bảng khác`, value: rest, text: formatBytes(rest) },
+        ]}
+      />
+      <StatCard className="lg:col-span-2" id="table-rows" icon={<IconLayers />} title={t`Số dòng của từng bảng`} summary={t`${formatNumber(tables.length)} bảng`}>
+        <ul className="max-h-[18rem] divide-y overflow-y-auto">
+          {[...tables].sort((a, b) => b.count - a.count).map((x) => (
+            <li key={x.name} className="flex items-baseline justify-between gap-3 py-2 text-sm">
+              <span className="min-w-0 break-words font-mono text-xs">{x.name}</span>
+              <span className="shrink-0 whitespace-nowrap tabular-nums">{formatNumber(x.count)}</span>
+            </li>
+          ))}
+        </ul>
+      </StatCard>
+    </>
   );
 }
 

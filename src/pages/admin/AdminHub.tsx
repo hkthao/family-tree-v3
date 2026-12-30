@@ -75,21 +75,19 @@ export default function AdminHub() {
         {(["report", "settings"] as AdminArea[]).map((area) => (
           <section key={area} className="space-y-3">
             <h2 className="px-3 text-sm font-semibold text-muted-foreground">{ADMIN_AREA_LABEL[area]}</h2>
-            <ul className="admin-hub-list overflow-hidden rounded-2xl border bg-card">
+            {/* Ô lưới như menu "Tính năng": cùng chiều cao, dùng hết bề ngang. */}
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {screensByArea(area).map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={adminPath(s.slug)}
-                    className="admin-hub-row flex min-h-[68px] items-center gap-3 px-3 py-2 transition-colors hover:bg-soft"
+                    className="flex h-full min-h-[160px] w-full flex-col gap-2 rounded-xl border bg-card p-3 text-left transition-colors hover:border-primary/40 hover:bg-soft sm:p-4"
                   >
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary [&_svg]:h-6 [&_svg]:w-6">
                       {s.icon}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium leading-tight">{s.label}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{s.description}</span>
-                    </span>
-                    <span aria-hidden="true" className="shrink-0 text-2xl leading-none text-muted-foreground">›</span>
+                    <span className="font-medium leading-snug">{s.label}</span>
+                    <span className="text-[13px] leading-snug text-muted-foreground">{s.description}</span>
                   </Link>
                 </li>
               ))}

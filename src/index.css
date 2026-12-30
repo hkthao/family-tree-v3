@@ -1140,3 +1140,7 @@ html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
 .app-fab:first-child + * {
   margin-top: 0 !important;
 }
+
+/* Màu miếng biểu đồ tròn (đã kiểm phân biệt được khi mù màu; luôn kèm chú giải ghi số). */
+:root { --chart-1: #257de0; --chart-2: #f47230; --chart-3: #00b894; --chart-4: #f2a600; --chart-5: #ee7fac; }
+.dark { --chart-1: #338ced; --chart-2: #e76624; --chart-3: #00a888; --chart-4: #d28e05; --chart-5: #e24d8b; }
