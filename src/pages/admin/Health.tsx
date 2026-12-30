@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useConfirm } from "@/components/ConfirmDialog";
 import { SectionCard } from "@/components/SectionCard";
-import { ColumnChart, PieChart, StatCard } from "@/components/StatCharts";
+import { BarChart, PieChart, StatCard } from "@/components/StatCharts";
 import { useToast } from "@/components/Toast";
 import {
   IconBell,
@@ -58,7 +58,7 @@ function UserActivitySection() {
           { label: t`Chưa từng đăng nhập`, value: d.never_signed_in },
         ]}
       />
-      <ColumnChart
+      <BarChart
         id="active"
         icon={<IconUsers />}
         title={t`Người dùng hoạt động`}
@@ -89,7 +89,7 @@ function UserActivitySection() {
           { label: t`Chưa quay lại`, value: Math.max(0, d.new_30d - d.new_30d_returned) },
         ]}
       />
-        <ColumnChart
+        <BarChart
           id="visits"
           icon={<IconBuildings />}
           title={t`Lượt vào dòng họ`}
@@ -98,7 +98,7 @@ function UserActivitySection() {
             { label: t`30 ngày`, value: d.member_visits_30d },
           ]}
         />
-        <ColumnChart
+        <BarChart
           id="share-views"
           icon={<IconLayers />}
           title={t`Lượt xem trang chia sẻ`}
@@ -167,7 +167,7 @@ export function HealthTab() {
       <div className="grid gap-3 lg:grid-cols-2">
       <UserActivitySection />
 
-      <ColumnChart
+      <BarChart
         id="new-persons"
         icon={<IconUsers />}
         title={t`Người mới thêm`}
@@ -177,7 +177,7 @@ export function HealthTab() {
           { label: t`30 ngày`, value: data.rates.persons_30d ?? 0 },
         ]}
       />
-        <ColumnChart
+        <BarChart
           id="new-clans"
           icon={<IconBuildings />}
           title={t`Dòng họ mới`}
@@ -186,7 +186,7 @@ export function HealthTab() {
             { label: t`30 ngày`, value: data.rates.clans_30d ?? 0 },
           ]}
         />
-        <ColumnChart
+        <BarChart
           id="new-users"
           icon={<IconUsers />}
           title={t`Tài khoản mới`}
@@ -348,7 +348,7 @@ function StorageSection({ rows, sizes }: { rows: Record<string, number>; sizes: 
           { label: t`Các bảng khác`, value: rest, text: formatBytes(rest) },
         ]}
       />
-      <StatCard className="lg:col-span-2" id="table-rows" icon={<IconLayers />} title={t`Số dòng của từng bảng`} summary={t`${formatNumber(tables.length)} bảng`}>
+      <StatCard className="order-3 lg:col-span-2" id="table-rows" icon={<IconLayers />} title={t`Số dòng của từng bảng`} summary={t`${formatNumber(tables.length)} bảng`}>
         <ul className="max-h-[18rem] divide-y overflow-y-auto">
           {[...tables].sort((a, b) => b.count - a.count).map((x) => (
             <li key={x.name} className="flex items-baseline justify-between gap-3 py-2 text-sm">

@@ -22,13 +22,12 @@ export interface CardProps {
 }
 
 /**
- * Thẻ như ở trang Tổng quan (thu gọn / mở rộng được). Phần thân có chiều cao tối thiểu chung trên máy tính
- * và thẻ đang mở kéo cao bằng thẻ cạnh nó.
+ * Thẻ như ở trang Tổng quan (thu gọn / mở rộng được). Trên máy tính, thẻ đang mở kéo cao bằng thẻ cạnh nó.
  */
 export function StatCard({ id, icon, title, hint, summary, className = "", children }: CardProps & { summary: string; className?: string; children: ReactNode }) {
   return (
     <div className={`min-w-0 [&>section[data-open=true]]:h-full ${className}`}>
-      <SectionCard id={`admin-stat-${id}`} icon={icon} title={title} description={summary} bodyClassName="p-3 sm:p-4 lg:flex lg:min-h-[21rem] lg:flex-col lg:justify-center">
+      <SectionCard id={`admin-stat-${id}`} icon={icon} title={title} description={summary} bodyClassName="p-3 sm:p-4">
         {hint && <p className="mb-3 text-sm text-muted-foreground">{hint}</p>}
         {children}
       </SectionCard>
@@ -38,27 +37,21 @@ export function StatCard({ id, icon, title, hint, summary, className = "", child
 
 const summaryOf = (data: ChartDatum[]) => data.map((d) => `${d.label}: ${d.text ?? format(d.value)}`).join(" · ");
 
-/** Biểu đồ cột một màu: số ghi trên đầu cột, tên dưới chân — đọc được mà không cần rê chuột. */
-export function ColumnChart({ data, ...card }: CardProps & { data: ChartDatum[] }) {
+/** Biểu đồ thanh ngang một màu: mỗi dòng có tên, con số và thanh — gọn, đọc được mà không cần rê chuột. */
+export function BarChart({ data, ...card }: CardProps & { data: ChartDatum[] }) {
   const top = Math.max(1, ...data.map((d) => d.value));
   return (
-    <StatCard {...card} summary={summaryOf(data)}>
-      <ul className="grid auto-cols-fr grid-flow-col gap-1">
+    <StatCard {...card} summary={summaryOf(data)} className="order-2">
+      <ul className="space-y-3">
         {data.map((d) => (
-          <li key={d.label} className="flex min-w-0 flex-col items-center">
-            <div className="flex h-44 w-full flex-col items-center justify-end border-b">
-              <span className="mb-1 text-[14px] font-semibold tabular-nums">{d.text ?? format(d.value)}</span>
-              {d.value > 0 && (
-                <div
-                  aria-hidden="true"
-                  className="min-h-[2px] w-6 rounded-t bg-primary"
-                  style={{ height: `${(d.value / top) * 82}%` }}
-                />
-              )}
+          <li key={d.label}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="min-w-0 break-words text-[15px]">{d.label}</span>
+              <span className="shrink-0 whitespace-nowrap text-[15px] font-semibold tabular-nums">{d.text ?? format(d.value)}</span>
             </div>
-            <span className="mt-1.5 w-full break-words text-center text-[13px] leading-snug text-muted-foreground">
-              {d.label}
-            </span>
+            <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-muted">
+              {d.value > 0 && <div className="h-full min-w-1 rounded-full bg-primary" style={{ width: `${(d.value / top) * 100}%` }} />}
+            </div>
           </li>
         ))}
       </ul>
@@ -81,7 +74,7 @@ export function PieChart({ data, ...card }: CardProps & { data: ChartDatum[] }) 
   const percent = (v: number) => (total > 0 ? `${Math.round((v / total) * 100)}%` : "—");
   let done = 0;
   return (
-    <StatCard {...card} summary={summaryOf(data)}>
+    <StatCard {...card} summary={summaryOf(data)} className="order-1">
       <div className="flex flex-wrap items-center justify-center gap-4">
         <svg viewBox="0 0 100 100" className="size-40 shrink-0" aria-hidden="true">
           {total === 0 && <circle cx="50" cy="50" r="50" fill="hsl(var(--muted))" />}
