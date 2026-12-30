@@ -19,6 +19,7 @@ import { IconBuildings,
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
+import { SearchWithTabs } from "@/components/SearchWithTabs";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -117,14 +118,16 @@ export default function Cemeteries() {
       {/* Ngoài tiêu đề trang: khi nằm trong tab (tiêu đề ẩn) vẫn có nút thêm. */}
       {canEdit && <Fab onClick={() => setPanel({ mode: "new" })} label={t`Thêm cơ sở`} />}
 
-      <SearchInput
-        label={t`Tìm cơ sở`}
-        value={searchText}
-        onChange={(e) => {
-          setSearchText(e.target.value);
-        }}
-        placeholder={t`Tìm theo tên / địa chỉ…`}
-      />
+      <SearchWithTabs>
+        <SearchInput
+          label={t`Tìm cơ sở`}
+          value={searchText}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+          }}
+          placeholder={t`Tìm theo tên / địa chỉ…`}
+        />
+      </SearchWithTabs>
 
       {!cemeteries ? (
         <div className="rounded-xl border bg-card p-4 shadow-sm">

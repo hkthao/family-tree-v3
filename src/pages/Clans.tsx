@@ -43,7 +43,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
-import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { RichSelect } from "@/components/ui/rich-select";
 
 import "./ClansFilters.css";
@@ -318,7 +318,7 @@ export default function Clans() {
 
         {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
         {/* Máy tính: tab nằm cùng hàng với ô tìm (bên dưới); điện thoại: tab một hàng riêng. */}
-        {!desktop && <TabFrame bar={tabBar}>{null}</TabFrame>}
+        {!desktop && <div>{tabBar}</div>}
 
         <div
           role="tabpanel"

@@ -152,9 +152,7 @@ export default function Branches() {
   return (
     <div className="space-y-4">
       {canEdit && (
-        <div className="flex justify-end">
-          <Fab onClick={() => setPanel({ mode: "new" })} label={t`Thêm chi`} />
-        </div>
+        <Fab onClick={() => setPanel({ mode: "new" })} label={t`Thêm chi`} />
       )}
 
       <CollapsibleFilters

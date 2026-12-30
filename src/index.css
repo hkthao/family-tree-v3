@@ -1135,3 +1135,8 @@ html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
 
 /* Cột "Dành cho bạn" của trang chung đã chừa chỗ ở ngoài: trang bên trong không chừa thêm lần nữa. */
 [data-platform-side] .page-guide-space { padding-right: 0 !important; }
+
+/* Nút nổi "Thêm…" nằm cố định ở góc màn hình: không được tính là một hàng, kẻo phần tử đứng sau bị `space-y` đẩy xuống thêm một khoảng. */
+.app-fab:first-child + * {
+  margin-top: 0 !important;
+}
