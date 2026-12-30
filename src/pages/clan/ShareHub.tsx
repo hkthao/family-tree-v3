@@ -336,7 +336,7 @@ export default function ShareHub({
               <li
                 key={i.key}
                 className={cn(
-                  "flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3",
+                  "relative flex flex-wrap items-center gap-x-4 gap-y-2 py-3 pl-4 pr-16",
                   openKey === i.key && "bg-muted/50",
                 )}
               >
@@ -358,14 +358,31 @@ export default function ShareHub({
                       >
                         {i.title}
                       </span>
-                      {i.subtitle.trim() && !["–", "—", "-"].includes(i.subtitle.trim()) && (
-                        <span className="block truncate text-sm text-muted-foreground">
-                          {i.paused && !i.revoked ? <span className="text-amber-700 dark:text-amber-400">{t`Tạm dừng — nhận quá nhiều`} · </span> : null}
-                          {i.subtitle}
-                        </span>
-                      )}
+                      {/* Dòng phụ chỉ là dấu gạch thì bỏ, nhưng cảnh báo tạm dừng luôn phải hiện. */}
+                      {(() => {
+                        const paused = i.paused && !i.revoked;
+                        const sub = ["", "–", "—", "-"].includes(i.subtitle.trim()) ? "" : i.subtitle;
+                        if (!paused && !sub) return null;
+                        return (
+                          <span className={cn("block text-sm text-muted-foreground", !paused && "truncate")}>
+                            {paused && <span className="text-amber-700 dark:text-amber-400">{t`Tạm dừng — nhận quá nhiều`}</span>}
+                            {paused && sub && " · "}
+                            {sub}
+                          </span>
+                        );
+                      })()}
                     </span>
                   </button>
+                </div>
+                <span className="w-20 text-sm text-muted-foreground">
+                  {KIND_LABEL(i.kind)}
+                </span>
+                <span className="w-32">
+                  <StatusChip status={st} days={daysUntil(i.expiresAt)} />
+                </span>
+                {i.views != null && <span className="w-16 text-sm text-muted-foreground" title={t`Lượt xem`}>{i.views}</span>}
+                {/* Luôn sát mép phải, kể cả khi điện thoại xuống dòng. */}
+                <div className="absolute inset-y-0 right-2 flex items-center">
                   <RowMenu
                     label={t`Thao tác với ${i.title}`}
                     actions={[
@@ -375,13 +392,6 @@ export default function ShareHub({
                     ]}
                   />
                 </div>
-                <span className="w-24 text-sm text-muted-foreground">
-                  {KIND_LABEL(i.kind)}
-                </span>
-                <span className="w-44">
-                  <StatusChip status={st} days={daysUntil(i.expiresAt)} />
-                </span>
-                {i.views != null && <span className="w-16 text-sm text-muted-foreground" title={t`Lượt xem`}>{i.views}</span>}
               </li>
             );
           })}

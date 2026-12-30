@@ -158,7 +158,7 @@ export default function Import() {
             </Alert>
           )}
         </CardContent>
-        <CardFooter className="border-t pt-4">
+        <CardFooter className="justify-end border-t pt-4">
           <Button
             variant={plan ? "outline" : "default"}
             size="sm"
@@ -248,7 +248,7 @@ export default function Import() {
               />
             )}
           </CardContent>
-          <CardFooter className="flex-wrap gap-3 border-t pt-4">
+          <CardFooter className="flex-wrap justify-end gap-3 border-t pt-4">
             {importM.isSuccess && (
               <Button asChild variant="outline" className="flex-1 sm:flex-none">
                 <Link to={`/clans/${clanId}/people`}>

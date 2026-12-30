@@ -1,3 +1,4 @@
+import { CountBars, SplitBar } from "@/components/ClanStatsPanel";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -49,9 +50,6 @@ const BASIS_TEXT: Record<EstimateBasis, (name: string) => string> = {
   child: (n) => t`theo con ${n} (trừ 25 năm)`,
 };
 
-function pct(n: number, total: number): string {
-  return total > 0 ? ` (${Math.round((n / total) * 100)}%)` : "";
-}
 
 /**
  * Tab "Thống kê & kiểm tra" (mục Dữ liệu): 11 chỉ số thống kê cuối bộ gia phả, cảnh báo dữ liệu bất thường
@@ -115,39 +113,6 @@ export default function DataCheck() {
   const personHref = (id: string) =>
     `/clans/${clan.id}/people/${id}${canEdit ? "/edit" : ""}`;
 
-  const cards: Array<{ label: string; value: string; hint?: string }> = [
-    { label: t`Tổng số người`, value: String(s.total) },
-    { label: t`Còn sống / đã mất`, value: `${s.living} / ${s.deceased}` },
-    { label: t`Nam / nữ`, value: `${s.male} / ${s.female}` },
-    {
-      label: t`Thọ từ 60 / 70 / 80 tuổi`,
-      value: `${s.lived60} / ${s.lived70} / ${s.lived80}`,
-      hint: t`Trong ${s.lifespanKnown} người đã mất biết tuổi thọ`,
-    },
-    {
-      label: t`Kết hôn từ 2 lần`,
-      value: String(s.remarried),
-      hint: t`Trong đó nam có từ 2 vợ: ${s.multipleWives}`,
-    },
-    { label: t`Mất lúc từ 10 tuổi trở xuống`, value: String(s.diedYoung) },
-    {
-      label: t`Hy sinh / chết trận / mất tích`,
-      value: `${s.killedInAction} / ${s.diedInBattle} / ${s.missing}`,
-    },
-    {
-      label: t`Có học vị, đỗ đạt`,
-      value: String(s.educated) + pct(s.educated, s.total),
-    },
-    {
-      label: t`Có ghi nghề nghiệp, chức vụ`,
-      value: String(s.withOccupation) + pct(s.withOccupation, s.total),
-    },
-    { label: t`Số cuộc hôn nhân`, value: String(s.marriages) },
-    {
-      label: t`Người mất đã có ngày giỗ`,
-      value: `${s.withAnniversary} / ${s.deceased}`,
-    },
-  ];
 
   return (
     <div className="space-y-6">
@@ -155,19 +120,60 @@ export default function DataCheck() {
         <p className="mb-3 text-sm text-muted-foreground">
           {t`Các chỉ số theo giáo trình gia phả học, tính từ dữ liệu đang có trong cây. Càng điền đủ năm sinh, năm mất, học vị, nghề nghiệp thì số liệu càng đúng.`}
         </p>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {cards.map((c) => (
-            <div key={c.label} className="min-w-0 rounded-xl border bg-background px-3 py-3">
-              <dt className="text-xs leading-snug text-muted-foreground">{c.label}</dt>
-              <dd className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">
-                {c.value}
-              </dd>
-              {c.hint && (
-                <p className="text-xs text-muted-foreground">{c.hint}</p>
-              )}
-            </div>
-          ))}
-        </dl>
+        <div className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
+          <SplitBar
+            title={t`Tình trạng`}
+            segments={[
+              { label: t`Còn sống`, value: s.living, className: "bg-primary" },
+              { label: t`Đã mất`, value: s.deceased, className: "bg-muted-foreground/40" },
+            ]}
+          />
+          <SplitBar
+            title={t`Giới tính`}
+            segments={[
+              { label: t`Nam`, value: s.male, className: "bg-primary" },
+              { label: t`Nữ`, value: s.female, className: "bg-gold" },
+            ]}
+          />
+          <CountBars
+            title={t`Tuổi thọ`}
+            note={t`Trong ${s.lifespanKnown} người đã mất biết tuổi thọ`}
+            total={s.lifespanKnown}
+            rows={[
+              { label: t`Thọ từ 60 tuổi`, value: s.lived60 },
+              { label: t`Thọ từ 70 tuổi`, value: s.lived70 },
+              { label: t`Thọ từ 80 tuổi`, value: s.lived80 },
+              { label: t`Mất lúc từ 10 tuổi trở xuống`, value: s.diedYoung },
+            ]}
+          />
+          <CountBars
+            title={t`Hôn nhân, học vị, nghề nghiệp`}
+            note={t`Tính trên ${s.total} người · ${s.marriages} cuộc hôn nhân`}
+            total={s.total}
+            rows={[
+              { label: t`Kết hôn từ 2 lần`, value: s.remarried },
+              { label: t`Nam có từ 2 vợ`, value: s.multipleWives },
+              { label: t`Có học vị, đỗ đạt`, value: s.educated },
+              { label: t`Có ghi nghề nghiệp, chức vụ`, value: s.withOccupation },
+            ]}
+          />
+          <CountBars
+            title={t`Hy sinh, chết trận, mất tích`}
+            total={s.total}
+            rows={[
+              { label: t`Hy sinh`, value: s.killedInAction },
+              { label: t`Chết trận`, value: s.diedInBattle },
+              { label: t`Mất tích`, value: s.missing },
+            ]}
+          />
+          <SplitBar
+            title={t`Ngày giỗ của người đã mất`}
+            segments={[
+              { label: t`Đã có`, value: s.withAnniversary, className: "bg-primary" },
+              { label: t`Chưa có`, value: Math.max(0, s.deceased - s.withAnniversary), className: "bg-muted-foreground/40" },
+            ]}
+          />
+        </div>
       </FoldCard>
 
       <FoldCard title={t`Dữ liệu cần xem lại`} subtitle={t`${anomalies.length} mục`} bodyClassName="px-3 py-3 sm:px-4">

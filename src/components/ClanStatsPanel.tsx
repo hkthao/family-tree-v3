@@ -47,7 +47,7 @@ function Kpi({
 }
 
 /** Thanh chia tỉ lệ (2 phần trở lên) + chú giải có số và phần trăm. */
-function SplitBar({ title, segments }: { title: string; segments: Segment[] }) {
+export function SplitBar({ title, segments }: { title: string; segments: Segment[] }) {
   const total = segments.reduce((s, x) => s + x.value, 0);
   return (
     <div>
@@ -81,6 +81,32 @@ function SplitBar({ title, segments }: { title: string; segments: Segment[] }) {
             <span className="text-xs text-muted-foreground tabular-nums">
               {pct(s.value, total)}
             </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Mỗi dòng một chỉ số cùng đơn vị (số người), thanh dài theo tỉ lệ trên `total`. */
+export function CountBars({ title, note, rows, total }: { title: string; note?: string; rows: { label: string; value: number }[]; total: number }) {
+  return (
+    <div>
+      <p className="text-sm font-medium">{title}</p>
+      {note && <p className="text-xs text-muted-foreground">{note}</p>}
+      <ul className="mt-2 space-y-2.5">
+        {rows.map((r) => (
+          <li key={r.label}>
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="min-w-0 break-words text-muted-foreground">{r.label}</span>
+              <span className="shrink-0 tabular-nums">
+                <span className="font-semibold">{r.value}</span>
+                <span className="ml-1.5 text-xs text-muted-foreground">{pct(r.value, total)}</span>
+              </span>
+            </div>
+            <div aria-hidden="true" className="mt-1 h-2.5 rounded-full bg-muted">
+              {r.value > 0 && <div className="h-full min-w-1 rounded-full bg-primary" style={{ width: `${Math.min(100, (r.value / Math.max(1, total)) * 100)}%` }} />}
+            </div>
           </li>
         ))}
       </ul>
