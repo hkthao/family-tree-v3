@@ -172,7 +172,7 @@ export function FeedbackTab() {
             label={t`Tìm trong nội dung / liên hệ / ghi chú`}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={t`Tìm theo nội dung, email/SĐT, hoặc ghi chú admin…`}
+            placeholder={t`Tìm góp ý, email…`}
             rightSlot={
               <>
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />

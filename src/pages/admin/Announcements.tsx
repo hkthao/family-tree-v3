@@ -208,7 +208,7 @@ export function AnnouncementsAdminTab() {
             listQ.data?.length ? t`Không có thông báo nào khớp` : t`Chưa có thông báo nào`
           }
           description={
-            listQ.data?.length ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.` : t`Bấm nút '+' để viết tin đầu tiên.`
+            listQ.data?.length ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.` : t`Bấm “Tin mới” để viết tin đầu tiên.`
           }
         />
       )}

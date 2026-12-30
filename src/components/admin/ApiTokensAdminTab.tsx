@@ -80,7 +80,7 @@ export function ApiTokensAdminTab() {
               setSearch(e.target.value);
               paging.patchAndResetPage({});
             }}
-            placeholder={t`Tìm theo tên token, người tạo, dòng họ…`}
+            placeholder={t`Tìm token, người, họ…`}
             rightSlot={toggle}
           />
         )}
@@ -130,7 +130,7 @@ export function ApiTokensAdminTab() {
           description={
             listQ.data?.length
               ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
-              : t`Bấm nút '+' để tạo token đầu tiên.`
+              : t`Bấm “Token mới” để tạo token đầu tiên.`
           }
         />
       )}

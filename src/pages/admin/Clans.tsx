@@ -89,7 +89,7 @@ export function ClansTab() {
             label={t`Tìm dòng họ theo tên`}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={t`Tìm dòng họ theo tên — gõ không dấu cũng được`}
+            placeholder={t`Tìm tên dòng họ…`}
             rightSlot={
               <>
                 <RefreshIconButton onClick={() => refetch()} busy={isFetching} compact />

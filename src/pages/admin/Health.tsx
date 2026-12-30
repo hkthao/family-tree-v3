@@ -80,7 +80,8 @@ function UserActivitySection() {
           { label: t`Không hoạt động`, value: Math.max(0, d.members_total - d.members_active_30d) },
         ]}
       />
-      <PieChart
+      {/* Hai phần thường lệch nhau hàng nghìn lần: biểu đồ tròn chỉ còn một màu, nên dùng thanh ngang. */}
+      <BarChart
         id="new-returned"
         icon={<IconUsers />}
         title={t`Tài khoản mới trong 30 ngày`}

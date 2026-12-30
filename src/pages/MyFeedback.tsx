@@ -296,7 +296,7 @@ export default function MyFeedback() {
           <EmptyState
             icon={<IconScroll className="h-10 w-10" />}
             title={t`Bạn chưa gửi góp ý nào`}
-            description={t`Bấm nút '+' để gửi góp ý hoặc báo lỗi. Trạng thái xử lý và phản hồi của quản trị sẽ hiện ở đây.`}
+            description={t`Bấm “Gửi góp ý” để viết góp ý hoặc báo lỗi. Trạng thái xử lý và phản hồi của quản trị sẽ hiện ở đây.`}
           />
         )}
         {!isLoading && data.length > 0 && filtered.length === 0 && (

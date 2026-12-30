@@ -82,7 +82,7 @@ export function ClanApiTokensTab({ clanId }: { clanId: string }) {
               setSearch(e.target.value);
               paging.patchAndResetPage({});
             }}
-            placeholder={t`Tìm theo tên token, người tạo…`}
+            placeholder={t`Tìm token, người tạo…`}
             rightSlot={toggle}
           />
         )}
@@ -132,7 +132,7 @@ export function ClanApiTokensTab({ clanId }: { clanId: string }) {
           description={
             listQ.data?.length
               ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
-              : t`Bấm nút '+' để tạo token, hoặc kết nối từ ChatGPT/Claude (xem Hướng dẫn kết nối).`
+              : t`Bấm “Token mới” để tạo token, hoặc kết nối từ ChatGPT/Claude (xem Hướng dẫn kết nối).`
           }
         />
       )}
