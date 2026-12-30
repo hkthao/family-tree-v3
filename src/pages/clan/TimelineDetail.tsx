@@ -116,7 +116,7 @@ export default function TimelineDetail({ forPerson, leading }: {
           <span
             aria-hidden="true"
             className="inline-block shrink-0 rounded-[8px] border border-[color:var(--line,hsl(var(--border)))]"
-            style={{ width: size, height: size, background: x.bg }}
+            style={{ width: size, height: size, background: x.swatch ?? x.bg }}
           />
         ),
       })),

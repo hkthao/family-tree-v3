@@ -13,6 +13,8 @@ export interface PosterTheme {
   hint: string;
   /** Giá trị CSS `background` (màu hoặc gradient). */
   bg: string;
+  /** Ô mẫu trong danh sách chọn, khi `bg` không đủ để nhận ra mẫu. */
+  swatch?: string;
   /** Màu đặc tương đương nền — dùng làm viền hở quanh chấm trên trục. */
   solid: string;
   border: string;
@@ -168,6 +170,8 @@ const RAW: Raw[] = [
     bg: "hsl(var(--card))",
     solid: "hsl(var(--card))",
     border: "hsl(var(--border))",
+    // Ô mẫu trong danh sách chọn: nửa sáng nửa tối, để trắng trơn trông như ô đánh dấu.
+    swatch: "linear-gradient(135deg, #f1eee9 50%, #241d1a 50%)",
     ink: APP_FG,
     text: APP_FG,
     muted: "hsl(var(--muted-foreground))",

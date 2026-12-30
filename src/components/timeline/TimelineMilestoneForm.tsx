@@ -383,7 +383,7 @@ function Inner({
 
       {/* 1. Bối cảnh thời đại — BẮT BUỘC để thẻ bối cảnh trên poster luôn có, không bể bố cục */}
       <FormGroup
-        step={1}
+        plain
         title={t`Bối cảnh thời đại`}
         desc={t`Thẻ ghi chú bên cạnh mốc trên poster. Chọn một thời đại để điền sẵn, rồi sửa tự do.`}
         collapsible
@@ -413,7 +413,7 @@ function Inner({
 
       {/* 2. Mốc là gì và xảy ra năm nào */}
       <FormGroup
-        step={2}
+        plain
         title={t`Thông tin mốc`}
         desc={t`Chọn một mẫu có sẵn hoặc tự nhập. Chỉ cần năm và tiêu đề là đủ.`}
         collapsible
@@ -564,7 +564,8 @@ function Inner({
 
       {/* 3. Hình minh hoạ hiện trên poster */}
       <FormGroup
-        step={3}
+        plain
+        badge="optional"
         title={t`Hình minh hoạ`}
         desc={t`Chọn hình từ thư viện, dán link ảnh hoặc dùng biểu tượng.`}
         collapsible

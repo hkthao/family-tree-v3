@@ -362,7 +362,7 @@ export default function MapStats() {
           <div className="grid grid-cols-1 items-start gap-3 2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="min-w-0 space-y-3">
               <FoldCard
-                title={t`Phân bố ${unit} theo tỉnh`}
+                title={layer === "heritage" ? t`Phân bố di sản theo tỉnh` : t`Phân bố ${unit} theo tỉnh`}
                 bodyClassName="p-2 sm:p-3"
               >
                 <ProvinceMap

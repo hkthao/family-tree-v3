@@ -72,7 +72,15 @@ export function FormGroup({
     const cls = "flex min-h-12 items-center justify-between gap-3 py-1";
     const text = (
       <span className="min-w-0">
-        <span className="block font-sans text-[17px] font-bold">{title}</span>
+        <span className="flex flex-wrap items-center gap-x-1.5 font-sans text-[17px] font-bold">
+          {title}
+          {/* Kiểu không khung chỉ hiện nhãn khi nơi dùng nói rõ. */}
+          {badge && badge !== "none" && (
+            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${badge === "optional" ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>
+              {badge === "optional" ? t`Tuỳ chọn` : t`Bắt buộc`}
+            </span>
+          )}
+        </span>
         <span className="block font-sans text-[13px] font-normal text-muted-foreground">{desc}</span>
       </span>
     );

@@ -69,7 +69,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, Props>(
           />
         )}
         {rightSlot && (
-          <div className="flex shrink-0 items-center [&_button]:size-[42px] [&_button]:min-h-0 [&_button]:min-w-0 [&_button]:rounded-full [&_button]:p-0 [&_button[aria-expanded=true]]:bg-soft [&_button_svg]:size-[20px] lg:[&_button]:size-[36px] lg:[&_button_svg]:size-[18px]">
+          <div className="flex shrink-0 items-center [&_button]:size-[42px] [&_button]:min-h-0 [&_button]:min-w-0 [&_button]:rounded-full [&_button]:p-0 [&_button[aria-expanded=true]]:bg-soft [&_button_svg]:size-[20px] [&_button:focus-visible]:bg-soft [&_button:focus-visible]:outline-none lg:[&_button]:size-[36px] lg:[&_button_svg]:size-[18px]">
             {rightSlot}
           </div>
         )}
