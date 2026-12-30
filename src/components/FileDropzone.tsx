@@ -105,7 +105,7 @@ export function FileDropzone({
         <button
           type="button"
           className={cn(
-            `flex w-full items-center justify-center gap-2 rounded-lg border-input bg-background p-3 text-center transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50 ${desktopDropzone ? "min-h-11 border lg:min-h-40 lg:flex-col lg:gap-2 lg:border-2 lg:p-4" : "min-h-40 flex-col gap-2 border-2 p-4"}`,
+            `flex w-full items-center justify-center gap-2 rounded-lg border-input bg-background p-3 text-center text-foreground transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50 ${desktopDropzone ? "min-h-11 border lg:min-h-40 lg:flex-col lg:gap-2 lg:border-2 lg:p-4" : "min-h-40 flex-col gap-2 border-2 p-4"}`,
             dragging && !disabled && "border-primary bg-accent",
           )}
           disabled={disabled}

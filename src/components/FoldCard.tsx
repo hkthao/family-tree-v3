@@ -32,7 +32,7 @@ export function FoldCard({
         >
           <span className="min-w-0">
             <span className="flex items-center gap-2 font-semibold">{icon}{title}</span>
-            {subtitle && <span className="block text-sm text-muted-foreground">{subtitle}</span>}
+            {subtitle && <span className="block font-sans text-sm text-muted-foreground">{subtitle}</span>}
           </span>
           <IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
         </button>

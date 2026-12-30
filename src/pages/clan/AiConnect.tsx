@@ -35,7 +35,7 @@ export default function AiConnect() {
         title={t`Kết nối AI`}
         description={t`Cho Claude, ChatGPT… tra cứu và cập nhật gia phả bằng đúng quyền của bạn. Xem và thu hồi mọi kết nối của dòng họ.`}
       />
-      <ClanApiTokensTab clanId={clan.id} />
+      <ClanApiTokensTab clanId={clan.id} onGuide={() => setGuide(true)} />
       <McpGuidePanel open={guide} onClose={() => setGuide(false)} />
     </div>
   );

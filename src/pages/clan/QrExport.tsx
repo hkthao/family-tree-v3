@@ -265,13 +265,13 @@ export default function QrExport() {
         <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[88px]">
           {/* Hàng chọn gọn như Danh bạ: ô "Chọn tất cả (N)" + nút Xuất PDF ở cùng dòng đầu danh sách. */}
           <li className="flex min-h-12 flex-wrap items-center gap-2 bg-muted/30 px-3 py-1.5">
-            <label className="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm">
+            <label className="inline-flex flex-1 cursor-pointer items-center gap-2 text-sm">
               <CheckControl
                 type="checkbox"
                 checked={allSelectedOnPage}
                 onChange={toggleAll}
               />
-              <span className="truncate">
+              <span className="shrink-0 whitespace-nowrap">
                 {selected.size > 0
                   ? t`Đã chọn ${selected.size}/${shown.length}`
                   : t`Chọn cả trang (${paging.paged.length})`}
@@ -292,7 +292,7 @@ export default function QrExport() {
                 </button>
               )}
             {selected.size > 0 && (
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="ml-auto flex shrink-0 items-center gap-1">
                 <Button type="button" variant="ghost" size="sm" className="min-h-11 px-2" onClick={() => setSelected(new Set())}>
                   {t`Bỏ chọn`}
                 </Button>

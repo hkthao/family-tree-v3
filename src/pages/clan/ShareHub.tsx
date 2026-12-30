@@ -270,7 +270,7 @@ export default function ShareHub({
           )}
           <div className="min-w-[13rem] flex-1">
             <CollapsibleFilters
-              title={t`Bộ lọc & tuỳ chọn`}
+              title={t`Lọc liên kết`}
               activeCount={(kind !== "all" ? 1 : 0) + (status !== "active" ? 1 : 0)}
               search={(toggle) => (
                 <SearchInput

@@ -16,7 +16,7 @@ import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Fab } from "@/components/Fab";
-import { IconCheck, IconKey, IconSearch } from "@/components/icons";
+import { IconCheck, IconHelp, IconKey, IconSearch } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Select } from "@/components/ui/select";
@@ -33,7 +33,7 @@ import { t } from "@lingui/core/macro";
 const KEY = ["admin-api-tokens"];
 
 /** Quản trị hệ thống: tạo token cho dòng họ bất kỳ, xem và thu hồi mọi token của AI bên ngoài. */
-export function ApiTokensAdminTab() {
+export function ApiTokensAdminTab({ onGuide }: { onGuide?: () => void }) {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [creating, setCreating] = useState(false);
@@ -132,6 +132,7 @@ export function ApiTokensAdminTab() {
               ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
               : t`Bấm “Token mới” để tạo token đầu tiên.`
           }
+          secondary={!listQ.data?.length && onGuide ? { label: t`Hướng dẫn kết nối`, onClick: onGuide, icon: <IconHelp className="mr-2 h-4 w-4" /> } : null}
         />
       )}
 

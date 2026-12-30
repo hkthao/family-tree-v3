@@ -1053,6 +1053,10 @@ div[data-color-mode] .w-md-editor {
   /* Chừa thêm chỗ cuộn để phân trang / dòng cuối không kẹt dưới nút nổi. */
   body:has(.app-fab) main { padding-bottom: 96px; }
 }
+@media (min-width: 1024px) {
+  /* Nút nổi cũng che dòng cuối trên máy tính; trang Cây có khung riêng nên không chừa. */
+  body:has(.app-fab) main:not([data-tree-page]) { padding-bottom: 80px; }
+}
 
 /* Máy tính: khung trang chiếm hết bề ngang cạnh menu trái, chừa 14px (bản vẽ: hai mép thẳng với thanh trên). */
 @media (min-width: 1024px) {

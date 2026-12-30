@@ -1,13 +1,10 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { friendlyError } from "@/components/ErrorState";
 import { FoldCard } from "@/components/FoldCard";
 import {
-  IconCheck,
   IconEye,
   IconImage,
   IconShield,
@@ -18,11 +15,9 @@ import {
   sectionLabel,
   type ShareSection,
 } from "@/components/ShareSectionsCard";
-import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import { updateClan } from "@/lib/queries/clan-update";
-import { queryKeys } from "@/lib/queries/keys";
+import type { UpdateClanInput } from "@/lib/queries/clan-update";
+import { sharingNeedsConsent } from "@/lib/settingsDraft";
 
 import { t } from "@lingui/core/macro";
 
@@ -33,13 +28,13 @@ import { t } from "@lingui/core/macro";
  */
 export function PublicSharingCard({
   clan,
-  userId,
+  onDraftChange,
+  resetVersion = 0,
 }: {
   clan: ClanDetail;
-  userId: string;
+  onDraftChange?: (patch: Partial<UpdateClanInput>, needsConsent: boolean) => void;
+  resetVersion?: number;
 }) {
-  const toast = useToast();
-  const qc = useQueryClient();
   const [visibility, setVisibility] = useState(clan.visibility);
   const [showTree, setShowTree] = useState(clan.public_show_tree);
   const [showLiving, setShowLiving] = useState(clan.share_show_living);
@@ -57,6 +52,7 @@ export function PublicSharingCard({
     setPicked(new Set(clan.share_sections as ShareSection[]));
     setConsent(false);
   }, [
+    resetVersion,
     clan.id,
     clan.visibility,
     clan.public_show_tree,
@@ -67,36 +63,23 @@ export function PublicSharingCard({
 
   const isPrivate = visibility === "private";
   // Mở rộng những gì người ngoài thấy thì phải xác nhận đã được đồng ý; thu hẹp thì không.
-  const widens =
-    (!isPrivate && clan.visibility === "private") ||
-    (!isPrivate && showTree && !clan.public_show_tree) ||
-    (showLiving && !clan.share_show_living) ||
-    SHARE_SECTIONS.some((k) => picked.has(k) && !clan.share_sections.includes(k));
+  const widens = sharingNeedsConsent(
+    { visibility: clan.visibility, public_show_tree: clan.public_show_tree, share_show_living: clan.share_show_living, share_sections: clan.share_sections },
+    { visibility, public_show_tree: showTree, share_show_living: showLiving, share_sections: SHARE_SECTIONS.filter((k) => picked.has(k)) },
+  );
   const needsConsent = widens && !consent;
-  const m = useMutation({
-    mutationFn: () =>
-      updateClan(clan.id, {
-        visibility,
-        public_show_tree: showTree,
-        share_show_living: showLiving,
-        hide_photos_in_share: hidePhotos,
-        share_sections: SHARE_SECTIONS.filter((k) => picked.has(k)),
-      }),
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.clan(clan.id, userId) });
-      await qc.invalidateQueries({ queryKey: ["share-sections", clan.id] });
-      await qc.invalidateQueries({ queryKey: ["community", "importable-clans"] });
-      // Đổi chế độ Riêng tư / Công khai phải làm mới mọi danh sách dòng họ (Của tôi, Cộng đồng, Quản trị).
-      await qc.invalidateQueries({
-        predicate: (q) =>
-          Array.isArray(q.queryKey) &&
-          (q.queryKey[0] === "clans" || q.queryKey[0] === "admin-clans"),
-      });
-      toast.success(t`Đã lưu cài đặt`);
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
-  });
+  const dirty =
+    visibility !== clan.visibility ||
+    showTree !== clan.public_show_tree ||
+    showLiving !== clan.share_show_living ||
+    hidePhotos !== clan.hide_photos_in_share ||
+    SHARE_SECTIONS.some((k) => picked.has(k) !== clan.share_sections.includes(k));
+  useEffect(() => {
+    onDraftChange?.(
+      dirty ? { visibility, public_show_tree: showTree, share_show_living: showLiving, hide_photos_in_share: hidePhotos, share_sections: SHARE_SECTIONS.filter((k) => picked.has(k)) } : {},
+      needsConsent,
+    );
+  }, [visibility, showTree, showLiving, hidePhotos, picked, needsConsent, dirty, onDraftChange]);
 
   return (
     <div id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
@@ -181,12 +164,6 @@ export function PublicSharingCard({
               label={t`Tôi xác nhận đã được những người còn sống có thông tin trong phần mở thêm đồng ý (với trẻ em: cha mẹ hoặc người giám hộ).`} />
           </FormSection>
         )}
-      <div className="flex justify-end border-t pt-3">
-        <Button disabled={m.isPending || needsConsent} onClick={() => m.mutate()}>
-          <IconCheck className="mr-1.5 h-4 w-4" />
-          {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
-        </Button>
-      </div>
       </FoldCard>
     </div>
   );

@@ -16,7 +16,7 @@ import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Fab } from "@/components/Fab";
-import { IconCheck, IconKey, IconSearch } from "@/components/icons";
+import { IconCheck, IconHelp, IconKey, IconSearch } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Select } from "@/components/ui/select";
@@ -34,7 +34,7 @@ import { t } from "@lingui/core/macro";
  * Admin dòng họ: danh sách mọi kết nối AI của MỘT dòng họ (token tạo tay và kết nối OAuth của ChatGPT/Claude…), tạo token mới,
  * xem và thu hồi. Cùng khuôn với tab admin hệ thống (docs/design-language.md → Màn hình danh sách).
  */
-export function ClanApiTokensTab({ clanId }: { clanId: string }) {
+export function ClanApiTokensTab({ clanId, onGuide }: { clanId: string; onGuide?: () => void }) {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [creating, setCreating] = useState(false);
@@ -134,6 +134,7 @@ export function ClanApiTokensTab({ clanId }: { clanId: string }) {
               ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
               : t`Bấm “Token mới” để tạo token, hoặc kết nối từ ChatGPT/Claude (xem Hướng dẫn kết nối).`
           }
+          secondary={!listQ.data?.length && onGuide ? { label: t`Hướng dẫn kết nối`, onClick: onGuide, icon: <IconHelp className="mr-2 h-4 w-4" /> } : null}
         />
       )}
 

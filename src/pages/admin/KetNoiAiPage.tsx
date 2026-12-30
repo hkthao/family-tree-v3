@@ -16,7 +16,7 @@ export default function KetNoiAiPage() {
       description={t`Token để AI bên ngoài (Claude, ChatGPT…) tra cứu gia phả; thu hồi khi nghi bị lộ.`}
       onConnectionHelp={() => setGuide(true)}
     >
-      <ApiTokensAdminTab />
+      <ApiTokensAdminTab onGuide={() => setGuide(true)} />
       <McpGuidePanel open={guide} onClose={() => setGuide(false)} admin />
     </AdminShell>
   );

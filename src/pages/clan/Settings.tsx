@@ -10,15 +10,15 @@ import {
 } from "@/components/ClanThemeFields";
 import { PublicSharingCard } from "@/components/PublicSharingCard";
 import { friendlyError } from "@/components/ErrorState";
+import { IconCheck, IconRefresh } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/Toast";
 import {
   CLAN_FEATURES,
   isFeatureEnabled,
   type ClanFeatureKey,
 } from "@/lib/clanFeatures";
-import { IconCheck } from "@/components/icons";
 import { FoldCard } from "@/components/FoldCard";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import { ClanDisplayGroup } from "@/components/ClanFormGroups";
@@ -29,8 +29,9 @@ import {
 import { HistoricalKindCard } from "@/components/HistoricalKindCard";
 import { updateClan } from "@/lib/queries/clan-update";
 import { queryKeys } from "@/lib/queries/keys";
+import type { UpdateClanInput } from "@/lib/queries/clan-update";
+import { mergeSettingsPatches } from "@/lib/settingsDraft";
 
-import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 // Ngoại lệ có chủ ý của quy tắc tách Đại gia phả: chủ dòng họ tự quyết việc công khai ngay trong Cài đặt. Nạp lười.
 const ClanCommunitySettingsCard = lazy(() =>
@@ -50,9 +51,42 @@ export default function Settings() {
   const [values, setValues] = useState<ClanFormValues>(() =>
     clanFormFromClan(clan),
   );
+  // Mỗi thẻ chỉ báo bản nháp khi chính nó đã đổi; thẻ chưa đụng tới để trống, không ghi đè khi lưu.
+  const [sectionPatches, setSectionPatches] = useState<Record<string, Partial<UpdateClanInput>>>({});
+  const [needsConsent, setNeedsConsent] = useState(false);
+  const [resetVersion, setResetVersion] = useState(0);
+  const report = useMemo(() => {
+    const section = (id: string) => (patch: Partial<UpdateClanInput>) =>
+      setSectionPatches((current) => ({ ...current, [id]: patch }));
+    const sharing = section("sharing");
+    return {
+      features: section("features"),
+      theme: section("theme"),
+      kind: section("kind"),
+      sharing: (patch: Partial<UpdateClanInput>, consent: boolean) => {
+        sharing(patch);
+        setNeedsConsent(consent);
+      },
+    };
+  }, []);
+  const savedDisplay = clanFormFromClan(clan);
+  const displayPatch: Partial<UpdateClanInput> = {
+    ...(values.avatar_frame !== savedDisplay.avatar_frame ? { avatar_frame: values.avatar_frame } : {}),
+    ...(values.root_is_gen_zero !== savedDisplay.root_is_gen_zero ? { generation_offset: values.root_is_gen_zero ? 1 : 0 } : {}),
+    ...(values.display_death_details !== savedDisplay.display_death_details ? { display_death_details: values.display_death_details } : {}),
+    ...(values.display_living_full_dob !== savedDisplay.display_living_full_dob ? { display_living_full_dob: values.display_living_full_dob } : {}),
+    ...(values.tree_default_depth !== savedDisplay.tree_default_depth ? { tree_default_depth: values.tree_default_depth } : {}),
+  };
+  const changedPatch = mergeSettingsPatches(...Object.values(sectionPatches), displayPatch);
+  const dirty = Object.keys(changedPatch).length > 0;
 
   useEffect(() => {
     setValues(clanFormFromClan(clan));
+  }, [clan.id, clan.avatar_frame, clan.generation_offset, clan.display_death_details, clan.display_living_full_dob, clan.tree_default_depth]);
+
+  useEffect(() => {
+    setSectionPatches({});
+    setNeedsConsent(false);
   }, [clan.id]);
 
   useEffect(() => {
@@ -63,14 +97,7 @@ export default function Settings() {
 
   const mutation = useMutation({
     mutationFn: () =>
-      updateClan(clan.id, {
-        // Riêng tư/Công khai, phần người ngoài xem, người còn sống, ảnh: lưu ở thẻ "Trang chia sẻ & người xem công khai".
-        avatar_frame: values.avatar_frame,
-        generation_offset: values.root_is_gen_zero ? 1 : 0,
-        display_death_details: values.display_death_details,
-        display_living_full_dob: values.display_living_full_dob,
-        tree_default_depth: values.tree_default_depth,
-      }),
+      updateClan(clan.id, changedPatch),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.clan(clan.id, userId),
@@ -85,10 +112,15 @@ export default function Settings() {
           Array.isArray(q.queryKey) &&
           (q.queryKey[0] === "clans" || q.queryKey[0] === "admin-clans"),
       });
+      await queryClient.invalidateQueries({ queryKey: ["share-sections", clan.id] });
+      await queryClient.invalidateQueries({ queryKey: ["community", "importable-clans"] });
+      setSectionPatches({});
+      setNeedsConsent(false);
+      setResetVersion((v) => v + 1);
       toast.success(t`Đã lưu cài đặt`);
     },
     onError: (e) =>
-      toast.error(t`Không lưu được`, { description: (e as Error).message }),
+      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
   });
 
   if (!isClanAdmin(clan)) {
@@ -96,10 +128,11 @@ export default function Settings() {
   }
 
   return (
-    <div className="settings-cards space-y-3">
-      <FeaturesCard clan={clan} userId={userId} queryClient={queryClient} />
+    <div className="settings-cards">
+      <fieldset disabled={mutation.isPending} className="min-w-0 space-y-3">
+      <FeaturesCard clan={clan} onDraftChange={report.features} resetVersion={resetVersion} />
 
-      <PublicSharingCard clan={clan} userId={userId} />
+      <PublicSharingCard clan={clan} onDraftChange={report.sharing} resetVersion={resetVersion} />
 
       <Suspense fallback={null}>
         <ClanCommunitySettingsCard clan={clan} userId={userId} />
@@ -109,55 +142,20 @@ export default function Settings() {
       {clan.isPlatformAdmin && (
         <HistoricalKindCard
           clan={clan}
-          userId={userId}
-          queryClient={queryClient}
+          onDraftChange={report.kind}
+          resetVersion={resetVersion}
         />
       )}
 
-      <ThemeCard clan={clan} userId={userId} queryClient={queryClient} />
+      <ThemeCard clan={clan} onDraftChange={report.theme} resetVersion={resetVersion} />
 
-      <form
-        className="space-y-5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          mutation.mutate();
-        }}
-      >
-        <ClanDisplayGroup
-          value={values}
-          onChange={setValues}
-          internalOnly
-          defaultOpen
-          desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
-          footer={
-            <>
-              {mutation.error && (
-                <p role="alert" className="text-sm text-destructive sm:mr-auto">
-                  {(mutation.error as Error).message}
-                </p>
-              )}
-              {mutation.isSuccess && !mutation.error && (
-                <p
-                  role="status"
-                  className="text-sm text-muted-foreground sm:mr-auto"
-                >
-                  {t`Đã lưu.`}
-                </p>
-              )}
-              <Button type="submit" disabled={mutation.isPending}>
-                {mutation.isPending ? (
-                  t`Đang lưu…`
-                ) : (
-                  <>
-                    <IconCheck className="h-4 w-4 mr-1.5" />
-                    {t`Lưu thay đổi`}
-                  </>
-                )}
-              </Button>
-            </>
-          }
-        ></ClanDisplayGroup>
-      </form>
+      <ClanDisplayGroup
+        value={values}
+        onChange={setValues}
+        internalOnly
+        defaultOpen
+        desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
+      />
 
       <FoldCard title={t`Giới hạn`} subtitle={t`Do quản trị nền tảng đặt, không sửa được ở đây.`}>
         <div className="space-y-1 text-sm">
@@ -165,6 +163,35 @@ export default function Settings() {
           <p>{t`Số tài khoản tối đa: ${clan.max_users}`}</p>
         </div>
       </FoldCard>
+
+      </fieldset>
+
+      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center gap-2 border-t bg-background/95 py-3 backdrop-blur lg:justify-end">
+        {mutation.error && (
+          <p role="alert" className="w-full text-sm text-destructive lg:w-auto lg:flex-1">{friendlyError(mutation.error)}</p>
+        )}
+        {needsConsent && (
+          <p className="w-full text-sm text-muted-foreground">
+            {t`Hãy xác nhận đồng ý trong thẻ Trang chia sẻ trước khi lưu.`}{" "}
+            <a href="#trang-chia-se" className="text-primary underline">{t`Đến thẻ chia sẻ`}</a>
+          </p>
+        )}
+        <Button type="button" variant="outline" className="h-12 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || mutation.isPending}
+          onClick={() => {
+            mutation.reset();
+            setSectionPatches({});
+            setNeedsConsent(false);
+            setResetVersion((v) => v + 1);
+            setValues(clanFormFromClan(clan));
+          }}>
+          <IconRefresh className="mr-1.5 h-4 w-4" />
+          {t`Hoàn tác`}
+        </Button>
+        <Button type="button" className="h-12 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || needsConsent || mutation.isPending} onClick={() => mutation.mutate()}>
+          <IconCheck className="mr-1.5 h-4 w-4" />
+          {mutation.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -173,36 +200,26 @@ export default function Settings() {
 
 function FeaturesCard({
   clan,
-  userId,
-  queryClient,
+  onDraftChange,
+  resetVersion,
 }: {
   clan: { id: string; disabled_features: string[] };
-  userId: string;
-  queryClient: ReturnType<typeof useQueryClient>;
+  onDraftChange: (patch: Partial<UpdateClanInput>) => void;
+  resetVersion: number;
 }) {
-  const toast = useToast();
   const [disabled, setDisabled] = useState<string[]>(
     clan.disabled_features ?? [],
   );
   useEffect(() => {
     setDisabled(clan.disabled_features ?? []);
-  }, [clan.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [clan.id, clan.disabled_features, resetVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const saved = clan.disabled_features ?? [];
   const dirty =
     disabled.length !== saved.length ||
     disabled.some((k) => !saved.includes(k));
-  const m = useMutation({
-    mutationFn: (next: string[]) =>
-      updateClan(clan.id, { disabled_features: next }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.clan(clan.id, userId),
-      });
-      toast.success(t`Đã lưu`);
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
-  });
+  useEffect(() => {
+    onDraftChange(dirty ? { disabled_features: disabled } : {});
+  }, [disabled, dirty, onDraftChange]);
 
   // Tick chỉ đổi bản nháp; bấm "Lưu thay đổi" mới ghi (cùng kiểu các card cài đặt khác).
   function toggle(key: ClanFeatureKey, on: boolean) {
@@ -212,49 +229,18 @@ function FeaturesCard({
   }
 
   return (
-    <FoldCard title={t`Tính năng hiển thị`} subtitle={
-          <Trans>
-            <Trans>
-              <Trans>
-                Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây,
-                Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ
-                liệu cũ vẫn còn, bật lại là hiện.
-              </Trans>
-            </Trans>
-          </Trans>
-        } bodyClassName="space-y-3 px-4 py-3">
+    <FoldCard title={t`Tính năng hiển thị`} subtitle={t`Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện.`} bodyClassName="space-y-3 px-4 py-3">
         <FormSection>
           {CLAN_FEATURES.map((f) => (
             <CheckRow
               key={f.key}
               checked={isFeatureEnabled(disabled, f.key)}
               onChange={(e) => toggle(f.key, e.target.checked)}
-              disabled={m.isPending}
               label={f.label}
               note={f.description}
             />
           ))}
         </FormSection>
-      <div className="flex justify-end gap-2 border-t pt-3">
-        {dirty && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={m.isPending}
-            onClick={() => setDisabled(saved)}
-          >
-            {t`Hoàn tác`}
-          </Button>
-        )}
-        <Button
-          type="button"
-          disabled={!dirty || m.isPending}
-          onClick={() => m.mutate(disabled)}
-        >
-          <IconCheck className="mr-1.5 h-4 w-4" />
-          {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
-        </Button>
-      </div>
     </FoldCard>
   );
 }
@@ -262,8 +248,8 @@ function FeaturesCard({
 /** Thẻ "Chủ đề" của dòng họ (giai đoạn 0 của docs/plan-chu-de-giao-dien.md): một chủ đề cho cả app của họ và trang chia sẻ. */
 function ThemeCard({
   clan,
-  userId,
-  queryClient,
+  onDraftChange,
+  resetVersion,
 }: {
   clan: {
     id: string;
@@ -271,10 +257,9 @@ function ThemeCard({
     theme_id: string | null;
     theme_background: string | null;
   };
-  userId: string;
-  queryClient: ReturnType<typeof useQueryClient>;
+  onDraftChange: (patch: Partial<UpdateClanInput>) => void;
+  resetVersion: number;
 }) {
-  const toast = useToast();
   const saved = useMemo<ClanThemeValue>(
     () => ({
       mode: clan.theme_mode,
@@ -286,47 +271,14 @@ function ThemeCard({
   const [draft, setDraft] = useState<ClanThemeValue>(saved);
   useEffect(() => {
     setDraft(saved);
-  }, [clan.id, saved]);
+  }, [clan.id, saved, resetVersion]);
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
-  const m = useMutation({
-    mutationFn: (next: ClanThemeValue) =>
-      updateClan(clan.id, {
-        theme_mode: next.mode,
-        theme_id: next.mode === "fixed" ? next.themeId : null,
-        theme_background: next.mode === "fixed" ? next.background : null,
-      }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.clan(clan.id, userId),
-      });
-      toast.success(t`Đã lưu`);
-    },
-    onError: (e) =>
-      toast.error(t`Không lưu được`, { description: friendlyError(e) }),
-  });
+  useEffect(() => {
+    onDraftChange(dirty ? { theme_mode: draft.mode, theme_id: draft.mode === "fixed" ? draft.themeId : null, theme_background: draft.mode === "fixed" ? draft.background : null } : {});
+  }, [draft, dirty, onDraftChange]);
   return (
     <FoldCard title={t`Chủ đề`} subtitle={t`Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ.`} bodyClassName="px-4 py-3">
         <ClanThemeFields value={draft} onChange={setDraft} />
-      <div className="mt-3 flex justify-end gap-2 border-t pt-3">
-        {dirty && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={m.isPending}
-            onClick={() => setDraft(saved)}
-          >
-            {t`Hoàn tác`}
-          </Button>
-        )}
-        <Button
-          type="button"
-          disabled={!dirty || m.isPending}
-          onClick={() => m.mutate(draft)}
-        >
-          <IconCheck className="mr-1.5 h-4 w-4" />
-          {m.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
-        </Button>
-      </div>
     </FoldCard>
   );
 }

@@ -43,6 +43,7 @@ import {
   type AuditRow,
 } from "@/lib/queries/audit";
 import { queryKeys } from "@/lib/queries/keys";
+import { auditChangeSummary } from "@/lib/auditDiff";
 
 import { t } from "@lingui/core/macro";
 import { msg } from "@lingui/core/macro";
@@ -327,26 +328,14 @@ function AuditItem({
 
       {expanded && (
         <div className="border-t bg-muted/10 px-3 sm:px-4 py-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            {row.before && (
-              <div>
-                <p className="font-medium mb-1 text-muted-foreground">
-                  {t`Trước`}
-                </p>
-                <pre className="bg-card rounded p-2 overflow-x-auto max-h-64 border">
-                  {JSON.stringify(row.before, null, 2)}
-                </pre>
-              </div>
-            )}
-            {row.after && (
-              <div>
-                <p className="font-medium mb-1 text-muted-foreground">{t`Sau`}</p>
-                <pre className="bg-card rounded p-2 overflow-x-auto max-h-64 border">
-                  {JSON.stringify(row.after, null, 2)}
-                </pre>
-              </div>
-            )}
-          </div>
+          <ul className="space-y-2 text-sm">
+            {auditChangeSummary(row.action, row.before, row.after).map((change) => (
+              <li key={change.key} className="flex flex-wrap gap-x-2">
+                <span className="font-medium">{change.label}</span>
+                {change.text && <span className="break-words">{change.text}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </li>
