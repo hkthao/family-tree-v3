@@ -230,7 +230,7 @@ function ClanRow({
                 </span>
               </p>
             )}
-            <RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="truncate text-xs text-muted-foreground/80" />
+            <RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="break-words text-xs text-muted-foreground/80" />
           </div>
           </div>
         </AdminRowContent>

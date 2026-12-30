@@ -9,7 +9,7 @@ export default function HeThongPage() {
       guide="admin-he-thong"
       icon={<IconShield className="h-7 w-7" />}
       title={t`Hệ thống`}
-      description={t`Sức khoẻ database, cron, thông báo gửi hỏng.`}
+      description={t`Tình trạng dữ liệu, việc tự chạy và thông báo gửi lỗi.`}
     >
       <HealthTab />
     </AdminShell>

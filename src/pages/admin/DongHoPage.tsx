@@ -9,7 +9,7 @@ export default function DongHoPage() {
       guide="admin-dong-ho"
       icon={<IconBuildings className="h-7 w-7" />}
       title={t`Dòng họ`}
-      description={t`Giới hạn người, tài khoản và lượt trợ lý theo dòng họ.`}
+      description={t`Giới hạn người và tài khoản theo dòng họ.`}
     >
       <ClansTab />
     </AdminShell>

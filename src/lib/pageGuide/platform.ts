@@ -68,7 +68,7 @@ export const platformGuides = {
           task(
             t`Xem số liệu mới`,
             t`Bấm nút mũi tên vòng “Làm mới” ở hàng đầu bảng số liệu.`,
-            t`Chờ các con số tải lại rồi đọc tên dưới từng số để biết số đó đếm việc gì.`,
+            t`Chờ các con số tải lại rồi đọc tên ngay trên từng thanh để biết số đó đếm việc gì.`,
           ),
         ],
       },

@@ -29,6 +29,28 @@ export interface AdminClanRow {
   person_count: number;
 }
 
+/** Máy chủ chỉ trả tối đa 1000 dòng mỗi lần: đọc từng trang cho đến khi hết. */
+const PAGE_SIZE = 1000;
+
+/**
+ * Đọc hết một bảng theo từng trang, đi tiếp từ `id` cuối (khoá chính có chỉ mục nên trang sau không chậm hơn trang đầu),
+ * rồi mới xếp mới nhất lên trước.
+ */
+export async function fetchAllPages<T extends { id: string; created_at: string }>(
+  page: (afterId: string | null, limit: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>,
+): Promise<T[]> {
+  const all: T[] = [];
+  let after: string | null = null;
+  for (;;) {
+    const { data, error } = await page(after, PAGE_SIZE);
+    if (error) throw new Error(error.message);
+    const rows = (data ?? []) as T[];
+    all.push(...rows);
+    if (rows.length < PAGE_SIZE) return all.sort((a, b) => b.created_at.localeCompare(a.created_at));
+    after = rows[rows.length - 1].id;
+  }
+}
+
 /**
  * RLS already allows `is_platform_admin()` to SELECT every profile row.
  * Email is fetched via the get_profile_emails RPC and merged in.
@@ -36,37 +58,42 @@ export interface AdminClanRow {
 export async function listAllProfiles(
   client: Client = defaultClient,
 ): Promise<AdminProfileRow[]> {
-  const { data, error } = await client
-    .from("profiles")
-    .select("id, display_name, is_platform_admin, is_suspended, max_clans, created_at")
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(error.message);
-
-  const profiles = (data ?? []) as Omit<AdminProfileRow, "email">[];
+  const profiles = await fetchAllPages<Omit<AdminProfileRow, "email">>((afterId, limit) => {
+    const q = client
+      .from("profiles")
+      .select("id, display_name, is_platform_admin, is_suspended, max_clans, created_at")
+      .order("id")
+      .limit(limit);
+    return afterId ? q.gt("id", afterId) : q;
+  });
   if (profiles.length === 0) return [];
 
   const ids = profiles.map((p) => p.id);
-  const { data: emails, error: emailErr } = await client.rpc("get_profile_emails", {
-    user_ids: ids,
-  });
-  if (emailErr) throw new Error(emailErr.message);
-  const byId = new Map(
-    (emails as { id: string; email: string }[] | null)?.map((e) => [e.id, e.email]) ?? [],
-  );
+  // Hàm trả bảng cũng bị cắt ở 1000 dòng nên hỏi email theo từng mẻ.
+  const byId = new Map<string, string>();
+  for (let i = 0; i < ids.length; i += PAGE_SIZE) {
+    const { data: emails, error: emailErr } = await client.rpc("get_profile_emails", {
+      user_ids: ids.slice(i, i + PAGE_SIZE),
+    });
+    if (emailErr) throw new Error(emailErr.message);
+    for (const e of (emails as { id: string; email: string }[] | null) ?? []) byId.set(e.id, e.email);
+  }
   return profiles.map((p) => ({ ...p, email: byId.get(p.id) ?? null }));
 }
 
 export async function listAllClans(
   client: Client = defaultClient,
 ): Promise<AdminClanRow[]> {
-  const { data, error } = await client
-    .from("clans")
-    .select(
-      "id, name, description, visibility, max_persons, max_users, owner_id, data_version, created_at, updated_at, person_count",
-    )
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []) as AdminClanRow[];
+  return fetchAllPages<AdminClanRow>((afterId, limit) => {
+    const q = client
+      .from("clans")
+      .select(
+        "id, name, description, visibility, max_persons, max_users, owner_id, data_version, created_at, updated_at, person_count",
+      )
+      .order("id")
+      .limit(limit);
+    return afterId ? q.gt("id", afterId) : q;
+  });
 }
 
 export interface ClanManager {

@@ -58,7 +58,7 @@ export const ADMIN_SCREENS: AdminScreen[] = lazyMessages([
   {
     slug: "he-thong",
     label: msg`Hệ thống`,
-    description: msg`Sức khoẻ database, cron, thông báo gửi hỏng.`,
+    description: msg`Tình trạng dữ liệu, việc tự chạy và thông báo gửi lỗi.`,
     icon: <IconShield className={ic} />,
     area: "report",
     legacyTab: "health",
@@ -74,7 +74,7 @@ export const ADMIN_SCREENS: AdminScreen[] = lazyMessages([
   {
     slug: "dong-ho",
     label: msg`Dòng họ`,
-    description: msg`Giới hạn người, tài khoản và lượt trợ lý theo dòng họ.`,
+    description: msg`Giới hạn người và tài khoản theo dòng họ.`,
     icon: <IconBuildings className={ic} />,
     area: "report",
     legacyTab: "clans",
