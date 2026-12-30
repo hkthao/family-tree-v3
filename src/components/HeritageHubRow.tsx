@@ -30,7 +30,7 @@ export function HeritageHubRow({
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{title}</span>
         {lines.filter(Boolean).slice(0, 2).map((line, index) => (
-          <span key={index} className="mt-0.5 block truncate text-sm text-muted-foreground">{line}</span>
+          <span key={index} className="mt-0.5 line-clamp-2 break-words text-sm text-muted-foreground">{line}</span>
         ))}
       </span>
       {children}

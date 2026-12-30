@@ -52,8 +52,9 @@ export function ArticleHeader({
         <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm text-muted-foreground">
           {metaItems.map((m, i) => (
             <span key={i} className="inline-flex items-center gap-2">
-              {i > 0 && <span aria-hidden>·</span>}
               {m}
+              {/* Dấu chấm đi sau mẩu trước, để xuống dòng không bị chấm ở đầu dòng. */}
+              {i < metaItems.length - 1 && <span aria-hidden>·</span>}
             </span>
           ))}
         </p>
