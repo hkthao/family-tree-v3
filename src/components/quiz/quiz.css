@@ -1,14 +1,7 @@
+/* Màn chọn, bảng xếp hạng, kết quả theo giao diện sáng/tối chung của app; chỉ màn đang chơi (.qz) có nền riêng. */
 .qz-page {
   max-width: 66rem;
   margin-inline: auto;
-  padding: clamp(.75rem, 2.5vw, 1.25rem);
-  border-radius: 1.25rem;
-  color: #fff8ec;
-  background-color: #3b1011;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgb(160 63 43 / .72), transparent 34rem),
-    radial-gradient(circle at 50% 2.5rem, transparent 3rem, rgb(226 185 87 / .16) 3.06rem, transparent 3.12rem),
-    radial-gradient(circle at 50% 2.5rem, transparent 4.2rem, rgb(226 185 87 / .1) 4.26rem, transparent 4.32rem);
 }
 
 .qz-lobby {
@@ -280,25 +273,7 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
   .qz-confetti { display: none; }
 }
 
-/* Sân khấu sơn son của nhóm Đố vui (bản vẽ OKhungCk, lớp co-nen) — PHẢI đứng cuối tệp để thắng các luật chung ở trên.
- * Nền sân khấu đỏ ở cả hai chế độ; thẻ và ô chọn theo màu nền của app nên chế độ tối thì tối. */
-.qz-page { --qz-gold: #f4c85a; --qz-son: var(--primary-text, hsl(var(--primary))); }
-.qz-page header, .qz-page header :is(h1, p, a, button, svg) { color: #fff6e4; }
-.qz-page .qz-setup, .qz-page .qz-result {
-  border-color: hsl(var(--border));
-  border-top: 3px solid var(--qz-gold);
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  box-shadow: 0 14px 30px rgb(0 0 0 / .35);
-}
-.qz-page .qz-setup button, .qz-page .qz-result button { white-space: nowrap; }
-.qz-page .qz-step > span { border-radius: .5rem; background: hsl(var(--primary)); color: #fff; }
-.qz-page .qz-choice > input:checked + span {
-  border-color: var(--qz-son);
-  color: var(--qz-son);
-  background: var(--soft);
-}
-
+/* Sân khấu khi đang chơi — PHẢI đứng cuối tệp để thắng các luật chung ở trên; thẻ và đáp án theo màu nền của app. */
 .qz {
   --qz-gold: #f4c85a;
   color: #fff6e4;
