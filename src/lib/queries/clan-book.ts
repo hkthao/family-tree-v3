@@ -4,7 +4,7 @@ import { supabase as defaultClient } from "@/lib/supabase";
 import type { Database } from "@/lib/database.types";
 import type { HonorEntry } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
-import { textToBullets } from "@/lib/timeline/context";
+import { dedupeContexts, textToBullets } from "@/lib/timeline/context";
 
 type Client = SupabaseClient<Database>;
 
@@ -302,7 +302,7 @@ export async function getClanBookData(
       .order("sort_order", { ascending: true })
       .range(0, MAX_ROWS);
     if (!tlErr) {
-      timeline = ((tl ?? []) as {
+      const rows = ((tl ?? []) as {
         id: string;
         year: number;
         era: string | null;
@@ -322,6 +322,11 @@ export async function getClanBookData(
           contextBullets: custom ? textToBullets(r.context_body ?? "") : [],
         };
       });
+      timeline = dedupeContexts(
+        rows,
+        (m) => ({ title: m.contextTitle ?? "", bullets: m.contextBullets }),
+        (m) => ({ ...m, contextTitle: null, contextBullets: [] }),
+      );
     }
   } catch {
     timeline = [];

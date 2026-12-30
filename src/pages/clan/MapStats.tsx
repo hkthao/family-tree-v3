@@ -216,24 +216,8 @@ export default function MapStats() {
   useEffect(() => setShown(30), [selected, layer]);
 
   const markers = useMemo<MapMarker[]>(() => {
-    if (layer === "people") {
-      return Object.entries(counts)
-        .filter(([, n]) => n > 0)
-        .flatMap(([code, n]) => {
-          const c = centroid(code);
-          if (!c) return [];
-          return [
-            {
-              id: `p-${code}`,
-              x: c.cx,
-              y: c.cy,
-              label: t`${nameOf(code)}: ${n} người`,
-              count: n,
-              onClick: () => setSelected(code),
-            } satisfies MapMarker,
-          ];
-        });
-    }
+    // Lớp đếm người không ghim số: ghim quá nhỏ để đọc và chồng nhau; độ đậm của tỉnh đã cho biết nơi đông.
+    if (layer === "people") return [];
     const items: {
       id: string;
       name: string;
@@ -375,7 +359,7 @@ export default function MapStats() {
             />
           )}
 
-          <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 items-start gap-3 2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="min-w-0 space-y-3">
               <FoldCard
                 title={t`Phân bố ${unit} theo tỉnh`}
@@ -387,7 +371,7 @@ export default function MapStats() {
                   onSelect={setSelected}
                   unit={unit}
                   markers={markers}
-                  className="block h-[340px] w-full lg:h-[520px]"
+                  className="block h-[340px] w-full lg:h-[620px]"
                 />
                 <p className="mt-1.5 text-center text-[15px] text-muted-foreground">
                   {selected ? (
@@ -395,7 +379,9 @@ export default function MapStats() {
                       {nameOf(selected)}: {counts[selected] ?? 0} {unit}
                     </strong>
                   ) : (
-                    t`Bấm một tỉnh hoặc ghim để xem số lượng.`
+                    layer === "people"
+                      ? t`Bấm một tỉnh để xem số lượng.`
+                      : t`Bấm một tỉnh hoặc ghim để xem số lượng.`
                   )}
                 </p>
                 {layer !== "people" && (

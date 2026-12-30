@@ -9,6 +9,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
+import { PageHeader } from "@/components/PageHeader";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FilterFormContext } from "@/components/form/FilterFormContext";
 import { FormSection } from "@/components/form/FormSection";
@@ -199,7 +200,16 @@ export default function TimelineDetail({ forPerson, leading }: {
   return (
     <div className="space-y-3">
       {/* Trang danh sách đặt nút Tuỳ chọn vào trong ô chọn người; đứng riêng thì nút nằm bên phải. */}
-      {leading ? leading(optionsButton) : <div className="print-hide flex justify-end">{optionsButton}</div>}
+      {leading ? leading(optionsButton) : (
+        <div className="print-hide">
+          <PageHeader
+            icon={<IconCalendar />}
+            title={t`Dòng thời gian`}
+            description={personId ? subject : t`Câu chuyện dòng họ qua các thế hệ.`}
+            actions={optionsButton}
+          />
+        </div>
+      )}
 
       <FilterDrawer
         open={showOpts}

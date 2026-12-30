@@ -1,3 +1,4 @@
+import { dedupeContexts } from "@/lib/timeline/context";
 import { describe, expect, it } from "vitest";
 
 import { computeClanTimeline } from "@/lib/timeline/computeClanTimeline";
@@ -163,5 +164,17 @@ describe("gợi ý từ gia phả", () => {
     const m = buildMilestones(saved, ICONS);
     expect(m).toHaveLength(1);
     expect(m[0].title).toBe(c.title);
+  });
+});
+
+describe("dedupeContexts", () => {
+  it("chỉ giữ thẻ ở mốc đầu của mỗi bối cảnh, hiện lại khi bối cảnh đổi", () => {
+    const era = (title: string) => ({ title, bullets: ["x"] });
+    const out = dedupeContexts(
+      [{ c: era("A") }, { c: era("A") }, { c: null }, { c: era("A") }, { c: era("B") }, { c: era("A") }],
+      (i) => i.c,
+      () => ({ c: null }),
+    );
+    expect(out.map((i) => i.c?.title ?? null)).toEqual(["A", null, null, null, "B", "A"]);
   });
 });

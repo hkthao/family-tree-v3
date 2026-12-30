@@ -124,10 +124,11 @@ export function ProvinceMap({
               }
             }}
             style={{
-              fill: n > 0 ? "hsl(var(--primary))" : "hsl(var(--muted))",
-              fillOpacity: n > 0 ? strength : 0.5,
-              stroke: isSel ? "hsl(var(--accent))" : "hsl(var(--border))",
-              strokeWidth: isSel ? 2 : 0.6,
+              // Tỉnh trống dùng màu chữ phụ pha loãng để hình đất nước vẫn rõ trên nền tối.
+              fill: n > 0 ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+              fillOpacity: n > 0 ? strength : 0.18,
+              stroke: isSel ? "hsl(var(--accent))" : "hsl(var(--muted-foreground) / 0.45)",
+              strokeWidth: isSel ? 2.5 : 0.6,
               cursor: "pointer",
             }}
           >

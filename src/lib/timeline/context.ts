@@ -103,3 +103,20 @@ export function contextToColumns(
     context_body: bulletsToText(bullets).slice(0, MAX_CONTEXT_BODY),
   };
 }
+
+/** Thẻ giống hệt thẻ gần nhất đã hiện thì bỏ — mỗi bối cảnh chỉ vẽ ở mốc đầu tiên. Chỉ dùng khi VẼ, không đổi dữ liệu. */
+export function dedupeContexts<T>(
+  items: T[],
+  read: (item: T) => { title: string; bullets: string[] } | null,
+  clear: (item: T) => T,
+): T[] {
+  let last = "";
+  return items.map((item) => {
+    const ctx = read(item);
+    if (!ctx || (!ctx.title && ctx.bullets.length === 0)) return item;
+    const key = JSON.stringify([ctx.title, ctx.bullets]);
+    if (key === last) return clear(item);
+    last = key;
+    return item;
+  });
+}

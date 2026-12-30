@@ -10,6 +10,7 @@ import type { MilestoneContext } from "@/lib/timeline/context";
 import type { Milestone } from "@/lib/timeline/mergeTimeline";
 import { useAppPosterThemeId } from "@/lib/timeline/appPosterTheme";
 import { getPosterTheme, type PosterTheme } from "@/lib/timeline/themes";
+import { dedupeContexts } from "@/lib/timeline/context";
 
 import { t } from "@lingui/core/macro";
 
@@ -81,6 +82,10 @@ export function TimelinePoster({
 }) {
   const appThemeId = useAppPosterThemeId();
   const th = getPosterTheme(themeId || appThemeId);
+  // Chỉ dòng thời gian CẢ HỌ bỏ thẻ lặp; của một người (`bare` hoặc có `title` riêng) giữ thẻ ở mọi mốc.
+  const shown = bare || title
+    ? items
+    : dedupeContexts(items, (it) => it.c.context, (it) => ({ ...it, c: { ...it.c, context: null } }));
   // Tên dòng họ thường đã có chữ "Họ" ("Họ Hồ") → bỏ đi để tiêu đề không thành "Dòng họ Họ Hồ".
   const shortName = clanName.replace(/^\s*họ\s+/i, "").trim() || clanName;
   return (
@@ -113,9 +118,9 @@ export function TimelinePoster({
       )}
 
       {layout === "vertical" ? (
-        <Vertical items={items} onSelect={onSelect} iconFrames={iconFrames} />
+        <Vertical items={shown} onSelect={onSelect} iconFrames={iconFrames} />
       ) : (
-        <Horizontal items={items} onSelect={onSelect} iconFrames={iconFrames} />
+        <Horizontal items={shown} onSelect={onSelect} iconFrames={iconFrames} />
       )}
 
       {!bare && (
