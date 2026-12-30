@@ -50,15 +50,15 @@ const renderAt = (url: string) =>
   );
 
 describe("màn Xưng hô", () => {
-  it("chưa chọn đủ: hai ô chọn có đánh số, không đổ cả danh sách ra trang", async () => {
+  it("chưa chọn đủ: hai hàng chọn người, không đổ cả danh sách ra trang", async () => {
     renderAt("/");
     expect(
       await screen.findByRole("combobox", {
-        name: "Chọn người thứ nhất",
+        name: "Người thứ nhất",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("combobox", { name: "Chọn người thứ hai" }),
+      screen.getByRole("combobox", { name: "Người thứ hai" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(
@@ -71,7 +71,7 @@ describe("màn Xưng hô", () => {
     expect(
       await screen.findByRole("region", { name: "Kết quả" }),
     ).toHaveTextContent("con gái");
-    const first = screen.getByRole("combobox", { name: "Chọn người thứ nhất" });
+    const first = screen.getByRole("combobox", { name: "Người thứ nhất" });
     expect(first).toHaveTextContent("Trần Cha");
     expect(first).not.toHaveTextContent("Đời 3");
     fireEvent.click(first);

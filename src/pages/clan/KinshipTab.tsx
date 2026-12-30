@@ -2,17 +2,16 @@ import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
+import { FormSection } from "@/components/form/FormSection";
 import { IconSwap, IconUser, IconUsers, IconX, IconChevronDown } from "@/components/icons";
 import { KinshipPathCard } from "@/components/KinshipPathCard";
 import { LoadingState } from "@/components/LoadingState";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import type { KinshipKind } from "@/lib/kinship";
 import { extendedTerms, type ExtendedTerms } from "@/lib/kinshipExtended";
 import type { PathStep } from "@/lib/kinshipPath";
 import { regionalTerm, type KinshipRegion } from "@/lib/kinshipRegion";
-import { cn } from "@/lib/utils";
 import type { KinshipIndexPerson } from "@/lib/queries/kinship";
 
 export interface KinshipAnswer {
@@ -63,12 +62,12 @@ export function KinshipTab({
 
   return (
     <div className="space-y-3">
-      {people && <Card collapsible={false} className="overflow-visible border-0 bg-card shadow-none">
-        <CardContent className="space-y-2 p-3 sm:p-4">
-          <PersonField step={1} label={t`Chọn người thứ nhất`} person={personA} options={options} value={aId} onChange={(id) => onPick("a", id)} />
-          <PersonField step={2} label={t`Chọn người thứ hai`} person={personB} options={options} value={bId} onChange={(id) => onPick("b", id)} />
-        </CardContent>
-        <div className="flex justify-end gap-2 border-t px-3 py-2.5 sm:px-4">
+      {people && <div className="space-y-2">
+        <FormSection className="[&_.field-group]:border">
+          <PersonField label={t`Người thứ nhất`} options={options} value={aId} onChange={(id) => onPick("a", id)} />
+          <PersonField label={t`Người thứ hai`} options={options} value={bId} onChange={(id) => onPick("b", id)} />
+        </FormSection>
+        <div className="flex justify-end gap-2">
           <Button type="button" variant="outline" className="whitespace-nowrap px-3 sm:px-4" onClick={onClear} disabled={!aId && !bId}>
             <IconX className="h-4 w-4" />{t`Chọn lại`}
           </Button>
@@ -76,7 +75,7 @@ export function KinshipTab({
             <IconSwap className="h-4 w-4" />{t`Đổi chỗ`}
           </Button>
         </div>
-      </Card>}
+      </div>}
 
       {answer?.kind === "same" ? (
         <EmptyState title={t`Cùng một người`} description={t`Chọn một người khác để so.`} />
@@ -102,24 +101,14 @@ function personName(person: KinshipIndexPerson) {
   return person.full_name;
 }
 
-function PersonField({
-  step, label, person, options, value, onChange,
-}: {
-  step: 1 | 2;
+function PersonField({ label, options, value, onChange }: {
   label: string;
-  person: KinshipIndexPerson | null;
   options: { value: string; label: string; description: string }[];
   value: string;
   onChange: (id: string) => void;
 }) {
-  return <div className="flex min-w-0 items-center gap-2">
-    <span aria-hidden="true" className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-semibold", person ? "bg-primary text-primary-foreground" : "bg-soft text-primary")}>{step}</span>
-    <FilterableSelect aria-label={label} icon={<IconUser />} value={value} onChange={onChange} options={options}
-      emptyLabel={step === 1 ? t`Chọn người thứ nhất` : t`Chọn người thứ hai`}
-      displayDescription={false} filterLabel={t`Tìm theo tên`} filterPlaceholder={t`Tìm theo tên`} required
-      openClassName="border-primary"
-      className="h-11 min-w-0 flex-1 rounded-full border-input bg-card text-base font-normal" />
-  </div>;
+  return <FilterableSelect variant="row" label={label} aria-label={label} icon={<IconUser />} value={value} onChange={onChange} options={options}
+    emptyLabel={t`Chọn người`} displayDescription={false} filterLabel={t`Tìm theo tên`} filterPlaceholder={t`Tìm theo tên`} required />;
 }
 
 function EmptyState({ title, description }: { title: string; description: string }) {

@@ -260,11 +260,14 @@ export function FilterableSelect({
     autoComplete: "off",
   };
 
+  // Hàng form cần id trên nút để nhãn gắn đúng ô (đọc màn hình, bấm vào nhãn).
+  const triggerId = id ?? (variant === "row" ? `${listId}-trigger` : undefined);
+
   const control = (
     <div className="relative w-full min-w-0">
       <button
         ref={triggerRef}
-        id={id}
+        id={triggerId}
         type="button"
         disabled={disabled}
         role="combobox"
@@ -374,5 +377,5 @@ export function FilterableSelect({
         )}
     </div>
   );
-  return variant === "row" ? <FieldRow id={id ?? listId} label={label ?? ariaLabel} icon={icon} disabled={disabled}>{control}</FieldRow> : control;
+  return variant === "row" ? <FieldRow id={triggerId!} label={label ?? ariaLabel} icon={icon} disabled={disabled}>{control}</FieldRow> : control;
 }

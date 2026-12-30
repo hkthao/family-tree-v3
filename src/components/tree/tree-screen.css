@@ -41,6 +41,14 @@
   }
 }
 
+/* Có thanh điều hướng đáy: đo đỉnh khung (dòng trạng thái có thể xuống hàng) để đáy khung không chui dưới thanh.
+   --tabbar-h do thanh điều hướng tự khai báo (0 khi không có thanh). Trực hệ tự đặt chiều cao riêng. */
+@media (max-width: 1023px) {
+  .tree-screen .tree-stage-height:not(:where(.lineage-screen *)) {
+    height: max(360px, calc(100dvh - var(--stage-top, 282px) - var(--tabbar-h, 0px) - env(safe-area-inset-bottom, 0px) - 1rem));
+  }
+}
+
 @media print {
   .tree-screen {
     background-image: none;
