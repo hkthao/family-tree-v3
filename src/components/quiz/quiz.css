@@ -11,66 +11,6 @@
     radial-gradient(circle at 50% 2.5rem, transparent 4.2rem, rgb(226 185 87 / .1) 4.26rem, transparent 4.32rem);
 }
 
-/* Sân khấu sơn son của nhóm Đố vui; hoa văn vàng chỉ làm nền trang trí. */
-.qz {
-  --qz-gold: #e2b957;
-  background-color: #3b1011;
-  background-image:
-    radial-gradient(ellipse at 50% 8%, rgb(160 63 43 / .8), transparent 48rem),
-    radial-gradient(circle at 50% 7rem, transparent 3rem, rgb(226 185 87 / .2) 3.06rem, transparent 3.12rem),
-    radial-gradient(circle at 50% 7rem, transparent 4.1rem, rgb(226 185 87 / .13) 4.16rem, transparent 4.22rem),
-    radial-gradient(circle at 50% 7rem, transparent 5.2rem, rgb(226 185 87 / .1) 5.26rem, transparent 5.32rem);
-}
-.qz-wrap { max-width: 42rem; }
-.qz-hud { color: #fff8ec; }
-.qz-chip {
-  border-color: rgb(255 239 212 / .3);
-  background: rgb(58 20 20 / .78);
-  color: #fff8ec;
-}
-.qz-icon-button:hover, .qz-chip:hover { border-color: var(--qz-gold); }
-.qz-dot { background: rgb(255 239 212 / .32); }
-.qz-dot[data-s="now"] { background: var(--qz-gold); }
-.qz-card, .qz-opt, .qz-ring > span {
-  background: #f6eedc;
-  color: #3b2a1c;
-  border-color: #d4c5a4;
-}
-.qz-card {
-  border-top: 4px solid #a3342b;
-  font-family: "Noto Serif", Georgia, serif;
-  box-shadow: 0 5px 0 rgb(34 14 12 / .24), 0 12px 28px rgb(20 8 8 / .22);
-}
-.qz-opt {
-  min-height: 3.5rem;
-  box-shadow: 0 3px 0 rgb(34 14 12 / .2);
-}
-.qz-opt b { background: #eadcb9; color: #842925; }
-.qz-opt[data-s="right"] { border-color: #43805c; background: #edf3e7; }
-.qz-opt[data-s="wrong"] { border-color: #ae5652; background: #f8e0dc; }
-.qz-go {
-  background: #842925;
-  color: #fff8ec;
-  min-height: 3rem;
-  white-space: nowrap;
-}
-.qz-ring { background: conic-gradient(var(--qz-gold), #a3342b); }
-.qz-count { color: var(--qz-gold); text-shadow: 0 3px 18px rgb(0 0 0 / .38); }
-.qz-stars { color: var(--qz-gold); }
-.qz-gain { color: #f4c85a; }
-.qz-page .qz-setup, .qz-page .qz-result {
-  border-top-color: #a3342b;
-  background: #f6eedc;
-  color: #3b2a1c;
-}
-.qz-page .qz-setup button, .qz-page .qz-result button { white-space: nowrap; }
-.qz-page .qz-step > span { background: #f1e6d0; color: #842925; }
-.qz-page .qz-choice > input:checked + span {
-  border-color: #842925;
-  color: #842925;
-  background: rgb(132 41 37 / .08);
-}
-
 .qz-lobby {
   display: grid;
   gap: 1rem;
@@ -339,3 +279,47 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
   .qz *, .qz-page * { animation: none !important; transition: none !important; }
   .qz-confetti { display: none; }
 }
+
+/* Sân khấu sơn son của nhóm Đố vui (bản vẽ OKhungCk, lớp co-nen) — PHẢI đứng cuối tệp để thắng các luật chung ở trên.
+ * Nền sân khấu đỏ ở cả hai chế độ; thẻ và ô chọn theo màu nền của app nên chế độ tối thì tối. */
+.qz-page { --qz-gold: #f4c85a; --qz-son: var(--primary-text, hsl(var(--primary))); }
+.qz-page header, .qz-page header :is(h1, p, a, button, svg) { color: #fff6e4; }
+.qz-page .qz-setup, .qz-page .qz-result {
+  border-color: hsl(var(--border));
+  border-top: 3px solid var(--qz-gold);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 14px 30px rgb(0 0 0 / .35);
+}
+.qz-page .qz-setup button, .qz-page .qz-result button { white-space: nowrap; }
+.qz-page .qz-step > span { border-radius: .5rem; background: hsl(var(--primary)); color: #fff; }
+.qz-page .qz-choice > input:checked + span {
+  border-color: var(--qz-son);
+  color: var(--qz-son);
+  background: var(--soft);
+}
+
+.qz {
+  --qz-gold: #f4c85a;
+  color: #fff6e4;
+  background-color: #3b1011;
+  background-image:
+    radial-gradient(circle at 50% 7rem, transparent 3rem, rgb(244 200 90 / .2) 3.06rem, transparent 3.12rem),
+    radial-gradient(circle at 50% 7rem, transparent 4.1rem, rgb(244 200 90 / .13) 4.16rem, transparent 4.22rem),
+    radial-gradient(circle at 50% 7rem, transparent 5.2rem, rgb(244 200 90 / .1) 5.26rem, transparent 5.32rem),
+    radial-gradient(ellipse at 50% 8%, #a8423a, #6e2322 26rem, #3b1011 48rem);
+}
+.qz .qz-round > span { color: rgb(255 246 228 / .78); }
+.qz .qz-chip, .qz .qz-card, .qz .qz-opt { color: hsl(var(--foreground)); background-color: hsl(var(--card)); }
+.qz .qz-card { border: 2px solid var(--qz-gold); box-shadow: 0 5px 0 #c8962e, 0 14px 30px rgb(0 0 0 / .35); }
+.qz .qz-ring > span { color: hsl(var(--foreground)); }
+.qz .qz-opt { box-shadow: 0 4px 0 rgb(20 4 4 / .45); }
+.qz .qz-opt[data-s="right"] { border-color: #3f8a38; background-color: #e3f0da; color: #1f4d1b; }
+.qz .qz-opt[data-s="wrong"] { border-color: #ae5652; background-color: #f8e0dc; color: #8c302b; }
+.qz .qz-opt[data-s="dim"] { color: hsl(var(--muted-foreground)); }
+.qz .bg-muted { color: hsl(var(--foreground)); }
+.qz .qz-dot { background: rgb(255 246 228 / .28); }
+.qz .qz-dot[data-s="now"] { background: var(--qz-gold); }
+.qz .qz-dot[data-s="ok"] { background: #6fcf8f; }
+.qz .qz-dot[data-s="no"] { background: #ef8f86; }
+.qz .qz-count, .qz .qz-stars, .qz .qz-gain { color: var(--qz-gold); }
