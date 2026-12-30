@@ -7,7 +7,7 @@ import {
   CardDesignerShell,
   ScaledCard,
 } from "@/components/cards/CardDesignerShell";
-import { IconCopy, IconDownload, IconShare2 } from "@/components/icons";
+import { IconCamera, IconCopy, IconDownload, IconPencil, IconShare2, IconSparkles, IconUser, IconUsers } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -384,23 +384,23 @@ export default function TetCardEditor({
           {data && (
             <FormSection>
               {personOptions.length < 5 ? (
-                <SelectRow id="tet-from" label={t`Người gửi`} aria-label={t`Người gửi`} value={fromId} onChange={(e) => setFromId(e.target.value)}>
+                <SelectRow id="tet-from" icon={<IconUser />} label={t`Người gửi`} aria-label={t`Người gửi`} value={fromId} onChange={(e) => setFromId(e.target.value)}>
                   {personOptions.map((p) => <option key={p.value} value={p.value}>{p.description ? `${p.label} · ${p.description}` : p.label}</option>)}
                 </SelectRow>
               ) : (
                 <RichSelect
-                  variant="row" searchable="always" id="tet-from" label={t`Người gửi`} ariaLabel={t`Tìm người gửi`}
+                  variant="row" searchable="always" id="tet-from" icon={<IconUser />} label={t`Người gửi`} ariaLabel={t`Tìm người gửi`}
                   value={fromId} onChange={setFromId} options={personOptions} placeholder={t`Chọn người…`}
                   searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
                 />
               )}
               {personOptions.length < 5 ? (
-                <SelectRow id="tet-to" label={t`Người nhận`} aria-label={t`Người nhận`} value={toId} onChange={(e) => setToId(e.target.value)}>
+                <SelectRow id="tet-to" icon={<IconUsers />} label={t`Người nhận`} aria-label={t`Người nhận`} value={toId} onChange={(e) => setToId(e.target.value)}>
                   {personOptions.map((p) => <option key={p.value} value={p.value}>{p.description ? `${p.label} · ${p.description}` : p.label}</option>)}
                 </SelectRow>
               ) : (
                 <RichSelect
-                  variant="row" searchable="always" id="tet-to" label={t`Người nhận`} ariaLabel={t`Tìm người nhận`}
+                  variant="row" searchable="always" id="tet-to" icon={<IconUsers />} label={t`Người nhận`} ariaLabel={t`Tìm người nhận`}
                   value={toId} onChange={setToId} options={personOptions} placeholder={t`Chọn người…`}
                   searchPlaceholder={t`Gõ tên để lọc (không cần dấu)`}
                 />
@@ -440,6 +440,7 @@ export default function TetCardEditor({
           <FormSection>
             <SelectRow
               id="tet-tone"
+              icon={<IconSparkles />}
               label={t`Giọng văn`}
               value={tone}
               onChange={(e) => setTone(e.target.value as GreetingTone)}
@@ -451,6 +452,7 @@ export default function TetCardEditor({
             {options.length > 1 && options.length < 5 && (
               <SelectRow
                 id="tet-greeting-pick"
+                icon={<IconSparkles />}
                 label={t`Lời chúc gợi ý`}
                 required
                 value={String(Math.min(pick, options.length - 1))}
@@ -464,6 +466,7 @@ export default function TetCardEditor({
                 variant="row"
                 searchable
                 id="tet-greeting-pick"
+                icon={<IconSparkles />}
                 label={t`Lời chúc gợi ý`}
                 ariaLabel={t`Lời chúc gợi ý`}
                 value={String(Math.min(pick, options.length - 1))}
@@ -489,6 +492,7 @@ export default function TetCardEditor({
             </TextAreaField>
             <TextField
               id="tet-sign"
+              icon={<IconPencil />}
               label={t`Ký tên`}
               value={sig}
               maxLength={40}
@@ -504,6 +508,7 @@ export default function TetCardEditor({
           <FormSection>
             <SelectRow
               id="tet-format"
+              icon={<IconCamera />}
               label={t`Khổ thiệp`}
               value={format}
               onChange={(e) => setFormat(e.target.value as CardFormat)}

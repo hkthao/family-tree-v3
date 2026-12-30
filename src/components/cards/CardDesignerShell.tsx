@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { t } from "@lingui/core/macro";
 
 /** Bề rộng thiệp xem trước: cột trái lớn trên máy tính, thanh dính nhỏ trên điện thoại. */
-export const DESIGNER_PREVIEW_W = { desktop: 360, mobile: 84 } as const;
+export const DESIGNER_PREVIEW_W = { desktop: 300, mobile: 84 } as const;
 
 /** Khung vẽ thiệp thu nhỏ: nhận khổ gốc (w×h) và bề rộng hiển thị. */
 export function ScaledCard({
@@ -109,7 +109,7 @@ export function CardDesignerShell({
       {backTo && <Button asChild variant="ghost" size="icon-sm" aria-label={t`Quay lại danh sách`}><Link to={backTo}><IconArrowLeft className="h-5 w-5" /></Link></Button>}
       <h1 className="text-2xl font-bold">{title}</h1>
     </div>}
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-5">
       <div
         className={cn(
           desktop
@@ -153,7 +153,7 @@ export function CardDesignerShell({
                 <span className={cn("grid size-9 shrink-0 place-items-center rounded-full border-2 bg-background text-base font-semibold", i === step ? "border-primary bg-primary text-primary-foreground" : i < step ? "border-primary bg-primary/15 text-primary" : "border-current")}>
                   {i < step ? "✓" : i + 1}
                 </span>
-                <span className="block max-w-full truncate text-[11px] sm:text-xs">{label}</span>
+                <span className="line-clamp-2 max-w-full break-words text-[11px] sm:text-xs">{label}</span>
               </button>
             </li>
           ))}
@@ -168,6 +168,7 @@ export function CardDesignerShell({
               type="button"
               variant="outline"
               size="sm"
+              className="whitespace-nowrap"
               disabled={step === 0}
               onClick={() => onStep((n) => Math.max(0, n - 1))}
             >
@@ -178,6 +179,7 @@ export function CardDesignerShell({
               <Button
                 type="button"
                 size="sm"
+                className="whitespace-nowrap"
                 onClick={() => onStep((n) => Math.min(last, n + 1))}
               >
                 {t`Tiếp theo`}

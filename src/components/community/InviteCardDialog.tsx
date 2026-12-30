@@ -405,10 +405,10 @@ export function InviteCardBody({
                   />
                 </div>
               </div>
-              <div className="mt-1 max-w-[72px] truncate text-xs font-medium leading-tight">
+              <div className="mt-1 max-w-[72px] break-words text-xs font-medium leading-tight">
                 {VARIANT_LABEL[tp.variant]}
               </div>
-              <div className="max-w-[72px] truncate text-xs leading-tight text-muted-foreground">
+              <div className="max-w-[72px] break-words text-xs leading-tight text-muted-foreground">
                 {THEME_LABEL[tp.theme]}
               </div>
             </button>

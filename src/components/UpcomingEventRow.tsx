@@ -218,13 +218,16 @@ export function UpcomingEventRow({
         <span className={`block font-semibold leading-none tabular-nums ${emphasised ? "text-3xl text-primary" : "text-2xl"}`}>{day}</span>
         <span className="mt-0.5 block text-xs text-muted-foreground">Th {month}</span>
       </span>
-      <span className="min-w-0 flex-1">
+      {/* Điện thoại: "Còn N ngày" nằm dưới dòng phụ để chữ được trọn bề ngang. */}
+      <span className="flex min-w-0 flex-1 flex-col items-start sm:flex-row sm:items-center sm:gap-3">
+      <span className="min-w-0 self-stretch sm:flex-1 sm:self-center">
         <span className="line-clamp-2 block text-[17px] font-medium leading-snug">{event.title}</span>
-        <span className="block truncate text-sm text-muted-foreground">
+        <span className="block break-words text-sm text-muted-foreground">
           {[event.subtitle || kindLabel(event.kind), canChi && formatCanChiShort(canChi)].filter(Boolean).join(" · ")}
         </span>
       </span>
       {!emphasised && <span className={`shrink-0 whitespace-nowrap text-sm ${countdownClass(event.daysUntil)}`}>{countdown}</span>}
+      </span>
       {(pressable || onOpenDetail) && <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />}
     </>,
     `flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left ${pressable || onOpenDetail ? "hover:bg-soft" : ""}`,

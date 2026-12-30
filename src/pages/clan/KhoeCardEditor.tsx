@@ -10,6 +10,7 @@ import {
 } from "@/components/cards/CardDesignerShell";
 import { KhoeOgImage } from "@/components/cards/KhoeOgImage";
 import {
+  IconAward,
   IconCamera,
   IconCopy,
   IconDownload,
@@ -393,6 +394,7 @@ export default function KhoeCardEditor({
                 variant="row"
                 searchable
                 id="card-genre"
+                icon={<IconAward />}
                 label={t`Bạn muốn khoe điều gì?`}
                 value={genre}
                 onChange={(value) => setGenre(value as CardGenre)}
@@ -418,7 +420,7 @@ export default function KhoeCardEditor({
             <div
               role="listbox"
               aria-label={t`Chọn mẫu`}
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap items-start gap-2"
             >
               {templatesByGenre(genre).map((tp) => {
                 const sc = THUMB_W / dim.w;
@@ -454,7 +456,7 @@ export default function KhoeCardEditor({
                         {tp.render({ data, format })}
                       </div>
                     </div>
-                    <div className="mt-1 max-w-[72px] truncate text-xs font-medium leading-tight">
+                    <div className="mt-1 max-w-[72px] break-words text-xs font-medium leading-tight">
                       {tp.name}
                     </div>
                   </button>
