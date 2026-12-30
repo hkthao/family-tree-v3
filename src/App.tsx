@@ -166,8 +166,9 @@ export default function App() {
       <DocumentTitle />
       <AnalyticsTracker />
       <ToastProvider>
-        <PhoneLoginHost />
         <ConfirmDialogProvider>
+          {/* Ngăn kéo cần hộp xác nhận (useConfirm) nên phải nằm trong provider. */}
+          <PhoneLoginHost />
           <AccountDialogHost />
           <CriticalBanner />
           <PlatformSide>

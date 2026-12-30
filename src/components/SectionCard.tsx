@@ -178,8 +178,10 @@ export function SectionCard({
           aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
           aria-expanded={open}
           aria-describedby={!open ? descriptionId : undefined}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-soft"
+          className="group inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"
         >
+          {/* Vùng bấm 44px, vòng sáng khi rê chuột chỉ 32px. */}
+          <span className="grid size-8 place-items-center rounded-full group-hover:bg-soft">
           {toggleStyle === "window" ? (
             <span aria-hidden="true">{open ? "–" : "□"}</span>
           ) : open ? (
@@ -187,6 +189,7 @@ export function SectionCard({
           ) : (
             <IconChevronDown className="size-[22px]" />
           )}
+          </span>
         </button>
         )}
       </header>

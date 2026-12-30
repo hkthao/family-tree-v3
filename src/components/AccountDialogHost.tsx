@@ -33,7 +33,7 @@ export function AccountDialogHost() {
         {which === "password" ? (
           <PasswordForm onCancel={close} />
         ) : (
-          <div data-account-page className="space-y-3 pb-4">
+          <div data-account-page className="space-y-3">
             <AccountContent />
           </div>
         )}

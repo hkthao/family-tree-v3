@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import { IconDownload } from "@/components/icons";
+import { IconCopy, IconDownload } from "@/components/icons";
+import { useToast } from "@/components/Toast";
 import { PopupActions } from "@/components/PopupFrame";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,23 @@ interface Props {
    * while the returned promise is in flight.
    */
   onDownloadPdf?: () => Promise<void>;
+}
+
+function CopyLinkButton({ url }: { url: string }) {
+  const toast = useToast();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success(t`Đã sao chép link`, { description: t`Link vào thẳng tài khoản của bạn, chỉ gửi cho chính mình.` });
+    } catch {
+      toast.error(t`Không sao chép được`);
+    }
+  };
+  return (
+    <Button type="button" variant="outline" onClick={copy}>
+      <IconCopy className="mr-1.5 h-4 w-4" />{t`Sao chép link`}
+    </Button>
+  );
 }
 
 /**
@@ -105,11 +123,14 @@ export function QrCodeModal({
       onClose={onClose}
       guard={false}
       layout={center ? "center" : personal ? "compact" : undefined}
+      className={center ? "lg:w-[26rem]" : undefined}
     >
       <div className={cn("flex flex-1 flex-col", personal ? "pb-4" : "space-y-3")}>
         <div className={cn(
           "flex items-center justify-center bg-white",
           personal ? "min-h-[min(292px,calc(100vw-48px))] rounded-2xl p-3.5" : "min-h-[344px] rounded-md p-3",
+          // Hộp giữa màn hình: khung trắng ôm sát mã, không trải hết bề ngang.
+          center && "mx-auto w-fit min-w-[min(344px,100%)] rounded-2xl",
         )}>
           {loading || !url ? (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
@@ -124,13 +145,14 @@ export function QrCodeModal({
               ref={canvasRef}
               width={qrSize}
               height={qrSize}
-              className={personal ? "h-auto max-w-full" : undefined}
+              className={personal || center ? "!h-auto max-w-full" : undefined}
               aria-label={t`Mã QR`}
             />
           )}
         </div>
 
-        {url && !loading && (
+        {/* Đăng nhập bằng QR: đường link chính là chìa khoá vào tài khoản nên không hiện thành chữ. */}
+        {url && !loading && !center && (
           <p
             className={cn(
               "break-all text-center font-mono text-muted-foreground",
@@ -164,6 +186,7 @@ export function QrCodeModal({
                 {pdfBusy ? t`Đang tạo PDF…` : t`Tải PDF danh thiếp`}
               </Button>
             )}
+            {center && url && !loading && <CopyLinkButton url={url} />}
             <Button asChild>
               <a href={dataUrl} download="qr-gia-pha.png">
                 <IconDownload className={personal ? "size-5" : "mr-1.5 h-4 w-4"} />

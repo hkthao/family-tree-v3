@@ -146,7 +146,8 @@
 }
 
 @media (min-width: 1024px) {
-  [data-account-page] {
+  /* Chỉ trang riêng: trong hộp giữa màn hình thì thanh nút phải sát đáy. */
+  main[data-account-page] {
     padding-bottom: 2rem;
   }
 }

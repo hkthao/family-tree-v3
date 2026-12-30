@@ -15,26 +15,17 @@ import {
   IconLock,
   IconLogOut,
   IconMail,
-  IconShield,
   IconTrash,
   IconUser,
   IconX,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
-import { FoldCard } from "@/components/FoldCard";
 import { SidePanel } from "@/components/SidePanel";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { clearAllCache } from "@/lib/queryClient";
@@ -101,86 +92,56 @@ export function AccountContent() {
 
   return (
     <>
-        {profile?.is_platform_admin && (
-          <Card className="border-accent/40">
-            <CardHeader>
-              <CardTitle className="text-accent">{t`Quản trị nền tảng`}</CardTitle>
-              <CardDescription>
-                <Trans>
-                  <Trans>
-                    <Trans>
-                      Bạn có quyền platform admin: chỉnh giới hạn user/clan,
-                      khoá tài khoản, gán quyền.
-                    </Trans>
-                  </Trans>
-                </Trans>
-              </CardDescription>
-            </CardHeader>
-            <CardFooter>
-              <Button asChild variant="outline" className="w-full sm:w-auto">
-                <Link to="/admin">
-                  <IconShield className="h-4 w-4 mr-1.5" />
-                  {t`Mở trang quản trị`}
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
-        )}
-
-        <FoldCard title={t`Hồ sơ`} bodyClassName="account-fold-body p-2">
-          <div className="account-menu-list">
-            <AccountMenuRow icon={<IconUser />} title={t`Tên hiển thị`} detail={profile?.display_name || t`Chưa đặt tên`} onClick={() => setPanel("name")} />
-            <AccountMenuRow icon={<IconMail />} title={t`Email`} detail={user?.email ?? "—"} onClick={() => setPanel("email")} />
-          </div>
-        </FoldCard>
-
-        <FoldCard title={t`Thông báo`} bodyClassName="account-fold-body p-2">
-          <WeeklyDigestCard
-            userId={userId}
-            enabled={profile?.notify_weekly_digest ?? true}
-            queryClient={queryClient}
-          />
-          <MonthlyLunarCard
-            userId={userId}
-            enabled={profile?.notify_monthly_lunar ?? false}
-            queryClient={queryClient}
-          />
-          <PushNotifyCard
-            userId={userId}
-            enabled={profile?.notify_via_push ?? false}
-            queryClient={queryClient}
-          />
-        </FoldCard>
-
-        <FoldCard title={t`Dòng họ đang theo dõi`} bodyClassName="account-fold-body p-2">
-          <FollowedClansCard userId={userId} />
-        </FoldCard>
-
-        <FoldCard title={t`Tuỳ chọn`} bodyClassName="account-fold-body p-2">
-          <div className="account-option-list">
-            <FormSection footer={t`Ngôn ngữ của giao diện. Phần chưa có bản dịch sẽ hiện bằng tiếng Việt.`}>
-              <LanguageSelect />
-            </FormSection>
-            <div>
-              <ThemeToggle />
-              <p className="field-section-caption px-4 pt-1.5 text-[15px] text-muted-foreground">{t`Chế độ màu cho riêng tài khoản này trên thiết bị hiện tại.`}</p>
-            </div>
-            <SeasonToggle />
-          </div>
-        </FoldCard>
-
-        <FoldCard title={t`Bảo mật tài khoản`} bodyClassName="account-fold-body p-2">
+      <AccountGroup title={t`Hồ sơ`}>
         <div className="account-menu-list">
-          <AccountMenuRow icon={<IconLogOut />} title={t`Đăng xuất`} detail={t`Xoá cache cục bộ trên máy này`} onClick={signOutAndClearCache} testId="account-logout-button" />
-          <AccountMenuRow icon={<IconTrash />} title={t`Xoá tài khoản`} detail={t`Không thể hoàn tác`} destructive onClick={() => setPanel("delete")} />
+          <AccountMenuRow icon={<IconUser />} title={t`Tên hiển thị`} detail={profile?.display_name || t`Chưa đặt tên`} onClick={() => setPanel("name")} />
+          <AccountMenuRow icon={<IconMail />} title={t`Email`} detail={user?.email ?? "—"} onClick={() => setPanel("email")} />
         </div>
-        </FoldCard>
+      </AccountGroup>
+
+      <AccountGroup title={t`Thông báo`}>
+        <div className="account-menu-list">
+          <WeeklyDigestCard userId={userId} enabled={profile?.notify_weekly_digest ?? true} queryClient={queryClient} />
+          <MonthlyLunarCard userId={userId} enabled={profile?.notify_monthly_lunar ?? false} queryClient={queryClient} />
+          <PushNotifyCard userId={userId} enabled={profile?.notify_via_push ?? false} queryClient={queryClient} />
+        </div>
+      </AccountGroup>
+
+      <FollowedClansCard userId={userId} />
+
+      <AccountGroup title={t`Ngôn ngữ và giao diện`}>
+        <div className="account-option-list">
+          <FormSection>
+            <LanguageSelect />
+            <SeasonToggle />
+          </FormSection>
+          <ThemeToggle />
+        </div>
+      </AccountGroup>
+
+      <FormActions>
+        <Button type="button" variant="outline" className="text-destructive hover:text-destructive" onClick={() => setPanel("delete")}>
+          <IconTrash className="h-4 w-4 mr-1.5" />{t`Xoá tài khoản`}
+        </Button>
+        <Button type="button" data-testid="account-logout-button" onClick={signOutAndClearCache}>
+          <IconLogOut className="h-4 w-4 mr-1.5" />{t`Đăng xuất`}
+        </Button>
+      </FormActions>
       <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm" layout="center">
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
         {panel === "delete" && <DeleteAccountCard onCancel={() => setPanel(null)} userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
       </SidePanel>
     </>
+  );
+}
+
+function AccountGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h2 className="field-section-caption px-4 pb-1.5 font-sans text-sm font-semibold text-muted-foreground">{title}</h2>
+      {children}
+    </section>
   );
 }
 
@@ -204,7 +165,7 @@ const SCOPE_LABEL: Record<SubScope, string> = lazyMessages({
 function FollowedClansCard({ userId }: { userId: string }) {
   const qc = useQueryClient();
   const toast = useToast();
-  const { data: clans, isLoading } = useQuery({
+  const { data: clans } = useQuery({
     queryKey: ["followed-clans", userId],
     queryFn: () => listMyFollowedClans(userId),
     enabled: !!userId,
@@ -220,23 +181,11 @@ function FollowedClansCard({ userId }: { userId: string }) {
       toast.error(t`Không huỷ được`, { description: (e as Error).message }),
   });
 
+  if (!clans || clans.length === 0) return null;
   return (
-    <div className="account-follow-list">
-      <div className="account-follow-content">
-        {isLoading ? (
-          <p className="text-sm text-muted-foreground">{t`Đang tải…`}</p>
-        ) : !clans || clans.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            <Trans>
-              <Trans>
-                <Trans>
-                  Bạn chưa theo dõi dòng họ nào. Vào trang Sự kiện của một dòng
-                  họ và bật “Theo dõi sự kiện”.
-                </Trans>
-              </Trans>
-            </Trans>
-          </p>
-        ) : (
+    <AccountGroup title={t`Dòng họ đang theo dõi`}>
+      <div className="account-menu-list account-follow-list">
+        <div className="account-follow-content">
           <ul className="divide-y rounded-md border">
             {clans.map((c) => (
               <li
@@ -268,9 +217,9 @@ function FollowedClansCard({ userId }: { userId: string }) {
               </li>
             ))}
           </ul>
-        )}
+        </div>
       </div>
-    </div>
+    </AccountGroup>
   );
 }
 

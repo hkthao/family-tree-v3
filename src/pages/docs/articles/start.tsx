@@ -177,10 +177,10 @@ export function Login() {
 
       <H2>Đổi mật khẩu, đăng xuất</H2>
       <P>
-        Đặt mật khẩu (tuỳ chọn) ở <Code>Tài khoản</Code> → card{" "}
-        <Strong>Mật khẩu</Strong>. Có mật khẩu thì lần sau vào nhanh hơn —
-        không cần chờ email. Đăng xuất ở cùng trang, card{" "}
-        <Strong>Đăng xuất</Strong> — sẽ xoá cache cục bộ luôn, an toàn khi
+        Đặt mật khẩu (tuỳ chọn): bấm nút <Strong>⋮</Strong> cạnh tên ở cuối
+        menu trái → <Strong>Đổi mật khẩu</Strong>. Có mật khẩu thì lần sau vào
+        nhanh hơn — không cần chờ email. <Strong>Đăng xuất</Strong> cũng ở nút
+        đó, hoặc cuối hộp Tài khoản; app xoá dữ liệu lưu tạm luôn, an toàn khi
         dùng chung máy.
       </P>
     </>

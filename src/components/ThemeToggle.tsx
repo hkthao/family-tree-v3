@@ -5,24 +5,11 @@ import { getTheme, setTheme, subscribeTheme, type Theme } from "@/lib/theme";
 
 import { t, msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
-const OPTIONS: { value: Theme; label: string; description: string }[] =
-  lazyMessages([
-    {
-      value: "system",
-      label: msg`Hệ thống`,
-      description: msg`Theo cài đặt thiết bị / trình duyệt.`,
-    },
-    {
-      value: "light",
-      label: msg`Sáng`,
-      description: msg`Nền giấy ấm, mực đậm.`,
-    },
-    {
-      value: "dark",
-      label: msg`Tối`,
-      description: msg`Nền mực, tiết kiệm mắt trong điều kiện thiếu sáng.`,
-    },
-  ]) as unknown as { value: Theme; label: string; description: string }[];
+const OPTIONS: { value: Theme; label: string }[] = lazyMessages([
+  { value: "system", label: msg`Theo máy` },
+  { value: "light", label: msg`Sáng` },
+  { value: "dark", label: msg`Tối` },
+]) as unknown as { value: Theme; label: string }[];
 
 /**
  * Radio group for the colour theme: hệ thống / sáng / tối. Used in
@@ -36,7 +23,7 @@ export function ThemeToggle() {
 
   return (
     <fieldset>
-      <legend className="field-section-caption px-4 pb-1.5 text-sm font-semibold text-muted-foreground">{t`Giao diện`}</legend>
+      <legend className="sr-only">{t`Giao diện`}</legend>
       <div className="field-group field-group--app">
         {OPTIONS.map((opt) => (
           <ChoiceRow
@@ -46,7 +33,6 @@ export function ThemeToggle() {
             checked={theme === opt.value}
             onChange={() => setTheme(opt.value)}
             label={opt.label}
-            note={opt.description}
           />
         ))}
       </div>
