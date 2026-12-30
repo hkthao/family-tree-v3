@@ -323,6 +323,7 @@
 .field-row :is(input, textarea, select) { color: hsl(var(--foreground)); }
 .field-row :is(input, textarea)::placeholder { color: hsl(var(--muted-foreground)); opacity: .7; }
 .field-row .field-row-note:not(.text-right), .clan-field-note:not(.text-right) { font-style: italic; }
+.field-notes-upright .field-row .field-row-note:not(.text-right) { font-style: normal; }
 /* Đang nhập: nhãn tô đậm màu chủ đạo. Đậm bằng nét viền để chữ không rộng ra, khỏi xô hàng. */
 .field-row:focus-within .field-row-label.field-row-label.field-row-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }
 

@@ -336,7 +336,7 @@ export function PersonFormFields({
                   : undefined
               }
             />
-            <FormSection>
+            <FormSection className="field-notes-upright">
               <TextField
                 id="lifespan_years"
                 label={t`Tuổi thọ`}
@@ -403,7 +403,7 @@ export function PersonFormFields({
         collapsible
         defaultOpen={detailsOpen}
       >
-        <FormSection>
+        <FormSection className="field-notes-upright">
           <TextField
             label={t`Tên tự`}
             icon={<IconPencil />}
@@ -411,7 +411,8 @@ export function PersonFormFields({
             maxLength={100}
             value={v.courtesyName}
             onChange={(e) => onChange({ courtesyName: e.target.value })}
-            placeholder={t`Tên đặt khi trưởng thành, dùng nơi trang trọng`}
+            placeholder={t`Nhập tên tự`}
+            note={t`Tên đặt khi trưởng thành, dùng nơi trang trọng.`}
           />
           <TextField
             label={t`Tên húy / biệt hiệu`}
@@ -420,7 +421,8 @@ export function PersonFormFields({
             maxLength={100}
             value={v.nickname}
             onChange={(e) => onChange({ nickname: e.target.value })}
-            placeholder={t`Tên khai sinh, kiêng gọi sau khi mất`}
+            placeholder={t`Nhập tên húy`}
+            note={t`Tên khai sinh, kiêng gọi sau khi mất.`}
           />
           <TextField
             label={t`Tên thụy`}
@@ -429,7 +431,8 @@ export function PersonFormFields({
             maxLength={100}
             value={v.posthumousName}
             onChange={(e) => onChange({ posthumousName: e.target.value })}
-            placeholder={t`Tên đặt khi mất, dùng trong văn cúng`}
+            placeholder={t`Nhập tên thụy`}
+            note={t`Tên đặt khi mất, dùng trong văn cúng.`}
           />
           <TextField
             label={t`Học vị, đỗ đạt`}
@@ -447,7 +450,8 @@ export function PersonFormFields({
             maxLength={300}
             value={v.occupation}
             onChange={(e) => onChange({ occupation: e.target.value })}
-            placeholder={t`Vd: Thầy giáo, Lý trưởng, Truy phong Tòng ngũ phẩm`}
+            placeholder={t`Vd: Thầy giáo`}
+            note={t`Cũng ghi được chức sắc như Lý trưởng, Truy phong Tòng ngũ phẩm.`}
           />
           <TextField
             label={t`Nơi sinh`}
@@ -456,7 +460,7 @@ export function PersonFormFields({
             maxLength={200}
             value={v.birthPlace}
             onChange={(e) => onChange({ birthPlace: e.target.value })}
-            placeholder={t`Vd: xã Mỹ Thọ, huyện Bình Lục, tỉnh Hà Nam`}
+            placeholder={t`Vd: xã Mỹ Thọ, Hà Nam`}
           />
         </FormSection>
 

@@ -79,10 +79,7 @@ export function PersonListRow({
             {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
             {hasActions && <PersonDates person={person} className="w-[156px] whitespace-nowrap text-right" />}
           </div>
-          <div className="mt-1 flex flex-col items-start gap-0.5 lg:hidden">
-            {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
-            {hasActions && <PersonDates person={person} />}
-          </div>
+          {showPending && community?.pending ? <div className="mt-1 lg:hidden"><Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip></div> : null}
         </div>
       </PanelLink>
     </div>
@@ -110,7 +107,7 @@ export function PersonGridCard({ person, clanId, clanName, genOffset, canCreateQ
       {spouse && <p className="text-sm text-muted-foreground">{person.gender === "M" ? t`Vợ:` : t`Chồng:`} {spouse}{(relatives?.spousesOf.get(person.id)?.length ?? 0) > 1 && ` +${(relatives?.spousesOf.get(person.id)?.length ?? 0) - 1}`}</p>}
       {(father || mother) && <p className="text-sm text-muted-foreground">{father && <span className="block">{t`Cha:`} {father}</span>}{mother && <span className="block">{t`Mẹ:`} {mother}</span>}</p>}
       {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}
-      {(canCopy || canRelate || onInvite || onDelete) && <PersonDates person={person} className="mt-auto pt-2 text-center" />}
+      {(canCopy || canRelate || onInvite || onDelete) && <PersonDates person={person} className="mt-auto pt-2 text-center max-lg:hidden" />}
     </PanelLink>
     {(canCopy || canRelate || onInvite || onDelete) && <PersonActionsMenu person={person} clanId={clanId} clanName={clanName} genOffset={genOffset} canCreateQr={canCreateQr} canEdit={!!onDelete} showKhoe={!!canRelate} canCopy={!!canCopy} community={community} onDelete={onDelete} onBranch={onBranch} onInvite={onInvite} />}
   </li>;
