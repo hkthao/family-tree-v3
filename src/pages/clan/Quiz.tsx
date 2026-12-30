@@ -10,6 +10,7 @@ import {
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
 import { QuizBoard, useQuizScores } from "@/components/quiz/QuizBoard";
+import { QUIZ_THEMES, readQuizTheme, saveQuizTheme } from "@/components/quiz/quizTheme";
 import { quizTitle } from "@/components/quiz/quizTitle";
 import { domainLabel } from "@/components/quiz/domainLabel";
 import { QuizCelebration, QuizGame } from "@/components/quiz/QuizGame";
@@ -45,6 +46,7 @@ export default function Quiz() {
     return stored === "trung" || stored === "nam" ? stored : "bac";
   });
   const [domain, setDomain] = useState<QuizDomain>();
+  const [theme, setTheme] = useState(readQuizTheme);
   const [mode, setMode] = useState<"weekly" | "practice">("weekly");
   const [run, setRun] = useState<Run | null>(null);
   const [done, setDone] = useState<(QuizResult & { practice: boolean }) | null>(null);
@@ -161,6 +163,21 @@ export default function Quiz() {
                           : t`${weekly.length} câu có đếm giờ. Trả lời nhanh được thêm điểm. Chỉ lượt đầu trong tuần được tính.`}
                   </p>
                 )}
+              </fieldset>
+
+              <fieldset className="min-w-0">
+                <legend className="qz-step"><span aria-hidden="true">4</span>{t`Nền khi chơi`}</legend>
+                <div className="grid grid-cols-3 gap-2">
+                  {QUIZ_THEMES.map((value) => (
+                    <Choice key={value} name="quiz-theme" checked={theme === value} onSelect={() => {
+                      setTheme(value);
+                      saveQuizTheme(value);
+                    }}>
+                      <span className="qz-swatch" data-theme={value} aria-hidden="true" />
+                      {{ dem: t`Xanh đêm`, tim: t`Tím than`, ngoc: t`Xanh ngọc` }[value]}
+                    </Choice>
+                  ))}
+                </div>
               </fieldset>
             </CardContent>
             <CardFooter className="flex-wrap justify-end gap-2">

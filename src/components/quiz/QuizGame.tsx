@@ -13,6 +13,7 @@ import { isMuted, play, setMuted } from "@/components/quiz/sfx";
 import type { QuizQuestion } from "@/lib/quiz/generate";
 import { scoreFor, weekKey, type QuizResult } from "@/lib/quiz/progress";
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { readQuizTheme } from "@/components/quiz/quizTheme";
 
 import "./quiz.css";
 
@@ -52,7 +53,7 @@ export function QuizOverlay({ children, onClose }: { children: ReactNode; onClos
   }
 
   return createPortal(
-    <div ref={dialog} tabIndex={-1} className="qz" role="dialog" aria-modal="true"
+    <div ref={dialog} tabIndex={-1} className="qz" data-theme={readQuizTheme()} role="dialog" aria-modal="true"
       aria-label={t`Đố vui dòng họ`} onKeyDown={keepFocus}>
       <div className="qz-wrap">{children}</div>
     </div>,

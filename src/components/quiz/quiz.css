@@ -276,13 +276,16 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
 /* Sân khấu khi đang chơi — PHẢI đứng cuối tệp để thắng các luật chung ở trên; thẻ và đáp án theo màu nền của app. */
 .qz {
   --qz-gold: #f4c85a;
+  --qz-bg-1: #35569a;
+  --qz-bg-2: #1b2c5c;
+  --qz-bg-3: #0b1230;
   color: #fff6e4;
-  background-color: #3b1011;
+  background-color: var(--qz-bg-3);
   background-image:
     radial-gradient(circle at 50% 7rem, transparent 3rem, rgb(244 200 90 / .2) 3.06rem, transparent 3.12rem),
     radial-gradient(circle at 50% 7rem, transparent 4.1rem, rgb(244 200 90 / .13) 4.16rem, transparent 4.22rem),
     radial-gradient(circle at 50% 7rem, transparent 5.2rem, rgb(244 200 90 / .1) 5.26rem, transparent 5.32rem),
-    radial-gradient(ellipse at 50% 8%, #a8423a, #6e2322 26rem, #3b1011 48rem);
+    radial-gradient(ellipse at 50% 8%, var(--qz-bg-1), var(--qz-bg-2) 26rem, var(--qz-bg-3) 48rem);
 }
 .qz .qz-round > span { color: rgb(255 246 228 / .78); }
 .qz .qz-chip, .qz .qz-card, .qz .qz-opt { color: hsl(var(--foreground)); background-color: hsl(var(--card)); }
@@ -298,3 +301,12 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
 .qz .qz-dot[data-s="ok"] { background: #6fcf8f; }
 .qz .qz-dot[data-s="no"] { background: #ef8f86; }
 .qz .qz-count, .qz .qz-stars, .qz .qz-gain { color: var(--qz-gold); }
+.qz .qz-result { color: hsl(var(--foreground)); }
+.qz[data-theme="tim"] { --qz-bg-1: #7446ad; --qz-bg-2: #3f2370; --qz-bg-3: #170d38; }
+.qz[data-theme="ngoc"] { --qz-bg-1: #20807a; --qz-bg-2: #115250; --qz-bg-3: #062627; }
+
+/* Ô mẫu màu ở màn chọn — cùng màu với ba nền trên. */
+.qz-swatch { width: 1rem; height: 1rem; flex: none; border-radius: 9999px; border: 1px solid rgb(255 255 255 / .5); }
+.qz-swatch[data-theme="dem"] { background: linear-gradient(160deg, #35569a, #0b1230); }
+.qz-swatch[data-theme="tim"] { background: linear-gradient(160deg, #7446ad, #170d38); }
+.qz-swatch[data-theme="ngoc"] { background: linear-gradient(160deg, #20807a, #062627); }
