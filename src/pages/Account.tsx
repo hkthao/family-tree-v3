@@ -62,19 +62,8 @@ import { msg } from "@lingui/core/macro";
 import { lazyMessages } from "@/lib/i18n/lazy";
 import { FormActions } from "@/components/ui/form-actions";
 export default function Account() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
-  // Link cũ trỏ vào một mục của trang này: mật khẩu nay là trang riêng, đăng nhập điện thoại là ngăn kéo.
+  // Link cũ trỏ vào một mục của trang này: mật khẩu nay là trang riêng, đăng nhập điện thoại là hộp riêng.
   const { hash } = useLocation();
-
-  const { data: profile } = useQuery({
-    queryKey: queryKeys.myProfile(userId),
-    queryFn: () => getMyProfile(userId),
-    enabled: !!userId,
-  });
-  const [panel, setPanel] = useState<"name" | "email" | "delete" | null>(null);
 
   useEffect(() => {
     if (hash === "#dang-nhap-dien-thoai") phoneLogin.set(true);
@@ -91,7 +80,27 @@ export default function Account() {
           title={t`Tài khoản`}
           description={t`Hồ sơ, thông báo, ngôn ngữ và giao diện.`}
         />
+        <AccountContent />
+      </main>
+    </div>
+  );
+}
 
+/** Các thẻ của Tài khoản, dùng cho cả trang `/account` và hộp giữa màn hình. */
+export function AccountContent() {
+  const { user } = useAuth();
+  const userId = user?.id ?? "";
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { data: profile } = useQuery({
+    queryKey: queryKeys.myProfile(userId),
+    queryFn: () => getMyProfile(userId),
+    enabled: !!userId,
+  });
+  const [panel, setPanel] = useState<"name" | "email" | "delete" | null>(null);
+
+  return (
+    <>
         {profile?.is_platform_admin && (
           <Card className="border-accent/40">
             <CardHeader>
@@ -166,13 +175,12 @@ export default function Account() {
           <AccountMenuRow icon={<IconTrash />} title={t`Xoá tài khoản`} detail={t`Không thể hoàn tác`} destructive onClick={() => setPanel("delete")} />
         </div>
         </FoldCard>
-      </main>
-      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm">
+      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm" layout="center">
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
         {panel === "delete" && <DeleteAccountCard onCancel={() => setPanel(null)} userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
       </SidePanel>
-    </div>
+    </>
   );
 }
 

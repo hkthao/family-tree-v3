@@ -23,7 +23,7 @@ export default function AccountPassword() {
   );
 }
 
-function PasswordForm({ onCancel }: { onCancel: () => void }) {
+export function PasswordForm({ onCancel }: { onCancel: () => void }) {
   const toast = useToast();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

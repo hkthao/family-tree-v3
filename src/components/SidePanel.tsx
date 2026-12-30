@@ -37,7 +37,8 @@ export interface SidePanelProps {
   /** Mặc định true: hỏi trước khi bỏ dữ liệu đã gõ. Tắt cho nội dung không phải form (chat). */
   guard?: boolean;
   trapFocus?: boolean;
-  layout?: "default" | "compact";
+  /** "center": hộp giữa màn hình, cao vừa nội dung. */
+  layout?: "default" | "compact" | "center";
   className?: string;
   /** Tương thích với nơi gọi cũ: mọi ngăn kéo đều trượt từ dưới trên điện thoại. */
   mobileBottom?: boolean;
@@ -214,6 +215,7 @@ export function SidePanel({
   const content = typeof children === "function" ? children(requestClose) : children;
 
   const compact = layout === "compact";
+  const center = layout === "center";
   const panel = (
       <aside
         ref={panelRef}
@@ -268,10 +270,12 @@ export function SidePanel({
           // Một cỡ cho mọi ngăn kéo; chỉ "xl" (khung thao tác rộng) và lời nhắc "compact" khác.
           size === "xl" ? "lg:w-[70vw]" : DRAWER_WIDTH,
           compact && "lg:w-[420px] dark:border dark:border-[#60534D]",
+          center && "lg:h-auto lg:w-[36rem]",
+          center && (closing ? "max-lg:slide-out-to-bottom-0 lg:slide-out-to-right-0 animate-out fade-out zoom-out-95" : "max-lg:slide-in-from-bottom-0 lg:slide-in-from-right-0 fade-in zoom-in-95"),
           className,
         )}
       >
-        {!compact && !desktopCloseOnly && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
+        {!compact && !center && !desktopCloseOnly && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
         <SheetHeader
           titleId={`${id}-title`}
           title={title}
@@ -290,6 +294,7 @@ export function SidePanel({
               : cn(
                   "side-panel-body min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
                   compact && "mt-0 pt-1",
+                  center && "lg:flex-auto",
                 )
           }
           onInput={() => {
@@ -333,6 +338,7 @@ export function SidePanel({
         "print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-4 pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] lg:px-0 lg:pr-[14px] lg:pt-[max(8px,env(safe-area-inset-top))]",
         closing ? "animate-out fade-out duration-200 fill-mode-forwards" : "animate-in fade-in",
         compact && "bg-black/[.45] px-2 pt-[max(8px,env(safe-area-inset-top))] lg:pr-2",
+        center && "items-center justify-center bg-black/[.45] pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))] lg:px-4 lg:pr-4",
       )}
     >
       <button

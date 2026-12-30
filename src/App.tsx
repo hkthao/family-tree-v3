@@ -1,4 +1,5 @@
 import { PlatformSide } from "@/components/PlatformSide";
+import { AccountDialogHost } from "@/components/AccountDialogHost";
 import { PhoneLoginHost } from "@/components/QrSignInButton";
 import { ErrorPage } from "@/components/ErrorPage";
 import { lazy, Suspense, useEffect } from "react";
@@ -167,6 +168,7 @@ export default function App() {
       <ToastProvider>
         <PhoneLoginHost />
         <ConfirmDialogProvider>
+          <AccountDialogHost />
           <CriticalBanner />
           <PlatformSide>
           <Suspense fallback={<PageLoader />}>

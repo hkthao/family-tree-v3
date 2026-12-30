@@ -1,3 +1,4 @@
+import { accountDialog } from "@/lib/accountDialog";
 import { SearchInput } from "@/components/SearchInput";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { NewBadge } from "@/components/NewBadge";
@@ -272,11 +273,11 @@ export function AppDrawer({ open, onClose }: Props) {
         {/* Chân menu: ai đang đăng nhập + nút ⋮ cho các việc của tài khoản. */}
         <footer className="space-y-2 px-3 pb-2 pt-2.5">
           {profile ? (
-            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[a:hover]:bg-soft">
-              <Link
-                to="/account"
-                onClick={onClose}
-                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[12px]"
+            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[button[title]:hover]:bg-soft">
+              <button
+                type="button"
+                onClick={() => { onClose(); accountDialog.set("account"); }}
+                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[12px] text-left"
                 title={t`Xem tài khoản`}
               >
                 <div
@@ -301,7 +302,7 @@ export function AppDrawer({ open, onClose }: Props) {
                     {user?.email}
                   </p>
                 </div>
-              </Link>
+              </button>
               <UserCardMenu onPick={onClose} />
             </div>
           ) : !user ? (

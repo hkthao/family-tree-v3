@@ -1,10 +1,10 @@
 import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { MENU_ITEM, MENU_PANEL } from "@/components/headerStyles";
 import { IconKey, IconLogOut, IconMore, IconQrCode, IconUser } from "@/components/icons";
+import { accountDialog } from "@/lib/accountDialog";
 import { signOutAndClearCache } from "@/lib/auth-actions";
 import { phoneLogin } from "@/lib/phoneLogin";
 
@@ -61,14 +61,14 @@ export function UserCardMenu({ onPick }: { onPick: () => void }) {
       </button>
       {open && (
         <div className={`${MENU_PANEL} !bottom-full !top-auto mb-2 !min-w-[min(236px,calc(85vw_-_2rem))] !max-w-[calc(min(280px,85vw)_-_2rem)] max-h-[calc(100dvh_-_9rem)] overflow-y-auto`}>
-          <Link to="/account" onClick={pick} className={MENU_ITEM}>
+          <button type="button" onClick={() => { pick(); accountDialog.set("account"); }} className={MENU_ITEM}>
             <IconUser />
             {t`Tài khoản của tôi`}
-          </Link>
-          <Link to="/account/mat-khau" onClick={pick} className={MENU_ITEM}>
+          </button>
+          <button type="button" onClick={() => { pick(); accountDialog.set("password"); }} className={MENU_ITEM}>
             <IconKey />
             {t`Đổi mật khẩu`}
-          </Link>
+          </button>
           <button type="button" onClick={() => { pick(); phoneLogin.set(true); }} className={MENU_ITEM}>
             <IconQrCode />
             {t`Đăng nhập trên điện thoại`}

@@ -71,6 +71,7 @@ export function PhoneLoginHost() {
 
   return (
     <QrCodeModal
+      center
       open={open}
       loading={loading}
       onClose={closeModal}

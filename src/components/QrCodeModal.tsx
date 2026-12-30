@@ -21,6 +21,8 @@ interface Props {
    * URL (eg waiting for an edge function to mint a magic link).
    */
   loading?: boolean;
+  /** Hiện hộp giữa màn hình thay cho ngăn kéo. */
+  center?: boolean;
   /**
    * Optional secondary download action — surfaces a "Tải PDF
    * danh thiếp" button below the PNG. Caller owns the side
@@ -51,6 +53,7 @@ export function QrCodeModal({
   onClose,
   loading,
   onDownloadPdf,
+  center = false,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [dataUrl, setDataUrl] = useState<string | null>(null);
@@ -101,7 +104,7 @@ export function QrCodeModal({
       subtitle={description}
       onClose={onClose}
       guard={false}
-      layout={personal ? "compact" : undefined}
+      layout={center ? "center" : personal ? "compact" : undefined}
     >
       <div className={cn("flex flex-1 flex-col", personal ? "pb-4" : "space-y-3")}>
         <div className={cn(
