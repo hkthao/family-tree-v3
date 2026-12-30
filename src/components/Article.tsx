@@ -30,7 +30,7 @@ export function ArticleHeader({
     (m) => m !== null && m !== undefined && m !== false && m !== "",
   );
   return (
-    <header className="border-b pb-4">
+    <header className="border-b pb-4 [.side-panel-body_&]:pt-2.5">
       {kicker && (
         <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-primary">
           {kicker}
@@ -40,11 +40,11 @@ export function ArticleHeader({
         {title}
       </h1>
       {helpLink ? (
-        <div className="mt-3 text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
+        <div className="mt-3 text-left sm:text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
           {deck} <div className="inline font-sans text-sm text-muted-foreground">{helpLink}</div>
         </div>
       ) : deck && (
-        <p className="mt-3 text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
+        <p className="mt-3 text-left sm:text-justify text-lg leading-relaxed text-card-foreground/85 sm:text-xl">
           {deck}
         </p>
       )}
@@ -144,7 +144,7 @@ export function ArticleSection({
 /** Đoạn văn thân bài: chữ 17px, giãn dòng 2rem, căn đều hai bên, giữ xuống dòng của người nhập. */
 export function ArticleProse({ children }: { children: ReactNode }) {
   return (
-    <p className="whitespace-pre-wrap break-words text-justify text-base leading-8 [overflow-wrap:anywhere] sm:text-lg">
+    <p className="whitespace-pre-wrap break-words text-left sm:text-justify text-base leading-8 [overflow-wrap:anywhere] sm:text-lg">
       {children}
     </p>
   );
@@ -175,7 +175,7 @@ export function ArticleHtml({ html }: { html: string }) {
   }, [html]);
   return (
     <div
-      className="break-words text-justify text-base leading-8 [overflow-wrap:anywhere] sm:text-lg [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_figcaption]:mt-1.5 [&_figcaption]:font-sans [&_figcaption]:text-sm [&_figcaption]:italic [&_figcaption]:text-muted-foreground [&_figure]:my-3 [&_h3]:mt-4 [&_h3]:font-semibold [&_img]:max-h-72 [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover [&_li]:mb-1 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_table]:mb-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-base [&_td]:border [&_td]:p-2 [&_td]:align-top [&_th]:border [&_th]:bg-muted/50 [&_th]:p-2 [&_th]:text-left [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6"
+      className="break-words text-left sm:text-justify text-base leading-8 [overflow-wrap:anywhere] sm:text-lg [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_figcaption]:mt-1.5 [&_figcaption]:font-sans [&_figcaption]:text-sm [&_figcaption]:italic [&_figcaption]:text-muted-foreground [&_figure]:my-3 [&_h3]:mt-4 [&_h3]:font-semibold [&_img]:max-h-72 [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover [&_li]:mb-1 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_table]:mb-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-base [&_td]:border [&_td]:p-2 [&_td]:align-top [&_th]:border [&_th]:bg-muted/50 [&_th]:p-2 [&_th]:text-left [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6"
       dangerouslySetInnerHTML={{ __html: clean }}
     />
   );

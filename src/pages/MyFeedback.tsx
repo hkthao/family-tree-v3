@@ -240,7 +240,7 @@ export default function MyFeedback() {
                 setSearch(e.target.value);
                 paging.patchAndResetPage({});
               }}
-              placeholder={t`Tìm trong nội dung góp ý và phản hồi…`}
+              placeholder={t`Tìm góp ý, phản hồi…`}
               rightSlot={toggle}
             />
           )}

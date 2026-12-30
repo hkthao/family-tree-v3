@@ -239,7 +239,7 @@ export default function CustomsDetail({
               {entry.faq.map((f, i) => (
                 <div key={i}>
                   <dt className="text-lg font-semibold">{f.q}</dt>
-                  <dd className="mt-0.5 whitespace-pre-wrap break-words text-justify text-base leading-8 [overflow-wrap:anywhere]">
+                  <dd className="mt-0.5 whitespace-pre-wrap break-words text-left sm:text-justify text-base leading-8 [overflow-wrap:anywhere]">
                     {f.a}
                   </dd>
                 </div>
