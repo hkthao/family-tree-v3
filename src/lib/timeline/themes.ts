@@ -29,6 +29,8 @@ export interface PosterTheme {
   /** Chữ trên giấy ghi chú (luôn nền sáng nên cần tương phản riêng, kể cả khi poster nền tối). */
   noteInk: string;
   noteText: string;
+  /** Nền thẻ mốc trên điện thoại (bỏ trống = phủ trắng mờ). */
+  panel?: string;
 }
 
 interface Raw extends Omit<PosterTheme, "label" | "hint"> {
@@ -37,6 +39,9 @@ interface Raw extends Omit<PosterTheme, "label" | "hint"> {
 }
 
 const NOTE_LIGHT = ["#F4E7B4", "#DDE8C9", "#EBD9BD", "#F2D7C6", "#D6E3E4"];
+
+const APP_SEAL = "var(--primary-text, hsl(var(--primary)))";
+const APP_FG = "hsl(var(--foreground))";
 
 const RAW: Raw[] = [
   {
@@ -133,6 +138,7 @@ const RAW: Raw[] = [
     notes: NOTE_LIGHT,
     noteInk: "#6F1E1B",
     noteText: "#4A4032",
+    panel: "rgba(255,255,255,.08)",
   },
   {
     id: "xanh-dem",
@@ -152,6 +158,28 @@ const RAW: Raw[] = [
     notes: NOTE_LIGHT,
     noteInk: "#1F2A44",
     noteText: "#4A4032",
+    panel: "rgba(255,255,255,.06)",
+  },
+  {
+    // Theo đúng màu sáng / tối của app — mặc định trên điện thoại.
+    id: "theo-app",
+    label: msg`Theo giao diện app`,
+    hint: msg`Sáng tối như các màn khác, dễ đọc trên điện thoại`,
+    bg: "hsl(var(--card))",
+    solid: "hsl(var(--card))",
+    border: "hsl(var(--border))",
+    ink: APP_FG,
+    text: APP_FG,
+    muted: "hsl(var(--muted-foreground))",
+    accent: APP_SEAL,
+    green: "hsl(var(--muted-foreground))",
+    line: "hsl(var(--border))",
+    seal: APP_SEAL,
+    dots: [APP_SEAL, APP_FG, APP_SEAL, APP_FG, APP_SEAL],
+    notes: Array<string>(5).fill("var(--soft)"),
+    noteInk: APP_FG,
+    noteText: APP_FG,
+    panel: "hsl(var(--background))",
   },
 ];
 

@@ -19,8 +19,9 @@ describe("mẫu nền poster dòng thời gian", () => {
       expect(th.dots.length).toBeGreaterThanOrEqual(5);
       expect(th.notes.length).toBeGreaterThanOrEqual(5);
       expect(th.bg).toBeTruthy();
-      expect(th.solid).toMatch(/^#/);
-      expect(th.seal).toMatch(/^#[0-9a-fA-F]{6}$/); // màu mực con triện
+      // "theo-app" dùng biến màu của app, các mẫu còn lại là màu cố định
+      expect(th.solid).toMatch(th.id === "theo-app" ? /var\(--/ : /^#/);
+      expect(th.seal).toMatch(th.id === "theo-app" ? /var\(--/ : /^#[0-9a-fA-F]{6}$/); // màu mực con triện
     }
   });
   it("id lạ / rỗng thì quay về mẫu mặc định", () => {

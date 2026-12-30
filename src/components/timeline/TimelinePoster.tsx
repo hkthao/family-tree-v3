@@ -92,7 +92,7 @@ export function TimelinePoster({
     <ThemeCtx.Provider value={th}>
     <div
       className="overflow-hidden rounded-[calc(var(--radius)-2px)] border text-[1rem]/[1.6] shadow-sm"
-      style={{ background: th.bg, color: th.text, borderColor: th.border }}
+      style={{ background: th.bg, color: th.text, borderColor: th.border, "--tl-panel": th.panel ?? "rgba(255,255,255,.35)" } as React.CSSProperties}
     >
       <SealFilter />
       {!bare && (
@@ -727,7 +727,7 @@ function Vertical({
                 `sm:self-center ${flip ? "sm:order-1 sm:pr-4" : "sm:order-3 sm:pl-4"}`,
               )}`}
             >
-              <Clickable c={c} onSelect={onSelect} className="rounded-xl p-4 max-sm:border max-sm:border-black/10 max-sm:bg-white/35 max-sm:p-3">
+              <Clickable c={c} onSelect={onSelect} className="rounded-xl p-4 max-sm:border max-sm:border-black/10 max-sm:bg-[var(--tl-panel)] max-sm:p-3">
                 {(iconFrames || c.imageUrl || photoUrl) && (
                   // Điện thoại chỉ hiện khung khi mốc có hình thật.
                   <div className={`max-w-sm ${c.imageUrl || photoUrl ? "" : "max-sm:hidden"}`}>
