@@ -4,8 +4,8 @@
  * For every enabled row in `event_subscriptions`, computes the upcoming
  * events (birthdays + ngày giỗ + custom events) in each subscription's
  * lookahead window. When today's date matches `event_date - lead_day`,
- * dispatches an email via Resend and writes a `notification_log` row
- * for idempotency (the partial unique index on
+ * writes a `notification_log` row per event, then sends ONE digest email
+ * per user; the row also gives idempotency (the partial unique index on
  * (user_id, event_key, channel) guarantees we never resend).
  *
  * Triggering:
@@ -25,6 +25,11 @@ import webpush from "npm:web-push@3.6.7";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 import { canReceiveMail, encodeSubject } from "../_shared/mail.ts";
+import {
+  digestHtml,
+  digestSubject,
+  type ReminderLine,
+} from "../_shared/reminderDigest.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -235,16 +240,6 @@ function nextOccurrenceOfMonthDay(
 
 // ─── Email rendering ───────────────────────────────────────────────
 
-function emailSubject(item: FireItem): string {
-  const when =
-    item.leadDays === 0
-      ? "Hôm nay"
-      : item.leadDays === 1
-        ? "Ngày mai"
-        : `Còn ${item.leadDays} ngày`;
-  return `[Dòng Họ Việt] ${when}: ${item.title}`;
-}
-
 /**
  * Nội dung cho CHUÔNG trong app — cùng câu chữ với email.
  *
@@ -270,40 +265,6 @@ function inboxPayload(item: FireItem): {
     // không phải trang chủ rồi tự đi tìm.
     url: `/clans/${item.clanId}/events`,
   };
-}
-
-function emailHtml(item: FireItem, clanName: string): string {
-  const kindLabel =
-    item.kind === "birthday"
-      ? "Sinh nhật"
-      : item.kind === "anniversary"
-        ? "Ngày giỗ"
-        : item.kind === "tomb_visit"
-          ? "Tảo mộ / Chạp họ"
-          : "Sự kiện";
-  return `<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"/></head>
-<body style="font-family: -apple-system, Segoe UI, sans-serif; background:#FBF7F0; padding:24px; color:#1F1A17;">
-  <div style="max-width:520px; margin:0 auto; background:#FFFFFF; border:1px solid #D8CFC2; border-radius:8px; padding:24px;">
-    <img src="https://giapha.thaohk.com/icons/app-icon-192.png" alt="Dòng Họ Việt" width="48" height="48" style="display:block; margin:0 0 10px; border-radius:10px;" />
-    <p style="color:#6F665F; font-size:12px; letter-spacing:2px; margin:0 0 8px;">GIA PHẢ ${esc(clanName)}</p>
-    <h1 style="color:#7A2230; font-size:22px; margin:0 0 6px;">${esc(item.title)}</h1>
-    <p style="color:#6F665F; margin:0 0 16px;">${esc(kindLabel)} · ${esc(item.eventDate)}</p>
-    <p>Còn <strong>${item.leadDays} ngày</strong> nữa.</p>
-    <p style="color:#6F665F; font-size:11px; margin-top:24px;">
-      Bạn nhận email này vì đã theo dõi sự kiện của dòng họ trên Dòng Họ Việt.
-      Tắt thông báo trong trang Sự kiện → "Theo dõi sự kiện".
-    </p>
-  </div>
-</body></html>`;
-}
-
-function esc(s: string): string {
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 // Mở kết nối SMTP mới cho mỗi email rồi đóng — không giữ trạng thái,
@@ -352,12 +313,114 @@ async function sendMail(
   }
 }
 
-async function sendEmailViaResend(
-  to: string,
-  item: FireItem,
-  clanName: string,
-): Promise<{ ok: boolean; error?: string }> {
-  return await sendMail(to, emailSubject(item), emailHtml(item, clanName));
+function kindLabel(kind: UpcomingKind): string {
+  return kind === "birthday"
+    ? "Sinh nhật"
+    : kind === "anniversary"
+      ? "Ngày giỗ"
+      : kind === "tomb_visit"
+        ? "Tảo mộ / Chạp họ"
+        : "Sự kiện";
+}
+
+// ─── Gom theo người nhận rồi gửi MỘT thư ──────────────────────────
+
+/** Một lời nhắc chờ gửi: một dòng log (kèm chuông) + một mục trong thư. */
+interface Pending {
+  userId: string;
+  clanId: string;
+  eventKey: string;
+  channel: string;
+  inbox: { title: string; body: string; url: string };
+  line: ReminderLine;
+}
+
+/**
+ * Ghi log TRƯỚC khi gửi, chỉ gửi những mục mình ghi được.
+ *
+ * Hàm có thể bị gọi hai lần cùng lúc (hai lịch chạy trùng giờ); đọc log rồi
+ * mới gửi thì cả hai lượt đều gửi. Unique index (user_id, event_key, channel)
+ * phân xử: mỗi mục chỉ một lượt giành được.
+ */
+async function claim(
+  supabase: ReturnType<typeof createClient>,
+  items: Pending[],
+): Promise<{ claimed: Pending[]; error?: string }> {
+  if (items.length === 0) return { claimed: [] };
+  const { data, error } = await supabase
+    .from("notification_log")
+    .upsert(
+      items.map((i) => ({
+        user_id: i.userId,
+        clan_id: i.clanId,
+        event_key: i.eventKey,
+        channel: i.channel,
+        status: "sent",
+        ...i.inbox,
+      })),
+      { onConflict: "user_id,event_key,channel", ignoreDuplicates: true },
+    )
+    .select("user_id, event_key, channel");
+  if (error) return { claimed: [], error: error.message };
+  const mine = new Set(
+    (data ?? []).map((r) => `${r.user_id}:${r.event_key}:${r.channel}`),
+  );
+  return {
+    claimed: items.filter((i) => mine.has(`${i.userId}:${i.eventKey}:${i.channel}`)),
+  };
+}
+
+/**
+ * Gửi mỗi người một thư. Mục đã vào chuông kể cả khi gửi mail HỎNG — mail
+ * hỏng mới là lúc người dùng cần cái chuông nhất.
+ */
+async function dispatchEmailDigests(
+  supabase: ReturnType<typeof createClient>,
+  pending: Pending[],
+): Promise<{ sent: number; failed: number; errors: string[] }> {
+  const byUser = new Map<string, Pending[]>();
+  for (const p of pending) {
+    const list = byUser.get(p.userId);
+    if (list) list.push(p);
+    else byUser.set(p.userId, [p]);
+  }
+
+  let sent = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  for (const [userId, items] of byUser) {
+    const { claimed, error } = await claim(supabase, items);
+    if (error) errors.push(error);
+    if (claimed.length === 0) continue;
+
+    const { data: u } = await supabase.auth.admin.getUserById(userId);
+    const to = u?.user?.email;
+    const emailItems = claimed.filter((c) => c.channel === "email");
+    let result: { ok: boolean; error?: string } = { ok: false };
+    if (to && emailItems.length > 0) {
+      const lines = emailItems.map((c) => c.line);
+      result = await sendMail(to, digestSubject(lines), digestHtml(lines));
+    }
+
+    // SMS chưa nối — ghi là hỏng, như trước.
+    const lost = claimed.filter((c) => c.channel !== "email" || !result.ok);
+    // Theo từng kênh: gộp chung hai danh sách `in` sẽ đụng nhầm cặp
+    // (sự kiện, kênh) của lượt khác.
+    for (const channel of new Set(lost.map((c) => c.channel))) {
+      await supabase
+        .from("notification_log")
+        .update({ status: "failed" })
+        .eq("user_id", userId)
+        .eq("channel", channel)
+        .in("event_key", lost.filter((c) => c.channel === channel).map((c) => c.eventKey));
+    }
+
+    if (result.ok) sent++;
+    if (lost.length > 0) failed++;
+    if (result.error) errors.push(result.error);
+  }
+  return { sent, failed, errors };
 }
 
 // ─── Main handler ──────────────────────────────────────────────────
@@ -447,14 +510,6 @@ Deno.serve(async (req) => {
   if (eventsRes.error) return json({ error: eventsRes.error.message }, { status: 500 });
   if (profilesRes.error) return json({ error: profilesRes.error.message }, { status: 500 });
   if (familiesRes.error) return json({ error: familiesRes.error.message }, { status: 500 });
-
-  // Fetch emails from auth.users (service role can read them)
-  const userIds = [...new Set(subscriptions.map((s) => s.user_id))];
-  const emails = new Map<string, string>();
-  for (const id of userIds) {
-    const { data: u } = await supabase.auth.admin.getUserById(id);
-    if (u?.user?.email) emails.set(id, u.user.email);
-  }
 
   const clanName = new Map(
     (clansRes.data ?? []).map((c) => [c.id as string, c.name as string]),
@@ -603,63 +658,40 @@ Deno.serve(async (req) => {
     ),
   );
 
-  // 5) Match and dispatch.
+  // 5) Match, rồi gửi mỗi người MỘT thư gộp mọi việc trong ngày.
   const fires = computeFireList(today, subscriptions, upcoming, alreadySent);
-  let sent = 0;
-  let failed = 0;
-  const errors: string[] = [];
-
-  for (const f of fires) {
-    const recipient = emails.get(f.userId);
-    if (!recipient || f.channel !== "email") {
-      // SMS not wired yet — record as skipped failure.
-      await supabase.from("notification_log").insert({
-        user_id: f.userId,
-        clan_id: f.clanId,
-        event_key: f.eventKey,
-        channel: f.channel,
-        status: "failed",
-      });
-      failed++;
-      continue;
-    }
-    const result = await sendEmailViaResend(
-      recipient,
-      f,
-      clanName.get(f.clanId) ?? "",
-    );
-    await supabase.from("notification_log").insert({
-      user_id: f.userId,
-      clan_id: f.clanId,
-      event_key: f.eventKey,
-      channel: f.channel,
-      status: result.ok ? "sent" : "failed",
-      // Vào chuông kể cả khi gửi mail HỎNG — mail hỏng mới là lúc người
-      // dùng cần cái chuông nhất.
-      ...inboxPayload(f),
-    });
-    if (result.ok) {
-      sent++;
-    } else {
-      failed++;
-      if (result.error) errors.push(result.error);
-    }
-  }
+  const pending: Pending[] = fires.map((f) => ({
+    userId: f.userId,
+    clanId: f.clanId,
+    eventKey: f.eventKey,
+    channel: f.channel,
+    inbox: inboxPayload(f),
+    line: {
+      title: f.title,
+      kindLabel: kindLabel(f.kind),
+      date: f.eventDate,
+      leadDays: f.leadDays,
+      clanName: clanName.get(f.clanId),
+    },
+  }));
 
   // ── Mùng 1 / Rằm reminders ──────────────────────────────────────
   // Independent of event_subscriptions: a per-user toggle on the
   // profiles row. Fires on lunar day 1 (mùng 1) and lunar day 15
   // (rằm) for every user who opted in. Reuses the notification_log
-  // dedupe via a single event_key per date.
-  const monthlyResult = await dispatchMonthlyLunar({
+  // dedupe via a single event_key per date. Đi chung thư với sự kiện.
+  const monthlyResult = await collectMonthlyLunar({
     supabase,
     today,
     todayDate,
     alreadySent,
   });
-  sent += monthlyResult.sent;
-  failed += monthlyResult.failed;
-  for (const e of monthlyResult.errors) errors.push(e);
+  pending.push(...monthlyResult.pending);
+
+  const mail = await dispatchEmailDigests(supabase, pending);
+  let sent = mail.sent;
+  let failed = mail.failed;
+  const errors: string[] = [...monthlyResult.errors, ...mail.errors];
 
   // Nhắc giỗ theo QUAN HỆ: push tự động cho hậu duệ người mất (ngoài opt-in).
   const autoDescendantPush = PUSH_READY
@@ -696,7 +728,7 @@ Deno.serve(async (req) => {
 
   return json({
     today,
-    processed: fires.length + monthlyResult.processed,
+    processed: pending.length,
     sent,
     failed,
     pushSent: pushResult.sent,
@@ -709,15 +741,13 @@ Deno.serve(async (req) => {
 
 // ─── Mùng 1 / Rằm dispatch helper ─────────────────────────────────
 
-async function dispatchMonthlyLunar(opts: {
+async function collectMonthlyLunar(opts: {
   supabase: ReturnType<typeof createClient>;
   today: string;
   todayDate: Date;
   alreadySent: Set<string>;
 }): Promise<{
-  processed: number;
-  sent: number;
-  failed: number;
+  pending: Pending[];
   errors: string[];
   /** When non-null, today is mùng 1 or rằm — these expose the event
    *  metadata so the web-push dispatcher can fan out a parallel push. */
@@ -736,9 +766,7 @@ async function dispatchMonthlyLunar(opts: {
   const isRam = lunar.day === 15;
   if (!isMung1 && !isRam) {
     return {
-      processed: 0,
-      sent: 0,
-      failed: 0,
+      pending: [],
       errors: [],
       monthlyEventKey: null,
       monthlyOccasion: null,
@@ -757,9 +785,7 @@ async function dispatchMonthlyLunar(opts: {
     .eq("is_suspended", false);
   if (profErr) {
     return {
-      processed: 0,
-      sent: 0,
-      failed: 0,
+      pending: [],
       errors: [profErr.message],
       monthlyEventKey: eventKey,
       monthlyOccasion: occasion,
@@ -771,9 +797,7 @@ async function dispatchMonthlyLunar(opts: {
   );
   if (recipientIds.length === 0) {
     return {
-      processed: 0,
-      sent: 0,
-      failed: 0,
+      pending: [],
       errors: [],
       monthlyEventKey: eventKey,
       monthlyOccasion: occasion,
@@ -796,89 +820,36 @@ async function dispatchMonthlyLunar(opts: {
     }
   }
 
-  let sent = 0;
-  let failed = 0;
-  const errors: string[] = [];
-  let processed = 0;
-
+  const pending: Pending[] = [];
   for (const uid of recipientIds) {
-    const dedupeKey = `${uid}:${eventKey}:email`;
-    if (alreadySent.has(dedupeKey)) continue;
+    if (alreadySent.has(`${uid}:${eventKey}:email`)) continue;
     const clanId = firstClanByUser.get(uid);
     if (!clanId) continue; // orphan user with no clan membership
-    processed++;
-
-    // Resolve email via auth admin (same pattern as the main loop's
-    // emails map — we deferred this lookup until we knew who's
-    // actually eligible to keep the API calls bounded).
-    const { data: u } = await supabase.auth.admin.getUserById(uid);
-    const to = u?.user?.email;
-    if (!to) {
-      await supabase.from("notification_log").insert({
-        user_id: uid,
-        clan_id: clanId,
-        event_key: eventKey,
-        channel: "email",
-        status: "failed",
-      });
-      failed++;
-      continue;
-    }
-
-    const subject = `[Dòng Họ Việt] ${occasion} tháng ${lunarMonth} âm — Thắp hương`;
-    const html = monthlyLunarHtml({ occasion, lunarMonth });
-    const result = await sendMonthlyEmail(to, subject, html);
-    await supabase.from("notification_log").insert({
-      title: `${occasion} tháng ${lunarMonth} âm lịch`,
-      body: "Nhắc thắp hương cho tổ tiên.",
-      url: `/clans/${clanId}/today`,
-      user_id: uid,
-      clan_id: clanId,
-      event_key: eventKey,
+    pending.push({
+      userId: uid,
+      clanId,
+      eventKey,
       channel: "email",
-      status: result.ok ? "sent" : "failed",
+      inbox: {
+        title: `${occasion} tháng ${lunarMonth} âm lịch`,
+        body: "Nhắc thắp hương cho tổ tiên.",
+        url: `/clans/${clanId}/today`,
+      },
+      line: {
+        title: `${occasion} tháng ${lunarMonth} âm lịch — thắp hương tổ tiên`,
+        kindLabel: occasion,
+        date: today,
+        leadDays: 0,
+      },
     });
-    if (result.ok) sent++;
-    else {
-      failed++;
-      if (result.error) errors.push(result.error);
-    }
   }
   return {
-    processed,
-    sent,
-    failed,
-    errors,
+    pending,
+    errors: [],
     monthlyEventKey: eventKey,
     monthlyOccasion: occasion,
     monthlyLunarMonth: lunarMonth,
   };
-}
-
-function monthlyLunarHtml(opts: {
-  occasion: string;
-  lunarMonth: number;
-}): string {
-  return `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1F1A17;background:#FBF7F0;margin:0;padding:24px;">
-    <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:8px;padding:24px;border:1px solid #D8CFC2;">
-      <img src="https://giapha.thaohk.com/icons/app-icon-192.png" alt="Dòng Họ Việt" width="48" height="48" style="display:block;margin:0 0 10px;border-radius:10px;" />
-      <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#6F665F;margin:0 0 4px;">Dòng Họ Việt</p>
-      <h1 style="font-size:22px;color:#7A2230;margin:0 0 14px;">Hôm nay là ${opts.occasion} tháng ${opts.lunarMonth} âm lịch</h1>
-      <p style="font-size:15px;margin:0 0 12px;">Đừng quên thắp hương lên bàn thờ tổ tiên hôm nay.</p>
-      <p style="font-size:13px;color:#6F665F;margin:14px 0 0;">
-        Bạn có thể tắt nhắc này trong trang Tài khoản của app.
-      </p>
-      <hr style="border:none;border-top:1px solid #D8CFC2;margin:24px 0 8px;" />
-      <p style="font-size:11px;color:#6F665F;margin:0;">Email tự động từ ứng dụng Dòng Họ Việt.</p>
-    </div></body></html>`;
-}
-
-async function sendMonthlyEmail(
-  to: string,
-  subject: string,
-  html: string,
-): Promise<{ ok: boolean; error?: string }> {
-  return await sendMail(to, subject, html);
 }
 
 // ─── Web Push dispatch ─────────────────────────────────────────────
