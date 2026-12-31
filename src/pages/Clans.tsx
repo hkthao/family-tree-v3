@@ -44,6 +44,7 @@ import { IconRefresh } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { BottomSelectBar, type BottomSelectItem } from "@/components/BottomTabBar";
 import { RichSelect } from "@/components/ui/rich-select";
 
 import "./ClansFilters.css";
@@ -295,6 +296,11 @@ export default function Clans() {
   const showMedals =
     tab === "community" && (sort === "quality" || sort === "members") && !active.isPlaceholderData;
   const rankBase = ((data?.page ?? 1) - 1) * PAGE_SIZE;
+  const tabItems: BottomSelectItem<Tab>[] = [
+    { id: "mine", label: t`Của tôi`, icon: <IconHome />, count: mineCount.data?.total || undefined },
+    { id: "community", label: t`Cộng đồng`, icon: <IconUsers />, count: communityCount.data?.total || undefined },
+    ...(showHistorical ? [{ id: "historical" as const, label: t`Lịch sử`, icon: <IconClock />, count: historicalQ.data?.length || undefined }] : []),
+  ];
   const tabBar = (
         <UnderlineTabs<Tab>
           value={tab}
@@ -302,11 +308,7 @@ export default function Clans() {
           ariaLabel={t`Danh sách dòng họ`}
           idPrefix={filterId}
           panelId={`${filterId}-results`}
-          tabs={[
-            { id: "mine", label: t`Của tôi`, icon: <IconHome />, count: mineCount.data?.total || undefined },
-            { id: "community", label: t`Cộng đồng`, icon: <IconUsers />, count: communityCount.data?.total || undefined },
-            ...(showHistorical ? [{ id: "historical" as const, label: t`Lịch sử`, icon: <IconClock />, count: historicalQ.data?.length || undefined }] : []),
-          ]}
+          tabs={tabItems}
         />
   );
 
@@ -316,9 +318,17 @@ export default function Clans() {
       <main className={`app-frame container max-w-4xl space-y-3 px-4 pb-6 pt-2.5 lg:h-[calc(100dvh-72px)] lg:overflow-y-auto lg:overscroll-contain`}>
         <PageHeader icon={<IconBuildings className="h-7 w-7" />} title={isPlatformAdmin ? t`Tất cả dòng họ` : t`Dòng họ`} description={t`Dòng họ của bạn, dòng họ công khai và đã xem.`} />
 
-        {/* Tab chiếm trọn một hàng (chia đều trên mobile); nút tạo dòng họ nằm ở tiêu đề trang. */}
-        {/* Máy tính: tab nằm cùng hàng với ô tìm (bên dưới); điện thoại: tab một hàng riêng. */}
-        {!desktop && <div>{tabBar}</div>}
+        {/* Máy tính: tab nằm cùng hàng với ô tìm (bên dưới); điện thoại: tab nằm ở thanh đáy cho dễ bấm. */}
+        {!desktop && (
+          <BottomSelectBar<Tab>
+            items={tabItems}
+            value={tab}
+            onChange={setTab}
+            ariaLabel={t`Danh sách dòng họ`}
+            idPrefix={filterId}
+            panelId={`${filterId}-results`}
+          />
+        )}
 
         <div
           role="tabpanel"
