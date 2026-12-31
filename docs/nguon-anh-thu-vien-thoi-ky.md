@@ -201,13 +201,13 @@ Danh mục Commons đã quét: August Revolution, Điện Biên Phủ, First Ind
 
 | Ảnh | Giấy phép | Tác giả | Cỡ |
 |---|---|---|---|
-| [Nguyen Ngoc Bich Street 2023.12.9.jpg](https://commons.wikimedia.org/wiki/File:Nguyen_Ngoc_Bich_Street_2023.12.9.jpg) | CC BY-SA 4.0 | Nguyen Ngoc Chau, yakiribocou@gmail.com, | 6000×4000 |
+| [Nguyen Ngoc Bich Street 2023.12.9.jpg](https://commons.wikimedia.org/wiki/File:Nguyen_Ngoc_Bich_Street_2023.12.9.jpg) | CC BY-SA 4.0 | Nguyen Ngoc Chau | 6000×4000 |
 | [Ngày 28-08-1945, Đoàn giải phóng quân ở Việt Bắc về duyệt binh ở quảng](https://commons.wikimedia.org/wiki/File:Ng%C3%A0y_28-08-1945,_%C4%90o%C3%A0n_gi%E1%BA%A3i_ph%C3%B3ng_qu%C3%A2n_%E1%BB%9F_Vi%E1%BB%87t_B%E1%BA%AFc_v%E1%BB%81_duy%E1%BB%87t_binh_%E1%BB%9F_qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_Nh%C3%A0_h%C3%A1t_L%E1%BB%9Bn_-_H%C3%A0_N%E1%BB%99i.jpg) | Public domain | The government of Vietnam. | 4769×3178 |
 | [Toàn cảnh lễ đài tại Quảng trường Ba Đình - Hà Nội, ngày 02-09-1945.jp](https://commons.wikimedia.org/wiki/File:To%C3%A0n_c%E1%BA%A3nh_l%E1%BB%85_%C4%91%C3%A0i_t%E1%BA%A1i_Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_Ba_%C4%90%C3%ACnh_-_H%C3%A0_N%E1%BB%99i,_ng%C3%A0y_02-09-1945.jpg) | Public domain | The government of Vietnam. | 4769×3178 |
 | [Rencontre au Grand Opéra de Hanoï le 17 août 1945.jpg](https://commons.wikimedia.org/wiki/File:Rencontre_au_Grand_Op%C3%A9ra_de_Hano%C3%AF_le_17_ao%C3%BBt_1945.jpg) | Public domain | Front pour l'indépendance du Việt-Nam | 3309×2010 |
 | [This is your flag.jpg](https://commons.wikimedia.org/wiki/File:This_is_your_flag.jpg) | Public domain | National Archives 5730092 U.S. Informati | 2837×1797 |
 | [Comparison-propaganda posters of DRV and State-of-Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Comparison-propaganda_posters_of_DRV_and_State-of-Vietnam.jpg) | Public domain | Unknown authorUnknown author | 1726×1158 |
-| [Cai Rang bridge today.png](https://commons.wikimedia.org/wiki/File:Cai_Rang_bridge_today.png) | CC BY-SA 4.0 | Nguyen Ngoc Chau, yakiribocou@gmail.com, | 1600×1066 |
+| [Cai Rang bridge today.png](https://commons.wikimedia.org/wiki/File:Cai_Rang_bridge_today.png) | CC BY-SA 4.0 | Nguyen Ngoc Chau | 1600×1066 |
 | [Lễ mít tinh thành lập Chính quyền cách mạng tỉnh Thái Nguyên ngày 20-8](https://commons.wikimedia.org/wiki/File:L%E1%BB%85_m%C3%ADt_tinh_th%C3%A0nh_l%E1%BA%ADp_Ch%C3%ADnh_quy%E1%BB%81n_c%C3%A1ch_m%E1%BA%A1ng_t%E1%BB%89nh_Th%C3%A1i_Nguy%C3%AAn_ng%C3%A0y_20-8-1945.png) | Public domain | Unknown photographer | 1479×920 |
 
 ### Đất nước chia hai miền (1955–1975)
