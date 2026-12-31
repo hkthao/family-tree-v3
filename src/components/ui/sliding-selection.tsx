@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 
+import { cn } from "@/lib/utils";
+
 /** Nền trượt dùng chung. Đo lại khi nhãn, số đếm hoặc chiều rộng hàng thay đổi. */
-export function SlidingSelection() {
+export function SlidingSelection({ soft = false }: { /** Nền đỏ nhạt như thanh tab; mặc định nền thẻ cho nhóm nút chế độ. */ soft?: boolean }) {
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
@@ -34,7 +36,10 @@ export function SlidingSelection() {
     <span
       ref={indicatorRef}
       aria-hidden="true"
-      className="sliding-thumb pointer-events-none absolute inset-auto left-0 top-0 rounded-[inherit] bg-card shadow-[0_2px_6px_rgba(44,26,17,.18)] motion-safe:transition-[transform,width,height] motion-safe:duration-200"
+      className={cn(
+        "pointer-events-none absolute inset-auto left-0 top-0 rounded-[inherit] motion-safe:transition-[transform,width,height] motion-safe:duration-200",
+        soft ? "bg-soft" : "sliding-thumb bg-card shadow-[0_2px_6px_rgba(44,26,17,.18)]",
+      )}
     />
   );
 }

@@ -1886,7 +1886,6 @@ export default function Tree() {
             <UnderlineTabs
               ariaLabel={t`Kiểu hiển thị cây`}
               className={`print-hide ${TAB_BAR_IN_FRAME}`}
-              treeStyle
               tabs={tabs.map((item) => ({
                 ...item,
                 icon: (

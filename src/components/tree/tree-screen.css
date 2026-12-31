@@ -3,10 +3,6 @@
   background-size: 16px 16px;
 }
 
-.tree-tab-list {
-  background-color: color-mix(in srgb, hsl(var(--border)) 80%, hsl(var(--muted)));
-}
-
 .tree-stage-height {
   height: max(360px, calc(100dvh - 298px));
 }

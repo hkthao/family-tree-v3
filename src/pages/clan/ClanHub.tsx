@@ -1,4 +1,3 @@
-import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { lazy, Suspense, useState, type ComponentType } from "react";
 import {
   Navigate,
@@ -27,7 +26,6 @@ import {
   type ClanHubKey,
 } from "@/lib/clanHubs";
 import { hubIcon } from "@/lib/navModel";
-import type { ClanHubTab } from "@/lib/clanHubs";
 
 import { t } from "@lingui/core/macro";
 
@@ -65,34 +63,6 @@ const TAB_PAGES: Record<string, ComponentType> = {
   "cai-dat:so-gia-pha": lazy(() => import("@/pages/clan/BookInfo")),
   "cai-dat:chi": lazy(() => import("@/pages/clan/Branches")),
 };
-
-function HubSegmentTabs({ tabs, activeId, onSelect, variant }: {
-  tabs: ClanHubTab[];
-  activeId: string;
-  onSelect: (id: string) => void;
-  variant: "heritage" | "fund";
-}) {
-  const heritage = variant === "heritage";
-  const desktop = useMediaQuery(DESKTOP_QUERY);
-  // Máy tính: cùng một kiểu hàng tab thấp như mọi trang, để nằm vừa cạnh ô tìm kiếm.
-  if (desktop) return <UnderlineTabs ariaLabel={t`Chọn mục`} tabs={tabs} value={activeId} onChange={onSelect} />;
-  return (
-    <div role="tablist" aria-label={t`Chọn mục`} className={heritage
-      ? "grid grid-cols-3 gap-1 !rounded-full border bg-card p-1 shadow-sm"
-      : "flex gap-0.5 rounded-full bg-muted p-1 shadow-sm"}>
-      {tabs.map((tab) => (
-        <button key={tab.id} type="button" role="tab" aria-selected={activeId === tab.id}
-          onClick={() => onSelect(tab.id)}
-          className={heritage
-            ? `flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 !rounded-full px-1 py-1 text-center text-xs font-semibold leading-tight sm:text-sm ${activeId === tab.id ? "bg-soft text-primary shadow-sm" : "text-muted-foreground hover:bg-soft/60"}`
-            : `flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium whitespace-nowrap transition-colors ${activeId === tab.id ? "bg-card font-bold text-primary shadow-sm" : "text-foreground hover:bg-card/60"}`}>
-          {tab.icon && <span className={heritage ? "[&>svg]:size-5" : "shrink-0 [&>svg]:size-[18px]"} aria-hidden="true">{tab.icon}</span>}
-          <span className={heritage ? "whitespace-nowrap" : ""}>{tab.label}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
   const { clan } = useClanContext();
@@ -170,20 +140,13 @@ export default function ClanHub({ hub: key }: { hub: ClanHubKey }) {
 
   const tabBar =
     tabs.length > 1 ? (
-      key === "di-san" || key === "quy" || key === "ky-uc" || key === "dong-gop" ? (
-        <HubSegmentTabs tabs={tabs} activeId={active.id} variant={key === "di-san" ? "heritage" : "fund"}
-          onSelect={(id) => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)} />
-      ) : (
-        <UnderlineTabs
-          ariaLabel={t`Chọn mục`}
-          className={TAB_BAR_IN_FRAME}
-          tabs={tabs}
-          value={active.id}
-          onChange={(id) =>
-            navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)
-          }
-        />
-      )
+      <UnderlineTabs
+        ariaLabel={t`Chọn mục`}
+        className={TAB_BAR_IN_FRAME}
+        tabs={tabs}
+        value={active.id}
+        onChange={(id) => navigate(`/clans/${clan.id}/${def.path}?${HUB_PARAM}=${id}`)}
+      />
     ) : undefined;
 
   return (

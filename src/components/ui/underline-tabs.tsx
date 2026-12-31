@@ -1,10 +1,11 @@
 import { isValidElement, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { PILL_ITEM, PILL_TRACK, PillTabBody, pillTone } from "@/components/ui/pill-tabs";
 import { SlidingSelection } from "@/components/ui/sliding-selection";
 import { TabSlotContext } from "@/components/ui/tabSlotContext";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
-import { cn, formatBadge } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export interface UnderlineTab<T extends string = string> {
   id: T;
@@ -23,7 +24,6 @@ export function UnderlineTabs<T extends string>({
   idPrefix,
   panelId,
   rightSlot,
-  treeStyle = false,
   className,
 }: {
   tabs: readonly UnderlineTab<T>[];
@@ -33,12 +33,11 @@ export function UnderlineTabs<T extends string>({
   idPrefix?: string;
   panelId?: string;
   rightSlot?: ReactNode;
-  treeStyle?: boolean;
   className?: string;
 }) {
   // Chỉ thu chữ khi tab nào cũng có icon riêng.
   const allIcons = tabs.every((x) => x.icon);
-  const compact = allIcons && tabs.length >= 4;
+  const compact = allIcons && tabs.length >= 3;
 
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -61,12 +60,12 @@ export function UnderlineTabs<T extends string>({
         role="tablist"
         aria-label={ariaLabel}
         className={cn(
-          "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto rounded-full bg-muted p-[3px] [scrollbar-width:none]",
-          rightSlot && !treeStyle && "max-sm:basis-full",
-          treeStyle && "tree-tab-list",
+          PILL_TRACK,
+          "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto shadow-sm [scrollbar-width:none]",
+          rightSlot && "max-sm:basis-full",
         )}
       >
-        <SlidingSelection />
+        <SlidingSelection soft />
         {tabs.map((tab, i) => {
           const selected = tab.id === value;
           return (
@@ -91,29 +90,21 @@ export function UnderlineTabs<T extends string>({
               onClick={() => onChange(tab.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "relative flex h-10 min-w-0 flex-1 basis-auto items-center justify-center gap-[5px] whitespace-nowrap rounded-[inherit] px-2 text-[15px] font-semibold focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                treeStyle && "h-[40px]",
-                selected ? "text-primary" : treeStyle ? "hover:bg-soft" : "hover:text-primary",
-                "max-sm:gap-1 max-sm:px-1 max-sm:text-[14px]",
-                // Từ 4 tab: tab đang chọn giữ đủ chữ, các tab còn lại chia đều phần còn lại.
-                compact && (selected ? "max-sm:flex-none max-sm:px-3.5" : "max-sm:min-w-8 max-sm:basis-0 max-sm:px-0"),
+                PILL_ITEM,
+                pillTone(selected),
+                "flex-1 basis-auto px-3 lg:h-9 lg:text-[15px] lg:[&_svg]:size-[18px]",
+                "max-lg:px-2",
+                // Như thanh dưới: từ 3 tab có icon, chỉ tab đang chọn hiện chữ; các tab còn lại chia đều.
+                compact && (selected ? "max-lg:flex-none max-lg:px-4" : "max-lg:basis-0 max-lg:px-0"),
               )}
             >
-              {tab.icon && (
-                <span aria-hidden="true" className="shrink-0 [&>svg]:size-[18px] max-sm:[&>svg]:size-4">
-                  {tab.icon}
-                </span>
-              )}
-              <span className={cn("min-w-0 truncate", compact && !selected && "max-sm:sr-only")}>{tab.label}</span>
-              {tab.count != null && (
-                <span className={cn(
-                  "min-w-5 rounded-full bg-muted-foreground px-1.5 text-center text-xs font-bold leading-5 text-card",
-                  selected && "bg-primary text-primary-foreground",
-                  "max-sm:min-w-0 max-sm:px-1 max-sm:text-[10px]",
-                )}>
-                  {typeof tab.count === "number" ? formatBadge(tab.count) : tab.count}
-                </span>
-              )}
+              <PillTabBody
+                icon={tab.icon}
+                label={tab.label}
+                count={typeof tab.count === "number" ? tab.count : undefined}
+                active={selected}
+                iconOnlyClassName={compact ? "max-lg:sr-only" : undefined}
+              />
             </button>
           );
         })}
@@ -153,7 +144,7 @@ export function TabFrame({
       <TabSlotContext.Provider value={desktop && bar && !wide ? setSlot : null}>
       <div
         role={bar ? "tabpanel" : undefined}
-        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName, "peer-empty:!pt-0")}
+        className={cn("space-y-3", bar ? "pt-3 max-lg:pt-4" : "", contentClassName, "peer-empty:!pt-0")}
       >
         {children}
       </div>

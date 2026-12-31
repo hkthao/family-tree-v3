@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
-import { cn, formatBadge } from "@/lib/utils";
+import { PILL_ITEM, PILL_TRACK, PillTabBody, pillTone } from "@/components/ui/pill-tabs";
+import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
 interface Tab {
@@ -55,7 +56,7 @@ function Bar({ label, role, children }: { label: string; role?: string; children
       aria-label={role ? undefined : label}
     >
       <div className="px-2 pt-1.5">
-        <ul role={role} aria-label={role ? label : undefined} className="pointer-events-auto mx-auto flex max-w-xl rounded-full border bg-card p-1 shadow-[0_4px_16px_rgba(0,0,0,.14)]">
+        <ul role={role} aria-label={role ? label : undefined} className={cn(PILL_TRACK, "pointer-events-auto mx-auto flex max-w-xl shadow-[0_4px_16px_rgba(0,0,0,.14)]")}>
           {children}
         </ul>
       </div>
@@ -63,9 +64,8 @@ function Bar({ label, role, children }: { label: string; role?: string; children
   );
 }
 
-const ITEM = "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring flex h-12 w-full min-w-0 items-center justify-center gap-[7px] whitespace-nowrap !rounded-full text-[16px]";
-const itemTone = (active: boolean) =>
-  active ? "bg-soft pl-[14px] pr-4 font-semibold text-primary" : "text-muted-foreground hover:text-foreground";
+const ITEM = cn(PILL_ITEM, "w-full");
+const itemTone = (active: boolean) => cn(pillTone(active), active && "bg-soft pl-[14px] pr-4");
 
 /**
  * Thanh tab dưới dạng viên thuốc nổi (bản vẽ OThanhDuoi): vùng chạm 48px, nằm sát đáy (lấn một phần vùng vạch Home cho đỡ cao), tab đang chọn hiện chữ, các tab khác
@@ -89,14 +89,7 @@ export function BottomTabBar({ tabs }: Props) {
               >
                 {({ isActive }) => {
                   const active = isActive || extra;
-                  return (
-                  <>
-                    <span className="inline-flex size-[24px] shrink-0 items-center justify-center" aria-hidden="true">
-                      {tab.icon}
-                    </span>
-                    <span className={active ? "min-w-0 truncate" : "sr-only"}>{tab.label}</span>
-                  </>
-                  );
+                  return <PillTabBody icon={tab.icon} label={tab.label} active={active} iconOnlyClassName="sr-only" />;
                 }}
               </NavLink>
             </li>
@@ -111,14 +104,6 @@ export interface BottomSelectItem<T extends string> {
   label: string;
   icon: ReactNode;
   count?: number;
-}
-
-function CountBadge({ count, className }: { count: number; className: string }) {
-  return (
-    <span className={cn("pointer-events-none absolute min-w-[18px] rounded-full px-1 text-center text-[11px] font-semibold leading-[18px] tabular-nums", className)}>
-      {formatBadge(count)}
-    </span>
-  );
 }
 
 /** Cùng thanh nổi nhưng để chuyển tab TRONG một trang (không đổi đường dẫn). */
@@ -154,7 +139,7 @@ export function BottomSelectBar<T extends string>({ items, value, onChange, aria
               aria-controls={panelId}
               tabIndex={active ? 0 : -1}
               title={item.label}
-              className={cn(ITEM, itemTone(active), "relative")}
+              className={cn(ITEM, itemTone(active))}
               onClick={() => onChange(item.id)}
               onKeyDown={(e) => {
                 const to = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: items.length - 1 }[e.key];
@@ -163,18 +148,7 @@ export function BottomSelectBar<T extends string>({ items, value, onChange, aria
                 move(to);
               }}
             >
-              <span className="relative inline-flex size-[24px] shrink-0 items-center justify-center [&>svg]:size-[24px]" aria-hidden="true">
-                {item.icon}
-                {!active && item.count !== undefined && <CountBadge count={item.count} className="left-[14px] -top-2.5 bg-muted text-muted-foreground" />}
-              </span>
-              <span className={active ? "min-w-0 truncate" : "sr-only"}>{item.label}</span>
-              {/* Tab đang chọn có chữ cạnh icon: số nằm ở góc trên phải của viên, khỏi đè chữ. */}
-              {item.count !== undefined && (
-                <>
-                  {active && <span aria-hidden="true"><CountBadge count={item.count} className="right-0 -top-1 bg-primary text-primary-foreground" /></span>}
-                  <span className="sr-only">{formatBadge(item.count)}</span>
-                </>
-              )}
+              <PillTabBody icon={item.icon} label={item.label} count={item.count} active={active} iconOnlyClassName="sr-only" />
             </button>
           </li>
         );
