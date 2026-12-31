@@ -63,7 +63,13 @@ export interface PaginatedPosts {
  */
 export async function listClanPosts(
   clanId: string,
-  opts: { page?: number; pageSize?: number; type?: ClanPostType | null; search?: string } = {},
+  opts: {
+    page?: number;
+    pageSize?: number;
+    type?: ClanPostType | null;
+    search?: string;
+    includeHidden?: boolean;
+  } = {},
   client: Client = defaultClient,
 ): Promise<PaginatedPosts> {
   const page = Math.max(1, opts.page ?? 1);
@@ -73,8 +79,8 @@ export async function listClanPosts(
   let q = client
     .from("clan_posts")
     .select(POST_COLUMNS, { count: "exact" })
-    .eq("clan_id", clanId)
-    .neq("status", "hidden");
+    .eq("clan_id", clanId);
+  if (!opts.includeHidden) q = q.neq("status", "hidden");
   if (opts.type) q = q.eq("type", opts.type);
   // Bỏ ký tự có nghĩa trong cú pháp `or`/`ilike` của PostgREST; khớp có dấu (cột chưa có bản không dấu).
   const term = (opts.search ?? "").replace(/[%_,()\\]/g, " ").trim();

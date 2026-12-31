@@ -29,6 +29,12 @@ describe("splitFieldClasses", () => {
     expect(r.field).toBe("h-10");
   });
 
+  it("để padding rộng cho hai nút hành động trên chính input", () => {
+    const r = splitFieldClasses("font-mono pr-[88px]");
+    expect(r.wrapper).toBe("");
+    expect(r.field).toBe("font-mono pr-[88px]");
+  });
+
   it("không nhầm class chỉ TRÔNG giống chiều ngang", () => {
     const r = splitFieldClasses("whitespace-nowrap shrink-0");
     expect(r.wrapper).toBe("shrink-0");

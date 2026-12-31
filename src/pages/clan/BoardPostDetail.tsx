@@ -27,6 +27,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/hooks/useAuth";
+import { useMemberName } from "@/hooks/useClanMembers";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
 import {
   createComment,
@@ -73,6 +74,7 @@ export default function BoardPostDetail({
   const { clan } = useClanContext();
   const clanId = clan.id;
   const isAdmin = isClanAdmin(clan);
+  const memberName = useMemberName(clanId);
 
   const {
     data: post,
@@ -144,7 +146,7 @@ export default function BoardPostDetail({
                     minute: "2-digit",
                   })}
                 </time>,
-                isAuthor ? t`bạn` : post.author_id.slice(0, 8),
+                isAuthor ? t`bạn` : memberName(post.author_id),
               ]}
             />
 
@@ -186,6 +188,7 @@ export default function BoardPostDetail({
             <Comments
               postId={post.id}
               isMember={clan.myRole !== null || clan.isPlatformAdmin}
+              memberName={memberName}
             />
           </Article>
 
@@ -324,7 +327,7 @@ function PostActionBar({
 
 // ─── Comments ──────────────────────────────────────────────────────
 
-function Comments({ postId, isMember }: { postId: string; isMember: boolean }) {
+function Comments({ postId, isMember, memberName }: { postId: string; isMember: boolean; memberName: (authorId: string) => string }) {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [body, setBody] = useState("");
@@ -354,7 +357,7 @@ function Comments({ postId, isMember }: { postId: string; isMember: boolean }) {
             >
               <p className="whitespace-pre-line">{c.body}</p>
               <p className="text-xs text-muted-foreground">
-                {c.author_id === user?.id ? t`bạn` : c.author_id.slice(0, 8)}
+                {c.author_id === user?.id ? t`bạn` : memberName(c.author_id)}
                 {" · "}
                 {new Date(c.created_at).toLocaleString("vi-VN", {
                   hour: "2-digit",

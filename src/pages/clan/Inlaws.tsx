@@ -610,7 +610,7 @@ function PendingRow({
           readOnly
           icon={<IconLink />}
           value={confirmUrl}
-          className="font-mono"
+          className="font-mono pr-[88px]"
           onFocus={(e) => e.currentTarget.select()}
           action={
             <span className="flex items-center">
