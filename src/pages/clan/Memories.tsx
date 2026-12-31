@@ -7,7 +7,6 @@ import { useMemo, useState } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { DetailRows } from "@/components/DetailRows";
-import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { FabGroup } from "@/components/FabGroup";
 import { useHubEmbedded } from "@/components/hubEmbed";
@@ -358,8 +357,8 @@ export default function Memories() {
         onClose={close}
         // Cùng khuôn ngăn kéo xem ở Danh bạ: cỡ lg, tiêu đề chung + tên ở dòng phụ.
         size="lg"
-        title={t`Thông tin đóng góp`}
-        subtitle={viewing?.person_name ?? t`Chuyện chung của họ`}
+        title={viewing?.person_name ?? t`Chuyện chung của họ`}
+        subtitle={viewing ? (KIND_STYLE[viewing.kind] ?? KIND_STYLE.story).label : undefined}
         guard={false}
       >
         {viewing && (
@@ -367,7 +366,7 @@ export default function Memories() {
           // bên trong gốc (như các ngăn kéo xem khác) mới giữ hàng ngang và dính đáy (mt-auto).
           <div>
             <div className="space-y-4">
-              <DetailHeaderCard><MemoryCard memory={viewing} /></DetailHeaderCard>
+              <MemoryCard memory={viewing} paper />
               {PHOTO_IDENTIFY_ENABLED && viewing.identify && viewing.media_url && !viewing.is_external && (
                 <MemoryFaces memory={viewing} canModerate={canModerate} />
               )}
@@ -397,7 +396,7 @@ export default function Memories() {
                     }
                   }}
                 >
-                  <IconTrash className="mr-1.5 h-4 w-4" />
+                  <IconTrash />
                   {t`Xoá`}
                 </Button>
                 {canModerate && viewing.status === "visible" && (
@@ -407,13 +406,13 @@ export default function Memories() {
                       statusM.mutate({ id: viewing.id, s: "hidden" })
                     }
                   >
-                    <IconX className="mr-1.5 h-4 w-4" />
+                    <IconX />
                     {t`Ẩn`}
                   </Button>
                 )}
                 {canModerate && viewing.status === "visible" && (
                   <Button onClick={() => setPanel({ mode: "apply", id: viewing.id })}>
-                    <IconBook className="mr-1.5 h-4 w-4" />
+                    <IconBook />
                     {t`Đưa vào gia phả`}
                   </Button>
                 )}
@@ -423,7 +422,7 @@ export default function Memories() {
                       statusM.mutate({ id: viewing.id, s: "visible" })
                     }
                   >
-                    <IconCheck className="mr-1.5 h-4 w-4" />
+                    <IconCheck />
                     {viewing.status === "pending" ? t`Duyệt` : t`Hiện lại`}
                   </Button>
                 )}

@@ -47,6 +47,7 @@ export function MemoryCard({
   actions,
   showPerson = false,
   onIdentify,
+  paper = false,
 }: {
   memory: MemoryCardData;
   badge?: ReactNode;
@@ -54,6 +55,8 @@ export function MemoryCard({
   showPerson?: boolean;
   /** Ảnh nhờ nhận diện: bấm "Đây là ai?" mở công cụ khoanh mặt. */
   onIdentify?: () => void;
+  /** Tờ giấy trong ngăn kéo xem: chữ lớn, không viền, thông tin phụ là một dòng chữ nhỏ. */
+  paper?: boolean;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   // Link ngoài: chỉ nhúng thẳng khi là tệp ảnh / âm thanh trực tiếp; còn lại (Google Photos, Drive,
@@ -69,7 +72,7 @@ export function MemoryCard({
     .filter(Boolean)
     .join(" · ");
   return (
-    <article className="space-y-2 rounded-lg border bg-card p-3">
+    <article className={paper ? "space-y-2 rounded-[18px] bg-card p-3.5 text-[17px]" : "space-y-2 rounded-lg border bg-card p-3"}>
       {(badge || (showPerson && memory.person_name)) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {showPerson && memory.person_name ? (
@@ -154,7 +157,12 @@ export function MemoryCard({
       )}
       {memory.body && <ClampedText text={memory.body} />}
 
-      {/* Một dòng thông tin phụ: trái = nơi chốn (chữ, có thể dài), phải = chip người góp · năm · ngày gửi. */}
+      {paper ? (
+        <p className="text-sm text-muted-foreground" title={memory.source ? t`Nguồn: ${memory.source}` : undefined}>
+          {[who, memory.year_approx ? t`khoảng ${memory.year_approx}` : null, memory.place, date].filter(Boolean).join(" · ")}
+        </p>
+      ) : (
+      // Một dòng thông tin phụ: trái = nơi chốn (chữ, có thể dài), phải = chip người góp · năm · ngày gửi.
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
         {memory.place ? (
           <span className="inline-flex min-w-0 items-center gap-1">
@@ -181,6 +189,7 @@ export function MemoryCard({
           </Chip>
         </span>
       </div>
+      )}
 
       {zoom && memory.media_url && (
         <ImageLightbox
