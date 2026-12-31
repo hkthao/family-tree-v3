@@ -174,7 +174,8 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   cardYears: { flexDirection: "row", alignItems: "center", marginTop: 2 },
-  cardGen: { fontSize: 9.5, fontWeight: 700, color: "#FFFFFF", backgroundColor: COLORS.primary, borderRadius: 3, paddingHorizontal: 3.5, marginRight: 4 },
+  cardGen: { minWidth: 13, height: 13, paddingHorizontal: 3, paddingBottom: 3, alignItems: "center", justifyContent: "center", backgroundColor: COLORS.primary, borderRadius: 3, marginRight: 4 },
+  cardGenText: { fontSize: 9.5, fontWeight: 700, lineHeight: 1, color: "#FFFFFF", textAlign: "center" },
   cardChip: { fontSize: 9.5, fontWeight: 600, color: COLORS.primary, backgroundColor: "#F1E6E1", borderRadius: 7, paddingHorizontal: 8, paddingVertical: 1, marginTop: 3, marginBottom: 4 },
   cardRowLine: { flexDirection: "row", justifyContent: "space-between", borderTopWidth: 0.5, borderTopColor: "#E4DFD6", marginLeft: 10, paddingRight: 10, paddingVertical: 2 },
   cardRowValue: { flex: 1, fontSize: 10, fontWeight: 600, textAlign: "right", marginLeft: 6, maxLines: 1, textOverflow: "ellipsis" },
@@ -1592,7 +1593,11 @@ function renderCardModel(m: CardModel): React.ReactNode {
       <Image src={m.photoUri ?? avatarSrc(m.gender)} style={styles.avatarImg} />
       <Text style={[styles.personName, serifStyle(), { maxLines: 2, textOverflow: "ellipsis" }]}>{m.name}</Text>
       <View style={styles.cardYears}>
-        {m.generation !== null ? <Text style={styles.cardGen}>{m.generation}</Text> : null}
+        {m.generation !== null ? (
+          <View style={styles.cardGen}>
+            <Text style={styles.cardGenText}>{m.generation}</Text>
+          </View>
+        ) : null}
         <Text style={{ fontSize: 10 }}>{m.years || "—"}</Text>
       </View>
       <Text style={styles.cardChip}>{m.chip}</Text>
@@ -2278,9 +2283,9 @@ function TreeDiagramPage({
         {subtitle ??
           "Mỗi ô là một thành viên; ô nhạt viền đứt là dâu/rể kết hôn vào họ. Tên đọc từ trên xuống. Thuỷ tổ ở đầu, các đời xuôi xuống dưới."}
       </Text>
-      <View style={{ alignItems: "center", justifyContent: "center", height: SVG_H }}>
+      <View style={{ alignItems: "center", justifyContent: "center", height: fitPage ? drawH : SVG_H }}>
       {/* react-pdf không có <Image> trong <Svg>: avatar vẽ bằng <Image> đặt chồng đúng toạ độ ô (nhân hệ số co `fit`). */}
-      <View style={{ width: drawW, height: drawH, position: "relative" }}>
+      <View style={{ width: drawW, height: drawH, flexShrink: 0, position: "relative" }}>
       <Svg
         width={drawW}
         height={drawH}
