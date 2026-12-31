@@ -1,4 +1,6 @@
 import { Document, Image, Page, Text, View } from "@react-pdf/renderer";
+import { InlineQr } from "@/lib/pdf/InlineQr";
+import { avatarSrc } from "@/lib/pdf/ClanBookPdf";
 
 import { PageNumber, SectionTitle } from "@/lib/pdf/bookPages";
 import { BOOK_WATERMARKS } from "@/lib/pdf/bookWatermarks";
@@ -34,6 +36,7 @@ const CARD_GAP = 8;
 
 type RelationCard = {
   id: string;
+  personId: string;
   name: string;
   gender: "M" | "F";
   years: string;
@@ -56,14 +59,7 @@ function basicPersonRows(person: RelPerson): [string, string][] {
   ];
 }
 
-function relationCard(card: RelationCard) {
-  const initials = card.name
-    .trim()
-    .split(/\s+/)
-    .slice(-2)
-    .map((part) => part[0] ?? "")
-    .join("")
-    .toLocaleUpperCase("vi");
+function relationCard(card: RelationCard, photos?: Map<string, string>, token?: string, origin?: string) {
   return (
     <View
       key={card.id}
@@ -80,28 +76,9 @@ function relationCard(card: RelationCard) {
         paddingTop: 8,
       }}
     >
+      <View style={{ position: "absolute", right: 5, top: 5, zIndex: 2 }}><InlineQr token={token} origin={origin ?? ""} page="person" id={card.personId} /></View>
       <View style={{ alignItems: "center", paddingHorizontal: 8 }}>
-        <View
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: 17,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: card.gender === "M" ? "#DDE6EB" : "#ECDDE3",
-            marginBottom: 3,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              color: card.gender === "M" ? "#315465" : "#79445A",
-            }}
-          >
-            {initials}
-          </Text>
-        </View>
+        <Image src={photos?.get(card.personId) ?? avatarSrc(card.gender)} style={{ width: 34, height: 34, borderRadius: 17, objectFit: "cover", marginBottom: 3 }} />
         <Text
           style={[
             serifStyle(),
@@ -166,7 +143,7 @@ function relationCard(card: RelationCard) {
   );
 }
 
-function relationCardPages(title: string, intro: string, cards: RelationCard[]) {
+function relationCardPages(title: string, intro: string, cards: RelationCard[], photos?: Map<string, string>, token?: string, origin?: string) {
   const s = sectionStyles();
   const pages: RelationCard[][] = [];
   for (let i = 0; i < cards.length; i += 9) pages.push(cards.slice(i, i + 9));
@@ -189,7 +166,7 @@ function relationCardPages(title: string, intro: string, cards: RelationCard[]) 
           wrap={false}
           style={{ flexDirection: "row", marginBottom: 8 }}
         >
-          {pageCards.slice(rowIndex * 3, rowIndex * 3 + 3).map(relationCard)}
+          {pageCards.slice(rowIndex * 3, rowIndex * 3 + 3).map((c) => relationCard(c, photos, token, origin))}
         </View>
       ))}
     </Page>
@@ -390,6 +367,9 @@ export function RelationsPdf({
   genOffset,
   generatedAt,
   coverQrDataUri,
+  photos,
+  shareToken,
+  shareOrigin,
   fan,
 }: {
   clan: ClanDetail;
@@ -398,6 +378,9 @@ export function RelationsPdf({
   generatedAt: Date;
   /** QR trang bìa → link xem gia phả công khai (bỏ trống = không in QR). */
   coverQrDataUri?: string;
+  photos?: Map<string, string>;
+  shareToken?: string;
+  shareOrigin?: string;
   /** Thêm trang "Biểu đồ quạt" quanh người đang tra cứu ở cuối tài liệu (bỏ trống = không có). */
   fan?: RelationsFanOptions | null;
 }) {
@@ -450,6 +433,7 @@ export function RelationsPdf({
   const relativeCards: RelationCard[] = [
     ...report.line.map((person, index) => ({
       id: `ancestor-${person.id}`,
+      personId: person.id,
       name: person.full_name,
       gender: person.gender,
       years: relationYears(person),
@@ -459,6 +443,7 @@ export function RelationsPdf({
     ...(report.mother
       ? [{
           id: `mother-${report.mother.id}`,
+          personId: report.mother.id,
           name: report.mother.full_name,
           gender: report.mother.gender,
           years: relationYears(report.mother),
@@ -468,6 +453,7 @@ export function RelationsPdf({
       : []),
     ...report.spouses.map((person) => ({
       id: `spouse-${person.id}`,
+      personId: person.id,
       name: person.full_name,
       gender: person.gender,
       years: relationYears(person),
@@ -476,6 +462,7 @@ export function RelationsPdf({
     })),
     ...report.siblings.map((person) => ({
       id: `sibling-${person.id}`,
+      personId: person.id,
       name: person.full_name,
       gender: person.gender,
       years: relationYears(person),
@@ -484,6 +471,7 @@ export function RelationsPdf({
     })),
     ...[...report.fatherSiblings, ...report.motherSiblings].map((person) => ({
       id: `uncle-${person.id}`,
+      personId: person.id,
       name: person.full_name,
       gender: person.gender,
       years: relationYears(person),
@@ -495,6 +483,7 @@ export function RelationsPdf({
   ];
   const descendantCards: RelationCard[] = report.rows.map((r) => ({
     id: `descendant-${r.person.id}`,
+    personId: r.person.id,
     name: r.person.full_name,
     gender: r.person.gender,
     years: yearOf(r.person.birth_date) ? `sinh ${yearOf(r.person.birth_date)}` : "",
@@ -647,7 +636,7 @@ export function RelationsPdf({
           : relationCardPages(
               "Người thân",
               relativeIntro,
-              relativeCards,
+              relativeCards, photos, shareToken, shareOrigin,
             )}
         {descendantCards.length === 0
           ? <Page size="A4" style={bookStyles.page}>
@@ -658,7 +647,7 @@ export function RelationsPdf({
           : relationCardPages(
               `Con cháu (${descendantCards.length})`,
               `Có ${report.summary}. Mỗi trang tối đa 9 người.`,
-              descendantCards,
+              descendantCards, photos, shareToken, shareOrigin,
             )}
         {fan?.pages.map((pg) => (
           <RelationsFanPage

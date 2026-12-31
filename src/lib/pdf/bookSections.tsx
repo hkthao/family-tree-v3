@@ -578,13 +578,16 @@ export function ChunkedTable({
   cols,
   rows,
   chunk = 24,
+  first = 20,
 }: {
   cols: Col[];
   rows: (string | number)[][];
   chunk?: number;
+  /** Số dòng của khối đầu: ít hơn để đứng chung trang với tiêu đề mục (khối không cắt được). */
+  first?: number;
 }) {
-  const parts: (string | number)[][][] = [];
-  for (let i = 0; i < rows.length; i += chunk) parts.push(rows.slice(i, i + chunk));
+  const parts: (string | number)[][][] = [rows.slice(0, first)];
+  for (let i = first; i < rows.length; i += chunk) parts.push(rows.slice(i, i + chunk));
   return (
     <>
       {parts.map((part, i) => (

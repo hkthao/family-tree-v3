@@ -3,13 +3,14 @@ import type { ClanBookDocProps } from "@/lib/pdf/clanBook.worker";
 import type { BookBannerId } from "./bookBanners";
 import type { BookWatermarkId } from "@/lib/pdf/bookWatermarks";
 import { bookFilename } from "@/lib/pdf/bookFilename";
-import { makeCoverQr } from "@/lib/pdf/coverQr";
+import { makeCoverQrForLink } from "@/lib/pdf/coverQr";
 import { fetchImageBlob } from "@/lib/pdf/fetchImageBlob";
 import { getSignedPhotoUrlMap, isExternalPhoto } from "@/lib/photoUpload";
 import { HONOR_CATEGORY_LABEL } from "@/lib/queries/honor";
 import { withExportSlot } from "@/lib/pdf/exportSlot";
 import { getClanBookData } from "@/lib/queries/clan-book";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
+import { getOrCreateShareLink } from "@/lib/queries/share-links";
 
 export interface ExportClanBookOptions {
   tree?: boolean;
@@ -91,7 +92,13 @@ export async function buildClanBookPdf(
     },
   );
   // QR trang bìa → link gia phả công khai; lỗi thì không có QR.
-  const coverQrDataUri = await makeCoverQr(clan.id, options.shareOrigin ?? window.location.origin);
+  let shareToken: string | undefined;
+  let coverQrDataUri: string | undefined;
+  try {
+    const link = await getOrCreateShareLink(clan.id, { kind: "tree" });
+    shareToken = link.token;
+    coverQrDataUri = await makeCoverQrForLink(options.shareOrigin ?? window.location.origin, link);
+  } catch { /* không có QR */ }
 
   const docProps = {
     clan,
@@ -115,6 +122,8 @@ export async function buildClanBookPdf(
     photoByPersonId,
     coverByItemId,
     coverQrDataUri,
+    shareToken,
+    shareOrigin: options.shareOrigin ?? window.location.origin,
     // Giải nhãn ở luồng chính (nơi có ngôn ngữ đang chọn) rồi đưa sang worker dưới dạng chuỗi thường.
     honorLabels: { ...HONOR_CATEGORY_LABEL },
   };
@@ -164,7 +173,7 @@ export async function downloadClanBookPdf(
  * Persons whose signed URL or fetch fails are silently absent from
  * the returned map; the renderer falls back to the gendered avatar.
  */
-async function fetchPhotoDataUris(
+export async function fetchPhotoDataUris(
   persons: { id: string; photo_path: string | null }[],
 ): Promise<Map<string, string>> {
   const out = new Map<string, string>();

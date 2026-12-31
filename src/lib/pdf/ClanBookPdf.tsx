@@ -59,6 +59,7 @@ import {
   serifStyle,
   pdfSerifFamily,
 } from "./registerFont";
+import { InlineQr } from "./InlineQr";
 
 // ─── Page geometry (A4 in points) ──────────────────────────────────
 
@@ -622,6 +623,8 @@ interface Props {
   coverByItemId?: Map<string, string>;
   /** Mã QR tới các trang chia sẻ đã có link công khai trong ứng dụng. */
   coverQrDataUri?: string;
+  shareToken?: string;
+  shareOrigin?: string;
   /** id mục → số trang, in vào mục lục (xem bookPages). */
   tocPages?: Record<string, number>;
   /**
@@ -634,7 +637,7 @@ interface Props {
   honorLabels?: Record<HonorCategory, string>;
 }
 
-export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, coverByItemId, coverQrDataUri, tocPages, tocOnly, honorLabels }: Props) {
+export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, coverByItemId, coverQrDataUri, shareToken, shareOrigin, tocPages, tocOnly, honorLabels }: Props) {
   ensurePdfFontRegistered();
   const data = cleanBookStrings(rawData);
   // Toàn bộ sổ dùng MỘT font — font đã chọn ở cây (không còn trộn với Be Vietnam Pro).
@@ -1205,7 +1208,7 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                 <View key={ri} style={styles.cardRow} wrap={false}>
                   {row.map((p, ci) => (
                     <View key={p.id} style={[styles.card, ci === row.length - 1 ? styles.cardLast : {}, { height: PERSON_CARD_H }]}>
-                      {renderCardModel(detailModels.get(p.id)!)}
+                      {renderCardModel(detailModels.get(p.id)!, p.id, shareToken, shareOrigin)}
                     </View>
                   ))}
                 </View>
@@ -1232,7 +1235,7 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                 <View key={ri} style={styles.cardRow} wrap={false}>
                   {row.map((p, ci) => (
                     <View key={p.id} style={[styles.card, ci === row.length - 1 ? styles.cardLast : {}, { height: PERSON_CARD_H }]}>
-                      {renderCardModel(inLawModels.get(p.id)!)}
+                      {renderCardModel(inLawModels.get(p.id)!, p.id, shareToken, shareOrigin)}
                     </View>
                   ))}
                 </View>
@@ -1336,9 +1339,9 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                     ]}
                   >
                     {cover ? (
-                      <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>Mộ phần</Text></View>
+                      <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>Mộ phần</Text>{clan.share_sections?.includes("graves") ? <View style={{ position: "absolute", right: 5, bottom: 5 }}><InlineQr token={shareToken} origin={shareOrigin ?? ""} page="graves" id={rp.id} /></View> : null}</View>
                     ) : (
-                      <View style={{ position: "relative" }}><CoverPlaceholder kind="grave" /><Text style={styles.mediaCategory}>Mộ phần</Text></View>
+                      <View style={{ position: "relative" }}><CoverPlaceholder kind="grave" /><Text style={styles.mediaCategory}>Mộ phần</Text>{clan.share_sections?.includes("graves") ? <View style={{ position: "absolute", right: 5, bottom: 5 }}><InlineQr token={shareToken} origin={shareOrigin ?? ""} page="graves" id={rp.id} /></View> : null}</View>
                     )}
                     <View style={styles.mediaContent}>
                       <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
@@ -1389,9 +1392,9 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
                           ]}
                         >
                           {cover ? (
-                            <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>{category}</Text></View>
+                            <View style={{ position: "relative" }}><Image src={cover} style={styles.mediaImg} /><Text style={styles.mediaCategory}>{category}</Text>{clan.share_sections?.includes("heritage") ? <View style={{ position: "absolute", right: 5, bottom: 5 }}><InlineQr token={shareToken} origin={shareOrigin ?? ""} page="heritage" id={h.id} /></View> : null}</View>
                           ) : (
-                            <View style={{ position: "relative" }}><CoverPlaceholder kind="heritage" /><Text style={styles.mediaCategory}>{category}</Text></View>
+                            <View style={{ position: "relative" }}><CoverPlaceholder kind="heritage" /><Text style={styles.mediaCategory}>{category}</Text>{clan.share_sections?.includes("heritage") ? <View style={{ position: "absolute", right: 5, bottom: 5 }}><InlineQr token={shareToken} origin={shareOrigin ?? ""} page="heritage" id={h.id} /></View> : null}</View>
                           )}
                           <View style={styles.mediaContent}>
                             <Text style={[styles.mediaTitle, serifStyle()]}>{t.title}</Text>
@@ -1488,7 +1491,7 @@ interface CardModel {
 }
 
 /** Chiều cao thẻ danh bạ cố định để đủ lưới 3 × 3 trên một trang A4 (bản vẽ OTheDanhBa). */
-const PERSON_CARD_H = 202;
+const PERSON_CARD_H = 188;
 
 /** Một hôn phối in tên; nhiều hơn thì "tên đầu +N" (đủ tên ở bảng Quan hệ cưới gả). */
 function firstPlus(names: string[]): string {
@@ -1587,9 +1590,10 @@ function clip(text: string, max: number): string {
   return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).trimEnd()}…`;
 }
 
-function renderCardModel(m: CardModel): React.ReactNode {
+function renderCardModel(m: CardModel, id: string, token?: string, origin?: string): React.ReactNode {
   return (
     <>
+      <View style={{ position: "absolute", right: 5, top: 5, zIndex: 2 }}><InlineQr token={token} origin={origin ?? ""} page="person" id={id} /></View>
       <Image src={m.photoUri ?? avatarSrc(m.gender)} style={styles.avatarImg} />
       <Text style={[styles.personName, serifStyle(), { maxLines: 2, textOverflow: "ellipsis" }]}>{m.name}</Text>
       <View style={styles.cardYears}>
@@ -1950,6 +1954,7 @@ function TreeDiagramPage({
   // hai NẰM CÙNG MỘT TRANG (nếu cao hơn, react-pdf đẩy SVG sang trang mới
   // → trang tiêu đề bị trống). drawH ≤ SVG_H nên luôn an toàn.
   const SVG_H = 352;
+  const overview = !!branchSummaries?.size;
 
   const kidsOf = (id: string): PersonDetail[] =>
     (childrenByParent.get(id) ?? [])
@@ -2003,7 +2008,7 @@ function TreeDiagramPage({
     maxSyl = Math.max(maxSyl, sy.length);
     for (const s of sy) maxSylLen = Math.max(maxSylLen, s.length);
   }
-  maxSyl = Math.min(maxSyl, 6); // tên quá dài: cắt bớt (… ) ở dòng cuối
+  maxSyl = Math.min(maxSyl, 6); // tên quá dài: cắt bớt (…) ở dòng cuối
 
   const NAME_FS = 8;
   const YEAR_FS = 6.4;
@@ -2062,11 +2067,13 @@ function TreeDiagramPage({
   );
   const EXTRA_BLOCK =
     Math.max(0, ...rendered.map((p) => extraLinesOf(p).length)) * EXTRA_H;
+  // Chỗ riêng ở đáy ô cho "N người / xem trang": năm, giỗ, tuổi thọ nằm phía trên, không đè lên.
+  const BRANCH_H = overview ? 12 : 0;
   const CARD_H = Math.round(
     PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B +
       // Dòng "+N vợ/chồng" ở đáy ô, khi có người hơn hai vợ/chồng.
       (rendered.some((p) => otherSpouses(p.id).length > 2) ? 7 : 0) +
-      (branchSummaries?.size ? 12 : 0),
+      BRANCH_H,
   );
   const MARRIAGE_GAP = 6;
   const SIBLING_GAP = 12;
@@ -2167,12 +2174,14 @@ function TreeDiagramPage({
 
   if (singleRoots.length > 0) {
     const treeBottom = cards.reduce((m, c) => Math.max(m, c.y + CARD_H), 0);
-    const gridTop = connectedRoots.length > 0 ? treeBottom + ROW_GAP * 1.4 : 0;
-    const cols = Math.max(
-      1,
-      Math.ceil(Math.sqrt(singleRoots.length * (SVG_W / SVG_H))),
-    );
-    let gx = 0;
+    // Tờ tổng quan: xếp ngang cạnh cây thay vì xuống thêm hàng, để cả sơ đồ được phóng to hơn.
+    const beside = overview && connectedRoots.length > 0;
+    const gridTop = beside || connectedRoots.length === 0 ? 0 : treeBottom + ROW_GAP * 1.4;
+    const gridLeft = beside ? cursor + SIBLING_GAP : 0;
+    const cols = beside
+      ? singleRoots.length
+      : Math.max(1, Math.ceil(Math.sqrt(singleRoots.length * (SVG_W / SVG_H))));
+    let gx = gridLeft;
     let gy = gridTop;
     let col = 0;
     for (const s of singleRoots) {
@@ -2207,7 +2216,7 @@ function TreeDiagramPage({
       col += 1;
       if (col >= cols) {
         col = 0;
-        gx = 0;
+        gx = gridLeft;
         gy += CARD_H + ROW_GAP * 0.7;
       }
     }
@@ -2413,10 +2422,11 @@ function TreeDiagramPage({
               {yr ? (
                 <Text
                   x={c.cx}
-                  y={c.y + CARD_H - PAD_B - EXTRA_BLOCK - 1}
+                  y={c.y + CARD_H - PAD_B - BRANCH_H - EXTRA_BLOCK - 1}
                   style={{
                     fontFamily: pdfSerifFamily(),
-                    fontSize: YEAR_FS,
+                    // Dòng năm dài ("1918-2000", ngày sinh đủ) thu nhỏ một chút cho khỏi chạm viền ô hẹp.
+                    fontSize: yr.length >= 9 ? YEAR_FS - 0.8 : YEAR_FS,
                     fill: COLORS.muted,
                     textAnchor: "middle",
                   }}
@@ -2428,7 +2438,7 @@ function TreeDiagramPage({
                 <Text
                   key={`extra${ei}`}
                   x={c.cx}
-                  y={c.y + CARD_H - PAD_B - EXTRA_BLOCK + (ei + 1) * EXTRA_H - 1}
+                  y={c.y + CARD_H - PAD_B - BRANCH_H - EXTRA_BLOCK + (ei + 1) * EXTRA_H - 1}
                   style={{
                     fontFamily: pdfSerifFamily(),
                     fontSize: EXTRA_FS,
@@ -2545,7 +2555,7 @@ function birthOrder(a: PersonDetail, b: PersonDetail): number {
   return a.full_name.localeCompare(b.full_name, "vi");
 }
 
-function avatarSrc(g: "M" | "F"): string {
+export function avatarSrc(g: "M" | "F"): string {
   return g === "M" ? pdfAssets.avatarM : pdfAssets.avatarF;
 }
 

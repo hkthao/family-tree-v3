@@ -1,10 +1,11 @@
 import { pdf } from "@react-pdf/renderer";
 
-import { makeQrDataUrl } from "@/lib/cards/exportCard";
 import { RelationsPdf, type RelationsFanOptions } from "@/lib/pdf/RelationsPdf";
 import type { ClanDetail } from "@/lib/queries/clan-detail";
-import { shareLinkUrl } from "@/lib/shareUrls";
 import { getOrCreateShareLink } from "@/lib/queries/share-links";
+import { makeCoverQrForLink } from "@/lib/pdf/coverQr";
+import { fetchPhotoDataUris } from "@/lib/pdf/exportClanBook";
+import { supabase } from "@/lib/supabase";
 import type { RelationsReport } from "@/lib/relations";
 
 const slug = (s: string): string =>
@@ -24,13 +25,29 @@ export async function buildRelationsPdf(
 ): Promise<{ blob: Blob; filename: string }> {
   // QR trang bìa → link gia phả công khai, như bìa Sổ. Lỗi (không tạo được link) thì bỏ QR.
   let coverQrDataUri: string | undefined;
+  let shareToken: string | undefined;
   try {
     const link = await getOrCreateShareLink(clan.id, { kind: "tree" });
-    const url = shareLinkUrl(window.location.origin, link);
-    coverQrDataUri = (await makeQrDataUrl(url, "#00000000")) ?? undefined;
+    shareToken = link.token;
+    coverQrDataUri = await makeCoverQrForLink(window.location.origin, link);
   } catch {
     /* không có QR */
   }
+  // Ảnh thẻ: chỉ tải của những người có mặt trong báo cáo; lỗi thì dùng ảnh mặc định, không chặn xuất PDF.
+  let photos = new Map<string, string>();
+  try {
+    const ids = [...new Set(
+      [report.focal, ...report.line, report.mother, ...report.spouses, ...report.siblings, ...report.fatherSiblings, ...report.motherSiblings, ...report.rows.map((r) => r.person)]
+        .flatMap((p) => (p ? [p.id] : [])),
+    )];
+    // Chia lô để địa chỉ truy vấn không quá dài.
+    const persons: { id: string; photo_path: string | null }[] = [];
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data } = await supabase.from("persons").select("id, photo_path").in("id", ids.slice(i, i + 100));
+      persons.push(...(data ?? []));
+    }
+    photos = await fetchPhotoDataUris(persons);
+  } catch { /* không có ảnh */ }
   const blob = await pdf(
     <RelationsPdf
       clan={clan}
@@ -38,6 +55,9 @@ export async function buildRelationsPdf(
       genOffset={clan.generation_offset ?? 0}
       generatedAt={new Date()}
       coverQrDataUri={coverQrDataUri}
+      photos={photos}
+      shareToken={shareToken}
+      shareOrigin={window.location.origin}
       fan={fan}
     />,
   ).toBlob();
