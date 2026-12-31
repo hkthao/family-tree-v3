@@ -85,7 +85,8 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  padding: 8px;
+  /* Lề chuẩn của thẻ trong app (px-3.5). */
+  padding: 14px;
   overflow: auto;
   border-radius: inherit;
   scrollbar-width: none;
@@ -320,7 +321,7 @@
   .folder-toolbar-actions { display: flex; }
   .folder-toolbar-actions button { min-height: 38px; }
   .folder-scroll,
-  .folder-scroll[data-help] { padding: 12px; }
+  .folder-scroll[data-help] { padding: 14px; }
   .folder-people { flex-flow: row wrap; align-items: center; gap: 4px 16px; padding: 2px 5px; }
   .folder-person-content { flex: 0 1 auto; }
 }
