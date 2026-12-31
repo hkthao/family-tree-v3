@@ -224,11 +224,11 @@ it("chỉ hướng dẫn đăng bài và duyệt bài khi có đúng quyền", (
   const { dialog } = openGuide();
   expect(dialog.getByText(/Gõ vài chữ/)).toBeInTheDocument();
   expect(dialog.queryByText(/Đăng bài mới/)).toBeNull();
-  expect(dialog.queryByText(/đồng hồ cát/)).toBeNull();
+  expect(dialog.queryByText(/Bấm một bài có nhãn/)).toBeNull();
 
   rerender(guide({ ...props, options: { isMember: true, canModerate: true } }));
   expect(dialog.getByText(/Đăng bài mới/)).toBeInTheDocument();
-  expect(dialog.getByText(/đồng hồ cát/)).toBeInTheDocument();
+  expect(dialog.getByText(/Bấm một bài có nhãn/)).toBeInTheDocument();
 });
 
 it("chỉ hiện các cách xem Đại gia phả được cung cấp và ẩn việc thêm với khách", () => {

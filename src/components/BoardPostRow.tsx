@@ -63,7 +63,7 @@ export function BoardPostRow({
       >
         <span className="board-post-icon" aria-hidden="true"><TypeIcon /></span>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 break-words font-medium">
+          <p className="line-clamp-2 break-words font-semibold">
             {post.title || postDisplayTitle(null, post.body)}
           </p>
           {post.title && (
@@ -75,7 +75,7 @@ export function BoardPostRow({
             {formatRelative(post.created_at)}
             {t` · ${isAuthor ? t`bạn` : authorName}`}
           </p>
-          <ChipRow>
+          <ChipRow align="start">
             {post.pinned && (
               <Chip tone="primary" icon={<IconAward />}>
                 {t`Đã ghim`}

@@ -25,7 +25,7 @@ export const clanGuides = {
               ],
             }),
           canModerate && task(t`Xem bài chờ duyệt`,
-            t`Bấm nút có hình đồng hồ cát và số bài chờ duyệt dưới tiêu đề. Trang duyệt bài sẽ mở ra.`),
+            t`Bấm một bài có nhãn “Chờ duyệt” trong danh sách, đọc xong rồi bấm “Duyệt đăng” hoặc “Từ chối”.`),
         ],
         article: () => ({ slug: "bang-tin", label: t`Hướng dẫn Bảng tin` }),
         videoWhen: () => false,

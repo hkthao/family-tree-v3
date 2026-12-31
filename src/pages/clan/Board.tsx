@@ -2,7 +2,7 @@ import { FilterGroup } from "@/components/form/FilterGroup";
 import { PageGuide } from "@/components/PageGuide";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { BoardPostRow, TYPE_LABEL } from "@/components/BoardPostRow";
@@ -103,14 +103,6 @@ export default function Board() {
         actionsBelow
         actions={
           <>
-            {admin && (pendingQ.data?.length ?? 0) > 0 && (
-              <Link
-                to={`/clans/${clanId}/board/moderation`}
-                className="h-10 inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 text-sm text-amber-700 dark:text-amber-300 hover:bg-amber-500/20"
-              >
-                {t`⏳ ${pendingQ.data!.length} chờ duyệt`}
-              </Link>
-            )}
             {isMember && user && (
               <Fab
                 to={`/clans/${clanId}/board/new`}
@@ -201,7 +193,7 @@ export default function Board() {
       )}
 
       {rows.length > 0 && (
-        <DividedList as="ul" inset="icon" className="board-post-list">
+        <DividedList as="ul" inset="icon" className="board-post-list board-post-grid">
           {rows.map((post) => (
             <BoardPostRow
               key={post.id}
