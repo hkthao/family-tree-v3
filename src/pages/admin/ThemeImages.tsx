@@ -2,9 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 
 import { FormSection } from "@/components/form/FormSection";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
-import { IconLink, IconTag, IconX } from "@/components/icons";
+import { IconLink, IconTag, IconTrash } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -94,35 +96,22 @@ export function ThemeImages({
   return (
     <div className="space-y-4">
       {list.data?.length ? (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <DividedList as="ul" inset="text" className="border">
           {list.data.map((a) => (
-            <li key={a.id} className="space-y-1">
+            <ListItemRow key={a.id} tapClassName="gap-3 p-3" label={t`Thao tác với hình ${kindLabel(a.kind)}`} actions={!readOnly ? [
+              { label: t`Xoá hình`, icon: <IconTrash />, disabled: del.isPending, onSelect: () => del.mutate(a) },
+            ] : undefined}>
               <div
-                className="relative aspect-video rounded-lg bg-muted bg-cover bg-center"
+                className="h-16 w-24 shrink-0 rounded-lg bg-muted bg-cover bg-center"
                 style={{ backgroundImage: `url(${themeAssetUrl(a.path)})` }}
-              >
-                {!readOnly && (
-                  <Button
-                    type="button"
-                    variant="destructive-outline"
-                    data-edit-only
-                    aria-label={t`Xoá hình`}
-                    title={t`Xoá hình`}
-                    disabled={del.isPending}
-                    onClick={() => del.mutate(a)}
-                    className="absolute right-1 top-1"
-                  >
-                    <IconX />
-                  </Button>
-                )}
-              </div>
-              <p className="text-xs font-medium">{kindLabel(a.kind)}</p>
-              <p className="line-clamp-2 text-xs text-muted-foreground">
-                {a.credit} · {a.license}
-              </p>
-            </li>
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-medium">{kindLabel(a.kind)}</span>
+                <span className="line-clamp-2 text-xs text-muted-foreground">{a.credit} · {a.license}</span>
+              </span>
+            </ListItemRow>
           ))}
-        </ul>
+        </DividedList>
       ) : (
         <p className="text-sm text-muted-foreground">{t`Chưa có hình nào.`}</p>
       )}

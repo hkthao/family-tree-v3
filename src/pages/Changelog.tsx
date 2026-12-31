@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { AnnouncementPanel } from "@/components/AnnouncementPanel";
 import { AccountAnnouncementRow } from "@/components/AccountAnnouncementRow";
+import { DividedList } from "@/components/DividedList";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterableSelect } from "@/components/FilterableSelect";
@@ -135,7 +136,7 @@ export default function Changelog() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="account-feed-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="account-feed-list rounded-2xl border shadow-sm">
           {filtered.map((row) => (
             <AccountAnnouncementRow
               key={row.id}
@@ -144,7 +145,7 @@ export default function Changelog() {
               unread={false}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       <AnnouncementPanel

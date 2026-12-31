@@ -1076,6 +1076,21 @@ html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
 :where(.side-panel-body) { padding-top: 3px; }
 .side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: var(--sheet-x); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 
+/* Mũi tên "›" ở cuối hàng danh sách chỉ cần trên điện thoại; máy tính có con trỏ và nền khi rê chuột rồi.
+   Không đụng mũi tên mở/đóng (có aria-expanded) và nút chuyển trang (không nằm trong hàng). */
+@media (min-width: 1024px) {
+  :is(li, .apple-lines > *, .divide-y > *) :is(.icon-chevron-right, .row-chevron):not([aria-expanded] *),
+  .tool-rows :is(a, button)::after { display: none !important; }
+}
+/* MỘT quy tắc cho MỌI danh sách chia vạch (DividedList, `divide-y`, danh sách quản trị): dòng đang rê chuột thì ẩn
+   đường kẻ ngay trên và dưới nó. "Dòng được tô" = chính dòng đó, hoặc con trực tiếp của nó, có lớp `hover:bg-*`.
+   !important để thắng CSS riêng của từng trang vẽ đường kẻ. */
+@media (hover: hover) {
+  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)),
+  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)) + * { border-color: transparent !important; }
+  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover))::before,
+  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)) + *::before { opacity: 0 !important; }
+}
 /* Danh sách kiểu Apple: dòng đang được tô nền (rê chuột, mục đang mở) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín
    hai mép mà đường kẻ thụt vào trông như bị lệch. Chỉ tính dòng thật sự đổi nền. Form: xem components/form/form.css. */
 .apple-lines > :is(:is(a, button, label).bg-soft, :has(> :is(a, button, label).bg-soft))::before,

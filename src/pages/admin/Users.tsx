@@ -5,6 +5,9 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { Chip } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
+import { IconPencil, IconTrash } from "@/components/icons";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -93,6 +96,15 @@ export function UsersTab({ callerId }: { callerId: string }) {
     },
     onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
+  const deleteProfile = async (profile: AdminProfileRow) => {
+    const ok = await confirm({
+      title: t`Bạn có chắc muốn xoá vĩnh viễn ${profile.display_name ?? profile.email ?? t`user này`}?`,
+      description: t`Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được.`,
+      confirmLabel: t`Xoá tài khoản`,
+      destructive: true,
+    });
+    if (ok) deleteM.mutate(profile.id);
+  };
 
   return (
     <div className="space-y-3">
@@ -155,16 +167,18 @@ export function UsersTab({ callerId }: { callerId: string }) {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {paging.paged.map((p) => (
             <UserRow
               key={p.id}
               profile={p}
               isSelf={p.id === callerId}
               onOpen={() => setPanel({ mode: "view", profile: p })}
+              onEdit={() => setPanel({ mode: "edit", profile: p })}
+              onDelete={() => void deleteProfile(p)}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (
@@ -201,15 +215,7 @@ export function UsersTab({ callerId }: { callerId: string }) {
               closePanel();
               invalidate();
             }}
-            onDelete={async () => {
-              const ok = await confirm({
-                title: t`Bạn có chắc muốn xoá vĩnh viễn ${panel.profile.display_name ?? panel.profile.email ?? t`user này`}?`,
-                description: t`Mọi clan họ sở hữu sẽ thành owner_id = null. Không khôi phục được.`,
-                confirmLabel: t`Xoá tài khoản`,
-                destructive: true,
-              });
-              if (ok) deleteM.mutate(panel.profile.id);
-            }}
+            onDelete={() => deleteProfile(panel.profile)}
           />
         )}
       </SidePanel>
@@ -221,16 +227,22 @@ function UserRow({
   profile,
   isSelf,
   onOpen,
+  onEdit,
+  onDelete,
 }: {
   profile: AdminProfileRow;
   isSelf: boolean;
   onOpen: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   const registered = formatDate(profile.created_at);
   const name = profile.display_name ?? profile.email ?? profile.id;
   return (
-    <li>
-      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${name}`} actions={[
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+      ...(!isSelf ? [{ label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete }] : []),
+    ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent
           icon={<IconUser />}
           aside={
@@ -248,8 +260,7 @@ function UserRow({
           {/* Tên đã là email thì không lặp lại. */}
           {profile.email && profile.email !== name && <span className="block truncate text-sm text-muted-foreground">{profile.email}</span>}
         </AdminRowContent>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

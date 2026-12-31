@@ -1,13 +1,14 @@
 import { SegmentedRadio } from "@/components/form/SegmentedRadio";
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import {
@@ -15,14 +16,17 @@ import {
 } from "@/components/heritageCategoryStyle";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { useToast } from "@/components/Toast";
 import {
   IconPlus,
+  IconPencil,
   IconScroll,
   IconSearch,
   IconTag,
+  IconTrash,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
-import { PanelLink } from "@/components/panel/PanelLink";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { CustomCard } from "@/pages/Customs";
@@ -42,6 +46,7 @@ import { unaccent } from "@/lib/unaccent";
 import { useUrlState } from "@/hooks/useUrlState";
 import {
   HERITAGE_CATEGORY_LABEL,
+  deleteHeritageItem,
   listHeritageItems,
   type HeritageCategory,
 } from "@/lib/queries/heritage";
@@ -55,6 +60,10 @@ export default function Heritage() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const confirm = useConfirm();
+  const toast = useToast();
   const isMember = effectiveRole(clan) !== null;
 
   // 2 tab: "clan" = di sản riêng của họ · "sotay" = Sổ tay Văn hoá chung.
@@ -219,14 +228,19 @@ export default function Heritage() {
             <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[72px]">
               {paged.map((i) => {
                 return (
-                  <li key={i.id}>
-                    <PanelLink
-                      to={`/clans/${clan.id}/heritage/${i.id}`}
-                      panel="heritage-view"
-                      panelParams={{ pid: i.id }}
-                    className="transition-colors hover:bg-soft"
-                    >
-                      <HeritageHubRow
+                  <ListItemRow key={i.id} to={ `/clans/${clan.id}/heritage/${i.id}` }
+                    panel="heritage-view" panelParams={{ pid: i.id }} chevron
+                    actions={canEdit ? [
+                      { label: t`Sửa`, icon: <IconPencil />, onSelect: () => navigate(`/clans/${clan.id}/heritage/${i.id}/edit`) },
+                      { label: t`Xoá`, icon: <IconTrash />, onSelect: async () => {
+                        const ok = await confirm({ title: t`Xoá mục di sản này?`, description: t`Xoá cả ảnh và ghi âm kèm theo.`, confirmLabel: t`Xoá`, destructive: true });
+                        if (!ok) return;
+                        try { await deleteHeritageItem(i.id); await qc.invalidateQueries({ queryKey: ["heritage", clan.id] }); toast.success(t`Đã xoá`); }
+                        catch (e) { toast.error(t`Không xoá được`, { description: (e as Error).message }); }
+                      } },
+                    ] : undefined}
+                    label={t`Thao tác với ${i.title}`}>
+                    <HeritageHubRow
                         tone={i.category === "custom" ? "green" : "rose"}
                         icon={(() => { const CategoryIcon = HERITAGE_CATEGORY_ICON[i.category]; return <CategoryIcon className="size-5" />; })()}
                         title={i.title}
@@ -235,8 +249,7 @@ export default function Heritage() {
                           [i.photo_count ? t`${i.photo_count} ảnh` : "", i.audio_count ? t`${i.audio_count} ghi âm` : "", i.video_count ? `${i.video_count} video` : "", i.people_count ? t`${i.people_count} người` : ""].filter(Boolean).join(" · "),
                         ]}
                       />
-                    </PanelLink>
-                  </li>
+                  </ListItemRow>
                 );
               })}
             </DividedList>

@@ -41,6 +41,9 @@ import {
   IconTree,
   IconMoon,
   IconClock,
+  IconScroll,
+  IconUser,
+  IconList,
 } from "@/components/icons";
 import { ClanStatsPanel } from "@/components/ClanStatsPanel";
 import {
@@ -542,7 +545,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
       )}
       {/* Sau đó tới Tư liệu dòng họ; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
-        <OverviewGroup title={t`Tư liệu dòng họ`} split>
+        <OverviewGroup icon={<IconScroll />} title={t`Tư liệu dòng họ`} split>
           {/* Máy tính: hai cột độc lập để mục đang mở không chiếm cả hàng; điện thoại: một cột. */}
           <div className="overview-col">
           {show("stats") &&
@@ -658,7 +661,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
             </p>
           </div>
           <div className="flex gap-2">
-            <Button asChild className="min-h-11 flex-1 whitespace-nowrap rounded-full px-2 sm:flex-none sm:px-4">
+            <Button asChild className="min-h-11 lg:min-h-9 flex-1 whitespace-nowrap rounded-full px-2 sm:flex-none sm:px-4">
               <Link
                 to={`/clans/${clan.id}/tree${treeEmpty ? "" : "?view=lineage"}`}
                 onClick={() => {
@@ -670,7 +673,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
                 {treeEmpty ? t`Xem cây gia phả` : t`Tôi là ai trong cây?`}
               </Link>
             </Button>
-            <Button variant="outline" className="min-h-11 shrink-0 rounded-full px-4" onClick={dismissWelcome}>
+            <Button variant="outline" className="min-h-11 lg:min-h-9 shrink-0 rounded-full px-4" onClick={dismissWelcome}>
               <IconClock className="h-4 w-4 mr-1.5" />
               {t`Để sau`}
             </Button>
@@ -729,7 +732,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               </TrackedCard>
             )}
           </div>
-            <OverviewGroup title={t`Của tôi`} split>
+            <OverviewGroup icon={<IconUser />} title={t`Của tôi`} split>
               {/* Máy tính: hai cột độc lập; điện thoại: một cột theo đúng thứ tự. */}
               <div className="overview-col overview-col-mine overview-col-dau">
                 {isMember && userId && show("profile") && (
@@ -752,7 +755,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
             </OverviewGroup>
           {!hasSide && nextStepCard}
           {!hasSide && (
-            <OverviewGroup title={t`Khác`}>
+            <OverviewGroup icon={<IconList />} title={t`Khác`}>
               {hasToday && (
                 <TrackedCard card="almanac">
                   <SectionCard
@@ -776,7 +779,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
       ) : null}
 
       {treeEmpty && showQuick && (
-        <OverviewGroup title={t`Khác`}>
+        <OverviewGroup icon={<IconList />} title={t`Khác`}>
           <CustomizeRow onOpen={() => setCustomizeOpen(true)} />
         </OverviewGroup>
       )}
@@ -1093,6 +1096,11 @@ function CompletionTile({
       icon={<IconCheck />}
       title={t`Gia phả đã đầy đủ ${percent}%`}
       description={t`Xem đã điền đủ thông tin cho bao nhiêu người và còn cần bổ sung gì.`}
+      footer={
+        <Link to={`/clans/${clanId}/todo`} className={`${CARD_TEXT_ACTION} -mr-2`}>
+          {t`Bổ sung ngay`} <IconArrowRight className="h-4 w-4" />
+        </Link>
+      }
     >
       <Link
         to={`/clans/${clanId}/todo`}
@@ -1132,10 +1140,6 @@ function CompletionTile({
             </span>
           )}
         </p>
-        <span className="overview-cta">
-          <IconArrowRight className="size-4" />
-          {t`Bổ sung ngay`}
-        </span>
       </Link>
     </SectionCard>
   );

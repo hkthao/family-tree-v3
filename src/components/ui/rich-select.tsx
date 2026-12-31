@@ -32,6 +32,7 @@ export function RichSelect<T extends string>({
   hint,
   ariaLabel,
   value,
+  values,
   onChange,
   options,
   searchable,
@@ -67,6 +68,8 @@ export function RichSelect<T extends string>({
   hint?: string;
   ariaLabel: string;
   value: T;
+  /** Có thì là ô chọn NHIỀU: bấm một dòng để tích / bỏ tích, danh sách không tự đóng; `onChange` nhận dòng vừa bấm. */
+  values?: readonly T[];
   onChange: (value: T) => void;
   options: RichSelectOption<T>[];
 }) {
@@ -82,12 +85,14 @@ export function RichSelect<T extends string>({
   const autoId = useId();
   const id = fixedId ?? autoId;
   const showSearch = searchable === "always" || (searchable !== false && options.length >= 5);
-  const shown = options.filter(
+  const matched = options.filter(
     (o) =>
       !showSearch || !query.trim() ||
       matchesName(o.label, query) ||
       (o.description ? matchesName(o.description, query) : false),
   );
+  // Chọn nhiều thường là danh sách dài (mọi dòng họ): vẽ 100 dòng đầu, gõ để lọc ra phần còn lại.
+  const shown = values ? matched.slice(0, 100) : matched;
   const close = () => {
     setOpen(false);
     setQuery("");
@@ -222,7 +227,7 @@ export function RichSelect<T extends string>({
       const option = shown[Math.max(0, activeIndex)];
       if (option) {
         onChange(option.value);
-        closeAndFocus();
+        if (!values) closeAndFocus();
       }
     }
   };
@@ -324,11 +329,12 @@ export function RichSelect<T extends string>({
             role="listbox"
             tabIndex={showSearch ? undefined : 0}
             aria-label={ariaLabel}
+            aria-multiselectable={values ? true : undefined}
             aria-activedescendant={!showSearch && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
             className="select-popup-list select-popup-scroll outline-none"
           >
             {shown.map((o, index) => {
-              const selected = o.value === value;
+              const selected = values ? values.includes(o.value) : o.value === value;
               return (
                 <SelectPopupOption
                   as="li"
@@ -342,7 +348,7 @@ export function RichSelect<T extends string>({
                   leading={o.leading?.(36)}
                   onClick={() => {
                     onChange(o.value);
-                    closeAndFocus();
+                    if (!values) closeAndFocus();
                   }}
                 />
               );

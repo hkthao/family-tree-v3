@@ -196,7 +196,7 @@ function EpisodeCard({
             {[date, duration].filter(Boolean).join(" · ")}
           </span>
         </span>
-        <span aria-hidden="true" className="shrink-0 text-xl text-muted-foreground">›</span>
+        <span aria-hidden="true" className="row-chevron shrink-0 text-xl text-muted-foreground">›</span>
       </button>
     </li>
   );

@@ -178,7 +178,7 @@ export default function DataCheck() {
 
       <FoldCard title={t`Dữ liệu cần xem lại`} subtitle={t`${anomalies.length} mục`} bodyClassName="px-3 py-3 sm:px-4">
         {canEdit && (
-          <Button asChild size="sm" variant="outline" className="mb-3 min-h-11">
+          <Button asChild size="sm" variant="outline" className="mb-3 min-h-11 lg:min-h-9">
             <PanelLink
               to={`/clans/${clan.id}/du-lieu?muc=thong-ke&panel=merge-persons`}
               panel="merge-persons"

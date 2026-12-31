@@ -1,23 +1,28 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { FilterableSelect } from "@/components/FilterableSelect";
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EmptyState } from "@/components/EmptyState";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { useToast } from "@/components/Toast";
 import {
   IconBuildings,
   IconGrave,
   IconPlus,
+  IconPencil,
   IconSearch,
+  IconTrash,
 } from "@/components/icons";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { PageHeader } from "@/components/PageHeader";
-import { PanelLink } from "@/components/panel/PanelLink";
 import {
   RESTING_PLACE_KIND_STYLE as KIND_STYLE,
 } from "@/components/restingPlaceStyle";
@@ -33,6 +38,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 import { listCemeteries } from "@/lib/queries/cemeteries";
 import {
   directionsUrl,
+  deleteRestingPlace,
   listRestingPlaces,
   RESTING_PLACE_KIND_LABEL,
   RESTING_PLACE_STATUS_LABEL,
@@ -48,6 +54,10 @@ export default function RestingPlaces() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const confirm = useConfirm();
+  const toast = useToast();
 
   const [search, setSearch] = useState("");
   const [debounced] = useUrlState("q", "");
@@ -204,13 +214,17 @@ export default function RestingPlaces() {
           {paged.map((p) => {
             const dir = directionsUrl(p.latitude, p.longitude);
             return (
-              <li key={p.id}>
-                <PanelLink
-                  to={`/clans/${clan.id}/graves/${p.id}`}
-                  panel="grave-view"
-                  panelParams={{ pid: p.id }}
-                  className="transition-colors hover:bg-soft"
-                >
+              <ListItemRow key={p.id} to={`/clans/${clan.id}/graves/${p.id}`} panel="grave-view" panelParams={{ pid: p.id }} chevron
+                label={t`Thao tác với ${p.name || p.location_name || RESTING_PLACE_KIND_LABEL[p.kind]}`}
+                actions={canEdit ? [
+                  { label: t`Sửa`, icon: <IconPencil />, onSelect: () => navigate(`/clans/${clan.id}/graves/${p.id}/edit`) },
+                  { label: t`Xoá`, icon: <IconTrash />, onSelect: async () => {
+                    const ok = await confirm({ title: t`Xoá nơi an nghỉ này?`, description: t`Xoá bản ghi mộ phần / tro cốt (không xoá hồ sơ người).`, confirmLabel: t`Xoá`, destructive: true });
+                    if (!ok) return;
+                    try { await deleteRestingPlace(p.id); await qc.invalidateQueries({ queryKey: ["resting-places", clan.id] }); toast.success(t`Đã xoá`); }
+                    catch (e) { toast.error(t`Không xoá được`, { description: (e as Error).message }); }
+                  } },
+                ] : undefined}>
                   <HeritageHubRow
                     tone="amber"
                     icon={(() => { const KindIcon = KIND_STYLE[p.kind].icon; return <KindIcon className="size-5" />; })()}
@@ -220,8 +234,7 @@ export default function RestingPlaces() {
                       [RESTING_PLACE_STATUS_LABEL[p.status], t`${p.occupant_count} người an nghỉ`, dir ? t`Có vị trí` : ""].filter(Boolean).join(" · "),
                     ]}
                   />
-                </PanelLink>
-              </li>
+              </ListItemRow>
             );
           })}
         </DividedList>

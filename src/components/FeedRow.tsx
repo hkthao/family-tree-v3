@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { ListItemRow } from "@/components/ListItemRow";
 
 import type { ChipTone } from "@/components/Chip";
 import { previewLines } from "@/lib/announcementFormat";
@@ -78,19 +78,9 @@ export function FeedRow({
       </span>
     </>
   );
-  const cls =
-    "flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft sm:p-4";
   return (
-    <li className={muted ? "opacity-80" : ""}>
-      {to ? (
-        <Link to={to} onClick={onClick} className={cls}>
-          {inner}
-        </Link>
-      ) : (
-        <button type="button" onClick={onClick} className={cls}>
-          {inner}
-        </button>
-      )}
-    </li>
+    <ListItemRow to={to} onClick={onClick} className={muted ? "opacity-80" : ""} tapClassName="items-start gap-3 p-3 sm:p-4">
+      {inner}
+    </ListItemRow>
   );
 }

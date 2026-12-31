@@ -6,8 +6,8 @@ import { TextField } from "@/components/form/TextField";
 import { FormSection } from "@/components/form/FormSection";
 import { CheckRow } from "@/components/form/CheckRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -91,8 +91,17 @@ export default function MosaicDetail() {
   };
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [showOpts, setShowOpts] = useState(false);
   const [selected, setSelected] = useState<MosaicTile | null>(null);
+
+  useEffect(() => {
+    if (searchParams.get("sua") !== "1") return;
+    if (canEdit) setEditing(true);
+    const next = new URLSearchParams(searchParams);
+    next.delete("sua");
+    setSearchParams(next, { replace: true });
+  }, [canEdit, searchParams, setSearchParams]);
 
   const mosaicKey = ["mosaic", mosaicId];
   const tilesKey = ["mosaic-tiles", mosaicId, userId];

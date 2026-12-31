@@ -14,9 +14,14 @@ import { cn } from "@/lib/utils";
 export const SHEET_FOOTER_CLASS = cn(
   "sheet-footer flex shrink-0 flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t bg-background px-[var(--sheet-x)] py-[var(--sheet-y)]",
   // Điện thoại: các nút chia đều MỘT hàng; không đủ chỗ thì cuộn ngang chứ không bóp chữ, không xuống dòng.
-  "[&>*]:max-w-full [&>.ui-button-text]:min-w-fit [&>.ui-button-text]:flex-[1_1_0%] [&>.ui-button-text]:whitespace-nowrap [&>.ui-button-text]:px-2 [&>.ui-button>svg]:size-[20px]",
+  "[&>.ui-button-text]:min-h-[44px] [&>*]:max-w-full [&>.ui-button-text]:min-w-fit [&>.ui-button-text]:flex-[1_1_0%] [&>.ui-button-text]:whitespace-nowrap [&>.ui-button-text]:px-2 [&>.ui-button>svg]:size-[20px]",
   // Máy tính: nút rộng vừa chữ, dồn về phải (margin thay cho justify-end để hàng tràn vẫn cuộn được).
   "lg:[&>:first-child]:ml-auto lg:[&>.ui-button-text]:flex-none lg:[&>.ui-button-text]:min-w-[120px] lg:[&>.ui-button-text]:px-4",
+  // Nút bị đẩy lên đầu bằng `order-first` thì lề đẩy phải nằm ở nó, không thì nó đứng lẻ bên trái.
+  "lg:[&:has(>.order-first)>:first-child]:ml-0 lg:[&>.order-first]:!ml-auto",
+  // Máy tính, ba nút: cả cụm vẫn dồn phải, theo thứ tự Huỷ (phụ) · Xoá · Lưu.
+  "lg:[&>.ui-button-delete:first-child+:not(:last-child)]:order-first lg:[&>.ui-button-delete:first-child+:not(:last-child)]:!ml-auto",
+  "lg:[&:has(>:nth-child(3))>.ui-button-delete:first-child]:!ml-0",
 );
 
 /** Nút ✕ tròn dùng chung (ngăn kéo, thẻ gợi ý). Máy tính: hình tròn 32px cho gọn, vùng bấm vẫn 44px. */

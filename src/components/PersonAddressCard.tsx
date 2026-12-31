@@ -5,6 +5,7 @@ import { AddressPicker } from "@/components/AddressPicker";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { IconMapPin, IconTag } from "@/components/icons";
+import { CardIcon } from "@/components/CardIcon";
 import { InSidePanelContext } from "@/components/panel/context";
 import { Chip } from "@/components/Chip";
 import type { PersonAddressInput } from "@/lib/queries/personAddresses";
@@ -73,7 +74,7 @@ export function PersonAddressCard({
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="inline-flex items-center gap-2 text-base font-semibold">
-          <IconMapPin className="h-5 w-5" />
+          <CardIcon><IconMapPin /></CardIcon>
           {t`Nơi ở hiện tại`}
         </h3>
         <Chip tone="neutral" icon={<IconTag />}>

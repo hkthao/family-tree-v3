@@ -195,7 +195,7 @@ export function AppDrawer({ open, onClose }: Props) {
               // font-sans ở nhãn nhóm: <h2> mặc định ăn font serif của tiêu đề, phải cùng font với nhãn nhóm gập được.
               <div key={section.id} className="py-1">
                 {section.collapsible === false ? (
-                  <h2 className="px-3 pb-1 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
+                  <h2 className="pb-1 pl-1.5 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
                     {section.label}
                   </h2>
                 ) : (
@@ -205,11 +205,11 @@ export function AppDrawer({ open, onClose }: Props) {
                     aria-expanded={open}
                     // 44px: nhóm gập được là thứ người dùng bấm thật,
                     // không phải nhãn trang trí như tiêu đề nhóm cố định.
-                    className="flex min-h-[44px] w-full items-center gap-2 px-3 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
+                    className="flex min-h-[44px] w-full items-center gap-2.5 pl-1.5 pr-3.5 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
                   >
                     <IconChevronDown
                       className={cn(
-                        "h-4 w-4 shrink-0 transition-transform",
+                        "-ml-[5px] size-5 shrink-0 transition-transform",
                         open ? "" : "-rotate-90",
                       )}
                     />

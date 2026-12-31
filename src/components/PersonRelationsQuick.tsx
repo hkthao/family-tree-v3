@@ -5,6 +5,7 @@ import type { Link } from "react-router-dom";
 import { PanelLink } from "@/components/panel/PanelLink";
 import { RelationshipGroup } from "@/components/RelationshipGroup";
 import { IconUsers } from "@/components/icons";
+import { CardIcon } from "@/components/CardIcon";
 import { useAuth } from "@/hooks/useAuth";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { getSignedPhotoUrlMap, PHOTO_URL_STALE_MS } from "@/lib/photoUpload";
@@ -70,7 +71,7 @@ export function PersonRelationsQuick({
   return (
     <section className="space-y-4">
       <h3 className="inline-flex items-center gap-2 text-base font-semibold">
-        <IconUsers className="h-5 w-5" />
+        <CardIcon><IconUsers /></CardIcon>
         {t`Quan hệ`}
       </h3>
       <RelationshipGroup

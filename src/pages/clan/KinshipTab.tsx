@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
 
 import { FilterableSelect } from "@/components/FilterableSelect";
+import { CardIcon } from "@/components/CardIcon";
 import { FormSection } from "@/components/form/FormSection";
 import { IconSwap, IconUser, IconUsers, IconX, IconChevronDown } from "@/components/icons";
 import { KinshipPathCard } from "@/components/KinshipPathCard";
@@ -113,7 +114,7 @@ function PersonField({ label, options, value, onChange }: {
 
 function EmptyState({ title, description }: { title: string; description: string }) {
   return <section className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-[18px] border bg-card px-4 py-5 text-center">
-    <IconUsers className="h-7 w-7 text-muted-foreground" />
+    <CardIcon><IconUsers /></CardIcon>
     <h2 className="font-serif text-lg font-bold">{title}</h2>
     <p className="text-sm text-muted-foreground">{description}</p>
   </section>;

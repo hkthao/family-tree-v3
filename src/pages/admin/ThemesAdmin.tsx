@@ -10,6 +10,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import { Chip, type ChipTone } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -217,25 +219,26 @@ export function ThemesAdminTab() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {!statusFilter && !search.trim() && paging.page === 1 && (
-            <li>
-              <button type="button" onClick={() => setPanel({ mode: "default" })} className={ADMIN_ROW_CLASS}>
+            <ListItemRow onClick={() => setPanel({ mode: "default" })} chevron label={t`Thao tác với chủ đề mặc định`} actions={[
+              { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "default" }) },
+            ]} tapClassName={ADMIN_ROW_CLASS}>
                 <AdminRowContent icon={<IconSparkles />} aside={<Chip tone="neutral" icon={<IconTag />}>{t`Hệ thống`}</Chip>}>
                   <span className="block truncate font-medium">{t`Mặc định`}</span>
                   <span className="block text-sm text-muted-foreground">
                     {t`Giao diện gốc của app: dùng khi không chủ đề nào trong lịch, hoặc khi dòng họ chọn "Mặc định".`}
                   </span>
                 </AdminRowContent>
-              </button>
-            </li>
+            </ListItemRow>
           )}
 
           {paging.paged.map((r) => {
             const sched = themeFromRow(r).schedule;
             return (
-              <li key={r.id}>
-                <button type="button" onClick={() => setPanel({ mode: "view", id: r.id })} className={ADMIN_ROW_CLASS}>
+              <ListItemRow key={r.id} onClick={() => setPanel({ mode: "view", id: r.id })} chevron label={t`Thao tác với ${r.name}`} actions={[
+                { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", id: r.id }) },
+              ]} tapClassName={ADMIN_ROW_CLASS}>
                   <AdminRowContent
                     icon={<IconSparkles />}
                     aside={
@@ -251,11 +254,10 @@ export function ThemesAdminTab() {
                     </span>
                     <span className="block text-xs text-muted-foreground">{r.slug} · v{r.version}</span>
                   </AdminRowContent>
-                </button>
-              </li>
+              </ListItemRow>
             );
           })}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (

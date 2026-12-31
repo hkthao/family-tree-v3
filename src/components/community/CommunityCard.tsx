@@ -2,11 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { DividedList } from "@/components/DividedList";
 import { OverviewRowContent } from "@/components/home/OverviewRow";
-import { Button } from "@/components/ui/button";
-import { IconBook, IconClock } from "@/components/icons";
+import { IconBook, IconClock, IconArrowRight } from "@/components/icons";
 import { getCommunitySummary, PHOTO_IDENTIFY_ENABLED } from "@/lib/queries/community";
 import { supabase } from "@/lib/supabase";
 
@@ -82,12 +81,9 @@ export function CommunityCard({
       footer={
         <div className="overview-community-actions">
           {inviteAction}
-          <Button asChild variant="outline" className="min-h-11 whitespace-nowrap px-7 sm:px-3">
-            <Link to={`/clans/${clanId}/dong-gop`} title={t`Xem tất cả đóng góp →`}>
-              <IconBook className="size-4" />
-              {t`Xem ảnh`}
-            </Link>
-          </Button>
+          <Link to={`/clans/${clanId}/dong-gop`} title={t`Xem tất cả đóng góp →`} className={`${CARD_TEXT_ACTION} -mr-2`}>
+            {t`Xem ảnh`} <IconArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       }
     >

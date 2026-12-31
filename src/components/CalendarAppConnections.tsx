@@ -3,7 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { friendlyError } from "@/components/ErrorState";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
+import { IconTrash } from "@/components/icons";
 import { currentIntlTag } from "@/lib/i18n";
 import { listCalendarAppTokens, revokeCalendarAppToken } from "@/lib/queries/calendar-app-tokens";
 
@@ -30,38 +32,33 @@ export function CalendarAppConnections({ clanId, userId, open }: { clanId: strin
   });
   if (!tokens?.length) return null;
   const date = (iso: string) => new Date(iso).toLocaleDateString(currentIntlTag());
+  const revokeToken = async (id: string) => {
+    const ok = await confirm({
+      title: t`Bạn có chắc muốn thu hồi quyền của app Lịch?`,
+      description: t`Máy đó ngừng cập nhật ngày giỗ và sự kiện.`,
+      confirmLabel: t`Thu hồi`,
+      destructive: true,
+    });
+    if (ok) revoke.mutate(id);
+  };
 
   return (
     <section className="space-y-2 border-t pt-4">
       <h3 className="text-sm font-semibold">{t`App Lịch Họ Việt đang kết nối`}</h3>
-      <ul className="space-y-2">
+      <DividedList as="ul" inset="text" className="border">
         {tokens.map((tk) => (
-          <li key={tk.id} className="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm">
+          <ListItemRow key={tk.id} label={t`Thao tác với kết nối app Lịch`} actions={[
+            { label: t`Thu hồi`, icon: <IconTrash />, disabled: revoke.isPending, onSelect: () => void revokeToken(tk.id) },
+          ]} className="p-3 text-sm">
             <span className="min-w-0">
               {t`Kết nối ngày ${date(tk.created_at)}`}
               <span className="block text-xs text-muted-foreground">
                 {tk.last_used_at ? t`Dùng gần nhất ${date(tk.last_used_at)}` : t`Chưa dùng`}
               </span>
             </span>
-            <Button
-              size="sm"
-              variant="destructive-outline"
-              disabled={revoke.isPending}
-              onClick={async () => {
-                const ok = await confirm({
-                  title: t`Bạn có chắc muốn thu hồi quyền của app Lịch?`,
-                  description: t`Máy đó ngừng cập nhật ngày giỗ và sự kiện.`,
-                  confirmLabel: t`Thu hồi`,
-                  destructive: true,
-                });
-                if (ok) revoke.mutate(tk.id);
-              }}
-            >
-              {t`Thu hồi`}
-            </Button>
-          </li>
+          </ListItemRow>
         ))}
-      </ul>
+      </DividedList>
     </section>
   );
 }

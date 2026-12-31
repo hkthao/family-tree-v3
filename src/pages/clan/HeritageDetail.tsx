@@ -666,20 +666,9 @@ export default function HeritageDetail({
     <>
       {canEdit && (
         <>
-          <Button size="sm" className="order-last" asChild>
-            <PanelLink
-              to={`/clans/${clan.id}/heritage/${item.id}/edit`}
-              panel="heritage-edit"
-              panelParams={{ pid: item.id }}
-            >
-              <IconPencil className={iconCls} />
-              <span className={labelCls}>{t`Sửa`}</span>
-            </PanelLink>
-          </Button>
           <Button
             size="sm"
             variant="destructive-outline"
-            className="order-first"
             onClick={() =>
               askConfirm({
                 title: t`Xoá mục di sản này?`,
@@ -691,6 +680,16 @@ export default function HeritageDetail({
           >
             <IconTrash className={iconCls} />
             <span className={labelCls}>{t`Xoá`}</span>
+          </Button>
+          <Button size="sm" asChild>
+            <PanelLink
+              to={`/clans/${clan.id}/heritage/${item.id}/edit`}
+              panel="heritage-edit"
+              panelParams={{ pid: item.id }}
+            >
+              <IconPencil className={iconCls} />
+              <span className={labelCls}>{t`Sửa`}</span>
+            </PanelLink>
           </Button>
         </>
       )}

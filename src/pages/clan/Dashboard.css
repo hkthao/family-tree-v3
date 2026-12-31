@@ -62,10 +62,6 @@ main.container.app-frame:has(> .clan-overview) {
   padding-inline: 14px 0;
 }
 
-.clan-overview [data-section-card="card"] > header > :is(button, div):first-child > span:first-child {
-  display: none;
-}
-
 .clan-overview [data-section-card] [data-section-description] {
   position: absolute;
   width: 1px;
@@ -411,4 +407,11 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 
 @media (max-width: 639px) {
   .overview-community-actions { justify-content: flex-start; }
+}
+
+/* Thẻ nhóm đã có icon ở tiêu đề: các dòng bên trong chỉ còn chữ cho đỡ rối. */
+.overview-group .overview-row-icon,
+.clan-overview [data-section-card] .overview-row-icon,
+.clan-overview .overview-group [data-section-card="row"] > header > :is(button, div):first-child > span[aria-hidden="true"]:first-child {
+  display: none;
 }

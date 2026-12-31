@@ -293,10 +293,10 @@ export default function QrExport() {
               )}
             {selected.size > 0 && (
               <div className="ml-auto flex shrink-0 items-center gap-1">
-                <Button type="button" variant="ghost" size="sm" className="min-h-11 px-2" onClick={() => setSelected(new Set())}>
+                <Button type="button" variant="ghost" size="sm" className="min-h-11 lg:min-h-9 px-2" onClick={() => setSelected(new Set())}>
                   {t`Bỏ chọn`}
                 </Button>
-                <Button type="button" size="sm" className="min-h-11 whitespace-nowrap px-3" onClick={() => exportM.mutate()} disabled={exportM.isPending}>
+                <Button type="button" size="sm" className="min-h-11 lg:min-h-9 whitespace-nowrap px-3" onClick={() => exportM.mutate()} disabled={exportM.isPending}>
                   <IconDownload className="mr-1 h-4 w-4" />
                   {exportM.isPending ? t`Đang tạo…` : t`Xuất PDF`}
                 </Button>

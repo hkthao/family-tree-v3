@@ -172,7 +172,7 @@ export function useReminderNotice(
     </div>
   );
   const later = (
-    <button type="button" className={`${CARD_TEXT_ACTION} -ml-2 mr-auto disabled:opacity-50`} onClick={dismiss} disabled={enable.isPending}>
+    <button type="button" className={`${CARD_TEXT_ACTION} disabled:opacity-50`} onClick={dismiss} disabled={enable.isPending}>
       {t`Để sau`}
     </button>
   );

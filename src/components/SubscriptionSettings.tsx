@@ -1,16 +1,3 @@
-import type { ReactNode } from "react";
-import { OverviewDisclosure } from "@/components/home/OverviewRow";
-import { FormActions } from "@/components/ui/form-actions";
-import {
-  IconSliders,
-  IconCake,
-  IconLantern,
-  IconGrave,
-  IconCalendar,
-  IconClock,
-  IconMail,
-  IconPhone,
-} from "@/components/icons";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -20,6 +7,8 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { useReminderNotice } from "@/components/ReminderCard";
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { SubscribeToggle } from "@/components/SubscribeToggle";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { useToast } from "@/components/Toast";
 import {
   IconBell,
@@ -55,13 +44,6 @@ const LEAD_OPTIONS = lazyMessages([
   { value: 1, label: msg`1 ngày trước` },
   { value: 0, label: msg`Đúng ngày` },
 ]);
-
-const TYPE_ICONS = {
-  birthday: <IconCake />,
-  death_anniversary: <IconLantern />,
-  tomb_visit: <IconGrave />,
-  custom: <IconCalendar />,
-} as Record<SubEventType, ReactNode>;
 
 const TYPE_OPTIONS: { value: SubEventType; label: string }[] = lazyMessages([
   { value: "birthday", label: msg`Sinh nhật` },
@@ -247,11 +229,11 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         </div>
       )}
 
+      <div className="grid items-start gap-4 sm:grid-cols-2 sm:gap-0 sm:[&_.check-row]:gap-2 sm:[&_.check-row]:px-1">
       <FormSection title={t`Loại sự kiện`}>
         {TYPE_OPTIONS.map((opt) => (
           <CheckRow
             key={opt.value}
-            icon={TYPE_ICONS[opt.value]}
             label={opt.label}
             checked={types.includes(opt.value)}
             onChange={(e) =>
@@ -260,12 +242,10 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
           />
         ))}
       </FormSection>
-
       <FormSection title={t`Báo trước`}>
         {LEAD_OPTIONS.map((opt) => (
           <CheckRow
             key={opt.value}
-            icon={<IconClock />}
             label={opt.label}
             checked={leadDays.includes(opt.value)}
             onChange={(e) =>
@@ -274,10 +254,10 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
           />
         ))}
       </FormSection>
+      </div>
 
-      <FormSection title={t`Kênh nhận`}>
+      <FormSection title={t`Kênh nhận`} className="[&_.field-group]:grid [&_.field-group]:grid-cols-2">
         <CheckRow
-          icon={<IconMail />}
           label="Email"
           checked={channels.includes("email")}
           onChange={(e) =>
@@ -286,7 +266,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
             )
           }
         />
-        <CheckRow icon={<IconPhone />} label={t`SMS (sắp có)`} title={t`SMS sẽ thêm sau`} disabled checked={false} />
+        <CheckRow label={t`SMS (sắp có)`} title={t`SMS sẽ thêm sau`} disabled checked={false} />
       </FormSection>
 
       {saveM.error && (
@@ -326,30 +306,23 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         icon={<IconBell />}
         title={t`Theo dõi sự kiện`}
         description={t`Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
-        defaultOpen={!current}
+        footer={
+          <>
+            {reminder?.later}
+            {manageActions}
+            {saveAction}
+            {reminder?.actions}
+          </>
+        }
         bodyClassName="pb-1"
       >
         {reminder && (
           <div className="overview-reminder space-y-2 px-3.5 pb-3">
             <p className="sr-only">{t`Nhắc ngày giỗ trên máy này`}</p>
             {reminder.body}
-            <FormActions className="pt-0">
-              {reminder.later}
-              {reminder.actions}
-            </FormActions>
           </div>
         )}
-        <OverviewDisclosure icon={<IconSliders />} label={t`Cài đặt nhắc`}>
-          <div className="px-3.5 pb-3">
-            {fields}
-            <footer>
-              <FormActions>
-                {manageActions}
-                {saveAction}
-              </FormActions>
-            </footer>
-          </div>
-        </OverviewDisclosure>
+        <div className="px-3.5 pb-3">{fields}</div>
       </SectionCard>
     );
   }
@@ -390,11 +363,11 @@ function BranchSubsSection({ clanId }: { clanId: string }) {
             </Trans>
           </Trans>
         </p>
-        <ul className="divide-y rounded-md border">
+        <DividedList as="ul" inset="text" className="border">
           {branches.map((b) => (
-            <li
+            <ListItemRow
               key={b.id}
-              className="flex items-center justify-between gap-3 px-3 py-2"
+              className="justify-between gap-3 px-3 py-2"
             >
               <span className="truncate text-sm">{b.name}</span>
               <SubscribeToggle
@@ -404,9 +377,9 @@ function BranchSubsSection({ clanId }: { clanId: string }) {
                 labelOff={t`Theo dõi chi`}
                 labelOn={t`Đang theo dõi`}
               />
-            </li>
+            </ListItemRow>
           ))}
-        </ul>
+        </DividedList>
       </fieldset>
     </CardContent>
   );

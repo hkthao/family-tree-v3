@@ -397,21 +397,21 @@
 
 /* Hàng được tô nền (rê chuột, đang nhập) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín hai mép mà đường kẻ thụt vào
    trông như bị lệch. */
-:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):focus-within,
-:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):focus-within + *,
-.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within:first-child),
-.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within:last-child) + *,
-.field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within),
-.field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):focus-within) + *,
-.date-card > :is(.field-row, .check-row:not(.date-cal *)):focus-within + .date-sub { border-image: none; border-top-color: transparent; }
+:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within,
+:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within + *,
+.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within:first-child),
+.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within:last-child) + *,
+.field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within),
+.field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within) + *,
+.date-card > :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within + .date-sub { border-image: none; border-top-color: transparent; }
 @media (hover: hover) {
-  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):hover,
-  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *)):hover + *,
-  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):hover:first-child),
-  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *)):hover:last-child) + *,
-  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):hover),
-  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *)):hover) + *,
-  .date-card > :is(.field-row, .check-row:not(.date-cal *)):hover + .date-sub { border-image: none; border-top-color: transparent; }
+  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover,
+  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover + *,
+  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover:first-child),
+  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover:last-child) + *,
+  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover),
+  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover) + *,
+  .date-card > :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover + .date-sub { border-image: none; border-top-color: transparent; }
 }
 
 :is([data-filter-body], .side-panel-body) .field-section-caption { padding-inline: 0; }

@@ -16,6 +16,7 @@ export function AdminDrawerActions({
   saveLabel = t`Lưu`,
   deleteDisabled = false,
   hideCancel = false,
+  viewExtra,
   children,
 }: {
   readOnly?: boolean;
@@ -27,9 +28,11 @@ export function AdminDrawerActions({
   saveLabel?: string;
   deleteDisabled?: boolean;
   hideCancel?: boolean;
+  /** Nút phụ lúc chỉ xem, đứng trước "Sửa". */
+  viewExtra?: ReactNode;
   children?: ReactNode;
 }) {
-  if (readOnly) return onEdit ? <FormActions><Button type="button" onClick={onEdit}><IconPencil />{t`Sửa`}</Button></FormActions> : null;
+  if (readOnly) return onEdit || viewExtra ? <FormActions>{viewExtra}{onEdit && <Button type="button" onClick={onEdit}><IconPencil />{t`Sửa`}</Button>}</FormActions> : null;
   return <FormActions>
     {onDelete && <Button type="button" variant="destructive-outline" onClick={onDelete} disabled={deleteDisabled}><IconTrash />{t`Xoá`}</Button>}
     {!hideCancel && <Button type="button" variant="outline" onClick={onCancel}><IconX />{t`Huỷ`}</Button>}

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { CardIcon } from "@/components/CardIcon";
 import { IconClock } from "@/components/icons";
 import { TIMELINE_ICON_KEYS } from "@/components/timeline/TimelineIcon";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
@@ -118,7 +119,7 @@ export function PersonTimelineCard({
       description={t`Xem những mốc đáng nhớ trong đời người này theo từng năm.`}
       title={
         <>
-          <IconClock className="h-5 w-5" />
+          <CardIcon><IconClock /></CardIcon>
           {t`Dòng thời gian`}
         </>
       }

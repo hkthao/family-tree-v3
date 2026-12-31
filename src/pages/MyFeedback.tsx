@@ -1,4 +1,6 @@
 import { PageHeader } from "@/components/PageHeader";
+import { ListItemRow } from "@/components/ListItemRow";
+import { DividedList } from "@/components/DividedList";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { FormSection } from "@/components/form/FormSection";
@@ -22,9 +24,11 @@ import {
   IconCheck,
   IconHelp,
   IconMail,
+  IconPencil,
   IconScroll,
   IconSearch,
   IconTag,
+  IconTrash,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -308,15 +312,20 @@ export default function MyFeedback() {
         )}
 
         {filtered.length > 0 && (
-          <ul className="account-feedback-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <DividedList as="ul" inset="icon" className="account-feedback-list rounded-2xl border shadow-sm">
             {paging.paged.map((r) => (
               <FeedbackRowItem
                 key={r.id}
                 row={r}
                 onOpen={() => setPanel({ mode: "view", row: r })}
+                onEdit={() => setPanel({ mode: "edit", row: r })}
+                onDelete={async () => {
+                  const ok = await confirm({ title: t`Bạn có chắc muốn xoá góp ý này?`, description: t`Quản trị sẽ không còn thấy nó.`, confirmLabel: t`Xoá`, destructive: true });
+                  if (ok) delM.mutate(r.id);
+                }}
               />
             ))}
-          </ul>
+          </DividedList>
         )}
         {filtered.length > 0 && (
           <Pagination
@@ -338,19 +347,21 @@ export default function MyFeedback() {
 function FeedbackRowItem({
   row,
   onOpen,
+  onEdit,
+  onDelete,
 }: {
   row: MyFeedbackRow;
   onOpen: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   const st = STATUS_VIEW[row.status];
   const ItemIcon = CATEGORY_STYLE[row.category].icon;
   return (
-    <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="account-feedback-row flex min-h-[64px] w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-soft"
-      >
+    <ListItemRow onClick={onOpen} tapClassName="account-feedback-row min-h-[64px] items-start gap-3 px-3 py-2.5" label={t`Thao tác với góp ý`} actions={isEditable(row) ? [
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+      { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+    ] : undefined}>
         <span className={`feedback-icon feedback-icon-${row.category}`} aria-hidden="true"><ItemIcon className="size-5" /></span>
         <div className="min-w-0 flex-1">
           <p className="line-clamp-1 whitespace-pre-wrap break-words font-medium">
@@ -360,9 +371,7 @@ function FeedbackRowItem({
             {st.label} · {fmt(row.created_at)}{row.admin_reply ? ` · ${t`Có phản hồi`}` : ""}
           </p>
         </div>
-        <span className="pt-2 text-xl leading-none text-muted-foreground" aria-hidden="true">›</span>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

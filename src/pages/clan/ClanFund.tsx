@@ -24,6 +24,7 @@ import { IconCheck, IconDownload, IconPencil, IconSearch, IconTag, IconTrash, Ic
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
+import { ListItemRow } from "@/components/ListItemRow";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -350,11 +351,17 @@ export default function ClanFund() {
 
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
-          {paging.paged.map((t) => (
+          {paging.paged.map((tx) => (
             <FundRow
-              key={t.id}
-              tx={t}
-              onOpen={() => setPanel({ mode: "view", tx: t })}
+              key={tx.id}
+              tx={tx}
+              onOpen={() => setPanel({ mode: "view", tx })}
+              canEdit={canEdit}
+              onEdit={() => setPanel({ mode: "edit", tx })}
+              onDelete={async () => {
+                const ok = await confirm({ title: t`Bạn có chắc muốn xoá giao dịch ${formatVnd(tx.amount)}?`, confirmLabel: t`Xoá`, destructive: true });
+                if (ok) delM.mutate(tx.id);
+              }}
             />
           ))}
         </ul>
@@ -404,19 +411,20 @@ export default function ClanFund() {
   );
 }
 
-function FundRow({ tx, onOpen }: { tx: FundTransaction; onOpen: () => void }) {
+function FundRow({ tx, onOpen, canEdit, onEdit, onDelete }: { tx: FundTransaction; onOpen: () => void; canEdit: boolean; onEdit: () => void; onDelete: () => void }) {
   const isIn = tx.direction === "in";
   return (
-    <li>
-      <button type="button" onClick={onOpen} className="block w-full text-left transition-colors hover:bg-soft">
+    <ListItemRow onClick={onOpen} label={t`Thao tác với giao dịch ${formatVnd(tx.amount)}`} actions={canEdit ? [
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+      { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+    ] : undefined}>
         <HeritageHubRow
           icon={isIn ? <IconDownload /> : <IconUpload />}
           tone={isIn ? "green" : "rose"}
           title={<span className={isIn ? "text-emerald-700 dark:text-emerald-400" : "text-destructive"}>{isIn ? "+" : "−"}{formatVnd(tx.amount)}</span>}
           lines={[tx.note, `${tx.occurred_on.split("-").reverse().join("/")} · ${tx.fund}${tx.category ? ` · ${tx.category}` : ""}`]}
         />
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

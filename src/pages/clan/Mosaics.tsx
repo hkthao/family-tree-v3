@@ -16,18 +16,22 @@ import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import {
   IconPuzzle,
+  IconPencil,
   IconGrid,
   IconScroll,
   IconSearch,
   IconUsers,
   IconX,
   IconCheck,
+  IconTrash,
 } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { RowMenu } from "@/components/ui/row-menu";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -40,6 +44,7 @@ import {
 } from "@/hooks/useClientPaging";
 import {
   createMosaic,
+  deleteMosaic,
   listMosaicSummaries,
   seedMosaicFromMembers,
   setMosaicDashboard,
@@ -66,6 +71,10 @@ export default function Mosaics() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const canEdit = canEditClan(clan);
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const confirm = useConfirm();
+  const toast = useToast();
   const [creating, setCreating] = useState(false);
   // Từ khoá tìm nằm trên URL (?q=) nên bấm Back vẫn giữ nguyên.
   const {
@@ -173,7 +182,12 @@ export default function Mosaics() {
       ) : viewMode === "list" ? (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {paging.paged.map((m) => (
-            <MosaicListItem key={m.id} mosaic={m} clanId={clan.id} />
+            <MosaicListItem key={m.id} mosaic={m} clanId={clan.id} canEdit={canEdit} onEdit={() => navigate(`/clans/${clan.id}/mosaics/${m.id}?sua=1`)} onDelete={async () => {
+              const ok = await confirm({ title: t`Bạn có chắc muốn xoá bức "${m.title}"?`, description: t`Toàn bộ mảnh trong bức sẽ bị xoá.`, confirmLabel: t`Xoá`, destructive: true });
+              if (!ok) return;
+              try { await deleteMosaic(m.id); await qc.invalidateQueries({ queryKey: ["mosaics", clan.id] }); toast.success(t`Đã xoá`); }
+              catch (e) { toast.error(t`Không xoá được`, { description: (e as Error).message }); }
+            }} />
           ))}
         </ul>
       ) : (
@@ -254,19 +268,29 @@ function StatusChip({ mosaic }: { mosaic: MosaicSummary }) {
 function MosaicListItem({
   mosaic,
   clanId,
+  canEdit,
+  onEdit,
+  onDelete,
 }: {
   mosaic: MosaicSummary;
   clanId: string;
+  canEdit: boolean;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   return (
-    <li>
+    <li className="flex items-center">
       <Link
         to={`/clans/${clanId}/mosaics/${mosaic.id}`}
-        className="block transition-colors hover:bg-soft"
+        className="min-w-0 flex-1 transition-colors hover:bg-soft"
       >
         <HeritageHubRow icon={<Preview urls={mosaic.previews} className="size-11 rounded-xl" />} tone="rose" title={mosaic.title}
           lines={[mosaic.description, <Trans key="count">{mosaic.tileCount}/{mosaic.slots} mảnh · {mosaic.status === "open" ? t`Đang nhận` : t`Đã đóng`}</Trans>]} />
       </Link>
+      {canEdit && <div className="shrink-0 pr-2"><RowMenu label={t`Thao tác với ${mosaic.title}`} actions={[
+        { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+        { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+      ]} /></div>}
     </li>
   );
 }

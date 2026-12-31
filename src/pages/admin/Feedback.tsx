@@ -10,6 +10,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { Chip, type ChipTone } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
@@ -20,6 +22,7 @@ import {
   IconFlame,
   IconHelp,
   IconMail,
+  IconPencil,
   IconScroll,
   IconSearch,
   IconSparkles,
@@ -220,16 +223,17 @@ export function FeedbackTab() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {paging.paged.map((r) => (
             <FeedbackRowItem
               key={r.id}
               row={r}
               sender={senderOf(r)}
               onOpen={() => setPanel({ mode: "view", row: r })}
+              onEdit={() => setPanel({ mode: "edit", row: r })}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (
@@ -277,10 +281,12 @@ function FeedbackRowItem({
   row,
   sender,
   onOpen,
+  onEdit,
 }: {
   row: FeedbackRow;
   sender?: FeedbackSender;
   onOpen: () => void;
+  onEdit: () => void;
 }) {
   const st = STATUS_STYLE[row.status];
   const cat = CATEGORY_STYLE[row.category];
@@ -290,8 +296,9 @@ function FeedbackRowItem({
     ? (sender?.display_name || sender?.email || t`Người dùng`)
     : t`Khách (chưa đăng nhập)`;
   return (
-    <li>
-      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với góp ý`} actions={[
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+    ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent
           icon={<CatIcon />}
           aside={
@@ -304,8 +311,7 @@ function FeedbackRowItem({
           <span className="line-clamp-2 whitespace-pre-line font-medium">{row.message}</span>
           <span className="block truncate text-sm text-muted-foreground tabular-nums">{who} · {formatTime(row.created_at)}</span>
         </AdminRowContent>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

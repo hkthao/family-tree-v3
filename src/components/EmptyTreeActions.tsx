@@ -16,7 +16,7 @@ export function EmptyTreeActions({ clanId, overview = false, layout }: { clanId:
           {t`Nhập / xuất`}
         </Link>
       </Button>
-      <Button asChild size="sm" className={layout === "tree" ? "h-11 w-full rounded-full text-base hover:bg-soft hover:text-foreground" : actionClass}>
+      <Button asChild size="sm" className={layout === "tree" ? "h-11 lg:h-9 lg:text-[14px] w-full rounded-full text-base hover:bg-soft hover:text-foreground" : actionClass}>
         <PanelLink to={`${pathname}?panel=tree-start`} panel="tree-start">
           <IconPlus className="h-4 w-4" />
           {t`Thêm Thuỷ tổ`}

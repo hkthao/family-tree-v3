@@ -150,7 +150,8 @@ export function MascotTip() {
   // Re-clamp position khi viewport resize (xoay máy, mở keyboard…).
   useEffect(() => {
     function onResize() {
-      setPosition((prev) => clamp(prev));
+      // Đọc lại chỗ đã lưu (hoặc mặc định): thu cửa sổ rồi mở to lại thì linh vật về chỗ cũ, không kẹt ở mép trên.
+      setPosition(loadPosition());
     }
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -268,14 +269,14 @@ export function MascotTip() {
     ? activeX - gap - EDGE_MARGIN
     : viewportWidth - activeX - BUTTON_SIZE - gap - EDGE_MARGIN;
   const beside = room >= 250;
+  const upper = activeY + BUTTON_SIZE / 2 < viewportHeight / 2;
   const bubbleStyle: React.CSSProperties = {
     width: Math.min(desktop ? 288 : 250, beside ? room : viewportWidth - 2 * EDGE_MARGIN),
     left: onRight ? undefined : beside ? activeX + BUTTON_SIZE + gap : EDGE_MARGIN,
     right: onRight ? beside ? viewportWidth - activeX + gap : EDGE_MARGIN : undefined,
-    bottom: Math.max(
-      EDGE_MARGIN,
-      Math.min(viewportHeight / 2, viewportHeight - activeY - (desktop ? 64 : 96)),
-    ),
+    // Bong bóng bám linh vật: ở nửa trên thì mọc xuống, ở nửa dưới thì mọc lên. Đủ chỗ bên cạnh thì canh ngang mép.
+    top: upper ? activeY + (beside ? 0 : BUTTON_SIZE + gap) : undefined,
+    bottom: upper ? undefined : viewportHeight - activeY - (beside ? BUTTON_SIZE : -gap),
     maxHeight: "calc(50dvh - 12px)",
   };
 
@@ -367,12 +368,13 @@ function TipActions({ tip, onClose }: { tip: Tip; onClose: () => void }) {
   return (
     <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
       {action && (
-        <Button asChild variant="ghost" className="lg:min-h-11">
+        <Button asChild variant="ghost" className="!min-h-9 !px-3 !py-1 !text-[14px]">
           <Link to={action.to} onClick={onClose}>{action.label} →</Link>
         </Button>
       )}
-      <Button type="button" onClick={onClose} className="whitespace-nowrap lg:min-h-11">
-        <IconCheck className="size-5" />
+      {/* Nút trong bong bóng gợi ý nhỏ hơn nút form (36px thay vì 44px). */}
+      <Button type="button" onClick={onClose} className="!min-h-9 !px-3 !py-1 whitespace-nowrap !text-[14px]">
+        <IconCheck className="size-4" />
         {t`Đã hiểu`}
       </Button>
     </div>

@@ -1,4 +1,5 @@
 import { IconChevronDown } from "@/components/icons";
+import { CardIcon } from "@/components/CardIcon";
 import { useState, type ReactNode } from "react";
 
 /**
@@ -31,7 +32,7 @@ export function FoldCard({
           className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left"
         >
           <span className="min-w-0">
-            <span className="flex items-center gap-2 font-semibold">{icon}{title}</span>
+            <span className="flex items-center gap-2 font-semibold">{icon && <CardIcon>{icon}</CardIcon>}{title}</span>
             {subtitle && <span className="block font-sans text-sm text-muted-foreground">{subtitle}</span>}
           </span>
           <IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />

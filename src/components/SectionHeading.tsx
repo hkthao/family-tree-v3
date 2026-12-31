@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CardIcon } from "@/components/CardIcon";
 
 /**
  * Tiêu đề section dùng chung — đồng nhất kiểu chữ + icon (tông accent)
@@ -17,12 +18,7 @@ export function SectionHeading({
   return (
     <div className="flex items-center justify-between gap-3">
       <h3 className="text-lg font-semibold inline-flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className="text-accent [&>svg]:h-5 [&>svg]:w-5"
-        >
-          {icon}
-        </span>
+        <CardIcon>{icon}</CardIcon>
         {title}
       </h3>
       {action}

@@ -27,6 +27,7 @@ import { SearchInput } from "@/components/SearchInput";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import { ListItemRow } from "@/components/ListItemRow";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { useAuth } from "@/hooks/useAuth";
@@ -136,6 +137,10 @@ export default function HonorBook() {
     onError: (e) =>
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
+  const askDelete = async (entry: HonorEntry) => {
+    const ok = await confirm({ title: t`Bạn có chắc muốn xoá ghi nhận của "${entry.honoree_name}"?`, confirmLabel: t`Xoá`, destructive: true });
+    if (ok) delM.mutate(entry.id);
+  };
 
   return (
     <div className="space-y-3">
@@ -246,14 +251,7 @@ export default function HonorBook() {
             }
             onDelete={
               panel.mode === "edit"
-                ? async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá ghi nhận của "${panel.entry.honoree_name}"?`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) delM.mutate(panel.entry.id);
-                  }
+                ? () => askDelete(panel.entry)
                 : undefined
             }
           />
@@ -293,6 +291,10 @@ export default function HonorBook() {
               key={e.id}
               entry={e}
               onOpen={() => setPanel({ mode: "view", entry: e })}
+              actions={canEdit ? [
+                { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", entry: e }) },
+                { label: t`Xoá`, icon: <IconTrash />, disabled: delM.isPending, onSelect: () => void askDelete(e) },
+              ] : undefined}
             />
           ))}
         </ul>
@@ -314,21 +316,19 @@ export default function HonorBook() {
   );
 }
 
-function HonorRow({ entry, onOpen }: { entry: HonorEntry; onOpen: () => void }) {
+function HonorRow({ entry, onOpen, actions }: { entry: HonorEntry; onOpen: () => void; actions?: import("@/components/ui/row-menu").RowAction[] }) {
   const style = CAT_STYLE[entry.category];
   const CatIcon = style.icon;
   const tone = style.tone === "warning" ? "rose" : style.tone === "success" ? "green" : style.tone === "primary" ? "amber" : "blue";
   return (
-    <li>
-      <button type="button" onClick={onOpen} className="block w-full text-left transition-colors hover:bg-soft">
+    <ListItemRow onClick={onOpen} label={t`Thao tác với ${entry.honoree_name}`} actions={actions}>
         <HeritageHubRow
           icon={<CatIcon />}
           tone={tone}
           title={entry.honoree_name}
           lines={[entry.note ? `${HONOR_CATEGORY_LABEL[entry.category]} · ${entry.note}` : HONOR_CATEGORY_LABEL[entry.category], [entry.amount != null ? formatVnd(entry.amount) : null, entry.occurred_on?.split("-").reverse().join("/")].filter(Boolean).join(" · ")]}
         />
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

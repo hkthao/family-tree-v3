@@ -1,26 +1,32 @@
 import { ADMIN_ROW_CLASS, AdminRowContent } from "@/pages/admin/AdminRowContent";
 import { FilterGroup } from "@/components/form/FilterGroup";
+import { Button } from "@/components/ui/button";
 import { FormSection } from "@/components/form/FormSection";
+import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
 import { AdminDrawerActions } from "@/pages/admin/AdminDrawerActions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { Chip } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import {
   IconBuildings,
   IconGlobe,
-  IconLock,
+  IconPencil,
   IconSearch,
   IconTag,
-  IconUser,
-  IconUsers,
+  IconShield,
+  IconChart,
+  IconSliders,
+  IconUserPlus,
+  IconArrowRight,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
-import { RecordDates } from "@/components/RecordDates";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
@@ -39,6 +45,7 @@ import { queryKeys } from "@/lib/queries/keys";
 import { unaccent } from "@/lib/unaccent";
 import { RefreshIconButton } from "@/pages/admin/shared";
 
+import { formatRelative } from "@/lib/clanPostFormat";
 import { t } from "@lingui/core/macro";
 type VisibilityFilter = "" | "public" | "private";
 
@@ -135,11 +142,11 @@ export function ClansTab() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {paging.paged.map((c) => (
-            <ClanRow key={c.id} clan={c} managers={managers ? (managers[c.id] ?? []) : undefined} onOpen={() => setPanel({ mode: "view", clan: c })} />
+            <ClanRow key={c.id} clan={c} managers={managers ? (managers[c.id] ?? []) : undefined} onOpen={() => setPanel({ mode: "view", clan: c })} onEdit={() => setPanel({ mode: "edit", clan: c })} />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (
@@ -183,59 +190,41 @@ export function ClansTab() {
   );
 }
 
-const managerLabel = (m: ClanManager) =>
-  [m.name, m.email].filter(Boolean).join(" · ") || t`(chưa có tên)`;
-
 /** Số → ô nhập. `null` (chưa đặt) và `undefined` (dữ liệu cũ) đều thành rỗng. */
 function ClanRow({
   clan,
   managers,
   onOpen,
+  onEdit,
 }: {
   clan: AdminClanRow;
   /** undefined = đang tải. */
   managers?: ClanManager[];
   onOpen: () => void;
+  onEdit: () => void;
 }) {
   const isPublic = clan.visibility === "public";
+  const manager = !managers
+    ? ""
+    : managers.length === 0
+      ? t`Chưa có người quản trị`
+      : `${managers[0].name || managers[0].email || t`(chưa có tên)`}${managers.length > 1 ? ` +${managers.length - 1}` : ""}`;
+  // Hai dòng: tên, rồi một dòng phụ. Số người đứng đầu dòng phụ để không bị cắt mất khi tên quản trị dài.
+  const subtitle = [t`${clan.person_count} người`, manager, clan.updated_at ? formatRelative(clan.updated_at) : ""]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <li>
-      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${clan.name}`} actions={[
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+    ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent
           icon={<IconBuildings />}
-          aside={
-            <>
-              <Chip tone={isPublic ? "info" : "neutral"} icon={isPublic ? <IconGlobe /> : <IconLock />}>
-                {isPublic ? t`Công khai` : t`Riêng tư`}
-              </Chip>
-              <Chip tone="success" icon={<IconUsers />}>{t`${clan.person_count} người`}</Chip>
-            </>
-          }
+          aside={isPublic ? <Chip tone="info" icon={<IconGlobe />}>{t`Công khai`}</Chip> : undefined}
         >
-          <div className="grid min-w-0 grid-cols-1 gap-x-4 2xl:grid-cols-2 2xl:items-center">
-            <div className="min-w-0">
-              <p className="truncate font-medium">{clan.name}</p>
-              {clan.description && <p className="truncate text-sm text-muted-foreground">{clan.description}</p>}
-            </div>
-          <div className="min-w-0">
-            {managers && (
-              <p className="flex items-center gap-1.5 text-sm">
-                <IconUser className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                <span className="truncate">
-                  {managers.length === 0
-                    ? t`Chưa có người quản trị`
-                    : managers.length === 1
-                      ? managerLabel(managers[0])
-                      : t`${managerLabel(managers[0])} và ${managers.length - 1} người nữa`}
-                </span>
-              </p>
-            )}
-            <RecordDates createdAt={clan.created_at} updatedAt={clan.updated_at} className="break-words text-xs text-muted-foreground/80" />
-          </div>
-          </div>
+          <p className="truncate font-medium">{clan.name}</p>
+          <p className="truncate text-sm text-muted-foreground">{subtitle}</p>
         </AdminRowContent>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 
@@ -261,6 +250,7 @@ function ClanForm({
     String(clan.max_persons) !== maxPersons ||
     String(clan.max_users) !== maxUsers;
 
+  const navigate = useNavigate();
   const m = useMutation({
     mutationFn: () =>
       updateClanLimits(clan.id, {
@@ -283,35 +273,36 @@ function ClanForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <FormSection footer={<>{clan.person_count} người hiện có.</>}>
+        <FormSection>
           <TextField placeholder={t`Vd: Họ Nguyễn làng Đông`} id="c-name" label={t`Tên dòng họ`} icon={<IconBuildings />} value={clan.name} readOnly />
-          <Link to={`/clans/${clan.id}`} className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-primary hover:underline">
-            {t`Mở dòng họ →`}
-          </Link>
-          
         {clan.description && (
           <TextField placeholder={t`Quê gốc, từ đường…`} id="c-desc" label={t`Mô tả`} value={clan.description} readOnly />
         )}
 
         {managers && (
-          <div className="space-y-1.5 px-4 py-2">
-            <p className="text-sm text-muted-foreground">{t`Người quản trị`}</p>
+          <FieldRow id="c-managers" label={t`Người quản trị`} icon={<IconShield />}>
             {managers.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t`Chưa có người quản trị`}</p>
+              <span className="text-muted-foreground">{t`Chưa có người quản trị`}</span>
             ) : (
-              <ul className="space-y-1 text-sm">
+              <ul id="c-managers" className="w-full space-y-1.5">
                 {managers.map((m) => (
-                  <li key={m.user_id} className="break-words">{managerLabel(m)}</li>
+                  <li key={m.user_id} className="min-w-0 break-words">
+                    <span className="block">{m.name || m.email || t`(chưa có tên)`}</span>
+                    {m.email && m.name && m.name !== m.email.split("@")[0] && (
+                      <span className="block text-[13px] text-muted-foreground">{m.email}</span>
+                    )}
+                  </li>
                 ))}
               </ul>
             )}
-          </div>
+          </FieldRow>
         )}
 
+          <TextField id="c-count" label={t`Số người hiện có`} icon={<IconChart />} value={String(clan.person_count)} readOnly />
           <TextField placeholder={t`Vd: 500`}
               id="mp"
               label={t`Giới hạn người`}
-              icon={<IconUsers />}
+              icon={<IconSliders />}
               type="number"
               min={1}
               value={maxPersons}
@@ -320,7 +311,7 @@ function ClanForm({
           <TextField placeholder={t`Vd: 50`}
               id="mu"
               label={t`Giới hạn tài khoản`}
-              icon={<IconUser />}
+              icon={<IconUserPlus />}
               type="number"
               min={1}
               value={maxUsers}
@@ -341,6 +332,12 @@ function ClanForm({
         onCancel={onCancel}
         saving={m.isPending}
         canSave={changed}
+        viewExtra={
+          <Button type="button" variant="outline" onClick={() => navigate(`/clans/${clan.id}`)}>
+            <IconArrowRight />
+            {t`Mở dòng họ`}
+          </Button>
+        }
       />
     </form>
   );

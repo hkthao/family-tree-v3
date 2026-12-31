@@ -554,10 +554,10 @@ export function GalleryScene({
             {t`File phải cho phép CORS (Poly Haven, Sketchfab CC0…). Không nhận link trang, chỉ link file .glb/.gltf trực tiếp.`}
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <Button type="button" variant="outline" className="min-h-11" onClick={() => setAddModelUrl(null)}>
+            <Button type="button" variant="outline" className="min-h-11 lg:min-h-9" onClick={() => setAddModelUrl(null)}>
               <IconX className="mr-1.5 size-[18px]" />{t`Huỷ`}
             </Button>
-            <Button type="submit" className="min-h-11" disabled={!/^https?:\/\/.+/.test((addModelUrl ?? "").trim())}>
+            <Button type="submit" className="min-h-11 lg:min-h-9" disabled={!/^https?:\/\/.+/.test((addModelUrl ?? "").trim())}>
               <IconPlus className="mr-1.5 size-[18px]" />{t`Thêm`}
             </Button>
           </div>
@@ -934,7 +934,7 @@ export function GalleryScene({
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <Button type="button" variant={placing ? "default" : "outline"} className="min-h-11" onClick={() => setPlacing((v) => !v)}>
+            <Button type="button" variant={placing ? "default" : "outline"} className="min-h-11 lg:min-h-9" onClick={() => setPlacing((v) => !v)}>
               <IconSend className="mr-1.5 size-[18px]" />{placing ? t`Chạm sàn để đặt…` : t`Di chuyển`}
             </Button>
             <Button
@@ -972,7 +972,7 @@ export function GalleryScene({
             >
               <IconTrash className="mr-1.5 size-[18px]" />{t`Xoá`}
             </Button>
-            <Button type="button" variant="outline" className="min-h-11" onClick={() => setEditModel(null)}>
+            <Button type="button" variant="outline" className="min-h-11 lg:min-h-9" onClick={() => setEditModel(null)}>
               <IconX className="mr-1.5 size-[18px]" />{t`Đóng`}
             </Button>
           </div>
@@ -1030,7 +1030,7 @@ function EditItemPanel({
       <FormSection>
         <TextField id="item-url" label={t`Đường link ảnh hoặc video`} icon={<IconLink />} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />
       </FormSection>
-      <Button type="button" className="min-h-11 w-full" disabled={!urlOk || busy} onClick={() => run({ image_url: url.trim(), person_id: null })}>
+      <Button type="button" className="min-h-11 lg:min-h-9 w-full" disabled={!urlOk || busy} onClick={() => run({ image_url: url.trim(), person_id: null })}>
         <IconCheck className="mr-1.5 size-[18px]" />{t`Áp dụng URL này`}
       </Button>
       <p className="text-xs leading-snug text-muted-foreground">

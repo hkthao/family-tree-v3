@@ -11,6 +11,8 @@ import { DateTimePicker } from "@/components/ui/date-picker";
 import { useMemo, useState } from "react";
 
 import { Chip, type ChipTone } from "@/components/Chip";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -26,6 +28,7 @@ import {
   IconSearch,
   IconTag,
   IconSend,
+  IconTrash,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -141,6 +144,15 @@ export function AnnouncementsAdminTab() {
     },
     onError: (e) => toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
+  const deleteRow = async (row: Announcement) => {
+    const ok = await confirm({
+      title: t`Bạn có chắc muốn xoá "${row.title}"?`,
+      description: t`Hành động này không thể hoàn tác.`,
+      confirmLabel: t`Xoá`,
+      destructive: true,
+    });
+    if (ok) deleteM.mutate(row.id);
+  };
 
   return (
     <div className="space-y-3">
@@ -214,15 +226,17 @@ export function AnnouncementsAdminTab() {
       )}
 
       {filtered.length > 0 && (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className="border shadow-sm">
           {paging.paged.map((row) => (
             <AnnouncementRow
               key={row.id}
               row={row}
               onOpen={() => setPanel({ mode: "view", row })}
+              onEdit={() => setPanel({ mode: "edit", row })}
+              onDelete={() => void deleteRow(row)}
             />
           ))}
-        </ul>
+        </DividedList>
       )}
 
       {filtered.length > 0 && (
@@ -261,19 +275,7 @@ export function AnnouncementsAdminTab() {
               closePanel();
               invalidate();
             }}
-            onDelete={
-              panel.mode === "edit"
-                ? async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá "${panel.row.title}"?`,
-                      description: t`Hành động này không thể hoàn tác.`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) deleteM.mutate(panel.row.id);
-                  }
-                : undefined
-            }
+            onDelete={panel.mode === "edit" ? () => deleteRow(panel.row) : undefined}
           />
         )}
       </SidePanel>
@@ -281,12 +283,14 @@ export function AnnouncementsAdminTab() {
   );
 }
 
-function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => void }) {
+function AnnouncementRow({ row, onOpen, onEdit, onDelete }: { row: Announcement; onOpen: () => void; onEdit: () => void; onDelete: () => void }) {
   const status = statusOf(row);
   const level = ANNOUNCEMENT_LEVELS.find((l) => l.value === row.level)?.label ?? row.level;
   return (
-    <li>
-      <button type="button" onClick={onOpen} className={ADMIN_ROW_CLASS}>
+    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${row.title}`} actions={[
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+      { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+    ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent
           icon={<IconBell />}
           aside={
@@ -328,8 +332,7 @@ function AnnouncementRow({ row, onOpen }: { row: Announcement; onOpen: () => voi
             </span>
           )}
         </AdminRowContent>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

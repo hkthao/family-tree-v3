@@ -996,7 +996,7 @@ export function IconChevronsRight(p: React.SVGProps<SVGSVGElement>) {
 
 export function IconChevronRight(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} className={`icon-chevron-right ${props.className ?? ""}`}>
       <path d="m9 6 6 6-6 6" />
     </svg>
   );

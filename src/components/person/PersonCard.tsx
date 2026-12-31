@@ -44,7 +44,7 @@ export function PersonCard({
         ))}
       </dl>
       {actions && (
-        <div className="mx-3.5 flex divide-x border-t empty:hidden [&>*]:h-12 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:rounded-none [&>*]:border-y-0 [&>*]:border-r-0 [&>*]:bg-transparent [&>*]:text-[17px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none [&>*:first-child]:border-l-0">
+        <div className="mx-3.5 flex gap-2 border-t py-1.5 empty:hidden [&>*]:h-11 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:rounded-full [&>*]:border-0 [&>*]:bg-transparent [&>*]:text-[17px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none">
           {actions}
         </div>
       )}

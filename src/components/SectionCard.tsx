@@ -1,5 +1,6 @@
 import { createContext, useContext, useId, useState, type ReactNode } from "react";
 
+import { CardIcon } from "@/components/CardIcon";
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { SIDE_COLUMN_LINK, SideColumnRowContent } from "@/components/SideColumn";
 import { ActionArea } from "@/components/ui/button";
@@ -12,7 +13,7 @@ export const SectionCardFixedContext = createContext(false);
 const KEY_PREFIX = "family-tree:section-open:";
 
 export const CARD_TEXT_ACTION =
-  "inline-flex min-h-10 items-center gap-1 rounded-md px-2 text-sm text-primary transition-colors hover:bg-primary/10 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm text-primary transition-colors hover:bg-primary/10 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function readOpen(id: string, def: boolean): boolean {
   try {
@@ -115,12 +116,7 @@ export function SectionCard({
 
   const heading = (
     <>
-      <span
-        aria-hidden="true"
-        className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&>svg]:size-[18px]"
-      >
-        {icon}
-      </span>
+      <CardIcon>{icon}</CardIcon>
       <span className="min-w-0">
         <span
           id={titleId}

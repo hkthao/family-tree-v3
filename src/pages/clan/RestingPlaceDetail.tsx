@@ -457,19 +457,9 @@ export default function RestingPlaceDetail({
   // Thanh dính đáy (Xoá → Sửa): ngăn kéo — PanelActionBar; trang đầy đủ — ArticleActionBar.
   const actionButtons = (
     <>
-      <Button size="sm" className="order-last" asChild>
-        <PanelLink
-          to={`/clans/${clan.id}/graves/${place.id}/edit`}
-          panel="grave-edit"
-          panelParams={{ pid: place.id }}
-        >
-          <IconPencil className="h-4 w-4 mr-1" /> {t`Sửa`}
-        </PanelLink>
-      </Button>
       <Button
         size="sm"
         variant="destructive-outline"
-        className="order-first"
         onClick={() =>
           askConfirm({
             title: t`Xoá nơi an nghỉ này?`,
@@ -480,6 +470,15 @@ export default function RestingPlaceDetail({
         }
       >
         <IconTrash className="h-4 w-4 mr-1" /> {t`Xoá`}
+      </Button>
+      <Button size="sm" asChild>
+        <PanelLink
+          to={`/clans/${clan.id}/graves/${place.id}/edit`}
+          panel="grave-edit"
+          panelParams={{ pid: place.id }}
+        >
+          <IconPencil className="h-4 w-4 mr-1" /> {t`Sửa`}
+        </PanelLink>
       </Button>
     </>
   );

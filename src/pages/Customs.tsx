@@ -207,7 +207,7 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
             {created ? ` · ${created}` : ""}
           </span>
         </span>
-        <span aria-hidden="true" className="shrink-0 self-center text-xl text-muted-foreground">›</span>
+        <span aria-hidden="true" className="row-chevron shrink-0 self-center text-xl text-muted-foreground">›</span>
       </PanelLink>
     </li>
   );

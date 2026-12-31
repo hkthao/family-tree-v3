@@ -23,6 +23,7 @@ import { SearchWithTabs } from "@/components/SearchWithTabs";
 import { FilterDrawer } from "@/components/FilterDrawer";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import { ListItemRow } from "@/components/ListItemRow";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Textarea } from "@/components/ui/textarea";
 import { ViewEditActions } from "@/components/ui/view-edit-actions";
@@ -100,6 +101,10 @@ export default function Cemeteries() {
     onError: (e) =>
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
+  const askDelete = async (item: CemeteryListItem) => {
+    const ok = await askConfirm({ title: t`Xoá cơ sở "${item.name}"?`, description: t`Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ).`, confirmLabel: t`Xoá`, destructive: true });
+    if (ok) deleteM.mutate(item.id);
+  };
 
   return (
     <div className="space-y-3">
@@ -150,15 +155,12 @@ export default function Cemeteries() {
       ) : (
         <DividedList as="ul" inset="icon" className="border shadow-sm [&>*+*]:before:left-[72px]">
           {paging.paged.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => setPanel({ mode: "view", item: c })}
-                className="w-full text-left transition-colors hover:bg-soft"
-              >
+            <ListItemRow key={c.id} onClick={() => setPanel({ mode: "view", item: c })} label={t`Thao tác với ${c.name}`} actions={canEdit ? [
+              { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", item: c }) },
+              { label: t`Xoá`, icon: <IconTrash />, disabled: deleteM.isPending, onSelect: () => void askDelete(c) },
+            ] : undefined}>
                 <HeritageHubRow tone="blue" icon={<IconBuildings className="size-5" />} title={c.name} lines={[c.address, [c.latitude != null && c.longitude != null ? t`Có vị trí` : "", t`${c.place_count} nơi an nghỉ`].filter(Boolean).join(" · ")]} />
-              </button>
-            </li>
+            </ListItemRow>
           ))}
         </DividedList>
       )}
@@ -192,7 +194,7 @@ export default function Cemeteries() {
         onClose={closePanel}
         presentation="drawer"
         footer={canEdit ? <>
-          <Button variant="destructive-outline" onClick={() => askConfirm({ title: t`Xoá cơ sở "${panel.item.name}"?`, description: t`Các mộ đang gắn cơ sở này sẽ bị gỡ liên kết (không xoá mộ).`, confirmLabel: t`Xoá`, destructive: true }).then((ok) => ok && deleteM.mutate(panel.item.id))}><IconTrash className="size-4" />{t`Xoá`}</Button>
+          <Button variant="destructive-outline" onClick={() => void askDelete(panel.item)}><IconTrash className="size-4" />{t`Xoá`}</Button>
           <Button onClick={() => setPanel({ mode: "edit", item: panel.item })}><IconPencil className="size-4" />{t`Sửa`}</Button>
         </> : undefined}
       >

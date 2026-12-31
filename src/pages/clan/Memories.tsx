@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { CardIcon } from "@/components/CardIcon";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
 import { DetailRows } from "@/components/DetailRows";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
@@ -735,7 +736,7 @@ function QuestionsSection({ onResend }: { onResend: (q: FamilyQuestion) => void 
   return (
     <section aria-label={t`Câu hỏi đang hỏi`} className="space-y-2">
       <h2 className="flex items-center gap-1.5 text-sm font-semibold">
-        <IconHelp className="h-4 w-4 text-primary" />
+        <CardIcon><IconHelp /></CardIcon>
         {t`Hỏi ông bà`}
       </h2>
       {openQs.length > 0 && (

@@ -153,7 +153,7 @@ export function GoodDayFinder({ clanId }: { clanId: string }) {
 
         <div className={`flex items-center justify-between gap-2 px-4 ${step === 3 ? "border-t pt-3" : ""}`}>
           {step > 1 ? (
-            <Button type="button" variant="outline" className="min-h-11" onClick={() => setStep((step - 1) as CardStep)}>
+            <Button type="button" variant="outline" className="min-h-11 lg:min-h-9" onClick={() => setStep((step - 1) as CardStep)}>
               <IconArrowLeft className="mr-1.5 h-4 w-4" />
               {t`Quay lại`}
             </Button>
@@ -161,7 +161,7 @@ export function GoodDayFinder({ clanId }: { clanId: string }) {
             <span />
           )}
           {step < 3 && (
-            <Button type="button" className="min-h-11" onClick={() => setStep((step + 1) as CardStep)}>
+            <Button type="button" className="min-h-11 lg:min-h-9" onClick={() => setStep((step + 1) as CardStep)}>
               {step === 1 ? t`Tiếp: Thời gian` : t`Xem kết quả`}
               <IconArrowRight className="ml-1.5 h-4 w-4" />
             </Button>

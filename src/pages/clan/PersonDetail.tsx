@@ -1,5 +1,6 @@
 import { roleText, rootRoleText } from "@/lib/personRoleText";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { CardIcon } from "@/components/CardIcon";
 import { CollapsibleBio } from "@/components/BioText";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -383,7 +384,7 @@ export default function PersonDetail({
                   description={t`Xem những tên khác, ngày âm lịch và nơi an táng của người này.`}
                   title={
                     <>
-                      <IconUser className="h-5 w-5" />
+                      <CardIcon><IconUser /></CardIcon>
                       {t`Thông tin cá nhân`}
                     </>
                   }
@@ -532,7 +533,7 @@ export default function PersonDetail({
                     description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
                     title={
                       <>
-                        <IconUsers className="h-5 w-5" />
+                        <CardIcon><IconUsers /></CardIcon>
                         {t`Quan hệ`}
                       </>
                     }
@@ -976,7 +977,7 @@ function InLawLinksSection({
       description={t`Xem người này có liên hệ với những dòng họ nào.`}
       title={
         <>
-          <IconLink className="h-5 w-5" />
+          <CardIcon><IconLink /></CardIcon>
           {onlyInlaw ? t`Liên kết thông gia` : t`Liên kết dòng họ`}
         </>
       }
@@ -1182,7 +1183,7 @@ function RelatedPostsSection({
       description={t`Đọc các tin của dòng họ có nhắc đến người này.`}
       title={
         <>
-          <IconBell className="h-5 w-5" />
+          <CardIcon><IconBell /></CardIcon>
           {t`Tin liên quan`}
         </>
       }

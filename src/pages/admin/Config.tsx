@@ -1,7 +1,6 @@
-import { CheckRow } from "@/components/form/CheckRow";
-import { Pagination } from "@/components/Pagination";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { SectionCard, SectionCardFixedContext } from "@/components/SectionCard";
-import { useClientPaging } from "@/hooks/useClientPaging";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -10,13 +9,17 @@ import {
   IconBuildings,
   IconCheck,
   IconSparkles,
+  IconExternalLink,
+  IconX,
 } from "@/components/icons";
 import {
   getDemoClanIds,
   setDemoClanIds,
 } from "@/lib/queries/platformSettings";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { ActionArea, Button } from "@/components/ui/button";
+import { FormSection } from "@/components/form/FormSection";
+import { RichSelect } from "@/components/ui/rich-select";
 import {
   listAllClans,
 } from "@/lib/queries/admin";
@@ -59,7 +62,6 @@ export function ConfigTab() {
     () => (clans ?? []).filter((c) => c.visibility === "public"),
     [clans],
   );
-  const paging = useClientPaging(publicClans, 10);
 
   // Tập id đang chọn — khởi tạo/đồng bộ theo giá trị đã lưu.
   const [selected, setSelected] = useState<Set<string> | null>(null);
@@ -117,71 +119,67 @@ export function ConfigTab() {
           </p>
         </SectionCard>
 
-        <SectionCard
-          id="admin-demo-clans"
-          icon={<IconBuildings />}
-          title={t`Dòng họ demo`}
-          description={t`Dòng họ công khai dùng cho nút xem thử gia phả mẫu.`}
-          bodyClassName="space-y-3 p-3 sm:p-4"
-          footer={
-            publicClans.length === 0 ? undefined : (
-              <>
-                <span className="mr-auto text-sm text-muted-foreground">{t`Đã chọn ${chosen.size} dòng họ`}</span>
-                <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty}>
-                  <IconCheck className="h-4 w-4 mr-1.5" />
-                  {saveM.isPending ? t`Đang lưu…` : t`Lưu`}
-                </Button>
-              </>
-            )
-          }
-        >
-          <p className="text-sm text-muted-foreground">
-            <Trans>
-            Tick <b>{t`một hoặc nhiều`}</b> dòng họ <b>{t`công khai`}</b> để dùng cho nút{" "}
-            <b>{t`“Xem thử gia phả mẫu”`}</b> ở trang Đăng nhập — giúp khách mới xem sản phẩm trước khi đăng nhập.
-            </Trans>
-          </p>
+        <section aria-label={t`Dòng họ demo`} className="space-y-2">
           {publicClans.length === 0 ? (
             <Alert>
               <AlertDescription>
-                Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt
-                quyền xem <b>{t`Công khai`}</b>, rồi quay lại đây chọn.
+                <Trans>Chưa có dòng họ công khai nào. Vào một dòng họ → Cài đặt → đặt quyền xem Công khai, rồi quay lại đây chọn.</Trans>
               </AlertDescription>
             </Alert>
           ) : (
             <>
-              <div className="divide-y overflow-hidden rounded-xl border">
-                {paging.paged.map((c) => (
-                  <CheckRow
-                    key={c.id}
-                    icon={<IconBuildings />}
-                    checked={chosen.has(c.id)}
-                    onChange={() => toggle(c.id)}
-                    label={c.name}
-                    note={
-                      <>
-                        {t`${c.person_count} người`} ·{" "}
-                        <a href={`/xem/clans/${c.id}`} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                          xem →
-                        </a>
-                      </>
-                    }
-                  />
-                ))}
-              </div>
-              {paging.totalPages > 1 && (
-                <Pagination
-                  page={paging.page}
-                  totalPages={paging.totalPages}
-                  total={paging.total}
-                  pageSize={paging.pageSize}
-                  unit={t`dòng họ`}
-                  onPageChange={paging.setPage}
-                />
+              <FormSection title={t`Dòng họ demo`} footer={t`Chọn một hoặc nhiều dòng họ công khai cho nút “Xem thử gia phả mẫu” ở trang Đăng nhập.`}>
+              <RichSelect
+                variant="row"
+                label={t`Dòng họ`}
+                icon={<IconBuildings />}
+                ariaLabel={t`Dòng họ demo`}
+                searchable="always"
+                searchPlaceholder={t`Tìm dòng họ…`}
+                placeholder={chosen.size ? t`Đã chọn ${chosen.size} dòng họ` : t`Chọn dòng họ…`}
+                value=""
+                values={[...chosen]}
+                onChange={toggle}
+                // Dòng đã LƯU đứng đầu để thấy ngay; không xếp theo lựa chọn đang sửa, kẻo hàng nhảy chỗ khi bấm.
+                options={[...publicClans]
+                  .sort((x, y) => Number(savedSet.has(y.id)) - Number(savedSet.has(x.id)))
+                  .map((c) => ({ value: c.id, label: c.name, description: t`${c.person_count} người` }))}
+              />
+              </FormSection>
+              {chosen.size > 0 && (
+                <DividedList as="ul" inset="icon">
+                  {publicClans.filter((c) => chosen.has(c.id)).map((c) => (
+                    <ListItemRow
+                      key={c.id}
+                      tapClassName="flex items-center gap-3 px-3 py-2.5"
+                      label={t`Thao tác với ${c.name}`}
+                      actions={[
+                        { label: t`Xem trang`, icon: <IconExternalLink />, onSelect: () => window.open(`/xem/clans/${c.id}`, "_blank", "noreferrer") },
+                        { label: t`Bỏ chọn`, icon: <IconX />, onSelect: () => toggle(c.id) },
+                      ]}
+                    >
+                      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary [&>svg]:size-5">
+                        <IconBuildings />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-medium">{c.name}</span>
+                        <span className="block truncate text-sm text-muted-foreground">{t`${c.person_count} người`}</span>
+                      </span>
+                    </ListItemRow>
+                  ))}
+                </DividedList>
               )}
+              <ActionArea>
+                <div className="flex justify-end">
+                  <Button size="sm" onClick={() => saveM.mutate([...chosen])} disabled={saveM.isPending || !dirty}>
+                    <IconCheck className="h-4 w-4 mr-1.5" />
+                    {saveM.isPending ? t`Đang lưu…` : t`Lưu`}
+                  </Button>
+                </div>
+              </ActionArea>
             </>
           )}
-        </SectionCard>
+        </section>
       </SectionCardFixedContext.Provider>
     </div>
   );

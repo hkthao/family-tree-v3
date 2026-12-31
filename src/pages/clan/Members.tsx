@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 
 import { Chip, type ChipTone } from "@/components/Chip";
+import { ListItemRow } from "@/components/ListItemRow";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
@@ -20,6 +21,7 @@ import {
   IconLink,
   IconMail,
   IconPencil,
+  IconTrash,
   IconSearch,
   IconShield,
   IconTag,
@@ -131,6 +133,15 @@ export default function Members() {
     onError: (e) =>
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
+  const askRemove = async (member: ClanMember) => {
+    const ok = await confirm({
+      title: t`Bạn có chắc muốn xoá ${member.display_name ?? t`thành viên`} khỏi clan?`,
+      description: t`Tài khoản người đó vẫn tồn tại trên hệ thống, chỉ bị gỡ khỏi dòng họ này.`,
+      confirmLabel: t`Xoá`,
+      destructive: true,
+    });
+    if (ok) removeMutation.mutate(member.user_id);
+  };
 
   const [panel, setPanel] = useState<PanelState>(null);
   // Từ khoá + vai trò nằm trên URL nên bấm Back vẫn giữ nguyên.
@@ -315,6 +326,10 @@ export default function Members() {
               isSelf={m.user_id === userId}
               inviterName={members?.find((x) => x.user_id === m.invited_by && x.user_id !== m.user_id)?.display_name ?? undefined}
               onOpen={() => setPanel({ mode: "view", member: m })}
+              actions={! (m.user_id === userId) ? [
+                { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", member: m }) },
+                { label: t`Xoá`, icon: <IconTrash />, disabled: removeMutation.isPending, onSelect: () => void askRemove(m) },
+              ] : [{ label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", member: m }) }]}
             />
           ))}
         </ul>
@@ -362,13 +377,7 @@ export default function Members() {
               });
             }}
             onRemove={async () => {
-              const ok = await confirm({
-                title: t`Bạn có chắc muốn xoá ${panel.member.display_name ?? t`thành viên`} khỏi clan?`,
-                description: t`Tài khoản người đó vẫn tồn tại trên hệ thống, chỉ bị gỡ khỏi dòng họ này.`,
-                confirmLabel: t`Xoá`,
-                destructive: true,
-              });
-              if (ok) removeMutation.mutate(panel.member.user_id);
+              await askRemove(panel.member);
             }}
           />
         )}
@@ -395,21 +404,18 @@ function MemberRow({
   isSelf,
   inviterName,
   onOpen,
+  actions,
 }: {
   member: ClanMember;
   isSelf: boolean;
   inviterName?: string;
   onOpen: () => void;
+  actions?: import("@/components/ui/row-menu").RowAction[];
 }) {
   const role = ROLE_STYLE[m.role];
   const RoleIcon = role.icon;
   return (
-    <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-soft"
-      >
+    <ListItemRow onClick={onOpen} tapClassName="gap-3 px-3.5 py-2.5" label={t`Thao tác với ${m.display_name ?? t`thành viên`}`} actions={actions}>
         <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><IconUser className="size-[22px]" /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">
@@ -443,8 +449,7 @@ function MemberRow({
               {ROLE_LABEL[m.role]}
             </Chip>
         </div>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

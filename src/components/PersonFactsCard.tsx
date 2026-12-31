@@ -3,6 +3,7 @@ import { TextAreaField } from "@/components/form/TextAreaField";
 import { useState } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { CardIcon } from "@/components/CardIcon";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -115,7 +116,7 @@ export function PersonFactsCard({
         description={t`Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào.`}
         title={
           <>
-            <IconBook className="h-5 w-5" />
+            <CardIcon><IconBook /></CardIcon>
             {t`Nghề nghiệp & sự kiện khác`}
           </>
         }

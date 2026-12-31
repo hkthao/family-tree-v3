@@ -4,8 +4,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 
-import { ChipRow } from "@/components/ChipRow";
-import { Chip } from "@/components/Chip";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -14,16 +12,18 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import {
   IconBuildings,
   IconList,
+  IconPencil,
   IconScroll,
   IconSearch,
+  IconTrash,
   IconTree,
   IconUser,
-  IconUsers,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { SidePanel } from "@/components/SidePanel";
 import { useToast } from "@/components/Toast";
+import { ListItemRow } from "@/components/ListItemRow";
 import { ReadOnlyFieldset } from "@/components/ui/readonly-fieldset";
 import { Textarea } from "@/components/ui/textarea";
 import { FormSection } from "@/components/form/FormSection";
@@ -146,6 +146,16 @@ export default function Branches() {
       toast.error(t`Không xoá được`, { description: (e as Error).message }),
   });
 
+  const askDelete = async (b: BranchRow) => {
+    const ok = await confirm({
+      title: t`Bạn có chắc muốn xoá chi "${b.name}"?`,
+      description: t`Các người đang thuộc chi này sẽ không còn chi.`,
+      confirmLabel: t`Xoá`,
+      destructive: true,
+    });
+    if (ok) delM.mutate(b.id);
+  };
+
   if (effectiveRole(clan) === null)
     return <Navigate to={`/clans/${clan.id}`} replace />;
 
@@ -214,34 +224,22 @@ export default function Branches() {
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {paging.paged.map((b) => (
-            <li key={b.id}>
-              <button
-                type="button"
-                onClick={() => setPanel({ mode: "view", branch: b })}
-                className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft"
-              >
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><IconTree className="h-5 w-5" /></span>
-                <span className="min-w-0 flex-1 flex flex-col">
-                  <span className="block break-words font-semibold">{b.name}</span>
-                  {b.ancestral_house && (
-                    <span className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
-                      <IconBuildings className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                      <span className="line-clamp-2">{b.ancestral_house}</span>
-                    </span>
-                  )}
-                  <ChipRow>
-                    {b.head_person_id && nameById.get(b.head_person_id) && (
-                      <Chip tone="info" icon={<IconUser />}>
-                        {nameById.get(b.head_person_id)}
-                      </Chip>
-                    )}
-                    <Chip tone="neutral" icon={<IconUsers />}>
-                      {t`${countByBranch.get(b.id) ?? 0} người`}
-                    </Chip>
-                  </ChipRow>
+            <ListItemRow key={b.id} onClick={() => setPanel({ mode: "view", branch: b })} tapClassName="flex w-full min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left" label={t`Thao tác với ${b.name}`} actions={canEdit ? [
+              { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", branch: b }) },
+              { label: t`Xoá`, icon: <IconTrash />, disabled: delM.isPending, onSelect: () => askDelete(b) },
+            ] : undefined}>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><IconTree className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{b.name}</span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {[
+                      t`${countByBranch.get(b.id) ?? 0} người`,
+                      b.head_person_id ? nameById.get(b.head_person_id) : "",
+                      b.ancestral_house,
+                    ].filter(Boolean).join(" · ")}
+                  </span>
                 </span>
-              </button>
-            </li>
+            </ListItemRow>
           ))}
         </ul>
       )}
@@ -300,17 +298,7 @@ export default function Branches() {
               setPanel({ mode: "edit", branch: panel.branch })
             }
             onDelete={
-              panel.mode === "edit"
-                ? async () => {
-                    const ok = await confirm({
-                      title: t`Bạn có chắc muốn xoá chi "${panel.branch.name}"?`,
-                      description: t`Các người đang thuộc chi này sẽ không còn chi.`,
-                      confirmLabel: t`Xoá`,
-                      destructive: true,
-                    });
-                    if (ok) delM.mutate(panel.branch.id);
-                  }
-                : undefined
+              panel.mode === "edit" ? () => askDelete(panel.branch) : undefined
             }
           />
         )}

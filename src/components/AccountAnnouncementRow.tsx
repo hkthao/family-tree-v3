@@ -7,6 +7,7 @@ import { IconAlertTriangle, IconBell, IconSparkles } from "@/components/icons";
 import { markAnnouncementRead } from "@/lib/queries/announcements";
 import { queryKeys } from "@/lib/queries/keys";
 import { t } from "@lingui/core/macro";
+import { ListItemRow } from "@/components/ListItemRow";
 
 const LEVEL_CLASS: Record<AnnouncementLevel, string> = {
   info: "account-notice-info",
@@ -41,8 +42,7 @@ export function AccountAnnouncementRow({
     },
   });
   return (
-    <li>
-      <button type="button" onClick={() => { if (unread && !markM.isPending) markM.mutate(); onOpen(); }} className="account-notice-row flex min-h-[68px] w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-soft">
+    <ListItemRow onClick={() => { if (unread && !markM.isPending) markM.mutate(); onOpen(); }} chevron tapClassName="account-notice-row min-h-[68px] items-center gap-3 px-3 py-2.5">
         <span className={`account-notice-icon ${LEVEL_CLASS[row.level]}`} aria-hidden="true">
           <Icon className="size-5" />
         </span>
@@ -53,8 +53,6 @@ export function AccountAnnouncementRow({
           </span>
         </span>
         {unread && <span className="size-2.5 shrink-0 rounded-full bg-primary" aria-label={t`Chưa đọc`} />}
-        <span className="text-xl leading-none text-muted-foreground" aria-hidden="true">›</span>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }

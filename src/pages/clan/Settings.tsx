@@ -176,7 +176,7 @@ export default function Settings() {
             <a href="#trang-chia-se" className="text-primary underline">{t`Đến thẻ chia sẻ`}</a>
           </p>
         )}
-        <Button type="button" variant="outline" className="h-12 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || mutation.isPending}
+        <Button type="button" variant="outline" className="h-11 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || mutation.isPending}
           onClick={() => {
             mutation.reset();
             setSectionPatches({});
@@ -187,7 +187,7 @@ export default function Settings() {
           <IconRefresh className="mr-1.5 h-4 w-4" />
           {t`Hoàn tác`}
         </Button>
-        <Button type="button" className="h-12 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || needsConsent || mutation.isPending} onClick={() => mutation.mutate()}>
+        <Button type="button" className="h-11 flex-1 lg:w-[200px] lg:flex-none" disabled={!dirty || needsConsent || mutation.isPending} onClick={() => mutation.mutate()}>
           <IconCheck className="mr-1.5 h-4 w-4" />
           {mutation.isPending ? t`Đang lưu…` : t`Lưu thay đổi`}
         </Button>

@@ -199,7 +199,7 @@ export default function Board() {
       )}
 
       {rows.length > 0 && (
-        <DividedList as="ul" inset="icon" className="board-post-list board-post-grid">
+        <DividedList as="ul" inset="icon" className="board-post-list">
           {rows.map((post) => (
             <BoardPostRow
               key={post.id}

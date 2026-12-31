@@ -14,6 +14,7 @@ import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormActions } from "@/components/ui/form-actions";
 import { HeritageHubRow } from "@/components/HeritageHubRow";
+import { ListItemRow } from "@/components/ListItemRow";
 import { DetailHeaderCard } from "@/components/DetailHeaderCard";
 import { DetailRows } from "@/components/DetailRows";
 import { useHubEmbedded } from "@/components/hubEmbed";
@@ -204,6 +205,12 @@ export default function MemoryRooms() {
               key={r.id}
               room={r}
               onOpen={() => setPanel({ mode: "view", room: r })}
+              canEdit={canEdit}
+              onEdit={() => setPanel({ mode: "edit", room: r })}
+              onDelete={async () => {
+                const ok = await confirm({ title: t`Bạn có chắc muốn xoá phòng "${r.name}"?`, confirmLabel: t`Xoá`, destructive: true });
+                if (ok) deleteM.mutate(r.id);
+              }}
             />
           ))}
         </ul>
@@ -286,17 +293,14 @@ export default function MemoryRooms() {
   );
 }
 
-function RoomRow({ room, onOpen }: { room: MemoryRoom; onOpen: () => void }) {
+function RoomRow({ room, onOpen, canEdit, onEdit, onDelete }: { room: MemoryRoom; onOpen: () => void; canEdit: boolean; onEdit: () => void; onDelete: () => void }) {
   return (
-    <li>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="w-full text-left transition-colors hover:bg-soft"
-      >
+    <ListItemRow onClick={onOpen} className="w-full text-left" label={t`Thao tác với ${room.name}`} actions={canEdit ? [
+      { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+      { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+    ] : undefined}>
         <HeritageHubRow icon={room.cover_image_url ? <img src={room.cover_image_url} alt="" className="size-11 rounded-xl object-cover" loading="lazy" /> : <IconImage />} tone="rose" title={room.name} lines={[room.description, <span key="meta">{room.is_public ? `${t`Công khai`} · ` : ""}{themeName(room.theme)}</span>]} />
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

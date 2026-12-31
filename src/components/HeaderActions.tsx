@@ -166,7 +166,7 @@ function MoreMenu({
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         title={t`Tuỳ chọn`}
-        className={`${HDR_BTN} inline-flex aria-expanded:bg-soft`}
+        className={`${HDR_BTN} inline-flex`}
       >
         <IconMore className="size-[22px]" />
       </button>

@@ -146,8 +146,8 @@ export const platformGuides = {
           task(
             t`Chọn các dòng họ mẫu`,
             t`Cuộn tới “Dòng họ demo”.`,
-            t`Đánh dấu ô cạnh tên các dòng họ công khai muốn giới thiệu.`,
-            t`Kiểm tra lại danh sách rồi bấm “Lưu” ở cuối khung. Lựa chọn mới thay cho danh sách đang dùng. Khi lưu xong, trang báo “Đã lưu dòng họ demo.”`,
+            t`Mở ô **“Dòng họ”**, gõ để tìm rồi bấm vào từng dòng họ công khai muốn giới thiệu; bấm lần nữa để bỏ chọn.`,
+            t`Kiểm tra lại danh sách rồi bấm “Lưu” ở cuối trang. Lựa chọn mới thay cho danh sách đang dùng. Khi lưu xong, trang báo “Đã lưu dòng họ demo.”`,
           ),
         ],
       },

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { IconChevronRight } from "@/components/icons";
 
 /** Compact row shared by heritage, resting place, and facility lists. */
 export function HeritageHubRow({
@@ -24,17 +23,20 @@ export function HeritageHubRow({
     green: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300",
     blue: "bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300",
   };
+  // Hai dòng như mọi danh sách: tên, rồi một dòng phụ gộp các ý, dài quá thì cắt.
+  const sub = lines.filter(Boolean);
   return (
-    <div className={`flex min-h-[72px] min-w-0 items-center gap-3 px-3 py-2.5 ${className}`}>
-      <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${tones[tone]}`} aria-hidden="true">{icon}</span>
+    <div className={`flex min-h-[64px] w-full min-w-0 items-center gap-3 px-3 py-2.5 ${className}`}>
+      <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tones[tone]}`} aria-hidden="true">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{title}</span>
-        {lines.filter(Boolean).slice(0, 2).map((line, index) => (
-          <span key={index} className="mt-0.5 line-clamp-2 break-words text-sm text-muted-foreground">{line}</span>
-        ))}
+        {sub.length > 0 && (
+          <span className="block truncate text-sm text-muted-foreground">
+            {sub.map((line, index) => <span key={index}>{index > 0 && " · "}{line}</span>)}
+          </span>
+        )}
       </span>
       {children}
-      <IconChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     </div>
   );
 }

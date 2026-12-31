@@ -1,5 +1,7 @@
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { PodcastThumb } from "@/components/PodcastThumb";
+import { DividedList } from "@/components/DividedList";
+import { ListItemRow } from "@/components/ListItemRow";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
@@ -231,7 +233,7 @@ export default function PodcastPage() {
         )}
 
         {filtered.length > 0 && (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <DividedList as="ul" inset="icon" className="border shadow-sm">
             {paging.paged.map((ep) => (
               <EpisodeRowItem
                 key={ep.id}
@@ -239,7 +241,7 @@ export default function PodcastPage() {
                 onOpen={() => setPanel({ mode: "view", episode: ep })}
               />
             ))}
-          </ul>
+          </DividedList>
         )}
 
         {filtered.length > 0 && (
@@ -296,12 +298,7 @@ function EpisodeRowItem({
 }) {
   const duration = formatDuration(episode.duration_seconds);
   return (
-    <li className={episode.is_visible ? "" : "bg-muted/30"}>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="flex w-full items-stretch gap-3 p-3 text-left transition-colors hover:bg-soft"
-      >
+    <ListItemRow onClick={onOpen} chevron className={episode.is_visible ? "" : "bg-muted/30"} tapClassName="items-stretch gap-3 p-3">
         {/* Ảnh bìa ngay trong danh sách: admin cần NHÌN THẤY cái mà người
             dùng sẽ thấy, nhất là khi ảnh bìa lấy từ Facebook và URL có
             hạn dùng — hỏng ảnh thì phải phát hiện ở đây. */}
@@ -333,8 +330,7 @@ function EpisodeRowItem({
             </Chip>
           </div>
         </div>
-      </button>
-    </li>
+    </ListItemRow>
   );
 }
 

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 
 import { IconCamera, IconGrave, IconPlus, IconX } from "@/components/icons";
+import { CardIcon } from "@/components/CardIcon";
 import { ImageLightbox, type LightboxImage } from "@/components/ImageLightbox";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -98,7 +99,7 @@ export function RestingPlacePhotosSection({
   return (
     <section className="space-y-2">
       <h3 className="inline-flex items-center gap-2 text-base font-semibold">
-        <IconCamera className="h-5 w-5" />
+        <CardIcon><IconCamera /></CardIcon>
         Hình ảnh
         {photos.length > 0 ? ` (${photos.length}/${MAX_GRAVE_PHOTOS})` : ""}
       </h3>

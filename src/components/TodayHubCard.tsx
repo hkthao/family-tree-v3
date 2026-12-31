@@ -1,6 +1,6 @@
 import { DividedList } from "@/components/DividedList";
 import { OverviewRowContent } from "@/components/home/OverviewRow";
-import { SectionCard } from "@/components/SectionCard";
+import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { Button } from "@/components/ui/button";
 import { UpcomingCompactRow } from "@/components/UpcomingCompactRow";
 import { weekdayName } from "@/lib/formatDate";
@@ -132,24 +132,26 @@ export function TodayHubCard({
   const tip =
     customs && customs.length ? customs[dayOfYear % customs.length] : null;
 
+  const calendarLabel = upcoming.length > MAX_EVENTS
+    ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện`
+    : t`Xem toàn bộ lịch`;
   const calendarLink = canOpenEvents && (
     <Link to={`/clans/${clanId}/events`} className="overview-row [&>.overview-row-icon]:mx-2">
       <OverviewRowContent icon={<IconCalendar />}>
-        {upcoming.length > MAX_EVENTS
-          ? t`Xem thêm ${upcoming.length - MAX_EVENTS} sự kiện`
-          : t`Xem toàn bộ lịch`}
+        {calendarLabel}
       </OverviewRowContent>
     </Link>
   );
 
-  const eventList = (
+  // Thẻ ở Tổng quan đặt lối vào lịch ở chân thẻ, nên danh sách không kèm dòng đó.
+  const eventRows = (link: typeof calendarLink) => (
     <>
       {upcoming.length > 0 ? (
         <DividedList as="ul" inset="icon" className="rounded-none [&>*+*]:before:left-[74px]">
           {upcoming.slice(0, MAX_EVENTS).map((e) => (
             <UpcomingCompactRow key={e.key} event={e} clanId={clanId} />
           ))}
-          {calendarLink && <li>{calendarLink}</li>}
+          {link && <li>{link}</li>}
         </DividedList>
       ) : (
         <>
@@ -158,7 +160,7 @@ export function TodayHubCard({
               {t`Không có sự kiện nào trong 30 ngày tới.`}
             </p>
           )}
-          {calendarLink}
+          {link}
         </>
       )}
       {eventsStatus !== "ready" && (
@@ -181,8 +183,15 @@ export function TodayHubCard({
         title={t`Giỗ, sinh nhật & sự kiện`}
         description={t`Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới.`}
         bodyClassName="pb-1"
+        footer={
+          canOpenEvents ? (
+            <Link to={`/clans/${clanId}/events`} className={`${CARD_TEXT_ACTION} -mr-2`}>
+              {calendarLabel} <IconArrowRight className="h-4 w-4" />
+            </Link>
+          ) : undefined
+        }
       >
-        {eventList}
+        {eventRows(false)}
       </SectionCard>
     );
   }

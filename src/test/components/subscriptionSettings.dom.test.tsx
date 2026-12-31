@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
@@ -33,9 +33,9 @@ beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 it.each([
-  { subscriptions: [], expanded: true },
-  { subscriptions: [existing], expanded: false },
-])("chọn trạng thái mở ($expanded) sau khi tải danh sách theo dõi", async ({ subscriptions, expanded }) => {
+  { subscriptions: [], save: "Bật theo dõi" },
+  { subscriptions: [existing], save: "Lưu thay đổi" },
+])("mở sẵn ô chọn, nút ở chân thẻ ($save)", async ({ subscriptions, save }) => {
   vi.mocked(listMySubscriptions).mockResolvedValue(subscriptions);
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -50,17 +50,11 @@ it.each([
   expect(screen.queryByRole("region", { name: title })).not.toBeInTheDocument();
   const region = await screen.findByRole("region", { name: title });
   const card = within(region);
-  const toggle = card.getByRole("button", { name: title });
-  expect(toggle).toHaveAttribute("aria-expanded", String(expanded));
+  expect(card.getByRole("button", { name: title })).toHaveAttribute("aria-expanded", "true");
+  expect(card.getByRole("checkbox", { name: "Sinh nhật" })).toBeVisible();
 
-  if (!expanded) {
-    expect(card.queryByRole("button", { name: "Lưu thay đổi" })).not.toBeInTheDocument();
-    fireEvent.click(toggle);
-    expect(region.querySelector("footer")).toContainElement(card.getByRole("button", { name: "Bật lại" }));
-  }
-
-  expect(region.querySelector("footer")).toContainElement(
-    card.getByRole("button", { name: expanded ? "Bật theo dõi" : "Lưu thay đổi" }),
-  );
+  const footer = region.querySelector("footer");
+  expect(footer).toContainElement(card.getByRole("button", { name: save }));
+  if (subscriptions.length > 0) expect(footer).toContainElement(card.getByRole("button", { name: "Bật lại" }));
   expect(card.queryByText("Theo dõi riêng theo chi")).not.toBeInTheDocument();
 });

@@ -8,6 +8,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { announcementGuideTabs } from "@/lib/pageGuide/general";
 import { PAGE_GUIDE_FRAME, PAGE_GUIDE_SPACE } from "@/components/pageGuideLayout";
 import { AccountAnnouncementRow } from "@/components/AccountAnnouncementRow";
+import { DividedList } from "@/components/DividedList";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { CheckRow } from "@/components/form/CheckRow";
 import { EmptyState } from "@/components/EmptyState";
@@ -219,7 +220,7 @@ export default function Announcements() {
         )}
 
         {filtered.length > 0 && (
-          <ul className="account-feed-list divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <DividedList as="ul" inset="icon" className="account-feed-list rounded-2xl border shadow-sm">
             {paging.paged.map((row) => (
               <AccountAnnouncementRow
                 key={row.id}
@@ -228,7 +229,7 @@ export default function Announcements() {
                 onOpen={() => setViewing(row)}
               />
             ))}
-          </ul>
+          </DividedList>
         )}
 
         <AnnouncementPanel row={viewing} onClose={() => setViewing(null)} />

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { IconAward } from "@/components/icons";
+import { CardIcon } from "@/components/CardIcon";
 import { Card, CardContent } from "@/components/ui/card";
 import { TAB_BAR_IN_FRAME, UnderlineTabs } from "@/components/ui/underline-tabs";
 import { listQuizScores, quizScoresKey, rankQuizScores } from "@/lib/queries/quizScores";
@@ -33,7 +34,7 @@ export function QuizBoard({ clanId, userId }: { clanId: string; userId: string }
     <Card collapsible={false}>
       <CardContent className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <IconAward className="h-5 w-5 text-primary" aria-hidden="true" />
+          <CardIcon><IconAward /></CardIcon>
           {t`Bảng xếp hạng`}
         </h2>
         <UnderlineTabs

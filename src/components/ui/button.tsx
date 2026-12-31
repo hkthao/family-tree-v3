@@ -4,6 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+/** Máy tính: nút trong nội dung gọn 36px. Chân form / ngăn kéo tự giữ 44px; điện thoại luôn 44px. */
+const COMPACT = "lg:min-h-9 lg:px-[14px] lg:py-[4px] lg:text-[14px]";
+
 const buttonVariants = cva(
   [
     "ui-button inline-flex max-w-full cursor-pointer items-center justify-center gap-[6px] rounded-full border border-transparent",
@@ -20,17 +23,17 @@ const buttonVariants = cva(
         default: "border-[color:hsl(var(--primary))] bg-primary text-primary-foreground",
         // Nền đỏ đặc dành cho thao tác không hoàn tác được.
         destructive: "border-destructive bg-destructive text-destructive-foreground",
-        "destructive-outline": "border-input bg-del text-primary",
+        "destructive-outline": "ui-button-delete border-input bg-del text-primary",
         outline: "border-input bg-card text-foreground",
         "destructive-ghost": "text-primary [@media(hover:hover)]:hover:bg-del",
         secondary: "bg-soft text-primary",
-        ghost: "text-primary",
+        ghost: "text-primary [@media(hover:hover)]:[&:not(:disabled)]:hover:bg-primary/10 [@media(hover:hover)]:aria-pressed:hover:!bg-primary",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         // Một cỡ duy nhất trên mọi màn, điện thoại lẫn máy tính (44px); tên cỡ chỉ còn để phân biệt nút chữ / nút icon.
-        default: "ui-button-text min-h-[var(--control-h)] px-[16px] py-[6px]",
-        sm: "ui-button-text ui-button-sm min-h-[var(--control-h)] px-[16px] py-[6px]",
+        default: `ui-button-text min-h-[var(--control-h)] px-[16px] py-[6px] ${COMPACT}`,
+        sm: `ui-button-text ui-button-sm min-h-[var(--control-h)] px-[16px] py-[6px] ${COMPACT}`,
         lg: "ui-button-text min-h-[var(--control-h)] px-[20px] py-[6px]",
         icon: "ui-button-icon size-[var(--control-h)] shrink-0",
         "icon-sm": "ui-button-icon size-[var(--control-h)] shrink-0",

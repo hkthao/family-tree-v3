@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 
+import { CardIcon } from "@/components/CardIcon";
 import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
@@ -11,6 +12,7 @@ import { t } from "@lingui/core/macro";
  */
 export function CollapsibleCard({
   title,
+  icon,
   description,
   header,
   footer,
@@ -22,6 +24,8 @@ export function CollapsibleCard({
   children,
 }: {
   title: ReactNode;
+  /** Icon trong vòng tròn trước tiêu đề, như mọi thẻ. */
+  icon?: ReactNode;
   description: string;
   /** Nút / liên kết HÀNH ĐỘNG của thẻ (vd. "Thêm…") — thanh dưới cùng, cùng kiểu footer của SectionCard. Chỉ hiện khi thẻ mở. */
   footer?: ReactNode;
@@ -48,7 +52,8 @@ export function CollapsibleCard({
           aria-describedby={!open && description ? descriptionId : undefined}
           className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="min-w-0">
+          {icon && <CardIcon>{icon}</CardIcon>}
+          <span className="min-w-0 flex-1">
             <span
               id={titleId}
               role="heading"

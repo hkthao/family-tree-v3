@@ -1,5 +1,3 @@
-import { DividedList } from "@/components/DividedList";
-import { OverviewDisclosure, OverviewRowContent } from "@/components/home/OverviewRow";
 import { formatBadge } from "@/lib/utils";
 import { t } from "@lingui/core/macro";
 
@@ -62,7 +60,7 @@ const TILE =
   "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-soft";
 
 function TileLabel({ text }: { text: string }) {
-  return <span title={text} className="max-w-full truncate text-[15px] font-normal leading-tight lg:text-[14px]">{text}</span>;
+  return <span title={text} className="line-clamp-2 max-w-full break-words text-[15px] font-normal leading-tight lg:text-[14px]">{text}</span>;
 }
 
 /** Một ô của lưới (liên kết). `tone="muted"`: ô lối tắt "Tất cả tính năng", viền nét đứt. */
@@ -265,10 +263,15 @@ export function QuickActionsCard({
       title={t`Thao tác nhanh`}
       description={t`Mở nhanh những mục thường dùng của dòng họ.`}
     >
-      <div className="grid grid-cols-3 gap-2 px-3.5 pb-3 lg:grid-cols-6">
+      <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
         {shown.map((e) => (
           <Tile key={e.key} entry={e} clan={clan} onUse={onUse} />
         ))}
+        <ManageTiles
+          clan={clan}
+          onCustomize={onCustomize}
+          skip={new Set(shown.map((e) => e.to ?? ""))}
+        />
         <ActionTile
           to={`/clans/${clan.id}/menu`}
           icon={<IconGrid />}
@@ -277,17 +280,12 @@ export function QuickActionsCard({
           onClick={() => track("quick_tile_click", { key: "menu", pinned })}
         />
       </div>
-      <ManageTiles
-        clan={clan}
-        onCustomize={onCustomize}
-        skip={new Set(shown.map((e) => e.to ?? ""))}
-      />
     </SectionCard>
   );
 }
 
 /**
- * Hàng ô "Quản lý" cuối thẻ — trước là 5 nút chỉ có icon trên đầu trang Tổng quan (khó đoán với người lớn tuổi /
+ * Các ô "Quản lý" nằm chung lưới — trước là 5 nút chỉ có icon trên đầu trang Tổng quan (khó đoán với người lớn tuổi /
  * người mới). Giờ là ô CÓ CHỮ cùng kiểu các ô thao tác: Tuỳ chỉnh trang chủ và (theo quyền) Sửa
  * thông tin dòng họ, Cài đặt, Liên kết dòng họ. Ô đã có trong lưới phía trên (`skip`) thì không lặp lại.
  */
@@ -304,12 +302,12 @@ function ManageTiles({
     canEditClan(clan) && {
       to: `/clans/${clan.id}/so-gia-pha`,
       icon: <IconPencil />,
-      title: t`Sửa thông tin họ`,
+      title: t`Sửa thông tin`,
     },
     isClanAdmin(clan) && {
       to: `/clans/${clan.id}/settings`,
       icon: <IconSettings />,
-      title: t`Cài đặt dòng họ`,
+      title: t`Cài đặt`,
     },
     isClanAdmin(clan) &&
       isFeatureEnabled(clan.disabled_features, "inlaws") && {
@@ -322,18 +320,16 @@ function ManageTiles({
       !!x && !skip.has(x.to),
   );
   return (
-    <OverviewDisclosure icon={<IconSliders />} label={t`Mời, chia sẻ và quản lý họ`}>
-      <p className="sr-only">{t`Quản lý`}</p>
-      <DividedList inset="icon" className="rounded-none">
-        <button type="button" onClick={onCustomize} className="overview-row">
-          <OverviewRowContent icon={<IconSliders />}>{t`Tuỳ chỉnh trang`}</OverviewRowContent>
-        </button>
-        {links.map((link) => (
-          <Link key={link.to} to={link.to} className="overview-row">
-            <OverviewRowContent icon={link.icon}>{link.title}</OverviewRowContent>
-          </Link>
-        ))}
-      </DividedList>
-    </OverviewDisclosure>
+    <>
+      <button type="button" onClick={onCustomize} className={TILE}>
+        <span className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5" aria-hidden="true">
+          <IconSliders />
+        </span>
+        <TileLabel text={t`Tuỳ chỉnh`} />
+      </button>
+      {links.map((link) => (
+        <ActionTile key={link.to} to={link.to} icon={link.icon} title={link.title} />
+      ))}
+    </>
   );
 }

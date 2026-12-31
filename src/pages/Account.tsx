@@ -146,7 +146,7 @@ function AccountGroup({ title, children }: { title: string; children: ReactNode 
 }
 
 function AccountMenuRow({ icon, title, detail, onClick, action, destructive = false, testId }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; action?: ReactNode; destructive?: boolean; testId?: string }) {
-  const contents = <><span className="account-menu-icon" aria-hidden="true">{icon}</span><span className="account-menu-copy"><span className={destructive ? "text-destructive" : ""}>{title}</span><small>{detail}</small></span>{action ?? <span className="account-menu-chevron" aria-hidden="true">›</span>}</>;
+  const contents = <><span className="account-menu-icon" aria-hidden="true">{icon}</span><span className="account-menu-copy"><span className={destructive ? "text-destructive" : ""}>{title}</span><small>{detail}</small></span>{action ?? <span className="account-menu-chevron row-chevron" aria-hidden="true">›</span>}</>;
   return onClick ? <button type="button" className="account-menu-row" data-testid={testId} onClick={onClick}>{contents}</button> : <div className="account-menu-row account-menu-action">{contents}</div>;
 }
 
