@@ -118,8 +118,11 @@
   border-block-start: .5px solid var(--ke, hsl(var(--border)));
   pointer-events: none;
 }
-.select-popup-option:hover, .select-popup-option[data-active], .select-popup-option:focus-visible {
+.select-popup-option[data-active], .select-popup-option:focus-visible {
   background: var(--soft);
+}
+@media (hover: hover) {
+  .select-popup-option:hover { background: var(--soft); }
 }
 .select-popup-option:focus-visible { outline: none; }
 @media (forced-colors: active) {

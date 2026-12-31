@@ -300,7 +300,7 @@ export default function HeritageDetail({
     itemId ? { kind: "heritage", id: itemId } : null,
   );
 
-  if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
+  if (isLoading) return <p data-panel-loading className="text-muted-foreground">{t`Đang tải…`}</p>;
   if (!item)
     return <p className="text-muted-foreground">{t`Không tìm thấy.`}</p>;
 

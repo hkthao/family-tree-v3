@@ -302,10 +302,12 @@ export function PhotoContent({
 }
 
 // ─── Chữ cắt gọn + "Xem thêm" ───────────────────────────────────────
-// Mô tả mốc / ý bối cảnh dài ngắn rất khác nhau làm bố cục lệch. Mỗi khối chữ chỉ hiện tối đa 4 dòng (style nội tuyến để xuất
+// Mô tả mốc / ý bối cảnh dài ngắn rất khác nhau làm bố cục lệch. Tiêu đề và mô tả hiện 2 dòng, ý bối cảnh 4 dòng (style nội tuyến để xuất
 // PNG/PDF cũng cắt đúng); nếu bị cắt thì có nút "Xem thêm" mở khung đọc đủ (nút không đưa vào file xuất) và rê chuột xem đầy đủ.
 
 const CLAMP_LINES = 4;
+/** Tiêu đề và mô tả của mốc: 2 dòng, căn đều hai bên. */
+const TEXT_LINES = 2;
 
 function useIsClamped<T extends HTMLElement>(dep: unknown) {
   const ref = useRef<T>(null);
@@ -352,7 +354,7 @@ function FullTextDialog({ title, children, onClose }: { title: string; children:
   );
 }
 
-/** Khối chữ cắt còn 4 dòng; bị cắt thì có nút "Xem thêm" mở khung đọc đủ. `tag` p / ul tuỳ nội dung. */
+/** Khối chữ cắt gọn (mặc định 4 dòng); bị cắt thì có nút "Xem thêm" mở khung đọc đủ. `tag` p / ul tuỳ nội dung. */
 function ClampedBlock({
   title,
   full,
@@ -360,7 +362,9 @@ function ClampedBlock({
   className,
   children,
   as: Tag = "div",
+  lines = CLAMP_LINES,
 }: {
+  lines?: number;
   title: string;
   /** Nội dung đầy đủ trong khung đọc. */
   full: ReactNode;
@@ -378,7 +382,7 @@ function ClampedBlock({
         ref={ref as never}
         title={clamped ? tooltip : undefined}
         className={className}
-        style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: CLAMP_LINES, overflow: "hidden" }}
+        style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: lines, overflow: "hidden" }}
       >
         {children}
       </Tag>
@@ -417,14 +421,14 @@ function Text({ c, align, tight }: { c: PosterEntry; align: Align; tight?: boole
   return (
     <div className={ALIGN_CLASS[align]}>
       <p
-        className={`${tight ? "" : "mt-3 "}break-words text-[0.875rem]/[1.25rem] font-semibold leading-snug max-sm:text-[18px]/[1.4]`}
-        style={{ color: th.ink, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}
+        className={`${tight ? "" : "mt-3 "}break-words text-justify text-[0.875rem]/[1.25rem] font-semibold leading-snug max-sm:text-[18px]/[1.4]`}
+        style={{ color: th.ink, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: TEXT_LINES, overflow: "hidden" }}
         title={c.title}
       >
         {c.title}
       </p>
       {c.body ? (
-        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} className="mt-1 break-words text-[0.75rem]/[1rem] leading-relaxed max-sm:text-[16px]/[1.55]">
+        <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} lines={TEXT_LINES} className="mt-1 break-words text-justify text-[0.75rem]/[1rem] leading-relaxed max-sm:text-[16px]/[1.55]">
           {c.body}
         </ClampedBlock>
       ) : null}
@@ -478,7 +482,7 @@ function EraNote({ era, i }: { era?: MilestoneContext | null; i: number }) {
             ))}
           </ul>
         }
-        className="list-disc space-y-0.5 pl-4"
+        className="list-disc space-y-0.5 pl-4 text-justify"
       >
         {era.bullets.slice(0, 3).map((b) => (
           <li key={b}>{b}</li>
@@ -543,17 +547,19 @@ function Horizontal({
   // Không mốc nào có thẻ bối cảnh (dòng thời gian một người): so le trên / dưới chỉ để lại những khoảng trống lớn và
   // chữ trôi lơ lửng → xếp MỘT phía (dưới trục), mỗi mốc là một thẻ nối với dấu triện, cột cố định xếp từ trái.
   const oneSide = items.every((it) => !it.c.context);
-  // Poster dòng họ: mỗi cột 11.5rem → 20rem, dải căn giữa (ít mốc không dồn về một bên); nhiều mốc thì cuộn ngang.
+  // Poster dòng họ: mỗi cột 20rem → 22rem, dải căn giữa (ít mốc không dồn về một bên); nhiều mốc thì cuộn ngang.
   const n = Math.max(items.length, 1);
-  const cols = oneSide ? `repeat(${n}, 13rem)` : `repeat(${n}, minmax(11.5rem, 20rem))`;
+  // Cột rộng để 2 dòng chữ còn đủ nghĩa; điện thoại rất hẹp thì theo bề ngang màn hình.
+  const colMin = "min(20rem, 82vw)";
+  const cols = oneSide ? `repeat(${n}, ${colMin})` : `repeat(${n}, minmax(${colMin}, 22rem))`;
   return (
     <div className="overflow-x-auto">
-      <div className={`px-8 pb-6 ${oneSide ? "pt-6" : "pt-5"}`}>
+      <div className={`px-2 pb-6 sm:px-8 ${oneSide ? "pt-6" : "pt-5"}`}>
         <div
           className={`grid gap-x-4 ${oneSide ? "" : "justify-center"}`}
           style={{
             gridTemplateColumns: cols,
-            minWidth: oneSide ? undefined : `calc(${n} * 11.5rem + ${n - 1} * 1rem)`,
+            minWidth: oneSide ? undefined : `calc(${n} * ${colMin} + ${n - 1} * 1rem)`,
           }}
         >
           {/* Hàng 1 (trên trục): mốc lẻ = thẻ bối cảnh, mốc chẵn = ảnh + mô tả — chỉ khi xếp so le */}

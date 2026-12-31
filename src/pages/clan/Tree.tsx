@@ -1693,13 +1693,11 @@ export default function Tree() {
 
   // Xuất sổ và chia sẻ dùng chung giữa thanh công cụ và tuỳ chọn trên điện thoại.
   const treeDrawerFooter = !useMediaQuery("(min-width: 1024px)");
-  const renderActions = (placement: "toolbar" | "footer" | "tools" = "toolbar") => (
+  const renderActions = (placement: "toolbar" | "footer" = "toolbar") => (
     <TreeActions className={
       placement === "footer"
         ? "flex w-full [&>div]:flex-1 [&>div>button]:!w-full [&>button]:!w-auto [&>button]:flex-1 [&_button]:!min-h-11"
-        : placement === "tools"
-          ? "grid w-full gap-0 [&>div>button]:!w-full [&>button]:!w-full [&_button]:!min-h-11 [&_button]:!justify-start [&_button]:!rounded-none [&_button]:!border-0"
-          : undefined
+        : undefined
     }>
       {isMember && (
         <>
@@ -1844,11 +1842,6 @@ export default function Tree() {
           footer={treeDrawerFooter && isMember ? renderActions("footer") : undefined}
           noFooter={!treeDrawerFooter || !isMember}
         >
-          {treeDrawerFooter && isMember && (
-            <CollapsibleCard title={t`Công cụ`} description="" contentClassName="overflow-hidden p-0 sm:p-0">
-              {renderActions("tools")}
-            </CollapsibleCard>
-          )}
           {isMember && <MemoryRoomCtaButton clanId={clan.id} />}
           <TreeOptionsPanel
             prefs={prefs}

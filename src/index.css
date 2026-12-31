@@ -218,10 +218,12 @@
       --primary-text: hsl(from hsl(var(--primary)) h calc(s + 20) 81%);
     }
   }
-  .dark .text-primary,
-  .dark .hover\:text-primary:hover,
-  .dark .group:hover .group-hover\:text-primary {
+  .dark .text-primary {
     color: var(--primary-text);
+  }
+  @media (hover: hover) {
+    .dark .hover\:text-primary:hover,
+    .dark .group:hover .group-hover\:text-primary { color: var(--primary-text); }
   }
   /* Mục đang chọn: nền trượt sáng hơn, chữ gần trắng ngả hồng. */
   .dark .sliding-thumb {
@@ -278,6 +280,29 @@
        vertical scrolling; family-chart's own pinch/pan is handled
        by an inner element with its own touch-action override. */
     touch-action: pan-y;
+  }
+
+  /* Điện thoại: chạm là thấy phản hồi như app — nút lún nhẹ rồi nhả mềm, hàng danh sách sáng nền. Thay cho ô xám mặc
+     định của trình duyệt. Dùng `scale` để không đè lên `transform` đang định vị phần tử. */
+  @media (hover: none) {
+    html { -webkit-tap-highlight-color: transparent; }
+    :where(button, a[href], summary, label, [role="button"], [role="tab"], [role="menuitem"], [role="option"]) {
+      transition: scale .18s ease, opacity .18s ease, background-color .18s ease;
+    }
+    :is(button, a[href], summary, [role="button"], [role="tab"], [role="menuitem"], [role="option"]):not(:disabled, [aria-disabled="true"], .ui-button, .inset-0):active {
+      scale: .96;
+      opacity: .7;
+      transition-duration: 0s;
+    }
+    /* Hàng trải hết bề ngang: co lại trông lệch, chỉ tô nền. */
+    :is(.divide-y, .apple-lines, .field-group) > :is(button, a[href], label, summary, [role="button"], [role="option"]):not(:disabled, [aria-disabled="true"]):active,
+    [data-testid="relations-content"] section [role="button"]:active,
+    .select-popup-option:active {
+      scale: 1;
+      opacity: 1;
+      background-color: var(--soft);
+      transition-duration: 0s;
+    }
   }
 
   /* Hide scrollbars on touch-only devices (mobile / most tablets).
@@ -1053,7 +1078,7 @@ div[data-color-mode] .w-md-editor {
 /* Điện thoại: thanh tab nổi và nút nổi nằm đè lên trang. */
 @media (max-width: 1023px) {
   /* Chừa thêm chỗ cuộn để phân trang / dòng cuối không kẹt dưới nút nổi. */
-  body:has(.app-fab) main { padding-bottom: 96px; }
+  body:has(.app-fab) main { padding-bottom: 60px; }
 }
 @media (min-width: 1024px) {
   /* Nút nổi cũng che dòng cuối trên máy tính; trang Cây có khung riêng nên không chừa. */
@@ -1072,6 +1097,10 @@ html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
 
 /* Ngăn kéo không có thanh nút dính đáy: chừa mép dưới, nội dung cuộn không chạm cạnh bo của ngăn.
    Đặt bằng margin nên lúc đang cuộn giữa chừng vẫn hở. */
+/* Điện thoại: nội dung còn đang tải thì ngăn kéo đã cao sẵn, trượt lên trọn vẹn thay vì ló một mẩu rồi nhảy bật. */
+@media (max-width: 1023px) {
+  .side-panel-body:has([data-panel-loading]) { min-height: 60dvh; }
+}
 /* Thân ngăn kéo tự cuộn nên cắt mất vòng sáng của ô nhập nằm sát mép trên: chừa 3px. :where để lớp pt-* vẫn thắng. */
 :where(.side-panel-body) { padding-top: 3px; }
 .side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: var(--sheet-x); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
@@ -1117,6 +1146,10 @@ html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
   html.has-global-tabbar body { padding-bottom: calc(max(var(--tabbar-h, 0px), env(safe-area-inset-bottom)) + 1rem); }
 }
 html.selection-bar-active .bottom-tab-navigation { display: none; }
+/* Thanh chọn nhiều nằm đè đáy trang thay cho thanh tab: chừa chỗ để phân trang không kẹt bên dưới. */
+@media (max-width: 1023px) {
+  html.selection-bar-active body main { padding-bottom: 180px; }
+}
 html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
 
 /* Cột phụ đã có tab của trang thì không lặp lại danh sách mục trong phần hướng dẫn. */

@@ -344,9 +344,11 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }
-.overview-reminder [data-reminder-enable]:hover {
-  background: hsl(var(--primary) / .9);
-  text-decoration: none;
+@media (hover: hover) {
+  .overview-reminder [data-reminder-enable]:hover {
+    background: hsl(var(--primary) / .9);
+    text-decoration: none;
+  }
 }
 @media (max-width: 639px) {
   .overview-reminder [data-reminder-enable] { width: 100%; }

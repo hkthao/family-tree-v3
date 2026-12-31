@@ -2,9 +2,6 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { bioToPlainText, hasBioMarkdown, parseBio } from "@/lib/bio";
 
-import { SidePanel } from "@/components/SidePanel";
-import { Button } from "@/components/ui/button";
-import { IconArrowLeft } from "@/components/icons";
 import { t } from "@lingui/core/macro";
 export { bioToPlainText, parseBio } from "@/lib/bio";
 
@@ -81,8 +78,8 @@ export function BioText({
   return <div className={className}>{nodes}</div>;
 }
 
-/** Xem trước tối đa năm dòng và đọc toàn văn trong một ngăn riêng. */
-export function CollapsibleBio({ text, name, edit }: { text: string; name: string; edit?: ReactNode }) {
+/** Xem trước tối đa năm dòng; "Đọc toàn bộ" mở rộng ngay tại chỗ. */
+export function CollapsibleBio({ text }: { text: string }) {
   const previewRef = useRef<HTMLParagraphElement>(null);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -95,44 +92,32 @@ export function CollapsibleBio({ text, name, edit }: { text: string; name: strin
     const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
     observer?.observe(preview);
     return () => observer?.disconnect();
-  }, [text]);
+  }, [text, open]);
 
+  const full = open || !overflows;
   return (
     <>
       <div className="relative">
+        {/* Đoạn xem trước luôn nằm đó để đo xem chữ có vượt năm dòng không. */}
         <p
           ref={previewRef}
-          aria-hidden={!overflows || undefined}
-          className={`line-clamp-5 whitespace-pre-line break-words leading-relaxed ${overflows ? "" : "pointer-events-none invisible absolute inset-x-0 top-0"}`}
+          aria-hidden={full || undefined}
+          className={`line-clamp-5 whitespace-pre-line break-words leading-relaxed ${full ? "pointer-events-none invisible absolute inset-x-0 top-0" : ""}`}
         >
           {bioToPlainText(text)}
         </p>
-        {!overflows && <BioText text={text} className="break-words leading-relaxed" />}
+        {full && <BioText text={text} className="break-words leading-relaxed" />}
       </div>
       {overflows && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
-          aria-haspopup="dialog"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
           className="min-h-11 text-base font-medium text-primary hover:underline"
         >
-          {t`Đọc toàn bộ`}
+          {open ? t`Thu gọn` : t`Đọc toàn bộ`}
         </button>
       )}
-      <SidePanel open={open} title={t`Tiểu sử`} subtitle={name} guard={false} onClose={() => setOpen(false)}>
-        {(close) => (
-          <>
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-background py-2">
-              <Button type="button" variant="outline" onClick={close}>
-                <IconArrowLeft />
-                {t`Quay lại`}
-              </Button>
-              {edit}
-            </div>
-            <BioText text={text} className="break-words px-1 pb-6 text-[18px] leading-relaxed" />
-          </>
-        )}
-      </SidePanel>
     </>
   );
 }

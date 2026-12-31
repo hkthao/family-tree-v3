@@ -219,7 +219,7 @@ export default function RestingPlaceDetail({
   const canAdmin = isClanAdmin(clan);
   const qr = useShareQr(clan.id, graveId ? { kind: "grave", id: graveId } : null);
 
-  if (isLoading) return <p className="text-muted-foreground">{t`Đang tải…`}</p>;
+  if (isLoading) return <p data-panel-loading className="text-muted-foreground">{t`Đang tải…`}</p>;
   if (!place)
     return <p className="text-muted-foreground">{t`Không tìm thấy.`}</p>;
 

@@ -165,7 +165,7 @@ export default function MyFeedback() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`account-feedback app-frame container max-w-none space-y-3 px-4 pb-24 pt-2 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`account-feedback app-frame container max-w-none space-y-3 px-4 pb-4 pt-2 lg:pb-6 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader icon={<IconMail className="h-7 w-7" />} title={t`Góp ý của tôi`} description={t`Góp ý, báo lỗi bạn đã gửi và phản hồi.`} helpLink={<PageGuide page="gop-y" />} />
         <Fab onClick={() => setPanel({ mode: "new" })} label={t`Gửi góp ý`} />
 

@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+import { Pagination } from "@/components/Pagination";
+
 import { IconChevronDown, IconChevronUp, IconTree, IconUsers } from "@/components/icons";
 import type { RelationsReport, RelPerson } from "@/lib/relations";
 import { ancestorLabel, deathLabel, yearOf } from "@/lib/relations";
@@ -27,6 +29,27 @@ function RelationGroup({ title, count, empty, children, icon }: { title: string;
       </button>
       {open && (count ? <div>{children}</div> : <p className="border-t border-border px-3.5 py-3 text-sm text-muted-foreground">{empty}</p>)}
     </section>
+  );
+}
+
+const DESCENDANT_PAGE_SIZES = [10, 20, 50] as const;
+
+/** Con cháu có thể vài chục tới hàng trăm người: chia trang. Đặt `key` theo người đang xem để về trang đầu. */
+function PagedRows<T>({ rows, children }: { rows: T[]; children: (row: T) => ReactNode }) {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(DESCENDANT_PAGE_SIZES[0]);
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const current = Math.min(page, totalPages);
+  return (
+    <>
+      {rows.slice((current - 1) * pageSize, current * pageSize).map(children)}
+      {rows.length > DESCENDANT_PAGE_SIZES[0] && (
+        <div className="border-t border-border p-2.5">
+          <Pagination page={current} totalPages={totalPages} total={rows.length} pageSize={pageSize} unit={t`người`} onPageChange={setPage}
+            pageSizeOptions={DESCENDANT_PAGE_SIZES} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
+        </div>
+      )}
+    </>
   );
 }
 
@@ -76,7 +99,7 @@ export function RelationsLookup({ clanId, focal, report, onSelect, off }: {
         </RelationGroup>
         <RelationGroup title={t`Con cháu`} count={report.rows.length} empty={t`Chưa ghi nhận con cháu.`} icon={<IconTree className="size-4 text-primary" />}>
           <p className="px-3.5 pb-1 pt-2 text-sm text-muted-foreground">{t`Có ${report.summary}.`}</p>
-          {report.rows.map((row) => <RelationRow key={row.person.id} badge={t`Đời ${row.person.generation === null ? "—" : row.person.generation - off}`} onClick={() => onSelect(row.person.id)}><span className="block font-semibold">{row.person.full_name}</span><span className="block text-sm text-muted-foreground">{details(row.person)}{row.spouses.length > 0 && <> · {t`Vợ / chồng`}: {row.spouses.map((s) => `${s.full_name}${s.birth_date ? ` (${yearOf(s.birth_date)})` : ""}${s.death_date ? `–${yearOf(s.death_date)}` : ""}`).join(", ")}</>}{(row.father || row.mother) && <> · {t`Bố / Mẹ`}: {[row.father?.full_name, row.mother?.full_name].filter(Boolean).join(" · ")}</>}</span></RelationRow>)}
+          <PagedRows key={focal.id} rows={report.rows}>{(row) => <RelationRow key={row.person.id} badge={t`Đời ${row.person.generation === null ? "—" : row.person.generation - off}`} onClick={() => onSelect(row.person.id)}><span className="block font-semibold">{row.person.full_name}</span><span className="block text-sm text-muted-foreground">{details(row.person)}{row.spouses.length > 0 && <> · {t`Vợ / chồng`}: {row.spouses.map((s) => `${s.full_name}${s.birth_date ? ` (${yearOf(s.birth_date)})` : ""}${s.death_date ? `–${yearOf(s.death_date)}` : ""}`).join(", ")}</>}{(row.father || row.mother) && <> · {t`Bố / Mẹ`}: {[row.father?.full_name, row.mother?.full_name].filter(Boolean).join(" · ")}</>}</span></RelationRow>}</PagedRows>
         </RelationGroup>
       </div>
     </div>

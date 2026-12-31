@@ -108,7 +108,7 @@ export default function Announcements() {
   return (
     <div className={`min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72 ${PAGE_GUIDE_SPACE}`}>
       <AppHeader pageGuide />
-      <main className={`account-feed app-frame container max-w-none px-4 pb-24 pt-2 space-y-3 ${PAGE_GUIDE_FRAME}`}>
+      <main className={`account-feed app-frame container max-w-none px-4 pb-4 pt-2 space-y-3 lg:pb-6 ${PAGE_GUIDE_FRAME}`}>
         <PageHeader icon={<IconBell className="h-7 w-7" />} title={t`Thông báo`} description={t`Tin từ ban quản trị gửi tới mọi người.`} helpLink={<PageGuide page="thong-bao-cap-nhat" tab="announcements" tabs={tabs} options={{ isMember: !!user }} />} />
 
         <RouteTabs

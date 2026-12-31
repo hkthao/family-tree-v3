@@ -199,7 +199,7 @@ export default function Events() {
   }
 
   return (
-    <div className="space-y-3 pb-20">
+    <div className="space-y-3">
       <Breadcrumb
         items={[
           { label: clan.name, to: `/clans/${clan.id}` },

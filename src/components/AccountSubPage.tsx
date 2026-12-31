@@ -13,7 +13,7 @@ export function AccountSubPage({ icon, title, description, children }: {
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader backTo="/account" />
-      <main className="app-frame container max-w-4xl space-y-3 px-4 pb-28">
+      <main className="app-frame container max-w-4xl space-y-3 px-4 pb-4 lg:pb-6">
         <PageHeader icon={icon} title={title} description={description} />
         {children}
       </main>

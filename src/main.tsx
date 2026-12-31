@@ -36,6 +36,9 @@ if (typeof window !== "undefined") {
   window.addEventListener("gestureend", block);
 }
 
+// iOS Safari chỉ áp `:active` (phản hồi khi chạm) nếu trang có lắng nghe chạm.
+if (typeof document !== "undefined") document.addEventListener("touchstart", () => {}, { passive: true });
+
 function render() {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>

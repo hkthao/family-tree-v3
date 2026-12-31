@@ -55,7 +55,9 @@
   height: 1rem;
   flex: none;
 }
-.qz-choice > input:not(:disabled) + span:hover { border-color: hsl(var(--accent)); }
+@media (hover: hover) {
+  .qz-choice > input:not(:disabled) + span:hover { border-color: hsl(var(--accent)); }
+}
 .qz-choice > input:checked + span {
   box-shadow: inset 0 0 0 1px hsl(var(--primary));
   border-color: hsl(var(--primary));
@@ -240,7 +242,9 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.qz-opt:not(:disabled):hover { border-color: hsl(var(--accent)); }
+@media (hover: hover) {
+  .qz-opt:not(:disabled):hover { border-color: hsl(var(--accent)); }
+}
 .qz-opt:not(:disabled):active { box-shadow: inset 0 2px 0 hsl(var(--foreground) / .13); }
 .qz-opt b {
   width: 2rem;

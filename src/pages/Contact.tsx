@@ -116,7 +116,7 @@ export default function Contact() {
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader />
-      <main className="account-contact app-frame container max-w-none space-y-4 px-4 pb-24 pt-3">
+      <main className="account-contact app-frame container max-w-none space-y-4 px-4 pb-4 pt-3 lg:pb-6">
         <PageHeader icon={<IconMail className="h-7 w-7" />} title={t`Liên hệ`} description={t`Gửi góp ý, báo lỗi hoặc yêu cầu sửa thông tin.`} />
 
         {sent && (

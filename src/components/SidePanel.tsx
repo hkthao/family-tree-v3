@@ -140,7 +140,7 @@ export function SidePanel({
     dirty.current = false;
     setClosing(false);
     const prevFocus = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
+    panelRef.current?.focus({ preventScroll: true });
     openStack.push(id);
     const onKey = (e: KeyboardEvent) => {
       // Hộp thoại xác nhận đang mở (nằm ngoài panel) tự xử lý Esc của nó;

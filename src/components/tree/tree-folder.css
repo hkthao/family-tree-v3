@@ -1,7 +1,7 @@
 .folder-view {
   --folder-step: 16px;
   --folder-center: 17px;
-  --folder-arrow: 34px;
+  --folder-arrow: 28px;
   --folder-marriage: 30px;
   --folder-accent: var(--primary-text, hsl(var(--primary)));
   --folder-hover: color-mix(in srgb, hsl(var(--primary)) 14%, hsl(var(--card)));
@@ -33,6 +33,8 @@
 .folder-search > div:has(input:focus) { outline: none; }
 
 .folder-hint-tools { display: flex; margin-block: -10px; }
+/* Hai nút mở rộng / thu gọn đứng sát nhau. */
+.folder-hint-tools .folder-icon-button { width: 32px; }
 .folder-hint {
   height: 20px;
   display: flex;
@@ -83,7 +85,7 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  padding: 6px 2px;
+  padding: 8px;
   overflow: auto;
   border-radius: inherit;
   scrollbar-width: none;
@@ -96,7 +98,8 @@
 .folder-branch {
   padding-top: 4px;
   position: relative;
-  padding-inline-start: max(0px, calc(var(--folder-step) - var(--folder-center)));
+  /* Tối thiểu 6px để mép thẻ con không nằm đè lên đường nối dọc. */
+  padding-inline-start: max(6px, calc(var(--folder-step) - var(--folder-center)));
 }
 .folder-branch::before,
 .folder-branch::after {
@@ -109,7 +112,8 @@
 .folder-branch::before { inset-block: 0; border-inline-start-width: 1px; }
 .folder-branch::after {
   inset-block-start: 26px;
-  width: var(--folder-step);
+  /* Đường ngang chạm tới mũi tên, kể cả khi thẻ con đã thụt 6px. */
+  width: max(var(--folder-step), calc(var(--folder-arrow) / 2 + 5px));
   border-top-width: 1px;
 }
 .folder-branch:last-child::before { bottom: auto; height: 27px; }
@@ -137,7 +141,11 @@
   color: hsl(var(--muted-foreground));
 }
 .folder-icon-button svg { width: 16px; height: 16px; }
-.folder-branch-toggle { width: var(--folder-arrow); margin-top: 2px; }
+/* Mũi tên cách đều mép thẻ và ảnh (bù lại khoảng hở 2px của hàng); vùng chạm nới sang trái cho dễ bấm. */
+.folder-branch-toggle { position: relative; width: var(--folder-arrow); margin-top: 2px; margin-inline-end: -2px; }
+.folder-branch-toggle::before { content: ""; position: absolute; inset: 0; inset-inline-start: -10px; }
+/* Thẻ không có nút mở: chừa lề trái để ảnh không dính mép. */
+.folder-row:not(:has(> .folder-branch-toggle, > .folder-arrow-space)) { padding-inline-start: 8px; }
 .folder-chevron-closed { transform: rotate(-90deg); }
 .folder-arrow-space { flex: none; width: var(--folder-marriage); }
 
@@ -287,11 +295,16 @@
   outline-offset: -2px;
   box-shadow: none;
 }
-.folder-view :is(.folder-icon-button, a.folder-person-content, .folder-menu button, .folder-focus-link, .folder-unlinked-toggle):hover { background-color: var(--folder-hover); }
+@media (hover: hover) {
+  .folder-view :is(.folder-icon-button, a.folder-person-content, .folder-menu button, .folder-focus-link, .folder-unlinked-toggle):hover { background-color: var(--folder-hover); }
+}
 /* Nút ba chấm của một người: vòng tô 32px, không tô hết nút. */
 .folder-view .folder-person-menu > button { position: relative; isolation: isolate; background-color: transparent; }
 .folder-person-menu > button::before { content: ""; position: absolute; inset: 0; z-index: -1; width: 32px; height: 32px; margin: auto; border-radius: 50%; }
-.folder-person-menu > button:hover::before, .folder-person-menu > button[aria-expanded="true"]::before { background-color: var(--folder-hover); }
+.folder-person-menu > button[aria-expanded="true"]::before { background-color: var(--folder-hover); }
+@media (hover: hover) {
+  .folder-person-menu > button:hover::before { background-color: var(--folder-hover); }
+}
 
 
 @media (min-width: 1024px) {

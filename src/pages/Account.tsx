@@ -65,7 +65,7 @@ export default function Account() {
   return (
     <div className="min-h-dvh bg-background pb-[env(safe-area-inset-bottom)] lg:pl-72">
       <AppHeader />
-      <main data-account-page className="app-frame container max-w-4xl px-4 py-4 pb-28 space-y-3 lg:py-6">
+      <main data-account-page className="app-frame container max-w-4xl px-4 pt-4 pb-4 space-y-3 lg:pt-6 lg:pb-6">
         <PageHeader
           icon={<IconUser className="h-7 w-7" />}
           title={t`Tài khoản`}

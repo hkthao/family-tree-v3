@@ -114,7 +114,7 @@ export default function BoardPostDetail({
         </Link>
       )}
 
-      {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
+      {isLoading && <p data-panel-loading className="text-muted-foreground">{t`Đang tải…`}</p>}
       {error && (
         <Alert variant="destructive">
           <AlertDescription>{(error as Error).message}</AlertDescription>

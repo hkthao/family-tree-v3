@@ -231,7 +231,7 @@ export default function PersonDetail({
           <PersonNavButtons clanId={clanId} personId={personId} />
         )}
 
-        {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
+        {isLoading && <p data-panel-loading className="text-muted-foreground">{t`Đang tải…`}</p>}
 
         {!isLoading && !person && (
           <Alert variant="destructive">
@@ -360,23 +360,7 @@ export default function PersonDetail({
                     description={t`Đọc tiểu sử của người này.`}
                     title={t`Tiểu sử`}
                   >
-                    <CollapsibleBio
-                      key={personId}
-                      text={person.bio}
-                      name={person.full_name}
-                      edit={canEdit ? (
-                        <Button asChild variant="outline">
-                          <PanelLink
-                            to={`/clans/${clanId}/people/${personId}/edit${fromQs}`}
-                            panel="person-edit"
-                            panelParams={{ pid: personId }}
-                          >
-                            <IconPencil />
-                            {t`Sửa`}
-                          </PanelLink>
-                        </Button>
-                      ) : undefined}
-                    />
+                    <CollapsibleBio key={personId} text={person.bio} />
                   </CollapsibleCard>
                 )}
 

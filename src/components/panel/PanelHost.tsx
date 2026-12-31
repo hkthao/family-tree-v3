@@ -52,7 +52,7 @@ const BoardPostForm = lazy(() =>
 );
 
 const Loading = () => (
-  <p className="py-6 text-sm text-muted-foreground">{t`Đang tải…`}</p>
+  <p data-panel-loading className="py-6 text-sm text-muted-foreground">{t`Đang tải…`}</p>
 );
 
 /**
