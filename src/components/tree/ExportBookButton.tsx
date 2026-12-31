@@ -189,11 +189,10 @@ export function ExportBookButton({ clan, showLabel = false }: { clan: ClanDetail
               withinDialog
             />
             {banner && (
-              <img
-                src={bannerSrc(banner)}
-                alt={BOOK_BANNERS[banner].label}
-                className="mx-auto max-h-28 w-auto max-w-full p-3"
-              />
+              // Ảnh xem trước thuộc về hàng Hoành phi: bọc trong .field-row-note để không bị kẻ đường ngăn (ảnh hẹp → đường cụt).
+              <div className="field-row-note flex justify-center px-3.5 pb-3">
+                <img src={bannerSrc(banner)} alt={BOOK_BANNERS[banner].label} className="max-h-28 w-auto max-w-full" />
+              </div>
             )}
             {banner && (
               <TextField
