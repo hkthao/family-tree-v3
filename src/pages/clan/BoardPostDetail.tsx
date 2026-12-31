@@ -131,77 +131,80 @@ export default function BoardPostDetail({
       {post && (
         <>
           {/* Dạng bài báo (components/Article): chuyên mục → tít → ngày · người đăng → thân bài → thông tin → bình luận. */}
-          <Article>
-            <ArticleHeader
-              kicker={TYPE_LABEL[post.type]}
-              title={post.title || TYPE_LABEL[post.type]}
-              meta={[
-                post.pinned ? (
-                  <span className="inline-flex items-center gap-1 text-primary">
-                    <IconPin className="h-3.5 w-3.5" />
-                    {t`Đã ghim`}
-                  </span>
-                ) : null,
-                isPending ? (
-                  <span className="text-amber-700 dark:text-amber-300">
-                    {t`Chờ duyệt`}
-                  </span>
-                ) : null,
-                isHidden ? <span className="italic">{t`Đã ẩn`}</span> : null,
-                <time className="tabular-nums" dateTime={post.created_at}>
-                  {new Date(post.created_at).toLocaleString("vi-VN", {
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </time>,
-                isAuthor ? t`bạn` : memberName(post.author_id),
-              ]}
-            />
+          {/* Trên trang thì bài nằm trong thẻ như các màn khác; ngăn kéo đã có nền riêng. */}
+          <div className={embedded ? undefined : "rounded-xl border bg-card p-4 shadow-sm sm:p-6"}>
+            <Article>
+              <ArticleHeader
+                kicker={TYPE_LABEL[post.type]}
+                title={post.title || TYPE_LABEL[post.type]}
+                meta={[
+                  post.pinned ? (
+                    <span className="inline-flex items-center gap-1 text-primary">
+                      <IconPin className="h-3.5 w-3.5" />
+                      {t`Đã ghim`}
+                    </span>
+                  ) : null,
+                  isPending ? (
+                    <span className="text-amber-700 dark:text-amber-300">
+                      {t`Chờ duyệt`}
+                    </span>
+                  ) : null,
+                  isHidden ? <span className="italic">{t`Đã ẩn`}</span> : null,
+                  <time className="tabular-nums" dateTime={post.created_at}>
+                    {new Date(post.created_at).toLocaleString("vi-VN", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </time>,
+                  isAuthor ? t`bạn` : memberName(post.author_id),
+                ]}
+              />
 
-            <ArticleSection>
-              <Suspense fallback={<ArticleProse>{t`Đang tải…`}</ArticleProse>}>
-                <div className="site-prose break-words">
-                  <MarkdownView source={normalizePostMarkdown(post.body)} />
-                </div>
-              </Suspense>
-            </ArticleSection>
+              <ArticleSection>
+                <Suspense fallback={<ArticleProse>{t`Đang tải…`}</ArticleProse>}>
+                  <div className="site-prose break-words">
+                    <MarkdownView source={normalizePostMarkdown(post.body)} />
+                  </div>
+                </Suspense>
+              </ArticleSection>
 
-            <ArticleFactBox
-              title={t`Thông tin`}
-              rows={[
-                {
-                  label: t`Ngày diễn ra`,
-                  value: post.event_date
-                    ? new Date(post.event_date).toLocaleDateString("vi-VN", {
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric",
-                      })
-                    : null,
-                },
-                {
-                  label: t`Người liên quan`,
-                  value: post.person_id && (
-                    <Link
-                      to={`/clans/${clanId}/people/${post.person_id}`}
-                      className="text-primary hover:underline"
-                    >
-                      {t`Xem trang người liên quan →`}
-                    </Link>
-                  ),
-                },
-              ]}
-            />
+              <ArticleFactBox
+                title={t`Thông tin`}
+                rows={[
+                  {
+                    label: t`Ngày diễn ra`,
+                    value: post.event_date
+                      ? new Date(post.event_date).toLocaleDateString("vi-VN", {
+                          day: "2-digit",
+                          month: "2-digit",
+                          year: "numeric",
+                        })
+                      : null,
+                  },
+                  {
+                    label: t`Người liên quan`,
+                    value: post.person_id && (
+                      <Link
+                        to={`/clans/${clanId}/people/${post.person_id}`}
+                        className="text-primary hover:underline"
+                      >
+                        {t`Xem trang người liên quan →`}
+                      </Link>
+                    ),
+                  },
+                ]}
+              />
 
-            <Comments
-              postId={post.id}
-              isMember={clan.myRole !== null || clan.isPlatformAdmin}
-              memberName={memberName}
-            />
-          </Article>
+              <Comments
+                postId={post.id}
+                isMember={clan.myRole !== null || clan.isPlatformAdmin}
+                memberName={memberName}
+              />
+            </Article>
+          </div>
 
           {(canEdit || isAdmin) && (
             <PostActionBar

@@ -1,9 +1,10 @@
+import { RowMenu } from "@/components/ui/row-menu";
 import { PageGuide } from "@/components/PageGuide";
 import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 import { Fab } from "@/components/Fab";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -339,6 +340,7 @@ function ConfirmedRow({
   onRevoke: () => void;
   revoking: boolean;
 }) {
+  const navigate = useNavigate();
   const localPersonId =
     link.clan_a_id === clanId ? link.person_a_id : link.person_b_id;
 
@@ -366,10 +368,10 @@ function ConfirmedRow({
   });
 
   return (
-    <li className="p-3 space-y-3">
+    <li className="flex items-start gap-2 p-3">
       {/* Identity — full row width so long Vietnamese names don't
           wrap character-per-line when squeezed by sibling buttons. */}
-      <div className="text-sm min-w-0">
+      <div className="text-sm min-w-0 flex-1">
         <p className="mb-1">
           <span className="inline-flex rounded-full border border-primary/30 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary">
             {linkTypeFromSide(link.link_type, link.clan_a_id === clanId)}
@@ -384,32 +386,14 @@ function ConfirmedRow({
           {peek ? <PeekMeta peek={peek} /> : t`Đang tải…`}
         </p>
       </div>
-      {/* Actions — 50/50 split on mobile, hug content on sm+. */}
-      <div className="flex gap-2 flex-wrap">
-        {peek && !peek.masked && (
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="flex-1 sm:flex-none"
-          >
-            <Link to={`/clans/${peek.clan_id}/people/${peek.person_id}`}>
-              <IconUser className="h-4 w-4 mr-1.5" />
-              Xem trang
-            </Link>
-          </Button>
-        )}
-        <Button
-          variant="destructive-outline"
-          size="sm"
-          className="flex-1 sm:flex-none"
-          onClick={onRevoke}
-          disabled={revoking}
-        >
-          <IconUndo className="h-4 w-4 mr-1.5" />
-          {t`Thu hồi`}
-        </Button>
-      </div>
+      <RowMenu
+        actions={[
+          ...(peek && !peek.masked
+            ? [{ label: t`Xem trang`, icon: <IconUser />, onSelect: () => navigate(`/clans/${peek.clan_id}/people/${peek.person_id}`) }]
+            : []),
+          { label: t`Thu hồi`, icon: <IconUndo />, onSelect: onRevoke, disabled: revoking },
+        ]}
+      />
     </li>
   );
 }
@@ -491,8 +475,8 @@ function IncomingPendingRow({
           : "";
 
   return (
-    <li className="p-3 space-y-2">
-      <div className="text-sm space-y-1">
+    <li className="flex items-start gap-2 p-3">
+      <div className="text-sm min-w-0 flex-1 space-y-1">
         <p>
           <span className="text-muted-foreground">Từ </span>
           <span className="font-semibold">{preview?.clan_a_name ?? "…"}</span>
@@ -522,28 +506,12 @@ function IncomingPendingRow({
           </p>
         )}
       </div>
-
-      <div className="flex gap-2 flex-wrap">
-        <Button
-          size="sm"
-          onClick={onAccept}
-          disabled={busy}
-          className="flex-1 sm:flex-none"
-        >
-          <IconCheck className="h-4 w-4 mr-1.5" />
-          {t`Xác nhận`}
-        </Button>
-        <Button
-          size="sm"
-          variant="destructive-outline"
-          className="flex-1 sm:flex-none"
-          onClick={onReject}
-          disabled={busy}
-        >
-          <IconUndo className="h-4 w-4 mr-1.5" />
-          {t`Từ chối`}
-        </Button>
-      </div>
+      <RowMenu
+        actions={[
+          { label: t`Xác nhận`, icon: <IconCheck />, onSelect: onAccept, disabled: busy },
+          { label: t`Từ chối`, icon: <IconUndo />, onSelect: onReject, disabled: busy },
+        ]}
+      />
     </li>
   );
 }
