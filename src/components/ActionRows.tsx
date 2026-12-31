@@ -21,6 +21,7 @@ export function ActionRows({ rows }: { rows: ActionRow[] }) {
         <li key={r.key}>
           <button
             type="button"
+            data-wrap
             onClick={r.onSelect}
             className="flex min-h-[52px] w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-soft focus-visible:bg-soft focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >

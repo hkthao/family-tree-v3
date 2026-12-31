@@ -55,7 +55,7 @@ const TONE: Record<
 
 export function calloutBoxClass(tone: CalloutTone): string {
   return cn(
-    "flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-sm leading-relaxed text-foreground",
+    "flex w-full flex-wrap items-start gap-3 rounded-lg border px-3.5 py-3 text-sm leading-relaxed text-foreground",
     TONE[tone].box,
   );
 }
@@ -89,11 +89,11 @@ export const Callout = React.forwardRef<HTMLDivElement, CalloutProps>(
             {icon ?? <Icon className="h-4 w-4" />}
           </span>
         )}
-        <div className="min-w-0 flex-1">
+        <div className={cn("min-w-0 flex-1", action && "min-w-[min(12rem,100%)]")}>
           {title && <p className="mb-0.5 font-medium">{title}</p>}
           <div className="[&_p+p]:mt-1.5">{children}</div>
         </div>
-        {action && <div className="shrink-0">{action}</div>}
+        {action && <div className="ml-auto shrink-0">{action}</div>}
       </div>
     );
   },

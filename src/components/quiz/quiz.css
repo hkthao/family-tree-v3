@@ -310,3 +310,9 @@ details[open] > .qz-details > svg { transform: rotate(180deg); }
 .qz-swatch[data-theme="dem"] { background: linear-gradient(160deg, #35569a, #0b1230); }
 .qz-swatch[data-theme="tim"] { background: linear-gradient(160deg, #7446ad, #170d38); }
 .qz-swatch[data-theme="ngoc"] { background: linear-gradient(160deg, #20807a, #062627); }
+
+/* Chế độ tối: ô đúng/sai dùng nền đậm, không để mảng hồng/xanh nhạt chói giữa các thẻ tối. */
+.dark .qz-mark[data-ok="true"], .dark .qz-opt[data-s="right"] b { background: #2c4a33; color: #bfe6c6; }
+.dark .qz-mark[data-ok="false"], .dark .qz-opt[data-s="wrong"] b { background: #56302d; color: #f6c3bd; }
+.dark .qz .qz-opt[data-s="right"] { border-color: #5c9a66; background-color: #1f3524; color: #bfe6c6; }
+.dark .qz .qz-opt[data-s="wrong"] { border-color: #c06a65; background-color: #3d2220; color: #f6c3bd; }

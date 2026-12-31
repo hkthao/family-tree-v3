@@ -214,7 +214,7 @@ export const communityOnboarding = lazyAs<OnboardingFlow<Answer, Context>>({
       waitingLabel: (context) =>
         context.mayWrite ? t`Chọn dòng họ` : undefined,
       nextLabel: (context) =>
-        context.signedIn ? t`Thêm vào Đại gia phả` : t`Đăng nhập`,
+        context.signedIn ? t`Thêm vào cây` : t`Đăng nhập`,
       render: (input, context) => {
         if (!context.signedIn) {
           return h(LoginPrompt, {

@@ -781,7 +781,7 @@ export default function CommunityTreePage() {
 
       {!restricted && (
         <FabGroup
-          label={t`Thêm vào Đại gia phả`}
+          label={t`Thêm vào cây`}
           open={addMenuOpen}
           onOpenChange={setAddMenuOpen}
           actions={[

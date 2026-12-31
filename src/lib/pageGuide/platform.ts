@@ -292,7 +292,7 @@ export const platformGuides = {
           ),
           canEdit && task(
             t`Thêm một nhánh`,
-            t`Bấm dấu cộng “Thêm vào Đại gia phả” ở góc dưới bên phải.`,
+            t`Bấm dấu cộng “Thêm vào cây” ở góc dưới bên phải.`,
             t`Bấm “Bắt đầu nhánh mới” khi đang xem cây chung mà chưa chọn người ở giữa. Nếu đã chọn người ở giữa, nút hiện “Thêm người”.`,
             t`Nếu mở khung thêm nhầm, bấm dấu X ở góc trên bên phải.`,
           ),

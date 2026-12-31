@@ -203,6 +203,7 @@ function ShareTreePage() {
         <div className="min-w-0 flex-1">
           <FilterableSelect
             id="share-focal"
+            required
             icon={<IconUser />}
             value={current?.value ?? ""}
             onChange={(v) => v && go(v)}
