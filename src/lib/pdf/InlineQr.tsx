@@ -3,6 +3,12 @@ import QRCode from "qrcode";
 import { shareTokenPath } from "@/lib/shareUrls";
 import type { SitePageKey } from "@/lib/siteSections";
 
+/**
+ * TẠM ẨN mã QR trên thẻ: link chia sẻ cây hết hạn sau 90 ngày nên mã đã in sẽ hỏng. Bật lại = đổi thành true,
+ * sau khi chốt hạn cho link dùng để in. QR ở trang bìa không theo cờ này.
+ */
+export const PDF_CARD_QR_ENABLED: boolean = false;
+
 /** QR nhỏ, bo góc, dùng chung cho các thẻ trong PDF. */
 export function InlineQr({ token, origin, page, id, size = 32 }: {
   token?: string;
@@ -11,7 +17,7 @@ export function InlineQr({ token, origin, page, id, size = 32 }: {
   id: string;
   size?: number;
 }) {
-  if (!token) return null;
+  if (!PDF_CARD_QR_ENABLED || !token) return null;
   const url = `${origin.replace(/\/+$/, "")}${shareTokenPath(token, page, id)}`;
   const qr = QRCode.create(url, { errorCorrectionLevel: "L" });
   const n = qr.modules.size;
