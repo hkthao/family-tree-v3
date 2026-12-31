@@ -124,11 +124,11 @@ export function McpGuidePanel({
             spellCheck={false}
             placeholder={t`Chạm để nhập`}
           />
-          <P>
+          <p className="field-row-hint">
             {local
               ? t`Đây là địa chỉ máy bạn (localhost), ứng dụng AI trên mạng không truy cập được. Hãy sửa thành địa chỉ công khai của hệ thống.`
               : t`Địa chỉ này dùng cho các bước bên dưới. Thường bạn không cần sửa.`}
-          </P>
+          </p>
         </FormSection>
 
         {client === "claude" && (

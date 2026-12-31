@@ -198,7 +198,7 @@ export function FeedbackTab() {
             ))}
           </Select>
           {(data?.length ?? 0) >= 500 && (
-            <p className="text-xs text-muted-foreground">{t`Đang giới hạn 500 góp ý mới nhất.`}</p>
+            <p className="field-row-hint">{t`Đang giới hạn 500 góp ý mới nhất.`}</p>
           )}
         
       
@@ -422,7 +422,6 @@ function FeedbackForm({
         <FieldRow id="fb-status" label={t`Trạng thái`} icon={<IconCheck />}>
           <Select
             id="fb-status"
-            icon={<IconCheck />}
             value={status}
             onChange={(e) => setStatus(e.target.value as FeedbackStatus)}
           >

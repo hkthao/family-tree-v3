@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { IconCheck, IconPencil, IconTrash, IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
@@ -48,8 +49,13 @@ export function ViewEditActions({
     ) : null;
   }
   return (
-    <FormActions className={className}>
-      {extra && <div className="mr-auto flex gap-2 lg:!ml-0">{extra}</div>}
+    // Có nút phụ thì điện thoại xếp hai hàng, kẻo nút bị bóp chữ hoặc trôi khỏi màn hình.
+    <FormActions className={cn(extra && "max-lg:flex-wrap", className)}>
+      {extra && (
+        <div className="flex w-full flex-wrap gap-2 lg:!ml-0 lg:mr-auto lg:w-auto [&>.ui-button-text]:flex-1 [&>.ui-button-text]:px-2 [&>.ui-button-text]:whitespace-nowrap lg:[&>.ui-button-text]:flex-none">
+          {extra}
+        </div>
+      )}
       {onDelete && (
         <Button
           type="button"

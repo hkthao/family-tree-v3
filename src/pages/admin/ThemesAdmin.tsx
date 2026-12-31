@@ -732,7 +732,7 @@ function ScheduleRow({
   };
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 pl-[46px] pr-2 pt-2">
         <p className="text-sm font-medium">
           {t`Khoảng`} {index + 1}
         </p>

@@ -7,6 +7,7 @@
 .md-field-label { display: block; padding: 0 16px 0 46px; font-size: 14px; color: hsl(var(--muted-foreground)); }
 .md-field-card:focus-within .md-field-label { -webkit-text-stroke: 0.4px currentColor; color: var(--primary-text, hsl(var(--primary))); }
 .md-field-hint { padding: 2px 16px 4px 46px; font-size: 14px; font-style: italic; color: hsl(var(--muted-foreground)); }
+.md-field-read { padding: 4px 16px 12px 46px; }
 .md-field-note { padding: 6px 16px 0; font-size: 15px; color: hsl(var(--muted-foreground)); }
 .md-field-count { padding: 0 16px 6px; text-align: right; font-size: 13px; color: hsl(var(--muted-foreground)); }
 

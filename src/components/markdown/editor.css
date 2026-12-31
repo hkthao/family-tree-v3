@@ -2,9 +2,9 @@
 .big-md .w-md-editor { font-size: 18px; }
 /* Thanh công cụ (bản vẽ OSoanThao): hàng phẳng 44px, không viền từng nút; hẹp thì xuống hàng để nút nào cũng thấy. */
 .big-md .w-md-editor-toolbar { height: auto; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0; padding: 0 4px; }
-/* Hai nhóm nút chảy chung một dòng để xuống hàng gọn; nhóm xem trước vẫn dồn về bên phải. */
+/* Nút định dạng chảy theo hàng; nhóm xem trước đi liền nhau, dồn về bên phải, không rớt lẻ một nút. */
 .big-md .w-md-editor-toolbar ul { display: contents; }
-.big-md .w-md-editor-toolbar ul + ul > li:first-child { margin-left: auto; }
+.big-md .w-md-editor-toolbar ul + ul { display: flex; flex: none; margin-left: auto; }
 .big-md .w-md-editor-toolbar li { display: flex; margin: 0; }
 .big-md .w-md-editor-toolbar li > button {
   height: 44px;
