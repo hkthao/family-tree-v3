@@ -165,7 +165,7 @@ export function HealthTab() {
         ]}
       />
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
       <UserActivitySection />
 
       <BarChart
@@ -209,7 +209,7 @@ export function HealthTab() {
         {data.cron.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t`Chưa có việc tự chạy nào.`}</p>
         ) : (
-          <ul className="grid gap-2 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
             {data.cron.map((job) => (
               <CronRow key={job.jobname} job={job} />
             ))}
@@ -318,7 +318,7 @@ function AttentionList({ items }: { items: Array<{ label: string; value: number;
       description={items.map((x) => `${x.label}: ${formatNumber(x.value)}`).join(" · ")}
       bodyClassName="px-3.5 pb-1"
     >
-      <ul className="grid gap-x-6 lg:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-x-6 lg:grid-cols-2">
         {items.map((x) => (
           <li key={x.label} className="flex min-h-12 items-center justify-between gap-3 border-t">
             <span className="min-w-0 break-words text-[15px]">{x.label}</span>

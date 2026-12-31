@@ -120,7 +120,7 @@ export default function DataCheck() {
         <p className="mb-3 text-sm text-muted-foreground">
           {t`Các chỉ số theo giáo trình gia phả học, tính từ dữ liệu đang có trong cây. Càng điền đủ năm sinh, năm mất, học vị, nghề nghiệp thì số liệu càng đúng.`}
         </p>
-        <div className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-2">
           <SplitBar
             title={t`Tình trạng`}
             segments={[

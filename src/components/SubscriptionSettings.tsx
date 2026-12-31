@@ -229,7 +229,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         </div>
       )}
 
-      <div className="grid items-start gap-4 sm:grid-cols-2 sm:gap-0 sm:[&_.check-row]:gap-2 sm:[&_.check-row]:px-1">
+      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-0 sm:[&_.check-row]:gap-2 sm:[&_.check-row]:px-1">
       <FormSection title={t`Loại sự kiện`}>
         {TYPE_OPTIONS.map((opt) => (
           <CheckRow
