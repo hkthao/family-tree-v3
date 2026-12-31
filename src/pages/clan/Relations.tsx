@@ -101,7 +101,7 @@ export default function Relations() {
 }
 
 function relationsDescription() {
-  return t`Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và con cháu — dạng bảng hoặc bậc thang các đời.`;
+  return t`Xem tổ tiên, vợ chồng, anh chị em và con cháu.`;
 }
 
 export function RelationsContent({
@@ -185,11 +185,6 @@ export function RelationsContent({
 
   return (
     <div className="space-y-3">
-      {showDescription && (
-        <p className="text-sm text-muted-foreground">
-          {relationsDescription()}
-        </p>
-      )}
 
       {error && <p role="alert" data-testid="relations-error" className="rounded-xl border border-destructive/30 bg-card p-4 text-sm text-destructive">{(error as Error).message}</p>}
       {isLoading && <div role="status" data-testid="relations-loading" aria-label={t`Đang tải…`} className="space-y-3"><div className="h-48 animate-pulse rounded-[18px] bg-card" /><div className="h-24 animate-pulse rounded-[18px] bg-card" /><div className="h-24 animate-pulse rounded-[18px] bg-card" /></div>}
@@ -232,6 +227,7 @@ export function RelationsContent({
               </span>
             </Button>
           </div>
+          {showDescription && <p className="text-sm text-muted-foreground">{relationsDescription()}</p>}
           <SidePanel
             open={exportOpen}
             title={t`Xuất PDF`}

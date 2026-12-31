@@ -17,6 +17,8 @@ interface Tab {
   end?: boolean;
   /** Additional routes that should highlight this destination. */
   activePaths?: string[];
+  /** Sáng khi trang đang mở không thuộc tab nào khác (tab "Tính năng"). */
+  fallback?: boolean;
 }
 
 interface Props {
@@ -25,20 +27,14 @@ interface Props {
 }
 
 function Bar({ label, role, children }: { label: string; role?: string; children: ReactNode }) {
-  // Khai báo chiều cao thanh (không gồm vùng an toàn) cho nút nổi đặt ngay phía trên: `--tabbar-h` trên <html>.
-  // Ẩn ở lg+ (display:none → cao 0) nên đo bằng ResizeObserver; gỡ thanh thì trả về 0.
+  // Khai báo chiều cao cả thanh (đã gồm phần đệm đáy) qua `--tabbar-h` trên <html>; nơi nào neo sát đáy dùng
+  // `max(--tabbar-h, vùng an toàn)`. Ẩn ở lg+ (display:none → cao 0) nên đo bằng ResizeObserver; gỡ thanh thì bỏ biến.
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const root = document.documentElement;
-    const apply = () => {
-      const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;
-      root.style.setProperty(
-        "--tabbar-h",
-        `${Math.max(0, el.offsetHeight - pad)}px`,
-      );
-    };
+    const apply = () => root.style.setProperty("--tabbar-h", `${el.offsetHeight}px`);
     apply();
     const ro =
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
@@ -77,10 +73,12 @@ const itemTone = (active: boolean) =>
  */
 export function BottomTabBar({ tabs }: Props) {
   const { pathname } = useLocation();
+  const under = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  const claimed = tabs.some((tab) => !tab.fallback && (tab.end ? pathname === tab.to : under(tab.to)));
   return (
     <Bar label={t`Điều hướng chính`}>
           {tabs.map((tab) => {
-            const extra = tab.activePaths?.some((path) => pathname === path || pathname.startsWith(`${path}/`)) === true;
+            const extra = (tab.fallback === true && !claimed) || tab.activePaths?.some(under) === true;
             return (
             <li key={tab.to} className={cn("flex min-w-[44px] flex-1 has-[a[aria-current=page]]:min-w-0 has-[a[aria-current=page]]:flex-[0_1_auto]", extra && "!min-w-0 !flex-[0_1_auto]")}>
               <NavLink

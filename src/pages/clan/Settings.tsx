@@ -166,7 +166,7 @@ export default function Settings() {
 
       </fieldset>
 
-      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center gap-2 border-t bg-background/95 py-3 backdrop-blur lg:justify-end">
+      <div className="sticky bottom-[max(var(--tabbar-h,0px),env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center gap-2 border-t bg-background/95 py-3 backdrop-blur lg:justify-end">
         {mutation.error && (
           <p role="alert" className="w-full text-sm text-destructive lg:w-auto lg:flex-1">{friendlyError(mutation.error)}</p>
         )}

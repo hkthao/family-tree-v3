@@ -14,11 +14,11 @@ export const FAB_RIGHT_LG =
   "lg:right-[calc(14px_+_var(--ai-dock-w,0px)_+_var(--home-side-w,0px))]";
 
 /**
- * Điện thoại: cách mép trên thanh tab dưới 1rem — thanh tab tự khai báo chiều cao qua `--tabbar-h` khi đang hiện
+ * Điện thoại: cách mép trên thanh tab dưới 0.5rem — thanh tab tự khai báo chiều cao qua `--tabbar-h` khi đang hiện
  * (BottomTabBar); màn không có thanh tab (Tất cả dòng họ, trang hệ thống) thì biến bằng 0, nút chỉ cách đáy 1rem
  * (trước đây cố định 4.5rem → hở lớn ở màn không có thanh tab).
  */
-export const FAB_POSITION = `app-fab print-hide fixed bottom-[calc(var(--tabbar-h,0px)_+_1rem_+_env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
+export const FAB_POSITION = `app-fab print-hide fixed bottom-[calc(max(var(--tabbar-h,0px),env(safe-area-inset-bottom))_+_0.5rem)] right-4 z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
 
 /** Ẩn khi cuộn xuống (chỉ điện thoại): trượt xuống dưới mép + mờ, không bấm được. */
 export const FAB_HIDDEN =

@@ -106,7 +106,7 @@ it("mở trang Quan hệ và dòng dõi riêng, chia hai tab và giữ ?p", asyn
   for (const link of screen.getAllByRole("link", { name: "Họ Nguyễn" })) {
     expect(link).toHaveAttribute("href", "/clans/c1");
   }
-  expect(screen.getByText(/Chọn một người để xem tổ tiên/)).toBeInTheDocument();
+  expect(screen.getByText(/Xem tổ tiên, vợ chồng, anh chị em/)).toBeInTheDocument();
   expect(
     await screen.findByText("Chưa có ai trong dòng họ"),
   ).toBeInTheDocument();

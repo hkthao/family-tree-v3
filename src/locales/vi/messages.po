@@ -5919,8 +5919,8 @@ msgid "Chọn một người"
 msgstr "Chọn một người"
 
 #: src/pages/clan/Relations.tsx
-msgid "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và con cháu — dạng bảng hoặc bậc thang các đời."
-msgstr "Chọn một người để xem tổ tiên, vợ/chồng, anh chị em và con cháu — dạng bảng hoặc bậc thang các đời."
+msgid "Xem tổ tiên, vợ chồng, anh chị em và con cháu."
+msgstr "Xem tổ tiên, vợ chồng, anh chị em và con cháu."
 
 #: src/pages/clan/KinshipTab.tsx
 msgid "Chọn một người khác để so."

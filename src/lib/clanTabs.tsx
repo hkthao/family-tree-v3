@@ -36,17 +36,7 @@ export function clanTabs(clan: ClanDetail) {
       to: `/clans/${clan.id}/menu`,
       label: t`Tính năng`,
       icon: <IconGrid className="h-5 w-5" />,
-      activePaths: [
-        `/clans/${clan.id}/thiep`,
-        `/clans/${clan.id}/heritage`,
-        `/clans/${clan.id}/graves`,
-        `/clans/${clan.id}/fund`,
-        `/clans/${clan.id}/honor`,
-        `/clans/${clan.id}/memory-room`,
-        `/clans/${clan.id}/mosaics`,
-        `/clans/${clan.id}/dong-gop`,
-        `/clans/${clan.id}/contributions`,
-      ],
+      fallback: true,
     },
   ];
 }

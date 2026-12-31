@@ -277,7 +277,7 @@ export function ArticleActionBar({
 }) {
   return (
     <div
-      className={`sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-20 -mx-4 mt-6 flex flex-wrap justify-end gap-2 border-t bg-background/95 px-4 pt-3 backdrop-blur [&>*]:flex-[1_0_auto] sm:mx-0 sm:[&>*]:flex-none ${
+      className={`sticky bottom-[max(var(--tabbar-h,0px),env(safe-area-inset-bottom))] z-20 -mx-4 mt-6 flex flex-wrap justify-end gap-2 border-t bg-background/95 px-4 pt-3 backdrop-blur [&>*]:flex-[1_0_auto] sm:mx-0 sm:[&>*]:flex-none ${
         safeArea ? "pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]" : "pb-3"
       }`}
     >

@@ -1114,7 +1114,7 @@ html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
   .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)) + * { border-image: none !important; border-top-color: transparent !important; }
 }
 @media (max-width: 1023px) {
-  html.has-global-tabbar body { padding-bottom: calc(var(--tabbar-h, 0px) + 1rem + env(safe-area-inset-bottom)); }
+  html.has-global-tabbar body { padding-bottom: calc(max(var(--tabbar-h, 0px), env(safe-area-inset-bottom)) + 1rem); }
 }
 html.selection-bar-active .bottom-tab-navigation { display: none; }
 html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }

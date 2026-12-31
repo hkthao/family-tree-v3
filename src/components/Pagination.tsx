@@ -51,11 +51,11 @@ export function Pagination({
     "grid size-11 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-soft lg:disabled:bg-card";
 
   return (
-    <div className="flex flex-col items-center gap-2 lg:flex-row lg:justify-end lg:gap-3">
+    <div className="flex items-center justify-center gap-2 lg:justify-end lg:gap-3">
       {showPages && (
         <nav
           aria-label={t`Phân trang`}
-          className="grid w-full max-w-[360px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 rounded-full border bg-card p-[3px] text-muted-foreground shadow-[0_2px_8px_rgba(44,26,17,.08)] lg:flex lg:w-auto lg:max-w-none lg:gap-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+          className="grid min-w-0 max-w-[360px] flex-1 grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 rounded-full border bg-card p-[3px] text-muted-foreground shadow-[0_2px_8px_rgba(44,26,17,.08)] lg:flex lg:max-w-none lg:flex-none lg:gap-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
         >
           <button type="button" className={`${arrow} lg:order-2 lg:rounded-l-lg`} disabled={page <= 1} onClick={() => onPageChange(Math.max(1, Math.min(page - 1, totalPages)))} aria-label={t`Trang trước`} title={t`Trang trước`}>
             <IconChevronRight className="size-[22px] rotate-180 lg:size-[18px]" />
@@ -75,7 +75,7 @@ export function Pagination({
         </nav>
       )}
       {showSize && (
-        <label className="text-muted-foreground">
+        <label className="shrink-0 text-muted-foreground">
           <span className="sr-only">{t`Số dòng mỗi trang`}</span>
           <Select
             value={pageSize}

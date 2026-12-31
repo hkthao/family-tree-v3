@@ -245,7 +245,7 @@ function OnboardingSession<Answer, Context>({
       </div>
 
       {/* Dính đáy màn hình (trên thanh tab) để nút đi tiếp luôn thấy được khi thẻ cao hơn điện thoại. */}
-      <div className="sticky bottom-[calc(var(--tabbar-h,0px)_+_env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center gap-2 rounded-b-3xl border-t bg-card px-4 py-3 sm:px-8 sm:py-4">
+      <div className="sticky bottom-[max(var(--tabbar-h,0px),env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center gap-2 rounded-b-3xl border-t bg-card px-4 py-3 sm:px-8 sm:py-4">
         <Button
           type="button"
           variant="ghost"
