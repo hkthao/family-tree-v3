@@ -205,7 +205,7 @@ const DISPLAY_OPTIONS = lazyMessages([
   {
     key: "display_living_full_dob" as const,
     label: msg`Người sống: hiện đầy đủ ngày-tháng-năm sinh`,
-    desc: msg`Mặc định chỉ hiện năm sinh. Bật để hiện đủ ngày/tháng/năm trên cây và trong sách PDF.`,
+    desc: msg`Mặc định chỉ hiện năm sinh. Bật để hiện đủ ngày/tháng/năm trong hồ sơ ở sách PDF; ô trên cây luôn chỉ ghi năm.`,
   },
   {
     key: "share_show_living" as const,

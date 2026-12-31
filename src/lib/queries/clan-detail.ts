@@ -21,7 +21,7 @@ export interface ClanDetail {
   hide_photos_in_share: boolean;
   /** Người đã mất: hiện thêm ngày giỗ + tuổi thọ (cây + sổ PDF). */
   display_death_details: boolean;
-  /** Người sống: hiện đầy đủ ngày-tháng-năm sinh (cây + sổ PDF). */
+  /** Người sống: hiện đầy đủ ngày-tháng-năm sinh (sổ PDF; ô trên cây chỉ ghi năm). */
   display_living_full_dob: boolean;
   /** Số đời mặc định khi mở Cây gia phả: 3 / 4 / 5 / 8; 0 = tất cả. */
   tree_default_depth: number;

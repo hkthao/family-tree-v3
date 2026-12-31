@@ -23,7 +23,6 @@ import type { ClanBookData, ClanBookTimelineItem } from "@/lib/queries/clan-book
 import type { HonorCategory } from "@/lib/queries/honor";
 import type { PersonDetail } from "@/lib/queries/persons";
 import { displayGenLabel } from "@/lib/displayGeneration";
-import { formatPartialDate } from "@/lib/partialDate";
 import { lifespanPhrase } from "@/lib/lifespan";
 import { roleLabel } from "@/lib/personRoles";
 import { wrapTallExtra } from "@/lib/tree/tallCard";
@@ -1164,7 +1163,6 @@ export function ClanBookPdf({ clan, data: rawData, include, photoByPersonId, cov
           genOffset,
           budget: include?.treePerPage,
           singlePage: include?.treeSinglePage,
-          showLivingFullDob: clan.display_living_full_dob,
           showDeathDetails: clan.display_death_details,
           photoByPersonId,
           pageNumbers: tocPages,
@@ -1666,7 +1664,6 @@ export function renderTreePages({
   genOffset,
   budget: budgetOpt,
   singlePage = false,
-  showLivingFullDob = false,
   showDeathDetails = false,
   photoByPersonId,
   pageNumbers,
@@ -1680,7 +1677,6 @@ export function renderTreePages({
   budget?: number;
   /** true → một trang khổ tự tính chứa toàn bộ cây, không tách theo đời. */
   singlePage?: boolean;
-  showLivingFullDob?: boolean;
   /** Ghi thêm ngày giỗ + tuổi thọ ("Thọ …" / "Hưởng dương …") trên ô người đã mất. */
   showDeathDetails?: boolean;
   /** personId → ảnh (data URI) để vẽ avatar trên ô; thiếu thì dùng ảnh mặc định theo giới tính. */
@@ -1700,7 +1696,6 @@ export function renderTreePages({
         childrenByParent={childrenByParent}
         personById={personById}
         spousesByPerson={spousesByPerson}
-        showLivingFullDob={showLivingFullDob}
         showDeathDetails={showDeathDetails}
         photoByPersonId={photoByPersonId}
         genealogyIncluded={genealogyIncluded}
@@ -1756,7 +1751,6 @@ export function renderTreePages({
           personById={personById}
           spousesByPerson={spousesByPerson}
           memberFilter={mf}
-          showLivingFullDob={showLivingFullDob}
           showDeathDetails={showDeathDetails}
           photoByPersonId={photoByPersonId}
           pageId={pageId}
@@ -1922,7 +1916,6 @@ function TreeDiagramPage({
   personById,
   spousesByPerson,
   memberFilter,
-  showLivingFullDob = false,
   showDeathDetails = false,
   fitPage = false,
   photoByPersonId,
@@ -1939,7 +1932,6 @@ function TreeDiagramPage({
   personById: Map<string, PersonDetail>;
   spousesByPerson: Map<string, string[]>;
   memberFilter?: Set<string>;
-  showLivingFullDob?: boolean;
   showDeathDetails?: boolean;
   photoByPersonId?: Map<string, string>;
   pageId?: string;
@@ -2068,7 +2060,7 @@ function TreeDiagramPage({
   const EXTRA_BLOCK =
     Math.max(0, ...rendered.map((p) => extraLinesOf(p).length)) * EXTRA_H;
   // Chỗ riêng ở đáy ô cho "N người / xem trang": năm, giỗ, tuổi thọ nằm phía trên, không đè lên.
-  const BRANCH_H = overview ? 12 : 0;
+  const BRANCH_H = overview ? 15 : 0;
   const CARD_H = Math.round(
     PAD_T + AV_BLOCK + headH + YEAR_FS + 2 + EXTRA_BLOCK + PAD_B +
       // Dòng "+N vợ/chồng" ở đáy ô, khi có người hơn hai vợ/chồng.
@@ -2262,17 +2254,6 @@ function TreeDiagramPage({
     ? Math.max(PAGE_H_LS, drawH + TOP_PAD + BOTTOM_PAD + HEADER_H)
     : PAGE_H_LS;
 
-  const yearOf = (p: PersonDetail): string => {
-    if (showLivingFullDob && p.is_living) {
-      const full = formatPartialDate({
-        date: p.birth_date,
-        precision: p.birth_date_precision ?? null,
-      });
-      if (full) return full;
-    }
-    return lifespanText(p);
-  };
-
   return (
     <Page
       size={fitPage ? [pageW, pageH] : "A4"}
@@ -2357,7 +2338,7 @@ function TreeDiagramPage({
             sylls.length > maxSyl
               ? [...sylls.slice(0, maxSyl - 1), sylls[maxSyl - 1] + "…"]
               : sylls;
-          const yr = yearOf(p);
+          const yr = lifespanText(p);
           const chips = chipsOf(p);
           const extras = extraLinesOf(p);
           const nameY = c.y + PAD_T + AV_BLOCK + chips.length * CHIP_H;
@@ -2452,7 +2433,7 @@ function TreeDiagramPage({
               {!isSpouse && otherSpouses(p.id).length > 2 ? (
                 <Text
                   x={c.cx}
-                  y={c.y + CARD_H - (branchSummaries?.get(p.id) ? 13 : 2)}
+                  y={c.y + CARD_H - (branchSummaries?.get(p.id) ? 16 : 2)}
                   style={{ fontFamily: pdfSerifFamily(), fontSize: 5.5, fill: COLORS.primary, textAnchor: "middle" }}
                 >
                   {genealogyIncluded
@@ -2464,14 +2445,14 @@ function TreeDiagramPage({
                 <>
                   <Text
                     x={c.cx}
-                    y={c.y + CARD_H - 7}
+                    y={c.y + CARD_H - 10}
                     style={{ fontFamily: pdfSerifFamily(), fontSize: 4.8, fill: COLORS.primary, textAnchor: "middle" }}
                   >
                     {`${branchSummaries.get(p.id)!.count} người`}
                   </Text>
                   <Text
                     x={c.cx}
-                    y={c.y + CARD_H - 1.5}
+                    y={c.y + CARD_H - 4.5}
                     style={{ fontFamily: pdfSerifFamily(), fontSize: 4.8, fill: COLORS.primary, textAnchor: "middle" }}
                   >
                     {`xem trang ${branchSummaries.get(p.id)!.page ?? "…"}`}

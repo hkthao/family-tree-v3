@@ -420,7 +420,6 @@ export default function Tree() {
   // Tuỳ chọn hiển thị thêm trên thẻ — nay là cài đặt cấp dòng họ (quản
   // trị bật/tắt ở Cài đặt dòng họ), áp đồng nhất cho mọi người xem cây.
   const showDeceasedDetails = clan.display_death_details;
-  const showLivingDob = clan.display_living_full_dob;
 
   // Non-members of a public clan need the masked views — same pattern
   // as /people. Without this the tree shows "no data" on public clans
@@ -778,15 +777,10 @@ export default function Tree() {
         // "YYYY - YYYY" on line 2 (centered via the onCardUpdate hook
         // below — the library hard-codes x=0 on every tspan, so we
         // post-process). Unknown years render as "?".
-        // Line 2: năm sinh–mất. Với người sống, nếu user bật tuỳ chọn
-        // thì hiện ngày-tháng-năm sinh đầy đủ thay vì chỉ năm.
+        // Line 2: chỉ năm sinh–mất; ô trên cây không đủ chỗ cho ngày tháng.
         const dateLine = (d: DatumNode): string => {
           const f = d.data ?? {};
           const isLiving = f["is_living"] !== false;
-          if (isLiving && showLivingDob) {
-            const full = (f["birth_full"] as string) || "";
-            if (full) return `Sinh ${full}`;
-          }
           const b = (f["birthday"] as string) || "?";
           const death = (f["death_year"] as string) || (isLiving ? "" : "?");
           return death ? `${b} - ${death}` : b;
@@ -1574,7 +1568,6 @@ export default function Tree() {
     orientation,
     clan.generation_offset,
     clan.display_death_details,
-    clan.display_living_full_dob,
     depth,
     cardFrame,
     cardLayout,

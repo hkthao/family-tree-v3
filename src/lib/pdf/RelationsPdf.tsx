@@ -11,6 +11,7 @@ import {
   WatermarkContext,
   styles as bookStyles,
 } from "@/lib/pdf/ClanBookPdf";
+import { computeLifespanYears, lifespanLabel } from "@/lib/lifespan";
 import { clampFanGens } from "@/lib/tree/fanModel";
 import {
   FanChartSvg,
@@ -395,13 +396,15 @@ export function RelationsPdf({
       {text}
     </Text>
   );
+  // Cùng cách tính với sổ gia phả: ưu tiên số nhập tay, không có thì lấy năm mất trừ năm sinh.
+  const age = focal.is_living ? null : computeLifespanYears(focal.lifespan_years, focal.birth_date, focal.death_date);
   const infoRows: [string, string][] = [
     ["Họ và tên", focal.full_name],
     ["Đời", report.generation !== null ? String(report.generation) : "—"],
     ["Giới tính", focal.gender === "M" ? "Nam" : "Nữ"],
     ["Sinh", dash(yearOf(focal.birth_date))],
     ["Mất", deathLabel(focal)],
-    ["Hưởng thọ", focal.lifespan_years ? `${focal.lifespan_years} tuổi` : "—"],
+    [age != null ? lifespanLabel(age) : "Hưởng thọ", age != null ? `${age} tuổi` : "—"],
     ["Quê quán", dash(focal.birth_place)],
     ["Nơi an táng", dash(focal.burial_place)],
   ];
