@@ -430,15 +430,15 @@ function PeekMeta({ peek }: { peek: LinkPeek }) {
         ? t`sinh ${peek.birth_year}`
         : peek.death_year
           ? t`mất ${peek.death_year}`
-          : "—";
+          : null;
   return (
     <>
       <span className="text-foreground">{peek.clan_name}</span> ·{" "}
       {peek.gender === "M" ? t`Nam` : t`Nữ`}
       {peek.generation !== null && peek.generation !== undefined
         ? t` · Đời ${peek.generation - (peek.generation_offset ?? 0)}`
-        : ""}{" "}
-      · {lifespan}
+        : ""}
+      {lifespan && ` · ${lifespan}`}
     </>
   );
 }

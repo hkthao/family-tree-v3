@@ -114,7 +114,7 @@ export default function Board() {
         }
       />
 
-      {!isMember && (
+      {!isMember && total > 0 && (
         <Alert>
           <AlertDescription>
             <Trans>
@@ -181,13 +181,19 @@ export default function Board() {
               <IconScroll className="h-10 w-10" />
             )
           }
-          title={filtering ? t`Không có bài nào khớp` : t`Chưa có bài viết nào`}
+          title={
+            !isMember
+              ? t`Chỉ thành viên đọc được bảng tin`
+              : filtering
+                ? t`Không có bài nào khớp`
+                : t`Chưa có bài viết nào`
+          }
           description={
-            filtering
-              ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
-              : isMember
-                ? t`Hãy là người đầu tiên đăng tin cho cả họ — bấm nút '+'.`
-                : t`Chưa có bài viết nào trong bảng tin.`
+            !isMember
+              ? t`Tham gia dòng họ để đọc, đăng bài và bình luận.`
+              : filtering
+                ? t`Thử bỏ bớt bộ lọc hoặc từ khoá.`
+                : t`Hãy là người đầu tiên đăng tin cho cả họ — bấm nút '+'.`
           }
         />
       )}

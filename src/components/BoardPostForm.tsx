@@ -8,6 +8,7 @@ import { FilterableSelect } from "@/components/FilterableSelect";
 import { InSidePanelContext } from "@/components/panel/context";
 import { useToast } from "@/components/Toast";
 import {
+  IconCalendar,
   IconCheck,
   IconPencil,
   IconScroll,
@@ -174,6 +175,12 @@ export function BoardPostForm({
           />
           </FieldRow>
 
+          {(type === "event" || type === "notice") && (
+            <FieldRow id="post-event-date" label={t`Ngày diễn ra (tuỳ chọn)`} icon={<IconCalendar />}>
+              <DatePicker id="post-event-date" value={eventDate} onChange={setEventDate} />
+            </FieldRow>
+          )}
+
           <TextField
             id="post-title"
             label={isEdit && !post?.title ? t`Tiêu đề (tuỳ chọn)` : t`Tiêu đề`}
@@ -198,12 +205,6 @@ export function BoardPostForm({
               note={t`Ảnh đầu tiên (dán địa chỉ https) sẽ làm ảnh bìa bài trên trang dòng họ.`}
             />
           )}
-
-        {(type === "event" || type === "notice") && (
-          <FieldRow id="post-event-date" label={t`Ngày diễn ra (tuỳ chọn)`}>
-            <DatePicker id="post-event-date" value={eventDate} onChange={setEventDate} />
-          </FieldRow>
-        )}
         </FormSection>
       </ReadOnlyFieldset>
 

@@ -1,3 +1,4 @@
+import { FieldRow } from "@/components/form/FieldRow";
 import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -570,31 +571,27 @@ function CreatedTokenView({
         </AlertDescription>
       </Alert>
 
-      <div className="space-y-2">
-        <TextField
-          id="invite-link"
-          label={t`Link mời`}
-          readOnly
-          icon={<IconLink />}
-          value={confirmUrl}
-          className="font-mono"
-          onFocus={(e) => e.currentTarget.select()}
-        />
+      <div className="space-y-3">
+        <FormSection>
+          <FieldRow id="invite-link" label={t`Link mời`} icon={<IconLink />}>
+            {/* Chữ xuống dòng để thấy trọn link, kể cả trên điện thoại. */}
+            <output id="invite-link" className="block select-all break-all font-mono text-base">
+              {confirmUrl}
+            </output>
+          </FieldRow>
+        </FormSection>
         <div className="flex flex-wrap items-center gap-2">
-            <Button size="icon-sm"
-              type="button"
-              variant="ghost"
-              onClick={copy}
-              aria-label={copied ? t`Đã chép` : t`Chép link`}
-              title={copied ? t`Đã chép` : t`Chép link`}
-            >
-              {copied ? (
-                <IconCheck className="h-4 w-4" />
-              ) : (
-                <IconCopy className="h-4 w-4" />
-              )}
-            </Button>
-            <OpenLinkButton url={confirmUrl} variant="ghost" />
+          <Button type="button" variant="outline" onClick={copy}>
+            {copied ? (
+              <IconCheck className="mr-1.5 h-4 w-4" />
+            ) : (
+              <IconCopy className="mr-1.5 h-4 w-4" />
+            )}
+            {copied ? t`Đã chép` : t`Chép link`}
+          </Button>
+          <OpenLinkButton url={confirmUrl} size="default">
+            {t`Mở link`}
+          </OpenLinkButton>
         </div>
         <p className="text-xs text-muted-foreground">
           <Trans>
@@ -609,8 +606,8 @@ function CreatedTokenView({
           {t`Tạo thêm`}
         </Button>
         <Button type="button" onClick={onBack}>
-          <IconArrowLeft className="h-4 w-4 mr-1.5" />
-          {t`Về danh sách liên kết`}
+          <IconCheck className="h-4 w-4 mr-1.5" />
+          {t`Xong`}
         </Button>
       </FormActions>
     </div>

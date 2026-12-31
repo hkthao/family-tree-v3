@@ -243,6 +243,8 @@
   font-size: 17px;
   color: hsl(var(--foreground));
 }
+/* Cả hàng đã tô nền khi rê chuột / đang chọn: ô chọn không tô thêm lớp nền riêng bên trong. */
+.field-row .field-row-control > div > button:is(:hover, :focus-visible) { background: transparent; }
 .field-row-control:has(> select) { position: relative; }
 .field-row-control > select { padding-right: 22px; height: 28px; outline: 0; }
 .field-row-control > select:focus-visible { outline: none; box-shadow: none; }

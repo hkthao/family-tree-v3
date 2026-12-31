@@ -17,6 +17,7 @@ import { PanelActionBar } from "@/components/ui/form-actions";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { useToast } from "@/components/Toast";
 import {
+  IconArrowLeft,
   IconCheck,
   IconLock,
   IconPencil,
@@ -101,6 +102,16 @@ export default function BoardPostDetail({
             { label: post?.title ?? t`Bài viết` },
           ]}
         />
+      )}
+
+      {!embedded && (
+        <Link
+          to={`/clans/${clanId}/board`}
+          className="inline-flex min-h-11 items-center gap-1.5 text-base text-primary hover:underline"
+        >
+          <IconArrowLeft className="h-4 w-4" />
+          {t`Tất cả bài viết`}
+        </Link>
       )}
 
       {isLoading && <p className="text-muted-foreground">{t`Đang tải…`}</p>}
