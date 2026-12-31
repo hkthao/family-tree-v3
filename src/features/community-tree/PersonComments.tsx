@@ -7,9 +7,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Chip } from "@/components/Chip";
-import { IconAlertTriangle } from "@/components/icons";
+import { IconAlertTriangle, IconTrash, IconEye, IconRefresh } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -107,34 +108,11 @@ export function PersonComments({
               <Trans>Trả lời</Trans>
             </Button>
           )}
-          {!c.mine && !c.hidden && (
-            <Button size="sm" variant="outline" onClick={() => onReport(c)}>
-              <IconAlertTriangle className="mr-1 h-3.5 w-3.5" />
-              <Trans>Báo cáo</Trans>
-            </Button>
-          )}
-          {(c.mine || moderator) && (
-            <Button
-              size="sm"
-              variant="destructive-outline"
-              onClick={() =>
-                run(() => deleteComment(c.id), t`Đã xoá bình luận.`)
-              }
-            >
-              <Trans>Xoá</Trans>
-            </Button>
-          )}
-          {moderator && (
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() =>
-                run(() => modComment(c.id, c.hidden ? "restore" : "hide"))
-              }
-            >
-              {c.hidden ? t`Khôi phục` : t`Ẩn`}
-            </Button>
-          )}
+          {((!c.mine && !c.hidden) || c.mine || moderator) && <span className="ml-auto"><RowMenu label={t`Thao tác với bình luận của ${c.mine ? t`Bạn` : contributorDisplayName(c.label)}`} actions={[
+            ...(!c.mine && !c.hidden ? [{ label: t`Báo cáo`, icon: <IconAlertTriangle />, onSelect: () => onReport(c) }] : []),
+            ...((c.mine || moderator) ? [{ label: t`Xoá`, icon: <IconTrash />, onSelect: () => run(() => deleteComment(c.id), t`Đã xoá bình luận.`) }] : []),
+            ...(moderator ? [{ label: c.hidden ? t`Khôi phục` : t`Ẩn`, icon: c.hidden ? <IconRefresh /> : <IconEye />, onSelect: () => run(() => modComment(c.id, c.hidden ? "restore" : "hide")) }] : []),
+          ]} /></span>}
         </div>
       )}
     </li>

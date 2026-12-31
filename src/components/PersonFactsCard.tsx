@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { RichSelect } from "@/components/ui/rich-select";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Textarea } from "@/components/ui/textarea";
 import { yearToCanChi } from "@/lib/canChi";
 import {
@@ -207,24 +208,10 @@ function FactItem({
         )}
       </div>
       {canEdit && (
-        <div className="flex shrink-0 gap-1">
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label={t`Sửa`}
-            onClick={onEdit}
-          >
-            <IconPencil className="h-5 w-5" />
-          </Button>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label={t`Xoá`}
-            onClick={onDelete}
-          >
-            <IconTrash className="h-5 w-5" />
-          </Button>
-        </div>
+        <RowMenu label={t`Thao tác với ${label}`} actions={[
+          { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
+          { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
+        ]} />
       )}
     </li>
   );

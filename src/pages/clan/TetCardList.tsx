@@ -1,8 +1,7 @@
-import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
@@ -15,9 +14,9 @@ import {
   IconList,
   IconSparkles,
   IconTrash,
-  IconMoreHorizontal,
   IconExternalLink,
 } from "@/components/icons";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { useToast } from "@/components/Toast";
@@ -63,6 +62,7 @@ export default function TetCardList() {
   const { user } = useAuth();
   const toast = useToast();
   const confirm = useConfirm();
+  const navigate = useNavigate();
   const qc = useQueryClient();
   const isMember = effectiveRole(clan) !== null;
 
@@ -202,24 +202,6 @@ export default function TetCardList() {
     if (ok) del.mutate(row);
   }
 
-  // Menu ⋯ đóng khi chạm ra ngoài, bấm Esc hoặc chọn một mục.
-  useEffect(() => {
-    const close = (e: Event) => {
-      for (const menu of document.querySelectorAll<HTMLDetailsElement>("details[data-row-menu][open]")) {
-        const target = e.target as Element;
-        const pickedItem = e.type === "click" && menu.contains(target) && !target.closest("summary");
-        const outside = e.type === "pointerdown" && !menu.contains(target);
-        const escape = e.type === "keydown" && (e as KeyboardEvent).key === "Escape";
-        if (pickedItem || outside || escape) menu.open = false;
-      }
-    };
-    const events = ["pointerdown", "click", "keydown"];
-    for (const name of events) document.addEventListener(name, close);
-    return () => {
-      for (const name of events) document.removeEventListener(name, close);
-    };
-  }, []);
-
   return (
     <div className="space-y-4">
       <CollapsibleFilters
@@ -349,7 +331,7 @@ export default function TetCardList() {
             return (
               <li
                 key={r.id}
-                className="transition-colors hover:bg-soft sm:flex sm:items-center"
+                className="flex items-center transition-colors hover:bg-soft"
               >
                 {khoe ? (
                   <div className="flex min-w-0 flex-1 items-start gap-3 p-3">
@@ -364,17 +346,12 @@ export default function TetCardList() {
                   </Link>
                 )}
                 <div className="relative flex shrink-0 items-center px-2">
-                  <details className="group relative" data-row-menu>
-                    <summary role="button" className={`${MORE_BUTTON} cursor-pointer list-none`} aria-label={t`Thao tác với ${menuName}`} title={t`Thao tác`}>
-                      <IconMoreHorizontal className="size-5" />
-                    </summary>
-                    <div className="absolute right-0 top-full z-30 mt-1 min-w-48 overflow-hidden rounded-xl border bg-card p-1 shadow-xl">
-                      <button type="button" disabled={expired} onClick={() => void copy(r.token)} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left hover:bg-soft disabled:opacity-50"><IconCopy className="size-4" />{t`Sao chép link`}</button>
-                      <a href={`/khoe/${r.token}`} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-soft"><IconExternalLink className="size-4" />{t`Mở link`}</a>
-                      {!khoe && <Link to={editHref} className="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-soft"><IconPencil className="size-4" />{t`Sửa thiệp`}</Link>}
-                      <button type="button" disabled={del.isPending} onClick={() => void remove(r)} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-primary hover:bg-del"><IconTrash className="size-4" />{khoe ? t`Gỡ thiệp` : t`Xoá thiệp`}</button>
-                    </div>
-                  </details>
+                  <RowMenu label={t`Thao tác với ${menuName}`} actions={[
+                    { label: t`Sao chép link`, icon: <IconCopy />, disabled: expired, onSelect: () => void copy(r.token) },
+                    { label: t`Mở link`, icon: <IconExternalLink />, href: `/khoe/${r.token}` },
+                    ...(!khoe ? [{ label: t`Sửa thiệp`, icon: <IconPencil />, onSelect: () => navigate(editHref) }] : []),
+                    { label: khoe ? t`Gỡ thiệp` : t`Xoá thiệp`, icon: <IconTrash />, disabled: del.isPending, onSelect: () => void remove(r) },
+                  ]} />
                 </div>
               </li>
             );

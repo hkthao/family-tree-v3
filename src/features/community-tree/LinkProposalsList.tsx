@@ -7,7 +7,8 @@ import { Chip } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
 import { IconClock, IconTree } from "@/components/icons";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
+import { RowMenu } from "@/components/ui/row-menu";
+import { IconCheck, IconX } from "@/components/icons";
 
 import { communityErrorText, getLinkProposals, linkResolve } from "./api";
 import { matchText } from "./matchText";
@@ -83,22 +84,6 @@ export function LinkProposalsList({
               <p className="text-sm italic text-muted-foreground">“{p.note}”</p>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="flex flex-wrap items-center gap-1.5">
-                {p.can_resolve && (
-                  <>
-                    <Button size="sm" onClick={() => resolve(p, true)}>
-                      <Trans>Chấp nhận</Trans>
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => resolve(p, false)}
-                    >
-                      <Trans>Từ chối</Trans>
-                    </Button>
-                  </>
-                )}
-              </span>
               <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 [&>*]:shrink-0">
                 {p.mine && <Chip tone="neutral"><Trans>Bạn đề xuất · đang chờ</Trans></Chip>}
                 <Chip tone="neutral">
@@ -108,6 +93,10 @@ export function LinkProposalsList({
                   {new Date(p.at).toLocaleDateString(currentIntlTag())}
                 </Chip>
               </span>
+              {p.can_resolve && <span className="ml-auto"><RowMenu label={t`Thao tác với đề xuất ${sentence(p)}`} actions={[
+                  { label: t`Chấp nhận`, icon: <IconCheck />, onSelect: () => resolve(p, true) },
+                  { label: t`Từ chối`, icon: <IconX />, onSelect: () => resolve(p, false) },
+                ]} /></span>}
             </div>
           </div>
         </li>

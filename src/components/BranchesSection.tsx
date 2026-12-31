@@ -16,6 +16,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { invalidateClanData } from "@/lib/cache";
@@ -201,22 +202,9 @@ function BranchItem({
       ) : (
         <div className="flex items-center justify-between gap-3">
           <span className="flex-1 min-w-0 truncate">{branch.name}</span>
-          <div className="flex gap-2 shrink-0">
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={t`Sửa`}
-              onClick={() => setEditing(true)}
-            >
-              <IconPencil className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              className="text-destructive"
-              aria-label={t`Xoá`}
-              disabled={delM.isPending}
-              onClick={async () => {
+          <RowMenu label={t`Thao tác với ${branch.name}`} actions={[
+            { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setEditing(true) },
+            { label: t`Xoá`, icon: <IconTrash />, disabled: delM.isPending, onSelect: async () => {
                 const ok = await confirm({
                   title: t`Bạn có chắc muốn xoá chi "${branch.name}"?`,
                   description: t`Các người đang thuộc chi này sẽ không còn chi.`,
@@ -224,11 +212,8 @@ function BranchItem({
                   destructive: true,
                 });
                 if (ok) delM.mutate();
-              }}
-            >
-              <IconTrash className="h-4 w-4" />
-            </Button>
-          </div>
+              }},
+          ]} />
         </div>
       )}
     </div>

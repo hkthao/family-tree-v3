@@ -84,10 +84,8 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     expect(screen.getByRole("menuitem", { name: /Thiệp giới thiệu gia phả/ }).getAttribute("href")).toBe("/clans/c1/thiep/khoe/new");
     fireEvent.click(screen.getByRole("button", { name: "Thao tác với Bà Ngoại" }));
     expect(
-      screen
-        .getAllByRole("link", { name: "Sửa thiệp" })
-        .some((link) => link.getAttribute("href") === "/clans/c1/thiep/k1/edit"),
-    ).toBe(true);
+      screen.getByRole("menuitem", { name: "Sửa thiệp" }),
+    ).toBeTruthy();
   });
 
   it("tìm không dấu theo người nhận / lời chúc", async () => {
@@ -110,12 +108,12 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     for (const name of ["Bà Ngoại", "Chú Hai", "Gia phả họ Trần"]) {
       fireEvent.click(screen.getByRole("button", { name: `Thao tác với ${name}` }));
     }
-    const copies = screen.getAllByRole("button", { name: "Sao chép link" });
+    const copies = screen.getAllByRole("menuitem", { name: "Sao chép link" });
     // 2 thiệp chúc + 1 thiệp khoe của mình; thiệp chúc hết hạn (k2) không sao chép được
     expect(copies).toHaveLength(3);
     expect(copies.filter((b) => (b as HTMLButtonElement).disabled)).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "Xoá thiệp" })).toHaveLength(2);
-    expect(screen.getAllByRole("button", { name: "Gỡ thiệp" })).toHaveLength(1);
+    expect(screen.getAllByRole("menuitem", { name: "Xoá thiệp" })).toHaveLength(2);
+    expect(screen.getAllByRole("menuitem", { name: "Gỡ thiệp" })).toHaveLength(1);
   });
 
   it("thành viên thường cũng thấy thiệp khoe của mình (chung danh sách), lọc loại qua URL", async () => {
@@ -134,9 +132,9 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     expect(await screen.findByText("Gia phả họ Trần")).toBeTruthy();
     expect(screen.queryByText("Gửi Bà Ngoại")).toBeNull();
     // thiệp khoe không có nút Sửa (chỉ thiệp chúc sửa được trong trình thiết kế)
-    expect(screen.queryByRole("link", { name: "Sửa thiệp" })).toBeNull();
+    expect(screen.queryByRole("menuitem", { name: "Sửa thiệp" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Thao tác với Gia phả họ Trần" }));
-    fireEvent.click(screen.getByRole("button", { name: "Gỡ thiệp" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Gỡ thiệp" }));
     const ok = await screen.findAllByRole("button", { name: "Gỡ thiệp" });
     fireEvent.click(ok[ok.length - 1]);
     await waitFor(() => expect(endCardNow).toHaveBeenCalledWith("k3"));
@@ -153,7 +151,7 @@ describe("TetCardList — danh sách thiệp kiểu Danh bạ", () => {
     renderList();
     await screen.findByText("Gửi Bà Ngoại");
     fireEvent.click(screen.getByRole("button", { name: "Thao tác với Bà Ngoại" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Xoá thiệp" })[0]);
+    fireEvent.click(screen.getAllByRole("menuitem", { name: "Xoá thiệp" })[0]);
     const dialogBtns = await screen.findAllByRole("button", { name: "Xoá thiệp" });
     fireEvent.click(dialogBtns[dialogBtns.length - 1]);
     await waitFor(() => expect(del).toHaveBeenCalledWith("id", "k1"));

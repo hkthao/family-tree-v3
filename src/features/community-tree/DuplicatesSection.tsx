@@ -3,8 +3,8 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { Chip } from "@/components/Chip";
-import { IconAlertTriangle } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { IconAlertTriangle, IconUser, IconUsers } from "@/components/icons";
+import { RowMenu } from "@/components/ui/row-menu";
 
 import { getDuplicates } from "./api";
 import { COMMUNITY_QUERY } from "./queryOptions";
@@ -51,16 +51,10 @@ export function DuplicatesSection({
               {c.birth_place ? ` · ${c.birth_place}` : ""}
               {c.locked ? t` · đã khoá` : ""}
             </p>
-            <div className="flex flex-wrap gap-1.5">
-              <Button size="sm" variant="outline" onClick={() => onOpen(c.id)}>
-                <Trans>Xem người này</Trans>
-              </Button>
-              {canMerge && (
-                <Button size="sm" onClick={() => onMerge(c)}>
-                  <Trans>Gộp</Trans>
-                </Button>
-              )}
-            </div>
+            <div className="flex justify-end"><RowMenu label={t`Thao tác với ${c.full_name}`} actions={[
+              { label: t`Xem người này`, icon: <IconUser />, onSelect: () => onOpen(c.id) },
+              ...(canMerge ? [{ label: t`Gộp`, icon: <IconUsers />, onSelect: () => onMerge(c) }] : []),
+            ]} /></div>
           </li>
         ))}
       </ul>

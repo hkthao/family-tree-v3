@@ -7,6 +7,7 @@ import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { FormActions } from "@/components/ui/form-actions";
 import { Button } from "@/components/ui/button";
+import { RowMenu } from "@/components/ui/row-menu";
 
 import { t } from "@lingui/core/macro";
 
@@ -227,44 +228,12 @@ export function FaceTagger({
                 </p>
                 {f.detail && <p className="text-xs text-muted-foreground">{f.detail}</p>}
               </div>
-              {(canModerate || f.canDelete) && (
-                <div className="flex shrink-0 gap-1">
-                  {canModerate && !f.confirmed && onConfirm && (
-                    <Button size="icon-sm"
-                      type="button"
-                      variant="ghost"
-                      className="text-emerald-600"
-                      aria-label={t`Xác nhận`}
-                      title={t`Xác nhận`}
-                      onClick={() => onConfirm(f.id)}
-                    >
-                      <IconCheck className="h-4 w-4" />
-                    </Button>
-                  )}
-                  {canModerate && !f.confirmed && onReject && (
-                    <Button size="icon-sm"
-                      type="button"
-                      variant="ghost"
-                      aria-label={t`Bác gợi ý`}
-                      title={t`Bác gợi ý`}
-                      onClick={() => onReject(f.id)}
-                    >
-                      <IconX className="h-4 w-4" />
-                    </Button>
-                  )}
-                  {onDelete && (canModerate || f.canDelete) && (
-                    <Button size="icon-sm"
-                      type="button"
-                      variant="ghost"
-                      className="text-destructive"
-                      aria-label={t`Xoá khung`}
-                      title={t`Xoá khung`}
-                      onClick={() => onDelete(f.id)}
-                    >
-                      <IconTrash className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
+              {((canModerate && ((!f.confirmed && (onConfirm || onReject)) || onDelete)) || (f.canDelete && onDelete)) && (
+                <RowMenu label={t`Thao tác với khuôn mặt ${i + 1}`} actions={[
+                  ...(canModerate && !f.confirmed && onConfirm ? [{ label: t`Xác nhận`, icon: <IconCheck />, onSelect: () => onConfirm(f.id) }] : []),
+                  ...(canModerate && !f.confirmed && onReject ? [{ label: t`Bác gợi ý`, icon: <IconX />, onSelect: () => onReject(f.id) }] : []),
+                  ...(onDelete && (canModerate || f.canDelete) ? [{ label: t`Xoá khung`, icon: <IconTrash />, onSelect: () => onDelete(f.id) }] : []),
+                ]} />
               )}
             </li>
           ))}

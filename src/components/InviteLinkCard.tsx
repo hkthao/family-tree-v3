@@ -1,13 +1,13 @@
 import { ChoiceRow } from "@/components/form/ChoiceRow";
-import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
-import { IconLink, IconShare2, IconTrash, IconX } from "@/components/icons";
+import { IconExternalLink, IconLink, IconShare2, IconTrash, IconX } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { FormSection } from "@/components/form/FormSection";
+import { RowMenu } from "@/components/ui/row-menu";
 import {
   createClanInvite,
   listClanInvites,
@@ -125,16 +125,12 @@ export function InviteLinkCard({
               </p>
               <p className="truncate text-xs text-muted-foreground">{urlFor(inv.token)}</p>
             </div>
-            <Button size="icon-sm" type="button" variant="ghost" className="shrink-0" aria-label={t`Chép link`} title={t`Chép link`} onClick={() => copy(inv.token)}>
-              <IconLink className="h-4 w-4" />
-            </Button>
-            <OpenLinkButton url={urlFor(inv.token)} className="shrink-0" />
-            <Button size="icon-sm" type="button" variant="ghost" className="shrink-0" aria-label={t`Chia sẻ link`} title={t`Chia sẻ link`} onClick={() => share(inv.token)}>
-              <IconShare2 className="h-4 w-4" />
-            </Button>
-            <Button size="icon-sm" type="button" variant="destructive-ghost" className="shrink-0" aria-label={t`Thu hồi link`} title={t`Thu hồi link`} disabled={revokeM.isPending} onClick={() => revokeM.mutate(inv.id)}>
-              <IconTrash className="h-4 w-4" />
-            </Button>
+            <RowMenu label={t`Thao tác với link mời ${ROLE_LABEL[inv.role]}`} actions={[
+              { label: t`Chép link`, icon: <IconLink />, onSelect: () => copy(inv.token) },
+              { label: t`Mở link`, icon: <IconExternalLink />, href: urlFor(inv.token) },
+              { label: t`Chia sẻ link`, icon: <IconShare2 />, onSelect: () => share(inv.token) },
+              { label: t`Thu hồi link`, icon: <IconTrash />, disabled: revokeM.isPending, onSelect: () => revokeM.mutate(inv.id) },
+            ]} />
           </div>
         ))}
       </FormSection>

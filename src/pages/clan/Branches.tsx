@@ -218,9 +218,10 @@ export default function Branches() {
               <button
                 type="button"
                 onClick={() => setPanel({ mode: "view", branch: b })}
-                className="block w-full p-3 text-left transition-colors hover:bg-soft"
+                className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft"
               >
-                <span className="min-w-0 flex-1">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><IconTree className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1 flex flex-col">
                   <span className="block break-words font-semibold">{b.name}</span>
                   {b.ancestral_house && (
                     <span className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">

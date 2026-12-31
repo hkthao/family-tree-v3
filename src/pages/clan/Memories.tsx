@@ -48,6 +48,7 @@ import {
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { RowMenu } from "@/components/ui/row-menu";
 import { PanelActionBar } from "@/components/ui/form-actions";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -724,28 +725,10 @@ function QuestionsSection({ onResend }: { onResend: (q: FamilyQuestion) => void 
           </Chip>
         </div>
       </div>
-      {q.status !== "closed" && (
-        <div className="flex shrink-0 gap-1">
-          <Button size="icon-sm"
-            variant="ghost"
-            aria-label={t`Gửi link trả lời`}
-            title={t`Gửi link trả lời`}
-            onClick={() => onResend(q)}
-          >
-            <IconSend className="h-5 w-5" />
-          </Button>
-          {(canModerate || q.asked_by === userId) && (
-            <Button size="icon-sm"
-              variant="ghost"
-              aria-label={t`Đóng câu hỏi`}
-              title={t`Đóng câu hỏi`}
-              onClick={() => closeQ.mutate(q.id)}
-            >
-              <IconX className="h-5 w-5" />
-            </Button>
-          )}
-        </div>
-      )}
+      {q.status !== "closed" && <RowMenu label={t`Thao tác với câu hỏi ${q.question}`} actions={[
+        { label: t`Gửi link trả lời`, icon: <IconSend />, onSelect: () => onResend(q) },
+        ...((canModerate || q.asked_by === userId) ? [{ label: t`Đóng câu hỏi`, icon: <IconX />, onSelect: () => closeQ.mutate(q.id) }] : []),
+      ]} />}
     </li>
   );
 

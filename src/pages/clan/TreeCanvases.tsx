@@ -8,7 +8,6 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { Fab } from "@/components/Fab";
 import {
-  IconArrowRight,
   IconCopy,
   IconPencil,
   IconTrash,
@@ -29,6 +28,7 @@ import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { FormActions } from "@/components/ui/form-actions";
 import { Select } from "@/components/ui/select";
+import { RowMenu } from "@/components/ui/row-menu";
 import { canEditClan, useClanContext } from "@/hooks/useClanContext";
 import { formatRelative } from "@/lib/formatDate";
 import { getTreeData } from "@/lib/queries/tree";
@@ -263,11 +263,16 @@ export default function TreeCanvases() {
             return (
               <li
                 key={c.id}
-                className="flex flex-col rounded-[20px] border bg-card shadow-sm"
+                className="relative flex flex-col rounded-[20px] border bg-card shadow-sm"
               >
+                {canEdit && <div className="absolute right-2 top-2 z-10"><RowMenu label={t`Thao tác với ${c.name}`} actions={[
+                  { label: t`Đổi tên`, icon: <IconPencil />, disabled: busyId === c.id, onSelect: () => { setEditing(c); setEditName(c.name); } },
+                  { label: t`Nhân bản`, icon: <IconCopy />, disabled: busyId === c.id, onSelect: () => duplicate(c) },
+                  { label: t`Xoá`, icon: <IconTrash />, disabled: busyId === c.id, onSelect: () => remove(c) },
+                ]} /></div>}
                 <Link
                   to={`${base}/tree-canvases/${c.id}`}
-                  className="flex-1 space-y-1 rounded-t-[20px] p-4 hover:bg-soft"
+                  className="flex-1 space-y-1 rounded-t-[20px] p-4 pr-14 hover:bg-soft"
                 >
                   <h2 className="line-clamp-2 text-base font-semibold">
                     {c.name}
@@ -282,54 +287,6 @@ export default function TreeCanvases() {
                     </Trans>
                   </p>
                 </Link>
-                <div className="flex items-center justify-end gap-2 border-t p-2">
-                  <Button asChild size="icon-sm" variant="ghost">
-                    <Link
-                      to={`${base}/tree-canvases/${c.id}`}
-                      title={t`Mở`}
-                      aria-label={t`Mở ${c.name}`}
-                    >
-                      <IconArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  {canEdit && (
-                    <>
-                      <Button
-                        size="icon-sm"
-                        variant="ghost"
-                        title={t`Đổi tên`}
-                        aria-label={t`Đổi tên ${c.name}`}
-                        disabled={busyId === c.id}
-                        onClick={() => {
-                          setEditing(c);
-                          setEditName(c.name);
-                        }}
-                      >
-                        <IconPencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon-sm"
-                        variant="ghost"
-                        title={t`Nhân bản`}
-                        aria-label={t`Nhân bản ${c.name}`}
-                        disabled={busyId === c.id}
-                        onClick={() => duplicate(c)}
-                      >
-                        <IconCopy className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon-sm"
-                        variant="destructive-ghost"
-                        title={t`Xoá`}
-                        aria-label={t`Xoá ${c.name}`}
-                        disabled={busyId === c.id}
-                        onClick={() => remove(c)}
-                      >
-                        <IconTrash className="h-4 w-4" />
-                      </Button>
-                    </>
-                  )}
-                </div>
               </li>
             );
           })}
