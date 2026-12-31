@@ -2,7 +2,6 @@ import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect } from "react";
 import {
-  Link,
   Navigate,
   Route,
   Routes,
@@ -10,9 +9,8 @@ import {
   useParams,
 } from "react-router-dom";
 
-import { IconLogIn } from "@/components/icons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/EmptyState";
+import { IconLink } from "@/components/icons";
 
 import { track } from "@/lib/analytics";
 import { setClanThemeChoice } from "@/lib/themes/runtime";
@@ -92,22 +90,24 @@ export default function ClanSiteRoot() {
     );
   if (error || !data || !isSiteScope(data.scope)) {
     return (
-      <div className="mx-auto w-full max-w-md space-y-3 p-6">
-        <Alert variant="destructive">
-          <AlertDescription>
-            {error
+      <div className="mx-auto w-full max-w-md p-6">
+        <EmptyState
+          icon={<IconLink className="h-10 w-10" />}
+          title={token ? t`Liên kết không dùng được` : t`Dòng họ này chưa công khai`}
+          description={
+            error
               ? (error as Error).message
-              : t`Liên kết này không hợp lệ hoặc đã hết hạn.`}
-          </AlertDescription>
-        </Alert>
-        {!token && clanId && (
-          <Button asChild className="w-full">
-            <Link to={`/login?next=${encodeURIComponent(`/clans/${clanId}`)}`}>
-              <IconLogIn className="mr-1.5 h-4 w-4" />
-              {t`Đăng nhập để xem dòng họ này`}
-            </Link>
-          </Button>
-        )}
+              : token
+                ? t`Liên kết này không hợp lệ hoặc đã hết hạn.`
+                : t`Đăng nhập nếu bạn là người trong họ.`
+          }
+          primary={
+            !token && clanId
+              ? { label: t`Đăng nhập`, to: `/login?next=${encodeURIComponent(`/clans/${clanId}`)}` }
+              : null
+          }
+          secondary={token ? { label: t`Về trang chủ`, to: "/" } : null}
+        />
       </div>
     );
   }

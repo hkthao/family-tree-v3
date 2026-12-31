@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { AppLogo } from "@/components/AppLogo";
-import { IconBook, IconCalendar, IconChevronDown, IconHome, IconMoreHorizontal, IconPlus, IconTree } from "@/components/icons";
+import { IconAward, IconBook, IconCalendar, IconChevronDown, IconChevronRight, IconClock, IconGrave, IconHome, IconLogIn, IconMoreHorizontal, IconPencil, IconPlus, IconScroll, IconTree } from "@/components/icons";
+import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { ScrollTopButton } from "@/components/site/ScrollTopButton";
@@ -231,43 +232,6 @@ export function ClanSiteLayout({
             </div>
           </div>
 
-          {mobileOpen && (
-            <nav
-              aria-label={t`Menu dòng họ`}
-              className="flex w-full flex-col border-t py-2 lg:hidden"
-            >
-              {menu.flatMap((e) =>
-                e.kind === "group"
-                  ? [
-                      <div
-                        key={`g-head-${e.id}`}
-                        className="px-3 pb-0.5 pt-3 text-xs font-semibold uppercase tracking-wider text-accent"
-                      >
-                        {t`Di sản`}
-                      </div>,
-                      ...e.pages.map((p) => (
-                        <MobileLink
-                          key={p}
-                          to={sitePagePath(base, p)}
-                          active={isActive(p)}
-                          sub
-                        >
-                          {pageLabel(p)}
-                        </MobileLink>
-                      )),
-                    ]
-                  : [
-                      <MobileLink
-                        key={e.page}
-                        to={pageHref(e.page)}
-                        active={isActive(e.page)}
-                      >
-                        {pageLabel(e.page)}
-                      </MobileLink>,
-                    ],
-              )}
-            </nav>
-          )}
         </div>
       </header>
       {tet.active && <TetGoldLine />}
@@ -276,39 +240,11 @@ export function ClanSiteLayout({
 
       <main className="site-main flex-1 pb-20 lg:pb-0">{children}</main>
 
-      {!focus && <MobileSiteTabs menu={menu} active={isActive} base={base} onMore={() => setMobileOpen((v) => !v)} moreOpen={mobileOpen} />}
+      {!focus && <MobileSiteTabs menu={menu} active={isActive} base={base} name={name} onMore={() => setMobileOpen((v) => !v)} moreOpen={mobileOpen} />}
 
       <ScrollTopButton />
       <SiteFooter name={name} />
     </div>
-  );
-}
-
-function MobileLink({
-  to,
-  active,
-  sub,
-  children,
-}: {
-  to: string;
-  active: boolean;
-  sub?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <Link
-      to={to}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "flex min-h-12 items-center border-l-4 pr-3 text-base",
-        sub ? "pl-7 text-sm" : "pl-3",
-        active
-          ? "border-primary bg-primary/10 font-semibold"
-          : "border-transparent text-muted-foreground",
-      )}
-    >
-      {children}
-    </Link>
   );
 }
 
@@ -411,30 +347,57 @@ function SiteFooter({ name }: { name: string }) {
   );
 }
 
+const MORE_ICON: Partial<Record<SitePageKey, typeof IconBook>> = {
+  timeline: IconClock,
+  heritage: IconScroll,
+  graves: IconGrave,
+  honor: IconAward,
+  contribute: IconPencil,
+};
+
+/** Một hàng trong ngăn "Xem thêm": biểu tượng, tên trang, mũi tên. */
+function MoreRow({ to, icon: Icon, label, onClick }: { to: string; icon: typeof IconBook; label: string; onClick: () => void }) {
+  return (
+    <Link to={to} onClick={onClick} className="flex min-h-14 items-center gap-3 px-4 text-base font-medium hover:bg-soft">
+      <Icon className="h-5 w-5 shrink-0 text-muted-foreground" />
+      <span className="min-w-0 flex-1 break-words">{label}</span>
+      <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+    </Link>
+  );
+}
+
 function MobileSiteTabs({
   menu,
   active,
   base,
+  name,
   onMore,
   moreOpen,
 }: {
   menu: SiteMenuEntry[];
   active: (page: SitePageKey) => boolean;
   base: string;
+  name: string;
   onMore: () => void;
   moreOpen: boolean;
 }) {
   const primary = ["home", "board", "tree", "events"] as const;
   const entries = primary.filter((p) => menu.some((e) => e.kind === "page" ? e.page === p : e.pages.includes(p)));
-  const extras = menu.flatMap((e) => e.kind === "group" ? e.pages : [e.page]).filter((p) => !primary.includes(p as typeof primary[number]) && p !== "contribute");
+  const extras = menu.flatMap((e) => e.kind === "group" ? e.pages : [e.page]).filter((p) => !primary.includes(p as typeof primary[number]));
   return (
     <>
-      {moreOpen && extras.length > 0 && (
-        <nav aria-label={t`Xem thêm`} className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 rounded-2xl border bg-card p-2 shadow-xl lg:hidden">
-          {extras.map((p) => <Link key={p} to={sitePagePath(base, p)} onClick={onMore} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-soft">{pageLabel(p)}</Link>)}
-          {menu.some((e) => e.kind === "page" && e.page === "contribute") && <Link to={sitePagePath(base, "contribute")} onClick={onMore} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-soft">{pageLabel("contribute")}</Link>}
+      <SidePanel open={moreOpen} title={t`Xem thêm`} subtitle={name} onClose={onMore} guard={false}>
+        <nav aria-label={t`Xem thêm`} className="space-y-3">
+          {extras.length > 0 && (
+            <div className="divide-y overflow-hidden rounded-2xl border bg-card">
+              {extras.map((p) => <MoreRow key={p} to={sitePagePath(base, p)} icon={MORE_ICON[p] ?? IconBook} label={pageLabel(p)} onClick={onMore} />)}
+            </div>
+          )}
+          <div className="overflow-hidden rounded-2xl border bg-card">
+            <MoreRow to="/login" icon={IconLogIn} label={t`Đăng nhập`} onClick={onMore} />
+          </div>
         </nav>
-      )}
+      </SidePanel>
       <nav aria-label={t`Điều hướng trang dòng họ`} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgba(0,0,0,.06)] backdrop-blur lg:hidden">
         {entries.map((p) => {
           const Icon = p === "home" ? IconHome : p === "tree" ? IconTree : p === "events" ? IconCalendar : IconBook;

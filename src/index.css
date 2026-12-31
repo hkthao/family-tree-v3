@@ -863,6 +863,8 @@ div[data-color-mode] .w-md-editor {
 /* ── Dòng thời gian đường uốn (trang chia sẻ) — components/timeline/WindingTimeline.tsx ─────────
    Mobile-first: mặc định một cột, đường dọc bên trái; từ 820px mới xen kẽ trái–phải quanh trục giữa. */
 .wt { position: relative; --axis: 56px; --dot: 44px; }
+/* Khung ảnh trượt vào từ bên cạnh: cắt phần thò ra để điện thoại không cuộn ngang. */
+.site-timeline .wt { overflow-x: clip; }
 .wt-list { list-style: none; margin: 0; padding: 0; position: relative; }
 .wt-row { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); grid-template-areas: "axis body" "axis media"; row-gap: .9rem; column-gap: .5rem; align-items: start; padding-block: 1.25rem; }
 .wt-axis { grid-area: axis; position: relative; align-self: stretch; }

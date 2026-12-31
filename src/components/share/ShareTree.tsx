@@ -998,6 +998,7 @@ export function ShareTree({
           <div className="min-w-0 flex-1">
             <FilterableSelect
               id="share-focal"
+              required
               icon={<IconUser />}
               value={focal ?? ""}
               onChange={(v) => v && setFocal(v)}
