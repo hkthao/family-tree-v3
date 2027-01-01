@@ -35,7 +35,8 @@
 .dark body { --primary: 7 100% 77%; }
 
 /* ── Đầu trang ──────────────────────────────────────────────────── */
-body > header { position: relative; background: hsl(var(--bg)); backdrop-filter: none; border-bottom: 1px solid hsl(var(--border)); }
+body > header, .landing-page > header { position: sticky; top: 0; z-index: 50; background: hsl(var(--bg)); backdrop-filter: none; border-bottom: 1px solid hsl(var(--border)); }
+main section[id] { scroll-margin-top: 76px; } /* neo không chui dưới đầu trang dính */
 body > header .wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: clamp(14px, 4vw, 40px); }
 body > header .nav { height: 76px; gap: 16px; }
 body > header .brand { font-size: 21px; gap: 12px; min-height: 44px; }
@@ -156,3 +157,49 @@ body > header .nav-cta, body.past-hero > header .nav-cta { display: inline-flex;
 .article .tabs a { color: hsl(var(--fg)); text-decoration: none; }
 .article h2 { font-size: 22px; }
 .to-top { background: hsl(var(--landing-action)); color: #F7F4EF; box-shadow: none; }
+
+/* ── Phần ảnh tràn mép (đầu trang, "ông bà"): ảnh mờ dần vào nền, chữ đè lên ── */
+.landing-page main .bleed { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; max-width: none; min-height: clamp(520px, 44vw, 660px); padding-block: 48px; padding-inline: max(clamp(14px, 4vw, 40px), calc((100% - 1160px) / 2 + 40px)); gap: 0; }
+.bleed > .hero-copy, .bleed > .story-copy { position: relative; z-index: 1; flex: 0 1 560px; }
+.bleed-media { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 64%; }
+.landing-page main .bleed-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0; }
+.bleed-media::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, hsl(var(--bg)) 0, hsl(var(--bg)) 4px, hsl(var(--bg) / .85) 14%, hsl(var(--bg) / .35) 30%, hsl(var(--bg) / 0) 46%); }
+
+/* ── Chữ cạnh ảnh: ý có tiêu đề và giải thích ───────────────────── */
+.landing-points.rich { gap: 16px; }
+.landing-points.rich li { font-size: 16px; }
+.landing-points.rich b { display: block; font-size: 18px; color: hsl(var(--fg)); }
+.overview-photo { flex: 1.15 1 440px; }
+.overview-copy { flex: 1 1 380px; }
+.overview-copy .landing-actions, .story-copy .landing-actions { max-width: 260px; }
+.landing-overview.flip { flex-direction: row-reverse; }
+
+@media (max-width: 979px) {
+  .landing-page main .bleed { flex-direction: column; align-items: stretch; min-height: 0; padding-top: 0; }
+  .bleed > .bleed-media { position: relative; z-index: 0; order: -1; width: auto; margin-inline: calc(-1 * clamp(14px, 4vw, 40px)); }
+  .landing-page main .bleed-media img { height: auto; aspect-ratio: 4 / 3; max-height: 60vh; }
+  .bleed-media::after { inset: 0; background: linear-gradient(0deg, hsl(var(--bg)) 0, hsl(var(--bg) / .75) 14%, hsl(var(--bg) / 0) 42%); }
+  .bleed > .hero-copy, .bleed > .story-copy { flex: none; margin-top: -56px; }
+}
+
+/* Bản lật: ảnh chụp màn hình tràn mép trái, chữ bên phải */
+.landing-page main .bleed.flip { justify-content: flex-end; }
+.bleed > .overview-copy { position: relative; z-index: 1; flex: 0 1 500px; gap: 20px; }
+.bleed.flip > .bleed-media { inset: 0 auto 0 0; width: 60%; }
+.bleed-media a { display: block; height: 100%; }
+.bleed-media::after { pointer-events: none; }
+.landing-page main .bleed.flip .bleed-media img { object-position: left top; }
+.bleed.flip > .bleed-media::after { inset: 0 -2px 0 0; background: linear-gradient(270deg, hsl(var(--bg)) 0, hsl(var(--bg)) 4px, hsl(var(--bg) / .8) 12%, hsl(var(--bg) / .3) 24%, hsl(var(--bg) / 0) 38%); }
+@media (max-width: 979px) {
+  .landing-page main .bleed.flip > .bleed-media { position: relative; width: auto; }
+  .landing-page main .bleed.flip .bleed-media img { aspect-ratio: 916 / 700; max-height: none; }
+  .bleed.flip > .bleed-media::after { inset: 0; background: linear-gradient(0deg, hsl(var(--bg)) 0, hsl(var(--bg) / .6) 8%, hsl(var(--bg) / 0) 22%); }
+  .bleed > .overview-copy { flex: none; margin-top: -16px; }
+}
+
+/* Cây gia phả: ảnh chụp màn hình nguyên tỉ lệ trên điện thoại */
+@media (max-width: 979px) {
+  .landing-page main .bleed.tree .bleed-media img { aspect-ratio: 4 / 3; object-position: center; }
+  .bleed.tree > .overview-copy { margin-top: -16px; }
+}
+@media (min-width: 980px) { .landing-page main .bleed.tree .bleed-media img { object-position: 15% 40%; } }
