@@ -242,6 +242,7 @@ main.container.app-frame:has(> .clan-overview) {
   .overview-col + .overview-col:not(:first-child) { border-inline-start: 0.5px solid var(--ke); }
   .overview-col > [data-home-card]::before { right: 14px !important; }
   .overview-col > :nth-child(1 of :not(:empty))::before { content: none !important; }
+  .overview-col + .overview-col.overview-col-full:not(:first-child) { flex-basis: 100%; border-inline-start: 0; border-top: 0.5px solid var(--ke); }
   /* Nửa thẻ thì bản đồ nhỏ lại, chừa chỗ cho chữ và số liệu. */
   .overview-col [data-home-card="map"] [data-map-summary] { --map-w: 11rem; }
 }

@@ -746,6 +746,9 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               </div>
               <div className="overview-col overview-col-mine">
                 {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
+              </div>
+              {/* Máy tính: trải hết bề ngang, dưới hai cột. */}
+              <div className="overview-col overview-col-full">
                 {effectiveRole(clan) !== null && show("activity") && (
                   <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
                 )}
