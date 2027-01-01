@@ -160,7 +160,8 @@
 }
 .folder-person {
   display: flex;
-  align-items: center;
+  /* Nút ⋮ nằm ngang hàng với tên, không lơ lửng giữa hai dòng. */
+  align-items: flex-start;
   gap: 7px;
   min-width: 0;
   min-height: 40px;
@@ -169,7 +170,8 @@
 .folder-person-content {
   display: flex;
   flex: 1;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 3px;
   gap: 7px;
   min-width: 0;
   min-height: 40px;
@@ -227,7 +229,8 @@
 .folder-clan-seal { display: inline-block; margin-inline-start: 6px; padding-inline: 6px; }
 
 .folder-marriage { min-width: 225px; gap: 3px; padding-inline-end: 2px; }
-.folder-marriage-symbol { flex: none; color: hsl(var(--muted-foreground)); }
+/* Ký hiệu hôn phối ngang tâm ảnh. */
+.folder-marriage-symbol { flex: none; margin-top: 9px; color: hsl(var(--muted-foreground)); }
 .folder-marriage > .folder-marriage-symbol { width: var(--folder-marriage); text-align: center; }
 
 .folder-focus,
@@ -256,8 +259,10 @@
 .folder-default { min-height: 100%; }
 .folder-no-results > div { gap: 4px; padding-block: 12px; }
 
-.folder-person-menu { flex: none; }
-.folder-person-menu > button { border-radius: 50%; }
+.folder-person-menu { flex: none; margin-top: -2px; }
+.folder-person-menu > button { height: 32px; border-radius: 50%; }
+/* Vùng chạm vẫn đủ 40px. */
+.folder-person-menu > button::after { content: ""; position: absolute; inset: -4px 0; }
 .folder-person-menu > button svg { width: 22px; height: 22px; }
 .folder-menu {
   position: fixed;

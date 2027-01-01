@@ -59,7 +59,7 @@ export function FolderPersonRow({
   actions?: FolderActions;
   onFocus?: () => void;
 }) {
-  const size = spouse ? 28 : 34;
+  const size = 34;
   let useIllustration = false;
   try {
     useIllustration = !!localStorage.getItem(AVATAR_STYLE_KEY);
@@ -94,7 +94,7 @@ export function FolderPersonRow({
           )}
         </span>
         <span className="folder-meta">
-          {!spouse && color && (
+          {person && color && (
             <span className="folder-seal" title={t`Đời ${generation ?? "?"}`} aria-label={t`Đời ${generation ?? "?"}`}>
               {generation}
             </span>
