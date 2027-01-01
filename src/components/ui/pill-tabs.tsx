@@ -23,6 +23,12 @@ export function PillTabBody({ icon, label, count, active, iconOnlyClassName }: {
   active: boolean;
   iconOnlyClassName?: string;
 }) {
+  // Mục chỉ còn icon thì số đếm bám góc icon; ở góc cả ô nó trôi ra xa, không biết của tab nào.
+  const byIcon = active || !icon || !iconOnlyClassName
+    ? undefined
+    : iconOnlyClassName === "sr-only"
+      ? "right-auto left-[calc(50%+4px)] top-0.5"
+      : "max-lg:right-auto max-lg:left-[calc(50%+4px)] max-lg:top-0.5";
   return (
     <>
       {icon && (
@@ -33,12 +39,13 @@ export function PillTabBody({ icon, label, count, active, iconOnlyClassName }: {
       <span className={cn("min-w-0 truncate", !active && iconOnlyClassName)}>{label}</span>
       {count !== undefined && (
         <>
-          {/* Số đếm nằm ở góc trên phải của mục, khỏi đè chữ. */}
+          {/* Tab đang chọn: số đếm ở góc trên phải của viên thuốc, khỏi đè chữ. */}
           <span
             aria-hidden="true"
             className={cn(
               "pointer-events-none absolute -top-1 right-0 min-w-[18px] rounded-full px-1 text-center text-[11px] font-semibold leading-[18px] tabular-nums",
               active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+              byIcon,
             )}
           >
             {formatBadge(count)}
