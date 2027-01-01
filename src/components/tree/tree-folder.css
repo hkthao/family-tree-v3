@@ -143,7 +143,8 @@
 }
 .folder-icon-button svg { width: 16px; height: 16px; }
 /* Mũi tên cách đều mép thẻ và ảnh (bù lại khoảng hở 2px của hàng); vùng chạm nới sang trái cho dễ bấm. */
-.folder-branch-toggle { position: relative; width: var(--folder-arrow); margin-top: 2px; margin-inline-end: -2px; }
+/* Khoảng từ mũi tên tới ảnh: 4px trên điện thoại, 9px trên máy tính. */
+.folder-branch-toggle { position: relative; width: var(--folder-arrow); margin-top: 2px; margin-inline-end: -6px; }
 .folder-branch-toggle::before { content: ""; position: absolute; inset: 0; inset-inline-start: -10px; }
 /* Thẻ không có nút mở: chừa lề trái để ảnh không dính mép. */
 .folder-row:not(:has(> .folder-branch-toggle, > .folder-arrow-space)) { padding-inline-start: 8px; }
@@ -319,6 +320,7 @@
     height: max(440px, calc(100dvh - 146px));
     margin-top: 0;
   }
+  .folder-branch-toggle { margin-inline-end: -10px; }
   .folder-search input { font-size: 15px; }
   .folder-toolbar-actions { display: flex; }
   .folder-toolbar-actions button { min-height: 38px; }
