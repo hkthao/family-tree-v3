@@ -18,25 +18,25 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #FBF6EC;
-      --card: #FFFDF8;
-      --ink: #2A1A12;
-      --mut: #66564A;
-      --line: #E3D5BD;
-      --pri: #7A2A2A;
-      --priText: #7A2A2A;
-      --gold: #8A5E0B;
+      --bg: #E4E1DA;
+      --card: #F1EFEA;
+      --ink: #292019;
+      --mut: #564C45;
+      --line: #C7C2B8;
+      --pri: #792A2A;
+      --priText: #792A2A;
+      --gold: #8A5B20;
     }
     :root.dark {
       color-scheme: dark;
-      --bg: #17110E;
-      --card: #241A16;
-      --ink: #F4E9DA;
-      --mut: #BBA999;
-      --line: #3A2B24;
-      --pri: #B8393B;
+      --bg: #0F0D0C;
+      --card: #211C1A;
+      --ink: #F5F1EA;
+      --mut: #BEB4A8;
+      --line: #4A413D;
+      --pri: #B03A3A;
       --priText: #FF9A8C;
-      --gold: #E8C468;
+      --gold: #D4A045;
     }
     body {
       margin: 0;
@@ -106,16 +106,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 52px;
+      min-height: 50px;
       padding: 0 22px;
-      border: 1px solid var(--mut);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
       color: var(--ink);
-      background: transparent;
+      background: var(--card);
       font: 600 16px system-ui, sans-serif;
       text-decoration: none;
     }
-    .actions .primary { background: var(--pri); color: #FBF6EC; border-color: var(--pri); }
+    .actions .primary { background: var(--pri); color: #F7F4EF; border-color: var(--pri); }
     .quick-links {
       display: flex;
       flex-wrap: wrap;

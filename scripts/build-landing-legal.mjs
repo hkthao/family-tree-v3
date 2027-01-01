@@ -62,6 +62,12 @@ function shell({ path, title, description, intro, body }) {
   const themeScript = index.match(/<script>\s*\(function \(\) \{\s*try \{\s*var v = localStorage[\s\S]*?<\/script>/)[0];
   const sprite = index.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0];
   const umami = index.match(/<script defer src="https:\/\/analytics[\s\S]*?<\/script>/)[0];
+  // Chân trang và thanh tab của trang chủ, bỏ các nút sang app (trang pháp lý không trỏ sang giapha.thaohk.com).
+  const footer = index
+    .match(/<footer[\s\S]*?<\/footer>/)[0]
+    .replace(/\s*<a [^>]*data-cta="[^"]*"[^>]*>[^<]*<\/a>/g, "")
+    .replace(/<span>Ảnh gia đình[^<]*<\/span>/, "<span>Hình hoa: Pngtree</span>");
+  const tabbar = index.match(/<nav class="tabbar"[\s\S]*?<\/nav>/)[0].replace(' class="on" aria-current="page"', ' aria-label="Trang chủ"');
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const url = `${SITE}${path}`;
   const ld = {
@@ -109,6 +115,7 @@ function shell({ path, title, description, intro, body }) {
 .article ul { padding-left: 1.4rem; margin-bottom: 1rem; }
 .article a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
 </style>
+    <link rel="stylesheet" href="/assets/theme.css">
     <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
     </script>
@@ -135,11 +142,8 @@ ${JSON.stringify(ld, null, 2)}
 ${body}
 </article>
     </main>
-    <footer>
-      <div class="wrap">
-        <div class="foot-bottom">© Dòng Họ Việt · <a href="/">Giới thiệu</a> · <a href="/huong-dan.html">Kiến thức gia phả</a> · <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="/chinh-sach-rieng-tu.html">Chính sách riêng tư</a> · <a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a></div>
-      </div>
-    </footer>
+    ${footer}
+    ${tabbar}
   </body>
 </html>
 `;

@@ -6,6 +6,7 @@ import sprite from "../generated/sprite.html?raw";
 import umami from "../generated/umami.html?raw";
 import footer from "../generated/footer.html?raw";
 import header from "../generated/header.html?raw";
+import tabbar from "../generated/tabbar.html?raw";
 
 interface Props {
   title: string;
@@ -54,6 +55,7 @@ const og = image ? `${SITE}${image}` : `${SITE}/assets/og-banner.png`;
     <Fragment set:html={header} />
     <main><slot /></main>
     <Fragment set:html={footer} />
+    <Fragment set:html={tabbar} />
     <script is:inline>
       (function () {
         var root = document.documentElement, toggle = document.getElementById("themeToggle");

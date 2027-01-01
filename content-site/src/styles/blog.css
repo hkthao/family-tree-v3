@@ -1,11 +1,8 @@
-:root { --r-control: 8px; --r-card: 12px; --pagefind-ui-border-radius: var(--r-control); }
+:root { --r-control: 999px; --r-card: 18px; --pagefind-ui-border-radius: 12px; }
 
 body {
-  --blog-action: hsl(var(--primary));
+  --blog-action: hsl(var(--landing-action));
   --blog-gold: color-mix(in srgb, hsl(var(--accent)) 75%, hsl(var(--fg)));
-}
-.dark body {
-  --blog-action: color-mix(in srgb, hsl(var(--primary)) 70%, hsl(var(--bg)));
 }
 .btn, .icon-btn { border-radius: var(--r-control); }
 .btn { max-width: 100%; min-height: 44px; white-space: normal; text-align: center; }
@@ -238,12 +235,12 @@ a.channel-tile:hover { border-color: hsl(var(--primary)); }
 .widget-title::before, .widget-title::after { content: ""; flex: 1; height: 1px; background: hsl(var(--border)); }
 .widget .big { display: block; margin-bottom: 1rem; }
 .widget .big:last-child { margin-bottom: 0; }
-.widget .big .cover { aspect-ratio: 16 / 9; border-radius: var(--r-control); }
+.widget .big .cover { aspect-ratio: 16 / 9; border-radius: 12px; }
 .widget .big b { display: block; margin-top: .55rem; font-family: "Noto Serif", Georgia, serif; font-size: 16px; line-height: 1.45; }
 .widget .big:hover b, .thumbrow:hover b { color: hsl(var(--primary)); }
 .thumbrow { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
 .thumbrow:last-child { margin-bottom: 0; }
-.thumbrow .cover { flex: none; width: 76px; aspect-ratio: 4 / 3; border-radius: var(--r-control); }
+.thumbrow .cover { flex: none; width: 76px; aspect-ratio: 4 / 3; border-radius: 10px; }
 .thumbrow .cover .ph { font-size: .62rem; padding: .3rem; }
 .thumbrow b { font-family: "Noto Serif", Georgia, serif; font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .widget .tag-cloud { gap: .45rem; }
