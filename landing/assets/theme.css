@@ -203,3 +203,67 @@ body > header .nav-cta, body.past-hero > header .nav-cta { display: inline-flex;
   .bleed.tree > .overview-copy { margin-top: -16px; }
 }
 @media (min-width: 980px) { .landing-page main .bleed.tree .bleed-media img { object-position: 15% 40%; } }
+
+/* Chỉ đầu trang tràn hết màn hình; các phần ảnh khác nằm gọn trong khung nội dung */
+@media (min-width: 980px) {
+  .landing-page main .bleed:not(.landing-hero) { width: min(1160px, 100% - 80px); margin: clamp(48px, 6vw, 80px) auto; padding: 0; min-height: 540px; }
+  .bleed:not(.landing-hero) > .bleed-media { border-radius: 18px; overflow: hidden; }
+}
+
+/* Mờ bằng mặt nạ trên chính tấm ảnh: tan vào nền thật, không phủ lớp màu */
+.bleed > .bleed-media::after { display: none; }
+.landing-page main .bleed-media img { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.07) 6%, rgba(0,0,0,0.24) 12%, rgba(0,0,0,0.52) 19%, rgba(0,0,0,0.8) 26%, rgba(0,0,0,0.95) 33%, rgba(0,0,0,1) 40%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.07) 6%, rgba(0,0,0,0.24) 12%, rgba(0,0,0,0.52) 19%, rgba(0,0,0,0.8) 26%, rgba(0,0,0,0.95) 33%, rgba(0,0,0,1) 40%); }
+.landing-page main .bleed.landing-hero .bleed-media img { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.2) 16%, rgba(0,0,0,0.45) 25%, rgba(0,0,0,0.72) 34%, rgba(0,0,0,0.92) 43%, rgba(0,0,0,1) 52%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.2) 16%, rgba(0,0,0,0.45) 25%, rgba(0,0,0,0.72) 34%, rgba(0,0,0,0.92) 43%, rgba(0,0,0,1) 52%); }
+.landing-page main .bleed.tree .bleed-media img { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 4%, rgba(0,0,0,0.33) 8%, rgba(0,0,0,0.62) 12%, rgba(0,0,0,0.86) 17%, rgba(0,0,0,1) 23%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 4%, rgba(0,0,0,0.33) 8%, rgba(0,0,0,0.62) 12%, rgba(0,0,0,0.86) 17%, rgba(0,0,0,1) 23%); }
+.landing-page main .bleed.flip .bleed-media img { -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 4%, rgba(0,0,0,0.33) 8%, rgba(0,0,0,0.62) 12%, rgba(0,0,0,0.86) 17%, rgba(0,0,0,1) 23%); mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 4%, rgba(0,0,0,0.33) 8%, rgba(0,0,0,0.62) 12%, rgba(0,0,0,0.86) 17%, rgba(0,0,0,1) 23%); }
+@media (min-width: 980px) {
+  .bleed:not(.landing-hero) > .story-copy, .bleed:not(.landing-hero) > .overview-copy { flex-basis: 460px; }
+}
+@media (max-width: 979px) {
+  .landing-page main .bleed.bleed .bleed-media img { -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.6) 12%, rgba(0,0,0,0.9) 19%, rgba(0,0,0,1) 26%); mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.6) 12%, rgba(0,0,0,0.9) 19%, rgba(0,0,0,1) 26%); }
+}
+
+/* Máy tính: khung ảnh cao đúng bằng khối chữ */
+@media (min-width: 980px) {
+  .landing-page main .bleed:not(.landing-hero) { min-height: 0; }
+}
+.bleed.tree > .bleed-media, .bleed.flip > .bleed-media { overflow: hidden; background: #231e1d; }
+.landing-page main .bleed.tree .bleed-media img, .landing-page main .bleed.flip .bleed-media img { -webkit-mask-image: none; mask-image: none; }
+/* ảnh số liệu không được cắt: hiện trọn trong khung cùng màu, bỏ viền vẽ sẵn */
+.landing-page main .bleed.flip .bleed-media img { object-fit: contain; object-position: center; clip-path: inset(1.2% round 10px); }
+@media (min-width: 980px) {
+  .dark .bleed.tree > .bleed-media { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.1) 4%, rgba(0,0,0,.33) 8%, rgba(0,0,0,.62) 12%, rgba(0,0,0,.86) 17%, rgba(0,0,0,1) 23%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.1) 4%, rgba(0,0,0,.33) 8%, rgba(0,0,0,.62) 12%, rgba(0,0,0,.86) 17%, rgba(0,0,0,1) 23%); }
+  .dark .bleed.flip > .bleed-media { -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.1) 4%, rgba(0,0,0,.33) 8%, rgba(0,0,0,.62) 12%, rgba(0,0,0,.86) 17%, rgba(0,0,0,1) 23%); mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.1) 4%, rgba(0,0,0,.33) 8%, rgba(0,0,0,.62) 12%, rgba(0,0,0,.86) 17%, rgba(0,0,0,1) 23%); }
+}
+/* Thẳng hàng với khung nội dung của các mục khác (1080px), ảnh không đè lên chữ */
+@media (min-width: 980px) {
+  .landing-page main .bleed:not(.landing-hero) { width: min(1080px, 100% - 80px); }
+  .bleed:not(.landing-hero) > .story-copy, .bleed:not(.landing-hero) > .overview-copy { flex: 0 0 420px; }
+  .landing-page main .bleed:not(.landing-hero) > .bleed-media { width: calc(100% - 468px); }
+}
+/* Điện thoại: chữ không đè lên ảnh chụp màn hình */
+@media (max-width: 979px) {
+  .landing-page main .bleed.bleed.flip > .overview-copy, .landing-page main .bleed.bleed.tree > .overview-copy { margin-top: 8px; }
+}
+/* Điện thoại: trừ đầu trang, ảnh nằm trong lề chung, chữ đặt bên dưới, không đè nhau */
+@media (max-width: 979px) {
+  .landing-page main .bleed.bleed:not(.landing-hero) > .bleed-media { margin-inline: 0; border-radius: 14px; overflow: hidden; }
+  .landing-page main .bleed.bleed:not(.landing-hero) .bleed-media img { -webkit-mask-image: none; mask-image: none; }
+  .landing-page main .bleed.bleed:not(.landing-hero) > .story-copy, .landing-page main .bleed.bleed:not(.landing-hero) > .overview-copy { margin-top: 20px; }
+}
+
+/* Nền các mục trang chủ xen kẽ: thường, đậm, thường, đậm… (dải lịch sử giữ màu riêng) */
+.landing-page main :is(#tinh-nang, #an-toan, #cau-hoi) { background: hsl(var(--bg2)); box-shadow: 0 0 0 100vmax hsl(var(--bg2)); clip-path: inset(0 -100vmax); }
+.landing-page main .bleed.bleed:not(.landing-hero) { margin-block: 0; padding-block: var(--sec-y); --sec-y: clamp(56px, 7vw, 96px); }
+@media (min-width: 980px) { .landing-page main .bleed.bleed:not(.landing-hero) > .bleed-media { top: var(--sec-y); bottom: var(--sec-y); } }
+@media (max-width: 979px) { .landing-page main .bleed.bleed:not(.landing-hero) { --sec-y: 40px; } }
+
+/* Lịch Họ Việt nằm chung mục với gia phả các triều đại */
+.landing-page main .history-band > .calendar-section { padding-top: 0; padding-bottom: clamp(48px, 6vw, 80px); }
+.history-band .calendar-promo, .history-band .calendar-promo :is(h2, h3) { color: hsl(var(--fg)); }
+
+/* Chữ đoạn văn trang chủ canh đều hai lề (mục cuối vẫn canh giữa) */
+.landing-page main p:not(.landing-final p, .photo-credit),
+.landing-page main :is(.step-description, .landing-card p, .landing-points li > span:last-child, details > div) { text-align: justify; }
+.landing-page main .landing-points.rich b { text-align: left; } /* tiêu đề của ý không kéo giãn */
+.landing-page main .step-description { display: block; align-self: stretch; }

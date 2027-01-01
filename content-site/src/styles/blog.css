@@ -102,6 +102,7 @@ a.chip:hover { background: hsl(var(--primary)); color: hsl(var(--primary-fg)); }
 }
 
 .post-body { max-width: 720px; font-size: 19px; line-height: 1.85; min-width: 0; overflow-wrap: anywhere; }
+.post-body > p, .post-body > ul > li, .post-body > ol > li, .post-body blockquote p { text-align: justify; }
 .post-body > p, .post-body > ul, .post-body > ol, .post-body > table, .post-body > figure { margin-bottom: 1.2rem; }
 .post-body > p:first-of-type { font-size: 21px; line-height: 1.8; }
 .post-body h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.35; margin: 42px 0 16px; scroll-margin-top: 90px; }
