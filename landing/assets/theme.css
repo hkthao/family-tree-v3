@@ -267,3 +267,19 @@ body > header .nav-cta, body.past-hero > header .nav-cta { display: inline-flex;
 .landing-page main :is(.step-description, .landing-card p, .landing-points li > span:last-child, details > div) { text-align: justify; }
 .landing-page main .landing-points.rich b { text-align: left; } /* tiêu đề của ý không kéo giãn */
 .landing-page main .step-description { display: block; align-self: stretch; }
+
+/* Đầu trang Lịch: cùng kiểu trang chủ, màn hình lịch là hình nhỏ đặt ở góc ảnh */
+.landing-page main .lich-hero .bleed-media img { object-position: 55% 30%; }
+.landing-page main .lich-hero .hero-phone { position: absolute; z-index: 1; right: 24px; bottom: 24px; width: 180px; max-width: none; flex: none; margin: 0; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+@media (max-width: 979px) {
+  .landing-page main .lich-hero .hero-phone { position: static; align-self: stretch; box-sizing: border-box; width: auto; margin-top: 8px; }
+  .landing-page main .lich-hero .hero-phone img { display: block; width: 100%; height: auto; }
+}
+/* mặt bàn trong ảnh tối màu: mờ sớm hơn để tiêu đề đọc rõ trên điện thoại */
+@media (max-width: 979px) {
+  .landing-page main .bleed.landing-hero.lich-hero .bleed-media img { -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,.18) 22%, rgba(0,0,0,.6) 32%, rgba(0,0,0,1) 46%); mask-image: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,.18) 22%, rgba(0,0,0,.6) 32%, rgba(0,0,0,1) 46%); }
+  .landing-page main .lich-hero > .hero-copy { margin-top: -40px; }
+}
+/* Trang Lịch: nền các mục xen kẽ — Tính năng đậm, Nối gia phả nhạt, Máy tính đậm, Hỏi đáp nhạt, mục cuối đậm */
+.landing-page main:has(.lich-hero) :is(#noi, #cau-hoi) { background: transparent; box-shadow: none; clip-path: none; border-block: 0; }
+.landing-page main:has(.lich-hero) > .landing-stack { background: hsl(var(--bg2)); box-shadow: 0 0 0 100vmax hsl(var(--bg2)); clip-path: inset(0 -100vmax); padding-block: clamp(56px, 7vw, 96px); margin-block: 0; }
