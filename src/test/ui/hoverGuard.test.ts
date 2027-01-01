@@ -7,18 +7,22 @@ import { guardHover } from "../../../postcss.config.js";
 
 const run = (css: string) => postcss([guardHover]).process(css, { from: undefined }).css.replace(/\s+/g, " ");
 
-describe("hover chỉ dành cho máy có chuột", () => {
+describe("hover chỉ tắt trên điện thoại", () => {
   it("bọc quy tắc :hover, giữ lại phần không phải hover", () => {
     expect(run(".a:hover, .a:focus-visible { color: red }")).toMatch(
-      /^\.a:focus-visible \{ color: red \} ?@media \(hover: hover\) \{ ?\.a:hover \{ color: red \}/,
+      /^\.a:focus-visible \{ color: red \} ?@media \(hover: hover\), \(any-hover: hover\), \(min-width: 1024px\) \{ ?\.a:hover \{ color: red \}/,
     );
   });
   it("bọc cả khi có thêm :not(:hover) ở phần khác", () => {
     expect(run(".a:hover:not(.b:hover) { color: red }")).toMatch(/^@media \(hover: hover\)/);
   });
+  it("đổi chốt viết tay sang cùng điều kiện", () => {
+    for (const q of ["(hover: hover)", "(hover: hover) and (pointer: fine)"]) {
+      expect(run(`@media ${q} { .a:hover { color: red } }`)).toMatch(/^@media \(hover: hover\), \(any-hover: hover\), \(min-width: 1024px\) \{/);
+    }
+  });
   it("không đụng quy tắc đã bọc, :not(:hover), hay tên lớp có chữ hover", () => {
     for (const css of [
-      "@media (hover: hover) and (pointer: fine) { .a:hover { color: red } }",
       ".a:not(:hover) { color: red }",
       '.list > [class*="hover:bg-"] { color: red }',
       ".lg\\:hover { color: red }",

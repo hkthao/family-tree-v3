@@ -4,7 +4,6 @@ import animate from "tailwindcss-animate";
 export default {
   darkMode: ["class"],
   // Lớp `hover:` chỉ áp khi có chuột: trên điện thoại màu rê chuột bị "dính" lại sau khi chạm.
-  future: { hoverOnlyWhenSupported: true },
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     container: {
