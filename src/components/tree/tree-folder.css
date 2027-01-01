@@ -254,9 +254,6 @@
 .folder-unlinked-toggle { width: 100%; padding-inline: 2px; border-radius: 8px; text-align: start; font-weight: 600; }
 .folder-unlinked-body { display: grid; gap: 6px; padding: 0 12px 4px; }
 .folder-default { min-height: 100%; }
-.folder-default:has(.folder-empty) { display: grid; grid-template-rows: 1fr auto; }
-.folder-empty { display: grid; min-height: 100%; place-items: center; }
-.folder-empty > div { max-width: 400px; }
 .folder-no-results > div { gap: 4px; padding-block: 12px; }
 
 .folder-person-menu { flex: none; }
@@ -331,7 +328,6 @@
   .folder-person-menu { display: none; }
 }
 
-.folder-empty > div,
 .folder-no-results > div { font-family: theme('fontFamily.sans'); }
 .folder-no-results h3 {
   font: 400 15px/1.4 theme('fontFamily.sans');

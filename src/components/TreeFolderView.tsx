@@ -211,6 +211,21 @@ export function TreeFolderView({
   const nameFont = readNameFontId();
   const serif = '"Noto Serif", Georgia, serif';
 
+  // Chưa có ai: chỉ hiện thẻ mời thêm người, không vẽ khung cây (hai khung lồng nhau).
+  if (roots.length === 0 && orphanCount === 0 && !focusId)
+    return (
+      <EmptyState
+        icon={<IconTree />}
+        title={t`Chưa có dữ liệu`}
+        description={canAdd ? t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân.` : undefined}
+        primary={canAdd ? {
+          to: `/clans/${clanId}/people/new`,
+          label: t`Thêm Thuỷ tổ`,
+          icon: <IconPlus />,
+        } : undefined}
+      />
+    );
+
   return (
     <GhostSpouseContext.Provider value={ghostsByPerson}>
       <ExpandCtx.Provider value={rootExpand}>
@@ -283,20 +298,6 @@ export function TreeFolderView({
                   )}
                   {/* Giữ các nhánh đang mở khi chuyển sang xem riêng. */}
                   <div className={focus || waiting ? "hidden" : "folder-default"}>
-                    {roots.length === 0 && orphanCount === 0 && (
-                      <div className="folder-empty">
-                        <EmptyState
-                          icon={<IconTree />}
-                          title={t`Chưa có dữ liệu`}
-                          description={canAdd ? t`Bắt đầu bằng cách thêm Thuỷ tổ và người thân.` : undefined}
-                          primary={canAdd ? {
-                            to: `/clans/${clanId}/people/new`,
-                            label: t`Thêm Thuỷ tổ`,
-                            icon: <IconPlus />,
-                          } : undefined}
-                        />
-                      </div>
-                    )}
                     <ul className="folder-list">
                       {roots.map((r) => (
                         <PersonNode
