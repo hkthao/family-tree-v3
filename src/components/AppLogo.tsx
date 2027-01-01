@@ -16,6 +16,8 @@ export function AppLogo({ className, size = 28 }: Props) {
       width={size}
       height={size}
       className={className}
+      // Tệp icon vuông tràn viền (iPhone/Android tự bo); trong app thì bo tại đây.
+      style={{ borderRadius: "12%" }}
       aria-hidden="true"
       draggable={false}
     />

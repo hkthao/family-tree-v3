@@ -11,43 +11,18 @@ function SealLogo({ size }: { size: number }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <rect width="1024" height="1024" rx="228" ry="228" fill="#7A2230" />
-      <rect
-        x="150"
-        y="150"
-        width="724"
-        height="724"
-        rx="48"
-        ry="48"
-        fill="none"
-        stroke="#F4EBDD"
-        strokeWidth="26"
-      />
-      <g stroke="#F4EBDD" strokeWidth="26" strokeLinecap="round" fill="none">
-        <path d="M512 360 L398 512" />
-        <path d="M512 360 L626 512" />
-        <path d="M398 512 L344 664" />
-        <path d="M398 512 L452 664" />
-        <path d="M626 512 L572 664" />
-        <path d="M626 512 L680 664" />
-      </g>
+      <rect width="1024" height="1024" rx="128" ry="128" fill="#792A2A"/>
+      <rect x="150" y="150" width="724" height="724" rx="48" fill="none" stroke="#F4EBDD" strokeWidth="30"/>
+      <path stroke="#F4EBDD" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" fill="none" d="M512 356 398 512M512 356l114 156M398 512l-54 156M398 512l54 156M626 512l-54 156M626 512l54 156"/>
       <g fill="#F4EBDD">
-        <circle cx="398" cy="512" r="40" />
-        <circle cx="626" cy="512" r="40" />
-        <circle cx="344" cy="664" r="30" />
-        <circle cx="452" cy="664" r="30" />
-        <circle cx="572" cy="664" r="30" />
-        <circle cx="680" cy="664" r="30" />
+        <circle cx="398" cy="512" r="42"/>
+        <circle cx="626" cy="512" r="42"/>
+        <circle cx="344" cy="668" r="33"/>
+        <circle cx="452" cy="668" r="33"/>
+        <circle cx="572" cy="668" r="33"/>
+        <circle cx="680" cy="668" r="33"/>
       </g>
-      <circle cx="512" cy="360" r="56" fill="#C19A5B" />
-      <circle
-        cx="512"
-        cy="360"
-        r="56"
-        fill="none"
-        stroke="#F4EBDD"
-        strokeWidth="10"
-      />
+      <circle cx="512" cy="356" r="62" fill="#C9A05C" stroke="#F4EBDD" strokeWidth="12"/>
     </svg>
   );
 }
