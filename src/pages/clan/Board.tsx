@@ -217,7 +217,6 @@ export default function Board() {
         totalPages={totalPages}
         total={total}
         pageSize={pageSize}
-        unit={t`bài`}
         isFetching={postsQ.isFetching}
         onPageChange={goToPage}
         pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}

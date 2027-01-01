@@ -14,7 +14,6 @@ import {
   IconChevronDown,
   IconChevronsDown,
   IconChevronsUp,
-  IconInfo,
   IconPlus,
   IconTree,
   IconUser,
@@ -236,11 +235,10 @@ export function TreeFolderView({
               aria-label={t`Cây thư mục`}
               style={{ fontFamily: nameFont === "default" ? serif : `${nameFontFamily(nameFont)}, ${serif}` }}
             >
-              <div className="folder-hint on-bg print-hide">
-                <IconInfo className="size-[18px] shrink-0" />
-                <span className="min-w-0 flex-1">{t`Bấm mũi tên để mở nhánh con.`}</span>
+              <div data-stage="" className="folder-frame">
+                <TreeBackdrop backdrop={backdrop} folder />
                 {(focus || roots.some((r) => r.hasChildren)) && (
-                  <span className="folder-hint-tools">
+                  <span className="folder-tools print-hide">
                     <FolderIconButton
                       onClick={() => bump("expand")}
                       aria-label={t`Mở rộng tất cả`}
@@ -257,9 +255,6 @@ export function TreeFolderView({
                     </FolderIconButton>
                   </span>
                 )}
-              </div>
-              <div data-stage="" className="folder-frame">
-                <TreeBackdrop backdrop={backdrop} folder />
                 <div className="folder-scroll" data-help={help ? "" : undefined}>
                   {waiting && (pickedQ.error
                     ? <ErrorState error={pickedQ.error} onRetry={() => pickedQ.refetch()} />

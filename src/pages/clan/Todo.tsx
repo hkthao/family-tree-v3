@@ -470,7 +470,6 @@ export default function Todo() {
           totalPages={totalPages}
           total={totalForCategory}
           pageSize={PAGE_SIZE}
-          unit={t`mục`}
           isFetching={itemsFetching && !itemsLoading}
           onPageChange={setPage}
         />

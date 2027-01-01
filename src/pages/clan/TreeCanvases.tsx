@@ -299,7 +299,6 @@ export default function TreeCanvases() {
           totalPages={totalPages}
           total={total}
           pageSize={pageSize}
-          unit={t`cây`}
           onPageChange={setPage}
           pageSizeOptions={PAGE_SIZE_OPTIONS}
           onPageSizeChange={(n) => {

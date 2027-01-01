@@ -246,7 +246,6 @@ export default function RestingPlaces() {
           totalPages={totalPages}
           total={total}
           pageSize={pageSize}
-          unit={t`mục`}
           onPageChange={setPage}
           pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
           onPageSizeChange={setPageSize}

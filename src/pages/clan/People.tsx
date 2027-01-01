@@ -737,7 +737,6 @@ function PeopleList({
         totalPages={totalPages}
         total={total}
         pageSize={pageSize}
-        unit={t`người`}
         isFetching={isFetching}
         onPageChange={setPage}
         pageSizeOptions={PAGE_SIZE_OPTIONS}

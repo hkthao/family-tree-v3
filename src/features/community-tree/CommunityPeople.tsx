@@ -1,6 +1,6 @@
 import { currentIntlTag } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
-import { plural, t } from "@lingui/core/macro";
+import { t } from "@lingui/core/macro";
 import { PersonRoleChip } from "@/components/PersonRoleChip";
 import type { CommunityRoles } from "./types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -206,7 +206,6 @@ export function CommunityPeople({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit={plural(total, { other: "người" })}
         isFetching={isFetching}
         onPageChange={(p) =>
           patch({ trang: p > 1 ? String(p) : null }, { replace: false })

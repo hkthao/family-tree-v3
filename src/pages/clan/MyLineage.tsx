@@ -661,7 +661,7 @@ function LineageView({
         <MemoryRoomCtaButton clanId={clanId} />
         {isPhone && shareActions && <div className="flex justify-end gap-1.5">{shareActions}</div>}
       </FilterDrawer>
-      <TreeStatus>
+      <TreeStatus id="lineage">
         <span>
           {lineage.steps.length === 1
             ? t`Chưa có thông tin tổ tiên trong gia phả.`

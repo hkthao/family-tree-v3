@@ -97,7 +97,6 @@ export default function Videos() {
           totalPages={totalPages}
           total={filtered.length}
           pageSize={PAGE_SIZE}
-          unit="video"
           onPageChange={setPage}
         />
       </main>

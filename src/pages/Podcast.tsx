@@ -135,7 +135,6 @@ export default function Podcast() {
             totalPages={totalPages}
             total={total}
             pageSize={PODCAST_PAGE_SIZE}
-            unit={t`tập`}
             isFetching={isFetching}
             onPageChange={(p) => {
               // Sang trang khác thì đóng hẳn — nếu không, tập của trang

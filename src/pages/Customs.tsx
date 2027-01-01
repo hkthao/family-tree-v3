@@ -159,7 +159,6 @@ export default function Customs() {
           totalPages={totalPages}
           total={all.length}
           pageSize={PAGE_SIZE}
-          unit={t`bài`}
           onPageChange={(p) => setPage(p <= 1 ? "" : String(p))}
         />
       )}

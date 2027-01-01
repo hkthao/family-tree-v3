@@ -261,7 +261,6 @@ export default function Heritage() {
               totalPages={totalPages}
               total={total}
               pageSize={pageSize}
-              unit={t`mục`}
               onPageChange={setPage}
               pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
               onPageSizeChange={setPageSize}
@@ -334,7 +333,6 @@ function SoTayTab({ search }: { search: string }) {
           totalPages={totalPages}
           total={all.length}
           pageSize={PAGE_SIZE}
-          unit={t`bài`}
           onPageChange={(p) => setPage(p <= 1 ? "" : String(p))}
         />
       )}

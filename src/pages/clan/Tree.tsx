@@ -355,6 +355,7 @@ export default function Tree() {
   // Người xem có thể khoá cây để vuốt cuộn trang trên màn hình cảm ứng.
   const isPhone = !useMediaQuery("(min-width: 640px)");
   const stageRootRef = useStageTop();
+  const [ladderActions, setLadderActions] = useState<HTMLDivElement | null>(null);
   const canLockChart = useMediaQuery("(hover: none)") || isPhone;
   const [chartUnlocked, setChartUnlocked] = useState(false);
   const chartActive = !canLockChart || chartUnlocked;
@@ -1722,7 +1723,7 @@ export default function Tree() {
   // Ô "Đặt người trung tâm" — dùng CHUNG cho cả cây 2D và 3D.
   const focalSearch =
     data && data.persons.length > 0 ? (
-      <TreeToolbar actions={!treeDrawerFooter && actionButtons}>
+      <TreeToolbar>
               <FocalPersonField
                 id="tree-focal"
                 value={focal ?? ""}
@@ -1805,7 +1806,7 @@ export default function Tree() {
   );
 
   const treeStatus = !!data?.persons.length && (tab === "2d" || tab === "3d" || tab === "fan") ? (
-    <TreeStatus>
+    <TreeStatus id={tab === "fan" ? "fan" : "count"}>
       {tab === "fan"
         ? t`Chạm một ô để đổi người làm tâm.`
         : <CardCapNote
@@ -1863,20 +1864,25 @@ export default function Tree() {
         </FilterDrawer>
       </div>
 
-      <div className="print-hide mb-3">
+      <div className="print-hide mb-2">
         <PageHeader
           icon={<IconTree className="h-7 w-7" />}
           title={tab === "lineage" ? t`Trực hệ` : t`Cây gia phả`}
           description={tab === "lineage" ? t`Đường từ bạn lên tới thuỷ tổ.` : t`Sơ đồ các đời trong dòng họ.`}
           helpLink={guide("toolbar")}
+          // Máy tính: Xuất sổ / Chia sẻ lên hàng tiêu đề; điện thoại để trong ngăn Tuỳ chọn cho khỏi rớt chữ.
+          actions={mode === "ladder"
+            ? <div ref={setLadderActions} className="contents" />
+            : !treeDrawerFooter && !!data?.persons.length && actionButtons}
         />
       </div>
 
       <TabFrame
-        fullWidth
+        inline
         contentClassName="space-y-2"
         bar={
             <UnderlineTabs
+              iconOnly
               ariaLabel={t`Kiểu hiển thị cây`}
               className={`print-hide ${TAB_BAR_IN_FRAME}`}
               tabs={tabs.map((item) => ({
@@ -1903,9 +1909,9 @@ export default function Tree() {
             corner={guide("corner")}
           />
         ) : mode === "ladder" ? (
-          <BacThangContent />
+          <BacThangContent actionsSlot={ladderActions} />
         ) : mode === "folder" ? (
-          <div className="space-y-2.5">
+          <div className="space-y-2">
           {focalSearch}
           <Suspense
             fallback={

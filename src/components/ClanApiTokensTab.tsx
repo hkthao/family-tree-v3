@@ -157,7 +157,6 @@ export function ClanApiTokensTab({ clanId, onGuide }: { clanId: string; onGuide?
           totalPages={paging.totalPages}
           total={paging.total}
           pageSize={paging.pageSize}
-          unit="token"
           onPageChange={paging.setPage}
           pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
           onPageSizeChange={paging.setPageSize}

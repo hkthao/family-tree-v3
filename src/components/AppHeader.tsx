@@ -63,7 +63,7 @@ export function AppHeader({
                     : t`Ẩn menu`
                   : undefined
               }
-              className={`${HDR_BTN} inline-flex`}
+              className={`${HDR_BTN} inline-flex ${backTo ? "" : "max-lg:w-11"}`}
             >
               <IconMenu className="size-[22px]" />
             </button>

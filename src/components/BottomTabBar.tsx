@@ -64,7 +64,7 @@ function Bar({ label, role, children }: { label: string; role?: string; children
   );
 }
 
-const ITEM = cn(PILL_ITEM, "w-full");
+const ITEM = cn(PILL_ITEM, "h-11 w-full");
 const itemTone = (active: boolean) => cn(pillTone(active), active && "bg-soft pl-[14px] pr-4");
 
 /**

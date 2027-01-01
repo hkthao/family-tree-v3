@@ -14,15 +14,14 @@ export const FAB_RIGHT_LG =
   "lg:right-[calc(14px_+_var(--ai-dock-w,0px)_+_var(--home-side-w,0px))]";
 
 /**
- * Điện thoại: cách mép trên thanh tab dưới 0.5rem — thanh tab tự khai báo chiều cao qua `--tabbar-h` khi đang hiện
- * (BottomTabBar); màn không có thanh tab (Tất cả dòng họ, trang hệ thống) thì biến bằng 0, nút chỉ cách đáy 1rem
- * (trước đây cố định 4.5rem → hở lớn ở màn không có thanh tab).
+ * Điện thoại: cách viên thanh tab dưới 8px và lề phải bằng `--gutter`. `--tabbar-h` (BottomTabBar khai báo) đã gồm
+ * 6px đệm trên viên thuốc nên chỉ cộng thêm 2px; màn không có thanh tab thì cách đáy 8px.
  */
-export const FAB_POSITION = `app-fab print-hide fixed bottom-[calc(max(var(--tabbar-h,0px),env(safe-area-inset-bottom))_+_0.5rem)] right-4 z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
+export const FAB_POSITION = `app-fab print-hide fixed bottom-[max(calc(var(--tabbar-h,0px)_+_2px),calc(env(safe-area-inset-bottom)_+_8px))] right-[var(--gutter)] z-30 lg:bottom-6 ${FAB_RIGHT_LG}`;
 
 /** Ẩn khi cuộn xuống (chỉ điện thoại): trượt xuống dưới mép + mờ, không bấm được. */
 export const FAB_HIDDEN =
-  "max-lg:[&:not(:focus-within)]:invisible max-lg:[&:not(:focus-within)]:pointer-events-none max-lg:[&:not(:focus-within)]:translate-y-[calc(100%_+_6rem)] max-lg:[&:not(:focus-within)]:opacity-0";
+  "max-lg:[&:not(:focus-visible):not(:has(:focus-visible))]:invisible max-lg:[&:not(:focus-visible):not(:has(:focus-visible))]:pointer-events-none max-lg:[&:not(:focus-visible):not(:has(:focus-visible))]:translate-y-[calc(100%_+_6rem)] max-lg:[&:not(:focus-visible):not(:has(:focus-visible))]:opacity-0";
 
 /** Viên thuốc có chữ (bản vẽ ONutNoi). */
 export const FAB_SHAPE =

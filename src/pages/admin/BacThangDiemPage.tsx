@@ -245,7 +245,6 @@ function BackgroundList() {
         totalPages={paging.totalPages}
         total={paging.total}
         pageSize={paging.pageSize}
-        unit={t`hình`}
         onPageChange={paging.setPage}
         pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
         onPageSizeChange={paging.setPageSize}

@@ -8,7 +8,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  height: max(300px, calc(100dvh - 284px - env(safe-area-inset-bottom, 0px)));
   min-width: 0;
   color: hsl(var(--foreground));
   font-size: 16px;
@@ -32,18 +31,17 @@
 }
 .folder-search > div:has(input:focus) { outline: none; }
 
-.folder-hint-tools { display: flex; margin-block: -10px; }
-/* Hai nút mở rộng / thu gọn đứng sát nhau. */
-.folder-hint-tools .folder-icon-button { width: 32px; }
-.folder-hint {
-  height: 20px;
+/* Mở rộng / thu gọn tất cả: nổi ở góc dưới trái khung, không chiếm một hàng riêng. */
+.folder-tools {
+  position: absolute;
+  z-index: 20;
+  inset: auto auto 10px 10px;
   display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-inline: 5px;
-  color: hsl(var(--muted-foreground));
-  font: 14px/20px theme('fontFamily.sans');
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card));
 }
+.folder-tools .folder-icon-button { border-radius: 9999px; }
 
 .folder-frame {
   position: relative;
@@ -92,7 +90,7 @@
   scrollbar-width: none;
 }
 .folder-scroll::-webkit-scrollbar { display: none; }
-.folder-scroll[data-help] { padding-bottom: 54px; }
+.folder-scroll[data-help], .folder-tools ~ .folder-scroll { padding-bottom: 58px; }
 .folder-list { list-style: none; }
 .folder-list > li { padding-top: 4px; }
 .folder-rail { margin-inline-start: var(--folder-center); }
@@ -317,7 +315,6 @@
     --folder-center: 20px;
     --folder-arrow: 40px;
     --folder-marriage: 40px;
-    height: max(440px, calc(100dvh - 146px));
     margin-top: 0;
   }
   .folder-branch-toggle { margin-inline-end: -10px; }
@@ -326,6 +323,7 @@
   .folder-toolbar-actions button { min-height: 38px; }
   .folder-scroll,
   .folder-scroll[data-help] { padding: 14px; }
+  .folder-tools ~ .folder-scroll { padding-bottom: 58px; }
   .folder-people { flex-flow: row wrap; align-items: center; gap: 4px 16px; padding: 2px 5px; }
   .folder-person-content { flex: 0 1 auto; }
 }
@@ -337,7 +335,6 @@
   .folder-person-content { flex: 0 1 auto; }
 }
 @media print {
-  .folder-view { height: auto; }
   .folder-scroll { overflow: visible; }
   .folder-person-menu { display: none; }
 }
@@ -348,8 +345,12 @@
   color: hsl(var(--muted-foreground));
 }
 
+/* Đo đỉnh khung thật (--stage-top): điện thoại dừng trên thanh điều hướng đáy. */
+@media screen and (max-width: 1023px) {
+  .folder-frame { flex: none; height: max(300px, calc(100dvh - var(--stage-top, 273px) - max(var(--tabbar-h, 0px), env(safe-area-inset-bottom, 0px)) - 2px)); }
+}
+
 /* Máy tính: ô tìm ngang hàng các kiểu cây khác, đáy khung ngang đáy menu trái. */
 @media (min-width: 1024px) {
-  .folder-view { height: auto; }
   .folder-frame { flex: none; height: max(300px, calc(100dvh - var(--stage-top, 208px) - 8px)); }
 }

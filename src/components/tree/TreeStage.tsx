@@ -1,22 +1,48 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 
 import { EmptyTreeActions } from "@/components/EmptyTreeActions";
 import { ErrorState } from "@/components/ErrorState";
 import { SpokeSpinner } from "@/components/SpokeSpinner";
 import { StateCard } from "@/components/StateCard";
-import { IconInfo, IconTree } from "@/components/icons";
+import { IconInfo, IconTree, IconX } from "@/components/icons";
 
 import "./tree-screen.css";
 
 export const TREE_FRAME_CLASS = "tree-stage-height tree-frame relative overflow-hidden rounded-[24px] border border-border bg-card";
 export const TREE_MINIMAP_POSITION = "bottom-[60px] right-2.5";
 
-export function TreeStatus({ children }: { children: ReactNode }) {
+/** Dòng thông tin / hướng dẫn trên khung cây; bấm × thì tắt hẳn trên máy này (nhớ riêng từng loại). */
+export function TreeStatus({ children, id }: { children: ReactNode; id: "count" | "fan" | "ladder" | "lineage" }) {
+  const key = `family-tree:tree-status-hidden:${id}`;
+  const [closed, setClosed] = useState<string | null>(null);
+  let stored = false;
+  try {
+    stored = !!localStorage.getItem(key);
+  } catch {
+    // Trình duyệt chặn bộ nhớ: chỉ tắt trong lượt này.
+  }
+  if (stored || closed === key) return null;
   return (
     <div className="on-bg print-hide flex items-start gap-2 px-1.5 text-sm text-muted-foreground">
       <IconInfo aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       {children}
+      <button
+        type="button"
+        className="-my-1.5 ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-full hover:bg-hover"
+        aria-label={t`Tắt thông báo này`}
+        title={t`Tắt thông báo này`}
+        onClick={() => {
+          try {
+            localStorage.setItem(key, "1");
+          } catch {
+            // Bỏ qua.
+          }
+          setClosed(key);
+        }}
+      >
+        <IconX aria-hidden="true" className="size-4" />
+      </button>
     </div>
   );
 }

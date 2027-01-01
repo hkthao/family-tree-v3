@@ -110,7 +110,6 @@ export function ModQueueList({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit={plural(total, { other: "người" })}
         isFetching={isFetching}
         onPageChange={(p) =>
           patch({ trang: p > 1 ? String(p) : null }, { replace: false })

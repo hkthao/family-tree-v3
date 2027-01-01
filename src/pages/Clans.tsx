@@ -591,7 +591,6 @@ export default function Clans() {
               totalPages={totalPages}
               total={total}
               pageSize={PAGE_SIZE}
-              unit={t`dòng họ`}
               isFetching={active.isFetching}
               onPageChange={setPage}
             />

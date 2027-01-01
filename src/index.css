@@ -759,6 +759,33 @@ html[data-bg="on"] .min-h-dvh.bg-background.bg-solid {
   background-color: hsl(var(--background));
 }
 
+/* Tiêu đề trang kèm nút: chung một tấm nền, nút không trôi rời bên cạnh. Có nút nổi (.app-fab) thì thôi:
+ * backdrop-filter sẽ kéo nút cố định vào trong tấm. */
+html[data-bg="on"] .on-bg-group:not(:has(.app-fab)) {
+  padding: 8px 12px;
+  border-radius: 16px;
+  background-color: hsl(var(--card) / 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+html[data-bg="on"] .on-bg-group:not(:has(.app-fab)) .on-bg {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (max-width: 1023px) {
+  html[data-bg="on"] main header.on-bg { padding-block: 5px; }
+}
+
+/* Nhịp chuẩn giữa các khối của một trang là 8px. Chỉ áp cho khung trang; bên trong thẻ giữ nguyên. */
+main > :is(.space-y-3, .space-y-4) > :not([hidden]) ~ :not([hidden]),
+main > :is(div, section) > :is(.space-y-3, .space-y-4) > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+
 /* Gom nhiều đoạn vào một tấm: lớp con bên trong không vẽ thêm tấm nữa.
  * Trong ngăn kéo và hộp thoại nền đã đặc nên cũng không vẽ. */
 html[data-bg="on"] :is(.side-panel-body, dialog, [role="dialog"]) .on-bg,
@@ -1117,7 +1144,7 @@ div[data-color-mode] .w-md-editor {
    --control-h: cao của nút, ô nhập, ô chọn · --control-font: cỡ chữ trong đó (dưới 16px thì Safari tự phóng to)
    --sheet-x: lề ngang của ngăn kéo (tiêu đề, nội dung, chân) · --sheet-y: đệm dọc của chân ngăn kéo. */
 /* --gutter: lề hai bên của trang trên điện thoại; thanh trên, nội dung và thanh tab dưới dùng chung một số. */
-:root { --control-h: 44px; --control-font: 16px; --sheet-x: 12px; --sheet-y: 12px; --gutter: 14px; }
+:root { --control-h: 44px; --control-font: 16px; --sheet-x: 12px; --sheet-y: 12px; --gutter: 8px; }
 @media (max-width: 1023px) {
   html .app-frame.app-frame { padding-inline: var(--gutter); }
 }
@@ -1190,7 +1217,9 @@ html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
   .tool-rows > div > *:is([class*="hover:bg-"]:hover, :has([class*="hover:bg-"]:hover)) + * { border-image: none !important; border-top-color: transparent !important; }
 }
 @media (max-width: 1023px) {
-  html.has-global-tabbar body { padding-bottom: calc(max(var(--tabbar-h, 0px), env(safe-area-inset-bottom)) + 1rem); }
+  html.has-global-tabbar body { padding-bottom: calc(max(var(--tabbar-h, 0px), env(safe-area-inset-bottom)) + 0.5rem); }
+  /* Trang trong dòng họ: ClanLayout đã chừa chỗ cho thanh điều hướng, đệm thêm ở body là thừa gấp đôi. */
+  html.has-global-tabbar body:has([data-clan-frame]) { padding-bottom: 0; }
 }
 html.selection-bar-active .bottom-tab-navigation { display: none; }
 /* Thanh chọn nhiều nằm đè đáy trang thay cho thanh tab: chừa chỗ để phân trang không kẹt bên dưới. */

@@ -116,7 +116,7 @@ export function PageHeader({
   }
 
   return (
-    <div className="flex flex-row items-start gap-2 [&:not(:first-child)]:!mt-2">
+    <div className={`flex flex-row gap-2 [&:not(:first-child)]:!mt-2 ${actions ? "on-bg-group items-center" : "items-start"}`}>
       {header}
       {actions && (
         <ActionArea>

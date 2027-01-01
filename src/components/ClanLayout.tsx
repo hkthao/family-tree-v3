@@ -147,7 +147,7 @@ export function ClanLayout() {
   const tabs = clanTabs(clan);
 
   return (
-    <div className={`min-h-dvh bg-background pb-[calc(max(var(--tabbar-h,0px),env(safe-area-inset-bottom))+0.5rem)] lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>
+    <div data-clan-frame="" className={`min-h-dvh bg-background ${isTreePage ? "pb-[max(var(--tabbar-h,0px),env(safe-area-inset-bottom))]" : "pb-[calc(max(var(--tabbar-h,0px),env(safe-area-inset-bottom))+0.5rem)]"} lg:pb-0 lg:pl-72 ${PAGE_GUIDE_SPACE}`} style={homeWide ? ({ "--frame-w": "1440px" } as CSSProperties) : undefined}>
       {/* Member-only signals — non-member visitors of a public clan
           shouldn't trigger the milestone toast or the drawer badge,
           and those queries 403 for them anyway. */}
@@ -191,7 +191,7 @@ export function ClanLayout() {
       </header>
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main data-tree-page={isTreePage || undefined} className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "pb-2 pt-2 lg:pb-6"} overflow-x-clip`}>
+      <main data-tree-page={isTreePage || undefined} className={`container ${frame} ${isTreePage ? "pt-0" : "pb-2 pt-0 lg:pb-6"} overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
         <ClanPageTitle clanId={clan.id} about={clan.description} />

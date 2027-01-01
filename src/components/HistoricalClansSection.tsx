@@ -149,7 +149,6 @@ export function HistoricalClansSection({
           totalPages={totalPages}
           total={rows.length}
           pageSize={PAGE_SIZE}
-          unit={t`mục`}
           onPageChange={setPage}
         />
       )}

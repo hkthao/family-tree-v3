@@ -228,7 +228,6 @@ export function ActivityFeed({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit={plural(total, { other: "hoạt động" })}
         isFetching={q.isFetching}
         onPageChange={(n) =>
           patch({ trang: n > 1 ? String(n) : null }, { replace: false })

@@ -204,7 +204,6 @@ export default function Audit({
         totalPages={totalPages}
         total={data?.total ?? 0}
         pageSize={PAGE_SIZE}
-        unit={t`thay đổi`}
         isFetching={isFetching}
         onPageChange={setPage}
       />

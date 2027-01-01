@@ -240,7 +240,6 @@ export default function Announcements() {
             totalPages={paging.totalPages}
             total={paging.total}
             pageSize={paging.pageSize}
-            unit={t`thông báo`}
             onPageChange={paging.setPage}
             pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
             onPageSizeChange={paging.setPageSize}

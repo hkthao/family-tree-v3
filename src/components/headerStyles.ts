@@ -1,7 +1,7 @@
 /** Kiểu chung của thanh trên và các menu thả xuống (bản vẽ OThanhApp, OMenuThem). */
 
 export const HDR_FRAME =
-  "app-frame container flex h-[64px] items-center justify-between gap-2 px-[5px] sm:gap-2.5 sm:px-4";
+  "app-frame container flex h-[56px] lg:h-[64px] items-center justify-between gap-2 px-[5px] sm:gap-2.5 sm:px-4";
 
 /** Cụm nút nổi hình viên thuốc. */
 export const HDR_GROUP =
@@ -9,7 +9,7 @@ export const HDR_GROUP =
 
 /** Một nút tròn trong cụm; vùng chạm 44px, nền hover là vòng nhỏ hơn (36px) để còn lề trong cụm. */
 export const HDR_BTN =
-  "relative isolate h-11 w-10 shrink-0 items-center justify-center rounded-full before:absolute before:inset-x-0.5 before:inset-y-1 before:-z-10 before:rounded-full hover:before:bg-soft aria-expanded:before:bg-soft lg:w-11 lg:before:inset-x-1";
+  "relative isolate h-11 w-10 shrink-0 items-center justify-center rounded-full before:absolute before:inset-x-0.5 before:inset-y-1 before:-z-10 before:rounded-full hover:before:bg-hover aria-expanded:before:bg-soft lg:w-11 lg:before:inset-x-1";
 
 export const MENU_PANEL =
   "absolute right-0 top-full z-40 mt-1 w-max min-w-[236px] max-w-[calc(100vw-1rem)] rounded-[16px] border bg-card p-1.5 shadow-[0_14px_40px_rgba(33,22,19,.3)]";

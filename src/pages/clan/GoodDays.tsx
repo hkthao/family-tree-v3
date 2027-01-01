@@ -5,6 +5,7 @@ import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
 import { festivalShort, WEEKDAY_TONE } from "@/lib/calendarView";
 import { AddEventButton } from "@/components/calendar/AddEventButton";
+import { Fab } from "@/components/Fab";
 import { FollowEventsCard } from "@/components/calendar/FollowEventsCard";
 import { UpcomingMemorialsCard } from "@/components/calendar/UpcomingMemorialsCard";
 import { useQuery } from "@tanstack/react-query";
@@ -312,10 +313,10 @@ export default function GoodDays() {
         </Trans>
       </Callout>
       {canEdit && (
-        <AddEventButton
-          to={`/clans/${clan.id}/events?muc=su-kien&add=1&date=${selectedIso}`}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-20 shadow-lg lg:hidden"
-        />
+        // Dùng chung Fab để vị trí và cách ẩn khi cuộn giống mọi trang.
+        <div className="contents lg:hidden">
+          <Fab to={`/clans/${clan.id}/events?muc=su-kien&add=1&date=${selectedIso}`} label={t`Thêm sự kiện`} />
+        </div>
       )}
     </div>
   );

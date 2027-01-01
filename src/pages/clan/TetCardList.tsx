@@ -365,7 +365,6 @@ export default function TetCardList() {
           totalPages={totalPages}
           total={total}
           pageSize={PAGE_SIZE}
-          unit={t`thiệp`}
           onPageChange={(n) => patch({ page: n <= 1 ? null : String(n) })}
         />
       )}

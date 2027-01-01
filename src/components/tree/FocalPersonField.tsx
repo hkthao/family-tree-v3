@@ -18,7 +18,8 @@ export function FocalPersonField({ refresh, panel, ...select }: Props) {
     <PersonSelect
       {...select}
       slots={refresh ? 2 : 1}
-      className={refresh ? "pr-[7.5rem]" : undefined}
+      // Có nút × (đang chọn một người) thì chừa thêm chỗ, tên dài không đè lên nút.
+      className={refresh ? (select.placeholder !== undefined && select.value ? "pr-[10.5rem]" : "pr-[7.5rem]") : undefined}
       rightSlot={
         <>
           {refresh && (

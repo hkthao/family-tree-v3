@@ -1,7 +1,7 @@
 import { contributorDisplayName } from "./displayText";
 import { currentIntlTag } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
-import { plural, t } from "@lingui/core/macro";
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -117,7 +117,6 @@ export function NotificationsList({
         totalPages={Math.max(1, Math.ceil(total / size))}
         total={total}
         pageSize={size}
-        unit={plural(total, { other: "thông báo" })}
         isFetching={isFetching}
         onPageChange={(n) =>
           patch({ trang: n > 1 ? String(n) : null }, { replace: false })

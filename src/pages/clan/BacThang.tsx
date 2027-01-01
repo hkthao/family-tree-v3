@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
 
@@ -157,7 +158,10 @@ function stepPoint(L: Layout, slot: number): [number, number] {
 }
 
 /** Tab Bậc thang: dựng từ người đang chọn (ô chọn người dùng chung với tab Quan hệ), hình theo tuổi + giới + thời đại. */
-export function BacThangContent() {
+export function BacThangContent({ actionsSlot }: {
+  /** Chỗ trên hàng tiêu đề trang để đặt Tải hình / Chia sẻ; không có thì nút đứng cạnh ô chọn. */
+  actionsSlot?: HTMLElement | null;
+} = {}) {
   const { clan, idx, options, focal, isLoading, error, refetch, params, setParam } =
     usePersonFocus("youngest");
   const picked = params.get("s");
@@ -170,12 +174,13 @@ export function BacThangContent() {
   if (effectiveRole(clan) === null)
     return <Navigate to={`/clans/${clan.id}`} replace />;
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {(isLoading || !focal) && (
         <TreeFallback clanId={clan.id} canEdit={canEditClan(clan)} loading={isLoading} error={error} onRetry={() => void refetch()} />
       )}
       {idx && focal && (
         <LadderView
+          actionsSlot={actionsSlot}
           idx={idx}
           focal={focal}
           options={options}
@@ -209,7 +214,10 @@ export function LadderView({
   genOffset = 0,
   category = null,
   refresh,
+  actionsSlot,
 }: {
+  /** Chỗ trên hàng tiêu đề trang để đặt Tải hình / Chia sẻ; không có thì nút đứng cạnh ô chọn. */
+  actionsSlot?: HTMLElement | null;
   category?: ClanCategory | null;
   genOffset?: number;
   idx: RelationsIndex;
@@ -335,12 +343,8 @@ export function LadderView({
       setBusy(null);
     }
   };
-  return (
-    <div className="space-y-2.5">
-      {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
-      <TreeToolbar
-        actions={
-          <TreeActions className="hidden sm:flex">
+  const actions = (
+    <TreeActions className="hidden sm:flex">
         <Button
           type="button"
           variant="outline"
@@ -361,9 +365,14 @@ export function LadderView({
           <IconShare2 className="size-4" />
           {busy === "share" ? t`Đang tạo hình…` : t`Chia sẻ`}
         </Button>
-          </TreeActions>
-        }
-      >
+    </TreeActions>
+  );
+
+  return (
+    <div className="space-y-2">
+      {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
+      {actionsSlot && createPortal(actions, actionsSlot)}
+      <TreeToolbar actions={actionsSlot ? null : actions}>
           <FocalPersonField
             id="bac-thang-person"
             value={focal.id}
@@ -373,7 +382,7 @@ export function LadderView({
             panel={{ open: optionsOpen, onClick: () => setOptionsOpen(true) }}
           />
       </TreeToolbar>
-      <TreeStatus>
+      <TreeStatus id="ladder">
         <span className="min-w-0">
           {t`Tổ tiên đi lên, con cháu đi xuống từ người đang chọn.`}
           {kids.length > 0 && (

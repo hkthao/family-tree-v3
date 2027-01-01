@@ -45,7 +45,7 @@ function PagedRows<T>({ rows, children }: { rows: T[]; children: (row: T) => Rea
       {rows.slice((current - 1) * pageSize, current * pageSize).map(children)}
       {rows.length > DESCENDANT_PAGE_SIZES[0] && (
         <div className="border-t border-border p-2.5">
-          <Pagination page={current} totalPages={totalPages} total={rows.length} pageSize={pageSize} unit={t`người`} onPageChange={setPage}
+          <Pagination page={current} totalPages={totalPages} total={rows.length} pageSize={pageSize} onPageChange={setPage}
             pageSizeOptions={DESCENDANT_PAGE_SIZES} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
         </div>
       )}

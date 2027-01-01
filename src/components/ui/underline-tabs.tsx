@@ -25,6 +25,7 @@ export function UnderlineTabs<T extends string>({
   panelId,
   rightSlot,
   className,
+  iconOnly = false,
 }: {
   tabs: readonly UnderlineTab<T>[];
   value: T;
@@ -34,6 +35,8 @@ export function UnderlineTabs<T extends string>({
   panelId?: string;
   rightSlot?: ReactNode;
   className?: string;
+  /** Máy tính cũng chỉ tab đang chọn hiện chữ (hàng tab đứng chung hàng với ô chọn). */
+  iconOnly?: boolean;
 }) {
   // Chỉ thu chữ khi tab nào cũng có icon riêng.
   const allIcons = tabs.every((x) => x.icon);
@@ -61,7 +64,7 @@ export function UnderlineTabs<T extends string>({
         aria-label={ariaLabel}
         className={cn(
           PILL_TRACK,
-          "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto shadow-sm [scrollbar-width:none]",
+          "relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto shadow-sm [scrollbar-width:none] max-lg:p-0.5",
           rightSlot && "max-sm:basis-full",
         )}
       >
@@ -86,6 +89,7 @@ export function UnderlineTabs<T extends string>({
                     ? tab.label
                     : `${tab.label} ${tab.count}`
               }
+              title={iconOnly && !selected && typeof tab.label === "string" ? tab.label : undefined}
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(tab.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
@@ -93,9 +97,10 @@ export function UnderlineTabs<T extends string>({
                 PILL_ITEM,
                 pillTone(selected),
                 "flex-1 basis-auto px-3 lg:h-9 lg:text-[15px] lg:[&_svg]:size-[18px]",
-                "max-lg:px-2",
+                "max-lg:h-10 max-lg:px-2",
                 // Như thanh dưới: từ 3 tab có icon, chỉ tab đang chọn hiện chữ; các tab còn lại chia đều.
                 compact && (selected ? "max-lg:flex-none max-lg:px-4" : "max-lg:basis-0 max-lg:px-0"),
+                compact && iconOnly && (selected ? "lg:flex-none lg:px-4" : "lg:w-11 lg:flex-none lg:px-0"),
               )}
             >
               <PillTabBody
@@ -103,7 +108,7 @@ export function UnderlineTabs<T extends string>({
                 label={tab.label}
                 count={typeof tab.count === "number" ? tab.count : undefined}
                 active={selected}
-                iconOnlyClassName={compact ? "max-lg:sr-only" : undefined}
+                iconOnlyClassName={compact ? (iconOnly ? "sr-only" : "max-lg:sr-only") : undefined}
               />
             </button>
           );
@@ -125,9 +130,12 @@ export function TabFrame({
   children,
   contentClassName,
   fullWidth = false,
+  inline = false,
 }: {
   /** Ép hàng tab trải hết bề ngang; hàng từ 4 mục thì tự vậy. */
   fullWidth?: boolean;
+  /** Máy tính: dù nhiều tab vẫn vào cùng hàng với ô chọn bên dưới (bar nên bật iconOnly). */
+  inline?: boolean;
   bar?: ReactNode;
   children: ReactNode;
   contentClassName?: string;
@@ -136,7 +144,7 @@ export function TabFrame({
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   // Máy tính: tab rộng vừa chữ; có ô tìm kiếm bên dưới thì tab nhảy vào cùng hàng với ô đó.
   // Từ 4 mục trở lên thì trải hết bề ngang, đứng riêng một dòng.
-  const wide = fullWidth || (isValidElement<{ tabs?: readonly unknown[] }>(bar) && (bar.props.tabs?.length ?? 0) > 3);
+  const wide = !inline && (fullWidth || (isValidElement<{ tabs?: readonly unknown[] }>(bar) && (bar.props.tabs?.length ?? 0) > 3));
   const fitted = bar ? <div className={wide ? undefined : "lg:w-max lg:max-w-full"}>{bar}</div> : null;
   return (
     <div>
@@ -144,7 +152,7 @@ export function TabFrame({
       <TabSlotContext.Provider value={desktop && bar && !wide ? setSlot : null}>
       <div
         role={bar ? "tabpanel" : undefined}
-        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName, "peer-empty:!pt-0")}
+        className={cn("space-y-2", bar ? "pt-2" : "", contentClassName, "peer-empty:!pt-0")}
       >
         {children}
       </div>
