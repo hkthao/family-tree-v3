@@ -322,6 +322,13 @@
   .folder-people { flex-flow: row wrap; align-items: center; gap: 4px 16px; padding: 2px 5px; }
   .folder-person-content { flex: 0 1 auto; }
 }
+/* Điện thoại: tên giữ một dòng, cây rộng hơn màn hình thì vuốt ngang thay vì ép chữ xuống dòng. */
+@media screen and (max-width: 1023px) {
+  .folder-default, .folder-scroll > ul { width: max-content; min-width: 100%; }
+  .folder-name, .folder-meta { white-space: nowrap; }
+  /* Nút ⋮ nằm ngay sau tên, không bị đẩy ra mép xa của cây. */
+  .folder-person-content { flex: 0 1 auto; }
+}
 @media print {
   .folder-view { height: auto; }
   .folder-scroll { overflow: visible; }
