@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { IconArrowRight, IconCalendar } from "@/components/icons";
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useClanShareUrl } from "@/hooks/useClanShareUrl";
 import { useClanTimeline } from "@/hooks/useClanTimeline";
 
@@ -14,6 +15,8 @@ import { t } from "@lingui/core/macro";
  * (người sửa được) hoặc báo trống.
  */
 export function TimelineOverviewCard({ clanId }: { clanId: string }) {
+  // Điện thoại: poster ngang rộng hơn màn hình, không đọc được — xếp dọc.
+  const wide = useMediaQuery("(min-width: 640px)");
   const { clan, milestones, isLoading, canEdit } = useClanTimeline();
   const full = `/clans/${clanId}/timeline/clan`;
   // QR trên poster dẫn về TRANG CHIA SẺ của dòng họ (người xem ngoài không cần đăng nhập); không tạo được link thì dùng đường dẫn trong app.
@@ -50,7 +53,7 @@ export function TimelineOverviewCard({ clanId }: { clanId: string }) {
           {/* Poster ngang ĐẦY ĐỦ của dòng họ (tiêu đề, mã QR…), cuộn ngang khi nhiều mốc; chỉ để xem. */}
           <TimelinePoster
             clanName={clan.name}
-            layout="horizontal"
+            layout={wide ? "horizontal" : "vertical"}
             qrUrl={shareUrl ?? `${window.location.origin}${full}`}
             items={milestones.map((m) => ({ c: m }))}
           />

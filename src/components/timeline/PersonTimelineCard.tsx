@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CardIcon } from "@/components/CardIcon";
 import { IconClock } from "@/components/icons";
 import { TIMELINE_ICON_KEYS } from "@/components/timeline/TimelineIcon";
@@ -57,6 +58,8 @@ export function PersonTimelineCard({
   kids?: { full_name: string; birth_date: string | null }[];
   parents?: { full_name: string; gender: "M" | "F"; death_date: string | null }[];
 }) {
+  // Điện thoại: poster ngang rộng hơn màn hình, không đọc được — xếp dọc.
+  const wide = useMediaQuery("(min-width: 640px)");
   const { data: rows } = useQuery({
     queryKey: queryKeys.timelineRows(clanId, userId ?? "", personId),
     queryFn: () => listTimelineRows(clanId, { personId }),
@@ -137,7 +140,7 @@ export function PersonTimelineCard({
             clanName=""
             bare
             iconFrames
-            layout="horizontal"
+            layout={wide ? "horizontal" : "vertical"}
             items={milestones.map((m) => ({ c: m }))}
           />
         </div>
