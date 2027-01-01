@@ -556,22 +556,37 @@ function Scene({
   const [rw, rh] = L.ratio.split("/").map((n) => Number(n.trim()));
   const scrollRef = useRef<HTMLDivElement>(null);
   // Máy tính: khung cao ngang menu trái, hình phóng vừa kín khung (cắt bớt hai mép, kéo ngang để xem).
+  // Điện thoại: khung dừng trên thanh tab, hình giữ nguyên bề ngang, kéo dọc trong khung để xem phần còn lại.
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [fill, setFill] = useState({ k: 1, height: 0 });
   useLayoutEffect(() => {
     const el = wrap.current;
-    if (!el || !desktop || full) return setFill({ k: 1, height: 0 });
+    if (!el || full) return setFill({ k: 1, height: 0 });
     const fit = () => {
-      // Đáy khung cách mép màn 8px như menu trái; trừ thêm 2px viền.
-      const height = window.innerHeight - Math.round(el.getBoundingClientRect().top + window.scrollY) - 10;
-      // Quá 1,3 lần thì cắt mất nhiều hình quá: dừng ở đó.
-      const k = el.clientWidth ? Math.min(1.3, Math.max(1, height / ((el.clientWidth * rh) / rw))) : 1;
-      setFill({ k, height: k > 1 ? height : 0 });
+      const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+      const natural = (el.clientWidth * rh) / rw;
+      let k = 1;
+      let height = 0;
+      if (desktop) {
+        // Đáy khung cách mép màn 8px như menu trái; trừ thêm 2px viền.
+        const room = window.innerHeight - top - 10;
+        // Quá 1,3 lần thì cắt mất nhiều hình quá: dừng ở đó.
+        if (natural) k = Math.min(1.3, Math.max(1, room / natural));
+        if (k > 1) height = room;
+      } else {
+        const tabbar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tabbar-h")) || 0;
+        // Màn quá thấp thì vẫn giữ khung đủ lớn để nhìn, chấp nhận cuộn trang.
+        const room = Math.max(300, window.innerHeight - top - tabbar - 8);
+        if (natural > room) height = room;
+      }
+      setFill((old) => (old.k === k && old.height === height ? old : { k, height }));
     };
     fit();
     window.addEventListener("resize", fit);
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
     observer?.observe(el);
+    // Tắt thẻ hướng dẫn phía trên làm khung dời chỗ mà không đổi cỡ: theo dõi cả trang.
+    observer?.observe(document.body);
     return () => {
       window.removeEventListener("resize", fit);
       observer?.disconnect();
@@ -599,11 +614,15 @@ function Scene({
           [0, 0],
         )
     : ([0.5, 0.5] as [number, number]);
-  // Cắt hai mép thì cuộn sẵn tới chỗ có người.
+  // Khung cắt bớt hình thì cuộn sẵn tới chỗ có người. Chỉ khi bắt đầu cắt: thanh địa chỉ trình duyệt co giãn làm đổi
+  // chiều cao khung thì không kéo hình về giữa, người dùng đang xem chỗ khác.
+  const capped = fill.height > 0;
   useLayoutEffect(() => {
     const el = scrollRef.current;
-    if (el && fill.k > 1) el.scrollLeft = crowd[0] * el.scrollWidth - el.clientWidth / 2;
-  }, [fill.k, crowd[0]]);
+    if (!el || !capped) return;
+    el.scrollLeft = crowd[0] * el.scrollWidth - el.clientWidth / 2;
+    el.scrollTop = crowd[1] * el.scrollHeight - el.clientHeight / 2;
+  }, [fill.k, capped, crowd[0], crowd[1]]);
   const applyZoom = (z: number, cx?: number, cy?: number) => {
     const el = scrollRef.current;
     const nz = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
