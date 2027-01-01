@@ -69,7 +69,7 @@ export function FormGroup({
   );
   if (plain) {
     // Tiêu đề kiểu Apple: tên nhóm kèm một dòng mô tả ngay dưới, không đóng khung.
-    const cls = "flex min-h-12 items-center justify-between gap-3 py-1";
+    const cls = "on-bg flex min-h-12 items-center justify-between gap-3 py-1 [html[data-bg=on]_&]:mb-1.5";
     const text = (
       <span className="min-w-0">
         <span className="flex flex-wrap items-center gap-x-1.5 font-sans text-[17px] font-bold">

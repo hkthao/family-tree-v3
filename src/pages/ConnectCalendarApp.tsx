@@ -64,7 +64,7 @@ export default function ConnectCalendarApp() {
   }
 
   return (
-    <div className="connect-app min-h-dvh bg-background px-3 pb-24 sm:px-4">
+    <div className="connect-app bg-solid min-h-dvh bg-background px-3 pb-24 sm:px-4">
       <header className="mx-auto flex h-16 max-w-md items-center gap-2 border-b text-primary">
         <AppLogo size={30} className="rounded" /><span className="clan-name font-semibold">Dòng Họ Việt</span>
       </header>

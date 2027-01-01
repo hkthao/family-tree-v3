@@ -113,7 +113,7 @@ export function HubView({
 
       {groups.map((g) => (
         <section key={g.id} className="space-y-2">
-          <div>
+          <div className="on-bg">
             <h2
               className={cn("font-semibold", panel ? "text-base" : "text-lg")}
             >

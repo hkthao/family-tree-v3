@@ -24365,6 +24365,7 @@ msgid "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 msgstr "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 
 #: src/components/BioText.tsx
+#: src/components/ClanDescription.tsx
 #: src/components/CollapsibleCard.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/ExpandableDescription.tsx
@@ -24374,7 +24375,6 @@ msgstr "Thử gõ ngắn hơn hoặc bỏ bớt bộ lọc."
 #: src/components/ui/card.tsx
 #: src/lib/tree/moreBadge.ts
 #: src/pages/admin/shared.tsx
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/Dashboard.tsx
 #: src/pages/clan/PersonDetail.tsx
 msgid "Thu gọn"
@@ -28665,13 +28665,13 @@ msgstr "Xem tên, cách liên lạc và lúc người này gửi đóng góp."
 msgid "Xem thành viên và mời người mới."
 msgstr "Xem thành viên và mời người mới."
 
+#: src/components/ClanDescription.tsx
 #: src/components/community/MemoryCard.tsx
 #: src/components/ExpandableDescription.tsx
 #: src/components/home/WhatsNewCard.tsx
 #: src/components/NotificationBell.tsx
 #: src/components/timeline/TimelinePoster.tsx
 #: src/pages/admin/shared.tsx
-#: src/pages/clan/Dashboard.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx
 #: src/pages/site/ClanSiteLayout.tsx

@@ -164,7 +164,7 @@ export default function Customs() {
         />
       )}
 
-      <p className="flex items-center gap-1.5 pt-2 text-xs text-muted-foreground">
+      <p className="on-bg flex items-center gap-1.5 pt-2 text-xs text-muted-foreground">
         <IconHelp className="h-3.5 w-3.5 shrink-0" />
         {t`Nội dung mang tính tham khảo; phong tục có thể khác nhau theo vùng.`}
       </p>

@@ -335,7 +335,7 @@ export default function Todo() {
         })}
       </div>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="on-bg text-sm text-muted-foreground">
         {CATEGORY_META[category].description}
       </p>
 

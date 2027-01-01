@@ -92,7 +92,7 @@ export function KinshipTab({
           <p className="px-1 text-sm text-muted-foreground"><Trans>Vì sao: {answer.reason}</Trans></p>
         </>
       ) : people ? (
-        <p className="flex items-start gap-2 px-1 text-sm text-muted-foreground"><span aria-hidden="true">ⓘ</span>{t`Chọn đủ hai người để xem kết quả.`}</p>
+        <p className="on-bg flex items-start gap-2 px-1 text-sm text-muted-foreground"><span aria-hidden="true">ⓘ</span>{t`Chọn đủ hai người để xem kết quả.`}</p>
       ) : null}
     </div>
   );

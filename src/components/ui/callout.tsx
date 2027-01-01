@@ -81,6 +81,7 @@ export const Callout = React.forwardRef<HTMLDivElement, CalloutProps>(
     return (
       <div
         ref={ref}
+        data-callout=""
         className={cn(calloutBoxClass(tone), className)}
         {...props}
       >

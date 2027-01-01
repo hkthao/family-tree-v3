@@ -720,7 +720,7 @@ html[data-bg="on"] .min-h-dvh.bg-background {
   background-color: transparent;
 }
 html[data-bg="on"] header.bg-background,
-html[data-bg="on"] aside.bg-background,
+html[data-bg="on"] aside.bg-background:not(:has(.sheet-header)),
 html[data-bg="on"] [data-side-card] {
   background-color: hsl(var(--background) / 0.88);
   -webkit-backdrop-filter: blur(8px);
@@ -739,7 +739,24 @@ html[data-bg="on"] .on-bg {
   backdrop-filter: blur(20px) saturate(1.4);
 }
 
-/* Gom nhiều đoạn vào một tấm: lớp con bên trong không vẽ thêm tấm nữa. */
+/* Hộp ghi chú nền trong: đặc lại để ảnh không lẫn vào chữ (viền và icon vẫn mang màu tông). */
+html[data-bg="on"] [data-callout] {
+  background-color: hsl(var(--card) / 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+/* Số bước chưa tới là vòng tròn rỗng: lót nền để số đọc được. */
+html[data-bg="on"] .step[data-state="todo"] .step-dot {
+  background-color: hsl(var(--card) / 0.92);
+}
+/* Trang đứng riêng (không tìm thấy, kết nối app): giữ nền trơn. */
+html[data-bg="on"] .min-h-dvh.bg-background.bg-solid {
+  background-color: hsl(var(--background));
+}
+
+/* Gom nhiều đoạn vào một tấm: lớp con bên trong không vẽ thêm tấm nữa.
+ * Trong ngăn kéo và hộp thoại nền đã đặc nên cũng không vẽ. */
+html[data-bg="on"] :is(.side-panel-body, dialog, [role="dialog"]) .on-bg,
 html[data-bg="on"] .on-bg .on-bg {
   padding: 0;
   border-radius: 0;

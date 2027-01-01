@@ -73,7 +73,7 @@ export function PersonNavButtons({
       >
         {t`← Người trước`}
       </Button>
-      <span className="text-xs text-muted-foreground tabular-nums">
+      <span className="on-bg text-xs text-muted-foreground tabular-nums">
         {position} / {ctx.total}
       </span>
       <Button

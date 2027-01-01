@@ -51,7 +51,7 @@ export function Breadcrumb({
   const parent = items.length >= 2 ? items[items.length - 2] : null;
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm">
+    <nav aria-label="Breadcrumb" className="on-bg w-fit text-sm">
       {/* Mobile: just "← parent" link */}
       <div className="sm:hidden">
         {parent?.to ? (

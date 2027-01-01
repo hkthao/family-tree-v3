@@ -492,7 +492,7 @@ export default function Clans() {
           </div>
 
           {tab === "community" && !isPlatformAdmin && (
-            <p className="flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
+            <p className="on-bg flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
               <IconInfo className="mt-0.5 size-4 shrink-0 text-primary" />
               <span><Trans>
                   Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn

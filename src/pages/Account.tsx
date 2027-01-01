@@ -139,7 +139,7 @@ export function AccountContent() {
 function AccountGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="field-section-caption px-4 pb-1.5 font-sans text-sm font-semibold text-muted-foreground">{title}</h2>
+      <h2 className="on-bg field-section-caption px-4 pb-1.5 [html[data-bg=on]_&]:mb-1.5 font-sans text-sm font-semibold text-muted-foreground">{title}</h2>
       {children}
     </section>
   );

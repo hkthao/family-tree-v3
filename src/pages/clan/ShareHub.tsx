@@ -398,7 +398,7 @@ export default function ShareHub({
         </ul>
       )}
 
-      <p className="text-sm text-muted-foreground">{t`Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì.`}</p>
+      <p className="on-bg text-sm text-muted-foreground">{t`Muốn đổi phần nào của dòng họ được hiện ra ngoài? Vào Cài đặt dòng họ › Trang dòng họ hiển thị gì.`}</p>
 
       <SidePanel
         open={!!selected}

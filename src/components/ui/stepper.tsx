@@ -43,11 +43,11 @@ export function Stepper({ steps, current, orientation = "vertical", className }:
                 <>
                   {dot}
                   {back ? (
-                    <button type="button" className="step-head step-head--back" onClick={back}>
+                    <button type="button" className="step-head step-head--back on-bg" onClick={back}>
                       <span className="min-w-0 flex-1"><span className="step-title block">{step.title}</span>{step.summary && <span className="step-summary block">{step.summary}</span>}</span>
                     </button>
                   ) : (
-                    <div className="step-head">
+                    <div className="step-head on-bg">
                       <div className="min-w-0 flex-1">
                         <h3 className="step-title">{step.title}</h3>
                         {state === "done" && step.summary && <p className="step-summary">{step.summary}</p>}

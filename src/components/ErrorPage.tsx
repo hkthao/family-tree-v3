@@ -81,7 +81,7 @@ export function ErrorPage({ variant, missingClan }: { variant: Variant; missingC
   const content = <><Icon className="size-5" />{primary.label}</>;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+    <div className="bg-solid flex min-h-dvh flex-col bg-background text-foreground">
       <header className="flex min-h-16 items-center px-4 lg:min-h-[76px] lg:px-[18px]">
         <a href={home} className={`clan-name inline-flex items-center gap-3 text-lg font-bold text-primary lg:text-[21px] ${focusRing}`}>
           <AppLogo size={32} className="rounded-lg" />

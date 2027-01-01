@@ -99,7 +99,7 @@ function Index() {
 
       {filtered.map((section) => (
         <section key={section.label} className="space-y-2">
-          <h2 className="text-lg font-semibold pt-2">{section.label}</h2>
+          <h2 className="on-bg text-lg font-semibold pt-2">{section.label}</h2>
           <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
             {section.articles.map((a) => (
               <FeedRow

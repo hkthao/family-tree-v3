@@ -14,7 +14,7 @@ export const TREE_MINIMAP_POSITION = "bottom-[60px] right-2.5";
 
 export function TreeStatus({ children }: { children: ReactNode }) {
   return (
-    <div className="print-hide flex items-start gap-2 px-1.5 text-sm text-muted-foreground">
+    <div className="on-bg print-hide flex items-start gap-2 px-1.5 text-sm text-muted-foreground">
       <IconInfo aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       {children}
     </div>
