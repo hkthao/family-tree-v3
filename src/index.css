@@ -300,7 +300,7 @@
     .select-popup-option:active {
       scale: 1;
       opacity: 1;
-      background-color: var(--hover-bg, var(--soft));
+      background-color: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card))));
       transition-duration: 0s;
     }
   }
@@ -1108,7 +1108,7 @@ div[data-color-mode] .w-md-editor {
 .check-row:has(.check-control:disabled) { cursor: not-allowed; }
 .check-row:has(.check-control:disabled) > span { opacity: .55; }
 @media (hover: hover) {
-  .check-row:has(.check-control:enabled):hover { background: var(--hover-bg, var(--soft)); }
+  .check-row:has(.check-control:enabled):hover { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
 }
 .read-view .date-parts,
 .read-view .date-card { background: transparent; }

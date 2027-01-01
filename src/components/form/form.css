@@ -296,7 +296,7 @@
 .choice-row:has(input:focus-visible) { background: var(--soft); }
 .choice-row > .check-control:focus-visible { outline: none; box-shadow: none; }
 @media (hover: hover) {
-  .choice-row:has(input:enabled):hover { background: var(--hover-bg, var(--soft)); }
+  .choice-row:has(input:enabled):hover { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
 }
 .choice-row:has(input:disabled) { cursor: not-allowed; }
 .choice-row:has(input:disabled) > :is(.choice-row-mark, .choice-row-copy) { opacity: .55; }

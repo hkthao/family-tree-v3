@@ -393,7 +393,7 @@
 /* Chỉ thiết bị có chuột mới có hover, tránh kẹt màu sau khi chạm. */
 @media (hover: hover) {
   .auth-button--primary:hover:not(:disabled) { filter: brightness(1.1); }
-  .auth-button--secondary:hover:not(:disabled) { background: var(--hover-bg, var(--soft)); }
+  .auth-button--secondary:hover:not(:disabled) { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
   .auth-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .auth-pill button:hover { opacity: 1; }
 }

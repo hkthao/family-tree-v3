@@ -122,7 +122,7 @@
   background: var(--soft);
 }
 @media (hover: hover) {
-  .select-popup-option:hover { background: var(--hover-bg, var(--soft)); }
+  .select-popup-option:hover { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
 }
 .select-popup-option:focus-visible { outline: none; }
 @media (forced-colors: active) {
