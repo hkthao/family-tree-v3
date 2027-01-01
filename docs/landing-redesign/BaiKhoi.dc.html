@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khối thêm của bài</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap">
+<style>body{margin:0}a{color:inherit}a:hover{opacity:.85}</style>
+</helmet>
+<div style="--bg:{{ bg }}; --band:{{ band }}; --card:{{ card }}; --ink:{{ ink }}; --mut:{{ mut }}; --line:{{ line }}; --pri:{{ pri }}; --priText:{{ priText }}; --gold:{{ gold }}; background:var(--bg); color:var(--ink); font-family:'Be Vietnam Pro',system-ui,sans-serif; min-height:560px; width:780px">
+<div style="box-sizing:border-box; width:780px; padding:40px; display:flex; flex-direction:column; gap:24px"><h2 style="margin:0; font-family:'Noto Serif',Georgia,serif; font-size:26px">Khối chỉ hiện khi bài có dữ liệu</h2><p style="margin:0; font-size:16px; color:var(--mut)">Ví dụ lấy từ bài "Xông đất – hái lộc đầu năm".</p><dl style="margin:0; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:8px 24px"><div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:14px 0; border-bottom:1px solid var(--line)"><dt style="flex:0 0 120px; font-weight:600">Thời gian</dt><dd style="margin:0; flex:1 1 260px">Sáng mùng 1 Tết.</dd></div><div style="display:flex; flex-wrap:wrap; gap:4px 24px; padding:14px 0; border-bottom:1px solid var(--line)"><dt style="flex:0 0 120px; font-weight:600">Vùng</dt><dd style="margin:0; flex:1 1 260px">Miền Bắc, Miền Trung, Miền Nam</dd></div></dl><div style="border-top:2px solid var(--ink); padding-top:16px"><h3 style="margin:0 0 10px; font-family:'Noto Serif',Georgia,serif; font-size:20px">Nguồn tham khảo</h3><p style="margin:0">Tổng hợp dân gian.</p></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+const d = this.props.dark ?? false;
+const c = this.props.compact ?? false;
+return {
+compact: c, wide: !c,
+open: !!(this.state && this.state.open), showMenu: c && !!(this.state && this.state.open),
+toggle: () => this.setState((st) => ({ open: !(st && st.open) })),
+bg: d ? '#0F0D0C' : '#E4E1DA', band: d ? '#171311' : '#DBD8D1', card: d ? '#211C1A' : '#F1EFEA',
+ink: d ? '#F5F1EA' : '#292019', mut: d ? '#BEB4A8' : '#564C45', line: d ? '#4A413D' : '#C7C2B8',
+pri: d ? '#B03A3A' : '#792A2A', priText: d ? '#FF9A8C' : '#792A2A', gold: d ? '#D4A045' : '#8A5B20'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bạn đang không có mạng</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap">
+<style>body{margin:0}a{color:inherit}a:hover{opacity:.85}</style>
+</helmet>
+<div style="--bg:{{ bg }}; --card:{{ card }}; --ink:{{ ink }}; --mut:{{ mut }}; --line:{{ line }}; --pri:{{ pri }}; --priText:{{ priText }}; --gold:{{ gold }}; background:var(--bg); color:var(--ink); font-family:'Be Vietnam Pro',system-ui,sans-serif; min-height:860px; display:flex; flex-direction:column"><header style="border-bottom:1px solid var(--line)"><div style="max-width:1160px; width:100%; margin:0 auto; padding-left:clamp(14px,4vw,40px); padding-right:clamp(14px,4vw,40px); box-sizing:border-box; display:flex; align-items:center; min-height:76px"><a href="https://donghoviet.thaohk.com/" style="display:flex; align-items:center; gap:12px; text-decoration:none; font-family:'Noto Serif',Georgia,serif; font-weight:700; font-size:21px"><img src="/_blob/2b5f6eb26580159c69c56792e5a4a236" alt="" style="width:40px; height:40px; border-radius:10px">Dòng Họ Việt</a></div></header>
+<main style="flex:1; max-width:1160px; width:100%; margin:0 auto; padding-left:clamp(14px,4vw,40px); padding-right:clamp(14px,4vw,40px); box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:20px; padding-top:40px; padding-bottom:56px">
+<svg aria-hidden="true" viewBox="0 0 320 180" style="width:100%; max-width:360px; height:auto"><rect x="128" y="8" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--gold)" stroke-width="2" /><circle cx="160" cy="25" r="7" fill="var(--gold)"/><path d="M147 44c3-9 23-9 26 0" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/><path d="M160 54v28M64 82h192M64 82v30M160 82v30" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><rect x="32" y="112" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--mut)" stroke-width="2" /><circle cx="64" cy="129" r="7" fill="var(--mut)"/><path d="M51 148c3-9 23-9 26 0" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round"/><rect x="128" y="112" width="64" height="46" rx="10" fill="var(--card)" stroke="var(--mut)" stroke-width="2" /><circle cx="160" cy="129" r="7" fill="var(--mut)"/><path d="M147 148c3-9 23-9 26 0" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round"/><path d="M256 82v6M256 96v5" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="135" r="34" fill="var(--bg)" stroke="var(--priText)" stroke-width="2.5" stroke-dasharray="0"/><g fill="none" stroke="var(--priText)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M238 128c11-10 25-10 36 0M245 138c7-6 15-6 22 0M256 149v.5M240 117l32 36"/></g></svg>
+<span style="font-size:14px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)">Mất kết nối</span>
+<h1 style="margin:0; max-width:680px; font-family:'Noto Serif',Georgia,serif; font-size:clamp(30px,4vw,46px); line-height:1.25; text-wrap:balance">Bạn đang không có mạng</h1>
+<p style="margin:0; max-width:520px; font-size:18px; line-height:1.65; color:var(--mut)">Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại.</p>
+<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px"><a href="#" style="display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 22px; border-radius:999px; font-weight:600; font-size:16px; text-decoration:none; background:var(--pri); color:#F7F4EF; border:1px solid var(--pri)">Thử lại</a></div>
+
+</main>
+<footer style="border-top:1px solid var(--line)"><div style="max-width:1160px; width:100%; margin:0 auto; padding-left:clamp(14px,4vw,40px); padding-right:clamp(14px,4vw,40px); box-sizing:border-box; padding-top:20px; padding-bottom:20px; text-align:center; font-size:15px; color:var(--mut)">Cần giúp? Gửi thư cho <a href="mailto:support@thaohk.com">support@thaohk.com</a></div></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const d = this.props.dark ?? false;
+return d ? {"bg": "#0F0D0C", "card": "#211C1A", "ink": "#F5F1EA", "mut": "#BEB4A8", "line": "#4A413D", "pri": "#B03A3A", "priText": "#FF9A8C", "gold": "#D4A045"} : {"bg": "#E4E1DA", "card": "#F1EFEA", "ink": "#292019", "mut": "#564C45", "line": "#C7C2B8", "pri": "#792A2A", "priText": "#792A2A", "gold": "#8A5B20"};
+}
+}
+</script>
+</body>
+</html>
