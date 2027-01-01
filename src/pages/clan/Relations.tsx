@@ -30,6 +30,7 @@ import { BacThangContent } from "@/pages/clan/BacThang";
 import { SidePanel } from "@/components/SidePanel";
 import { Button } from "@/components/ui/button";
 import { PanelActionBar } from "@/components/ui/form-actions";
+import { TreeStatus } from "@/components/tree/TreeStage";
 import { useToast } from "@/components/Toast";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { clampFanGens, fanGenChoices, readFanPrefs } from "@/lib/tree/fanModel";
@@ -200,6 +201,7 @@ export function RelationsContent({
 
       {idx && focal && (
         <>
+          {showDescription && <TreeStatus id="relations"><span className="min-w-0">{relationsDescription()}</span></TreeStatus>}
           {/* Chọn người + xuất PDF cùng một hàng. */}
           <div className="relative z-20 flex items-center gap-2 lg:flex-wrap">
             <TabSlot />
@@ -227,7 +229,6 @@ export function RelationsContent({
               </span>
             </Button>
           </div>
-          {showDescription && <p className="text-sm text-muted-foreground">{relationsDescription()}</p>}
           <SidePanel
             open={exportOpen}
             title={t`Xuất PDF`}

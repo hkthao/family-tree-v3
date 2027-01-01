@@ -2,14 +2,14 @@
   display: grid;
   /* Cột co được: một dòng dài bên trong không được kéo cột rộng hơn khung (chui xuống dưới cột phụ). */
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
   --overview-row-size: 17px;
   overflow-wrap: anywhere;
 }
 
 main.container.app-frame:has(> .clan-overview) {
-  padding-block: 12px;
+  padding-bottom: 12px;
   padding-inline: var(--gutter);
 }
 
@@ -17,7 +17,7 @@ main.container.app-frame:has(> .clan-overview) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -191,7 +191,7 @@ main.container.app-frame:has(> .clan-overview) {
 @media (min-width: 1024px) {
   .clan-overview { --overview-row-size: 15px; }
   .overview-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  main.container.app-frame:has(> .clan-overview) { padding: 18px 14px; }
+  main.container.app-frame:has(> .clan-overview) { padding-bottom: 18px; padding-inline: 14px; }
   .clan-overview [data-section-card="row"] > header,
   .overview-row { min-height: 48px; }
   .overview-cta { width: fit-content; margin-inline-start: auto; }

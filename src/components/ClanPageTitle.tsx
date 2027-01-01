@@ -23,7 +23,7 @@ export function ClanPageTitle({ clanId, about }: { clanId: string; /** L·ªùi gi·
   if (!page) return null;
   const [Icon, title, description] = page;
   return (
-    <div className={`mb-3 space-y-2 ${key === "" && about ? "on-bg" : ""}`}>
+    <div className={`mb-2 space-y-2 ${key === "" && about ? "on-bg" : ""}`}>
       <PageHeader
         icon={<Icon className="h-7 w-7" />}
         title={title}

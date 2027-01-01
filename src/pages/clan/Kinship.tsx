@@ -31,12 +31,6 @@ export function KinshipContent({ clanId, userId }: { clanId: string; userId: str
     else next.delete(slot);
     setParams(next, { replace: true });
   }
-  function clearPicks() {
-    const next = new URLSearchParams(params);
-    next.delete("a");
-    next.delete("b");
-    setParams(next, { replace: true });
-  }
   function swap() {
     const next = new URLSearchParams(params);
     if (bId) next.set("a", bId); else next.delete("a");
@@ -52,7 +46,7 @@ export function KinshipContent({ clanId, userId }: { clanId: string; userId: str
   if (!isMember) return <p className="text-sm text-muted-foreground">{t`Bạn cần là thành viên dòng họ để tra cứu xưng hô.`}</p>;
   return <KinshipTab loading={isLoading} error={error as Error | null} people={data?.ordered ?? null}
     personA={personA} personB={personB} answer={result} path={path}
-    onPick={setPick} onClear={clearPicks} onSwap={swap} />;
+    onPick={setPick} onSwap={swap} />;
 }
 
 /** Route cũ /kinship → chế độ xưng hô của trang Danh bạ. */

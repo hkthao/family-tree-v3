@@ -24,6 +24,7 @@ import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
 import { CriticalBanner } from "@/components/CriticalBanner";
 import { MascotTip } from "@/components/MascotTip";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
+import { GuestOnly } from "@/components/GuestOnly";
 import { RequireAuth } from "@/components/RequireAuth";
 import { AppBackground } from "@/components/AppBackground";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
@@ -174,8 +175,8 @@ export default function App() {
           <PlatformSide>
           <Suspense fallback={<PageLoader />}>
             <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
+              <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+              <Route path="/signup" element={<GuestOnly><Signup /></GuestOnly>} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/share/:token/*" element={<ClanSiteRoot />} />

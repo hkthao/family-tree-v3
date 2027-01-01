@@ -13,7 +13,7 @@ export const TREE_FRAME_CLASS = "tree-stage-height tree-frame relative overflow-
 export const TREE_MINIMAP_POSITION = "bottom-[60px] right-2.5";
 
 /** Dòng thông tin / hướng dẫn trên khung cây; bấm × thì tắt hẳn trên máy này (nhớ riêng từng loại). */
-export function TreeStatus({ children, id }: { children: ReactNode; id: "count" | "fan" | "ladder" | "lineage" }) {
+export function TreeStatus({ children, id }: { children: ReactNode; id: "count" | "fan" | "ladder" | "lineage" | "relations" | "kinship" | "community" }) {
   const key = `family-tree:tree-status-hidden:${id}`;
   const [closed, setClosed] = useState<string | null>(null);
   let stored = false;

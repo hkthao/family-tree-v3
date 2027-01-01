@@ -1954,8 +1954,8 @@ export default function Tree() {
           </div>
         ) : mode === "fan" ? (
           <>
-            {focalSearch}
             {treeStatus}
+            {focalSearch}
             <div className="space-y-2">
               {data && (
                 <Suspense
@@ -1980,8 +1980,8 @@ export default function Tree() {
           </>
         ) : mode === "3d" ? (
           <>
-            {focalSearch}
             {treeStatus}
+            {focalSearch}
             <div className="space-y-2">
               <Suspense
                 fallback={
@@ -2009,8 +2009,8 @@ export default function Tree() {
           <>
             {data && data.persons.length > 0 && (
               <>
-                {focalSearch}
                 {treeStatus}
+                {focalSearch}
 
                 {renderTreeWrap(
                   <div

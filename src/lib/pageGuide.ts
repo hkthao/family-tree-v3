@@ -283,7 +283,7 @@ const originalGuides = {
           t`Gõ tên người sẽ xưng rồi bấm tên trong kết quả.`,
           t`Bấm ô cạnh số 2.`,
           t`Gõ tên người được gọi rồi bấm tên trong kết quả. Khi đủ hai người, đọc cách gọi ở phần “Kết quả” bên dưới. Xem “Cách gọi khác” nếu có.`,
-          t`Muốn tra chiều ngược lại, bấm “Đổi chỗ”, nút có hai mũi tên dưới hai ô. Muốn bỏ cả hai tên và bắt đầu lại, bấm “Chọn lại” có dấu X cạnh đó.`,
+          t`Muốn tra chiều ngược lại, bấm “Đổi chỗ”, nút có hai mũi tên trong ô thứ hai. Muốn bỏ một tên để chọn lại, bấm dấu X trong ô đó.`,
         ),
       ],
       article: () => ({ slug: "xung-ho", label: t`Tra cứu xưng hô` }),

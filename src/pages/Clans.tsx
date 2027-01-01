@@ -20,7 +20,7 @@ import {
   IconPlus,
   IconSearch,
   IconTree,
-  IconUsers, IconHelp, IconInfo, IconX } from "@/components/icons";
+  IconUsers, IconHelp, IconX } from "@/components/icons";
 import { ClanBadges } from "@/components/ClanBadges";
 import { ClanListSkeleton } from "@/components/ClanListSkeleton";
 import { ClanQualityTip } from "@/components/ClanQualityTip";
@@ -29,6 +29,7 @@ import { ClanRecord, ClanRecordList } from "@/components/ClanRecord";
 import { DividedList } from "@/components/DividedList";
 import { CLAN_EXTRA_ROW, ClanExtraLabel } from "@/components/ClanExtraRow";
 import { DAI_GIA_PHA_OPEN } from "@/lib/daiGiaPhaAccess";
+import { TreeStatus } from "@/components/tree/TreeStage";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { EmptyState } from "@/components/EmptyState";
@@ -492,13 +493,12 @@ export default function Clans() {
           </div>
 
           {tab === "community" && !isPlatformAdmin && (
-            <p className="on-bg flex items-start gap-2 px-0.5 text-[15px] text-muted-foreground">
-              <IconInfo className="mt-0.5 size-4 shrink-0 text-primary" />
-              <span><Trans>
+            <TreeStatus id="community">
+              <span className="min-w-0"><Trans>
                   Dòng họ công khai bạn chưa tham gia — chỉ xem cây, người còn
                   sống được ẩn.
               </Trans></span>
-            </p>
+            </TreeStatus>
           )}
 
           {tab === "historical" && (

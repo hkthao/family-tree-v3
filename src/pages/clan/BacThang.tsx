@@ -26,6 +26,7 @@ import {
   IconDownload,
   IconShare2,
 } from "@/components/icons";
+import { Callout } from "@/components/ui/callout";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/Toast";
 import { downloadBlob, sharePngBlob } from "@/lib/cards/exportCard";
@@ -372,16 +373,6 @@ export function LadderView({
     <div className="space-y-2">
       {/* Máy tính: nút nằm ngoài như các tab cây khác; điện thoại: trong ngăn Tuỳ chọn. */}
       {actionsSlot && createPortal(actions, actionsSlot)}
-      <TreeToolbar actions={actionsSlot ? null : actions}>
-          <FocalPersonField
-            id="bac-thang-person"
-            value={focal.id}
-            options={options}
-            onChange={(v) => onPick(v)}
-            refresh={refresh}
-            panel={{ open: optionsOpen, onClick: () => setOptionsOpen(true) }}
-          />
-      </TreeToolbar>
       <TreeStatus id="ladder">
         <span className="min-w-0">
           {t`Tổ tiên đi lên, con cháu đi xuống từ người đang chọn.`}
@@ -400,13 +391,23 @@ export function LadderView({
           )}
         </span>
       </TreeStatus>
+      <TreeToolbar actions={actionsSlot ? null : actions}>
+          <FocalPersonField
+            id="bac-thang-person"
+            value={focal.id}
+            options={options}
+            onChange={(v) => onPick(v)}
+            refresh={refresh}
+            panel={{ open: optionsOpen, onClick: () => setOptionsOpen(true) }}
+          />
+      </TreeToolbar>
       {slots.some((x) => x.moreAbove) && (
-        <p className="text-xs text-muted-foreground">
+        <Callout tone="info">
           <Trans>
             Bậc thang hiện tối đa 17 đời tổ tiên gần nhất. Dấu ▲ là người còn tổ
             tiên cao hơn nữa — chọn người đó để xem tiếp lên trên.
           </Trans>
-        </p>
+        </Callout>
       )}
       <Scene
         slots={slots}

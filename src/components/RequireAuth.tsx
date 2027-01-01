@@ -5,7 +5,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { AuthEntering } from "@/components/auth/AuthEntering";
 import { TermsConsentGate } from "@/components/TermsConsentGate";
 import { useAuth } from "@/hooks/useAuth";
-import { signOutAndClearCache } from "@/lib/auth-actions";
+import { signOutEvenOffline } from "@/lib/auth-actions";
 import { queryKeys } from "@/lib/queries/keys";
 import { getMyProfile } from "@/lib/queries/profile";
 
@@ -39,15 +39,17 @@ export function RequireAuth({ children }: Props) {
 
   useEffect(() => {
     if (orphaned) {
-      void signOutAndClearCache();
+      // Có hạn chờ và tự xoá phiên trên máy, rồi tải lại: mất mạng cũng không kẹt ở màn chờ.
+      void signOutEvenOffline().then(() => window.location.reload());
     }
   }, [orphaned]);
 
-  if (loading || (user && profileLoading)) {
+  // Phiên mồ côi: chờ đăng xuất xong rồi mới về /login, kẻo trang đăng nhập thấy còn phiên lại đẩy ngược vào đây.
+  if (loading || (user && profileLoading) || orphaned) {
     return <AuthEntering />;
   }
 
-  if (!user || orphaned) {
+  if (!user) {
     // Khách bấm link dòng họ từ Facebook → ĐƯA SANG TRANG XEM TRƯỚC CÔNG KHAI
     // thay vì đá thẳng về /login. Trang đó tự xử: dòng họ công khai thì hiện
     // cây gia phả (đã che người còn sống) + nút đăng nhập; riêng tư thì mời

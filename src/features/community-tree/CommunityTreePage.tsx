@@ -566,6 +566,7 @@ export default function CommunityTreePage() {
         <Callout
           id="dgp-write-notice"
           tabIndex={-1}
+          dismissible={false}
           tone="info"
           title={t`Tài khoản của bạn chỉ được xem`}
         >

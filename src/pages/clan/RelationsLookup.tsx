@@ -68,7 +68,10 @@ export function RelationsLookup({ clanId, focal, report, onSelect, off }: {
   const ancestors = [...report.line.map((person, index) => ({ person, label: ancestorLabel(index + 1) })), ...(report.mother ? [{ person: report.mother, label: t`Mẹ` }] : [])];
   const relatives = report.fatherSiblings.length + report.motherSiblings.length;
   return (
-    <div className="space-y-2.5" data-testid="relations-content">
+    <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:items-start" data-testid="relations-content">
+      {/* Máy tính: con cháu thường đông nên đứng riêng cột phải. Cột trái (và điện thoại) xếp theo vai từ lớn đến
+        nhỏ: tổ tiên, bác chú, anh chị em, vợ chồng. */}
+      <div className="min-w-0 space-y-2">
       <section className="overflow-hidden rounded-[18px] border-t-4 border-primary bg-card px-3.5 pb-3 shadow-sm" data-testid="relation-person-card">
         <div className="flex min-h-[72px] items-center gap-3">
           <div aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-soft text-sm font-bold text-primary">{focal.full_name.split(/\s+/).map((part) => part[0]).slice(-2).join("")}</div>
@@ -83,20 +86,20 @@ export function RelationsLookup({ clanId, focal, report, onSelect, off }: {
           <Info label={t`Nơi an táng`} value={focal.burial_place || "—"} />
         </div>
       </section>
-
-      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:items-start">
         <RelationGroup title={t`Tổ tiên (dòng cha)`} count={ancestors.length} empty={t`Chưa ghi nhận cha mẹ.`} icon={<IconTree className="size-4 text-primary" />}>
           {ancestors.map(({ person, label }) => <RelationRow key={person.id} badge={label} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
-        </RelationGroup>
-        <RelationGroup title={t`Vợ / chồng`} count={report.spouses.length} empty={t`Chưa ghi nhận vợ/chồng.`} icon={<IconUsers className="size-4 text-primary" />}>
-          {report.spouses.map((person) => <RelationRow key={person.id} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
-        </RelationGroup>
-        <RelationGroup title={t`Anh chị em`} count={report.siblings.length} empty={t`Không có anh chị em được ghi nhận.`} icon={<IconUsers className="size-4 text-primary" />}>
-          {report.siblings.map((person) => <RelationRow key={person.id} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
         </RelationGroup>
         <RelationGroup title={t`Bác, chú, cô, cậu, dì`} count={relatives} empty={t`Chưa ghi nhận anh chị em của cha mẹ.`} icon={<IconUsers className="size-4 text-primary" />}>
           {[...report.fatherSiblings.map((person) => ({ person, side: t`Bên cha` })), ...report.motherSiblings.map((person) => ({ person, side: t`Bên mẹ` }))].map(({ person, side }) => <RelationRow key={`${side}-${person.id}`} badge={side} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
         </RelationGroup>
+        <RelationGroup title={t`Anh chị em`} count={report.siblings.length} empty={t`Không có anh chị em được ghi nhận.`} icon={<IconUsers className="size-4 text-primary" />}>
+          {report.siblings.map((person) => <RelationRow key={person.id} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
+        </RelationGroup>
+        <RelationGroup title={t`Vợ / chồng`} count={report.spouses.length} empty={t`Chưa ghi nhận vợ/chồng.`} icon={<IconUsers className="size-4 text-primary" />}>
+          {report.spouses.map((person) => <RelationRow key={person.id} onClick={() => onSelect(person.id)}><span className="block font-semibold">{person.full_name}</span><span className="block text-sm text-muted-foreground">{details(person)} · {t`Đời ${person.generation ?? "—"}`}</span></RelationRow>)}
+        </RelationGroup>
+      </div>
+      <div className="min-w-0">
         <RelationGroup title={t`Con cháu`} count={report.rows.length} empty={t`Chưa ghi nhận con cháu.`} icon={<IconTree className="size-4 text-primary" />}>
           <p className="px-3.5 pb-1 pt-2 text-sm text-muted-foreground">{t`Có ${report.summary}.`}</p>
           <PagedRows key={focal.id} rows={report.rows}>{(row) => <RelationRow key={row.person.id} badge={t`Đời ${row.person.generation === null ? "—" : row.person.generation - off}`} onClick={() => onSelect(row.person.id)}><span className="block font-semibold">{row.person.full_name}</span><span className="block text-sm text-muted-foreground">{details(row.person)}{row.spouses.length > 0 && <> · {t`Vợ / chồng`}: {row.spouses.map((s) => `${s.full_name}${s.birth_date ? ` (${yearOf(s.birth_date)})` : ""}${s.death_date ? `–${yearOf(s.death_date)}` : ""}`).join(", ")}</>}{(row.father || row.mother) && <> · {t`Bố / Mẹ`}: {[row.father?.full_name, row.mother?.full_name].filter(Boolean).join(" · ")}</>}</span></RelationRow>}</PagedRows>

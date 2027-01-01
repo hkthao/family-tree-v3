@@ -21,7 +21,7 @@ const Alert = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & { variant?: AlertVariant }
 >(({ variant = "default", ...props }, ref) => (
-  <Callout ref={ref} role="alert" tone={TONE_OF[variant]} {...props} />
+  <Callout ref={ref} role="alert" tone={TONE_OF[variant]} persist={false} {...props} />
 ));
 Alert.displayName = "Alert";
 

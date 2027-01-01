@@ -780,11 +780,13 @@ html[data-bg="on"] .on-bg-group:not(:has(.app-fab)) .on-bg {
   html[data-bg="on"] main header.on-bg { padding-block: 5px; }
 }
 
-/* Nhịp chuẩn giữa các khối của một trang là 8px. Chỉ áp cho khung trang; bên trong thẻ giữ nguyên. */
-main > :is(.space-y-3, .space-y-4) > :not([hidden]) ~ :not([hidden]),
-main > :is(div, section) > :is(.space-y-3, .space-y-4) > :not([hidden]) ~ :not([hidden]) {
+/* Nhịp chuẩn giữa các khối của một trang là 8px, ở mọi lớp bọc (ô tìm kiếm, danh sách, phân trang…).
+ * Chỉ áp ngoài thẻ; bên trong thẻ giữ nguyên. */
+main:is(.space-y-3, .space-y-4) > :not([hidden]) ~ :not([hidden]),
+main :is(.space-y-3, .space-y-4):not(.bg-card, .bg-card *, [data-legal-section] *) > :not([hidden]) ~ :not([hidden]) {
   margin-top: 0.5rem;
 }
+main :is(.grid, .flex-col):is(.gap-3, .gap-4):not(.bg-card, .bg-card *) { row-gap: 0.5rem; }
 
 /* Gom nhiều đoạn vào một tấm: lớp con bên trong không vẽ thêm tấm nữa.
  * Trong ngăn kéo và hộp thoại nền đã đặc nên cũng không vẽ. */
@@ -1166,7 +1168,11 @@ div[data-color-mode] .w-md-editor {
 
 /* Khoảng trên của MỌI trang như nhau, nội dung bắt đầu ngay dưới thanh trên. Đừng đặt pt-/py- riêng ở từng trang.
    Trang Cây có khung riêng nên không theo. */
-html main.app-frame:not([data-tree-page]) { padding-top: 0.5rem; }
+/* Viên nút trên thanh cách khối đầu tiên đúng 8px: điện thoại thanh dư sẵn 5px, máy tính (cao 60px) dư đủ 8px. */
+html main.app-frame:not([data-tree-page]) { padding-top: 3px; }
+@media (min-width: 1024px) {
+  html main.app-frame:not([data-tree-page]) { padding-top: 0; }
+}
 /* Hàng chỉ chứa nút hướng dẫn: trên máy tính rỗng (hướng dẫn nằm ở cột bên) thì không chiếm chỗ. */
 
 /* Ngăn kéo không có thanh nút dính đáy: chừa mép dưới, nội dung cuộn không chạm cạnh bo của ngăn.

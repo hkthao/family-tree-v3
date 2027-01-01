@@ -1,14 +1,13 @@
-import { Trans } from "@lingui/react/macro";
+import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 
-import { FilterableSelect } from "@/components/FilterableSelect";
+import { PersonSelect } from "@/components/PersonSelect";
 import { CardIcon } from "@/components/CardIcon";
-import { FormSection } from "@/components/form/FormSection";
-import { IconSwap, IconUser, IconUsers, IconX, IconChevronDown } from "@/components/icons";
+import { TreeStatus } from "@/components/tree/TreeStage";
+import { IconSwap, IconUsers, IconChevronDown } from "@/components/icons";
 import { KinshipPathCard } from "@/components/KinshipPathCard";
 import { LoadingState } from "@/components/LoadingState";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import type { KinshipKind } from "@/lib/kinship";
 import { extendedTerms, type ExtendedTerms } from "@/lib/kinshipExtended";
 import type { PathStep } from "@/lib/kinshipPath";
@@ -31,7 +30,6 @@ export function KinshipTab({
   answer,
   path,
   onPick,
-  onClear,
   onSwap,
 }: {
   loading: boolean;
@@ -42,7 +40,6 @@ export function KinshipTab({
   answer: KinshipAnswer | null;
   path: PathStep[] | null;
   onPick: (slot: "a" | "b", id: string) => void;
-  onClear: () => void;
   onSwap: () => void;
 }) {
   const options = (people ?? []).map((p) => ({
@@ -63,19 +60,16 @@ export function KinshipTab({
 
   return (
     <div className="space-y-3">
-      {people && <div className="space-y-2">
-        <FormSection className="[&_.field-group]:border">
-          <PersonField label={t`Người thứ nhất`} options={options} value={aId} onChange={(id) => onPick("a", id)} />
-          <PersonField label={t`Người thứ hai`} options={options} value={bId} onChange={(id) => onPick("b", id)} />
-        </FormSection>
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" className="whitespace-nowrap px-3 sm:px-4" onClick={onClear} disabled={!aId && !bId}>
-            <IconX className="h-4 w-4" />{t`Chọn lại`}
-          </Button>
-          <Button type="button" className="whitespace-nowrap px-3 sm:px-4" onClick={onSwap} disabled={!aId && !bId}>
-            <IconSwap className="h-4 w-4" />{t`Đổi chỗ`}
-          </Button>
-        </div>
+      {people && !answer && <TreeStatus id="kinship"><span className="min-w-0">{t`Chọn đủ hai người để xem kết quả.`}</span></TreeStatus>}
+      {/* Cùng dáng ô chọn người với các tab Quan hệ / Bậc thang; bỏ tên bằng dấu × trong ô. Hai ô cùng lưới với hai
+          thẻ kết quả bên dưới để thẳng hàng, nút đổi chỗ nằm trong ô thứ hai. */}
+      {people && <div className="print-hide relative z-20 grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <PersonField id="kinship-a" label={t`Người thứ nhất`} options={options} value={aId} onChange={(id) => onPick("a", id)} />
+        <PersonField id="kinship-b" label={t`Người thứ hai`} options={options} value={bId} onChange={(id) => onPick("b", id)}
+          rightSlot={<button type="button" className="inline-flex h-8 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-hover disabled:opacity-40"
+            onClick={onSwap} disabled={!aId && !bId} aria-label={t`Đổi chỗ`} title={t`Đổi chỗ`}>
+            <IconSwap aria-hidden="true" className="size-4" />
+          </button>} />
       </div>}
 
       {answer?.kind === "same" ? (
@@ -84,15 +78,12 @@ export function KinshipTab({
         <EmptyState title={t`Không tìm thấy quan hệ`} description={answer.reason || t`Hai người chưa được nối trong gia phả.`} />
       ) : answer && personA && personB ? (
         <>
-          <div role="region" aria-label={t`Kết quả`} className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+          <div role="region" aria-label={t`Kết quả`} className="grid grid-cols-1 gap-2 lg:grid-cols-2">
             <CallCard from={personName(personA)} to={personName(personB)} term={answer.aCallsB} kind={answer.kind} />
             <CallCard from={personName(personB)} to={personName(personA)} term={answer.bCallsA} kind={answer.kind} />
           </div>
           {path && <KinshipPathCard steps={path} />}
-          <p className="px-1 text-sm text-muted-foreground"><Trans>Vì sao: {answer.reason}</Trans></p>
         </>
-      ) : people ? (
-        <p className="on-bg flex items-start gap-2 px-1 text-sm text-muted-foreground"><span aria-hidden="true">ⓘ</span>{t`Chọn đủ hai người để xem kết quả.`}</p>
       ) : null}
     </div>
   );
@@ -102,14 +93,16 @@ function personName(person: KinshipIndexPerson) {
   return person.full_name;
 }
 
-function PersonField({ label, options, value, onChange }: {
+function PersonField({ id, label, options, value, onChange, rightSlot }: {
+  id: string;
   label: string;
   options: { value: string; label: string; description: string }[];
   value: string;
   onChange: (id: string) => void;
+  rightSlot?: ReactNode;
 }) {
-  return <FilterableSelect variant="row" label={label} aria-label={label} icon={<IconUser />} value={value} onChange={onChange} options={options}
-    emptyLabel={t`Chọn người`} displayDescription={false} filterLabel={t`Tìm theo tên`} filterPlaceholder={t`Tìm theo tên`} required />;
+  return <PersonSelect id={id} aria-label={label} value={value} onChange={onChange} options={options}
+    emptyLabel={label} placeholder={label} displayDescription={false} filterLabel={t`Tìm theo tên`} rightSlot={rightSlot} />;
 }
 
 function EmptyState({ title, description }: { title: string; description: string }) {

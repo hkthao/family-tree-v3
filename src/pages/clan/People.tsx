@@ -60,6 +60,7 @@ import { MemoryRoomCtaButton } from "@/components/MemoryRoomCta";
 import { RefreshButton } from "@/components/RefreshButton";
 import { SearchInput } from "@/components/SearchInput";
 import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
 import { Select } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { useUrlPatch } from "@/hooks/useUrlState";
@@ -466,8 +467,8 @@ function PeopleList({
   return (
     <div className="space-y-3">
       {isMember && missingRoot && (
-        <Alert>
-          <AlertDescription>
+        <Callout tone="info">
+          <div>
             <Trans>
               <strong>Dòng họ chưa có Thuỷ tổ.</strong> Cần nhập Thuỷ tổ (đời
               đầu tiên) thì cây gia phả mới vẽ đúng.
@@ -487,8 +488,8 @@ function PeopleList({
                 </PanelLink>
               </>
             )}
-          </AlertDescription>
-        </Alert>
+          </div>
+        </Callout>
       )}
 
       {/* Hàng tìm kiếm (icon Tuỳ chọn + làm mới trong ô); kiểu xem nằm trong ngăn kéo Tuỳ chọn như mọi màn. */}

@@ -25,7 +25,7 @@ import { drawPersonRole } from "@/lib/tree/personRoleCard";
 import { fitTspan, tallNameLines } from "@/lib/tree/tallCard";
 import type { Backdrop } from "@/lib/tree/viewPrefs";
 import { zoomF3 } from "@/lib/tree/zoomF3";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Callout } from "@/components/ui/callout";
 import { KhoeButton } from "@/components/KhoeButton";
 import { effectiveRole, useClanContext } from "@/hooks/useClanContext";
 import { readAvatarStyle, toFamilyChart } from "@/lib/familyChartAdapter";
@@ -610,6 +610,18 @@ function LineageView({
 
   return (
     <div className="lineage-screen space-y-2.5">
+      <TreeStatus id="lineage">
+        <span>
+          {lineage.steps.length === 1
+            ? t`Chưa có thông tin tổ tiên trong gia phả.`
+            : lineage.reachedRoot
+              ? t`${lineage.steps.length} đời đến thuỷ tổ`
+              : t`${lineage.steps.length} đời — chưa đến thuỷ tổ`}
+          {" · "}
+          {verified ? t`Admin đã xác nhận` : t`Chờ admin xác nhận`}
+        </span>
+      </TreeStatus>
+
       <TreeToolbar actions={!isPhone && shareActions}>
         <SelfPersonField
           cachedVersion={clan.data_version}
@@ -661,21 +673,9 @@ function LineageView({
         <MemoryRoomCtaButton clanId={clanId} />
         {isPhone && shareActions && <div className="flex justify-end gap-1.5">{shareActions}</div>}
       </FilterDrawer>
-      <TreeStatus id="lineage">
-        <span>
-          {lineage.steps.length === 1
-            ? t`Chưa có thông tin tổ tiên trong gia phả.`
-            : lineage.reachedRoot
-              ? t`${lineage.steps.length} đời đến thuỷ tổ`
-              : t`${lineage.steps.length} đời — chưa đến thuỷ tổ`}
-          {" · "}
-          {verified ? t`Admin đã xác nhận` : t`Chờ admin xác nhận`}
-        </span>
-      </TreeStatus>
-
       {lineage.steps.length === 1 && (
-        <Alert>
-          <AlertDescription>
+        <Callout tone="info">
+          <div>
             <Trans>
               <Trans>
                 <Trans>
@@ -684,8 +684,8 @@ function LineageView({
                 </Trans>
               </Trans>
             </Trans>
-          </AlertDescription>
-        </Alert>
+          </div>
+        </Callout>
       )}
 
       <div>

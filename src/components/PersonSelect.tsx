@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { IconUser } from "@/components/icons";
 
 /**
- * Ô chọn người dùng chung cho các tab Quan hệ / Bậc thang. `rightSlot`: các icon nằm trong ô (Tuỳ chọn, Xuất…),
+ * Ô chọn người dùng chung cho các tab Quan hệ / Bậc thang / Xưng hô. `rightSlot`: các icon nằm trong ô (Tuỳ chọn, Xuất…),
  * theo docs/design-language.md. Ô tự chừa chỗ bên phải theo số icon (`slots`).
  */
 export function PersonSelect({
@@ -22,6 +22,7 @@ export function PersonSelect({
   className,
   placeholder,
   displayDescription,
+  "aria-label": ariaLabel,
 }: {
   id: string;
   value: string;
@@ -35,10 +36,12 @@ export function PersonSelect({
   className?: string;
   placeholder?: string;
   displayDescription?: boolean;
+  "aria-label"?: string;
 }) {
   return (
     <FilterableSelect
       id={id}
+      aria-label={ariaLabel}
       icon={<IconUser />}
       value={value}
       onChange={(v) => { if (v || placeholder !== undefined) onChange(v); }}
