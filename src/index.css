@@ -727,6 +727,27 @@ html[data-bg="on"] [data-side-card] {
   backdrop-filter: blur(8px);
 }
 
+/* Chữ nằm thẳng trên hình nền (tiêu đề trang, mô tả, dòng gợi ý) được lót một tấm nền, để ảnh tối hay rực
+ * của chủ đề vẫn đọc được. Gắn lớp `on-bg` cho mọi đoạn chữ không nằm trong thẻ. */
+html[data-bg="on"] .on-bg {
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 16px;
+  /* Như "material" của iOS: đục vừa đủ để chữ luôn đạt tương phản, nhoè mạnh để ảnh không rối sau chữ. */
+  background-color: hsl(var(--card) / 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* Gom nhiều đoạn vào một tấm: lớp con bên trong không vẽ thêm tấm nữa. */
+html[data-bg="on"] .on-bg .on-bg {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Ngăn kéo XEM dùng lại form ở chế độ chỉ đọc (components/ui/readonly-fieldset.tsx): ô nhập bị khoá hiện như CHỮ
  * để đọc thay vì trông như form điền thông tin — ưu tiên điện thoại. Nhãn nhỏ nhạt ở trên, giá trị ở dưới; bỏ khung,
  * nền, icon trong ô, mũi tên ô chọn, nút lịch; ẩn những dòng trống (ô có placeholder mà chưa nhập). */

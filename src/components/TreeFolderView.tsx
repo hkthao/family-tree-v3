@@ -221,7 +221,7 @@ export function TreeFolderView({
               aria-label={t`Cây thư mục`}
               style={{ fontFamily: nameFont === "default" ? serif : `${nameFontFamily(nameFont)}, ${serif}` }}
             >
-              <div className="folder-hint print-hide">
+              <div className="folder-hint on-bg print-hide">
                 <IconInfo className="size-[18px] shrink-0" />
                 <span className="min-w-0 flex-1">{t`Bấm mũi tên để mở nhánh con.`}</span>
                 {(focus || roots.some((r) => r.hasChildren)) && (

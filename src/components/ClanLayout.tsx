@@ -194,7 +194,7 @@ export function ClanLayout() {
       <main data-tree-page={isTreePage || undefined} className={`container ${frame} ${isTreePage ? "pt-1 lg:pt-3" : "pb-2 pt-2 lg:pb-6"} overflow-x-clip`}>
         {/* Suspense riêng cho vùng nội dung → chuyển tab (trang con lazy) chỉ
             hiện spinner ở đây, GIỮ NGUYÊN thanh nav trên/dưới. */}
-        <ClanPageTitle clanId={clan.id} />
+        <ClanPageTitle clanId={clan.id} about={clan.description} />
         <Suspense fallback={<LoadingState className="min-h-[50vh]" />}>
           <ClanAvatarFrameProvider value={clan.avatar_frame}>
             <ClanSideContext.Provider value>

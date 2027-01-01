@@ -45,7 +45,7 @@ export function PageHeader({
     return (
       <div className="flex flex-wrap items-start justify-between gap-2 [&:not(:first-child)]:!mt-2">
         {description ? (
-          <p className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
+          <p className="on-bg min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
             {description}
           </p>
         ) : (
@@ -62,7 +62,7 @@ export function PageHeader({
     );
   }
   const header = (
-    <header className="flex items-start gap-2 flex-1 min-w-0">
+    <header className="on-bg flex items-start gap-2 flex-1 min-w-0">
       <span
         className="text-primary shrink-0 mt-0.5 [&>svg]:h-5 [&>svg]:w-5 sm:[&>svg]:h-6 sm:[&>svg]:w-6"
         aria-hidden="true"

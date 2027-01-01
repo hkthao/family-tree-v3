@@ -58,7 +58,7 @@ export function CardCapNote({
         ? t`Đang hiện ${shown}/${total} người.`
         : t`Đang hiện ${shown}/${total} người, trong ${depth} đời quanh người làm tâm.`;
   return (
-    <div data-no-export className="print-hide min-w-0">
+    <div data-no-export className="on-bg print-hide min-w-0">
       <p data-testid="tree-count">
         {summary}
         {partial && (
