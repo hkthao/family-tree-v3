@@ -116,6 +116,8 @@ export function AppDrawer({ open, onClose }: Props) {
       {/* Drawer — modal slide-in on mobile, persistent sidebar on lg+. */}
       <aside
         ref={drawerRef}
+        // Cùng lớp nổi với cột phụ bên phải: giao diện tối sáng hơn nền trang một bậc.
+        data-side-card
         role={modal ? "dialog" : undefined}
         aria-modal={modal || undefined}
         aria-hidden={hidden || undefined}

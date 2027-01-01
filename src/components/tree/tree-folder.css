@@ -99,8 +99,8 @@
 .folder-branch {
   padding-top: 4px;
   position: relative;
-  /* Tối thiểu 6px để mép thẻ con không nằm đè lên đường nối dọc. */
-  padding-inline-start: max(6px, calc(var(--folder-step) - var(--folder-center)));
+  /* Tối thiểu 8px để mép thẻ con không nằm đè lên đường nối dọc. */
+  padding-inline-start: max(8px, calc(var(--folder-step) - var(--folder-center)));
 }
 .folder-branch::before,
 .folder-branch::after {
@@ -113,8 +113,8 @@
 .folder-branch::before { inset-block: 0; border-inline-start-width: 1px; }
 .folder-branch::after {
   inset-block-start: 26px;
-  /* Đường ngang chạm tới mũi tên, kể cả khi thẻ con đã thụt 6px. */
-  width: max(var(--folder-step), calc(var(--folder-arrow) / 2 + 5px));
+  /* Đường ngang dừng trước mũi tên 4px: thụt 8px + nửa nút - nửa biểu tượng 8px - 4px hở. */
+  width: calc(max(8px, var(--folder-step) - var(--folder-center)) + var(--folder-arrow) / 2 - 12px);
   border-top-width: 1px;
 }
 .folder-branch:last-child::before { bottom: auto; height: 27px; }

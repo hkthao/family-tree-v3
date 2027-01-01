@@ -176,7 +176,7 @@ export function ClanLayout() {
           <div className="flex-1 min-w-0 text-left">
             <ClanSwitcher clan={clan} userId={userId ?? ""} />
             {clan.kind === "historical" && (
-              <p className="text-xs text-muted-foreground truncate">
+              <p className="on-bg w-fit text-xs text-muted-foreground truncate">
                 Lịch sử
                 {clan.historical_category
                   ? ` · ${HISTORICAL_CATEGORY_LABEL[clan.historical_category]}`

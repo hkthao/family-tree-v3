@@ -94,7 +94,7 @@ export function AppHeader({
           {title ? (
             <h1 className="clan-name mr-auto inline-flex min-w-0 items-center gap-2 pl-1 text-[17px] font-bold sm:text-[19px] lg:sr-only">
               <AppLogo size={32} className="hidden rounded sm:block" />
-              <span className="min-w-0 truncate">{title}</span>
+              <span className="on-bg min-w-0 truncate">{title}</span>
             </h1>
           ) : (
             <Link
@@ -103,7 +103,7 @@ export function AppHeader({
             >
               {/* Điện thoại: chỉ chữ, nhường chỗ cho các nút. */}
               <AppLogo size={32} className="hidden rounded sm:block" />
-              <span className="min-w-0 truncate">{t`Dòng Họ Việt`}</span>
+              <span className="on-bg min-w-0 truncate">{t`Dòng Họ Việt`}</span>
             </Link>
           )}
           <div className="hidden lg:block flex-1" aria-hidden="true" />

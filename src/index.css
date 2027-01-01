@@ -719,7 +719,12 @@ html[data-bg="on"] body,
 html[data-bg="on"] .min-h-dvh.bg-background {
   background-color: transparent;
 }
-html[data-bg="on"] header.bg-background,
+/* Thanh trên không tô dải nền: các nút đã nằm trong viên thuốc có nền riêng. Header trang công khai
+ * (có đường kẻ, chữ liên kết nằm trần) vẫn giữ nền trong. */
+html[data-bg="on"] header.bg-background:not(.border-b) {
+  background-color: transparent;
+}
+html[data-bg="on"] header.bg-background.border-b,
 html[data-bg="on"] aside.bg-background:not(:has(.sheet-header)),
 html[data-bg="on"] [data-side-card] {
   background-color: hsl(var(--background) / 0.88);
