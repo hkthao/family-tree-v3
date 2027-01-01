@@ -55,7 +55,7 @@ function Bar({ label, role, children }: { label: string; role?: string; children
       className="bottom-tab-navigation pointer-events-none fixed bottom-0 left-0 right-0 z-20 pb-[max(8px,calc(env(safe-area-inset-bottom)_-_14px))] [transform:translateZ(0)] [backface-visibility:hidden] lg:hidden"
       aria-label={role ? undefined : label}
     >
-      <div className="px-2 pt-1.5">
+      <div className="px-[var(--gutter)] pt-1.5">
         <ul role={role} aria-label={role ? label : undefined} className={cn(PILL_TRACK, "pointer-events-auto mx-auto flex max-w-xl shadow-[0_4px_16px_rgba(0,0,0,.14)]")}>
           {children}
         </ul>

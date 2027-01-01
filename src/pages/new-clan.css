@@ -1,6 +1,6 @@
 .container.app-frame.new-clan-page {
   max-width: 896px;
-  padding-inline: 16px;
+  padding-inline: var(--gutter);
 }
 
 .new-clan-form {

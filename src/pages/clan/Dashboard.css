@@ -10,7 +10,7 @@
 
 main.container.app-frame:has(> .clan-overview) {
   padding-block: 12px;
-  padding-inline: 12px;
+  padding-inline: var(--gutter);
 }
 
 .overview-pair {

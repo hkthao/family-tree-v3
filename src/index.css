@@ -1094,7 +1094,11 @@ div[data-color-mode] .w-md-editor {
 /* MỘT bộ thông số cho mọi ngăn kéo và ô điều khiển, điện thoại lẫn máy tính — muốn đổi thì sửa ở đây.
    --control-h: cao của nút, ô nhập, ô chọn · --control-font: cỡ chữ trong đó (dưới 16px thì Safari tự phóng to)
    --sheet-x: lề ngang của ngăn kéo (tiêu đề, nội dung, chân) · --sheet-y: đệm dọc của chân ngăn kéo. */
-:root { --control-h: 44px; --control-font: 16px; --sheet-x: 12px; --sheet-y: 12px; }
+/* --gutter: lề hai bên của trang trên điện thoại; thanh trên, nội dung và thanh tab dưới dùng chung một số. */
+:root { --control-h: 44px; --control-font: 16px; --sheet-x: 12px; --sheet-y: 12px; --gutter: 14px; }
+@media (max-width: 1023px) {
+  html .app-frame.app-frame { padding-inline: var(--gutter); }
+}
 
 /* Điện thoại: thanh tab nổi và nút nổi nằm đè lên trang. */
 @media (max-width: 1023px) {

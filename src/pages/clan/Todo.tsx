@@ -293,7 +293,7 @@ export default function Todo() {
       {/* Tab: MỘT hàng, cuộn ngang trên màn hẹp (xuống dòng thì bốn tab xếp chồng dọc, chiếm nửa màn).
           Tràn sát mép màn trên điện thoại để thấy là còn tab phía sau. Mỗi tab kèm số đếm. */}
       <div
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label={t`Nhóm việc cần làm`}
       >
@@ -356,7 +356,7 @@ export default function Todo() {
       )}
 
       {canEdit && selected.size > 0 && (
-        <div className="sticky top-0 z-10 -mx-4 sm:mx-0 px-4 sm:px-3 py-2 bg-card border-y sm:border sm:rounded-md flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
+        <div className="sticky top-0 z-10 -mx-3.5 sm:mx-0 px-3.5 sm:px-3 py-2 bg-card border-y sm:border sm:rounded-md flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
           <span className="text-sm">
             <Trans>
               Đã chọn <strong className="tabular-nums">{selected.size}</strong>{" "}
