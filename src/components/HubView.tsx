@@ -97,7 +97,7 @@ export function HubView({
   };
 
   return (
-    <div className={cn(panel ? "space-y-4 pb-8" : "space-y-5")}>
+    <div className={cn(panel ? "space-y-3 pb-8" : "space-y-3")}>
       <SearchInput
         label={t`Tìm tính năng`}
         value={q}
@@ -112,7 +112,7 @@ export function HubView({
       )}
 
       {groups.map((g) => (
-        <section key={g.id} className="space-y-3">
+        <section key={g.id} className="space-y-2">
           <div>
             <h2
               className={cn("font-semibold", panel ? "text-base" : "text-lg")}

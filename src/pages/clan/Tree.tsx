@@ -1863,7 +1863,7 @@ export default function Tree() {
         </FilterDrawer>
       </div>
 
-      <div className="print-hide mb-2">
+      <div className="print-hide mb-3">
         <PageHeader
           icon={<IconTree className="h-7 w-7" />}
           title={tab === "lineage" ? t`Trực hệ` : t`Cây gia phả`}
@@ -1874,7 +1874,7 @@ export default function Tree() {
 
       <TabFrame
         fullWidth
-        contentClassName="space-y-2 pt-2"
+        contentClassName="space-y-2"
         bar={
             <UnderlineTabs
               ariaLabel={t`Kiểu hiển thị cây`}

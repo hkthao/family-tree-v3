@@ -144,7 +144,7 @@ export function TabFrame({
       <TabSlotContext.Provider value={desktop && bar && !wide ? setSlot : null}>
       <div
         role={bar ? "tabpanel" : undefined}
-        className={cn("space-y-3", bar ? "pt-3 max-lg:pt-4" : "", contentClassName, "peer-empty:!pt-0")}
+        className={cn("space-y-3", bar ? "pt-3" : "", contentClassName, "peer-empty:!pt-0")}
       >
         {children}
       </div>

@@ -60,7 +60,7 @@ export default function ClanMenu() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <PageHeader
         helpLink={<PageGuide page="menu" />}
         icon={<IconGrid className="h-7 w-7" />}

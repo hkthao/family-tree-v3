@@ -106,7 +106,8 @@ export function PageHeader({
       <div className="space-y-2 [&:not(:first-child)]:!mt-2">
         {header}
         <ActionArea>
-          <div className="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap">
+          {/* Chỉ có nút nổi thì hàng này không chiếm chỗ (nút neo cố định ở đáy). */}
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2 flex-wrap has-[>.app-fab:only-child]:contents">
             {actions}
           </div>
         </ActionArea>
