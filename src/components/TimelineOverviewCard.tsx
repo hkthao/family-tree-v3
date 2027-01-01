@@ -50,10 +50,12 @@ export function TimelineOverviewCard({ clanId }: { clanId: string }) {
         </p>
       ) : (
         <div>
-          {/* Poster ngang ĐẦY ĐỦ của dòng họ (tiêu đề, mã QR…), cuộn ngang khi nhiều mốc; chỉ để xem. */}
+          {/* Máy tính: bản gọn cho vừa một màn hình, cuộn ngang được (đầy đủ ở trang chi tiết); chỉ để xem. */}
           <TimelinePoster
             clanName={clan.name}
             layout={wide ? "horizontal" : "vertical"}
+            compact={wide}
+            iconFrames={!wide}
             qrUrl={shareUrl ?? `${window.location.origin}${full}`}
             items={milestones.map((m) => ({ c: m }))}
           />

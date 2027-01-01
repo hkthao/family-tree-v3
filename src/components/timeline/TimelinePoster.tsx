@@ -51,6 +51,7 @@ export function TimelinePoster({
   subtitle,
   quote,
   iconFrames = !bare,
+  compact = false,
 }: {
   /** Tên hiện trong tiêu đề (dòng họ); bỏ qua khi `bare`. */
   clanName: string;
@@ -79,6 +80,8 @@ export function TimelinePoster({
    * một người thường có nhiều mốc nên tắt để khỏi chèn hàng chục khung biểu tượng.
    */
   iconFrames?: boolean;
+  /** Bản gọn cho thẻ nhúng trên máy tính: bỏ đầu đề và chân poster, cột hẹp — cả poster vừa một màn hình. */
+  compact?: boolean;
 }) {
   const appThemeId = useAppPosterThemeId();
   const th = getPosterTheme(themeId || appThemeId);
@@ -95,7 +98,7 @@ export function TimelinePoster({
       style={{ background: th.bg, color: th.text, borderColor: th.border, "--tl-panel": th.panel ?? "rgba(255,255,255,.35)" } as React.CSSProperties}
     >
       <SealFilter />
-      {!bare && (
+      {!bare && !compact && (
       <header className="px-4 pt-7 text-center">
         <div className="mx-auto mb-2 flex justify-center">
           <AppLogo size={44} />
@@ -120,10 +123,10 @@ export function TimelinePoster({
       {layout === "vertical" ? (
         <Vertical items={shown} onSelect={onSelect} iconFrames={iconFrames} />
       ) : (
-        <Horizontal items={shown} onSelect={onSelect} iconFrames={iconFrames} />
+        <Horizontal items={shown} onSelect={onSelect} iconFrames={iconFrames} compact={compact} />
       )}
 
-      {!bare && (
+      {!bare && !compact && (
         <footer className="flex items-center gap-3 px-8 pb-5 pt-1">
           {qrUrl && <PosterQr url={qrUrl} />}
           <div className="min-w-0 space-y-1 text-left">
@@ -538,10 +541,12 @@ function Horizontal({
   items,
   onSelect,
   iconFrames,
+  compact,
 }: {
   items: PosterMilestone[];
   onSelect?: (c: PosterEntry) => void;
   iconFrames?: boolean;
+  compact?: boolean;
 }) {
   const th = useTheme();
   // Không mốc nào có thẻ bối cảnh (dòng thời gian một người): so le trên / dưới chỉ để lại những khoảng trống lớn và
@@ -550,8 +555,8 @@ function Horizontal({
   // Poster dòng họ: mỗi cột 20rem → 22rem, dải căn giữa (ít mốc không dồn về một bên); nhiều mốc thì cuộn ngang.
   const n = Math.max(items.length, 1);
   // Cột rộng để 2 dòng chữ còn đủ nghĩa; điện thoại rất hẹp thì theo bề ngang màn hình.
-  const colMin = "min(20rem, 82vw)";
-  const cols = oneSide ? `repeat(${n}, ${colMin})` : `repeat(${n}, minmax(${colMin}, 22rem))`;
+  const colMin = compact ? "min(15rem, 82vw)" : "min(20rem, 82vw)";
+  const cols = oneSide ? `repeat(${n}, ${colMin})` : `repeat(${n}, minmax(${colMin}, ${compact ? "16rem" : "22rem"}))`;
   return (
     <div className="overflow-x-auto">
       <div className={`px-2 pb-6 sm:px-8 ${oneSide ? "pt-6" : "pt-5"}`}>
