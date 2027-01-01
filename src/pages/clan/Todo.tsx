@@ -317,7 +317,7 @@ export default function Todo() {
               className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 h-9 text-sm rounded-md border transition-colors ${
                 active
                   ? "bg-primary text-primary-foreground border-primary"
-                  : "border-input bg-background hover:bg-soft"
+                  : "border-input bg-background hover:bg-hover"
               }`}
             >
               <span>{CATEGORY_META[cat].label}</span>
@@ -393,7 +393,7 @@ export default function Todo() {
           {rows.map((row) => (
             <li
               key={row.person_id}
-              className="flex items-center gap-1 hover:bg-soft"
+              className="flex items-center gap-1 hover:bg-hover"
             >
               {canEdit && (
                 <label

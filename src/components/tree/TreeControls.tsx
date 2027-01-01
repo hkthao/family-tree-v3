@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const SHOW_2D_IMAGE_EXPORT: boolean = false;
 
 export const TREE_CONTROL_CLASS =
-  "inline-flex size-[40px] shrink-0 items-center justify-center rounded-full text-foreground hover:bg-soft disabled:opacity-40";
+  "inline-flex size-[40px] shrink-0 items-center justify-center rounded-full text-foreground hover:bg-hover disabled:opacity-40";
 
 /**
  * Cụm nút ở góc dưới trái của mọi kiểu xem cây (2D, 3D, Quạt, Bậc thang), cùng thứ tự như cây 2D trong app:

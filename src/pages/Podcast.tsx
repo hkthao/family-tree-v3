@@ -180,7 +180,7 @@ function EpisodeCard({
       <button
         type="button"
         onClick={onOpen}
-        className="group flex min-h-[68px] w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-soft sm:px-4"
+        className="group flex min-h-[68px] w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-hover sm:px-4"
       >
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
           <IconMicrophone className="h-5 w-5" />

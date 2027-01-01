@@ -257,7 +257,7 @@ function ContributionRowItem({
     <li className="relative before:absolute before:left-[68px] before:right-3 before:top-0 before:border-t before:border-border first:before:hidden">
       <Link
         to={`/clans/${clanId}/contributions/${c.id}`}
-        className="block transition-colors hover:bg-soft"
+        className="block transition-colors hover:bg-hover"
       >
         <HeritageHubRow
           icon={<TypeIcon className="size-5" />}

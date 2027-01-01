@@ -136,7 +136,7 @@ function GroupMenu({
               role="menuitem"
               to={sitePagePath(base, p)}
               className={cn(
-                "flex min-h-11 items-center px-4 text-base hover:bg-soft",
+                "flex min-h-11 items-center px-4 text-base hover:bg-hover",
                 isActive(p) && "bg-primary/10 font-semibold",
               )}
             >
@@ -358,7 +358,7 @@ const MORE_ICON: Partial<Record<SitePageKey, typeof IconBook>> = {
 /** Một hàng trong ngăn "Xem thêm": biểu tượng, tên trang, mũi tên. */
 function MoreRow({ to, icon: Icon, label, onClick }: { to: string; icon: typeof IconBook; label: string; onClick: () => void }) {
   return (
-    <Link to={to} onClick={onClick} className="flex min-h-14 items-center gap-3 px-4 text-base font-medium hover:bg-soft">
+    <Link to={to} onClick={onClick} className="flex min-h-14 items-center gap-3 px-4 text-base font-medium hover:bg-hover">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1 break-words">{label}</span>
       <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />

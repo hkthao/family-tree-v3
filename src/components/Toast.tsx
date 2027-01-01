@@ -135,7 +135,7 @@ function ToastCard({
         type="button"
         onClick={onClose}
         aria-label={t`Đóng`}
-        className="shrink-0 -mr-1 -mt-1 h-6 w-6 inline-flex items-center justify-center rounded text-muted-foreground hover:bg-soft"
+        className="shrink-0 -mr-1 -mt-1 h-6 w-6 inline-flex items-center justify-center rounded text-muted-foreground hover:bg-hover"
       >
         <IconX className="h-3.5 w-3.5" />
       </button>

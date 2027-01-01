@@ -63,7 +63,7 @@ export function TreeGuide({
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-soft hover:text-foreground"
+              className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-hover hover:text-foreground"
               aria-label={t`Ẩn hướng dẫn`}
               title={t`Ẩn hướng dẫn`}
             >
@@ -148,7 +148,7 @@ export function TreeGuide({
         <button
           type="button"
           onClick={() => setShowGuide(true)}
-          className={`pointer-events-auto absolute z-20 inline-flex items-center justify-center border bg-card text-foreground hover:bg-soft print-hide ${corner
+          className={`pointer-events-auto absolute z-20 inline-flex items-center justify-center border bg-card text-foreground hover:bg-hover print-hide ${corner
             ? "bottom-2.5 right-2.5 size-10 rounded-full"
             : "bottom-3 left-3 gap-1 rounded-lg px-2.5 py-1.5 text-xs"}`}
           aria-label={t`Hiện hướng dẫn`}

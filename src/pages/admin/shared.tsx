@@ -24,7 +24,7 @@ export function RefreshIconButton({
       disabled={busy}
       aria-label={t`Tải lại`}
       title={busy ? t`Đang tải…` : t`Tải lại dữ liệu mới nhất`}
-      className={compact ? "relative size-[32px] border-0 bg-transparent after:absolute after:-inset-[6px] hover:bg-soft lg:size-[32px]" : undefined}
+      className={compact ? "relative size-[32px] border-0 bg-transparent after:absolute after:-inset-[6px] hover:bg-hover lg:size-[32px]" : undefined}
     >
       <IconRefresh className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} />
     </Button>

@@ -1139,7 +1139,7 @@ export function Tree3DView({
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-soft hover:text-foreground"
+              className="pointer-events-auto -mr-1 -mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-hover hover:text-foreground"
               aria-label={t`Ẩn hướng dẫn`}
               title={t`Ẩn hướng dẫn`}
             >
@@ -1236,7 +1236,7 @@ export function Tree3DView({
         <button
           type="button"
           onClick={() => setShowGuide(true)}
-          className="pointer-events-auto absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft"
+          className="pointer-events-auto absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-hover"
           aria-label={t`Hiện hướng dẫn`}
           title={t`Hiện hướng dẫn`}
         >

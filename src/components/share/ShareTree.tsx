@@ -1010,7 +1010,7 @@ export function ShareTree({
               rightSlot={
                 <button
                   type="button"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover"
                   onClick={() => setShowOpts(true)}
                   aria-haspopup="dialog"
                   aria-expanded={showOpts}

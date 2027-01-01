@@ -513,7 +513,7 @@ function PeopleList({
                   clanId={clan.id}
                   cachedVersion={clan.data_version}
                   compact
-                  className="h-11 w-11 border-0 bg-transparent hover:bg-soft"
+                  className="h-11 w-11 border-0 bg-transparent hover:bg-hover"
                 />
                 {toggle}
               </>

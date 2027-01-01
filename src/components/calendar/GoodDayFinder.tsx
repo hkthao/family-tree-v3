@@ -257,7 +257,7 @@ function GoodDayRow({ day, prefs }: { day: DayInfo; prefs: AlmanacPrefs }) {
               onClick={() => setShowWhy((v) => !v)}
               aria-label={t`Vì sao là ngày tốt?`}
               aria-expanded={showWhy}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft hover:text-primary"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-hover hover:text-primary"
             >
               <IconHelp className="h-4 w-4" />
             </button>

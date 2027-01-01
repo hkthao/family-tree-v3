@@ -233,7 +233,7 @@ export function TreeMiniMap({
         <button
           type="button"
           onClick={() => setMiniMapOpen(false)}
-          className="absolute right-0.5 top-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-soft hover:text-foreground"
+          className="absolute right-0.5 top-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:bg-hover hover:text-foreground"
           aria-label={t`Ẩn bản đồ`}
           title={t`Ẩn bản đồ`}
         >

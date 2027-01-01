@@ -187,7 +187,7 @@ export function DatePicker({
               type="button"
               aria-label={t`Tháng trước`}
               onClick={() => shift(-1)}
-              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-soft"
+              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-hover"
             >
               ‹
             </button>
@@ -223,7 +223,7 @@ export function DatePicker({
               type="button"
               aria-label={t`Tháng sau`}
               onClick={() => shift(1)}
-              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-soft"
+              className="inline-flex h-[36px] w-[32px] items-center justify-center rounded-full hover:bg-hover"
             >
               ›
             </button>
@@ -251,7 +251,7 @@ export function DatePicker({
                     "h-[36px] rounded-full text-[16px]",
                     selected
                       ? "bg-primary font-bold text-primary-foreground"
-                      : "hover:bg-soft",
+                      : "hover:bg-hover",
                     !selected && c.outside && "text-muted-foreground/50",
                     isToday && !selected && "ring-1 ring-primary",
                     !ok && "cursor-not-allowed opacity-30 hover:bg-transparent",
@@ -265,7 +265,7 @@ export function DatePicker({
           <div className="mt-2 flex items-center justify-between border-t pt-2 text-sm">
             <button
               type="button"
-              className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-soft disabled:opacity-40"
+              className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-hover disabled:opacity-40"
               disabled={!inRange(todayIso())}
               onClick={() => pick(todayIso())}
             >
@@ -274,7 +274,7 @@ export function DatePicker({
             {value && (
               <button
                 type="button"
-                className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-soft"
+                className="rounded-full px-2.5 py-1.5 font-semibold text-primary hover:bg-hover"
                 onClick={() => {
                   setText("");
                   onChange("");

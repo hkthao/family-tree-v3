@@ -48,7 +48,7 @@ export function Pagination({
       ? `${Math.min((page - 1) * pageSize + 1, total)}–${Math.min(page * pageSize, total)}/${total}${unit ? ` ${unit}` : ""}`
       : "—";
   const arrow =
-    "grid size-11 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-soft lg:disabled:bg-card";
+    "grid size-11 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-hover lg:disabled:bg-card";
 
   return (
     <div className="flex items-center justify-center gap-2 lg:justify-end lg:gap-3">

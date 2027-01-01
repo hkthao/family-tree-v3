@@ -277,7 +277,7 @@ export function FilterableSelect({
         aria-label={variant === "row" ? undefined : ariaLabel}
         onClick={() => (open ? close() : setOpen(true))}
         className={cn(
-          cn("flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", variant === "row" && "h-11 border-0 bg-transparent px-0 text-[16px] shadow-none hover:bg-transparent focus-visible:ring-0"),
+          cn("flex h-12 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-left text-base hover:bg-hover focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", variant === "row" && "h-11 border-0 bg-transparent px-0 text-[16px] shadow-none hover:bg-transparent focus-visible:ring-0"),
           required || value === "" ? "pr-9" : "pr-[5.5rem]",
           icon && "pl-10",
           open && openClassName,

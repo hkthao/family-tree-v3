@@ -60,7 +60,7 @@ export function LanguageButton({ className = "" }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         title={t`Ngôn ngữ giao diện`}
-        className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 hover:bg-soft"
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 hover:bg-hover"
       >
         <IconGlobe className="h-5 w-5" />
         <span className="text-xs font-semibold uppercase lg:hidden">{current}</span>

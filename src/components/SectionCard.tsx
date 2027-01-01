@@ -13,7 +13,7 @@ export const SectionCardFixedContext = createContext(false);
 const KEY_PREFIX = "family-tree:section-open:";
 
 export const CARD_TEXT_ACTION =
-  "inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm text-primary transition-colors hover:bg-primary/10 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm text-primary transition-colors hover:bg-hover hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function readOpen(id: string, def: boolean): boolean {
   try {
@@ -177,7 +177,7 @@ export function SectionCard({
           className="group inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"
         >
           {/* Vùng bấm 44px, vòng sáng khi rê chuột chỉ 32px. */}
-          <span className="grid size-8 place-items-center rounded-full group-hover:bg-soft">
+          <span className="grid size-8 place-items-center rounded-full group-hover:bg-hover">
           {toggleStyle === "window" ? (
             <span aria-hidden="true">{open ? "–" : "□"}</span>
           ) : open ? (

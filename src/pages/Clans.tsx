@@ -359,7 +359,7 @@ export default function Clans() {
                           disabled={refreshing}
                           aria-label={t`Làm mới`}
                           title={t`Làm mới`}
-                          className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-soft disabled:opacity-60"
+                          className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-hover disabled:opacity-60"
                         >
                           <IconRefresh
                             className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}

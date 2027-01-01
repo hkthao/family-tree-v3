@@ -189,7 +189,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-label={t`Đổi dòng họ (đang xem ${clan.name})`}
-          className="flex h-11 min-w-11 max-w-full items-center gap-[3px] rounded-full bg-card pl-2.5 pr-2 shadow-[0_1px_4px_rgba(0,0,0,.12)] hover:bg-soft sm:gap-1.5 sm:pl-[18px] sm:pr-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-11 min-w-11 max-w-full items-center gap-[3px] rounded-full bg-card pl-2.5 pr-2 shadow-[0_1px_4px_rgba(0,0,0,.12)] hover:bg-hover sm:gap-1.5 sm:pl-[18px] sm:pr-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => {
             if (open) {
               close();
@@ -299,7 +299,7 @@ export function ClanSwitcher({ clan, userId }: { clan: ClanDetail; userId: strin
             )}
           </div>
           <div className="shrink-0 rounded-[14px] bg-card p-0.5">
-            <Button asChild variant="outline" size="default" className="w-full justify-start border-transparent bg-transparent hover:bg-soft">
+            <Button asChild variant="outline" size="default" className="w-full justify-start border-transparent bg-transparent hover:bg-hover">
               <Link data-switcher-all to={{ pathname: "/clans", search: communitySearch.toString() }} onClick={close}>
                 <IconBuildings className="size-5" />
                 {t`Tất cả dòng họ`}

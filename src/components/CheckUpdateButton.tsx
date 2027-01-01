@@ -60,7 +60,7 @@ export function CheckUpdateButton({
         disabled={busy}
         title={busy ? t`Đang kiểm tra…` : t`Kiểm tra cập nhật`}
         aria-label={t`Kiểm tra cập nhật`}
-        className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-background hover:bg-soft disabled:opacity-50 px-2 h-10 text-sm whitespace-nowrap"
+        className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-md border border-input bg-background hover:bg-hover disabled:opacity-50 px-2 h-10 text-sm whitespace-nowrap"
       >
         <IconRefresh
           className={`h-4 w-4 shrink-0 ${busy ? "animate-spin" : ""}`}

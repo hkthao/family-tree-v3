@@ -120,7 +120,7 @@ export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
               ? `/clans/${clanId}/people/${r.entity_id}`
               : `/clans/${clanId}/audit`;
           return (
-            <li key={r.id} className="hover:bg-soft transition-colors">
+            <li key={r.id} className="hover:bg-hover transition-colors">
               <Link
                 to={linkTarget}
                 className="flex items-center gap-3 px-3 sm:px-4 py-2.5"

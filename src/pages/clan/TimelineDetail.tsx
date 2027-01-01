@@ -186,7 +186,7 @@ export default function TimelineDetail({ forPerson, leading }: {
   const optionsButton = (
     <button
       type="button"
-      className={`inline-flex h-8 w-11 shrink-0 items-center justify-center rounded-full hover:bg-soft ${showOpts ? "text-primary" : "text-muted-foreground"}`}
+      className={`inline-flex h-8 w-11 shrink-0 items-center justify-center rounded-full hover:bg-hover ${showOpts ? "text-primary" : "text-muted-foreground"}`}
       onClick={() => setShowOpts((v) => !v)}
       aria-haspopup="dialog"
       aria-expanded={showOpts}

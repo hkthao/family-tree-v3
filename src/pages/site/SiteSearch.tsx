@@ -113,7 +113,7 @@ export function SiteSearch({ pageLabel }: { pageLabel: (p: SitePageKey) => strin
       onClick={() => setOpen(true)}
       aria-label={t`Tìm kiếm`}
       title={t`Tìm kiếm (Ctrl/⌘ + K)`}
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md hover:bg-soft"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md hover:bg-hover"
     >
       <IconSearch className="h-5 w-5" />
     </button>

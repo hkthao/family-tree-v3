@@ -301,7 +301,7 @@ export function MascotTip() {
           dragPos ? "cursor-grabbing" : "cursor-grab",
           // 48px tròn — vừa to để dễ chạm, không quá to thành CTA.
           "h-12 w-12 p-1.5 inline-flex items-center justify-center rounded-full",
-          "border bg-card shadow-md hover:bg-soft",
+          "border bg-card shadow-md hover:bg-hover",
           "overflow-hidden touch-none select-none",
         )}
       >
@@ -339,7 +339,7 @@ export function MascotTip() {
                 type="button"
                 onClick={onCloseBubble}
                 aria-label={t`Đóng`}
-                className="-mr-1.5 -mt-1.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground"
+                className="-mr-1.5 -mt-1.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-hover hover:text-foreground"
               >
                 <IconX className="size-5" />
               </button>

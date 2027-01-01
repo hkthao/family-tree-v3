@@ -28,7 +28,7 @@ function isActivePath(to: string, pathname: string, all: string[]): boolean {
 
 /** CHIỀU CAO CỐ ĐỊNH: mọi ô bằng nhau dù nhãn/mô tả dài ngắn khác nhau (nhãn và mô tả cắt ở 2 dòng). */
 const TILE =
-  "flex h-full w-full flex-col rounded-xl border bg-card text-left transition-colors hover:border-primary/40 hover:bg-soft";
+  "flex h-full w-full flex-col rounded-xl border bg-card text-left transition-colors hover:border-primary/40 hover:bg-hover";
 /** Kích thước ô: trang rộng rãi; ngăn kéo gọn hơn để vừa 3 cột. */
 const TILE_SIZE = {
   page: "min-h-[160px] gap-2 p-3 sm:min-h-[152px] sm:p-4",

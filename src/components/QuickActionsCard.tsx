@@ -57,7 +57,7 @@ export function useQuickEntries(
 }
 
 const TILE =
-  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-soft";
+  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-hover";
 
 function TileLabel({ text }: { text: string }) {
   return <span title={text} className="line-clamp-2 max-w-full break-words text-[15px] font-normal leading-tight lg:text-[14px]">{text}</span>;

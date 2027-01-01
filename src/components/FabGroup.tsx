@@ -64,7 +64,7 @@ export function FabGroup({
   }
 
   const itemCls =
-    "inline-flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full border bg-card pl-4 pr-5 text-base font-medium text-foreground shadow-md hover:bg-soft";
+    "inline-flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full border bg-card pl-4 pr-5 text-base font-medium text-foreground shadow-md hover:bg-hover";
 
   return (
     <>
@@ -85,7 +85,7 @@ export function FabGroup({
         variant === "card" ? <div className="absolute bottom-full right-0 z-40 mb-2 w-[min(300px,calc(100vw-32px))] rounded-2xl border bg-card p-2 shadow-xl">
           <h3 className="px-3 pb-2 pt-1 font-semibold">{label}</h3>
           <ul role="menu" aria-label={label} className="divide-y">
-            {actions.map(a => <li key={a.label} role="none">{a.to && a.panel ? <PanelLink to={a.to} panel={a.panel.id} panelParams={a.panel.params} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-soft" onClick={() => setOpen(false)}>{a.icon}{a.label}</PanelLink> : a.to ? <Link to={a.to} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-soft" onClick={() => setOpen(false)}>{a.icon}{a.label}</Link> : <button role="menuitem" type="button" className="flex min-h-12 w-full items-center gap-3 px-3" onClick={() => { setOpen(false); a.onClick?.(); }}>{a.icon}{a.label}</button>}</li>)}
+            {actions.map(a => <li key={a.label} role="none">{a.to && a.panel ? <PanelLink to={a.to} panel={a.panel.id} panelParams={a.panel.params} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-hover" onClick={() => setOpen(false)}>{a.icon}{a.label}</PanelLink> : a.to ? <Link to={a.to} role="menuitem" className="flex min-h-12 w-full items-center gap-3 px-3 hover:bg-hover" onClick={() => setOpen(false)}>{a.icon}{a.label}</Link> : <button role="menuitem" type="button" className="flex min-h-12 w-full items-center gap-3 px-3" onClick={() => { setOpen(false); a.onClick?.(); }}>{a.icon}{a.label}</button>}</li>)}
           </ul>
         </div> :
           <ul

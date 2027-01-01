@@ -203,7 +203,7 @@ export function CalendarDateInput({
             <button
               type="button"
               onClick={clearAll}
-              className="absolute right-1.5 top-0.5 h-7 rounded-full px-2 text-[13px] text-primary hover:bg-soft"
+              className="absolute right-1.5 top-0.5 h-7 rounded-full px-2 text-[13px] text-primary hover:bg-hover"
             >
               {t`Xoá ngày`}
             </button>

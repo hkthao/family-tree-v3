@@ -34,10 +34,10 @@ export function PersonActionsMenu({ person, clanId, clanName, genOffset, canCrea
     document.addEventListener("pointerdown", close); window.addEventListener("keydown", key);
     return () => { document.removeEventListener("pointerdown", close); window.removeEventListener("keydown", key); window.removeEventListener("resize", place); };
   }, [open]);
-  const item = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-soft";
+  const item = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-hover";
   const action = (label: string, icon: ReactNode, fn: () => void, danger = false) => <button role="menuitem" type="button" className={`${item} ${danger ? "text-destructive" : ""}`} onClick={() => { setOpen(false); fn(); }}>{icon}{label}</button>;
   return <>
-    <button ref={button} type="button" aria-label={t`Thao tác với ${person.full_name}`} aria-expanded={open} onClick={() => setOpen(v => !v)} className="absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full text-xl text-muted-foreground hover:bg-soft">···</button>
+    <button ref={button} type="button" aria-label={t`Thao tác với ${person.full_name}`} aria-expanded={open} onClick={() => setOpen(v => !v)} className="absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full text-xl text-muted-foreground hover:bg-hover">···</button>
     {open && createPortal(<div ref={menu} role="menu" className="fixed z-[70] max-h-[calc(100dvh-16px)] w-[260px] overflow-y-auto rounded-2xl border bg-card p-1.5 shadow-xl" style={{ top: Math.max(8, pos.top), left: pos.left }}>
       {onInvite && action(t`Mời góp thông tin`, <IconSend className="size-4" />, () => onInvite(person))}
       {canEdit && onBranch && action(t`Đổi chi`, <IconTree className="size-4" />, () => onBranch(person))}

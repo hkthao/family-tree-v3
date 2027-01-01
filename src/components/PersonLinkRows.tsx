@@ -38,7 +38,7 @@ export function PersonLinkRows({ id, label, clanId, userId, people, onAdd, onRem
           <PersonAvatar gender={p.gender} size={28} />
           <span className="min-w-0 flex-1 truncate">{p.name}</span>
           <button type="button" data-edit-only aria-label={t`Bỏ`} onClick={() => onRemove(p.personId)}
-            className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground">
+            className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-hover hover:text-foreground">
             <IconX className="size-4" />
           </button>
         </div>

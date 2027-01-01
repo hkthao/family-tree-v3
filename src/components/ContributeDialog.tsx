@@ -307,7 +307,7 @@ export function ContributeDialog({
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="absolute right-3 top-3 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-soft text-muted-foreground"
+            className="absolute right-3 top-3 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-hover text-muted-foreground"
           >
             <IconX className="h-5 w-5" />
           </button>

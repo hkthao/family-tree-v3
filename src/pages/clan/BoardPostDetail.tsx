@@ -413,7 +413,7 @@ function Comments({ postId, isMember, memberName }: { postId: string; isMember: 
               disabled={!body.trim() || createM.isPending}
               aria-label={t`Gửi bình luận`}
               title={t`Gửi`}
-              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 inline-flex items-center justify-center rounded-md text-primary hover:bg-primary/10 disabled:opacity-30 disabled:hover:bg-transparent"
+              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 inline-flex items-center justify-center rounded-md text-primary hover:bg-hover disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <IconSend className="h-4 w-4" />
             </button>

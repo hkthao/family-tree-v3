@@ -66,7 +66,7 @@ export function ApiTokenRow({
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-stretch p-3 text-left transition-colors hover:bg-soft"
+        className="flex w-full items-stretch p-3 text-left transition-colors hover:bg-hover"
       >
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">

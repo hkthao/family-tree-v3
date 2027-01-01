@@ -27,7 +27,7 @@ const buttonVariants = cva(
         outline: "border-input bg-card text-foreground",
         "destructive-ghost": "text-primary [@media(hover:hover)]:hover:bg-del",
         secondary: "bg-soft text-primary",
-        ghost: "text-primary [@media(hover:hover)]:[&:not(:disabled)]:hover:bg-primary/10 [@media(hover:hover)]:aria-pressed:hover:!bg-primary",
+        ghost: "text-primary [@media(hover:hover)]:[&:not(:disabled)]:hover:bg-hover [@media(hover:hover)]:aria-pressed:hover:!bg-primary",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

@@ -556,7 +556,7 @@ function IconBtn({
   return (
     <Button size="icon-sm"
       variant={primary || active ? "default" : "outline"}
-      className="shrink-0 rounded-full hover:bg-soft hover:text-foreground"
+      className="shrink-0 rounded-full hover:bg-hover hover:text-foreground"
       onClick={onClick}
       disabled={disabled}
       title={label}
@@ -1827,7 +1827,7 @@ export default function TreeCanvas() {
               <span className="text-sm font-semibold">{t`Công cụ thiết kế`}</span>
               <button
                 type="button"
-                className="rounded-md px-2 py-1 text-sm hover:bg-secondary"
+                className="rounded-md px-2 py-1 text-sm hover:bg-hover"
                 onClick={() => setShowPalette(false)}
                 aria-label={t`Đóng công cụ`}
               >
@@ -2287,7 +2287,7 @@ export default function TreeCanvas() {
               <span aria-hidden="true" className="segment-row-icon"><IconUpload /></span>
               <p className="segment-row-label">{t`Ảnh nền`}</p>
               <div className="flex items-center gap-2">
-              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm hover:bg-secondary">
+              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm hover:bg-hover">
                 <IconUpload className="h-4 w-4" /> {t`Chọn ảnh`}
                 <input
                   type="file"

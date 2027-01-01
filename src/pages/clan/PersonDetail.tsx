@@ -1133,7 +1133,7 @@ function MissingFieldsHint({
   return (
     <Link
       to={editHref}
-      className="block rounded-md border border-dashed bg-muted/30 px-3 py-2 text-sm hover:bg-soft transition-colors"
+      className="block rounded-md border border-dashed bg-muted/30 px-3 py-2 text-sm hover:bg-hover transition-colors"
     >
       <span className="text-muted-foreground">Hồ sơ này còn thiếu: </span>
       <span>{missing.join(" · ")}</span>

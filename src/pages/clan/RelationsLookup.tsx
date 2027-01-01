@@ -10,7 +10,7 @@ import { t } from "@lingui/core/macro";
 
 function RelationRow({ children, badge, onClick, testId }: { children: ReactNode; badge?: string; onClick?: () => void; testId?: string }) {
   return (
-      <div role="button" tabIndex={0} data-testid={testId} onClick={onClick} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick?.(); } }} className="relative flex min-h-14 w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-foreground hover:bg-soft/60">
+      <div role="button" tabIndex={0} data-testid={testId} onClick={onClick} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick?.(); } }} className="relative flex min-h-14 w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-foreground hover:bg-hover">
       <span className="absolute left-3.5 right-3.5 top-0 border-t border-border" />
       <span className="min-w-0 flex-1">{children}</span>
       {badge && <span className="shrink-0 rounded-full bg-soft px-2 py-0.5 text-xs font-semibold text-primary">{badge}</span>}

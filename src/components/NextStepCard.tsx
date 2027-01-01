@@ -55,7 +55,7 @@ export function NextStepCard({
 
   return (
     <div
-      className={sideColumn ? "flex items-center hover:bg-soft" : "relative flex overflow-hidden rounded-[18px] bg-card hover:bg-soft"}
+      className={sideColumn ? "flex items-center hover:bg-hover" : "relative flex overflow-hidden rounded-[18px] bg-card hover:bg-hover"}
       data-testid="next-step-card"
     >
       <Link

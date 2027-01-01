@@ -48,7 +48,7 @@ export function CollapsibleFilters({
       aria-label={t`Bộ lọc & tuỳ chọn`}
       className={`relative inline-flex items-center justify-center rounded-md text-sm ${
         search
-          ? "h-8 w-8 text-muted-foreground hover:bg-soft"
+          ? "h-8 w-8 text-muted-foreground hover:bg-hover"
           : "h-10 gap-1.5 border bg-card px-3"
       } ${toggleClassName ?? ""}`}
     >

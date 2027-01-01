@@ -39,7 +39,7 @@ export function ClanRecord({
       <Link
         to={to}
         className={cn(
-          "flex gap-2.5 hover:bg-soft",
+          "flex gap-2.5 hover:bg-hover",
           grid ? "h-full flex-col rounded-[18px] bg-card p-[13px]" : "items-start px-3.5 py-3",
         )}
       >

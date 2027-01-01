@@ -252,7 +252,7 @@ function GuideContents({
                         aria-expanded={isExpanded}
                         aria-controls={detailId}
                         onClick={() => setPicked(isExpanded ? null : entry.id)}
-                        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 text-left font-semibold text-primary hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+                        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-md px-2 text-left font-semibold text-primary hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
                       >
                         {entry.label}
                         <IconChevronDown

@@ -23,6 +23,8 @@ export default {
       },
       colors: {
         soft: "var(--soft)",
+        // Nền khi rê chuột, dùng chung toàn app: đặt --hover-bg là đổi mọi nơi.
+        hover: "var(--hover-bg, var(--soft))",
         warn: "var(--warn)",
         ok: "var(--ok)",
         del: "var(--del)",

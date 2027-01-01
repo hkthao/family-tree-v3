@@ -42,7 +42,7 @@ export function PodcastTodayCard() {
       <ul className="divide-y">
         {data.map((ep) => (
           <li key={ep.id}>
-            <Link to="/podcast" className="flex items-center gap-3 py-2 transition-colors hover:bg-soft">
+            <Link to="/podcast" className="flex items-center gap-3 py-2 transition-colors hover:bg-hover">
               <span className="relative shrink-0">
                 <PodcastThumb
                   src={ep.thumbnail_url}

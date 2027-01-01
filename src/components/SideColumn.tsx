@@ -22,7 +22,7 @@ export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
   );
 }
 
-export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start !py-[15px] text-[15px] leading-[1.4] hover:bg-soft`;
+export const SIDE_COLUMN_LINK = `${SIDE_COLUMN_ROW} !items-start !py-[15px] text-[15px] leading-[1.4] hover:bg-hover`;
 
 export function SideColumnRowContent({ icon, children, subtitle, subtitleId, expanded }: {
   icon: ReactNode;
@@ -81,7 +81,7 @@ export function SideColumn({
           data-overview-side={overview ? "closed" : undefined}
           aria-label={openLabel}
           title={openTitle ?? openLabel}
-          className="flex w-11 flex-col items-center gap-2.5 rounded-full border bg-card pb-4 pt-3 text-primary hover:bg-soft"
+          className="flex w-11 flex-col items-center gap-2.5 rounded-full border bg-card pb-4 pt-3 text-primary hover:bg-hover"
         >
           {collapsedIcon ?? <IconChevronsRight aria-hidden="true" className="size-5 rotate-180" />}
           <span className="whitespace-nowrap text-sm font-semibold [writing-mode:vertical-rl]">{title}</span>
@@ -107,7 +107,7 @@ export function SideColumn({
             onClick={handleToggle}
             aria-label={closeLabel}
             // cùng cỡ với nút ✕ của ngăn kéo; vùng bấm vẫn 44px
-            className="relative inline-flex size-8 items-center justify-center rounded-full bg-card before:absolute before:-inset-1.5 before:content-[''] hover:bg-soft"
+            className="relative inline-flex size-8 items-center justify-center rounded-full bg-card before:absolute before:-inset-1.5 before:content-[''] hover:bg-hover"
           >
             <IconChevronsRight className="size-4" />
           </button>

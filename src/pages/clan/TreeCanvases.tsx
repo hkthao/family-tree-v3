@@ -272,7 +272,7 @@ export default function TreeCanvases() {
                 ]} /></div>}
                 <Link
                   to={`${base}/tree-canvases/${c.id}`}
-                  className="flex-1 space-y-1 rounded-t-[20px] p-4 pr-14 hover:bg-soft"
+                  className="flex-1 space-y-1 rounded-t-[20px] p-4 pr-14 hover:bg-hover"
                 >
                   <h2 className="line-clamp-2 text-base font-semibold">
                     {c.name}

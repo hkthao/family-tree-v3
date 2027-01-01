@@ -259,7 +259,7 @@ export default function GoodDays() {
                 <button
                   type="button"
                   onClick={() => jumpTo(h.date)}
-                  className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-soft"
+                  className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-hover"
                 >
                   <IconCalendar className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <span className="min-w-0 flex-1">
@@ -348,9 +348,9 @@ function SelectedDayEvents({ clanId, canEdit, iso, events, onOpenEvent }: { clan
               // Đường kẻ bắt đầu từ cột chữ, bỏ qua icon.
               <li key={event.key} className="relative [&+li]:before:absolute [&+li]:before:left-16 [&+li]:before:right-4 [&+li]:before:top-0 [&+li]:before:border-t">
                 {event.eventId
-                  ? <button type="button" onClick={() => onOpenEvent(event.eventId!)} className={`${rowClass} hover:bg-soft`}>{content}{chevron}</button>
+                  ? <button type="button" onClick={() => onOpenEvent(event.eventId!)} className={`${rowClass} hover:bg-hover`}>{content}{chevron}</button>
                   : event.personId
-                    ? <Link to={`/clans/${clanId}/people/${event.personId}`} className={`${rowClass} hover:bg-soft`}>{content}{chevron}</Link>
+                    ? <Link to={`/clans/${clanId}/people/${event.personId}`} className={`${rowClass} hover:bg-hover`}>{content}{chevron}</Link>
                     : <div className={rowClass}>{content}</div>}
               </li>
             );
@@ -416,7 +416,7 @@ export function MonthCalendar({
           type="button"
           onClick={() => goMonth(-1)}
           aria-label={t`Tháng trước`}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-card hover:bg-soft"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-card hover:bg-hover"
         >
           <IconArrowLeft className="h-5 w-5" />
         </button>
@@ -452,7 +452,7 @@ export function MonthCalendar({
           type="button"
           onClick={() => goMonth(1)}
           aria-label={t`Tháng sau`}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-card hover:bg-soft"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-card hover:bg-hover"
         >
           <IconArrowRight className="h-5 w-5" />
         </button>

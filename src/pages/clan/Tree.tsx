@@ -1793,9 +1793,9 @@ export default function Tree() {
       row={{
         label: t`Hướng dẫn`,
         className: placement === "corner"
-          ? `absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-soft sm:hidden`
+          ? `absolute bottom-2.5 right-2.5 z-20 inline-flex size-10 items-center justify-center rounded-full border bg-card hover:bg-hover sm:hidden`
           : placement === "legend"
-            ? "pointer-events-auto rounded px-1 py-1 text-primary hover:bg-soft sm:hidden"
+            ? "pointer-events-auto rounded px-1 py-1 text-primary hover:bg-hover sm:hidden"
             : "hidden items-center gap-1 text-sm text-primary hover:underline sm:inline-flex",
         content: placement === "corner"
           ? <IconHelp aria-hidden="true" className="size-4" />
@@ -2111,7 +2111,7 @@ export default function Tree() {
                                         setExportMenuOpen(false);
                                         exportTreeImage();
                                       }}
-                                      className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-soft"
+                                      className="flex w-full items-start gap-2 px-3 py-2.5 text-left hover:bg-hover"
                                     >
                                       <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                                       <span className="min-w-0">
@@ -2130,7 +2130,7 @@ export default function Tree() {
                                         setExportMenuOpen(false);
                                         exportTreeSvg();
                                       }}
-                                      className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-soft"
+                                      className="flex w-full items-start gap-2 border-t px-3 py-2.5 text-left hover:bg-hover"
                                     >
                                       <IconDownload className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                                       <span className="min-w-0">

@@ -232,7 +232,7 @@ function DivisionRow({
   onClick: () => void;
 }) {
   return (
-    <li className="relative flex items-start gap-2 transition-colors hover:bg-soft after:absolute after:bottom-0 after:left-14 after:right-0 after:h-px after:bg-border last:after:hidden">
+    <li className="relative flex items-start gap-2 transition-colors hover:bg-hover after:absolute after:bottom-0 after:left-14 after:right-0 after:h-px after:bg-border last:after:hidden">
       <label className="cursor-pointer pl-3 pt-4">
         <CheckControl
           type="checkbox"
@@ -343,7 +343,7 @@ function ProvinceForm({
         </SelectRow>
       </FormSection>
       <AdminDrawerActions onCancel={onCancel} hideCancel={!!row} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim()} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
-        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-soft" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim()}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
+        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-hover" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim()}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
       </AdminDrawerActions>
     </form>
   );
@@ -438,7 +438,7 @@ function WardForm({
         />
       </FormSection>
       <AdminDrawerActions onCancel={onCancel} hideCancel={!!row} saving={saveM.isPending} canSave={!!code.trim() && !!name.trim() && !!provinceCode} saveLabel={row ? t`Cập nhật` : t`Thêm`}>
-        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-soft" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim() || !provinceCode}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
+        <>{row && <div className="relative"><Button type="button" variant="outline" onClick={() => setMoreOpen((v) => !v)}><IconMoreHorizontal />{t`Khác`}</Button>{moreOpen && <div role="menu" className="absolute bottom-full left-0 z-10 mb-2 min-w-28 rounded-xl border bg-card p-1 shadow-lg"><button type="button" role="menuitem" className="min-h-11 w-full rounded-lg px-3 text-left text-destructive hover:bg-hover" onClick={() => { setMoreOpen(false); onDelete?.(); }}>{t`Xoá`}</button></div>}</div>}<Button type="submit" disabled={saveM.isPending || !code.trim() || !name.trim() || !provinceCode}><IconCheck />{saveM.isPending ? t`Đang lưu…` : row ? t`Cập nhật` : t`Thêm`}</Button></>
       </AdminDrawerActions>
     </form>
   );

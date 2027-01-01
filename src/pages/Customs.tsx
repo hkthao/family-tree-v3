@@ -180,7 +180,7 @@ export function CustomCard({ entry }: { entry: CustomEntry }) {
         to={`/so-tay/${entry.id}`}
         panel="custom-view"
         panelParams={{ pid: entry.id }}
-        className="group flex min-h-[88px] min-w-0 items-start gap-3 border-b px-3 py-3 transition-colors hover:bg-soft sm:px-4"
+        className="group flex min-h-[88px] min-w-0 items-start gap-3 border-b px-3 py-3 transition-colors hover:bg-hover sm:px-4"
       >
         <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-sm bg-primary/10 text-primary">
             {entry.cover_image_url ? (

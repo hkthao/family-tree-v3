@@ -343,7 +343,7 @@ function FullTextDialog({ title, children, onClose }: { title: string; children:
       >
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-serif text-lg font-bold leading-snug">{title}</h3>
-          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-soft">
+          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-hover">
             ✕
           </button>
         </div>

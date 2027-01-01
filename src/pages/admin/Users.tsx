@@ -364,7 +364,7 @@ function UserForm({
           <p className="px-4 py-3 text-muted-foreground">{t`Không thuộc dòng họ nào.`}</p>
         ) : (
           clans.map((c) => (
-            <Link key={c.clan_id} to={`/clans/${c.clan_id}`} className="flex min-h-[52px] items-center gap-2.5 px-4 py-2 hover:bg-soft">
+            <Link key={c.clan_id} to={`/clans/${c.clan_id}`} className="flex min-h-[52px] items-center gap-2.5 px-4 py-2 hover:bg-hover">
               <IconBuildings className="size-5 shrink-0 text-primary" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-base">{c.clan_name}</span>

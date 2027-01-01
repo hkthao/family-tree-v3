@@ -77,7 +77,7 @@ export function ExistingPersonPicker({
                 type="button"
                 onClick={() => onSelect(p.id)}
                 className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left ${
-                  active ? "bg-primary/10 hover:bg-primary/15" : "hover:bg-soft"
+                  active ? "bg-primary/10 hover:bg-primary/15" : "hover:bg-hover"
                 }`}
               >
                 <PersonAvatar gender={p.gender} size={32} />

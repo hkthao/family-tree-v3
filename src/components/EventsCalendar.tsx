@@ -151,7 +151,7 @@ export function EventsCalendar({
     <div className="space-y-4">
       {allowWeekView && (
         <div className="flex justify-end">
-          <button type="button" onClick={() => setWeekView((v) => !v)} className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold text-primary hover:bg-soft">
+          <button type="button" onClick={() => setWeekView((v) => !v)} className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold text-primary hover:bg-hover">
             {weekView ? t`Xem cả tháng` : t`Thu gọn còn một tuần`}
           </button>
         </div>
@@ -164,7 +164,7 @@ export function EventsCalendar({
             onClick={() =>
               setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))
             }
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-soft"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-hover"
             aria-label={t`Tháng trước`}
           >
             <IconArrowLeft className="h-5 w-5" />
@@ -181,7 +181,7 @@ export function EventsCalendar({
                 setView(t);
                 setSelected(todayIso);
               }}
-              className="min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold text-primary hover:bg-soft"
+              className="min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold text-primary hover:bg-hover"
             >
               {t`Hôm nay`}
             </button>
@@ -191,7 +191,7 @@ export function EventsCalendar({
             onClick={() =>
               setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))
             }
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-soft"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground hover:bg-hover"
             aria-label={t`Tháng sau`}
           >
             <IconArrowRight className="h-5 w-5" />
@@ -237,8 +237,8 @@ export function EventsCalendar({
                   isToday
                     ? "bg-primary/10"
                     : isThisMonth
-                      ? "bg-card hover:bg-primary/10"
-                      : "bg-muted/30 hover:bg-muted/50"
+                      ? "bg-card hover:bg-hover"
+                      : "bg-muted/30 hover:bg-hover"
                 } ${isSelected ? "z-10 outline outline-2 -outline-offset-2 outline-primary" : ""} ${isThisMonth ? "" : "opacity-50"}`}
               >
                 <span className="flex w-full items-start justify-between">

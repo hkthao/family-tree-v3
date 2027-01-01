@@ -230,7 +230,7 @@ export function UpcomingEventRow({
       </span>
       {(pressable || onOpenDetail) && <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />}
     </>,
-    `flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left ${pressable || onOpenDetail ? "hover:bg-soft" : ""}`,
+    `flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left ${pressable || onOpenDetail ? "hover:bg-hover" : ""}`,
   );
 }
 
@@ -248,9 +248,9 @@ function UpcomingEventMenu({ onOpen, onCreateCard }: { onOpen: () => void; onCre
     window.addEventListener("keydown", key);
     return () => { document.removeEventListener("pointerdown", outside); window.removeEventListener("keydown", key); };
   }, [open]);
-  const item = "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm hover:bg-muted";
+  const item = "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm hover:bg-hover";
   return <div className="relative shrink-0">
-    <button ref={trigger} type="button" aria-label={t`Thao tác sự kiện`} aria-expanded={open} onClick={() => setOpen(v => !v)} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-xl text-muted-foreground hover:bg-soft">···</button>
+    <button ref={trigger} type="button" aria-label={t`Thao tác sự kiện`} aria-expanded={open} onClick={() => setOpen(v => !v)} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-xl text-muted-foreground hover:bg-hover">···</button>
     {open && <div ref={menu} className="absolute right-0 top-10 z-20 min-w-48 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
       <button type="button" className={item} onClick={() => { setOpen(false); onOpen(); }}>{t`Xem chi tiết`}</button>
       {onCreateCard && <button type="button" className={item} onClick={() => { setOpen(false); onCreateCard(); }}><IconSparkles className="size-4" />{t`Tạo thiệp`}</button>}

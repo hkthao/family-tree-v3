@@ -220,7 +220,7 @@ function ShareTreePage() {
             rightSlot={
               <button
                 type="button"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover"
                 onClick={() => setShowOpts(true)}
                 aria-haspopup="dialog"
                 aria-expanded={showOpts}
@@ -466,7 +466,7 @@ function SharePersonPage() {
                 <li key={x.id}>
                   <Link
                     to={sitePagePath(BASE, "person", x.id)}
-                    className="flex min-h-12 items-center gap-2 px-4 py-2 hover:bg-soft"
+                    className="flex min-h-12 items-center gap-2 px-4 py-2 hover:bg-hover"
                   >
                     <IconUser className="h-4 w-4 shrink-0 text-muted-foreground" />
                     <span className="min-w-0 break-words">

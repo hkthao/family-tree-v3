@@ -419,7 +419,7 @@ export default function MapStats() {
                           onClick={() =>
                             setSelected(selected === item.code ? null : item.code)
                           }
-                          className="grid min-h-[52px] w-full grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-3.5 py-2 text-left transition-colors hover:bg-soft"
+                          className="grid min-h-[52px] w-full grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-3.5 py-2 text-left transition-colors hover:bg-hover"
                         >
                           <span className="text-[15px] text-muted-foreground tabular-nums">
                             {i + 1}
@@ -555,7 +555,7 @@ export default function MapStats() {
                   <button
                     type="button"
                     onClick={it.open}
-                    className="flex min-h-[60px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-soft"
+                    className="flex min-h-[60px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-hover"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[17px] text-foreground">

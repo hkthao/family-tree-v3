@@ -82,7 +82,7 @@ export function PersonSearchStep({
                 aria-pressed={value === person.id}
                 onClick={() => onChange(person.id)}
                 className={cn(
-                  "flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left text-base hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                  "flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left text-base hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                   value === person.id && "bg-primary/10",
                 )}
               >

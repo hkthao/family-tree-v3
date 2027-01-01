@@ -61,7 +61,7 @@ function NotificationFilters({ filter, count, onChange }: {
           type="button"
           aria-pressed={filter === value}
           onClick={() => onChange(value)}
-          className="flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[18px] px-2 text-[15px] font-medium hover:bg-soft aria-pressed:bg-card aria-pressed:font-bold aria-pressed:text-[color:var(--primary-text,hsl(var(--primary)))] aria-pressed:shadow-sm lg:min-h-[46px] lg:text-[16px]"
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[18px] px-2 text-[15px] font-medium hover:bg-hover aria-pressed:bg-card aria-pressed:font-bold aria-pressed:text-[color:var(--primary-text,hsl(var(--primary)))] aria-pressed:shadow-sm lg:min-h-[46px] lg:text-[16px]"
         >
           <Icon aria-hidden="true" className="size-5 shrink-0" />
           {label}
@@ -93,7 +93,7 @@ function NotificationRow({ row, expanded, onOpen }: {
         type="button"
         aria-expanded={expandable ? expanded : undefined}
         onClick={() => onOpen(row)}
-        className="relative flex w-full items-start gap-3 rounded-[inherit] py-3 pl-3 pr-9 text-left hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="relative flex w-full items-start gap-3 rounded-[inherit] py-3 pl-3 pr-9 text-left hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <span className={`grid size-[52px] shrink-0 place-items-center rounded-full ${iconColor}`}>
           <Icon aria-hidden="true" className="size-[26px]" />
@@ -288,7 +288,7 @@ export function NotificationBell() {
             variant="ghost"
             onClick={() => markAllM.mutate()}
             disabled={count === 0 || markAllM.isPending}
-            className="h-11 gap-[5px] whitespace-nowrap px-2 hover:bg-soft text-[16px] font-semibold text-[color:var(--primary-text,hsl(var(--primary)))] lg:text-[15px]"
+            className="h-11 gap-[5px] whitespace-nowrap px-2 hover:bg-hover text-[16px] font-semibold text-[color:var(--primary-text,hsl(var(--primary)))] lg:text-[15px]"
           >
             <IconCheck className="size-[18px]" />
             {markAllM.isPending ? t`Đang lưu…` : t`Đọc tất cả`}
@@ -318,7 +318,7 @@ export function NotificationBell() {
             <Button
               type="button"
               variant="secondary"
-              className="h-11 w-full gap-1.5 rounded-[14px] bg-card px-2 whitespace-nowrap text-[17px] font-semibold text-foreground hover:bg-soft lg:text-[15px]"
+              className="h-11 w-full gap-1.5 rounded-[14px] bg-card px-2 whitespace-nowrap text-[17px] font-semibold text-foreground hover:bg-hover lg:text-[15px]"
               onClick={() => go("/announcements")}
             >
               <IconList className="size-[18px]" />

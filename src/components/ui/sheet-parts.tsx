@@ -35,7 +35,7 @@ export function CloseButton({ label = t`Đóng`, small, className, ...props }: B
       type="button"
       aria-label={label}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-soft hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring lg:relative lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-['']",
+        "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring lg:relative lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-['']",
         small && "relative size-7 before:absolute before:-inset-2 before:content-[''] lg:size-7 lg:before:-inset-2",
         className,
       )}

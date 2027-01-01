@@ -89,7 +89,7 @@ export function LinkPresetGallery({
           aria-selected={value === p.id}
           title={p.label}
           onClick={() => onPick(p)}
-          className={`flex flex-col items-center gap-0.5 rounded-lg border p-1.5 text-xs leading-tight hover:bg-secondary ${value === p.id ? "border-primary bg-primary/10" : "bg-card"}`}
+          className={`flex flex-col items-center gap-0.5 rounded-lg border p-1.5 text-xs leading-tight hover:bg-hover ${value === p.id ? "border-primary bg-primary/10" : "bg-card"}`}
         >
           <PresetPreview preset={p} />
           <span className="line-clamp-1 w-full text-center">{p.label}</span>
@@ -162,7 +162,7 @@ export function CanvasPalette({
                 dragStart(e, { t: "design", design: d.id, gender: "M" })
               }
               onClick={() => onAdd({ t: "design", design: d.id, gender: "M" })}
-              className="flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-xs hover:bg-secondary"
+              className="flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-xs hover:bg-hover"
             >
               <span
                 className={`flex h-12 w-10 items-center justify-center rounded-md border-2 ${DESIGN_SWATCH[d.id]}`}
@@ -177,7 +177,7 @@ export function CanvasPalette({
             draggable
             onDragStart={(e) => dragStart(e, { t: "text" })}
             onClick={() => onAdd({ t: "text" })}
-            className="flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-xs hover:bg-secondary"
+            className="flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-xs hover:bg-hover"
           >
             <span className="flex h-12 w-10 items-center justify-center text-lg font-bold">
               Aa
@@ -229,7 +229,7 @@ export function CanvasPalette({
                 draggable
                 onDragStart={(e) => dragStart(e, { t: "person", id: m.id })}
                 onClick={() => onAdd({ t: "person", id: m.id })}
-                className="flex w-full items-center justify-between gap-2 rounded-md border px-2 py-1.5 text-left hover:bg-secondary"
+                className="flex w-full items-center justify-between gap-2 rounded-md border px-2 py-1.5 text-left hover:bg-hover"
                 title={
                   m.onCanvas
                     ? t`Đã có trên canvas — thả để dời tới chỗ mới`

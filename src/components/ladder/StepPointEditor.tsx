@@ -345,7 +345,7 @@ export function StepPointEditor({
                     aria-label={t`Phóng to`}
                     title={t`Phóng to`}
                     disabled={zoom >= MAX_ZOOM}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-soft disabled:opacity-40"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-hover disabled:opacity-40"
                     onClick={() => changeZoom(zoom + 1)}
                   >
                     <IconPlus className="h-5 w-5" />
@@ -355,7 +355,7 @@ export function StepPointEditor({
                     aria-label={t`Thu nhỏ`}
                     title={t`Thu nhỏ`}
                     disabled={zoom <= 1}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-soft disabled:opacity-40"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-background/90 text-lg shadow hover:bg-hover disabled:opacity-40"
                     onClick={() => changeZoom(zoom - 1)}
                   >
                     <span aria-hidden="true">−</span>

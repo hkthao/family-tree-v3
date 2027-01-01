@@ -246,7 +246,7 @@ export function AppDrawer({ open, onClose }: Props) {
                                 item.alsoActive,
                               )
                                 ? "bg-soft font-semibold text-primary"
-                                : "text-foreground hover:bg-soft",
+                                : "text-foreground hover:bg-hover",
                             )
                           }
                         >
@@ -273,7 +273,7 @@ export function AppDrawer({ open, onClose }: Props) {
         {/* Chân menu: ai đang đăng nhập + nút ⋮ cho các việc của tài khoản. */}
         <footer className="space-y-2 px-3 pb-2 pt-2.5">
           {profile ? (
-            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[button[title]:hover]:bg-soft">
+            <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[button[title]:hover]:bg-hover">
               <button
                 type="button"
                 onClick={() => { onClose(); accountDialog.set("account"); }}

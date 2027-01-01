@@ -25,13 +25,13 @@ export function FocalPersonField({ refresh, panel, ...select }: Props) {
             <RefreshButton
               {...refresh}
               compact
-              className="h-8 w-11 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-soft"
+              className="h-8 w-11 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-hover"
             />
           )}
           <button
             ref={panel.ref}
             type="button"
-            className={`inline-flex h-8 w-11 items-center justify-center rounded-full hover:bg-soft ${panel.open ? "text-primary" : "text-muted-foreground"}`}
+            className={`inline-flex h-8 w-11 items-center justify-center rounded-full hover:bg-hover ${panel.open ? "text-primary" : "text-muted-foreground"}`}
             onClick={panel.onClick}
             aria-haspopup="dialog"
             aria-expanded={panel.open}

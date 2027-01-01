@@ -46,7 +46,7 @@ export function ListItemRow({
   );
 
   return (
-    <Tag className={cn("flex items-center transition-colors hover:bg-soft", className)}>
+    <Tag className={cn("flex items-center transition-colors hover:bg-hover", className)}>
       {onClick ? <button type="button" onClick={onClick} className={tapClass}>{content}</button>
         : to && panel ? <PanelLink to={to} panel={panel} panelParams={panelParams} onClick={onClick} className={tapClass}>{content}</PanelLink>
           : to ? <Link to={to} onClick={onClick} className={tapClass}>{content}</Link>

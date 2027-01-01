@@ -251,7 +251,7 @@ function AuditItem({
   const canViewDetail = row.entity_type === "person";
 
   return (
-    <li className="hover:bg-soft transition-colors">
+    <li className="hover:bg-hover transition-colors">
       {/* Compact row — 1 dòng cho mọi info chính */}
       <div className="flex items-center gap-3 px-3 sm:px-4 py-2.5">
         {/* Action badge */}

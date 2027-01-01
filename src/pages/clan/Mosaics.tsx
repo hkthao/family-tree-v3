@@ -282,7 +282,7 @@ function MosaicListItem({
     <li className="flex items-center">
       <Link
         to={`/clans/${clanId}/mosaics/${mosaic.id}`}
-        className="min-w-0 flex-1 transition-colors hover:bg-soft"
+        className="min-w-0 flex-1 transition-colors hover:bg-hover"
       >
         <HeritageHubRow icon={<Preview urls={mosaic.previews} className="size-11 rounded-xl" />} tone="rose" title={mosaic.title}
           lines={[mosaic.description, <Trans key="count">{mosaic.tileCount}/{mosaic.slots} mảnh · {mosaic.status === "open" ? t`Đang nhận` : t`Đã đóng`}</Trans>]} />

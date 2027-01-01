@@ -48,7 +48,7 @@ export function LadderHelp() {
         aria-label={t`Cách xem bậc thang`}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="grid size-11 place-items-center rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+        className="grid size-11 place-items-center rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
       >
         <IconHelp aria-hidden="true" className="size-5" />
       </button>

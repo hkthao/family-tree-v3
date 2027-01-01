@@ -122,7 +122,7 @@ function TutorialModal({ tutorial, onClose }: { tutorial: VideoTutorial; onClose
       <section className="w-full max-w-md space-y-2 rounded-t-2xl bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-4" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-center justify-between gap-3">
           <h2 className="min-w-0 truncate font-serif text-lg font-semibold">{tutorial.title}</h2>
-          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-soft"><IconX className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label={t`Đóng`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-hover"><IconX className="h-5 w-5" /></button>
         </div>
         <VideoPlayer tutorial={tutorial} autoPlay className="min-h-40 max-h-[min(45dvh,420px)]" />
         <p className="text-sm leading-relaxed text-muted-foreground">{tutorial.description}</p>
@@ -146,7 +146,7 @@ function VideoCard({
     <button
       type="button"
       onClick={onPlay}
-      className="group flex flex-col h-full w-full text-left rounded-xl border bg-card shadow-sm hover:bg-soft overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex flex-col h-full w-full text-left rounded-xl border bg-card shadow-sm hover:bg-hover overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative aspect-video bg-muted overflow-hidden shrink-0">
         <img

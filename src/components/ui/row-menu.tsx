@@ -15,7 +15,7 @@ export interface RowAction {
   testId?: string;
 }
 
-const ITEM = "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-[15px] hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&>svg]:size-[18px] [&>svg]:shrink-0";
+const ITEM = "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-[15px] hover:bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&>svg]:size-[18px] [&>svg]:shrink-0";
 
 /** Nút ⋮ cuối một hàng danh sách: gom các thao tác vào menu. Vẽ qua portal để thẻ bo tròn không cắt mất. */
 export function RowMenu({ label = t`Thao tác`, actions }: { label?: string; actions: RowAction[] }) {

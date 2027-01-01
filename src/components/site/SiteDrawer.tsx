@@ -39,7 +39,7 @@ export function SiteDrawer({ title, onClose, footer, children }: { title: string
           type="button"
           onClick={close}
           aria-label={t`Đóng`}
-          className="inline-flex h-11 w-11 shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
+          className="inline-flex h-11 w-11 shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-hover"
         >
           <IconX className="h-5 w-5" />
         </button>

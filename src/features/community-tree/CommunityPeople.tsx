@@ -98,7 +98,7 @@ export function CommunityPeople({
               // nút xem cây ở cuối dòng (màn hẹp: ngang dòng tên, không lấn hàng chip).
               <li
                 key={p.id}
-                className="relative flex items-center transition-colors hover:bg-soft"
+                className="relative flex items-center transition-colors hover:bg-hover"
               >
                 <button
                   type="button"
@@ -190,7 +190,7 @@ export function CommunityPeople({
                     onClick={() => onPick(p.id)}
                     aria-label={t`Xem cây quanh ${p.full_name}`}
                     title={t`Xem cây quanh người này`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-primary"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-primary"
                   >
                     <IconTree className="h-4 w-4" />
                   </button>

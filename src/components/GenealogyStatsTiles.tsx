@@ -27,7 +27,7 @@ export function StatRow({
     <Link
       to={to}
       className={cn(
-        "-mx-2 flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-soft",
+        "-mx-2 flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm transition-colors hover:bg-hover",
         warning && "text-amber-700 dark:text-amber-300",
       )}
     >

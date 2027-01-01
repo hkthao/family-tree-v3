@@ -23,7 +23,7 @@ export function ActionRows({ rows }: { rows: ActionRow[] }) {
             type="button"
             data-wrap
             onClick={r.onSelect}
-            className="flex min-h-[52px] w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-soft focus-visible:bg-soft focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            className="flex min-h-[52px] w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-hover focus-visible:bg-soft focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >
             <span aria-hidden="true" className={`shrink-0 text-primary [&>svg]:size-5 ${r.iconTop ? "self-start" : ""}`}>{r.icon}</span>
             <span className="min-w-0 flex-1">

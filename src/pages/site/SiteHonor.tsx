@@ -48,7 +48,7 @@ function HonorDetail({ h, onClose }: { h: HonorRow; onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label={t`Đóng`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-hover"
           >
             <IconX className="h-5 w-5" />
           </button>
@@ -101,7 +101,7 @@ export default function SiteHonor() {
               type="button"
               onClick={() => setOpen(h)}
               aria-label={t`Xem chi tiết ${h.honoree_name}`}
-              className="flex min-w-0 items-start gap-4 rounded-2xl border border-accent/50 bg-card px-5 py-4 text-left transition-colors hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex min-w-0 items-start gap-4 rounded-2xl border border-accent/50 bg-card px-5 py-4 text-left transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
                 <IconAward className="h-5 w-5" />

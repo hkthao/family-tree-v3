@@ -4,7 +4,7 @@
   --folder-arrow: 28px;
   --folder-marriage: 30px;
   --folder-accent: var(--primary-text, hsl(var(--primary)));
-  --folder-hover: color-mix(in srgb, hsl(var(--primary)) 14%, hsl(var(--card)));
+  --folder-hover: var(--hover-bg, var(--soft));
   display: flex;
   flex-direction: column;
   gap: 8px;

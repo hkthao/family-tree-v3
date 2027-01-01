@@ -481,7 +481,7 @@ function MemoryRow({ m, onOpen }: { m: PersonMemory; onOpen: () => void }) {
   ].filter(Boolean).join(" · ");
   return (
     <li>
-      <button type="button" onClick={onOpen} className="w-full text-left transition-colors hover:bg-soft">
+      <button type="button" onClick={onOpen} className="w-full text-left transition-colors hover:bg-hover">
         <span className="sr-only">{k.label}</span>
         <HeritageHubRow
           icon={m.kind === "photo" && m.media_url && !imgFailed

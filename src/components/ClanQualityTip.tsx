@@ -97,7 +97,7 @@ export function ClanQualityTip({
               onClick={dismiss}
               aria-label={t`Tắt gợi ý`}
               title={t`Tắt gợi ý`}
-              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-soft hover:text-foreground"
+              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-hover hover:text-foreground"
             >
               <IconX className="size-4" />
             </button>

@@ -760,7 +760,7 @@ export function GalleryScene({
                 type="button"
                 onClick={() => setDetail(null)}
                 aria-label={t`Đóng`}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-soft hover:text-foreground"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground"
               >
                 ✕
               </button>
@@ -1054,7 +1054,7 @@ function EditItemPanel({
                   type="button"
                   disabled={busy}
                   onClick={() => run({ person_id: m.id, image_url: null })}
-                  className="min-h-11 w-full px-3 py-2 text-left text-sm hover:bg-soft disabled:opacity-50"
+                  className="min-h-11 w-full px-3 py-2 text-left text-sm hover:bg-hover disabled:opacity-50"
                 >
                   {m.full_name}
                 </button>
